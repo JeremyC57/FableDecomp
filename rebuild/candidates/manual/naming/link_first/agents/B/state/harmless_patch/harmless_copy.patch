@@ -1,0 +1,620 @@
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/harmless_copy.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/harmless_copy.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/harmless_copy.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/harmless_copy.py	2026-12-23 17:40:19.897702139 +0000
+@@ -0,0 +1,217 @@
++#!/usr/bin/env python3
++"""harmless_copy.py : may this gained pick-any copy stay, because it was shown to do the same as the landed function? (owner, 2026-12-23, "harmless copies may stay";
++EXTRA_RULES, section of that date). ONE rule for the builder (respell_batch.py --harmless) and gate step 5 (land_check.sh): both call check().
++
++  harmless_copy.py hash SYMBOL OBJ                                                 the hash for the proof line
++  harmless_copy.py named KIT ROW HOME SYMBOL                                       exit 0 when DIFFCOPY_REF.tsv of the kit names the copy (nothing is proven by that)
++  harmless_copy.py check KIT ROW HOME SYMBOL OBJ PK_TSV HOME_OBJ                   exit 0 and one line when every condition holds, else exit 1 and the reason
++Run in the tree that has the kit applied (FABLE_ROOT). OBJ: the row's new object. PK_TSV: pk_all.py --tsv of that object. HOME_OBJ: the home row compiled from the same tree.
++
++What a "gained" copy is stays as it was: a pick-any copy that differs from retail's function and that HEAD's object does not have, or has with other bytes. This file
++only answers for a copy that is gained already. Every condition is measured on the objects; the kit's files alone never let a copy pass:
++ a) DIFFCOPY_REF.tsv has exactly one line home, row, symbol, reason, and DIFFCOPY_OK.txt exactly one proof line for the same three:
++      - home 0x<HOME> <symbol> ...; copy in 0x<ROW> ... Same behaviour: <n> runs, blocks run in home and copy <a>/<a> <b>/<b>, mistakes found <x> / <y>. Copy sha1 <40 hex>.
++        Not found, and why it changes nothing: +<offset> <instruction>: <reason>; +<offset> <instruction>: <reason>.            (all in one line)
++    Every block ran in both; each mistake that was not found has its own offset inside the copy and its own reason.
++ b) the row's own function has retail's bytes and call targets in this object, and vtgate2 reads GATE2 OK when the object stores a class table.
++ c) the copy is pick-any, and the home stands on an earlier line of rebuild/oracles/link_order.txt than the row. A row whose source only includes another row's source
++    (Option S thin row, funclet row) has no object of its own in the link; the line of the row whose source it includes counts (order_link.py, owner()).
++ d) the hash is that of the copy in OBJ: its bytes, the names its address fields hold, and everything it reaches inside the object (helpers, texts, unwind data).
++ e) refused as before: a strong definition on either side; a copy pk_all does not read as NEQ at this home and no other address; a home that is no catalog row or whose
++    object does not define the name with retail's bytes; a copy nothing refers to (that is PK_DEBT's case); a README without a line "Cures tried for 0x<ROW> 0x<HOME>: ...".
++What it cannot check: whether the numbers of the proof are true (the emulator is not part of the gate; the reviewer runs emu_valid.py again), and whether the kit could
++have declared the function instead (it reads only that the README names what was tried)."""
++import glob, hashlib, os, re, struct, subprocess, sys
++HERE = os.path.dirname(os.path.abspath(__file__)); LT = os.path.dirname(os.path.dirname(HERE))
++ANON = re.compile(r'\?A0x[0-9a-f]{8}')
++
++class Obj:
++    """what the checks need of a COFF object"""
++    def __init__(s, path):
++        d = s.d = open(path, 'rb').read(); _, ns, _, sp, n, op, _ = struct.unpack_from('<HHIIIHH', d, 0); st = sp + 18 * n
++        def nm(o): r = d[o:o + 8]; return (d[st + struct.unpack_from('<I', r, 4)[0]:].split(b'\0', 1)[0] if r[:4] == b'\0\0\0\0' else r.rstrip(b'\0')).decode('latin1')
++        s.sec = [struct.unpack_from('<8sIIIIIIHHI', d, 20 + op + 40 * k) for k in range(ns)]; s.sym = {}; s.sel = {}; s.asc = {}; i = 0
++        while i < n:
++            o = sp + 18 * i; v, sc, ty, cl, na = struct.unpack_from('<IhHBB', d, o + 8); name = nm(o); s.sym[i] = (name, v, sc, ty, cl)
++            if cl == 3 and na and v == 0 and sc > 0 and name.startswith('.') and sc not in s.sel:
++                num, sel = struct.unpack_from('<HB', d, o + 18 + 12); s.sel[sc] = sel
++                if sel == 5: s.asc[sc] = num
++            i += 1 + na
++    def name(s, k): return s.sec[k - 1][0].rstrip(b'\0').decode('latin1')
++    def raw(s, k): h = s.sec[k - 1]; return s.d[h[4]:h[4] + h[3]] if h[4] else b''
++    def rel(s, k):
++        h = s.sec[k - 1]
++        if h[7] == 0xffff: raise ValueError('a section with more than 65534 relocations')
++        return [struct.unpack_from('<IIH', s.d, h[5] + 10 * j) for j in range(h[7])]
++    def find(s, sym):
++        """(section, None) of the one external COMDAT function sym that is pick-any, or (None, why not)"""
++        e = [x for x in s.sym.values() if x[0] == sym and x[2] > 0]
++        if len(e) != 1: return None, '%d definitions of the symbol' % len(e)
++        _, v, sc, _, cl = e[0]
++        if cl != 2: return None, 'the definition is not external'
++        if not s.sec[sc - 1][9] & 0x1000 or s.sel.get(sc) != 2: return None, 'the definition is not pick-any (strong or another selection)'
++        if v or not s.sec[sc - 1][9] & 0x20: return None, 'the symbol does not stand at the start of its own code section'
++        return sc, None
++    def own(s, k):
++        """the sections associated with section k, through chains"""
++        out = {k}
++        while True:
++            m = {a for a, b in s.asc.items() if b in out} - out
++            if not m: return out
++            out |= m
++    def referred(s, k):
++        mine = s.own(k)
++        return any(s.sym.get(i, ('', 0, 0, 0, 0))[2] == k for j in range(1, len(s.sec) + 1) if j not in mine and not s.name(j).startswith('.debug') for _, i, _ in s.rel(j))
++
++def copy_hash(o, k):
++    """sha1 over the copy's section and every section of the object it reaches, in the order they are reached: bytes, flags, selection, and for each address field its
++    place, type and target. A target inside the object counts by its number in that order and its offset, an external one also by its name; names private to the file
++    ($SG1234, $L123, _$E1) are numbered by the compiler and say nothing. The hash of an anonymous namespace follows the compile path and is taken out."""
++    seq = [k]; num = {k: 0}; h = hashlib.sha1(); i = 0
++    def add(x):
++        if x not in num: num[x] = len(seq); seq.append(x)
++    while i < len(seq):
++        c = seq[i]; i += 1; s = o.sec[c - 1]; h.update(repr((s[3], s[9], o.sel.get(c))).encode() + o.raw(c))
++        for va, si, ty in o.rel(c):
++            name, v, sc, _, cl = o.sym[si]; priv = cl in (3, 6)
++            if sc > 0: add(sc)
++            h.update(repr((va, ty, '' if priv and sc > 0 else ANON.sub('?A0x', name), num[sc] if sc > 0 else sc, v)).encode())
++        for a in sorted(a for a, b in o.asc.items() if b == c and not o.name(a).startswith('.debug')): add(a)
++    return h.hexdigest()
++
++def low(a): return a.lower().replace('0x', '')
++def refs(kit):
++    p = os.path.join(kit, 'DIFFCOPY_REF.tsv')
++    L = open(p, encoding='utf-8').read().splitlines() if os.path.isfile(p) else []
++    return [(l.split('\t') + [''] * 3)[:4] for l in L[1:] if l.strip()] if L and L[0].split('\t')[:4] == ['home', 'row', 'symbol', 'reason'] else []
++def named(kit, row, home, sym): return [q for q in refs(kit) if (low(q[0]), low(q[1]), q[2]) == (low(home), low(row), sym)]
++
++HEAD = re.compile(r'^- home 0x([0-9A-Fa-f]{8}) (\S+) .*?; copy in 0x([0-9A-Fa-f]{8})\b(.*)$')
++NUMS = re.compile(r'\bSame behaviour: (\d+) runs, blocks run in home and copy (\d+)/(\d+) (\d+)/(\d+), mistakes found (\d+) / (\d+)\. Copy sha1 ([0-9a-f]{40})\.(?: Not found, and why it changes nothing: (.*)\.)?\s*$')
++def proof(kit, row, home, sym, size):
++    """(hash, '') or (None, why): the one proof line of the copy"""
++    p = os.path.join(kit, 'DIFFCOPY_OK.txt')
++    if not os.path.isfile(p): return None, 'no DIFFCOPY_OK.txt'
++    L = [m for m in map(HEAD.match, open(p, encoding='utf-8').read().splitlines()) if m and (m[1].lower(), m[3].lower(), m[2]) == (home, row, sym)]
++    if len(L) != 1: return None, 'DIFFCOPY_OK.txt has %d lines for this home, row and symbol, not 1' % len(L)
++    m = NUMS.search(L[0][4])
++    if not m: return None, 'the proof line does not give runs, blocks, mistakes and the hash of the copy in the fixed form (or does not say "Same behaviour")'
++    runs, a, an, b, bn, x, y = map(int, m.groups()[:7])
++    if not runs or not an or not bn: return None, 'the proof has no runs or no blocks'
++    if a != an or b != bn: return None, 'not every block ran: home %d/%d, copy %d/%d' % (a, an, b, bn)
++    if not y or x > y: return None, 'the control tried no mistake, or found more than it tried: %d / %d' % (x, y)
++    items = [t for t in re.split(r'; (?=\+)', m[9])] if m[9] else []; R = [re.fullmatch(r'\+([0-9a-f]+) ([^:]+): (\S.{7,})', t) for t in items]; at = {r[1] for r in R if r}
++    if len(items) != y - x or len(at) != y - x: return None, '%d mistakes were not found, but %d places have a reason' % (y - x, len(at))
++    if any(int(r, 16) >= size for r in at): return None, 'a place without effect lies outside the copy'
++    return m[8], ''
++
++def order_link():
++    sys.path.insert(0, os.path.join(LT, 'coordinator')); import order_link; return order_link
++class Order:
++    """rebuild/oracles/link_order.txt, one row address per line: the order of the objects in the link (EXTRA_RULES 2026-12-23; the catalog's order means nothing).
++    order_link.py resolves thin rows, says whether a pair stands wrong and whether an order exists"""
++    def __init__(s, root):
++        s.root = root; p = os.path.join(root, 'rebuild/oracles/link_order.txt'); s.pos = {}
++        if os.path.isfile(p):
++            for i, l in enumerate(open(p, encoding='utf-8').read().split('\n'), 1):
++                if l.strip(): s.pos.setdefault(low(l.split()[0]), i)
++        ps = open(os.path.join(root, 'rebuild/build_candidates.ps1'), encoding='utf-8-sig').read(); s.src = {}
++        for b in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}", ps, re.S):
++            kv = dict(re.findall(r"(\w+) = '([^']*)'", b))
++            if 'Address' in kv: s.src[kv['Address'].lower()] = kv.get('Source', '-')
++    def read(s, a):
++        """the source of row a for order_link.owner(); '' when it has code besides the one #include: such a row is no thin row, it has an object of its own"""
++        try: t = open(os.path.join(s.root, 'rebuild/src/compiled', s.src[a]), encoding='utf-8', errors='replace').read()
++        except (KeyError, OSError): return ''
++        code = [l for l in re.sub(r'/\*.*?\*/', '', t, flags=re.S).splitlines() if l.strip() and not l.strip().startswith('//')]; return code[0] if len(code) == 1 else ''
++    def why(s, home, row, sym):
++        """'' when the linker meets the home's object first"""
++        if not s.pos: return 'no rebuild/oracles/link_order.txt (missing or empty)'
++        if home not in s.src: return 'the home 0x%s is no catalog row' % home.upper()
++        OL = order_link(); hu, ru = (OL.owner(a, s.pos, s.read) for a in (home, row))
++        for a, u in ((home, hu), (row, ru)):
++            if not u: return '0x%s has no line in link_order.txt and is no thin row of a row that has one' % a.upper()
++        t = lambda a, u: '0x%s' % a.upper() + ('' if a == u else ' (thin row of 0x%s)' % u.upper()); h, r = s.pos[hu], s.pos[ru]
++        if hu == ru: return 'home %s and row %s are one object in the link' % (t(home, hu), t(row, ru))
++        if not OL.wrong(sorted((hu, ru), key=s.pos.get), [(hu, ru)]): return ''
++        m = 'home %s stands on line %d of link_order.txt, behind the copy in %s on line %d: the linker would keep the copy. ' % (t(home, hu), h, t(row, ru), r)
++        out, msg = s.solve(hu, ru)
++        if out is None: return m + 'No order can be made (coordinator/order_link.py): %s. The copy has to be cured' % '; '.join(msg)
++        return m + ('An order exists: add this line to rebuild/oracles/link_order_first.tsv (nobody edits link_order.txt; the coordinator orders the file again with order_link.py): '
++                    '%s\t%s\t%s\tsame\tTrue' % (hu, ru, sym))
++    def solve(s, home, row):
++        """order_link.solve() with the new pair: (new order, []) or (None, messages)"""
++        OL = order_link(); rd = lambda f: [l.rstrip('\n').split('\t') for l in open(os.path.join(s.root, 'rebuild/oracles/link_order' + f), encoding='utf-8') if l.strip()]
++        rings = {(q[0], q[1]) for q in rd('_rings.tsv')[1:]}
++        if (home, row) in rings: return None, ['the pair is in link_order_rings.tsv']
++        return OL.solve([low(q[0]) for q in rd('.txt')], [(q[0], q[1]) for q in rd('_first.tsv')[1:]], [q[0] for q in rd('_startup.txt')], rings, [(home, row)])
++
++_PK = None
++def pkmod(root):
++    """pk_all.py as a module: its reading of Fable.exe, of the object and of the catalog length. It keeps one tree per process."""
++    global _PK
++    if _PK is None:
++        os.environ['FABLE_ROOT'] = root; sys.path.insert(0, os.path.join(LT, 'pk_all')); import pk_all; _PK = pk_all
++    if os.path.realpath(_PK.ROOT) != os.path.realpath(root): raise RuntimeError('pk_all reads %s, not %s' % (_PK.ROOT, root))
++    return _PK
++def leaf_ok(root, obj, row, pktext, sym=None):
++    """the row's own function has retail's bytes and call targets in obj. pk_all's leaf line names the function; `source_a=yes` alone says only that its length fits, so
++    the bytes are compared here (address fields left out) and the line may not report a wrong target."""
++    m = re.search(r'^# leaf (\S+)  source_a=(yes|no)  (.*)$', pktext, re.M)
++    if not m or m[2] != 'yes' or 'RELOC hard' in m[3] or sym not in (None, m[1]): return False
++    K = pkmod(root); n = K.tables()[2].get(row)
++    if not n: return False
++    if 'EH funclet slice' in m[3]:               # an EH funclet row is a slice of its parent's object
++        off = K.funclet_offset(int(row, 16)); r = K.rd(int(row, 16), n)
++        try: b = K.V.funclet_extractor(off, n, r, m[1])(obj, '')[0]; at = [q[0] for q in K.V.funclet_pairs(obj, row, r, off, None, m[1])]
++        except Exception: return False
++        return len(b) == n and K.V.mask(r, at) == K.V.mask(b, at)
++    syms, secs, raw, rel = K.coff(obj); f = K.functions(syms, secs).get(m[1])
++    if not f: return False
++    sec, a, b, _ = f; body = raw(sec)[a:b]; r = K.rd(int(row, 16), n); at = [o - a for o, _, _ in rel(sec) if a <= o < b]
++    return len(body) >= n and not body[n:].strip(b'\x90\xcc') and r is not None and K.V.mask(r, at) == K.V.mask(body[:n], at)
++def pk_all(root, obj, row, leaf):
++    return subprocess.run(['python3', '-I', '-B', os.path.join(LT, 'pk_all', 'pk_all.py'), obj, row, '--leaf=' + leaf, '--tsv'], capture_output=True, text=True, env=dict(os.environ, FABLE_ROOT=root), cwd=root).stdout
++def tables(root, obj):
++    r = subprocess.run(['python3', os.path.join(LT, 'coordinator', 'vtgate2.py'), obj], capture_output=True, text=True, env=dict(os.environ, FABLE_ROOT=root), cwd=root)
++    return (r.stdout.strip().splitlines() or ['no output'])[-1]
++
++def check(kit, row, home, sym, obj, pktext, home_obj, root, order=None):
++    """'' when every condition a) to e) holds, else the first one that does not"""
++    row, home = low(row), low(home); R = named(kit, row, home, sym)
++    if len(R) != 1: return 'a) DIFFCOPY_REF.tsv has %d lines for this home, row and symbol, not 1' % len(R)
++    if not R[0][3].strip(): return 'a) DIFFCOPY_REF.tsv gives no reason'
++    if not obj or not os.path.isfile(obj): return 'no object of the row'
++    o = Obj(obj); k, why = o.find(sym)
++    if k is None: return 'c) the copy: ' + why
++    want, why = proof(kit, row, home, sym, o.sec[k - 1][3])
++    if want is None: return 'a) ' + why
++    P = [q for q in (l.split('\t') for l in pktext.splitlines()) if len(q) > 8 and q[-1] == sym]
++    if len(P) != 1 or P[0][0] != 'NEQ' or low(P[0][2]) != home: return 'e) pk_all does not read the copy as NEQ at this home alone: ' + ('; '.join(' '.join(q[:3]) for q in P) or 'no line')
++    if P[0][4] != 'pickany': return 'c) pk_all reads the copy as %s, not pick-any' % P[0][4]
++    if not leaf_ok(root, obj, row, pktext): return "b) the row's own function does not match in this object"
++    if any(x[0].startswith('??_7') and x[2] > 0 for x in o.sym.values()):
++        v = tables(root, obj)
++        if v != 'GATE2 OK': return 'b) class tables: ' + v[:120]
++    why = (order or Order(root)).why(home, row, sym)
++    if why: return 'c) ' + why
++    got = copy_hash(o, k)
++    if got != want: return 'd) the copy is not the reviewed one: sha1 %s, the proof has %s' % (got, want)
++    if not home_obj or not os.path.isfile(home_obj): return 'e) no object of the home row'
++    hk, why = Obj(home_obj).find(sym)
++    if hk is None: return 'e) the home: ' + why
++    if not leaf_ok(root, home_obj, home, pk_all(root, home_obj, home, sym), sym): return "e) the home row's object does not define the name with retail's bytes"
++    if not o.referred(k): return 'e) nothing refers to the copy: that is a case for PK_DEBT.tsv, not for this rule'
++    t = '\n'.join(open(p, encoding='utf-8', errors='replace').read() for p in sorted(glob.glob(os.path.join(kit, 'README*'))))
++    if not re.search(r'^.{0,4}Cures tried for 0x%s 0x%s: \S.{10,}' % (row, home), t, re.M | re.I): return 'e) the README has no line "Cures tried for 0x%s 0x%s: ..."' % (row.upper(), home.upper())
++    return ''
++
++if __name__ == '__main__':
++    a = sys.argv[1:]
++    if a[:1] == ['hash'] and len(a) == 3:
++        o = Obj(a[2]); k, why = o.find(a[1]); print(copy_hash(o, k) if k else why); sys.exit(k is None)
++    if a[:1] == ['named'] and len(a) == 5: sys.exit(not named(a[1], a[2], a[3], a[4]))
++    if a[:1] == ['check'] and len(a) == 8:
++        why = check(a[1], a[2], a[3], a[4], a[5], open(a[6], encoding='utf-8', errors='replace').read(), a[7], os.environ.get('FABLE_ROOT') or os.getcwd())
++        print('%s REFUSED as a harmless copy: %s @ %s: %s' % (low(a[2]), a[4], low(a[3]), why) if why else '%s harmless copy (EXTRA_RULES 2026-12-23): %s @ %s' % (low(a[2]), a[4], low(a[3]))); sys.exit(bool(why))
++    sys.exit(__doc__)
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh	2026-12-23 17:39:01.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh	2026-12-23 17:40:33.550975265 +0000
+@@ -73,7 +73,7 @@
+ DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
+ # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
+ if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
+-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
++for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+ [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
+ # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
+ T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
+@@ -397,6 +397,16 @@
+ pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while IFS=$'\t' read t sym; do e=$(awk -F'\t' -v a=$1 -v s="$sym" '$1""==a"" && $2==s{print $3}' $NR/PK_DEBT.tsv | head -1)
+     if [ -n "$e" ] && python3 $KT/comdat_cmp.py "$sym" $2 $L/debt/$e.obj > $L/COMDAT_CMP_${1}_$e.txt 2>&1; then echo "$1 pk debt (EXTRA_RULES 2026-11-24): $sym @ $t object-identical to landed $e's copy" | tee -a $L/PK_DEBT_used.txt
+     else printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.kept; fi; done < $L/pk/gained_$1.tsv; mv $L/pk/gained_$1.kept $L/pk/gained_$1.tsv; }
++# HARMLESS (owner, 2026-12-23, "harmless copies may stay"; conditions of account A): a gained NEQ copy, new under its name or a HEAD copy whose bytes change, that
++# DIFFCOPY_REF.tsv names for this row is excused only when kit/harmless_copy.py measures every condition on the objects of this run (proof with all blocks run and every
++# mistake explained, the hash of the reviewed copy, own function and class tables, pick-any, the home first in rebuild/oracles/link_order.txt, landed home, cures named).
++# The builder calls the same function. A refused copy stays in gained_<row>.tsv and stops the run as before; HARMLESS_refused.txt says why.
++harmless() { [ -s $NR/DIFFCOPY_REF.tsv ] && [ -s $L/pk/gained_$1.tsv ] || return 0; local t sym ho src fl pa; mkdir -p $L/harmless; : > $L/pk/gained_$1.keep
++  while IFS=$'\t' read -r t sym; do if ! python3 -B $KT/harmless_copy.py named $NR $1 $t "$sym"; then printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.keep; continue; fi
++    ho=$L/lv/${t:0:2}/${t:2:2}/$t/$t.obj; if [ ! -f $ho ]; then ho=$L/harmless/$t.obj; if [ ! -f $ho ]; then echo $t > $L/harmless/$t.txt; plan $L/harmless/$t.txt > $L/harmless/$t.plan 2> $L/harmless/$t.log
++      IFS=$'\t' read -r pa src fl < $L/harmless/$t.plan; [ -z "${src:-}" ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $ho $fl > $L/harmless/$t.log 2>&1 || rm -f $ho; fi; fi
++    if python3 -B $KT/harmless_copy.py check $NR $1 $t "$sym" $2 $L/pk/pk_$1.tsv $ho > $L/harmless/one.txt 2>&1; then cat $L/harmless/one.txt | tee -a $L/HARMLESS_used.txt
++    else tail -1 $L/harmless/one.txt | tee -a $L/HARMLESS_refused.txt; printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.keep; fi; done < $L/pk/gained_$1.tsv; mv $L/pk/gained_$1.keep $L/pk/gained_$1.tsv; }
+ # (N1_TOOLS3) NQ: pk_all's NEQ and NEQ_AMBIG verdicts (NEQ_AMBIG: the symbol has two or more table homes, none EQ) count alike (N1_DIS-1).
+ # An owner's NEQ copy that its HEAD object also has is HEAD's debt only when it is the same copy (kit/debt_changed.py: comdat_cmp IDENTICAL to
+ # HEAD's own copy under the kit's respells); a changed one is gained (`debt copy changed`, PK_DEBT_changed.txt).
+@@ -452,13 +462,13 @@
+     while read -r s; do [ -n "$s" ] || continue; echo "$a debt copy changed: $s (comdat_cmp DIFFERENT from HEAD's own copy, $L/pk/debtcmp)" | tee -a $L/PK_DEBT_changed.txt; chg=$((chg + 1))
+       awk -F'\t' -v s="$s" '$2==s' $L/pk/nq_$a.tsv >> $L/pk/gained_$a.tsv; done < $L/pk/changed_$a.txt
+     pkdebt $a $o; g=$(grep -c . $L/pk/gained_$a.tsv)
+-    debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); neq=$((neq + g))
++    debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv)))
+     awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nohomehead_$a.tsv
+     comm -23 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv > $L/pk/nohome_gained_$a.tsv
+     # a no-home copy HEAD's object also emitted stays debt only when it is the same copy (the debt-copy check above)
+     mkdir -p $L/pk/nhcmp; comm -12 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/nhcmp > $L/pk/nhchanged_$a.txt || stop "debt_changed $a (no-home)"
+     while read -r s; do [ -n "$s" ] || continue; echo "$a no-home debt copy changed: $s" | tee -a $L/PK_DEBT_changed.txt; echo "$s" >> $L/pk/nohome_gained_$a.tsv; done < $L/pk/nhchanged_$a.txt
+-  else awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp $L/pk/nohome_$a.tsv $L/pk/nohome_gained_$a.tsv; fi
++  else awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp $L/pk/nohome_$a.tsv $L/pk/nohome_gained_$a.tsv; fi
+   eq=$((eq + $(grep -c '^EQ' $L/pk/pk_$a.tsv))); na=$((na + $(grep -cE '^(NOADDR|NOHOME_)' $L/pk/pk_$a.tsv)))
+   # (a11_db1f00, EXTRA_RULES 2026-12-18) a no-home copy the leaf reaches only through this row's PK_DEBT copies (object-identical to a landed
+   # emitter's, PK_DEBT_used.txt) grades `debt-only`: pk_all is re-run with those copies as --reach-stop, and a copy it then reads leafref n,
+@@ -483,6 +493,7 @@
+   echo "$a no-home pick-any copies gained $((ne + nl + nx)): booked and graded EQ $ne, listed (unbooked, unreached) $nl, stopping $nx (static / strong copies with no address, not graded: $ns)"
+   nhstop=$((nhstop + nx)); nhlist=$((nhlist + nl)); done
+ pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOADDR $na NEQ $neq (gained, NEQ_AMBIG included, of them debt copies changed: $chg; owners' NEQ copies their HEAD objects also have, unchanged: $debt; PK_DEBT copies object-identical to the landed emitter's: $pkd)"
++echo "harmless copies accepted: $(cat $L/HARMLESS_used.txt 2>/dev/null | grep -c .) (HARMLESS_used.txt); refused: $(cat $L/HARMLESS_refused.txt 2>/dev/null | grep -c .) (HARMLESS_refused.txt)"
+ echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked, unreached; NOHOME_gained.txt)"; [ $nhstop -eq 0 ] || grep -P '\tSTOP ' $L/NOHOME_gained.txt
+ [ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
+ step 6
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_harmless_copy.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_harmless_copy.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_harmless_copy.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_harmless_copy.py	2026-12-23 17:40:19.897739186 +0000
+@@ -0,0 +1,242 @@
++#!/usr/bin/env python3
++"""test_harmless_copy.py [-v] : kit/harmless_copy.py, the one rule for a gained copy that does the same as its home, and its two callers.
++  test_harmless_copy.py              unit tests on small COFF objects made here; no compiler, no Fable.exe
++  test_harmless_copy.py --mutants    each condition of the module is broken once; the unit tests must notice every one
++  HARMLESS_REAL=FILE                 also the real objects: lines `name <tab> expect <tab> kit <tab> row <tab> leaf <tab> home <tab> symbol <tab> object <tab> home object`,
++                                     expect = OK or the start of the refusal (needs FABLE_ROOT, FABLE_EXE and the lane environment)"""
++import os, re, shutil, struct, subprocess, sys, tempfile, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); LT = os.path.dirname(os.path.dirname(HERE)); sys.dont_write_bytecode = True
++MOD = os.environ.get('HARMLESS_MODULE') or os.path.join(HERE, 'harmless_copy.py')
++import importlib.util
++_s = importlib.util.spec_from_file_location('harmless_copy', MOD); H = importlib.util.module_from_spec(_s); _s.loader.exec_module(H); H.LT = LT
++TMP = tempfile.mkdtemp(prefix='harmless_test_'); ROW, HOME, THIN, OTHER = '00500000', '00400000', '00700000', '00600000'; SYM = '?copy@C@@QAEXXZ'; LEAF = '?row@C@@QAEXXZ'
++
++def obj(name, S):
++    """i386 COFF. S: dict(sec, sym, raw, rel=[symbol], cls=2, sel=2 or None for no COMDAT, asc=section number, code=True)"""
++    syms = []; st = bytearray(4); ix = {}
++    def nm(s):
++        b = s.encode('latin1')
++        if len(b) <= 8: return b.ljust(8, b'\0')
++        o = len(st); st.extend(b + b'\0'); return struct.pack('<II', 0, o)
++    n = lambda: sum(len(x) // 18 for x in syms)
++    for i, s in enumerate(S, 1):
++        sel = 5 if s.get('asc') else s.get('sel', 2); syms.append(nm(s['sec']) + struct.pack('<IhHBB', 0, i, 0, 3, 1) + struct.pack('<IHHIHBB', len(s['raw']), 0, 0, 0, s.get('asc') or 0, sel or 0, 0).ljust(18, b'\0'))
++        if s.get('sym'): ix[s['sym']] = n(); syms.append(nm(s['sym']) + struct.pack('<IhHBB', 0, i, 0x20 if s.get('code', True) else 0, s.get('cls', 2), 0))
++    for s in S:
++        for r in s.get('rel', []):
++            if r not in ix: ix[r] = n(); syms.append(nm(r) + struct.pack('<IhHBB', 0, 0, 0x20, 2, 0))
++    ro = 20 + 40 * len(S); lo = ro + sum(len(s['raw']) for s in S); hd = body = rl = b''
++    for s in S:
++        rel = b''.join(struct.pack('<IIH', 4 * k, ix[r], 20) for k, r in enumerate(s.get('rel', []))); ch = (0x20 if s.get('code', True) else 0x40) | (0x1000 if s.get('asc') or s.get('sel', 2) else 0)
++        hd += s['sec'].encode().ljust(8, b'\0') + struct.pack('<IIIIIIHHI', 0, 0, len(s['raw']), ro + len(body), lo + len(rl) if rel else 0, 0, len(s.get('rel', [])), 0, ch); body += s['raw']; rl += rel
++    st[:4] = struct.pack('<I', len(st)); p = os.path.join(TMP, name)
++    open(p, 'wb').write(struct.pack('<HHIIIHH', 0x14c, len(S), 0, lo + len(rl), n(), 0, 0) + hd + body + rl + b''.join(syms) + bytes(st)); return p
++def unit(name, raw=b'\x56' * 24, helper=b'\x90' * 8, ext='??3@YAXPAX@Z', hname='?help@@YAXXZ', used=True, vt=False, sel=2, priv='$SG10', text=b'text', more=()):
++    """a row's object: the row, the copy, a helper only the copy calls, a private text, the copy's debug record"""
++    S = [dict(sec='.text', sym=LEAF, raw=b'\xc3' * 8, rel=[SYM] if used else [], sel=None), dict(sec='.text', sym=SYM, raw=raw, rel=[ext, hname, priv], sel=sel),
++         dict(sec='.text', sym=hname, raw=helper), dict(sec='.rdata', sym=priv, raw=text, cls=3, code=False, sel=None), dict(sec='.debug$F', raw=b'\0' * 8, rel=[SYM], asc=2, code=False)]
++    if vt: S.append(dict(sec='.rdata', sym='??_7C@@6B@', raw=b'\0' * 8, code=False))
++    return obj(name, S + list(more))
++PK = '# leaf %s  source_a=yes  \nNEQ\tNEQ\t%s\tb,c\tpickany\t24\t20\ty\ty\t%s\n' % (LEAF, HOME, SYM)
++
++class Base(unittest.TestCase):
++    def setUp(s):
++        s.d = tempfile.mkdtemp(dir=TMP); s.root = os.path.join(s.d, 'root'); s.kit = os.path.join(s.d, 'kit'); os.makedirs(s.kit); o = os.path.join(s.root, 'rebuild/oracles'); os.makedirs(o)
++        os.makedirs(os.path.join(s.root, 'rebuild/src/compiled')); s.cat([(ROW, 'row.cpp', 'int row;\n'), (HOME, 'home.cpp', 'int home;\n'), (OTHER, 'other.cpp', 'int other;\n'), (THIN, 'thin.cpp', '// thin\n#include "../src/compiled/f_00500000.cpp"\n')])
++        s.order([HOME, OTHER, ROW]); s.w(s.root, 'rebuild/oracles/link_order_first.tsv', 'row_object\tmust_stand_before\tf\tb\tu\n'); s.w(s.root, 'rebuild/oracles/link_order_startup.txt', ''); s.w(s.root, 'rebuild/oracles/link_order_rings.tsv', 'a\tb\n')
++        s.o = unit('row.obj'); s.h = unit('home.obj', raw=b'\x57' * 20); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ref(); s.ok(); s.w(s.kit, 'README.md', '# Kit\n- Cures tried for 0x%s 0x%s: declaration only, the row does not match.\n' % (ROW, HOME))
++        s.pk = PK; s.leaf = lambda *a: True; s.vt = 'GATE2 OK'
++    def w(s, d, f, t): open(os.path.join(d, f), 'w', encoding='utf-8').write(t)
++    def cat(s, L):
++        L = [(a, 'f_%s.cpp' % a, t) for a, _, t in L]
++        s.w(s.root, 'rebuild/build_candidates.ps1', ''.join("    [pscustomobject]@{\n        Address = '%s'\n        Source = '%s'\n    }\n" % x[:2] for x in L))
++        for a, f, t in L: s.w(s.root, 'rebuild/src/compiled/' + f, t)
++    def order(s, L): s.w(s.root, 'rebuild/oracles/link_order.txt', '\n'.join(L) + '\n')
++    def ref(s, *L): s.w(s.kit, 'DIFFCOPY_REF.tsv', 'home\trow\tsymbol\treason\n' + ''.join('\t'.join(x) + '\n' for x in (L or [(HOME, ROW, SYM, 'does the same')])))
++    def line(s, runs=60, bl='3/3 4/4', mi='7 / 8', no=' Not found, and why it changes nothing: +e mov dword ptr [esi + 4], eax: zero first, written again.', same='Same behaviour: ', sha=None, home=HOME, row=ROW, sym=SYM):
++        return '- home 0x%s %s (retail 20 bytes); copy in 0x%s (in the kit), 24 bytes. %s%s runs, blocks run in home and copy %s, mistakes found %s. Copy sha1 %s.%s\n' % (home, sym, row, same, runs, bl, mi, sha or s.sha, no)
++    def ok(s, *L, **k): s.w(s.kit, 'DIFFCOPY_OK.txt', 'text\n\n' + ''.join(L or [s.line(**k)]))
++    def run_(s, row=ROW, home=HOME):
++        a, b, c = H.leaf_ok, H.pk_all, H.tables; H.leaf_ok, H.pk_all, H.tables = (lambda root, o, r, t, sym=None: s.leaf(r)), (lambda *x: ''), (lambda *x: s.vt)
++        try: return H.check(s.kit, row, home, SYM, s.o, s.pk, s.h, s.root)
++        finally: H.leaf_ok, H.pk_all, H.tables = a, b, c
++    def no(s, want, **k):
++        r = s.run_(**k); s.assertTrue(r.startswith(want), 'want %r, got %r' % (want, r)); return r
++
++class Accepted(Base):
++    def test_all_conditions(s): s.assertEqual(s.run_(), '')
++    def test_no_missed_mistake(s): s.ok(mi='8 / 8', no=''); s.assertEqual(s.run_(), '')
++    def test_two_reasons_one_with_semicolon(s): s.ok(mi='6 / 8', no=' Not found, and why it changes nothing: +4 lea ecx, [esp + 8]: a tag object; never read; +e mov eax, 1: written again later.'); s.assertEqual(s.run_(), '')
++    def test_class_table_ok(s): s.o = unit('vt.obj', vt=True); s.assertEqual(s.run_(), '')
++
++class A_files(Base):
++    def test_ref_missing(s): s.ref((HOME, OTHER, SYM, 'x')); s.no('a)')
++    def test_ref_other_symbol(s): s.ref((HOME, ROW, SYM + 'x', 'x')); s.no('a)')
++    def test_ref_twice(s): s.ref((HOME, ROW, SYM, 'x'), (HOME, ROW, SYM, 'y')); s.no('a)')
++    def test_ref_no_reason(s): s.ref((HOME, ROW, SYM, ' ')); s.no('a)')
++    def test_ref_no_header(s): s.w(s.kit, 'DIFFCOPY_REF.tsv', '\t'.join((HOME, ROW, SYM, 'r')) + '\n'); s.no('a)')
++    def test_ref_other_columns(s): s.w(s.kit, 'DIFFCOPY_REF.tsv', 'row\thome\tsymbol\treason\n' + '\t'.join((HOME, ROW, SYM, 'r')) + '\n'); s.no('a)')
++    def test_only_in_ref(s): os.remove(os.path.join(s.kit, 'DIFFCOPY_OK.txt')); s.no('a) no DIFFCOPY_OK')
++    def test_only_in_ok(s): os.remove(os.path.join(s.kit, 'DIFFCOPY_REF.tsv')); s.no('a) DIFFCOPY_REF')
++    def test_proof_of_another_pair(s): s.ok(row=OTHER); s.no('a) DIFFCOPY_OK.txt has 0')
++    def test_proof_twice(s): s.ok(s.line(), s.line()); s.no('a) DIFFCOPY_OK.txt has 2')
++    def test_not_same(s): s.ok(same='Not decided: '); s.no('a) the proof line')
++    def test_no_numbers(s): s.ok('- home 0x%s %s (x); copy in 0x%s (y). Same behaviour, shown.\n' % (HOME, SYM, ROW)); s.no('a) the proof line')
++    def test_no_hash(s): s.ok(s.line().replace(' Copy sha1 ' + s.sha + '.', '')); s.no('a) the proof line')
++    def test_home_block_missing(s): s.ok(bl='2/3 4/4'); s.no('a) not every block')
++    def test_copy_block_missing(s): s.ok(bl='3/3 3/4'); s.no('a) not every block')
++    def test_no_blocks(s): s.ok(bl='0/0 4/4'); s.no('a) the proof has no runs')
++    def test_no_runs(s): s.ok(runs=0); s.no('a) the proof has no runs')
++    def test_no_mistakes_tried(s): s.ok(mi='0 / 0', no=''); s.no('a) the control')
++    def test_unexplained(s): s.ok(no=''); s.no('a) 1 mistakes')
++    def test_one_of_two_explained(s): s.ok(mi='6 / 8'); s.no('a) 2 mistakes')
++    def test_same_place_twice(s): s.ok(mi='6 / 8', no=' Not found, and why it changes nothing: +e mov eax, 1: written again; +e mov eax, 1: written again.'); s.no('a) 2 mistakes')
++    def test_empty_reason(s): s.ok(no=' Not found, and why it changes nothing: +e mov eax, 1: -.'); s.no('a) 1 mistakes')
++    def test_place_outside(s): s.ok(no=' Not found, and why it changes nothing: +18 mov eax, 1: written again later.'); s.no('a) a place')
++
++class B_row(Base):
++    def test_own_function(s): s.leaf = lambda r: r != ROW; s.no('b)')
++    def test_class_table(s): s.o = unit('vt2.obj', vt=True); s.vt = 'GATE2 FAIL 1'; s.no('b) class tables')
++
++class C_order(Base):
++    def test_strong_copy(s): s.o = unit('strong.obj', sel=1); s.no('c) the copy: the definition is not pick-any')
++    def test_plain_copy(s): s.o = unit('plain.obj', sel=None); s.no('c) the copy: the definition is not pick-any')
++    def test_pk_says_strong(s): s.pk = PK.replace('pickany', 'strong'); s.no('c) pk_all')
++    def test_home_later(s): s.order([ROW, OTHER, HOME]); r = s.no('c) home'); s.assertIn('An order exists', r); s.assertIn('%s\t%s\t%s\tsame' % (HOME, ROW, SYM), r)
++    def test_ring(s): s.order([ROW, OTHER, HOME]); s.w(s.root, 'rebuild/oracles/link_order_first.tsv', 'x\ty\n%s\t%s\n' % (ROW, HOME)); s.assertIn('No order can be made', s.no('c) home'))
++    def test_known_ring(s): s.order([ROW, OTHER, HOME]); s.w(s.root, 'rebuild/oracles/link_order_rings.tsv', 'x\ty\n%s\t%s\n' % (HOME, ROW)); s.assertIn('link_order_rings', s.no('c) home'))
++    def test_row_missing(s): s.order([HOME, OTHER]); s.assertIn('no thin row', s.no('c) 0x' + ROW))
++    def test_source_missing(s): s.order([HOME, OTHER]); os.remove(os.path.join(s.root, 'rebuild/src/compiled/f_00500000.cpp')); s.no('c) 0x' + ROW)
++    def test_home_missing(s): s.order([OTHER, ROW]); s.no('c) 0x' + HOME)
++    def test_file_missing(s): os.remove(os.path.join(s.root, 'rebuild/oracles/link_order.txt')); s.no('c) no rebuild/oracles/link_order.txt')
++    def thin(s, L): s.order(L); s.ref((HOME, THIN, SYM, 'r')); s.ok(row=THIN); s.w(s.kit, 'README.md', 'Cures tried for 0x%s 0x%s: declaration only, no match.\n' % (THIN, HOME))
++    def test_thin_row(s): s.thin([HOME, OTHER, ROW]); s.assertEqual(s.run_(row=THIN), '')
++    def test_thin_row_two_steps(s):
++        s.cat([(ROW, 'row.cpp', '#include "../src/compiled/f_00600000.cpp"\n'), (HOME, 'home.cpp', 'int h;\n'), (OTHER, 'other.cpp', 'int o;\n'), (THIN, 'thin.cpp', '#include "../src/compiled/f_00500000.cpp"\n')]); s.thin([HOME, OTHER]); s.assertEqual(s.run_(row=THIN), '')
++    def test_thin_row_source_before_home(s): s.thin([ROW, OTHER, HOME]); s.assertIn('thin row of 0x' + ROW, s.no('c) home', row=THIN))
++    def test_thin_row_source_missing(s): s.thin([HOME, OTHER]); s.assertIn('no thin row of a row that has one', s.no('c) 0x' + THIN, row=THIN))
++    def test_thin_row_with_a_comment(s): s.w(s.root, 'rebuild/src/compiled/f_00700000.cpp', '/* a\n b */\n#include "../src/compiled/f_00500000.cpp"   // the parent\n'); s.thin([HOME, OTHER, ROW]); s.assertEqual(s.run_(row=THIN), '')
++    def test_line_of_its_own_wins(s): s.thin([ROW, OTHER, HOME, THIN]); s.assertEqual(s.run_(row=THIN), '')
++    def test_include_with_code_is_not_thin(s):
++        s.w(s.root, 'rebuild/src/compiled/f_00700000.cpp', '#include "../src/compiled/f_00500000.cpp"\nint more;\n'); s.thin([HOME, OTHER, ROW]); s.assertIn('no thin row', s.no('c) 0x' + THIN, row=THIN))
++    def test_home_in_the_same_object(s):
++        s.cat([(ROW, 'row.cpp', 'int r;\n'), (HOME, 'home.cpp', '#include "../src/compiled/f_00500000.cpp"\n')]); s.order([ROW]); s.assertIn('one object', s.no('c) home'))
++
++class D_hash(Base):
++    def other(s, **k): s.o = unit('other.obj', **k); s.no('d)')
++    def test_bytes(s): s.other(raw=b'\x56' * 23 + b'\x57')
++    def test_callee(s): s.other(ext='_free')
++    def test_helper_body(s): s.other(helper=b'\x91' * 8)
++    def test_text_behind_a_private_name(s): s.other(text=b'texu')
++    def test_private_number(s): s.o = unit('priv.obj', priv='$SG9999'); s.assertEqual(s.run_(), '')
++    def test_anonymous_namespace(s):
++        a, b, c = (H.copy_hash(H.Obj(unit('n.obj', ext=x)), 2) for x in ('?f@?A0x12345678@@YAXXZ', '?f@?A0xabcdef01@@YAXXZ', '?g@?A0xabcdef01@@YAXXZ')); s.assertEqual(a, b); s.assertNotEqual(a, c)
++
++class E_stops(Base):
++    def test_strong_home(s): s.h = unit('hs.obj', sel=1); s.no('e) the home: the definition is not pick-any')
++    def test_home_without_the_name(s): s.h = obj('hn.obj', [dict(sec='.text', sym='?other@@YAXXZ', raw=b'\xc3')]); s.no('e) the home: 0 definitions')
++    def test_home_object_missing(s): s.h = os.path.join(TMP, 'nothing.obj'); s.no('e) no object of the home')
++    def test_home_not_retail(s): s.leaf = lambda r: r != HOME; s.no('e) the home row')
++    def test_home_no_catalog_row(s): s.cat([(ROW, 'row.cpp', 'int r;\n')]); s.assertIn('no catalog row', s.no('c) the home'))
++    def test_ambiguous(s): s.pk = PK.replace('NEQ\tNEQ', 'NEQ_AMBIG\tNEQ'); s.no('e) pk_all')
++    def test_other_address(s): s.pk = PK.replace(HOME, OTHER); s.no('e) pk_all')
++    def test_two_lines(s): s.pk = PK + PK.splitlines()[1].replace(HOME, OTHER) + '\n'; s.no('e) pk_all')
++    def test_no_address(s): s.pk = PK.replace('NEQ\tNEQ\t' + HOME, 'NOADDR\tNOADDR\t-'); s.no('e) pk_all')
++    def test_nothing_refers_to_it(s): s.o = unit('un.obj', used=False); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.no('e) nothing refers')
++    def test_only_records_refer_to_it(s):
++        for m in (dict(sec='.debug$S', raw=b'\0' * 8, rel=[SYM], code=False, sel=None), dict(sec='.xdata$x', raw=b'\0' * 8, rel=[SYM], code=False, asc=2)):
++            s.o = unit('rec.obj', used=False, more=[m]); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.no('e) nothing refers')
++    def test_data_refers_to_it(s): s.o = unit('dat.obj', used=False, more=[dict(sec='.rdata', sym='?t@@3PAXA', raw=b'\0' * 4, rel=[SYM], code=False)]); s.assertEqual(s.run_(), '')
++    def test_no_cures(s): s.w(s.kit, 'README.md', '# Kit\n'); s.no('e) the README')
++    def test_cures_of_another_home(s): s.w(s.kit, 'README.md', 'Cures tried for 0x%s 0x%s: declaration only, no match\n' % (ROW, OTHER)); s.no('e) the README')
++    def test_cures_empty(s): s.w(s.kit, 'README.md', 'Cures tried for 0x%s 0x%s: -\n' % (ROW, HOME)); s.no('e) the README')
++
++class Callers(unittest.TestCase):
++    """the builder and step 5 call this module and count what passed; step 5's shell function keeps every refused and every unnamed copy"""
++    B = os.environ.get('HARMLESS_BUILDER') or os.path.join(LT, 'naming_batch/respell_batch.py'); G = os.environ.get('HARMLESS_GATE') or os.path.join(HERE, 'land_check.sh')
++    def test_one_rule(s):
++        b = open(s.B, encoding='utf-8').read(); g = open(s.G, encoding='utf-8').read()
++        s.assertEqual(b.count('HARM.check('), 1); s.assertIn("print('harmless copies accepted: %d'", b); s.assertEqual(g.count('harmless_copy.py check'), 1); s.assertEqual(len(re.findall(r'pkdebt \$a \$o;.{0,150}?harmless \$a \$o;', g, re.S)), 2)
++        s.assertIn('harmless copies accepted: $(cat $L/HARMLESS_used.txt', g); s.assertNotIn('Same behaviour', b + g)
++    def test_step5_function(s):
++        g = open(s.G, encoding='utf-8').read(); f = re.search(r'^harmless\(\) \{.*?^    else .*?\}\n', g, re.M | re.S)[0]; d = tempfile.mkdtemp(dir=TMP)
++        for x in ('kt', 'nr', 'L/pk', 'L/lv/00/40/' + HOME): os.makedirs(os.path.join(d, x))
++        open(d + '/kt/harmless_copy.py', 'w').write("import sys\na=sys.argv\nif a[1]=='named': sys.exit(a[5]=='?unnamed')\nprint('line',a[5]); sys.exit(a[5]!='?good')\n"); open(d + '/nr/DIFFCOPY_REF.tsv', 'w').write('x\n'); open(d + '/L/lv/00/40/%s/%s.obj' % (HOME, HOME), 'w').close()
++        open(d + '/L/pk/gained_%s.tsv' % ROW, 'w').write(''.join('%s\t%s\n' % (HOME, x) for x in ('?good', '?bad', '?unnamed')))
++        r = subprocess.run(['bash', '-c', 'set -u -o pipefail; KT=%s/kt NR=%s/nr L=%s/L LT=x; plan() { :; }\n%s\nharmless %s row.obj' % (d, d, d, f, ROW)], capture_output=True, text=True)
++        s.assertEqual(open(d + '/L/pk/gained_%s.tsv' % ROW).read().split(), [HOME, '?bad', HOME, '?unnamed'], r.stderr); s.assertEqual(open(d + '/L/HARMLESS_used.txt').read(), 'line ?good\n'); s.assertEqual(open(d + '/L/HARMLESS_refused.txt').read(), 'line ?bad\n')
++        os.remove(d + '/nr/DIFFCOPY_REF.tsv'); open(d + '/L/pk/gained_%s.tsv' % ROW, 'w').write('%s\t?good\n' % HOME)
++        subprocess.run(['bash', '-c', 'set -u -o pipefail; KT=%s/kt NR=%s/nr L=%s/L LT=x; plan() { :; }\n%s\nharmless %s row.obj' % (d, d, d, f, ROW)]); s.assertIn('?good', open(d + '/L/pk/gained_%s.tsv' % ROW).read())
++
++    def builder(s, refuse=(), proved=(ROW,), head=(), new=('?good', '?bad', '?unnamed', '?kept'), names=('?good', '?bad', '?kept')):
++        """the builder's own lines, cut out of respell_batch.py, on given pk_all readings -> (gained after the block, accepted, reasons, kit folder or exit text)"""
++        import collections, contextlib, glob, io, textwrap, types
++        t = open(s.B, encoding='utf-8').read(); cut = lambda a, b: textwrap.dedent(t[t.index(a):t.index(b)]); d = tempfile.mkdtemp(dir=TMP); src = os.path.join(d, 'src'); out = os.path.join(d, 'out'); os.makedirs(src); os.makedirs(out)
++        for f in ('DIFFCOPY_REF.tsv', 'DIFFCOPY_OK.txt'): open(os.path.join(src, f), 'w').write(f)
++        open(os.path.join(src, 'README.md'), 'w').write('x\nCures tried for 0x1 0x2: a\n'); open(os.path.join(out, 'README.md'), 'w').write('# Kit\n')
++        calls = []; HM = types.SimpleNamespace(named=lambda k, r, h, y: y in names, check=lambda k, r, h, y, *x: calls.append((y, x[2])) or ('b) no' if y in refuse else ''))
++        a = types.SimpleNamespace(harmless=src, _harm=[(OTHER, '?x', HOME)], _pkwhy={}); q = lambda L: {(HOME, y) for y in L}
++        e = dict(HARM=HM, harm_order=None, a=a, o=ROW, O=d, no='', nk='nk', hk='hk', neq=lambda x, m: q(new if x == 'nk' else head), gained=sorted(q(new) - q(head)), os=os, glob=glob, shutil=shutil, sys=sys, ROOT=d, ent={HOME: {'Source': 'x'}}, cc=lambda *x: True)
++        exec(cut("        if HARM:   # --harmless", "        if gained:\n            a._pkdebt"), e); w = io.StringIO()
++        e.update(ok=set(proved), L=[{'owner': HOME}, {'owner': ROW}], out=out, rd=os.path.join(out, 'README.md'))
++        try:
++            with contextlib.redirect_stdout(w): exec(cut("    harm = [d for d in getattr", "    # predicted moves:"), e); exec(cut("    if a.harmless:\n        cures", "    retc = [d for d in getattr(a, '_retc', []) if d[0] in ok]\n    for d"), e)
++        except SystemExit as x: return e['gained'], a._harm, a._pkwhy, str(x), calls
++        return e['gained'], a._harm, a._pkwhy, out, w.getvalue()
++    def test_builder(s):
++        g, h, w, out, txt = s.builder(refuse=('?bad',), proved=(ROW, HOME), head=('?kept',)); s.assertEqual([x[1] for x in g], ['?bad', '?unnamed']); s.assertEqual([x[1] for x in h], ['?x', '?good', '?kept'])
++        s.assertEqual(w, {(ROW, '?bad'): 'refused as a harmless copy: b) no'}); s.assertIn('harmless copies accepted: 2\n', txt); s.assertEqual(sorted(os.listdir(out)), ['DIFFCOPY_OK.txt', 'DIFFCOPY_REF.tsv', 'README.md']); s.assertIn('Cures tried for 0x1 0x2: a', open(os.path.join(out, 'README.md')).read())
++    def test_builder_kept_copy_refused(s): s.assertEqual([x[1] for x in s.builder(refuse=('?kept',), proved=(ROW, HOME), head=('?kept',), new=('?kept',))[0]], ['?kept'])
++    def test_builder_kept_copy_not_named(s): g, h = s.builder(proved=(ROW, HOME), head=('?old',), new=('?old',))[:2]; s.assertEqual((g, len(h)), ([], 1))
++    def test_builder_home_did_not_prove(s): s.assertIn('the home did not prove', s.builder(new=('?good',))[3])
++    def test_builder_row_did_not_prove(s): s.assertIn('harmless copies accepted: 0', s.builder(new=('?good',), proved=(HOME,))[4])
++    def test_builder_names(s):
++        t = open(s.B, encoding='utf-8').read(); s.assertRegex(t, r'(?m)^import .*\bglob\b'); s.assertIn("'--harmless', default=''", t); s.assertIn("'harmless_copy.py'): shutil.copy", t)
++
++@unittest.skipUnless(os.environ.get('HARMLESS_REAL'), 'HARMLESS_REAL names no list of real objects')
++class Real(unittest.TestCase):
++    def test_real(s):
++        root = os.environ['FABLE_ROOT']; os.environ.setdefault('PK_LEAF_INDEX', os.path.join(TMP, 'leaf_index.tsv')); order = H.Order(root)
++        for l in open(os.environ['HARMLESS_REAL'], encoding='utf-8').read().splitlines():
++            if not l or l[0] == '#': continue
++            name, want, kit, row, leaf, home, sym, o, ho = l.split('\t'); r = H.check(kit, row, home, sym, o, H.pk_all(root, o, row, leaf), ho, root, order); print('  %-46s %s' % (name, r[:230] or 'accepted'))
++            with s.subTest(name): s.assertTrue(r == '' if want == 'OK' else r.startswith(want), r)
++    def test_real_order(s):
++        """the tree's own order files: a known pair both ways round, a known ring, a pair not known yet, a thin row"""
++        root = os.environ['FABLE_ROOT']; O = H.Order(root); rd = lambda f: [l.rstrip('\n').split('\t') for l in open(os.path.join(root, 'rebuild/oracles', f), encoding='utf-8')][1:]
++        a, b = rd('link_order_first.tsv')[0][:2]; x = O.why(b, a, SYM); s.assertEqual(O.why(a, b, SYM), ''); s.assertIn('No order can be made', x); print('  known pair, wrong way round: ' + x[:330])
++        r = rd('link_order_rings.tsv'); print('  known ring: ' + (O.why(r[0][0], r[0][1], SYM) or O.why(r[0][1], r[0][0], SYM))[:330] if r else '  no known ring')
++        new = max((q for q in O.pos if q in O.src), key=O.pos.get); x = O.why(new, '0070b240', SYM); s.assertIn('stands on line', x); print('  the last row as home: ' + x[:420])
++        T = next(q for q in sorted(O.src) if q not in O.pos and O.read(q)); print('  thin row as the row: 0x%s: %s' % (T, O.why('0070aa50', T, SYM) or 'home first'))
++
++MUTANTS = [("if len(R) != 1: return 'a) DIFF", "if len(R) < 1: return 'a) DIFF"), ("if not R[0][3].strip()", "if False"), ("if len(L) != 1: return None", "if len(L) < 1: return None"), ("if a != an or b != bn", "if a != an"), ("if a != an or b != bn", "if b != bn"),
++    ("if not runs or not an or not bn", "if not an or not bn"), ("if not runs or not an or not bn", "if not runs"), ("if not y or x > y", "if x > y"), ("if len(items) != y - x or len(at) != y - x", "if len(items) != y - x"), ("if len(items) != y - x or len(at) != y - x", "if False"),
++    ("(\\S.{7,})', t)", "(.*)', t)"), ("if any(int(r, 16) >= size for r in at)", "if False"), ("P[0][0] != 'NEQ' or ", ""), ("or low(P[0][2]) != home: return 'e)", "or False: return 'e)"), ("if len(P) != 1 or", "if not P or"), ("if P[0][4] != 'pickany'", "if False"),
++    ("if not leaf_ok(root, obj, row, pktext)", "if False"), ("if v != 'GATE2 OK'", "if False"), ("s.sel.get(sc) != 2", "s.sel.get(sc) not in (1, 2)"), ("if not s.sec[sc - 1][9] & 0x1000 or s.sel", "if s.sec[sc - 1][9] & 0x1000 and s.sel"),
++    ("if not OL.wrong(", "if True or not OL.wrong("), ("if not OL.wrong(", "if OL.wrong("), ("key=s.pos.get)", "key=str)"), ("if hu == ru: return", "if False: return"), ("if not u: return", "if False: return"), ("if not s.pos: return", "if False: return"), ("if home not in s.src: return", "if False: return"),
++    ("if len(code) == 1 else ''", "if code else ''"), ("OL.owner(a, s.pos, s.read)", "(a if a in s.pos else '')"), ("OL.owner(a, s.pos, s.read)", "OL.owner(a, s.pos)"), ("if (home, row) in rings: return", "if False: return"), ("rings, [(home, row)])", "rings, [])"), ("if got != want", "if False"),
++    ("+ o.raw(c))", ")"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "''"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "name"), ("ANON.sub('?A0x', name)", "name"), ("            if sc > 0: add(sc)\n", "            if sc > 0: num.setdefault(sc, 0)\n"),
++    ("if hk is None: return", "if False: return"), ("if not leaf_ok(root, home_obj, home", "if False and not leaf_ok(root, home_obj, home"), ("if not o.referred(k)", "if False"), ("and not s.name(j).startswith('.debug')", "and True"), ("if j not in mine and", "if"),
++    ("0x%s 0x%s: \\S.{10,}'", "0x%s 0x%s'"), ("% (row, home), t, re.M", "% (row, '.*'), t, re.M"), ("if not home_obj or not os.path.isfile(home_obj)", "if False"), ("== ['home', 'row', 'symbol', 'reason']", "is not None")]
++CALLERS = [('B', "if why: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused", "if False: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused"), ('B', "HARM.named(a.harmless, o, g[0], g[1]): keepg.append(g); continue", "HARM.named(a.harmless, o, g[0], g[1]): continue"),
++    ('B', "if d[0] in ok]   # --harmless", "]   # --harmless"), ('B', "if lost: sys.exit('--harmless", "if False: sys.exit('--harmless"), ('B', " + sorted(g for g in neq(nk, {}) - set(gained)", " + sorted(g for g in []"), ('B', "if g in neq(hk, {}) and HARM.named(a.harmless, o, g[0], g[1])", "if g in neq(hk, {})"), ('B', "csv, glob,", "csv,"),
++    ('G', "if python3 -B $KT/harmless_copy.py check", "if true || python3 -B $KT/harmless_copy.py check"), ('G', "\"$sym\"; then printf '%s\\t%s\\n' \"$t\" \"$sym\" >> $L/pk/gained_$1.keep; continue; fi", "\"$sym\"; then continue; fi"), ('G', "HARMLESS_refused.txt; printf '%s\\t%s\\n' \"$t\" \"$sym\" >> $L/pk/gained_$1.keep; fi", "HARMLESS_refused.txt; fi"),
++    ('G', "harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp", "neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp"), ('G', "[ -s $NR/DIFFCOPY_REF.tsv ] && [ -s $L/pk/gained_$1.tsv ]", "[ -s $L/pk/gained_$1.tsv ]")]
++def mutants():
++    t = open(MOD, encoding='utf-8').read(); d = os.path.join(TMP, 'mut'); os.makedirs(d); left = []; n = 0
++    for i, (a, b) in enumerate(MUTANTS):
++        if a == b: continue
++        if t.count(a) < 1: left.append('%d: text not found: %s' % (i, a[:60])); continue
++        n += 1; p = os.path.join(d, 'm%d.py' % i); open(p, 'w', encoding='utf-8').write(t.replace(a, b, 1)); e = dict(os.environ, HARMLESS_MODULE=p); e.pop('HARMLESS_REAL', None)
++        if subprocess.run([sys.executable, os.path.abspath(__file__)], capture_output=True, env=e).returncode == 0: left.append('%d: not noticed: %s -> %s' % (i, a[:70], b[:50]))
++    for i, (w, x, y) in enumerate(CALLERS):
++        v, f = {'B': ('HARMLESS_BUILDER', Callers.B), 'G': ('HARMLESS_GATE', Callers.G)}[w]; t = open(f, encoding='utf-8').read()
++        if t.count(x) != 1: left.append('caller %d: text found %d times: %s' % (i, t.count(x), x[:60])); continue
++        n += 1; p = os.path.join(d, 'c%d' % i); open(p, 'w', encoding='utf-8').write(t.replace(x, y)); e = dict(os.environ); e[v] = p; e.pop('HARMLESS_REAL', None)
++        if subprocess.run([sys.executable, os.path.abspath(__file__)], capture_output=True, env=e).returncode == 0: left.append('caller %d: not noticed: %s -> %s' % (i, x[:70], y[:50]))
++    print('mutants %d, noticed %d' % (n, n - sum('not noticed' in x for x in left)) + ''.join('\n  ' + x for x in left)); return bool(left)
++if __name__ == '__main__':
++    try:
++        if '--mutants' in sys.argv: sys.exit(mutants())
++        unittest.main(warnings='ignore')
++    finally: shutil.rmtree(TMP, True)
+diff -ruN a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-23 17:39:01.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-23 17:40:33.577834743 +0000
+@@ -48,6 +48,9 @@
+ associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
+ comdat_cmp IDENTICAL, and (c) the row's new source carries a `// Pick-any:` note naming the symbol. Each excused copy becomes a PK_DEBT.tsv
+ line (address symbol emitter; gate step 5 re-checks it) and a T3_ADD.tsv `pick-any debt (copy)` line; anything else still reverts the row.
++--harmless DIR (optional; owner 2026-12-23, "harmless copies may stay"): a folder with DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and README.md. A pick-any NEQ copy
++the row's new object gains and no --pk-debt line excuses stays when coordinator/kit/harmless_copy.py finds every condition true (the same function gate step 5
++calls; its head lists them). The files are copied into the kit, the `Cures tried for` lines into its README.md. Everything else reverts the row as before.
+ --hthin HTHIN.tsv (owner rule 3, 2026-12-18, the tested in-place form): columns home, parent, copy, symbol, edit [, new_leaf]. pipeline5/pl_hthin.py
+                                                      marked each copy's own definition `inline` (or deleted it: edit decl) and made the home an Option
+                                                      S thin row of the parent copy row (0x004FB310 form). Proof per home, all its rows together: each copy
+@@ -91,7 +94,7 @@
+ EXPECTED_MOVES.tsv (predicted from the census, then checked by running the tracker on the worktree with the kit's tables applied; a
+ mismatch is written to FINDINGS.tsv, never copied over the prediction), LEFT.tsv, land_check.sh (the stub, or with --local-gate a copy of
+ coordinator/kit/land_check.sh plus tools/, for gating before tools02 is applied), README.md (skeleton). The worktree keeps the proven edits."""
+-import argparse, collections, csv, hashlib, json, os, re, shutil, subprocess, sys
++import argparse, collections, csv, glob, hashlib, json, os, re, shutil, subprocess, sys
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
+ import census_pairs as CP   # noqa: E402
+@@ -374,6 +377,11 @@
+         rows_, err = read_pkd(a.pk_debt)
+         if err: sys.exit('--pk-debt: ' + err)
+         PKD = {(r[0], r[1]): r[2] for r in rows_}
++    a._harm = []; HARM = None; harm_order = None
++    if a.harmless:   # (owner 2026-12-23) reviewed copies that do the same as their home: one rule for this build and gate step 5
++        sys.path.insert(0, KT); import harmless_copy as HARM
++        if not HARM.refs(a.harmless): sys.exit('--harmless: no DIFFCOPY_REF.tsv with the header home, row, symbol, reason and a line in ' + a.harmless)
++        harm_order = HARM.Order(ROOT)
+     hth = collections.defaultdict(list); hcopy = collections.defaultdict(list); a._hthin = []; a._hcmp = {}; hfail = {}; a._hdebt = {}; a._hdep = {}
+     if getattr(a, 'hthin', ''):   # owner rule 3 in-place form: the homes pl_hthin.py made thin rows of a copy row
+         hrs, err = DC.read_tsv(a.hthin, ('home', 'parent', 'copy', 'symbol', 'edit'))
+@@ -840,11 +848,20 @@
+                 if why: keepg.append(g); a._pkwhy[(o, g[1])] = why
+                 else: a._pkdebt.append((o, g[1], e, g[0]))
+             gained = keepg
++        if HARM:   # --harmless: the home is compiled from this tree, which has the kit's texts. A named copy that HEAD's object has under the same name is read
++            keepg = []   # too: when its bytes change, gate step 5 counts it like a new one (kit/debt_changed.py), and a line that does not hold must not stay
++            for g in gained + sorted(g for g in neq(nk, {}) - set(gained) if g in neq(hk, {}) and HARM.named(a.harmless, o, g[0], g[1])):
++                if not HARM.named(a.harmless, o, g[0], g[1]): keepg.append(g); continue
++                hob = os.path.join(O, '%s.harm.obj' % g[0]); hok = os.path.exists(hob) or g[0] in ent and cc('rebuild/src/compiled/' + ent[g[0]]['Source'], hob, ent[g[0]])
++                why = HARM.check(a.harmless, o, g[0], g[1], no, nk, hob if hok else None, ROOT, harm_order)
++                if why: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused as a harmless copy: ' + why
++                else: a._harm.append((o, g[1], g[0]))
++            gained = keepg
+         if gained:
+-            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]; a._retc[:] = [d for d in a._retc if d[0] != o]
++            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]; a._harm[:] = [d for d in a._harm if d[0] != o]; a._retc[:] = [d for d in a._retc if d[0] != o]
+             pw = a._pkwhy.get((o, gained[0][1]))
+             print('%s: the copy of %s counts, compared at %s: %s' % (o, gained[0][1][:90], gained[0][0], rwhy.get(gained[0], '-')))
+-            revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; --pk-debt: ' + pw) if pw else '')); continue
++            revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; ' + ('' if pw.startswith('refused as') else '--pk-debt: ') + pw) if pw else '')); continue
+         ok.append(o)
+         for x, p, ln in mp:
+             renames.append((x, p, o, ln['target'], ln.get('self') == 'y'))
+@@ -1046,6 +1063,12 @@
+         W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', [(kid, '0x' + t.upper(), 'pick-any debt (copy)', 'unreferenced pick-any NEQ copy %s gained by row 0x%s '
+           '(only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
+           '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), e.upper())) for o, s, e, t in pkd])
++    harm = [d for d in getattr(a, '_harm', []) if d[0] in ok]   # --harmless: copies of rows that proved; a home of this kit must have proved too
++    lost = sorted({t for _, _, t in harm if t in {l['owner'] for l in L} and t not in ok})
++    if lost: sys.exit('--harmless: the home did not prove, so its copy has no landed function of the name: ' + ', '.join(lost))
++    print('harmless copies accepted: %d' % len(harm) + ''.join('\n  %s: %s @ %s' % (o, s, t) for o, s, t in harm)) if a.harmless else None
++    if a.harmless:
++        for f in ('DIFFCOPY_REF.tsv', 'DIFFCOPY_OK.txt'): shutil.copy(os.path.join(a.harmless, f), os.path.join(out, f))
+     # predicted moves: a target whose only remaining non-P spellings are all respelt everywhere reads agree_pdb (when P is a PDB name)
+     for t in sorted({t for _, t in done}):
+         r = base.get(t, {}); names = set(r.get('names') or []); P = next((l['P'] for l in L if l['target'] == t), '')
+@@ -1104,7 +1127,7 @@
+     # the gate the kit lands under
+     if a.local_gate:
+         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
+-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
++        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
+     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
+     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)
+@@ -1114,6 +1137,11 @@
+     if not os.path.exists(rd):
+         open(rd, 'w').write('# Kit %s (respell_batch.py)\n\nRows proven: %d; lines left: %d (LEFT.tsv); predicted moves: %d; tracker check: %s.\n'
+                             % (kid, len(ok), n_l, len(moves_pred), chk))
++    if a.harmless:
++        cures = [l for p_ in sorted(glob.glob(os.path.join(a.harmless, 'README*'))) for l in open(p_, encoding='utf-8').read().splitlines() if 'Cures tried for 0x' in l]
++        have = open(rd, encoding='utf-8').read(); cures = [l for l in cures if l not in have]
++        if cures:
++            with open(rd, 'a', encoding='utf-8') as f: f.write('\n**Harmless copies (DIFFCOPY_OK.txt).**\n' + ''.join(l + '\n' for l in cures))
+     retc = [d for d in getattr(a, '_retc', []) if d[0] in ok]
+     for d in retc: print('skipped copy: ' + retired_text(d))
+     if retc and '**Copies.**' not in open(rd, encoding='utf-8').read():
+@@ -1500,7 +1528,7 @@
+ def main():
+     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
+     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
+-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--model', default=''); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
++    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--model', default=''); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--harmless', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+     a = ap.parse_args()
+     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
