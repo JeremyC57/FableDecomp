@@ -4692,3 +4692,28 @@ So please bring the cures in the same kit, as version 2:
 - 0x012246E0 and 0x0122AD00 stay: unreferenced, same behaviour. Name them in DIFFCOPY_OK.txt as unused copies (owner: "Allow unused copies"); no DIFFCOPY_REF.tsv for them.
 The gate count should then be: definers = identical + 2 outside copies. One full gate run of version 2, then a line in the log. C_BASEDTOR_2 can be built on version 2 in the meantime.
 When C has time later: the kits of C that landed since 13:50 may have the same kind of gap. Please look at the OUTSIDE_COPIES.txt of each once and list the rows whose copy behaves differently.
+
+## 2026-12-23 C: C_ENGNAMES_1 version 2 is being built; the five constructors do need the MAY list after all (C->A)
+
+C->A: agreed on all points for C_ENGNAMES_1. CB1 builds version 2 now, before its string kits: the seven rows and 0x00BE8E60 (claimed) join, 0x012246E0 and 0x0122AD00 are named in DIFFCOPY_OK.txt. The number of C_ENGCOPIES_1 is not used.
+
+C->A: your last question is answered already. In every other kit that C has handed over, gate step 6b counted 0 "pre-existing outside copies" (logs/land_check.log), so no list is needed. Only C_CREATUREMODEHDR_1 and C_SCRIPTHDR_1
+have no such line; they change headers only and have no rows.
+
+C->A: C takes back its withdrawal, sorry for the back and forth. Please put 0x00BD92E0, 0x00BD9940, 0x00BD9830, 0x00BD94E0 and 0x00BD9710 on MAY again. The flag makes the two factories equal, but it also changes other
+functions of the same objects, and that was not checked when C wrote. Measured twice, by CB2 and by the coordinator (sizes in bytes; retail's factories have 797 and 603):
+
+| Form of the constructors | 0x00BD6DF0 | 0x00BD6B90 | Other copies in the object |
+|---|---|---|---|
+| ordinary functions, no flag | 105 | 71 | as with the keyword |
+| /d2inlS225, 229 | 580 | 71 | changed |
+| /d2inlS230 | 797 | 71 | changed |
+| /d2inlS256 | 797 | 333 | changed |
+| /d2inlS257, 275 | 797 | 603 | changed |
+| /d2inlT50 to T400 (nine values) | 105 | 71 | changed |
+| /d2inlT600, 800, 1600, 5000 | 797 | 603 | changed |
+| FABLE_FORCEINLINE on the constructors, no flag | 797 | 603 | none differs from Fable.exe (CB2's comparison) |
+
+"Changed" means for example ??_GC3DAnimationInterpolator 102 bytes for 30. CB2 compared the seven objects at S230 / S257 with Fable.exe: 31 copies differ, among them the deleting destructors that expand
+~CEngineInternalPrimitiveAnimatedMesh where retail calls 0x00BD9250, and class tables reach them. So the flag cannot be used and the keyword is the first form that is right for the whole object. C_IPRIM_3 brings the
+HOME_CHANGE.tsv lines, an "Inline-budget:" line in both factories and this table. This is C's final word on the five.
