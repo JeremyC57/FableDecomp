@@ -1,0 +1,49 @@
+00b7c510   RELOCATION_MATCH PASS   SetupSeaBackgroundShaderConstantsAndFog
+00c96800   RELOCATION_MATCH PASS   drfti1
+00c969b0   RELOCATION_MATCH PASS   fdrffti
+00c96d20   RELOCATION_MATCH PASS   dradf4
+00c97600   RELOCATION_MATCH PASS   dradfg
+00c98e80   RELOCATION_MATCH PASS   drftf1
+00c99060   MATCH            PASS   dradb2
+00c99400   RELOCATION_MATCH PASS   dradb3
+00c998b0   RELOCATION_MATCH PASS   dradb4
+00c9a230   RELOCATION_MATCH PASS   dradbg
+00c9b9f0   RELOCATION_MATCH PASS   drftb1
+00c9bc10   RELOCATION_MATCH PASS   drft_forward
+00c9bc30   RELOCATION_MATCH PASS   drft_backward
+00c9bc50   RELOCATION_MATCH PASS   drft_init
+0121f780   RELOCATION_MATCH PASS   $E_JACK_TOTAL_DURATION
+012219e0   WARN RELOC_NAME: _$E2 -> 0122a310 labelled '`anonymous namespace'::`dynamic atexit destructor for 'HEED_STRING'''
+012219e0   RELOCATION_MATCH PASS   HEED_STRING
+01221a00   WARN RELOC_NAME: _$E5 -> 0122a320 labelled '`anonymous namespace'::`dynamic atexit destructor for 'IGNORE_STRING'''
+01221a00   RELOCATION_MATCH PASS   IGNORE_STRING
+01221a20   WARN RELOC_NAME: _$E8 -> 0122a330 labelled '`anonymous namespace'::`dynamic atexit destructor for 'RUN_AWAY_STRING'''
+01221a20   RELOCATION_MATCH PASS   RUN_AWAY_STRING
+01221a40   WARN RELOC_NAME: _$E11 -> 0122a340 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SEEN_MINOR_CRIME_STRING'''
+01221a40   RELOCATION_MATCH PASS   SEEN_MINOR_CRIME_STRING
+01221a60   WARN RELOC_NAME: _$E14 -> 0122a350 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SEEN_MODERATE_CRIME_STRING'''
+01221a60   RELOCATION_MATCH PASS   SEEN_MODERATE_CRIME_STRING
+01221a80   WARN RELOC_NAME: _$E17 -> 0122a360 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SEEN_SERIOUS_CRIME_STRING'''
+01221a80   RELOCATION_MATCH PASS   SEEN_SERIOUS_CRIME_STRING
+01223f00   RELOCATION_MATCH PASS   `dynamic initializer for 'g_StreamingFontCacheBufferData''
+01229150   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+0122a310   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'HEED_STRING''
+0122a320   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'IGNORE_STRING''
+0122a330   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'RUN_AWAY_STRING''
+0122a340   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SEEN_MINOR_CRIME_STRING''
+0122a350   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SEEN_MODERATE_CRIME_STRING''
+0122a360   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SEEN_SERIOUS_CRIME_STRING''
+0122a940   RELOCATION_MATCH PASS   $E2
+005eb3a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eb3a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eb3a0   WARN RELOC_NAME: _$E2 -> 01229170 labelled '_global::CCharString_Destructor_Stub3'
+005eb3a0   RELOCATION_MATCH PASS   GetTextWithNarrator
+01221b60   RELOCATION_MATCH PASS   $E_MIN_TIME_TO_SIT
+01221b80   RELOCATION_MATCH PASS   `dynamic initializer for 'RANGE_TIME_TO_SIT''
+01229160   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+01229170   RELOCATION_MATCH PASS   CCharString_Destructor_Stub3
+01229370   RELOCATION_MATCH PASS   _$E2
+01229dd0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+01229de0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+01229e10   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+strict leaf + headers: 39 / 39 MATCH or RELOCATION_MATCH with PASS

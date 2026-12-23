@@ -1,0 +1,24 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b7c510	?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	?$S1@?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56
+00c96800	_drfti1@12	_drfti1@12
+00c969b0	@fdrffti@12	@fdrffti@12
+00c9bc10	@drft_forward@8	@drft_forward@8
+00c9bc50	@drft_init@8	@drft_init@8
+0121f780	_$E1	_$E1
+012219e0	_$E1	_$E1
+01221a00	_$E1	_$E4	_$E2	_$E5
+01221a20	_$E1	_$E7	_$E2	_$E8
+01221a40	_$E1	_$E10	_$E2	_$E11
+01221a60	_$E1	_$E13	_$E2	_$E14
+01221a80	_$E1	_$E16	_$E2	_$E17
+01221b60	_$E1	_$E5
+01221b80	_$E1	_$E7
+01229150	_$E2	_$E2	?no_text_entry@?4??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A	?no_text_entry@?5??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A
+01229170	_$E2	_$E2
+01229370	_$E2	_$E2	?ThemeWeights@?1??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	?ThemeWeights@?9??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A
+0122a310	_$E2	_$E2
+0122a320	_$E2	_$E5
+0122a330	_$E2	_$E8
+0122a340	_$E2	_$E11
+0122a350	_$E2	_$E14
+0122a360	_$E2	_$E17
