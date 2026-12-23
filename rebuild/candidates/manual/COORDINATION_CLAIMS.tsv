@@ -2952,3 +2952,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/COpinionTransientOffset.h	naming	released	not created: engine/CTCCreatureOpinionOfHero.h defines the class; B_OPINION_1 decides later where it stands
 2026-12-23	B	rebuild/include/engine/COpinionDeedEffectsDef.h	naming	claimed	B_OPINION_1 (was B_TREE_DTOR_1): opt-in for the implicit copy constructor and destructor
 2026-12-23	B	0040ff80,0040e9a0,0040eac0,004117c0,00526fe0,00526e40,00527bb0,00527c10,00758220	naming	claimed	B_VECGROW_1: helpers of the fill rows
+2026-12-23	B	00c744e0,00c74ce0,00c74d30,00c75670,00c75a20,00c75c30,00c75ca0,00c76b60,00c89110,00c891a0,00c896c0	naming	claimed	B_REVERB_4: tests only
