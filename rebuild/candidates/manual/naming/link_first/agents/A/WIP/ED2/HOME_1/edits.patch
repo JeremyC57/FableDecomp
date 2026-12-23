@@ -1,0 +1,860 @@
+diff --git a/rebuild/src/compiled/00/41/CGameEventPackage_CGameEventPackage_00419220.cpp b/rebuild/src/compiled/00/41/CGameEventPackage_CGameEventPackage_00419220.cpp
+index 610e64a679..dfb1242a2c 100644
+--- a/rebuild/src/compiled/00/41/CGameEventPackage_CGameEventPackage_00419220.cpp
++++ b/rebuild/src/compiled/00/41/CGameEventPackage_CGameEventPackage_00419220.cpp
+@@ -14,7 +14,14 @@ public:
+     unsigned long   NoEvents;                            // +0x04
+     CGameEvent_Init Events[40];                          // +0x08
+ };
+-CGameEventPackage::CGameEventPackage()
++inline CGameEventPackage::CGameEventPackage()
+     : NoEvents(0)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CGameEventPackage(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/41/CGameEvent_AddUBYTE_004159e0.cpp b/rebuild/src/compiled/00/41/CGameEvent_AddUBYTE_004159e0.cpp
+index 98228be3f9..f219fdb8a1 100644
+--- a/rebuild/src/compiled/00/41/CGameEvent_AddUBYTE_004159e0.cpp
++++ b/rebuild/src/compiled/00/41/CGameEvent_AddUBYTE_004159e0.cpp
+@@ -11,6 +11,12 @@ private: public:
+     void AddUBYTE(unsigned char value);
+ };
+ 
+-void CGameEvent::AddUBYTE(unsigned char value) {
++inline void CGameEvent::AddUBYTE(unsigned char value) {
+     ((CGameEvent*)this)->AddData(1, &value);
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CGameEvent::*FunctionPtr)(unsigned char);
++FunctionPtr AddressOfFunction() { return &CGameEvent::AddUBYTE; }
++}
+diff --git a/rebuild/src/compiled/00/41/CGameEvent_CGameEvent_004159b0.cpp b/rebuild/src/compiled/00/41/CGameEvent_CGameEvent_004159b0.cpp
+index 9a16fb03d8..597e9ac71d 100644
+--- a/rebuild/src/compiled/00/41/CGameEvent_CGameEvent_004159b0.cpp
++++ b/rebuild/src/compiled/00/41/CGameEvent_CGameEvent_004159b0.cpp
+@@ -21,6 +21,13 @@ public:
+ FABLE_STATIC_ASSERT(sizeof(CGameEvent) == sizeof(CGameEventLayout));
+ FABLE_STATIC_ASSERT(offsetof(CGameEvent, Replacement) == offsetof(CGameEventLayout, Replacement));
+ 
+-CGameEvent::CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false)
++inline CGameEvent::CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false)
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(long a0) { return new CGameEvent(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/41/CPixelFormat_CPixelFormat_0041c850.cpp b/rebuild/src/compiled/00/41/CPixelFormat_CPixelFormat_0041c850.cpp
+index ea5bf95f26..dd1a55420c 100644
+--- a/rebuild/src/compiled/00/41/CPixelFormat_CPixelFormat_0041c850.cpp
++++ b/rebuild/src/compiled/00/41/CPixelFormat_CPixelFormat_0041c850.cpp
+@@ -18,7 +18,14 @@ public:
+     void Initialise(long rBits, long gBits, long bBits, long aBits, bool option);   // 0x009E3790 (fifth argument: meaning unproven)
+     long FormatIndex;                                    // +0x00
+ };
+-CPixelFormat::CPixelFormat(long rBits, long gBits, long bBits, long aBits)
++inline CPixelFormat::CPixelFormat(long rBits, long gBits, long bBits, long aBits)
+ {
+     Initialise(rBits, gBits, bBits, aBits, false);
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(long a0, long a1, long a2, long a3) { return new CPixelFormat(a0, a1, a2, a3); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/41/CSoundInit_CSoundInit_0041c930.cpp b/rebuild/src/compiled/00/41/CSoundInit_CSoundInit_0041c930.cpp
+index 18141d8fa6..8a6f3a9f39 100644
+--- a/rebuild/src/compiled/00/41/CSoundInit_CSoundInit_0041c930.cpp
++++ b/rebuild/src/compiled/00/41/CSoundInit_CSoundInit_0041c930.cpp
+@@ -26,8 +26,15 @@ public:
+     CSoundInit();
+ };
+ 
+-CSoundInit::CSoundInit()
++inline CSoundInit::CSoundInit()
+     : Volume(1.0f), Pitch(1.0f), Pan(0.0f), NoPlays(1), GainFaderBits(0), PitchFaderBits(0), OverrideID(-1)
+ {
+     PlaybackType = SOUND_PLAYBACK_1;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CSoundInit(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/41/CSurface_GetHeight_00415bf0.cpp b/rebuild/src/compiled/00/41/CSurface_GetHeight_00415bf0.cpp
+index 8569577cdd..ac78931175 100644
+--- a/rebuild/src/compiled/00/41/CSurface_GetHeight_00415bf0.cpp
++++ b/rebuild/src/compiled/00/41/CSurface_GetHeight_00415bf0.cpp
+@@ -11,7 +11,13 @@
+ #include "engine/C2DExtentsI.h"
+ #include "engine/CSurface.h"
+ 
+-unsigned long CSurface::GetHeight() const
++inline unsigned long CSurface::GetHeight() const
+ {
+     return GetDimensions().Y;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef unsigned long (CSurface::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CSurface::GetHeight; }
++}
+diff --git a/rebuild/src/compiled/00/42/CRGBFloatColour_GetRGBColour_00429880.cpp b/rebuild/src/compiled/00/42/CRGBFloatColour_GetRGBColour_00429880.cpp
+index 75685795d9..34acf20b4b 100644
+--- a/rebuild/src/compiled/00/42/CRGBFloatColour_GetRGBColour_00429880.cpp
++++ b/rebuild/src/compiled/00/42/CRGBFloatColour_GetRGBColour_00429880.cpp
+@@ -20,8 +20,14 @@ class CRGBFloatColour { public:
+     CRGBColour GetRGBColour() const;
+ };
+ 
+-CRGBColour CRGBFloatColour::GetRGBColour() const
++inline CRGBColour CRGBFloatColour::GetRGBColour() const
+ {
+     return CRGBColour((unsigned char)(R * 255.0f), (unsigned char)(G * 255.0f), (unsigned char)(B * 255.0f),
+                       (unsigned char)(A * 255.0f));
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef class CRGBColour (CRGBFloatColour::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CRGBFloatColour::GetRGBColour; }
++}
+diff --git a/rebuild/src/compiled/00/42/CUIState_CUIState_00429e29.cpp b/rebuild/src/compiled/00/42/CUIState_CUIState_00429e29.cpp
+index d825cb88b4..ed5ebbd380 100644
+--- a/rebuild/src/compiled/00/42/CUIState_CUIState_00429e29.cpp
++++ b/rebuild/src/compiled/00/42/CUIState_CUIState_00429e29.cpp
+@@ -19,9 +19,16 @@
+ #pragma optimize("s",on)
+ #include "engine/NUISystem_CUIState.h"
+ namespace NUISystem {
+-CUIState::CUIState(const CUIState& other)
++inline CUIState::CUIState(const CUIState& other)
+     : StateChangeFlag(other.StateChangeFlag), StateChangeType(other.StateChangeType), Position(other.Position),
+       Zoom(other.Zoom), Colour(other.Colour), UpdateTime(other.UpdateTime), LinearChange(other.LinearChange)
+ {
+ }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class NUISystem::CUIState const & a0) { return new NUISystem::CUIState(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/42/NUISystemCAction_CAction_0042be50.cpp b/rebuild/src/compiled/00/42/NUISystemCAction_CAction_0042be50.cpp
+index 5d46338ffc..bc08cd77fe 100644
+--- a/rebuild/src/compiled/00/42/NUISystemCAction_CAction_0042be50.cpp
++++ b/rebuild/src/compiled/00/42/NUISystemCAction_CAction_0042be50.cpp
+@@ -26,8 +26,15 @@
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ namespace NUISystem {
+-CAction::CAction()
++inline CAction::CAction()
+     : ActionType(UI_ACTION_TYPE_NONE), Valid(true)
+ {
+ }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new NUISystem::CAction(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_CFadeInFadeOutBase_00436560.cpp b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_CFadeInFadeOutBase_00436560.cpp
+index 81f2413fa7..0894e48702 100644
+--- a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_CFadeInFadeOutBase_00436560.cpp
++++ b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_CFadeInFadeOutBase_00436560.cpp
+@@ -26,7 +26,7 @@ class CFadeInFadeOutBase { public:
+     CRGBColour ToColour;                                 // +0x18
+     CFadeInFadeOutBase();
+ };
+-CFadeInFadeOutBase::CFadeInFadeOutBase()
++inline CFadeInFadeOutBase::CFadeInFadeOutBase()
+ {
+     Active = false;
+     CloseTimer = 0.0f;
+@@ -34,4 +34,11 @@ CFadeInFadeOutBase::CFadeInFadeOutBase()
+     Opening = false;
+     Closing = false;
+     ToColour = CRGBColour(0, 0, 0, 255);
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CFadeInFadeOutBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_GetFadeInOutAlpha_004348d0.cpp b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_GetFadeInOutAlpha_004348d0.cpp
+index 45a03e2017..601bbbf5f3 100644
+--- a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_GetFadeInOutAlpha_004348d0.cpp
++++ b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_GetFadeInOutAlpha_004348d0.cpp
+@@ -19,7 +19,7 @@ class CFadeInFadeOutBase { public:
+     float GetFadeInOutAlpha() const;
+ };
+ 
+-float CFadeInFadeOutBase::GetFadeInOutAlpha() const
++inline float CFadeInFadeOutBase::GetFadeInOutAlpha() const
+ {
+     if (m_fadingOut) {
+         if (m_fadeOutDuration < DELTA_NOTIONAL_ZERO)
+@@ -34,4 +34,10 @@ float CFadeInFadeOutBase::GetFadeInOutAlpha() const
+     if (m_active)
+         return 1.0f;
+     return 0.0f;
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef float (CFadeInFadeOutBase::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CFadeInFadeOutBase::GetFadeInOutAlpha; }
++}
+diff --git a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Open_00434840.cpp b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Open_00434840.cpp
+index 6837c619cc..33103a650c 100644
+--- a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Open_00434840.cpp
++++ b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Open_00434840.cpp
+@@ -23,7 +23,7 @@ class CFadeInFadeOutBase { public:
+     CRGBColour ToColour;                                 // +0x18
+     void Open(float fade_in_time, float fade_out_time, CRGBColour to_colour);
+ };
+-void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColour to_colour)
++inline void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColour to_colour)
+ {
+     Active = true;
+     FadeInTime = fade_in_time;
+@@ -33,4 +33,10 @@ void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColou
+     OpenTimer = 0.0f;
+     CloseTimer = fade_out_time;
+     ToColour = to_colour;
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CFadeInFadeOutBase::*FunctionPtr)(float, float, class CRGBColour);
++FunctionPtr AddressOfFunction() { return &CFadeInFadeOutBase::Open; }
++}
+diff --git a/rebuild/src/compiled/00/44/CCreatureStatsDef_CCreatureStatsDef_0044c32d.cpp b/rebuild/src/compiled/00/44/CCreatureStatsDef_CCreatureStatsDef_0044c32d.cpp
+index 9aeae301a4..1a1c1ffd93 100644
+--- a/rebuild/src/compiled/00/44/CCreatureStatsDef_CCreatureStatsDef_0044c32d.cpp
++++ b/rebuild/src/compiled/00/44/CCreatureStatsDef_CCreatureStatsDef_0044c32d.cpp
+@@ -19,7 +19,14 @@ class CCreatureStatsDef : public CSubDefClassBase { public:
+     CCreatureStatsDef();
+ };
+ 
+-CCreatureStatsDef::CCreatureStatsDef()
++inline CCreatureStatsDef::CCreatureStatsDef()
+     : CSubDefClassBase()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CCreatureStatsDef(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/46/CLensFlareElementDef_CLensFlareElementDef_0046f6dc.cpp b/rebuild/src/compiled/00/46/CLensFlareElementDef_CLensFlareElementDef_0046f6dc.cpp
+index 7cf5778210..e5abb4baf5 100644
+--- a/rebuild/src/compiled/00/46/CLensFlareElementDef_CLensFlareElementDef_0046f6dc.cpp
++++ b/rebuild/src/compiled/00/46/CLensFlareElementDef_CLensFlareElementDef_0046f6dc.cpp
+@@ -29,7 +29,14 @@ class CLensFlareElementDef : public CParentDefClassBase { public:
+     float      Position;                                 // +0x44
+     long       Texture;                                  // +0x48
+ };
+-CLensFlareElementDef::CLensFlareElementDef(const CLensFlareElementDef& other)
++inline CLensFlareElementDef::CLensFlareElementDef(const CLensFlareElementDef& other)
+     : CParentDefClassBase(other), Radius(other.Radius), Colour(other.Colour), Position(other.Position), Texture(other.Texture)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceConstructor(CLensFlareElementDef* object, class CLensFlareElementDef const & a0) { object->CLensFlareElementDef::CLensFlareElementDef(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/46/CLensFlareElementDef_operator_0046f6af.cpp b/rebuild/src/compiled/00/46/CLensFlareElementDef_operator_0046f6af.cpp
+index 2fc1be64f5..d319c2e83f 100644
+--- a/rebuild/src/compiled/00/46/CLensFlareElementDef_operator_0046f6af.cpp
++++ b/rebuild/src/compiled/00/46/CLensFlareElementDef_operator_0046f6af.cpp
+@@ -12,7 +12,7 @@
+ #define FABLE_RETAIL_CLENSFLAREELEMENTDEF_COPY_DECLS
+ #include "engine/CLensFlareElementDef.h"
+ 
+-CLensFlareElementDef& CLensFlareElementDef::operator=(const CLensFlareElementDef& other)
++inline CLensFlareElementDef& CLensFlareElementDef::operator=(const CLensFlareElementDef& other)
+ {
+     CParentDefClassBase::operator=(other);
+     Radius = other.Radius;
+@@ -21,3 +21,9 @@ CLensFlareElementDef& CLensFlareElementDef::operator=(const CLensFlareElementDef
+     Texture = other.Texture;
+     return *this;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef class CLensFlareElementDef & (CLensFlareElementDef::*FunctionPtr)(class CLensFlareElementDef const &);
++FunctionPtr AddressOfFunction() { return &CLensFlareElementDef::operator=; }
++}
+diff --git a/rebuild/src/compiled/00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp b/rebuild/src/compiled/00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp
+index 7ca0a54129..f0cba9c736 100644
+--- a/rebuild/src/compiled/00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp
++++ b/rebuild/src/compiled/00/47/CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp
+@@ -15,7 +15,13 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CWorld.h"
+ 
+-void CWorld::SetAsStarting3DRendering()
++inline void CWorld::SetAsStarting3DRendering()
+ {
+     FrameStarted3DRendering = GetFrame();
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CWorld::*FunctionPtr)();
++FunctionPtr AddressOfFunction() { return &CWorld::SetAsStarting3DRendering; }
++}
+diff --git a/rebuild/src/compiled/00/48/CPersistContextReadSection_CPersistContextReadSection_00485cf1.cpp b/rebuild/src/compiled/00/48/CPersistContextReadSection_CPersistContextReadSection_00485cf1.cpp
+index 304f735331..7d57f478ca 100644
+--- a/rebuild/src/compiled/00/48/CPersistContextReadSection_CPersistContextReadSection_00485cf1.cpp
++++ b/rebuild/src/compiled/00/48/CPersistContextReadSection_CPersistContextReadSection_00485cf1.cpp
+@@ -30,6 +30,13 @@
+ #include "engine/CPersistContext.h"
+ #include "engine/CPersistContextReadSection.h"
+ 
+-CPersistContextReadSection::~CPersistContextReadSection()
++inline CPersistContextReadSection::~CPersistContextReadSection()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceDestructor(CPersistContextReadSection& object) { object.CPersistContextReadSection::~CPersistContextReadSection(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/48/CUserProfileManager_IsSubtitlingEnabled_0048db35.cpp b/rebuild/src/compiled/00/48/CUserProfileManager_IsSubtitlingEnabled_0048db35.cpp
+index 0c90d17750..378564aa17 100644
+--- a/rebuild/src/compiled/00/48/CUserProfileManager_IsSubtitlingEnabled_0048db35.cpp
++++ b/rebuild/src/compiled/00/48/CUserProfileManager_IsSubtitlingEnabled_0048db35.cpp
+@@ -16,9 +16,15 @@ class CUserProfileManager { public:
+     bool IsSubtitlingEnabled() const;
+ };
+ 
+-bool CUserProfileManager::IsSubtitlingEnabled() const
++inline bool CUserProfileManager::IsSubtitlingEnabled() const
+ {
+     if (UseNewProfileValues)
+         return SubtitlingEnabledNewProfile;
+     return SubtitlingEnabled;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef bool (CUserProfileManager::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CUserProfileManager::IsSubtitlingEnabled; }
++}
+diff --git a/rebuild/src/compiled/00/48/CWorld_IsPerformingRegionLoad_0048db13.cpp b/rebuild/src/compiled/00/48/CWorld_IsPerformingRegionLoad_0048db13.cpp
+index dd30bb63f2..e682be3e7b 100644
+--- a/rebuild/src/compiled/00/48/CWorld_IsPerformingRegionLoad_0048db13.cpp
++++ b/rebuild/src/compiled/00/48/CWorld_IsPerformingRegionLoad_0048db13.cpp
+@@ -17,7 +17,13 @@ public:
+     ERegionLoadStatus RegionLoadStatus;                  // +0x104
+     bool IsPerformingRegionLoad() const;
+ };
+-bool CWorld::IsPerformingRegionLoad() const
++inline bool CWorld::IsPerformingRegionLoad() const
+ {
+     return RegionLoadStatus != REGION_LOAD_NONE && RegionLoadStatus != REGION_LOAD_FINISHED;
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef bool (CWorld::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CWorld::IsPerformingRegionLoad; }
++}
+diff --git a/rebuild/src/compiled/00/49/CRenderTarget_CRenderTarget_004979a0.cpp b/rebuild/src/compiled/00/49/CRenderTarget_CRenderTarget_004979a0.cpp
+index 59aad2e4c1..3ced1bae35 100644
+--- a/rebuild/src/compiled/00/49/CRenderTarget_CRenderTarget_004979a0.cpp
++++ b/rebuild/src/compiled/00/49/CRenderTarget_CRenderTarget_004979a0.cpp
+@@ -24,6 +24,13 @@ struct __declspec(novtable) CRenderTarget : CBaseClass {
+     ~CRenderTarget();
+ };
+ 
+-CRenderTarget::~CRenderTarget()
++inline CRenderTarget::~CRenderTarget()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceDestructor(CRenderTarget& object) { object.CRenderTarget::~CRenderTarget(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/4c/CEnginePrimitiveLine_CEnginePrimitiveLine_004c3090.cpp b/rebuild/src/compiled/00/4c/CEnginePrimitiveLine_CEnginePrimitiveLine_004c3090.cpp
+index 14771c4ce7..b9dc5eab98 100644
+--- a/rebuild/src/compiled/00/4c/CEnginePrimitiveLine_CEnginePrimitiveLine_004c3090.cpp
++++ b/rebuild/src/compiled/00/4c/CEnginePrimitiveLine_CEnginePrimitiveLine_004c3090.cpp
+@@ -46,7 +46,7 @@ class CEnginePrimitiveLine { public:
+                          EEngineInterpolationSet interpolation, EEnginePrimitiveBlendOp blendOp);
+ };
+ 
+-CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector& start, const C3DVector& end,
++inline CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector& start, const C3DVector& end,
+                                            const CRGBColour& colour, float width, EEnginePrimitiveBlendMode blendMode,
+                                            unsigned long flags, bool depthTest, EEngineInterpolationSet interpolation,
+                                            EEnginePrimitiveBlendOp blendOp)
+@@ -54,4 +54,11 @@ CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector&
+       m_end(end), m_colour(colour), m_width(width), m_flags(flags), m_blendMode(blendMode), m_blendOp(blendOp),
+       m_depthTest(depthTest)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(unsigned __int64 a0, class C3DVector const & a1, class C3DVector const & a2, class CRGBColour const & a3, float a4, enum EEnginePrimitiveBlendMode a5, unsigned long a6, bool a7, enum EEngineInterpolationSet a8, enum EEnginePrimitiveBlendOp a9) { return new CEnginePrimitiveLine(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/4c/CEnginePrimitiveText_CEnginePrimitiveText_004c3120.cpp b/rebuild/src/compiled/00/4c/CEnginePrimitiveText_CEnginePrimitiveText_004c3120.cpp
+index 2236198f51..cd148a0f74 100644
+--- a/rebuild/src/compiled/00/4c/CEnginePrimitiveText_CEnginePrimitiveText_004c3120.cpp
++++ b/rebuild/src/compiled/00/4c/CEnginePrimitiveText_CEnginePrimitiveText_004c3120.cpp
+@@ -54,7 +54,7 @@ class CEnginePrimitiveText : public CEnginePrimitive { public:
+                          const CFontBank& font, const CRGBColour& colour, bool scaleIn3D, EEngineInterpolationSet interpolationSet);
+ };
+ 
+-CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64 handle, const C3DVector& pos, float scale,
++inline CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64 handle, const C3DVector& pos, float scale,
+                                            const CWideString& text, const CFontBank& font,
+                                            const CRGBColour& colour, bool scaleIn3D, EEngineInterpolationSet interpolationSet)
+     : CEnginePrimitive(5, interpolationSet)              // ENGINE_PRIMITIVE_TEXT
+@@ -65,4 +65,11 @@ CEnginePrimitiveText::CEnginePrimitiveText(unsigned __int64 handle, const C3DVec
+     , PFont(const_cast<CFontBank*>(&font))
+     , ScaleIn3D(scaleIn3D)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(unsigned __int64 a0, class C3DVector const & a1, float a2, class CWideString const & a3, class CFontBank const & a4, class CRGBColour const & a5, bool a6, enum EEngineInterpolationSet a7) { return new CEnginePrimitiveText(a0, a1, a2, a3, a4, a5, a6, a7); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_CRegisteredTCInfo_004d6c66.cpp b/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_CRegisteredTCInfo_004d6c66.cpp
+index 9e41b30f01..7d202b0e0b 100644
+--- a/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_CRegisteredTCInfo_004d6c66.cpp
++++ b/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_CRegisteredTCInfo_004d6c66.cpp
+@@ -25,7 +25,14 @@ public:
+         CCharString Name;                                 // +0x8
+     };
+ };
+-CTCBase::CRegisteredTCInfo::CRegisteredTCInfo(const CRegisteredTCInfo& other)
++inline CTCBase::CRegisteredTCInfo::CRegisteredTCInfo(const CRegisteredTCInfo& other)
+     : AllocFunc(other.AllocFunc), DriverType(other.DriverType), Name(other.Name)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CTCBase::CRegisteredTCInfo const & a0) { return new CTCBase::CRegisteredTCInfo(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_operator_004d78c5.cpp b/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_operator_004d78c5.cpp
+index 729f971678..178269d3fa 100644
+--- a/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_operator_004d78c5.cpp
++++ b/rebuild/src/compiled/00/4d/CTCBaseCRegisteredTCInfo_operator_004d78c5.cpp
+@@ -25,10 +25,16 @@ public:
+         CCharString Name;                                 // +0x8
+     };
+ };
+-CTCBase::CRegisteredTCInfo& CTCBase::CRegisteredTCInfo::operator=(const CRegisteredTCInfo& other)
++inline CTCBase::CRegisteredTCInfo& CTCBase::CRegisteredTCInfo::operator=(const CRegisteredTCInfo& other)
+ {
+     AllocFunc = other.AllocFunc;
+     DriverType = other.DriverType;
+     Name = other.Name;
+     return *this;
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef class CTCBase::CRegisteredTCInfo & (CTCBase::CRegisteredTCInfo::*FunctionPtr)(class CTCBase::CRegisteredTCInfo const &);
++FunctionPtr AddressOfFunction() { return &CTCBase::CRegisteredTCInfo::operator=; }
++}
+diff --git a/rebuild/src/compiled/00/4e/CMultiStaticMeshEntryDef_CMultiStaticMeshEntryDef_004eb864.cpp b/rebuild/src/compiled/00/4e/CMultiStaticMeshEntryDef_CMultiStaticMeshEntryDef_004eb864.cpp
+index 41e2b3512f..9eed324329 100644
+--- a/rebuild/src/compiled/00/4e/CMultiStaticMeshEntryDef_CMultiStaticMeshEntryDef_004eb864.cpp
++++ b/rebuild/src/compiled/00/4e/CMultiStaticMeshEntryDef_CMultiStaticMeshEntryDef_004eb864.cpp
+@@ -17,7 +17,7 @@ class CMultiStaticMeshEntryDef : public CDefClassBase { public: // vtable 0x0124
+     CMultiStaticMeshEntryDef(const CMultiStaticMeshEntryDef& other);
+ };
+ 
+-CMultiStaticMeshEntryDef::CMultiStaticMeshEntryDef(const CMultiStaticMeshEntryDef& other)
++inline CMultiStaticMeshEntryDef::CMultiStaticMeshEntryDef(const CMultiStaticMeshEntryDef& other)
+     : CDefClassBase(other)
+ {
+     m_28 = other.m_28;
+@@ -25,4 +25,11 @@ CMultiStaticMeshEntryDef::CMultiStaticMeshEntryDef(const CMultiStaticMeshEntryDe
+     m_2d = other.m_2d;
+     m_30 = other.m_30;
+     m_34 = other.m_34;
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CMultiStaticMeshEntryDef const & a0) { return new CMultiStaticMeshEntryDef(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/4e/CPrizeScoreDef_CPrizeScoreDef_004edc9b.cpp b/rebuild/src/compiled/00/4e/CPrizeScoreDef_CPrizeScoreDef_004edc9b.cpp
+index c40369082b..5e2de0e023 100644
+--- a/rebuild/src/compiled/00/4e/CPrizeScoreDef_CPrizeScoreDef_004edc9b.cpp
++++ b/rebuild/src/compiled/00/4e/CPrizeScoreDef_CPrizeScoreDef_004edc9b.cpp
+@@ -19,7 +19,14 @@ class CPrizeScoreDef : public CDefClassBase { public:
+     CPrizeScoreDef(const CPrizeScoreDef& other);
+ };
+ 
+-CPrizeScoreDef::CPrizeScoreDef(const CPrizeScoreDef& other)
++inline CPrizeScoreDef::CPrizeScoreDef(const CPrizeScoreDef& other)
+     : CDefClassBase(other), Score(other.Score), Mult(other.Mult)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CPrizeScoreDef const & a0) { return new CPrizeScoreDef(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/51/CMapInfo_CMapInfo_005110b0.cpp b/rebuild/src/compiled/00/51/CMapInfo_CMapInfo_005110b0.cpp
+index 68b6d35482..8793dad64d 100644
+--- a/rebuild/src/compiled/00/51/CMapInfo_CMapInfo_005110b0.cpp
++++ b/rebuild/src/compiled/00/51/CMapInfo_CMapInfo_005110b0.cpp
+@@ -45,9 +45,16 @@ class CMapInfo { public:                                  // PDB CMapInfo, 0x48,
+     void SaveBinary(CDataOutputStream* s);
+ };
+ 
+-CMapInfo::CMapInfo(const CMapInfo& o)
++inline CMapInfo::CMapInfo(const CMapInfo& o)
+     : Area(o.Area), PMap(o.PMap), LevelName(o.LevelName), LevelScriptName(o.LevelScriptName), MapUID(o.MapUID), Used(o.Used),
+       Placed(o.Placed), Activated(o.Activated), Loading(o.Loading), LoadedOnPlayerProximity(o.LoadedOnPlayerProximity),
+       SerialiseScript(o.SerialiseScript), LevStamp(o.LevStamp), TngStamp(o.TngStamp), IsSea(o.IsSea)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CMapInfo const & a0) { return new CMapInfo(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/53/C2DBoxF_ContainsPoint_00535cd0.cpp b/rebuild/src/compiled/00/53/C2DBoxF_ContainsPoint_00535cd0.cpp
+index 4eec8c93fe..d36331b5f9 100644
+--- a/rebuild/src/compiled/00/53/C2DBoxF_ContainsPoint_00535cd0.cpp
++++ b/rebuild/src/compiled/00/53/C2DBoxF_ContainsPoint_00535cd0.cpp
+@@ -11,7 +11,13 @@
+ #include "engine/C2DVector.h"
+ #include "engine/C2DBoxF.h"
+ 
+-bool C2DBoxF::ContainsPoint(const C2DVector& point) const
++inline bool C2DBoxF::ContainsPoint(const C2DVector& point) const
+ {
+     return point.X >= TLX && point.X < BRX && point.Y >= TLY && point.Y < BRY;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef bool (C2DBoxF::*FunctionPtr)(class C2DVector const &) const;
++FunctionPtr AddressOfFunction() { return &C2DBoxF::ContainsPoint; }
++}
+diff --git a/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraYZInverted_005485b0.cpp b/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraYZInverted_005485b0.cpp
+index 2c23774b67..b6ca2690ca 100644
+--- a/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraYZInverted_005485b0.cpp
++++ b/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraYZInverted_005485b0.cpp
+@@ -1,4 +1,10 @@
+ // Leaf: ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+ // Naming (N3 S1_SIG2): one PDB (FableWin) ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ: a const bool getter over bool members.
+ class CUserProfileManager { public: char pad[0xc]; unsigned char UseNewProfileValues; char pad_lo[16-0xd]; bool blo; char pad_hi[208-(16+1)]; bool CameraYZInvertedNewProfile; bool IsCameraYZInverted() const; };
+-bool CUserProfileManager::IsCameraYZInverted() const { if(this->UseNewProfileValues) return this->CameraYZInvertedNewProfile; return this->blo; }
+\ No newline at end of file
++inline bool CUserProfileManager::IsCameraYZInverted() const { if(this->UseNewProfileValues) return this->CameraYZInvertedNewProfile; return this->blo; }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef bool (CUserProfileManager::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CUserProfileManager::IsCameraYZInverted; }
++}
+diff --git a/rebuild/src/compiled/00/54/CUserProfileManager_IsHUDTooltipEnabled_00548610.cpp b/rebuild/src/compiled/00/54/CUserProfileManager_IsHUDTooltipEnabled_00548610.cpp
+index e11c80a587..67f27d4a48 100644
+--- a/rebuild/src/compiled/00/54/CUserProfileManager_IsHUDTooltipEnabled_00548610.cpp
++++ b/rebuild/src/compiled/00/54/CUserProfileManager_IsHUDTooltipEnabled_00548610.cpp
+@@ -1,4 +1,10 @@
+ // Leaf: ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+ // Naming (N3 S1_SIG2): one PDB (FableWin) ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: a const bool getter over bool members.
+ class CUserProfileManager { public: char pad[0xc]; unsigned char UseNewProfileValues; char pad_lo[25-0xd]; bool blo; char pad_hi[217-(25+1)]; bool HUDTooltipEnabledNewProfile; bool IsHUDTooltipEnabled() const; };
+-bool CUserProfileManager::IsHUDTooltipEnabled() const { if(this->UseNewProfileValues) return this->HUDTooltipEnabledNewProfile; return this->blo; }
+\ No newline at end of file
++inline bool CUserProfileManager::IsHUDTooltipEnabled() const { if(this->UseNewProfileValues) return this->HUDTooltipEnabledNewProfile; return this->blo; }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef bool (CUserProfileManager::*FunctionPtr)() const;
++FunctionPtr AddressOfFunction() { return &CUserProfileManager::IsHUDTooltipEnabled; }
++}
+diff --git a/rebuild/src/compiled/00/58/CTCHaste_SetActionSpeedMultiplier_005812ae.cpp b/rebuild/src/compiled/00/58/CTCHaste_SetActionSpeedMultiplier_005812ae.cpp
+index 6c3518aa6d..84dd86dac0 100644
+--- a/rebuild/src/compiled/00/58/CTCHaste_SetActionSpeedMultiplier_005812ae.cpp
++++ b/rebuild/src/compiled/00/58/CTCHaste_SetActionSpeedMultiplier_005812ae.cpp
+@@ -19,8 +19,14 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCHaste.h"
+ 
+-void CTCHaste::SetActionSpeedMultiplier(void* key, float multiplier)
++inline void CTCHaste::SetActionSpeedMultiplier(void* key, float multiplier)
+ {
+     Multipliers.insert(std::map<void*, float>::value_type(key, multiplier));
+     UpdateActionSpeedMultiplier();
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CTCHaste::*FunctionPtr)(void *, float);
++FunctionPtr AddressOfFunction() { return &CTCHaste::SetActionSpeedMultiplier; }
++}
+diff --git a/rebuild/src/compiled/00/5b/CAnimInit_CAnimInit_005b33f4.cpp b/rebuild/src/compiled/00/5b/CAnimInit_CAnimInit_005b33f4.cpp
+index 12c5a48e9c..3e704dc03b 100644
+--- a/rebuild/src/compiled/00/5b/CAnimInit_CAnimInit_005b33f4.cpp
++++ b/rebuild/src/compiled/00/5b/CAnimInit_CAnimInit_005b33f4.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CANIMINIT_CTOR_OUTOFLINE
+ #include "engine/CAnimInit.h"
+ 
+-CAnimInit::CAnimInit(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode updateMode, bool looping, unsigned long flags, long priority)
++inline CAnimInit::CAnimInit(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode updateMode, bool looping, unsigned long flags, long priority)
+ {
+     Init(type, typeFlags, anim, updateMode, looping, flags, priority);
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(unsigned char a0, unsigned long a1, long a2, enum EAnimUpdateMode a3, bool a4, unsigned long a5, long a6) { return new CAnimInit(a0, a1, a2, a3, a4, a5, a6); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/5b/CEngineTextureMorph_CEngineTextureMorph_005bb9fa.cpp b/rebuild/src/compiled/00/5b/CEngineTextureMorph_CEngineTextureMorph_005bb9fa.cpp
+index bcd05e3ebf..59fcf27839 100644
+--- a/rebuild/src/compiled/00/5b/CEngineTextureMorph_CEngineTextureMorph_005bb9fa.cpp
++++ b/rebuild/src/compiled/00/5b/CEngineTextureMorph_CEngineTextureMorph_005bb9fa.cpp
+@@ -27,7 +27,14 @@ public:
+     long MorphID;                                         // +0x4
+     std::vector<CCompositeBlendDesc> Blends;              // +0x8
+ };
+-CEngineTextureMorph::CEngineTextureMorph(const CEngineTextureMorph& other)
++inline CEngineTextureMorph::CEngineTextureMorph(const CEngineTextureMorph& other)
+     : OriginalTextureIndex(other.OriginalTextureIndex), MorphID(other.MorphID), Blends(other.Blends)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CEngineTextureMorph const & a0) { return new CEngineTextureMorph(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/5b/stdpairCWideStringlong_pair_005b12f4.cpp b/rebuild/src/compiled/00/5b/stdpairCWideStringlong_pair_005b12f4.cpp
+index cf99fd26ac..03a4cdcd10 100644
+--- a/rebuild/src/compiled/00/5b/stdpairCWideStringlong_pair_005b12f4.cpp
++++ b/rebuild/src/compiled/00/5b/stdpairCWideStringlong_pair_005b12f4.cpp
+@@ -9,6 +9,13 @@ template<> struct pair<CWideString, long> {
+     long second;
+     pair(const pair& other);
+ };
+-pair<CWideString, long>::pair(const pair& other)
++inline pair<CWideString, long>::pair(const pair& other)
+     : first(other.first), second(other.second) {}
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(struct std::pair<class CWideString, long> const & a0) { return new std::pair<class CWideString, long>(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/63/CThingFilterOverlappingCircle_operator_0063ef50.cpp b/rebuild/src/compiled/00/63/CThingFilterOverlappingCircle_operator_0063ef50.cpp
+index d824aa7ee6..2810342713 100644
+--- a/rebuild/src/compiled/00/63/CThingFilterOverlappingCircle_operator_0063ef50.cpp
++++ b/rebuild/src/compiled/00/63/CThingFilterOverlappingCircle_operator_0063ef50.cpp
+@@ -40,10 +40,16 @@ inline bool OverlapsFootprint(const C3DVector& pos, const CTCPhysicsBase* physic
+     return false;
+ }
+ 
+-bool CThingFilter_OverlappingCircle::operator()(const CThing& test_thing) const
++inline bool CThingFilter_OverlappingCircle::operator()(const CThing& test_thing) const
+ {
+     const CTCPhysicsBase* physics = test_thing.GetPhysicsTC();
+     if (physics)
+         return OverlapsFootprint(physics->GetMapwhoPosition(), physics, SpherePos, Radius);
+     return false;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef bool (CThingFilter_OverlappingCircle::*FunctionPtr)(class CThing const &) const;
++FunctionPtr AddressOfFunction() { return &CThingFilter_OverlappingCircle::operator(); }
++}
+diff --git a/rebuild/src/compiled/00/64/CEnginePrimitiveLight_CEnginePrimitiveLight_00642000.cpp b/rebuild/src/compiled/00/64/CEnginePrimitiveLight_CEnginePrimitiveLight_00642000.cpp
+index 20cc937650..213caf41bf 100644
+--- a/rebuild/src/compiled/00/64/CEnginePrimitiveLight_CEnginePrimitiveLight_00642000.cpp
++++ b/rebuild/src/compiled/00/64/CEnginePrimitiveLight_CEnginePrimitiveLight_00642000.cpp
+@@ -46,7 +46,7 @@ struct CEnginePrimitiveLight : CEnginePrimitive {
+                           float spotRadius, EEngineInterpolationSet interpolationSet, unsigned long lightingChannelMask);
+ };
+ 
+-CEnginePrimitiveLight::CEnginePrimitiveLight(unsigned __int64 handle, const C3DVector& worldPos,
++inline CEnginePrimitiveLight::CEnginePrimitiveLight(unsigned __int64 handle, const C3DVector& worldPos,
+                                              const CRGBColour& colour, float radius, float spotRadius,
+                                              EEngineInterpolationSet interpolationSet, unsigned long lightingChannelMask)
+     : CEnginePrimitive(0x0f, interpolationSet)           // ENGINE_PRIMITIVE_LIGHT
+@@ -56,4 +56,11 @@ CEnginePrimitiveLight::CEnginePrimitiveLight(unsigned __int64 handle, const C3DV
+     , SpotRadius(spotRadius)
+     , LightingChannelMask(lightingChannelMask)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(unsigned __int64 a0, class C3DVector const & a1, class CRGBColour const & a2, float a3, float a4, enum EEngineInterpolationSet a5, unsigned long a6) { return new CEnginePrimitiveLight(a0, a1, a2, a3, a4, a5, a6); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp b/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
+index d7da7d6427..09ea8588ca 100644
+--- a/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOfGroup_CAnimFilterOfGroup_0073e8f0.cpp
+@@ -34,9 +34,16 @@ class CAnimFilterOfGroup { public:
+     CAnimFilterOfGroup(const CCharString& name);
+ };
+ 
+-CAnimFilterOfGroup::CAnimFilterOfGroup(const CCharString& name)
++inline CAnimFilterOfGroup::CAnimFilterOfGroup(const CCharString& name)
+     : Group()
+ {
+     Group = name;
+     GroupCRC = CCRC::Calc(0, name.GetPString(), name.GetLength());
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CCharString const & a0) { return new CAnimFilterOfGroup(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/7d/CCardDef_CCardDef_007d7a00.cpp b/rebuild/src/compiled/00/7d/CCardDef_CCardDef_007d7a00.cpp
+index 8cd629e62f..a5f860dfeb 100644
+--- a/rebuild/src/compiled/00/7d/CCardDef_CCardDef_007d7a00.cpp
++++ b/rebuild/src/compiled/00/7d/CCardDef_CCardDef_007d7a00.cpp
+@@ -44,7 +44,14 @@ class CCardDef : public CCardDefBase { public:                // vtable 0x01243A
+ };
+ #pragma pack(pop)
+ 
+-CCardDef::CCardDef()
++inline CCardDef::CCardDef()
+     : CCardDefBase()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CCardDef(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/7d/CPrizeScoreDef_CPrizeScoreDef_007d10c0.cpp b/rebuild/src/compiled/00/7d/CPrizeScoreDef_CPrizeScoreDef_007d10c0.cpp
+index 55084e2fdd..a15487856e 100644
+--- a/rebuild/src/compiled/00/7d/CPrizeScoreDef_CPrizeScoreDef_007d10c0.cpp
++++ b/rebuild/src/compiled/00/7d/CPrizeScoreDef_CPrizeScoreDef_007d10c0.cpp
+@@ -30,6 +30,13 @@ public:
+     float Score;                                          // +0x28
+     long Mult;                                            // +0x2c
+ };
+-CPrizeScoreDef::CPrizeScoreDef()
++inline CPrizeScoreDef::CPrizeScoreDef()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CPrizeScoreDef(); }
++#pragma inline_depth()
++}

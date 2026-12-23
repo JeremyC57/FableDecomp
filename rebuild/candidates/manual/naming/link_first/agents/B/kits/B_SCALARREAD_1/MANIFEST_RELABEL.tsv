@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00452335	CPersistTraits<CDefIndex>	TransferBinaryIn	TransferBinaryIn_00452335	_unattributed
+004522f4	CPersistContext	Transfer<CDefIndex>	PersistTransfer_004522f4	_global
+004e8997	CPersistContext	TransferVector<CDefIndex>	TransferBinary_004e8997	CPersistContext

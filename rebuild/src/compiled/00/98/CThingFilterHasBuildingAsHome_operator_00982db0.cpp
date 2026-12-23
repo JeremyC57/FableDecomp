@@ -1,15 +1,11 @@
-// CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature& creature) const -- whether a creature-definition word (+0xe0 -> +0xc4) equals the filter's value (a second functor of the HasBuildingAsHome shape; propagated label)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00982DB0, length 23 bytes.
-// Leaf: ??RCThingFilter_HasBuildingAsHome
-// Callees: the creature's definition getter @ 0x00662000 (`mov eax,[ecx+0E0h] ; mov eax,[eax+0C4h]`, a CThingCreatureBase
-// accessor; manifest "CPixelShader::CountReferences" is propagated).
-// Identity: the catalog label is propagated (the real HasBuildingAsHome is 0x00733020); no direct callers were found, so
-// the class name is kept as catalogued.
-// Layout (local model): the filter's value (long) at +0.
-// Shape: `this` kept in esi across the call; `return creature.f() == m_value;` as `sub eax,[esi] ; neg ; sbb ; inc`.
-// Name fix (NF93, round 8, q11293): 0x00662000 is CThingCreatureBase::GetCreatureType() const (Ego_r.pdb 0x0053CE50 / FableWin.pdb 0x01D9A450
-//   ?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ), not a made-up CThingAICreature::GetDefinitionValue: the local
-//   CThingAICreature model replaced by the shared engine/CThingAICreature.h with engine/CThingCreatureBase.h's CREATURETYPE opt-in.
+// CThingFilter_IsCreatureType::operator()(const CThingCreatureBase& test_thing) const -- whether the creature's type is the filter's
+// Leaf: ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00982DB0, 23 bytes; no code refers to it.
+// Callee: CThingCreatureBase::GetCreatureType() const 0x00662000 (Ego_r.pdb 0x0053CE50 / FableWin.pdb 0x01D9A450).
+// Identity: Ego_d.pdb and FableWin.pdb have ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z, a compare of GetCreatureType with the
+//   filter's one member. Both have it in ai_state_group_opinion_reaction_behaviours.obj, and in retail it stands directly before that object's
+//   functions (0x00982DD0 HeroImitationPlayIsRunnable). Was CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature&), a copied label.
+// Pick-any form: the shared header defines operator() in the class, so the copy is pick-any, as retail's is.
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
@@ -20,14 +16,13 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
-#include "engine/CThingAICreature.h"                // GetCreatureType 0x00662000 through CThingCreatureBase (CREATURETYPE opt-in)
+#include "engine/CThingFilter_IsCreatureType.h"
 
-class CThingFilter_HasBuildingAsHome { public:
-    long m_value;                               // +0x00
-    bool operator()(const CThingAICreature& creature) const;
-};
-
-bool CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature& creature) const
+namespace {
+// Fidelity: scaffolding, not retail: the address of the class-inline operator(), so this unit emits it out of line. Internal to this unit.
+typedef bool (CThingFilter_IsCreatureType::*TIsCreatureTypeCall)(const CThingCreatureBase&) const;
+TIsCreatureTypeCall ReferenceIsCreatureTypeCall()
 {
-    return creature.GetCreatureType() == m_value;
+    return &CThingFilter_IsCreatureType::operator();
+}
 }

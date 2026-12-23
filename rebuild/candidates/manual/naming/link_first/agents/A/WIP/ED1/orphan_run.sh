@@ -1,5 +1,5 @@
 # orphan_run.sh KIT KEEPFOLDER : gate step 3d with the repository's orphan_check.py on this worktree with the kit's edits and tables applied; private copy of the symbol cache; tree restored afterwards
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; cd "$W" || exit 1; K=$KITS/$1; E=$KEEP/$2; T=tools/decomp_pipeline/linux_lane/lane_tools; O=$(mktemp -d "$L/orphan_$1.XXXXXX"); bash $KEEP/restore.sh
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1; cd "$W" || exit 1; K=$KITS/$1; E=$KEEP/$2; T=tools/decomp_pipeline/linux_lane/lane_tools; O=$(mktemp -d "$L/orphan_$1.XXXXXX"); bash $KEEP/restore.sh
 export ORPHAN_CACHE=$L/orphan_cache_own; mkdir -p "$ORPHAN_CACHE"; cp -ru $S/orphan_cache/. "$ORPHAN_CACHE/"
 git show HEAD:rebuild/oracles/self_symbols.tsv > "$O/self.tsv"; git show HEAD:rebuild/oracles/reloc_bindings.tsv > "$O/bind.tsv"
 git apply $E/edits.patch || exit 1; [ -s $E/CATALOG_EDITS.tsv ] && python3 $KEEP/cat_apply.py $E/CATALOG_EDITS.tsv

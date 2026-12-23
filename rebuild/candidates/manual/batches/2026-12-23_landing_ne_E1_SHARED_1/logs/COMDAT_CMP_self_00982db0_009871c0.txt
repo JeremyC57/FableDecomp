@@ -1,0 +1,7 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	6405d4329b396d5b0a65a8b137e1cad52ba882e2	6405d4329b396d5b0a65a8b137e1cad52ba882e2	same
+relocs	1	1	same
+  reloc	+8	type 20	?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ
+IDENTICAL

@@ -1,0 +1,39 @@
+INLINE	004159b0	Ego_r: main_game_component.obj; FableWin: main_game_component.obj	??0CGameEvent@@QAE@J@Z	place 0047d21c in tc_in_game_menu.obj (Ego_r)
+INLINE	004159e0	Ego_d: main_game_component.obj; Ego_r: main_game_component.obj; FableWin: main_game_component.obj	?AddUBYTE@CGameEvent@@QAEXE@Z	place 0048dd94 in subtitle_renderer.obj (Ego_r)
+INLINE	00415bf0	Ego_d: main_game_component.obj; Ego_r: main_game_component.obj; FableWin: main_game_component.obj	?GetHeight@CSurface@@QBEKXZ	place 009f36e0 in lib_surface.obj (Ego_r)
+INLINE	00419220	Ego_d: main_game_component.obj; Ego_r: main_game_component.obj; FableWin: main_game_component.obj	??0CGameEventPackage@@QAE@XZ	place 009f1a80 in lib_game_event.obj (Ego_r)
+LOOK	0041c850	FableWin: ui_manager.obj	??0CPixelFormat@@QAE@JJJJ@Z
+INLINE	0041c930	Ego_d: thing_object.obj; Ego_r: creature_action_base.obj; FableWin: thing_object.obj	??0CSoundInit@@QAE@XZ	place 005e5f30 in tc_quest_completion_ui.obj (Ego_r)
+INLINE	00429880	Ego_d: ui_component.obj; FableWin: ui_component.obj	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ	place 00570332 in tc_inventory_experience.obj (FableWin)
+INLINE	00429e29	Ego_r: ui_manager.obj; FableWin: ui_manager.obj	??0CUIState@NUISystem@@QAE@ABV01@@Z	place 005331a0 in ui_component.obj (Ego_r)
+INLINE	0042be50	Ego_r: ui_manager.obj; FableWin: tc_in_game_menu.obj	??0CAction@NUISystem@@QAE@XZ	place 00544c10 in ui_spell_container_list.obj (Ego_r)
+INLINE	00434840	Ego_d: subtitle_renderer.obj; Ego_r: display_engine.obj; FableWin: subtitle_renderer.obj	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+INLINE	004348d0	Ego_d: subtitle_renderer.obj; Ego_r: display_engine.obj; FableWin: subtitle_renderer.obj	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+INLINE	00436560	Ego_r: display_engine.obj; FableWin: subtitle_renderer.obj	??0CFadeInFadeOutBase@@QAE@XZ	place 00434e10 in display_engine.obj (FableWin)
+INLINE	0044c32d	FableWin: definition_manager.obj	??0CCreatureStatsDef@@QAE@XZ	place 006765a0 in creature_def.obj (FableWin)
+LOOK	0046f6af	Ego_r: definition_manager.obj; FableWin: definition_manager.obj	??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z
+LOOK	0046f6dc	Ego_r: definition_manager.obj; FableWin: definition_manager.obj	??0CLensFlareElementDef@@QAE@ABV0@@Z
+INLINE	0047cfee	FableWin: tc_in_game_menu.obj	?SetAsStarting3DRendering@CWorld@@QAEXXZ	place 004a3740 in world.obj (FableWin)
+INLINE	00485cf1	Ego_r: tc_in_game_menu.obj; FableWin: tc_in_game_menu.obj	??1CPersistContextReadSection@@QAE@XZ	place 005253f0 in thing_manager.obj (Ego_r)
+INLINE	0048db13	Ego_d: subtitle_renderer.obj; Ego_r: subtitle_renderer.obj; FableWin: subtitle_renderer.obj	?IsPerformingRegionLoad@CWorld@@QBE_NXZ	place 005e78f0 in tc_quest_completion_ui.obj (Ego_r)
+INLINE	0048db35	Ego_d: subtitle_renderer.obj; FableWin: subtitle_renderer.obj	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ	place 006286f0 in movie_player_helper.obj (FableWin)
+INLINE	004979a0	Ego_d: progress_debug_display.obj; FableWin: progress_debug_display.obj	??1CRenderTarget@@UAE@XZ	place 009faf70 in lib_texture.obj (FableWin)
+INLINE	004c3090	Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngin	place 006992a0 in game_camera_manager.obj (Ego_r)
+LOOK	004c3120	Ego_r: tc_graphic_appearance.obj; FableWin: tc_graphic_appearance.obj	??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFont
+LOOK	004d6c66	Ego_r: tc_register.obj; FableWin: tc_register.obj	??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z
+LOOK	004d78c5	Ego_r: tc_register.obj; FableWin: tc_register.obj	??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z
+LOOK	004eb864	Ego_r: tc_register.obj; FableWin: tc_register.obj	??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z
+LOOK	004edc9b	Ego_r: tc_register.obj; FableWin: tc_register.obj	??0CPrizeScoreDef@@QAE@ABV0@@Z
+LOOK	005110b0	Ego_r: world_map.obj; FableWin: world_map.obj	??0CMapInfo@@QAE@ABV0@@Z
+LOOK	00535cd0	Ego_d: thing_search_filters.obj; Ego_r: thing_search_filters.obj; FableWin: thing_search_filters.obj	?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z
+OWN OBJECT ONLY	005485b0	Ego_d: ui_frontend_manager.obj; FableWin: ui_frontend_manager.obj	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+OWN OBJECT ONLY	00548610	FableWin: player_gui_draw_modules.obj	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+INLINE	005812ae	Ego_d: creature_action_base.obj; Ego_r: creature_action_base.obj; FableWin: creature_action_base.obj	?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z	place 006a02b0 in creature_action_use.obj (Ego_r)
+NONE	005b12f4		??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z
+INLINE	005b33f4	FableWin: thing_creature_base.obj	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z	place 0070b4d0 in tc_animation_complex.obj (FableWin)
+INLINE	005bb9fa	FableWin: tc_hero_attachable_appearance_modifiers.obj	??0CEngineTextureMorph@@QAE@ABV0@@Z	place 006ca8c0 in tc_appearance_base.obj (FableWin)
+INLINE	0063ef50	Ego_r: thing_creature_base.obj; FableWin: thing_creature_base.obj	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z	place 007512e0 in tc_explosion.obj (Ego_r)
+LOOK	00642000	Ego_d: tc_light.obj; FableWin: tc_light.obj	??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngi
+INLINE	0073e8f0	Ego_d: creature_action.obj; FableWin: creature_action.obj	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	place 0073ec70 in tc_creature_mode_manager.obj (FableWin)
+OWN OBJECT ONLY	007d10c0	FableWin: tc_register.obj	??0CPrizeScoreDef@@QAE@XZ
+LOOK	007d7a00	FableWin: tc_register.obj	??0CCardDef@@QAE@XZ

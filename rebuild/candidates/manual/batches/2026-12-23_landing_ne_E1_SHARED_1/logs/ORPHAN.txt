@@ -1,0 +1,9 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14113 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 62 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 64 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 62 hits (2 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared

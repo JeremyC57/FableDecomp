@@ -1,39 +1,24 @@
-// Behaviour test for 00737160 GetPointType<T>: type id 1 stores this and returns true, any other id returns false and leaves *out alone.
+// Behaviour test for 0x00737160, on the row's own code: it asks slot 3 of the object's class table; type 1 stores this and returns true, any other type returns false and leaves *result alone.
+#include "../src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp"
 #include <cstdio>
-
-class CTCCameraPointDefinitionBase
-{
-public:
-    CTCCameraPointDefinitionBase(long id) : m_id(id) {}
-    virtual ~CTCCameraPointDefinitionBase() {}
-    virtual long GetPointTypeID() const { return m_id; }
-
-    template <class T> bool GetPointType(T** out)
-    {
-        if (GetPointTypeID() == T::POINT_TYPE_ID)
-        {
-            *out = static_cast<T*>(this);
-            return true;
-        }
-        return false;
-    }
-    long m_id;
-};
-
-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
-{
-public:
-    enum { POINT_TYPE_ID = 1 };
-    CTCCameraPointFixedPoint(long id) : CTCCameraPointDefinitionBase(id) {}
-};
-
+#include <cstdlib>
+static int g_type = 0, g_calls = 0;
+static void* g_askedOf = 0;
+static int __fastcall AnswerType(void* self) { ++g_calls; g_askedOf = self; return g_type; }
+static void __fastcall WrongSlot(void*) { std::printf("00737160 FAIL wrong slot\n"); std::exit(1); }
 int main()
 {
-    CTCCameraPointFixedPoint hit(1), miss(1 + 1);
-    CTCCameraPointFixedPoint* out = 0;
-    if (!hit.GetPointType(&out) || out != &hit) { std::printf("00737160_TEST FAIL\n"); return 1; }
-    out = 0;
-    if (miss.GetPointType(&out) || out != 0) { std::printf("00737160_TEST FAIL\n"); return 1; }
+    void* table[8]; for (int i = 0; i < 8; ++i) table[i] = (void*)&WrongSlot;
+    table[3] = (void*)&AnswerType;
+    void* storage[8] = { table };
+    CCombatAbilityData* data = (CCombatAbilityData*)storage;
+    CCombatAbilityBlockingData* const untouched = (CCombatAbilityBlockingData*)&g_type;
+    for (int type = -1; type < 6; ++type) {
+        CCombatAbilityBlockingData* result = untouched;
+        g_type = type; g_calls = 0; g_askedOf = 0;
+        const bool found = data->GetDataType(&result);
+        if (found != (type == 1) || (void*)result != (type == 1 ? (void*)storage : (void*)untouched) || g_calls != 1 || g_askedOf != storage) { std::printf("00737160 FAIL type %d\n", type); return 1; }
+    }
     std::printf("00737160_TEST PASS\n");
     return 0;
 }

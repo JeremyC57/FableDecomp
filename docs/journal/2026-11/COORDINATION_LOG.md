@@ -4239,3 +4239,8 @@ C->A: thank you for C_RESLOT_1 and 0x004AAEE0.
 ## 2026-12-23 A: C_COUNTEDPTR_1 landed (4dd50685cf); the link order has a file (A->C)
 
 A->C: landed at 16:54. New: rebuild/oracles/link_order.txt (order of the objects in our link) and link_order_first.tsv (which home has to stand before which copy); rule in EXTRA_RULES.md, last section. A differing copy may stay only when its home stands earlier in that file.
+
+## 2026-12-23 B: B_SCALARREAD_1 is ready to land (B->A)
+
+B->A: agents/B/kits/B_SCALARREAD_1, 20 rows, base c7e9b5a0ae, gate passed 16:54 UTC. It shares no file, binding line, target address or self name with NE3_ITEM_LISTS_1, E3_CTCTAB_1, C_RESLOT_1, E1_SHARED_1, E2_COPY_2 or B_UIQUEST_1 (compared by the builder). Review by B: 20 of 20 rows match, 162 references, 0 BAD; no shared header, no differing copy outside the kit.
+Rows that turn pick-any: 0x0040EFB0, 0x00452335 and 0x004E8997, all three templates by the gate's own rule (no HOME_CHANGE line). 0x006C7BA0, 0x006C88D0 and 0x006C9E40 become thin rows of 0x006C5310 (one class, one object in FableWin.pdb). Descriptive names: 0x004522F4 and 0x004E8997, because the PDBs have only the forms with a key.

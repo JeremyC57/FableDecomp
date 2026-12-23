@@ -14,3 +14,27 @@ ok  00c0a300 '    CDebugBreak();\n' -> '' | fails
 ok  00c0a300 'return 0;' -> 'return 1;' | fails
 ok  00c0a300 '        if (g_pfnAssertHook)\n' -> '' | fails
 ok  00c0a300 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails
+ok  00c0a300 '<< "\\n"' -> '<< ""' | fails
+ok  00c0a1b0 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails
+ok  00c0a1b0 '        Add(item);\n' -> '' | fails
+ok  00c0a1b0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n ' | fails
+ok  00c0a660 ': PKCTRUnkeyedList<CStreamSoundBank>(&m_tree), m_t' -> ': PKCTRUnkeyedList<CStreamSoundBank>(&m_tree), m_t' | fails
+ok  00c0a660 ': PKCTRUnkeyedList<CStreamSoundBank>(&m_tree), m_t' -> ': PKCTRUnkeyedList<CStreamSoundBank>(0), m_tree(al' | fails
+ok  00c0a160 '    virtual ~CSoundSystemList() { }' -> '    virtual ~CSoundSystemList() { m_tree.~PKCTRRed' | fails
+ok  00c0a160 '    virtual ~CSoundSystemList() { }' -> '    virtual ~CSoundSystemList() { operator delete(' | fails
+ok  00c0a470 '    virtual ~CSoundSystemList() { }' -> '    virtual ~CSoundSystemList() { operator delete(' | fails
+ok  00c09db0 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { operator delete(' | fails
+ok  00c09db0 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { ((long*)this)[2]' | fails
+ok  00c0a530 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { operator delete(' | fails
+ok  00c09e40 'm_pImpl->MorphToArray(' -> 'm_pImpl->MorphToTree(' | fails
+ok  00c09e50 'm_pImpl->MorphToTree(' -> 'm_pImpl->MorphToArray(' | fails
+ok  00c09e60 'm_pImpl->Find(' -> 'm_pImpl->FindByKey(' | fails
+ok  00c09ea0 'm_pImpl->Add(' -> 'm_pImpl->Remove(' | fails
+ok  00c09ec0 'm_pImpl->GetFirst(' -> 'm_pImpl->GetLast(' | fails
+ok  00c09ed0 'm_pImpl->GetLast(' -> 'm_pImpl->GetFirst(' | fails
+ok  00c09ee0 'GetItemByIndex(index' -> 'GetItemByIndex(index + 1' | fails
+ok  00c09f00 'm_pImpl->GetCount()' -> 'm_pImpl->GetCount() + 1' | fails
+ok  00c09ef0 'Reserve(count)' -> 'Reserve(0)' | fails
+ok  00c09f10 '{ ++g_nBase; }' -> '{ ++g_nBase; operator delete(this); }' | fails
+ok  00c098d0 'PKCTRList<T>::~PKCTRList()\n{\n' -> 'PKCTRList<T>::~PKCTRList()\n{\n    m_pImpl = 0;\n' | fails
+39 wrong bodies; 0 not caught; rows without one: []

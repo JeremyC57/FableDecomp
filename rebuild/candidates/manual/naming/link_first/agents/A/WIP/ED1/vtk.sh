@@ -1,7 +1,7 @@
 #!/bin/bash
 # vtk.sh KIT OBJDIR [write] : vtgate2 on every new object with a class table, against the name tables as the KIT leaves them (gate step 6, which the pre-check skips).
 # A row with a VT_ACCEPT line must give its recorded verdict; `write` makes the records (logs/vt_<a>.expected, logs/vtnortti_<a>.txt). Works on links in $L/vtk only.
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; cd $W; K=$KITS/$1; O=$2; X=$L/vtk; R=$W; C=$R/tools/decomp_pipeline/linux_lane/lane_tools/coordinator
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1; cd $W; K=$KITS/$1; O=$2; X=$L/vtk; R=$W; C=$R/tools/decomp_pipeline/linux_lane/lane_tools/coordinator
 rm -rf "${X:?}"; mkdir -p $X/w/rebuild/oracles
 for p in $(ls -A | grep -vxE 'rebuild|\.git'); do ln -s "$R/$p" "$X/w/$p"; done; for p in $(ls rebuild | grep -vx oracles); do ln -s "$R/rebuild/$p" "$X/w/rebuild/$p"; done; for p in $(ls rebuild/oracles | grep -vx reloc_bindings.tsv); do ln -s "$R/rebuild/oracles/$p" "$X/w/rebuild/oracles/$p"; done
 python3 - $K $X <<'P'

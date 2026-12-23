@@ -1,5 +1,4 @@
 address	name	evidence
-004133a0	ScalarDeletingDestructor_004133a0	generated link-only: deleting destructor that calls ~CCharString on this; class open
 004509f8	ScalarDeletingDestructor_004509f8	generated link-only: deleting destructor that calls ~CCharString on this; class open
 004b75e0	ScalarDeletingDestructor_004b75e0	generated link-only: deleting destructor that calls ~CCharString on this; class open
 004b77e0	ScalarDeletingDestructor_004b77e0	generated link-only: deleting destructor that calls ~CCharString on this; class open

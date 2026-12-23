@@ -1,55 +1,23 @@
+// Behaviour test for 0x006F8FA0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
+#include "../src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp"
 #include <cstdio>
-
-class CLandscapeBackgroundPatch { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CLandscapeBackgroundPatch* g_last_dtor = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self)
-{
-    g_last_dtor = self;
-    self->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
-
+#include <cstdlib>
+static int g_destroyed = 0, g_freed = 0;
+static void* g_destroyedAt = 0;
+static void* g_freedAt = 0;
+static void* g_watched = 0;
+CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
+void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
+static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_006f8fa0(object, 0, flags); }
 int main()
 {
-    CLandscapeBackgroundPatch a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CLandscapeBackgroundPatch b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    long storage[2] = { 1, 2 };
+    g_watched = storage;
+    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("006f8fa0 FAIL flags 0\n"); return 1; }
+    g_destroyedAt = 0;
+    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("006f8fa0 FAIL flags 2\n"); return 1; }
+    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("006f8fa0 FAIL flags 3\n"); return 1; }
+    if (storage[0] != 1 || storage[1] != 2) { std::printf("006f8fa0 FAIL storage\n"); return 1; }
     std::printf("CLandscapeBackgroundPatch_006f8fa0_TEST PASS\n");
     return 0;
 }

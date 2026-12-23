@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp: new local class CTCCameraPointScripted (no shared header)
+NOTE	rebuild/tests/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0_test.cpp: new local class CTCCameraPointScripted (no shared header)
+NOTE	rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp: new local class CTCCameraPointFixedDolly (no shared header)
+NOTE	rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0_test.cpp: new local class CTCCameraPointFixedDolly (no shared header)
+NOTE	rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0.cpp: new local class CTCCameraPointTrack (no shared header)
+NOTE	rebuild/tests/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b9f0_test.cpp: new local class CTCCameraPointTrack (no shared header)

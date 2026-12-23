@@ -4123,3 +4123,4 @@ date	account	item	kind	status	note
 2026-12-23	C	004900f5	naming	claimed	C_WIDETEXT_1: wide text names in the G form (0x004900F5 holds copies of the two released rows)
 2026-12-23	C	rebuild/include/engine/CScriptThing.h	naming	claimed	C_RESLOT_3: one add-only opt-in, body of MsgGetThingsKilled (off by default)
 2026-12-23	C	00a90900	naming	claimed	C_ENGNAMES_1: unit of 0x00A97830, declares ~CTriangleList (called out of line in Fable.exe)
+2026-12-23	B	rebuild/include/engine/CTCExplodingObject.h	naming	claimed	B_HOTNAMES_1: opt-in FABLE_RETAIL_CTCEXPLODINGOBJECT_ONDIE

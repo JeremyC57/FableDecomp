@@ -1,9 +1,10 @@
 #!/bin/bash
+[ $# = 3 ] && [[ "$1" == E3_* ]] || { echo "usage: tabkit.sh E3_KIT ROWSFILE TEXTDIR"; exit 1; }
 # tabkit.sh KIT ROWSFILE TEXTDIR : (ED3) prep and build of a kit that only changes class tables: TEXTDIR/<addr>.cpp are the finished row texts (snapshot already checked against HEAD), no name changes, --model for all rows
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED3.env; export WINEPREFIX=$S/wine/prefix2; cd $W || exit 1; T=tools/decomp_pipeline/linux_lane/lane_tools; k=$1; D=$KEEP/$k; mkdir -p $D
 exec 9>$L/tabkit.lock; flock -n 9 || { echo "## another tabkit.sh runs"; exit 1; }
 [ -z "$(git status --porcelain -- rebuild)" ] || { echo "## not clean"; exit 1; }; [ $(df -m /tmp | tail -1 | awk '{print $4}') -gt 5000 ] || { echo "## disk"; exit 1; }
-[ "$2" -ef $D/rows.txt ] || cp $2 $D/rows.txt; rm -rf "${KITS:?}/$k"
+[ "$2" -ef $D/rows.txt ] || cp $2 $D/rows.txt; [ ! -d "$KITS/$k" ] || mv "$KITS/$k" "$L/old_${k}_$(date +%s)"
 python3 - $D <<'P' || exit 1
 import sys,re,os
 D=sys.argv[1]; own={}
