@@ -1,0 +1,54 @@
+ok  00c1ec60 row 'return g_EmptyCString;' -> 'static long other; return *reinterpret_cast<const CString*>(' FAIL
+ok  00c1edc0 row 'return -1' -> 'return 0' FAIL
+ok  00c1edd0 row 'return -1' -> 'return 1' FAIL
+ok  00c1f690 row '&m_hash' -> '&m_table' FAIL
+ok  00c1f690 row 'return &m_hash' -> 'return *(void**)&m_hash' FAIL
+ok  00c1f6a0 row '&m_hash' -> '&m_table' FAIL
+ok  00c1f6a0 row 'return &m_hash' -> 'return *(void**)&m_hash' FAIL
+ok  00c1f770 row '&m_key' -> '&m_table' FAIL
+ok  00c1f770 row 'return &m_key' -> 'return *(void**)&m_key' FAIL
+ok  00c1f780 row '&m_key' -> '&m_table' FAIL
+ok  00c1f780 row 'return &m_key' -> 'return *(void**)&m_key' FAIL
+ok  00c1f6b0 row 'return &m_table' -> 'return 0' FAIL
+ok  00c1f6b0 row 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' FAIL
+ok  00c1f790 row 'return &m_table' -> 'return 0' FAIL
+ok  00c1f790 row 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' FAIL
+ok  00c1f6c0 row 'return 2' -> 'return 3' FAIL
+ok  00c1f7a0 row 'return 1' -> 'return 2' FAIL
+ok  00c1fea0 hdr '// slot 8: 0x00C1FEB0; no declared' -> 'virtual ~CHashedItem() { m_hash = 0; } // slot 8: 0x00C1FEB0' FAIL
+ok  00c1fea0 hdr '// slot 8: 0x00C1FEB0; no declared' -> 'virtual ~CHashedItem() { m_table.m_pEntry = 0; } // slot 8: ' FAIL
+ok  00c1fef0 hdr '// slot 8: 0x00C1FED0; no declared' -> 'virtual ~CKeyedItem() { m_key = 0; } // slot 8: 0x00C1FED0; ' FAIL
+ok  00c1fef0 hdr '// slot 8: 0x00C1FED0; no declared' -> 'virtual ~CKeyedItem() { m_table.m_pEntry = 0; } // slot 8: 0' FAIL
+ok  00c202f0 hdr 'virtual const CString& GetName();             ' -> 'virtual const CString& GetName() { return m_name; }         ' FAIL
+ok  00c202f0 hdr 'virtual const CString& GetName();             ' -> 'virtual const CString& GetName() { return m_name; }         ' FAIL
+ok  00c202f0 hdr '// slot 8: 0x00C1FEB0; no declared' -> 'virtual ~CHashedItem() { m_hash = 0; } // slot 8: 0x00C1FEB0' FAIL
+ok  00c202f0 hdr '// slot 11: 0x00C35190; no declared' -> 'virtual ~CSingleItemTable() { m_pEntry = 0; } // slot 11: 0x' FAIL
+ok  00c35170 row 'm_pEntry(0)' -> 'm_pEntry(reinterpret_cast<CTableEntry*>(this))' FAIL
+ok  00c35180 row '0x10100' -> '0x10101' FAIL
+ok  00c350f0 row 'row > 0' -> 'row > 1' FAIL
+ok  00c350f0 row 'row > 0' -> 'static_cast<long>(row) > 0' FAIL
+ok  00c350f0 row 'return -2' -> 'return -1' FAIL
+ok  00c350f0 row 'if (m_pEntry)\n        return -1;' -> '' FAIL
+ok  00c350f0 row 'm_pEntry = entry;' -> '' FAIL
+ok  00c350f0 row 'return 0;' -> 'return 1;' FAIL
+ok  00c35120 row 'm_pEntry != 0' -> 'm_pEntry == 0' FAIL
+ok  00c35120 row 'return m_pEntry != 0' -> 'return 1' FAIL
+ok  00c35130 row 'm_pEntry != 0' -> 'm_pEntry == 0' FAIL
+ok  00c35130 row 'return m_pEntry != 0' -> 'return 1' FAIL
+ok  00c35140 row 'return m_pEntry' -> 'return 0' FAIL
+ok  00c35140 row 'return m_pEntry' -> 'return reinterpret_cast<CTableEntry*>(&m_pEntry)' FAIL
+ok  00c35150 row 'return m_pEntry' -> 'return 0' FAIL
+ok  00c35150 row 'return m_pEntry' -> 'return reinterpret_cast<CTableEntry*>(&m_pEntry)' FAIL
+ok  00c35160 row 'm_pEntry = 0;' -> '' FAIL
+ok  00c1ed80 hdr 'virtual ~CItem() { }                          ' -> 'virtual ~CItem() { reinterpret_cast<long*>(this)[1] = 0; }  ' FAIL
+ok  00c1ed90 hdr 'virtual ~CItem() { }                          ' -> 'virtual ~CItem() { reinterpret_cast<long*>(this)[1] = 0; }  ' FAIL
+ok  00c1edb0 hdr 'virtual ~CItemTable() { }                     ' -> 'virtual ~CItemTable() { reinterpret_cast<long*>(this)[1] = 0' FAIL
+ok  00c1ede0 hdr 'virtual ~CItemTable() { }                     ' -> 'virtual ~CItemTable() { reinterpret_cast<long*>(this)[1] = 0' FAIL
+ok  00c1f540 hdr '// slot 11: 0x00C35190; no declared' -> 'virtual ~CSingleItemTable() { m_pEntry = 0; } // slot 11: 0x' FAIL
+ok  00c35190 hdr '// slot 11: 0x00C35190; no declared' -> 'virtual ~CSingleItemTable() { m_pEntry = 0; } // slot 11: 0x' FAIL
+ok  00c1feb0 hdr '// slot 8: 0x00C1FEB0; no declared' -> 'virtual ~CHashedItem() { m_hash = 0; } // slot 8: 0x00C1FEB0' FAIL
+ok  00c1fed0 hdr '// slot 8: 0x00C1FED0; no declared' -> 'virtual ~CKeyedItem() { m_key = 0; } // slot 8: 0x00C1FED0; ' FAIL
+ok  00c1feb0 hdr 'virtual unsigned long GetKeyType() = 0;       ' -> 'virtual unsigned long GetKeyType() = 0;\n    virtual void Ext' FAIL
+ok  00c1fed0 hdr 'virtual unsigned long GetKeyType() = 0;       ' -> 'virtual unsigned long GetKeyType() = 0;\n    virtual void Ext' FAIL
+ok  00c35190 hdr 'virtual unsigned long GetRowCount() = 0;      ' -> 'virtual unsigned long GetRowCount() = 0;\n    virtual void Ex' FAIL
+53 mutants, 0 wrong
