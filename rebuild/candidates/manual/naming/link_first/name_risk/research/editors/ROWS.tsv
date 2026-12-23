@@ -104,13 +104,11 @@ row	editor	lists	claim	changed
 004302cd	calls	RS6:G032		
 004304a0	copies	RS3		
 00431061	copies	RS4		
-00431102	copies	RS4		
 00431493	copies	RS4		
 00431606	calls	RS6:G001		
 004317b0	copies	RS3		
 00431be0	copies	RS3 RS4equal		
 00431f90	calls	RS6:G001		
-0043314a	copies	RS4		
 00433f90	copies	RS3 RS4equal		
 004340d0	copies	RS3 RS4equal		
 00434240	copies	RS3 RS4equal		

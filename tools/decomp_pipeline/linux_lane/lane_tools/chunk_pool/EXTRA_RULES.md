@@ -1991,6 +1991,14 @@ Asked "May the harmless copies stay as long as our matched version always links 
   `/d2inlT<N>` may cure it under the owner decision of 2026-11-08 (order of preference 2), although the row's own function needs no flag. Conditions: own function equal; every COMDAT that changes and has a home becomes comdat_cmp IDENTICAL to it (README: before and after);
   none that was identical stops being so; class tables unchanged; smallest N with the tried range; the `// Inline-budget:` line names the sites and says that the flag serves the copies. Each row by itself; the first kit of this form is small and goes to main for a look.
 
+## 2026-12-23 21:41 owner decision: a used copy that differs is fixed, unless retail has it
+Asked (in account B's session, for the four used copies of B_LEFTOVER_1 in landed rows outside the kit) whether tested harmless copies that are in use may stay, the owner answered: "If retail has those slightly different copies, they should stay, if not they should be fixed".
+- **Used copy, form found in Fable.exe** (its code, call targets masked, stands there as this function): it stays, with the address in the README.
+- **Used copy, form not found:** it is fixed in the kit that turns the home pick-any, or the home waits. This holds for copies in landed rows outside the kit too: such a row comes into the kit. `ship.sh` keeps its stop; no exception is added.
+- **Unused copies** stay under the owner's earlier decision ("Allow unused copies").
+- **How the coordinator reads it for copies that cannot be fixed** (told to the owner): where every cure costs the row's own match, or makes a class table wrong, the decision above ("harmless copies may stay") still holds, with the "Cures tried" lines and the proof as before. "Works the same" alone is no reason any more to leave a used copy that can be fixed.
+- Kits that have landed or stand in the queue are not opened again for this; their used copies go on the editors' lists.
+
 ## Wide text is `unsigned short`, mangled `G` (owner, 2026-10-29; repeated here 2026-12-23)
 `docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED": no `/Zc:wchar_t`, no `__wchar_t`. A landed name takes the `G` form of the PDB name (`PB_W` in the PDB is `PBG` here, `_W` is `G`); the PDB's `_W` spelling stays in labels only. Neither a coordinator nor an editor can change this.
 Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020 (keep `PBG`), RS6 HR 0x00401490 (`?GFStringsAreEqual@@YI_NPBG0@Z`). Two landed rows still have `_W`: 0x00A10390 and 0x00A10310.
