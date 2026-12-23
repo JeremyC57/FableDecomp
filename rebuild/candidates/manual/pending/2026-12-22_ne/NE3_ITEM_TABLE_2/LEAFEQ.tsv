@@ -1,0 +1,38 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c200d0	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ
+00c200d0	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??_7CBase@@6B@	??_7CItem@@6B@
+00c349c0	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	??1CMember_00c42ad0@@QAE@XZ	??1CTableRow@@QAE@XZ
+00c349c0	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	??_7CBase_012b3444@@6B@	??_7CItemTable@@6B@
+00c349c0	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	??_7CVtable_012b4fbc@@6B@	??_7CSingleRowTable@@6B@
+00c349c0	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	__ehhandler$??1CVtable_012b4fbc@@QAE@XZ	__ehhandler$??1CSingleRowTable@@UAE@XZ
+00c34aa0	??0CProfile@@QAE@XZ	??0CSingleRowTable@@QAE@XZ	??0CPlaybackEntry@@QAE@XZ	??0CTableRow@@QAE@XZ
+00c34aa0	??0CProfile@@QAE@XZ	??0CSingleRowTable@@QAE@XZ	??_7CProfile@@6B@	??_7CSingleRowTable@@6B@
+00c34aa0	??0CProfile@@QAE@XZ	??0CSingleRowTable@@QAE@XZ	__ehhandler$??0CProfile@@QAE@XZ	__ehhandler$??0CSingleRowTable@@QAE@XZ
+00c34b00	?ScalarDeletingDestructor_00c34b00@T@@QAEPAXI@Z	??_GCSingleRowTable@@UAEPAXI@Z	?Dtor_00c349c0@T@@QAEXXZ	??1CSingleRowTable@@UAE@XZ
+00c34b30	??0CMember_00c34b30@@QAE@XZ	??0CEntryList@@QAE@XZ	??_7CMember_00c34b30@@6B@	??_7CEntryList@@6B@
+00c34cb0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCEntryList@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c34b80@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CEntryList@@UAE@XZ
+00c34cd0	?VecDel@T@@QAEPAXI@Z	??_GCTableRow@@QAEPAXI@Z	?Dtor_00c42ad0@T@@QAEXXZ	??1CTableRow@@QAE@XZ
+00c34dd0	??0CMember_00c34dd0@@QAE@XZ	??0CRowTable@@QAE@XZ	??_7CMember_00c34dd0@@6B@	??_7CRowTable@@6B@
+00c34df0	?GetColumnCount@CRowTable@@UAEKK@Z	?GetColumnCount@CRowTable@@UAEKK@Z	?GetCount@?$CUnprovenPointerArray12_00C42A60@X@@QAEIXZ	?GetCount@CTableRow@@QAEKXZ
+00c34e60	??1CRowTable@@UAE@XZ	??1CRowTable@@UAE@XZ	??1?$CPtrArray@PAVCTableEntry@@@@QAE@XZ	??1CTableRow@@QAE@XZ
+00c34f30	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	?Grow@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXK@Z	?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z
+00c34f30	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	??0CPlaybackEntry@@QAE@XZ	??0CTableRow@@QAE@XZ
+00c34f30	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	?Add@CPlaybackEntry@@QAEXPAUCTableEntry@@@Z	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z
+00c34ff0	?Remove@CRowTable@@UAEXKK@Z	?Remove@CRowTable@@UAEXKK@Z	?Remove@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXPAVCPlaybackEntry@@@Z	?Remove@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z
+00c34ff0	?Remove@CRowTable@@UAEXKK@Z	?Remove@CRowTable@@UAEXKK@Z	?GetCount@?$CPtrArray@PAUCTableEntry@@@@QAEKXZ	?GetCount@CTableRow@@QAEKXZ
+00c34ff0	?Remove@CRowTable@@UAEXKK@Z	?Remove@CRowTable@@UAEXKK@Z	??1?$CPtrArray@PAUCTableEntry@@@@QAE@XZ	??1CTableRow@@QAE@XZ
+00c34ff0	?Remove@CRowTable@@UAEXKK@Z	?Remove@CRowTable@@UAEXKK@Z	?RemoveAt@?$CPtrArray@PAUCTableEntry@@@@QAEXK@Z	?RemoveAt@CTableRow@@QAEXK@Z
+00c35080	?Remove@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXPAVCPlaybackEntry@@@Z	?Remove@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z
+00c350d0	?VecDel@T@@QAEPAXI@Z	??_GCRowTable@@UAEPAXI@Z	?Dtor_00c34e60@T@@QAEXXZ	??1CRowTable@@UAE@XZ
+00c42a60	?ZeroMembers_00c42a60@T@@QAEPAU1@XZ	??0CTableRow@@QAE@XZ
+00c42ad0	??1?$CPtrArray@PAUCTableEntry@@@@QAE@XZ	??1CTableRow@@QAE@XZ
+012128a0	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ
+012128a0	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??_7CBase@@6B@	??_7CItem@@6B@
+012128a0	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??1CBase@@UAE@XZ	??1CItem@@UAE@XZ
+012128a8	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??1CBase@@UAE@XZ	??1CItem@@UAE@XZ
+012128a8	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ
+012128a8	??1SPair_00c200d0@@QAE@XZ	??1SPair_00c200d0@@QAE@XZ	??_7CBase@@6B@	??_7CItem@@6B@
+01214330	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	??1CBase_012b3444@@QAE@XZ	??1CItemTable@@UAE@XZ
+01214342	??0CProfile@@QAE@XZ	??0CSingleRowTable@@QAE@XZ	??1CProfileRoot@@QAE@XZ	??1CItemTable@@UAE@XZ
+01214388	??1CRowTable@@UAE@XZ	??1CRowTable@@UAE@XZ	??1?$CPtrArray@PAU?$CPtrArray@PAVCTableEntry@@@@@@QAE@XZ	??1?$CPtrArray@PAVCTableRow@@@@QAE@XZ
+0121439d	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
