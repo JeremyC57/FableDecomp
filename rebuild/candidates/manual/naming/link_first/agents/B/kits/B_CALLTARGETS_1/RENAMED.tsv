@@ -1,0 +1,13 @@
+old_symbol	target
+??0CTCSoundAtmosphereVillage@@QAE@J@Z	004dce57
+??$make_pair@KVCAnimationEntry@@@std@@YA?AU?$pair@KVCAnimationEntry@@@0@ABKABVCAnimationEntry@@@Z	0056cb40
+?PushBack_dword_0074fae0@CRetailVector_dword@@QAEXABJ@Z	0074fae0
+?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ	007f50b0
+??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0xcb82cfc9@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0xcb82cfc9@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z	0080e530
+??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x185028e1@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0x185028e1@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z	0080e5d0
+??4?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z	0080eb40
+??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x2529c8d9@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x2529c8d9@@@Z	0080ebe0
+?_Dest_val_CSymbolInfo___@@YIXPAUPair@@H@Z	00918150
+?UninitCopy_SElement8_00a5dde0@@YIPAUSElement8@@PAU1@00ABU__false_type@@@Z	00a5dde0
+??4?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@QAEAAV01@ABV01@@Z	00a5e4d0
+?PushBack_CElement12_00a87090_00f3faa0@CRetailVector_CElement12_00a87090@@QAEXABUCElement12_00a87090@@@Z	00f3faa0

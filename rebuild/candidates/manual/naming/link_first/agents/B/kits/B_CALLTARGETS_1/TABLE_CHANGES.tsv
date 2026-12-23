@@ -1,0 +1,31 @@
+action	symbol	target	witness	note
+delete	??$_M_allocate_and_copy@PBUSElement8@@@?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@IAEPAUSElement8@@IPBU2@0@Z	00a5dee0	00a5e4d0	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00a5e4d0)
+delete	??$__copy_ptrs@PBUSElement8@@PAU1@@std@@YIPAUSElement8@@PBU1@0PAU1@ABU__false_type@0@@Z	00a5df30	00a5e4d0	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00a5e4d0)
+delete	??$__uninitialized_copy@PBUSElement8@@PAU1@@std@@YIPAUSElement8@@PBU1@0PAU1@ABU__false_type@0@@Z	00a5dde0	00a5e4d0	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00a5e4d0)
+delete	??0CElement12_00a87090@@QAE@ABU0@@Z	00a87090	00f3faa0	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00f3faa0)
+delete	??0CTCSoundAtmosphereVillage@@QAE@PAX@Z	004dce57	004df1cc	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (004df1cc)
+delete	??1SubA@@QAE@XZ	00a01c10	00918150	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00918150)
+delete	??1SubB@@QAE@XZ	0099eae0	00918150	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00918150)
+delete	?ApplyLineImpulse@@YIXPAPAVCThing@@0USIterTag@@UCLineImpulse@@@Z	0080e5d0	0080c590	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (0080c590)
+delete	?ApplyRingImpulse@@YIXPAPAVCThing@@0USIterTag@@UCRingImpulse@@@Z	0080e530	0080c590	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (0080c590)
+delete	?InsertGrow@CRetailVector_CElement12_00a87090@@QAEXPAUCElement12_00a87090@@ABU2@ABUSScalarTag@@K_N@Z	00f3f890	00f3faa0	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (00f3faa0)
+delete	?InsertGrow_0074f900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	0074f900	0074fae0	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (0074fae0)
+delete	?TransformHitThings@@YI?AUCBackInserter@@PAVCBaseIntelligentPointer@@0U1@UCGetPItem@@@Z	0080ebe0	0080c590	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (0080c590)
+delete	?erase@CEmitterVector@@QAEPAUSEmitter@@PAU2@0@Z	0080e4e0	0080d750	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (0080d750)
+delete	?remove_if@@YIPAUSEmitter@@PAU1@0UCEmitterThingIs@@@Z	0080e2f0	0080d750	respell_batch B_CALLTARGETS_1: every binder of this spelling is respelt (0080d750)
+add	??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z	004dce57	004dce57	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 004dce57
+add	??0CTCSoundAtmosphere@@QAE@AAVCThing@@@Z	007f5370	004dce57	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 004dce57
+add	??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z	004dce88	004dce88	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 004dce88
+add	?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ	007f50b0	007f50b0	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 007f50b0
+add	??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x0387e127@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x0387e127@@@Z	0080ebe0	0080c590	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 0080c590
+add	??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x0387e127@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x0387e127@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z	0080e530	0080c590	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 0080c590
+add	??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x0387e127@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x0387e127@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z	0080e5d0	0080c590	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 0080c590
+add	?erase@CEmitterVector@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU23@0@Z	0080e4e0	0080d750	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 0080d750
+add	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x7053a88c@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x7053a88c@@@Z	0080e2f0	0080d750	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 0080d750
+add	??4?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z	0080eb40	0080eb40	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 0080eb40
+add	??1CAIStateGroup_Gaze@@UAE@XZ	00918150	00918150	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 00918150
+add	??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z	00a5dde0	00a5dde0	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 00a5dde0
+add	??4?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEAAV01@ABV01@@Z	00a5e4d0	00a5e4d0	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 00a5e4d0
+add	??$_M_allocate_and_copy@PBVCDataElement@CVertexStreamFormat@@@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@IAEPAVCDataElement@CVertexStreamFormat@@IPBV23@0@Z	00a5dee0	00a5e4d0	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 00a5e4d0
+add	??$__copy_ptrs@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z	00a5df30	00a5e4d0	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 00a5e4d0
+add	?push_back@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXABV?$CArray@G@@@Z	00f3faa0	00f3faa0	respell_batch B_CALLTARGETS_1: the PDB spelling, bound by 00f3faa0

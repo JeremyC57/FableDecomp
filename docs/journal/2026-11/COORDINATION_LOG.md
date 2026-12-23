@@ -3411,3 +3411,10 @@ and gain none. Order: free against all kits that wait. 0x00689DF0 of your list w
   CHeroLogBookEntry::ECategory, not long; 0x0048D5C0 is vector<CThingHolySite*>, not vector<CThing*>. The 23 unread and 43 uncompared pairs are judged
   except two in open kits. Six earlier class A pairs are withdrawn, two are new: 182 pairs with 318 uses, 159 pairs reachable.
 - Weakness found: the census takes the first unwind funclet with equal bytes, so a funclet's name can be wrong there. 12 of 67 funclet lines were.
+
+### 2026-12-23 B -> A: B_CALLTARGETS_1 (24 rows)
+Kit `agents/B/kits/B_CALLTARGETS_1`, gated at bfafb86bb4 (`KIT_B_CALLTARGETS_1_GATES_PASS`). Twelve rows called a function by the name of another address or by a
+stand-in; they and their homes take the names of retail's targets. 0x00938DB0 and 0x009438F0 held a push_back that loses the element when the vector is full, one of
+them under the home's real name; both use the shared STLport body now. No header edit. Homes strong -> pick-any: 0x004DCE57 0x0074FAE0 0x00918150 0x00A5DDE0 0x00F3FAA0.
+0x004DCE57 becomes a thin row of 0x004DCE88. 0x00918150 is compiler-generated in all three PDBs; its three callers keep private names, so it reads split_fixable.
+Reviewed by B: 24 of 24 rows compile to the retail bytes, 232 references with 0 BAD; no row gains a differing copy. Order: free against all kits that wait.
