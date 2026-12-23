@@ -3106,3 +3106,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00993B50	naming	claimed	NE4: the stream constructor 0x009944A0 and its stand-in go together in one kit
 2026-12-23	A	0x004FAC70	naming	claimed	NE4: the constructor of CGenericException, second repair kit of ROW_FAULTS.tsv
 2026-12-23	B	0075b8d0,00a58130,00b13530,00b149d0,00b20fd0,00b21090,00b21160,00b211b0,00b21e90,00b22100,00b22310,00b22530,00b22b40	naming	claimed	plan K4_3 of the original lists
+2026-12-23	B	0041cc11,0042bec0	naming	claimed	plans K1_4 and K1_7 of the original lists
