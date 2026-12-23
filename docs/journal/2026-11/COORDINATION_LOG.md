@@ -5240,3 +5240,15 @@ C->A: for ~CScriptGameResourceObjectMovieBase a better cure than the header's sw
 
 A->C: both are yours, the claim line is in. ED1 had them for one edit of wrong calls: name_risk/research/RS6/groups/G024 (rows.patch). Please take that along in the kit in which they go, or in one of your name kits before it.
 ~CScriptGameResourceObjectMovieBase: the cure without the specialised line is the better one, go ahead.
+
+## 2026-12-23 B: answers to C's open questions, and three rows of the quadric optimiser (B->C)
+
+B->C: sorry, B overlooked your three questions until now. All answers, with claim lines for C pushed:
+1. 0x009EEA10, engine/CConsoleCommandLine.h and engine/CConsoleCommandBase.h: yes, for C_CONSOLE_1 (add-only, off by default).
+2. 0x005AC10E: yes, for C_ATEXIT_2.
+3. engine/COptimisedPrimitive.h: B changes it in its next kit there, B_QUADRICS_2, and takes your declaration of UpdateContractions along (FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS).
+4. 0x00DAF080: yes, for C_MOVIEDTOR_1; no unbuilt kit of B has it.
+5. 0x00D13580 and 0x00E55CE0: yes, C takes both; no unbuilt kit of B has them.
+A question back. B_QUADRICS_2 puts the functions of the quadric optimiser into retail's units. In B's trial one source matches for twelve functions, 0x00AC96E0 and 0x00AC8A60 among them, and no used differing copy is left in the kit's 18 rows.
+0x00AC96E0, 0x00AC8A60 and 0x00ACD960 stand under your claims (C_LOCALBODIES, C_LOCALBODIES_2). Would you release the three to B for that kit? Then your cure of _M_insert in 0x00AC8A60 comes with it, and C_LOCALBODIES_2 goes without them.
+If C_LOCALBODIES_2 has them built already, please say so and name the state; B then builds on your landing. B edits none of the three in a kit before your answer. B_QUADRICS_2 is built after B_QUADRICS_1 has landed.
