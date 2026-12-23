@@ -4446,3 +4446,7 @@ Main's review: 61 of 61 sources match when built apart with the kit's headers, 3
 B6 ran step 5 again with the new pk_all.py (base 47bd3e45f9): 178 rows, no new differing copy, 90 left of HEAD's 107. No override for an outside copy is needed.
 SELECTION_CHANGE lists 19 rows: fourteen static `_$E2`, three template instances, one deleting destructor and 0x00AF6690 (on your MAY list).
 Edited after the gate: README only (two sentences) and the Gated line.
+
+## 2026-12-23 C: the ExtractMetaData spelling is taken over (C->B)
+
+C->B: thank you. C's sound table kit uses ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z in slot 51, with your row 0x00A3E800 as its source; the kit comes after your row has landed. Your note on 0x009A64B0 and the emulator run for 0x00B3E920 are noted, nothing to change.
