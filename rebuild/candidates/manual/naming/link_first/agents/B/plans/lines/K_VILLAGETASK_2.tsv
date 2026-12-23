@@ -1,0 +1,14 @@
+row	kind	address	old	new	note
+0065eeff	self	0065eeff	??0CVillageTaskPickCrops@@QAE@AAVCThingObject@@@Z	??0CVillageTaskPickCrops@@QAE@AAVCThingObject@@@Z	same
+0065eeff	source		00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff.cpp	<plans>/src4/0065eeff.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065eeff	test		00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065eeff_test.cpp	unchanged	PASS
+0065ef86	self	0065ef86	?CVillageTaskPickCrops_IsTaskAvailable@@YI_NPAUS@@@Z	?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ	evidence FableWin
+0065ef86	source		00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86.cpp	<plans>/src4/0065ef86.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065ef86	test		00/65/CVillageTaskPickCrops_IsTaskAvailable_0065ef86_test.cpp	unchanged	PASS
+00860c00	self	00860c00	?AssignCreatureToTask@CVillageTaskPickCrops@@QAEXPAVCBaseObject@@@Z	?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z	evidence Ego_r+FableWin
+00860c00	source		00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00.cpp	<plans>/src4/00860c00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00860c00	test		00/86/CVillageTaskPickCrops_AssignCreatureToTask_00860c00_test.cpp	unchanged	PASS
+00860c00	call	01237f1c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	evidence Ego_d; self of target: none
+0065ef86	move	0065ef86	rtti_identified	agree_pdb	
+00860c00	move	00860c00	rtti_identified	agree_pdb	
+01237f1c	stays_open	01237f1c	split_fixable	stays: 00857e40 binds ??_7CConstIntelligentPointer@@6B@ 00857f30 binds ??_7CConstIntelligentPointer@@6B@ 00858030 binds ??_7CConstIntelligentPointer@@6B@	

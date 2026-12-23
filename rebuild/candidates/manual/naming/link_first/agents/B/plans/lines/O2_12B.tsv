@@ -1,0 +1,14 @@
+row	kind	address	old	new	note
+009b54e0	self	009b54e0	??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@00ABUforward_iterator_tag@1@@Z	evidence none
+009b54e0	source		00/9b/stdvector_Mrangeinsert_009b54e0.cpp	<plans>/src2/009b54e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b54e0	test		00/9b/stdvector_Mrangeinsert_009b54e0_test.cpp	unchanged	PASS
+009b54e0	call	009b2620	??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@ABU__false_type@0@@Z	??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z	evidence none; is the self
+009b54e0	call	009b3a10	??$copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@@Z	??$copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00@Z	evidence none; is the self
+009b3a10	self	009b3a10	(no line)	??$copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00@Z	evidence none
+009b3a10	source		00/9b/std_copy_009b3a10.cpp	<plans>/src2/009b3a10.cpp	HEAD grade MATCH; new grade MATCH
+009b3a10	test		00/9b/std_copy_009b3a10_test.cpp	unchanged	PASS
+009b7b10	self	009b7b10	(no line)	?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ	evidence Ego_r+FableWin
+009b7b10	source		00/9b/CArray_DeallocateUnusedMemory_009b7b10.cpp	<plans>/src2/009b7b10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b7b10	test		00/9b/CArray_DeallocateUnusedMemory_009b7b10_test.cpp	unchanged	PASS
+009b7b10	call	009b54e0	??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z	??$_M_range_insert@PAU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@00ABUforward_iterator_tag@1@@Z	evidence none; is the self
+009b2620	move	009b2620	split_unknown	agree_std	

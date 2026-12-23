@@ -2,9 +2,21 @@ row	kind	address	old	new	note
 00a11210	self	00a11210	?UninitCopy_SElement16_00a11210@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z	evidence none
 00a11210	source		00/a1/global_UninitCopySElement1600a11210_00a11210.cpp	<plans>/src3/LIPSYNC/src/00a11210.cpp	HEAD grade MATCH; new grade MATCH
 00a11210	test		00/a1/global_UninitCopySElement1600a11210_00a11210_test.cpp	unchanged	PASS
+00a13650	self	00a13650	?reserve@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXI@Z	?reserve@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXI@Z	same
+00a13650	source		00/a1/vectorC2DLineF_reserve_00a13650.cpp	<plans>/src3/LIPSYNC/src/00a13650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a13650	test		00/a1/vectorC2DLineF_reserve_00a13650_test.cpp	unchanged	PASS
 00a23f30	self	00a23f30	?IsLoading@C3DAnimationInfo_Methods@@QAE_NXZ	?IsLoading@C3DAnimationInfo@@QBE_NXZ	evidence Ego_r+FableWin
 00a23f30	source		00/a2/C3DAnimationInfo_IsLoading_00a23f30.cpp	<plans>/src3/LIPSYNC/src/00a23f30.cpp	HEAD grade MATCH; new grade MATCH
 00a23f30	test		00/a2/C3DAnimationInfo_IsLoading_00a23f30_test.cpp	unchanged	PASS
+00a26830	self	00a26830	(no line)	?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ	evidence Ego_r+FableWin
+00a26830	source		00/a2/C3DAnimationInfo_BuildSharedAnimation_00a26830.cpp	<plans>/src3/LIPSYNC/src/00a26830.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a26830	test		00/a2/C3DAnimationInfo_BuildSharedAnimation_00a26830_test.cpp	unchanged	PASS
+00a26aa0	self	00a26aa0	(no line)	?Preload@C3DAnimationInfo@@QBEXXZ	evidence Ego_r+FableWin
+00a26aa0	source		00/a2/C3DAnimationInfo_Preload_00a26aa0.cpp	<plans>/src3/LIPSYNC/src/00a26aa0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a26aa0	test		00/a2/C3DAnimationInfo_Preload_00a26aa0_test.cpp	unchanged	PASS
+00a26ad0	self	00a26ad0	(no line)	?BuildAnimationInstance@C3DAnimationInfo@@ABE?AV?$CCountedPointer@VC3DAnimation2@@@@ABVC3DMesh2@@@Z	evidence Ego_r+FableWin
+00a26ad0	source		00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp	<plans>/src3/LIPSYNC/src/00a26ad0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a26ad0	test		00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0_test.cpp	unchanged	PASS
 00a290e0	self	00a290e0	??E?$_Rb_tree_iterator@UCUnprovenValue_00a290e0@@U?$CUnprovenTraits_00a290e0@UCUnprovenValue_00a290e0@@@@@std@@QAEAAU01@XZ	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ	evidence none
 00a290e0	source		00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0.cpp	<plans>/src3/LIPSYNC/src/00a290e0.cpp	HEAD grade MATCH; new grade MATCH
 00a290e0	test		00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0_test.cpp	unchanged	PASS
@@ -12,11 +24,17 @@ row	kind	address	old	new	note
 00a2cfe0	source		00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0.cpp	<plans>/src3/LIPSYNC/src/00a2cfe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a2cfe0	test		00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0_test.cpp	unchanged	PASS
 00a2cfe0	call	0043020a	?_M_erase@CBoneLODMap@@QAEXPAU_Rb_tree_node_base@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	evidence none; self of target: none
+00a2d650	self	00a2d650	(no line)	??0CMeshBankStateBlock@@QAE@XZ	evidence Ego_r+FableWin
+00a2d650	source		00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650.cpp	<plans>/src3/LIPSYNC/src/00a2d650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a2d650	test		00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650_test.cpp	unchanged	PASS
 00a2daf0	self	00a2daf0	?Cons_val@@YIXPAUAlloc@@PAUPair@@@Z	??$_Construct@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@0@ABU10@@Z	evidence none
 00a2daf0	source		00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0.cpp	<plans>/src3/LIPSYNC/src/00a2daf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a2daf0	test		00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0_test.cpp	unchanged	PASS
 00a2daf0	call	0099ec30	?ctorFirst@Alloc@@QAEXPAVCCharString@@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
 00a2daf0	call	00a2b970	?ctor2@AllocSecond@@QAEXPAUCArrayUL@@@Z	??0?$vector@VCLipSyncEntry@CMeshDataBank@@V?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00a2def0	self	00a2def0	?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@@Z	?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@@Z	same
+00a2def0	source		00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0.cpp	<plans>/src3/LIPSYNC/src/00a2def0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a2def0	test		00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0_test.cpp	unchanged	PASS
 00a2e290	self	00a2e290	??A?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QAEAAV?$vector@VCLipSyncEntry@CMeshDataBank@@@1@ABVCCharString@@@Z	??A?$map@VCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@4@@std@@QAEAAV?$CArray@VCLipSyncEntry@CMeshDataBank@@@@ABVCCharString@@@Z	evidence Ego_r+FableWin
 00a2e290	source		00/a2/STLmap_operator_00a2e290.cpp	<plans>/src3/LIPSYNC/src/00a2e290.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a2e290	test		00/a2/STLmap_operator_00a2e290_test.cpp	unchanged	PASS
@@ -51,6 +69,9 @@ row	kind	address	old	new	note
 00a37af0	self	00a37af0	?__destroy_aux@std@@YIXPAUSListRecord@@0ABU__false_type@1@@Z	??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z	evidence none
 00a37af0	source		00/a3/std_destroyaux_00a37af0.cpp	<plans>/src3/LIPSYNC/src/00a37af0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a37af0	test		00/a3/std_destroyaux_00a37af0_test.cpp	unchanged	PASS
+00a38080	self	00a38080	??_GCClassFactory@@MAEPAXI@Z	??_GCClassFactory@@MAEPAXI@Z	same
+00a38080	source		00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp	<plans>/src3/LIPSYNC/src/00a38080.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a38080	test		00/a3/CClassFactory_scalardeletingdestructor_00a38080_test.cpp	unchanged	PASS
 00a39460	self	00a39460	??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z	evidence none
 00a39460	source		00/a3/std_copy_00a39460.cpp	<plans>/src3/LIPSYNC/src/00a39460.cpp	HEAD grade MATCH; new grade MATCH
 00a39460	test		00/a3/std_copy_00a39460_test.cpp	unchanged	PASS

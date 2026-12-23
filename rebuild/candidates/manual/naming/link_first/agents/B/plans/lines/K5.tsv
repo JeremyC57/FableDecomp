@@ -3,9 +3,12 @@ row	kind	address	old	new	note
 00406cc0	source		00/40/CUserProfileManager_CaptureBackBufferForUIBackground_00406cc0.cpp	<plans>/src_K5/00406cc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00406cc0	test		00/40/CUserProfileManager_CaptureBackBufferForUIBackground_00406cc0_test.cpp	unchanged	PASS
 00406cc0	call	009bf5e0	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	evidence Ego_r+FableWin; is the self
-004fe630	self	004fe630	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	same
+004fe630	self	004fe630	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	?GetNavigationSectionOffsetInFile@CWorldMap@@IBE?AU?$pair@VCCharString@@J@std@@AAVCAFile@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@3@@Z	evidence Ego_r+FableWin
 004fe630	source		00/4f/CWorldMap_GetNavigationSectionOffsetInFile_004fe630.cpp	<plans>/src_K5/004fe630.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 004fe630	test		00/4f/CWorldMap_GetNavigationSectionOffsetInFile_004fe630_test.cpp	unchanged	PASS
+004fe630	call	00516180	?ReadVar@CAFile@X_004fe630@@QAEXPAHPAX@Z	??$ReadVar@H@CAFile@@QAEXAAHPAVCASuspendableProcess@@@Z	evidence Ego_r+FableWin; is the self
+004fe630	call	0099f2e0	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	?LoadFromFile@CCharString@@QAEXAAVCAFile@@PAVCASuspendableProcess@@J@Z	evidence Ego_r+FableWin; is the self
+004fe630	call	004115a0	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z	??8?$CBasicString@D@@QBE_NPBD@Z	evidence Ego_r+FableWin; is the self
 004fe630	call	004b9370	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@1@ABVCCharString@@@Z	evidence none; is the self
 006b8310	self	006b8310	?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAX0@Z	?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z	evidence Ego_r+FableWin
 006b8310	source		00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurSetCenterWorldPos_006b8310.cpp	<plans>/src_K5/006b8310.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
@@ -22,9 +25,21 @@ row	kind	address	old	new	note
 007923c0	flags		(catalog)	/O2 /Oy /W3	`// Flags:` line of the source
 007923c0	source		00/79/CDefinitionManager_GetDefCMessageEventDef_007923c0.cpp	<plans>/src_K5/007923c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 007923c0	test		00/79/CDefinitionManager_GetDefCMessageEventDef_007923c0_test.cpp	unchanged	PASS
+007be0f9	self	007be0f9	?OnCollision@CTCShotDefinitionForcePushBall@NThingShot@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	?OnCollision@CTCShotDefinitionForcePushBall@NThingShot@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	same
+007be0f9	source		00/7b/NThingShotCTCShotDefinitionForcePushBall_OnCollision_007be0f9.cpp	<plans>/src_K5/007be0f9.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007be0f9	test		00/7b/NThingShotCTCShotDefinitionForcePushBall_OnCollision_007be0f9_test.cpp	unchanged	PASS
 0081a4f0	self	0081a4f0	??$__copy_backward_ptrs@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABU__false_type@0@@Z	??$__copy_backward_ptrs@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@00ABU__false_type@0@@Z	evidence none
 0081a4f0	source		00/81/std_copybackwardptrs_0081a4f0.cpp	<plans>/src_K5/0081a4f0.cpp	HEAD grade MATCH; new grade MATCH
 0081a4f0	test		00/81/std_copybackwardptrs_0081a4f0_test.cpp	unchanged	PASS
+0081cd00	self	0081cd00	?_M_fill_insert@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@2@IABU32@@Z	?_M_fill_insert@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@2@IABU32@@Z	same
+0081cd00	source		00/81/stdvector_Mfillinsert_0081cd00.cpp	<plans>/src_K5/0081cd00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0081cd00	test		00/81/stdvector_Mfillinsert_0081cd00_test.cpp	unchanged	PASS
+00832e60	self	00832e60	?OnDie@CThingAICreature@@UAEXXZ	?OnDie@CThingAICreature@@UAEXXZ	same
+00832e60	source		00/83/CThingAICreature_OnDie_00832e60.cpp	<plans>/src_K5/00832e60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00832e60	test		00/83/CThingAICreature_OnDie_00832e60_test.cpp	unchanged	PASS
+00849140	self	00849140	?PerformAction@CCreatureAction_CallSpouseHome@@UAEXXZ	?PerformAction@CCreatureAction_CallSpouseHome@@UAEXXZ	same
+00849140	source		00/84/CCreatureActionCallSpouseHome_PerformAction_00849140.cpp	<plans>/src_K5/00849140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00849140	test		00/84/CCreatureActionCallSpouseHome_PerformAction_00849140_test.cpp	unchanged	PASS
 00870750	self	00870750	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z	same
 00870750	source		00/87/CThingComponentSet_Add_00870750.cpp	<plans>/src_K5/00870750.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00870750	test		00/87/CThingComponentSet_Add_00870750_test.cpp	unchanged	PASS
@@ -69,21 +84,51 @@ row	kind	address	old	new	note
 00905550	source		00/90/NBalverineCombat_CanLungeThisFrame_00905550.cpp	<plans>/src_K5/00905550.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00905550	test		00/90/NBalverineCombat_CanLungeThisFrame_00905550_test.cpp	unchanged	PASS
 00905550	call	008cd0d0	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z	evidence Ego_r+FableWin; is the self
+009378f0	self	009378f0	(no line)	?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ	evidence Ego_r+FableWin
+009378f0	source		00/93/CAIStateGroupMinionReactToUnconsciousPerson_Update_009378f0.cpp	<plans>/src_K5/009378f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009378f0	test		00/93/CAIStateGroupMinionReactToUnconsciousPerson_Update_009378f0_test.cpp	unchanged	PASS
+00958840	self	00958840	(no line)	?Update@CAIStateGroup_MinionReactToCrime@@UAEXXZ	evidence Ego_r+FableWin
+00958840	source		00/95/CAIStateGroupMinionReactToCrime_Update_00958840.cpp	<plans>/src_K5/00958840.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00958840	test		00/95/CAIStateGroupMinionReactToCrime_Update_00958840_test.cpp	unchanged	PASS
 0096af60	self	0096af60	?DisappearJump@CAIStateGroup_WhisperPotionCombat@@IAEXXZ	?DisappearJump@CAIStateGroup_WhisperPotionCombat@@IAEXXZ	same
-0096af60	source		00/96/CAIStateGroupWhisperPotionCombat_DisappearJump_0096af60.cpp	<plans>/src_K5/0096af60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH (OLDER TEXT, compile again)
+0096af60	source		00/96/CAIStateGroupWhisperPotionCombat_DisappearJump_0096af60.cpp	<plans>/src_K5/0096af60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0096af60	test		00/96/CAIStateGroupWhisperPotionCombat_DisappearJump_0096af60_test.cpp	unchanged	PASS
 0096af60	call	00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	evidence Ego_r+FableWin; is the self
 0096af60	call	008ccbd0	??0CCreatureAction_WhisperLand@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z	evidence Ego_r+FableWin; is the self
 0096ff10	self	0096ff10	(no line)	?Update@CAIStateGroup_SummonerCharge@@UAEXXZ	evidence Ego_r+FableWin
 0096ff10	source		00/96/CAIStateGroupSummonerCharge_Update_0096ff10.cpp	<plans>/src_K5/0096ff10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0096ff10	test		00/96/CAIStateGroupSummonerCharge_Update_0096ff10_test.cpp	unchanged	PASS
+0096ff10	call	00747b80	?SetAsInDanger@CTCStealth@@QAEXPAVCThing@@J@Z	?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z	evidence Ego_r+FableWin; is the self
+0096ff10	call	00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	evidence Ego_r+FableWin; is the self
+0096ff10	call	012971ec	??_7CCreatureAction_SummonerChargeInto@@6B@	??_7CCreatureAction_SummonerCharge@?A0x59f40d2b@@6B@	evidence Ego_d; self of target: none
+0096ff10	call	00692620	?GetActionCode@CCurrentAction@@QAEJXZ	?GetActionID@CCreatureActionBase@@QBEJXZ	evidence Ego_r+FableWin; is the self
 0096ff10	call	004cc340	?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	evidence FableWin; is the self
 0096ff10	call	00970420	??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_SummonerChargeSuccess@?A0x59f40d2b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	evidence Ego_r+FableWin; is the self
 0096ff10	call	00970370	??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_SummonerChargeSuccess@?A0x59f40d2b@@QAE@AAVCThingCreatureBase@@@Z	evidence Ego_r+FableWin; is the self
+0096ff10	call	0097da40	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z	evidence Ego_r+FableWin; is the self
+009702d0	self	009702d0	??0CCreatureAction_SummonerCharge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_SummonerCharge@?A0xd150bb54@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	evidence FableWin
+009702d0	source		00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp	<plans>/src_K5/009702d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009702d0	test		00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0_test.cpp	unchanged	PASS
+009702d0	call	00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	evidence Ego_r+FableWin; is the self
+009702d0	call	012971ec	??_7CCreatureAction_SummonerCharge@@6B@	??_7CCreatureAction_SummonerCharge@?A0xd150bb54@@6B@	evidence Ego_d; self of target: none
 00970370	self	00970370	??0CCreatureAction_SummonerChargeSuccess@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_SummonerChargeSuccess@?A0x69f0ff35@@QAE@AAVCThingCreatureBase@@@Z	evidence Ego_r+FableWin
 00970370	source		00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp	<plans>/src_K5/00970370.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00970370	test		00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370_test.cpp	unchanged	PASS
 00970370	call	0129733c	??_7CCreatureAction_SummonerChargeSuccess@@6B@	??_7CCreatureAction_SummonerChargeSuccess@?A0x69f0ff35@@6B@	evidence Ego_d; is the self
+009703d0	self	009703d0	?Initialise@CCreatureAction_SummonerChargeSuccess@@UAEXXZ	?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x9a5c7089@@UAEXXZ	evidence Ego_r+FableWin
+009703d0	source		00/97/CCreatureActionSummonerChargeSuccess_Initialise_009703d0.cpp	<plans>/src_K5/009703d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009703d0	test		00/97/CCreatureActionSummonerChargeSuccess_Initialise_009703d0_test.cpp	unchanged	PASS
+00970500	self	00970500	?Clone@CCreatureAction_SummonerCharge@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_SummonerCharge@?A0x30f58741@@EBEPAVCCreatureActionBase@@XZ	evidence Ego_r+FableWin
+00970500	source		00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp	<plans>/src_K5/00970500.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00970500	test		00/97/CCreatureActionSummonerCharge_Clone_00970500_test.cpp	unchanged	PASS
+00970500	call	012971ec	??_7CCreatureAction_SummonerCharge@@6B@	??_7CCreatureAction_SummonerCharge@?A0x30f58741@@6B@	evidence Ego_d; self of target: none
+00970530	self	00970530	?Clone@CCreatureAction_SummonerChargeSuccess@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_SummonerChargeSuccess@?A0x28d5292e@@EBEPAVCCreatureActionBase@@XZ	evidence Ego_r+FableWin
+00970530	source		00/97/CCreatureActionSummonerChargeSuccess_Clone_00970530.cpp	<plans>/src_K5/00970530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00970530	test		00/97/CCreatureActionSummonerChargeSuccess_Clone_00970530_test.cpp	unchanged	PASS
+00970530	call	0129733c	??_7CCreatureAction_SummonerChargeSuccess@@6B@	??_7CCreatureAction_SummonerChargeSuccess@?A0x28d5292e@@6B@	evidence Ego_d; is the self
+0097fea0	self	0097fea0	(no line)	?AIAction_FindAGuardAndYellForHelp@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@VC3DVector@@K_N@Z	evidence Ego_r+FableWin
+0097fea0	source		00/97/CAIStateGroupBase_AIActionFindAGuardAndYellForHelp_0097fea0.cpp	<plans>/src_K5/0097fea0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0097fea0	test		00/97/CAIStateGroupBase_AIActionFindAGuardAndYellForHelp_0097fea0_test.cpp	unchanged	PASS
 0098f0e0	self	0098f0e0	(no line)	?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z	evidence Ego_r+FableWin
 0098f0e0	source		00/98/global_GlobalMethodTailThunk0098f0e0_0098f0e0.cpp	<plans>/src_K5/0098f0e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0098f0e0	test		00/98/global_GlobalMethodTailThunk0098f0e0_0098f0e0_test.cpp	unchanged	PASS
@@ -130,10 +175,6 @@ row	kind	address	old	new	note
 009e4470	source		00/9e/CJoystick_ProcessMaintainedEvents_009e4470.cpp	<plans>/src_K5/009e4470.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 009e4470	test		00/9e/CJoystick_ProcessMaintainedEvents_009e4470_test.cpp	unchanged	PASS
 009e4470	call	009e4a20	?InsertDefault@EventList@@QAE?AUIterator@@U2@@Z	?insert@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@@Z	evidence none; is the self
-009e77e0	self	009e77e0	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@ABU32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@ABU32@ABU__false_type@2@I_N@Z	same
-009e77e0	source		00/9e/stdvector_Minsertoverflow_009e77e0.cpp	<plans>/src_K5/009e77e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-009e77e0	test		00/9e/stdvector_Minsertoverflow_009e77e0_test.cpp	unchanged	PASS
-009e77e0	call	009e6270	??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABU__false_type@0@@Z	??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	evidence none; is the self
 009ee7b0	self	009ee7b0	?clear_CRetailList_009ee7b0@CRetailList_009ee7b0@@QAEXXZ	?clear@?$_List_base@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAEXXZ	evidence none
 009ee7b0	source		00/9e/unattributed_clearCRetailList009ee7b0_009ee7b0.cpp	<plans>/src_K5/009ee7b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 009ee7b0	test		00/9e/unattributed_clearCRetailList009ee7b0_009ee7b0_test.cpp	unchanged	PASS
@@ -153,9 +194,15 @@ row	kind	address	old	new	note
 009fc5c0	self	009fc5c0	??1CResourceList@@QAE@XZ	??1CResourceList@@UAE@XZ	evidence Ego_r+FableWin
 009fc5c0	source		00/9f/CResourceList_CResourceList_009fc5c0.cpp	<plans>/src_K5/009fc5c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 009fc5c0	test		00/9f/CResourceList_CResourceList_009fc5c0_test.cpp	unchanged	PASS
+009fc690	self	009fc690	??1CResourceBank@@UAE@XZ	??1CResourceBank@@UAE@XZ	same
+009fc690	source		00/9f/CResourceBank_CResourceBank_009fc690.cpp	<plans>/src_K5/009fc690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009fc690	test		00/9f/CResourceBank_CResourceBank_009fc690_test.cpp	unchanged	PASS
 00a00460	self	00a00460	??$__copy_backward_ptrs@VCGraphicInfo@@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z	??$__copy_backward_ptrs@PAVCGraphicInfo@@PAV1@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z	evidence none
 00a00460	source		00/a0/std_copybackwardptrs_00a00460.cpp	<plans>/src_K5/00a00460.cpp	HEAD grade MATCH; new grade MATCH
 00a00460	test		00/a0/std_copybackwardptrs_00a00460_test.cpp	unchanged	PASS
+00a01290	self	00a01290	?_M_fill_insert@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXPAVCGraphicInfo@@IABV3@@Z	?_M_fill_insert@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXPAVCGraphicInfo@@IABV3@@Z	same
+00a01290	source		00/a0/stdvectorCGraphicInfo_Mfillinsert_00a01290.cpp	<plans>/src_K5/00a01290.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a01290	test		00/a0/stdvectorCGraphicInfo_Mfillinsert_00a01290_test.cpp	unchanged	PASS
 00a669e0	self	00a669e0	?ProcessMaintainedEventsFromEvent@CKeyboard@@QAEXABVCInputEvent@@@Z	?ProcessMaintainedEventsFromEvent@CKeyboard@@IAEXPBVCInputEvent@@@Z	evidence Ego_r+FableWin
 00a669e0	source		00/a6/CKeyboard_ProcessMaintainedEventsFromEvent_00a669e0.cpp	<plans>/src_K5/00a669e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a669e0	test		00/a6/CKeyboard_ProcessMaintainedEventsFromEvent_00a669e0_test.cpp	unchanged	PASS
@@ -168,8 +215,12 @@ row	kind	address	old	new	note
 004fe630	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 006b8310	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 006b8350	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
-007923c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0078fd60= 007934f0? 00795300= 00798330? 007be0f9? 00832e60? 00849140? 00936c70= 009378f0? 00958840? 0097fea0?
-0081a4f0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0081cd00?
+007923c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0078fd60= 007934f0= 00795300= 00798330= 00936c70=
+007be0f9	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0081a4f0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0081cd00	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00832e60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00849140	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00870750	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00880f60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00881010	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
@@ -181,12 +232,19 @@ row	kind	address	old	new	note
 008ccc10	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 008ccd70	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00905550	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+009378f0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00958840	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 0096af60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 0096ff10	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+009702d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00970370	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+009703d0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00970500	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00970530	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0097fea0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 0098f0e0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 0098f370	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
-009b4a20	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009af7a0= 00a868c0= 00be3970= 00be4660= 00be4fe0= 00f3b970? 00f3ba70? 00f3c990= 00f3cf50? 00f3d200? 00f3d830? 00f3d980? 00f3e120= 00f3e6b0= +4
+009b4a20	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009af7a0= 00a868c0= 00be3970= 00be4660= 00be4fe0= 00f3b970= 00f3ba70= 00f3c990= 00f3cf50= 00f3d200= 00f3d830= 00f3d980= 00f3e120= 00f3e6b0= +4
 009b5160	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009b7bc0=
 009c3ae0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009cbf60	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
@@ -195,17 +253,22 @@ row	kind	address	old	new	note
 009d5970	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009d6100	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009e4470	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
-009e77e0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 009ee7b0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30=
-009eebb0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30?
-009eef20	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30?
+009eebb0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30=
+009eef20	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009ecf30=
 009f1040	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
-009fc5c0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): 009fc690= 009fc700=
-00a00460	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 00a01290?
+009fc5c0	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009fc700=
+009fc690	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00a00460	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00a01290	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 00a669e0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
-00a6a440	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): 00a6c000?
+00a6a440	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): 00a6c000=
+004115a0	binding	004115a0	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z		goes
 004b9370	binding	004b9370	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z		goes
 004cc340	binding	004cc340	?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z		no line
+00516180	binding	00516180	?ReadVar@CAFile@X_004fe630@@QAEXPAHPAX@Z		goes
+00692620	binding	00692620	?GetActionCode@CCurrentAction@@QAEJXZ		goes
+00747b80	binding	00747b80	?SetAsInDanger@CTCStealth@@QAEXPAVCThing@@J@Z		goes
 00857f30	binding	00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z		STAYS, binders 0066a690
 00880f60	binding	00880f60	?build@Inner@@QAEPAUCIsThingAlive@@PAU2@0@Z		goes
 00881010	binding	00881010	?SetAreaCenter@CScreenEffectPriorityStack@@QAEXPAX0@Z		goes
@@ -221,9 +284,11 @@ row	kind	address	old	new	note
 008cd0d0	binding	008cd0d0	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z		goes
 00970370	binding	00970370	??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@@Z		goes
 00970420	binding	00970420	??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z		goes
+0097da40	binding	0097da40	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z		STAYS, binders 0096fcd0
 0098eff0	binding	0098eff0	?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ		goes
 0098f0e0	binding	0098f0e0	?SetPriority@Consumer@@QAEXPAUInner@@H@Z		goes
 0098f1e0	binding	0098f1e0	?Invoke_0098f1e0@AutoTinyThunkTarget@@QAEXXZ		goes
+0099f2e0	binding	0099f2e0	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z		goes
 009bf5e0	binding	009bf5e0	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ		STAYS, binders 00b88ed0
 009c3330	binding	009c3330	?FreeBuffer@CFileInstaller@@QAEXPAUCBufferChunk@@@Z		goes
 009c3a60	binding	009c3a60	?AllocateBuffer@CFileInstaller@@QAEPAUCBufferChunk@@_N@Z		goes
@@ -234,19 +299,24 @@ row	kind	address	old	new	note
 009d5060	binding	009d5060	??0CDefString@@QAE@ABVCCharString@@@Z		STAYS, binders 0086bb60
 009e4a20	binding	009e4a20	?InsertDefault@EventList@@QAE?AUIterator@@U2@@Z		goes
 009e4a20	binding	009e4a20	?insert@CMaintainedEventList@@QAE?AUiterator@1@U21@@Z		goes
-009e6270	binding	009e6270	??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABU__false_type@0@@Z		STAYS, binders 009e73f0
 009ee7b0	binding	009ee7b0	?clear@list_T_009eebb0@std@@QAEXXZ		goes
 009ee7b0	binding	009ee7b0	?clear@list_T_009eef20@std@@QAEXXZ		goes
 009f0b50	binding	009f0b50	??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@QAEAAU01@XZ		goes
 009f0fa0	binding	009f0fa0	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUCSectionDesc@@@2@0@Z		goes
 009fc5c0	binding	009fc5c0	??1CResourceList@@QAE@XZ		STAYS, binders 009b02e0
+012971ec	binding	012971ec	??_7CCreatureAction_SummonerCharge@@6B@		goes
+012971ec	binding	012971ec	??_7CCreatureAction_SummonerChargeInto@@6B@		goes
 0129733c	binding	0129733c	??_7CCreatureAction_SummonerChargeSuccess@@6B@		goes
 013bc870	binding	013bc870	?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A		goes
+004115a0	stays_open	004115a0	split_fixable	stays: 006d41f0 binds ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	
 004b9370	move	004b9370	split_unknown	agree_std	
 004cc340	move	004cc340	split_fixable	agree_pdb	
-004fe630	stays_open	004fe630	split_fixable	stays: 00500230 binds ?GetNavigationSectionOffsetInFile@CWorldMap@@IBE?AU?$pair@VC	
+004fe630	move	004fe630	split_fixable	agree_pdb	
+00516180	move	00516180	split_fixable	agree_pdb	
+00692620	move	00692620	split_fixable	agree_pdb	
 006b8310	stays_open	006b8310	split_fixable	stays: 007a9fe0 binds ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffects@@QAEXP	
 006b8350	move	006b8350	split_fixable	agree_pdb	
+00747b80	stays_open	00747b80	split_fixable	stays: 006eda80 binds ?SetAsInDanger@CTCStealth@@QAEXPAVCThingCreatureBase@@W4EDan	
 007923c0	move	007923c0	split_fixable	agree_pdb	
 0081a4f0	move	0081a4f0	split_unknown	agree_std	
 00857f30	stays_open	00857f30	split_fixable	stays: 0066a690 binds ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@ own self binds ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@	
@@ -259,12 +329,18 @@ row	kind	address	old	new	note
 008ccbd0	move	008ccbd0	split_unknown	agree_pdb	
 008ccc10	move	008ccc10	split_unknown	agree_pdb	
 008cd0d0	move	008cd0d0	split_fixable	agree_pdb	
+009702d0	move	009702d0	agree_descriptive	agree_pdb	
 00970370	move	00970370	split_unknown	agree_pdb	
+009703d0	move	009703d0	agree_unverified	agree_pdb	
 00970420	move	00970420	split_fixable	agree_pdb	
+00970500	move	00970500	agree_unverified	agree_pdb	
+00970530	move	00970530	agree_unverified	agree_pdb	
+0097da40	stays_open	0097da40	split_fixable	stays: 009624d0 binds ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJ 0096fcd0 binds ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJ	
 0098eff0	move	0098eff0	split_fixable	agree_pdb	
 0098f0e0	move	0098f0e0	split_unknown	agree_pdb	
 0098f1e0	move	0098f1e0	split_fixable	agree_pdb	
 0098f370	stays_open	0098f370	split_unknown	stays: 009d5b60 binds ?WaitForRead@CThreadedFile@@QAEXK@Z	
+0099f2e0	move	0099f2e0	split_fixable	agree_pdb	
 009b4a20	move	009b4a20	split_fixable	agree_pdb	
 009b5160	move	009b5160	split_unknown	agree_std	
 009bf5e0	stays_open	009bf5e0	split_fixable	stays: 00b88ed0 binds ?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	
@@ -279,8 +355,6 @@ row	kind	address	old	new	note
 009d6100	stays_open	009d6100	split_fixable	stays: 009c8340 binds ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$Counted	
 009e4470	move	009e4470	split_fixable	agree_pdb	
 009e4a20	move	009e4a20	split_unknown	agree_std	
-009e6270	stays_open	009e6270	split_unknown	stays: 009e73f0 binds ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo	
-009e77e0	stays_open	009e77e0	split_unknown	stays: 009e7ab0 binds ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCSymbolI	
 009ee7b0	move	009ee7b0	split_unknown	agree_std	
 009eebb0	move	009eebb0	standin	agree_std	
 009eef20	move	009eef20	standin	agree_pdb	
@@ -288,7 +362,9 @@ row	kind	address	old	new	note
 009f0fa0	move	009f0fa0	split_unknown	agree_std	
 009f1040	move	009f1040	split_unknown	agree_std	
 009fc5c0	stays_open	009fc5c0	split_fixable	stays: 009b02e0 binds ??1CResourceList@@QAE@XZ	
+009fc690	stays_open	009fc690	split_fixable	stays: 00af1600 binds ??1CBankSecondaryBase@@UAE@XZ	
 00a00460	move	00a00460	split_unknown	agree_std	
 00a669e0	stays_open	00a669e0	split_unknown	stays: 00ab6240 binds ?ProcessMaintainedEventsFromEvent@CKeyboardDX@@QAEXPBVCInput	
+012971ec	move	012971ec	split_unknown	agree_pdb	
 0129733c	move	0129733c	split_fixable	agree_pdb	
 013bc870	stays_open	013bc870	split_fixable	stays: 01223d20 binds ?g_CThreadedFileManager_013bc870@@3VCThreadedFileManager@@A 0098f350 binds ?g_ThreadedFileManager@@3VCThreadedFileManager@@A	

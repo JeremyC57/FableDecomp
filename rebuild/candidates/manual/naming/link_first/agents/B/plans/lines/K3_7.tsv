@@ -1,4 +1,7 @@
 row	kind	address	old	new	note
+00cbfb7d	self	00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z	same
+00cbfb7d	source		00/cb/global_RunCutsceneMacro_00cbfb7d.cpp	<plans>/src3/SCRIPTHEAPS/src/00cbfb7d.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cbfb7d	test		00/cb/global_RunCutsceneMacro_00cbfb7d_test.cpp	unchanged	PASS
 00cd25e8	self	00cd25e8	?UninitCopy_CElement16_00905330_00cd25e8@@YIPAUCElement16_00905330@@PAU1@00UCRetailAllocator@@@Z	??$__uninitialized_copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z	evidence none
 00cd25e8	source		00/cd/global_UninitCopyCElement160090533000cd25e8_00cd25e8.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd25e8.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00cd25e8	test		00/cd/global_UninitCopyCElement160090533000cd25e8_00cd25e8_test.cpp	unchanged	PASS
@@ -27,23 +30,44 @@ row	kind	address	old	new	note
 00cd325f	source		00/cd/CActiveFile_OnReadFinished_00cd325f.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd325f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00cd325f	test		00/cd/CActiveFile_OnReadFinished_00cd325f_test.cpp	unchanged	PASS
 00cd325f	call	00cd2725	?AutoTinyFinishRead_00cd2725@@YIXPAX0PAD@Z	??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	evidence none; is the self
+00cd36df	self	00cd36df	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	same
+00cd36df	source		00/cd/stdvectorCScriptGameResourceObjectScriptedThingBase_Minsertoverflow_00cd36df.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd36df.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cd36df	test		00/cd/stdvectorCScriptGameResourceObjectScriptedThingBase_Minsertoverflow_00cd36df_test.cpp	unchanged	PASS
+00cd36df	call	00cd325f	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXXZ	?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXXZ	evidence none; is the self
+00cd378d	self	00cd378d	?_M_fill_insert@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@IABV3@@Z	?_M_fill_insert@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@IABV3@@Z	same
+00cd378d	source		00/cd/vectorCScriptGameResourceObjectScriptedThingBase_Mfillinsert_00cd378d.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd378d.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cd378d	test		00/cd/vectorCScriptGameResourceObjectScriptedThingBase_Mfillinsert_00cd378d_test.cpp	unchanged	PASS
+00cd378d	call	00cd36df	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+00cd3a79	self	00cd3a79	?PushBack_CElement16_00905330_00cd3a79@CRetailVector_CElement16_00905330@@QAEXABUCElement16_00905330@@@Z	?push_back@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z	evidence Ego_r+FableWin
+00cd3a79	source		00/cd/stdvectorCScriptGameResourceObjectScriptedThingBasestdallocatorCScriptGameResour_pushback_00cd3a79.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd3a79.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cd3a79	test		00/cd/stdvectorCScriptGameResourceObjectScriptedThingBasestdallocatorCScriptGameResour_pushback_00cd3a79_test.cpp	unchanged	PASS
+00cd3a79	call	00905330	??0CElement16_00905330@@QAE@ABU0@@Z	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00cd3a79	call	00cd36df	?InsertGrow@CRetailVector_CElement16_00905330@@QAEXPAUCElement16_00905330@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@IAEXPAVCScriptGameResourceObjectScriptedThingBase@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
 00cd3d0b	self	00cd3d0b	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXXZ	evidence none
 00cd3d0b	source		00/cd/CActiveFile_OnReadFinished_00cd3d0b.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd3d0b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00cd3d0b	test		00/cd/CActiveFile_OnReadFinished_00cd3d0b_test.cpp	unchanged	PASS
 00cd3d0b	call	00cd3625	?AutoTinyFinishRead_00cd3625@@YIXPAX0PAD@Z	??$__destroy_aux@PAUCScreenFilterSThingByPass@@@std@@YIXPAUCScreenFilterSThingByPass@@0ABU__false_type@0@@Z	evidence none; is the self
-00cdc000	self	00cdc000	?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0ABUSFalseType@@@Z	??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z	evidence none
-00cdc000	source		00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp	<plans>/src3/SCRIPTHEAPS/src/00cdc000.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-00cdc000	test		00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000_test.cpp	unchanged	PASS
+00cd3dcd	self	00cd3dcd	?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z	same
+00cd3dcd	source		00/cd/stdvectorCScreenFilterSThingByPass_Minsertoverflow_00cd3dcd.cpp	<plans>/src3/SCRIPTHEAPS/src/00cd3dcd.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cd3dcd	test		00/cd/stdvectorCScreenFilterSThingByPass_Minsertoverflow_00cd3dcd_test.cpp	unchanged	PASS
+00cd3dcd	call	00cd3d0b	?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXXZ	?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXXZ	evidence none; is the self
 00d34ec0	self	00d34ec0	?Construct_DefWithByteVector_00d34ec0@@YIXPAUCDefWithByteVector@@ABU1@@Z	??$_Construct@VCFireHeartPatternDef@@V1@@std@@YIXPAVCFireHeartPatternDef@@ABV1@@Z	evidence none
 00d34ec0	source		00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0.cpp	<plans>/src3/SCRIPTHEAPS/src/00d34ec0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00d34ec0	test		00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0_test.cpp	unchanged	PASS
 00d34ec0	call	012ccc50	??_7CDefWithByteVector@@6B@	??_7CFireHeartPatternDef@@6B@	evidence Ego_d; self of target: none
 00d34ec0	call	00d34f00	??0CByteVector@@QAE@ABU0@@Z	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@ABV01@@Z	evidence FableWin; self of target: none
+00d35020	self	00d35020	(no line)	??$_M_allocate_and_copy@PBVCFireHeartPatternDef@@@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEPAVCFireHeartPatternDef@@IPBV2@0@Z	evidence none
+00d35020	source		00/d3/stdvectorCFireHeartPatternDef_Mallocateandcopy_00d35020.cpp	<plans>/src3/SCRIPTHEAPS/src/00d35020.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00d35020	test		00/d3/stdvectorCFireHeartPatternDef_Mallocateandcopy_00d35020_test.cpp	unchanged	PASS
 00f37ad0	self	00f37ad0	??$__uninitialized_fill_n@PAUSRecord44@@IU1@@std@@YIPAUSRecord44@@PAU1@IABU1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAUCResourceEntry@CGPUScratchBufferTextureManager@@IU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@IABU12@ABU__false_type@0@@Z	evidence none
 00f37ad0	source		00/f3/std_uninitializedfilln_00f37ad0.cpp	<plans>/src3/SCRIPTHEAPS/src/00f37ad0.cpp	HEAD grade MATCH; new grade MATCH
 00f37ad0	test		00/f3/std_uninitializedfilln_00f37ad0_test.cpp	unchanged	PASS
+00f381f0	self	00f381f0	(no line)	?_M_fill_insert@?$vector@UCResourceEntry@CGPUScratchBufferTextureManager@@V?$allocator@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourceEntry@CGPUScratchBufferTextureManager@@IABU34@@Z	evidence none
+00f381f0	source		00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp	<plans>/src3/SCRIPTHEAPS/src/00f381f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00f381f0	test		00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0_test.cpp	unchanged	PASS
 008abd10	move	008abd10	split_fixable	agree_pdb	
 00905330	move	00905330	split_fixable	agree_pdb	
+00cbfb7d	stays_open	00cbfb7d	split_fixable	stays: 00d823a0 binds ?RunCutsceneMacro@@YIXABVCCharString@@AAUCCutsceneCastMap@@P 00e80d60 binds ?RunCutsceneMacro@Row00e80d60@@YIXABVCCharString@@PAUCCutsce 00e2a900 binds ?RunScriptedCutscene@@YI_NABVCCharString@@AAUCCutsceneCastMa	
 00cd25e8	move	00cd25e8	split_unknown	agree_std	
 00cd2613	move	00cd2613	split_unknown	agree_std	
 00cd26d7	move	00cd26d7	standin	agree_std	
@@ -52,10 +76,11 @@ row	kind	address	old	new	note
 00cd2afd	move	00cd2afd	split_unknown	agree_std	
 00cd2e65	move	00cd2e65	split_unknown	agree_std	
 00cd2e90	move	00cd2e90	split_unknown	agree_std	
-00cd325f	stays_open	00cd325f	split_unknown	stays: 00cd36df binds ?_M_clear@?$vector@VCScriptGameResourceObjectScriptedThingBa	
+00cd325f	move	00cd325f	split_unknown	agree_std	
 00cd3625	move	00cd3625	split_unknown	agree_std	
-00cd3d0b	stays_open	00cd3d0b	split_unknown	stays: 00cd3dcd binds ?_M_clear@?$vector@UCScreenFilterSThingByPass@@V?$allocator@	
-00cdc000	move	00cdc000	split_unknown	agree_std	
+00cd36df	move	00cd36df	split_unknown	agree_std	
+00cd3a79	move	00cd3a79	split_fixable	agree_pdb	
+00cd3d0b	move	00cd3d0b	split_unknown	agree_std	
 00d34ec0	move	00d34ec0	split_unknown	agree_std	
 00d34f00	move	00d34f00	split_fixable	agree_pdb	
 00f37ad0	move	00f37ad0	split_unknown	agree_std	

@@ -379,13 +379,27 @@ Risks: The ?A0x hash of the four strike rows comes from the compiled object (all
 
 ## O2_12 (order 1): range inserts, definition manager, line of sight, input event package: callers of single-copy names
 
-Names closed (7): 00725f10 00877840 009b2620 009b54e0 009d5060 009e6270 009f6a70
-Rows to edit (14):
+Names closed (5): 00725f10 00877840 009d5060 009e6270 009f6a70
+Rows to edit (16):
 
-- <plans>/src2 [sheet NOPLAN]: 009b54e0 009b3a10 009b7b10 0086bb60 009e6270 009e72c0 009e7c70 009f6a70 009b02e0 009b9270 00877840 00877c40 (thin row) 008771a0 (thin row) 0092e950
+- <plans>/src2 [sheet NOPLAN]: 0086bb60 009e6270 009e72c0 009e7c70 009f6a70 009b02e0 009b9270 00877840 00877c40 (thin row) 008771a0 (thin row) 0092e950 00450bff 00450be3 (thin row) 00698430 0096f770 007fbe50
 
-Headers: none
+Headers: none.
+Order: READY TO BUILD (2026-12-23). 16 rows, all claimed. Built as ONE kit with K5 (SR24) after B_CALLERNAMES_2 (K4_1 + K4_2) has landed. After K4_1 (009e7c70 calls 009e73f0, 009e6270 is its callee), after or together with K5 (009b02e0 calls 009fc5c0 by its new virtual name) and after B_VECHOME_1 (B4 has 0086bb60: put FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING on its text, that is src2/0086bb60.cpp). Independent groups: (1) 009e6270 009e72c0 009e7c70; (2) 0086bb60; (3) 009f6a70; (4) unit 009b02e0 with thin row 009b9270, and unit 00450bff with thin row 00450be3; (5) unit 00877840 with thin rows 00877c40 and 008771a0 (texts of B7's set-aside k32x); (6) 0092e950. Owner first, then the thin rows. New test texts in src2t: 0086bb60 (stub SetString instead of the constructor), 009b9270 (links the row, all six callees defined). The other 11 landed tests PASS unchanged. (5) 00698430, 0096f770 and 007fbe50 call 00877c40 under its PDB name NCameraModes::CTools::IsLineOfSight (they had the made-up CTools::IsLineOfSightFiltered, which does not link); the fourth caller 0075daa0 has the right name since B_STRONG_15 and needs no edit.
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
-Claims needed before the build (newest line is not "B claimed"): 0092e950 009b54e0
+Risks: Names of OPEN.tsv with one name after this kit: 00877840 and 009f6a70; with K4_2 also 00725f10, with K4_1 009e6270, with K5 009d5060 and 009fc5c0; 0086cc50 closes in B_VECHOME_1. PK_DEBT: 0086bb60 ??0CDefString@@QAE@ABVCCharString@@@Z, emitter 009adc90 (IDENTICAL). The class table 0129b28c gets its three slots (deleting destructor, HandleFailedAllocation, _purecall); 009b0470 (C, C_CTABLES) writes the same table and follows there. 00450be3: the landed 0044c6c2 holds a 31 byte copy of the deleting destructor (its unit has optimize("y", off); a row-end reset does not change it): as at HEAD, not touched. uc 0 STOP, spl 0 newly split, lmpre 2 new models OK, selpick 0 STOP, vtpre OK for 5 class tables. OVERLAP WITH K5: no row is in both kits and neither kit edits a header. Names shared by address: 009d5060 and 009fc5c0 are the same in both; 009e6270 DIFFERED: the K5 draft of 009e77e0 casts to const pointers and so calls a second instantiation (PBU) of __uninitialized_copy; retail has one body and STLport 4.6 passes the plain pointers. Text without the four casts: <plans>/src2/009e77e0_for_K5.cpp (RELOCATION_MATCH, calls the PAU name of 009e6270).
+
+## O2_12B (order 1): range insert of the handle pair vector
+
+Names closed (2): 009b2620 009b54e0
+Rows to edit (3):
+
+- <plans>/src2 [sheet NOPLAN]: 009b54e0 009b3a10 009b7b10
+
+Headers: none.
+Order: READY TO BUILD (2026-12-23) after C_LOCALBODIES_1 (account C) and O2_6A have landed. 3 rows: 009b54e0 (on C's form: std::copy is only declared), its callee 009b3a10 and its caller 009b7b10. The kit O2_12 does not need it. All three landed tests PASS unchanged.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Claims needed before the build (newest line is not "B claimed"): 009b54e0
+Risks: Closes 009b2620, the only name that stays open without this part. uc 0 STOP 0 LOOK, 0 newly split, lmpre OK, no class table.
 
 

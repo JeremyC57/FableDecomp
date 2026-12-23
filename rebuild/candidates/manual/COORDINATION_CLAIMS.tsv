@@ -3803,3 +3803,12 @@ date	account	item	kind	status	note
 2026-12-23	C	00cba4a0,00cba4e0,00511f30	naming	claimed	C_STRINGS_4: true names of the pair construct functions and of vector's overflow insert with its two helpers
 2026-12-23	C	00a0bd00	naming	released	free for B (B_SOUNDBANK_1: constructor of CASoundBank pick-any); no edit of C exists
 2026-12-23	C	00af5380	naming	released	out of C_ENGNAMES_1; free for B with 00af7ca0 (CDecal::Delete)
+2026-12-23	B	00a13650,00a26830,00a26aa0,00a26ad0,00a2def0,00cd3a79,00a2d770	naming	claimed	plans K3_8 and K3_7: rows with differing copies or stand-in callees of their homes
+2026-12-23	B	005be119,0065935e,0065f152,006a31d0,006a3300,006c17b0,006e1080,006e4bd0,007004b0,00748d80,00771660,00809d60,0082c5e0,00852c40,00852fd0,00853580,00859d80,00866d80,008b7350,008d0200,008d06c0,008d0960,008d09d0,008d0a40,008d0ac0,008d0b30,008d46a0,008d79a0,008da690,008da890,008df310,0090cb80,0090fb60,00930e20,00937d20,00937f70,0093e8c0,0094bdf0,0094c900,0094e6b0,00954220,00956b00,009575c0,0095e350,00967180,0096e540,0096f180,0097b780	naming	claimed	plan K5_IPTR: callers that bind other names at 00a01b10 / 00a01b50
+2026-12-23	B	008c0900,008f3100	naming	claimed	plan K5_IPTR: callers that bind other names at 00a01b10 / 00a01b50
+2026-12-23	B	009fc700	naming	claimed	plan K5: ~CResourceList pick-any (released by C on FullDecomp-C)
+2026-12-23	B	0047b590,004b8130,004b8160,00613d20,006e6570,0077e250,009e5f60,00a6ed30,00a6fdc0,00ad15c0,00af2b70,00cb60b0,007696a0,009edfe0,00a31e70,00a49b70,0052b4e0,00565780,0088ab90,00a3fb60,00a3fb90,00cd4e30,00786d60,004b82f0,00566180,009f8780,006c3170,009eee50	naming	claimed	plan K_STRCTOR: std::_Construct homes
+2026-12-23	B	009ee180,009ee390,009ea2b0,009ea2e0,009eea10,009ecd80,009eeb00	naming	claimed	plan K_CONSOLELINE: _Construct<CConsoleCommandLine> and the copies of its class table
+2026-12-23	B	rebuild/include/engine/CGraphicBankManager.h	naming	claimed	plan K_STRCTOR: class with its PDB names, add-only opt-in
+2026-12-23	B	rebuild/include/engine/CDataMarkerOutput.h	naming	claimed	plan K_STRCTOR: class with its PDB names, add-only opt-in
+2026-12-23	B	rebuild/include/engine/CConsoleCommandLine.h	naming	claimed	plan K_CONSOLELINE: add-only opt-in

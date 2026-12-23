@@ -1,0 +1,155 @@
+row	kind	address	old	new	note
+0047b590	self	0047b590	?_Construct@N0047b590@@YIXPAUCQuestObjectiveDesc@1@ABU21@@Z	??$_Construct@VCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV12@@Z	evidence none (STLport form)
+0047b590	source		00/47/std_Construct_0047b590.cpp	<plans>/src4/0047b590.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0047b590	test		00/47/std_Construct_0047b590_test.cpp	unchanged	PASS
+0047b590	call	0099ec30	??0CCharString@N0047b590@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+004b8130	self	004b8130	?_Construct@N004b8130@@YIXPAUCActivateQuestInfo@1@ABU21@@Z	??$_Construct@VCActivateQuestInfo@CQuestManager@@V12@@std@@YIXPAVCActivateQuestInfo@CQuestManager@@ABV12@@Z	evidence none (STLport form)
+004b8130	source		00/4b/std_Construct_004b8130.cpp	<plans>/src4/004b8130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b8130	test		00/4b/std_Construct_004b8130_test.cpp	unchanged	PASS
+004b8130	call	0099ec30	??0CCharString@N004b8130@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+004b8160	self	004b8160	?_Construct@N004b8160@@YIXPAUCNamedPersistInfo@1@ABU21@@Z	??$_Construct@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@ABU10@@Z	evidence none (STLport form)
+004b8160	source		00/4b/std_Construct_004b8160.cpp	<plans>/src4/004b8160.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b8160	test		00/4b/std_Construct_004b8160_test.cpp	unchanged	PASS
+004b8160	call	0099ec30	??0CCharString@N004b8160@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+004b82f0	self	004b82f0	?_Construct@N004b82f0@@YIXPAUCQuestCard@1@ABU21@@Z	??$_Construct@VCQuestCard@CQuestManager@@V12@@std@@YIXPAVCQuestCard@CQuestManager@@ABV12@@Z	evidence none (STLport form)
+004b82f0	source		00/4b/std_Construct_004b82f0.cpp	<plans>/src4/004b82f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b82f0	test		00/4b/std_Construct_004b82f0_test.cpp	unchanged	PASS
+004b82f0	call	0099ec30	??0CCharString@N004b82f0@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+0052b4e0	self	0052b4e0	?_Construct@N0052b4e0@@YIXPAUCEntityScriptInfo@1@ABU21@@Z	??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z	evidence none (STLport form)
+0052b4e0	source		00/52/std_Construct_0052b4e0.cpp	<plans>/src4/0052b4e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0052b4e0	test		00/52/std_Construct_0052b4e0_test.cpp	unchanged	PASS
+0052b4e0	call	0099ec30	??0CCharString@N0052b4e0@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+0052b4e0	call	005290e0	??0CArrayByte@N0052b4e0@@QAE@ABU01@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+00565780	self	00565780	?_Construct@N00565780@@YIXPAUCActivity@1@ABU21@@Z	??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z	evidence none (STLport form)
+00565780	source		00/56/std_Construct_00565780.cpp	<plans>/src4/00565780.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00565780	test		00/56/std_Construct_00565780_test.cpp	unchanged	PASS
+00565780	call	0099ec30	??0CCharString@N00565780@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00566180	self	00566180	?_Construct@N00566180@@YIXPAUCClanInfo@1@ABU21@@Z	??$_Construct@VCClanInfo@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@ABV12@@Z	evidence none (STLport form)
+00566180	source		00/56/std_Construct_00566180.cpp	<plans>/src4/00566180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00566180	test		00/56/std_Construct_00566180_test.cpp	unchanged	PASS
+00566180	call	0099b720	??0CWideString@N00566180@@QAE@ABU01@@Z	??0CWideString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00566180	call	0099ec30	??0CCharString@N00566180@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00613d20	self	00613d20	?_Construct@N00613d20@@YIXPAUCUIMiniMapMarker@1@ABU21@@Z	??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YIXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z	evidence none (STLport form)
+00613d20	source		00/61/std_Construct_00613d20.cpp	<plans>/src4/00613d20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00613d20	test		00/61/std_Construct_00613d20_test.cpp	unchanged	PASS
+00613d20	call	0099ec30	??0CCharString@N00613d20@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+006c3170	self	006c3170	?_Construct@N006c3170@@YIXPAUCMeshDataBankInfo@1@ABU21@@Z	??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@0@ABU10@@Z	evidence none (STLport form)
+006c3170	source		00/6c/std_Construct_006c3170.cpp	<plans>/src4/006c3170.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006c3170	test		00/6c/std_Construct_006c3170_test.cpp	unchanged	PASS
+006c3170	call	0099ec30	??0CCharString@N006c3170@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+006e6570	self	006e6570	?_Construct@N006e6570@@YIXPAUCConversationLine@1@ABU21@@Z	??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YIXPAVCConversationLine@CScriptConversation@@ABV12@@Z	evidence none (STLport form)
+006e6570	source		00/6e/std_Construct_006e6570.cpp	<plans>/src4/006e6570.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006e6570	test		00/6e/std_Construct_006e6570_test.cpp	unchanged	PASS
+006e6570	call	0099ec30	??0CCharString@N006e6570@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+0077e250	self	0077e250	?_Construct@N0077e250@@YIXPAUCNamedVector@1@ABU21@@Z	??$_Construct@U?$pair@VCCharString@@VC3DVector@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DVector@@@0@ABU10@@Z	evidence none (STLport form)
+0077e250	source		00/77/std_Construct_0077e250.cpp	<plans>/src4/0077e250.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0077e250	test		00/77/std_Construct_0077e250_test.cpp	unchanged	PASS
+0077e250	call	0099ec30	??0CCharString@N0077e250@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+0088ab90	self	0088ab90	?_Construct@N0088ab90@@YIXPAUCNamedHelperPoint@1@ABU21@@Z	??$_Construct@VC3DSkeletalBoneMorph@@V1@@std@@YIXPAVC3DSkeletalBoneMorph@@ABV1@@Z	evidence none (STLport form)
+0088ab90	source		00/88/std_Construct_0088ab90.cpp	<plans>/src4/0088ab90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0088ab90	test		00/88/std_Construct_0088ab90_test.cpp	unchanged	PASS
+0088ab90	call	0099ec30	??0CCharString@N0088ab90@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009e5f60	self	009e5f60	?_Construct@N009e5f60@@YIXPAUCSymbolInfo@1@ABU21@@Z	??$_Construct@VCSymbolInfo@CSymbolMap@@V12@@std@@YIXPAVCSymbolInfo@CSymbolMap@@ABV12@@Z	evidence none (STLport form)
+009e5f60	source		00/9e/std_Construct_009e5f60.cpp	<plans>/src4/009e5f60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e5f60	test		00/9e/std_Construct_009e5f60_test.cpp	unchanged	PASS
+009e5f60	call	0099ec30	??0CCharString@N009e5f60@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009eee50	self	009eee50	?_Construct@N009eee50@@YIXPAUCMeshDataBankInfo@1@ABU21@@Z	??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@0@ABU10@@Z	evidence none (STLport form)
+009eee50	source		00/9e/std_Construct_009eee50.cpp	<plans>/src4/009eee50.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009eee50	test		00/9e/std_Construct_009eee50_test.cpp	unchanged	PASS
+009eee50	call	0099ec30	??0CCharString@N009eee50@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a3fb60	self	00a3fb60	?_Construct@N00a3fb60@@YIXPAUCSymbolInfo@1@ABU21@@Z	??$_Construct@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@U12@@std@@YIXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@0@ABU10@@Z	evidence none (STLport form)
+00a3fb60	source		00/a3/std_Construct_00a3fb60.cpp	<plans>/src4/00a3fb60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a3fb60	test		00/a3/std_Construct_00a3fb60_test.cpp	unchanged	PASS
+00a3fb60	call	0099ec30	??0CCharString@N00a3fb60@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a3fb90	self	00a3fb90	?_Cons_val@@YIXPAUWPair@@0@Z	??$_Construct@U?$pair@VCCharString@@PAVCSoundAtmosLH@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@PAVCSoundAtmosLH@@@0@ABU10@@Z	evidence none (STLport form)
+00a3fb90	source		00/a3/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a3fb90.cpp	<plans>/src4/00a3fb90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a3fb90	test		00/a3/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a3fb90_test.cpp	unchanged	PASS
+00a3fb90	call	0099ec30	??0CWideString@N_0099ec30@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a6ed30	self	00a6ed30	?_Construct@N00a6ed30@@YIXPAUCNamedHelperPoint@1@ABU21@@Z	??$_Construct@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@@Z	evidence none (STLport form)
+00a6ed30	source		00/a6/std_Construct_00a6ed30.cpp	<plans>/src4/00a6ed30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a6ed30	test		00/a6/std_Construct_00a6ed30_test.cpp	unchanged	PASS
+00a6ed30	call	0099ec30	??0CCharString@N00a6ed30@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a6fdc0	self	00a6fdc0	?_Construct@N00a6fdc0@@YIXPAUCNamedMeshVolume@1@ABU21@@Z	??$_Construct@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@ABU10@@Z	evidence none (STLport form)
+00a6fdc0	source		00/a6/std_Construct_00a6fdc0.cpp	<plans>/src4/00a6fdc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a6fdc0	test		00/a6/std_Construct_00a6fdc0_test.cpp	unchanged	PASS
+00a6fdc0	call	0099ec30	??0CCharString@N00a6fdc0@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00ad15c0	self	00ad15c0	?_Construct@N00ad15c0@@YIXPAUCOptimisedBone@1@ABU21@@Z	??$_Construct@VCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV12@@Z	evidence none (STLport form)
+00ad15c0	source		00/ad/std_Construct_00ad15c0.cpp	<plans>/src4/00ad15c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ad15c0	test		00/ad/std_Construct_00ad15c0_test.cpp	unchanged	PASS
+00ad15c0	call	0099ec30	??0CCharString@N00ad15c0@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00cb60b0	self	00cb60b0	?_Construct@N00cb60b0@@YIXPAUCNamedScriptInfo@1@ABU21@@Z	??$_Construct@U?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@@Z	evidence none (STLport form)
+00cb60b0	source		00/cb/std_Construct_00cb60b0.cpp	<plans>/src4/00cb60b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cb60b0	test		00/cb/std_Construct_00cb60b0_test.cpp	unchanged	PASS
+00cb60b0	call	0099ec30	??0CCharString@N00cb60b0@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+007696a0	self	007696a0	?_Cons_val@FableCons_007696a0@@YIXPAUParticleAndEndPoints@1@ABU21@@Z	??$_Construct@UParticleAndEndPoints@@U1@@std@@YIXPAUParticleAndEndPoints@@ABU1@@Z	evidence none (STLport form)
+007696a0	source		00/76/global_Consval_007696a0.cpp	<plans>/src4/007696a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007696a0	test		00/76/global_Consval_007696a0_test.cpp	unchanged	PASS
+007696a0	call	0099ec30	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009edfe0	self	009edfe0	?_Cons_val@FableCons_009edfe0@@YIXPAUCGenericVar@1@ABU21@@Z	??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z	evidence none (STLport form)
+009edfe0	source		00/9e/global_Consval_009edfe0.cpp	<plans>/src4/009edfe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009edfe0	test		00/9e/global_Consval_009edfe0_test.cpp	unchanged	PASS
+009edfe0	call	0129c3e4	??_7CGenericVar@FableCons_009edfe0@@6B@	??_7CGenericVar@@6B@	evidence Ego_d; self of target: none
+009edfe0	call	0099ec30	??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009ee180	self	009ee180	?_Cons_val@FableCons_009ee180@@YIXPAUCConsoleCommandLine@1@ABU21@@Z	??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z	evidence none (STLport form)
+009ee180	source		00/9e/global_Consval_009ee180.cpp	<plans>/src4/009ee180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ee180	test		00/9e/global_Consval_009ee180_test.cpp	unchanged	PASS
+009ee180	call	0129c400	??_7CConsoleCommandLine@FableCons_009ee180@@6B@	??_7CConsoleCommandLine@@6B@	evidence Ego_d; self of target: none
+009ee180	call	0099ec30	??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a31e70	self	00a31e70	?_Cons_val@FableCons_00a31e70@@YIXPAUC3DGeneratorObject@1@ABU21@@Z	??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z	evidence none (STLport form)
+00a31e70	source		00/a3/global_Consval_00a31e70.cpp	<plans>/src4/00a31e70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a31e70	test		00/a3/global_Consval_00a31e70_test.cpp	unchanged	PASS
+00a31e70	call	0099ec30	??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009f8780	self	009f8780	?_Construct@N009f8780@@YIXPAUCGraphicDataBankInfo@1@ABU21@@Z	??$_Construct@VCGraphicDataBankInfo@CGraphicBankManager@@V12@@std@@YIXPAVCGraphicDataBankInfo@CGraphicBankManager@@ABV12@@Z	evidence none (STLport form)
+009f8780	source		00/9f/std_Construct_009f8780.cpp	<plans>/src4/009f8780.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009f8780	test		00/9f/std_Construct_009f8780_test.cpp	unchanged	PASS
+009f8780	call	0099ec30	??0CCharString@N009f8780@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00af2b70	self	00af2b70	?_Construct@N00af2b70@@YIXPAUCNamedPSCInfo@1@ABU21@@Z	??$_Construct@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@ABU10@@Z	evidence none (STLport form)
+00af2b70	source		00/af/std_Construct_00af2b70.cpp	<plans>/src4/00af2b70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af2b70	test		00/af/std_Construct_00af2b70_test.cpp	unchanged	PASS
+00af2b70	call	0099ec30	??0CCharString@N00af2b70@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00cd4e30	self	00cd4e30	?_Construct@N00cd4e30@@YIXPAUCSymbolInfo@1@ABU21@@Z	??$_Construct@VCElement@CDataMarkerOutput@@V12@@std@@YIXPAVCElement@CDataMarkerOutput@@ABV12@@Z	evidence none (STLport form)
+00cd4e30	source		00/cd/std_Construct_00cd4e30.cpp	<plans>/src4/00cd4e30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cd4e30	test		00/cd/std_Construct_00cd4e30_test.cpp	unchanged	PASS
+00cd4e30	call	0099ec30	??0CCharString@N00cd4e30@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00786d60	self	00786d60	?_Cons_val@FableCons_00786d60@@YIXPAUSKeyedNamedValue@1@ABU21@@Z	??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z	evidence none (STLport form)
+00786d60	source		00/78/global_Consval_00786d60.cpp	<plans>/src4/00786d60.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00786d60	test		00/78/global_Consval_00786d60_test.cpp	unchanged	PASS
+00786d60	call	0099ec30	??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a49b70	self	00a49b70	?_Cons_val@FableCons_00a49b70@@YIXPAUCLipSyncPhonemeSample@1@ABU21@@Z	??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z	evidence none (STLport form)
+00a49b70	source		00/a4/global_Consval_00a49b70.cpp	<plans>/src4/00a49b70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a49b70	test		00/a4/global_Consval_00a49b70_test.cpp	unchanged	PASS
+00a49b70	call	0099ec30	??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+0047b590	move	0047b590	standin	agree_std	
+004b8130	move	004b8130	standin	agree_std	
+004b8160	move	004b8160	standin	agree_std	
+004b82f0	move	004b82f0	standin	agree_std	
+005290e0	stays_open	005290e0	split_fixable	stays: 009c7060 binds ??0?$CRetailVector@E@@QAE@ABU0@@Z	
+0052b4e0	move	0052b4e0	standin	agree_std	
+00565780	move	00565780	standin	agree_std	
+00566180	move	00566180	standin	agree_std	
+00613d20	move	00613d20	standin	agree_std	
+006c3170	move	006c3170	standin	agree_std	
+006e6570	move	006e6570	standin	agree_std	
+007696a0	move	007696a0	standin	agree_std	
+0077e250	move	0077e250	standin	agree_std	
+00786d60	move	00786d60	standin	agree_std	
+0088ab90	move	0088ab90	standin	agree_std	
+0099b720	stays_open	0099b720	split_fixable	stays: 004b8330 binds ??0CCharString@N_0099b720@@QAE@ABU01@@Z 00565400 binds ??0CSecond_0099b720@@QAE@ABU0@@Z 00565440 binds ??0CSecond_0099b720@@QAE@ABU0@@Z	
+0099ec30	stays_open	0099ec30	split_fixable	stays: 006e68a0 binds ??0CCharString@FableCopy_006e68a0@@QAE@ABU01@@Z 00cbc940 binds ??0CCharString@Row00cbc940@@QAE@ABU01@@Z 009eb590 binds ??0CCharString@X_009eb590@@QAE@ABU01@@Z	
+009e5f60	move	009e5f60	standin	agree_std	
+009edfe0	move	009edfe0	standin	agree_std	
+009ee180	move	009ee180	standin	agree_std	
+009eee50	move	009eee50	standin	agree_std	
+009f8780	move	009f8780	standin	agree_std	
+00a31e70	move	00a31e70	standin	agree_std	
+00a3fb60	move	00a3fb60	standin	agree_std	
+00a3fb90	move	00a3fb90	standin	agree_std	
+00a49b70	move	00a49b70	standin	agree_std	
+00a6ed30	move	00a6ed30	standin	agree_std	
+00a6fdc0	move	00a6fdc0	standin	agree_std	
+00ad15c0	move	00ad15c0	standin	agree_std	
+00af2b70	move	00af2b70	standin	agree_std	
+00cb60b0	move	00cb60b0	standin	agree_std	
+00cd4e30	move	00cd4e30	standin	agree_std	
+0129c3e4	move	0129c3e4	split_fixable	agree_pdb	
+0129c400	move	0129c400	split_fixable	agree_pdb	
