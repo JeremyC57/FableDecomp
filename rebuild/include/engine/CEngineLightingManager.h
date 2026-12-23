@@ -1,3 +1,15 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
+#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#endif
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINELIGHTINGMANAGER
+#define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINELIGHTINGMANAGER_H
 #define FABLE_ENGINE_CENGINELIGHTINGMANAGER_H
 #include "fable_compiler.h"
@@ -110,7 +122,23 @@ enum ELightingManagerShadowMode { };
 #else
 class CEngineLocalLightArray;
 #endif
+#ifdef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
+class CEngineComponentParams;
+class CEngineInternalPrimitiveBase;
+class CEnginePrimitiveTypeList;
+class CEngineSubPrimitiveChain;
+#include "engine/EEnginePrimitiveType.h"
+enum EEngineRenderLayer;
+enum ERendered;
+#endif
 class CEngineLightingManager : public CEnginePrimitiveManager, public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
+public:
+    virtual ~CEngineLightingManager();                                                                                       // slot 0
+    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 of the CEngineComponent table 0x00B484B0
+    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 of the CEngineComponent table 0x00B47980
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_LIGHT_CACHE_SPHERE_PASS30
     CEngineLocalLightArray* GetLightsInSphere(const C3DBoundingSphere& sphere, long max_lights,
@@ -164,7 +192,9 @@ public:
     // slots and CEngineComponent::PeekSceneFilterFlags (Ego_r.pdb / FableWin.pdb spellings).
 #ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_FRAMESTART
     // Retail opt-in (Codex pass22): both original PDBs, module983; native secondary-base slot012A2240.
+#ifndef FABLE_RETAIL_VT_CENGINELIGHTINGMANAGER
     virtual void FrameStart(const CEngineComponentParams& comp_params);
+#endif
     void UpdateShadowScene(const CEngineCamera& camera);
 private:
     void UpdateShadowedSpotLights();

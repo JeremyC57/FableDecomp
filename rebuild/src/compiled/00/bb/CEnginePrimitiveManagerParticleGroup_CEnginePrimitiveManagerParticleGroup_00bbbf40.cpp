@@ -13,6 +13,9 @@
 //   (engine/CEnginePrimitiveManager.h) and FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR (engine/CEnginePrimitiveRenderUtil.h) leave them
 //   implicit: this unit's ??_GCEnginePrimitiveManagerParticleGroup (EQ at 0x00BBD660, its Option S thin row) now calls
 //   ~CBaseClassNonCopyable 0x0099A300 as retail does, not ??1CEnginePrimitiveManager. The constructor's bytes are unchanged.
+#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
+#define FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEGROUP
+#endif
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR
 #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR

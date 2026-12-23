@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
+#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#endif
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERSPRITES_H
 #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERSPRITES_H
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
@@ -7,10 +16,27 @@
 #include "engine/CEnginePrimitiveManager.h"
 #include "engine/CArray.h"
 class CEngineScene;
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
+class CEngineInternalPrimitiveBase;
+class CEnginePrimitiveTypeList;
+class CEngineSubPrimitiveBase;
+class CEngineSubPrimitiveChain;
+#include "engine/EEnginePrimitiveType.h"
+enum EEngineRenderLayer;
+enum ERenderPassType;
+enum ERendered;
+#endif
 class CEnginePrimitiveManagerSprites : public CEnginePrimitiveManager {
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES
+public:
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BAD2E0
+private:
+#endif
 public:
     CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& scenes);   // 0x00BACF70
+#if !defined(FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERSPRITES) || !defined(FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)   // implicit in retail: 0x00BB18B0 calls ~CBaseClassNonCopyable
     virtual ~CEnginePrimitiveManagerSprites();
+#endif
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);

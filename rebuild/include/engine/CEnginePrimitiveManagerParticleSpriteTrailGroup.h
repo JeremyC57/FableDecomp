@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
+#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#endif
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_H
 #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_H
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
@@ -9,10 +18,27 @@
 #include "engine/CCountedPointer.h"
 class CEnginePrimitiveManagerSpriteTrails;
 class CEngineScene;
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
+class CEngineInternalPrimitiveBase;
+class CEnginePrimitiveTypeList;
+class CEngineSubPrimitiveBase;
+class CEngineSubPrimitiveChain;
+#include "engine/EEnginePrimitiveType.h"
+enum EEngineRenderLayer;
+enum ERenderPassType;
+enum ERendered;
+#endif
 class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveManager {
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP
+public:
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BBDDC0
+private:
+#endif
 public:
     CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& sprite_trails);   // 0x00BBEAF0
+#if !defined(FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP) || !defined(FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)   // implicit in retail: 0x00BBF1C0 stores no vftable of this class
     virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroup();
+#endif
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);

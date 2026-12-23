@@ -1,0 +1,9 @@
+# leaf ??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBaseNativeView@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCShaderBaseNativeView@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CPixelShaderNativeView@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	y	??_GCPixelShaderNativeView@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShaderNativeView@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	y	??_GCVertexShaderNativeView@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CShaderArrayNativeView@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CTrailManagerPointer@@QAE@XZ

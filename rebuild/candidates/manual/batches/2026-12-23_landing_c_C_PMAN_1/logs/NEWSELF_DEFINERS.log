@@ -1,0 +1,26 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 24033 landed candidate objects
+orphan check: preprocessor cache 24558 hits, 126 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24003 hits (651 of them thin rows read from their unit), 30 compiled ($S/orphan_cache)
+  ??0CEngineLightingManager@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CEnginePrimitiveManager2DAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 24 landed objects define or reference it, 24 not cleared
+  ??0CEnginePrimitiveManagerAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1CEngineLightingManager@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveManagerParticleMeshGroup@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CEnginePrimitiveManagerRepeatedZSprites@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??4CPixelShader@@QAEXABV0@@Z: 30 landed objects define or reference it, 30 not cleared
+  ??_ECEngineLightingManager@@WM@AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineLightingManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerParticleMeshGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z: 0 landed objects define or reference it, 0 not cleared

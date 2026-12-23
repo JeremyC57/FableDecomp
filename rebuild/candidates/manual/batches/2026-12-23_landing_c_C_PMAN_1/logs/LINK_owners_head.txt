@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+00b482a0.obj : error LNK2005: "public: virtual __thiscall CEngineLightingManager::~CEngineLightingManager(void)" (??1CEngineLightingManager@@UAE@XZ) already defined in 00b47b50.obj
+00bad040.obj : error LNK2005: "public: void __thiscall CPixelShader::operator=(class CPixelShader const &)" (??4CPixelShader@@QAEXABV0@@Z) already defined in 00987e50.obj
+00bb6e00.obj : error LNK2005: "public: void __thiscall CPixelShader::operator=(class CPixelShader const &)" (??4CPixelShader@@QAEXABV0@@Z) already defined in 00987e50.obj
+00bbd660.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerParticleGroup::CEnginePrimitiveManagerParticleGroup(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bbbf40.obj
+00bbeaf0.obj : error LNK2005: "public: void __thiscall CPixelShader::operator=(class CPixelShader const &)" (??4CPixelShader@@QAEXABV0@@Z) already defined in 00987e50.obj
+00bc34d0.obj : error LNK2005: "public: void __thiscall CPixelShader::operator=(class CPixelShader const &)" (??4CPixelShader@@QAEXABV0@@Z) already defined in 00987e50.obj
+00bc3c20.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bc3c00.obj
+00bc4d90.obj : error LNK2005: "public: void __thiscall CPixelShader::operator=(class CPixelShader const &)" (??4CPixelShader@@QAEXABV0@@Z) already defined in 00987e50.obj
+00bc6b50.obj : error LNK2005: "public: void __thiscall CPixelShader::operator=(class CPixelShader const &)" (??4CPixelShader@@QAEXABV0@@Z) already defined in 00987e50.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_PMAN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

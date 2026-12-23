@@ -35,17 +35,46 @@ struct CPixelShaderData {
     long          ReferenceCount;                  // +0x08
     long RemoveReference() { return --ReferenceCount; }
 };
+class C3DVector;
+class CCharString;
+class CEngineInternalPrimitiveBase;
+class CEnginePrimitiveTypeList;
+class CEngineSubPrimitiveBase;
+class CEngineSubPrimitiveChain;
+enum EEnginePrimitiveType;
+enum EEngineRenderLayer;
+enum ERenderPassType;
+enum ERendered;
+enum ESubPrimitiveType;
+namespace NEngineShadowRenderer { class CShadowSceneContext; }
 class CShaderBase { public:                        // vtable 0x0129A030
+    // vtable 0x0129A030
     virtual ~CShaderBase() { }
+protected:
+    virtual CCharString GetDebugName() const;                                                  // slot 1  0x00987CF0
+private:
+    virtual unsigned long CountReferences() = 0;                                               // slot 2
 };
 class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
     CVertexShader();                               // 0x00A62FB0
+public:
+    // 0x00A62FB0
     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+private:
+    virtual unsigned long CountReferences();                                                   // slot 2  0x009BE210
+public:
+    
     CVertexShaderData* Data;                       // +0x04
 };
 class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
     CPixelShader();                                // 0x00A5EC00
+public:
+    // 0x00A5EC00
     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+private:
+    virtual unsigned long CountReferences();                                                   // slot 2  0x00987EE0
+public:
+    
     CPixelShaderData* Data;                        // +0x04
 };
 class CMemoryAllocator {
@@ -54,8 +83,25 @@ public:
 };
 class CEngineScene;
 template <class T> class CArray;
-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { };    // RTTI chain (Ego_r 4 bytes)
+class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {
+public:
+    virtual ~CEnginePrimitiveRenderUtil() { }                                                     // slot 0  0x00B8B600
+private: };    // RTTI chain (Ego_r 4 bytes)
 class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {     // Ego_r 0xc
+public:
+    virtual ~CEnginePrimitiveManager() { }                                                        // slot 0  0x00BACDE0
+    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType) = 0;   // slot 1
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const = 0;                      // slot 2
+    virtual void FrameStart();                                                                 // slot 3  0x00BACD90
+    virtual void FrameEnd();                                                                   // slot 4  0x00BACDA0
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B4A450
+    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B4A460
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &) = 0; // slot 7
+    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase &);           // slot 8  0x00B38810
+    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B38820
+    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase &, CEngineSubPrimitiveChain &, ESubPrimitiveType); // slot 10  0x00B38830
+    virtual void RenderNonsortedPrimitives();                                                  // slot 11  0x00B38840
+    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase &, NEngineShadowRenderer::CShadowSceneContext &); // slot 12  0x00B38850
 public:
     CArray<CEngineScene*>* SceneList;              // +0x04
     bool                   Enable;                 // +0x08
@@ -63,7 +109,10 @@ public:
 class C3DMesh2;
 class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {   // Ego_r 0x20
 public:
-    virtual ~CEnginePrimitiveManagerOcclusionBase();   // 0x00B38590
+    virtual ~CEnginePrimitiveManagerOcclusionBase();
+    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase &);                              // slot 6  0x00B91340
+public:
+    
     CVertexShader                   VertexShader;  // +0x0c
     CCountedPointer<const C3DMesh2> UnitBox;       // +0x14
     float                           SilhouetteTreshold;   // +0x1c
@@ -72,7 +121,16 @@ struct CSIMDVariableBlock;
 class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveManagerOcclusionBase {
 public:
     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);
+public:
     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
+    virtual CEngineInternalPrimitiveBase *CreateInternalPrimitive(EEnginePrimitiveType);       // slot 1  0x00B98E00
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList &) const;                          // slot 2  0x00B9BFA0
+    virtual void FrameStart();                                                                 // slot 3  0x00B99B50
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase &, ERenderPassType);               // slot 5  0x00B9AC30
+    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase &, EEngineRenderLayer, CEngineSubPrimitiveChain &); // slot 7  0x00B9A4A0
+    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase &, const C3DVector &, unsigned long); // slot 9  0x00B9BCC0
+public:
+    
     CPixelShader        PixelShader;                                     // +0x20
     CVertexShader       VertexShader;                                    // +0x28
     CPixelShader        PixelShaderStippleAlpha;                         // +0x30
