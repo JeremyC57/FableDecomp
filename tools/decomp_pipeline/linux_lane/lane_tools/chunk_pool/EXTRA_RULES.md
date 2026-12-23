@@ -1894,7 +1894,9 @@ Applies where nothing in retail refers to either twin. It amends the LF15 rule "
   stored only in the class's own constructor and destructor, its deleting destructor is reached only from slot 0 of that table, and both twins lie between
   the constructor and the deleting destructor. Conditions 1 and 3 stay, the names stay descriptive, and the README cites the two stores, the slot and the
   range. Checked by A for CEngineScene: table 0x012A3E68, stores at 0x00B94A8C and 0x00B94B5A, deleting destructor 0x00B98A10; no reference to 0x00B97D90
-  or 0x00B98040 in the image. The assumption that the linker kept the functions of one object together is stated, not proven. The other three stay held.
+  or 0x00B98040 in the image. The assumption that the linker kept the functions of one object together is stated, not proven. The other three met it the
+  same day, with the proof of account B checked by A: 006efc30 (CCombatManager, table 0x01261EB4), 00824830 and 00824870 (CMap, tables 0x01272524 and
+  0x0127252C, stored in its two constructors and 0x008224E0; the second deleting destructor is reached through the thunk 0x00827880). None is held now.
 - Lists are not covered. 0x0075F6C0 keeps its landed name, and 0x007193A0 / 0x007196B0 are not swapped on order alone.
 
 ## 2026-12-22 owner decision: linking and building the game comes first, final naming waits
