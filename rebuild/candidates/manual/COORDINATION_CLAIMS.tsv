@@ -3217,3 +3217,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C25EA0	naming	claimed	NE4: CFader::FadeOut and its caller on libpk headers (NE3_FADER_FADEOUT_1)
 2026-12-23	A	0x00C11860	naming	claimed	NE4: CFader::FadeOut and its caller on libpk headers (NE3_FADER_FADEOUT_1)
 2026-12-23	A	0x012115BA	naming	claimed	NE4: CFader::FadeOut and its caller on libpk headers (NE3_FADER_FADEOUT_1)
+2026-12-23	B	004616d6,0046190a,00466889	naming	claimed	plan K1_19 of the original lists
