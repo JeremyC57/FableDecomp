@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009d5230	CB2	self	self	hand_port	?SetNonCached@CBankFileAsync@@QAEX_N@Z	009d5230	
+009fd4e0	CB2	self	self	hand_port	?Initialise@CGraphicDataBank@@QAEXABVCGraphicDataBankInit@@@Z	009fd4e0	
+00a24410	CB2	self	self	hand_port	?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a24410	
+00a27030	CB2	self	self	hand_port	??0CMeshDataBank@@QAE@XZ	00a27030	
+00a42790	CB2	self	self	hand_port	?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ	00a42790	
+00a42940	CB2	self	self	hand_port	?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a42940	
+00a42b80	CB2	self	self	hand_port	??0CLipSyncDataBank@@QAE@XZ	00a42b80	
+00b2b820	CB2	self	self	hand_port	?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z	00b2b820	
+00b2cb40	CB2	self	self	hand_port	??0CEngineSurfaceCompositionManager@@QAE@XZ	00b2cb40	
+00b3ecc0	CB2	self	self	hand_port	??0CStaticMapBankFile@@QAE@XZ	00b3ecc0	
+00b423f0	CB2	self	self	hand_port	??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z	00b423f0	
+00b43320	CB2	self	self	hand_port	??_GCStaticMapBankFile@@UAEPAXI@Z	00b43320	
+00b44440	CB2	self	self	hand_port	??_GCEngineWorldMap@@UAEPAXI@Z	00b44440	

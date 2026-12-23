@@ -1,0 +1,135 @@
+# C_PREDBASE_2: every changed line against 871dca389a: 37 source files, 712 lines. X is the class the row declares.
+# lines	files	pattern
+40	29	- public:
+36	36	+ #include "engine/CPredicateBase.h"
+36	36	+ virtual CPredicateBase* Clone() const;
+36	36	+ virtual bool operator()() const;
+34	34	- };
+33	33	- namespace NScript {
+33	33	- }
+32	28	+ (empty line)
+30	29	- virtual void v00();
+29	25	+ #define FABLE_SLOT_FIRST 1
+29	29	- {
+25	25	+ #include "engine/fable_slot_types.h"
+24	24	- class CPredicateBase
+19	19	+ #define FABLE_SLOT_LAST 29
+19	19	+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+16	16	- virtual bool IsPerformingScriptTask() const; // ...
+15	15	+ #define FABLE_RETAIL_NSCRIPT
+15	15	+ #undef FABLE_RETAIL_NSCRIPT
+13	10	+ #include "engine/CScriptThingSlots.h"
+12	12	+ public:
+10	10	+ #define FABLE_SLOT_LAST 78
+10	10	- virtual CScriptThing GetScriptThing() const; // ...
+10	10	- virtual void Speak(const CScriptThing&, const char*, ETextGroupSelectionMethod, bool, bool, bool); // ...
+5	5	- class __declspec(novtable) CPredicateBase
+5	5	- virtual X GetScriptThing() const; // ...
+5	5	- virtual const C3DVector& GetPos() const; // ...
+4	4	+ enum EScriptAIPriority;
+4	4	- typedef long EScriptAIPriority;
+4	4	- virtual bool IsTrue() = 0;
+4	4	- virtual bool IsTrue();
+4	4	- virtual bool MsgIsHitBy(const X& name) const; // ...
+3	3	+ enum EScriptEntityMoveType;
+3	3	- class __declspec(novtable) CPredicateBase { public: // ...
+3	3	- typedef long EScriptEntityMoveType;
+3	3	- virtual bool MsgIsTalkedToBy(const X& name) const; // ...
+3	3	- virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool); // ...
+2	2	+ #define FABLE_SLOT_FIRST 7
+2	2	+ #define FABLE_SLOT_LAST 5
+2	2	+ enum ETextGroupSelectionMethod;
+2	2	- typedef long ETextGroupSelectionMethod;
+2	2	- virtual bool operator()() const; virtual CPredicateBase* Clone() const;
+2	2	- virtual void PlayAnimation(const X&, bool, bool, bool, bool, bool, bool, bool); // ...
+2	2	- virtual void s001() const; virtual void s002() const; virtual void s003() const; virtual void s004() const; virtual void s005() const;
+2	2	- virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005();
+2	2	- virtual void s007(); virtual void s008(); virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012(); virtual void s013(); virtual void s014();
+2	2	- virtual void s015(); virtual void s016(); virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020(); virtual void s021(); virtual void s022();
+2	2	- virtual void s023(); virtual void s024(); virtual void s025(); virtual void s026();
+1	1	+ #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
+1	1	+ #define FABLE_SLOT_FIRST 77
+1	1	+ #define FABLE_SLOT_LAST 74
+1	1	+ enum EHeroAbility;
+1	1	+ virtual ~X();
+1	1	+ virtual ~X(); // ...
+1	1	- class CPredicateBase { public:
+1	1	- class __declspec(novtable) CPredicateBase { public:
+1	1	- typedef long EHeroAbility;
+1	1	- virtual bool IsAlive() const; // ...
+1	1	- virtual bool MsgIsHitByAnySpecialAbilityFrom(const X& name) const; // ...
+1	1	- virtual bool MsgIsHitBySpecialAbilityFrom(long ability, const X& name) const; // ...
+1	1	- virtual float GetAngleXY() const; // ...
+1	1	- virtual void ClearCommands(); // ...
+1	1	- virtual void FollowThing(const X&, float, bool); // ...
+1	1	- virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b); // ...
+1	1	- virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType type, bool a, bool b); // ...
+1	1	- virtual void MoveToThing(const X& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d); // ...
+1	1	- virtual void PlayLoopingAnimation(const X&, long, bool, bool, bool, bool, bool, bool, bool); // ...
+1	1	- virtual void SetFriendsWithEverythingFlag(bool on); // ...
+1	1	- virtual void Speak(const X& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c); // ...
+1	1	- virtual void Speak(const X&, const char*, ETextGroupSelectionMethod, bool, bool, bool); // ...
+1	1	- virtual void f00();
+1	1	- virtual void h001(); virtual void h002(); virtual void h003(); virtual void h004();
+1	1	- virtual void h006(); virtual void h007(); virtual void h008(); virtual void h009(); virtual void h010(); virtual void h011();
+1	1	- virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
+1	1	- virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
+1	1	- virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008();
+1	1	- virtual void s007() const; virtual void s008() const; virtual void s009() const;
+1	1	- virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016();
+1	1	- virtual void s011() const; virtual void s012() const; virtual void s013() const; virtual void s014() const; virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const;
+1	1	- virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020();
+1	1	- virtual void s019() const; virtual void s020() const; virtual void s021() const; virtual void s022() const; virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const;
+1	1	- virtual void s022(); virtual void s023(); virtual void s024(); virtual void s025(); virtual void s026();
+1	1	- virtual void s027() const; virtual void s028() const; virtual void s029() const; virtual void s030() const; virtual void s031() const; virtual void s032() const; virtual void s033() const; virtual void s034() const;
+1	1	- virtual void s028(); virtual void s029(); virtual void s030(); virtual void s031(); virtual void s032(); virtual void s033(); virtual void s034(); virtual void s035();
+1	1	- virtual void s035() const; virtual void s036() const; virtual void s037() const; virtual void s038() const; virtual void s039() const; virtual void s040() const; virtual void s041() const; virtual void s042() const;
+1	1	- virtual void s036(); virtual void s037(); virtual void s038(); virtual void s039(); virtual void s040();
+1	1	- virtual void s043() const; virtual void s044() const; virtual void s045() const; virtual void s046() const; virtual void s047() const; virtual void s048() const; virtual void s049() const; virtual void s050() const;
+1	1	- virtual void s051() const; virtual void s052() const; virtual void s053() const; virtual void s054() const; virtual void s055() const; virtual void s056() const; virtual void s057() const; virtual void s058() const;
+1	1	- virtual void s059() const; virtual void s060() const; virtual void s061() const; virtual void s062() const; virtual void s063() const; virtual void s064() const; virtual void s065() const; virtual void s066() const;
+1	1	- virtual void s067() const; virtual void s068() const; virtual void s069() const; virtual void s070() const; virtual void s071() const; virtual void s072() const; virtual void s073() const; virtual void s074() const;
+1	1	- virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+1	1	- virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66();
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 39
+00d15510	-     VPAD2(s0) VPAD1(s1)                                // slots 1..3
+00d15510	+                                 // slots 1..3
+00d15a40	-     VPAD2(s0) VPAD1(s1)                                // slots 1..3
+00d15a40	+                                 // slots 1..3
+00d7f460	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d7f460	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00daa260	-     VPAD4(t1) VPAD1(t2)                                                  // slots 1..5
+00daa260	-     VPAD8(t7) VPAD4(t8) VPAD2(t9)                                        // slots 7..20
+00daa260	+                                                   // slots 1..5
+00daa260	+                                         // slots 7..20
+00daa260	- class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };
+00daa700	-     VPAD4(t1) VPAD1(t2)                                                  // slots 1..5
+00daa700	-     VPAD8(t7) VPAD4(t8) VPAD2(t9)                                        // slots 7..20
+00daa700	+                                                   // slots 1..5
+00daa700	+                                         // slots 7..20
+00daa700	- class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };
+00e49980	-     VPAD1(s0) VPAD1(s1)                                // slots 2..3
+00e49980	+                                 // slots 2..3
+00ec1ef0	-     VPAD4(ta) VPAD1(tb)                                 // slots 1..5
+00ec1ef0	-     VPAD64(tc) VPAD4(td)                                // slots 7..74
+00ec1ef0	+                                  // slots 1..5
+00ec1ef0	+                                 // slots 7..74
+00ed7320	+ // Leaf: ?WatchForDeathDuringSwordPull@CV_SwordInTheStoneScript@NScript@@QAEXVCScriptThing@@@Z
+00edf3a0	-     while (!Game->StartScriptingEntity(Me, ParentClass->seh_Boy, 4)) {
+00edf3a0	+     while (!Game->StartScriptingEntity(Me, ParentClass->seh_Boy, (EScriptAIPriority)4)) {
+00edf3a0	-                 ParentClass->seh_Boy.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_BOYCHAT", 2, false, true, false);
+00edf3a0	+                 ParentClass->seh_Boy.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_BOYCHAT", (ETextGroupSelectionMethod)2, false, true, false);
+00edf3a0	-     ParentClass->seh_Boy.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, 1, false, true, false, true);
+00edf3a0	+     ParentClass->seh_Boy.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+00edfa00	-     while (!Game->StartScriptingEntity(Me, ParentClass->seh_Girl, 4)) {
+00edfa00	+     while (!Game->StartScriptingEntity(Me, ParentClass->seh_Girl, (EScriptAIPriority)4)) {
+00edfa00	-                 ParentClass->seh_Girl.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_GIRLCHAT", 2, false, true, false);
+00edfa00	+                 ParentClass->seh_Girl.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_GIRLCHAT", (ETextGroupSelectionMethod)2, false, true, false);
+00edfa00	-     ParentClass->seh_Girl.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, 1, false, true, false, true);
+00edfa00	+     ParentClass->seh_Girl.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+00ee1e40	-     while (!Game->StartScriptingEntity(Me, scripted, 4)) {
+00ee1e40	+     while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
+00ee1e40	-                               && !Me.MsgIsHitBySpecialAbilityFrom(14, "SCRIPT_NAME_HERO"));
+00ee1e40	+                               && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"));

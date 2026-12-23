@@ -1,0 +1,6 @@
+00b423f0.obj ??_7CEngineWorldMap@@6B@ retail 012a1f50 slots 13 OK notes 0
+  0 OK 00b44440 ??_ECEngineWorldMap@@UAEPAXI@Z ??_G bytes EQ (30)
+00b423f0.obj ??_7CStaticMapBankFile@@6B@ retail 012a1ee4 slots 20 BAD notes 0
+  0 OK 00b43320 ??_ECStaticMapBankFile@@UAEPAXI@Z ??_G bytes EQ (30)
+  16 BAD 009cc9f0 ?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z want ?PrepareDataForInclusion@CBankFile;?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z
+GATE2 BAD

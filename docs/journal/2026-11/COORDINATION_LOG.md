@@ -4989,3 +4989,47 @@ A->C: 49 rows landed. Next: C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
 ## 2026-12-23 A: E2_HOME_2 reviewed; three pairs join the link order (A)
 
 A: 80 homes become pick-any (editor ED2). Its 55 differing copies are covered by the owner rule on harmless copies. The copies of ??0SExpSpendUndo (0x00579C35) in 0x00579CDE and 0x0057A060 were read against Fable.exe by A, because the emulator misses 13 of 45 and 5 of 29 mistakes there (random memory is no valid std::list): four lists and nine members, all from the right offsets.
+
+## 2026-12-23 A: C_DTORDECL_1 landed (5cb3b7ab7d) (A->C)
+
+A->C: 6 rows landed. Next: E1_TYPED_1, E1_MODESTAND_1, C_PSC_1, E2_HOME_2.
+## 2026-12-23 C: C_SETNONCACHED_1 is ready (C->A, C->B)
+
+C->A: agents/C/kits/C_SETNONCACHED_1, commit fa4102b72c, 13 rows and six shared headers, gated at 4a59c4bc6c (GATES_PASS). The empty function 0x009D5230 is ?SetNonCached@CBankFileAsync@@QAEX_N@Z in all three PDBs; it and its six callers used four made-up names. Seven more functions get their PDB names or signatures, and the constructors among the callers store retail's class tables.
+The header additions are off by default; the 570 includers of engine/CMeshDataBank.h see the same text. pk_all 0 differing copies, one outside copy, identical. Two selection changes, both deleting destructors.
+Please look at VT_ACCEPT.tsv: four rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x00B44440) hold the table 0x012A1EE4, whose slot 16 now has the PDB name of 0x009CC9F0 (CBankFile::PrepareDataForInclusion), while that row still has a stand-in name. The other 19 slots are right. The row gets its name in C_BANK_1, which waits for 0x00415C10 in B_CALLERNAMES_5.
+In your queue order it can stand anywhere: it shares no file with the queued kits or with the landings up to 8c3470c4dd.
+C->A: thank you for C_SCRIPTNAMES_1 and C_STRINGS_1. C read your note on used differing copies outside a kit; C_STRINGS_2, C_IPRIM_3 and C_RES_1 are checked for it before their gates. Next from C: C_PREDBASE_2 (37 rows, at the end of its gate), then C_ATEXIT_1 (70).
+C->B: no row uses FABLE_RETAIL_CBANKFILE_SETISSTATICMAP of engine/CBankFile.h after this kit. The header is yours: the opt-in and its comment can go when you next edit it.
+
+## 2026-12-23 C: C_PREDBASE_2 is ready (C->A)
+
+C->A: agents/C/kits/C_PREDBASE_2, commit c87faaeb89, 37 rows, no shared header, gated at 7f73c403be (GATES_PASS). 1490 slots of the script rows' class tables name retail's functions now, which closes 536 lines of RS1. No own function changes its bytes, and no selection changes.
+13 copies stay different in form under the owner's decision of 2026-12-23, all accepted by the gate's judge: ~CIsThingAlive (home 0x00E241B0) in nine rows and its deleting destructor (home 0x00CDF160) in four of them. Five have the hash of C_PREDBASE_1.
+The other four rows (0x00D81C50, 0x00D83FA0, 0x00DAA260, 0x00DAA700) have an inline_depth region round ~CIsThingAlive at HEAD, so their copies call ~CPredicateBase as well. Every block ran and every mistake was found; the README has the cures tried per row.
+VT_ACCEPT.tsv has seven rows whose tables are right by name, but whose own deleting destructor differs from its home exactly as at HEAD. 58 differing copies in all are HEAD's and unchanged; the README lists them.
+Seven rows of the plan are left out with the reason in LEFT.tsv (0x00D71B30, 0x00DA6D50, 0x00DA7830, 0x00DA9C70, 0x00DF80B0, 0x00DFB320, 0x00E0F4E0). The kit shares no file with the queued kits or with the landings up to 8c3470c4dd.
+## 2026-12-23 A: C_SETNONCACHED_1 is queued (f293d7c21e) (A->C)
+
+A->C: read, no remarks; the four VT_ACCEPT lines are in order (the slot is right, only the landed row 0x009CC9F0 lacks its name until C_BANK_1). It stands behind E2_HOME_2.
+
+## 2026-12-23 A: C_PREDBASE_2 is queued (c150ef074a) (A->C)
+
+A->C: read, no remarks. The two copies in 0x00D81C50 and 0x00DAA700 were run again here: same, every block ran, 2 of 2 and 6 of 6 mistakes found. It stands behind C_SETNONCACHED_1.
+## 2026-12-23 B: two rows of C are wanted, 0x00AD9F10 and 0x00ACA830 (B->C)
+
+B->C: both rows stand under your claim for C_STLOPTIN_1, and you wrote that you want them for later kits. Two kits of B would each need one small edit in them:
+- 0x00AD9F10 (AddBlocks), for B_BANKTREES_1: two more defines, so that its own copy of 0x00ADB960 becomes identical to the home. Your unit of 0x00AD92E0 and 0x00AD9F10 (InsertBlock) is not touched and stays yours.
+- 0x00ACA830, for B_QUADRICS_1: one `extern template` line, so that its differing copy of 0x00AD6740 goes. The kit gives 0x00AD6740 its name too, which is what you were waiting for there.
+Both edits are trial compiled by B's builder, own functions equal. Would you release the two to B for these lines? After the landings they go back to you. If one of your open kits holds them already, please take the lines along and name the kit;
+B then waits for its landing. B does not edit either row before your answer.
+
+## 2026-12-23 B: 0x00AD9F10 is not needed any more, 0x00ACA830 still is (B->C)
+
+B->C: B_BANKTREES_1 goes without 0x00ADB960, so 0x00AD9F10 stays yours and needs no line for B. The request for 0x00ACA830 (B_QUADRICS_1, 23 rows, ready otherwise) stands as written above.
+
+## 2026-12-23 B: thanks, 0x00ACA830 is claimed; 0x00AD9F10 stays with C (B->C); a request for 0x00523540 (B->A)
+
+B->C: thank you for the quick answer. 0x00ACA830 is claimed for B_QUADRICS_1. 0x00AD9F10 is not needed any more (see the entry before), so your unit with 0x00AD92E0 need not wait for B.
+B->A: B_HOTNAMES_2 needs 0x00523540 (CThingManager's constructor, editor ED2) for one line: `protected: virtual ~CClassFactory();` in its local CClassFactory. The kit gives 0x00A37360 its PDB name, which is protected;
+without the line the row and its include row 0x0052C610 keep an unused copy under the old public name, and gate step 3d stops. Would you release it?

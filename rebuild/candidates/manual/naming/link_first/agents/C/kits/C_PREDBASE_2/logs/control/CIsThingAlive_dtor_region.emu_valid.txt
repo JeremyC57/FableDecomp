@@ -1,0 +1,12 @@
+== 0x00D81C50
+00e241b0  25/84  same  89 runs  blocks home 4/4 copy 1/1    ??1CIsThingAlive@NScript@@UAE@XZ
+   mistakes found 2 of 2
+== 0x00D83FA0
+00e241b0  25/84  same  89 runs  blocks home 4/4 copy 1/1    ??1CIsThingAlive@NScript@@UAE@XZ
+   mistakes found 2 of 2
+== 0x00DAA260
+00e241b0  25/84  same  89 runs  blocks home 4/4 copy 1/1    ??1CIsThingAlive@NScript@@UAE@XZ
+   mistakes found 2 of 2
+== 0x00DAA700
+00e241b0  25/84  same  89 runs  blocks home 4/4 copy 1/1    ??1CIsThingAlive@NScript@@UAE@XZ
+   mistakes found 2 of 2
