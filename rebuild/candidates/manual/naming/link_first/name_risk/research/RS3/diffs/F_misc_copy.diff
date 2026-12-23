@@ -1,0 +1,87 @@
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCStatBar_CStatBar_0065431d.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCStatBar_CStatBar_0065431d.cpp
+@@ -49,8 +49,12 @@
+ 
+ // (the local std::allocator model dropped: stlport/fable_containers.h provides it)
+ 
++class C2DVector;
++class CEnginePrimitivePrepareInfo;
++class CGraphicDataBank;
++class CRGBColour;
++class CWideString;
+ namespace NPlayerGui {
+-
+ 
+ struct CRetailEmitterVector {                                 // vector<CIntelligentPointer<CParticleEmitter>>
+     void* m_pFirst;
+@@ -65,7 +69,11 @@
+ class CStatBase {
+ public:
+     CStatBase(const CPlayerGuiDef& def);                      // 0x0064CC11
+-    virtual ~CStatBase();
++public:
++    virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo &, const CGraphicDataBank &, const C2DVector &, const C2DVector &, const CRGBColour &, unsigned char, bool) = 0; // slot 0
++    virtual void ClearPrimitiveHandles() = 0;                                                  // slot 1
++public:
++    
+     const CPlayerGuiDef* GuiDef;                              // +0x04
+     bool                 ValueInitialised;                    // +0x08
+     float                CurrentValue;                        // +0x0C
+@@ -110,10 +118,14 @@
+     };
+ 
+     CStatBar(const CPlayerGuiDef& def);
+-    virtual ~CStatBar();
+-    virtual void ClearPrimitiveHandles();                     // slot 1 0x00645F8D (Ego_r / FableWin; NF538 F536-8, was ClearGraphics)
++public:
++    virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo &, const CGraphicDataBank &, const C2DVector &, const C2DVector &, const CRGBColour &, unsigned char, bool); // slot 0  0x00646762
++    virtual void ClearPrimitiveHandles();                                                      // slot 1  0x00645F8D
++protected:
++    virtual void DrawStatBox(const CEnginePrimitivePrepareInfo &, const CGraphicDataBank &, const C2DVector &, long, long, long, const CWideString &, unsigned char, bool, bool); // slot 2  0x00645CE9
++public:
+ 
+-    unsigned long   GraphicFrame;                             // +0x48
++unsigned long   GraphicFrame;                             // +0x48
+     unsigned long   OldGraphicFrame;                          // +0x4C
+     long            GraphicIndex;                             // +0x50
+     long            BorderGraphicIndex;                       // +0x54
+--- a/rebuild/src/compiled/00/85/CPhysicsForceModelBase_CPhysicsForceModelBase_00850410.cpp
++++ b/rebuild/src/compiled/00/85/CPhysicsForceModelBase_CPhysicsForceModelBase_00850410.cpp
+@@ -8,8 +8,20 @@
+     unsigned char _storage[0x24];
+     CPhysicsForceSubmodel(long kind, float a, float b, long c, long d, long e); // 0x008FB170
+ };
++class C3DVector;
++namespace NCameraModes {
+ struct CPhysicsForceModelBase {
+-    virtual void Slot00();
++public:
++    virtual void FrameUpdate();                                                                // slot 0  0x008FA660
++    virtual void Reset();                                                                      // slot 1  0x008FA610
++    virtual C3DVector DoThingEvasion() = 0;                                                    // slot 2
++    virtual C3DVector DoThemeEvasion() = 0;                                                    // slot 3
++    virtual C3DVector DoGroundEvasion() = 0;                                                   // slot 4
++    virtual C3DVector DoCreatureEvasion() = 0;                                                 // slot 5
++    virtual C3DVector DoAttractToPoint() = 0;                                                  // slot 6
++    virtual C3DVector DoVelocityDamping() = 0;                                                 // slot 7
++public:
++    
+     CPhysicsState* LinkedState;
+     CPhysicsForceSubmodel first;
+     CPhysicsForceSubmodel second;
+@@ -23,6 +35,7 @@
+     CGameCameraManager* cameraManager;
+     CPhysicsForceModelBase(CBase* owner, CGameCameraManager* camera, CPhysicsState* state);
+ };
++} using NCameraModes::CPhysicsForceModelBase;
+ CPhysicsForceModelBase::CPhysicsForceModelBase(CBase* owner, CGameCameraManager* camera, CPhysicsState* state)
+     : LinkedState(state),
+       first(10, 0.0f, 0.05f, 255, 0, 0),
+@@ -33,4 +46,4 @@
+ {
+ }
+ 
+-void CPhysicsForceModelBase::Slot00() {}
+\ No newline at end of file
++void CPhysicsForceModelBase::FrameUpdate() {}
+\ No newline at end of file

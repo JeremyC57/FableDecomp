@@ -1,0 +1,48 @@
+--- a/rebuild/include/engine/CTCCreatureModeManager.h
++++ b/rebuild/include/engine/CTCCreatureModeManager.h
+@@ -211,7 +211,6 @@
+ // declaration-only FABLE_RETAIL_CMODEBASE_CTOR opt-in; the typed view's other opt-ins are refused.
+ #if defined(FABLE_RETAIL_CTCCREATUREMODEMANAGER_CTOR_PASS23) \
+  || defined(FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26) \
+- || defined(FABLE_RETAIL_CMODEBASE_VIRTUALS) \
+  || defined(FABLE_RETAIL_CMODEBASE_NOFRAMES) \
+  || defined(FABLE_RETAIL_CMODEBASE_DEFAULTANIMFILTER) \
+  || defined(FABLE_RETAIL_CMODEBASE_GETNOFRAMESBEFOREPLAYINGCOMBINATIONIDLEANIMS) \
+@@ -222,13 +221,16 @@
+  || defined(FABLE_RETAIL_CTCCREATUREMODEMANAGER_REMOVEALLMODES) \
+  || defined(FABLE_RETAIL_CTCCREATUREMODEMANAGER_VSLOTS) \
+  || defined(FABLE_RETAIL_CTCCREATUREMODEMANAGER_FRAMEUPDATE)
+-#error "FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS carries only FABLE_RETAIL_CMODEBASE_CTOR (use the typed view for the other opt-ins)"
++#error "FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS carries only FABLE_RETAIL_CMODEBASE_CTOR and _VIRTUALS (use the typed view for the other opt-ins)"
+ #endif
+ #ifndef FABLE_ENGINE_CTCCREATUREMODEMANAGER_H
+ #define FABLE_ENGINE_CTCCREATUREMODEMANAGER_H
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCBase.h"
+ #include "engine/CCountedPointer.h"
++#ifdef FABLE_RETAIL_CMODEBASE_VIRTUALS
++class CAnimateThing; class CAnimFilterBase; class C3DVector; enum EMovementType;
++#endif
+ class CTCCreatureModeManager : public CTCBase {
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_ENTITY_MODE_MANAGER; }
+@@ -239,6 +241,19 @@
+ #endif
+         virtual ~CModeBase();
+         virtual unsigned long GetType() const=0;
++#ifdef FABLE_RETAIL_CMODEBASE_VIRTUALS
++        // The rest of the table 0x012673CC (12 slots), the same declarations as the typed view's opt-in of this name. No layout change.
++        virtual void AnimUpdate(CAnimateThing& animation);                                       // slot 2
++        virtual void FrameUpdate();                                                               // slot 3
++        virtual const CAnimFilterBase& GetAnimFilter() const;                                     // slot 4
++        virtual void OnActivate();                                                                // slot 5
++        virtual void OnDeactivate();                                                              // slot 6
++        virtual float GetMovementSpeed(const C3DVector& direction, const C3DVector& facing, EMovementType type) const;   // slot 7
++        virtual bool IsIdleMode() const;                                                          // slot 8
++        virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                // slot 9
++        virtual bool IsHoldWeaponWithBothHands() const;                                           // slot 10
++        virtual bool IsRemoveOnDeactivate() const;                                                // slot 11
++#endif
+     protected:
+         CThing& ParentThing;
+         unsigned char WeaponBasedFilter[12]; // Original CAnimFilterOfGroup.

@@ -1,0 +1,467 @@
+--- a/rebuild/src/compiled/00/41/CConsoleCommandBase_CConsoleCommandBase_00414f30.cpp
++++ b/rebuild/src/compiled/00/41/CConsoleCommandBase_CConsoleCommandBase_00414f30.cpp
+@@ -16,8 +16,18 @@
+     CCharString(const CCharString& other);                      // 0x0099EC30
+ };
+ 
++class CCharString;
++class CConsole;
+ class CConsoleInputBase { public:                                      // vtable 0x0122E5B0
+-    virtual void v00();
++public:
++    virtual ~CConsoleInputBase();                                                              // slot 0  0x00413480
++protected:
++    virtual bool ProcessCommandLine(const CCharString &, CConsole &) = 0;                      // slot 1
++    virtual CCharString GetFormattedName() const = 0;                                          // slot 2
++    virtual CCharString GetTypeAsString() const = 0;                                           // slot 3
++    virtual CCharString GetHelp() = 0;                                                         // slot 4
++public:
++    
+     CCharString Name;                                           // +0x04
+     CConsoleInputBase(const CCharString& name) : Name(name) { }
+ };
+--- a/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
++++ b/rebuild/src/compiled/00/41/CNetworkServer_CNetworkServer_00415e50.cpp
+@@ -9,14 +9,22 @@
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+ class CInitBaseClass { public:
+-    virtual void v00();
++    virtual ~CInitBaseClass() { }                                                                 // slot 0  0x0099A490
++    virtual void Validate() const;                                                             // slot 1  0x0099A340
++public:
++    
+     CInitBaseClass();                           // 0x0099A310
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x00415E67 for size
+ struct CNetworkServer : CInitBaseClass {
+-    virtual void v00();                    // this class has its own vtable
++public:
++    virtual ~CNetworkServer() { }                                                                 // slot 0  0x00415E67
++public:
++    
+     CNetworkServer();
+ };
++#pragma optimize("",on)
+ 
+ CNetworkServer::CNetworkServer()
+     : CInitBaseClass()
+--- a/rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp
++++ b/rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp
+@@ -10,27 +10,40 @@
+ // +8 (inline ctor: base CInitBaseClass + its vtable; its body of 0x2008 bytes is not touched here) and
+ // the CGameEventPackage at +0x2010 constructed out of line. Member names are descriptive.
+ class CInitBaseClass { public:
+-    virtual void v00();
++    virtual ~CInitBaseClass() { }                                                                 // slot 0  0x0099A490
++    virtual void Validate() const;                                                             // slot 1  0x0099A340
++public:
++    
+     CInitBaseClass();                           // 0x0099A310
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x00415E67 for size
+ struct CNetworkServer : CInitBaseClass {        // vtable 0x0122ED30
+     unsigned char _body[0x2004];                // +0x04 server state (socket table), untouched here
+-    virtual void v00();
++public:
++    virtual ~CNetworkServer() { }                                                                 // slot 0  0x00415E67
++public:
++    
+     CNetworkServer() : CInitBaseClass() { }
+ };
++#pragma optimize("",on)
+ 
+ class CGameEventPackage { public:
+     CGameEventPackage();                        // 0x00419220
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x00419365 for size
+ struct CNetworkClient : CInitBaseClass {        // vtable 0x0122EDAC
+     long m_connection;                          // +0x04 (uninitialised here)
+     CNetworkServer m_server;                    // +0x08
+     CGameEventPackage m_package;                // +0x2010
+-    virtual void v00();
++public:
++    virtual ~CNetworkClient();                                                                 // slot 0  0x00419365
++public:
++    
+     CNetworkClient();
+ };
++#pragma optimize("",on)
+ 
+ CNetworkClient::CNetworkClient()
+     : CInitBaseClass()
+--- a/rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp
++++ b/rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp
+@@ -11,7 +11,10 @@
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 27 bodies.
+ class CInitBaseClass { public:
+-    virtual void v00();
++    virtual ~CInitBaseClass() { }                                                                 // slot 0  0x0099A490
++    virtual void Validate() const;                                                             // slot 1  0x0099A340
++public:
++    
+     CInitBaseClass();                           // 0x0099A310
+ };
+ 
+@@ -22,12 +25,17 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x0041977D for size
+ struct CFrameRateSmoother : CInitBaseClass {
+     unsigned char _pad[0x4];
+     SZeroed m_data;                        // +0x8
+-    virtual void v00();
++public:
++    virtual ~CFrameRateSmoother();                                                             // slot 0  0x0041977D
++public:
++    
+     CFrameRateSmoother();
+ };
++#pragma optimize("",on)
+ 
+ CFrameRateSmoother::CFrameRateSmoother()
+     : CInitBaseClass()
+--- a/rebuild/src/compiled/00/44/CPlayer_CPlayer_0044bc10.cpp
++++ b/rebuild/src/compiled/00/44/CPlayer_CPlayer_0044bc10.cpp
+@@ -15,7 +15,10 @@
+ #include <stdlib.h>
+ 
+ class CInitBaseClass { public:
+-    virtual void v00();
++    virtual ~CInitBaseClass() { }                                                                 // slot 0  0x0099A490
++    virtual void Validate() const;                                                             // slot 1  0x0099A340
++public:
++    
+     bool m_flag04;                              // +0x04 (cleared by the base constructor)
+     CInitBaseClass();                           // 0x0099A310
+ };
+@@ -244,7 +247,8 @@
+     bool KillEverythingMode;                    // +0x21b
+     CDefPointer<CPlayerDef> PlayerDef;          // +0x21c
+     CPlayer();
+-    virtual void v00();
++public:
++    virtual ~CPlayer();                                                                        // slot 0  0x0044BE30
+ };
+ 
+ CPlayer::CPlayer()
+--- a/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
++++ b/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
+@@ -10,9 +10,25 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-struct CBase_00993b20 {
+-    virtual void v00();
+-    CBase_00993b20();                           // 0x00993B20
++class CCharString;
++class CWideString;
++struct CDataInputStream {
++public:
++    virtual ~CDataInputStream() { }                                                               // slot 0  0x00996ED0
++    virtual void SetPosition(unsigned long);                                                   // slot 1  0x00993BC0
++    virtual unsigned long GetPosition() const;                                                 // slot 2  0x00405FA0
++    virtual void Close();                                                                      // slot 3  0x00993C80
++    virtual void ReadCompressed(void *, long);                                                 // slot 4  0x00995FB0
++    virtual void ReadZlibCompressed(void *, long);                                             // slot 5  0x00996230
++    virtual CCharString ReadNullTerminatedString();                                            // slot 6  0x00994C80
++    virtual CWideString ReadNullTerminatedWString();                                           // slot 7  0x00994D20
++private:
++    virtual void InternalReadNextSourceChunk(const unsigned char *&, long &);                  // slot 8  0x00993B90
++    virtual bool NeedsBufferedRead(long);                                                      // slot 9  0x00993BA0
++    virtual void InternalReadUnbuffered(unsigned char *, long);                                // slot 10  0x00993BB0
++public:
++    
++    CDataInputStream();                           // 0x00993B20
+ };
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+@@ -20,15 +36,21 @@
+     SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+ };
+ 
+-class CMemoryDataInputStream : public CBase_00993b20 { public:
++class CMemoryDataInputStream : public CDataInputStream { public:
+     unsigned char _pad[0x14];
+     SZeroed m_data;                        // +0x18
+-    virtual void v00();
++public:
++    virtual ~CMemoryDataInputStream() { }                                                         // slot 0  0x00485420
++    virtual void ReadCompressed(void *, long);                                                 // slot 4  0x00995B10
++    virtual CCharString ReadNullTerminatedString();                                            // slot 6  0x00995D30
++    virtual CWideString ReadNullTerminatedWString();                                           // slot 7  0x00994960
++public:
++    
+     CMemoryDataInputStream();
+ };
+ 
+ CMemoryDataInputStream::CMemoryDataInputStream()
+-    : CBase_00993b20()
++    : CDataInputStream()
+     , m_data()
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/55/NUISystemCMesh_CMesh_00550190.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMesh_CMesh_00550190.cpp
+@@ -19,10 +19,13 @@
+ }
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ struct SRecordBody_00550190 { long m_4; SRecordBody_00550190() : m_4(0) { } };
+-struct CBatchRecord_0122f598 : CBaseClass {             // vtable 0x0122F598
+-    virtual void v00();
++struct CEnginePrimitiveHandle : CBaseClass {             // vtable 0x0122F598
++public:
++    virtual ~CEnginePrimitiveHandle();                                                         // slot 0  0x0041C500
++public:
++    
+     SRecordBody_00550190 m_body;                   // +0x04: an embedded object with an inline constructor (its store follows the vtable store)
+-    CBatchRecord_0122f598() : CBaseClass(), m_body() { }
++    CEnginePrimitiveHandle() : CBaseClass(), m_body() { }
+ };
+ 
+ namespace NUISystem {
+@@ -30,7 +33,7 @@
+     virtual void v00();
+     virtual void a00();
+     virtual void b00();
+-    CBatchRecord_0122f598 m_record;                // +0x164
++    CEnginePrimitiveHandle m_record;                // +0x164
+     unsigned char         _pad16c[0x34];
+     bool                  m_1a0;                   // +0x1a0
+     CMesh(long def);
+--- a/rebuild/src/compiled/00/68/CInputProcessGameBase_CInputProcessGameBase_00687a30.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessGameBase_CInputProcessGameBase_00687a30.cpp
+@@ -12,8 +12,23 @@
+     CGameDefinitionManager* DefinitionManager;      // +0x08
+     CMainGameComponent*     Component;              // +0x0c
+ };
++class CEnginePrimitivePrepareInfo;
++class CInputEvent;
++class CInputProcessManager;
++class CProcessedInput;
+ class CAInputProcess { public:                             // 0x14 bytes
+-    virtual void v00();
++public:
++    virtual ~CAInputProcess();                                                                 // slot 0  0x00A0D410
++    virtual bool AddToInterface(CInputProcessManager &);                                       // slot 1  0x00A0D2B0
++    virtual void Init();                                                                       // slot 2  0x00486360
++    virtual void Cleanup();                                                                    // slot 3  0x00486370
++    virtual void ProcessInput(const CInputEvent &, CProcessedInput &) = 0;                     // slot 4
++    virtual void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo &) const;        // slot 5  0x00486380
++    virtual void Update(CProcessedInput &);                                                    // slot 6  0x00486390
++    virtual bool ProcessWhilePaused() const;                                                   // slot 7  0x004863F0
++    virtual bool IsInputEventToBeSentToThisInputProcess(const CInputEvent &) const;            // slot 8  0x00A0D400
++public:
++    
+     void* PPlayerInterface;                         // +0x04
+     void* InputProcessListPos_Data;                 // +0x08
+     void* InputProcessListPos_Next;                 // +0x0c
+@@ -21,7 +36,13 @@
+     CAInputProcess();                               // 0x00A0D290
+ };
+ struct CInputProcessGameBase : CAInputProcess {     // vtable 0x0125BE98
+-    virtual void v00();
++public:
++    virtual ~CInputProcessGameBase() { }                                                          // slot 0  0x00687DF0
++    virtual bool AddToInterface(CInputProcessManager &);                                       // slot 1  0x00687A70
++protected:
++    virtual bool IsInputEventToBeSentToThisInputProcess(const CInputEvent &) const;            // slot 8  0x00687DB0
++public:
++    
+     CWorld*                 World;                  // +0x14
+     CPlayer*                MyPlayer;               // +0x18
+     CGameDefinitionManager* DefinitionManager;      // +0x1c
+--- a/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp
++++ b/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp
+@@ -13,18 +13,21 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CThingPlayerCreature;
+-struct CInputProcessGameBase {                      // vtable 0x0125BE98, 0x28 bytes
+-    virtual void v00();
+-    unsigned char _pad04[0x10];                     // +0x04 CAInputProcess
+-    void*         World;                            // +0x14
+-    void*         MyPlayer;                         // +0x18
+-    void*         DefinitionManager;                // +0x1c
+-    void*         Component;                        // +0x20
+-    void*         PGamePlayerInterface;             // +0x24
+-    CInputProcessGameBase(const CInputProcessGameBaseInit& init);   // 0x00687A30
+-};
++#define FABLE_RETAIL_INPUTPROCESS
++#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
++#define FABLE_RETAIL_INPUTPROCESS_VTABLE
++#define FABLE_RETAIL_CAINPUTPROCESS_INIT
++#include "engine/CInputProcessGameBase.h"
++class CInputEvent;
++class CProcessedInput;
++
+ class CInputProcessControlSpirit : public CInputProcessGameBase { public:   // vtable 0x0125D110
+-    virtual void v00();
++public:
++    virtual ~CInputProcessControlSpirit();                                                     // slot 0  0x006A91D0
++    virtual void Init();                                                                       // slot 2  0x006A9180
++    virtual void ProcessInput(const CInputEvent &, CProcessedInput &);                         // slot 4  0x006A9170
++public:
++    
+     CIntelligentPointer<const CThingPlayerCreature> PCreature;                  // +0x28
+     CInputProcessControlSpirit(const CInputProcessGameBaseInit& init);
+ };
+--- a/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp
++++ b/rebuild/src/compiled/00/6f/CGameCameraBase_CGameCameraBase_006fd8c0.cpp
+@@ -51,8 +51,40 @@
+ };
+ 
+ class CWorld;
++class C3DVector;
++class CCamera;
++class CEnginePrimitivePrepareInfo;
++class CGameCameraManager;
++class CThingGameObject;
+ class CAIGameCameraBase { public:                              // vtable 0x0125C1F4 (store dead)
+-    virtual void v00();
++public:
++    virtual void Update() = 0;                                                                 // slot 0
++    virtual CCamera GetRenderCamera(float) const = 0;                                          // slot 1
++    virtual void PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) const;     // slot 2  0x00697030
++    virtual bool IsPosInViewingFrustrum(const C3DVector &) const;                              // slot 3  0x00697040
++    virtual bool Is2DAreaInViewingFrustrum(const C3DVector &, float) const;                    // slot 4  0x00697050
++    virtual bool IsVolumeInViewingFrustrum(const C3DVector &, float) const;                    // slot 5  0x00697060
++    virtual bool IsLineOfSightToPos(const C3DVector &) const;                                  // slot 6  0x00697070
++    virtual float GetControlAngleXY() const;                                                   // slot 7  0x00697080
++    virtual void SetChangeInControlDirection();                                                // slot 8  0x006970A0
++    virtual bool GetCameraManager(const CGameCameraManager **) const;                          // slot 10  0x006970B0
++    virtual bool GetCameraManager(CGameCameraManager **);                                      // slot 9  0x006970C0
++    virtual const C3DVector PeekCurrentPos() const;                                            // slot 11  0x0069C1B0
++    virtual bool IsFreeLookMode() const;                                                       // slot 12  0x006970D0
++    virtual bool IsOverridingMainAngleXY() const;                                              // slot 13  0x006970E0
++    virtual void ScriptEnd();                                                                  // slot 14  0x006970F0
++    virtual void ScriptStart();                                                                // slot 15  0x00697100
++    virtual void ScriptMoveToPosAndLookAtPos(const C3DVector &, const C3DVector &, float);     // slot 16  0x00697110
++    virtual void ScriptMoveToPosAndLookAtThing(const CThingGameObject &, const C3DVector &, float); // slot 17  0x00697120
++    virtual void ScriptMoveToThingAndLookAtPos(const CThingGameObject &, const C3DVector &, const C3DVector &, float, bool); // slot 18  0x00697130
++    virtual void ScriptMoveToThingAndLookAtThing(const CThingGameObject &, const CThingGameObject &, const C3DVector &, float, bool); // slot 19  0x00697140
++    virtual void ScriptSetRotationSpeed(float);                                                // slot 20  0x00697150
++    virtual void SetDebugCameraType(long);                                                     // slot 21  0x00697160
++    virtual void SetLookaroundVector(const C3DVector &);                                       // slot 22  0x00697170
++    virtual void CyclePlayerViewType();                                                        // slot 23  0x00697180
++    virtual ~CAIGameCameraBase() { }                                                              // slot 24  0x006971A0
++public:
++    
+     CAIGameCameraBase() {}
+ };
+ 
+@@ -75,7 +107,11 @@
+     unsigned __int64 BuildingUID;                       // +0xb8
+     float            PhiChanger;                        // +0xc0
+     CGameCameraBase(CWorld& world);
+-    virtual void v00();
++public:
++    virtual void Update();                                                                     // slot 0  0x006FDD60
++    virtual CCamera GetRenderCamera(float) const;                                              // slot 1  0x006FD5E0
++    virtual void PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) const;     // slot 2  0x006FD4E0
++    virtual ~CGameCameraBase();                                                                // slot 24  0x006FE780
+ };
+ 
+ CGameCameraBase::CGameCameraBase(CWorld& world)
+--- a/rebuild/src/compiled/00/76/CBasicShape_CBasicShape_00762440.cpp
++++ b/rebuild/src/compiled/00/76/CBasicShape_CBasicShape_00762440.cpp
+@@ -16,6 +16,13 @@
+     CRetailVector(const CRetailVector& other);  // 0x006F0810 (out of line)
+ };
+ 
++class C2DCoordI;
++struct C3DVector;
++class CEnginePrimitivePrepareInfo;
++class CPersistContext;
++class CRGBColour;
++class CWorldMap;
++namespace NShape { enum EShape; }
+ namespace NShape {
+ 
+ struct C3DVector { float X, Y, Z; };
+@@ -23,7 +30,15 @@
+ #include "engine/CCountedPointer.h"
+ 
+ class CShape { public:                                 // vtable 0x0126A208
+-    virtual void v00();
++public:
++    virtual ~CShape();                                                                         // slot 0  0x00764FC0
++    virtual NShape::EShape GetType() const = 0;                                                // slot 1
++    virtual void OnSerialise(CPersistContext &, long, const C2DCoordI &);                      // slot 2  0x00761C00
++    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &, const CWorldMap &, const C3DVector &, const CRGBColour &) = 0; // slot 3
++    virtual bool IsPosInShape(const C3DVector &) const = 0;                                    // slot 4
++    virtual void UpdateSubdivisions();                                                         // slot 5  0x00764F60
++public:
++    
+     long m_id;                                  // +0x04
+     CRetailVector<C3DVector> m_points;          // +0x08
+     CRetailVector<C3DVector> m_edges;           // +0x14
+--- a/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_CPCMouseLook_00874e00.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_CPCMouseLook_00874e00.cpp
+@@ -35,13 +35,42 @@
+     }
+ };
+ 
++class CEnginePrimitivePrepareInfo;
++namespace NCameraModes { enum EMode; }
+ namespace NCameraModes
+ {
+     class CBase
+     {
+     public:
+         CBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
+-        virtual void v00();
++public:
++    virtual ~CBase();                                                                          // slot 0  0x0056E1F0
++    virtual void Update() = 0;                                                                 // slot 1
++    virtual NCameraModes::EMode GetModeType() const = 0;                                       // slot 2
++    virtual void OnCameraInsideObservedThing();                                                // slot 3  0x0056E150
++    virtual bool IsUseRightStickLookAround() const;                                            // slot 4  0x0056E160
++    virtual void PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) const;     // slot 5  0x0084D090
++    virtual bool IsShortenOnOcclusion() const;                                                 // slot 6  0x0056E170
++    virtual bool IsRaiseUpOnHeroNearby() const;                                                // slot 7  0x0084D7C0
++    virtual bool IsStretchAroundHero() const;                                                  // slot 8  0x0084D7D0
++    virtual bool IsAvoidLandscape() const;                                                     // slot 9  0x0056E180
++    virtual bool IsFOVChange() const;                                                          // slot 10  0x0056E190
++    virtual bool IsTrackMeleeOpponents() const;                                                // slot 11  0x0056E1A0
++    virtual bool IsTrackMeleeOpponentsAutoFOVChange() const;                                   // slot 12  0x0084CDE0
++    virtual bool IsFinished() const;                                                           // slot 13  0x0056E1B0
++    virtual bool IsStringAndCage() const;                                                      // slot 14  0x0056E1C0
++    virtual float GetObservedThingCurrentMeshHeight() const;                                   // slot 15  0x0084D8B0
++    virtual void Recentre();                                                                   // slot 16  0x0056E1D0
++    virtual void UpdateSubComponents();                                                        // slot 17  0x0084D2C0
++    virtual float GetDefaultFOV() const;                                                       // slot 18  0x0084D790
++    virtual float GetDefaultRollAngle() const;                                                 // slot 19  0x0084D7A0
++    virtual float GetDefaultObservedPositionZOffset() const;                                   // slot 20  0x0084D7B0
++protected:
++    virtual void OnInit() = 0;                                                                 // slot 21
++    virtual void OnDie() = 0;                                                                  // slot 22
++    virtual void OnReset();                                                                    // slot 23  0x0056E1E0
++public:
++        
+         unsigned char _body[0xa4 - 4];
+     };
+ 
+@@ -68,7 +97,15 @@
+         CRandomPacketOfVariablesDefiningTheCameraState StateLast;      // +0xEC
+ 
+         CPCMouseLook(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);
+-        virtual void v00();
++public:
++    virtual ~CPCMouseLook();                                                                   // slot 0  0x00874E70
++    virtual void Update();                                                                     // slot 1  0x00873E10
++    virtual NCameraModes::EMode GetModeType() const;                                           // slot 2  0x00874E50
++    virtual void OnCameraInsideObservedThing();                                                // slot 3  0x00873DB0
++    virtual bool IsShortenOnOcclusion() const;                                                 // slot 6  0x00874E60
++    virtual void Recentre();                                                                   // slot 16  0x00873BC0
++    virtual void OnInit();                                                                     // slot 21  0x00874790
++    virtual void OnDie();                                                                      // slot 22  0x00873BB0
+     };
+ }
+ 

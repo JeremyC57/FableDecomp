@@ -1,0 +1,3232 @@
+--- a/rebuild/src/compiled/00/73/CModeStandHappy_CModeStandHappy_0073ec70.cpp
++++ b/rebuild/src/compiled/00/73/CModeStandHappy_CModeStandHappy_0073ec70.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073ED00, GetType 0x0073ECF0, IsIdleMode 0x0073ED10.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,13 +25,16 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeStandHappy : public CModeStandBase {
+ public:
+     CModeStandHappy(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073ED00
+-    virtual unsigned long GetType() const;                               // 0x0073ECF0
+-    virtual bool IsIdleMode() const;                                     // 0x0073ED10
++public:
++    virtual ~CModeStandHappy();                                                                // slot 0  0x0073ED20
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073ECF0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073ED00
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x0073ED10
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeStandBored_CModeStandBored_0073ed50.cpp
++++ b/rebuild/src/compiled/00/73/CModeStandBored_CModeStandBored_0073ed50.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073EDE0, GetType 0x0073EDD0, IsIdleMode 0x0073EDF0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,13 +25,16 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeStandBored : public CModeStandBase {
+ public:
+     CModeStandBored(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073EDE0
+-    virtual unsigned long GetType() const;                               // 0x0073EDD0
+-    virtual bool IsIdleMode() const;                                     // 0x0073EDF0
++public:
++    virtual ~CModeStandBored();                                                                // slot 0  0x0073EE00
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073EDD0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073EDE0
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x0073EDF0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeScared_CModeScared_0073ef00.cpp
++++ b/rebuild/src/compiled/00/73/CModeScared_CModeScared_0073ef00.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073EF90, GetType 0x0073EF80.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeScared : public CModeStandBase {
+ public:
+     CModeScared(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073EF90
+-    virtual unsigned long GetType() const;                               // 0x0073EF80
++public:
++    virtual ~CModeScared();                                                                    // slot 0  0x0073EFA0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073EF80
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073EF90
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeOutraged_CModeOutraged_0073efd0.cpp
++++ b/rebuild/src/compiled/00/73/CModeOutraged_CModeOutraged_0073efd0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F060, GetType 0x0073F050.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeOutraged : public CModeStandBase {
+ public:
+     CModeOutraged(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F060
+-    virtual unsigned long GetType() const;                               // 0x0073F050
++public:
++    virtual ~CModeOutraged();                                                                  // slot 0  0x0073F070
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F050
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F060
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeSad_CModeSad_0073f0a0.cpp
++++ b/rebuild/src/compiled/00/73/CModeSad_CModeSad_0073f0a0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F130, GetType 0x0073F120.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeSad : public CModeStandBase {
+ public:
+     CModeSad(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F130
+-    virtual unsigned long GetType() const;                               // 0x0073F120
++public:
++    virtual ~CModeSad();                                                                       // slot 0  0x0073F140
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F120
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F130
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_CModeAttracted_0073f170.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_CModeAttracted_0073f170.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeAttracted : CBase_00861e00 {
++struct CModeAttracted : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeAttracted();                                                                 // slot 0  0x0073F210
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F1F0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F200
++public:
++    
+     CModeAttracted(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeAttracted::CModeAttracted(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("ATTRACTED")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/73/CModeCreeping_CModeCreeping_0073f240.cpp
++++ b/rebuild/src/compiled/00/73/CModeCreeping_CModeCreeping_0073f240.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F2D0, GetType 0x0073F2C0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeCreeping : public CModeStandBase {
+ public:
+     CModeCreeping(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F2D0
+-    virtual unsigned long GetType() const;                               // 0x0073F2C0
++public:
++    virtual ~CModeCreeping();                                                                  // slot 0  0x0073F2E0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F2C0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F2D0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCheering_CModeCheering_0073f310.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCheering_CModeCheering_0073f310.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeCheering : CBase_00861e00 {
++struct CModeCheering : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeCheering();                                                                  // slot 0  0x0073F3B0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F390
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F3A0
++public:
++    
+     CModeCheering(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeCheering::CModeCheering(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("CHEERING")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/73/CModeHeckling_CModeHeckling_0073f3e0.cpp
++++ b/rebuild/src/compiled/00/73/CModeHeckling_CModeHeckling_0073f3e0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F470, GetType 0x0073F460.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeHeckling : public CModeStandBase {
+ public:
+     CModeHeckling(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F470
+-    virtual unsigned long GetType() const;                               // 0x0073F460
++public:
++    virtual ~CModeHeckling();                                                                  // slot 0  0x0073F480
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F460
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F470
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeHeroImitation_CModeHeroImitation_0073f4b0.cpp
++++ b/rebuild/src/compiled/00/73/CModeHeroImitation_CModeHeroImitation_0073f4b0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F540, GetType 0x0073F530.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeHeroImitation : public CModeStandBase {
+ public:
+     CModeHeroImitation(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F540
+-    virtual unsigned long GetType() const;                               // 0x0073F530
++public:
++    virtual ~CModeHeroImitation();                                                             // slot 0  0x0073F550
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F530
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F540
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeCurious_CModeCurious_0073f580.cpp
++++ b/rebuild/src/compiled/00/73/CModeCurious_CModeCurious_0073f580.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F610, GetType 0x0073F600.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeCurious : public CModeStandBase {
+ public:
+     CModeCurious(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F610
+-    virtual unsigned long GetType() const;                               // 0x0073F600
++public:
++    virtual ~CModeCurious();                                                                   // slot 0  0x0073F620
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F600
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F610
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeBully_CModeBully_0073f650.cpp
++++ b/rebuild/src/compiled/00/73/CModeBully_CModeBully_0073f650.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F6E0, GetType 0x0073F6D0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeBully : public CModeStandBase {
+ public:
+     CModeBully(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F6E0
+-    virtual unsigned long GetType() const;                               // 0x0073F6D0
++public:
++    virtual ~CModeBully();                                                                     // slot 0  0x0073F6F0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F6D0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F6E0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCook_CModeCook_0073f720.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCook_CModeCook_0073f720.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeCook : CBase_00861e00 {
++struct CModeCook : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeCook();                                                                      // slot 0  0x0073F7C0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F7A0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F7B0
++public:
++    
+     CModeCook(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeCook::CModeCook(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("COOK")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/73/CModeHandsBound_CModeHandsBound_0073f7f0.cpp
++++ b/rebuild/src/compiled/00/73/CModeHandsBound_CModeHandsBound_0073f7f0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F880, GetType 0x0073F870.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeHandsBound : public CModeStandBase {
+ public:
+     CModeHandsBound(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F880
+-    virtual unsigned long GetType() const;                               // 0x0073F870
++public:
++    virtual ~CModeHandsBound();                                                                // slot 0  0x0073F890
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F870
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F880
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeJackOfBladesVulnerable_CModeJackOfBladesVulnerable_0073f8c0.cpp
++++ b/rebuild/src/compiled/00/73/CModeJackOfBladesVulnerable_CModeJackOfBladesVulnerable_0073f8c0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073F950, GetType 0x0073F940.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeJackOfBladesVulnerable : public CModeStandBase {
+ public:
+     CModeJackOfBladesVulnerable(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073F950
+-    virtual unsigned long GetType() const;                               // 0x0073F940
++public:
++    virtual ~CModeJackOfBladesVulnerable();                                                    // slot 0  0x0073F960
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073F940
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073F950
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeVulnerable_CModeVulnerable_0073f990.cpp
++++ b/rebuild/src/compiled/00/73/CModeVulnerable_CModeVulnerable_0073f990.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073FA20, GetType 0x0073FA10.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeVulnerable : public CModeStandBase {
+ public:
+     CModeVulnerable(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073FA20
+-    virtual unsigned long GetType() const;                               // 0x0073FA10
++public:
++    virtual ~CModeVulnerable();                                                                // slot 0  0x0073FA30
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073FA10
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073FA20
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_CModeUnderwater_0073fa60.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_CModeUnderwater_0073fa60.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeUnderwater : CBase_00861e00 {
++struct CModeUnderwater : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeUnderwater();                                                                // slot 0  0x0073FB00
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073FAE0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073FAF0
++public:
++    
+     CModeUnderwater(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeUnderwater::CModeUnderwater(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("UNDERWATER")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/73/CModeCarryingGenericBox_CModeCarryingGenericBox_0073fb30.cpp
++++ b/rebuild/src/compiled/00/73/CModeCarryingGenericBox_CModeCarryingGenericBox_0073fb30.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x0073FBC0, GetType 0x0073FBB0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,16 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeCarryingGenericBox : public CModeStandBase {
+ public:
+     CModeCarryingGenericBox(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073FBC0
+-    virtual unsigned long GetType() const;                               // 0x0073FBB0
++public:
++    virtual ~CModeCarryingGenericBox();                                                        // slot 0  0x0073FBE0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073FBB0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073FBC0
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x0073FBD0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/73/CModeSitFloor_CModeSitFloor_0073ff70.cpp
++++ b/rebuild/src/compiled/00/73/CModeSitFloor_CModeSitFloor_0073ff70.cpp
+@@ -12,25 +12,35 @@
+ //   ??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z = the Leaf of the landed row 0x008D7CA0; Ego_r.pdb sizeof 0x2C, members opaque), plus its out-of-line
+ //   virtual destructor ??1CModeSitBase@NCreatureMode@@UAE@XZ (= the Leaf of the landed row 0x008D71D0), so this TU emits no copy of it.
+ // Members: Ego_r.pdb CModeSitFloor (sizeof 0x38) Filter +0x2C. Virtuals declared as the landed sibling rows spell them: GetType 0x0073FFF0, GetAnimFilter 0x00740000.
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
++class CAnimateThing;
+ namespace NCreatureMode {
+ class CModeSitBase : public CTCCreatureModeManager::CModeBase {
+ public:
+     CModeSitBase(CThing& thing);                                         // 0x008D7CA0
+-    virtual ~CModeSitBase();                                             // 0x008D71D0 (Ego_r.pdb + FableWin.pdb, landed row's Leaf)
++public:
++    // 0x008D7CA0
++    virtual ~CModeSitBase();
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6AC0
++    virtual void FrameUpdate();                                                                // slot 3  0x008D6C80
++    virtual void OnActivate();                                                                 // slot 5  0x008D6580
+ private:
+     unsigned char Members[0x2c - sizeof(CTCCreatureModeManager::CModeBase)];   // sizeof(CModeSitBase) = 0x2c
+ };
+ class CModeSitFloor : public CModeSitBase {
+ public:
+     CModeSitFloor(CThing& thing);
+-    virtual unsigned long GetType() const;                               // 0x0073FFF0
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740000
++public:
++    virtual ~CModeSitFloor();                                                                  // slot 0  0x00740010
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073FFF0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740000
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x2c
+ };
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740340.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_CModeJackOfBladesFloat_00740340.cpp
+@@ -16,46 +16,28 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing* thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -63,12 +45,19 @@
+     CAnimFilterOfGroup  Filter;            // +0x68
+     CIntelligentPointer<CThing> PEmitter;          // +0x74
+     CIntelligentPointer<CThing> PEmitter2;         // +0x7c
+-    virtual void v00();
++public:
++    virtual ~CModeJackOfBladesFloat();                                                         // slot 0  0x00740400
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007403E0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007403F0
++    virtual void OnActivate();                                                                 // slot 5  0x008D9740
++    virtual void OnDeactivate();                                                               // slot 6  0x008D7730
++public:
++    
+     CModeJackOfBladesFloat(CThing& thing);
+ };
+ 
+ CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing& thing)
+-    : CModeStandBase(&thing)
++    : CModeStandBase(thing)
+     , Filter("JACK_OF_BLADES_FLOAT")
+ {
+ }
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740450.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740450.cpp
+@@ -18,37 +18,13 @@
+ class CThingCreatureBase;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+     virtual void v00();
+@@ -87,11 +63,16 @@
+ 
+ #include "engine/C3DVector.h"
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
+     T* Object;
+@@ -114,7 +95,15 @@
+     CIntelligentPointerThing   PEmitter;         // +0x9c
+     C3DVector                  SwordFallPos;     // +0xa4
+     C3DVector                  InitialSwordPos;  // +0xb0
+-    virtual void v00();
++public:
++    virtual ~CModeJackOfBladesScream();                                                        // slot 0  0x00740520
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740500
++    virtual void FrameUpdate();                                                                // slot 3  0x008D77A0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740510
++    virtual void OnActivate();                                                                 // slot 5  0x008D9870
++    virtual void OnDeactivate();                                                               // slot 6  0x008D78E0
++public:
++    
+     CModeJackOfBladesScream(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/CModeJackOfBladesDeath_CModeJackOfBladesDeath_00740570.cpp
++++ b/rebuild/src/compiled/00/74/CModeJackOfBladesDeath_CModeJackOfBladesDeath_00740570.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740600, GetType 0x007405F0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,18 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeJackOfBladesDeath : public CModeStandBase {
+ public:
+     CModeJackOfBladesDeath(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740600
+-    virtual unsigned long GetType() const;                               // 0x007405F0
++public:
++    virtual ~CModeJackOfBladesDeath();                                                         // slot 0  0x00740610
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007405F0
++    virtual void FrameUpdate();                                                                // slot 3  0x008D99B0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740600
++    virtual void OnActivate();                                                                 // slot 5  0x008D6860
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6890
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp
++++ b/rebuild/src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: FrameUpdate 0x008D9410, GetAnimFilter 0x007407E0, GetType 0x007407D0, OnDeactivate 0x008D6710.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,14 +25,18 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeUnderground : public CModeStandBase {
+ public:
+     CModeUnderground(CThing& thing);
+-    virtual void FrameUpdate();                                          // 0x008D9410
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007407E0
+-    virtual unsigned long GetType() const;                               // 0x007407D0
+-    virtual void OnDeactivate();                                         // 0x008D6710
++public:
++    virtual ~CModeUnderground();                                                               // slot 0  0x007407F0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007407D0
++    virtual void FrameUpdate();                                                                // slot 3  0x008D9410
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007407E0
++    virtual void OnActivate();                                                                 // slot 5  0x008D66E0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6710
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp
++++ b/rebuild/src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x1c (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740980, GetType 0x00740970.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODEBASE_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -19,12 +20,17 @@
+ #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
++class CAnimateThing;
+ namespace NCreatureMode {
+ class CModeForcePushed : public CTCCreatureModeManager::CModeBase {
+ public:
+     CModeForcePushed(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740980
+-    virtual unsigned long GetType() const;                               // 0x00740970
++public:
++    virtual ~CModeForcePushed();                                                               // slot 0  0x00740990
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740970
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6E80
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740980
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x1c
+ };
+--- a/rebuild/src/compiled/00/74/CModeWading_CModeWading_00740a90.cpp
++++ b/rebuild/src/compiled/00/74/CModeWading_CModeWading_00740a90.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: FrameUpdate 0x008D75D0, GetAnimFilter 0x00740B20, GetType 0x00740B10.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,13 +25,16 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeWading : public CModeStandBase {
+ public:
+     CModeWading(CThing& thing);
+-    virtual void FrameUpdate();                                          // 0x008D75D0
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740B20
+-    virtual unsigned long GetType() const;                               // 0x00740B10
++public:
++    virtual ~CModeWading();                                                                    // slot 0  0x00740B30
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740B10
++    virtual void FrameUpdate();                                                                // slot 3  0x008D75D0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740B20
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp
++++ b/rebuild/src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740BF0, GetType 0x00740BE0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeBattleCharge : public CModeStandBase {
+ public:
+     CModeBattleCharge(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740BF0
+-    virtual unsigned long GetType() const;                               // 0x00740BE0
++public:
++    virtual ~CModeBattleCharge();                                                              // slot 0  0x00740C00
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740BE0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740BF0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp
++++ b/rebuild/src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740CC0, GetType 0x00740CB0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeAssassinRush : public CModeStandBase {
+ public:
+     CModeAssassinRush(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740CC0
+-    virtual unsigned long GetType() const;                               // 0x00740CB0
++public:
++    virtual ~CModeAssassinRush();                                                              // slot 0  0x00740CD0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740CB0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740CC0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp
++++ b/rebuild/src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740D90, GetType 0x00740D80.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeDrinkingFromTankard : public CModeStandBase {
+ public:
+     CModeDrinkingFromTankard(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740D90
+-    virtual unsigned long GetType() const;                               // 0x00740D80
++public:
++    virtual ~CModeDrinkingFromTankard();                                                       // slot 0  0x00740DA0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740D80
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740D90
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_CModeEatingAtTable_00740dd0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_CModeEatingAtTable_00740dd0.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeEatingAtTable : CBase_00861e00 {
++struct CModeEatingAtTable : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeEatingAtTable();                                                             // slot 0  0x00740E70
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740E50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740E60
++public:
++    
+     CModeEatingAtTable(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeEatingAtTable::CModeEatingAtTable(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("EAT_AT_TABLE")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp
++++ b/rebuild/src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740F30, GetType 0x00740F20.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeHoldJug : public CModeStandBase {
+ public:
+     CModeHoldJug(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740F30
+-    virtual unsigned long GetType() const;                               // 0x00740F20
++public:
++    virtual ~CModeHoldJug();                                                                   // slot 0  0x00740F40
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740F20
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00740F30
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp
++++ b/rebuild/src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741000, GetType 0x00740FF0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeServeCustomer : public CModeStandBase {
+ public:
+     CModeServeCustomer(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741000
+-    virtual unsigned long GetType() const;                               // 0x00740FF0
++public:
++    virtual ~CModeServeCustomer();                                                             // slot 0  0x00741010
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00740FF0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741000
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp
++++ b/rebuild/src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x007410D0, GetType 0x007410C0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeFillJug : public CModeStandBase {
+ public:
+     CModeFillJug(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007410D0
+-    virtual unsigned long GetType() const;                               // 0x007410C0
++public:
++    virtual ~CModeFillJug();                                                                   // slot 0  0x007410E0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007410C0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007410D0
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_CModeDrunk_00741110.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_CModeDrunk_00741110.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeDrunk : CBase_00861e00 {
++struct CModeDrunk : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeDrunk();                                                                     // slot 0  0x007411B0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741190
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007411A0
++public:
++    
+     CModeDrunk(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeDrunk::CModeDrunk(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("DRUNK")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp
++++ b/rebuild/src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741270, GetType 0x00741260.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeArmsOffTable : public CModeStandBase {
+ public:
+     CModeArmsOffTable(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741270
+-    virtual unsigned long GetType() const;                               // 0x00741260
++public:
++    virtual ~CModeArmsOffTable();                                                              // slot 0  0x00741280
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741260
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741270
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_007412b0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_007412b0.cpp
+@@ -19,47 +19,29 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ #include <new>                                         // placement new (the scaffolding use below)
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -67,7 +49,15 @@
+     CAnimFilterOfGroup  Filter;            // +0x68
+     CIntelligentPointer<CThing> PEffect;           // +0x74
+     CIntelligentPointer<CThing> PTarget;           // +0x7c
+-    virtual void v00();
++public:
++    virtual ~CModeScreamerAggressive();                                                        // slot 0  0x00741370
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741350
++    virtual void FrameUpdate();                                                                // slot 3  0x008DA610
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741360
++    virtual void OnActivate();                                                                 // slot 5  0x008DA410
++    virtual void OnDeactivate();                                                               // slot 6  0x008DA690
++public:
++    
+     CModeScreamerAggressive(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp
+@@ -14,6 +14,11 @@
+ //   in the form of the landed siblings 0x00741730 (ChargeForcePush) and BEH u2 0x00740340 (JackOfBladesFloat).
+ // Members: Ego_r.pdb CModeDrained (struct_layouts_egor.tsv, sizeof 0x80): Filter +0x68, PDrainer +0x74, DrainerMode +0x7C (ulong).
+ //   Virtuals declared as the landed sibling rows spell them: GetType 0x00741460, GetAnimFilter 0x00741470.
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -29,12 +34,19 @@
+ #include "engine/CAnimFilterOfGroup.h"
+ #include "engine/CIntelligentPointer.h"
+ #include "engine/CThing.h"                                     // PDrainer(0): CIntelligentPointer<CThing>(CThing*) converts through CBaseObject
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeDrained : public CModeStandBase {
+ public:
+     CModeDrained(CThing& thing);
+-    virtual unsigned long GetType() const;                               // 0x00741460
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741470
++public:
++    virtual ~CModeDrained();                                                                   // slot 0  0x00741490
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741460
++    virtual void FrameUpdate();                                                                // slot 3  0x008DA890
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741470
++    virtual void OnActivate();                                                                 // slot 5  0x008D68A0
++    virtual void OnDeactivate();                                                               // slot 6  0x008DA7A0
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00741480
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+     CIntelligentPointer<CThing> PDrainer;                                // +0x74
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_CModeRollAround_007414c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_CModeRollAround_007414c0.cpp
+@@ -18,62 +18,40 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeRollAround : CBase_00861e00 {
++struct CModeRollAround : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeRollAround();                                                                // slot 0  0x00741560
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741540
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741550
++public:
++    
+     CModeRollAround(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeRollAround::CModeRollAround(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("ROLL_AROUND")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp
++++ b/rebuild/src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741620, GetType 0x00741610.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeCaged : public CModeStandBase {
+ public:
+     CModeCaged(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741620
+-    virtual unsigned long GetType() const;                               // 0x00741610
++public:
++    virtual ~CModeCaged();                                                                     // slot 0  0x00741630
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741610
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741620
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_CModeSummonerDie_00741660.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_CModeSummonerDie_00741660.cpp
+@@ -18,62 +18,43 @@
+ // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CBase_00861e00(CThing* thing);              // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-struct CModeSummonerDie : CBase_00861e00 {
++struct CModeSummonerDie : CModeStandBase {
+     CAnimFilterOfGroup m_name;                         // +0x68
+-    virtual void v00();
++public:
++    virtual ~CModeSummonerDie();                                                               // slot 0  0x00741700
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007416E0
++    virtual void FrameUpdate();                                                                // slot 3  0x008DFEF0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007416F0
++    virtual void OnActivate();                                                                 // slot 5  0x008D6920
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6950
++public:
++    
+     CModeSummonerDie(CThing& thing);
+ };
+ }
+ 
+ NCreatureMode::CModeSummonerDie::CModeSummonerDie(CThing& thing)
+-    : CBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_name("DYING")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp
+@@ -14,6 +14,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68, bool OnlyHitEnemies +0x74 (struct_layouts_egor.tsv; the old row called it m_pushed).
+ //   Virtuals declared as the landed sibling rows spell them: GetType 0x007417B0, GetAnimFilter 0x007417C0, OnActivate 0x008D6960,
+ //   OnDeactivate 0x008D6980.
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -22,14 +27,18 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeChargeForcePush : public CModeStandBase {
+ public:
+     CModeChargeForcePush(CThing& thing);
+-    virtual unsigned long GetType() const;                               // 0x007417B0
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007417C0
+-    virtual void OnActivate();                                           // 0x008D6960
+-    virtual void OnDeactivate();                                         // 0x008D6980
++public:
++    virtual ~CModeChargeForcePush();                                                           // slot 0  0x007417D0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007417B0
++    virtual void FrameUpdate();                                                                // slot 3  0x008DFF50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007417C0
++    virtual void OnActivate();                                                                 // slot 5  0x008D6960
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6980
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+     bool OnlyHitEnemies;                                                 // +0x74
+--- a/rebuild/src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp
++++ b/rebuild/src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp
+@@ -12,6 +12,11 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741890, GetType 0x00741880.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -20,12 +25,15 @@
+ #include "engine/CTCCreatureModeManager.h"
+ #include "engine/CModeStandBase.h"
+ #include "engine/CAnimFilterOfGroup.h"
++class CAnimFilterBase;
+ namespace NCreatureMode {
+ class CModeGuildmasterConcentrate : public CModeStandBase {
+ public:
+     CModeGuildmasterConcentrate(CThing& thing);
+-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741890
+-    virtual unsigned long GetType() const;                               // 0x00741880
++public:
++    virtual ~CModeGuildmasterConcentrate();                                                    // slot 0  0x007418A0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741880
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741890
+ private:
+     CAnimFilterOfGroup Filter;                                           // +0x68
+ };
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonLanded_CModeDragonLanded_007418d0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonLanded_CModeDragonLanded_007418d0.cpp
+@@ -15,46 +15,28 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -62,7 +44,15 @@
+     CAnimFilterOfGroup  Filter;            // +0x68
+     CIntelligentPointer<CThing> PTarget;           // +0x74
+     bool                UseHeadTurning;    // +0x7c
+-    virtual void v00();
++public:
++    virtual ~CModeDragonLanded();                                                              // slot 0  0x00741980
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741960
++    virtual void FrameUpdate();                                                                // slot 3  0x008DB240
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741970
++    virtual void OnActivate();                                                                 // slot 5  0x008D74B0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D69C0
++public:
++    
+     CModeDragonLanded(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonGetHit_CModeDragonGetHit_007419b0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonGetHit_CModeDragonGetHit_007419b0.cpp
+@@ -14,46 +14,28 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -61,7 +43,15 @@
+     CAnimFilterOfGroup  Filter;            // +0x68
+     CIntelligentPointer<CThing> PTarget;           // +0x74
+     long                Timer;             // +0x7c
+-    virtual void v00();
++public:
++    virtual ~CModeDragonGetHit();                                                              // slot 0  0x00741A60
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741A40
++    virtual void FrameUpdate();                                                                // slot 3  0x008E06E0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741A50
++    virtual void OnActivate();                                                                 // slot 5  0x008D7510
++    virtual void OnDeactivate();                                                               // slot 6  0x008D69D0
++public:
++    
+     CModeDragonGetHit(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonRearUp_CModeDragonRearUp_00741a90.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonRearUp_CModeDragonRearUp_00741a90.cpp
+@@ -15,52 +15,42 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+ struct CModeDragonRearUp : CModeStandBase {   // vtable 0x01268420
+     CAnimFilterOfGroup  Filter;            // +0x68
+     long                Timer;             // +0x74
+-    virtual void v00();
++public:
++    virtual ~CModeDragonRearUp();                                                              // slot 0  0x00741B30
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741B10
++    virtual void FrameUpdate();                                                                // slot 3  0x008E0730
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741B20
++    virtual void OnActivate();                                                                 // slot 5  0x008D69F0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6A10
++public:
++    
+     CModeDragonRearUp(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonHover_CModeDragonHover_00741b60.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonHover_CModeDragonHover_00741b60.cpp
+@@ -14,46 +14,29 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
++class CAnimateThing;
+ 
+ namespace NCreatureMode {
+ 
+@@ -61,7 +44,15 @@
+     CAnimFilterOfGroup  Filter;            // +0x68
+     CIntelligentPointer<CThing> PTarget;           // +0x74
+     bool                UseHeadTurning;    // +0x7c
+-    virtual void v00();
++public:
++    virtual ~CModeDragonHover();                                                               // slot 0  0x00741C10
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741BF0
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6FF0
++    virtual void FrameUpdate();                                                                // slot 3  0x008DB460
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741C00
++    virtual void OnActivate();                                                                 // slot 5  0x008D6A30
++public:
++    
+     CModeDragonHover(CThing* thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_00741ee0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_00741ee0.cpp
+@@ -22,37 +22,13 @@
+ class CBriarRoseDef;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+@@ -81,11 +57,16 @@
+     CDefPointer() : Object(0) { }
+ };
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -98,7 +79,16 @@
+     CDefPointer<const CBriarRoseDef>    PDef;         // +0x90
+     CIntelligentPointer<CThing>            PBodyEffect;  // +0x94
+     CIntelligentPointer<CThing>            PSwordEffect; // +0x9c
+-    virtual void v00();
++public:
++    virtual ~CModeBriarRoseConcentrate();                                                      // slot 0  0x00743100
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741FB0
++    virtual void FrameUpdate();                                                                // slot 3  0x008E8760
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741FC0
++    virtual void OnActivate();                                                                 // slot 5  0x008E8060
++    virtual void OnDeactivate();                                                               // slot 6  0x008E7E70
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00741FD0
++public:
++    
+     CModeBriarRoseConcentrate(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeBasic_Alloc_00742460.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeBasic_Alloc_00742460.cpp
+@@ -11,6 +11,7 @@
+ // NCreatureMode::CModeBasic has no shared header: its slot-1 override GetType (0x0073EBB0, landed) and the factory are declared here; it adds no data
+ //   (sizeof 0x1C = sizeof(CModeBase)); its inline constructor is the expanded one above.
+ // Callees: operator new 0x00BFEA1A, CTCCreatureModeManager::CModeBase::CModeBase(CThing&) 0x0073EAC0.
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CCLASS
+@@ -28,7 +29,11 @@
+ class CModeBasic : public CTCCreatureModeManager::CModeBase {
+ public:
+     CModeBasic(CThing& owner) : CTCCreatureModeManager::CModeBase(owner) { }
+-    virtual unsigned long GetType() const;                                    // 0x0073EBB0
++public:
++    virtual ~CModeBasic() { }                                                                     // slot 0  0x0073EBC0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x0073EBB0
++public:
++    
+     static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& owner);
+ };
+ 
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_00743be0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_00743be0.cpp
+@@ -19,42 +19,17 @@
+ #include "engine/C3DVector.h"
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-
+ 
+ template <class T> struct CAllocator {     // STLport allocator<T>: empty
+     CAllocator() { }
+@@ -78,11 +53,17 @@
+     CDefPointer() : Object(0) { }
+ };
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
++class CAnimateThing;
+ 
+ namespace NCreatureMode {
+ 
+@@ -94,7 +75,17 @@
+     CDefPointer<const CSnowTrollDef>  PDef;          // +0x80
+     CVector<CIcicleData>              Icicles;       // +0x84
+     CVector<C3DVector>                ViablePoints;  // +0x90
+-    virtual void v00();
++public:
++    virtual ~CModeIceTrollGroundSmashIcicleAssault();                                          // slot 0  0x00743FC0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00743C90
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6850
++    virtual void FrameUpdate();                                                                // slot 3  0x008DE7A0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00743CA0
++    virtual void OnActivate();                                                                 // slot 5  0x008D7630
++    virtual void OnDeactivate();                                                               // slot 6  0x008D9650
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00743CB0
++public:
++    
+     CModeIceTrollGroundSmashIcicleAssault(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/8b/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_008bd7f0.cpp
++++ b/rebuild/src/compiled/00/8b/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_008bd7f0.cpp
+@@ -13,63 +13,44 @@
+ // Twin of the one-argument ctor @ 0x00741730 (parked: register allocation differs there).
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CModeBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeBase_00861e00(CThing* thing);     // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+-class CModeChargeForcePush : public CModeBase_00861e00 { public:
++class CModeChargeForcePush : public CModeStandBase { public:
+     CAnimFilterOfGroup m_animFilter;       // +0x68
+     bool m_pushed;                         // +0x74
+-    virtual void v00();
++public:
++    virtual ~CModeChargeForcePush();                                                           // slot 0  0x007417D0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x007417B0
++    virtual void FrameUpdate();                                                                // slot 3  0x008DFF50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007417C0
++    virtual void OnActivate();                                                                 // slot 5  0x008D6960
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6980
++public:
++    
+     CModeChargeForcePush(CThing& thing, bool pushed);
+ };
+ }
+ 
+ NCreatureMode::CModeChargeForcePush::CModeChargeForcePush(CThing& thing, bool pushed)
+-    : CModeBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_animFilter("FORCE_PUSH")               // literal @ 0x01268358 (text masked by the grader)
+     , m_pushed(pushed)
+ {
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c35d0.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportInvulnerable_CModeBriarRoseTeleportInvulnerable_008c35d0.cpp
+@@ -19,35 +19,13 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+     virtual void v00();
+@@ -63,11 +41,16 @@
+ };
+ class CThingCreatureBase;
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -76,7 +59,16 @@
+     long Timer;                                         // +0x74
+     CIntelligentPointer<CThingCreatureBase> PTarget;    // +0x78
+     CIntelligentPointer<CThing> PEffect;                // +0x80
+-    virtual void v00();
++public:
++    virtual ~CModeBriarRoseTeleportInvulnerable();                                             // slot 0  0x008C36B0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008C3680
++    virtual void FrameUpdate();                                                                // slot 3  0x008E8830
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008C3690
++    virtual void OnActivate();                                                                 // slot 5  0x008E7A00
++    virtual void OnDeactivate();                                                               // slot 6  0x008E7850
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x008C36A0
++public:
++    
+     CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target);
+ };
+ 
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportIntangible_CModeBriarRoseTeleportIntangible_008c3700.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportIntangible_CModeBriarRoseTeleportIntangible_008c3700.cpp
+@@ -12,43 +12,24 @@
+ class CThing;
+ class CThingCreatureBase;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }   // "" = the shared empty literal 0x0129AAF4
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        m_hash = CCRC::Calc(0, name.GetPString(), name.GetLength());
+-    }
+-};
+-
+-struct CModeBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeBase_00861e00(CThing* thing);     // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ class CBaseObject;
+ class CBaseObjectPointer;
+@@ -72,16 +53,25 @@
+ 
+ namespace NCreatureMode {
+ 
+-struct CModeBriarRoseTeleportIntangible : CModeBase_00861e00 {
++struct CModeBriarRoseTeleportIntangible : CModeStandBase {
+     CAnimFilterOfGroup m_animFilter;       // +0x68
+     unsigned long Timer;             // +0x74 (not touched by the ctor)
+     CIntelligentPointer<CThingCreatureBase> m_pTarget; // +0x78
+-    virtual void v00();
++public:
++    virtual ~CModeBriarRoseTeleportIntangible();                                               // slot 0  0x008C37C0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008C3790
++    virtual void FrameUpdate();                                                                // slot 3  0x008E8940
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008C37A0
++    virtual void OnActivate();                                                                 // slot 5  0x008E7B90
++    virtual void OnDeactivate();                                                               // slot 6  0x008E7CF0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x008C37B0
++public:
++    
+     CModeBriarRoseTeleportIntangible(CThing& thing, CThingCreatureBase& target);
+ };
+ 
+ CModeBriarRoseTeleportIntangible::CModeBriarRoseTeleportIntangible(CThing& thing, CThingCreatureBase& target)
+-    : CModeBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_animFilter("INTANGIBLE")             // literal @ 0x0128029C (masked)
+     , m_pTarget(&target)
+ {
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_008c7c00.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_008c7c00.cpp
+@@ -19,37 +19,13 @@
+ #include "engine/C3DVector.h"
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ class CBaseObjectPointer;
+ class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+@@ -93,11 +69,17 @@
+     CDefPointer() : Object(0) { }
+ };
+ 
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
++class CAnimateThing;
+ 
+ namespace NCreatureMode {
+ 
+@@ -109,7 +91,17 @@
+     CDefPointer<const CSnowTrollDef>  PDef;          // +0x80
+     CVector<CIcicleData>              Icicles;       // +0x84
+     CVector<C3DVector>                ViablePoints;  // +0x90
+-    virtual void v00();
++public:
++    virtual ~CModeIceTrollGroundSmashIcicleAssault();                                          // slot 0  0x00743FC0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00743C90
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6850
++    virtual void FrameUpdate();                                                                // slot 3  0x008DE7A0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00743CA0
++    virtual void OnActivate();                                                                 // slot 5  0x008D7630
++    virtual void OnDeactivate();                                                               // slot 6  0x008D9650
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00743CB0
++public:
++    
+     CModeIceTrollGroundSmashIcicleAssault(CThing& thing, CThing& target);
+ };
+ 
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeCreatureIsProjectile_CModeCreatureIsProjectile_008d7d60.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeCreatureIsProjectile_CModeCreatureIsProjectile_008d7d60.cpp
+@@ -11,65 +11,46 @@
+ // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CModeCreatureIsProjectile@NCreatureMode@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CModeBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeBase_00861e00(CThing* thing);     // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+-struct CModeCreatureIsProjectile : CModeBase_00861e00 {
++struct CModeCreatureIsProjectile : CModeStandBase {
+     unsigned char m_state[0xc];            // +0x68 (not touched by the ctor)
+     CAnimFilterOfGroup m_animFilter;       // +0x74
+     unsigned long OldTargetFlags;             // +0x80 (not touched by the ctor)
+     CThing* m_pThrower;                    // +0x84
+-    virtual void v00();
++public:
++    virtual ~CModeCreatureIsProjectile();                                                      // slot 0  0x008E3660
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008E3640
++    virtual void FrameUpdate();                                                                // slot 3  0x008E1670
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008E3650
++    virtual void OnActivate();                                                                 // slot 5  0x008D6690
++    virtual void OnDeactivate();                                                               // slot 6  0x008D90B0
++public:
++    
+     CModeCreatureIsProjectile(CThing& thing);
+ };
+ 
+ CModeCreatureIsProjectile::CModeCreatureIsProjectile(CThing& thing)
+-    : CModeBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_animFilter("HELP_I_AM_A_PROJECTILE")           // literal @ 0x01285758 (masked)
+     , m_pThrower(&thing)
+ {
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingExhausted_CModeScorpionKingExhausted_008d82b0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingExhausted_CModeScorpionKingExhausted_008d82b0.cpp
+@@ -13,64 +13,45 @@
+ // (0x0099EAE0) before the remaining initialisers run.
+ class CThing;
+ 
+-class CCharStringData { public:
+-    const char* m_pData;                   // +0
+-    unsigned long m_length;                // +4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
++// 0x004014A0: CRC
+ 
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:
+-    virtual void v00();
+-    CCharString m_string;                  // +4
+-    unsigned long m_hash;                  // +8
+-    CAnimFilterOfGroup(const CCharString& name)
+-        : m_string()
+-    {
+-        m_string = name;
+-        const char* data;
+-        unsigned long length;
+-        if (name.m_pData == 0) {
+-            length = 0;
+-            data = "";
+-        }
+-        else {
+-            length = name.m_pData->m_length;
+-            data = name.m_pData->m_pData;
+-        }
+-        m_hash = CCRC::Calc(0, data, length);
+-    }
+-};
+-
+-struct CModeBase_00861e00 {
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeBase_00861e00(CThing* thing);     // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ 
+-struct CModeScorpionKingExhausted : CModeBase_00861e00 {
++struct CModeScorpionKingExhausted : CModeStandBase {
+     unsigned long RecoveryCount;             // +0x68 (not touched by the ctor)
+     CAnimFilterOfGroup m_animFilter;       // +0x6c
+     CThing* m_pOwner;                      // +0x78
+-    virtual void v00();
++public:
++    virtual ~CModeScorpionKingExhausted();                                                     // slot 0  0x008E3820
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008E3800
++    virtual void FrameUpdate();                                                                // slot 3  0x008E10E0
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008E3810
++    virtual void OnActivate();                                                                 // slot 5  0x008DA2E0
++    virtual void OnDeactivate();                                                               // slot 6  0x008DA3B0
++public:
++    
+     CModeScorpionKingExhausted(CThing& thing);
+ };
+ 
+ CModeScorpionKingExhausted::CModeScorpionKingExhausted(CThing& thing)
+-    : CModeBase_00861e00(&thing)
++    : CModeStandBase(thing)
+     , m_animFilter("EXHAUSTED")            // literal @ 0x012858D0 (masked)
+     , m_pOwner(&thing)
+ {
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonRearUp_CModeDragonRearUp_008d84f0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonRearUp_CModeDragonRearUp_008d84f0.cpp
+@@ -18,45 +18,27 @@
+ class CThing;
+ class CBaseObject;
+ 
+-class CCharStringData { public:
+-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
+-    unsigned long m_length;                // +4  (StringLength)
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "fable_string.h"
++#include "engine/CAnimFilterOfGroup.h"
+ 
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString();                         // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0 (default argument: the literal converts implicitly)
+-    ~CCharString();                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CCRC {
+-public:
+-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+-};   // 0x004014A0: CRC
+-
+-class CAnimFilterOfGroup { public:                // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                   // +4
+-    unsigned long GroupCRC;                // +8
+-    CAnimFilterOfGroup(const CCharString& group)
+-        : Group()
+-    {
+-        Group = group;
+-        GroupCRC = CCRC::Calc(0, group.m_pData == 0 ? "" : group.m_pData->m_pData, group.m_pData == 0 ? 0 : group.m_pData->m_length);   // one shared null test (CSE of the two guards)
+-    }
+-};
++// 0x004014A0: CRC
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-    CModeStandBase(CThing& thing);         // 0x00861E00
+-};
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE
++#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
++class CAnimFilterBase;
+ 
+ namespace NCreatureMode {
+ }
+@@ -71,7 +53,15 @@
+ struct CModeDragonRearUp : CModeStandBase {   // vtable 0x01268420
+     CAnimFilterOfGroup  Filter;            // +0x68
+     long                Timer;             // +0x74
+-    virtual void v00();
++public:
++    virtual ~CModeDragonRearUp();                                                              // slot 0  0x00741B30
++    virtual unsigned long GetType() const;                                                     // slot 1  0x00741B10
++    virtual void FrameUpdate();                                                                // slot 3  0x008E0730
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741B20
++    virtual void OnActivate();                                                                 // slot 5  0x008D69F0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D6A10
++public:
++    
+     CModeDragonRearUp(CThing& thing, float seconds);
+ };
+ 
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d9220.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d9220.cpp
+@@ -40,12 +40,33 @@
+     void SetCurrentGroupName(const CCharString& group);        // 0x0073DFF0
+ };
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++enum EMovementType;
++class CTCCreatureModeManager { public:
+ struct CModeBase {
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     CThing* ParentThing;                     // +4
+     unsigned char _body[0x14];               // WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+     CModeBase(CThing* thing);                // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -54,7 +75,15 @@
+     EConversationAttitude InitialAttitude;   // +0x20
+     CAnimFilterOfGroup Filter;               // +0x24
+     bool ResetIdleAnim;                      // +0x30
+-    virtual void v00();
++public:
++    virtual ~CModeConversation();                                                              // slot 0  0x008E39D0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008E39B0
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6DA0
++    virtual void FrameUpdate();                                                                // slot 3  0x008D9350
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008E39C0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D93C0
++public:
++    
+     CModeConversation(CThing& thing);
+ };
+ 
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d92c0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d92c0.cpp
+@@ -38,12 +38,33 @@
+     void SetCurrentGroupName(const CCharString& group);        // 0x0073DFF0
+ };
+ 
++class C3DVector;
++class CAnimFilterBase;
++class CAnimateThing;
++enum EMovementType;
++class CTCCreatureModeManager { public:
+ struct CModeBase {
+-    virtual void v00();
++public:
++    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
++    virtual unsigned long GetType() const = 0;                                                 // slot 1
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
++    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
++    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
++    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
++    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
++    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
++    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
++    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
++    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
++public:
++    
+     CThing* ParentThing;                     // +4
+     unsigned char _body[0x14];               // WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+     CModeBase(CThing* thing);                // 0x0073EAC0
+ };
++};
++typedef CTCCreatureModeManager::CModeBase CModeBase;
+ 
+ namespace NCreatureMode {
+ 
+@@ -52,7 +73,15 @@
+     EConversationAttitude InitialAttitude;   // +0x20
+     CAnimFilterOfGroup Filter;               // +0x24
+     bool ResetIdleAnim;                      // +0x30
+-    virtual void v00();
++public:
++    virtual ~CModeConversation();                                                              // slot 0  0x008E39D0
++    virtual unsigned long GetType() const;                                                     // slot 1  0x008E39B0
++    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6DA0
++    virtual void FrameUpdate();                                                                // slot 3  0x008D9350
++    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008E39C0
++    virtual void OnDeactivate();                                                               // slot 6  0x008D93C0
++public:
++    
+     CModeConversation(CThing& thing, EConversationAttitude attitude);
+ };
+ 

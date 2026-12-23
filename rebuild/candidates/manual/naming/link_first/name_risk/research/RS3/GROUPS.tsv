@@ -1,0 +1,29 @@
+order	group	closes	edits	files_touched	rows_to_recompile	risk	claimed_by	what_first
+1	0_early	10	13	13	10	none seen: compiled and equal	B	nothing
+2	CHUNKEDFILE (for_b/CHUNKEDFILE)	349	80	80	79	none seen: compiled and equal; 12 rows are also in plan K3_12	B	plan K3_12
+3	K1_20 (primitive managers)	3	0	0	0	B writes these rows; findings in FOR_B.tsv	B	
+4	B_PLANS	44	0	0	0	rows of other B plans, no edit here; findings and proven texts in FOR_B.tsv	B	
+5	1_HEADER	0	1	1	0	none: only a combination of macros that was refused with #error until now	none	nothing
+6	F_misc	52	19	19	19	none seen: compiled and equal; 2 rows with a differing copy (owner question 3)	none	1_HEADER
+7	F_CAnimFilterBase	89	38	38	38	none seen: compiled and equal; 18 rows with a differing copy (owner question 3)	none	1_HEADER
+8	F_CIVCountedPointeeBase	492	258	258	258	none seen: compiled and equal; 79 rows with a differing copy (owner question 3)	none	nothing
+9	F_CModeBase	112	64	64	64	none seen: compiled and equal; 57 rows with a differing copy (owner question 3)	none	1_HEADER
+10	F_other	89	77	77	77	none seen: compiled and equal; 12 rows with a differing copy (owner question 3)	none	1_HEADER
+11	F_CCreatureActionBase	10	10	10	10	none seen: compiled and equal; 10 rows with a differing copy (owner question 3)	none	nothing
+12	F_CEventBase	22	29	29	28	none seen: compiled and equal; 6 rows with a differing copy (owner question 3)	none	nothing
+13	POINTERS	191	268	268	268	inline member functions of the pointer class now belong to a template; compiled and equal	none	nothing
+14	N_NAMES	61	383	383	383	none in bytes; every caller of a renamed function has to change in the same kit	A:1	nothing; best together with the group of the same class
+15	LIBPK	100	69	69	69	none seen: compiled and equal; 0 rows with a differing copy (owner question 3)	none	nothing
+16	H_LIBPK	389	57	57	57	see the reason per line	A:12	the automatic groups
+17	H_misc	237	90	90	90	see the reason per line	none	the automatic groups
+18	H_NAMES	126	951	951	951	see the reason per line	none	the automatic groups
+19	H_other	56	30	29	29	see the reason per line	none	the automatic groups
+20	H_POINTERS	52	24	24	24	see the reason per line	none	the automatic groups
+21	H_CAnimFilterBase	41	21	20	20	see the reason per line	none	the automatic groups
+22	H_CIVCountedPointeeBase	19	21	20	20	see the reason per line	none	the automatic groups
+23	H_CModeBase	13	4	4	4	see the reason per line	none	the automatic groups
+24	H_CCreatureActionBase	10	5	5	5	see the reason per line	none	the automatic groups
+25	H_CEventBase	1	1	1	1	see the reason per line	none	the automatic groups
+26	NE4	20	17	17	17	none seen: compiled and equal; 0 rows with a differing copy (owner question 3)	none (range of NE4)	NE4 has finished
+27	H_NE4	120	22	22	22	see the reason per line	A:2 (range of NE4)	NE4 has finished
+28	C (for_c/)	835	0	0	0	account C edits these tables	C	

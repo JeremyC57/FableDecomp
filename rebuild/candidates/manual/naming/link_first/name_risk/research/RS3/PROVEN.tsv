@@ -1,0 +1,974 @@
+row	own_function_name	compiled	leaf	tabs	copies	verdict	why	respell	sha
+00401f30	?GFGetBuildNumber2@@YAXXZ	yes	equal	right (1)		proven			fab326e318ff
+0040a740	?Save@CUserProfileManager@@QAEXXZ	no				hand	compile: (112) : error C2660: 'CMemoryFile::Open' : function does not take 0 arguments		49dee52c59a0
+0040d350	?Load@CUserProfileManager@@QAEXXZ	no				hand	compile: (97) : error C2660: 'CDiskFileWin32::Open' : function does not take 0 arguments		8174ea9cab1e
+00414f30	??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z	yes	equal	right (1)	??_GCConsoleInputBase@@UAEPAXI@Z	proven, copy differs			9329cf232879
+00415e50	??0CNetworkServer@@QAE@XZ	yes	equal	right (1)	??1CInitBaseClass@@UAE@XZ ??_GCInitBaseClass@@UAEPAXI@Z ??_GCNetworkServer@@UAEPAXI@Z	proven, copy differs			bb7f3a9a486f
+00419323	??0CNetworkClient@@QAE@XZ	yes	equal	right (2)	??1CInitBaseClass@@UAE@XZ ??_GCInitBaseClass@@UAEPAXI@Z ??_GCNetworkServer@@UAEPAXI@Z ??_GCNetworkClient@@UAEPAXI@Z	proven, copy differs			ddabdf94eb3f
+00419747	??0CFrameRateSmoother@@QAE@XZ	yes	equal	right (1)	??1CInitBaseClass@@UAE@XZ ??_GCInitBaseClass@@UAEPAXI@Z ??_GCFrameRateSmoother@@UAEPAXI@Z	proven, copy differs			2e52cc7cd8f7
+0041cce4	??_GCAnimFilterBase@@UAEPAXI@Z	yes	equal	right (1)		proven			ae3ac515956b
+0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	yes	equal	right (2)		proven			ad5afafa92e6
+00429a2f	?Clone@CAnimFilterNoGroup@@UBEPAVCAnimFilterBase@@XZ	yes	equal	right (2)		proven			b3222b691b0c
+004304a0	??1CControlsDef@@UAE@XZ	yes	equal	right (1)		proven			c9d56241a676
+00431be0	??0CUIIconsDef@NUISystem@@QAE@XZ	yes	equal	right (2)		proven			ff455fc36585
+00433f90	??0CEngineDef@@QAE@XZ	yes	equal	right (3)		proven			3227efd7d917
+004340d0	??0CEngineVideoOptionsDef@@QAE@XZ	yes	equal	right (2)		proven			a68b5e096c61
+00434240	??0CConfigOptionsDefaultsDef@@QAE@XZ	yes	equal	right (3)		proven			7252bf137332
+004343f0	?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ	yes	equal	right (3)		proven			c90e06b75023
+00434660	?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ	yes	equal	right (3)		proven			af2551d8a48e
+00434e10	??0CDisplayEngine@@QAE@ABVCDisplayEngineInit@@@Z	yes	equal	right (1)		proven			6937153299c8
+004354c0	??1CDisplayEngine@@UAE@XZ	yes	equal	right (1)		proven			7d0cd85a355e
+004455d0	??_GCInputTypeBase@@UAEPAXI@Z	yes	equal	right (1)		proven			e991d83f4474
+00447ab0	??_GCInputTypeBase@@UAEPAXI@Z	yes	equal	right (1)		proven			73ba093a3586
+0044bc10	??0CPlayer@@QAE@XZ	yes	equal	right (1)	??1CInitBaseClass@@UAE@XZ ??_GCInitBaseClass@@UAEPAXI@Z	proven, copy differs			d56b5bd29ef3
+0044c108	??0CInventoryItemDef@@QAE@XZ	yes	equal	right (2)		proven			4e3d9ce86c54
+0044c146	??0CPhysicsDef@@QAE@XZ	yes	equal	right (1)		proven			3baffe36f98a
+0044c1dc	??0CCarrySlotDef@@QAE@XZ	yes	equal	right (1)		proven			a718154a7e78
+0044c213	??0CSmashableDef@@QAE@XZ	yes	equal	right (1)		proven			b1dfbec72a8c
+0044c253	??0CActionUseDef@@QAE@XZ	yes	equal	right (1)		proven			ae1cab10d4ce
+0044c29c	??0CHeroMarriageDef@@QAE@XZ	yes	equal	right (1)	??_GCHeroMarriageDef@@UAEPAXI@Z	proven, copy differs			86135f8324d0
+0044c301	??0CSpecialAbilitiesDrainLifeDataDef@@QAE@XZ	yes	equal	right (1)		proven			7b5b2982989f
+0044c317	??0CSpecialAbilitiesForcePushDataDef@@QAE@XZ	yes	equal	right (1)		proven			2488583dd9c6
+0044c32d	??0CCreatureStatsDef@@QAE@XZ	yes	equal	right (1)		proven			c2e723be2a65
+0044c368	??0CContextSensitiveItemDef@@QAE@XZ	yes	equal	right (1)		proven			f9ca43a88db7
+0044c37e	??0CBonusItemDef@@QAE@XZ	yes	equal	right (1)		proven			a4aebc4a4fbb
+0044c394	??0CHeroTitleDef@@QAE@XZ	yes	equal	right (1)		proven			ea486cc7e74c
+0044c3aa	??0CTattooDef@@QAE@XZ	yes	equal	right (1)	??_GCTattooDef@@UAEPAXI@Z	proven, copy differs			9ebf262a12dd
+0044c3d8	??0CHairCardDef@@QAE@XZ	yes	equal	right (1)		proven			2e5c4143e5c1
+0044c47b	??0CCombatAbilityMeleeAttackData@@QAE@J@Z	yes	equal	right (1)		proven			ec35760731f1
+0044c503	??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z	yes	equal	right (1)	??_GCCombatAbilityAttackBase@@UAEPAXI@Z	proven, copy differs			c181fd7d5271
+0044c535	??0CCombatAbilityBlockCounterAttackDef@@QAE@XZ	no				hand	compile: (18) : error C2118: negative subscript | (27) : error C2664: 'CCombatAbilityAttackBase::CCombatAbilityAttackBase(const CCombatAbilityAttackBase &)' : cannot convert parameter 1 from 'ECombatAbilityInterfaceType' to 'const CCombatAbilityAttackBase &'		feac5fca0a98
+0044c54d	??0CCombatAbilityFlourishCounterAttackDef@@QAE@XZ	no				hand	compile: (18) : error C2118: negative subscript | (27) : error C2664: 'CCombatAbilityAttackBase::CCombatAbilityAttackBase(const CCombatAbilityAttackBase &)' : cannot convert parameter 1 from 'ECombatAbilityInterfaceType' to 'const CCombatAbilityAttackBase &'		d852d3cd1936
+0044c565	??0CCombatAbilityGetHitCounterAttackDef@@QAE@XZ	no				hand	compile: (18) : error C2118: negative subscript | (27) : error C2664: 'CCombatAbilityAttackBase::CCombatAbilityAttackBase(const CCombatAbilityAttackBase &)' : cannot convert parameter 1 from 'ECombatAbilityInterfaceType' to 'const CCombatAbilityAttackBase &'		aa8057b7b95a
+0044c5bd	??0CDragonActionSwoopDef@@QAE@XZ	yes	equal	right (1)		proven			a3383b7e29c4
+0044c5d3	??0CDragonActionNapalmDef@@QAE@XZ	yes	equal	right (1)		proven			c1253c4d0a07
+0044c5e9	??0CDragonActionHoverDef@@QAE@XZ	yes	equal	right (1)		proven			12f0a6acb838
+0044c5ff	??0CAugmentationDef@@QAE@XZ	yes	equal	right (1)		proven			b5721c3f96f0
+0044c615	??0CAbilityDef@@QAE@XZ	yes	equal	right (1)		proven			09da19a0475f
+0044c62b	??0CJackDragonDef@@QAE@XZ	yes	equal	right (1)		proven			766c42c3ce13
+0044c641	??0CBriarRoseDef@@QAE@XZ	yes	equal	right (1)		proven			e47c264fea1d
+0044c657	??0CSnowTrollDef@@QAE@XZ	yes	equal	right (1)		proven			8a083cb55565
+0044c66d	??0CGuildMasterDef@@QAE@XZ	yes	equal	right (1)		proven			2eb16a000250
+0044c683	??0CSummonerDef@@QAE@XZ	yes	equal	right (1)		proven			44ba98cb363a
+0044c699	??0CExplosiveTrailDef@@QAE@XZ	yes	equal	right (1)		proven			e4987d56b2c8
+0044f607	??0CThingMultiArrowShotDef@@QAE@XZ	yes	equal	right (1)		proven			499c526a5a07
+0044f81a	??1CHeroMarriageDef@@UAE@XZ	yes	equal	right (1)		proven			0d6493ef934b
+0044f969	?CContextSensitiveItemDef_Alloc@@YAPAVCContextSensitiveItemDef@@XZ	yes	equal	right (1)		proven			a50b881ea9ed
+0044fa6d	??1CDefPointeeBase_Derived_0044fa6d@@UAE@XZ	yes	equal	right (1)		proven			b1c01952c340
+0044fcd7	??_GCCombatAbilityAttackBase@@UAEPAXI@Z	no				hand	compile: (93) : error C2259: 'CCombatAbilityAttackBase' : cannot instantiate abstract class		a5730a30c1ad
+0044fd16	??_GCCombatAbilityBlockCounterAttackDef@@UAEPAXI@Z	yes	equal	right (5)	??0CCombatAbilityBlockCounterAttackDef@@QAE@XZ	proven, copy differs			326f9f1dda74
+0044fd55	??_GCCombatAbilityFlourishCounterAttackDef@@UAEPAXI@Z	yes	equal	right (5)	??0CCombatAbilityFlourishCounterAttackDef@@QAE@XZ	proven, copy differs			7e82d192413f
+0044fd94	??_GCCombatAbilityGetHitCounterAttackDef@@UAEPAXI@Z	yes	equal	right (5)	??0CCombatAbilityGetHitCounterAttackDef@@QAE@XZ	proven, copy differs			ac81f8096fec
+0044fdd3	??_GCCombatAbilityStrafeDef@@UAEPAXI@Z	yes	equal	right (3)		proven			06ded9375232
+0044fe12	??_GCCombatAbilityUseProjectileWeaponDef@@UAEPAXI@Z	yes	equal	right (3)	??0CCombatAbilityUseProjectileWeaponDef@@QAE@XZ	proven, copy differs			ff77319c064a
+0044fec7	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ	yes	equal	right (1)		proven			468026315fb3
+00453867	??0CDegradableDef@@QAE@XZ	yes	equal	right (1)	??_GCDegradableDef@@UAEPAXI@Z	proven, copy differs			d638c48c1e85
+004538cb	??0CTargetingDef@@QAE@XZ	yes	equal	right (1)	??_GCTargetingDef@@UAEPAXI@Z	proven, copy differs			e90fd3eaccfb
+00453e6a	??0CCombatAbilityBlockUnarmedAttackDef@@QAE@XZ	no				hand	compile: (14) : error C2118: negative subscript | (28) : error C2661: 'CCombatAbilityBlockDefBase::CCombatAbilityBlockDefBase' : no overloaded function takes 2 arguments		d40ae02285a7
+00453e84	??0CCombatAbilityBlockLightWeaponAttackDef@@QAE@XZ	no				hand	compile: (14) : error C2118: negative subscript | (28) : error C2661: 'CCombatAbilityBlockDefBase::CCombatAbilityBlockDefBase' : no overloaded function takes 2 arguments		325f9b212dc3
+00453e9e	??0CCombatAbilityBlockHeavyWeaponAttackDef@@QAE@XZ	no				hand	compile: (14) : error C2118: negative subscript | (28) : error C2661: 'CCombatAbilityBlockDefBase::CCombatAbilityBlockDefBase' : no overloaded function takes 2 arguments		7a5cb408c880
+00453eb8	??0CCombatAbilityBlockProjectileWeaponAttackDef@@QAE@XZ	no				hand	compile: (14) : error C2118: negative subscript | (28) : error C2661: 'CCombatAbilityBlockDefBase::CCombatAbilityBlockDefBase' : no overloaded function takes 2 arguments		4c2e5461294b
+004546af	??0CAppearanceModifierDef@@QAE@XZ	yes	equal	right (1)	??_GCAppearanceModifierDef@@UAEPAXI@Z	proven, copy differs			7861d94f7e2a
+00454b5f	??0CThingBuildingDef@@QAE@XZ	yes	equal	right (1)	??1CThingBaseDef@@UAE@XZ ??_GCThingBuildingDef@@UAEPAXI@Z	proven, copy differs			7092953f0682
+00454d9e	??0CThingHolySiteDef@@QAE@XZ	yes	equal	right (1)	??_GCThingHolySiteDef@@UAEPAXI@Z	proven, copy differs			baad470edfc0
+00454df4	??0CThingMarkerDef@@QAE@XZ	yes	equal	right (1)	??_GCThingMarkerDef@@UAEPAXI@Z	proven, copy differs			21b1c7f4dab2
+00454eff	??0CThingSwitchDef@@QAE@XZ	yes	equal	right (1)	??1CThingBaseDef@@UAE@XZ ??_GCThingSwitchDef@@UAEPAXI@Z	proven, copy differs			880dfe0ab8ea
+00454f32	??0CThingVillageDef@@QAE@XZ	yes	equal	right (1)	??_GCThingVillageDef@@UAEPAXI@Z	proven, copy differs			a54fe6dd9760
+00454f7c	??0CThingPhysicalSwitchDef@@QAE@XZ	yes	equal	right (1)	??1CThingBaseDef@@UAE@XZ ??_GCThingPhysicalSwitchDef@@UAEPAXI@Z	proven, copy differs			bd6259850fe8
+004550ac	??0CInventoryDef@@QAE@XZ	yes	equal	right (1)		proven			e9a6c60cd6a2
+00455572	??0CInventoryCategoryDef@@QAE@XZ	yes	equal	right (1)	??_GCInventoryCategoryDef@@UAEPAXI@Z	proven, copy differs			d43f03f59d5b
+004556b8	??0CMessageEventDef@@QAE@XZ	yes	equal	right (1)	??_GCMessageEventDef@@UAEPAXI@Z	proven, copy differs			36fb65cbdd8b
+00455cd1	??0CMaterialDef@@QAE@XZ	yes	equal	right (1)		proven			2822111e263b
+00455da3	??0CCombatTypeDef@@QAE@XZ	yes	equal	right (1)		proven			9e3ca288f4d1
+00455e39	??0CSimVoice@@QAE@XZ	yes	equal	right (1)		proven			48857add512f
+0045604d	??0CHeroAbilityDef@@QAE@XZ	yes	equal	right (1)		proven			537a349dacd1
+004560e1	??0CHeroStatsDef@@QAE@XZ	yes	equal	right (1)		proven			bc7a428cec96
+0045641a	??1CAppearanceModifierDef@@UAE@XZ	yes	equal	right (1)		proven			bf73a6a41bbf
+0045647d	??0CEntitySoundDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z ??_GCEntitySoundDef@@UAEPAXI@Z	proven, copy differs			72ede6b3d116
+0045654c	??0CCameraModeDef@@QAE@XZ	yes	equal	right (1)	??_GCCameraModeDef@@UAEPAXI@Z	proven, copy differs			7c7fe3287192
+00456802	??0CCameraManagerSetDef@@QAE@XZ	yes	equal	right (1)	??_GCCameraManagerSetDef@@UAEPAXI@Z	proven, copy differs			9050656b059a
+0045686d	??0CHeroPostcardGeneratorDef@@QAE@XZ	yes	equal	right (1)	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	proven, copy differs			90e53f7fae96
+00456964	??0CExpressionDef@@QAE@XZ	yes	equal	right (1)	??_GCExpressionDef@@UAEPAXI@Z	proven, copy differs			a89134d31bad
+00456de3	??0CCombatDialogueDef@@QAE@XZ	yes	equal	right (1)	??_GCCombatDialogueDef@@UAEPAXI@Z	proven, copy differs			47290ffc66f3
+00456f09	??0CVillagerInteractionsDef@@QAE@XZ	yes	equal	right (1)	??_GCVillagerInteractionsDef@@UAEPAXI@Z	proven, copy differs			91979acf7ac6
+00456f71	??0COpinionPersonalityDef@@QAE@XZ	yes	equal	right (1)		proven			53a7314e6daa
+00456ffe	??0COpinionSourceDef@@QAE@XZ	yes	equal	right (1)		proven			ed4ae5e3e1f9
+00457073	??0CSpecialAbilitiesAssassinRushDef@@QAE@XZ	yes	equal	right (1)		proven			d3e9dcd35e91
+004570d3	??0CSpecialAbilitiesBattleChargeDef@@QAE@XZ	yes	equal	right (1)		proven			df21c21e749a
+00457178	??0CSpecialAbilitiesMultiStrikeDef@@QAE@XZ	yes	equal	right (1)		proven			aec2f0061932
+004572ce	??0CSpecialAbilitiesBerserkDef@@QAE@XZ	yes	equal	right (1)		proven			5c4e2d83aca1
+00457537	??0CSpecialAbilitiesBulletTimeDef@@QAE@XZ	yes	equal	right (1)		proven			cd08ae8afc5c
+00457716	??0CSpecialAbilitiesEnflameDef@@QAE@XZ	yes	equal	right (1)		proven			39f756af4c26
+00457776	??0CSpecialAbilitiesPhysicalShieldDef@@QAE@XZ	yes	equal	right (1)		proven			d81692fe6855
+004578de	??0CSpecialAbilitiesDrainLifeDef@@QAE@XZ	yes	equal	right (1)		proven			cac124c3fa1e
+00457973	??0CSpecialAbilitiesHealLifeDef@@QAE@XZ	yes	equal	right (1)		proven			4d0569dbf0b3
+004579f7	??0CSpecialAbilitiesGhostSwordDef@@QAE@XZ	yes	equal	right (1)	??_GCSpecialAbilitiesGhostSwordDef@@UAEPAXI@Z	proven, copy differs			64cc14aabc78
+00457efd	??0CSpecialAbilitiesDrunkennessDef@@QAE@XZ	yes	equal	right (1)	??_GCSpecialAbilitiesDrunkennessDef@@UAEPAXI@Z	proven, copy differs			539b6d2dfba1
+00457f73	??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ	yes	equal	right (1)	??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z	proven, copy differs			3257f7870c80
+00458033	??0CSpecialAbilitiesDivineWrathDef@@QAE@XZ	yes	equal	right (1)		proven			31fcece77289
+004581f8	??0CSpecialAbilitiesUnholyPowerDef@@QAE@XZ	yes	equal	right (1)		proven			e7e9a00e14ab
+00458413	??0CSoundDef@@QAE@XZ	yes	equal	right (1)		proven			5dadeafdcbe1
+00458573	??0CArmourDef@@QAE@XZ	yes	equal	right (1)		proven			b88492ffe748
+004588fb	??0CLightningDef@@QAE@XZ	yes	equal	right (1)	??_GCLightningDef@@UAEPAXI@Z	proven, copy differs			baaddde54f49
+00458c19	??0CMeleeCombatAbilityDef@@QAE@XZ	yes	equal	right (1)		proven			d33d3a8f731e
+00458c87	??0CMeleeCombatKnockdownEffects@@QAE@XZ	yes	equal	right (1)	??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z	proven, copy differs			5dbe87afd9c6
+00459102	??0CThingObjectDef@@QAE@XZ	yes	equal	right (1)	??_GCThingObjectDef@@UAEPAXI@Z	proven, copy differs			951c532ca9b0
+0045933d	??0CCreatureAbilityDef@@QAE@XZ	yes	equal	right (1)	??_GCCreatureAbilityDef@@UAEPAXI@Z	proven, copy differs			8a73e1d74e2a
+00459537	??0CThingGroupDef@@QAE@XZ	yes	equal	right (1)	??_GCThingGroupDef@@UAEPAXI@Z	proven, copy differs			18d006c14ae4
+0045956c	??0CPlayerDef@@QAE@XZ	yes	equal	right (1)	??_GCPlayerDef@@UAEPAXI@Z	proven, copy differs			22bb35ca8a02
+004595ff	??0CPlayerMovementDef@@QAE@XZ	yes	equal	right (1)	??_GCPlayerMovementDef@@UAEPAXI@Z	proven, copy differs			b335d8e899b8
+004596ee	??0CSimBuildingDef@@QAE@XZ	yes	equal	right (1)	??_GCSimBuildingDef@@UAEPAXI@Z	proven, copy differs			6c0cc6f1455b
+0045974e	??0CEngineThemeGroupDef@@QAE@XZ	yes	equal	right (1)	??_GCEngineThemeGroupDef@@UAEPAXI@Z	proven, copy differs			7a74d45b4451
+00459783	??0CEngineThemeDef@@QAE@XZ	yes	equal	right (1)	??_GCEngineThemeDef@@UAEPAXI@Z	proven, copy differs			fe8963e5d44c
+00459a6f	??0CBrainDef@@QAE@XZ	yes	equal	right (1)		proven			ee94b1c18403
+00459af3	??0CPlayerInventoryDef@@QAE@XZ	yes	equal	right (1)	??_GCPlayerInventoryDef@@UAEPAXI@Z	proven, copy differs			07f68238704d
+00459bb6	??0CPlayerGuiDef@@QAE@XZ	yes	equal	right (1)		proven			e9df6caa34a3
+004663e7	??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z	yes	equal	right (1)		proven			8ca9c982022e
+0046644c	??0CDefClassBase@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCIVCountedPointeeBase@@UAEPAXI@Z ??_GCDefClassBase@@UAEPAXI@Z	proven, copy differs			928faebee205
+0046649a	??0CResource@@QAE@ABV0@@Z	yes	equal	right (2)		proven			55dcb8ea9d37
+004664e0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	yes	equal	right (1)		proven			0f7867dcd0d7
+0046a130	??0CAppearanceDef@@QAE@XZ	yes	equal	right (2)		proven			7899815e5e26
+0046cdfc	??_GCAppearanceDef@@UAEPAXI@Z	yes	equal	right (2)		proven			cadc80c16c25
+0046ee2d	??0CQuickAccessItemButtonGuiDef@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z	proven, copy differs			4bc7069538b8
+0046f1b4	??0CAbilityButtonGuiDef@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCAbilityButtonGuiDef@@UAEPAXI@Z	proven, copy differs			1716cef55c3b
+0046f6dc	??0CLensFlareElementDef@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCLensFlareElementDef@@UAEPAXI@Z	proven, copy differs			94c2fe35d249
+00471f60	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	yes	equal	right (1)		proven			22d8e1641463
+00472c2a	?_M_fill_insert@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEXPAVCDialogueLayerDef@NSpeechGainManager@@IABV34@@Z	yes	equal	right (1)		proven			ceb9d1d7ad8a
+0047318d	??0CEnvironmentThemeDef@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCEnvironmentThemeDef@@UAEPAXI@Z	proven, copy differs			100efc437f59
+00477460	??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z	yes	equal	right (1)		proven			1c087e6a32bc
+004784b3	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z	proven, copy differs			f2ed7ba5b9a0
+00478706	??_GCAbilityTrackDef@@UAEPAXI@Z	yes	equal	right (1)		proven			4eb239b1791e
+004787f6	??0CAbilityTrackLevelDef@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCAbilityTrackLevelDef@@UAEPAXI@Z	proven, copy differs			02c44d37233c
+00479574	??0COpinionDeedReactionDef@@QAE@XZ	yes	equal	right (1)		proven			06509c4cc529
+00485400	??0CMemoryDataInputStream@@QAE@XZ	yes	equal	right (1)	??_GCDataInputStream@@UAEPAXI@Z ??_GCMemoryDataInputStream@@UAEPAXI@Z	proven, copy differs			bf1ef93c6951
+00487b80	?AssignTarget_00487b80@CClass_00487b80@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			f42f92f04ed0
+00488020	??1CPlayer@@UAE@XZ	yes	equal	right (1)		proven			87d97602a45b
+0048d390	??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z	yes	equal	right (2)		proven			9765c6bca01c
+00497870	??_GCAProgressDisplay@@UAEPAXI@Z	yes	equal	right (1)		proven			480315fab3f1
+00499ce0	??0CProgressDisplay@@QAE@XZ	yes	equal	right (2)		proven			972a7bd82b42
+00499fb0	??1CProgressDisplay@@UAE@XZ	yes	equal	right (2)		proven			2bbfc9096c56
+0049c920	??_GCIDrawWorld@@UAEPAXI@Z	yes	equal	right (1)		proven			e66a55e41259
+0049dd50	?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z	yes	equal	right (1)		proven			3c17b23aeef2
+004a67d0	??0CWorld@@QAE@ABVCWorldInit@@@Z	yes	equal	right (1)		proven			adb71aa1be09
+004a6ab0	??1CWorld@@UAE@XZ	yes	equal	right (1)		proven			02817f17313d
+004ab270	?AssignTarget_004ab270@CClass_004ab270@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			6ef3bf76f4a0
+004ae8a0	??_ECWorld@@W3AEPAXI@Z	yes	equal	right (1)		proven			a924697e8e9b
+004c8cf0	?SetInLimbo@CThing@@QAEX_N@Z	yes	equal	right (1)		proven			c5fb2ec4dd97
+004cbfb0	?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z	yes	equal	right (1)		proven			dbe791d3b028
+004d324b	??0CBuyHouseDef@@QAE@XZ	yes	equal	right (1)		proven			e826fbfb0f49
+004d3291	??0CWifeDef@@QAE@XZ	yes	equal	right (1)		proven			a81ee2fdbe82
+004d330a	??0CDoorDef@@QAE@XZ	yes	equal	right (1)		proven			ee9f41e32e6b
+004d33b0	??0CKickableDef@@QAE@XZ	yes	equal	right (1)		proven			43a2d49bfe60
+004d33c6	??0CLightDef@@QAE@XZ	yes	equal	right (1)		proven			a080309306e7
+004d340c	??0CSpotLightDef@@QAE@XZ	yes	equal	right (1)		proven			783ff1134e92
+004d3452	??0CHeroDef@@QAE@XZ	yes	equal	right (1)		proven			c64099242dbc
+004d35cc	??0CPerceivedThingDef@@QAE@XZ	yes	equal	right (1)		proven			d45b7dac6427
+004d3642	??0CStealthDef@@QAE@XZ	yes	equal	right (1)		proven			769d60737aeb
+004d36fe	??0CTrophyDef@@QAE@XZ	yes	equal	right (1)		proven			c4dd9f8a7ae2
+004d3826	??0CChestDef@@QAE@XZ	yes	equal	right (1)	??_GCChestDef@@UAEPAXI@Z	proven, copy differs			bed4c716e877
+004d38b7	??0CExplodingObjectDef@@QAE@XZ	yes	equal	right (1)		proven			8de8e5a893e0
+004d3926	??0CLookDef@@QAE@XZ	yes	equal	right (1)		proven			863fd5aaefbe
+004d3dc9	??0CEnemyDef@@QAE@XZ	yes	equal	right (1)		proven			4321548afa47
+004d3f83	??0COpinionOfHeroDef@@QAE@XZ	yes	equal	right (1)		proven			d3b89a0ab696
+004d405a	??0CShopItemDef@@QAE@XZ	yes	equal	right (1)		proven			76a7332e0149
+004d40fe	??0CStockItemDef@@QAE@XZ	yes	equal	right (1)		proven			fb787676dbc5
+004d4144	??0CTimeAppearanceFadeDef@@QAE@XZ	yes	equal	right (1)		proven			7377c9ec9802
+004d4199	??0CGiftDef@@QAE@XZ	yes	equal	right (1)		proven			b802216db6a7
+004d4578	??0CHighlightItemDef@@QAE@XZ	yes	equal	right (1)		proven			12a74a098fd3
+004d462a	??0CHeroCentreDef@@QAE@XZ	yes	equal	right (1)		proven			6d3a96f96dd3
+004d46e3	??0CBoastingPodiumDef@@QAE@XZ	yes	equal	right (1)		proven			f71c2acc0273
+004d488b	??0CShipDef@@QAE@XZ	yes	equal	right (1)		proven			d16dafc51450
+004d4b85	??0CExpressionSubDef@@QAE@XZ	yes	equal	right (1)		proven			d34c7bab58ea
+004d4c3e	??0CSummonableCreatureDef@@QAE@XZ	yes	equal	right (1)		proven			2ccf3a7c4922
+004d4e66	??0COccupiableDef@@QAE@XZ	yes	equal	right (1)		proven			3de5137bf16c
+004d4fcf	??0CInterestingToVillagersDef@@QAE@XZ	yes	equal	right (1)		proven			163172a09fa7
+004d4ffd	??0CGuardDef@@QAE@XZ	yes	equal	right (1)		proven			eec6b39a6780
+004d50a0	??0CCrateStackDef@@QAE@XZ	yes	equal	right (1)		proven			943e0969ca7c
+004d5116	??0COverheadDisplayDef@@QAE@XZ	yes	equal	right (1)		proven			f3a8592f302e
+004d512c	??0CTavernTableDef@@QAE@XZ	yes	equal	right (1)		proven			4195b5b50aab
+004d51ff	??0CTavernDef@@QAE@XZ	yes	equal	right (1)		proven			4f9430be3858
+004d52e8	??0CDrunkennessDef@@QAE@XZ	yes	equal	right (1)		proven			3e29309d5459
+004d5392	??0CThingDrainLifeShotDef@@QAE@XZ	yes	equal	right (1)		proven			845f2275c865
+004d583d	??0CGoldDef@@QAE@XZ	yes	equal	right (1)		proven			58a67e5ec7b8
+004d5969	??0CCoinGameObstacleDef@@QAE@XZ	yes	equal	right (1)		proven			5f1f540b2d2e
+004d597f	??0CTavernGameCoinBaseDef@@QAE@XZ	yes	equal	right (1)		proven			23fd7ad029b1
+004d59c8	??0CTavernGameCoinGolfDef@@QAE@XZ	yes	equal	right (1)		proven			8849192bd870
+004d5b03	??0CDecapitationDef@@QAE@XZ	yes	equal	right (1)		proven			5c3732a85282
+004d5c31	??0CWallMountEffectsDef@@QAE@XZ	yes	equal	right (1)		proven			2c39094f4438
+004d5c77	??0CFishDef@@QAE@XZ	yes	equal	right (1)		proven			cc9769375246
+004d5cbd	??0CTeleporterDef@@QAE@XZ	yes	equal	right (1)		proven			80db53fc8521
+004d5d83	??0CHeroSpecialMovementDef@@QAE@XZ	yes	equal	right (1)		proven			cedaba5ad569
+004d5dac	??0CResurrectionItemDef@@QAE@XZ	yes	equal	right (1)		proven			b7608d9e872c
+004d5dd5	??0CKrakenTentacleDef@@QAE@XZ	yes	equal	right (1)		proven			efa001adddf7
+004d5dfe	??0CAICreatureWillPowerIndicatorDef@@QAE@XZ	yes	equal	right (1)		proven			d129fb1ce9ec
+004d5eca	??0CCarriedReadableDef@@QAE@XZ	yes	equal	right (1)		proven			cf769ba363a8
+004d5f95	??0CFishingRodDef@@QAE@XZ	yes	equal	right (1)		proven			840e7c4f5e8e
+004d6165	??0CNymphDef@@QAE@XZ	yes	equal	right (1)		proven			36ebe9dee7df
+004d618e	??0CSummonDef@@QAE@XZ	yes	equal	right (1)		proven			efb1b558836a
+004d6239	??0CCameraCollisionDef@@QAE@XZ	yes	equal	right (1)		proven			6d38ac403841
+004d648d	??0CWillResponseDef@@QAE@XZ	yes	equal	right (1)		proven			6cedb5d682f5
+004d64e6	??0CBettingDef@@QAE@XZ	yes	equal	right (1)		proven			5a9c029fa27c
+004d65ef	??0COracleMinigameDef@@QAE@XZ	yes	equal	right (1)		proven			a527b13cd25b
+004d6638	??0CFireheartMinigameDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z	proven, copy differs			e869becdcc7a
+004d665e	??0CLightningOrbDef@@QAE@XZ	yes	equal	right (1)		proven			16c146b43392
+004d669a	??0CHasNameDef@@QAE@XZ	yes	equal	right (1)		proven			8723ca8939d8
+004d79f9	??0CCarryableDef@@QAE@XZ	yes	equal	right (1)		proven			c97fa86a716c
+004d7a0f	??0CVillageMemberDef@@QAE@XZ	yes	equal	right (1)		proven			8f5a6b347ead
+004d7a25	??0CBedDef@@QAE@XZ	yes	equal	right (1)		proven			8e66a530248a
+004d7a4a	??0CSmokeGeneratorDef@@QAE@XZ	yes	equal	right (1)		proven			4b28df868666
+004d7a60	??0CCreatureNavigationDef@@QAE@XZ	yes	equal	right (1)		proven			161e90083561
+004d7ad3	??0CReadableDef@@QAE@XZ	yes	equal	right (1)		proven			2087f06bb406
+004d7b5b	?Create_CBuyHouseDef@@YAPAVCBuyHouseDef@@XZ	yes	equal	right (1)		proven			e36dedf3c22b
+004d7fad	??1CTrophyDef@@UAE@XZ	yes	equal	right (1)		proven			54d81048af89
+004d8072	??_GCChestDef@@UAEPAXI@Z	yes	equal	right (2)		proven			213251449d98
+004d8482	?CStockItemDef_Alloc@@YAPAVCStockItemDef@@XZ	yes	equal	right (1)		proven			94f9d8d6935e
+004d88fc	?COccupiableDef_Alloc@@YAPAVCOccupiableDef@@XZ	yes	equal	right (1)		proven			1fc74768ee77
+004d9465	?CCameraCollisionDef_Alloc@@YAPAVCCameraCollisionDef@@XZ	yes	equal	right (1)		proven			39fe9073ace1
+004da7ad	?Create_CVillageMemberDef@@YAPAVCVillageMemberDef@@XZ	yes	equal	right (1)		proven			98c2f0b0f78f
+004ddb2c	??0CBuyableHouseDef@@QAE@XZ	yes	equal	right (1)	??_GCBuyableHouseDef@@UAEPAXI@Z	proven, copy differs			fc344948dbd7
+004de8c2	??0CBossDef@@QAE@XZ	yes	equal	right (1)	??_GCBossDef@@UAEPAXI@Z	proven, copy differs			c0582f97cbd1
+004ded22	??0CTavernGameSpotTheAdditionDef@@QAE@XZ	yes	equal	right (1)	??_GCTavernGameSpotTheAdditionDef@@UAEPAXI@Z	proven, copy differs			5a02ff7547be
+004df507	??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z	yes	equal	right (2)		proven			f6295bea9a03
+004df532	??_GCNavigatorExternalInterface@@UAEPAXI@Z	yes	equal	right (1)		proven			98287626b181
+004dff04	??0CVillageDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z	proven, copy differs			bf60eb4b2c57
+004e017a	??1CDefPointeeBase_Derived_004e017a@@UAE@XZ	yes	equal	right (1)		proven			72964fc9aa31
+004e06c3	??0CShopDef@@QAE@XZ	yes	equal	right (1)		proven			5d45c7cbe222
+004e0860	??0CExperienceDef@@QAE@XZ	yes	equal	right (1)	??_GCExperienceDef@@UAEPAXI@Z	proven, copy differs			3ac7550fa90b
+004e0900	??0CHeroSuitDef@@QAE@XZ	yes	equal	right (1)	??_GCHeroSuitDef@@UAEPAXI@Z	proven, copy differs			70b3b0944630
+004e0d7e	??1CBossDef@@UAE@XZ	yes	equal	right (1)		proven			a25784141de5
+004e1049	??0CTavernGameDef@@QAE@XZ	yes	equal	right (1)		proven			eb925e6a8085
+004e1195	??0CTavernGameCardBaseDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z ??_GCTavernGameCardBaseDef@@UAEPAXI@Z	proven, copy differs			7f405564c7f9
+004e11f8	??1CDefPointeeBase_Derived_004e11f8@@UAE@XZ	yes	equal	right (1)		proven			04231b62ad00
+004e1516	??0CMultiStaticMeshDef@@QAE@XZ	yes	equal	right (1)	??_GCMultiStaticMeshDef@@UAEPAXI@Z	proven, copy differs			aba7ca95021d
+004e1722	??0CRumbleDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z	proven, copy differs			94d2d82cc733
+004e1748	??0CSoundAtmospheresDef@@QAE@XZ	yes	equal	right (1)	??_GCSoundAtmospheresDef@@UAEPAXI@Z	proven, copy differs			6e542594dc19
+004e2170	??1CVillageDef@@UAE@XZ	yes	equal	right (1)		proven			28f64b9901f8
+004e2365	??1CQuestCardDef@@UAE@XZ	yes	equal	right (1)		proven			ec0f7e32aca6
+004e247a	??0CContainerRewardHeroDef@@QAE@XZ	yes	equal	right (1)	??_GCContainerRewardHeroDef@@UAEPAXI@Z	proven, copy differs			a055b497b3ad
+004e2612	??0CWeaponDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z	proven, copy differs			4ff829b8cb7c
+004e26f1	??1CDefPointeeBase_Derived_004e26f1@@UAE@XZ	yes	equal	right (1)		proven			1d4f3bd0f8a0
+004e27e0	??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ	yes	equal	right (1)		proven			23e6f68e8d8a
+004e284b	??0CFlammableDef@@QAE@XZ	yes	equal	right (1)	??_GCFlammableDef@@UAEPAXI@Z	proven, copy differs			d5d7daf11e8c
+004e2869	??_GCFlammableDef@@UAEPAXI@Z	yes	equal	right (2)		proven			4d30e449fceb
+004e2de7	??1CTavernGameCardBaseDef@@UAE@XZ	yes	equal	right (3)	??0CSubDefClassBase@@QAE@XZ ??0CTavernGameCardBaseDef@@QAE@XZ	proven, copy differs			be907e495dc8
+004e32c2	??1CRumbleDef@@UAE@XZ	yes	equal	right (3)	??0CSubDefClassBase@@QAE@XZ	proven, copy differs			e2304e7c1f68
+004e373b	??0CHeroMorphDef@@QAE@XZ	yes	equal	right (1)	??_GCHeroMorphDef@@UAEPAXI@Z	proven, copy differs			b4427d41e77b
+004e380e	??0CClockDef@@QAE@XZ	yes	equal	right (1)	??_GCClockDef@@UAEPAXI@Z	proven, copy differs			53d5e87adf59
+004e382c	??0CMazeBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCMazeBattleDef@@UAEPAXI@Z	proven, copy differs			406176eb6e02
+004e38ce	??0CThunderBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCThunderBattleDef@@UAEPAXI@Z	proven, copy differs			e63a7ecaec17
+004e3939	??0CWhisperBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCWhisperBattleDef@@UAEPAXI@Z	proven, copy differs			f6e5244fe502
+004e398c	??0CWaspQueenBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCWaspQueenBattleDef@@UAEPAXI@Z	proven, copy differs			96c4d5710c8b
+004e39ce	??0CJackOfBladesBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCJackOfBladesBattleDef@@UAEPAXI@Z	proven, copy differs			b3a67b0154b3
+004e3aca	??0CScorpionKingBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCScorpionKingBattleDef@@UAEPAXI@Z	proven, copy differs			90630583b664
+004e3b6c	??0CTrollBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCTrollBattleDef@@UAEPAXI@Z	proven, copy differs			41adb806ec08
+004e3c0e	??0CBalverineBattleDef@@QAE@XZ	yes	equal	right (1)	??_GCBalverineBattleDef@@UAEPAXI@Z	proven, copy differs			8de0e8930363
+004e3cb3	??1CContainerRewardHeroDef@@UAE@XZ	yes	equal	right (1)		proven			32e7d786a5c7
+004e3d4a	??1CWeaponDef@@UAE@XZ	yes	equal	right (1)		proven			38ab2441f931
+004e3f65	??0CAreaOfEffectAttackDef@@QAE@XZ	yes	equal	right (1)	??_GCAreaOfEffectAttackDef@@UAEPAXI@Z	proven, copy differs			409a3a22cb6f
+004e424b	??1CHeroMorphDef@@UAE@XZ	yes	equal	right (1)		proven			9a80565b2c2e
+004e9c39	?Construct_ShopItemDef_004e9c39@@YIXPAVCShopItemDef@@ABV1@@Z	yes	equal	right (1)		proven			7d71c6fc4d00
+004ea1f0	??0CAnimatingObjectDef@@QAE@XZ	yes	equal	right (1)	??_GCAnimatingObjectDef@@UAEPAXI@Z	proven, copy differs			b03d40ae180f
+004eac30	??$_Construct@VCPrizeScoreDef@@V1@@std@@YIXPAVCPrizeScoreDef@@ABV1@@Z	yes	equal	right (1)		proven			2b85c74e42ac
+004eaf7e	??$_Construct@VCShoveHaPennyRegionDef@@V1@@std@@YIXPAVCShoveHaPennyRegionDef@@ABV1@@Z	yes	equal	right (1)		proven			8eb36380c32f
+004eb864	??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z	yes	equal	right (1)		proven			3ca34b1841c2
+004eb9e8	??0CHeroExperienceDef@@QAE@XZ	yes	equal	right (1)		proven			27956e6b2f6d
+004ebba3	??0CObjectAugmentationsDef@@QAE@XZ	yes	equal	right (1)	??_GCDefPointeeBase@@UAEPAXI@Z ??_GCObjectAugmentationsDef@@UAEPAXI@Z	proven, copy differs			a143f0616193
+004ecafd	??1CObjectAugmentationsDef@@UAE@XZ	yes	equal	right (1)		proven			0cc1bd255867
+004ed161	?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z	yes	equal	right (2)		proven			ea36da385dae
+004edb3e	?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z	yes	equal	right (2)		proven			557672a7f84c
+004edc9b	??0CPrizeScoreDef@@QAE@ABV0@@Z	yes	equal	right (1)		proven			5e803c1df73c
+004edfdc	?_M_fill_insert@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@IABV3@@Z	yes	equal	right (1)		proven			190a01cce540
+004f9df8	?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z	yes	equal	??_7CDefPointeeBase@@6B@ is not in the object		hand	??_7CDefPointeeBase@@6B@ is not in the object		5786122d565d
+004fa277	?_M_fill_insert@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXPAVCCardDef@@IABV3@@Z	yes	equal	right (1)		proven			6a2ffe69005e
+004fa550	??_GCIDrawWorldMap@@UAEPAXI@Z	yes	equal	right (1)		proven			54018eeb6166
+005066e0	??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z	yes	equal	right (1)		proven			d47ec69ec010
+00506d40	?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	yes	equal	right (1)		proven			bf0918477fbc
+0050b420	??0CWADBank@@QAE@XZ	yes	bytes differ from retail	right (1)	??0CBankFile@@QAE@XZ ??0CBankFileAsync@@QAE@XZ	hand	bytes differ from retail		3934c0edafcf
+0051cdf0	??_ECWorldMap@@W3AEPAXI@Z	yes	equal	right (1)		proven			5f83ac344168
+00523440	??1CThingManager@@UAE@XZ	yes	equal	right (1)		proven			6bd06785256c
+00523540	??0CThingManager@@QAE@ABVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCNavigatorManager@@PAKKKK@Z	yes	equal	right (1)		proven			a77aaea4840d
+0052ac10	?Alloc@CThingBuilding@@SIPAVCClass@@XZ	no				hand	compile: (964) : error C2535: 'bool CThing::ConstructFromLevelScript(const char *)' : member function already defined or declared		f177f93b7738
+0052ac90	?Alloc@CThingHolySite@@SIPAVCClass@@XZ	yes	bytes differ from retail	right (2)	??_GCThingGameObject@@UAEPAXI@Z ??_GCThingHolySite@@UAEPAXI@Z	hand	bytes differ from retail		2fd121a06844
+0052ad50	?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ	no				hand	compile: (964) : error C2535: 'bool CThing::ConstructFromLevelScript(const char *)' : member function already defined or declared		6ee2734ab60c
+0052e360	??_GCUIInterface@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCUIInterface@@UAEPAXI@Z -> ??_GCUIInterface@NUISystem@@UAEPAXI@Z (PDB)	8c5bc70477f8
+00550190	??0CMesh@NUISystem@@QAE@J@Z	yes	equal	right (1)	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	proven, copy differs			975ec6be9b53
+00550800	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CIVCountedPointeeBase@@UAE@XZ	91aaa437266b
+0057846f	??1CTCInventoryExperience@@UAE@XZ	yes	equal	right (1)		proven			052a32803f1b
+005c39f0	??1CTCInventoryWeapons@@UAE@XZ	yes	equal	right (1)		proven			2529d52e23e1
+005ded00	??0CAnimationEntry@@QAE@JJJJ@Z	yes	equal	right (1)		proven			253b743a608d
+005df690	?Alloc@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ	yes	equal	right (1)		proven			6b99e5bf814b
+005df6b0	??0CAnimComponentCombatComboChain@@QAE@XZ	yes	equal	right (1)		proven			6846f7f33e8b
+005df7f0	?Alloc@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ	yes	equal	right (1)		proven			0909b62936d1
+005df890	?Alloc@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ	yes	equal	right (1)		proven			11b645dd4550
+005df930	?Alloc@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	yes	equal	right (1)	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z	proven, copy differs			db9a186b25e1
+005dfe90	?Alloc@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ	yes	equal	right (1)		proven			0a9e23753627
+005e0030	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z	yes	equal	right (1)		proven			65ba2fc8d58e
+005e35f0	??_GCIVCountedPointeeBase_Derived_005e35f0@@UAEPAXI@Z	yes	equal	right (1)		proven			db5416aaf9a0
+005ea9b0	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	yes	equal	right (1)		proven			55294b841225
+005ed070	??0CScriptModuleBase@NCameraModes@@QAE@XZ	yes	equal	right (1)		proven			c493757706cc
+005ed440	?AssignTarget_005ed440@CClass_005ed440@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			c697a41d4afc
+005edc00	?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z	yes	equal	right (1)		proven			f283f0114fb8
+00606f80	??1CTCInventoryMap@@UAE@XZ	yes	equal	??_7CBase@NHeroInformationScreens@@6B@: 5 slots, retail 4		hand	??_7CBase@NHeroInformationScreens@@6B@: 5 slots, retail 4		8d9e1067cffd
+00619710	??$Transfer@UCUIMiniMapMarker@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIMiniMapMarker@@@@@Z	no				hand	compile: (75) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class | (80) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class		64ed36ad0a0a
+006197d0	??$Transfer@UCUIRegionInfo@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIRegionInfo@@@@@Z	no				hand	compile: (75) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class | (80) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class		52da8d24754f
+00619890	??$TransferVector@W4ECategory@@@CPersistContext@@QAEXPBDAAU?$vector@W4ECategory@@@@@Z	no				hand	compile: (73) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class | (78) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class		0a8b1837eb42
+0061a500	??1CTCInventoryQuests@@UAE@XZ	yes	equal	right (1)		proven			ae225ceeb351
+0062ef60	??0CCreatureAction_PlayerInteractionGreet@@QAE@ABV0@@Z	yes	equal	right (1)		proven			c1ccc0194041
+0062efe0	??0CCreatureAction_PlayerInteractionInsult@@QAE@ABV0@@Z	yes	equal	right (1)		proven			77839a711f2c
+0062f060	??0CCreatureAction_PlayerInteractionThreaten@@QAE@ABV0@@Z	yes	equal	right (1)		proven			623ec91b58fa
+0062f0e0	??0CCreatureAction_PlayerInteractionBribe@@QAE@ABV0@@Z	yes	equal	right (1)		proven			eddbbe70af18
+0062f160	??0CCreatureAction_PlayerInteractionFlirt@@QAE@ABV0@@Z	yes	equal	right (1)		proven			5e5fcdcba9a7
+0062f1e0	??0CCreatureAction_TavernGameMasterInteraction@@QAE@ABV0@@Z	yes	equal	right (1)		proven			a1b8ab5cd741
+0062f330	??0CCreatureAction_Talk@@QAE@ABV0@@Z	yes	equal	right (1)		proven			b99abdda8006
+006301a0	??1CUIDef@NUISystem@@UAE@XZ	yes	equal	right (1)		proven			57e8014f4c4d
+00632ff0	?_M_fill_insert@?$vector@VCUIStateDef@NUISystem@@V?$allocator@VCUIStateDef@NUISystem@@@std@@@std@@QAEXPAVCUIStateDef@NUISystem@@IABV34@@Z	yes	equal	right (1)		proven			118152519e1a
+00636e90	?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	yes	equal	right (1)		proven			72bc0770bda3
+0064cc11	??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z	yes	equal	right (1)		proven			50866737dee9
+0064e1be	??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	yes	equal	right (1)		proven			a48564ab7ed2
+0064e2a6	??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	yes	equal	right (1)		proven			0623ca356184
+0064e8dc	??0CDrawScreenFade@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	yes	equal	right (1)		proven			9e9010a97da5
+0064e906	??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	yes	equal	right (1)		proven			718f47301182
+0064e92c	??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	yes	equal	right (1)		proven			bfa988eaf19f
+0064e952	??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	yes	equal	right (1)		proven			168ea0991922
+0064ed06	??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	yes	equal	right (1)		proven			f2533711c03e
+00651904	??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	yes	equal	right (1)		proven			2b6b466c5ce7
+00651a7e	??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	yes	equal	right (1)		proven			97ce0d3b21fc
+006542f7	??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	yes	equal	right (1)		proven			fbd15ba84aec
+0065431d	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	yes	equal	right (2)	??1CStatBase@NPlayerGui@@QAE@XZ	proven, copy differs			ccfcf9449f21
+00658240	??0CDrawMouseCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	yes	equal	right (1)		proven			9f601886270c
+0065ed59	??1CVillageTaskTorch@@UAE@XZ	yes	equal	right (1)		proven			5af4322da401
+0065ee66	??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	proven, copy differs			3cc0cadf32c2
+0065eebc	??1CVillageTaskPatrol@@UAE@XZ	yes	equal	right (1)		proven			0ee682ca3142
+0065ef51	??1CVillageTaskPickCrops@@UAE@XZ	yes	equal	right (1)		proven			e7957202ecf8
+006624f0	?SetAttackedByCreature@CThingCreatureBase@@QAEXPAV1@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			97fa332b8d73
+00666090	??0CThingCreatureBase@@QAE@J@Z	no				hand	compile: (223) : error C2535: 'bool CThingPhysical::IsAffectedByDamage(void) const' : member function already defined or declared | (225) : error C2535: 'unsigned long CThingPhysical::GetProperties(void) const' : member function already defined or declared | (227) : error C2535: 'bool CThingPhysical::IsCrop(		7ca9d17af0b5
+00669230	?AssignTarget_00669230@CClass_00669230@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			5779ba47c5ca
+00669300	??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z	yes	equal	right (2)		proven			4d30b69f08bf
+00669360	??_GCEventDied@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			0327061dc2a2
+0066a560	??0CCombatAction_GenericResponseToDecapitation@@QAE@AAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_GCCombatAction_GenericResponseToDecapitation@@UAEPAXI@Z	proven, copy differs			2c565ac40a86
+0066a690	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	yes	equal	right (1)	??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z	proven, copy differs, with respell		0x00857F30: ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z -> ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	ea096d2ee568
+0066a880	?Clone@CCombatAction_GenericResponseToDrain@@QAEPAVCCombatActionBase@@XZ	no				hand	compile: (32) : error C2511: 'CCombatActionBase *CCombatAction_GenericResponseToDrain::Clone(void)' : overloaded member function not found in 'CCombatAction_GenericResponseToDrain'		8bce85cde74d
+00670f70	??0CThingCreatureDef@@QAE@XZ	yes	equal	right (1)	??1CThingBaseDef@@UAE@XZ	proven, copy differs			8cfdce474ede
+006768f0	??1CCreatureDef@@UAE@XZ	yes	equal	right (2)		proven			d0f1522e6f85
+00677520	??_GCReactionMatch@@UAEPAXI@Z	yes	equal	right (1)		proven			510f717ce998
+00677540	??0CReactionMatch_SecondaryAxisMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	yes	equal	right (2)		proven			ac844636bc8c
+006775b0	??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	yes	equal	right (2)		proven			84bd21946a5e
+0067cc50	?_M_fill_insert@CBlurredAttitudesDefVector@@QAEXPAUCBlurredAttitudesDef@@KABU2@@Z	yes	equal	right (1)		proven			ddba79fcf108
+0067f710	??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z -> ??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	69fafdd2762a
+0067f770	??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z -> ??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	568da5f76d76
+0067f790	?Alloc@CPhysicalPrimitiveMesh@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ	yes	equal	right (1)		proven			6a794c89f899
+0067f7b0	??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z -> ??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	950b8c901679
+0067f9b0	?StatRegisterClass@CPhysicalPrimitiveInit@@SIXXZ	yes	equal	right (3)		proven			89bb9013427d
+0067fdb0	?Alloc@CPhysicalPrimitiveSphere@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ	yes	equal	right (1)		proven			57e283c18deb
+0067fdd0	?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ	yes	equal	right (1)		proven			e1b966577797
+006873d0	?AssignTarget_006873d0@CClass_006873d0@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			02c7fc4ee136
+00687420	?AssignTarget_00687420@CClass_00687420@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			391442ea0ad6
+00687a30	??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z	yes	equal	right (1)	??_GCInputProcessGameBase@@UAEPAXI@Z	proven, copy differs			98b2d34e1538
+00688eb0	?ProcessInput@CInputProcessZTarget@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	yes	equal	right (1)		proven			d99cd58d14b7
+00690db0	??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_GCCombatAction_GenericBreakOffDrain@@UAEPAXI@Z	proven, copy differs			2414c484679d
+00691fe0	?Init@CInputProcessDebugControls@@UAEXXZ	yes	equal	right (1)		proven			0c270682a1e5
+00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			f88f83c91bf7
+00694020	?FrameUpdate@CCreatureActionBase@@MAEXXZ	yes	equal	right (2)	??_GCEventBase@NEntityEvents@@UAEPAXI@Z ??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z	proven, copy differs			3a5fd2ba209e
+006957e0	??_GCEventCutSceneAnimEvent@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			9379a86e999b
+006971a0	??_GCAIGameCameraBase@@UAEPAXI@Z	yes	equal	right (1)		proven			0f091ddbe1d2
+00697c10	?AssignTarget_00697c10@CGameCameraManager@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			1ca6d9abe9a3
+00699bf0	??1CGameCameraManager@@UAE@XZ	yes	equal	right (2)		proven			ea0b1dcb9436
+0069de00	??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z	no				hand	compile: (78) : error C2259: 'NCameraModes::CStringAndCageBase' : cannot instantiate abstract class		ac2207efa48e
+0069de30	??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	yes	equal	right (1)		proven			aa5d787f75c3
+0069e6b0	??_GCStringAndCageBase@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCStringAndCageBase@@UAEPAXI@Z -> ??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z	780515678a19
+0069fe60	?PerformAction@CCreatureAction_UseObject@@UAEXXZ	yes	equal	right (1)	??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z	proven, copy differs			cfe38d1f5d60
+006a0750	??0CEventItemUsed@NEntityEvents@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			1ac80f920d5c
+006a32b0	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	yes	equal	right (1)		proven			2c39f4f1d92f
+006a3da0	?Add@CVectorMap_Things@@QAEXABKABUCIntelligentPointer@@@Z	yes	equal	right (1)		proven, with respell		own function: ?Add@CVectorMap_Things@@QAEXABKABUCIntelligentPointer@@@Z -> ?Add@CVectorMap_Things@@QAEXABKABV?$CIntelligentPointer@VCThing@@@@@Z	69f344edb061
+006a9140	??0CInputProcessControlSpirit@@QAE@ABVCInputProcessGameBaseInit@@@Z	yes	equal	right (1)	??_GCInputProcessControlSpirit@@UAEPAXI@Z	proven, copy differs			136bfcc2f50e
+006b2a70	??0CIDrawEnvironment@@QAE@XZ	yes	equal	right (1)		proven			cf84c34618d4
+006c0f70	?CreateDressingSignPost@CTCBuyableHouse@@AAEXXZ	yes	equal	right (1)		proven, with respell		0x013BAAFC: ?DRESSING_SIGN_POST_DEF_NAME@?A0x8b44bc38@@3VCCharString@@B -> ?DRESSING_SIGN_POST_DEF_NAME@?A0xa63f4c5e@@3VCCharString@@B	f95d93196697
+006c26b0	??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	yes	target at +0x10: ??0CSuspendableProcessMicrothread@@QAE@JJM@Z, retail 0x00A44740 (landed: ??0CLevelLoaderBase_00a44740@@QAE@JJM@Z)	right (1)	??_GCLevelLoader@@UAEPAXI@Z	hand	target at +0x10: ??0CSuspendableProcessMicrothread@@QAE@JJM@Z, retail 0x00A44740 (landed: ??0CLevelLoaderBase_00a44740@@QAE@JJM@Z)		80c71c4c376a
+006c5460	??0CWitnessesSearchingDeed@@QAE@ABV0@@Z	yes	equal	right (1)		proven			79fc58b993a8
+006ca4e0	?OnInitialActivate@CTCHero@@UAEXXZ	yes	equal	right (1)		proven			6476acc74277
+006d50c0	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs, with respell		0x004BA4E0: ?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z -> ?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z ; 0x006604EB: ?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z -> ?push_back@CAICreaturePointerList@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	45ba0277ba15
+006d5180	?RemoveFollower@CTCFollowed@@QAEXAAVCThing@@@Z	yes	equal	right (2)		proven			892b222324d9
+006dff30	??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z	proven, copy differs			0f328dc6aff1
+006e1080	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	yes	equal	right (1)	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z	proven, copy differs			a3560c725fc6
+006e4900	??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z	yes	equal	right (1)		proven			3cbbea2bdefe
+006e5790	?AddPersonToConversation@CScriptConversation@@QAEXAAVCThing@@@Z	yes	equal	right (1)		proven, with respell		0x006E66E0: ?__find@@YIPAUCIntelligentPointerThing@@PAU1@0ABQAVCThing@@ABUrandom_access_iterator_tag@@@Z -> ?__find@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0ABQAVCThing@@ABUrandom_access_iterator_tag@@@Z ; 0x004AD520: ?push_back@CPeopleVector@@QAEXABUCIntelligentPointerThing@@@Z -> ?push_back@CPeopleVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	26574e93efc1
+006e8b60	?Reset@CCombatRing@@QAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			a085144d7cef
+006e9140	?SetBlocked@CProng@@QAEX_N@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			063c99a76d8d
+006ec4f0	?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z	no				hand	compile: (261) : error C2039: 'OnCreateSpecial' : is not a member of 'CCombatSequenceBase'		c8c520bccc7f
+006f17a0	?SetPOccupyingAttacker@CProng@@QAEXPAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			6219e286a381
+006f5720	?SetHitter@CCombatAction_GenericStrikeResponseBase@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			114923e17919
+006f8560	??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	yes	equal	right (1)		proven			943e9b6b4a49
+006f8890	??0CCreatureAction_HobbeSpellcasterAim@@QAE@ABV0@@Z	yes	equal	right (1)		proven			46d406f6916f
+006f89f0	??0CCreatureAction_SummonerFlameSlice@@QAE@ABV0@@Z	yes	equal	right (1)		proven			35785255f017
+006f9be0	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	yes	equal	right (1)		proven			454d8c35f494
+006fd8c0	??0CGameCameraBase@@QAE@AAVCWorld@@@Z	yes	equal	right (2)	??_GCGameCameraBase@@UAEPAXI@Z	proven, copy differs			4c38f50d0e9b
+006fd9f0	??1CGameCameraBase@@UAE@XZ	yes	equal	right (2)		proven			75459a1b14f0
+006fe780	??_GCGameCameraBase@@UAEPAXI@Z	no				hand	compile: (34) : error C2143: syntax error : missing ',' before '&' | (35) : error C2143: syntax error : missing ',' before '&' | (36) : error C2143: syntax error : missing ',' before '&'		e7e2494679f4
+006fed30	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@MMMM@Z	yes	equal	right (1)		proven			b8aa09e13342
+006ff930	?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z	yes	equal	right (3)		proven			fe781e7e2153
+0070cad0	?GetLastMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		c110e8777288
+0070cc70	?GetStartMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		54b3cebf6718
+00710900	??1CHitLocation@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CHitLocation@@QAE@XZ -> ??1CHitLocation@@UAE@XZ	76cbbff6c242
+00712c20	?SetLocked@CTCScriptedControl@@QAEXPAVCBaseObject@@J@Z	yes	equal	right (1)		proven			34cfba6d8c4b
+00712c80	?ClearLocked@CTCScriptedControl@@QAEXXZ	yes	equal	right (1)		proven			2e1202960a23
+00713850	?InterruptControl@CTCScriptedControl@@QAEXXZ	yes	equal	right (1)		proven			9a4c52298c5e
+00715710	?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ	yes	equal	right (1)		proven, with respell		0x004C9D60: ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z -> ?AddTC@CThing@@QAEXABVCCharString@@_NABVCTCParamsPhysicsBase@@@Z	8b70e00f84eb
+007187c0	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@0@Z	yes	equal	right (1)		proven			7865e7802dda
+00719d50	??0CCreatureAction_AimMissileWeapon@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			eb628392d5f4
+00719dd0	??0CCreatureAction_ReloadMissileWeapon@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			9aa84a1542eb
+0071b840	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	yes	equal	right (1)		proven			d0a8b5a67500
+0071c360	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	yes	equal	right (1)		proven			6ddd4d599240
+007229d0	??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z	yes	equal	right (1)		proven			2d8f08d1c2ec
+0072a4a0	?AssignTarget_0072a4a0@CClass_0072a4a0@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			32455fe9f3c0
+00730070	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	yes	equal	right (2)		proven			3f916832e692
+00731610	??0CTCJackShield@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			b77b2f4aad1f
+00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	yes	equal	right (1)		proven			91bda4765ab7
+00739df0	??1CAnimFilterOf3Groups@@UAE@XZ	yes	equal	right (1)		proven			c44a7e3ec1d6
+00739ee0	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	no				hand	compile: (27) : error C2259: 'CAnimFilterBase' : cannot instantiate abstract class		4a59dfb13828
+0073a5d0	??1CModeWithTwoFilters_0073a5d0@@QAE@XZ	yes	own function gone: ??1CModeWithTwoFilters_0073a5d0@@QAE@XZ	??_7CAnimFilterBase@@6B@ is not in the object	??1CModeBase@CTCCreatureModeManager@@UAE@XZ ??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	hand	own function gone: ??1CModeWithTwoFilters_0073a5d0@@QAE@XZ		0059dbc47a5e
+0073d860	??1CModeStandBase@@QAE@XZ	no				hand	compile: (103) : error C2084: function 'CModeStandBase::~CModeStandBase(void)' already has a body		619c965a3a22
+0073e190	??_GCNamedAnimFilter_0073e190@@QAEPAXI@Z	yes	own function gone: ??_GCNamedAnimFilter_0073e190@@QAEPAXI@Z	??_7CAnimFilterBase@@6B@ is not in the object		hand	own function gone: ??_GCNamedAnimFilter_0073e190@@QAEPAXI@Z		5c1f03f74d0d
+0073e8f0	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	yes	equal	right (1)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs			cb425e07d8e7
+0073e9d0	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCAnimFilterOf2Groups@@UAEPAXI@Z	proven, copy differs			fa7831df37a4
+0073ea70	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	yes	equal	right (1)	??_GCAnimFilterOf2Groups@@UAEPAXI@Z	proven, copy differs			a2523e986d95
+0073eac0	??0CModeBase@@QAE@PAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	a80097c409ec
+0073ec70	??0CModeStandHappy@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeStandHappy@NCreatureMode@@UAEPAXI@Z	proven, copy differs			76652003032a
+0073ed50	??0CModeStandBored@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeStandBored@NCreatureMode@@UAEPAXI@Z	proven, copy differs			4dbc599f4ebe
+0073ef00	??0CModeScared@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeScared@NCreatureMode@@UAEPAXI@Z	proven, copy differs			03987e9624ab
+0073efd0	??0CModeOutraged@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeOutraged@NCreatureMode@@UAEPAXI@Z	proven, copy differs			dbdadcdaab8e
+0073f0a0	??0CModeSad@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeSad@NCreatureMode@@UAEPAXI@Z	proven, copy differs			d8042d13ee50
+0073f170	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeAttracted@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	406900a786c9
+0073f240	??0CModeCreeping@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeCreeping@NCreatureMode@@UAEPAXI@Z	proven, copy differs			c50079d7d206
+0073f310	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeCheering@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	46def6880f84
+0073f3e0	??0CModeHeckling@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeHeckling@NCreatureMode@@UAEPAXI@Z	proven, copy differs			2d82fcc1ed83
+0073f4b0	??0CModeHeroImitation@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeHeroImitation@NCreatureMode@@UAEPAXI@Z	proven, copy differs			d1ae8e66edc0
+0073f580	??0CModeCurious@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeCurious@NCreatureMode@@UAEPAXI@Z	proven, copy differs			6c929e00435b
+0073f650	??0CModeBully@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeBully@NCreatureMode@@UAEPAXI@Z	proven, copy differs			4c4f921001d9
+0073f720	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeCook@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	c7e9f6a69ccb
+0073f7f0	??0CModeHandsBound@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeHandsBound@NCreatureMode@@UAEPAXI@Z	proven, copy differs			42ea4b04e6d0
+0073f8c0	??0CModeJackOfBladesVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeJackOfBladesVulnerable@NCreatureMode@@UAEPAXI@Z	proven, copy differs			b481db90903f
+0073f990	??0CModeVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeVulnerable@NCreatureMode@@UAEPAXI@Z	proven, copy differs			220015543310
+0073fa60	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeUnderwater@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	814d7a85ce51
+0073fb30	??0CModeCarryingGenericBox@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeCarryingGenericBox@NCreatureMode@@UAEPAXI@Z	proven, copy differs			89972497d148
+0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (3)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCAnimFilterOf2Groups@@UAEPAXI@Z ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	4ae269fdb614
+0073fea0	??0CModeSitChair@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			2e7091b09504
+0073ff70	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z	proven, copy differs			16f04d66212d
+00740160	??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	no				hand	compile: (74) : error C2664: 'CModeStandBase::CModeStandBase(CThing &)' : cannot convert parameter 1 from 'CThing *' to 'CThing &'		451f356bee4f
+00740250	??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	no				hand	compile: (63) : error C2664: 'CModeStandBase::CModeStandBase(CThing &)' : cannot convert parameter 1 from 'CThing *' to 'CThing &'		5e6247827ea9
+00740340	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	67bab1629a6e
+00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	273d3f05942d
+00740540	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ	yes	equal	right (1)		proven			e8dffc828922
+00740570	??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeJackOfBladesDeath@NCreatureMode@@UAEPAXI@Z	proven, copy differs			c359a720b715
+00740750	??0CModeUnderground@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeUnderground@NCreatureMode@@UAEPAXI@Z	proven, copy differs			fe277626b555
+00740820	??0CModeKnockedDown@@QAE@PAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CModeKnockedDown@@QAE@PAVCThing@@@Z -> ??0CModeKnockedDown@NCreatureMode@@QAE@PAVCThing@@@Z ; 0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	098d8d5dd412
+007408f0	??0CModeForcePushed@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeForcePushed@NCreatureMode@@UAEPAXI@Z	proven, copy differs			b6a4dea1567c
+007409c0	??0CModeBerserk@@QAE@PAVCThing@@@Z	no				hand	compile: (54) : error C2664: 'CModeStandBase::CModeStandBase(CThing &)' : cannot convert parameter 1 from 'CThing *' to 'CThing &'		5a49e2499fc9
+00740a90	??0CModeWading@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeWading@NCreatureMode@@UAEPAXI@Z	proven, copy differs			7f1451d386db
+00740b60	??0CModeBattleCharge@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeBattleCharge@NCreatureMode@@UAEPAXI@Z	proven, copy differs			75efdbf9ee44
+00740c30	??0CModeAssassinRush@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeAssassinRush@NCreatureMode@@UAEPAXI@Z	proven, copy differs			3efd9717d690
+00740d00	??0CModeDrinkingFromTankard@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeDrinkingFromTankard@NCreatureMode@@UAEPAXI@Z	proven, copy differs			38a727052f03
+00740dd0	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeEatingAtTable@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	8cf232f001d3
+00740ea0	??0CModeHoldJug@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeHoldJug@NCreatureMode@@UAEPAXI@Z	proven, copy differs			efb3c558c55d
+00740f70	??0CModeServeCustomer@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeServeCustomer@NCreatureMode@@UAEPAXI@Z	proven, copy differs			467a997cdac8
+00741040	??0CModeFillJug@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeFillJug@NCreatureMode@@UAEPAXI@Z	proven, copy differs			a4335351a839
+00741110	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDrunk@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	38883ce7fa37
+007411e0	??0CModeArmsOffTable@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeArmsOffTable@NCreatureMode@@UAEPAXI@Z	proven, copy differs			595b5544d497
+007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	e7fc83e73c30
+007413c0	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeDrained@NCreatureMode@@UAEPAXI@Z	proven, copy differs			62d3a65933d4
+007414c0	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeRollAround@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	da09596f0bd0
+00741590	??0CModeCaged@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeCaged@NCreatureMode@@UAEPAXI@Z	proven, copy differs			b920637d2c9c
+00741660	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeSummonerDie@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	ed6b4ccc6271
+00741730	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z	proven, copy differs			4027907d3d52
+00741800	??0CModeGuildmasterConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeGuildmasterConcentrate@NCreatureMode@@UAEPAXI@Z	proven, copy differs			f595b5a761e0
+007418d0	??0CModeDragonLanded@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDragonLanded@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	79d56fbbdf8b
+007419b0	??0CModeDragonGetHit@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDragonGetHit@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	c370f31c780f
+00741a90	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDragonRearUp@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	14ff443d8af1
+00741b60	??0CModeDragonHover@NCreatureMode@@QAE@PAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDragonHover@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	d2813b1aa499
+00741db0	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z	yes	equal	right (3)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeDragonBase@NCreatureMode@@UAEPAXI@Z ??_GCModeIntangible@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	59045e970f31
+00741ee0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	3c00e165d323
+00741fe0	??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	abaf381f4b7e
+007420e0	??1CModeStrafe@NCreatureMode@@UAE@XZ	yes	bytes differ from retail	??_7CAnimFilterBase@@6B@ is not in the object	??1CModeBase@CTCCreatureModeManager@@UAE@XZ ??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	hand	bytes differ from retail		38c9c8eb0ab0
+00742460	?Alloc@CModeBasic@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeBasic@NCreatureMode@@UAEPAXI@Z	proven, copy differs			148003d991ba
+00742930	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ	yes	bytes differ from retail	??_7CAnimFilterBase@@6B@ is not in the object		hand	bytes differ from retail		10e7dcaa8407
+00742ce0	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			6cb2f96154ff
+00742e60	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			2549b128ac3f
+00742fd0	??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ	yes	bytes differ from retail	??_7CAnimFilterBase@@6B@ is not in the object		hand	bytes differ from retail		b1c7c61d7ad1
+00743000	??1CModeDragonFlying@NCreatureMode@@QAE@XZ	yes	own function gone: ??1CModeDragonFlying@NCreatureMode@@QAE@XZ	??_7CAnimFilterBase@@6B@ is not in the object || ??_7CModeBase@CTCCreatureModeManager@@6B@ is not in the object		hand	own function gone: ??1CModeDragonFlying@NCreatureMode@@QAE@XZ		c45f0c20559e
+00743120	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ	yes	equal	right (1)		proven			ef723445dedd
+00743780	??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z	no				hand	compile: (37) : error C2259: 'CAnimFilterBase' : cannot instantiate abstract class		0562966fe0f9
+007437c0	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	938b417698db
+007438a0	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	0d66a1fba4c1
+00743be0	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	f1effe23068f
+007446b0	?SetPerceivedThing@CTCPerceiveThing@@QAEXPBVCThing@@@Z	yes	equal	right (1)		proven			4a1c7a55ea56
+00748570	??0?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAE@ABU01@@Z	yes	equal	right (1)		proven			8b8a6abfa400
+0074d0d0	?AssignTarget_0074d0d0@CClass_0074d0d0@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			8c3af4ac2ec4
+0074de50	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	no				hand	compile: (72) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class | (77) : error C2259: 'CPersistContext_TransferableVector<T>' : cannot instantiate abstract class		274b87b2f6dd
+007509d0	?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z	yes	equal	right (1)		proven			12668d399b7f
+00752640	?InitialiseHeadAnims@CTCLook@@AAEXXZ	yes	equal	right (2)		proven			e9bff1fbe79f
+00761bd0	??1CShape@NShape@@QAE@XZ	yes	own function gone: ??1CShape@NShape@@QAE@XZ	??_7CShape@NShape@@6B@ is not in the object		hand	own function gone: ??1CShape@NShape@@QAE@XZ		6d921995183b
+00762440	??0CBasicShape@NShape@@QAE@JABU?$CRetailVector@UC3DVector@NShape@@@@@Z	yes	equal	right (1)	??_GCShape@NShape@@UAEPAXI@Z	proven, copy differs			96939e5058b2
+00762480	??1CBasicShape@NShape@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CBasicShape@NShape@@QAE@XZ -> ??1CBasicShape@NShape@@UAE@XZ	f8299b0bf1d4
+00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	no				hand	compile: (92) : error C2259: 'NShape::CBasicShape' : cannot instantiate abstract class		346850883826
+00764fc0	??_GCShape@NShape@@UAEPAXI@Z	no				hand	compile: (48) : error C2259: 'NShape::CShape' : cannot instantiate abstract class		5119d61868cc
+00765050	??1CShape@NShape@@QAE@XZ	yes	own function gone: ??1CShape@NShape@@QAE@XZ	??_7CShape@NShape@@6B@ is not in the object		hand	own function gone: ??1CShape@NShape@@QAE@XZ		ef2e2165bd31
+00765080	??_GCClosedShapeBase@NShape@@UAEPAXI@Z	no				hand	compile: (56) : error C2259: 'NShape::CClosedShapeBase' : cannot instantiate abstract class		681a4d7833cf
+00765370	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z	no				hand	compile: (65) : error C2259: 'NShape::CSubdivisionTriangle' : cannot instantiate abstract class		639f97cdb534
+0076cc00	?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	yes	equal	right (1)		proven			e5d388fed7a9
+00771660	?OnCreate@CTCOpinionSource@@UAEXXZ	yes	equal	right (1)		proven			4fe5ccd2c0f9
+00773dc0	?AddShopper@CTCShop@@QAEXPAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x0074DA40: ?PushBack@CShopperList@@QAEXABUCIntelligentPointer@@@Z -> ?PushBack@CShopperList@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	50c53230ecdf
+00784b30	??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			80bee302c610
+0078c4c0	?CreateStartingEffect@CTCBerserk@@QAEXXZ	yes	equal	right (1)		proven			fb62254ff6ff
+0078e700	??0CTargetAndThing_0078e700@@QAE@J@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			78cb10050e1d
+0078e820	?SetPTarget@CTCDivineWrath@@AAEXXZ	no				hand	compile: (69) : error C2535: 'CIntelligentPointer<CThingCreatureBase> &CIntelligentPointer<CThingCreatureBase>::operator =(const CIntelligentPointer<CThingCreatureBase> &)' : member function already defined or declared | (91) : error C2679: binary '=' : no operator found which takes a right-hand operand of t		2a4dcd7101dc
+0078f4d0	?OnCreate@CTCDivineWrath@@UAEXXZ	yes	equal	right (1)		proven, with respell		0x004AD520: ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z -> ?push_back@CIntelligentPointerVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	417c36ced5ae
+00792430	??0CTargetAndThing_00792430@@QAE@XZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			e4ff4b459ac7
+00793c00	??0CTargetAndThing_00793c00@@QAE@J@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			63c0dbba64c6
+00793d20	?SetPTarget@CTCUnholyPower@@AAEXXZ	no				hand	compile: (44) : error C2535: 'CIntelligentPointer<CThingCreatureBase> &CIntelligentPointer<CThingCreatureBase>::operator =(const CIntelligentPointer<CThingCreatureBase> &)' : member function already defined or declared | (128) : error C2664: 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(const		c8c97d029022
+00797890	??0CTargetAndThing_00797890@@QAE@XZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			bcda14ba8442
+00798e10	?EmptyCustomerList@CTCShopKeeper@@QAEXXZ	no				hand	compile: (46) : error C2947: expecting '>' to terminate template-argument-list, found '>>'		3418ed723663
+00799000	?DetachFromShop@CTCShopKeeper@@QAEXXZ	yes	equal	right (1)		proven			f1e11ccaa1ec
+00799790	?OnInitialActivate@CTCShopKeeper@@UAEXXZ	yes	equal	right (1)		proven			136cea871cd9
+0079f910	?AssignTarget_0079f910@CClass_0079f910@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			9a4edeed07d6
+0079fe90	?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		own function: ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z -> ?Deactivate@CLightningBeam@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z ; 0x0079FE90: ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z -> ?Deactivate@CLightningBeam@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	a0f438c82dd3
+007a00e0	?StartHandEffects@CTCWillLightning@@AAEXXZ	yes	equal	right (1)		proven			7a3b4a981320
+007a0310	?Deactivate@CTCWillLightning@@AAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x0079FE90: ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z -> ?Deactivate@CLightningBeam@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	366de45d7459
+007a09b0	??0CTCWillLightning@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			ec99a00b215e
+007a4350	?SetPTarget@CTCWillEnflame@@QAEXPAVCThing@@_N@Z	yes	equal	right (1)		proven			5cb84dd1e502
+007a69f0	?ReplaceMeshByIndex@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXK@Z	yes	equal	right (1)		proven			4344060a5a55
+007a6f00	?Reset@CTCBattleCharge@@AAEXXZ	yes	equal	right (1)		proven			840ca399c824
+007a7150	?SetPTarget@CTCBattleCharge@@QAEXPAVCThing@@_N@Z	yes	equal	right (1)		proven			155f703d1c22
+007a7bf0	?FinishMove@CTCBattleCharge@@QAEXPAVCThingCreatureBase@@_N@Z	yes	equal	right (1)		proven			3348bb616a76
+007a9ab0	?SetPTarget@CTCAssassinRush@@QAEXPAVCThing@@_N@Z	yes	equal	right (1)		proven			0f6f16aca904
+007a9b70	?Reset@CTCAssassinRush@@AAEXXZ	yes	equal	right (1)		proven			6ca2ebc24b51
+007b01c0	?RemoveParticles@CTCFishingSpot@@IAEXXZ	yes	equal	right (1)		proven			13c13b860cf8
+007b66c0	?AddCrate@CTCCrateStack@@QAEXPAVCThing@@@Z	yes	equal	right (1)		proven			438de5874573
+007b6790	?RemoveNextCrate@CTCCrateStack@@QAEPAVCThing@@XZ	yes	equal	right (1)		proven			1047d36ddc50
+007b85f0	?SetOccupant@CSeatTable_007b85f0@@QAEXJPAVCThing@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			906694e1aa38
+007ba1d0	?GetEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3@Z	yes	equal	right (1)		proven			725b554b7568
+007ba8c0	?HasEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@@Z	yes	equal	right (1)		proven			a5b351bfba86
+007c21a0	?Update@CTCShotDefinitionBase@@QAEXXZ	yes	equal	right (1)		proven, with respell		0x007379D0: ?find@@YIPAUCIntelligentPointerConstThing@@PAU1@0ABU1@ABUrandom_access_iterator_tag@@@Z -> ?find@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z ; 0x00737AD0: ?remove_copy@@YIPAUCIntelligentPointerConstThing@@PAU1@00ABU1@@Z -> ?remove_copy@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABV1@@Z ; 0x00738D70: ?erase@CPtrVector@@QAEPAUCIntelligentPointerConstThing@@PAU2@0@Z -> ?erase@CPtrVector@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV2@0@Z	d85a1d5daf69
+007c25a0	?InitAttachedEffects@CTCShotDefinitionBase@@QAEXXZ	yes	equal	right (1)		proven			8ddc08789eec
+007c6aa0	?StartTurncoatingEffects@CTCTurncoatSpell@@AAEXXZ	yes	equal	right (1)		proven			91043ec32116
+007c76d0	?AssignTarget_007c76d0@CClass_007c76d0@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			692f38853d79
+007ca670	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	yes	equal	right (1)		proven			39e657fa5a6b
+007ca9e0	?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z	yes	equal	right (2)		proven			b75b2e402c8c
+007cab30	?GiveItem@CTCHeroReceiveItems@@QAEXAAVCThingObject@@_N@Z	yes	equal	right (1)		proven			436acbdc3d19
+007cc2b0	?CreateAmmoEffect@CTCMultiArrow@@IAEXXZ	yes	equal	right (1)		proven			a6cc695afff8
+007ccb00	?StartMultiHit@CTCMultiStrike@@QAEXABVCHitParameters@@PAVCThing@@@Z	yes	equal	right (1)		proven			4c56a7ae9ad3
+007d10c0	??0CPrizeScoreDef@@QAE@XZ	yes	equal	right (1)		proven			8939ff0534bd
+007d10f0	??0CShoveHaPennyRegionDef@@QAE@XZ	yes	equal	right (1)		proven			ef10db271796
+007d22f0	??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		d7abf6ca86b4
+007d2370	??$__uninitialized_fill_n@PAVCShoveHaPennyRegionDef@@IV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@IABV1@ABU__false_type@0@@Z	yes	equal	right (1)	??_GCShoveHaPennyRegionDef@@UAEPAXI@Z	proven, copy differs			974f49229615
+007d23b0	?_M_insert_overflow@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXPAVCShoveHaPennyRegionDef@@ABV3@ABU__false_type@2@I_N@Z	yes	equal	right (2)		proven			5ee486d7c789
+007d26e0	?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXI@Z	yes	equal	right (3)		proven			e675ee69eaa4
+007ddf90	??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			a320d739cd5a
+007df130	?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z	yes	equal	right (1)		proven			16d4a3bb7d52
+007e3450	??0CTCDeadShotInThingTracker@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			09eb26b8cd2e
+007e3490	?SetThingStuckIn@CTCDeadShotInThingTracker@@QAEXABVCThing@@@Z	yes	equal	right (1)		proven			278e24e42ebc
+007eb260	??0CCreatureAction_PickupGameObject@@QAE@ABV0@@Z	yes	equal	right (1)		proven			de44c2b565c3
+007eb2d0	??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			450ace9ff6ac
+007eb420	??0CCreatureAction_AddRealObjectToInventory@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			dc5fe82c3206
+007eb600	??0CCreatureAction_PlayerInteractionViewQuests@@QAE@ABV0@@Z	yes	equal	right (1)		proven			a9402eb5c531
+007ee160	??0CCreatureAction_UseSwitch@@QAE@ABV0@@Z	yes	equal	right (1)		proven			ee6705dd2541
+007ee270	?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z	yes	equal	right (1)		proven			5ffcdb1b7580
+007eea80	??0CCreatureAction_OpenChest@@QAE@ABV0@@Z	yes	equal	right (1)		proven			4363b35535b0
+007f04c0	?OnItemUsed@CTCResurrectionItem@@QAEXAAVCThingCreatureBase@@@Z	no				hand	compile: (118) : error C2664: 'CTCDParticleEmitter::AttachToThing' : cannot convert parameter 3 from 'const char [1]' to 'const CCharString &'		28bc7b6b8357
+007f06d0	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@QBEPAVCCombatActionBase@@XZ	no				hand	compile: (46) : error C2556: 'CCombatActionBase *CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::Clone(void) const' : overloaded function differs only by return type from 'CCreatureActionBase *CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::Clone(void) const' | (46) : error C2371:		bd4269cc583b
+007f0810	?RemoveObstruction@CTCKrakenTentacle@@QAEXXZ	yes	equal	right (1)		proven			fa44077aea08
+007f11d0	?PerformStrikeDamage@CTCKrakenTentacle@@AAEXXZ	yes	equal	right (1)		proven			0505e9db6f49
+007f3b10	?AssignTarget_007f3b10@CClass_007f3b10@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			7375c2a8caf1
+007f3b60	?AssignTarget_007f3b60@CClass_007f3b60@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			e5cf6b19b3aa
+007f5890	?SetPScriptOverrideInterestingThing@CTCTargetingBase@@QAEXPAVCThing@@@Z	yes	equal	right (1)		proven			c03e0565e50a
+007f83f0	?SetTarget@CTCCreatureItemLevitationNymph@@QAEXPAVCThing@@MM@Z	yes	equal	right (1)		proven			95f13125ccb6
+007f8890	?AttachParticles@CTCParticleAttacher@@QAEXXZ	yes	equal	right (1)		proven			c93943eab0da
+007f90b0	?PlayAnimation@CTCAnimatingObject@@QAEXABVCCharString@@J_N@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs			c5eaab33b251
+007fcd00	?AssignTarget_007fcd00@CClass_007fcd00@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			a0a3441336cc
+007fdeb0	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ	yes	equal	right (1)		proven			1f8e480937cd
+007fdf60	?GetNumberCanSummon@CTCAISummon@@QBEJXZ	yes	equal	right (1)		proven			e0b7c7145ec8
+00802650	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	yes	equal	right (1)		proven			d10d409091c9
+008073d0	??$swap@VCTargetPoint@NPlayerTargeting@@@std@@YIXAAVCTargetPoint@NPlayerTargeting@@0@Z	yes	equal	right (1)		proven			c40cfe159468
+008081b0	?__pop_heap@@YIXPAUCIntelligentPointerThing@@00U1@UCDoNotUseBinaryPredicate@@PAJ@Z	yes	equal	right (1)		proven, with respell		own function: ?__pop_heap@@YIXPAUCIntelligentPointerThing@@00U1@UCDoNotUseBinaryPredicate@@PAJ@Z -> ?__pop_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@UCDoNotUseBinaryPredicate@@PAJ@Z ; 0x00807520: ?__adjust_heap@@YIXPAUCIntelligentPointerThing@@JJU1@UCDoNotUseBinaryPredicate@@@Z -> ?__adjust_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@@@Z	1a3d517d0cbc
+0080ca20	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	yes	equal	right (1)		proven			b42eef58fd9b
+0080de90	??$?0V?$CIntelligentPointer@VCThing@@@@H@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@H@1@@Z	yes	equal	right (1)		proven			7854ec710ead
+0080e2f0	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x602759cd@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x602759cd@@@Z	yes	equal	right (1)		proven			9de190b94569
+0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ	yes	equal	right (1)		proven			1978f9710ae0
+008110a0	??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z	yes	equal	right (1)		proven			acd1ea65c956
+008116d0	??1CEventShownItem@@QAE@XZ	yes	equal	right (2)	??_GCEventBase@NEntityEvents@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??1CEventShownItem@@QAE@XZ -> ??1CEventShownItem@NEntityEvents@@UAE@XZ	55672ca166a5
+00811760	??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z	yes	equal	right (1)	??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z	proven, copy differs			0b0d3890292d
+00811be0	??1CEventHitBase@NEntityEvents@@QAE@XZ	yes	equal	right (2)	??_GCEventBase@NEntityEvents@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??1CEventHitBase@NEntityEvents@@QAE@XZ -> ??1CEventHitBase@NEntityEvents@@UAE@XZ	f389b86f0a1a
+00811c30	??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z	no				hand	compile: (63) : error C2259: 'NEntityEvents::CEventHitBase' : cannot instantiate abstract class		0d1aa79c9372
+00812890	??0CGroupMemberData@@QAE@PAVCBaseObject@@_NKK@Z	yes	equal	right (1)		proven			a6def6ba266e
+0081e250	??_GCIDrawMap@@UAEPAXI@Z	yes	equal	right (1)		proven			e1afbfd3ff6b
+00820cc0	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z	yes	equal	right (1)		proven			42748f1f7d69
+008224e0	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z	yes	equal	right (1)		proven			f0c1887fd7c4
+00827880	??_ECMap@@W3AEPAXI@Z	yes	equal	right (1)		proven			0fe9eb907b4f
+0082c370	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z	yes	equal	right (1)		proven			e189e761bdb6
+00830360	?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	yes	equal	right (1)		proven			9252e071c82f
+00830dd0	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ	yes	equal	right (2)		proven			443f954d1f15
+00831f80	??0CThingAICreature@@QAE@XZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			8d56ac20c28f
+00835b10	??1CThingDeadCreature@@UAE@XZ	no				hand	compile: (223) : error C2535: 'bool CThingPhysical::IsAffectedByDamage(void) const' : member function already defined or declared | (225) : error C2535: 'unsigned long CThingPhysical::GetProperties(void) const' : member function already defined or declared | (227) : error C2535: 'bool CThingPhysical::IsCrop(		2476fce4b96e
+00835c20	??0CThingDeadCreature@@QAE@XZ	no				hand	compile: (223) : error C2535: 'bool CThingPhysical::IsAffectedByDamage(void) const' : member function already defined or declared | (225) : error C2535: 'unsigned long CThingPhysical::GetProperties(void) const' : member function already defined or declared | (227) : error C2535: 'bool CThingPhysical::IsCrop(		783d165d011a
+00838a00	??1CThingGameObject@@UAE@XZ	yes	equal	right (1)		proven			f7b6f030a819
+0083cf20	??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			7176408c4567
+0083d6d0	??1CThingPhysicalSwitch@@UAE@XZ	no				hand	compile: (223) : error C2535: 'bool CThingPhysical::IsAffectedByDamage(void) const' : member function already defined or declared | (225) : error C2535: 'unsigned long CThingPhysical::GetProperties(void) const' : member function already defined or declared | (227) : error C2535: 'bool CThingPhysical::IsCrop(		2da900644bcb
+00842ec0	??0CCreatureAction_BlowHorn@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	yes	equal	right (1)		proven			cd97da9dbe08
+00843790	??0CCreatureAction_DowseFire@@QAE@PAVCThingAICreature@@PAVCThingBuilding@@K@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			0bd610f8d889
+00843840	??0CCreatureAction_FillBucket@@QAE@PAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			302db7613b95
+008438c0	??0CCreatureAction_ShowLove@@QAE@PAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			ec65f8aad41a
+00843f50	??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z	yes	equal	right (1)		proven			67d9ace47395
+008448e0	?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	yes	equal	right (1)	??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z	proven, copy differs			d631b89e1ad5
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	yes	equal	right (1)		proven			7d0ffd0213bd
+0084ae00	??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z	yes	equal	right (1)		proven			9ad632f01428
+0084aee0	??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z	yes	equal	right (2)		proven			b82d163c32e2
+0084af90	??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			5b3445f78bc5
+0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			92d25af3db2d
+0084b080	??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			97da8fa76e68
+0084b100	??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			f6a57554abf9
+0084b150	??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			194c284fa9b0
+0084b1c0	?AssignTarget_0084b1c0@CClass_0084b1c0@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			54639910fbf4
+0084b690	??1CEvent_0084b690@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CEvent_0084b690@@QAE@XZ -> ??1CEvent_0084b690@@UAE@XZ	6ae1eb5ee978
+0084b7c0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z	yes	equal	right (1)		proven			fe32ec327ebf
+0084b840	??1CModeSleepBed@NCreatureMode@@UAE@XZ	yes	bytes differ from retail	??_7CAnimFilterBase@@6B@ is not in the object	??1CModeBase@CTCCreatureModeManager@@UAE@XZ ??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	hand	bytes differ from retail		dca87de0d15c
+0084c070	??0CCreatureAction_UseLamp@@QAE@ABV0@@Z	yes	equal	right (1)		proven			dc8bdce93253
+0084c0f0	??0CCreatureAction_UseWallMount@@QAE@ABV0@@Z	yes	equal	right (1)		proven			8309eb5baa5e
+0084c240	??0CCreatureAction_ShopkeeperPutAway@@QAE@ABV0@@Z	yes	equal	right (1)		proven			558509f43c40
+0084c2c0	??0CCreatureAction_BlowHorn@@QAE@ABV0@@Z	yes	equal	right (1)		proven			3ace9ebb4935
+0084c5f0	??0CCreatureAction_FillBucket@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			a0350f51ecc1
+0084c670	??0CCreatureAction_PickUpGenericBox@@QAE@ABV0@@Z	yes	equal	right (1)		proven			8031582acf99
+0084c750	??0CCreatureAction_ShowLove@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			727429011bf1
+0084c880	??0CCreatureAction_Hammer@@QAE@ABV0@@Z	yes	equal	right (1)		proven			4242b8439e1d
+0084cac0	??0CCreatureAction_PickUpJugToFill@@QAE@ABV0@@Z	yes	equal	right (1)		proven			da01b6313389
+0084cb40	??0CCreatureAction_PutDownJugFromFilling@@QAE@ABV0@@Z	yes	equal	right (1)		proven			5473905fae2c
+00850410	??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	yes	equal	right (1)	?FrameUpdate@CPhysicsForceModelBase@NCameraModes@@UAEXXZ	proven, copy differs, with respell		own function: ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z -> ??0CPhysicsForceModelBase@NCameraModes@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	688fb4aefdff
+00850580	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		d97da26ae742
+00852750	?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z	yes	equal	right (1)		proven			96a6e85f4beb
+00852d10	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z	yes	equal	right (1)		proven			3754dbf736d9
+00852d90	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z	yes	equal	right (1)		proven			d5818e553559
+008530b0	??0CScriptModuleOpenChest@NCameraModes@@QAE@PBVCThing@@0J@Z	yes	equal	right (1)		proven			3687ed47776b
+00853120	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z	yes	equal	right (1)		proven			4b73e923497e
+00853190	??0CScriptModuleOpenGate@NCameraModes@@QAE@PBVCThing@@J@Z	yes	equal	right (1)		proven			af0f97d7afea
+00857e40	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z	no				hand	compile: (173) : error C2661: 'CCreatureActionBase::CCreatureActionBase' : no overloaded function takes 2 arguments		95088e2719ae
+00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	no				hand	compile: (177) : error C2661: 'CCreatureActionBase::CCreatureActionBase' : no overloaded function takes 4 arguments		d6eb034b3848
+00858030	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z	no				hand	compile: (180) : error C2661: 'CCreatureActionBase::CCreatureActionBase' : no overloaded function takes 4 arguments		772211bff5f7
+0085aa90	?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z	yes	equal	right (1)		proven			db5b49c601b4
+0085ab00	?AssignTarget_0085ab00@CClass_0085ab00@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			0b73ce06c8a0
+0085c360	??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z	proven, copy differs			cb7b76f6e0ba
+0085c950	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		ad835a1e9cdc
+00860240	??0CCreatureAction_GetOutOfBed@@QAE@ABV0@@Z	yes	equal	right (1)		proven			a7d4abf0c47d
+00860560	?AssignCreatureToTask@CVillageTaskTorch@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			688f892c9cc8
+00860750	?AssignCreatureToTask@CVillageTaskHorn@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			99a9384309e2
+00860950	?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z	yes	equal	right (1)		proven			e17ffdec58dd
+00860a00	?AssignCreatureToTask@CVillageTaskPatrol@@UAEXABVCThing@@@Z	yes	equal	right (1)		proven			69e1e9865a61
+00860c00	?AssignCreatureToTask@CVillageTaskPickCrops@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			c942fb1ede6b
+00860e20	?AssignCreatureToTask@CVillageTaskSecuritySweep@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			c94123a7f2d4
+00860e70	?RemoveThingFromTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@AA_N@Z	yes	equal	right (1)		proven			0410487eee68
+00861e00	??0CModeStandBase@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	eab592098c08
+00867010	?Initialise@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z	proven, copy differs			51d07960469d
+008678b0	??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	yes	equal	right (2)	??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z	proven, copy differs			9c508651cf0e
+00867950	??0CCombatAction_GenericStrikeResponseBase@@QAE@XZ	yes	equal	right (1)	??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z	proven, copy differs			7e85e4d461d1
+00868220	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs			a35a89a986ed
+008733d0	??0CSACCombat@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	yes	equal	right (1)		proven			f2cfeba1f526
+008734c0	??_GCStringAndCageBase@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCStringAndCageBase@@UAEPAXI@Z -> ??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z	227c7a16c5ef
+00873a10	??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z	no				hand	compile: (87) : error C2259: 'NCameraModes::CSimplePointBase' : cannot instantiate abstract class		4f0e512f5d66
+00874e00	??0CPCMouseLook@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	yes	equal	right (1)	??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z	proven, copy differs			0770cde5eb49
+0087b660	??1CProjectileWeapon@NCameraModes@@UAE@XZ	yes	equal	right (1)		proven			c0d9ecf9ab03
+0087e690	??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@ABV0@@Z	yes	equal	right (1)		proven			531786583e84
+0087fd20	??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	yes	equal	right (1)	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z	proven, copy differs, with respell		0x00857F30: ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z -> ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	798490a66a99
+0087fdf0	??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	yes	equal	right (1)	??_GCCombatAction_StabThing@@UAEPAXI@Z	proven, copy differs, with respell		0x00857F30: ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z -> ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	227ab5fcd792
+0087fed0	??0CEventKillLocked@NEntityEvents@@QAE@PBVCThing@@@Z	yes	equal	right (1)		proven			ef96f8b76714
+00880120	??0CCombatAction_KickThingOnGround@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z	proven, copy differs			76c96ef3ad7e
+008801c0	??0CCombatAction_StabThing@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCCombatAction_StabThing@@UAEPAXI@Z	proven, copy differs			b3ff906d0f10
+00883180	??0SThingPointerWithFlag_00883180@@QAE@XZ	yes	equal	right (1)		proven			5f93e2826cc2
+00883a30	??0CIntelligentPointer_01238c6c@@QAE@J@Z	yes	equal	right (1)		proven, with respell		own function: ??0CIntelligentPointer_01238c6c@@QAE@J@Z -> ??0?$CIntelligentPointer@VCThing@@@@QAE@J@Z	8d1a8b53a116
+008840b0	??0CIntelligentPointer_01238c6c@@QAE@XZ	yes	equal	right (1)	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	proven, copy differs, with respell		own function: ??0CIntelligentPointer_01238c6c@@QAE@XZ -> ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	0e8ac1e400f0
+0088bbe0	??1CAIBrain@@UAE@XZ	yes	equal	right (1)		proven			8c06721c9266
+008ab7b0	??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z	yes	equal	right (2)		proven			5a5dca587f89
+008ab810	??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			0ae5cf6b9076
+008ab840	??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z	yes	equal	right (2)		proven			e5030d29a0dc
+008ab8a0	??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			df7676edb686
+008ab8d0	??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z	yes	equal	right (2)		proven			1b74a23718e7
+008ab930	??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			aa8121fca5f1
+008abba0	?AssignTarget_008abba0@CClass_008abba0@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			624a05ad250f
+008abc90	?AssignTarget_008abc90@CClass_008abc90@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)		proven			8dc405ba5bac
+008b8d30	?Initialise@CCreatureAction_ScreamerDie@@UAEXXZ	yes	equal	right (1)		proven			d3d72342c307
+008b9240	??0CCreatureAction_ScreamerDie@@QAE@ABV0@@Z	yes	equal	right (1)		proven			eb2d6b7a25ba
+008b97e0	?PerformAction@CCreatureAction_CastWillHealLifeSpell@@UAEXXZ	yes	equal	right (1)		proven			001999e229cc
+008b9970	?Initialise@CCreatureAction_CastWillGhostSwordSpell@@UAEXXZ	yes	equal	right (1)		proven			2b0f55a9ffb9
+008b9b00	?Initialise@CCreatureAction_CastWillSummonSpell@@UAEXXZ	yes	equal	right (1)		proven			8eddb86d7d3c
+008ba220	?Initialise@CCreatureAction_CastWillEnflameSpell@@UAEXXZ	yes	equal	right (1)		proven			a95a5767f04a
+008ba3c0	?FinishAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ	yes	equal	right (1)		proven			a4b5fd88965a
+008ba7f0	?PerformAction@CCreatureAction_CastWillDrainLifeSpell@@UAEXXZ	yes	equal	right (1)		proven			19e6b8ddaf34
+008bd7f0	??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	71316628dfcd
+008be820	??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@ABV0@@Z	yes	equal	right (1)		proven			82be6eb17a39
+008bfe20	??0CEventFiredShot@NEntityEvents@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			a289a2667251
+008bfe80	??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			6c1b1fa0b3e2
+008c0900	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ	yes	equal	right (1)		proven			9c90fe746a20
+008c35d0	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	f1f4be7b22cd
+008c36d0	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ	yes	equal	right (1)		proven			07456b3866d5
+008c3700	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	054681a0e7cd
+008c37c0	??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z	no				hand	compile: (61) : error C2512: 'NCreatureMode::CModeBriarRoseTeleportIntangible' : no appropriate default constructor available		e5c19c299a4e
+008c3d10	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@ABV0@@Z	yes	equal	right (1)		proven			258ee8d5e019
+008c7c00	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	99abaf7844a1
+008c7fd0	??0CCreatureAction_BanditKingThrowWeapons@@QAE@AAVCThingCreatureBase@@0@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			80546c30f85b
+008c8380	?Initialise@CCreatureAction_BanditKingStuck@@UAEXXZ	yes	equal	right (1)		proven			0e9d63e2093e
+008c87a0	?Initialise@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	yes	equal	right (1)		proven			13d3173d5c9c
+008c8f70	?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	yes	equal	right (1)		proven			e4fab2e90288
+008c91e0	?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	yes	equal	right (1)		proven			c99172ea3579
+008c94d0	??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	yes	equal	right (1)		proven			37056f319c52
+008c9790	??0CCreatureAction_BanditKingThrowWeapons@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			59695e50d997
+008cc280	??1CModeStandNamed_008cc280@@UAE@XZ	yes	bytes differ from retail	??_7CAnimFilterBase@@6B@ is not in the object		hand	bytes differ from retail		f854960ff394
+008cd5a0	?Initialise@CCreatureAction_CastBattleCharge@@UAEXXZ	yes	equal	right (1)		proven			88820d2f37c1
+008cd730	?Initialise@CCreatureAction_CastTimeSpell@@UAEXXZ	yes	equal	right (1)		proven			83aa4914e201
+008d5480	?FinishAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			d912d27570d8
+008d71d0	??1CModeSitBase@NCreatureMode@@UAE@XZ	no				hand	compile: (49) : error C2259: 'CAnimFilterBase' : cannot instantiate abstract class		4180a980e13e
+008d7370	?SetSwordObject@CModeJackOfBladesScream@NCreatureMode@@QAEXAAVCThing@@@Z	yes	equal	right (1)		proven			45a8fc86e70b
+008d7510	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	yes	target at +0x34: ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@@6B@, retail 0x01238C6C (landed: ??_7CIntelligentPointer@@6B@)	??_7?$CIntelligentPointer@VCThing@@@@6B@ is not in the object		hand	target at +0x34: ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@@6B@, retail 0x01238C6C (landed: ??_7CIntelligentPointer@@6B@)		e2183aec2b42
+008d7580	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ	yes	equal	right (1)		proven			953c8585050a
+008d7c20	??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	yes	equal	right (1)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs			9117bd638883
+008d7ca0	??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)		proven			b257f27e72fb
+008d7cd0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z ; 0x013BAFD4: ?DEFAULT_SLEEP_ANIM_NAME@?A0x0a15b85d@@3VCCharString@@A -> ?DEFAULT_SLEEP_ANIM_NAME@?A0x6765f65a@@3VCCharString@@A	7dd44bb09e22
+008d7d60	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	d0d4e89db608
+008d7de0	??0CModeRockTrollVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	f1b2c9d6c8ee
+008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	no longer right: ??_7CIntelligentPointerThing@@6B@	??_GCAnimFilterBase@@UAEPAXI@Z ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	hand	no longer right: ??_7CIntelligentPointerThing@@6B@	0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	d3ee128495c8
+008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	no longer right: ??_7CIntelligentPointerThing@@6B@	??_GCAnimFilterBase@@UAEPAXI@Z ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	hand	no longer right: ??_7CIntelligentPointerThing@@6B@	0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	85b40d72f159
+008d82b0	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeScorpionKingExhausted@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	7abcbeb551e9
+008d8330	?OnActivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	yes	equal	right (1)		proven			8b1edc4d1cb9
+008d84f0	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z	yes	equal	right (2)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDragonRearUp@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	531f7e99c478
+008d8580	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@0@Z	yes	equal	right (3)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCModeDragonHover@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	65c5b0955400
+008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	no				hand	compile: (40) : error C2011: 'CAnimFilterBase' : 'class' type redefinition		e94f871d25df
+008d86e0	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@0M@Z	no				hand	compile: (48) : error C2011: 'CAnimFilterBase' : 'class' type redefinition		af5a1d11c81a
+008d9220	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCModeConversation@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	255d863fcac8
+008d92c0	??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z	yes	equal	right (1)	??_GCModeConversation@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	5a219f238167
+008db030	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z	yes	equal	right (3)		proven			d87769a23913
+008db0e0	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@M@Z	yes	equal	right (2)		proven			6e2c234ae397
+008db190	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@M@Z	yes	equal	right (3)		proven			76c944f1a2cd
+008ddfb0	??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z	yes	equal	right (2)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@PAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	7bb7d2c32852
+008e1150	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	yes	equal	right (3)	??_GCAnimFilterOfGroup@@UAEPAXI@Z ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z	proven, copy differs, with respell		0x0073EAC0: ??0CModeBase@@QAE@AAVCThing@@@Z -> ??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z	68fe9d780fc0
+008e37c0	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ	yes	equal	right (1)		proven			33740ee9e430
+008e43a0	??0CCombatAction_RecoverFromDazed@@QAE@AAVCThingCreatureBase@@@Z	yes	equal	right (1)	??_GCCombatAction_RecoverFromDazed@@UAEPAXI@Z	proven, copy differs			313044c0c731
+008e7040	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z	yes	equal	right (2)		proven			f856da121afb
+008e72d0	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@MPAVCCreatureActionBase@@@Z	yes	equal	right (4)		proven			bfaea28711fc
+008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	yes	equal	right (4)	??_GCAnimFilterBase@@UAEPAXI@Z ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x0129AAF4: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB (fable_string.h)	525dc56eceb1
+008e8bb0	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@PAVCThingCreatureBase@@PAVCBaseObject@@_N@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			99b7cb7bccfe
+008e8d60	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			3ca8428536c2
+008e8de0	??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			3a1e47255e5d
+008eda90	??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z	no				hand	compile: (1381) : error C2118: negative subscript | (157) : error C2118: negative subscript | (64) : error C2446: ':' : no conversion from 'CThingCreatureBase' to 'CThingCreatureBase *'		e80599f161af
+008eff40	??0Coin@@QAE@ABV0@@Z	yes	equal	??_7?$CIntelligentPointer@VCThing@@@@6B@: 2 slots, retail 1		hand	??_7?$CIntelligentPointer@VCThing@@@@6B@: 2 slots, retail 1		17266ebd02ae
+008f2580	?AddPointerParticleEffect@CTCTavernGameCardBase@@QAEXJ@Z	yes	equal	right (1)		proven			2bca59b2863b
+008f3100	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ	yes	equal	right (1)		proven			0a1e4f2dd274
+008f5060	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	yes	equal	right (1)		proven, with respell		0x004AD520: ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z -> ?push_back@CIntelligentPointerVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	9df114382d1b
+008f5220	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	yes	equal	right (1)		proven, with respell		0x004AD520: ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z -> ?push_back@CIntelligentPointerVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	14ddb2ab7e59
+008f5490	?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	yes	equal	right (1)		proven			3d847941472e
+0090151a	??0CAIStateGroup_StealStealableItem@@QAE@XZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	proven, copy differs			b2bf70b58ec6
+00902233	?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z ??4?$CIntelligentPointer@VCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z	proven, copy differs			f3bdd0031ce0
+0090ca60	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			972e5431a161
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	yes	equal	right (3)	??_GCAnimFilterBase@@UAEPAXI@Z ??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs, with respell		0x013BB66C: ?SIT_ON_FLOOR_ANIM_NAME@?A0xa051a514@@3VCCharString@@A -> ?SIT_ON_FLOOR_ANIM_NAME@?A0x827ffe08@@3VCCharString@@A	158cace00f71
+00911020	??0CCreatureAction_DeclarePlayerACriminal@@QAE@ABV0@@Z	yes	equal	right (1)		proven			55ae557b6c9d
+00911630	?Update@CAIStateGroup_Guard@@UAEXXZ	yes	equal	right (1)		proven, with respell		0x0097D6F0: ?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z ; 0x0097E380: ?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@MPA_NW4EMovementType@@_N444M@Z -> ?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MPA_NW4EMovementType@@_N444M@Z	e90813f7bf89
+00915290	?SendMessageToMother@CAIStateGroup_KidHurtSelfRunToMother@@AAEXXZ	yes	equal	right (2)	??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z	proven, copy differs			b0efbb3fddf5
+009156c0	??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z	yes	equal	right (2)		proven			6acecba1c221
+00915720	??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z	yes	equal	right (2)		proven			0b353f7af869
+00916910	?Update@CAIStateGroup_StayNearSchool@@UAEXXZ	yes	equal	right (1)		proven, with respell		0x0097E380: ?AIAction_MoveToThingProximity@CAIStateGroup_StayNearSchoolU@@QAEJJUCIntelligentPointerConstThing@@MPA_NJ_N222M@Z -> ?AIAction_MoveToThingProximity@CAIStateGroup_StayNearSchoolU@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@MPA_NJ_N222M@Z	f4ec8b55f1b9
+009183a0	?OnReplace@CAIStateGroup_Gaze@@MAEXXZ	yes	equal	right (1)		proven			2b95ff2f18d2
+0091c080	?Cleanup@CAIStateGroupWithBuilding_0091c080@@QAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			934185c62fc5
+0091c3d0	?Update@CAIStateGroup_NymphFloatAround@@UAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			dc26d366144e
+0091e750	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ	yes	equal	right (1)		proven			9c3c37dff10c
+00929820	?Update@CAIStateGroup_MinionGuardGreetPlayer@@UAEXXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x009812C0: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	6191d4d491c1
+00929b10	?Update@CAIStateGroup_MinionGuardBribed@@UAEXXZ	yes	equal	right (1)		proven			21150e420f3b
+0092a8a0	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	yes	equal	right (1)		proven, with respell		0x0097D6F0: ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@JM@Z	4e2c1da180e9
+0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	yes	equal	right (1)		proven, with respell		0x0097D6F0: ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@JM@Z	17909cb9c4c7
+0092e950	?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			b2244e6acc53
+00931010	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	yes	equal	right (1)		proven			653bb7b143b0
+00933280	?AssignTarget_00933280@CClass_00933280@@QAEXPAVCBaseObject@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			6e3741bcd22d
+00933310	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	no				hand	compile: (67) : error C2908: explicit specialization; 'CIntelligentPointer<T>' has already been instantiated | (71) : error C2766: explicit specialization; 'CIntelligentPointer<CThingPlayerCreature>' has already been defined | (67) : error C2500: 'CIntelligentPointer<CThingPlayerCreature>' : 'CBaseIntelligen		9a5a28f4ae36
+00934000	??0CCreatureAction_KickCreature@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			b98369b75b47
+009352c0	?Update@CAIStateGroup_PerformAction@@UAEXXZ	yes	equal	no longer right: ??_7CIntelligentPointerConstThing@@6B@	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	hand	no longer right: ??_7CIntelligentPointerConstThing@@6B@	0x00980BD0: ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ2@Z -> ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@UCIntelligentPointerConstThing@@K_NJ2@Z	2f17818262f5
+00935530	?Cleanup@CAIStateGroup_MinionFaceHero@@UAEXXZ	yes	equal	right (1)		proven			f1b15dc450db
+009357f0	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ	yes	equal	right (1)		proven			d2d7ac5def7d
+00937da0	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ	yes	equal	right (1)		proven			f69ce1969fbd
+009380e0	??0CModeSitChairBored@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			6943f92d7dc6
+009381b0	??0CModeSitChairSleeping@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (2)		proven			693aba7175e0
+0093a080	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	yes	equal	right (1)		proven			9786713d598d
+0093ae80	?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			3ccc7d24ec62
+0093b1d0	?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	yes	equal	right (4)		proven, with respell		0x013BB704: ?SIT_ON_FLOOR_ANIM_NAME@?A0x67677874@@3VCCharString@@A -> ?SIT_ON_FLOOR_ANIM_NAME@?A0x9dc27a86@@3VCCharString@@A	a359615044e3
+0093e8c0	?IsRunnable@CAIStateGroup_VillageTaskTorch@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z	proven, copy differs			9c37f3c1bccc
+0093fbc0	?IsRunnable@CAIStateGroup_VillageTaskSecuritySweep@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z	proven, copy differs			c6081c236802
+00940180	?IsRunnable@CAIStateGroup_VillageTaskPickCrops@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z	proven, copy differs			2ecb1474e564
+00940240	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x00659EFC: ?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z -> ?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@PAVCThing@@@Z	7470db6b1039
+009406e0	??0CCreatureAction_PickCrop@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			ec71afaeeaad
+00940820	?IsRunnable@CAIStateGroup_VillageTaskHorn@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z	proven, copy differs			37b46e4c83f0
+00941210	?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	yes	equal	right (1)		proven			2e344502ba5f
+009432c0	?Update@CAIStateGroup_WorkAtSchool@@MAEXXZ	yes	equal	right (1)		proven			f8e55b9fa8c3
+00944470	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z ??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z -> ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PAVCTCVillage@@@Z	195729f21c8d
+00948060	?InitCreaturePosition@CAIStateGroup_GoToPub@@MAE_NXZ	yes	equal	right (2)		proven			e82492badc62
+009490d0	?GetBar@CAIStateGroup_GoToPub@@IAE_NXZ	yes	equal	right (2)		proven			e71ca7e1d154
+009498b0	?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ	yes	equal	right (4)		proven			39fcb793deea
+0094a840	?PayMoney@CAIStateGroup_GoToPub@@IAE_NXZ	yes	equal	right (1)		proven			79d5957e0df1
+0094b530	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z	yes	equal	right (1)	??_GCAnimFilterOfGroup@@UAEPAXI@Z	proven, copy differs			8116983b6a15
+0094bad0	?OnReplace@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			dedbaa365c97
+0094bb20	?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	yes	equal	right (1)		proven			d68215ccf9b8
+0094c7e0	?InitStateGroup@CAIStateGroup_GameMaster@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	yes	equal	right (1)		proven			9e40a98415ed
+0094c850	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	yes	equal	right (1)		proven			7b1642330d7b
+0094c900	?IsRunnable@CAIStateGroup_GameMaster@@MAE_NXZ	yes	equal	right (1)		proven			7b85f0e8ff27
+0094cb40	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	yes	equal	right (2)		proven			c361b7a3a3fc
+0094ce60	?OfferPlayerAGame@CAIStateGroup_GameMaster@@IAE_NXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x009812C0: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	085936d7d44d
+0094d020	?Update@CAIStateGroup_GameMaster@@MAEXXZ	yes	equal	right (1)		proven			4d557653e675
+0094d480	?Cleanup@CAIStateGroupWithBuilding_0094d480@@QAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			15800dfe2a34
+0094dac0	?IsRunnable@CAIStateGroup_RockTroll@@MAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			4b2ff4f1102f
+0094ef90	?IsRunnable@CAIStateGroup_FollowPlayer@@UAE_NXZ	yes	equal	right (1)		proven			711c01b9563c
+00952e80	?Update@CAIStateGroup_JackDragon@@MAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			22f185883c62
+009567f0	??0CCombatAction_WillEnflameInto@@QAE@AAVCThingCreatureBase@@J@Z	no				hand	compile: (57) : error C2664: 'CCombatActionBase::GetSoundPair' : cannot convert parameter 2 from 'const char [12]' to 'const CCharString &'		a7d71f9c84d3
+00956ce0	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	yes	equal	right (1)		proven			e7d890e54f1d
+00957400	??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			d3f8d9035835
+00957480	??0CCreatureAction_BriarRoseForcePush@@QAE@ABV0@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			423304b171b2
+00959a60	?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ	yes	equal	right (1)		proven			7c8d1933bcbd
+0095aa60	?IsRunnable@CAIStateGroup_HoverHornetQueenTakeDamage@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			885b25c0a3a0
+0095b5a0	?IsRunnable@CAIStateGroup_HoverHornetQueen@@UAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			dda8083bdc3c
+0095d3a0	?OnReplace@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEXXZ	yes	equal	right (1)		proven			52da6158836a
+0095d590	?IsRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAE_NXZ	no				hand	compile: (43) : error C2908: explicit specialization; 'CIntelligentPointer<T>' has already been instantiated | (47) : error C2766: explicit specialization; 'CIntelligentPointer<CThingCreatureBase>' has already been defined | (43) : error C2500: 'CIntelligentPointer<CThingCreatureBase>' : 'CBaseIntelligentPoi		8a7e035c802c
+0095e260	?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ	yes	equal	right (1)		proven			dc65d201bc39
+0095e900	?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	yes	equal	right (1)		proven			afec118beb0c
+00960f80	??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCBaseObject@@J_K@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			e2d351a9bea5
+009612f0	?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ	yes	equal	right (1)		proven			bea0b4a1bc2a
+009614a0	?IsRunnable@CAIStateGroup_BanditKingLunge@@MAE_NXZ	yes	equal	right (1)		proven			890f76a558c7
+00962c10	?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			64828d24423e
+00963640	?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			0510f137bb52
+00965320	?IsRunnable@CAIStateGroup_RecoverStealableItem@@UAE_NXZ	yes	equal	right (2)		proven			b5a8610389fe
+00966930	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			07f6ce83072a
+00967650	?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ	no				hand	compile: (51) : error C2908: explicit specialization; 'CIntelligentPointer<T>' has already been instantiated | (55) : error C2766: explicit specialization; 'CIntelligentPointer<CThingBuilding>' has already been defined | (51) : error C2500: 'CIntelligentPointer<CThingBuilding>' : 'CBaseIntelligentPointer' is		97df17e12386
+00967a20	?PutDownJug@CAIStateGroup_TavernServer@@QAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	proven, copy differs			7a20413069cd
+009683a0	?GetPaymentRequest@CAIStateGroup_TavernKeeper@@QAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			7ed0333e58d1
+00968bc0	?OnReplace@CAIStateGroup_TavernKeeper@@MAEXXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			02f50a3abc5e
+00968e00	?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			d0fc08f1056d
+0096c2e0	?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ	no				hand	compile: (131) : error C2535: 'CIntelligentPointer<CThingCreatureBase> &CIntelligentPointer<CThingCreatureBase>::operator =(const CIntelligentPointer<CThingCreatureBase> &)' : member function already defined or declared | (182) : error C2664: 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThi		4f0de2dc5103
+0096dd10	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z	yes	bytes differ from retail	right (3)	??_GCAnimFilterBase@@UAEPAXI@Z	hand	bytes differ from retail		ef5aac44d845
+0096f770	?IsRunnable@CAIStateGroup_SummonerLightningAttack@@UAE_NXZ	no				hand	compile: (110) : error C2766: explicit specialization; 'CIntelligentPointer<CThing>' has already been defined | (106) : error C2500: 'CIntelligentPointer<CThing>' : 'CBaseIntelligentPointer' is already a direct base class | (107) : error C2535: 'CIntelligentPointer<CThing>::CIntelligentPointer(CThing *)' : m		6fd7c32afdac
+00970610	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	yes	equal	right (2)		proven			dd922f908adc
+00972280	?IsRunnable@CAIStateGroup_JackOfBladesStage1@@MAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			b9f77d287410
+009723d0	?IsRunnable@CAIStateGroup_JackOfBladesStage2@@MAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			c6146480905c
+009725b0	?IsRunnable@CAIStateGroup_JackOfBladesStage3@@MAE_NXZ	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			e94e2dfc7134
+00977820	?GetBetterTeleportPos@CAIStateGroupGuildmasterMethods@@QAE_NAAVC3DVector@@@Z	yes	equal	right (1)		proven			f3532ff73e7e
+0097b900	?IsRunnable@CAIStateGroup_ScorpionKing@@MAE_NXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs			4d8291281efd
+0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z	yes	equal	right (1)		proven			f6dbf26ce53a
+00c094a0	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	no				hand	compile: (105) : error C2259: 'CSteeringTree' : cannot instantiate abstract class		d28215d617c3
+00c098c0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c098d0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c09b60	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c09b70	??1CItemList@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CItemList@@QAE@XZ -> ??1CItemList@@UAE@XZ ; 0x01210C88: __ehhandler$??1CItemList@@QAE@XZ -> __ehhandler$??1CItemList@@UAE@XZ	eb92ec44c4ee
+00c09db0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c09f30	??1CVtable_012b1c40@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b1c40@@QAE@XZ -> ??1CVtable_012b1c40@@UAE@XZ ; 0x01210CA8: __ehhandler$??1CVtable_012b1c40@@QAE@XZ -> __ehhandler$??1CVtable_012b1c40@@UAE@XZ	93eeae5131d9
+00c0a5c0	??0CVtable_012b1c40@@QAE@PAX@Z	yes	equal	right (1)		proven			f3370b8c708f
+00c0a610	??0CItemList@@QAE@J@Z	yes	equal	right (1)		proven			6d74e7971e47
+00c0a660	??0CVtable_012b1c98@@QAE@PAX@Z	yes	equal	right (1)		proven			ca7f31b8961b
+00c0a6d0	??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ	no				hand	compile: (44) : error C2259: 'COuterContainer_00c0a6d0' : cannot instantiate abstract class | (45) : error C2259: 'CInnerContainer_00c0a6d0' : cannot instantiate abstract class		3159c502a5af
+00c0ef90	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c0f040	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c0f050	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c0f060	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c0f4d0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c0f580	??1CVtable_012b2350@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b2350@@QAE@XZ -> ??1CVtable_012b2350@@UAE@XZ ; 0x012111A8: __ehhandler$??1CVtable_012b2350@@QAE@XZ -> __ehhandler$??1CVtable_012b2350@@UAE@XZ	a53a69e65837
+00c0f780	??1CVtable_012b23a0@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b23a0@@QAE@XZ -> ??1CVtable_012b23a0@@UAE@XZ ; 0x012111E8: __ehhandler$??1CVtable_012b23a0@@QAE@XZ -> __ehhandler$??1CVtable_012b23a0@@UAE@XZ	c7e55af8ee36
+00c0fdf0	??0CVtable_012b2560@@QAE@PAX@Z	yes	equal	right (1)		proven			8aba0fbb47b7
+00c0fe40	??1CVtable_012b2560@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b2560@@QAE@XZ -> ??1CVtable_012b2560@@UAE@XZ ; 0x01211288: __ehhandler$??1CVtable_012b2560@@QAE@XZ -> __ehhandler$??1CVtable_012b2560@@UAE@XZ	91756a36a6a7
+00c0fe90	??0CVtable_012b2350@@QAE@PAX@Z	yes	equal	right (1)		proven			c4f9a9a7f84e
+00c0fee0	??0CVtable_012b23a0@@QAE@PAX@Z	yes	equal	right (1)		proven			1f0523f2c52c
+00c0ff30	??0CVtable_012b23f0@@QAE@PAX@Z	yes	equal	right (1)		proven			6b779ac33879
+00c10320	??1CNavButton_00c10320@@UAE@XZ	no				hand	compile: (47) : error C2259: 'CContainerB_00c10320' : cannot instantiate abstract class | (55) : error C2039: 'First' : is not a member of 'CContainerB_00c10320' | (55) : error C2039: 'First' : is not a member of 'CContainerB_00c10320'		f9b2df9ce784
+00c10400	?RunAllItems@CItemDispatcher@@QAEXXZ	no				hand	compile: (76) : error C2259: 'CItemList' : cannot instantiate abstract class		aad21be6cda2
+00c104f0	?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	no				hand	compile: (106) : error C2259: 'CItemList' : cannot instantiate abstract class | (119) : error C2259: 'CVtable_012b1c40' : cannot instantiate abstract class		0184a5e3a533
+00c14e40	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	no				hand	compile: (74) : error C2259: 'CDiceRuleHolderA' : cannot instantiate abstract class | (75) : error C2259: 'CDiceRuleHolderB' : cannot instantiate abstract class		dffd6517deb0
+00c15150	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c15170	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c15440	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c15900	??0CVtable_012b29b0@@QAE@PAX@Z	yes	equal	right (1)		proven			7906068c07a8
+00c159a0	??0CVtable_012b28d8@@QAE@PAX@Z	yes	equal	right (1)		proven			65ba686d5645
+00c16620	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CAllocator@LHA@@UAE@XZ	583b5fbf97d1
+00c222d0	??0CSoundEventSet@@QAE@JJJ@Z	no				hand	compile: (81) : error C2259: 'CVtable_012b3ec8' : cannot instantiate abstract class | (98) : error C2259: 'CVtable_012b3ba8' : cannot instantiate abstract class | (99) : error C2259: 'CVtable_012b3860' : cannot instantiate abstract class | (100) : error C2259: 'CVtable_012b38a8' : cannot instantiate abstract		5add71585e92
+00c227b0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c227c0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c227d0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c227e0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c227f0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22e80	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22e90	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22ea0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22eb0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22ec0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22ed0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c22ee0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c24310	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c243c0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c24470	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c25230	??0CVtable_012b3ec8@@QAE@PAX@Z	yes	equal	right (1)		proven			5da9ef962b83
+00c252d0	??0CVtable_012b3f10@@QAE@PAX@Z	yes	equal	right (1)		proven			4b595832ed25
+00c25370	??0CVtable_012b3f58@@QAE@PAX@Z	yes	equal	right (1)		proven			6e89890ebf64
+00c25410	??0CVtable_012b3ac8@@QAE@PAX@Z	yes	equal	right (1)		proven			8c4511e9ca3d
+00c25460	??0CVtable_012b3b10@@QAE@PAX@Z	yes	equal	right (1)		proven			8dc26eb67399
+00c254b0	??0CVtable_012b3b58@@QAE@PAX@Z	yes	equal	right (1)		proven			fb4e3ecac18b
+00c25500	??0CVtable_012b3ba8@@QAE@PAX@Z	yes	equal	right (1)		proven			af7acbba4eb9
+00c25550	??0CVtable_012b3860@@QAE@PAX@Z	yes	equal	right (1)		proven			47a0462b167a
+00c255a0	??0CVtable_012b38a8@@QAE@PAX@Z	yes	equal	right (1)		proven			381ec4c53d00
+00c255f0	??0CVtable_012b38f0@@QAE@PAX@Z	yes	equal	right (1)		proven			89b0a9f47add
+00c2a8c0	??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z	no				hand	compile: (34) : error C2259: 'CContainerA_00c2a8c0' : cannot instantiate abstract class | (35) : error C2259: 'CContainerB_00c2a8c0' : cannot instantiate abstract class | (36) : error C2259: 'CContainerC_00c2a8c0' : cannot instantiate abstract class | (37) : error C2259: 'CContainerD_00c2a8c0' : cannot insta		1eb2f67fa718
+00c2aca0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2acb0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2acd0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2ace0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2acf0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2b170	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2b8f0	??0CVtable_012b4460@@QAE@PAX@Z	yes	equal	right (1)		proven			9370b00ebee8
+00c2b990	??0CVtable_012b4268@@QAE@PAX@Z	yes	equal	right (1)		proven			71863e7e9d78
+00c2b9e0	??0CVtable_012b42b0@@QAE@PAX@Z	yes	equal	right (1)		proven			9e206edaa24d
+00c2ba30	??0CVtable_012b42f8@@QAE@PAX@Z	yes	equal	right (1)		proven			46937c3e9151
+00c2bd90	??0CTCDiceGame_00c2bd90@@QAE@PAX@Z	no				hand	compile: (42) : error C2259: 'CContainerA_00c2bd90' : cannot instantiate abstract class | (43) : error C2259: 'CContainerB_00c2bd90' : cannot instantiate abstract class		9264e2ee2a64
+00c2bfa0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2c0c0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2c480	??0CVtable_012b45e8@@QAE@PAX@Z	yes	equal	right (1)		proven			e95ec9594a6a
+00c2c520	??0CVtable_012b4510@@QAE@PAX@Z	yes	equal	right (1)		proven			42b8c5a43660
+00c2cfe0	??0CVtable_012b46b8@@QAE@PAX@Z	yes	equal	right (1)		proven			fbd87ef35337
+00c2f970	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2fbc0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c2fe10	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c302b0	??1CVtable_012b4b48@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b4b48@@QAE@XZ -> ??1CVtable_012b4b48@@UAE@XZ ; 0x01213DD8: __ehhandler$??1CVtable_012b4b48@@QAE@XZ -> __ehhandler$??1CVtable_012b4b48@@UAE@XZ	12519e5cd7a1
+00c30300	??1CVtable_012b4b90@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b4b90@@QAE@XZ -> ??1CVtable_012b4b90@@UAE@XZ ; 0x01213DF8: __ehhandler$??1CVtable_012b4b90@@QAE@XZ -> __ehhandler$??1CVtable_012b4b90@@UAE@XZ	0a15f0ee70cd
+00c30350	??1CVtable_012b4bd8@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CVtable_012b4bd8@@QAE@XZ -> ??1CVtable_012b4bd8@@UAE@XZ ; 0x01213E18: __ehhandler$??1CVtable_012b4bd8@@QAE@XZ -> __ehhandler$??1CVtable_012b4bd8@@UAE@XZ	979ce13cfb38
+00c30400	??0CVtable_012b4b48@@QAE@PAX@Z	yes	equal	right (1)		proven			a69e2f7ad999
+00c30450	??0CVtable_012b4b90@@QAE@PAX@Z	yes	equal	right (1)		proven			3ca0f8fd8e18
+00c304a0	??0CVtable_012b4bd8@@QAE@PAX@Z	yes	equal	right (1)		proven			86fce93bb050
+00c304f0	??0CTypedContainer_00c304f0@@QAE@XZ	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		c683e6fd242c
+00c30550	??1CTypedContainer_00c30550@@QAE@XZ	yes	own function gone: ??1CTypedContainer_00c30550@@QAE@XZ	right (1)		hand	own function gone: ??1CTypedContainer_00c30550@@QAE@XZ		40d19631079e
+00c305e0	??0CTypedContainer_00c305e0@@QAE@XZ	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		7a007ba79ed0
+00c30640	??1CTypedContainer_00c30640@@QAE@XZ	yes	own function gone: ??1CTypedContainer_00c30640@@QAE@XZ	right (1)		hand	own function gone: ??1CTypedContainer_00c30640@@QAE@XZ		25211fb8cc76
+00c306d0	??0CTypedContainer_00c306d0@@QAE@XZ	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		4baf3a1ae99c
+00c30730	??1CTypedContainer_00c30730@@QAE@XZ	yes	own function gone: ??1CTypedContainer_00c30730@@QAE@XZ	right (1)		hand	own function gone: ??1CTypedContainer_00c30730@@QAE@XZ		6374475ae3de
+00c308f0	??0CThingGraphicByPassFlagState@@QAE@XZ	yes	equal	right (1)		proven			0efc974fb562
+00c30bd0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c30dd0	??0CVtable_012b4cc0@@QAE@PAX@Z	yes	equal	right (1)		proven			410e82106799
+00c368b0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c36ab0	??0CVtable_012b5180@@QAE@PAX@Z	yes	equal	right (1)		proven			836f996b19e0
+00c372c0	??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z	no				hand	compile: (64) : error C2259: 'CContainer_00c372c0' : cannot instantiate abstract class		674ac337ac77
+00c37460	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c37720	??0CVtable_012b51f0@@QAE@PAX@Z	yes	equal	right (1)		proven			9d9a28e07d3d
+00c38060	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c38260	??0CVtable_012b5328@@QAE@PAX@Z	yes	equal	right (1)		proven			a2ceacc1173c
+00c3abf0	??0CSubPrimitiveList_00c3abf0@@QAE@XZ	yes	equal	right (1)		proven			cc4cc4a59443
+00c3ade0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c3aff0	??0CVtable_012b5578@@QAE@PAX@Z	yes	equal	right (1)		proven			16830c199e18
+00c3b180	??0CSubPrimitiveList_00c3b180@@QAE@XZ	yes	equal	right (1)		proven			39d93c8999ac
+00c3b370	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c3b580	??0CVtable_012b5650@@QAE@PAX@Z	yes	equal	right (1)		proven			e48a0b8f6b7d
+00c45210	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c452c0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c45660	??0CVtable_012b7ca0@@QAE@PAX@Z	yes	equal	right (1)		proven			92cf923ce783
+00c45700	??0CVtable_012b7ce8@@QAE@PAX@Z	yes	equal	right (1)		proven			40d02c8136b8
+00c46860	??1CVarState_00c37050@@QAE@XZ	no				hand	compile: (80) : error C2259: 'PKCTRList<T>' : cannot instantiate abstract class		be2dbb24d8b4
+00c469c0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c46ae0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c46ce0	??0CVtable_012b7df8@@QAE@PAX@Z	yes	equal	right (1)		proven			ed8a96cde6d6
+00c47340	??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z	no				hand	compile: (53) : error C2259: 'CContainerA_00c47340' : cannot instantiate abstract class | (54) : error C2259: 'CContainerB_00c47340' : cannot instantiate abstract class		915124fa063c
+00c47820	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c478d0	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CTypedListBase@@UAE@XZ	2ff488d893fe
+00c47d10	??0CVtable_012b7f88@@QAE@PAX@Z	yes	equal	right (1)		proven			c7b1031f783b
+00c47db0	??0CVtable_012b7fd0@@QAE@PAX@Z	yes	equal	right (1)		proven			74555571318d
+01224100	_$E1	yes	equal	right (1)		proven			b03ab38e3d1a
+012243d0	_$E1	yes	equal	right (2)		proven			e4f9fcf2fa05

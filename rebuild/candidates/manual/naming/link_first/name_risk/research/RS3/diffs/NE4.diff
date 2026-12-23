@@ -1,0 +1,425 @@
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c098c0.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c098c0.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c098d0.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c098d0.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c09b60.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c09b60.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c09db0.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c09db0.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CVtable012b1c98_CVtable012b1c98_00c0a660.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b1c98_CVtable012b1c98_00c0a660.cpp
+@@ -19,21 +19,28 @@
+ // receives the member's address; the base's empty inline destructor emits no code but gives the
+ // frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+ // base's own vtable store is dead and dropped.
+-struct CVtable_012b1c98_Base {
+-    virtual void v00();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase() { }                                                                 // slot 4  0x00C09890
++public:
++    
+     CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b1c98_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b1c98_Base() { }
++    CTypedListBase(CMember_00c194f0* value) : m_pValue(value) { }
++    
+ };
+ 
+-struct CVtable_012b1c98 : CVtable_012b1c98_Base {
++struct CVtable_012b1c98 : CTypedListBase {
+     CMember_00c194f0 m_value;                        // +0x8
+     virtual void v00();
+     CVtable_012b1c98(void* argument);
+ };
+ 
+ CVtable_012b1c98::CVtable_012b1c98(void* argument)
+-    : CVtable_012b1c98_Base(&m_value)
++    : CTypedListBase(&m_value)
+     , m_value(argument)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c0ef90.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c0ef90.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c0f040.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c0f040.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c0f050.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c0f050.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c0f060.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c0f060.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c0f4d0.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c0f4d0.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CVtable012b23f0_CVtable012b23f0_00c0ff30.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b23f0_CVtable012b23f0_00c0ff30.cpp
+@@ -19,21 +19,28 @@
+ // receives the member's address; the base's empty inline destructor emits no code but gives the
+ // frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+ // base's own vtable store is dead and dropped.
+-struct CVtable_012b23f0_Base {
+-    virtual void v00();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase() { }                                                                 // slot 4  0x00C09890
++public:
++    
+     CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b23f0_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b23f0_Base() { }
++    CTypedListBase(CMember_00c194f0* value) : m_pValue(value) { }
++    
+ };
+ 
+-struct CVtable_012b23f0 : CVtable_012b23f0_Base {
++struct CVtable_012b23f0 : CTypedListBase {
+     CMember_00c194f0 m_value;                        // +0x8
+     virtual void v00();
+     CVtable_012b23f0(void* argument);
+ };
+ 
+ CVtable_012b23f0::CVtable_012b23f0(void* argument)
+-    : CVtable_012b23f0_Base(&m_value)
++    : CTypedListBase(&m_value)
+     , m_value(argument)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c15150.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c15150.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c15170.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c15170.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c15440.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c15440.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase();                                                                 // slot 4  0x00C09890
+ };
+-T::~T() {}
+\ No newline at end of file
++CTypedListBase::~CTypedListBase() {}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CVtable012b29b0_CVtable012b29b0_00c15900.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b29b0_CVtable012b29b0_00c15900.cpp
+@@ -19,21 +19,28 @@
+ // receives the member's address; the base's empty inline destructor emits no code but gives the
+ // frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+ // base's own vtable store is dead and dropped.
+-struct CVtable_012b29b0_Base {
+-    virtual void v00();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase() { }                                                                 // slot 4  0x00C09890
++public:
++    
+     CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b29b0_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b29b0_Base() { }
++    CTypedListBase(CMember_00c194f0* value) : m_pValue(value) { }
++    
+ };
+ 
+-struct CVtable_012b29b0 : CVtable_012b29b0_Base {
++struct CVtable_012b29b0 : CTypedListBase {
+     CMember_00c194f0 m_value;                        // +0x8
+     virtual void v00();
+     CVtable_012b29b0(void* argument);
+ };
+ 
+ CVtable_012b29b0::CVtable_012b29b0(void* argument)
+-    : CVtable_012b29b0_Base(&m_value)
++    : CTypedListBase(&m_value)
+     , m_value(argument)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CVtable012b28d8_CVtable012b28d8_00c159a0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b28d8_CVtable012b28d8_00c159a0.cpp
+@@ -19,21 +19,28 @@
+ // receives the member's address; the base's empty inline destructor emits no code but gives the
+ // frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+ // base's own vtable store is dead and dropped.
+-struct CVtable_012b28d8_Base {
+-    virtual void v00();
++struct CTypedListBase {
++public:
++    virtual int IsEqual(const void* a, const void* b) const = 0;                               // slot 0
++    virtual int IsLess(const void* a, const void* b) const = 0;                                // slot 1
++    virtual int IsKeyEqual(const void* key, const void* item) const = 0;                       // slot 2
++    virtual int IsKeyLess(const void* key, const void* item) const = 0;                        // slot 3
++    virtual ~CTypedListBase() { }                                                                 // slot 4  0x00C09890
++public:
++    
+     CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b28d8_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b28d8_Base() { }
++    CTypedListBase(CMember_00c194f0* value) : m_pValue(value) { }
++    
+ };
+ 
+-struct CVtable_012b28d8 : CVtable_012b28d8_Base {
++struct CVtable_012b28d8 : CTypedListBase {
+     CMember_00c194f0 m_value;                        // +0x8
+     virtual void v00();
+     CVtable_012b28d8(void* argument);
+ };
+ 
+ CVtable_012b28d8::CVtable_012b28d8(void* argument)
+-    : CVtable_012b28d8_Base(&m_value)
++    : CTypedListBase(&m_value)
+     , m_value(argument)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c16620.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c16620.cpp
+@@ -2,8 +2,12 @@
+ // Leaf: ??1T@@QAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++namespace LHA {
++struct CAllocator {
++public:
++    virtual ~CAllocator();                                                                     // slot 0  0x00A3E290
++    virtual void *Malloc(unsigned int) = 0;                                                    // slot 1
++    virtual void Free(void *) = 0;                                                             // slot 2
+ };
+-T::~T() {}
+\ No newline at end of file
++} using LHA::CAllocator;
++CAllocator::~CAllocator() {}
+\ No newline at end of file

@@ -1,0 +1,444 @@
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToDecapitation_CCombatActionGenericResponseToDecapitation_0066a560.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToDecapitation_CCombatActionGenericResponseToDecapitation_0066a560.cpp
+@@ -13,14 +13,30 @@
+     long m_second;
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+-class CCombatActionBase {
+-public:
+-    virtual void v00();
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureActionBase;
++
+ class CCombatAction_GenericResponseToDecapitation : public CCombatActionBase {
+ public:
+-    virtual void v00();
++    virtual ~CCombatAction_GenericResponseToDecapitation() { }                                    // slot 0  0x0066A710
++    virtual void FinishAction();                                                               // slot 4  0x00865E20
++private:
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x0066A780
++public:
++    virtual void Initialise();                                                                 // slot 12  0x00867010
++public:
++    
+     CCombatAction_GenericResponseToDecapitation(CThingCreatureBase& owner);
+ };
+ CCombatAction_GenericResponseToDecapitation::CCombatAction_GenericResponseToDecapitation(CThingCreatureBase& owner)
+--- a/rebuild/src/compiled/00/66/CCombatActionGenericResponseToDrain_CCombatActionGenericResponseToDrain_0066a690.cpp
++++ b/rebuild/src/compiled/00/66/CCombatActionGenericResponseToDrain_CCombatActionGenericResponseToDrain_0066a690.cpp
+@@ -19,17 +19,31 @@
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+ 
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureActionBase;
+ 
+ class CCombatAction_GenericResponseToDrain : public CCombatActionBase { public:
+-    virtual void v00();
++    virtual ~CCombatAction_GenericResponseToDrain() { }                                           // slot 0  0x0066A760
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x0066A880
++    virtual void Initialise();                                                                 // slot 12  0x008676A0
++    virtual bool IsAbleToBeAttacked() const;                                                   // slot 47  0x0066A6D0
++public:
++    
+     CCombatAction_GenericResponseToDrain(CThingCreatureBase& owner, CThing& thing);
+ };
+ 
+ CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 250, CSoundPair())
++    : CCombatActionBase(owner, thing, 250, CSoundPair())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0.cpp
++++ b/rebuild/src/compiled/00/69/CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0.cpp
+@@ -19,14 +19,27 @@
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+ 
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureActionBase;
+ 
+ class CCombatAction_GenericBreakOffDrain : public CCombatActionBase { public:
+-    virtual void v00();
++    virtual ~CCombatAction_GenericBreakOffDrain() { }                                             // slot 0  0x00690E10
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x00690E30
++    virtual void Initialise();                                                                 // slot 12  0x00867820
++    virtual bool IsAbleToBeAttacked() const;                                                   // slot 47  0x00690DF0
++public:
++    
+     CCombatAction_GenericBreakOffDrain(CThingCreatureBase& owner);
+ };
+ 
+--- a/rebuild/src/compiled/00/85/CCombatActionControlledStrafeJump_CCombatActionControlledStrafeJump_0085c360.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionControlledStrafeJump_CCombatActionControlledStrafeJump_0085c360.cpp
+@@ -8,11 +8,19 @@
+ // the retail CCombatActionBase is 0x18 bytes narrower, so the header's offsets do not apply here and a
+ // local model is used). The facings copy word by word through eax/ecx/edx, the shape of separate
+ // scalar members (a struct member would copy through `lea` base registers).
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(const CCombatActionBase& other);   // 0x0062F3B0
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureActionBase;
+ 
+ class CCombatAction_ControlledStrafeJump : public CCombatActionBase { public:   // vtable 0x01276974; sizeof 0x130
+     float RequiredFacing_X;                 // +0x114 C3DVector RequiredFacing
+@@ -22,7 +30,17 @@
+     float OriginalFacing_Y;                 // +0x124
+     float OriginalFacing_Z;                 // +0x128
+     bool AddedRollMode;                     // +0x12c
+-    virtual void v00();
++public:
++    virtual ~CCombatAction_ControlledStrafeJump() { }                                             // slot 0  0x0085C310
++    virtual void FinishAction();                                                               // slot 4  0x0085C120
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x0085C330
++    virtual void Initialise();                                                                 // slot 12  0x0085BD70
++    virtual bool IsOverrideableByActionOfSamePriority() const;                                 // slot 24  0x0085BD60
++    virtual void FrameUpdate();                                                                // slot 56  0x0085C0B0
++    virtual bool IsToFaceTarget() const;                                                       // slot 73  0x0085C2F0
++    virtual float GetIsToFaceTargetCone() const;                                               // slot 78  0x0085C300
++public:
++    
+     CCombatAction_ControlledStrafeJump(const CCombatAction_ControlledStrafeJump& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_00867950.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_00867950.cpp
+@@ -16,18 +16,41 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    protected: CCombatActionBase(long actionCode); public:         // 0x00857E40
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class C3DVector;
+ 
+ class CCombatAction_GenericStrikeResponseBase : public CCombatActionBase { public:
+     CIntelligentPointer<const CThing> PAttacker;              // +0x114
+     unsigned char _pad[0x135 - 0x11c];          // +0x11c
+     bool m_respondToStrike;                     // +0x135
+-    virtual void v00();                         // own vtable 0x01264734
++public:
++    virtual ~CCombatAction_GenericStrikeResponseBase();                                        // slot 0  0x006F84A0
++    virtual void FinishAction();                                                               // slot 4  0x008663D0
++    virtual long GetAnimationTransitionInTime() const;                                         // slot 8  0x006F56B0
++    virtual void Initialise();                                                                 // slot 12  0x00865F40
++    virtual bool IsOverrideableByActionOfSamePriority() const;                                 // slot 24  0x00865E70
++    virtual bool IsActionReadyForInterruption() const;                                         // slot 27  0x00865CF0
++    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;                               // slot 33  0x00865B50
++    virtual void SetHitter(const CThing &);                                                    // slot 40  0x006F5720
++    virtual void SetHitDirection(C3DVector);                                                   // slot 41  0x006F56C0
++    virtual void SetHitPosition(C3DVector);                                                    // slot 42  0x006F56E0
++    virtual bool IsToCauseRecoil() const;                                                      // slot 46  0x00865E00
++    virtual void FrameUpdate();                                                                // slot 56  0x00865C20
++protected:
++    virtual bool IsUsingAnimationMovement() const;                                             // slot 57  0x006F5700
++public:
++    
+     CCombatAction_GenericStrikeResponseBase();
+ };
+ 
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
+@@ -60,21 +60,41 @@
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+ 
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-    unsigned char _body[0x120 - 4];
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class C3DVector;
++class CCreatureActionBase;
+ 
+ class CCombatAction_KickThingOnGround : public CCombatActionBase { public:
++    unsigned char _pad_0x114[0xc];   // the base ends at 0x114
+     C3DVector KickVector;                       // +0x120
+     float KickValue;                            // +0x12c
+-    virtual void v00();
++public:
++    virtual ~CCombatAction_KickThingOnGround() { }                                                // slot 0  0x00880080
++    virtual void PerformAction();                                                              // slot 3  0x0087F3A0
++    virtual void FinishAction();                                                               // slot 4  0x0087EBD0
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x008800F0
++    virtual void Initialise();                                                                 // slot 12  0x0087E860
++    virtual C3DVector GetNextPos() const;                                                      // slot 70  0x0087E770
++    virtual bool IsToPerformActionOnStrike() const;                                            // slot 76  0x00880020
++    virtual bool IsToHitProneThings() const;                                                   // slot 77  0x00880030
++public:
++    
+     CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& target);
+ };
+ 
+ CCombatAction_KickThingOnGround::CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& target)
+-    : CCombatActionBase(&creature, &target, 150, CSoundPair())
++    : CCombatActionBase(creature, target, 150, CSoundPair())
+ {
+     KickVector = (target.m_pPhysics->m_current - target.m_pPhysics->m_previous)
+                + (creature.m_pPhysics->m_current - creature.m_pPhysics->m_previous);
+--- a/rebuild/src/compiled/00/87/CCombatActionStabThing_CCombatActionStabThing_0087fdf0.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionStabThing_CCombatActionStabThing_0087fdf0.cpp
+@@ -20,20 +20,38 @@
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+ 
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-public:
+-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class C3DVector;
++class CCreatureActionBase;
+ 
+ class CCombatAction_StabThing : public CCombatActionBase { public:
+-    virtual void v00();
++    virtual ~CCombatAction_StabThing() { }                                                        // slot 0  0x008800A0
++    virtual void PerformAction();                                                              // slot 3  0x0087EE70
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x00880190
++    virtual void Initialise();                                                                 // slot 12  0x0087ECB0
++    virtual bool IsToCauseRecoil() const;                                                      // slot 46  0x00880060
++    virtual bool IsAbleToBeAttacked() const;                                                   // slot 47  0x00880070
++    virtual C3DVector GetNextPos() const;                                                      // slot 70  0x0087ED70
++    virtual bool IsUsingActionMovement() const;                                                // slot 81  0x00880040
++    virtual bool IsToRetainSafeDistance() const;                                               // slot 82  0x00880050
++public:
++    
+     CCombatAction_StabThing(CThingCreatureBase& owner, CThing& thing);   // Ego_r / FableWin signature (references; plan 3 kit S2_03)
+ };
+ 
+ CCombatAction_StabThing::CCombatAction_StabThing(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 150, CSoundPair())
++    : CCombatActionBase(owner, thing, 150, CSoundPair())
+ {
+     {
+         CCharString name("STRIKE_STEALTH_STAB_BODY", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+--- a/rebuild/src/compiled/00/88/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_00880120.cpp
++++ b/rebuild/src/compiled/00/88/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_00880120.cpp
+@@ -8,11 +8,20 @@
+ // (sizeof 0x148) places the same members 0x18 bytes higher because the retail CCombatActionBase is
+ // 0x18 bytes narrower, so a local model is used. The vectors copy word by word through eax/ecx/edx,
+ // the shape of separate scalar members (a struct member would copy through `lea` base registers).
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(const CCombatActionBase& other);   // 0x0062F3B0
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class C3DVector;
++class CCreatureActionBase;
+ 
+ class CCombatAction_KickThingOnGround : public CCombatActionBase { public:   // vtable 0x01277D3C; sizeof 0x130
+     float MoveToPos_X;                      // +0x114 C3DVector MoveToPos
+@@ -22,7 +31,17 @@
+     float Movement_Y;                       // +0x124
+     float Movement_Z;                       // +0x128
+     float MaxRunningSpeed;                  // +0x12c
+-    virtual void v00();
++public:
++    virtual ~CCombatAction_KickThingOnGround() { }                                                // slot 0  0x00880080
++    virtual void PerformAction();                                                              // slot 3  0x0087F3A0
++    virtual void FinishAction();                                                               // slot 4  0x0087EBD0
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x008800F0
++    virtual void Initialise();                                                                 // slot 12  0x0087E860
++    virtual C3DVector GetNextPos() const;                                                      // slot 70  0x0087E770
++    virtual bool IsToPerformActionOnStrike() const;                                            // slot 76  0x00880020
++    virtual bool IsToHitProneThings() const;                                                   // slot 77  0x00880030
++public:
++    
+     CCombatAction_KickThingOnGround(const CCombatAction_KickThingOnGround& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/88/CCombatActionStabThing_CCombatActionStabThing_008801c0.cpp
++++ b/rebuild/src/compiled/00/88/CCombatActionStabThing_CCombatActionStabThing_008801c0.cpp
+@@ -8,17 +8,37 @@
+ // this class's vtable (0x01277E84, rtti-vtables.tsv) is installed and the 3 trailing dword
+ // members are copied in declaration order; `this` is returned. Member types are not
+ // recoverable beyond their size (`long`). One of 11 bodies of this shape.
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x110];
+-    CCombatActionBase(const CCombatActionBase& other);     // 0x0062F3B0
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class C3DVector;
++class CCreatureActionBase;
+ 
+ class CCombatAction_StabThing : public CCombatActionBase { public:
+     long m_114;                         // +0x114
+     long m_118;                         // +0x118
+     long m_11c;                         // +0x11c
+-    virtual void v00();
++public:
++    virtual ~CCombatAction_StabThing() { }                                                        // slot 0  0x008800A0
++    virtual void PerformAction();                                                              // slot 3  0x0087EE70
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x00880190
++    virtual void Initialise();                                                                 // slot 12  0x0087ECB0
++    virtual bool IsToCauseRecoil() const;                                                      // slot 46  0x00880060
++    virtual bool IsAbleToBeAttacked() const;                                                   // slot 47  0x00880070
++    virtual C3DVector GetNextPos() const;                                                      // slot 70  0x0087ED70
++    virtual bool IsUsingActionMovement() const;                                                // slot 81  0x00880040
++    virtual bool IsToRetainSafeDistance() const;                                               // slot 82  0x00880050
++public:
++    
+     CCombatAction_StabThing(const CCombatAction_StabThing& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/8e/CCombatActionRecoverFromDazed_CCombatActionRecoverFromDazed_008e43a0.cpp
++++ b/rebuild/src/compiled/00/8e/CCombatActionRecoverFromDazed_CCombatActionRecoverFromDazed_008e43a0.cpp
+@@ -20,16 +20,27 @@
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+ 
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-public:
+-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
+-};
++#define FABLE_RETAIL_LEADER_INITIALISE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
++class CThing;
++class CThingCreatureBase;
++class CAnimationEntry;
++class CSoundPair;
++enum EActionRegisteredType;
++#include "engine/CBaseObject.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureActionBase;
+ 
+ class CCombatAction_RecoverFromDazed : public CCombatActionBase { public:
+-    virtual void v00();
++    virtual ~CCombatAction_RecoverFromDazed() { }                                                 // slot 0  0x008E4BE0
++    virtual CCreatureActionBase *Clone() const;                                                // slot 11  0x008E4E00
++    virtual void Initialise();                                                                 // slot 12  0x008ED8C0
++    virtual bool IsOverrideableByActionOfSamePriority() const;                                 // slot 24  0x008E4400
++public:
++    
+     CCombatAction_RecoverFromDazed(CThingCreatureBase& owner);
+ };
+ 

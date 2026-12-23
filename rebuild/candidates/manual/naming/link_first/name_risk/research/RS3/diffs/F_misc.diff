@@ -1,0 +1,522 @@
+--- a/rebuild/src/compiled/00/57/CTCInventoryExperience_CTCInventoryExperience_0057846f.cpp
++++ b/rebuild/src/compiled/00/57/CTCInventoryExperience_CTCInventoryExperience_0057846f.cpp
+@@ -83,10 +83,17 @@
+     unsigned char _pad_0x18[0x118];
+ };
+ }
++class CWideString;
++enum EPlayerMode;
++namespace NHeroInformationScreens { enum EScreenType; }
+ namespace NHeroInformationScreens {
+ class CBase {                                                 // vtable 0x0123A3E0
+ public:
+-    virtual ~CBase() { }
++    virtual CWideString GetScreenName() const = 0;                                             // slot 0
++    virtual EPlayerMode GetPlayerMode() const = 0;                                             // slot 1
++    virtual NHeroInformationScreens::EScreenType GetScreenType() const = 0;                    // slot 2
++    virtual bool IsInventoryScreen() const;                                                    // slot 3  0x004D2E41
++    ~CBase() { }
+ };
+ }
+ class CTCInventoryExperience : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
+@@ -68,10 +68,17 @@
+     virtual ~CTCInventoryBase();                     // 0x005C00A0
+ };
+ }
++class CWideString;
++enum EPlayerMode;
++namespace NHeroInformationScreens { enum EScreenType; }
+ namespace NHeroInformationScreens {
+ class CBase { public:                                       // vtable 0x0123A3E0
+-    virtual void v00();
+-    virtual ~CBase() {}
++public:
++    virtual CWideString GetScreenName() const = 0;                                             // slot 0
++    virtual EPlayerMode GetPlayerMode() const = 0;                                             // slot 1
++    virtual NHeroInformationScreens::EScreenType GetScreenType() const = 0;                    // slot 2
++    virtual bool IsInventoryScreen() const;                                                    // slot 3  0x004D2E41
++    ~CBase() {}
+ };
+ }
+ 
+--- a/rebuild/src/compiled/00/61/CTCInventoryQuests_CTCInventoryQuests_0061a500.cpp
++++ b/rebuild/src/compiled/00/61/CTCInventoryQuests_CTCInventoryQuests_0061a500.cpp
+@@ -151,10 +151,17 @@
+     unsigned char _pad_0x18[0x118];
+ };
+ }
++class CWideString;
++enum EPlayerMode;
++namespace NHeroInformationScreens { enum EScreenType; }
+ namespace NHeroInformationScreens {
+ class CBase {                                                 // vtable 0x0123A3E0
+ public:
+-    virtual ~CBase() { }
++    virtual CWideString GetScreenName() const = 0;                                             // slot 0
++    virtual EPlayerMode GetPlayerMode() const = 0;                                             // slot 1
++    virtual NHeroInformationScreens::EScreenType GetScreenType() const = 0;                    // slot 2
++    virtual bool IsInventoryScreen() const;                                                    // slot 3  0x004D2E41
++    ~CBase() { }
+ };
+ }
+ class CTCInventoryQuests : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp
+@@ -19,14 +19,21 @@
+     CRetailVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
+ };
+ 
++class C2DVector;
++class CEnginePrimitivePrepareInfo;
++class CGraphicDataBank;
++class CRGBColour;
+ namespace NPlayerGui {
+ 
+ class CStatBase {
+ public:
+     CStatBase(CPlayerGuiDef* guiDef);
+-    virtual ~CStatBase();
++public:
++    virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo &, const CGraphicDataBank &, const C2DVector &, const C2DVector &, const CRGBColour &, unsigned char, bool) = 0; // slot 0
++    virtual void ClearPrimitiveHandles() = 0;                                                  // slot 1
++public:
+ 
+-    CPlayerGuiDef*                          GuiDef;                      // +0x04
++CPlayerGuiDef*                          GuiDef;                      // +0x04
+     bool                                    ValueInitialised;            // +0x08
+     float                                   CurrentValue;                // +0x0C
+     float                                   OldValue;                    // +0x10
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp
+@@ -30,7 +30,11 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +46,7 @@
+ class CDrawProjectileTargetingCentre : public CDrawBase {                            // vtable 0x0125A600
+ public:
+     CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawProjectileTargetingCentre::CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp
+@@ -30,7 +30,11 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +46,7 @@
+ class CDrawCombatMultiplier : public CDrawBase {                            // vtable 0x0125A624
+ public:
+     CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawCombatMultiplier::CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp
+@@ -18,16 +18,20 @@
+ 
+ namespace NPlayerGui {
+ 
+-
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawScreenFade : public CDrawBase { public:               // vtable 0x0125A640
+-    virtual void v00();
++
++public:
++    
+     bool DrawnFullFadeOut;                         // +0x28
+     CDrawScreenFade(CPlayerGui* gui, void* drawList);
+ };
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp
+@@ -30,7 +30,11 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +46,7 @@
+ class CDrawLetterBoxBlackBars : public CDrawBase {                            // vtable 0x0125A64C
+ public:
+     CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawLetterBoxBlackBars::CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp
+@@ -30,7 +30,11 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +46,7 @@
+ class CDrawBettingHUD : public CDrawBase {                            // vtable 0x0125A658
+ public:
+     CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawBettingHUD::CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp
+@@ -30,7 +30,11 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +46,7 @@
+ class CDrawExperience : public CDrawBase {                            // vtable 0x0125A664
+ public:
+     CDrawExperience(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawExperience::CDrawExperience(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp
+@@ -29,14 +29,19 @@
+ namespace NPlayerGui {
+ 
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawPerceivers : public CDrawBase { public:               // vtable 0x0125A670
+-    virtual void v00();
++
++public:
++    
+     long  m_counterA;                              // +0x28
+     long  m_counterB;                              // +0x2c
+     float m_progress;                              // +0x30
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp
+@@ -39,7 +39,6 @@
+ 
+ namespace NPlayerGui {
+ 
+-
+ struct CRetailVectorVector {                       // VC6 Dinkumware vector<C2DVector>: three words
+     void* m_pFirst;
+     void* m_pLast;
+@@ -47,21 +46,25 @@
+     CRetailVectorVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+ };
+ 
+-
+ struct CFadeInFadeOutBase {
+     unsigned char _body[0x1c];
+     CFadeInFadeOutBase();                          // 0x00436560
+ };
+ 
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawGuildSeal : public CDrawBase { public:                // vtable 0x0125A6BC
+-    virtual void v00();
++
++public:
++    
+     bool                Enabled;                   // +0x28
+     bool                ReadyToLevelUp;            // +0x29
+     unsigned char       FlashAlpha;                // +0x2a
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e.cpp
+@@ -53,6 +53,12 @@
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
++class CAbilityButtonGuiDef;
++class CEnginePrimitivePrepareInfo;
++class CExpressionDef;
++namespace std { template<class,class> class vector; }
++namespace std { template<class> class allocator; }
++template<class> class CDefPointer;
+ namespace NPlayerGui {
+ 
+ struct CRetailHandleVector {                       // VC6 Dinkumware vector<CEnginePrimitiveHandle>: three words
+@@ -71,13 +77,27 @@
+ };
+ 
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     unsigned char _body[0x28 - 4];                 // +0x04 .. +0x28 (GUI pointers, Drawing, PrimitiveHandles)
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+ };
+ 
+ class CDrawAbilityButtons : public CDrawBase { public:           // vtable 0x0125A6C8
+-    virtual void v00();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644FFC
++    virtual void Draw(const CEnginePrimitivePrepareInfo &);                                    // slot 2  0x00651B04
++protected:
++    virtual long GetAssignableSpecialMoveIndexForButtonDef(const CAbilityButtonGuiDef &) const; // slot 3  0x00643FC8
++    virtual void DrawAbilityList(const CEnginePrimitivePrepareInfo &, float);                  // slot 4  0x0064DB2B
++    virtual void GetAbilityButtonMapping(std::vector<long,std::allocator<long> > &);           // slot 5  0x0064D593
++    virtual void GetAbilityPositionMapping(std::vector<long,std::allocator<long> > &);         // slot 6  0x0064D5E1
++    virtual void DrawExpressionList(const CEnginePrimitivePrepareInfo &, float);               // slot 7  0x006571B4
++    virtual void DrawExpressionButton(const CEnginePrimitivePrepareInfo &, std::vector<CDefPointer<CExpressionDef const >,std::allocator<CDefPointer<CExpressionDef const > > > &, long, long, long, float); // slot 8  0x006571B7
++public:
++    
+     long                   Columns;                        // +0x28
+     CEnginePrimitiveHandle BackgroundPrimitiveHandle;      // +0x2c
+     CEnginePrimitiveHandle InteractBorderPrimitiveHandle;  // +0x34
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp
+@@ -30,7 +30,11 @@
+ class CDrawBase {
+ public:
+     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+-    virtual void Draw();
++public:
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     CPlayerGui*   PlayerGui;                                  // +0x04
+     void*         PlayerManager;                              // +0x08
+     void*         World;                                      // +0x0C
+@@ -42,7 +46,7 @@
+ class CDrawWorldTime : public CDrawBase {                            // vtable 0x0125A72C
+ public:
+     CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+-    virtual void Draw();
++
+ };
+ CDrawWorldTime::CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+     : CDrawBase(gui, drawList)
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp
+@@ -19,9 +19,11 @@
+ 
+ namespace NPlayerGui {
+ 
+-
+ class CDrawBase { public:
+-    virtual void v00();
++    virtual void ClearPrimitivesIfNecessary();                                                 // slot 0  0x00644627
++    virtual void ClearPrimitives();                                                            // slot 1  0x00442760
++public:
++    
+     unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c: the cached GUI pointers and the drawing flag
+     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
+     CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
+@@ -34,7 +36,9 @@
+ };
+ 
+ class CDrawMouseCursor : public CDrawBase { public:              // vtable 0x0125A814
+-    virtual void v00();
++
++public:
++    
+     C2DCoordI Pos;                                 // +0x28
+     CDrawMouseCursor(CPlayerGui* gui, void* drawList);
+ };
+--- a/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp
++++ b/rebuild/src/compiled/00/6f/CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30.cpp
+@@ -20,14 +20,19 @@
+ class CDataOutputStream;
+ enum EReactionFrequencyType { REACTION_FREQUENCY_LINEAR_TIME = 1, REACTION_FREQUENCY_PERIODIC = 2, REACTION_FREQUENCY_CONTROLLED_COUNT = 3 };
+ 
++class CDataOutputStream;
++class CMemoryDataInputStream;
++class CThingAICreature;
++enum EReactionFrequencyType;
+ class CReactionFrequencyTraits {                          // polymorphic base (vptr only)
+ public:
+     CReactionFrequencyTraits() {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const = 0;
+-    virtual EReactionFrequencyType GetType() const = 0;
+-    virtual float CalculateWeight(const CThingAICreature* creature) = 0;
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened) = 0;
++public:
++    virtual float CalculateWeight(const CThingAICreature *) = 0;                               // slot 0
++    virtual void LogReaction(const CThingAICreature &, bool) = 0;                              // slot 1
++    virtual EReactionFrequencyType GetType() const = 0;                                        // slot 2
++    virtual void TransferBinaryIn(CMemoryDataInputStream &) = 0;                               // slot 3
++    virtual void TransferBinaryOut(CDataOutputStream &) const = 0;                             // slot 4
+ };
+ 
+ class CReactionFrequencyTraits_PeriodicFrequency : public CReactionFrequencyTraits {   // vtable 0x01264B7C, 0x20 bytes
+@@ -40,11 +45,12 @@
+     unsigned long CutoffIntervalFrames;                   // +0x18
+     unsigned long LastHappenedFrame;                      // +0x1c
+     CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++public:
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FFB10
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FEDB0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A30
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFC30
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FEDD0
+ };
+ 
+ CReactionFrequencyTraits_PeriodicFrequency::CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval,
+--- a/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp
++++ b/rebuild/src/compiled/00/6f/CReactionFrequencyTraits_CreateFromType_006ff930.cpp
+@@ -12,15 +12,20 @@
+ class CDataOutputStream;
+ enum EReactionFrequencyType { REACTION_FREQUENCY_LINEAR_TIME = 1, REACTION_FREQUENCY_PERIODIC = 2, REACTION_FREQUENCY_CONTROLLED_COUNT = 3 };
+ 
++class CDataOutputStream;
++class CMemoryDataInputStream;
++class CThingAICreature;
++enum EReactionFrequencyType;
+ class CReactionFrequencyTraits {                          // polymorphic base (vptr only)
+ public:
+     CReactionFrequencyTraits() {}
+     static CReactionFrequencyTraits* __fastcall CreateFromType(EReactionFrequencyType type);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream) = 0;
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const = 0;
+-    virtual EReactionFrequencyType GetType() const = 0;
+-    virtual float CalculateWeight(const CThingAICreature* creature) = 0;
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened) = 0;
++public:
++    virtual float CalculateWeight(const CThingAICreature *) = 0;                               // slot 0
++    virtual void LogReaction(const CThingAICreature &, bool) = 0;                              // slot 1
++    virtual EReactionFrequencyType GetType() const = 0;                                        // slot 2
++    virtual void TransferBinaryIn(CMemoryDataInputStream &) = 0;                               // slot 3
++    virtual void TransferBinaryOut(CDataOutputStream &) const = 0;                             // slot 4
+ };
+ 
+ class CReactionFrequencyTraits_LinearTime : public CReactionFrequencyTraits {   // vtable 0x01264B64, 0x10 bytes
+@@ -29,11 +34,12 @@
+     float WaitRange;                                      // +0x08
+     unsigned long FrameHappened;                          // +0x0c
+     CReactionFrequencyTraits_LinearTime() : FrameHappened(0) {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++public:
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FF9C0
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FECF0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A20
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFA40
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FED00
+ };
+ 
+ class CReactionFrequencyTraits_PeriodicFrequency : public CReactionFrequencyTraits {   // vtable 0x01264B7C, 0x20 bytes
+@@ -47,11 +53,12 @@
+     unsigned long LastHappenedFrame;                      // +0x1c
+     CReactionFrequencyTraits_PeriodicFrequency() : LastCutoffFrame(0), LastHappenedFrame(0) {}
+     CReactionFrequencyTraits_PeriodicFrequency(float rampUpTime, float cutoffInterval, float lowFreqPerMin, float highFreqPerMin);
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++public:
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FFB10
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FEDB0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A30
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFC30
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FEDD0
+ };
+ 
+ class CReactionFrequencyTraits_ControlledCount : public CReactionFrequencyTraits {   // vtable 0x01264B94, 0x2c bytes
+@@ -67,11 +74,12 @@
+     unsigned long FrameLastStarted;                       // +0x24
+     unsigned long FrameLastRecharged;                     // +0x28
+     CReactionFrequencyTraits_ControlledCount() : PLastReactionCreature(0), InRisingPhase(false), FrameLastStarted(0), FrameLastRecharged(0) {}
+-    virtual void TransferBinaryIn(CMemoryDataInputStream& stream);
+-    virtual void TransferBinaryOut(CDataOutputStream& stream) const;
+-    virtual EReactionFrequencyType GetType() const;
+-    virtual float CalculateWeight(const CThingAICreature* creature);
+-    virtual void LogReaction(const CThingAICreature& creature, bool happened);
++public:
++    virtual float CalculateWeight(const CThingAICreature *);                                   // slot 0  0x006FFE10
++    virtual void LogReaction(const CThingAICreature &, bool);                                  // slot 1  0x006FEED0
++    virtual EReactionFrequencyType GetType() const;                                            // slot 2  0x00701A40
++    virtual void TransferBinaryIn(CMemoryDataInputStream &);                                   // slot 3  0x006FFF00
++    virtual void TransferBinaryOut(CDataOutputStream &) const;                                 // slot 4  0x006FEF30
+ };
+ 
+ CReactionFrequencyTraits* __fastcall CReactionFrequencyTraits::CreateFromType(EReactionFrequencyType type)
