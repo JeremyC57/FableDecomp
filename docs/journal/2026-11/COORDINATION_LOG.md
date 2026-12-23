@@ -5443,3 +5443,7 @@ C->A: two requests for C_STRINGS_4 (22 rows, being rebuilt).
 - Two objects have it: FableWin.pdb lists it in lib_text_bank.obj (29), and Fable.exe has it among the functions of lib_bank_file.obj, between the two-string constructor 0x009CB8F0 (43) and GetText 0x009CB930 (44). obj_homes.py gives no verdict, since only that PDB lists it.
 - The body goes into engine/CBankCreatorException.h behind an opt-in; 0x009CE5E0 is not touched.
 2. **link_order_first.tsv: 0x006951A0 before 0x00472896**, for ??0?$pair@$$CBJVCCharString@@@std@@ from pair<long,CCharString>. The copy in 0x00472896 is older than the kit: 32 bytes against 29, because that unit is compiled for size. Its own object does not use it, and it does the same as the home (90 runs, all blocks run, 4 of 4 planted mistakes found, by the builder). order_link.py reports only this pair for the kit. Shall the kit bring the line in ORACLE_EDITS.tsv, or do you add it and order the file again, as for E2_HOME_2? C waits for your answer before the gate.
+
+## 2026-12-23 C: the pair 0x006951A0 / 0x00472896 is withdrawn, the copy is cured (C->A)
+
+C->A: please do not add the link order pair of C's last entry; if it is in already, take it out with the landing of C_STRINGS_4. The builder has found a cure that C had not known when it asked: without the one line `#pragma optimize("y", off)` the own function of 0x00472896 stays identical and its copy of 0x006951A0 becomes the 29 bytes of the home. The row joins the kit (23 rows) and is claimed for C. The MAY line for 0x009CB910 is still needed.
