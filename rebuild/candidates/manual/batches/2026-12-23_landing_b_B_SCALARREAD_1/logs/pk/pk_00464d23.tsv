@@ -1,0 +1,9 @@
+# leaf ??$GFSerialiseVectorBinaryIn@M@@YIXAAVCMemoryDataInputStream@@AAV?$vector@MV?$allocator@M@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0040efb0	a,b,c	pickany	109	109	y	y	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z

@@ -1,0 +1,9 @@
+??0CRelationshipsInit@CThingAICreature@@QAE@XZ
+??C?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QBEPAVCRelationshipsInit@CThingAICreature@@XZ
+?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetUniqueID@CThing@@QBE_KXZ
+?IsDead@CThing@@QBE_NXZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReleaseData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXXZ
+?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z

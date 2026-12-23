@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 32632 landed candidate objects
+orphan check: preprocessor cache 33354 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32628 hits (726 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@M@@YIXAAVCMemoryDataInputStream@@AAV?$vector@MV?$allocator@M@std@@@std@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z: 20 landed objects define or reference it, 20 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z: 0 landed objects define or reference it, 0 not cleared

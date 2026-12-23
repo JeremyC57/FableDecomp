@@ -1,6 +1,7 @@
 // CPersistContext::Transfer(const char* name, CDefIndex& value, const CDefIndex& defaultValue) -- CRC-check the key, then by mode: text load (optionally seeding the default first), text save, binary load through CPersistTraits<CDefIndex>, binary save of the index; any other mode just takes the default
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CC1E8, length 150 bytes.
 // Leaf: ??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z
+// Only the stream type and form of the callee 0x00452335 change (its PDB spelling).
 // NF202 (2026-11-20, q12213): Leaf written in full (was the bare `Transfer`); catalog name CPersistContext::Transfer<CDefIndex> (Ego_r.pdb 0x00455979 + FableWin.pdb 0x019CE186).
 // One of two byte-identical instantiations in different modules (0x00580371 and 0x005CC1E8; only the callees and the
 // wrapper vtable differ); this one is called from 0x005CC312.
@@ -17,7 +18,7 @@
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
 class CDefIndex { public: long Index; };
-class CDataInputStream;
+class CMemoryDataInputStream;
 class CDataOutputStream {
 public:
 public:
@@ -27,7 +28,7 @@ public:
 template <class T>
 class CPersistTraits {
 public:
-    void TransferBinaryIn(CDataInputStream* stream, T& value);   // 0x00452335 for T = CDefIndex
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00452335 for T = CDefIndex
 };
 
 class CPersistContext_TransferableComponentGenericType { public:
@@ -49,7 +50,7 @@ public:
     unsigned char      _pad15[3];
     long               Mode;                       // +0x18
     unsigned char      _pad1c[8];
-    CDataInputStream*  LoadStream;                 // +0x24
+    CMemoryDataInputStream*  LoadStream;                 // +0x24
     CDataOutputStream* SaveStream;                 // +0x28
     protected: void CheckCRC(const char* name); public:               // 0x00404500
     protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60
@@ -76,7 +77,7 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
     }
     case 2: {
         CPersistTraits<T> traits;
-        traits.TransferBinaryIn(LoadStream, value);
+        traits.TransferBinaryIn(*LoadStream, value);
         break;
     }
     case 3:

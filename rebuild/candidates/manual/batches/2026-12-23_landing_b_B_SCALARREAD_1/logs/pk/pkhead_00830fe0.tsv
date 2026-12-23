@@ -1,0 +1,13 @@
+# leaf ?SerialiseGameState@CThingAICreature@@UAE_NAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CRelationshipsInit@CThingAICreature@@QAE@XZ
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0040efb0	a,b,c	strong	109	109	y	y	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QBEPAVCRelationshipsInit@CThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NEQ	NEQ	00431061	b	pickany	65	70	n	n	??$Transfer@M@CPersistContext@@QAEXAAM@Z

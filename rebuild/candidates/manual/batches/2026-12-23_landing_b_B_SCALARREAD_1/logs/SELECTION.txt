@@ -1,0 +1,4 @@
+SELECTION_CHANGE 0040efb0 NODUPLICATES -> ANY NOT STATED (template) ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+SELECTION_CHANGE 00452335 NODUPLICATES -> ANY NOT STATED (template) ?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z
+SELECTION_CHANGE 004e8997 NODUPLICATES -> ANY NOT STATED (template) ??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+SELECTION_CHANGE summary: 20 rows measured, 17 unchanged, 3 changed, 0 not measured

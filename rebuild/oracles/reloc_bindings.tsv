@@ -171,9 +171,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ?PrepShadow@@YGXH@Z	00404500	0045228f
 ?Put@CShadowSceneB@@QAEXH@Z	0044fc00	0045228f
 ?PersistB@CPersistContext@@QAEXPAE@Z	004522f4	004522c6
-?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z	00993eb0	004522f4
-?Handle@CLocalHolder@@QAEXPAX0@Z	00452335	004522f4
-_EnterShadowScope@4	00404500	004522f4
 ??_7CHitLocationsDef@@6B@	01232cb4	0045264e
 ??$Transfer@W4EContextSensitiveType@@@CPersistContext@@QAEXAAW4EContextSensitiveType@@@Z	004526f7	004526b3
 ?TSub@CPersistContext@@QAEXPAX@Z	00452b4d	00452b14
@@ -7292,8 +7289,6 @@ __itow	00bfedee	00a0dac0
 ?_M_insert_overflow@?$vector@VCLipSyncPhonemeSample@@V?$allocator@VCLipSyncPhonemeSample@@@std@@@std@@IAEXPAVCLipSyncPhonemeSample@@ABV3@ABU__false_type@2@I_N@Z	00a4ac60	00a4ae00
 ?_M_decrement@_Rb_global_inst@std@@SAPAU_Rb_tree_node@2@PAU32@@Z	004294e2	00431606
 ??_7CPlayerInventoryDef@@6B@	01235274	00459af3
-?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z	0040efb0	00464d23
-?resize@?$vector@M@std@@QAEXIABM@Z	00442770	00464d23
 ??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	004ea2ae	004ea21e
 ??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	004ea2bb	004ea21e
 ??$_M_allocate_and_copy@PBVCAttackHistoryCombo@@@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEPAVCAttackHistoryCombo@@IPBV2@0@Z	004f9484	004f932c
@@ -7301,8 +7296,6 @@ __itow	00bfedee	00a0dac0
 ??$__destroy_aux@PAVCAttackHistoryCombo@@@std@@YIXPAVCAttackHistoryCombo@@0ABU__false_type@0@@Z	004e41c0	004f932c
 ?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	006991f0
 ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@@ABUCRadialBlurParams@@@Z	006b84e0	006b8550
-?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z	006c88d0	006c9e40
-?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEXI@Z	006c9d50	006c9e40
 ??$__find_if@V?$reverse_iterator@PBJ@std@@VCPredIsFallbackMultiplierForMultiplier@?A0x44dca70b@@@std@@YI?AV?$reverse_iterator@PBJ@0@V10@0VCPredIsFallbackMultiplierForMultiplier@?A0x44dca70b@@ABUrandom_access_iterator_tag@0@@Z	006dabe0	006d73d0
 ??$__find_if@PBVCEvent@NAnimationEvents@@VCIsEventIndexEqualTo@2@@std@@YIPBVCEvent@NAnimationEvents@@PBV12@0VCIsEventIndexEqualTo@2@ABUrandom_access_iterator_tag@0@@Z	006f8ea0	006f9640
 ?AddThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z	00770fa0	0074fbb0
@@ -10375,7 +10368,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CTCInventoryBase@@QAE@PAVCThing@@@Z	005bff07	004e7cc3
 ??0CTCBoastingPodium@@QAE@AAVCThing@@@Z	004e7513	004e7e19
 ??0CTCHitLocations@@QAE@AAVCThing@@@Z	004e75d9	004e7e46
-?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	004e89f7	004e8997
 ??$_Construct@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@ABV1@@Z	004e9c39	004e9ad3
 ??$__copy_ptrs@VCShopItemDef@@@std@@YIPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@0@@Z	004e9bda	004e9ad3
 ??$__destroy_aux@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@0ABU__false_type@0@@Z	004da5bd	004e9ad3
@@ -10720,7 +10712,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBQAVCOpinionDeed@@@Z	006c7960	006c78f0
 ?TransferOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c7b00	006c7960
 ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVC3DVector@@@Z	009e7f90	006c7960
-?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z	006c5310	006c7ba0
 ?TransferBinaryIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCMemoryDataInputStream@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c8780	006c88d0
 ?TransferIn@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$CIntelligentPointer@VCThing@@@@@Z	006c9900	006c9b30
 ??$?RVCThingGameObject@@@CThingCompare_Nearest@@QBEPAVCThingGameObject@@PAV1@0@Z	006cce00	006cd3b0
@@ -31008,7 +30999,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?StartExponentialFade@CAudioSource@@QAEX_JM@Z	00c720c0	00c72e00
 ?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	00c72200	00c72e00
 ??1CCharString@@QAE@XZ	0099eae0	00433530
-?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	00452335	005cc1e8
 ??$GetPBestThing@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	0065f6da	00659800
 ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	0065f744	00659800
 ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@UHasGuardProperty@@@std@@YIHU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0UHasGuardProperty@@@Z	0065f6a6	00659800
@@ -47444,3 +47434,7 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$GetEvent@VCEventHitBySpecialAbility@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0xe9c30bf0@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBySpecialAbility@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0xe9c30bf0@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	008d4c10	008d1440
 ??$GetEvent@VCEventHitThing@NEntityEvents@@V?$CFilter_Bind3@VCEventFilter_HitThingWithFlourish@?A0xef1b2a9a@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitThing@NEntityEvents@@ABV?$CFilter_Bind3@VCEventFilter_HitThingWithFlourish@?A0xef1b2a9a@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@Z	008d4e30	008d17b0
 ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	008e60d0	008e57d0
+??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e8997	004e8997
+?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	006c5310	006c5310
+?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	006c88d0	006c88d0
+?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXI@Z	006c9d50	006c9e40

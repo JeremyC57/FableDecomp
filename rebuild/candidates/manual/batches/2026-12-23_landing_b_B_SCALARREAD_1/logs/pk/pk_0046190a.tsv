@@ -1,0 +1,12 @@
+# leaf ??$GFSerialiseMapBinaryIn@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0040efb0	a,b,c	pickany	109	109	y	y	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@W4EDamageAttribute@@@@QAE@XZ
+NEQ	NEQ	00869900	c	pickany	5	51	n	n	?clear@?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?insert@?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EDamageAttribute@@M@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$pair@W4EDamageAttribute@@M@std@@QAE@XZ
+EQ	EQ	00459083	a,b	pickany	99	99	y	y	?TransferBinaryIn@?$CPersistTraits@W4EDamageAttribute@@@@QAEXAAVCMemoryDataInputStream@@AAW4EDamageAttribute@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$?0W4EDamageAttribute@@M@?$pair@$$CBW4EDamageAttribute@@M@std@@QAE@ABU?$pair@W4EDamageAttribute@@M@1@@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ

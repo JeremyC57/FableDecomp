@@ -1,0 +1,11 @@
+# leaf ??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+EQ	EQ	0040fe60	a,b,c	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+NEQ	NEQ	006c88d0	a	strong	91	697	y	y	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?TransferBinaryIn@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QBEXAAUCMemoryDataInputStreamReader@@PAU?$pair@JPAVCOpinionDeed@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@JPAVCOpinionDeed@@@std@@QAE@ABJABQAVCOpinionDeed@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEPAU?$pair@JPAVCOpinionDeed@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEAAU?$pair@JPAVCOpinionDeed@@@1@I@Z

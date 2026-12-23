@@ -1,0 +1,9 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@VCDefIndex@@@@QAE@XZ
+??0CDefIndex@@QAE@J@Z
+??0CDefIndex@@QAE@XZ
+??A?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAVCDefIndex@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEPAVCDefIndex@@XZ
+?resize@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXI@Z

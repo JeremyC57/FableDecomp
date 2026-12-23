@@ -1,0 +1,8 @@
+005cc1e8.obj ??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@ retail 01253f18 slots 1 BAD notes 0
+  0 BAD 005cbeba ?TransferIn@?$CPersistContext_TransferableComponent@VCDefIndex@@@@UAEXXZ want ?TransferOut@?$CPersistContext_TransferableComponent@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  RETAIL_LONGER next dword 005cbe9d is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+005cc1e8.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 1 BAD notes 0
+  0 BAD 00bfea08 ?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

@@ -4224,7 +4224,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004522f4'
-        Module = '_global'
+        Module = 'CPersistContext'
         Source = '00/45/CEngineLightingManager_UpdateShadowScene_004522f4.cpp'
         TestSource = '00/45/CEngineLightingManager_UpdateShadowScene_004522f4_test.cpp'
         PassPattern = 'CEngineLightingManager_004522f4_TEST PASS'
@@ -167983,7 +167983,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00452335'
-        Module = '_unattributed'
+        Module = 'CPersistTraits<CDefIndex>'
         Source = '00/45/unattributed_TransferBinaryIn00452335_00452335.cpp'
         TestSource = '00/45/unattributed_TransferBinaryIn00452335_00452335_test.cpp'
         PassPattern = '00452335_TEST PASS'

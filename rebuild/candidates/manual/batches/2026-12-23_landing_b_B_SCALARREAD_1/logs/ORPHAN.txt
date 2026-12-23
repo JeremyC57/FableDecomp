@@ -1,0 +1,22 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14107 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 30255 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _EnterShadowScope@4
+orphan check: preprocessor cache 30723 hits, 72 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30183 hits (540 of them thin rows read from their unit), 72 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAPAUCShadowArg@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Handle@CLocalHolder@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCMemoryDataInputStream@@PAPAVCOpinionDeed@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00452335@@YGXPAVCMemoryDataInputStream@@PAUSPersistValue4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@M@std@@QAEXIABM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  _EnterShadowScope@4: 0 landed objects define or reference it, 0 not cleared
