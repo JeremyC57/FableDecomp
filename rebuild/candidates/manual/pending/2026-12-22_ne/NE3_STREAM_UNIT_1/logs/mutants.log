@@ -1,0 +1,56 @@
+009944a0 unchanged row: PASSED
+00994510 unchanged row: PASSED
+00994870 unchanged row: PASSED
+00995fb0 unchanged row: PASSED
+00994d20 unchanged row: PASSED
+00994a40 unchanged row: PASSED
+ok  009944a0 '    File = &file;\n' -> '' | fails: 009944a0 FAIL: stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.Buf
+ok  009944a0 '    BufferSize = bufferSize;\n' -> '' | fails: 009944a0 FAIL: stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.Buf
+ok  009944a0 'new unsigned char[bufferSize]' -> 'new unsigned char[bufferSize + 1]' | fails: 009944a0 FAIL: stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.Buf
+ok  009944a0 '    BufferDataSize = 0;\n' -> '' | fails: 009944a0 FAIL: stream.BufferDataSize == 0 && stream.DataStartFilePtr == 0
+ok  009944a0 '    DataStartFilePtr = 0;\n' -> '' | fails: 009944a0 FAIL: stream.BufferDataSize == 0 && stream.DataStartFilePtr == 0
+ok  009944a0 '    FileSize = file.GetPosition();\n    FilePos = FileSize;' -> '    FileSize = file.GetPosition();\n    FilePos = file.GetP | fails: 009944a0 FAIL: g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096
+ok  009944a0 '    FilePos = FileSize;\n' -> '' | fails: 009944a0 FAIL: g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096
+ok  009944a0 'file.GetPosition()' -> 'file.GetLength()' | fails: 009944a0 FAIL: g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096
+ok  009944a0 '    : NewLine("\\r\\n")' -> '    : NewLine("\\n")' | fails: 009944a0 FAIL: std::strcmp(g_text, "\r\n") == 0 && g_textLength == -1
+ok  00994510 'FilePos;' -> 'FileSize;' | fails: AUTO_TINY_00994510_TEST FAIL
+ok  00994870 'size > bufferSize' -> 'size >= bufferSize' | fails: 00994870 FAIL: g_flushes == 5 && s.BufferDataSize == 8 && g_others == 0 && g_process == 0
+ok  00994870 'offset + size > bufferSize' -> 'offset + size >= bufferSize' | fails: 00994870 FAIL: g_flushes == 0 && s.BufferDataSize == 8 && s.FilePos == 8 && s.FileSize == 8 && g_seeks == 0 &&
+ok  00994870 'FilePos < DataStartFilePtr || ' -> '' | fails: 00994870 FAIL: g_flushes == 4 && s.DataStartFilePtr == 3 && s.BufferDataSize == 1 && buffer[0] == 'R' && s.Fil
+ok  00994870 ' || offset > BufferDataSize' -> '' | fails: 00994870 FAIL: g_flushes == 5 && s.DataStartFilePtr == 6 && s.BufferDataSize == 1 && buffer[0] == 'S' && g_dat
+ok  00994870 'offset + size > bufferSize || ' -> '' | fails: 00994870 FAIL: g_flushes == 1 && s.DataStartFilePtr == 8 && s.BufferDataSize == 2 && s.FilePos == 10 && s.File
+ok  00994870 '        Flush();\n        File->SetPosition(FilePos);' -> '        File->SetPosition(FilePos);' | fails: 00994870 FAIL: g_flushes == 2 && s.FilePos == 20 && s.FileSize == 20 && g_at == 20 && s.BufferDataSize == 0 &&
+ok  00994870 '        File->SetPosition(FilePos);\n' -> '' | fails: 00994870 FAIL: g_flushes == 3 && s.FilePos == 11 && s.FileSize == 20 && g_at == 20 && std::memcmp(g_data, "abX
+ok  00994870 '        File->SetPosition(FileSize);\n' -> '' | fails: 00994870 FAIL: g_flushes == 3 && s.FilePos == 11 && s.FileSize == 20 && g_at == 20 && std::memcmp(g_data, "abX
+ok  00994870 'data, size, 0)' -> 'data, size, (CASuspendableProcess*)1)' | fails: 00994870 FAIL: g_flushes == 5 && s.BufferDataSize == 8 && g_others == 0 && g_process == 0
+ok  00994870 '        if (FileSize < FilePos)\n            FileSize = FilePos;\n' -> '' | fails: 00994870 FAIL: g_flushes == 2 && s.FilePos == 20 && s.FileSize == 20 && g_at == 20 && s.BufferDataSize == 0 &&
+ok  00994870 '        if (FileSize < FilePos)\n' -> '' | fails: 00994870 FAIL: g_flushes == 3 && s.FilePos == 11 && s.FileSize == 20 && g_at == 20 && std::memcmp(g_data, "abX
+ok  00994870 '        Flush();\n        offset = FilePos - DataStartFilePtr;' -> '        Flush();' | fails: 00994870 FAIL: g_flushes == 1 && s.DataStartFilePtr == 8 && s.BufferDataSize == 2 && s.FilePos == 10 && s.File
+ok  00994870 '    if (BufferDataSize < offset + size)\n' -> '' | fails: 00994870 FAIL: g_flushes == 3 && s.BufferDataSize == 4 && s.FilePos == 6 && s.FileSize == 20 && std::memcmp(bu
+ok  00994870 '    if (FileSize < FilePos)\n        FileSize = FilePos;\n}' -> '}' | fails: 00994870 FAIL: g_flushes == 0 && s.BufferDataSize == 8 && s.FilePos == 8 && s.FileSize == 8 && g_seeks == 0 &&
+ok  00994870 '    if (FileSize < FilePos)\n        FileSize = FilePos;\n}' -> '    FileSize = FilePos;\n}' | fails: 00994870 FAIL: g_flushes == 3 && s.BufferDataSize == 4 && s.FilePos == 6 && s.FileSize == 20 && std::memcmp(bu
+ok  00994870 'Buffer + offset, data' -> 'Buffer, data' | fails: 00994870 FAIL: g_flushes == 0 && s.BufferDataSize == 8 && s.FilePos == 8 && s.FileSize == 8 && g_seeks == 0 &&
+ok  00995fb0 'if (size > 0)' -> 'if (size > 1)' | fails: 00995fb0 FAIL: out[0] == 6 && out[1] == 0x55 && y.m[1] == 3
+ok  00995fb0 'if (size > 0)' -> 'if (size != 0)' | fails: 00995fb0 FAIL: w.m[1] == 0 && w.m[5] == 8 && out[0] == 0x55 && g_unpacked == 2
+ok  00995fb0 'compressedSize == -1' -> 'compressedSize < 0' | fails:     Host version: 6.18.44-fc-v5705
+ok  00995fb0 'compressedSize = ReadSLONG();' -> ';' | fails: 00995fb0 FAIL: out[0] == 41 && out[1] == 0x55 && out[2] == 5 && out[4] == 7 && g_packed == 1 && g_errors == 1 
+ok  00995fb0 'compressedSize > 0' -> 'compressedSize >= 0' | fails: 00995fb0 FAIL: std::memcmp(out, "\x01\x02\x03\x55", 4) == 0 && g_unpacked == 2 && u.m[1] == 5
+ok  00995fb0 'written = size' -> 'written = size - 3' | fails: 00995fb0 FAIL: std::memcmp(out, "\x0b\x15\x07\x08\x09\x55", 6) == 0 && g_unpacked == 1 && g_packed == 2 && g_w
+ok  00995fb0 'size - 3))' -> 'size))' | fails: 00995fb0 FAIL: g_errors == 0 && s.m[1] == 7 && s.m[5] == 1 && s.m[3] == reinterpret_cast<long>(a + 7) && g_ove
+ok  00995fb0 'data + size - 3, 3' -> 'data + size - 3, 2' | fails: 00995fb0 FAIL: std::memcmp(out, "\x0b\x15\x07\x08\x09\x55", 6) == 0 && g_unpacked == 1 && g_packed == 2 && g_w
+ok  00995fb0 'Read(data, size)' -> 'Read(data, size - 1)' | fails: 00995fb0 FAIL: std::memcmp(out, "\x01\x02\x03\x55", 4) == 0 && g_unpacked == 2 && u.m[1] == 5
+ok  00995fb0 'compressedSize, (unsigned char*)data' -> 'compressedSize - 1, (unsigned char*)data' | fails: 00995fb0 FAIL: std::memcmp(out, "\x0b\x15\x07\x08\x09\x55", 6) == 0 && g_unpacked == 1 && g_packed == 2 && g_w
+ok  00995fb0 '&written, 0);' -> '&written, data);' | fails: 00995fb0 FAIL: std::memcmp(out, "\x0b\x15\x07\x08\x09\x55", 6) == 0 && g_unpacked == 1 && g_packed == 2 && g_w
+ok  00995fb0 'CAFile::DoErrorCallback();' -> ';' | fails: 00995fb0 FAIL: out[0] == 41 && out[1] == 0x55 && out[2] == 5 && out[4] == 7 && g_packed == 1 && g_errors == 1 
+ok  00995fb0 'ReadSWORD()' -> 'ReadUWORD()' | fails:     Host version: 6.18.44-fc-v5705
+ok  00994d20 'Read(&c, 2)' -> 'Read(&c, 1)' | fails:     Host version: 6.18.44-fc-v5705
+ok  00994d20 'c == 0' -> 'c == 65' | fails: 00994d20 FAIL: g_length[1] == 3 && g_text[1][0] == L'A' && g_text[1][1] == 0x0142 && g_text[1][2] == L'C' && s
+ok  00994d20 'text += c;' -> ';' | fails: 00994d20 FAIL: g_length[1] == 3 && g_text[1][0] == L'A' && g_text[1][1] == 0x0142 && g_text[1][2] == L'C' && s
+ok  00994d20 'if (c == 0)\n            break;\n        text += c;' -> 'text += c;\n        if (c == 0)\n            break;' | fails: 00994d20 FAIL: g_length[1] == 3 && g_text[1][0] == L'A' && g_text[1][1] == 0x0142 && g_text[1][2] == L'C' && s
+ok  00994a40 'endOfStream = false' -> 'endOfStream = true' | fails: 00994a40 FAIL: g_calls == 1 && g_self == zlib && g_to == out && g_size == 16 && !g_end && g_errors == 0
+ok  00994a40 'dest, size' -> 'dest, size - 1' | fails: 00994a40 FAIL: g_calls == 1 && g_self == zlib && g_to == out && g_size == 16 && !g_end && g_errors == 0
+ok  00994a40 '!= (unsigned long)size' -> '== (unsigned long)size' | fails: 00994a40 FAIL: g_calls == 1 && g_self == zlib && g_to == out && g_size == 16 && !g_end && g_errors == 0
+ok  00994a40 '!= (unsigned long)size' -> '> (unsigned long)size' | fails: 00994a40 FAIL: g_errors == 1
+ok  00994a40 'CAFile::DoErrorCallback();' -> ';' | fails: 00994a40 FAIL: g_errors == 1
+ok  00994a40 'unsigned long)size)' -> 'unsigned long)size + 1)' | fails: 00994a40 FAIL: g_calls == 1 && g_self == zlib && g_to == out && g_size == 16 && !g_end && g_errors == 0
+49 wrong bodies; 0 not caught
