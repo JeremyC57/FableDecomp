@@ -1,0 +1,16 @@
+old_symbol	target
+?Buynode@CRetailList_node0x10@@QAEPAUnode@1@ABUvalue_type_00654d58@1@@Z	00655c13
+?ListNode_InsertBefore_00655f8b@@YGPAPAUInsertNode_00655f8b@@PAPAU1@PAU1@K@Z	00655f8b
+?ListPushFrontWrapper_0065617d@ListWrapper_0065617d@@QAEXK@Z	0065617d
+?SetAsAttachingWithMode@CThingPropertyDialog@@QAEXK@Z	006fd170
+?__unguarded_linear_insert@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@U1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z	0071f5e0
+?GetDef_00737f80@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00737f80
+?GetDef_00737ff0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00737ff0
+?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	00738720
+?Find_00738810@@YIPAJPAJ0ABJUCIteratorTag@@@Z	00738810
+?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ	00744d00
+??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	00746260
+?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	0076d6f0
+?__copy_backward@@YIPAUSVectorMap@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	0086d5a0
+?FillInsert@?$Vector_0086e4b0@UElement_0086e4b0@@@@QAEXPAUElement_0086e4b0@@IABU2@@Z	0086e4b0
+?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThingCreatureBase@@J@Z	008f4aa0

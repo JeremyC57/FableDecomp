@@ -1,0 +1,13 @@
+address	field	old	new
+00655c13	Module	_global	std::list<CIntelligentPointer<CThing const> >
+00655f8b	Module	_global	std::list<CIntelligentPointer<CThing const> >
+0065617d	Module	_global	std::list<CIntelligentPointer<CThing const> >
+006fd170	Module	CThingPropertyDialog	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >
+0071f5e0	Module	_global	std
+007363a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00738720	Module	_global	std
+00738810	Module	_global	std
+00744d00	Module	CTCPerceiveAlert	CTCPerceiveThing
+0076d6f0	Module	_global	std
+0086e4b0	Module	STL::VectorElement16	std::vector<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> >
+008f4aa0	Module	_global	`anonymous namespace'
