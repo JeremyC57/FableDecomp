@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cb1380	NE4	binder	binder	hand_port	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z	00cb0f10	
+00cb1340	NE4	binder	binder	hand_port	?RemoveAll@CBaseList@@QAEXXZ	00cb0f10	
+00cb1890	NE4	binder	binder	hand_port	??1CBaseList@@QAE@XZ	00cb0f10,00cb0ca0	
+00cb0f10	NE4	self	self	hand_port	??1CMsgThread@@QAE@XZ	00cb0f10	
+00cb0ca0	NE4	self	self	hand_port	??1?$CGenericList@VCMsg@@@@QAE@XZ	00cb0ca0	

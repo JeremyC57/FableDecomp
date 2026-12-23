@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cb0ca0	??1?$CGenericList@VCMsg@@@@QAE@XZ	??1?$CGenericList@VCMsg@@@@QAE@XZ	_ForwardTarget_00cb1890	??1CBaseList@@QAE@XZ
+00cb0f10	??1CMsgThread@@QAE@XZ	??1CMsgThread@@QAE@XZ	?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+00cb0f10	??1CMsgThread@@QAE@XZ	??1CMsgThread@@QAE@XZ	?Clear@CNodeList_00cb0f10@@QAEXXZ	?RemoveAll@CBaseList@@QAEXXZ
+00cb0f10	??1CMsgThread@@QAE@XZ	??1CMsgThread@@QAE@XZ	??1CNodeList_00cb0f10@@QAE@XZ	??1CBaseList@@QAE@XZ

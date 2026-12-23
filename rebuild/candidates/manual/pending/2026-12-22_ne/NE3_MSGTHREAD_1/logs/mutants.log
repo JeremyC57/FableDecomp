@@ -1,0 +1,12 @@
+00cb0f10 unchanged row: PASSED
+ok  00cb0f10 '    if (m_hThread) {' -> '    {' | fails: 00cb0f10 FAIL: g_wait == 0 && g_closes == 0 && g_deletes == 0 && g_all == 1 && g_lock == 2 && g_list == 3 && g
+ok  00cb0f10 '0xFFFFFFFF' -> '0' | fails: 00cb0f10 FAIL: g_wait == 1 && g_waited == &handle && g_ms == 0xFFFFFFFF && g_closed[0] == &handle
+ok  00cb0f10 '        WaitForSingleObject(m_hThread, 0xFFFFFFFF);\n' -> '' | fails: 00cb0f10 FAIL: g_wait == 1 && g_waited == &handle && g_ms == 0xFFFFFFFF && g_closed[0] == &handle
+ok  00cb0f10 '        CloseHandle(m_hThread);\n' -> '' | fails: 00cb0f10 FAIL: g_wait == 1 && g_waited == &handle && g_ms == 0xFFFFFFFF && g_closed[0] == &handle
+ok  00cb0f10 '        delete pMsg;\n' -> '' | fails: 00cb0f10 FAIL: g_deletes == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &c
+ok  00cb0f10 '    m_ThreadQueue.RemoveAll();\n' -> '' | fails: 00cb0f10 FAIL: g_all == 6 && g_allAt == reinterpret_cast<long>(thread + 3) && g_closes == 2 && g_closed[1] == 
+ok  00cb0f10 '    if (m_hEvent)\n' -> '' | fails: 00cb0f10 FAIL: g_wait == 0 && g_closes == 0 && g_deletes == 0 && g_all == 1 && g_lock == 2 && g_list == 3 && g
+ok  00cb0f10 'CloseHandle(m_hEvent)' -> 'CloseHandle(m_hThread)' | fails: 00cb0f10 FAIL: g_all == 6 && g_allAt == reinterpret_cast<long>(thread + 3) && g_closes == 2 && g_closed[1] == 
+ok  00cb0f10 '    while (pos) {' -> '    if (pos) {' | fails: 00cb0f10 FAIL: g_deletes == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &c
+ok  00cb0f10 'CCritSec m_lock;' -> 'CBaseList m_lock;' | fails: 00cb0f10 FAIL: g_lock == 8 && g_list == 9 && g_step == 9
+10 wrong bodies; 0 not caught
