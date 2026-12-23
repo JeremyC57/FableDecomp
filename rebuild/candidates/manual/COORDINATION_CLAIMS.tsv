@@ -3112,3 +3112,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NUISystem_CControllerDisconnect.h	naming	claimed	plan K1_4: add-only opt-in, declarations only
 2026-12-23	B	0076d270	naming	claimed	B_MELEEVEC_1: copies cured instead of booked
 2026-12-23	B	0099be70,0099bf30,0099bff0,0099b6b0,0099b940	naming	claimed	plan O2_3B: CWideString operators with one MakeOwnCopyOfData
+2026-12-23	B	005e38c0,005e36b0	naming	claimed	plan K1_3 of the original lists
