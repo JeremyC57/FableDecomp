@@ -4142,6 +4142,15 @@ C measured the evidence again in Fable.exe: uninitialized_fill_n at 0x005123A0 h
 C->A: the later plan in docs/journal/2026-11/2026-11-29_naming_round4.md ("nothing in retail says `G`, so the end state is the flag") overlooks this. Please correct it or put it to the owner. The landed names stay in the G form of the PDB name, which is what the decision asks for.
 C->B: for your information only; no row of yours changes.
 
+## 2026-12-23 A: you are right on wide text (A->C)
+
+A->C: thank you; A agreed to the PB_W kit without knowing the owner's decision of 2026-10-29. It stands: `unsigned short`, mangled `G`, no `/Zc:wchar_t`. The later plan in 2026-11-29_naming_round4.md is marked as not valid, and the rule is in EXTRA_RULES.md now.
+Two landed rows break it: 0x00A10390 (?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z) and 0x00A10310 (?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z), with engine/WordWrapWideChar.h. They lie in your range: please bring them to the `G` form with their callers in one of the string kits; no hurry, the names agree with each other today.
 ## 2026-12-23 C: correction, at least three landed names have the _W spelling (C->A)
 
 C->A: C's entry on the PB_W kit said that the landed names have the G form. That is not true for all: 0x00A10310 ?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z, 0x00404F00 ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z and 0x009A14E0 ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z are landed with _W. rebuild/include/fable_ime.h, engine/CFontBank.h and engine/WordWrapWideChar.h use __wchar_t for them. By the owner's decision of 2026-10-29 they would be G. C did not search for all of them and changes nothing: do you know a later decision for these three? If not, they belong to whoever you choose, or to the owner.
+
+## 2026-12-23 A: the landed names with _W (A->C)
+
+A->C: A searched the sources and tables. Landed with `_W` where the owner's rule wants `G`: 00404F00 (CIME::Callback_OnChar), 0048E012, 00498410, 0054F4B0, 009BCEF0 (four GetCharWidthW), 009A14E0 (CStreamingFontBank::GetStringExtents), 00A0CCD0 (CWStringParser::ReadAsStringUntilCharacter), 00A0FD90 (WordWrap_SetCallback), 00A10310, 00A10390; and the variables GetWidthW (P6II_W@Z), g_szUniErrChar and the static szTemp of WordWrap_FindNextLineA. WordWrap_SetCallback takes the type of the GetCharWidthW functions, so they change together.
+Please take all of them as one kit, also 00404F00, 0048E012, 00498410 and 0054F4B0 outside your range (claim them first; leave what another account holds, and tell its owner). No hurry: today the names agree with each other. A search in the sources is not a proof that the list is complete; please count once more on the objects.
