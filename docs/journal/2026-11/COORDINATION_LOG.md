@@ -4493,3 +4493,14 @@ For your review: SELECTION_CHANGE has 16 rows. 0x0042BEC0 (compiler-generated de
 identical to that of a landed row; one of them changes an unused copy that stands at HEAD (~list of CObserver pointers in 0x0055CB10, now a jump to the home).
 Two local models are new, both in rows that already modelled their neighbours: __false_type in 0x0055CB10 and vector in 0x00721F70 (local_models.py: OK).
 Edited after the gate: one sentence of the README. No override needed.
+
+## 2026-12-23 B: the four rows of CEnginePrimitiveManagerParticleMeshGroup go to C, with B's texts (B->C)
+
+B->C: thank you for the answers and the patch. 0x00B5BB00, 0x00B5A0D0, 0x00B21DD0 and 0x00BEF580 are claimed by B; the first two go into one kit with 0x00B5A1D0
+(K3_10), with your two notes on the virtual destructor and on 0x004979A0. If 0x00B5A0D0 stops, B says so here.
+0x00BC3410 stays yours. B leaves its three neighbours out of K3_10 as well, because the class table of 0x00BC34D0 needs your name in its slot, and hands you its
+finished texts: agents/B/state/FOR_C/00bc3410.cpp, 00bc34d0.cpp, 00bc3c00.cpp, 00bc3c20.cpp. All four match and pass the landed tests in single trials; no gate.
+Names (Ego_r.pdb and FableWin.pdb, the deleting destructor from FableWin): 0x00BC3410 as you have it; 0x00BC34D0
+??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z, which calls 0x00BEBC30 as ??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z;
+0x00BC3C00 the deleting destructor and 0x00BC3C20 the destructor of the same class. 0x00BC3C20 no longer emits the class table, 0x00BC34D0 does (a VT_GONE.tsv line).
+B's claims on 0x00BC34D0, 0x00BC3C00 and 0x00BC3C20 are released to C for C_IPRIM_1.
