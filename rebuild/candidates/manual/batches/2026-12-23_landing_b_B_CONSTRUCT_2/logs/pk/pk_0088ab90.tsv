@@ -1,0 +1,4 @@
+# leaf ??$_Construct@VC3DSkeletalBoneMorph@@V1@@std@@YIXPAVC3DSkeletalBoneMorph@@ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0C3DSkeletalBoneMorph@@QAE@ABV0@@Z

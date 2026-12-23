@@ -1,0 +1,55 @@
+addr       parity           behav  name
+0047b590   RELOCATION_MATCH PASS   _Construct
+004b82f0   RELOCATION_MATCH PASS   _Construct
+00566180   RELOCATION_MATCH PASS   _Construct
+0077e250   RELOCATION_MATCH PASS   _Construct
+009e5f60   RELOCATION_MATCH PASS   _Construct
+00a3fb60   RELOCATION_MATCH PASS   _Construct
+00af2b70   RELOCATION_MATCH PASS   _Construct
+
+WINS: 7
+  0047b590 RELOCATION_MATCH std::??$_Construct@VCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV12@@Z
+  004b82f0 RELOCATION_MATCH std::??$_Construct@VCQuestCard@CQuestManager@@V12@@std@@YIXPAVCQuestCard@CQuestManager@@ABV12@@Z
+  00566180 RELOCATION_MATCH std::??$_Construct@VCClanInfo@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@ABV12@@Z
+  0077e250 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VC3DVector@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DVector@@@0@ABU10@@Z
+  009e5f60 RELOCATION_MATCH std::??$_Construct@VCSymbolInfo@CSymbolMap@@V12@@std@@YIXPAVCSymbolInfo@CSymbolMap@@ABV12@@Z
+  00a3fb60 RELOCATION_MATCH std::??$_Construct@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@U12@@std@@YIXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@0@ABU10@@Z
+  00af2b70 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@ABU10@@Z
+addr       parity           behav  name
+004b8130   RELOCATION_MATCH PASS   _Construct
+0052b4e0   RELOCATION_MATCH PASS   _Construct
+006c3170   RELOCATION_MATCH PASS   _Construct
+00786d60   WARN STANDIN_LEAF ??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z (catalog _global::_Cons_val; names another function)
+00786d60   RELOCATION_MATCH PASS   _Cons_val
+009ee390   WARN STANDIN_LEAF ??_GCConsoleCommandLine@@UAEPAXI@Z (catalog CConsoleCommandLine::`scalar_deleting_destructor'; names another function)
+009ee390   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a3fb90   WARN STANDIN_LEAF ??$_Construct@U?$pair@VCCharString@@PAVCSoundAtmosLH@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@PAVCSoundAtmosLH@@@0@ABU10@@Z (catalog std::_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::pair<CWideString,float>_>; names another function)
+00a3fb90   RELOCATION_MATCH PASS   pair<CWideString,float>_>
+00cd4e30   RELOCATION_MATCH PASS   _Construct
+
+WINS: 7
+  004b8130 RELOCATION_MATCH std::??$_Construct@VCActivateQuestInfo@CQuestManager@@V12@@std@@YIXPAVCActivateQuestInfo@CQuestManager@@ABV12@@Z
+  0052b4e0 RELOCATION_MATCH std::??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z
+  006c3170 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@0@ABU10@@Z
+  00786d60 RELOCATION_MATCH _global::??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z
+  009ee390 RELOCATION_MATCH CConsoleCommandLine::??_GCConsoleCommandLine@@UAEPAXI@Z
+  00a3fb90 RELOCATION_MATCH _Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std::??$_Construct@U?$pair@VCCharString@@PAVCSoundAtmosLH@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@PAVCSoundAtmosLH@@@0@ABU10@@Z
+  00cd4e30 RELOCATION_MATCH std::??$_Construct@VCElement@CDataMarkerOutput@@V12@@std@@YIXPAVCElement@CDataMarkerOutput@@ABV12@@Z
+addr       parity           behav  name
+004b8160   RELOCATION_MATCH PASS   _Construct
+00565780   RELOCATION_MATCH PASS   _Construct
+006e6570   RELOCATION_MATCH PASS   _Construct
+0095d4c0   RELOCATION_MATCH PASS   GetFirePointList
+009eee50   RELOCATION_MATCH PASS   _Construct
+00a49b70   WARN STANDIN_LEAF ??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z (catalog _global::_Cons_val; names another function)
+00a49b70   RELOCATION_MATCH PASS   _Cons_val
+0095d590   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 7
+  004b8160 RELOCATION_MATCH std::??$_Construct@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@ABU10@@Z
+  00565780 RELOCATION_MATCH std::??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z
+  006e6570 RELOCATION_MATCH std::??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YIXPAVCConversationLine@CScriptConversation@@ABV12@@Z
+  0095d4c0 RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  009eee50 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@0@ABU10@@Z
+  00a49b70 RELOCATION_MATCH _global::??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z
+  0095d590 RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::?IsRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAE_NXZ

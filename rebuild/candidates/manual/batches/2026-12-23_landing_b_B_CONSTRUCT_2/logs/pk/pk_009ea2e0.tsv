@@ -1,0 +1,4 @@
+# leaf ??0CConsoleCommandLine@@QAE@ABV0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?EmitCopyConstructor@?A0x267ea8c1@@YAXPAXABVCConsoleCommandLine@@@Z
+EQ	EQ	009ee390	b,c	pickany	40	40	n	y	??_GCConsoleCommandLine@@UAEPAXI@Z

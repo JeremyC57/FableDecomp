@@ -1,0 +1,5 @@
+# leaf ??$_Construct@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@ABU10@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@ABV012@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+EQ	EQ	004b7490	c	pickany	49	49	n	n	??0?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAE@ABU01@@Z

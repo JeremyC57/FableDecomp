@@ -1,40 +1,15 @@
-// _global::_Cons_val(CGenericVar*, const CGenericVar&) -- STL construct helper: placement-copy-construct a generic (typed) variable into raw container storage
+// std::_Construct<T, T>(T*, const T&), T = CGenericVar -- STLport 4.6 _construct.h: null-tested placement copy of a generic variable: vftable, type, string and the values
+// Leaf: ??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z
 // Flags: /Gr
-// Leaf: _Cons_val
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009edfe0, 61 bytes.
-// Callee: CCharString copy ctor 0x0099EC30.
-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
-// placement new's null test guards the inlined IMPLICIT copy constructor of a polymorphic class: the
-// vtable store 0x0129C3E4 (RTTI CGenericVar), then the members in order (the bool as a byte, the
-// float as a dword).
-// Layout: Ego_r.pdb CGenericVar (0x1C) = vptr +0, EGenericVarType Type +4, CCharString ValString +8,
-// long ValSLONG +0x0C, ulong ValULONG +0x10, bool ValBool +0x14, float ValFloat +0x18 (the landed
-// CGenericVar::ReadFromParser 0x00A64360 models +0 as a plain dword; it is the vptr here).
-inline void* operator new(unsigned int, void* where) { return where; }
-
-namespace FableCons_009edfe0 {
-
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-};
-
-enum EGenericVarType { GENERIC_VAR_TYPE_NONE };
-
-struct CGenericVar {                                    // vtable 0x0129C3E4
-    virtual void v00();
-    EGenericVarType Type;                               // +0x04
-    CCharString     ValString;                          // +0x08
-    long            ValSLONG;                           // +0x0C
-    unsigned long   ValULONG;                           // +0x10
-    bool            ValBool;                            // +0x14
-    float           ValFloat;                           // +0x18
-};
-
-void __fastcall _Cons_val(CGenericVar* ptr, const CGenericVar& value)
-{
-    new ((void*)ptr) CGenericVar(value);
-}
-
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009EDFE0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
+// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x009EE0A0, 0x009EE100).
+// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
+// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CGENERICVAR_PASS27
+#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "engine/CGenericVar.h"
+#include "stlport/fable_containers.h"
+typedef CGenericVar Value;
+template void __fastcall std::_Construct(Value*, const Value&);

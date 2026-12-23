@@ -1,25 +1,14 @@
-// std::_Construct(CMeshBankManager::CMeshDataBankInfo*, const CMeshBankManager::CMeshDataBankInfo&) -- placement copy of a mesh-bank record: bank handle string plus a counted pointer whose count is bumped
-// Retail: Fable.exe @ 0x009EEE50, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
-// Callees: CCharString copy ctor @ 0x0099EC30.
-// Leaf: _Construct
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
-namespace N009eee50 {
-struct CCharString {
-    void* m_pData;                               // ref-counted string body
-    CCharString(const CCharString& other);       // 0x0099EC30
-};
+// std::_Construct<T, T>(T*, const T&), T = std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > -- STLport 4.6 _construct.h: null-tested placement copy of the console input map node value: name string and counted pointer
+// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@0@ABU10@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009EEE50, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
+// Identity: stands behind the _M_find and the destructor of map<CCharString, CCountedPointer<CConsoleInputBase> > (0x009EED20, 0x009EEDC0). It was modelled as CMeshBankManager::CMeshDataBankInfo (same bytes).
+// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
+// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-struct CMeshDataBank;
-struct CMeshDataBankInfo {                       // CMeshBankManager::CMeshDataBankInfo (PDB, sizeof 0xC)
-    CCharString                     BankHandle;      // +0x00
-    CCountedPointer<CMeshDataBank>  MeshDataBank;    // +0x04 Data, +0x08 Info
-};
-
-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
-void __fastcall _Construct(CMeshDataBankInfo* p, const CMeshDataBankInfo& value)
-{
-    if (p != 0)
-        new (p) CMeshDataBankInfo(value);
-}
-}
+#include "stlport/fable_containers.h"
+class CConsoleInputBase;
+typedef std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > Value;
+template void __fastcall std::_Construct(Value*, const Value&);

@@ -1,0 +1,39 @@
+moves 36 expected 36
+
+MOVE	0047b590	standin	->	agree_std	1	??$_Construct@VCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV12@@Z
+MOVE	004b8130	standin	->	agree_std	1	??$_Construct@VCActivateQuestInfo@CQuestManager@@V12@@std@@YIXPAVCActivateQuestInfo@CQuestManager@@ABV12@@Z
+MOVE	004b8160	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@ABU10@@Z
+MOVE	004b82f0	standin	->	agree_std	1	??$_Construct@VCQuestCard@CQuestManager@@V12@@std@@YIXPAVCQuestCard@CQuestManager@@ABV12@@Z
+MOVE	0052b4e0	standin	->	agree_std	1	??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z
+MOVE	00565780	standin	->	agree_std	1	??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z
+MOVE	00566180	standin	->	agree_std	1	??$_Construct@VCClanInfo@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@ABV12@@Z
+MOVE	00613d20	standin	->	agree_std	1	??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YIXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z
+MOVE	006c3170	standin	->	agree_descriptive	1	??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@0@ABU10@@Z
+MOVE	006e6570	standin	->	agree_std	1	??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YIXPAVCConversationLine@CScriptConversation@@ABV12@@Z
+MOVE	007696a0	standin	->	agree_std	1	??$_Construct@UParticleAndEndPoints@@U1@@std@@YIXPAUParticleAndEndPoints@@ABU1@@Z
+MOVE	0077e250	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@VC3DVector@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DVector@@@0@ABU10@@Z
+MOVE	00786d60	standin	->	agree_std	1	??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z
+MOVE	0088ab90	standin	->	agree_std	1	??$_Construct@VC3DSkeletalBoneMorph@@V1@@std@@YIXPAVC3DSkeletalBoneMorph@@ABV1@@Z
+MOVE	0095d310	agree_unverified	->	agree_pdb	1	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
+MOVE	0095d4c0	split_fixable	->	agree_pdb	1	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+MOVE	0095e010	split_unknown	->	agree_std	1	??$sort@PAPAVCThing@@VCThingCompare_Nearest@@@std@@YIXPAPAVCThing@@0VCThingCompare_Nearest@@@Z
+MOVE	009e5f60	standin	->	agree_std	1	??$_Construct@VCSymbolInfo@CSymbolMap@@V12@@std@@YIXPAVCSymbolInfo@CSymbolMap@@ABV12@@Z
+MOVE	009edfe0	standin	->	agree_std	1	??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z
+MOVE	009ee180	standin	->	agree_std	1	??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z
+MOVE	009ee390	rtti_identified	->	agree_pdb	1	??_GCConsoleCommandLine@@UAEPAXI@Z
+MOVE	009eeb00	split_unknown	->	agree_std	1	?insert@?$list@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@U?$_Nonconst_traits@VCConsoleCommandLine@@@std@@@2@U32@ABVCConsoleCommandLine@@@Z
+MOVE	009eee50	standin	->	agree_descriptive	1	??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@0@ABU10@@Z
+MOVE	009f8780	standin	->	agree_std	1	??$_Construct@VCGraphicDataBankInfo@CGraphicBankManager@@V12@@std@@YIXPAVCGraphicDataBankInfo@CGraphicBankManager@@ABV12@@Z
+MOVE	00a31e70	standin	->	agree_std	1	??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z
+MOVE	00a3fb60	standin	->	agree_std	1	??$_Construct@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@U12@@std@@YIXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@0@ABU10@@Z
+MOVE	00a3fb90	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@PAVCSoundAtmosLH@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@PAVCSoundAtmosLH@@@0@ABU10@@Z
+MOVE	00a49b70	standin	->	agree_std	1	??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z
+MOVE	00a6ed30	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@@Z
+MOVE	00a6fdc0	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@ABU10@@Z
+MOVE	00ad15c0	standin	->	agree_std	1	??$_Construct@VCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV12@@Z
+MOVE	00af2b70	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@ABU10@@Z
+MOVE	00cb60b0	standin	->	agree_std	1	??$_Construct@U?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@@Z
+MOVE	00cd4e30	standin	->	agree_std	1	??$_Construct@VCElement@CDataMarkerOutput@@V12@@std@@YIXPAVCElement@CDataMarkerOutput@@ABV12@@Z
+MOVE	0129c3e4	split_fixable	->	agree_pdb	1	
+MOVE	0129c400	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

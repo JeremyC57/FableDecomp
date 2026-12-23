@@ -7,7 +7,15 @@
 class CConsoleCommandLine : public CBaseClass {
 public:
     CConsoleCommandLine();
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
+    // Opt-in (the rows of the CConsoleCommandLine table 0x0129C400): the special members as the class records of Ego_r.pdb and FableWin.pdb
+    // flag them. Three constructors written by hand; the virtual destructor is compiler-generated, so it is not declared (its deleting form
+    // 0x009EE390 stores no vtable).
+    CConsoleCommandLine(const CConsoleCommandLine& other);                   // 0x009EA2E0
+    CConsoleCommandLine(const CCharString& entry);                           // 0x009EEA10
+#else
     virtual ~CConsoleCommandLine();
+#endif
 private:
     CCharString CurrentEntry;
     bool UserEntry;
@@ -23,4 +31,11 @@ private:
 #endif
 };
 FABLE_STATIC_ASSERT_AT(16, sizeof(CConsoleCommandLine)==0x10);
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
+// Opt-in, with FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD: the bodies of 0x009EA2B0 and 0x009EA2E0, which retail expands in other functions of the
+// same unit (0x009ECD80; 0x009EE180, 0x009EEB00). Both leave the base to CBaseClass() 0x0099A2D0.
+inline CConsoleCommandLine::CConsoleCommandLine() : CurrentEntry(""), UserEntry(false), CursorPosition(0) { }
+inline CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine& other)
+    : CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition) { }
+#endif
 #endif

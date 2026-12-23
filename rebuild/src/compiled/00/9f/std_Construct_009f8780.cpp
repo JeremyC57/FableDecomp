@@ -1,30 +1,15 @@
-// std::_Construct(CGraphicBankManager::CGraphicDataBankInfo*, const CGraphicBankManager::CGraphicDataBankInfo&) -- placement copy of a graphic-bank record: the 0x2C-byte init block (rep movsd), the bank handle string and a counted bank pointer
-// Retail: Fable.exe @ 0x009F8780, 59 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
-// Callees: CCharString copy ctor @ 0x0099EC30.
-// Leaf: _Construct
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-#include "fable_compiler.h"
-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
-namespace N009f8780 {
-struct CCharString {
-    void* m_pData;                               // ref-counted string body
-    CCharString(const CCharString& other);       // 0x0099EC30
-};
-#include "engine/CCountedPointer.h"
-struct CGraphicDataBankInit { unsigned long Words[11]; };   // 0x2C bytes, trivially copied
-struct CGraphicDataBank;
-struct CGraphicDataBankInfo {                    // CGraphicBankManager::CGraphicDataBankInfo (PDB, sizeof 0x38)
-    CGraphicDataBankInit              Init;             // +0x00
-    CCharString                       BankHandle;       // +0x2C
-    CCountedPointer<CGraphicDataBank> GraphicDataBank;  // +0x30
-    FABLE_FORCEINLINE CGraphicDataBankInfo(const CGraphicDataBankInfo& o)   // the implicit memberwise copy, spelled out so VC7.1 inlines it
-        : Init(o.Init), BankHandle(o.BankHandle), GraphicDataBank(o.GraphicDataBank) { }
-};
-
-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
-void __fastcall _Construct(CGraphicDataBankInfo* p, const CGraphicDataBankInfo& value)
-{
-    if (p != 0)
-        new (p) CGraphicDataBankInfo(value);
-}
-}
+// std::_Construct<T, T>(T*, const T&), T = CGraphicBankManager::CGraphicDataBankInfo -- STLport 4.6 _construct.h: null-tested placement copy of a graphic-bank record: init block, bank handle, counted bank pointer
+// Leaf: ??$_Construct@VCGraphicDataBankInfo@CGraphicBankManager@@V12@@std@@YIXPAVCGraphicDataBankInfo@CGraphicBankManager@@ABV12@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009F8780, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
+// Identity: stands with the list members of the same class (0x009F8860, 0x009F88C0).
+// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
+// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "engine/CGraphicBankManager.h"
+#include "stlport/fable_containers.h"
+typedef CGraphicBankManager::CGraphicDataBankInfo Value;
+template void __fastcall std::_Construct(Value*, const Value&);

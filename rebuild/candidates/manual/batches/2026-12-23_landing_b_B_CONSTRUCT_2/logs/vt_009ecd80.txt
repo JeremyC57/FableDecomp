@@ -1,0 +1,5 @@
+009ecd80.obj ??_7CConsole@@6B@ retail 0129c600 slots 1 BAD notes 0
+  0 BAD 009f0040 ?v00@CConsole@@UAEXXZ want ?CConsole_scalar_deleting_destructor@@YIPAXPAVCConsole@@HI@Z
+009ecd80.obj ??_7CConsoleCommandLine@@6B@ retail 0129c400 slots 1 OK notes 0
+  0 OK 009ee390 ??_ECConsoleCommandLine@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 BAD

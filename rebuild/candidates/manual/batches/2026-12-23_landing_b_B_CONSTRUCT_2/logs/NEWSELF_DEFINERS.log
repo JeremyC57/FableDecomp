@@ -1,0 +1,38 @@
+orphan check: 34 symbols to census (--symbols)
+orphan check: 33938 landed candidate objects
+orphan check: preprocessor cache 34446 hits, 235 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33736 hits (743 of them thin rows read from their unit), 202 compiled ($S/orphan_cache)
+  ??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@0@ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@0@ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@U12@@std@@YIXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@0@ABU10@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$_Construct@U?$pair@VCCharString@@PAVCSoundAtmosLH@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@PAVCSoundAtmosLH@@@0@ABU10@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$_Construct@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Construct@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@ABU10@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@U?$pair@VCCharString@@VC3DVector@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DVector@@@0@ABU10@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@ABU10@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Construct@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@U?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@UParticleAndEndPoints@@U1@@std@@YIXPAUParticleAndEndPoints@@ABU1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@VC3DSkeletalBoneMorph@@V1@@std@@YIXPAVC3DSkeletalBoneMorph@@ABV1@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$_Construct@VCActivateQuestInfo@CQuestManager@@V12@@std@@YIXPAVCActivateQuestInfo@CQuestManager@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Construct@VCClanInfo@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YIXPAVCConversationLine@CScriptConversation@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCElement@CDataMarkerOutput@@V12@@std@@YIXPAVCElement@CDataMarkerOutput@@ABV12@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCGraphicDataBankInfo@CGraphicBankManager@@V12@@std@@YIXPAVCGraphicDataBankInfo@CGraphicBankManager@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@VCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV12@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$_Construct@VCQuestCard@CQuestManager@@V12@@std@@YIXPAVCQuestCard@CQuestManager@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Construct@VCSymbolInfo@CSymbolMap@@V12@@std@@YIXPAVCSymbolInfo@CSymbolMap@@ABV12@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YIXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CConsoleCommandLine@@QAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CConsoleCommandLine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCConsoleCommandLine@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@U?$_Nonconst_traits@VCConsoleCommandLine@@@std@@@2@U32@ABVCConsoleCommandLine@@@Z: 1 landed objects define or reference it, 1 not cleared

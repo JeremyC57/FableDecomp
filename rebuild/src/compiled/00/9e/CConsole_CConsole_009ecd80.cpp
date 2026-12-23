@@ -1,6 +1,6 @@
 // CConsole::CConsole() -- build the developer console: binding maps, the front/back command lines, help bar,
 // registered-input map, the history list and its iterators, and the default window colours
-// Leaf: ??0CConsole
+// Leaf: ??0CConsole@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009ECD80, 432 bytes. Catalog label "CHeroInformationScreens::Ctor" is a
 // propagation: the vtable stored first is 0x0129C600 (rtti-vtables: CConsole), and the two embedded objects
 // store 0x0129C400 (CConsoleCommandLine, landed ctor 0x009EA2B0 inlined here).
@@ -14,20 +14,12 @@
 // Active +0x78, ConsoleAlpha +0x7c, five CRGBColour {B,G,R,A} +0x80..+0x90, CursorBlink +0x94, CursorBlinkRate +0x98.
 // Shape: each STLport _Rb_tree is base (header proxy zeroed, then malloc'd) + derived (count, then
 // _M_empty_initialize); the list sentinel is linked to itself before it is stored.
-extern "C" void* malloc(unsigned int size);         // 0x00BFEA0E
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
+#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
+#include "engine/CConsoleCommandLine.h"
 
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                  // 0x0099E4B0
-    CCharString(const char* text, long length);     // 0x0099EBF0
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CConsoleCommandLine : public CBaseClass { public:                // vtable 0x0129C400
-    CCharString CurrentEntry;                       // +0x04
-    bool        UserEntry;                          // +0x08
-    long        CursorPosition;                     // +0x0c
-    CConsoleCommandLine() : CBaseClass(), CurrentEntry("", -1), UserEntry(false), CursorPosition(0) { }
-};
+extern "C" void* malloc(unsigned int size);         // 0x00BFEA0E
 class CRGBColour { public:
     unsigned char B, G, R, A;
     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }

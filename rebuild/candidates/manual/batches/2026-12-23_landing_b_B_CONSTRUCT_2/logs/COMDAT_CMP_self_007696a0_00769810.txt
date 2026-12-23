@@ -1,0 +1,8 @@
+selection	2	2	same
+size	49	49	same
+value	0	0	same
+bytes	dbd98c4b74d6706fda8fecff7c7d4abc5bc422d4	dbd98c4b74d6706fda8fecff7c7d4abc5bc422d4	same
+relocs	2	2	same
+  reloc	+c	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+18	type 20	??0CCharString@@QAE@ABV0@@Z
+IDENTICAL
