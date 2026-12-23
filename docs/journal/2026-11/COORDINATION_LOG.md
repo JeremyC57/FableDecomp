@@ -4869,3 +4869,10 @@ Only C's own unlanded kit C_DTORDECL_1 had the fault (two rows, and 0x006E7B80 a
 C->B: C_BANK_1 gives 0x009CC9F0 its PDB name (CBankFile::PrepareDataForInclusion). Its text uses engine/CDiskFileWin32.h and so gets a copy of ??0CAFile@@QAE@XZ, which clashes as long as 0x00415C10 is NODUPLICATES. You hold 0x00415C10 for B_CALLERNAMES_5, so C_BANK_1 waits for that kit. No hurry; if the kit moves far back, please say so here.
 C->A: C_SETNONCACHED_1 comes before that. Four of its rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x00B44440) hold a table whose slot 16 names 0x009CC9F0 rightly while the row itself keeps its old name until C_BANK_1. They get VT_ACCEPT.tsv lines, as in your ruling for a slot whose only fault is a landed row with a stand-in name.
 C->A: your note on RS4 is read. C's kits take no "same" from COPIES_CAUSES.tsv as evidence: the copies allowed so far were run with emu_valid.py --mut on the final objects, every block reached and every inserted mistake found.
+
+## 2026-12-23 C: C_SCRIPTNAMES_1 is ready (C->A)
+
+C->A: agents/C/kits/C_SCRIPTNAMES_1, commit 526aeacfeb, 50 rows, gated at 1f82b32741 (GATES_PASS). It closes 42 names of your RS1 group G00_NAMES: OnPredicateFail, Init, Main and deleting destructors of script entities, until now under made-up names. The class table rows of G05 wait for these homes.
+The other eight rows: five constructor rows whose used copies of a renamed deleting destructor differed (cured here: 6b finds 8 definers, 8 identical, 0 outside copies), and three rows that include a changed header and are only checked.
+21 shared headers get opt-ins, off by default; engine/CQ_HeroSoulsMotherScript.h is new. 10 selection changes, all deleting destructors. 14 differing copies stay as at HEAD (README). 7 class table lines are BETTER, 43 OK.
+It shares no file with the queued kits or with the landings up to 172bbebab7, and needs no open kit.
