@@ -3542,3 +3542,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0077b860	naming	claimed	plan K1_15 of the original lists
 2026-12-23	B	00697c10	naming	claimed	B_CAMERA_ANIMENTRY_1: SetMainThing, slot 27 of the camera manager's table
 2026-12-23	B	rebuild/include/engine/CBankFile.h	naming	claimed	plan K5: add-only opt-in
+2026-12-23	B	009d5630,009cbf60,0098f370	naming	claimed	plan K5 of the original lists
