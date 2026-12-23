@@ -3,10 +3,13 @@ delete	??0CFibreException@@QAE@PBD@Z	004fac70	00a44740	respell_batch NE3_ROW_FAU
 delete	??_7CKeyRedefiner@NUISystem@@6BCComponentRoot@1@@	0124adbc	00558540	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (00558540)
 delete	??_7CKeyRedefiner@NUISystem@@6BCGuiControl@1@@	0124ad98	00558540	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (00558540)
 delete	??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	0124ad90	00558540	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (00558540)
+delete	?OnDeactivate@CHoverable_Retail@@QAEXXZ	0055bde0	0055af30	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (0055af30)
 delete	__TI1?AUCChunkedFileException@@	01369548	00aa79c0	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (00aa79c0)
 delete	__TI1?AUCCreateDeviceFailed@@	013692f8	009c0e50	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (009c0e50)
 delete	__TI1?AUCD3DFailure@@	013692f8	009bfb30	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (009bfb30)
 delete	__TI1?AUCFibreException@@	013692f8	00a44740	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (00a44740,00a447d0)
 delete	__TI1?AVCBBBFileException@@	01369380	009e90c0	respell_batch NE3_ROW_FAULTS_2: every binder of this spelling is respelt (009e90c0,00a5b020,00a5b370)
 add	??0CGenericException@@QAE@PBD@Z	004fac70	004fac70	respell_batch NE3_ROW_FAULTS_2: the PDB spelling, bound by 004fac70
+add	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	0055ad30	0055ad30	respell_batch NE3_ROW_FAULTS_2: the PDB spelling, bound by 0055ad30
+add	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	0055af30	0055af30	respell_batch NE3_ROW_FAULTS_2: the PDB spelling, bound by 0055af30
 add	__TI2?AVCChunkedFileException@@	01369548	00aa79c0	respell_batch NE3_ROW_FAULTS_2: the PDB spelling, bound by 00aa79c0

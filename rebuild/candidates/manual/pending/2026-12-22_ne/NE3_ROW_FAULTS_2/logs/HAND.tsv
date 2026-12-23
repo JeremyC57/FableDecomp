@@ -17,3 +17,6 @@ owner	old	new	target
 00558540	??_7CKeyRedefiner@NUISystem@@6BCGuiControl@1@@	??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@	0124ad98
 00558540	??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@	0124ad90
 00c064d0	?lext@?1??inflate_table@@9@4QBGB	?lext@?1??inflate_table@@9@4QBGB	-
+0055ad30	?OnRightUnclicked@CClickable@@QAEXXZ	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	0055ad30
+0055af30	?OnDeactivate@CClickable_Retail@@QAEXXZ	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	0055af30
+0055af30	?OnDeactivate@CHoverable_Retail@@QAEXXZ	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	0055bde0

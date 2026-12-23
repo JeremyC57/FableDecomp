@@ -7,6 +7,8 @@
 00c0e0f0 unchanged row: PASSED
 00c48860 unchanged row: PASSED
 00c064d0 unchanged row: PASSED
+0055ad30 unchanged row: PASSED
+0055af30 unchanged row: PASSED
 ok  005da680 'thing == 0' -> 'thing != 0 && false' | fails:     Host version: 6.18.44-fc-v5705
 ok  005da680 'if (thing->IsDead()) return;' -> '' | fails: 005da680 FAIL: weaponBytes[7] == 2
 ok  005da680 'if (thing->IsDead())' -> 'if (!thing->IsDead())' | fails: 005da680 FAIL: weaponBytes[7] == 1
@@ -85,4 +87,14 @@ ok  00c064d0 '16, 76' -> '17, 76' | fails: 00c064d0_TEST FAIL (len 285)
 ok  00c064d0 '258, 0, 0' -> '257, 0, 0' | fails: 00c064d0_TEST FAIL (len 285)
 ok  00c064d0 '258, 0, 0' -> '258, 1, 0' | fails: 00c064d0_TEST FAIL (len 286)
 ok  00c064d0 '8193, 12289, 16385, 24577' -> '8193, 12289, 16385, 24576' | fails: 00c064d0_TEST FAIL (dist 29)
-78 wrong bodies; 0 not caught
+ok  0055ad30 'StateBeforeRightClicked' -> 'StateBeforeLeftClicked' | fails: 0055ad30 FAIL: std::strcmp(g_log, "state+0:1234;ignore+4:1d;") == 0 (state+0:77;ignore+4:1d;)
+ok  0055ad30 'UI_EVENT_RIGHT_MOUSE_RELEASE' -> 'UI_EVENT_LEFT_MOUSE_RELEASE' | fails: 0055ad30 FAIL: std::strcmp(g_log, "state+0:1234;ignore+4:1d;") == 0 (state+0:1234;ignore+4:1c;)
+ok  0055ad30 '    ChangeState(StateBeforeRightClicked);\n' -> '' | fails: 0055ad30 FAIL: std::strcmp(g_log, "state+0:1234;ignore+4:1d;") == 0 (ignore+4:1d;)
+ok  0055ad30 '    IgnoreEvent(UI_EVENT_RIGHT_MOUSE_RELEASE);\n' -> '' | fails: 0055ad30 FAIL: std::strcmp(g_log, "state+0:1234;ignore+4:1d;") == 0 (state+0:1234;)
+ok  0055af30 '    CHoverable::OnDeactivate();\n' -> '' | fails: 0055af30 FAIL: std::strcmp(g_log, "base+0:5555;ignore+4:1c;ignore+4:1d;") == 0 && std::memcmp(room, before, si
+ok  0055af30 '    WasLeftClicked = false;\n' -> '' | fails: 0055af30 FAIL: std::strcmp(g_log, "base+0:5555;ignore+4:1c;ignore+4:1d;") == 0 && std::memcmp(room, before, si
+ok  0055af30 '    WasRightClicked = false;\n' -> '' | fails: 0055af30 FAIL: std::strcmp(g_log, "base+0:5555;ignore+4:1c;ignore+4:1d;") == 0 && std::memcmp(room, before, si
+ok  0055af30 'WasRightClicked = false' -> 'WasHovered = false' | fails: 0055af30 FAIL: std::strcmp(g_log, "base+0:5555;ignore+4:1c;ignore+4:1d;") == 0 && std::memcmp(room, before, si
+ok  0055af30 '    IgnoreEvent(UI_EVENT_LEFT_MOUSE_RELEASE);\n' -> '' | fails: 0055af30 FAIL: std::strcmp(g_log, "base+0:5555;ignore+4:1c;ignore+4:1d;") == 0 && std::memcmp(room, before, si
+ok  0055af30 '    IgnoreEvent(UI_EVENT_RIGHT_MOUSE_RELEASE);\n' -> '' | fails: 0055af30 FAIL: std::strcmp(g_log, "base+0:5555;ignore+4:1c;ignore+4:1d;") == 0 && std::memcmp(room, before, si
+88 wrong bodies; 0 not caught

@@ -1,0 +1,5 @@
+owner	old	new	target
+00cb0f10	?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z	00cb1380
+00cb0f10	?Clear@CNodeList_00cb0f10@@QAEXXZ	?RemoveAll@CBaseList@@QAEXXZ	00cb1340
+00cb0f10	??1CNodeList_00cb0f10@@QAE@XZ	??1CBaseList@@QAE@XZ	00cb1890
+00cb0ca0	_ForwardTarget_00cb1890	??1CBaseList@@QAE@XZ	00cb1890

@@ -3123,3 +3123,28 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitBy.h	naming	claimed	plan O2_5B: add-only opt-in
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitThing.h	naming	claimed	plan O2_5B: add-only opt-in
 2026-12-23	B	00cb0ca0	naming	released	to account A: thin row of 0x00CB0F10 in its wrong-binding repair kit
+2026-12-23	B	00bfee7a	naming	claimed	B_LHNET_1: one word, __fastcall for __thiscall, as the row is graded
+2026-12-23	B	005c2ad8	naming	claimed	B_FILLN_1: caller of vector<CItem>::resize, own PDB name
+2026-12-23	B	rebuild/include/engine/NGameText_CDataBank.h	naming	claimed	B_CALLERNAMES_1: GETALLTEXTENTRIES_DECL, one add-only opt-in
+2026-12-23	A	0x00C102B0	naming	claimed	NE4: 0x00C102B0 landed under a stand-in name, with its two funclets
+2026-12-23	A	0x01211343	naming	claimed	NE4: 0x00C102B0 landed under a stand-in name, with its two funclets
+2026-12-23	A	0x0121134B	naming	claimed	NE4: 0x00C102B0 landed under a stand-in name, with its two funclets
+2026-12-23	A	0x00993AF0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00993B10	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00993B20	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00993E00	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00993E50	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00995DC0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00995DF0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00995E70	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00996AF0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00996B30	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00996BE0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00996EA0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00996ED0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00996F00	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00997240	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x009973C0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00994510	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
+2026-12-23	A	0x00994870	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
+2026-12-23	A	0x00994500	naming	claimed	NE4: class table 0x0129A710 of the data stream unit

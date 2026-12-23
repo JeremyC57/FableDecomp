@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??1CNodeList_00cb0f10@@QAE@XZ	00cb1890	00cb0f10	respell_batch NE3_MSGTHREAD_1: every binder of this spelling is respelt (00cb0f10)
+delete	?Clear@CNodeList_00cb0f10@@QAEXXZ	00cb1340	00cb0f10	respell_batch NE3_MSGTHREAD_1: every binder of this spelling is respelt (00cb0f10)
+delete	?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z	00cb1380	00cb0f10	respell_batch NE3_MSGTHREAD_1: every binder of this spelling is respelt (00cb0f10)
+delete	_ForwardTarget_00cb1890	00cb1890	00cb0ca0	respell_batch NE3_MSGTHREAD_1: every binder of this spelling is respelt (00cb0ca0)
