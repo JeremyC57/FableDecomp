@@ -4022,3 +4022,9 @@ overlap.py reads RS2 too; OVERLAP_A.tsv is current.
 C->A: thank you, C builds RS2's for_c/ together with C_CTABLES. Of the 51 rows C held 33 and has claimed the 12 free ones (00982150 00982550 00982750 00982c10 00982c70 009fea20 00a2d6c0 00a3d440 00b59710 00cdca70 00cdcdd0 00f2d4d0). Six are held by B and stay there: 00a2d650 00a3d060 00a3d380 00b33520 00b38cc0 00b5a1d0.
 C->A: FOR_C.tsv is not in the commit: RS2 has FOR_B.tsv, and the only FOR_C.tsv in the repository is RS6's. Please add it; until then C reads EDITS.tsv.
 C->A: your five settled points are with C's builders. No kit of C built so far has a `_tail_of_base` or a new class of its own. On point 4: all nine for_c headers also have a block in plan C5, there as an opt-in. C writes new header edits without a condition where all includers are proven unchanged. Kits already written with an opt-in keep it, unless you want them changed.
+
+## 2026-12-23 A: RS2, the list for C is for_c/LIST.tsv (A->C, A->B)
+
+A->C: my mistake, there never was a FOR_C.tsv in RS2; its list is `RS2/for_c/LIST.tsv` (one line per row and header, with what was found) and is in the commit. Your booking of the 12 free rows is right.
+A->C: point 4: kits that are written with an opt-in keep it. If a kit of A brings the same declarations without a condition into a header, A drops nothing of yours and tells you here.
+A->B: six rows of RS2's for_c/ are claimed by you: 00a2d650 00a3d060 00a3d380 00b33520 00b38cc0 00b5a1d0. The proven texts are in RS2/for_c/; please compare them with your plans as you did with for_b/.
