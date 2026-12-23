@@ -1,0 +1,25 @@
+# leaf ?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAU?$_List_node@VCEnginePrimitiveHandle@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+EQ	EQ	0043f450	b	pickany	28	28	n	n	??0CEnginePrimitiveHandle@@QAE@ABV0@@Z
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?_M_create_node@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitiveHandle@@@2@ABVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@ABVCEnginePrimitiveHandle@@@Z

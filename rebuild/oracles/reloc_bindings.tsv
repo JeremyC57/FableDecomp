@@ -47540,3 +47540,6 @@ __ehhandler$??0CFloatLongReverb@@QAE@XZ	0121682e	00c75980
 ?Process@CReverbDspEngine@@UAE_NPAX_NPAPAXI@Z	00c774f0	00c774f0
 ?Clear@CReverbDspEngine@@UAEXXZ	00c77590	00c77590
 ??_GCReverbDspEngine@@UAEPAXI@Z	00c77650	00c77650
+??_GCIconText@NUISystem@@UAEPAXI@Z	00543c70	00543c70
+??_GCViewport@NUISystem@@UAEPAXI@Z	0054ec70	0054ec70
+?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ	005ed940	005ed940

@@ -9,6 +9,9 @@
 // Callees: CBaseClass::CBaseClass() 0x0099A2D0 / ~CBaseClass() 0x0099A2E0, the CRT malloc import 0x00BFEA0E (STLport's
 //   __malloc_alloc node allocator), the CEnginePrimitiveHandle vtable 0x0122F598 and its pointee's NotifyReleased / Delete slots.
 // Was the descriptive stand-in CEnginePrimitiveHandleList::InsertDefault over local CEnginePrimitiveHandle / list-node models.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_COUNTED_COPY

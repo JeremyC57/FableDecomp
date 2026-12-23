@@ -4,6 +4,9 @@
 // NF64 (round 7, q10679): an explicit instantiation of the stlport/fable_containers.h pair constructor (STLport 4.6 _pair.h); the landed
 //   caller binds this spelling (see the entry). Was the generated stand-in `SPairLongCSecond_0043f450::SPairLongCSecond_0043f450`. Descriptive-by-library (retail is STLport 4.6; both
 //   PDBs are Dinkumware builds).
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL

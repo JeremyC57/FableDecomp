@@ -1,0 +1,23 @@
+00550010.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (81; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00550010.obj ??_7CText@NUISystem@@6BCActionParam@1@@ retail 01249c9c slots 1 OK notes 0
+  BOUND 01249c9c from the landed bindings; stored by the instruction at 0054f5e2, 0054f673, 0054f6fb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550020 ??_ECText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00550010.obj ??_7CText@NUISystem@@6BCObserver@1@@ retail 01249ca4 slots 8 OK notes 0
+  BOUND 01249ca4 from the landed bindings; stored by the instruction at 0054f5db, 0054f66c, 0054f6f4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550010 ??_ECText@NUISystem@@W3AEPAXI@Z ??_G by name
+00550010.obj ??_7CText@NUISystem@@6BCUIInterface@1@@ retail 01249ccc slots 151 BAD notes 0
+  BOUND 01249ccc from the landed bindings; stored by the instruction at 0054f5d5, 0054f666, 0054f6ee
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550030 ??_ECText@NUISystem@@UAEPAXI@Z ??_G by name
+  23 BAD 0054ff30 ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ want ?GetSize@CText@@QAEXPAUOut@@@Z
+  43 BAD 0054ec90 ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CText@NUISystem@@UAEXXZ
+  88 BAD 0054ecb0 ?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z want ?CanScroll@CText@NUISystem@@QAEM_NABVC2DBoxF@@@Z;CanScroll
+  92 BAD 0054ff70 ?MakeUnavailable@CComponent@NUISystem@@UAEXXZ want ?vfunc_92@CClass_0054ff70@@UAEXXZ
+  93 BAD 0054ff80 ?MakeUnavailableDynamically@CComponent@NUISystem@@UAEXXZ want ?vfunc_93@CClass_0054ff80@@UAEXXZ
+  94 BAD 0054ff90 ?MakeAvailable@CComponent@NUISystem@@UAEXXZ want ?MakeAvailable@CText@NUISystem@@UAEXXZ
+  95 BAD 0054ffa0 ?MakeAvailableDynamically@CComponent@NUISystem@@UAEXXZ want ?MakeAvailableDynamically@CText@NUISystem@@UAEXXZ
+  111 BAD 0054ff50 ?GetDynamicSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ want ?GetDynamicSize@CText@NUISystem@@UBE?AVC2DVector@@XZ
+GATE2 BAD

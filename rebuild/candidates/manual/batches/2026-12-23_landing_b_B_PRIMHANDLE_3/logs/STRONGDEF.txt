@@ -1,0 +1,219 @@
+SAME	0x0041C680 new self (pickany) v 0x0041C690 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0041C6A0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0041C6B0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0041C6C0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0041C6D0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0041C6E0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0041C6F0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054B360 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054C050 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054C140 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054C150 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054C1B0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054C340 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0054C350 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x00555120 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x00555130 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x00555140 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0055C8B0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C680 new self (pickany) v 0x0055C8C0 (pickany): ?SetAngle@CSprite@NUISystem@@UAEXM@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C680 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C6A0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C6B0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C6C0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C6D0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C6E0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0041C6F0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054B360 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054C050 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054C140 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054C150 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054C1B0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054C340 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0054C350 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x00555120 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x00555130 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x00555140 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0055C8B0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C690 new self (pickany) v 0x0055C8C0 (pickany): ?SetWidth@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C680 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C690 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C6B0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C6C0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C6D0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C6E0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0041C6F0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054B360 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054C050 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054C140 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054C150 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054C1B0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054C340 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0054C350 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x00555120 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x00555130 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x00555140 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0055C8B0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6A0 new self (pickany) v 0x0055C8C0 (pickany): ?SetHeight@CSprite@NUISystem@@UAEXK@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C680 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C690 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C6A0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C6C0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C6D0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C6E0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0041C6F0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054B360 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054C050 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054C140 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054C150 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054C1B0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054C340 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0054C350 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x00555120 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x00555130 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x00555140 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0055C8B0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6B0 new self (pickany) v 0x0055C8C0 (pickany): ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C680 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C690 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C6A0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C6B0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C6D0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C6E0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0041C6F0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054B360 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054C050 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054C140 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054C150 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054C1B0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054C340 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0054C350 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x00555120 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x00555130 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x00555140 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0055C8B0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6C0 new self (pickany) v 0x0055C8C0 (pickany): ?GetWidth@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C680 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C690 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C6A0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C6B0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C6C0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C6E0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0041C6F0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054B360 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054C050 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054C140 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054C150 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054C1B0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054C340 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0054C350 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x00555120 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x00555130 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x00555140 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0055C8B0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6D0 new self (pickany) v 0x0055C8C0 (pickany): ?GetHeight@CSprite@NUISystem@@UAEKXZ [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041AB40 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041B870 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C680 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C690 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C6A0 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C6B0 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C6C0 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C6D0 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6E0 new self (pickany) v 0x0041C6F0 (pickany): ??_ECSprite@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041AB40 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041B870 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C680 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C690 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C6A0 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C6B0 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C6C0 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C6D0 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0041C6F0 new self (pickany) v 0x0041C6E0 (pickany): ??_ECSprite@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543B40 new self (pickany) v 0x00542330 (pickany): ??_ECIconText@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543B40 new self (pickany) v 0x005424B0 (pickany): ??_ECIconText@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543B40 new self (pickany) v 0x00543B30 (pickany): ??_ECIconText@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543B40 new self (pickany) v 0x00543C70 (pickany): ??_ECIconText@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543C70 new self (pickany) v 0x00542330 (pickany): ??_GCIconText@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543C70 new self (pickany) v 0x005424B0 (pickany): ??_GCIconText@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543C70 new self (pickany) v 0x00543B30 (pickany): ??_GCIconText@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00543C70 new self (pickany) v 0x00543B40 (pickany): ??_GCIconText@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC50 new self (pickany) v 0x0054EA60 (pickany): ??_ECViewport@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC50 new self (pickany) v 0x0054EAC0 (pickany): ??_ECViewport@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC50 new self (pickany) v 0x0054EC60 (pickany): ??_ECViewport@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC50 new self (pickany) v 0x0054EC70 (pickany): ??_ECViewport@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC60 new self (pickany) v 0x0054EA60 (pickany): ??_ECViewport@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC60 new self (pickany) v 0x0054EAC0 (pickany): ??_ECViewport@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC60 new self (pickany) v 0x0054EC50 (pickany): ??_ECViewport@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC60 new self (pickany) v 0x0054EC70 (pickany): ??_ECViewport@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC70 new self (pickany) v 0x0054EA60 (pickany): ??_GCViewport@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC70 new self (pickany) v 0x0054EAC0 (pickany): ??_GCViewport@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC70 new self (pickany) v 0x0054EC50 (pickany): ??_GCViewport@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0054EC70 new self (pickany) v 0x0054EC60 (pickany): ??_GCViewport@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550010 new self (pickany) v 0x0054F6E0 (pickany): ??_ECText@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550010 new self (pickany) v 0x00550020 (pickany): ??_ECText@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550020 new self (pickany) v 0x0054F6E0 (pickany): ??_ECText@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550020 new self (pickany) v 0x00550010 (pickany): ??_ECText@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550C10 new self (pickany) v 0x00550230 (pickany): ??_ECMesh@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550C10 new self (pickany) v 0x00550C20 (pickany): ??_ECMesh@NUISystem@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550C20 new self (pickany) v 0x00550230 (pickany): ??_ECMesh@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00550C20 new self (pickany) v 0x00550C10 (pickany): ??_ECMesh@NUISystem@@WBI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x005BB37D new self (pickany) v 0x005BBBA5 (pickany): ??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z [comdat_cmp IDENTICAL]
+SAME	0x005BB37D new self (pickany) v 0x005BBCBE (pickany): ??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z [comdat_cmp IDENTICAL]
+HEAD	0041c680 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c680 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c690 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c690 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c6a0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c6a0 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c6b0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c6b0 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c6c0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c6c0 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c6d0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c6d0 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c6e0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c6e0 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	0041c6f0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0041c6f0 (strong) v 0x0041AB40 (strong): ??1CSprite@NUISystem@@UAE@XZ
+HEAD	00443f90 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00443f90 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00443f90 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00485d30 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00485d30 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00485d30 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00543b40 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00543b40 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00543b40 (strong) v 0x00542330 (strong): ??0CIconText@NUISystem@@QAE@J@Z
+HEAD	00543b40 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00543c70 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00543c70 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00543c70 (strong) v 0x00542330 (strong): ??0CIconText@NUISystem@@QAE@J@Z
+HEAD	00543c70 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0054ec50 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0054ec50 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0054ec50 (strong) v 0x0054EA00 (strong): ??0CViewport@NUISystem@@QAE@J@Z
+HEAD	0054ec50 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0054ec60 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0054ec60 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0054ec60 (strong) v 0x0054EA00 (strong): ??0CViewport@NUISystem@@QAE@J@Z
+HEAD	0054ec60 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	0054ec70 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0054ec70 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	0054ec70 (strong) v 0x0054EA00 (strong): ??0CViewport@NUISystem@@QAE@J@Z
+HEAD	0054ec70 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00550010 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00550010 (strong) v 0x0054F6E0 (strong): ??1CText@NUISystem@@UAE@XZ
+HEAD	00550020 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00550020 (strong) v 0x0054F6E0 (strong): ??1CText@NUISystem@@UAE@XZ
+HEAD	00550c10 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00550c10 (strong) v 0x00550230 (strong): ??1CMesh@NUISystem@@UAE@XZ
+HEAD	00550c20 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00550c20 (strong) v 0x00550230 (strong): ??1CMesh@NUISystem@@UAE@XZ
+HEAD	005bb37d (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	005ed940 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	005ed940 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	005ed940 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	007464a0 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	007464a0 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	007464a0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
