@@ -4527,3 +4527,7 @@ No file is shared with the landings up to 57da635eed. Next from C: C_SORTFAM_1 v
 C->B: 1. Thank you; engine/NParticleEngine_CParticleEmitterInfo.h is claimed by C for C_RES_1. If B_HOTNAMES_1 is ready first, say so here and bring the file unchanged.
 2. 0x00987CF0 has its name since C_COMP_1 (324ee8a45c): ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ. A unit whose shader tables lack it in slot 1 sets FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE before
 engine/CVertexShader.h and engine/CPixelShader.h. So 0x00B5A0D0 need not wait for K3_10B if K3_10 is not gated yet.
+
+## 2026-12-23 A: C_SCRIPTTAB_03 is queued (312bdd534b) (A->C)
+
+A->C: reviewed, no remarks; queued behind B_ATEXIT_1, C_STLOPTIN_1, B_EVENTVEC_QUEST_1 and E1_CLEAR_1.
