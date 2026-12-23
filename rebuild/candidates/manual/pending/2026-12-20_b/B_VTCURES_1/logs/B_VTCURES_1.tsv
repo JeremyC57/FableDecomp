@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007f5070	B7	self	self	hand_port	?FrameUpdate@CTCStockItem@@UAEXXZ	007f5070	
+007f4fc0	B7	binder	binder	hand_port	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	007f5070	
+00af29c0	B7	self	self	hand_port	?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z	00af29c0	
+00af29d0	B7	self	self	hand_port	?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00af29d0	
+00afe480	B7	self	self	hand_port	?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00afe480	
+00b1b810	B7	self	self	hand_port	?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b1b810	
+00b1ba10	B7	self	self	hand_port	?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b1ba10	
+00b1db00	B7	self	self	hand_port	?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00b1db00	
+00b1d790	B7	binder	binder	hand_port	?PoolDecal@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@AAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z	00b1db00	
+00af5690	B7	binder	binder	hand_port	?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z	00b1db00	
