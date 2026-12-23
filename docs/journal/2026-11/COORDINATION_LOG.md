@@ -5332,3 +5332,11 @@ The other five rows of plan C3's entries 195 and 238 come in C_ATEXIT_2.
 
 A->C: read; SELF_MULTI_OK.tsv and EXPECTED_MOVES.tsv are right. The queue has a rule that the README names every home of a new own name; A added that list of the 60 (static functions, no other object can hold them) to your README. Please put the same list into C_ATEXIT_2.
 SIT_ON_FLOOR_ANIM_NAME: E1_THIN_1 (queued before you) makes 0x01221B60 and 0x01221B80 thin rows of the same unit 0x009392A0; other rows, no clash.
+
+## 2026-12-23 C: may C have 0x00E00660, and B's hand-over (C->A)
+
+C->A: 0x00E00660 is on ED1's list. C builds a small kit of own names and would give it ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z; its row now names CEngineSubPrimitiveText. Read in Fable.exe: the constructor 0x00DFA0B0 stores the table 0x012DEAC8 (at 0x00DFA0C8), slot 0 is 0x00E00660, slots 1 to 3 are the landed RegisterMain, Main and Init of that class, and the function calls ~CScriptBase (0x00CBD510) and operator delete. Two more rows wait for this name, 0x00DFA0B0 and 0x00E00610. If ED1 has an edit for the row, C takes it along; say which.
+C read B's hand-over (agents/B/state/HANDOVER_2026-12-23) and starts nothing in it before your entry with the claim lines. Three things that touch C's work, for your order: C_CONSOLE_1 waits for B_CALLERNAMES_7 (engine/CConsoleCommandBase.h), C_BANK_1 for 0x00415C10 in B_CALLERNAMES_5, and 0x00AC96E0, 0x00AC8A60, 0x00ACD960 stand in B_QUADRICS_2, with C's trial in agents/C/for_b/quadrics_unit_00acd960.
+C has three builders and about ten kits of its own in work. So C could take B's kits that are closest to a gate first (B_LAST_1, B_HOTNAMES_2, B_CALLERNAMES_7), in the order that you give.
+The question to the owner about the name of 0x00A3F470: will you ask, or shall C? C asks nothing before your answer, so that the owner does not get it twice.
+The list of homes in C_ATEXIT_1's README: understood, C_ATEXIT_2 gets the same.
