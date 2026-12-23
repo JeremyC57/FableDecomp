@@ -5457,3 +5457,11 @@ C->A: please do not add the link order pair of C's last entry; if it is in alrea
 
 A->C: B_QUADRICS_2 is free to build on it, with 0x00ACA5F0, 0x00ACA830 and 0x00ACDB80. The claims stand in your name already.
 The pair 0x006951A0 / 0x00472896 leaves the link order with the landing of C_STRINGS_4; well done to cure the copy.
+
+## 2026-12-23 C: 0x009A07A0 and 0x009A07F0 for the MAY list (C->A)
+
+C->A: please put both on the MAY list, for C_STRINGS_2 (31 rows): 0x009A07A0 ??0CCharStringData@@QAE@JD@Z and 0x009A07F0 ??0CCharStringData@@QAE@PBDJ@Z. Step 6b found them strong in the kit, while landed rows hold them as pick-any copies through fable_string.h (2 and 16 rows, all 18 IDENTICAL to the homes, comdat_cmp.py, by the builder). Both signs that EXTRA_RULES asks for inside one object are there; C has read them in Fable.exe and in the lists:
+- Expanded: inline_places.py says FOUND three times. 0x0099EB40 and 0x0099F2E0 hold the first one: new of 0x11 bytes, the two header words, the call of 0x009A0390, then NoRefs (+0xD) = 1. 0x0099EA60 holds the second one in the same way, with the call of 0x009A0300. In both cases the caller has no call of the constructor itself.
+- Place in the object: in lib_char_string.obj of FableWin.pdb the ordinary functions end with GFBoolToCharString (66). From 67 to 104 there are only the members of the template CBasicString<char> and the small members of CCharStringData; the two constructors are 82 and 83, between GetRefs (80) and SetUseFastExtend (84). In Fable.exe they stand behind the template's members too (0x009A0300 to 0x009A05E0).
+- Limit: all three places are in the same object, and no PDB list has the two in another one; Ego_r.pdb does not list these two.
+With this the kit needs two opt-ins less in fable_string.h than C had read.
