@@ -46,6 +46,12 @@ class Unwind(unittest.TestCase):
     def test_a_thin_row_that_keeps_it_stops_too(self): self.stops([PAR, THIN], {PAR: NEW, THIN: OLD}, {PAR: (OLD, NEW)})
     def test_names_of_their_own_pass(self):
         R.stop_stale([PAR, FUN, THIN, OTHER], {PAR: NEW, FUN: NEW, THIN: '?own@@YAXXZ', OTHER: OLD}, {PAR: (OLD, NEW)}, self.ent); R.stop_stale([PAR, FUN], {PAR: OLD, FUN: OLD}, {PAR: (OLD, OLD)}, self.ent)
+    def test_a_row_with_a_self_line_of_its_own_for_the_name_passes(self):
+        E1, E4 = '_$E1', '_$E4'; ss = {THIN: E1, OTHER: E1}; open('rebuild/src/compiled/p_%s.cpp' % OTHER, 'w').write('#include "../src/compiled/p_%s.cpp"\n' % PAR); rows = [THIN, OTHER]
+        L = [dict(owner=THIN, X=E1, P=E1, self='y'), dict(owner=OTHER, X=E1, P=E4, self='y')]; own, d = R.planned(rows, L, {}, {}, ss, self.ent, set())
+        self.assertEqual((own, d), ({THIN: E1, OTHER: E4}, {THIN: (E1, E1), OTHER: (E1, E4)})); R.stop_stale(rows, own, d, self.ent)
+        own, d = R.planned(rows, L[1:], {}, {}, ss, self.ent, set()); self.stops(rows, own, d)   # without its line it stops as before
+        self.stops(rows, {THIN: E1, OTHER: E4}, {THIN: (E1, '_$E7'), OTHER: (E1, E4)})   # a self line for another name does not excuse the old one
     def test_planned_names(self):
         L = [dict(owner=PAR, X=OLD, P=NEW, self='y'), dict(owner=OTHER, X='-', P='?z@@YAXXZ', self='y')]; ss = {PAR: OLD, FUN: OLD, OTHER: '?o@@YAXXZ', THIN: '?t@@YAXXZ'}; rows = [PAR, FUN, THIN, OTHER]
         own, d = R.planned(rows, L, {THIN: [('?t@@YAXXZ', '?u@@YAXXZ', THIN)]}, {THIN + '#self': '?t@@YAXXZ'}, ss, self.ent, {FUN})

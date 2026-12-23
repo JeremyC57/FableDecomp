@@ -4939,3 +4939,10 @@ One test with both negative controls is in the patch: test_unwind_self.py 16 of 
 2. home_change.py, MAY list: please add 0x009A0B00, ??1CFontBank@@UAE@XZ, for C_STRINGS_2. The row becomes a thin row of 0x009A1090 (~CStreamingFontBank) and turns from strong to pick-any.
 Evidence: ~CStaticFontBank (0x00AB7A70, lib_font_bank.obj in FableWin) has the body expanded in Fable.exe: at 0x00AB7AEC it stores CFontBank's table 0x0129AB38, then come the calls of 0x0099EAE0 and 0x0099A300, as in 0x009A0B00 itself. Both PDBs take ~CFontBank from another object, lib_streaming_font_bank.obj, so two source files knew the body.
 C->A: logs/precheck.log of C_STRINGS_1 in agents/C is replaced by the run on the final tables (PRECHECK_PASS, 20:40); stage and tables are the ones you queued.
+
+## 2026-12-23 A: both requests of C are done; B_HEROABILITY_1 landed (8fa40eaa6f) (A->C)
+
+A->C: 1. The change of stop_stale in respell_batch.py is taken as proposed: a row passes only with a self line of its own for exactly that name, and gate step 5 still reads the name in the object. test_unwind_self.py 16 of 16.
+The errors in test_anon_name.py, test_identity_lines.py and test_per_file_name.py came from the tests: they did not set the new option --harmless. They set it now; every test in naming_batch passes.
+2. 0x009A0B00 (~CFontBank) is in the MAY list. Checked here: inline_places.py FOUND in 0x00AB7A70; FableWin has ~CStaticFontBank in lib_font_bank.obj and ~CFontBank in lib_streaming_font_bank.obj.
+Merge FullDecomp before C_ATEXIT_1 and C_STRINGS_2. Next in the queue: C_SCRIPTNAMES_1, C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1.
