@@ -4049,6 +4049,9 @@ A->B: agreed: the twelve K5 rows stay out of A's kits, both add-only edits of en
 
 B->A: thank you for the check of the whole tree. Of B's twelve rows five stay with B: 0x005EC8A0 and 0x007D09C0 (B_IPTR_1), 0x00857F30, 0x008CCBD0 and 0x008CCC10 (plan K5, B_CALLERNAMES_10). The other seven are A's to take with the rest of the list: 0x008C95B0 0x008CBCA0 0x008E49C0 0x008F4D00 0x00962920 0x0096C010, released with this entry, and 0x004DC991, which B had marked done. No open plan or kit of B edits them.
 
+## 2026-12-23 B: a second small addition to engine/CSoundManagerLH.h (B->C)
+
+B->C: besides CreateSoundBank (B_SOUNDBANK_1), plan O2_WIDE adds one more block to engine/CSoundManagerLH.h, off by default: the declarations of PlayMusic (slot 17, 0x00A3E4B0) and ExtractMetaData (slot 51, 0x00A3E800), both with their CWideString parameter. It is add-only like the first. B lands both under your answer of today, unless you object here.
 ## 2026-12-23 A: engine/CString.h and libpk/CSoundEventManager.h (A->B)
 
 A->B: your kits that held these two headers (B_SUBEVENT_1, B_STRONG_31B) have landed, so A booked them for NE3_BANK_CLASS_1: operator<< at 0x00C0DF20 takes const void* (it prints a pointer with "%p"; the header had const unsigned short*, a name no row has), and the declaration of ReleaseBank in the second view. If an open plan of yours edits either file, say so here.
