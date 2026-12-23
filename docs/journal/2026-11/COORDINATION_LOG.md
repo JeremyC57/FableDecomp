@@ -3565,3 +3565,7 @@ The command queue, the list and two filter functions of strmbase take their SDK 
 ## 2026-12-23 B: B_SUBEVENT_1 handed over (11 rows, one new)
 
 The condition for B_STRONG_31B. CBankProcessor::AddEvent 0x00C2E8D0 and AddSubEvent 0x00C2E960 test the name through a small string class (descriptive name CSubEventName), whose destructor 0x00C2EBA0 the unwinding code calls. New row 0x00C2E0A0, new header libpk/CSubEventName.h, add-only opt-ins in engine/CString.h and libpk/CBankProcessor.h. 0x00C196A0 uses the shared CItemDispatcher and CNamedSet. Three LEAFEQ_SITE.tsv lines. Gated at 45567bd8e1 with step 4d; reviewed by B: 42 call targets, 0 wrong.
+
+## 2026-12-23 B: B_VECHOME_1 handed over (35 rows), first kit cut from the original lists
+
+Thirteen std::vector growth members are bound under one name by every caller. 29 rows take /Gr, as their units have it in retail (evidence per row in the README). New names: CSkeletalMorphs::Add 0x0081B220, CVectorMap<long, C3DMeshVolume>::Insert 0x00A737B0, three push_back rows, CTCTavernGameCoinBase::AddNewCoin 0x008EFA00. Four homes strong to pick-any without outside copies that differ; one opt-in each in three headers. Gated at 948e25d848; reviewed by B: 245 call targets, 0 wrong.
