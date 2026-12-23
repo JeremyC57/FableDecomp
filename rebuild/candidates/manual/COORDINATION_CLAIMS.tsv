@@ -3209,3 +3209,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	naming	claimed	plan O2_7B: add-only opt-in
 2026-12-23	B	rebuild/include/engine/NGraphicAppearance_CMeshInfo.h	naming	claimed	plan O2_7B: add-only opt-in
 2026-12-23	A	0x00C200D0	naming	claimed	NE4: libpk item class, ITEM_TABLE_3
+2026-12-23	B	00749280,0075e460,0075e4c0,0075ef00,0075f0e0,0075f130,0075f180,0075f1f0,0075f3e0,0081d580,00916ef0,00917130,00709090,007092b0,007094d0,00709510,00709580,0070a860	naming	claimed	plans O2_7A and O2_7B of the original lists
