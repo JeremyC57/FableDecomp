@@ -1,0 +1,7 @@
+== 00682810 00682810.B.cpp | grade DIFFER(3477v3442) flags /O2 /Oy /W3
+  NEQ  NEQ  004365b0  b,c  pickany  61  leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@
+  NEQ  NEQ  0040f020  b  pickany  61  leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@Q
+  NEQ  NEQ  00685bc0  b  pickany  23  leaf=y reach=y ??1?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@XZ
+  NEQ  NEQ  00410de0  b,c  pickany  31  leaf=n reach=n ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+  NEQ  NEQ  00479449  b  pickany  26  leaf=n reach=n ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransie
+  NEQ  NEQ  006860c0  b  pickany  18  leaf=n reach=n ??0?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@ABV?$allocator@PBVCThingAICreature@@

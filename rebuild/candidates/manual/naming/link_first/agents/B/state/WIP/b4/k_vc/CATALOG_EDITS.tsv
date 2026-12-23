@@ -1,0 +1,17 @@
+address	field	old	new
+0042b636	Module	_global	std::list<NUISystem::CActionParam*,std::allocator<NUISystem::CActionParam*>_>
+0042b677	Module	_global	std::list<long,std::allocator<long>_>
+00460d67	Module	_global	std::vector<CAtmosBankEntry>
+0046131b	Module	_global	std::vector<CObjectFamilyEntry>
+0046f68c	Module	_global	std::vector<CLensFlareElementDef>
+0047832d	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3
+00478469	Module	_global	std::vector<CAppearanceModifierScalingDef>
+0047857d	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3
+0047857d	Module	Vector<CAbilityTrackDef>	std::vector<CAbilityTrackDef>
+004786ac	Module	_global	std::vector<CAbilityTrackDef>
+004788ca	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3
+004788ca	Module	Vector<CAbilityTrackLevelDef>	std::vector<CAbilityTrackLevelDef>
+00478a02	Module	_global	std::vector<CAbilityTrackLevelDef>
+004e1bfb	Module	_global	std::vector<std::pair<CCharString,CTCBase::CRegisteredTCInfo> >
+006568cf	Module	_global	std::vector<std::pair<C3DVector,CCharString> >
+007890c7	Module	_global	std::vector<std::pair<CIntelligentPointer<CThing>,long> >

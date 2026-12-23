@@ -1,4 +1,3 @@
-// Flags: /EHsc
 // CClothingSuitMap_00c19c10::Resolve(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the key is not found (@ 0x00C196A0), else the entry resolved out of line with the second argument (@ 0x00C198C0); the result survives the lock's destructor in esi
 // Leaf: ?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).

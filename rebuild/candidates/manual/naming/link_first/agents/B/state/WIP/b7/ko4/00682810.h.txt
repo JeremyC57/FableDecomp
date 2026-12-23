@@ -1,0 +1,6 @@
+== 00682810 CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp | grade RELOCATION_MATCH flags /O2 /Oy /W3
+  NEQ  NEQ  00429b02  b,c  pickany  34  leaf=n reach=n ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
+  NEQ  NEQ  00429fe3  b,c  pickany  28  leaf=n reach=n ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+  NEQ  NEQ  0042ab33  a,b,c  pickany  53  leaf=y reach=y ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+  NEQ  NEQ  0042b687  b  pickany  45  leaf=n reach=n ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+  NEQ  NEQ  00479449  a,b  pickany  77  leaf=y reach=y ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTrans

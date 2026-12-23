@@ -1,0 +1,14 @@
+address	name	evidence
+0042b636	std::list<NUISystem::CActionParam*,std::allocator<NUISystem::CActionParam*>_>::size	FableWin.pdb 0x01B11232; only caller 0x0041E6D3, on CAction::UIActionParams
+0042b677	std::list<long,std::allocator<long>_>::size	FableWin.pdb 0x01B1156E; only caller 0x0041E6D3, on CAction::ThingActionParams
+00460d67	std::vector<CAtmosBankEntry>::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+0046131b	std::vector<CObjectFamilyEntry>::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+0046f68c	std::vector<CLensFlareElementDef>::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+00478469	std::vector<CAppearanceModifierScalingDef>::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+0047857d	std::vector<CAbilityTrackDef>::operator=	STLport 4.6 operator= of this vector, instantiated from the shared header; element from the vftable and the PDB member type
+004786ac	std::vector<CAbilityTrackDef>::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+004788ca	std::vector<CAbilityTrackLevelDef>::operator=	STLport 4.6 operator= of this vector, instantiated from the shared header; element from the vftable and the PDB member type
+00478a02	std::vector<CAbilityTrackLevelDef>::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+004e1bfb	std::vector<std::pair<CCharString,CTCBase::CRegisteredTCInfo> >::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+006568cf	std::vector<std::pair<C3DVector,CCharString> >::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names
+007890c7	std::vector<std::pair<CIntelligentPointer<CThing>,long> >::_M_clear	called only by operator= and _M_insert_overflow of this vector, which are landed under their full names

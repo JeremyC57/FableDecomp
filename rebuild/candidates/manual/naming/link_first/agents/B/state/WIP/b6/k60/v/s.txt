@@ -1,0 +1,5898 @@
+
+File: k60/obj/00682810.n.obj
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Symbols [
+  Symbol {
+    Name: .file
+    Value: 0
+    Section: IMAGE_SYM_DEBUG (-2)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: File (0x67)
+    AuxSymbolCount: 3
+    AuxFileRecord {
+      FileName: Z:\opt\fable_lane\p9_b6\try\g3_00682810\00682810.cpp
+    }
+  }
+  Symbol {
+    Name: @comp.id
+    Value: 6294533
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: @feat.00
+    Value: 1
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .drectve
+    Value: 0
+    Section: .drectve (1)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 42
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 0
+      Selection: 0x0
+    }
+  }
+  Symbol {
+    Name: .debug$S
+    Value: 0
+    Section: .debug$S (2)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 123
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 0
+      Selection: 0x0
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (3)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x27B0B9D7
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??2@YAPAXIPAX@Z
+    Value: 0
+    Section: .text (3)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (4)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 3
+      Selection: Associative (0x5)
+      AssocSection: .text (3)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (5)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x76E9BCCB
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+    Value: 0
+    Section: .text (5)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (6)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 5
+      Selection: Associative (0x5)
+      AssocSection: .text (5)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (7)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 7
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x68322BA4
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_M_incr@_List_iterator_base@std@@QAEXXZ
+    Value: 0
+    Section: .text (7)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (8)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 7
+      Selection: Associative (0x5)
+      AssocSection: .text (7)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (9)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 22
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xB7644E6B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??9_List_iterator_base@std@@QBE_NABU01@@Z
+    Value: 0
+    Section: .text (9)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (10)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 9
+      Selection: Associative (0x5)
+      AssocSection: .text (9)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (11)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 18
+      RelocationCount: 2
+      LineNumberCount: 0
+      Checksum: 0xBCA2BCED
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?__stl_throw_out_of_range@std@@YAXPBD@Z
+    Value: 0
+    Section: .text (11)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: _abort
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: _puts
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (12)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 11
+      Selection: Associative (0x5)
+      AssocSection: .text (11)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (13)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x83BEE03B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetType@CClass@@QBEKXZ
+    Value: 0
+    Section: .text (13)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (14)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 13
+      Selection: Associative (0x5)
+      AssocSection: .text (13)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (15)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xC95CB708
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+    Value: 0
+    Section: .text (15)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (16)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 15
+      Selection: Associative (0x5)
+      AssocSection: .text (15)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (17)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 7
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xADB90068
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetUniqueID@CThing@@QBE_KXZ
+    Value: 0
+    Section: .text (17)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (18)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 17
+      Selection: Associative (0x5)
+      AssocSection: .text (17)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (19)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 12
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xEC459A11
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsDead@CThing@@QBE_NXZ
+    Value: 0
+    Section: .text (19)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (20)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 19
+      Selection: Associative (0x5)
+      AssocSection: .text (19)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (21)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x2C902E60
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+    Value: 0
+    Section: .text (21)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (22)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 21
+      Selection: Associative (0x5)
+      AssocSection: .text (21)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (23)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x2D0180C3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+    Value: 0
+    Section: .text (23)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (24)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 23
+      Selection: Associative (0x5)
+      AssocSection: .text (23)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (25)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 12
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x90852DC5
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsCourtable@CThingAICreature@@QBE_NXZ
+    Value: 0
+    Section: .text (25)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (26)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 25
+      Selection: Associative (0x5)
+      AssocSection: .text (25)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (27)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 6
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0xD02D5141
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetConstantFPS@CMainGameComponent@@SIJXZ
+    Value: 0
+    Section: .text (27)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?ConstantFPS@CMainGameComponent@@1JA
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (28)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 27
+      Selection: Associative (0x5)
+      AssocSection: .text (27)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (29)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x3AF5796
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?PeekDefinitionManager@CWorld@@QBEABVCGameDefinitionManager@@XZ
+    Value: 0
+    Section: .text (29)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (30)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 29
+      Selection: Associative (0x5)
+      AssocSection: .text (29)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (31)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x23EF935
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetOpinionReactionManager@CWorld@@QAEAAVCOpinionReactionManager@@XZ
+    Value: 0
+    Section: .text (31)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (32)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 31
+      Selection: Associative (0x5)
+      AssocSection: .text (31)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (33)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 7
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x1DC73E28
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetFrameBribeEnds@CTCVillage@@QBEJXZ
+    Value: 0
+    Section: .text (33)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (34)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 33
+      Selection: Associative (0x5)
+      AssocSection: .text (33)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (35)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 7
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xAC80930F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetVillageLimbo@CTCVillage@@QBE_NXZ
+    Value: 0
+    Section: .text (35)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (36)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 35
+      Selection: Associative (0x5)
+      AssocSection: .text (35)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (37)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xE3CD1ACF
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsThingIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ
+    Value: 0
+    Section: .text (37)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (38)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 37
+      Selection: Associative (0x5)
+      AssocSection: .text (37)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (39)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 22
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x80D3C345
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0CHeroMarriageInfo@@QAE@XZ
+    Value: 0
+    Section: .text (39)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (40)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 39
+      Selection: Associative (0x5)
+      AssocSection: .text (39)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (41)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x5D646DAE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsActive@CTCBoastingCrowdControl@@QBE_NXZ
+    Value: 0
+    Section: .text (41)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (42)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 41
+      Selection: Associative (0x5)
+      AssocSection: .text (41)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (43)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 43
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xFC549518
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0COpinionTransientOffset@@QAE@ABV0@@Z
+    Value: 0
+    Section: .text (43)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: __fltused
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (44)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 43
+      Selection: Associative (0x5)
+      AssocSection: .text (43)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (45)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x25C4A5AE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+    Value: 0
+    Section: .text (45)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??1CBaseIntelligentPointer@@UAE@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (46)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 45
+      Selection: Associative (0x5)
+      AssocSection: .text (45)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (47)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x25C4A5AE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+    Value: 0
+    Section: .text (47)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (48)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 47
+      Selection: Associative (0x5)
+      AssocSection: .text (47)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (49)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x25C4A5AE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+    Value: 0
+    Section: .text (49)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (50)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 49
+      Selection: Associative (0x5)
+      AssocSection: .text (49)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (51)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 20
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x919512A8
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z
+    Value: 0
+    Section: .text (51)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (52)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 51
+      Selection: Associative (0x5)
+      AssocSection: .text (51)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (53)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 10
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xB4A782BD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsNull@?$CDefPointer@$$CBVCRegionDef@@@@QBE_NXZ
+    Value: 0
+    Section: .text (53)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (54)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 53
+      Selection: Associative (0x5)
+      AssocSection: .text (53)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (55)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x25C4A5AE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+    Value: 0
+    Section: .text (55)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (56)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 55
+      Selection: Associative (0x5)
+      AssocSection: .text (55)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (57)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 10
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xB4A782BD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsNull@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QBE_NXZ
+    Value: 0
+    Section: .text (57)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (58)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 57
+      Selection: Associative (0x5)
+      AssocSection: .text (57)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (59)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 10
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xB4A782BD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsNull@?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QBE_NXZ
+    Value: 0
+    Section: .text (59)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (60)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 59
+      Selection: Associative (0x5)
+      AssocSection: .text (59)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (61)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xE95C3EEF
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@W4ENullDef@@@Z
+    Value: 0
+    Section: .text (61)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (62)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 61
+      Selection: Associative (0x5)
+      AssocSection: .text (61)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (63)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 10
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xB4A782BD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?IsNull@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBE_NXZ
+    Value: 0
+    Section: .text (63)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (64)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 63
+      Selection: Associative (0x5)
+      AssocSection: .text (63)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (65)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x3DEC8164
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$allocator@PBVCThingAICreature@@@std@@QAE@XZ
+    Value: 0
+    Section: .text (65)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (66)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 65
+      Selection: Associative (0x5)
+      AssocSection: .text (65)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (67)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 1
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x26D930A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$allocator@PBVCThingAICreature@@@std@@QAE@XZ
+    Value: 0
+    Section: .text (67)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (68)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 67
+      Selection: Associative (0x5)
+      AssocSection: .text (67)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (69)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 6
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xEDE05B3C
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??D?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@std@@QBEAAPBVCThingAICreature@@XZ
+    Value: 0
+    Section: .text (69)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (70)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 69
+      Selection: Associative (0x5)
+      AssocSection: .text (69)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (71)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 9
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xBC96F573
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??E?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@std@@QAEAAU01@XZ
+    Value: 0
+    Section: .text (71)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (72)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 71
+      Selection: Associative (0x5)
+      AssocSection: .text (71)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (73)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 13
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x5F80EB0B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@ABU01@@Z
+    Value: 0
+    Section: .text (73)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (74)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 73
+      Selection: Associative (0x5)
+      AssocSection: .text (73)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (75)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 6
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xEDE05B3C
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??D?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QBEAAJXZ
+    Value: 0
+    Section: .text (75)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (76)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 75
+      Selection: Associative (0x5)
+      AssocSection: .text (75)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (77)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 9
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xBC96F573
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??E?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ
+    Value: 0
+    Section: .text (77)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (78)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 77
+      Selection: Associative (0x5)
+      AssocSection: .text (77)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (79)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 6
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xEDE05B3C
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??D?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@QBEABVCOpinionTransientOffset@@XZ
+    Value: 0
+    Section: .text (79)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (80)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 79
+      Selection: Associative (0x5)
+      AssocSection: .text (79)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (81)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 6
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xEDE05B3C
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??C?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@QBEPBVCOpinionTransientOffset@@XZ
+    Value: 0
+    Section: .text (81)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (82)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 81
+      Selection: Associative (0x5)
+      AssocSection: .text (81)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (83)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 9
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xBC96F573
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??E?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@QAEAAU01@XZ
+    Value: 0
+    Section: .text (83)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (84)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 83
+      Selection: Associative (0x5)
+      AssocSection: .text (83)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (85)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x2D0180C3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+    Value: 0
+    Section: .text (85)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (86)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 85
+      Selection: Associative (0x5)
+      AssocSection: .text (85)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (87)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x2D0180C3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+    Value: 0
+    Section: .text (87)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (88)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 87
+      Selection: Associative (0x5)
+      AssocSection: .text (87)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (89)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+    Value: 0
+    Section: .text (89)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (90)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 89
+      Selection: Associative (0x5)
+      AssocSection: .text (89)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (91)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 27
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF1CC4BF8
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ
+    Value: 0
+    Section: .text (91)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (92)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 91
+      Selection: Associative (0x5)
+      AssocSection: .text (91)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (93)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QBEPBVCOpinionOfHeroDef@@XZ
+    Value: 0
+    Section: .text (93)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (94)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 93
+      Selection: Associative (0x5)
+      AssocSection: .text (93)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (95)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QBEPBVCOpinionPersonalityDef@@XZ
+    Value: 0
+    Section: .text (95)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (96)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 95
+      Selection: Associative (0x5)
+      AssocSection: .text (95)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (97)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 18
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0xF4CD32C3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+    Value: 0
+    Section: .text (97)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: _free
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (98)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 97
+      Selection: Associative (0x5)
+      AssocSection: .text (97)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (99)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Get@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+    Value: 0
+    Section: .text (99)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (100)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 99
+      Selection: Associative (0x5)
+      AssocSection: .text (99)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (101)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 27
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF1CC4BF8
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?Release@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAEXXZ
+    Value: 0
+    Section: .text (101)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (102)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 101
+      Selection: Associative (0x5)
+      AssocSection: .text (101)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (103)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x76E9BCCB
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+    Value: 0
+    Section: .text (103)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (104)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 103
+      Selection: Associative (0x5)
+      AssocSection: .text (103)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (105)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x76E9BCCB
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+    Value: 0
+    Section: .text (105)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (106)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 105
+      Selection: Associative (0x5)
+      AssocSection: .text (105)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (107)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x76E9BCCB
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+    Value: 0
+    Section: .text (107)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (108)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 107
+      Selection: Associative (0x5)
+      AssocSection: .text (107)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (109)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 31
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0xB51529F5
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z
+    Value: 0
+    Section: .text (109)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: _malloc
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (110)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 109
+      Selection: Associative (0x5)
+      AssocSection: .text (109)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (111)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x3DEC8164
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@std@@QAE@XZ
+    Value: 0
+    Section: .text (111)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (112)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 111
+      Selection: Associative (0x5)
+      AssocSection: .text (111)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (113)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 1
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x26D930A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@std@@QAE@XZ
+    Value: 0
+    Section: .text (113)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (114)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 113
+      Selection: Associative (0x5)
+      AssocSection: .text (113)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (115)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 31
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0xB51529F5
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?allocate@?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@std@@QAEPAU?$_List_node@PBVCThingAICreature@@@2@IPBX@Z
+    Value: 0
+    Section: .text (115)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (116)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 115
+      Selection: Associative (0x5)
+      AssocSection: .text (115)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (117)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 18
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0xF4CD32C3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?deallocate@?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@std@@QAEXPAU?$_List_node@PBVCThingAICreature@@@2@I@Z
+    Value: 0
+    Section: .text (117)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (118)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 117
+      Selection: Associative (0x5)
+      AssocSection: .text (117)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (119)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 8
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xC1B24632
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+    Value: 0
+    Section: .text (119)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (120)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 119
+      Selection: Associative (0x5)
+      AssocSection: .text (119)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (121)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 8
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x4E917DE7
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+    Value: 0
+    Section: .text (121)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (122)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 121
+      Selection: Associative (0x5)
+      AssocSection: .text (121)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (123)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xFE808FCA
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+    Value: 0
+    Section: .text (123)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (124)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 123
+      Selection: Associative (0x5)
+      AssocSection: .text (123)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (125)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 21
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x467B00FD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+    Value: 0
+    Section: .text (125)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (126)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 125
+      Selection: Associative (0x5)
+      AssocSection: .text (125)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (127)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 21
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x467B00FD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$IS_THING_ALIVE@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z
+    Value: 0
+    Section: .text (127)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (128)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 127
+      Selection: Associative (0x5)
+      AssocSection: .text (127)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (129)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 1
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x26D930A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$_Destroy@J@std@@YAXPAJ@Z
+    Value: 0
+    Section: .text (129)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (130)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 129
+      Selection: Associative (0x5)
+      AssocSection: .text (129)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (131)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+    Value: 0
+    Section: .text (131)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (132)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 131
+      Selection: Associative (0x5)
+      AssocSection: .text (131)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (133)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+    Value: 0
+    Section: .text (133)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (134)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 133
+      Selection: Associative (0x5)
+      AssocSection: .text (133)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (135)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x25C4A5AE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+    Value: 0
+    Section: .text (135)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (136)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 135
+      Selection: Associative (0x5)
+      AssocSection: .text (135)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (137)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 12
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x8B571EDE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+    Value: 0
+    Section: .text (137)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (138)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 137
+      Selection: Associative (0x5)
+      AssocSection: .text (137)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (139)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x15F188A7
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetSpouseCreature@CThingAICreature@@QBEPAV1@XZ
+    Value: 0
+    Section: .text (139)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (140)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 139
+      Selection: Associative (0x5)
+      AssocSection: .text (139)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (141)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 27
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF1CC4BF8
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ
+    Value: 0
+    Section: .text (141)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (142)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 141
+      Selection: Associative (0x5)
+      AssocSection: .text (141)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (143)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??C?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ
+    Value: 0
+    Section: .text (143)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (144)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 143
+      Selection: Associative (0x5)
+      AssocSection: .text (143)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (145)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 13
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xFDA054CE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?begin@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@2@XZ
+    Value: 0
+    Section: .text (145)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (146)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 145
+      Selection: Associative (0x5)
+      AssocSection: .text (145)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (147)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xCE64E92B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?end@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@2@XZ
+    Value: 0
+    Section: .text (147)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (148)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 147
+      Selection: Associative (0x5)
+      AssocSection: .text (147)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (149)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??C?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QBEPBVCOpinionOfHeroDef@@XZ
+    Value: 0
+    Section: .text (149)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (150)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 149
+      Selection: Associative (0x5)
+      AssocSection: .text (149)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (151)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??C?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QBEPBVCOpinionPersonalityDef@@XZ
+    Value: 0
+    Section: .text (151)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (152)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 151
+      Selection: Associative (0x5)
+      AssocSection: .text (151)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (153)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 13
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xFDA054CE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+    Value: 0
+    Section: .text (153)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (154)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 153
+      Selection: Associative (0x5)
+      AssocSection: .text (153)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (155)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xCE64E92B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+    Value: 0
+    Section: .text (155)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (156)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 155
+      Selection: Associative (0x5)
+      AssocSection: .text (155)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (157)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 34
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x8E71511D
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
+    Value: 0
+    Section: .text (157)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (158)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 157
+      Selection: Associative (0x5)
+      AssocSection: .text (157)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (159)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 27
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF1CC4BF8
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+    Value: 0
+    Section: .text (159)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (160)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 159
+      Selection: Associative (0x5)
+      AssocSection: .text (159)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (161)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 54
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x7E0BCDD4
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??4?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAEAAV0@ABV0@@Z
+    Value: 0
+    Section: .text (161)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (162)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 161
+      Selection: Associative (0x5)
+      AssocSection: .text (161)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (163)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF616562A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+    Value: 0
+    Section: .text (163)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (164)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 163
+      Selection: Associative (0x5)
+      AssocSection: .text (163)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (165)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 13
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xFDA054CE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?begin@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@2@XZ
+    Value: 0
+    Section: .text (165)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (166)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 165
+      Selection: Associative (0x5)
+      AssocSection: .text (165)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (167)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xCE64E92B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?end@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@2@XZ
+    Value: 0
+    Section: .text (167)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (168)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 167
+      Selection: Associative (0x5)
+      AssocSection: .text (167)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (169)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 28
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x3174072A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+    Value: 0
+    Section: .text (169)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (170)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 169
+      Selection: Associative (0x5)
+      AssocSection: .text (169)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (171)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 1
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x26D930A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$_STLP_alloc_proxy@PAU?$_List_node@PBVCThingAICreature@@@std@@U12@V?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@2@@std@@QAE@XZ
+    Value: 0
+    Section: .text (171)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (172)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 171
+      Selection: Associative (0x5)
+      AssocSection: .text (171)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (173)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 15
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xBE1CBFDD
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+    Value: 0
+    Section: .text (173)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (174)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 173
+      Selection: Associative (0x5)
+      AssocSection: .text (173)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (175)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 13
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xC48C58C3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+    Value: 0
+    Section: .text (175)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (176)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 175
+      Selection: Associative (0x5)
+      AssocSection: .text (175)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (177)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 47
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0xCD37FDC6
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+    Value: 0
+    Section: .text (177)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (178)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 177
+      Selection: Associative (0x5)
+      AssocSection: .text (177)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (179)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 11
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xAD9E33BC
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$_STLP_alloc_proxy@PAU?$_List_node@PBVCThingAICreature@@@std@@U12@V?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PBVCThingAICreature@@@std@@@1@PAU?$_List_node@PBVCThingAICreature@@@1@@Z
+    Value: 0
+    Section: .text (179)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (180)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 179
+      Selection: Associative (0x5)
+      AssocSection: .text (179)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (181)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 60
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x95E804CC
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+    Value: 0
+    Section: .text (181)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (182)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 181
+      Selection: Associative (0x5)
+      AssocSection: .text (181)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (183)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 60
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x95E804CC
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+    Value: 0
+    Section: .text (183)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (184)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 183
+      Selection: Associative (0x5)
+      AssocSection: .text (183)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (185)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 36
+      RelocationCount: 2
+      LineNumberCount: 0
+      Checksum: 0xC9C61EF3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+    Value: 0
+    Section: .text (185)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (186)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 185
+      Selection: Associative (0x5)
+      AssocSection: .text (185)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (187)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 19
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xA1B0E1D4
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ
+    Value: 0
+    Section: .text (187)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (188)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 187
+      Selection: Associative (0x5)
+      AssocSection: .text (187)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (189)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 53
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x57A79066
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+    Value: 0
+    Section: .text (189)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (190)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 189
+      Selection: Associative (0x5)
+      AssocSection: .text (189)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (191)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 45
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x84E7F64B
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+    Value: 0
+    Section: .text (191)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (192)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 191
+      Selection: Associative (0x5)
+      AssocSection: .text (191)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (193)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 37
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xF479D737
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    Value: 0
+    Section: .text (193)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (194)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 193
+      Selection: Associative (0x5)
+      AssocSection: .text (193)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (195)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 32
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x3018D109
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@ABV?$allocator@PBVCThingAICreature@@@1@@Z
+    Value: 0
+    Section: .text (195)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (196)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 195
+      Selection: Associative (0x5)
+      AssocSection: .text (195)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (197)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 62
+      RelocationCount: 2
+      LineNumberCount: 0
+      Checksum: 0x9DD8315A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@XZ
+    Value: 0
+    Section: .text (197)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (198)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 197
+      Selection: Associative (0x5)
+      AssocSection: .text (197)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (199)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 63
+      RelocationCount: 3
+      LineNumberCount: 0
+      Checksum: 0x8E9E3955
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    Value: 0
+    Section: .text (199)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L16904
+    Value: 63
+    Section: .text (199)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .rdata
+    Value: 0
+    Section: .rdata (200)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 7
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x4345FF1A
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??_C@_06CBNGNPJL@bitset?$AA@
+    Value: 0
+    Section: .rdata (200)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (201)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 199
+      Selection: Associative (0x5)
+      AssocSection: .text (199)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (202)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 32
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x3018D109
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??0?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@ABV?$allocator@PBVCThingAICreature@@@1@@Z
+    Value: 0
+    Section: .text (202)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (203)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 202
+      Selection: Associative (0x5)
+      AssocSection: .text (202)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (204)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 5
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x25C4A5AE
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??1?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE@XZ
+    Value: 0
+    Section: .text (204)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (205)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 204
+      Selection: Associative (0x5)
+      AssocSection: .text (204)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (206)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 58
+      RelocationCount: 3
+      LineNumberCount: 0
+      Checksum: 0x629D2473
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+    Value: 0
+    Section: .text (206)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L16993
+    Value: 58
+    Section: .text (206)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (207)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 206
+      Selection: Associative (0x5)
+      AssocSection: .text (206)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (208)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroOpinionDeedLog@@@Z
+    Value: 0
+    Section: .text (208)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17077
+    Value: 112
+    Section: .text (208)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (209)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 208
+      Selection: Associative (0x5)
+      AssocSection: .text (208)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (210)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCVillageMember@@@Z
+    Value: 0
+    Section: .text (210)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17161
+    Value: 112
+    Section: .text (210)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (211)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 210
+      Selection: Associative (0x5)
+      AssocSection: .text (210)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (212)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$GetTC@VCTCShopKeeper@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCShopKeeper@@@Z
+    Value: 0
+    Section: .text (212)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17245
+    Value: 112
+    Section: .text (212)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (213)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 212
+      Selection: Associative (0x5)
+      AssocSection: .text (212)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (214)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z
+    Value: 0
+    Section: .text (214)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17329
+    Value: 112
+    Section: .text (214)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (215)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 214
+      Selection: Associative (0x5)
+      AssocSection: .text (214)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (216)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$GetTC@VCTCGuard@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCGuard@@@Z
+    Value: 0
+    Section: .text (216)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17413
+    Value: 112
+    Section: .text (216)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (217)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 216
+      Selection: Associative (0x5)
+      AssocSection: .text (216)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (218)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$PeekTC@$$CBVCTCWife@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCWife@@@Z
+    Value: 0
+    Section: .text (218)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17497
+    Value: 112
+    Section: .text (218)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (219)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 218
+      Selection: Associative (0x5)
+      AssocSection: .text (218)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (220)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$PeekTC@$$CBVCTCTargetingBase@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCTargetingBase@@@Z
+    Value: 0
+    Section: .text (220)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17581
+    Value: 112
+    Section: .text (220)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (221)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 220
+      Selection: Associative (0x5)
+      AssocSection: .text (220)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (222)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCPerceiveThing@@@Z
+    Value: 0
+    Section: .text (222)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17665
+    Value: 112
+    Section: .text (222)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (223)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 222
+      Selection: Associative (0x5)
+      AssocSection: .text (222)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (224)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroStats@@@Z
+    Value: 0
+    Section: .text (224)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17749
+    Value: 112
+    Section: .text (224)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (225)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 224
+      Selection: Associative (0x5)
+      AssocSection: .text (224)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (226)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$GetTC@VCTCWife@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCWife@@@Z
+    Value: 0
+    Section: .text (226)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17833
+    Value: 112
+    Section: .text (226)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (227)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 226
+      Selection: Associative (0x5)
+      AssocSection: .text (226)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (228)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 112
+      RelocationCount: 4
+      LineNumberCount: 0
+      Checksum: 0xD31B017F
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??$GetTC@VCTCBoastingCrowdControl@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBoastingCrowdControl@@@Z
+    Value: 0
+    Section: .text (228)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: $L17917
+    Value: 112
+    Section: .text (228)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (229)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 228
+      Selection: Associative (0x5)
+      AssocSection: .text (228)
+    }
+  }
+  Symbol {
+    Name: .text
+    Value: 0
+    Section: .text (230)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 3442
+      RelocationCount: 112
+      LineNumberCount: 0
+      Checksum: 0x5FEC3FE2
+      Number: 0
+      Selection: NoDuplicates (0x1)
+    }
+  }
+  Symbol {
+    Name: ?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z
+    Value: 0
+    Section: .text (230)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@ABVCCharString@@PAPAVCTCOpinionSource@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?Create@CTCDInternalMarker@@SIPAVCThing@@JABVC3DVector@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??1CCharString@@QAE@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??0CCharString@@QAE@PBDJ@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .rdata
+    Value: 0
+    Section: .rdata (231)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 22
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x92D5DC68
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??_C@_0BG@MFADJCHH@INTERNAL_MARKER_LIGHT?$AA@
+    Value: 0
+    Section: .rdata (231)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?EnableUnknownThreatOpinionSources@NGlobalConsole@@3_NA
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ??0COpinionTransientOffset@@QAE@ABV0@ABVCOpinionPersonalityTraits@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?OnHeroAttackCrowdMember@CTCBoastingCrowdControl@@QAEXXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetCrowdGroup@CTCBoastingCrowdControl@@QBE_NAAVCThing@@PAPAVCTCCreatureGroupBoastingCrowd@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?OnHeroViolence@CTCWife@@QAEXXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?PeekMarriageInfo@CTCHeroStats@@QBE_N_KAAVCHeroMarriageInfo@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IsAwareOfThingIndirectly@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetWivesInMarriageState@CTCHeroStats@@QBEXAAV?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@W4EMarriageState@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetPos@CThing@@QBEABVC3DVector@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IsMarriedToThePlayer@CTCWife@@QBE_NXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IsHeroCriminal@CTCVillage@@QAE_NXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?WitnessedCrime@CTCGuard@@QAEXABVCOpinionDeed@@J@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetFrame@CWorld@@SIJXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .rdata
+    Value: 0
+    Section: .rdata (232)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x813F445D
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: __real@3e4ccccd
+    Value: 0
+    Section: .rdata (232)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?WitnessedCrime@CTCShopKeeper@@QAEXABVCOpinionDeed@@J@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetLoadedRegion@CWorldMap@@QBEJXZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: __ftol2
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (233)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 230
+      Selection: Associative (0x5)
+      AssocSection: .text (230)
+    }
+  }
+  Symbol {
+    Name: .text$yc
+    Value: 0
+    Section: .text$yc (234)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 29
+      RelocationCount: 5
+      LineNumberCount: 0
+      Checksum: 0x1F1F512C
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: _$E1
+    Value: 0
+    Section: .text$yc (234)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .CRT$XCU
+    Value: 0
+    Section: .CRT$XCU (235)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 0
+      Selection: 0x0
+    }
+  }
+  Symbol {
+    Name: _$S3
+    Value: 0
+    Section: .CRT$XCU (235)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: _atexit
+    Value: 0
+    Section: IMAGE_SYM_UNDEFINED (0)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .rdata
+    Value: 0
+    Section: .rdata (236)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 30
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0xD113AA3
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: ??_C@_0BO@PCOKPLOJ@OPINION_SOURCE_UNKNOWN_THREAT?$AA@
+    Value: 0
+    Section: .rdata (236)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (237)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 234
+      Selection: Associative (0x5)
+      AssocSection: .text$yc (234)
+    }
+  }
+  Symbol {
+    Name: .text$yd
+    Value: 0
+    Section: .text$yd (238)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 10
+      RelocationCount: 2
+      LineNumberCount: 0
+      Checksum: 0x5727055D
+      Number: 0
+      Selection: Any (0x2)
+    }
+  }
+  Symbol {
+    Name: _$E2
+    Value: 0
+    Section: .text$yd (238)
+    BaseType: Null (0x0)
+    ComplexType: Function (0x2)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 0
+  }
+  Symbol {
+    Name: .debug$F
+    Value: 0
+    Section: .debug$F (239)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 16
+      RelocationCount: 1
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 238
+      Selection: Associative (0x5)
+      AssocSection: .text$yd (238)
+    }
+  }
+  Symbol {
+    Name: .bss
+    Value: 0
+    Section: .bss (240)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: Static (0x3)
+    AuxSymbolCount: 1
+    AuxSectionDef {
+      Length: 4
+      RelocationCount: 0
+      LineNumberCount: 0
+      Checksum: 0x0
+      Number: 0
+      Selection: 0x0
+    }
+  }
+  Symbol {
+    Name: ?UNKNOWN_THREAT_OPINION_SOURCE@?A0x57efaeb9@@3VCCharString@@A
+    Value: 0
+    Section: .bss (240)
+    BaseType: Null (0x0)
+    ComplexType: Null (0x0)
+    StorageClass: External (0x2)
+    AuxSymbolCount: 0
+  }
+]

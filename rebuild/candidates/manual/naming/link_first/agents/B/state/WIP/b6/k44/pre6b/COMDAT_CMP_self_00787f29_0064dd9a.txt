@@ -1,7 +1,0 @@
-selection	2	2	same
-size	34	33	DIFF
-value	0	0	same
-bytes	d8106117b97147a4acd6d3230b6d19db1c2acd82	495e4b62f3dff03ee01d54b7e51e57c6e88e4cfd	DIFF
-relocs	1	1	DIFF
-  reloc	+16	type 20	?Compare@?$CBasicString@D@@KIJPBD0@Z
-DIFFERENT

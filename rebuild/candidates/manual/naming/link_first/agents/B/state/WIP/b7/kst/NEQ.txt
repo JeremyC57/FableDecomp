@@ -1,0 +1,14 @@
+005356a0 home 00429b72 pickany 53 bytes reach=n NEW ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+0053848f home 00405c10 pickany 8 bytes reach=n =HEAD ??2@YAPAXIPAX@Z
+0053848f home 0041c780 pickany 14 bytes reach=n =HEAD ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0053848f home 00535140 pickany 27 bytes reach=y =HEAD ??0?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@1@@Z
+0053848f home 005357e0 pickany 23 bytes reach=n =HEAD ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+0053848f home 00535710 pickany 26 bytes reach=y =HEAD ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005384dd home 00405c10 pickany 8 bytes reach=n =HEAD ??2@YAPAXIPAX@Z
+005384dd home 0041c780 pickany 14 bytes reach=n =HEAD ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+005384dd home 00535140 pickany 27 bytes reach=y =HEAD ??0?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@1@@Z
+005384dd home 005357e0 pickany 23 bytes reach=n =HEAD ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+005384dd home 00535710 pickany 26 bytes reach=y =HEAD ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+007a0d90 home 00434740 pickany 45 bytes reach=n =HEAD ??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+007a0d90 home 007a0770 pickany 79 bytes reach=y =HEAD ??1CLightningBeam@CTCWillLightning@@QAE@XZ
+007a0d90 home 007a3ca0 pickany 793 bytes reach=y =HEAD ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

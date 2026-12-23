@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0042a990	CCharString	operator<	39	8b4424048b008b093bc1740d85c97505b001c2040085c0750532c0c2040089442404e999efffff	00/42/CCharString_operator_0042a990.cpp	00/42/CCharString_operator_0042a990_test.cpp	0042a990_TEST PASS			add

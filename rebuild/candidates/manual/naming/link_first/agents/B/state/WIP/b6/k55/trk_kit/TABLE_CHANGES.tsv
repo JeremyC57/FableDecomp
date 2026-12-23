@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+rewitness	?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8	00d907b0	respell_batch B_CTIMER_1: the witness is respelt; 2 binders remain
+rewitness	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	0143e8f8	00ed76e0	respell_batch B_CTIMER_1: the witness is respelt; 1 binders remain
+add	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00d00050	00d00050	respell_batch B_CTIMER_1: the PDB spelling, bound by 00d00050
+add	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8fa30	00d8fa30	respell_batch B_CTIMER_1: the PDB spelling, bound by 00d8fa30
+add	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	00ea0b10	00ea0b10	respell_batch B_CTIMER_1: the PDB spelling, bound by 00ea0b10

@@ -1,0 +1,1 @@
+source /opt/fable_lane/p9_b7/env2; B=$S/p9_b7; K=$B/ko4; sed "s#W=S+'p9_b7/wt2/'#W=S+'p9_b7/hw/'#" $B/tools/allcopies.py > $K/allcopies_hw.py; PAIRS=$B/ktm/out/_work/head_pairs.json python3 $K/allcopies_hw.py $K/no $K/hh $K/homes $(cat $K/A.txt) > $K/ALLCOPIES.txt

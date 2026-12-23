@@ -5,3 +5,4 @@ Why it waits: 00c71710 and 00c54090 call 00c6ad70 and must change in one kit (el
 00c6ad70, 00c6ad90 as real constructor unit (k10/src has both, matching): leave out, 012b95c4 is bound at HEAD as data only (?CSimpleMemoryPool_vtbl), vtgate2 stops: "only the kit binds it"; also a ??_7CSalReverb without binding and a differing ??_GCCodaObjectBase copy.
 SDK evidence per symbol: x/sdk_rev.py on sr/SR29/lib. CSalReverb::Release is not in the SDK (pure slot there).
 B7's notes for CSalSwReverb: p9_b7/k3b/for_B4/. 00c54170 calls 00c6a3d0 as @FableSub_c54170@4 at HEAD: keep that name; B_REVERB_3A makes it ?Destroy@CFloatReverbDspEngine@@QAEXXZ and B7 respells the call in 3B (README, Left).
+use sr/outdiff.py and sr/strongpre.py before the build

@@ -1,4 +1,3 @@
-// Flags: /EHsc
 // CClothingSuitMap_00c19b70::Resolve(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the key is not found (@ 0x00C196A0), else the entry resolved out of line (@ 0x00C19850); the result survives the lock's destructor in esi
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19B70, oracle length 150 bytes. Built under /EHsc.

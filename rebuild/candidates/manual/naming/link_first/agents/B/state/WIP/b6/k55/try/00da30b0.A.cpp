@@ -1,0 +1,52 @@
+// NScript::CQ_MinionClifftopChaseScript::CQ_MinionClifftopChaseScript(CScriptDataBase* data,CGameScriptInterfaceBase& game) -- Initialize script ownership and register both timers.
+// Leaf: ??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+// Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+// Identity: own registration00cd6dc0 literalQ_MinionClifftopChase -> Alloc00daab70/ctor00da30b0 stores012d7158. Original PDB names/fields/signatures. Actual CTimer::TimerIndex long and constructorRegisterTimer slot87, real game-interface RTTI chain.
+// Layout: typed original script base64 and level base72; own PCsize108; timers MakeUniqueComment/MissionTimer. Shared headers aliased for true inheritance; global game-interface receiver is an API-only projection, no complete instance size claimed. BriarRoseOpinion is nested as original mangled PDB type proves.
+#define CGameScriptInterface CGameScriptInterface_HeaderLayout
+#include "engine/CGameScriptInterface.h"
+#undef CGameScriptInterface
+#ifndef _MSC_VER
+#define __fastcall
+#define __forceinline inline
+typedef unsigned long RetailUID;
+#else
+typedef unsigned __int64 RetailUID;
+#endif
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
+class CCPPointerInfo;
+#include "engine/CCountedPointer.h"
+
+class CEntityScriptBindingBase;class CActiveEntityScriptBase;class CSpawnedFuncBase;
+#include "engine/CArray.h"
+#include "engine/CVectorMap.h"
+template<class V>class CCompareString{public:bool operator()(const std::pair<CCharString,V>& a,const std::pair<CCharString,V>& b)const{return a.first.FastCompare(b.first);}};
+
+class CPersistContext;class CBaseObjectPointer;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+#include "engine/CScriptGameResourceObjectBase.h"
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+namespace NScript{class CRuntimeScriptedEntityPersist{public:class CPersistInfo;CVectorMap<RetailUID,CPersistInfo> PersistScripts;};class CQ_SunnyvaleMasterData;}
+// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE   // retail's implicit ~CLevelScriptBase<T>: the deleting destructor calls ~CScriptBase 0x00CBD510
+#include "engine/CLevelScriptBase.h"
+class CGameScriptInterfaceBase;class CScriptDataBase;
+
+class CGameScriptInterfaceBase:public CBaseClassNonCopyable{public:virtual void UnknownSlot1(){}virtual void UnknownSlot2(){}virtual void UnknownSlot3(){}virtual void UnknownSlot4(){}virtual void UnknownSlot5(){}virtual void UnknownSlot6(){}virtual void UnknownSlot7(){}virtual void UnknownSlot8(){}virtual void UnknownSlot9(){}virtual void UnknownSlot10(){}virtual void UnknownSlot11(){}virtual void UnknownSlot12(){}virtual void UnknownSlot13(){}virtual void UnknownSlot14(){}virtual void UnknownSlot15(){}virtual void UnknownSlot16(){}virtual void UnknownSlot17(){}virtual void UnknownSlot18(){}virtual void UnknownSlot19(){}virtual void UnknownSlot20(){}virtual void UnknownSlot21(){}virtual void UnknownSlot22(){}virtual void UnknownSlot23(){}virtual void UnknownSlot24(){}virtual void UnknownSlot25(){}virtual void UnknownSlot26(){}virtual void UnknownSlot27(){}virtual void UnknownSlot28(){}virtual void UnknownSlot29(){}virtual void UnknownSlot30(){}virtual void UnknownSlot31(){}virtual void UnknownSlot32(){}virtual void UnknownSlot33(){}virtual void UnknownSlot34(){}virtual void UnknownSlot35(){}virtual void UnknownSlot36(){}virtual void UnknownSlot37(){}virtual void UnknownSlot38(){}virtual void UnknownSlot39(){}virtual void UnknownSlot40(){}virtual void UnknownSlot41(){}virtual void UnknownSlot42(){}virtual void UnknownSlot43(){}virtual void UnknownSlot44(){}virtual void UnknownSlot45(){}virtual void UnknownSlot46(){}virtual void UnknownSlot47(){}virtual void UnknownSlot48(){}virtual void UnknownSlot49(){}virtual void UnknownSlot50(){}virtual void UnknownSlot51(){}virtual void UnknownSlot52(){}virtual void UnknownSlot53(){}virtual void UnknownSlot54(){}virtual void UnknownSlot55(){}virtual void UnknownSlot56(){}virtual void UnknownSlot57(){}virtual void UnknownSlot58(){}virtual void UnknownSlot59(){}virtual void UnknownSlot60(){}virtual void UnknownSlot61(){}virtual void UnknownSlot62(){}virtual void UnknownSlot63(){}virtual void UnknownSlot64(){}virtual void UnknownSlot65(){}virtual void UnknownSlot66(){}virtual void UnknownSlot67(){}virtual void UnknownSlot68(){}virtual void UnknownSlot69(){}virtual void UnknownSlot70(){}virtual void UnknownSlot71(){}virtual void UnknownSlot72(){}virtual void UnknownSlot73(){}virtual void UnknownSlot74(){}virtual void UnknownSlot75(){}virtual void UnknownSlot76(){}virtual void UnknownSlot77(){}virtual void UnknownSlot78(){}virtual void UnknownSlot79(){}virtual void UnknownSlot80(){}virtual void UnknownSlot81(){}virtual void UnknownSlot82(){}virtual void UnknownSlot83(){}virtual void UnknownSlot84(){}virtual void UnknownSlot85(){}virtual void UnknownSlot86(){}virtual long RegisterTimer()=0;virtual void DeregisterTimer(long)=0;};class CGameScriptInterface:public CGameScriptInterfaceBase{public:virtual long RegisterTimer();virtual void DeregisterTimer(long);};extern CGameScriptInterfaceBase* pDSTGame;
+// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+#include "engine/CTimer.h"
+inline CTimer::CTimer():TimerIndex(pDSTGame->RegisterTimer()){}
+inline CTimer::~CTimer(){pDSTGame->DeregisterTimer(TimerIndex);}
+namespace NScript{class CQ_MinionClifftopChaseScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:bool MapKeeperSaidDialog,MissionFailed,MissionSucceeded,QuestStartScreened,KilledMinionFieldGenerator,IsIntroCSFinished,PointedToPrisonPath;long KilledGuardingMinions;bool RockTrollAppeared,MCC4Taken;CTimer MakeUniqueComment,MissionTimer;long MissionTimerID,ReasonForFailure,MinionCount;CQ_MinionClifftopChaseScript(CScriptDataBase* data,CGameScriptInterfaceBase& game);virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+CQ_MinionClifftopChaseScript::CQ_MinionClifftopChaseScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}}
+#ifdef _MSC_VER
+typedef char ExactOwnerSize[sizeof(NScript::CQ_MinionClifftopChaseScript)==108?1:-1];
+#endif

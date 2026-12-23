@@ -1,4 +1,3 @@
-// Flags: /EHsc
 // CClothingSuitPartMap_00c19cb0::Query(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the node found out of line (@ 0x00C19680) answers through virtual slot 15 of its member at +0x10; the result survives the lock's destructor in esi
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19CB0, oracle length 109 bytes. Built under /EHsc.

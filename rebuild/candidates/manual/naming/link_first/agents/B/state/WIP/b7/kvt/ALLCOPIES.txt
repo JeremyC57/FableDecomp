@@ -1,4 +1,4 @@
-compared 49 IDENTICAL 27 other 22 (defined functions without a landed home: 102 )
+compared 45 IDENTICAL 25 other 20 (defined functions without a landed home: 104 )
    ??0CEnginePrimitiveHandle@@QAE@XZ 0041be50 004dc737 selection 1 2 DIFF; DIFFERENT
    ??0CEnginePrimitiveHandle@@QAE@XZ 0041be50 004de431 selection 1 2 DIFF; DIFFERENT
    ??0CEnginePrimitiveHandle@@QAE@XZ 0041be50 00afe5a0 selection 1 2 DIFF; DIFFERENT
@@ -17,7 +17,5 @@ compared 49 IDENTICAL 27 other 22 (defined functions without a landed home: 102 
    ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00b05ad0 selection 1 2 DIFF; DIFFERENT
    ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00b1dfd0 selection 1 2 DIFF; DIFFERENT
    ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0 00b1ffa0 selection 1 2 DIFF; DIFFERENT
-   ?GFPackFloat@@YIKMKMMK@Z 00af8d50 00afb7c0 selection 1 2 DIFF; DIFFERENT
-   ?GFPackFloat@@YIKMKMMK@Z 00af8d50 00afe5a0 selection 1 2 DIFF; DIFFERENT
    ?GFPackFloat@@YIKMKMMK@Z 00af8d50 00b05ad0 selection 1 2 DIFF; DIFFERENT
    ?GFPackFloat@@YIKMKMMK@Z 00af8d50 00b1ffa0 selection 1 2 DIFF; DIFFERENT

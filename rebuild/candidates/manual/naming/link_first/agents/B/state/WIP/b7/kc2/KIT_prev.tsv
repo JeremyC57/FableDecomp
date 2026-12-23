@@ -1,0 +1,24 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0048d0d0	B7	self	self	hand_port	?_M_insert_overflow@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXPAPAVCThingHolySite@@ABQAV3@ABU__true_type@2@I_N@Z	0048d0d0	
+0048d5c0	B7	self	self	hand_port	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@@@std@@YI?AVCFillListIfPlayerStart@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V1@@Z	0048d5c0	
+0048d0d0	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXPAPAVCThingHolySite@@ABQAV3@ABU__true_type@2@I_N@Z	0048d5c0	
+004adcb0	B7	self	self	hand_port	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@?A0xbff79106@@@std@@YI?AVCFillListIfPlayerStart@?A0xbff79106@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V12@@Z	004adcb0	
+0048d0d0	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXPAPAVCThingHolySite@@ABQAV3@ABU__true_type@2@I_N@Z	004adcb0	
+004b73a0	B7	binder	binder	hand_port	??0CBoast@CQuestManager@@QAE@ABV01@@Z	004b1720	
+004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00662410	
+004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00662430	
+004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00662820	
+006a9640	B7	binder	binder	hand_port	?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ	0066fc90	
+004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	006929e0	
+004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00693030	
+006a9640	B7	self	self	hand_port	?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ	006a9640	
+004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	006a9640	
+00778b30	B7	self	self	hand_port	?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z	00778b30	
+0049c370	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z	00778b30	
+007f7810	B7	binder	binder	hand_port	?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z	0077b1c0	
+007f7810	B7	self	self	hand_port	?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z	007f7810	
+00436ac0	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	007f7810	
+00c73ea0	B7	self	self	hand_port	??1CTestToneAudioStream@@UAE@XZ	00c73ea0	
+012beffc	B7	binder	binder	hand_port	??_7IAudioStream@@6B@	00c73ea0	
+00c88890	B7	self	self	hand_port	??1CNullAudioStream@@UAE@XZ	00c88890	
+012beffc	B7	binder	binder	hand_port	??_7IAudioStream@@6B@	00c88890	

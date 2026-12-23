@@ -32,3 +32,5 @@ if before: O.append("Link order: these copies stand before their home in catalog
 else: O.append('Link order: every home comes before these copies in catalog order.')
 if diff: open(KD+'/DIFFCOPY_OK.txt','w').write('\n'.join(O)+'\n')
 print('outside copies: %d compared, %d identical, %d differ'%(df,same,diff))
+R=KD+'/README.md'; t=open(R).read()   # the numbers for the README, before the gate
+if '__NOUTSIDE__' in t: open(R,'w').write(t.replace('__NOUTSIDE__','Step 6b compiled and compared %d copies of the new names (kit rows and others) with their homes: %d identical, %d different'%(df,same,diff)))

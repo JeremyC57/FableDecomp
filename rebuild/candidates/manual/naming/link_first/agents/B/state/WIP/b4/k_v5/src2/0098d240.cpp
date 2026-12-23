@@ -1,0 +1,11 @@
+// Leaf: ?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z
+// Flags: /Gr
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C4DVector.h"
+template void std::vector<C4DVector, std::allocator<C4DVector> >::_M_insert_overflow(C4DVector *, C4DVector const &, std::__false_type const &, unsigned int, bool);

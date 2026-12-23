@@ -1,9 +1,0 @@
-01216520.obj ??_7CDspGain@@6B@ retail 012b9578 slots 1 OK notes 0
-  BOUND 012b9578 from the landed bindings; stored by the instruction at 00c69668, 00c69680, 00c6990f
-  0 OK 00c696a0 ??_ECDspGain@@UAEPAXI@Z ??_G by name
-  END next table 012b957c starts here, stored by the instruction at 00c69728
-01216520.obj ??_7CReverbDiffuserStage@@6B@ retail 012bf07c slots 1 BAD notes 0
-  BOUND 012bf07c from the landed bindings; stored by the instruction at 00c75560
-  0 BAD 00c75590 ??_ECReverbDiffuserStage@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-  END next table 012bf080 starts here, stored by the instruction at 00c759bc
-GATE2 BAD

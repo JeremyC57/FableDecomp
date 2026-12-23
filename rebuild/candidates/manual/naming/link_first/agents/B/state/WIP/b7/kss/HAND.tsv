@@ -37,3 +37,4 @@ owner	old	new	target
 00d732a0	?CHTG_Executioner_OnPredicateFail@@YIXPAUCHTG_Executioner@@@Z	?OnPredicateFail@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	00d732a0
 00e54990	?Init@CV_BookCollectingScript@NScript@@QAEXXZ	?Init@CV_BookCollectingScript@NScript@@UAEXXZ	00e54990
 00e57aa0	??1CV_BookCollectingScript@NScript@@UAE@XZ	??1CV_BookCollectingScript@NScript@@UAE@XZ	00e57aa0
+00e54310	??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e54310

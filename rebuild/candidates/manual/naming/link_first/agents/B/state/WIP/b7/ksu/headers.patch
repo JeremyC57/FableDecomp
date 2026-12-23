@@ -1,0 +1,57 @@
+--- a/rebuild/include/engine/CString.h
++++ b/rebuild/include/engine/CString.h
+@@ -67,6 +67,15 @@
+     CString& __fastcall operator<<(long value);              // 0x00C0DF00 ??6CString@@QAIAAV0@J@Z
+     CString& __fastcall operator<<(double value);            // 0x00C0DED0 ??6CString@@QAIAAV0@N@Z
+ #endif
++#ifdef FABLE_RETAIL_CSTRING_ASSIGN_SETAT
++    // Opt-in (row 0x00C2E8D0 and its unit; use with FABLE_RETAIL_CSTRING_BUILDERS): MFC strcore.cpp's copy assignment and SetAt, and the checked
++    // length. Declarations only: no layout change. FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23 and FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23 declare the length too.
++    const CString& operator=(const CString& other);          // 0x00C0C0C0
++    void SetAt(int nIndex, char ch);                         // 0x00C0C970
++#if !defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23) && !defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
++    static int __stdcall SafeStrlen(const char* text);       // 0x00C0BCC0
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CSTRING_ALLOCCOPY
+     // Chunk 767 (row 0x00C0BF90): MFC strcore.cpp AllocCopy / AllocBuffer / Init, the spellings Mid 0x00C0DF50, Right 0x00C0E0F0 and
+     // Left 0x00C0E1F0 bind (?AllocCopy@CString@@QBEXAAV1@HHH@Z, ?AllocBuffer@CString@@QAEXH@Z 0x00C0BDA0). Init() is inline in retail:
+--- a/rebuild/include/libpk/CBankProcessor.h
++++ b/rebuild/include/libpk/CBankProcessor.h
+@@ -50,7 +50,11 @@
+ #endif
+ #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+ struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
+- CEventRecord();~CEventRecord();bool Serialise(PKSerialiseCParser& parser);};  // 0x00C3B690, 0x00C3B6B0, 0x00C3B7A0
++ CEventRecord();~CEventRecord();bool Serialise(PKSerialiseCParser& parser);  // 0x00C3B690, 0x00C3B6B0, 0x00C3B7A0
++#ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
++ CEventRecord(const CEventRecord& other);                            // 0x00C3B710
++#endif
++};
+ #else
+ struct CEventRecord;
+ #endif
+@@ -198,6 +202,10 @@
+ #endif
+ #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+  bool m_option74,m_option75,m_option76,m_option77,m_option78;
++#elif defined(FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT)
++ // Opt-in (row 0x00C2E8D0 and its unit): the option +0x76, LHA::CLoadBankOptions::AllowSubEventDecoding (+0x0A; Ego_r.pdb, FableWin.pdb), which 0x00C08EA5
++ // copies to the bank settings (+0x0E) and 0x00C16D2E from there to this place. Same size and offsets.
++ unsigned char UnrecoveredOptions74[2];bool m_bAllowSubEventDecoding;unsigned char UnrecoveredOptions77[2];
+ #else
+  unsigned char UnrecoveredOptions74[5];
+ #endif
+@@ -215,6 +223,12 @@
+  // The includer defines CEventRecord. Declaration only.
+  void AddEventTrigger(const CEventRecord& record, bool subEvent);    // 0x00C2E7A0
+ #endif
++#ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
++ // Opt-in (row 0x00C2E8D0 and its unit; use with FABLE_RETAIL_CBANKPROCESSOR_ADDEVENTTRIGGER and FABLE_RETAIL_CBANKRECORDS_SERIALISE): one event record as a plain
++ // event and as a sub-event, the landed names. Declarations only.
++ void AddEvent(const CEventRecord& record);                          // 0x00C2E8D0
++ void AddSubEvent(const CEventRecord& record);                       // 0x00C2E960
++#endif
+ #ifdef FABLE_RETAIL_CBANKPROCESSOR_STEPS
+  // NF63 (round 7, row 0x00C2EB00 Load): the processor's steps in Load's call order, catalog names (descriptive; libpk has no PDB; the
+  // landed rows' CChildListLoader spellings are an older chunk's descriptive class). Declarations only, no layout change.

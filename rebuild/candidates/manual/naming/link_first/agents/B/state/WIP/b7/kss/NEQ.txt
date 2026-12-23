@@ -1,0 +1,5 @@
+00e54990 home 004676bb pickany 58 bytes reach=n =HEAD ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
+00e54990 home 00467686 pickany 85 bytes reach=y =HEAD ?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+00e54990 home 0043336a pickany 104 bytes reach=y =HEAD ?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z
+00e54990 home 0043332c pickany 66 bytes reach=y =HEAD ?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXIABVCCharString@@@Z
+00e54990 home 0049b760 pickany 40 bytes reach=n =HEAD ?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z

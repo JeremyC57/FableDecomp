@@ -1,9 +1,0 @@
-012164e0.obj ??_7CDspGain@@6B@ retail 012b9578 slots 1 OK notes 0
-  BOUND 012b9578 from the landed bindings; stored by the instruction at 00c69668, 00c69680, 00c6990f
-  0 OK 00c696a0 ??_ECDspGain@@UAEPAXI@Z ??_G by name
-  END next table 012b957c starts here, stored by the instruction at 00c69728
-012164e0.obj ??_7CReverbFilterTap@@6B@ retail 012b958c slots 1 BAD notes 0
-  BOUND 012b958c from the landed bindings; stored by the instruction at 00c69900
-  0 BAD 00c69a10 ??_ECReverbFilterTap@@UAEPAXI@Z want ?VecDel@T@@QAEPAXI@Z
-  END next table 012b9590 starts here, stored by the instruction at 00c6a2bc
-GATE2 BAD

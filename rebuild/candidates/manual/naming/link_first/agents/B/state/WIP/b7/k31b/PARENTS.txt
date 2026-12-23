@@ -13,9 +13,3 @@ Strong functions of each owner object (selection 1), at HEAD and in the kit, wit
 == 00c196a0 KIT
    strong ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z -> row 00c19680 (unit)
    strong ?Find@CObjectMap@@QAEPAVCNamedEntry@@PBUSObjectKey@@@Z -> row 00c196a0 (self)
-== 00c2e8d0 HEAD
-   strong ?IsSubEventName@@YI_NABVCString@@@Z -> row - 
-   strong ?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z -> row 00c2e8d0 (self)
-== 00c2e8d0 KIT
-   strong ?IsSubEventName@@YI_NABVCString@@@Z -> row 00c2ecd0 (unit)
-   strong ?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z -> row 00c2e8d0 (self)

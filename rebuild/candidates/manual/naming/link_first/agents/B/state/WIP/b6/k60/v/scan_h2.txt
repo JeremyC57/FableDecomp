@@ -1,0 +1,259 @@
+119 0 DIFFER(2791v2823) {
+119 1 DIFFER(2791v2823) {
+119 2 DIFFER(2791v2823) {
+120 0 DIFFER(2791v2823) context.Transfer("InteractedFlag", InteractedFlag, false);
+120 1 DIFFER(2791v2823) context.Transfer("InteractedFlag", InteractedFlag, false);
+120 2 DIFFER(2791v2823) context.Transfer("InteractedFlag", InteractedFlag, false);
+121 0 DIFFER(2791v2823) context.Transfer("GreetedFlag", GreetedFlag, false);
+121 1 DIFFER(2791v2823) context.Transfer("GreetedFlag", GreetedFlag, false);
+121 2 DIFFER(2791v2823) context.Transfer("GreetedFlag", GreetedFlag, false);
+122 0 DIFFER(2791v2823) context.Transfer("LastOpinionReactionFrame", LastOpinionReactionFrame,
+122 1 DIFFER(2791v2823) context.Transfer("LastOpinionReactionFrame", LastOpinionReactionFrame,
+122 2 DIFFER(2791v2823) context.Transfer("LastOpinionReactionFrame", LastOpinionReactionFrame,
+123 0 DIFFER(2791v2823) context.Transfer("NumberOfTimesHit", NumberOfTimesHit, 0.0f);
+123 1 DIFFER(2791v2823) context.Transfer("NumberOfTimesHit", NumberOfTimesHit, 0.0f);
+123 2 DIFFER(2791v2823) context.Transfer("NumberOfTimesHit", NumberOfTimesHit, 0.0f);
+124 0 DIFFER(2791v2823) context.Transfer("ToleranceToBeingHitOverride", ToleranceToBeingHitOve
+124 1 DIFFER(2791v2823) context.Transfer("ToleranceToBeingHitOverride", ToleranceToBeingHitOve
+124 2 DIFFER(2791v2823) context.Transfer("ToleranceToBeingHitOverride", ToleranceToBeingHitOve
+125 0 DIFFER(2791v2823) context.Transfer("FrameToDecayNumberOfTimesHit", FrameToDecayNumberOfT
+125 1 DIFFER(2791v2823) context.Transfer("FrameToDecayNumberOfTimesHit", FrameToDecayNumberOfT
+125 2 DIFFER(2791v2823) context.Transfer("FrameToDecayNumberOfTimesHit", FrameToDecayNumberOfT
+126 0 DIFFER(2791v2823) context.Transfer("ForcedAttitude", ForcedAttitude, (EOpinionAttitudeTy
+126 1 DIFFER(2791v2823) context.Transfer("ForcedAttitude", ForcedAttitude, (EOpinionAttitudeTy
+126 2 DIFFER(2791v2823) context.Transfer("ForcedAttitude", ForcedAttitude, (EOpinionAttitudeTy
+127 0 DIFFER(2791v2823) context.Transfer("HeroOpinionEnemy", HeroOpinionEnemy, false);
+127 1 DIFFER(2791v2823) context.Transfer("HeroOpinionEnemy", HeroOpinionEnemy, false);
+127 2 DIFFER(2791v2823) context.Transfer("HeroOpinionEnemy", HeroOpinionEnemy, false);
+129 0 DIFFER(2791v2823) context.TransferVector("OpinionValues", RelativeOpinion.OpinionValues)
+129 1 DIFFER(2791v2823) context.TransferVector("OpinionValues", RelativeOpinion.OpinionValues)
+129 2 DIFFER(2791v2823) context.TransferVector("OpinionValues", RelativeOpinion.OpinionValues)
+130 0 DIFFER(2791v2823) if (context.IsSaving()) {
+130 1 DIFFER(2791v2823) if (context.IsSaving()) {
+130 2 DIFFER(2791v2823) if (context.IsSaving()) {
+132 0 DIFFER(2791v2823) return;
+132 1 DIFFER(2791v2823) return;
+132 2 DIFFER(2791v2823) return;
+133 0 DIFFER(2681v2823) CCharString pending = GFIntToCharString(PendingDeeds.size());
+133 1 DIFFER(2791v2823) CCharString pending = GFIntToCharString(PendingDeeds.size());
+133 2 DIFFER(2791v2823) CCharString pending = GFIntToCharString(PendingDeeds.size());
+135 0 DIFFER(2791v2823) pending += "," + GFIntToCharString(*it);
+135 1 DIFFER(2791v2823) pending += "," + GFIntToCharString(*it);
+135 2 DIFFER(2791v2823) pending += "," + GFIntToCharString(*it);
+136 0 DIFFER(2756v2823) context.Transfer("PendingDeedsList", pending);
+136 1 DIFFER(2791v2823) context.Transfer("PendingDeedsList", pending);
+136 2 DIFFER(2791v2823) context.Transfer("PendingDeedsList", pending);
+137 0 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+137 1 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+137 2 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+138 0 DIFFER(2791v2823) CCharString name = "LastFrameAppliedDeedEffect[" + GFIntToCharString(i
+138 1 DIFFER(2791v2823) CCharString name = "LastFrameAppliedDeedEffect[" + GFIntToCharString(i
+138 2 DIFFER(2791v2823) CCharString name = "LastFrameAppliedDeedEffect[" + GFIntToCharString(i
+139 0 DIFFER(2772v2823) context.Transfer(name.GetAsCharArray(), LastFrameAppliedDeedEffect[i])
+139 1 DIFFER(2791v2823) context.Transfer(name.GetAsCharArray(), LastFrameAppliedDeedEffect[i])
+139 2 DIFFER(2791v2823) context.Transfer(name.GetAsCharArray(), LastFrameAppliedDeedEffect[i])
+140 0 DIFFER(2791v2823) }
+140 1 DIFFER(2791v2823) }
+140 2 DIFFER(2791v2823) }
+141 0 DIFFER(2791v2823) CCharString known("");
+141 1 DIFFER(2791v2823) CCharString known("");
+141 2 DIFFER(2791v2823) CCharString known("");
+142 0 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+142 1 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+142 2 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+143 0 DIFFER(2791v2823) if (!KnownDeeds[i].empty()) {
+143 1 DIFFER(2791v2823) if (!KnownDeeds[i].empty()) {
+143 2 DIFFER(2791v2823) if (!KnownDeeds[i].empty()) {
+144 0 DIFFER(2791v2823) known += "(" + GFIntToCharString(i) + ":";
+144 1 DIFFER(2791v2823) known += "(" + GFIntToCharString(i) + ":";
+144 2 DIFFER(2791v2823) known += "(" + GFIntToCharString(i) + ":";
+145 0 DIFFER(2791v2823) known += GFIntToCharString(KnownDeeds[i].size()) + ":";
+145 1 DIFFER(2791v2823) known += GFIntToCharString(KnownDeeds[i].size()) + ":";
+145 2 DIFFER(2791v2823) known += GFIntToCharString(KnownDeeds[i].size()) + ":";
+147 0 DIFFER(2674v2823) known += "," + GFIntToCharString(*it);
+147 1 DIFFER(2791v2823) known += "," + GFIntToCharString(*it);
+147 2 DIFFER(2791v2823) known += "," + GFIntToCharString(*it);
+148 0 DIFFER(2791v2823) known += ")";
+148 1 DIFFER(2791v2823) known += ")";
+148 2 DIFFER(2791v2823) known += ")";
+149 0 DIFFER(2791v2823) }
+149 1 DIFFER(2791v2823) }
+149 2 DIFFER(2791v2823) }
+150 0 DIFFER(2791v2823) }
+150 1 DIFFER(2791v2823) }
+150 2 DIFFER(2791v2823) }
+151 0 DIFFER(2759v2823) context.Transfer("KnownDeedsLists", known);
+151 1 DIFFER(2791v2823) context.Transfer("KnownDeedsLists", known);
+151 2 DIFFER(2791v2823) context.Transfer("KnownDeedsLists", known);
+152 0 DIFFER(2791v2823) CCharString name("TransientOffsets");
+152 1 DIFFER(2791v2823) CCharString name("TransientOffsets");
+152 2 DIFFER(2791v2823) CCharString name("TransientOffsets");
+153 0 DIFFER(2665v2823) long count = TransientOffsets.size();
+153 1 DIFFER(2791v2823) long count = TransientOffsets.size();
+153 2 DIFFER(2791v2823) long count = TransientOffsets.size();
+154 0 DIFFER(2791v2823) context.Transfer(name, count);
+154 1 DIFFER(2791v2823) context.Transfer(name, count);
+154 2 DIFFER(2791v2823) context.Transfer(name, count);
+155 0 DIFFER(2791v2823) long i = 0;
+155 1 DIFFER(2791v2823) long i = 0;
+155 2 DIFFER(2791v2823) long i = 0;
+156 0 DIFFER(2713v2823) for (std::list<COpinionTransientOffset>::iterator it = TransientOffset
+156 1 DIFFER(2791v2823) for (std::list<COpinionTransientOffset>::iterator it = TransientOffset
+156 2 DIFFER(2791v2823) for (std::list<COpinionTransientOffset>::iterator it = TransientOffset
+157 0 DIFFER(2791v2823) CCharString itemName = name + "" + GFIntToCharString(i) + "";
+157 1 DIFFER(2791v2823) CCharString itemName = name + "" + GFIntToCharString(i) + "";
+157 2 DIFFER(2791v2823) CCharString itemName = name + "" + GFIntToCharString(i) + "";
+158 0 DIFFER(2791v2823) context.Transfer(itemName.GetAsCharArray(), *it);
+158 1 DIFFER(2791v2823) context.Transfer(itemName.GetAsCharArray(), *it);
+158 2 DIFFER(2791v2823) context.Transfer(itemName.GetAsCharArray(), *it);
+159 0 DIFFER(2791v2823) }
+159 1 DIFFER(2791v2823) }
+159 2 DIFFER(2791v2823) }
+160 0 DIFFER(2791v2823) }
+160 1 DIFFER(2791v2823) }
+160 2 DIFFER(2791v2823) }
+161 0 DIFFER(2791v2823) else {
+161 1 DIFFER(2791v2823) else {
+161 2 DIFFER(2791v2823) else {
+163 0 DIFFER(2791v2823) return;
+163 1 DIFFER(2791v2823) return;
+163 2 DIFFER(2791v2823) return;
+164 0 DIFFER(2791v2823) CCharString pending("");
+164 1 DIFFER(2791v2823) CCharString pending("");
+164 2 DIFFER(2791v2823) CCharString pending("");
+166 0 DIFFER(2791v2823) context.Transfer("PendingDeedsList", pending);
+166 1 DIFFER(2868v2823) context.Transfer("PendingDeedsList", pending);
+166 2 DIFFER(2868v2823) context.Transfer("PendingDeedsList", pending);
+168 0 DIFFER(2791v2823) if (!pending.IsEmpty()) {
+168 1 DIFFER(2791v2823) if (!pending.IsEmpty()) {
+168 2 DIFFER(2791v2823) if (!pending.IsEmpty()) {
+169 0 DIFFER(2791v2823) CStringParser parser(pending, 0, CCharString(""), 0);
+169 1 DIFFER(2791v2823) CStringParser parser(pending, 0, CCharString(""), 0);
+169 2 DIFFER(2791v2823) CStringParser parser(pending, 0, CCharString(""), 0);
+170 0 DIFFER(2791v2823) long count = parser.ReadAsInteger();
+170 1 DIFFER(2791v2823) long count = parser.ReadAsInteger();
+170 2 DIFFER(2791v2823) long count = parser.ReadAsInteger();
+171 0 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+171 1 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+171 2 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+172 0 DIFFER(2791v2823) parser.ReadAsSymbol();
+172 1 DIFFER(2791v2823) parser.ReadAsSymbol();
+172 2 DIFFER(2791v2823) parser.ReadAsSymbol();
+173 0 DIFFER(2775v2823) PendingDeeds.push_back(parser.ReadAsInteger());
+173 1 DIFFER(2791v2823) PendingDeeds.push_back(parser.ReadAsInteger());
+173 2 DIFFER(2791v2823) PendingDeeds.push_back(parser.ReadAsInteger());
+174 0 DIFFER(2791v2823) }
+174 1 DIFFER(2791v2823) }
+174 2 DIFFER(2791v2823) }
+175 0 DIFFER(2791v2823) }
+175 1 DIFFER(2791v2823) }
+175 2 DIFFER(2791v2823) }
+176 0 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+176 1 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+176 2 DIFFER(2791v2823) for (long i = 0; i < 92; ++i) {
+177 0 DIFFER(2791v2823) CCharString name = "LastFrameAppliedDeedEffect[" + GFIntToCharString(i
+177 1 DIFFER(2791v2823) CCharString name = "LastFrameAppliedDeedEffect[" + GFIntToCharString(i
+177 2 DIFFER(2791v2823) CCharString name = "LastFrameAppliedDeedEffect[" + GFIntToCharString(i
+178 0 DIFFER(2788v2823) context.Transfer(name.GetAsCharArray(), LastFrameAppliedDeedEffect[i])
+178 1 DIFFER(2791v2823) context.Transfer(name.GetAsCharArray(), LastFrameAppliedDeedEffect[i])
+178 2 DIFFER(2791v2823) context.Transfer(name.GetAsCharArray(), LastFrameAppliedDeedEffect[i])
+179 0 DIFFER(2791v2823) }
+179 1 DIFFER(2791v2823) }
+179 2 DIFFER(2791v2823) }
+180 0 DIFFER(2791v2823) {
+180 1 DIFFER(2791v2823) {
+180 2 DIFFER(2791v2823) {
+181 0 DIFFER(2791v2823) CCharString known("");
+181 1 DIFFER(2791v2823) CCharString known("");
+181 2 DIFFER(2791v2823) CCharString known("");
+182 0 DIFFER(2756v2823) context.Transfer("KnownDeedsLists", known);
+182 1 DIFFER(2791v2823) context.Transfer("KnownDeedsLists", known);
+182 2 DIFFER(2791v2823) context.Transfer("KnownDeedsLists", known);
+183 0 DIFFER(2791v2823) if (!known.IsEmpty()) {
+183 1 DIFFER(2791v2823) if (!known.IsEmpty()) {
+183 2 DIFFER(2791v2823) if (!known.IsEmpty()) {
+184 0 DIFFER(2791v2823) CStringParser parser(known, 0, CCharString(""), 0);
+184 1 DIFFER(2791v2823) CStringParser parser(known, 0, CCharString(""), 0);
+184 2 DIFFER(2791v2823) CStringParser parser(known, 0, CCharString(""), 0);
+185 0 DIFFER(2756v2823) while (!parser.AtEnd() && parser.ReadAsSymbol() == "(") {
+185 1 DIFFER(2791v2823) while (!parser.AtEnd() && parser.ReadAsSymbol() == "(") {
+185 2 DIFFER(2791v2823) while (!parser.AtEnd() && parser.ReadAsSymbol() == "(") {
+186 0 DIFFER(2791v2823) long index = parser.ReadAsInteger();
+186 1 DIFFER(2791v2823) long index = parser.ReadAsInteger();
+186 2 DIFFER(2791v2823) long index = parser.ReadAsInteger();
+187 0 DIFFER(2791v2823) parser.ReadAsSymbol();
+187 1 DIFFER(2791v2823) parser.ReadAsSymbol();
+187 2 DIFFER(2791v2823) parser.ReadAsSymbol();
+188 0 DIFFER(2791v2823) long count = parser.ReadAsInteger();
+188 1 DIFFER(2791v2823) long count = parser.ReadAsInteger();
+188 2 DIFFER(2791v2823) long count = parser.ReadAsInteger();
+189 0 DIFFER(2791v2823) parser.ReadAsSymbol();
+189 1 DIFFER(2791v2823) parser.ReadAsSymbol();
+189 2 DIFFER(2791v2823) parser.ReadAsSymbol();
+190 0 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+190 1 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+190 2 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+191 0 DIFFER(2791v2823) parser.ReadAsSymbol();
+191 1 DIFFER(2791v2823) parser.ReadAsSymbol();
+191 2 DIFFER(2791v2823) parser.ReadAsSymbol();
+192 0 DIFFER(2649v2823) KnownDeeds[index].push_back(parser.ReadAsInteger());
+192 1 DIFFER(2791v2823) KnownDeeds[index].push_back(parser.ReadAsInteger());
+192 2 DIFFER(2791v2823) KnownDeeds[index].push_back(parser.ReadAsInteger());
+193 0 DIFFER(2791v2823) }
+193 1 DIFFER(2791v2823) }
+193 2 DIFFER(2791v2823) }
+194 0 DIFFER(2791v2823) parser.ReadAsSymbol();
+194 1 DIFFER(2791v2823) parser.ReadAsSymbol();
+194 2 DIFFER(2791v2823) parser.ReadAsSymbol();
+195 0 DIFFER(2791v2823) }
+195 1 DIFFER(2791v2823) }
+195 2 DIFFER(2791v2823) }
+196 0 DIFFER(2724v2823) }
+196 1 DIFFER(2791v2823) }
+196 2 DIFFER(2791v2823) }
+197 0 DIFFER(2791v2823) }
+197 1 DIFFER(2791v2823) }
+197 2 DIFFER(2791v2823) }
+198 0 DIFFER(2791v2823) CCharString name("TransientOffsets");
+198 1 DIFFER(2791v2823) CCharString name("TransientOffsets");
+198 2 DIFFER(2791v2823) CCharString name("TransientOffsets");
+199 0 DIFFER(2791v2823) long count = 0;
+199 1 DIFFER(2791v2823) long count = 0;
+199 2 DIFFER(2791v2823) long count = 0;
+200 0 DIFFER(2776v2823) context.Transfer(name, count);
+200 1 DIFFER(2791v2823) context.Transfer(name, count);
+200 2 DIFFER(2791v2823) context.Transfer(name, count);
+201 0 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+201 1 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+201 2 DIFFER(2791v2823) for (long i = 0; i < count; ++i) {
+202 0 DIFFER(2760v2823) COpinionTransientOffset offset;
+202 1 DIFFER(2791v2823) COpinionTransientOffset offset;
+202 2 DIFFER(2791v2823) COpinionTransientOffset offset;
+203 0 DIFFER(2791v2823) CCharString itemName = name + "" + GFIntToCharString(i) + "";
+203 1 DIFFER(2791v2823) CCharString itemName = name + "" + GFIntToCharString(i) + "";
+203 2 DIFFER(2791v2823) CCharString itemName = name + "" + GFIntToCharString(i) + "";
+204 0 DIFFER(2584v2823) context.Transfer(itemName.GetAsCharArray(), offset);
+204 1 DIFFER(2791v2823) context.Transfer(itemName.GetAsCharArray(), offset);
+204 2 DIFFER(2791v2823) context.Transfer(itemName.GetAsCharArray(), offset);
+205 0 DIFFER(2624v2823) TransientOffsets.push_back(offset);
+205 1 DIFFER(2791v2823) TransientOffsets.push_back(offset);
+205 2 DIFFER(2791v2823) TransientOffsets.push_back(offset);
+206 0 DIFFER(2791v2823) }
+206 1 DIFFER(2791v2823) }
+206 2 DIFFER(2791v2823) }
+207 0 DIFFER(2791v2823) }
+207 1 DIFFER(2791v2823) }
+207 2 DIFFER(2791v2823) }
+208 0 DIFFER(2791v2823) SerialiseFlagMask(context, "AttitudeMask", AttitudeMask);
+208 1 DIFFER(2791v2823) SerialiseFlagMask(context, "AttitudeMask", AttitudeMask);
+208 2 DIFFER(2791v2823) SerialiseFlagMask(context, "AttitudeMask", AttitudeMask);
+209 0 DIFFER(2791v2823) SerialiseFlagMask(context, "ReactionMask", ReactionMask);
+209 1 DIFFER(2791v2823) SerialiseFlagMask(context, "ReactionMask", ReactionMask);
+209 2 DIFFER(2791v2823) SerialiseFlagMask(context, "ReactionMask", ReactionMask);
+210 0 DIFFER(2791v2823) SerialiseFlagMask(context, "DeedMask", DeedMask);
+210 1 DIFFER(2791v2823) SerialiseFlagMask(context, "DeedMask", DeedMask);
+210 2 DIFFER(2791v2823) SerialiseFlagMask(context, "DeedMask", DeedMask);
+211 0 DIFFER(2788v2823) }
+211 1 DIFFER(2756v2823) }
+211 2 DIFFER(2791v2823) }
+END

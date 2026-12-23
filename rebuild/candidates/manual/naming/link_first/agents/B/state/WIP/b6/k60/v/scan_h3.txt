@@ -1,0 +1,46 @@
+119 0 DIFFER(2804v2823) {
+119 1 DIFFER(2804v2823) {
+119 2 DIFFER(2804v2823) {
+120 0 DIFFER(2804v2823) context.Transfer("InteractedFlag", InteractedFlag, false);
+120 1 DIFFER(2804v2823) context.Transfer("InteractedFlag", InteractedFlag, false);
+120 2 DIFFER(2804v2823) context.Transfer("InteractedFlag", InteractedFlag, false);
+121 0 DIFFER(2804v2823) context.Transfer("GreetedFlag", GreetedFlag, false);
+121 1 DIFFER(2804v2823) context.Transfer("GreetedFlag", GreetedFlag, false);
+121 2 DIFFER(2804v2823) context.Transfer("GreetedFlag", GreetedFlag, false);
+122 0 DIFFER(2804v2823) context.Transfer("LastOpinionReactionFrame", LastOpinionReactionFrame,
+122 1 DIFFER(2804v2823) context.Transfer("LastOpinionReactionFrame", LastOpinionReactionFrame,
+122 2 DIFFER(2804v2823) context.Transfer("LastOpinionReactionFrame", LastOpinionReactionFrame,
+123 0 DIFFER(2804v2823) context.Transfer("NumberOfTimesHit", NumberOfTimesHit, 0.0f);
+123 1 DIFFER(2804v2823) context.Transfer("NumberOfTimesHit", NumberOfTimesHit, 0.0f);
+123 2 DIFFER(2804v2823) context.Transfer("NumberOfTimesHit", NumberOfTimesHit, 0.0f);
+124 0 DIFFER(2804v2823) context.Transfer("ToleranceToBeingHitOverride", ToleranceToBeingHitOve
+124 1 DIFFER(2804v2823) context.Transfer("ToleranceToBeingHitOverride", ToleranceToBeingHitOve
+124 2 DIFFER(2804v2823) context.Transfer("ToleranceToBeingHitOverride", ToleranceToBeingHitOve
+125 0 DIFFER(2804v2823) context.Transfer("FrameToDecayNumberOfTimesHit", FrameToDecayNumberOfT
+125 1 DIFFER(2804v2823) context.Transfer("FrameToDecayNumberOfTimesHit", FrameToDecayNumberOfT
+125 2 DIFFER(2804v2823) context.Transfer("FrameToDecayNumberOfTimesHit", FrameToDecayNumberOfT
+126 0 DIFFER(2804v2823) context.Transfer("ForcedAttitude", ForcedAttitude, (EOpinionAttitudeTy
+126 1 DIFFER(2804v2823) context.Transfer("ForcedAttitude", ForcedAttitude, (EOpinionAttitudeTy
+126 2 DIFFER(2804v2823) context.Transfer("ForcedAttitude", ForcedAttitude, (EOpinionAttitudeTy
+127 0 DIFFER(2804v2823) context.Transfer("HeroOpinionEnemy", HeroOpinionEnemy, false);
+127 1 DIFFER(2804v2823) context.Transfer("HeroOpinionEnemy", HeroOpinionEnemy, false);
+127 2 DIFFER(2804v2823) context.Transfer("HeroOpinionEnemy", HeroOpinionEnemy, false);
+129 0 DIFFER(2804v2823) context.TransferVector("OpinionValues", RelativeOpinion.OpinionValues)
+129 1 DIFFER(2804v2823) context.TransferVector("OpinionValues", RelativeOpinion.OpinionValues)
+129 2 DIFFER(2804v2823) context.TransferVector("OpinionValues", RelativeOpinion.OpinionValues)
+130 0 DIFFER(2804v2823) if (context.IsSaving()) {
+130 1 DIFFER(2804v2823) if (context.IsSaving()) {
+130 2 DIFFER(2804v2823) if (context.IsSaving()) {
+132 0 DIFFER(2804v2823) return;
+132 1 DIFFER(2804v2823) return;
+132 2 DIFFER(2804v2823) return;
+133 0 DIFFER(2665v2823) CCharString pending = GFIntToCharString(PendingDeeds.size());
+133 1 DIFFER(2804v2823) CCharString pending = GFIntToCharString(PendingDeeds.size());
+133 2 DIFFER(2804v2823) CCharString pending = GFIntToCharString(PendingDeeds.size());
+135 0 None pending += "," + GFIntToCharString(*it);
+135 1 None pending += "," + GFIntToCharString(*it);
+135 2 DIFFER(2804v2823) pending += "," + GFIntToCharString(*it);
+136 0 DIFFER(2756v2823) context.Transfer("PendingDeedsList", pending);
+136 1 DIFFER(2804v2823) context.Transfer("PendingDeedsList", pending);
+136 2 DIFFER(2804v2823) context.Transfer("PendingDeedsList", pending);
+137 0 DIFFER(2804v2823) for (long i = 0; i < 92; ++i) {

@@ -1,5 +1,0 @@
-00c775a0.obj ??_7CVtable_012bf0c8@@6B@ retail 012bf0c8 slots 5 BAD notes 0
-  BOUND 012bf0c8 from the landed bindings; stored by the instruction at 00c7745c, 00c775a8
-  0 BAD 00c77650 ??_ECVtable_012bf0c8@@UAEPAXI@Z want ?VecDel@T@@QAEPAXI@Z
-  3 BAD 00c77590 ?v03@CVtable_012bf0c8@@UAEXXZ want ?DoNothing_00c77590@T@@QAEXXZ
-GATE2 BAD

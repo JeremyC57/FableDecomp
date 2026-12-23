@@ -1,0 +1,118 @@
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+@@ -7,6 +7,10 @@
+ // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+ #include <stddef.h>
+ #include "rebuild_abi.h"
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++class CEnginePrimitiveHandle;
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
++#endif
+ #if defined(FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES) || defined(FABLE_RETAIL_PASS22_REPEATED_MESH_CLIP_SIMD)
+ // Retail opt-in (chunk 2028, row 0x00B9A4A0 CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive): RTTI .?AVCEnginePrimitiveManagerRepeatedStaticMeshes@@
+ // : CEnginePrimitiveManagerMeshBase : CEnginePrimitiveManagerOcclusionBase : CEnginePrimitiveManager : CEnginePrimitiveRenderUtil (vtable
+@@ -51,6 +55,11 @@
+ public:
+     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);   // 0x00B99D90
+     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++    // Opt-in (rows 0x00B9AB30, 0x00B991D0): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B9AB30
++    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B991D0
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
+     // Nested opt-in (wfE7, row 0x00B33B50 `new`s the class): the two other CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names).
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+@@ -149,6 +158,11 @@
+ #pragma pack(push, 1)
+ class CEnginePrimitiveManagerRepeatedStaticMeshes {
+ public:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++    // Opt-in (rows 0x00B9AB30, 0x00B991D0): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B9AB30
++    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B991D0
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_VIRTUAL_DTOR
+     // Retail opt-in (agentFAM10, 2026-11-12, row 0x00B36080 CCountedPointer<CEnginePrimitiveManagerRepeatedStaticMeshes>::DeleteData): the vptr as the class's own -- vtable
+     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.
+--- a/rebuild/include/engine/CEnginePrimitiveRenderer.h
++++ b/rebuild/include/engine/CEnginePrimitiveRenderer.h
+@@ -106,6 +106,10 @@
+     void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH
++    // Opt-in (row 0x00B32F70; needs _UPDATEREPEATED's forward declarations): Ego_r.pdb / FableWin.pdb spelling. Declaration only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B32F70
++#endif
+ #ifdef FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
+     void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle&, long);
+ #endif
+@@ -334,6 +338,10 @@
+     void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH
++    // Opt-in (row 0x00B32F70; needs _UPDATEREPEATED's forward declarations): Ego_r.pdb / FableWin.pdb spelling. Declaration only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B32F70
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDSTATICMESH
+     // Opt-in (wf1 row 0x00BFA920): Ego_r.pdb / FableWin.pdb
+     // ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+--- a/rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h
++++ b/rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h
+@@ -5,6 +5,9 @@
+ #include "engine/C4DVector.h"
+ #include "engine/RepeatedStaticMeshSubsection.h"
+ 
++#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
++#endif
+ // Ego_r TPI 0x5b54f; matching fields and virtual overrides in FableWin.
+ class CLocalDetailPrimitiveRepeatedMesh : public CLocalDetailPrimitiveBase {
+ public:
+@@ -17,6 +20,10 @@
+     virtual void OnPostRelocation();
+     virtual void RelocateData(long, void*, void*, long);
+ private:
++#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
++    // Opt-in (row 0x00BF9BC0): Ego_r.pdb and FableWin.pdb, private. Declaration only, no layout change.
++    NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc SetupPrimitiveDesc();   // 0x00BF9BC0
++#endif
+     float MaxObjectScale;
+     long ObjectCount;
+     long SubSectionsCount;
+@@ -27,7 +34,7 @@
+     float* LandscapeNormalArray;
+     CEnginePrimitiveHandle PrimitiveHandle;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveRepeatedMesh) == 0x60);
+-FABLE_STATIC_ASSERT(sizeof(NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement) == 0x50);
++FABLE_STATIC_ASSERT_AT(30, sizeof(CLocalDetailPrimitiveRepeatedMesh) == 0x60);
++FABLE_STATIC_ASSERT_AT(31, sizeof(NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement) == 0x50);
+ #endif
+ #endif
+--- a/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
++++ b/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
+@@ -25,6 +25,11 @@
+     float PeekZSpriteFadeEnd() const { return PlainDataBlock.ZSpriteFadeEnd; }
+     bool PeekAlphaIsBoolean() const { return PlainDataBlock.AlphaIsBoolean; }
+     float PeekReceivesShadows() const { return PlainDataBlock.ReceivesShadows; }
++#ifdef FABLE_RETAIL_CLOCALDETAILOBJECTCOLLECTIONTYPE_NORMAL_AND_WIND
++    // Opt-in (row 0x00BF9BC0): two more inline getters of Ego_r.pdb. No layout change.
++    bool HasLandscapeNormalLighting() const { return PlainDataBlock.LandscapeNormalLighting; }
++    float PeekWindSkewRandomFactor() const { return PlainDataBlock.WindSkewRandomFactor; }
++#endif
+ 
+ private:
+     const C3DMeshInfo *Mesh, *ZSpriteMesh, *ShadowMesh;
+@@ -82,7 +87,7 @@
+     bool HasMeshPrimitiveHandles;
+     CEnginePrimitiveHandle ZSpriteHandle;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveBase)==0x38);
+-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveMeshZSpriteBatch)==0x50);
++FABLE_STATIC_ASSERT_AT(85, sizeof(CLocalDetailPrimitiveBase)==0x38);
++FABLE_STATIC_ASSERT_AT(86, sizeof(CLocalDetailPrimitiveMeshZSpriteBatch)==0x50);
+ #endif
+ #endif

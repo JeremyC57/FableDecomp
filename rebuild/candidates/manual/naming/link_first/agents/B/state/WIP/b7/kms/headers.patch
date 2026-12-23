@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CTCHeroMorph.h
++++ b/rebuild/include/engine/CTCHeroMorph.h
+@@ -36,6 +36,14 @@
+ class CTextureMorphs {
+ public:
+     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
++#ifdef FABLE_RETAIL_CTEXTUREMORPHS_ADD
++    // Opt-in (row 0x0081B2A0): declaration only.
++    void Add(const CTextureMorphEntry& entry);
++#endif
++#ifdef FABLE_RETAIL_CTEXTUREMORPHS_TRANSFERBINARYIN
++    // Opt-in (row 0x0081B300): declaration only.
++    void TransferBinaryIn(class CMemoryDataInputStream& stream);
++#endif
+ private:
+     CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
+ #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL

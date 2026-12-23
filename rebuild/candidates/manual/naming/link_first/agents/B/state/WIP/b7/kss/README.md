@@ -34,8 +34,8 @@ Built at __BASE__. Gated at __GATED__.
 - FableWin.pdb only (one PDB): 0x00CE0EC0, 0x00E37660, 0x0057A253, 0x00619F30.
 - Ego_d.pdb only (one PDB): 0x00D732C0, 0x00E5FCB0, 0x00E5FCE0, 0x00E5FD10.
 
-**Thin rows.** The nine deleting destructors are Option S include rows (`OPTION_S.tsv`). All nine have A's grant.
-- 0x00E57A80 takes 0x00E57AA0, not the constructor 0x00E54310: that one has local vectors without a destructor, so its `??_G` has other bytes (48, retail 30).
+**Thin rows.** The nine deleting destructors and one constructor are Option S include rows (`OPTION_S.tsv`). The nine have A's grant.
+- 0x00E57A80 and the constructor 0x00E54310 take 0x00E57AA0. The constructor's own file had a local class with vectors without a destructor, so its `??_G` had other bytes (48, retail 30). The unit defines the constructor, so it stays one definition.
 
 **Edited constructors.** Seven move from local vector, base and owner models to the shared script headers, so that the `??_G` they emit calls retail's destructors. Before, the local vector had no destructor and the call of `~vector<CScriptThing>` 0x008AC970 was missing.
 - 0x00CDFEB0 and 0x00EE02C0 have the text of ~CScriptThing (0x004AA840) behind the constructor, so that their `??_GCScriptThing` is IDENTICAL to the home 0x004AB170. The opt-in FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR does not fit: it makes the copy constructor inline too, and retail calls it.
@@ -58,7 +58,8 @@ The default is wrong for every includer; changing it is a follow-up, not part of
 - engine/CV_BookCollectingScript.h `FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES`: the overrides of its table, and the members at retail's offsets (0xB8 bytes).
 - engine/CV_ArcheryCompetitionScript.h `FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_REGISTERMAIN`: the slot 1 override.
 
-**Copies.** `logs/ALLCOPIES.txt`: the kit's objects gain copies of landed homes; 53 are IDENTICAL. The other two lines are one copy, in `PK_DEBT.tsv`: `??_GCCharString` in 0x00E57A80 (30 bytes; the homes 0x004509F8 and 0x00CD22A4 have 28). Nothing in the object refers to it, and it is equal to the copy in the landed 0x00E57AA0, which the row includes. __OUTSIDE__
+**Copies.** `logs/ALLCOPIES.txt`: the kit's objects gain copies of landed homes; 68 are IDENTICAL. The other four lines are one copy, in `PK_DEBT.tsv`: `??_GCCharString` in 0x00E57A80 and 0x00E54310 (30 bytes; the homes 0x004509F8 and 0x00CD22A4 have 28). Nothing in the object refers to it, and it is equal to the copy in the landed 0x00E57AA0, which the row includes. __OUTSIDE__
+Copies in kit rows that differ from retail's home (one.py's NEQ lines of every row): only 0x00E54990, all pick-any and of the same size as at HEAD. Called by its own code: `vector<bool>::resize` (85 bytes, home 0x00467686), `vector<CCharString>::erase` (104, home 0x0043336A) and `resize` (66, home 0x0043332C). Not called: `vector<bool>::erase` (58, home 0x004676BB) and `vector<CCharString>::resize(n)` (40, home 0x0049B760).
 
 **Home changes, strong -> pick-any.** The nine deleting destructors. Homes: 0x00CE0EC0, 0x00D2D900, 0x00D732C0, 0x00E37660, 0x00E57A80, 0x00E5FCB0, 0x00E5FCE0, 0x00E5FD10, 0x00EE1BE0 (9).
 
@@ -71,5 +72,5 @@ The default is wrong for every includer; changing it is a follow-up, not part of
 
 ## Landing
 
-- Queue subject: land: B_SCRIPT_SLOTS_1, nine deleting destructors of script classes and eight slot methods get their own names, 26 rows
-- Body: 26 rows, seven add-only header opt-ins. After B_VECMEMBERS_1 (both edit engine/CTCInventoryExperience.h).
+- Queue subject: land: B_SCRIPT_SLOTS_1, nine deleting destructors of script classes and eight slot methods get their own names, 27 rows
+- Body: 27 rows, seven add-only header opt-ins. After B_VECMEMBERS_1 (both edit engine/CTCInventoryExperience.h).

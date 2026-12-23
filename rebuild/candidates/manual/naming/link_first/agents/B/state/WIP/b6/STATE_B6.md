@@ -209,3 +209,27 @@
 01:05 k54 = B_LOCALDETAIL_DTOR: k54/thin 7 rows ALL match, NEQ 0, no header edit, no helper class: 00bdf720+00bdfd60 are thin rows of 00bdfb50, 00bfbc50 thin row of 00bfaa80 (needs OPTION_S.tsv thin/parent). tools/ldtry.sh = trial. Kit tables/README to do.
 wt3 holds k54's three ctor sources (originals in try/ldsave) until k54 is built
 01:15 k44 gate queued (after B7's B_FASTCOMPARE_1), k47 chain (14 rows) started in wt2
+LATER (1) CPredicateBase switch, tried 01:20 with k47/later/00d408b0.cpp in wt3, two forms FAIL (292 bytes, but `call ??0CPredicateBase` and ??_G copy 30 bytes calling ~CIsThingConscious): implicit base ctor; FABLE_FORCEINLINE base ctor+dtor. Reason: under inline_depth(1) base ctor/dtor and the CScriptThing copy/dtor sit at the same depth; only novtable makes the base ctor vanish, and that also drops the dtor's store. HEAD avoids it with a second, declared-only copy type. Open.
+01:28 k44 now 24 rows (00cba190/00cba1f0 out, for_b7_scriptmap/), chain restarted on 414ce9ef5e in wt2. k47 stopped at pre6b on 00d9f6c0 (CTimer ctor/dtor, 13 strong + 7 differing called copies) -> out, k47/later/; k47 = 13 rows, README ready, chain to start after k44. CTimer = own kit subject.
+02:00 k44 (24) gate PASS @0e063804ec; k47 (13) gate PASS @aba2be7f5c; both reported. k53: HAND.tsv with 3 pairs added (~list copy still defined), chain running. k55 = B_CTIMER_1 (27 rows; all 27 CLAIMED), all files ready (README, fix, DEFINERS, chain base 414ce9ef5e); start after k53. Then k54.
+Lead (after everything that stops a link; main has it in the queue): 149 object entries, raw, refer to ~CLevelScriptBase<T>: script ctor and Alloc units whose ??_G copy calls it instead of ~CScriptBase 0x00CBD510. Cure as in k55: one define, FABLE_RETAIL_CLEVELSCRIPTBASE, before engine/CLevelScriptBase.h.
+02:3x main: k53 goes with 24 rows (005fbd90 00936c70 00936910 out, k53/later/, claims stay). Builder patch retired_copy/ (README, patch, tests 6/6) sent to main to read; no build with it before main's yes. Its first case = small kit of the three rows.
+02:4x main: patch accepted, use it. k53 back to 27 rows (three rows in, HAND lines, README Copies), first use of the patch; respell_batch_b6.py in wt2 has it (before-copy in retired_copy/). B_CTIMER_1: step 3d = trkcheck's orphan_check.
+02:20 k55 stopped at 6b: 00e5d110/00e9fba0 thin on the Alloc units emit the ctor pick-any beside its strong home -> now thin on the ctors 00e57bb0/00e9c360; full chain restarted. Then k53 (27 rows, patched builder), k54 (@D@ settled).
+Lead: script Alloc rows emit the script ctor pick-any beside the strong ctor home (HEAD debt; 00daab70/00da30b0, 00e5d0b0/00e57bb0, 00e9fb40/00e9c360).
+02:31 k55 CHAIN_OK @bfafb86bb4 (orphans 0), gate queued; k53 (27) chain started with the patched builder.
+02:5x k54 waits for B7's B_REPMESH_1 (homes 0041c4a0 0041be50 005bb9e4 strong; strongpre.py finds 12 lines). Then rerun strongpre.py.
+03:20 (23rd): k53 B_SH_LISTBASE_2 (23 rows) shipped, frozen. k55 shipped. Left for later: k53/later/sock (0090b7d0 0090aa40 + 0090b160), k53/later/cfile (009c6730 009c67d0 009c6de0; 009c53a0 with /d2inlT120 has 62-byte ~list copies).
+k56 = B_PRIMHOMES_1 (18 rows, texts in k56/thin, tests k56/tests, CATEDITS /Gr /Os for 005bb9e4 005bb32e = __default_constructed(_aux)). BLOCKED by 48 landed rows with differing ~CEnginePrimitiveHandle (k56/def/DEFINERS.tsv; nine 'DIFFERENT' there have no copy: 005bbba5 005bbcbe 00645292 0064e978 006507d5 006509f8 00650e98 00651b04 00652fa4).
+Cure: k56/bulk.py variant A (five switches) = 41 rows ok (k56/bulk1.out); by hand: 00485d30 004dc737 005482d0 005814e5 005ed940 00afb7c0 00bae160(A). Proposed B_PRIMHANDLE_3/_4. wt3 now at base 5023888ada (old diff try/wt3_old_65835683bf.patch).
+
+04:26 (23rd): k57 B_PRIMHANDLE_3 reviewed, pushed, frozen (gate folder removed). k58 B_PRIMHANDLE_4: rebuilt after one header line (assert pinned, FABLE_STATIC_ASSERT_AT(44)); build OK, orphan check waits at orphan2.lock behind B7's B_STRONG_31B; then rest of chain -> gate k58 -> README/selfkeep -> tell main.
+k59 = B_TREE_DTOR_1 (17 rows, claimed; header engine/CFireEffectCreationSet.h claimed and approved): texts, KIT, HAND, tests (17 PASS), fix.py, chain.sh, hdr, README ready; strongpre 0, outdiff 0. Start its chain when k58's chain is done (both use wt2). HOME_CHANGE.tsv may not name 004e0a1f (home_change.py MAY list), so there is no such file.
+k56 B_PRIMHOMES_1: 00bfaae0 claimed; dropsame() removed; waits for the four cure kits.
+Next: B_OPINION_1 (15 rows, all claimed by B6: 11 in k59/later/opinion + 00471c79 00471c9a 00682810 00684610; header COpinionDeedEffectsDef.h claimed). Class COpinionTransientOffset: use engine/CTCCreatureOpinionOfHero.h with its opt-ins, do NOT add a second definition; moving the class out needs main's word first. Then 00471c19 00471b73.
+
+## State 2026-12-23, about 05:45
+- k53 landed (fa3d31393a), its _work deleted. k58 gated, reviewed, queued by A: frozen, keep _work until landed. k55, k57 frozen until reported landed.
+- k59 (19 rows): ~map copy of 004e0a1f cured with FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR + extern template of ~map; chain running (k59/chain.out). Then gate.
+- k60 (14 rows): complete (fix.py, README, DIFFCOPY_OK, HAND); build after k59: bash k60/chain.sh. 00684610 INSIDE the include closure, object identical.
+- k56 waits for main's word.

@@ -1,0 +1,6 @@
+        kip 007c2930 Any (0x2) ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntellig ['007c1000', '0093c030', '009456a0', '009552c0', '00955620', '00955c90', '009663a0', '00969cb0', '0096df50', '00983110', '00983250', '00983390', '00983470', '00983550', '00983630', '00983770', '00983940', '00983a20', '00983b00', '00983be0', '00983d30', '00983f20', '009840b0', '00984190', '00984270', '00984350', '00984490', '009845d0', '009846c0', '00984800', '00984940', '00985440', '00985a60', '00985d50', '009866c0', '00986830']
+        kip 0090dea0 Any (0x2) ??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV? ['0090e5d0', '00919ae0', '0097fea0']
+        kip 00910bb0 Any (0x2) ??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QA ['00910df0']
+        kip 00930d20 Any (0x2) ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ ['0092ee10', '00930480', '00930d90', '00931390', '00932b50', '009334f0', '00961640', '00961790', '00961880']
+        kip 00935a40 Any (0x2) ??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIn ['00935c40']
+        kip 00936860 Any (0x2) ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AA ['00936c70']

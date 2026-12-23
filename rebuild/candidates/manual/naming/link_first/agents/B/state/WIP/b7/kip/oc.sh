@@ -1,0 +1,3 @@
+source /opt/fable_lane/p9_b7/env2; B=$S/p9_b7; export HW=$B/hw/; cd $B
+grep -o "'00[0-9a-f]*'" kip/ns.txt | tr -d "'" | sort -u | xargs -P3 -I{} sh -c "[ -f $B/kip/oc/{}.obj ] || bash k30x/one.sh {} $B/kip/oc"
+while read k a s1 s2 sym rest; do full=$(awk -F'\t' -v a=$a '$1==a&&$4==a{print $3}' kip/HAND.tsv); for o in $(echo "$rest" | grep -o "00[0-9a-f]\{6\}"); do r=$(python3 $W/$LT/coordinator/kit/comdat_cmp.py "$full" kip/no/$a.obj kip/oc/$o.obj --norm-anon 2>&1); echo "$a $o $(echo "$r" | tail -1 | cut -c1-60) $(echo "$r" | grep -i size | tr '\n\t' ';  ' | cut -c1-100)"; done; done < kip/ns.txt > kip/oc.txt; echo done >> kip/oc.txt

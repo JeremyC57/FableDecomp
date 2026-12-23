@@ -1,0 +1,26 @@
+diff --git a/rebuild/include/engine/COpinionDeedEffectsDef.h b/rebuild/include/engine/COpinionDeedEffectsDef.h
+index c3fd60ed7e..bea8048332 100644
+--- a/rebuild/include/engine/COpinionDeedEffectsDef.h
++++ b/rebuild/include/engine/COpinionDeedEffectsDef.h
+@@ -25,8 +25,12 @@ public:
+  static CCharString FABLE_FASTCALL StatGetTypeName();
+  virtual void Transfer(CPersistContext&);
+  COpinionDeedEffectsDef();
++#ifndef FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_COPY_AND_DTOR
+  COpinionDeedEffectsDef(const COpinionDeedEffectsDef&);
+  virtual ~COpinionDeedEffectsDef();
++#endif
++ // Opt-in above (B6, rows 0x00456DC0 and 0x00456DA4): the copy constructor and the destructor left implicit; both PDBs flag the destructor as
++ // compiler-generated, and 0x00456DC0 stores no class table (a written one would) before it destroys WarningText, Reaction, Effects and the base.
+  COpinionDeedEffectsDef& operator=(const COpinionDeedEffectsDef&);
+  long KnowledgeLifeInSeconds;
+  long MinimumSecondsBetweenPostings;
+@@ -52,6 +56,6 @@ public:
+  bool AllowIndirectReactWhileCarrying:1;
+  bool BlockWhileFollowingPlayer:1;
+ };
+-FABLE_STATIC_ASSERT(offsetof(COpinionDeedEffectsDef,CrimeFineAmount)==0x74);
+-FABLE_STATIC_ASSERT(sizeof(COpinionDeedEffectsDef)==128);
++FABLE_STATIC_ASSERT_AT(55, offsetof(COpinionDeedEffectsDef,CrimeFineAmount)==0x74);
++FABLE_STATIC_ASSERT_AT(56, sizeof(COpinionDeedEffectsDef)==128);
+ #endif

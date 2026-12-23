@@ -1,0 +1,4 @@
+owner	old	new	target
+006fa4e0	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z	006fa4e0
+009e5170	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	009e5170
+00490be0	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z	00490be0

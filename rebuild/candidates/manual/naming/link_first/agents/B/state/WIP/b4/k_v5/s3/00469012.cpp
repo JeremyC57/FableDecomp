@@ -1,0 +1,20 @@
+// Leaf: ?_M_fill_insert@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEXPAVCRGBColour@@IABV3@@Z
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_DECL_ONLY
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_FORCEINLINE
+#define FABLE_RETAIL_CRGBCOLOUR_FORCEINLINE_COPY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CRGBColour.h"
+template void std::vector<CRGBColour>::_M_fill_insert(CRGBColour*, unsigned int, const CRGBColour&);

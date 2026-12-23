@@ -1,0 +1,7 @@
+landed rows outside the kit that emit one of the kit names, compiled at HEAD and compared with the home (bytes and relocations)
+0047889d 0047a2f5 DIFFERENT home 45 copy 50 (this name does not change in the kit; not edited)
+before the one-line edits of the kit: 
+004e1bfb 004ee23f DIFFERENT home 35 copy 30, gone
+004e3526 004ee23f DIFFERENT home 174 copy 183, gone
+006568cf 0064dd9a DIFFERENT home 35 copy 30, gone
+00656d5e 0064dd9a DIFFERENT home 174 copy 183, gone

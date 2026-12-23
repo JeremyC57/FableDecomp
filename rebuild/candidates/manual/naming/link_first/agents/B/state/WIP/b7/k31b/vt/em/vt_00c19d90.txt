@@ -1,0 +1,13 @@
+00c19d90.obj ??_7CNodeVisitor_00c19d90@@6B@ retail 012b2f90 slots 1 BAD notes 0
+  BOUND 012b2f90 from the landed bindings; stored by the instruction at 00c19ddf, 00c19ec6
+  0 BAD 00c19ee0 ?v00@CVisitorBase_00c19d90@@UAEXXZ want ?GetWorldMapNumber@@YIJPAVCMap@@PAXPAUP@@@Z;GetWorldMapNumber
+  RETAIL_LONGER next dword 00c19f40 is a manifest function start
+00c19d90.obj ??_7CPartVisitor_00c19d90@@6B@ retail 012b2f88 slots 1 BAD notes 0
+  BOUND 012b2f88 from the landed bindings; stored by the instruction at 00c19dd3, 00c19e76
+  0 BAD 00c19e90 ?v00@CVisitorBase_00c19d90@@UAEXXZ want ?Compare@CVtable_012b2f88@@UAEJPAUCUnprovenKeyPair_00c19e90@@@Z
+  RETAIL_LONGER next dword 00c19f20 is a manifest function start
+00c19d90.obj ??_7CVisitorBase_00c19d90@@6B@ retail 012b260c slots 1 BAD notes 0
+  BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
+  0 BAD 00bfea08 ?v00@CVisitorBase_00c19d90@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00c10740 is a manifest function start
+GATE2 BAD

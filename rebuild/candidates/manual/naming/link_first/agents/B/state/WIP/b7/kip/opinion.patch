@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/COpinionDeedReactionDef.h
++++ b/rebuild/include/engine/COpinionDeedReactionDef.h
+@@ -25,7 +25,9 @@
+ class COpinionDeedReactionDef : public CParentDefClassBase {
+ public:
+     COpinionDeedReactionDef();                       // 0x00479574 (??0COpinionDeedReactionDef@@QAE@XZ)
++#ifndef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR   // opt-in (row 0x0047955B): compiler-generated in Ego_r.pdb and FableWin.pdb
+     virtual ~COpinionDeedReactionDef();                 // slot 0 0x0047200d (scalar deleting); ~ 0x0047955B (??1COpinionDeedReactionDef@@UAE@XZ)
++#endif
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20

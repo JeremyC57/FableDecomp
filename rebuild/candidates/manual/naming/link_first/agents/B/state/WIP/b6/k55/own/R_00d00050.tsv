@@ -1,0 +1,3 @@
+old	new	address	note
+?Main@CNecropolisGate@@QAEXXZ	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00d00050	the self (respell_batch)
+?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	00d00050	the call / reference to 0x0143E8F8 (respell_batch)

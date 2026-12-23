@@ -1,1 +1,0 @@
-cd /opt/fable_lane/p9_b4; exec 8>w2.lock; flock 8; source ../p9_b4.env; export S W FABLE_ROOT=$PWD/w2; bash tools/throw.sh; python3 k_d4/mk.py w2; python3 tools/mkkit.py k_d4 k10/rows_d4.txt k_d4/homes.txt dshow; python3 k_d4/funclets.py; grep 7200 k_d4/HAND.tsv k_d4/KIT.tsv

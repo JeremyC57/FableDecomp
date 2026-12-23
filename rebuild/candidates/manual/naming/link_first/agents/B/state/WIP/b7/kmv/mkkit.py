@@ -2,7 +2,7 @@
 import sys,os,re,json
 src=open('/opt/fable_lane/p9_b7/tools/objdiff.py').read().split('(a,ua)')[0]; exec(src)
 KX,HH=sys.argv[1:3]; A=sys.argv[3:]; T='/opt/fable_lane/p9_b7/try/'
-P=json.load(open('/opt/fable_lane/p9_b7/kp2/out/_work/head_pairs.json')); P=P.get('pairs',P)
+P=json.load(open('/opt/fable_lane/p9_b7/ktm/out/_work/head_pairs.json')); P=P.get('pairs',P)
 SK=('$','__real','??_C','__eh','__except','__CxxFrame','_$')
 out=[]; selfs={}
 import subprocess

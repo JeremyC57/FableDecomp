@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041c150	B7	self	self	hand_port	??1CGraphicFrame@@QAE@XZ	0041c150	
+0041c700	B7	self	self	hand_port	?ReleaseData@CGraphicFrame@@AAEXXZ	0041c700	
+00471c9a	B7	binder	binder	hand_port	??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c79	
+00471c9a	B7	self	self	hand_port	??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c9a	

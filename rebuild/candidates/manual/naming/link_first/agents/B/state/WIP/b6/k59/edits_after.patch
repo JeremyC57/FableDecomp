@@ -1,0 +1,519 @@
+diff --git a/rebuild/include/engine/CFireEffectCreationSet.h b/rebuild/include/engine/CFireEffectCreationSet.h
+index 2eec463c37..d71528e2bf 100644
+--- a/rebuild/include/engine/CFireEffectCreationSet.h
++++ b/rebuild/include/engine/CFireEffectCreationSet.h
+@@ -11,5 +11,10 @@ class CFireEffectCreationSet : public CInitBaseClass {
+ public:
+     typedef std::map<CDefString, long, CCompareDefString<long> > TContainmentMap;
+     TContainmentMap ContainmentMap;
++#ifdef FABLE_RETAIL_CFIREEFFECTCREATIONSET_CTOR_DECL
++    // Opt-in (B6, B_TREE_DTOR_1): the default constructor ??0CFireEffectCreationSet@@QAE@XZ, declared only: row 0x004E0A05 defines it and its
++    // callers call that copy (0x004E285C and 0x004E59F7 `call 0x004E0A05`). No layout change.
++    CFireEffectCreationSet();                                            // 0x004E0A05
++#endif
+ };
+ #endif
+diff --git a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd42f.cpp b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd42f.cpp
+index 38b9c641a9..836723b086 100644
+--- a/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd42f.cpp
++++ b/rebuild/src/compiled/00/4d/CActiveFile_OnReadFinished_004dd42f.cpp
+@@ -1,14 +1,9 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-struct CActiveFile { void* field0; };
+-
+-void __fastcall Helper_4dbad3(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall OnReadFinished_10(CActiveFile* self)
+-{
+-    Helper_4dbad3(self);
+-    void* p = self->field0;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_Rb_tree<long, pair<long const, float>, _Select1st<..>, less<long> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
++// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD42F, 23 bytes, compiled for size.
++// Identity (callee binding): it calls this tree's clear() 0x004DBAD3, whose name rests on the landed operator= 0x004E4EEC. Its callers are the destructor 0x004E27E0 (two members) and
++//   the 5-byte ~map 0x004DF96F. No PDB name set lists STLport instances. Was the free function OnReadFinished_10 (the label was propagated).
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
++template std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long>, std::allocator<std::pair<long const, float> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct10_004dbb49.cpp b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct10_004dbb49.cpp
+index 84e2750739..13f7d58bf0 100644
+--- a/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct10_004dbb49.cpp
++++ b/rebuild/src/compiled/00/4d/global_Alloc24ByteStruct10_004dbb49.cpp
+@@ -1,3 +1,12 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Alloc_24ByteStruct_10(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<CDefString const, long>, allocator<..> >::_Rb_tree_base(const allocator&) -- STLport 4.6: allocate the 0x18-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBB49, 22 bytes, compiled for size.
++// Identity: called by the tree constructor 0x004DD446 only; `and [esi],0 ; push 18h ; call malloc ; mov [esi],eax`. Was the free function
++//   Alloc_24ByteStruct_10.
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
++#include "engine/CFireEffectCreationSet.h"
++#pragma optimize("s", on)
++template std::_Rb_tree_base<std::pair<CDefString const, long>, std::allocator<std::pair<CDefString const, long> > >::_Rb_tree_base(const std::allocator<std::pair<CDefString const, long> >&);
+diff --git a/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e6df5.cpp b/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e6df5.cpp
+index d0ec51660c..911792ad92 100644
+--- a/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e6df5.cpp
++++ b/rebuild/src/compiled/00/4e/CActiveFile_OnReadFinished_004e6df5.cpp
+@@ -1,14 +1,28 @@
++// std::_Rb_tree<long, pair<long const, CEnginePrimitiveHandle>, _Select1st<..>, less<long> >::~_Rb_tree() -- STLport 4.6: clear the tree and free the header node
++// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E6DF5, 23 bytes, compiled for size.
++// Identity (caller binding): the constructor of CTCInventoryClothing 0x005B7049 binds exactly this name; 0x004E76F8 is the 5-byte ~map that jumps here; it calls this tree's clear() 0x004E4108.
++//   No PDB name set lists STLport instances. Was the free function OnReadFinished_3 (the label was propagated).
++// The body is stlport/fable_map.h's; the explicit instantiation emits it as its own COMDAT.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
+ #pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-extern "C" void free(void*);
+-struct CActiveFile {
+-    void* buf;
++#include "stlport/fable_map.h"
++namespace std {
++// The value type, with its destructor declared only: retail calls ~pair 0x004DD728 out of line. The shared pair has the implicit destructor, whose copy here
++// would expand ~CEnginePrimitiveHandle and with it emit a copy of 0x0041C4A0 (a strong definition in its own row).
++template<> struct pair<const long, CEnginePrimitiveHandle> {
++    typedef long const first_type;
++    typedef CEnginePrimitiveHandle second_type;
++    long const first;                                     // +0x00
++    CEnginePrimitiveHandle second;                        // +0x04
++    ~pair();                                              // 0x004DD728
+ };
+-void __fastcall helper_read(CActiveFile* self);
+-void __fastcall OnReadFinished_3(CActiveFile* self)
+-{
+-    helper_read(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++}
++template std::_Rb_tree<long, std::pair<long const, CEnginePrimitiveHandle>, std::_Select1st<std::pair<long const, CEnginePrimitiveHandle> >, std::less<long>, std::allocator<std::pair<long const, CEnginePrimitiveHandle> > >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp
+index 8f9face395..74275ba351 100644
+--- a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp
++++ b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp
+@@ -1,22 +1,18 @@
+ // CDefPointeeBase_Derived_004e27e0::~CDefPointeeBase_Derived_004e27e0() -- destroy the three container members at +0x44, +0x38, +0x2c, then the inlined CDefPointeeBase destructor stores its vtable and tail-calls the CMemoryBlock base destructor
+ // Leaf: ??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E27E0, length 41 bytes.
+-// Callees: CContainer_004dd42f::~CContainer_004dd42f @ 0x004DD42F (x2: +0x44, +0x2c),
++// Callees: std::_Rb_tree<long, pair<const long,float>, ...>::~_Rb_tree @ 0x004DD42F (x2: +0x44, +0x2c, two map<long,float>),
+ // std::_Rb_tree<long, pair<const long,long>, ...>::~_Rb_tree @ 0x004DD2B1 (+0x38, the map<long,long>) -- both destroy their elements
+ // and free the buffer (manifest labels "CActiveFile::OnReadFinished" are propagated garbage);
+ // CBase_009fc550::~CBase_009fc550 @ 0x009FC550 tail-called. Vtable 0x01230BA0 = CDefPointeeBase.
+ // The manifest label "~CBossDef" is propagated (the PDB CBossDef has its vectors at +0x28/+0x38/
+ // +0x48, not +0x2c/+0x38/+0x44); the derived class is named by its address. Same shape as the
+ // landed 0x004D9861: `__declspec(novtable)` derived class, members destroyed in reverse order.
+-struct CContainer_004dd42f {
+-    unsigned char _body[0x0c];
+-    ~CContainer_004dd42f();                     // 0x004DD42F
+-};
+-
+ // NF64 (round 7, q10672): the +0x38 member is a std::map<long,long> (stlport/fable_map.h): its tree destructor 0x004DD2B1 is the
+ //   STLport ~_Rb_tree of that map, kept out of line (FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE) as retail calls it; was the stand-in
+ //   CContainer_004dd2b1.
+ #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+ #include "stlport/fable_map.h"
+ 
+ class CResource { public:
+@@ -31,9 +27,9 @@ class CDefPointeeBase : public CResource { public:       // vtable 0x01230BA0
+ 
+ struct __declspec(novtable) CDefPointeeBase_Derived_004e27e0 : CDefPointeeBase {
+     unsigned char        _pad0[0x28];           // +0x04..+0x2b
+-    CContainer_004dd42f  m_items0;              // +0x2c
++    std::map<long, float> m_items0;             // +0x2c
+     std::map<long, long> m_items1;              // +0x38
+-    CContainer_004dd42f  m_items2;              // +0x44
++    std::map<long, float> m_items2;             // +0x44
+     virtual void v00();
+     ~CDefPointeeBase_Derived_004e27e0();
+ };
+diff --git a/rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp b/rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp
+index 5ca3bc903f..7774a8d130 100644
+--- a/rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp
++++ b/rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp
+@@ -22,124 +22,6 @@
+ // Layout: shared headers plus the chunk 2020 overlay: CTCLight DRAWLIGHT (nested CLightInfo + the inline getters), the new
+ //   NGraphicAppearance_CGraphicAppearanceDrawInfo.h, CEnginePrimitiveLight INLINE, CGameTimeManager GETTIME, CEnvironment
+ //   SUNLIGHTATTENUATOR, CRGBFloatColour SCALE, and the CTCGraphicAppearance LIGHTINGCHANNEL fix for MOVEMENT includers.
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CLIGHTDEF
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_GFFASTONEOVERSQRT_NEWTON_PAREN
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+-#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FLARE
+-#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_LIGHTINGCHANNEL
+-#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+-#define FABLE_RETAIL_CENGINEPRIMITIVELIGHT_INLINE
+-#define FABLE_RETAIL_CTCLIGHT_DRAWLIGHT
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR_SCALE
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR_TO_CRGBCOLOUR
+-#define FABLE_RETAIL_CWORLD
+-#define FABLE_RETAIL_CWORLD_ENVIRONMENT
+-#define FABLE_RETAIL_CWORLD_PEEKENVIRONMENT
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+-#define FABLE_RETAIL_CGAMETIMEMANAGER
+-#define FABLE_RETAIL_CGAMETIMEMANAGER_GETTIME
+-#define FABLE_RETAIL_CENVIRONMENT
+-#define FABLE_RETAIL_CENVIRONMENT_VIRTUALS
+-#define FABLE_RETAIL_CENVIRONMENT_SUNLIGHTATTENUATOR
+-#define FABLE_RETAIL_CTCPHYSICSBASE
+-#include "engine/CRGBFloatColour.h"
+-#include "engine/CThing.h"
+-#include "engine/CTCLight.h"
+-#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+-#include "engine/NGraphicAppearance_CGraphicAppearanceDrawInfo.h"
+-#include "engine/NGraphicAppearance_CPrimitive.h"
+-#include "engine/CEnginePrimitive2DSprite.h"
+-#include "engine/CEnginePrimitiveLight.h"
+-#include "engine/CEnvironment.h"
+-#include "engine/CGameTimeManager.h"
+-#include "engine/CWorld.h"
+-#include "engine/CTCPhysicsBase.h"
+-
+-extern long g_LightsDrawnThisFrame;                    // 0x013BA85C (descriptive)
+-
+-void CTCLight::DrawLight(long light_no, const C3DVector& pos, NGraphicAppearance::CTCGraphicAppearance& tc_appearance,
+-                         const NGraphicAppearance::CGraphicAppearanceDrawInfo& draw_info)
+-{
+-    float fade_dist = tc_appearance.GetFadeDistance();
+-    if ((unsigned int)light_no >= Lights.size()) {
+-        Lights.resize(light_no + 1);
+-        Lights[light_no] = tc_appearance.AddPersistentPrimitive(NGraphicAppearance::CPrimitive((NGraphicAppearance::EPrimitiveType)3));
+-    }
+-    CRGBFloatColour colour(GetColour());
+-    float flicker = OldAccumilativeFlickerFactor * (1.0f - draw_info.Interpolate) + AccumilativeFlickerFactor * draw_info.Interpolate;
+-    float factor = 1.0f;
+-    if (PLightDef->DaylightAttenuator) {
+-        float time = PeekWorld().PeekGameTimeManager().GetTime();
+-        float times[4];
+-        times[0] = PLightDef->DaylightAttenuatorFadeInStart * (1.0f / 24.0f);
+-        times[1] = PLightDef->DaylightAttenuatorFadeInEnd * (1.0f / 24.0f);
+-        times[2] = PLightDef->DaylightAttenuatorFadeOutStart * (1.0f / 24.0f);
+-        times[3] = PLightDef->DaylightAttenuatorFadeOutEnd * (1.0f / 24.0f);
+-        float lerp = 0.0f;
+-        long segment;
+-        for (segment = 0; segment < 3; ++segment) {
+-            float start = times[segment];
+-            float end = times[segment + 1];
+-            if (start > end) {
+-                if (time >= start) {
+-                    lerp = (time - start) / ((1.0f - start) + end);
+-                    break;
+-                }
+-                if (time <= end) {
+-                    lerp = (time + (1.0f - start)) / ((1.0f - start) + end);
+-                    break;
+-                }
+-            } else if (time >= start && time <= end) {
+-                lerp = (time - start) / (end - start);
+-                break;
+-            }
+-        }
+-        if (segment == 0)
+-            factor = lerp;
+-        else if (segment == 1)
+-            factor = 1.0f;
+-        else if (segment == 2)
+-            factor = 1.0f - lerp;
+-        else
+-            factor = 0.0f;
+-    } else if (PLightDef->SunlightAttenuator) {
+-        C3DVector facing = GetParentThing().GetPhysicsTC()->GetFacingVector();
+-        const C3DVector& sun_vector = PeekWorld().PeekEnvironment().PeekSunVector();
+-        C3DVector sun(-sun_vector.X, -sun_vector.Y, 0.0f);
+-        sun.Normalise();
+-        facing.Z = 0.0f;
+-        facing.Normalise();
+-        float dot = sun.Dot(facing);
+-        float fade_start = PeekWorld().PeekEnvironment().PeekSunlightAttenuatorAngleFadeStart();
+-        factor = (dot - fade_start) / (PeekWorld().PeekEnvironment().PeekSunlightAttenuatorAngleFadeEnd() - fade_start);
+-        if (factor < 0.0f)
+-            factor = 0.0f;
+-        else if (factor > 1.0f)
+-            factor = 1.0f;
+-        colour = PeekWorld().PeekEnvironment().PeekDiffuseColour();
+-    }
+-    if (IsInverted())
+-        factor = 1.0f - factor;
+-    float scale = factor * flicker;
+-    colour *= scale;
+-    float inner_radius = GetInnerRadius() * scale;
+-    float outer_radius = GetOuterRadius() * scale;
+-    unsigned long channel_mask = 0;
+-    switch (PLightDef->EffectChannel) {
+-    case 0: channel_mask = 1 << tc_appearance.PeekLightingChannel().ChannelIndex0; break;
+-    case 1: channel_mask = 0xfffffffe; break;
+-    case 2: channel_mask = 1; break;
+-    case 3: channel_mask = 0xffffffff; break;
+-    }
+-    tc_appearance.SetPrimitiveGraphics(Lights[light_no], CEnginePrimitiveLight(GetParentThing().GetUniqueID(), pos, colour, outer_radius,
+-        inner_radius, ENGINE_INTERPOLATION_SET_0, channel_mask), 0);
+-    ++g_LightsDrawnThisFrame;
+-}
+\ No newline at end of file
++// TU: retail's CTCLight.cpp defines DrawLight ahead of OnAppearanceDraw 0x00641C30, which matches only with this body in view. Both come
++//   from that row's source, included below; this row adds no code of its own.
++#include "../src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp"
+diff --git a/rebuild/src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp b/rebuild/src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp
+index 08cd808668..3b8d0e24d7 100644
+--- a/rebuild/src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp
++++ b/rebuild/src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp
+@@ -7,10 +7,11 @@
+ //   Globals MESH_LIGHT_POINT_NAME 0x013BACC8, MESH_FLARE_POINT_NAME 0x013BACCC; floats 0.35f 0x0125A264, 1.0f 0x0122DED8.
+ // Shape: for a class-2 thing the fallback position is the interpolated physics position + facing * 0.35, lifted 1.0 in Z; otherwise
+ //   CThing::GetPos().
+-// Same-TU callee: CTCLight::DrawLight 0x006414A0 is defined first in retail's CTCLight.cpp. Its body below is the landed row's text,
+-//   unchanged (rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp, byte-proven; this file also grades RELOCATION_MATCH against
+-//   0x006414A0). With the body visible VC7.1 knows the `const C3DVector&` argument does not escape and keeps the fallback position in
++// Same-TU callee: CTCLight::DrawLight 0x006414A0 is defined first in retail's CTCLight.cpp, and so here; the row of 0x006414A0 includes this
++//   file. With the body visible VC7.1 knows the `const C3DVector&` argument does not escape and keeps the fallback position in
+ //   registers through the if / else (stored once at the merge); with a declaration only the row is DIFFER(502v490).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION
+ #define FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION_BODY
+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
+diff --git a/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp b/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
+index 688a674dbb..b3904a8d44 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
+@@ -128,12 +128,9 @@ class CTCInventory { public:
+     void OpenInventoryShortcut(long shortcut);    // 0x0058E99F ?OpenInventoryShortcut@CTCInventory@@QAEXJ@Z
+ };
+ class CThingPlayerCreature : public CThing { };
+-// IS_THING_ALIVE<CThingPlayerCreature*> 0x0043DBD0: the header template, visible here and out of line as in retail (as the landed
+-// 0x0056FBED), so VC7.1 knows the hero is only read through the reference and keeps it in esi.
+-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
+-{
+-    return thing != 0 && thing->IsDead() == 0;
+-}
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
++#include "engine/ThingAlive.h"
+ class CPlayer {
+ public:
+     CThingPlayerCreature* GetPControlledCreature() const;                     // 0x00487DC0
+diff --git a/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp b/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp
+index 2cb26a8576..4a24bedc6b 100644
+--- a/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp
++++ b/rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp
+@@ -4,7 +4,7 @@
+ // Identity: Ego_r.pdb `??1LSocketServer@LHNetworkLib@@QAE@XZ` (non-virtual); the catalog's "CGuiControlTreePane_Destructor"
+ //   is a propagated label. Callers: the scalar-deleting destructor and LSocketServer::KillListener / CloseAllListeners.
+ // Callees: LSocket::Close 0x008F8C70 and LSocket::~LSocket 0x008F9780 (landed), operator delete 0x00BFE9BC, free
+-//   0x00BFEA14, list<DatagrammPacket*>::~list 0x0090B7D0, list<LSocket*>::~list 0x008F9F50 (twice, the last a tail jmp).
++//   0x00BFEA14, ~_List_base<DatagrammPacket*> 0x0090B7D0, ~_List_base<LSocket*> 0x008F9F50 (twice, the last a tail jmp).
+ // Layout: the landed LSocketServer() 0x0090AEC0 (retail 0x34 bytes): ListenerSocket +0, MaxConnections +4, Paused +8,
+ //   ListOfAcceptedConnections +0xC, ListOfConnectedSockets +0x10, ListOfUDPDatagramms +0x14 (STLport lists: one sentinel
+ //   pointer), UDPListenerAddress +0x18 (retail LAddress, 12-byte STLport string first); the static
+@@ -84,13 +84,16 @@ inline _InputIter find(_InputIter __first, _InputIter __last, const _Tp& __val)
+         ++__first;
+     return __first;
+ }
++template <class _Tp, class _Alloc> class _List_base {
++public:
++    _STLP_alloc_proxy<_List_node_base*, _List_node<_Tp>, allocator<_List_node<_Tp> > > _M_node;
++    ~_List_base();                                      // out of line (0x008F9F50 / 0x0090B7D0)
++};
+ template <class _Tp, class _Alloc = allocator<_Tp> >
+-class list {
++class list : public _List_base<_Tp, _Alloc> {
+ public:
+     typedef _List_iterator<_Tp> iterator;
+     typedef _List_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+-    ~list();                                            // out of line (0x008F9F50 / 0x0090B7D0)
+     iterator begin() { return iterator(_M_node._M_data->_M_next); }
+     iterator end() { return iterator(_M_node._M_data); }
+     iterator erase(iterator __position)
+diff --git a/rebuild/src/compiled/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0.cpp b/rebuild/src/compiled/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0.cpp
+index 3405610de9..a4abaa946e 100644
+--- a/rebuild/src/compiled/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0.cpp
++++ b/rebuild/src/compiled/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0.cpp
+@@ -1,13 +1,9 @@
+-// std::list<LHNetworkLib::DatagrammPacket*>::~list() -- STLport 4.6 list destructor: free every node, reset the header to empty, then free the header node
+-// Leaf: ??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0090B7D0, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
+-// Name (LF3 link-first, 2026-12-19): the landed caller 0x0090AA40 binds this exact spelling here; FableWin.pdb carries it (one PDB set, used as proven;
+-//   list<T, allocator<T> > mangles alike in Dinkumware and STLport). Was the shared stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z
+-//   (55 byte-identical list destructors, a strong duplicate).
+-// Model: explicit instantiation of the shared header's destructor, the landed 0x004B8940 form without the out-of-line clear
+-//   (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
++// std::_List_base<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090B7D0, 62 bytes, thiscall.
++// Element type: LSocketServer::ListOfUDPDatagramms; called by ~LSocketServer 0x0090AA40.
++// Model: explicit instantiation of the shared header (as the landed 0x00436900).
+ #define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+ #include "stlport/fable_containers.h"
+ namespace LHNetworkLib { struct DatagrammPacket; }
+-template std::list<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > >::~list();
++template std::_List_base<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > >::~_List_base();
+diff --git a/rebuild/tests/00/4d/CActiveFile_OnReadFinished_004dd42f_test.cpp b/rebuild/tests/00/4d/CActiveFile_OnReadFinished_004dd42f_test.cpp
+index be497cbd01..7dad483db1 100644
+--- a/rebuild/tests/00/4d/CActiveFile_OnReadFinished_004dd42f_test.cpp
++++ b/rebuild/tests/00/4d/CActiveFile_OnReadFinished_004dd42f_test.cpp
+@@ -1,36 +1,38 @@
++// Behaviour test for 0x004DD42F ~_Rb_tree(): frees the three nodes, then the header node, once each; an empty tree frees the header node only.
+ #include <stdio.h>
++#include "stlport/fable_map.h"
+ 
+-struct CActiveFile { void* field0; };
+-
+-static int g_helper_called = 0;
+-static void* g_freed = 0;
+-
+-void __fastcall Helper_4dbad3(CActiveFile* self) { g_helper_called++; (void)self; }
+-void Free_bfea14(void* p) { g_freed = p; }
+-
+-void __fastcall OnReadFinished_10(CActiveFile* self)
++static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
++extern "C" void __cdecl free(void* p)
+ {
+-    Helper_4dbad3(self);
+-    void* p = self->field0;
+-    if (p)
+-        Free_bfea14(p);
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
+ }
++typedef std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long>, std::allocator<std::pair<long const, float> > > CTree;
+ 
+-int main()
++int main(void)
+ {
+-    int dummy = 5;
+-    CActiveFile a; a.field0 = &dummy;
+-    g_helper_called = 0; g_freed = 0;
+-    OnReadFinished_10(&a);
+-    if (g_helper_called != 1) { printf("FAIL helper\n"); return 1; }
+-    if (g_freed != &dummy) { printf("FAIL free\n"); return 1; }
+-
+-    CActiveFile b; b.field0 = 0;
+-    g_helper_called = 0; g_freed = (void*)1;
+-    OnReadFinished_10(&b);
+-    if (g_helper_called != 1) { printf("FAIL helper2\n"); return 1; }
+-    if (g_freed != (void*)1) { printf("FAIL free-skip\n"); return 1; }
+-
+-    printf("OK_004dd42f\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static std::_Rb_tree_node_base header, root, left, right;
++    header._M_parent = &root; header._M_left = &left; header._M_right = &right;
++    root._M_parent = &header; root._M_left = &left; root._M_right = &right;
++    left._M_parent = &root; right._M_parent = &root;
++    void* storage[3] = { &header, (void*)3, 0 };       // the tree is three words: header node, count, comparison
++    g_armed = 1;
++    ((CTree*)storage)->~CTree();
++    g_armed = 0;
++    int seen = 0;
++    for (int i = 0; i < 3 && i < g_frees; ++i)
++        seen |= g_freed[i] == &root ? 1 : g_freed[i] == &left ? 2 : g_freed[i] == &right ? 4 : 8;
++    bool ok = sizeof(CTree) == 12 && g_frees == 4 && seen == 7 && g_freed[3] == &header;
++    header._M_parent = 0; header._M_left = header._M_right = &header;
++    storage[1] = 0;
++    g_frees = 0;
++    g_armed = 1;
++    ((CTree*)storage)->~CTree();
++    g_armed = 0;
++    ok = ok && g_frees == 1 && g_freed[0] == &header;
++    printf(ok ? "OK_004dd42f\n" : "FAIL_004dd42f %d\n", g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/4d/global_Alloc24ByteStruct10_004dbb49_test.cpp b/rebuild/tests/00/4d/global_Alloc24ByteStruct10_004dbb49_test.cpp
+index 86c8016902..06d26fdde0 100644
+--- a/rebuild/tests/00/4d/global_Alloc24ByteStruct10_004dbb49_test.cpp
++++ b/rebuild/tests/00/4d/global_Alloc24ByteStruct10_004dbb49_test.cpp
+@@ -1,3 +1,19 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static void** __fastcall Run(void** out,void*,void*){*(unsigned long*)out&=0;*out=std::malloc(0x18);return out;}int main(){void* node=(void*)1;if(Run(&node,0,0)!=&node||!node)return 1;((unsigned char*)node)[0x17]=0x5a;std::free(node);std::printf("ALLOC22_004dbb49_PASS\n");return 0;}
+\ No newline at end of file
++// Behaviour test for 0x004DBB49: the constructor makes 0x18-byte header node, not linked yet.
++#include <stdio.h>
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
++#include "engine/CFireEffectCreationSet.h"
++
++typedef std::_Rb_tree_base<std::pair<CDefString const, long>, std::allocator<std::pair<CDefString const, long> > > CObj;
++
++int main(void)
++{
++    void* storage[3] = { (void*)7, (void*)5, (void*)6 };
++    new((void*)storage) CObj(std::allocator<std::pair<CDefString const, long> >());
++    std::_Rb_tree_node_base* header = (std::_Rb_tree_node_base*)storage[0];
++    bool ok = storage[0] != 0 && storage[1] == (void*)5 && sizeof(CObj) == 4;
++    printf(ok ? "ALLOC22_004dbb49_PASS\n" : "FAIL_004dbb49 %p\n", (void*)header);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0_test.cpp b/rebuild/tests/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0_test.cpp
+index 192bdbfca5..f9f9dd59e0 100644
+--- a/rebuild/tests/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0_test.cpp
++++ b/rebuild/tests/00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0_test.cpp
+@@ -1,2 +1,29 @@
++// Behaviour test for 0x0090B7D0 std::_List_base<LHNetworkLib::DatagrammPacket*>::~_List_base(): frees both nodes and the sentinel, once each.
+ #include <stdio.h>
+-int main(void){ printf("PASS_0090b7d0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++namespace LHNetworkLib { struct DatagrammPacket; }
++
++static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
++}
++typedef std::_List_base<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > > CListBase;
++
++int main(void)
++{
++    static std::_List_node_base head, a, b;
++    head._M_next = &a; a._M_next = &b; b._M_next = &head;
++    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_frees == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &head && sizeof(CListBase) == 4;
++    printf(ok ? "PASS_0090b7d0\n" : "FAIL_%d\n", g_frees);
++    return ok ? 0 : 1;
++}

@@ -1,7 +1,7 @@
 import subprocess,os,re,json
 K='/opt/fable_lane/p9_b7/k31b/'; C=os.environ['W']+'/'+os.environ['LT']+'/coordinator/kit/comdat_cmp.py'
 P=json.load(open('/opt/fable_lane/p9_b7/ktm/out/_work/head_pairs.json')); P=P.get('pairs',P)
-U=[('005bf77d',['005bf03c','005bf2c6','005bf482']),('00c196a0',['00c19680']),('00c2e8d0',['00c2ecd0'])]
+U=[('005bf77d',['005bf03c','005bf2c6','005bf482']),('00c196a0',['00c19680'])]
 leaf=lambda a: re.search(r'^// *Leaf: *(\S+)',open(K+'p/%s.cpp'%a).read(),re.M)[1]
 obj=lambda a: K+('no/%s.obj'%a if os.path.exists(K+'no/%s.obj'%a) else 'homes/%s.obj'%a)
 o=["HEAD home object v the owner's kit object (comdat_cmp; --sym-b = the new spelling)"]

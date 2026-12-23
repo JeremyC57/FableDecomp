@@ -1,0 +1,7 @@
+== 00684610 CTCCreatureOpinionOfHero_OnSerialise_00684610.cpp | grade RELOCATION_MATCH flags /O2 /Oy /W3
+  NEQ  NEQ  00429fe3  b,c  pickany  28  leaf=n reach=n ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+  NEQ  NEQ  0042b677  b,c  pickany  24  leaf=n reach=n ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ
+  NEQ  NEQ  0042ab33  b,c  pickany  53  leaf=n reach=n ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+  NEQ  NEQ  0042b687  b  pickany  45  leaf=n reach=n ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+  NEQ  NEQ  00479449  b  pickany  77  leaf=n reach=n ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransie
+  NEQ  NEQ  004046b0  b  pickany  5  leaf=n reach=n ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
