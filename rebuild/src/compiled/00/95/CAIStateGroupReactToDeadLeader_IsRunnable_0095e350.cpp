@@ -55,20 +55,18 @@ public:
     unsigned char _pad_0x13;
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+class CThingCreatureBase;
+#pragma optimize("s", on)      // the deleting destructor of this class (0x004D6915) is compiled for size
+template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
+    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
 };
+class CBaseObject;
+#pragma optimize("", on)
 
 class C2DVector { public:
     float X, Y;
@@ -83,18 +81,15 @@ struct CThingState {
     unsigned long StateFlags;                   // +0x6c
 };
 
-struct CMessageEventFilter_IsLeaderDeath {
-    CThing* PCreature;
-    CMessageEventFilter_IsLeaderDeath(CThing* creature) : PCreature(creature) { }
-};
+#include "engine/CMessageEventFilter_IsMyDeadLeader.h"
 class CMessageEvent { public:
     unsigned char _pad[0xc];
     C3DVector Pos;                              // +0x0c
     unsigned char _pad_0x18[0x30];
-    CBaseIntelligentPointerCtor PKiller;        // +0x48
+    CBaseIntelligentPointer PKiller;        // +0x48
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CMessageEventFilter_IsLeaderDeath& filter);   // 0x0095E6D0
+    template <class T> CMessageEvent* FindMostRecentMessage(const T& filter);   // 0x0095E6D0
 };
 class CWorld { public:
     unsigned char _pad[0x60];
@@ -103,7 +98,7 @@ class CWorld { public:
 };
 
 struct CAIStateGroup_ReactToDeadLeader : CAIStateGroupBase {
-    CIntelligentPointerThing PEnemy;            // +0x14 CIntelligentPointer<CThingCreatureBase>
+    CIntelligentPointer<CThingCreatureBase> PEnemy;            // +0x14 CIntelligentPointer<CThingCreatureBase>
     long FramesRunning;                         // +0x1c
     protected:
     virtual bool IsRunnable();
@@ -114,15 +109,15 @@ bool CAIStateGroup_ReactToDeadLeader::IsRunnable()
 {
     CMessageEvent* message;
     {
-        CMessageEventFilter_IsLeaderDeath filter(PBrain->PCreature);
+        CMessageEventFilter_IsMyDeadLeader filter(*(const CThingCreatureBase*)PBrain->PCreature);
         message = PeekWorld().GetMessageEventManager()->FindMostRecentMessage(filter);
     }
     if (message != 0) {
         const C3DVector& pos = ((CThingCreaturePos*)PBrain->PCreature)->GetPos();
         if (C2DVector(message->Pos.X - pos.X, message->Pos.Y - pos.Y).GetMagnitudeSquared() < 400.0f) {
-            CBaseIntelligentPointerCtor& killer = message->PKiller;
+            CBaseIntelligentPointer& killer = message->PKiller;
             if (killer.GetPItem() != 0 && (~((CThingState*)killer.GetPItem())->StateFlags & 0xf) == 0) {
-                CThing* enemy = killer.GetPItem();
+                CThing* enemy = (CThing*)killer.GetPItem();
                 if (enemy != 0) {
                     PEnemy = enemy;
                     FramesRunning = 0;

@@ -53,11 +53,9 @@ struct CThing_Retail {
         return tc;
     }
 };
-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
-    void*          m_pVtbl;
-    void*          m_pItem;
-    CThing_Retail* GetPItem() const;               // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 struct CTCScriptControl_Retail {
     unsigned char  _pad00[0x1c];
     long           m_priority;                     // +0x1c
@@ -66,15 +64,15 @@ enum EScriptAIPriority;                            // MS forward enum (int-sized
 class CGameScriptThing { public:
                                                    // +0x00 vptr (implicit: GetCurrentScriptPriority is virtual)
     unsigned char           _pad04[8];
-    CBaseIntelligentPointer PThing;                // +0x0c CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PThing;            // +0x0c
     virtual EScriptAIPriority GetCurrentScriptPriority() const;
 };
 
 EScriptAIPriority CGameScriptThing::GetCurrentScriptPriority() const
 {
-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
+    if (PThing.GetPItem() && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
         const CTCScriptControl_Retail* control;
-        if (PThing.GetPItem()->GetInterface(&control, 0x1f))
+        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&control, 0x1f))
             return (EScriptAIPriority)control->m_priority;
     }
     return (EScriptAIPriority)0;

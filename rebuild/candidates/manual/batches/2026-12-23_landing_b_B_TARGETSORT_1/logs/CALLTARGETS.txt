@@ -1,0 +1,12 @@
+stand-in 006c17b0 -> 0057cb4b ?AddHousePosition@CTCHeroStats@@QAEXABVCRegion@@ABVC3DVector@@@Z | home self ?AddHousePosition@CTCHeroStats_Retail@@QAEXPBVCRegion@@ABVC3DVector@@@
+stand-in 006c17b0 -> 0057adf7 ?RemoveHousePosition@CTCHeroStats@@QAEXABVCRegion@@ABVC3DVector@@@Z | home self ?RemoveHousePosition@CTCHeroStats_Retail@@QAEXPBVCRegion@@ABVC3DVector
+stand-in 007faa20 -> 007fa980 ??$sort_heap@PAPAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIXP | home self ?sort_heap@@YIXPAPAVCThing@@0VCThingCompare_BestForTargeting2@@@Z
+no object / self not found 00807250 ??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@UCCompareTargetedPosit
+no object / self not found 008082c0 ??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@UCCompareTargetedPositionsFor
+no object / self not found 00808aa0 ?__linear_insert@@YIXPAUPairVectorLong@@0U1@UCCompareTargetedPositionsForFirstPe
+stand-in 0080ad90 -> 0080a480 ??$__push_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_B | home self ?_Push_heap@@YIXPAVCTargetPoint@NPlayerTargeting@@JJV12@VCThingCompare
+stand-in 0080bab0 -> 0080b9f0 ??$sort_heap@PAVCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForT | home self ??$sort_heap@PAUCTargetPoint@NPlayerTargeting@N0080b9f0@@UCThingCompar
+stand-in 008d0200 -> 008cffe0 ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z | home self ?InitFromThing@GameScriptThingNative@@QAEXABVCBaseObject@@@Z
+stand-in 0094c900 -> 006aeb60 ?IsRegionFollower@CTCRegionFollower@@QAE_NPAVCThing@@@Z | home self ?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z
+stand-in 0097b780 -> 00787c07 ?Reset@CTCTrap@@QAEXXZ | home self ?M@C00787c07@@QAEXXZ
+CALLTARGETS B_TARGETSORT_1: 748 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 3 rows not read, 0 reviewed, 0 funclet rows left out

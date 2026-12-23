@@ -1,0 +1,5 @@
+HOME_CHANGE 007f9e70 NODUPLICATES -> ANY, as measured (inline function of a shared header: the PDBs take it from two different objects (tc_targeting_spirit.obj, tc_targeting_player.obj))
+HOME_CHANGE 007f9f00 NODUPLICATES -> ANY, as measured (inline function of a shared header; Fable.exe has it inline at 0x007F9FF0, 0x007FA0E0, 0x007FA160, 0x007FA450 and 0x007FAA20)
+HOME_CHANGE 007f9660 NODUPLICATES -> ANY, as measured (inline function of a shared header: the PDBs take it from two different objects (tc_targeting_spirit.obj, tc_targeting_player.obj))
+HOME_CHANGE 007f9480 NODUPLICATES -> ANY, as measured (inline function of a shared header: private member called by 0x007F9660 only, expanded in it in Ego_r (tc_targeting_spirit.obj), out of line in FableWin (tc_targeting_player.obj))
+HOME_CHANGE 007f9730 NODUPLICATES -> ANY, as measured (compiler-generated copy constructor (PDB flag in Ego_r.pdb, FableWin.pdb and Ego_d.pdb): the class declares none)

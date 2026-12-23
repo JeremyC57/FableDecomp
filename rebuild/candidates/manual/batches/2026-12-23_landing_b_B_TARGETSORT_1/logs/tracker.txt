@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	006a2e20	split_unknown	->	agree_std	1	??$__push_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+MOVE	006a31d0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	006a3300	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+MOVE	006a7380	split_fixable	->	agree_pdb	1	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+MOVE	00701c90	split_fixable	->	agree_pdb	1	??$GetDef@VCOpinionReactionManagerDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@@Z
+MOVE	00748d80	split_unknown	->	agree_std	1	??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0xcae9c638@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0xcae9c638@@@Z
+MOVE	0076b1e0	split_unknown	->	agree_std	1	??4?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	0076b320	split_unknown	->	agree_std	1	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	0076bd70	split_unknown	->	agree_std	1	??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z
+MOVE	0076bdd0	split_unknown	->	agree_std	1	??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z
+MOVE	0078b230	split_fixable	->	agree_pdb	1	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z
+MOVE	007c0690	split_fixable	->	agree_pdb	1	?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+MOVE	007f4fc0	split_fixable	->	agree_pdb	1	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ
+MOVE	007f9480	split_unknown	->	agree_pdb	1	?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z
+MOVE	007f9e70	split_fixable	->	agree_pdb	1	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+MOVE	007f9f00	split_fixable	->	agree_pdb	1	??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z
+MOVE	008098b0	split_fixable	->	agree_pdb	1	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z
+MOVE	00809d60	split_unknown	->	agree_std	1	??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x4d99c013@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x4d99c013@@@@@Z
+MOVE	0080a140	standin	->	agree_std	1	??$__median@VCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIABVCTargetPoint@NPlayerTargeting@@ABV12@00VCThingCompare_BestForTargeting2@@@Z
+MOVE	008da690	agree_unverified	->	agree_pdb	1	?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+MOVE	008da890	agree_unverified	->	agree_pdb	1	?FrameUpdate@CModeDrained@NCreatureMode@@UAEXXZ
+MOVE	0095e6d0	split_unknown	->	agree_unverified	1	??$FindMostRecentMessage@VCMessageEventFilter_IsMyDeadLeader@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsMyDeadLeader@@@Z
+MOVE	0096f260	split_fixable	->	agree_pdb	1	??$GetPFirstThingInRoughArea@VCThingFilter_IsRelatedTo@@$$CBVCThingDeadCreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsRelatedTo@@PAPBVCThingDeadCreature@@@Z
+MOVE	0128b088	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

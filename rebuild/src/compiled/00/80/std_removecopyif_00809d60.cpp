@@ -1,7 +1,6 @@
 // std::remove_copy_if(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, NPlayerTargeting::CTargetPoint* result, CFilter_Bind2<CThingFilter_IsInFOV,CTargetPointFilter_IsStealableStockItem> pred) -- copy the target points that are not stealable shop stock inside the field of view to result; returns the new end
 // Flags: /Gr
-// Leaf: remove_copy_if
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Leaf: ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x4d99c013@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x4d99c013@@@@@Z
 // Retail: Fable.exe @ 0x00809D60, 213 bytes of code (/O2). Callees: CThingFilter_IsInFOV::operator()
 // (const CTargetPoint&) 0x006A7380 (a 16-byte forwarder: `&tp.TargetingPosition` -> 0x006A7270; catalog label
 // `_Cons_val<...EHeroMorphType...>` is a propagated name), CBaseIntelligentPointer::GetPItem 0x00A01B50,
@@ -18,96 +17,43 @@
 // the predicate's two pointers on the stack (`ret 0Ch`).
 // Label correction: catalog `_Remove_if<CTargetPoint*,CFilter_Bind2<...>>` is the remove_copy_if half (the
 // caller inlines find_if and calls this from the element after the hit).
+// Name: the retail caller 0x00804020 binds this address under this spelling (STLport 4.6, the stock item filter in the anonymous namespace); engine/TargetingPlayerSupport.h.
+// Shared headers now: the row had its own pointer, pair and class models in a namespace of its own.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#define FABLE_RETAIL_CTCSTOCKITEM_TARGETING
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
+#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
 #include "fable_compiler.h"
-#include "engine/ETCInterfaceType.h"
-class CTCBase;
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
-namespace N00809d60 {
-struct CBaseObject;
-struct CTCShop;
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/NPlayerTargeting.h"
+#include "engine/CThingFilter_IsInFOV.h"
+#include "engine/CFilter_Bind2.h"
+#include "engine/CTCStockItem.h"
 
-
-struct CThing {
-    unsigned char _pad00[0x20];
-    unsigned long UsingComponents[9];                     // +0x20 bitset<274>
-    CThingComponentMap Components;                                    // +0x44
-    FABLE_FORCEINLINE bool HasTC(ETCInterfaceType type) const
+namespace {
+class CTargetPointFilter_IsStealableStockItem { public:   // as in engine/TargetingPlayerSupport.h
+    FABLE_FORCEINLINE bool operator()(const NPlayerTargeting::CTargetPoint& point) const
     {
-        if (UsingComponents[type >> 5] & (1UL << (type & 31)))
+        const CThing& thing = *point.PThing.Get();
+        const CTCStockItem* ptc_stock;
+        if (thing.PeekTC(&ptc_stock) && ptc_stock->GetShopTC() && ptc_stock->IsStealable())
             return true;
         return false;
     }
-    FABLE_FORCEINLINE CTCBase* GetTC(ETCInterfaceType type) const
-    {
-        ETCInterfaceType key = type;
-        const CThingComponentMap* map = &Components;
-        CThingComponentMap::const_iterator it = map->LowerBound(key);
-        CThingComponentMap::const_iterator end = map->end();
-        return (it == end || type < it->first ? end : it)->second;
-    }
-};
-struct CTCStockItem {
-    unsigned char _pad00[0xc];
-    bool ForSale;                                         // +0x0C
-    bool Stealable;                                       // +0x0D
-    bool Initialised;                                     // +0x0E
-    long Price;                                           // +0x10
-    CTCShop* GetShopTC() const;                           // 0x007F4FC0
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                      // +0x04
-    CThing* GetPItem() const;                             // 0x00A01B50
-    void SetPItem(CThing* item);                          // 0x00A01B90
-};
-template <class T> struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        SetPItem(other.GetPItem());
-        return *this;
-    }
-};
-#include "engine/C3DVector.h"
-namespace NPlayerTargeting {
-struct CTargetPoint {                                     // 0x1c bytes
-    CIntelligentPointer<CThing> PThing;                   // +0x00
-    long Index;                                           // +0x08
-    C3DVector TargetingPosition;                          // +0x0C
-    long FrameRejected;                                   // +0x18
 };
 }
-using NPlayerTargeting::CTargetPoint;
-struct CThingFilter_IsInFOV {
-    unsigned char _pad00[0x24];
-    bool operator()(const CTargetPoint& tp) const;        // 0x006A7380
-};
-struct CTargetPointFilter_IsStealableStockItem {          // _anon_58ED6966
-    FABLE_FORCEINLINE bool operator()(const CTargetPoint& tp) const
-    {
-        const CThing* thing = tp.PThing.GetPItem();
-        if (!thing->HasTC(TCI_STOCK_ITEM))
-            return false;
-        const CTCStockItem* item = (const CTCStockItem*)thing->GetTC(TCI_STOCK_ITEM);
-        return item->GetShopTC() != 0 && item->Stealable;
-    }
-};
-template <class TF1, class TF2> struct CFilter_Bind2 {
-    TF1* F1;                                              // +0x0
-    TF2* F2;                                              // +0x4
-    template <class T> FABLE_FORCEINLINE bool operator()(const T& t) const { return (*F1)(t) && (*F2)(t); }
-};
+typedef NPlayerTargeting::CTargetPoint Point;
 typedef CFilter_Bind2<CThingFilter_IsInFOV, CTargetPointFilter_IsStealableStockItem> Pred;
-template <class _InputIter, class _OutputIter, class _Predicate>
-_OutputIter __fastcall remove_copy_if(_InputIter __first, _InputIter __last, _OutputIter __result, _Predicate __pred)
-{
-    for ( ; __first != __last; ++__first)
-        if (!__pred(*__first)) {
-            *__result = *__first;
-            ++__result;
-        }
-    return __result;
-}
-template CTargetPoint* __fastcall remove_copy_if<CTargetPoint*, CTargetPoint*, Pred>(CTargetPoint*, CTargetPoint*, CTargetPoint*, Pred);
-}
+template Point* __fastcall std::remove_copy_if<Point*, Point*, Pred>(Point*, Point*, Point*, Pred);

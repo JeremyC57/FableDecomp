@@ -30,17 +30,14 @@ class CThingAICreature;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -76,22 +73,18 @@ class CAIStateGroupBase { public:
 long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
-struct CBaseIntelligentPointerCtor {            // the full CBaseIntelligentPointer interface (converting temporaries)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
 
 // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment (the landed
 // 0x00902045 shape): base constructor, the derived vtable store, SetPItem on the temporary, GetPItem from it,
 // SetPItem on the member, destructor.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+class CThingObject;
+#pragma optimize("s", on)      // the deleting destructor of this class (0x0065D7BA) is compiled for size
+template <> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer { public:
+    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
 };
+class CBaseObject;
+#pragma optimize("", on)
 
 class CThingObject;
 class CTCTavern { public:                              // interface type 0xAB
@@ -110,7 +103,7 @@ struct CThingF : CThing {
 };
 
 struct CAIStateGroup_MinionSitAtInn : CAIStateGroupBase {
-    CIntelligentPointerThing PSeat;             // +0x14 CIntelligentPointer<CThingObject>
+    CIntelligentPointer<CThingObject> PSeat;             // +0x14 CIntelligentPointer<CThingObject>
     protected:
     virtual void GetSeat(CThing* owner);
     public:

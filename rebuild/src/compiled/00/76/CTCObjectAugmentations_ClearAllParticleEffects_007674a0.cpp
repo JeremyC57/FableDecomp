@@ -14,114 +14,37 @@
 // Layout (local model, as the landed ctor 0x007673C0): retail 12-byte STLport containers, ParticleEffects +0x38,
 // AttackParticleEffects +0x44, CurrentRunningAugEffect +0x50, ProjectileTrailEffect +0x65 (pack(1)); inner elements
 // ParticleAndEndPoints 0x14 and AttackParticleAndEndPoints 0x18 (ParticleEffect +0x10), field names before +0x10 descriptive.
-#include "fable_compiler.h"
+// Model (2026-12-23): the local container and class stand-ins replaced by the shared headers.
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_AUGMENTATION_PARTICLES
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #include "engine/CThing.h"
-
-#pragma pack(push, 1)                                   // the PDB puts ProjectileTrailEffect at the odd offset +0x65
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    T* operator->() const { return (T*)GetPItem(); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = other.GetPItem();
-        SetPItem(item);
-        return *this;
-    }
-
-public:
-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
-public:
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
-};
-#pragma pack(pop)
+#include "engine/CTCObjectAugmentations.h"
 inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
 {
     if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
 }
-struct FalseType { FalseType() { } };                     // STLport __false_type
-template <class T> struct CAllocProxy {                 // STLport _STLP_alloc_proxy over an empty allocator
-    T _M_data;
-};
-template <class T> void __fastcall DestroyAux(T* first, T* last, const FalseType&);   // STLport __destroy_aux
-template <class T> struct vector {                      // STLport vector: _Vector_base, 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T*> _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    T* begin() { return _M_start; }
-    T* end() { return _M_finish; }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-    vector& operator=(const vector& other);
-    FABLE_FORCEINLINE void clear() { erase(_M_start, _M_finish); }
-    FABLE_FORCEINLINE T* erase(T* first, T* last)
-    {
-        T* i = Copy(last, _M_finish, first);
-        DestroyAux(i, _M_finish, FalseType());
-        _M_finish = i;
-        return first;
-    }
-    static FABLE_FORCEINLINE T* Copy(T* first, T* last, T* result)
-    {
-        for (long n = last - first; n > 0; --n) {
-            *result = *first;
-            ++first;
-            ++result;
-        }
-        return result;
-    }
-};
-struct ParticleAndEndPoints {                           // 0x14 (PDB)
-    CCharString StartDummy;                             // +0x00 (descriptive)
-    CCharString EndDummy;                               // +0x04
-    long        ParticleType;                           // +0x08
-    long        Unknown0c;                              // +0x0c
-    long        PeriodicFrames;                         // +0x10
-};
-struct AttackParticleAndEndPoints {                     // 0x18 (PDB)
-    CCharString StartDummy;                             // +0x00 (descriptive)
-    CCharString EndDummy;                               // +0x04
-    long        ParticleType;                           // +0x08
-    long        PeriodicFrames;                         // +0x0c
-    CIntelligentPointer<CThing> ParticleEffect;         // +0x10
-};
-// vector<ParticleAndEndPoints>::operator= @ 0x0076B1E0, vector<AttackParticleAndEndPoints>::operator= @ 0x0076B320,
-// __destroy_aux over vector<ParticleAndEndPoints> @ 0x0076BD70 and over vector<AttackParticleAndEndPoints> @ 0x0076BDD0.
-class CTCObjectAugmentations { public:
-    virtual void v00();
-    CThing*       ParentThing;                          // +0x04 (CTCBase)
-    bool          ToBeRemoved;                          // +0x08
-    bool          IsInGlobalUpdateTCs;                  // +0x09
-    void*         PDef;                                 // +0x0c
-    bool          LoadedFromSaveGame;                   // +0x10
-    unsigned char Augmentations[0xc];                   // +0x14
-    unsigned char InitSounds[0xc];                      // +0x20
-    unsigned char LoopingSounds[0xc];                   // +0x2c
-    vector< vector<ParticleAndEndPoints> > ParticleEffects;               // +0x38
-    vector< vector<AttackParticleAndEndPoints> > AttackParticleEffects;   // +0x44
-    vector< CIntelligentPointer<CThing> > CurrentRunningAugEffect;        // +0x50
-    long          CurrentRunningAugEffectIndex;         // +0x5c
-    long          CurPeriod;                            // +0x60
-    bool          InStrikeAction;                       // +0x64
-    CIntelligentPointer<CThing> ProjectileTrailEffect;  // +0x65
-    private: void ClearAllParticleEffects(); public:
-};
-
 void CTCObjectAugmentations::ClearAllParticleEffects()
 {
     if (IS_THING_ALIVE(ProjectileTrailEffect)) {
@@ -132,8 +55,8 @@ void CTCObjectAugmentations::ClearAllParticleEffects()
         if (IS_THING_ALIVE(CurrentRunningAugEffect[i]))
             CurrentRunningAugEffect[i]->Kill(true);
     }
-    vector<AttackParticleAndEndPoints>* end = AttackParticleEffects._M_finish;
-    for (vector<AttackParticleAndEndPoints>* it = AttackParticleEffects._M_start; it != end; ++it) {
+    std::vector<AttackParticleAndEndPoints>* end = AttackParticleEffects.end();
+    for (std::vector<AttackParticleAndEndPoints>* it = AttackParticleEffects.begin(); it != end; ++it) {
         for (long j = 0; j < (long)it->size(); ++j) {
             if (IS_THING_ALIVE((*it)[j].ParticleEffect))
                 (*it)[j].ParticleEffect->Kill(true);

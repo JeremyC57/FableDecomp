@@ -1,0 +1,8 @@
+# leaf ?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?GetLengthSquared@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??XC3DVector@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBEMABV1@@Z

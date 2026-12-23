@@ -17,16 +17,13 @@
 
 #include "engine/CThing.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -60,7 +57,7 @@ bool CAIStateGroup_MazeRangedCombat::IsStillRunnable()
 {
     if (IS_THING_ALIVE(PTarget) && !IsStopping()) {
         const CThing* self = PBrain->PCreature;
-        const CThing* target = PTarget.GetPItem();
+        const CThing* target = (CThing*)PTarget.GetPItem();
         const C3DVector& me = ((CThing*)self)->GetPos();
         const C3DVector& him = ((CThing*)target)->GetPos();
         float dx = him.X - me.X;

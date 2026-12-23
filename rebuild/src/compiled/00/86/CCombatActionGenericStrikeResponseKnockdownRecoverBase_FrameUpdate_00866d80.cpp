@@ -42,8 +42,8 @@ struct Creature {
         }return false;
     }
 };
-struct CBaseObjectPointer {void* object;unsigned long refcount;};
-struct CBaseIntelligentPointer {virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;Creature* GetPItem()const;}; //0x00A01B50
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 class CCombatActionBase { public:
     virtual ~CCombatActionBase();
     virtual void Validate()const;
@@ -62,14 +62,14 @@ class CCombatAction_GenericStrikeResponseKnockdownRecoverBase:public CCombatActi
 };
 void CCombatAction_GenericStrikeResponseKnockdownRecoverBase::FrameUpdate(){
     CCombatActionBase::FrameUpdate();
-    if(MovementEventInterruptActive){Creature* creature=PCreature.GetPItem();
+    if(MovementEventInterruptActive){Creature* creature=(Creature*)PCreature.GetPItem();
         if(creature->ThingType==2 && creature->RelativeMovementAcceleration.GetMagnitude()>0.1f)FinishAction();
     }
     if(!CanBeHit){
         float percent=(float)FramesRunning*100.0f/TotalTime;
-        if(percent>PCreature.GetPItem()->PThingCreatureDef->RecoverEvadeHitsPercent){
+        if(percent>((Creature*)PCreature.GetPItem())->PThingCreatureDef->RecoverEvadeHitsPercent){
             CanBeHit=true;CTCCreatureModeManager* modes;
-            PCreature.GetPItem()->GetInterface(&modes,49);modes->RemoveMode(31);
+            ((Creature*)PCreature.GetPItem())->GetInterface(&modes,49);modes->RemoveMode(31);
         }
     }
 }

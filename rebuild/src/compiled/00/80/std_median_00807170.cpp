@@ -3,7 +3,7 @@
 //   (FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES, as the landed 0x00808AA0 / 0x00807250 rows of this TU): c2 then knows
 //   the comparator is not captured and loads c (`mov ebx,[esp+14h]`, retail 0x008071A5 and 0x008071FD) between the first
 //   GetCompareValueForPoint call and the `fstp` of its result; a local model with a declaration-only scorer loads it after.
-// Leaf: ??$__median@
+// Leaf: ??$__median@U?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xed80436b@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xed80436b@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00807170, 216 bytes (+ int3 padding), /Gr `__fastcall` (a in ecx, b in
 //   edx, c and the 0x2c-byte comparator by value on the stack), `ret 30h`; the chosen element's address in eax.
 // Name: STLport `__median`; Ego_r.pdb's Dinkumware counterparts are `_Med3`/`_Median<pair<C3DVector,long>*,
@@ -18,6 +18,7 @@
 //   i.e. `value(x.first) > value(y.first)`: x's value parked in the `push ecx` frame word, then `fcomp ; fnstsw ; test ah,5 ; jp`.
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
 #include "stlport/fable_containers.h"
 #include "engine/CVectorCompare_BestForTargeting.h"
 

@@ -77,11 +77,9 @@ struct CThing_Retail {
         return tc;
     }
 };
-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
-    void*          m_pVtbl;
-    void*          m_pItem;
-    CThing_Retail* GetPItem() const;               // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 struct CTCActivationTrigger_Retail {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
@@ -91,12 +89,12 @@ struct CTCActivationTrigger_Retail {
 };
 class CGameScriptThing { public:
         unsigned char           _pad04[8];
-    CBaseIntelligentPointer PThing;                // +0x0c CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PThing;            // +0x0c
     virtual void SetActivationTriggerStatus(bool status);
 };
 
 void CGameScriptThing::SetActivationTriggerStatus(bool status)
 {
-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead)
-        ((CTCActivationTrigger_Retail*)PThing.GetPItem()->GetTCIfPresent(0x66))->SetStatus(status);
+    if (PThing.GetPItem() && !((CThing_Retail*)PThing.GetPItem())->m_dead)
+        ((CTCActivationTrigger_Retail*)((CThing_Retail*)PThing.GetPItem())->GetTCIfPresent(0x66))->SetStatus(status);
 }

@@ -53,20 +53,11 @@ class COpinionSet { public:                                // retail 12 bytes
 #include "engine/CCountedPointer.h"
 
 class CBaseObject;
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    void* m_pItem;                                  // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    void* GetPItem() const;                         // 0x00A01B50
-    void SetPItem(CBaseObject* item);                      // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<const CThing> vtable 0x01237F1C
-public:
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem((CBaseObject*)other.GetPItem()); }
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
+    CIntelligentPointer(const CThing* item) { SetPItem((CBaseObject*)item); }
+    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
 };
 
 template <class T> struct SListNode {

@@ -53,19 +53,13 @@ protected:
     CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* const& item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
+    FABLE_FORCEINLINE CIntelligentPointer(CThing* const& item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
 };
 
 class C2DBoxI { public: long MinX, MinY, MaxX, MaxY; };
@@ -73,12 +67,14 @@ class C2DBoxI { public: long MinX, MinY, MaxX, MaxY; };
 struct CThingCreaturePos : public CThing {
 };
 
+class CThingDeadCreature;
+class CThingFilter_IsRelatedTo;                 // the filter type of the retail call: one const CThing*
 struct CThingFilter_IsDeadSpouse {
     CThing* PCreature;
 };
 
 class CThingSearchTools { public:
-    bool GetPFirstThingInRoughArea(const C2DBoxI& box, const CThingFilter_IsDeadSpouse& filter, CThing** ppThing);   // 0x0096F260
+    template <class TFilter, class T> bool GetPFirstThingInRoughArea(const C2DBoxI& box, const TFilter& filter, T** ppThing) const;   // 0x0096F260
 };
 
 class CWorld { public:
@@ -88,7 +84,7 @@ class CWorld { public:
 
 struct CAIStateGroup_MinionBehaviourSad : CAIStateGroupBase {
     unsigned char _pad_0x14[0x20];              // +0x14..+0x33
-    CIntelligentPointerThing PDeadSpouse;       // +0x34
+    CIntelligentPointer<const CThing> PDeadSpouse;       // +0x34
     private:
     bool FoundDeadSpouse();
     public:
@@ -110,7 +106,7 @@ bool CAIStateGroup_MinionBehaviourSad::FoundDeadSpouse()
         CThingFilter_IsDeadSpouse filter;
         filter.PCreature = PBrain->PCreature;
         CThingSearchTools* tools = GetWorld().PThingSearchTools;
-        found = tools->GetPFirstThingInRoughArea(box, filter, &spouse);
+        found = tools->GetPFirstThingInRoughArea(box, (const CThingFilter_IsRelatedTo&)filter, (const CThingDeadCreature**)&spouse);
     }
     if (found) {
         PDeadSpouse = spouse;

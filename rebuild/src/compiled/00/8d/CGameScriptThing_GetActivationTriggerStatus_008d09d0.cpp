@@ -51,24 +51,22 @@ struct CThing_Retail {
         return tc;
     }
 };
-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
-    void*          m_pVtbl;
-    void*          m_pItem;
-    CThing_Retail* GetPItem() const;               // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 struct CTCActivationTrigger_Retail {
     unsigned char  _pad00[0x18];
     bool           m_status;                       // +0x18
 };
 class CGameScriptThing { public:
         unsigned char           _pad04[8];
-    CBaseIntelligentPointer PThing;                // +0x0c CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PThing;            // +0x0c
     virtual bool GetActivationTriggerStatus() const;
 };
 
 bool CGameScriptThing::GetActivationTriggerStatus() const
 {
-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead)
-        return ((const CTCActivationTrigger_Retail*)PThing.GetPItem()->GetTCIfPresent(0x66))->m_status;
+    if (PThing.GetPItem() && !((CThing_Retail*)PThing.GetPItem())->m_dead)
+        return ((const CTCActivationTrigger_Retail*)((CThing_Retail*)PThing.GetPItem())->GetTCIfPresent(0x66))->m_status;
     return false;
 }

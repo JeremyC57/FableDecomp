@@ -1,0 +1,35 @@
+addr       parity           behav  name
+007677e0   RELOCATION_MATCH PASS   AttachAugmentationParticles
+00807620   RELOCATION_MATCH PASS   pair<C3DVector,long>,CCompareTargetedPositionsForFirstPersonTargeting>
+008098b0   RELOCATION_MATCH PASS   operator()
+0080ad90   RELOCATION_MATCH PASS   __adjust_heap
+
+WINS: 4
+  007677e0 RELOCATION_MATCH CTCObjectAugmentations::?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ
+  00807620 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xefb6c488@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xefb6c488@@@Z
+  008098b0 RELOCATION_MATCH CThingCompare_BestForTargeting2::??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z
+  0080ad90 RELOCATION_MATCH std::??$__adjust_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@HHV12@VCThingCompare_BestForTargeting2@@@Z
+addr       parity           behav  name
+00807170   RELOCATION_MATCH PASS   __median
+008082c0   WARN RELOC_NAME: ??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2524cb28@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x2524cb28@@@Z -> 00807620 labelled 'std::__push_heap<std::pair<C3DVector,long>*,int,std::pair<C3DVector,long>,CCompareTargetedPositionsForFirstPersonTargeting>'
+008082c0   RELOCATION_MATCH PASS   __adjust_heap
+0082c5e0   WARN STANDIN_LEAF ?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z (catalog CIntelligentPointer<CThing>::CIntelligentPointer; names another function)
+0082c5e0   RELOCATION_MATCH PASS   CIntelligentPointer
+0080bab0   RELOCATION_MATCH PASS   __partial_sort
+
+WINS: 4
+  00807170 RELOCATION_MATCH std::??$__median@U?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xed80436b@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xed80436b@@@Z
+  008082c0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xaa60fbe2@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xaa60fbe2@@@Z
+  0082c5e0 RELOCATION_MATCH CIntelligentPointer<CThing>::?_Construct@N0082c5e0@@YIXPAUCMarkerInfo@@ABU2@@Z
+  0080bab0 RELOCATION_MATCH std::??$__partial_sort@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@000VCThingCompare_BestForTargeting2@@@Z
+addr       parity           behav  name
+00807250   RELOCATION_MATCH PASS   __unguarded_partition
+00808aa0   RELOCATION_MATCH PASS   __linear_insert
+007f9e70   RELOCATION_MATCH PASS   GetThingCompareMultiplier
+0080bd30   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 4
+  00807250 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x640b0e5e@@@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x640b0e5e@@@Z
+  00808aa0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3cdab998@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3cdab998@@@Z
+  007f9e70 RELOCATION_MATCH CThingCompare_BestForTargeting2::?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+  0080bd30 RELOCATION_MATCH std::??$__introsort_loop@PAVCTargetPoint@NPlayerTargeting@@V12@HVCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@00HVCThingCompare_BestForTargeting2@@@Z

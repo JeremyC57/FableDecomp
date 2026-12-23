@@ -1,0 +1,16 @@
+??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+??0?$CDefPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+??0?$CDefPointerByValue@VCThingShotDef@@@@QAE@PAVCThingShotDef@@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??1?$CDefPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+??1CIntelligentPointer@@UAE@XZ
+??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+??_GCIntelligentPointer@@UAEPAXI@Z
+?CreateThingObject@@YAPAVCThing@@ABJABVC3DVector@@PBV1@ABVCCharString@@@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetDummyObject@@YA_NPBVCThing@@ABVCCharString@@PAVC3DVector@@PAVCRightHandedSet@@@Z
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CMeleeCombatAbilityDef@@QAEXXZ

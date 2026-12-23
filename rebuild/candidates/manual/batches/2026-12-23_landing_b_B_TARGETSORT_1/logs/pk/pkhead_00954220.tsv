@@ -1,0 +1,5 @@
+# leaf ?IsStillRunnable@CAIStateGroup_MazeRangedCombat@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z

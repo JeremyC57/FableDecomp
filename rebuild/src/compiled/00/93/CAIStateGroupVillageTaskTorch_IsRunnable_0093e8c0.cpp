@@ -19,35 +19,33 @@ class CCharString { public: void* PStringData; };
 extern const CCharString ACTION_POINT_01;            // 0x013BACA0 (dynamically initialised global name)
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: C3DVector First; C3DVector Second; };
-struct CTCGraphicAppearance {
-    bool GetDummyObject(const CCharString& name, long zero1, unsigned long zero2, C3DVector* position, CRightHandedSet* orientation, float scale);   // 0x004C08C0
+namespace NGraphicAppearance {
+class CTCGraphicAppearance { public:
+    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position, CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
 };
+}
+using NGraphicAppearance::CTCGraphicAppearance;
 class CThing { public:
     unsigned char _pad[0x64];
     CTCGraphicAppearance* PTCGraphicAppearance; // +0x64
 };
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                              // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void* GetPItem() const;                     // 0x00A01B50
-    void SetPItem(CBaseObject* item);                  // 0x00A01B90
-};
-struct CThingPointer : CBaseIntelligentPointer {
-    CThing* GetThing() const { return (CThing*)GetPItem(); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 class CVillageTaskTorch { public:
     unsigned char _pad[8];
-    CBaseIntelligentPointer PTorch;             // +0x08 CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PTorch;         // +0x08
 };
-struct CTaskPointer : CBaseIntelligentPointer { // CIntelligentPointer<CVillageTaskTorch>, vtable 0x0128B088
-    virtual void v00();
-    CTaskPointer(CVillageTaskTorch* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CTaskPointer& operator=(const CTaskPointer& other) { void* item = other.GetPItem(); SetPItem((CBaseObject*)item); return *this; }
+#pragma optimize("s", on)      // the deleting destructor of this class (0x008FEA5D) is compiled for size
+template <> class CIntelligentPointer<CVillageTaskTorch> : public CBaseIntelligentPointer { public:
+    CIntelligentPointer() {}
+    CIntelligentPointer(CVillageTaskTorch* item);
+    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
     CVillageTaskTorch* GetTask() const { return (CVillageTaskTorch*)GetPItem(); }
 };
+class CBaseObject;
+#pragma optimize("", on)
+inline CIntelligentPointer<CVillageTaskTorch>::CIntelligentPointer(CVillageTaskTorch* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }   // 0x0093E7E0
 class CThingAICreature;
 class CTCVillageMember;
 class CTCVillage { public:
@@ -70,7 +68,7 @@ class CAIStateGroupBase { public:
 };
 struct CAIStateGroup_VillageTaskTorch : CAIStateGroupBase {
     CTCVillageMember* PTCVillageMember;         // +0x14
-    CTaskPointer      PTask;                    // +0x18
+    CIntelligentPointer<CVillageTaskTorch> PTask;                    // +0x18
     CThingAICreature* GetCreature() const { return PBrain->PCreature; }
     virtual bool IsRunnable();
 };
@@ -88,7 +86,7 @@ bool CAIStateGroup_VillageTaskTorch::IsRunnable()
                 CTCGraphicAppearance* appearance = torch->PTCGraphicAppearance;
                 C3DVector position(0, 0, 0);
                 CRightHandedSet orientation;
-                if (!appearance->GetDummyObject(ACTION_POINT_01, 0, 0, &position, &orientation, 1.0f))
+                if (!appearance->GetDummyObject(ACTION_POINT_01, 0, 0, position, orientation, 1.0f))
                     PTask = 0;
             }
         }

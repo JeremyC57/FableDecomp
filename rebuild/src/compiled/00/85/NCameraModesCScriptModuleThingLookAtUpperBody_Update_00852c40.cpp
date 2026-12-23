@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleThingLookAtUpperBody::Update() -- while the thing exists, put the owning camera in front of its upper body (camera focal position plus 1.25 x its facing) looking at that focal position
-// Leaf: ?Update@CScriptModuleThingLookAtUpperBody
+// Leaf: ?Update@CScriptModuleThingLookAtUpperBody@NCameraModes@@QAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852C40, length 199 bytes (`ret`).
 // PDB: ?Update@CScriptModuleThingLookAtUpperBody@NCameraModes@@UAEXXZ. Label correction: the catalog calls this CScriptModuleThingLookAtFace like
@@ -48,11 +48,8 @@ public:
     CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
     CTCGraphicAppearance* GetPTCGraphicAppearance() const { return PTCGraphicAppearance; }
 };
-struct CIntelligentPointerThing {                    // CIntelligentPointer<CThing>
-    void* __vftable;
-    void* m_pItem;
-    CThing* GetPItem();                              // 0x00A01B50 CBaseIntelligentPointer::GetPItem
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 struct CCameraState {
     unsigned char _pad00[0x10];
     C3DVector     LookAt;                            // +0x10
@@ -68,15 +65,15 @@ public:
     unsigned char            _pad04[0x34];
     CCameraState*            POwner;                 // +0x38
     unsigned char            _pad3c[0x10];
-    CIntelligentPointerThing Thing;                  // +0x4c
+    CIntelligentPointer<CThing> Thing;                  // +0x4c
     void Update();
 };
 
 void CScriptModuleThingLookAtUpperBody::Update()
 {
     if (Thing.GetPItem()) {
-        C3DVector facing = Thing.GetPItem()->GetPhysicsTC()->GetFacing();
-        C3DVector focal = Thing.GetPItem()->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
+        C3DVector facing = ((CThing*)Thing.GetPItem())->GetPhysicsTC()->GetFacing();
+        C3DVector focal = ((CThing*)Thing.GetPItem())->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
         POwner->Position = focal + facing * 1.25f;
         POwner->LookAt = focal;
     }

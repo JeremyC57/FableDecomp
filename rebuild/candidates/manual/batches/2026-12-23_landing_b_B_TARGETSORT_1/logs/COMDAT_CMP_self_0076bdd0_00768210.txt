@@ -1,0 +1,10 @@
+selection	2	2	same
+size	91	91	same
+value	0	0	same
+bytes	c15a1e45fe2502091c2c8cebfe1f275a1c0e8f40	c15a1e45fe2502091c2c8cebfe1f275a1c0e8f40	same
+relocs	4	4	same
+  reloc	+24	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+2c	type 20	??1CCharString@@QAE@XZ
+  reloc	+33	type 20	??1CCharString@@QAE@XZ
+  reloc	+46	type 20	_free
+IDENTICAL

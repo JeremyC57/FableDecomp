@@ -1,5 +1,5 @@
 // CCreatureAction_FodderPrimaryAttack::Initialise() -- a wasp attacking a live flagged wasp uses WASP_VS_WASP, anything else STRIKE_MEDIUM_FRONT; then the base Initialise
-// Leaf: Initialise
+// Leaf: ?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ
 // Grade: RELOCATION_MATCH -- retry wave 2 (sec4): the +0x91 dead test through CThing::IsDead() const (Ego_r.pdb
 //   ?IsDead@CThing@@QBE_NXZ, a bool accessor) instead of a direct bit test; the bool accessor keeps retail's register
 //   choice / test-and-branch shape.
@@ -96,15 +96,12 @@ class CThing { public:
     unsigned char m_flags91;                          // +0x91 bit 0: dead
     bool IsDead() const { return (m_flags91 & 1) != 0; }   // Ego_r.pdb ?IsDead@CThing@@QBE_NXZ
 };
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                  // +4
-    CThing* GetPItem() const;                         // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -126,11 +123,11 @@ class CCreatureAction_FodderPrimaryAttack : public CCombatActionBase { public:
 void CCreatureAction_FodderPrimaryAttack::Initialise()
 {
     CDefPointer<const CCreatureDef> creatureDef;
-    CThing* creature = PCreature.GetPItem();
+    CThing* creature = (CThing*)PCreature.GetPItem();
     creature->m_pDef->GetSubDef(&creatureDef);
-    if (creatureDef->CreatureType == 0x100 && IS_THING_ALIVE(PTarget) && (PTarget.GetPItem()->m_flags6c & 8)) {
+    if (creatureDef->CreatureType == 0x100 && IS_THING_ALIVE(PTarget) && (((CThing*)PTarget.GetPItem())->m_flags6c & 8)) {
         CDefPointer<const CCreatureDef> targetDef;
-        CThing* target = PTarget.GetPItem();
+        CThing* target = (CThing*)PTarget.GetPItem();
         target->m_pDef->GetSubDef(&targetDef);
         if (targetDef->CreatureType == 0x100)
             SetCombatAnimation("WASP_VS_WASP");

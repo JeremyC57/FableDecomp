@@ -26,6 +26,20 @@
 #include "engine/CThing.h"
 #include "engine/CTCObjectAugmentations.h"
 #include "engine/CMainGameComponent.h"
+// Fidelity: scaffolding, not retail: the range destroys of the two attachment tables 0x0076BD70 / 0x0076BDD0 with ~vector written out. The
+//   budget flag of this row (/d2inlT60) would call ~vector there, retail's bodies expand it; the leaf only calls them.
+extern template void __fastcall std::__destroy_aux(std::vector<AttackParticleAndEndPoints>*, std::vector<AttackParticleAndEndPoints>*, const std::__false_type&);
+// Fidelity: scaffolding, not retail. An ordinary overload with the text of the shared header's __destroy_aux template, internal to this
+//   file: _M_clear and _M_insert_overflow expand it as they expand the template (their copies stay as they were), and no pick-any copy of
+//   the template instance is left beside its home 0x0076BD70 (83 bytes there, 35 in this /d2inlT60 file). `extern template` for the
+//   instance changes the copy of 0x0076C470; `extern template` for the two _M_insert_overflow changes the row itself.
+namespace std {
+static inline void __fastcall __destroy_aux(vector<ParticleAndEndPoints>* first, vector<ParticleAndEndPoints>* last, const __false_type&)
+{
+    for (; first != last; ++first)
+        _Destroy(first);
+}
+}
 void CTCObjectAugmentations::AttachAugmentationParticles()
 {
  ClearAllParticleEffects();

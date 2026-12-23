@@ -1,4 +1,5 @@
 // CTCVillage::OnHeroSlept() -- after the hero sleeps: clear each live villager's 0xC3-interface timer, re-run the brain reset of every villager whose 0x1F interface is inactive, re-place those that need auto-placement, then reset the crier
+// Leaf: ?OnHeroSlept@CTCVillage@@QAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065935E, length 349 bytes (`leave`, plain `ret`): frame-pointer size TU,
@@ -54,12 +55,9 @@ public:
     bool RequiresAutoPlacement();               // 0x00833710
 };
 
-template <class T> class CIntelligentPointer { public:   // vptr + item (+ link words)
-    void* _vfptr;
-    T*    m_pItem;
-    T* GetPItem() const;                        // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
-};
-bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThingAICreature>& thing);   // 0x004AB8F0
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x004AB8F0
 
 struct SPersonNode {                            // STLport list node: next, prev, value
     SPersonNode* _M_next;
@@ -82,21 +80,21 @@ void CTCVillage::OnHeroSlept()
     SPersonNode* node;
     for (node = VillagePeople._M_node->_M_next; node != VillagePeople._M_node; node = node->_M_next) {
         if (IS_THING_ALIVE(node->_M_data)) {
-            CThingAICreature* person = node->_M_data.GetPItem();
+            CThingAICreature* person = (CThingAICreature*)node->_M_data.GetPItem();
             if (person->HasTC(0xc3))
                 person->GetTC<CTCSleepTimer>(0xc3)->Timer = 0.0f;
         }
     }
     for (node = VillagePeople._M_node->_M_next; node != VillagePeople._M_node; node = node->_M_next) {
-        CThingAICreature* person = node->_M_data.GetPItem();
+        CThingAICreature* person = (CThingAICreature*)node->_M_data.GetPItem();
         if (person->HasTC(0x1f) && !person->GetTC<CTCScriptedControl>(0x1f)->IsActive())
-            node->_M_data.GetPItem()->ForceAIReset();
+            ((CThingAICreature*)node->_M_data.GetPItem())->ForceAIReset();
     }
     for (node = VillagePeople._M_node->_M_next; node != VillagePeople._M_node; node = node->_M_next) {
-        CThingAICreature* person = node->_M_data.GetPItem();
+        CThingAICreature* person = (CThingAICreature*)node->_M_data.GetPItem();
         if (person->HasTC(0x1f) && !person->GetTC<CTCScriptedControl>(0x1f)->IsActive()
-            && node->_M_data.GetPItem()->RequiresAutoPlacement())
-            node->_M_data.GetPItem()->InitCreaturePosition();
+            && ((CThingAICreature*)node->_M_data.GetPItem())->RequiresAutoPlacement())
+            ((CThingAICreature*)node->_M_data.GetPItem())->InitCreaturePosition();
     }
     ResetCrier();
 }

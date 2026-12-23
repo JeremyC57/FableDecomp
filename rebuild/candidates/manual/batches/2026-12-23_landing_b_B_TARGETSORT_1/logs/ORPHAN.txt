@@ -1,0 +1,73 @@
+orphan check: 66 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14027 live self addresses added)
+orphan check: 66 symbols lose their last address
+orphan check: operator ??RCThingCompare_BestForTargeting2@@QAE_NABVCTargetPoint@NPlayerTargeting@@0@Z: 61 class-token rows, 48 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z: 61 class-token rows, 48 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 40227 landed candidate objects
+orphan check: preprocessor cache 41391 hits, 107 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40192 hits (1213 of them thin rows read from their unit), 35 compiled ($S/orphan_cache)
+  ??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@PAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIPAVCThing@@PAV1@00VCThingCompare_BestForTargeting2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$remove_copy_if@PAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@N00748d80@@PAU12@UCDeadDangerThing@2@@N00748d80@@YIPAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@0@PAU10@00UCDeadDangerThing@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00809d60@@PAU123@U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@3@@N00809d60@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0BaseIntelligentPointer@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointer@N0082c5e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointerCtor@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBaseIntelligentPointerReal@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1BaseIntelligentPointer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBaseIntelligentPointerCtor@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@UParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingCompare_BestForTargeting2@@QAE_NABVCTargetPoint@NPlayerTargeting@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTaskPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CThingConstPointer@N0082c5e0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7IntelligentThingPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?BaseFrameUpdate@ModeDrained@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ComputeValue@CVectorCompare_BestForTargeting@@QBEMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@ModeDrained@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QBEPAVCBaseObject@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QBEPAVCThing@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@N006e4bd0@@QBEPAUCBaseObject@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@N00809d60@@QBEPAUCThing@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@N0082c5e0@@QBEPAUCBaseObject@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPItem@CIntelligentPointer_Retail@@QAEPAUCThing_Retail@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QAEMPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QBEMPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitFromThing@CGameScriptThing@@QAEXPAUCThing_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Kill@CThing@NCreatureMode@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@ModeScreamer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QAEXPAVCBaseObject@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@N006e4bd0@@QAEXPAUCBaseObject@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@N00748d80@@QAEXPBUCThing@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@N00809d60@@QAEXPAUCThing@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointer@N0082c5e0@@QAEXPAUCBaseObject@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StandDeactivate@ModeScreamer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z: 0 landed objects define or reference it, 0 not cleared

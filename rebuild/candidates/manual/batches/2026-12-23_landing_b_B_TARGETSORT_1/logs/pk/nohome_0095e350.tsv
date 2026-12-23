@@ -1,0 +1,6 @@
+??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThing@@@Z
+??0C2DVector@@QAE@MM@Z
+??0CMessageEventFilter_IsMyDeadLeader@@QAE@ABVCThingCreatureBase@@@Z
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+?GetMagnitudeSquared@C2DVector@@QBEMXZ
+?GetMessageEventManager@CWorld@@QBEPAVCMessageEventManager@@XZ

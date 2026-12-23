@@ -49,24 +49,13 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
 class CTCGossip { public:
     unsigned char _pad[0xc];
-    CBaseIntelligentPointerCtor PGossipTarget;  // +0x0c
+    CIntelligentPointer<CThing> PGossipTarget;  // +0x0c
 };
 
 struct CAIStateGroup_MinionGossip : CAIStateGroupBase {
@@ -83,11 +72,11 @@ bool CAIStateGroup_MinionGossip::IsStillValid() const
 {
     if (NowRelyingOnGossipee) {
         PBrain->PCreature->GetTC(TCI_GOSSIP, &PTCGossip);
-        CThing* other = PTCGossip->PGossipTarget.GetPItem();
+        CThing* other = (CThing*)PTCGossip->PGossipTarget.GetPItem();
         if (other != 0 && !other->IsDead()) {
             other->GetTC(TCI_GOSSIP, &PTCGossipOther);
             CThing* self = PBrain->PCreature;
-            if (PTCGossipOther->PGossipTarget.GetPItem() == self)
+            if ((CThing*)PTCGossipOther->PGossipTarget.GetPItem() == self)
                 return true;
         }
         return false;

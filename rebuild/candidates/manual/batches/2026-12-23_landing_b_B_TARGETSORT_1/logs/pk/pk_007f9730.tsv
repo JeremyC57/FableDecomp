@@ -1,0 +1,5 @@
+# leaf ??0CThingCompare_BestForTargeting2@@QAE@ABV0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??0CVectorCompare_BestForTargeting@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	19	-	n	n	?EmitCopy@?A0x19e5bcaf@@YAXPAXABVCThingCompare_BestForTargeting2@@@Z

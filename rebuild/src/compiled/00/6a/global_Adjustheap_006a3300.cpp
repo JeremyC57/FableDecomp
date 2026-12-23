@@ -1,6 +1,6 @@
-// _global::_Adjust_heap(std::pair<long,CIntelligentPointer<CThing> >*, long, long, std::pair<long,CIntelligentPointer<CThing> >, CKeyPairCompareLess) -- Dinkumware heap sift-down of (long key, intelligent thing pointer) pairs by signed key, then _Push_heap @ 0x006A2E20; destroys the by-value pair
+// std::__adjust_heap(std::pair<long,CIntelligentPointer<CThing> >*, long, long, std::pair<long,CIntelligentPointer<CThing> >, CKeyPairCompareLess) -- STLport heap sift-down of (long key, intelligent thing pointer) pairs by signed key, then __push_heap @ 0x006A2E20; destroys the by-value pair
 // Flags: /Gr
-// Leaf: _Adjust_heap
+// Leaf: ??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006a3300, 218 bytes.
 // Callees: CBaseIntelligentPointer ctor 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90,
 // ~CBaseIntelligentPointer 0x00A01C10, _Push_heap 0x006A2E20 (same instantiation).
@@ -13,59 +13,23 @@
 // Get/SetPItem; the generated destructor of the pointer stores no vtable and just calls the base
 // destructor.  The key test is a SIGNED `jge`.  Model as the landed CTCBoss::SetHelperCreature
 // 0x007AF310 (CBaseIntelligentPointer / CIntelligentPointer<T>).
-namespace FableHeap_006a3300 {
+// Name: the retail callers 0x006A34A0 and 0x006A3520 bind this address under this spelling (STLport 4.6); 0x006A2E20 is the __push_heap of the same sort.
+// Shared headers now: the row had its own pointer, pair and class models in a namespace of its own.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
 
-class CThing;
-class CBaseObject;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                    // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CThing* GetPItem() const;                           // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
-
-template <class T> struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)other.GetPItem()); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = other.GetPItem();
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
-
-template<class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-typedef pair<long, CIntelligentPointer<CThing> > SKeyedThing;
-
-struct CKeyPairCompareLess {
-    char m_tag;
-    bool operator()(const SKeyedThing& a, const SKeyedThing& b) const { return a.first < b.first; }
-};
-
-void __fastcall _Push_heap(SKeyedThing* first, long hole, long top, SKeyedThing value, CKeyPairCompareLess pred);   // 0x006A2E20
-
-void __fastcall _Adjust_heap(SKeyedThing* first, long hole, long bottom, SKeyedThing value, CKeyPairCompareLess pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    _Push_heap(first, hole, top, value, pred);
-}
-
-}
+typedef CIntelligentPointer<CThing> Handle;
+typedef std::pair<long, Handle> Entry;
+typedef CKeyPairCompareLess<long, Handle> Compare;
+template void __fastcall std::__adjust_heap(Entry*, int, int, Entry, Compare);

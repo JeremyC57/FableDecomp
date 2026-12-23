@@ -1,0 +1,7 @@
+??0?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABU01@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+??4?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAEAAU01@ABU01@@Z
+??R?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@QBE_NABU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@0@Z
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z

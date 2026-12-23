@@ -25,15 +25,13 @@ struct CThing_Retail {
     void SetToKillOnLevelUnload(long kill);        // 0x004C9C40
     long GetCurrentStateGroupType();               // 0x006D5AE0 (the label "_Cons_val<...>" is propagated)
 };
-struct CIntelligentPointer_Retail {                // 8 bytes: vptr + the pointee link
-    virtual void v00();
-    void* m_pItem;
-    CThing_Retail* GetPItem();                     // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 class CScriptThing { public:
     virtual void v00();
     unsigned char             _pad04[8];
-    CIntelligentPointer_Retail m_thing;            // +0x0c
+    CIntelligentPointer<CThing> m_thing;            // +0x0c
 };
 
 class CGameScriptThing : public CScriptThing { public:

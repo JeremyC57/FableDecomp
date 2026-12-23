@@ -35,11 +35,8 @@ public:
     virtual C3DVector GetFacing();                   // slot 70 (+0x118), by value through the hidden pointer
 };
 #include "engine/CThing.h"
-struct CIntelligentPointerThing {                    // CIntelligentPointer<CThing>
-    void* __vftable;
-    void* m_pItem;
-    CThing* GetPItem();                              // 0x00A01B50 CBaseIntelligentPointer::GetPItem
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 struct CCameraState {
     unsigned char _pad00[0x54];
@@ -62,7 +59,7 @@ public:
 
 class CScriptModuleFOVZoomStayRelative : public CScriptModuleFOVZoom {
 public:
-    CIntelligentPointerThing Thing;                  // +0x84
+    CIntelligentPointer<CThing> Thing;                  // +0x84
     C3DVector                Axis;                   // +0x8c
     float                    Angle;                  // +0x98
     float                    Mag;                    // +0x9c
@@ -71,7 +68,7 @@ public:
 
 void CScriptModuleFOVZoomStayRelative::Update()
 {
-    C3DVector position = Thing.GetPItem()->GetPhysicsTC()->GetFacing();
+    C3DVector position = ((CThing*)Thing.GetPItem())->GetPhysicsTC()->GetFacing();
     position.Rotate(Axis, Angle);
     position *= Mag;
     position += LookAtPos;
