@@ -3577,3 +3577,5 @@ date	account	item	kind	status	note
 2026-12-23	C	0088ea50,00890710,00896a30,0089ac10,0089bcd0,0089bd90,0089d970,0089dc70,0089dd30,008a0cb0,008a1890,00d1e3e0,00eff930	naming	claimed	C_SCRIPTTABLES: rows and names B released for the script class tables (RS1, G09 and G00_NAMES_HELD_B)
 2026-12-23	B	006b8310,006b8350,00970370,00970420,0096ff10	naming	claimed	plan K5 of the original lists
 2026-12-23	B	009b3a10,009e72c0,009e7c70	naming	claimed	plan O2_12 of the original lists
+2026-12-23	C	00987cf0,00b88bc0	naming	claimed	C_COMP_1: two more rows of the class tables (shader base name, texture callee)
+2026-12-23	C	rebuild/include/engine/CTextureManager.h	naming	claimed	C_COMP_1: two shared headers, one add-only opt-in each for 00b2b820
