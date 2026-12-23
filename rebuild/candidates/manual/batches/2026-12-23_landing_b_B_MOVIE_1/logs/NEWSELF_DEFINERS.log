@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 2911 landed candidate objects
+orphan check: preprocessor cache 2957 hits, 11 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2911 hits (57 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_ECMovie@NUISystem@@W3AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_ECMovie@NUISystem@@WBI@AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsPlaying@CMovie@NUISystem@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared

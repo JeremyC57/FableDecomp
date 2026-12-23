@@ -10,64 +10,21 @@
 // Shape: three vtable stores, then the members in declaration order: the Playing flag, the handle (out-of-line CBaseClass ctor,
 //   its own vtable and the null Data), the string and playback ctors, the AttempToPlay flag; the engine store and the def read
 //   are the constructor body.
-class CIEngine;
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePersistentPrimitiveBase;
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CIVCountedPointer() : Object(0) { }
-};
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
-    CEnginePrimitiveHandle() { }
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-};
-class CXMVPlaybackInfo { public:
-    unsigned char _data[0x18];
-    CXMVPlaybackInfo();                            // 0x009BC7D0
-};
-
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CMOVIE
+#define FABLE_RETAIL_CMOVIE_MEMBERS
+#define FABLE_RETAIL_CMOVIE_FORWARDS
+#define FABLE_RETAIL_CMOVIE_OVERRIDES
+#include "engine/CMovie.h"
 namespace NUISystem {
-struct CComponentInterface {
-    virtual void v000();
-};
-struct CDrawableInterface {
-    virtual void v000();
-    unsigned char _pad04[0x10];
-};
-struct CDraggableInterface {
-    virtual void v000();
-};
-class CChangingStateComponent : public CComponentInterface, public CDrawableInterface, public CDraggableInterface { public:
-    unsigned char _pad1c[0x15c - 0x1c];
-    CChangingStateComponent(long id);                       // 0x0052CC50
-    CChangingStateComponent(const CChangingStateComponent& other);   // 0x0052CCA0
-};
-class CMovie : public CChangingStateComponent { public:
-    bool                   Playing;                // +0x15c
-    CEnginePrimitiveHandle Handle;                 // +0x160
-    unsigned long          Width;                  // +0x168
-    unsigned long          Height;                 // +0x16c
-    bool                   PositionIsCenter;       // +0x170
-    CWideString            Movie;                  // +0x174
-    CXMVPlaybackInfo       Playback;               // +0x178
-    float                  Angle;                  // +0x190
-    bool                   AttempToPlay;           // +0x194
-    static CIEngine*       PEngine;                // 0x013B8AB8
-    CMovie(CIEngine& engine, long id);
-    CMovie(const CMovie& other);
-    virtual void v000();
-    void GetDataFromDef();                         // 0x00547C10
-};
-CMovie::CMovie(CIEngine& engine, long id)
-    : CChangingStateComponent(id), Playing(false), AttempToPlay(false)
+CMovie::CMovie(CIEngine& engine, long def)
+    : CChangingStateComponent(def)
+    , Playing(false)
+    , AttempToPlay(false)
 {
     PEngine = &engine;
     GetDataFromDef();

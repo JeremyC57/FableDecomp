@@ -4686,7 +4686,7 @@ address	symbol	status	leaf_given
 00547bd0	?Initialise@CMovie@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CMovie@NUISystem@@UAEXXZ
 00547be0	?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ	MATCH	?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ
 00547e40	?Update@CMovie@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
-00548520	?IsPlaying@CMovieRecoveredTail@@QBE_NXZ	MATCH	IsPlaying
+00548520	?IsPlaying@CMovie@NUISystem@@UAE_NXZ	MATCH	?IsPlaying@CMovie@NUISystem@@UAE_NXZ
 00548550	?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00548590	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
 005485b0	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
@@ -33446,3 +33446,5 @@ address	symbol	status	leaf_given
 00c71750	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z	RELOCATION_MATCH	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z
 00c71cd0	??_GCSalOpenALReverb@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalOpenALReverb@@UAEPAXI@Z
 00c69840	??0CFloatReverbConstants@@QAE@XZ	RELOCATION_MATCH	??0CFloatReverbConstants@@QAE@XZ
+00548530	??_ECMovie@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECMovie@NUISystem@@W3AEPAXI@Z
+00548540	??_ECMovie@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECMovie@NUISystem@@WBI@AEPAXI@Z

@@ -68132,7 +68132,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00548520'
-        Module = 'CMovie'
+        Module = 'NUISystem::CMovie'
         Source = '00/54/CMovie_IsPlaying_00548520.cpp'
         TestSource = '00/54/CMovie_IsPlaying_00548520_test.cpp'
         PassPattern = 'FABLETLC_CMOVIE_IS_PLAYING PASS'

@@ -9663,7 +9663,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005483c0	~CMovie	NUISystem::CMovie	__thiscall	void	1	CMovie *	1	yes	accepted									
 005484f0	GetDynamicSize	NUISystem::CMovie	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00548510	SetMovie	NUISystem::CMovie	unknown	undefined	0		0	unmeasured	accepted									
-00548520	IsPlaying	CMovie	unknown	undefined	0		0	unmeasured	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CMovie_IsPlaying_00548520.cpp
+00548520	IsPlaying	NUISystem::CMovie	unknown	undefined	0		0	unmeasured	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CMovie_IsPlaying_00548520.cpp
 00548530	`vector deleting destructor'	NUISystem::CMovie	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00548540	`vector deleting destructor'	NUISystem::CMovie	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00548550	`scalar_deleting_destructor'	NUISystem::CMovie	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CLandscapeBackgroundPatch_vectordeletingdestructor_00548550.cpp

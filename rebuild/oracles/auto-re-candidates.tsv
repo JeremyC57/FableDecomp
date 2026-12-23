@@ -9658,7 +9658,7 @@ address	name	length	bytes
 00c47eb0	NCreatureMode::CModeBlock::GetAnimFilter	4	8d4104c3
 00c61c50	_global::SetMemberConst_00c61c50	8	c7410800000000c3
 00c73820	_global::SetMember_dword0x4_00c73820	10	8b442404894104c20400
-00548520	CMovie::IsPlaying	7	8a815c010000c3
+00548520	NUISystem::CMovie::IsPlaying	7	8a815c010000c3
 0057a5b6	_global::SetMemberConst_0057a5b6	8	c6817401000001c3
 005da4c0	CTCWeapon::SetAimingTimeOverride	5	c6411801c3
 005db3a0	CAnimComponentCombatFlourishTargetOffset::SetDefaultValue	5	c6410800c3

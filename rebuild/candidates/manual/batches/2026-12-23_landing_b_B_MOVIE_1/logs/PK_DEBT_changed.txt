@@ -1,0 +1,7 @@
+005482d0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00548530 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+00548530 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00548530 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+00548540 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+00548540 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00548540 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ

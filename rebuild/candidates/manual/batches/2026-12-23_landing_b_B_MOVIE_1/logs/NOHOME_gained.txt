@@ -1,0 +1,23 @@
+005482d0	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+005482d0	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+005482d0	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	listed: unbooked, unreached
+005482d0	??_GCMovie@NUISystem@@UAEPAXI@Z	booked addr EQ (00548550, reached)
+005482d0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+005482d0	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+005482d0	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+005482d0	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	listed: unbooked, unreached
+005482d0	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+005482d0	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+005482d0	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+00548530	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00548530	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+00548530	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+00548530	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+00548530	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+00548530	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	listed: unbooked, unreached
+00548540	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00548540	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	listed: unbooked, unreached
+00548540	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	listed: unbooked, unreached
+00548540	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	listed: unbooked, unreached
+00548540	??1CEnginePrimitiveHandle@@UAE@XZ	listed: unbooked, unreached
+00548540	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	listed: unbooked, unreached

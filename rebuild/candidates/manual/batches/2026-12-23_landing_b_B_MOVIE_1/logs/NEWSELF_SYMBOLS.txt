@@ -1,0 +1,3 @@
+??_ECMovie@NUISystem@@W3AEPAXI@Z
+??_ECMovie@NUISystem@@WBI@AEPAXI@Z
+?IsPlaying@CMovie@NUISystem@@UAE_NXZ

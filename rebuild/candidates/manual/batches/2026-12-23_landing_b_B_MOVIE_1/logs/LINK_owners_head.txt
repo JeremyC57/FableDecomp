@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00548530.obj : error LNK2005: "public: __thiscall NUISystem::CMovie::CMovie(class CIEngine &,long)" (??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z) already defined in 005482d0.obj
+00548540.obj : error LNK2005: "public: __thiscall NUISystem::CMovie::CMovie(class CIEngine &,long)" (??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z) already defined in 005482d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_MOVIE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

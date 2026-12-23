@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00548520   MATCH            PASS   IsPlaying
+
+WINS: 1
+  00548520 MATCH NUISystem::CMovie::?IsPlaying@CMovie@NUISystem@@UAE_NXZ
+addr       parity           behav  name
+00548530   WARN RELOC_NAME: ??_ECMovie@NUISystem@@UAEPAXI@Z -> 00548550 labelled 'NUISystem::CMovie::`scalar_deleting_destructor''
+00548530   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 1
+  00548530 RELOCATION_MATCH NUISystem::CMovie::??_ECMovie@NUISystem@@W3AEPAXI@Z
+addr       parity           behav  name
+00548540   WARN RELOC_NAME: ??_ECMovie@NUISystem@@UAEPAXI@Z -> 00548550 labelled 'NUISystem::CMovie::`scalar_deleting_destructor''
+00548540   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 1
+  00548540 RELOCATION_MATCH NUISystem::CMovie::??_ECMovie@NUISystem@@WBI@AEPAXI@Z

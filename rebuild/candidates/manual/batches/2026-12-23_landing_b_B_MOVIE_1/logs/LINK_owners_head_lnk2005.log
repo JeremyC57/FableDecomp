@@ -1,0 +1,2 @@
+00548530.obj : error LNK2005: "public: __thiscall NUISystem::CMovie::CMovie(class CIEngine &,long)" (??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z) already defined in 005482d0.obj
+00548540.obj : error LNK2005: "public: __thiscall NUISystem::CMovie::CMovie(class CIEngine &,long)" (??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z) already defined in 005482d0.obj
