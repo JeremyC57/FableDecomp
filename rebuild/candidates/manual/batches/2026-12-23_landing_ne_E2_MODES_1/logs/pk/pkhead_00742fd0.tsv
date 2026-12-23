@@ -1,0 +1,16 @@
+# leaf ??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC3DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1CModeBase@CTCCreatureModeManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+EQ	EQ	004dcfbb	b,c	pickany	14	14	n	n	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC3DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CCardinalSpline@@QAE@XZ

@@ -6,8 +6,31 @@
 // Layout: no target header; typed base28 and counted-pointer8 preserve observed fields. WeaponBasedFilter is an unused12-byte composite view; IdleCounter is uninitialized.
 class CThing {}; class CCreatureActionBase; class CCPPointerInfo;
 #include "engine/CCountedPointer.h"
-class CTCCreatureModeManager { public: class CModeBase { public: virtual ~CModeBase() {} CModeBase(CThing&); CThing* ParentThing; unsigned char WeaponBasedFilter[12]; long FramesBeforeRemovingSelf; bool Active; }; };
+class C3DVector;
+class CAnimFilterBase;
+class CAnimateThing;
+enum EMovementType;
+class CTCCreatureModeManager { public: class CModeBase { public:
+    virtual ~CModeBase();                                                                      // slot 0  0x00739EE0
+    virtual unsigned long GetType() const = 0;                                                 // slot 1
+    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
+    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
+    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
+    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
+    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
+    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
+    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
+    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
+    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
+    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
+public:  CModeBase(CThing&); CThing* ParentThing; unsigned char WeaponBasedFilter[12]; long FramesBeforeRemovingSelf; bool Active; }; };
 namespace NCreatureMode {
-class CModeSitBase:public CTCCreatureModeManager::CModeBase { public: long IdleCounter; bool PlayingIdle; CCountedPointer<CCreatureActionBase> PRemoveAction; CModeSitBase(CThing&); };
+class CModeSitBase:public CTCCreatureModeManager::CModeBase {
+public:
+    virtual ~CModeSitBase();                                                                   // slot 0  0x008E3570, calls 0x008D71D0
+    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6AC0
+    virtual void FrameUpdate();                                                                // slot 3  0x008D6C80
+    virtual void OnActivate();                                                                 // slot 5  0x008D6580
+private: public: long IdleCounter; bool PlayingIdle; CCountedPointer<CCreatureActionBase> PRemoveAction; CModeSitBase(CThing&); };
 CModeSitBase::CModeSitBase(CThing& thing):CTCCreatureModeManager::CModeBase(thing) { PlayingIdle=false; }
 }

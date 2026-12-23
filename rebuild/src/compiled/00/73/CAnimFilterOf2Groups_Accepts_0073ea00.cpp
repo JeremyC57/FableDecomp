@@ -1,36 +1,24 @@
-// CAnimFilterOf2Groups::Accepts(const CAnimInfo&) -- virtual slot 0: the anim is accepted when the CRC of its
-// Naming wave 28 (family peek): CDefStringTable::GetStringCRC 0x009D4A20 is the Ego_r.pdb / FableWin.pdb const
-//   ?GetStringCRC@CDefStringTable@@QBEKJ@Z (its own row's Leaf this wave). Was the non-const QAE spelling.
-// group-name string (looked up in the global def string table) equals either of the two stored group CRCs.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073EA00, length 63 bytes.
-// Callees: CDefStringTable::GetStringCRC 0x009D4A20 (on the global table @ 0x013CA828).
-// Layout (PDB CAnimFilterOf2Groups, 0x14 bytes): vptr +0, Group1 +4, Group2 +8, Group1CRC +0xc, Group2CRC +0x10.
-// The result is a long (`mov eax,1` / `xor eax,eax`), not a bool (that would be `mov al,1`); the anim's
-// string index at +8 is re-read before the second lookup because the call may have changed it.
-class CDefStringTable { public:
-    unsigned long GetStringCRC(long stringIndex) const;   // 0x009D4A20
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                // 0x013CA828
+// CAnimFilterOf2Groups::operator()(const CAnimationEntry&) const -- vftable slot 0: the entry is accepted when the CRC of its group name
+//   (global def string table) equals either of the filter's two stored group CRCs.
+// Leaf: ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073EA00, length 63 bytes; vftable 0x01267578 slot 0 (RTTI .?AVCAnimFilterOf2Groups@@).
+//   Ego_r 0x007535E0 + FableWin 0x024B94F0 ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z.
+// Callees: CDefStringTable::GetStringCRC 0x009D4A20 on GDefStringTable 0x013CA828 (CDefString::GetCRC, inline here: the entry's GroupName
+//   at +8, read again before the second lookup).
+// Respell (editor ED2, 2026-12-23): was the made-up ?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z on row-local models; now the PDB member on
+//   the shared headers, as its sibling 0x0073E940. Same bytes.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#include <string.h>
+#include "stlport/fable_containers.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CAnimFilterOf2Groups.h"
 
-class CCharString { public: void* PStringData; };
-
-struct CAnimInfo {
-    unsigned char _pad[8];
-    long GroupName;                                      // +8: def string index of the anim's group
-};
-
-struct CAnimFilterOf2Groups {
-    virtual long Accepts(const CAnimInfo& anim);
-    CCharString Group1;                                  // +4
-    CCharString Group2;                                  // +8
-    unsigned long Group1CRC;                             // +0xc
-    unsigned long Group2CRC;                             // +0x10
-};
-
-long CAnimFilterOf2Groups::Accepts(const CAnimInfo& anim)
+bool CAnimFilterOf2Groups::operator()(const CAnimationEntry& entry) const
 {
-    if (GDefStringTable.GetStringCRC(anim.GroupName) == Group1CRC ||
-        GDefStringTable.GetStringCRC(anim.GroupName) == Group2CRC)
-        return 1;
-    return 0;
+    return entry.GroupName.GetCRC() == Group1CRC || entry.GroupName.GetCRC() == Group2CRC;
 }

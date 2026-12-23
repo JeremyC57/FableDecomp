@@ -1,0 +1,10 @@
+# leaf ??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SCountBlock@@QAE@P6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CModeDragonBase@NCreatureMode@@QAE@XZ
+EQ	EQ	00695880	b	pickany	78	78	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@PAVCCreatureActionBase@@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CModeDragonBase@NCreatureMode@@QAE@PAVCThing@@ABVCCharString@@@Z

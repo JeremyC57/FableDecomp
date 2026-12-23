@@ -1,0 +1,12 @@
+??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z
+??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z
+??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z
+??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z
+??1CModeDragonBase@NCreatureMode@@UAE@XZ
+??1CModeDragonFlying@NCreatureMode@@UAE@XZ
+??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ
+??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z
+??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z
+?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z

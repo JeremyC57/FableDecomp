@@ -1,0 +1,11 @@
+selection	2	2	same
+size	62	62	same
+value	0	0	same
+bytes	e26a90fc0a16752a419f288687bb33cfc73e4025	e26a90fc0a16752a419f288687bb33cfc73e4025	same
+relocs	5	5	same
+  reloc	+c	type 20	_free
+  reloc	+18	type 6	??_7CModeBase@CTCCreatureModeManager@@6B@
+  reloc	+1d	type 20	??1CCharString@@QAE@XZ
+  reloc	+29	type 6	??_7CAnimFilterBase@@6B@
+  reloc	+31	type 20	??3@YAXPAX@Z
+IDENTICAL

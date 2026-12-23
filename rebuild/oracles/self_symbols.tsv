@@ -9533,7 +9533,7 @@ address	symbol	status	leaf_given
 0073a0a0	?CModeCarryingWeaponStand_Alloc@@YIPAUCModeCarryingWeaponStand@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 0073a290	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 0073a540	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
-0073a5d0	??1CModeWithTwoFilters_0073a5d0@@QAE@XZ	RELOCATION_MATCH	??1CModeWithTwoFilters_0073a5d0@
+0073a5d0	??1CModeDragonBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeDragonBase@NCreatureMode@@UAE@XZ
 0073a840	?func_0073a840@CTCCreatureModeManager@@QAEXXZ	MATCH	func_0073a840
 0073a8a0	?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	MATCH	IsModeActive
 0073a9f0	?IsHoldWeaponWithBothHands@CModeBase@CTCCreatureModeManager@@UBE_NXZ	RELOCATION_MATCH	IsHoldWeaponWithBothHands
@@ -9565,9 +9565,9 @@ address	symbol	status	leaf_given
 0073e940	??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z	RELOCATION_MATCH	??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
 0073e9a0	?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ	RELOCATION_MATCH	?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ
 0073e9d0	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	RELOCATION_MATCH	??0CAnimFilterOf2Groups@
-0073ea00	?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z	RELOCATION_MATCH	Accepts
+0073ea00	??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z	RELOCATION_MATCH	??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z
 0073ea70	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	RELOCATION_MATCH	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ
-0073eac0	??0CModeBase@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeBase@
+0073eac0	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z
 0073eb70	?ScalarDeletingDestructor@CModeNull@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073ebc0	?ScalarDeletingDestructor@CModeBasic@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073ec10	?Alloc@CModeStandLeft@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -9633,7 +9633,7 @@ address	symbol	status	leaf_given
 00740640	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z
 00740750	??0CModeUnderground@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeUnderground@NCreatureMode@@QAE@AAVCThing@@@Z
 007407f0	?CModeUnderground_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00740820	??0CModeKnockedDown@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeKnockedDown@
+00740820	??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z
 007408c0	?CModeKnockedDown_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007408f0	??0CModeForcePushed@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeForcePushed@NCreatureMode@@QAE@AAVCThing@@@Z
 00740990	?CModeForcePushed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -9705,15 +9705,15 @@ address	symbol	status	leaf_given
 007428e0	?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00742910	?CModeThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAUCModeThunderLightningStorm@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00742930	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeThunderLightningStorm
-00742a40	?CModeKnockedDown_Alloc@@YIPAUCModeKnockedDown@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+00742a40	?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00742a80	?CModeBerserk_Alloc@@YIPAUCModeBerserk@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 00742b20	?Alloc@CModeEatingAtTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeEatingAtTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00742ba0	?Alloc@CModeDrunk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeDrunk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00742c40	?Alloc@CModeRollAround@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeRollAround@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00742c80	?Alloc@CModeSummonerDie@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeSummonerDie@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00742fa0	?Alloc@CModeDragonHover@@QAEPAUundefined@@XZ	RELOCATION_MATCH	Alloc
-00742fd0	??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ	RELOCATION_MATCH	??1CModeDragonFlyingBase
-00743000	??1CModeDragonFlying@NCreatureMode@@QAE@XZ	RELOCATION_MATCH	??1CModeDragonFlying
+00742fd0	??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ
+00743000	??1CModeDragonFlying@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeDragonFlying@NCreatureMode@@UAE@XZ
 00743100	?CModeBriarRoseConcentrate_scalar_deleting_destructor@@YIPAXPAUCModeBriarRoseConcentrate@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00743200	??0list_T_0x8_00743200@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00743200@std@@
 00743220	??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@XZ
@@ -9725,7 +9725,7 @@ address	symbol	status	leaf_given
 007435e0	?CModeGuildmasterPowerUpShield_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpShield@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00743680	?Alloc@CModeGuildmasterPowerUpSpeed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 007436b0	?CModeGuildmasterPowerUpSpeed_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpSpeed@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00743780	??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z	RELOCATION_MATCH	??_GCModeDragonFlyingBase@NCreatureMode@@
+00743780	??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z
 007437c0	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z
 00743880	?CModeDragonFlying_scalar_deleting_destructor@@YIPAXPAUCModeDragonFlying@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007438a0	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeDragonStrafe
@@ -14873,7 +14873,7 @@ address	symbol	status	leaf_given
 008dc590	?OnDeactivate@CModeDragonFlying@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnDeactivate
 008dc660	?OnDeactivate@CModeDragonStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeDragonStrafe
 008dcb00	?OnDeactivate@CModeDragonStrafeBurninate@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeDragonStrafeBurninate@NCreatureMode@@UAEXXZ
-008ddfb0	??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z	RELOCATION_MATCH	??0CModeDragonStrafe
+008ddfb0	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	RELOCATION_MATCH	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z
 008de620	?Recover@CModeDazed@NCreatureMode@@EAEXXZ	RELOCATION_MATCH	?Recover@CModeDazed
 008de650	?Recover@CModeStunned@NCreatureMode@@EAEXXZ	RELOCATION_MATCH	?Recover@CModeStunned@
 008df510	?Recover@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	?Recover@CModeScorpionKingTailPlunge
@@ -14888,8 +14888,8 @@ address	symbol	status	leaf_given
 008e0990	?FrameUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeRockTrollVulnerable
 008e0d20	?FrameUpdate@CModeScorpionKingTailPlunge@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeScorpionKingTailPlunge
 008e10e0	?FrameUpdate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeScorpionKingExhausted
-008e1150	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	RELOCATION_MATCH	??0CModeDragonFlying
-008e1580	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MM22@Z	RELOCATION_MATCH	??0CModeDragonStrafeBurninate
+008e1150	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	RELOCATION_MATCH	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+008e1580	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z	RELOCATION_MATCH	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z
 008e1670	?FrameUpdate@CModeCreatureIsProjectile@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 008e2a90	??0CGetBestIciclePointForTarget@?A0x67e25ad2@@QAE@ABVCThing@@M@Z	RELOCATION_MATCH	??0CGetBestIciclePointForTarget@?A0x67e25ad2@@QAE@ABVCThing@@M@Z
 008e2b60	?GetBestPosition@CGetBestIciclePointForTarget@?A0x67e25ad2@@QBE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?GetBestPosition@CGetBestIciclePointForTarget@?A0x67e25ad2@@QBE_NAAVC3DVector@@@Z
@@ -27571,7 +27571,7 @@ address	symbol	status	leaf_given
 00836260	?WorldUpdate@CThingDeadCreature@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingDeadCreature@@UAE_NXZ
 0083cc10	?OnThingWithScriptNameApplied@CThingSwitch@@UAEXABVCCharString@@ABVC3DVector@@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?OnThingWithScriptNameApplied@CThingSwitch@@UAEXABVCCharString@@ABVC3DVector@@AAVCThingCreatureBase@@@Z
 0085baf0	@CCreatureActionHeroJump_FinishAction@4	RELOCATION_MATCH	@CCreatureActionHeroJump_FinishAction@4
-008d70a0	?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
+008d70a0	?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 00454b4c	??1CThingBaseDef@@UAE@XZ	RELOCATION_MATCH	??1CThingBaseDef@@UAE@XZ
 005c2a8e	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z
 00855500	?Initialise@CCreatureAction_BlockRespond@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_BlockRespond@@UAEXXZ

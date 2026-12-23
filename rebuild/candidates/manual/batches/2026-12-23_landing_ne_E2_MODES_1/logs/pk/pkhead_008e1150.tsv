@@ -1,0 +1,20 @@
+# leaf ??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@C3DVectorVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@C3DVectorVector@@QAEPAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??AC3DVectorVector@@QAEAAVC3DVector@@K@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VC3DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VC3DVector@@@@QAE@ABU?$CAllocator@VC3DVector@@@@PAVC3DVector@@@Z
+NEQ	NEQ	0048afb0	b	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VC3DVector@@@@QAE@ABU?$CAllocator@VC3DVector@@@@@Z
+EQ	EQ	0088c3a0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVectorVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CCardinalSpline@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CModeDragonFlyingBase@NCreatureMode@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCCreatureActionBase@@@@QAEAAV0@ABV0@@Z

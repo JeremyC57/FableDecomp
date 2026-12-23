@@ -19,7 +19,11 @@ public:
     virtual void OnActivate();
     virtual void FrameUpdate();
     virtual void OnDeactivate();
+#ifndef FABLE_RETAIL_CMODEDRAGONSTRAFEBURNINATE_IMPLICIT_DTOR
+    // Retail opt-in (editor ED2, 2026-12-23, rows 0x00743990, 0x008E1580): both PDBs flag this destructor as compiler-generated (tpi_flags.py: COMPGEN in Ego_r and
+    // FableWin), and slot 0 of table 0x01268718 (0x00743A40, the destructor expanded) stores no table of its own class. Defined, the class declares none. No layout change.
     virtual ~CModeDragonStrafeBurninate();
+#endif
 private:
     void StartBeamEffect();
     void KillBeamEffect();

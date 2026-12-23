@@ -1,0 +1,4 @@
+# leaf ??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+EQ	EQ	0073e9d0	c	pickany	48	48	n	n	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CAnimFilterOf2Groups@@QAE@XZ

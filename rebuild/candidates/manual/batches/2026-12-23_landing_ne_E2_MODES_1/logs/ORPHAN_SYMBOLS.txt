@@ -1,0 +1,16 @@
+??0CModeBase@@QAE@AAVCThing@@@Z	0073eac0
+??0CModeBase@@QAE@PAVCThing@@@Z	0073eac0
+??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150
+??0CModeDragonFlying@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150
+??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z	008ddfb0
+??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MM22@Z	008e1580
+??0CModeKnockedDown@@QAE@PAVCThing@@@Z	00740820
+??1CModeDragonFlying@NCreatureMode@@QAE@XZ	00743000
+??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ	00742fd0
+??1CModeWithTwoFilters_0073a5d0@@QAE@XZ	0073a5d0
+??_7CModeKnockedDown@@6B@	01267e78
+??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z	00743780
+?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z	0073ea00
+?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z	008d70a0
+?CModeKnockedDown_Alloc@@YIPAUCModeKnockedDown@@PAVCThing@@@Z	00742a40
+?resize@C3DVectorVector@@QAEXKABVC3DVector@@@Z	0075c040

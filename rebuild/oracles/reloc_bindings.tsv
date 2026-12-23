@@ -1654,7 +1654,7 @@ __CIfmod	00bfeb28	006f99b0
 ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	00734320
 ??_7CCreatureAction_BlockBroken@@6B@	01267104	00739a00
 ??_7CModeBase@CTCCreatureModeManager@@6B@	012673cc	00739ee0
-??_7CModeBase@@6B@	012673cc	0073a5d0
+??_7CModeBase@@6B@	012673cc	0073d860
 ??_7CAnimFilterOfGroup@@6B@	01267568	0073e8f0
 ??_7CAnimFilterOf2Groups@@6B@	01267578	0073e9d0
 ??0CModeStandLeft@NCreatureMode@@QAE@AAVCThing@@@Z	0073e410	0073ec10
@@ -1682,7 +1682,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeJackOfBladesFloat@NCreatureMode@@6B@	01267d10	00740340
 ??_7CModeJackOfBladesDeath@NCreatureMode@@6B@	01267da8	00740570
 ??_7CModeUnderground@NCreatureMode@@6B@	01267e38	00740750
-??_7CModeKnockedDown@@6B@	01267e78	00740820
 ??_7CModeForcePushed@NCreatureMode@@6B@	01267ebc	007408f0
 ??_7CModeBerserk@@6B@	01267f00	007409c0
 ??_7CModeWading@NCreatureMode@@6B@	01267f48	00740a90
@@ -1704,7 +1703,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeDragonHover@NCreatureMode@@6B@	0126845c	00741b60
 ??_7CModeHitByEpicSpell@NCreatureMode@@6B@	01268498	00741c40
 ??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	00740160	007427f0
-??0CModeKnockedDown@@QAE@PAVCThing@@@Z	00740820	00742a40
 ??0CModeBerserk@@QAE@PAVCThing@@@Z	007409c0	00742a80
 ??0CModeDragonHover@@QAE@ABU0@@Z	00741b60	00742fa0
 ?LinearInsert_00742360@@YIXPAUSElement8@@0U1@USCompare@@@Z	00742360	00743430
@@ -10727,7 +10725,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z	0073e0d0	0073e2f0
 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	0073e8f0	0073e9a0
 ??0CBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	0073f170
-??0CModeBase@@QAE@PAVCThing@@@Z	0073eac0	0073fdb0
 ??0CModeSitBase@@QAE@PAVCThing@@@Z	008d7ca0	0090f830
 ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	00740160
 ??0CModeStandBase@@QAE@PAVCThing@@@Z	00861e00	00740340
@@ -11052,9 +11049,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_DragonFireBeamOutOf@@QAE@AAVCThingCreatureBase@@@Z	008e4a60	008e0780
 ??0CCreatureAction_DragonStrafeOutOf@@QAE@AAVCThingCreatureBase@@@Z	008e4ad0	008e07f0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008e07f0
-??0CModeBase@@QAE@AAVCThing@@@Z	0073eac0	008e1150
-?resize@C3DVectorVector@@QAEXKABVC3DVector@@@Z	0075c040	008e1150
-??0CModeDragonFlying@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150	008e1580
 ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z	00880200	008e5480
 ?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	008e5480	008e55e0
 ??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z	008c2cb0	008e8760
@@ -47419,3 +47413,12 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$_Construct@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@ABU10@@Z	00af2b70	00af2b70
 ??$_Construct@U?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@@Z	00cb60b0	00cb60b0
 ??$_Construct@VCElement@CDataMarkerOutput@@V12@@std@@YIXPAVCElement@CDataMarkerOutput@@ABV12@@Z	00cd4e30	00cd4e30
+??1CModeDragonBase@NCreatureMode@@UAE@XZ	0073a5d0	0073a5d0
+??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z	0073ea00	0073ea00
+??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z	00740820	00740820
+??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ	00742fd0	00742fd0
+??1CModeDragonFlying@NCreatureMode@@UAE@XZ	00743000	00743000
+??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z	00743780	00743780
+?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	008d70a0	008d70a0
+??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	008ddfb0	008ddfb0
+??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150	008e1150

@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14048 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 1030 landed candidate objects
+orphan check: preprocessor cache 1107 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1030 hits (77 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CModeBase@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeBase@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonFlying@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MM22@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeKnockedDown@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeDragonFlying@NCreatureMode@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeWithTwoFilters_0073a5d0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CModeKnockedDown@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeKnockedDown_Alloc@@YIPAUCModeKnockedDown@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@C3DVectorVector@@QAEXKABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

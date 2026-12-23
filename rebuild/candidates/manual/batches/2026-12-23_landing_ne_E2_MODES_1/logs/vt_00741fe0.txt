@@ -1,0 +1,7 @@
+00741fe0.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+  2 OK 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z ??_G bytes EQ (29)
+00741fe0.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 3 OK notes 0
+  2 OK 0073e970 ??_ECAnimFilterOfGroup@@UAEPAXI@Z ??_G bytes EQ (39)
+00741fe0.obj ??_7CModeStrafe@NCreatureMode@@6B@ retail 01268588 slots 12 OK notes 0
+  0 OK 007420c0 ??_ECModeStrafe@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

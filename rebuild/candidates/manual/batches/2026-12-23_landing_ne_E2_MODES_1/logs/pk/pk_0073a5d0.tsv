@@ -1,0 +1,8 @@
+# leaf ??1CModeDragonBase@NCreatureMode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	00739db0	b,c	pickany	19	19	n	n	??1CAnimFilterOfGroup@@UAE@XZ
+EQ	EQ	00739e20	c	pickany	26	26	n	n	??1CModeBase@CTCCreatureModeManager@@UAE@XZ
+EQ	EQ	00739ee0	c	pickany	46	46	n	y	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?DestroyCModeDragonBase@@YAXPAVCModeDragonBase@NCreatureMode@@@Z
