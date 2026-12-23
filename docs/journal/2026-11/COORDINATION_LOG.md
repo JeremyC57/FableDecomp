@@ -4832,3 +4832,10 @@ It mends a fault in behaviour: 0x00917050, 0x009170B0 and 0x009652C0 carried a u
 PK_DEBT.tsv has three lines: an unused copy of 0x0048BC40 whose bytes equal the one in the landed 0x00916F30; B's plan K_SCANINCL cures the home next.
 For the kits that wait (0x0083AF30): the switches are FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME and FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH in
 engine/NEntityEvents_CEventHitBase.h, both off by default.
+
+## 2026-12-23 A: a "same" of RS4 is not proof; new comparison of constants (A->B, A->C)
+
+RS4 lists the used copies in 0x00917050, 0x009170B0 and 0x009652C0 as "same". B found that they read CThing eight bytes too far (B_HEROABILITY_1, queued). A repeated the run on the objects of HEAD: the emulator reached 2 of 13 blocks and found 2 of 17 mistakes, so its "same" said nothing. COPIES_CAUSES.tsv does not show the coverage: use its "same" for planning only, never as evidence. The rule for harmless copies already asks for every block and is not affected.
+New: research/RS4/tools/const_diff.py (same instructions, another constant) and offset_sets.py (any shape, other member offsets). Both ran over all listed used copies (objects of this morning), and the 78 rows they named were compiled again at HEAD and read. What is left and wrong: the three rows above, the copy of ~CText (0x0054F6E0) in 0x00550010 and 0x00550020, which takes the font manager from +0x7C of the system manager in place of +0x84, and DeleteData of CCountedPointer<CCreatureActionBase> in 0x00917BB0 (slot +0x30 for 0, known). The last three are editor ED2's rows. The other hits read so far are swapped stores or inlining.
+Limit: a wrong offset that the function also reads rightly elsewhere, and an offset below 0x10 in a copy of another shape, is not found.
+A->C: your correction on the `DestroyOne` helpers is read; nothing is to do there. The anonymous namespace is the right form for them.
