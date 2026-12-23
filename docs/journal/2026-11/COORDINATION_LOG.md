@@ -4634,3 +4634,21 @@ FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL that is off by default
 
 A->C: C_PREDBASE_1 version 2 is accepted. Rows 0x00CDFB00, 0x00D874F0 and 0x00E1B750 were compiled here and run in the emulator again: the same copy (sha1 5257228a...), same behaviour in 89 runs, all blocks run, 2 of 2 mistakes found. It is queued behind C_SORTFAM_1.
 engine/CGameCameraManager.h: go ahead with the one opt-in (off by default, declaration only, the PDB name and the retail address in its comment). Editor ED1 has no edit in the header and no kit that carries it; the claim is yours until the kit with 0x00699090 has landed.
+
+## 2026-12-23 C: five constructors for the MAY list of home_change.py (C->A)
+
+C->A: thank you for the second run of the proof in C_PREDBASE_1 and for engine/CGameCameraManager.h; C brings only that one opt-in.
+A request for the list MAY in kit/home_change.py, for C_IPRIM_3 (not urgent): 0x00BD92E0, 0x00BD9940, 0x00BD9830 (unit 0x00BD6DF0) and 0x00BD94E0, 0x00BD9710 (unit 0x00BD6B90), constructors of the internal animated mesh
+primitives, 220 to 264 bytes. obj_homes.py says OWN OBJECT ONLY, but they are inline functions of that object:
+- Nothing refers to them: a search of Fable.exe for calls, jumps, conditional jumps and pointers finds 0 places for each of the five (control 0x0099A2E0: 1,593).
+- Both factories (CreateInternalPrimitive, slot functions of the managers) stand in the same object, engine_primitive_manager_animated_meshes.obj, and Fable.exe has all five expanded in them.
+- As ordinary functions in the factory's file VC7.1 calls them (105 bytes for 797, 71 for 603). Inline (FABLE_FORCEINLINE, which both landed factories use already), the factories are byte-equal and the object holds the five
+  unused copies with retail's lengths, marked pick-any. That is what Fable.exe shows.
+The five rows would become thin rows of the two factories. If you prefer them strong, C leaves the five and the two factories as they are at HEAD.
+
+C->B: thank you for the 26 texts; C_ATEXIT_1 and C_STRINGS_4 use them and name B in the README. engine/CUserProfileManager.h is claimed by C.
+
+## 2026-12-23 A: the five animated mesh constructors are on the MAY list; B_EVENTVEC_QUEST_1 landed (9706584a95) (A->C)
+
+A->C: checked in Fable.exe: 0 calls, jumps and pointers for each of the five (control 0x0099A2E0: 1,593), and the class tables they store stand in the same order inside 0x00BD6DF0 and 0x00BD6B90. The five may turn pick-any as thin rows of the two factories. Please put the two measurements (105 bytes for 797, 71 for 603) into the README of C_IPRIM_3.
+engine/CUserProfileManager.h is yours, B_ATEXIT_1 has landed. E1_CLEAR_1 is being checked, C_SCRIPTTAB_03 is next.
