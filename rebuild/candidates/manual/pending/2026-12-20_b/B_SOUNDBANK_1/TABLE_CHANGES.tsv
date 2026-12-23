@@ -1,0 +1,20 @@
+action	symbol	target	witness	note
+delete	??0CSoundBankLH@@QAE@PAUCSoundManagerLH@@@Z	00a0bac0	00a3e430	respell_batch B_SOUNDBANK_1: every binder of this spelling is respelt (00a3e430)
+rewitness	??BCCharString@N_0099af10@@QBEPBDXZ	0099af10	00a3e4b0	respell_batch B_SOUNDBANK_1: the witness is respelt; 2 binders remain
+delete	?IsAtmos@CASoundBank@@UAEEXZ	00a0bd30	00a0bd30	respell_batch B_SOUNDBANK_1: every binder of this spelling is respelt (00a0bd30)
+delete	?IsAtmos@CSoundBankLH@@UAEEXZ	00a0bde0	00a0bde0	respell_batch B_SOUNDBANK_1: every binder of this spelling is respelt (00a0bde0)
+delete	?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	00a0bd20	00a0bd20	respell_batch B_SOUNDBANK_1: every binder of this spelling is respelt (00a0bd20)
+add	?Open@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b630	00a0b630	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b630
+add	?Close@CSoundBankLH@@UAEXXZ	00a0b6c0	00a0b6c0	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b6c0
+add	?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b6e0	00a0b6e0	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b6e0
+add	?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z	00a0b8d0	00a0b8d0	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b8d0
+add	?GetAudioDriverCount@CSoundBankLH@@UBEIXZ	00a0b8e0	00a0b8e0	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b8e0
+add	?GetSoundDuration@CSoundBankLH@@UBEMJ@Z	00a0b900	00a0b900	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b900
+add	?SetAtmosVolume@CSoundBankLH@@UAEXM@Z	00a0b980	00a0b980	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b980
+add	?SetAsAtmosBank@CSoundBankLH@@UAEXXZ	00a0b990	00a0b990	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0b990
+add	?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z	00a0ba20	00a0ba20	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0ba20
+add	?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z	00a0ba40	00a0ba40	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0ba40
+add	?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z	00a0bd20	00a0bd20	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0bd20
+add	?IsAtmosBank@CASoundBank@@UBE_NXZ	00a0bd30	00a0bd30	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0bd30
+add	?IsAtmosBank@CSoundBankLH@@UBE_NXZ	00a0bde0	00a0bde0	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a0bde0
+add	?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z	00a3e430	00a3e430	respell_batch B_SOUNDBANK_1: the PDB spelling, bound by 00a3e430
