@@ -3338,3 +3338,12 @@ date	account	item	kind	status	note
 2026-12-23	C	link_first/agents/C/lists/SPELLINGS.tsv, part engine	naming	claimed	C3 and C4: research, read-only; no row is held by this line
 2026-12-23	C	link_first/agents/C/lists/COPIES.tsv, part engine	naming	claimed	C4: research, read-only; no row is held by this line
 2026-12-23	C	link_first/agents/C/lists/TABLES.tsv and SLOTS.tsv, part engine	naming	claimed	C5: research, read-only; no row is held by this line
+2026-12-23	B	004ff150,0059b79a,00519cd0,005150e0,00799790	naming	claimed	plans K1_13 and K1_17 of the original lists
+2026-12-23	B	0x00C18A80,0x00C18AD0	naming	released	released to A for NE3_CONTAINERS_1 (one unit with 0x00C18B20 and 0x00C18C00); no B kit touches them
+2026-12-23	A	0x00C17BE0	naming	claimed	NE4: PKCTRMorphable::MorphToTree (NE3_CONTAINERS_1)
+2026-12-23	A	0x01211F22	naming	claimed	NE4: PKCTRMorphable::MorphToTree (NE3_CONTAINERS_1)
+2026-12-23	A	0x01211F2A	naming	claimed	NE4: PKCTRMorphable::MorphToTree (NE3_CONTAINERS_1)
+2026-12-23	A	0x01211F35	naming	claimed	NE4: PKCTRMorphable::MorphToTree (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C32950	naming	released	its name is right already
+2026-12-23	A	0x00C18A80	naming	claimed	NE4: red-black tree rotations with the two fix-ups (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C18AD0	naming	claimed	NE4: red-black tree rotations with the two fix-ups (NE3_CONTAINERS_1)
