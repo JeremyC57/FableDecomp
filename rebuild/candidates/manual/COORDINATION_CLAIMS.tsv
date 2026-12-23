@@ -4269,3 +4269,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00cdbc50,00cd3e7b	naming	claimed	B_FILLN_1: 00cdbc50 becomes a thin row (destructor flagged compiler generated in both PDBs); 00cd3e7b loses its optimize pragma and takes the shared headers
 2026-12-23	C	rebuild/include/engine/CTCScriptedControl.h	naming	claimed	C_BASEDTOR_3: opt-in, off by default, that leaves out the declared destructor of CActionBase
 2026-12-23	A	0077ee70,00781ce0	naming	claimed	editor ED1: E1_TABDTOR_1 (~CTCHeroCentre, ~CTCFlammable)
+2026-12-23	C	00401620	naming	claimed	C_CAFILE_1: new thin row of 0x00402510, ??1CAFile@@UAE@XZ (its own function; the binding leaves 0x0099A300)
