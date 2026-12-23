@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x012129F0 of CVtable_012b3420_Derived_00c202f0::~CVtable_012b3420_Derived_00c202f0 (parent @ 0x00C202F0): VC7.1 emits the
+// EH unwind funclet @ 0x012129F0 of CNamedItem::~CNamedItem (parent @ 0x00C202F0): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).
@@ -7,4 +7,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012129F0, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c2/CVtable012b3420Derived00c202f0_CVtable012b3420Derived00c202f0_00c202f0.cpp"

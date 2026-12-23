@@ -1,0 +1,31 @@
+orphan check: 27 symbols to census (--symbols)
+orphan check: 29219 landed candidate objects
+orphan check: preprocessor cache 29721 hits, 25 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29201 hits (527 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??0CSingleItemTable@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHashedItem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CItem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CItemTable@@UAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??1CKeyedItem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CNamedItem@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSingleItemTable@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHashedItem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCItem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCItemTable@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCKeyedItem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSingleItemTable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAt@CSingleItemTable@@UAEPAUCTableEntry@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetByIndex@CSingleItemTable@@UAEPAUCTableEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CHashedItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedItem@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKey@CKeyedItem@@UBEPBXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CHashedItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetKeyType@CKeyedItem@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaxColumnCount@CItemTable@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaxRowCount@CItemTable@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName@CItem@@UAEABVCString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRowCount@CSingleItemTable@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CHashedItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTable@CKeyedItem@@UAEPAVCItemTable@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSingleItemTable@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared

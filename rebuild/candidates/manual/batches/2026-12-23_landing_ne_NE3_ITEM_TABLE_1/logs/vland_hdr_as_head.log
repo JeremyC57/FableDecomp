@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00c1feb0   WARN RELOC_NAME: ??1CHashedItem@@UAE@XZ -> 00c1fea0 labelled 'CVtable_012b3420::CVtable_012b3420'
+00c1feb0   WARN STANDIN_LEAF ??_GCHashedItem@@UAEPAXI@Z (catalog CVtable_012b3474::`scalar deleting destructor'; names another function)
+00c1feb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c35190   WARN RELOC_NAME: ??1CSingleItemTable@@UAE@XZ -> 00c1f540 labelled '_global::SetMemberConst_00c1f540'
+00c35190   WARN STANDIN_LEAF ??_GCSingleItemTable@@UAEPAXI@Z (catalog CVtable_012b504c::`scalar deleting destructor'; names another function)
+00c35190   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c1feb0 RELOCATION_MATCH CVtable_012b3474::??_GCHashedItem@@UAEPAXI@Z
+  00c35190 RELOCATION_MATCH CVtable_012b504c::??_GCSingleItemTable@@UAEPAXI@Z
+addr       parity           behav  name
+00c1fed0   WARN RELOC_NAME: ??1CKeyedItem@@UAE@XZ -> 00c1fef0 labelled 'CVtable_012b3420::CVtable_012b3420'
+00c1fed0   WARN STANDIN_LEAF ??_GCKeyedItem@@UAEPAXI@Z (catalog CVtable_012b3498::`scalar deleting destructor'; names another function)
+00c1fed0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012129f0   RELOCATION_MATCH PASS   Unwind@012129f0
+
+WINS: 2
+  00c1fed0 RELOCATION_MATCH CVtable_012b3498::??_GCKeyedItem@@UAEPAXI@Z
+  012129f0 RELOCATION_MATCH _global::Unwind@012129f0
+addr       parity           behav  name
+00c202f0   WARN STANDIN_LEAF ??1CNamedItem@@UAE@XZ (catalog CVtable_012b3420_Derived_00c202f0::~CVtable_012b3420_Derived_00c202f0; names another function)
+00c202f0   RELOCATION_MATCH PASS   ~CVtable_012b3420_Derived_00c202f0
+
+WINS: 1
+  00c202f0 RELOCATION_MATCH CVtable_012b3420_Derived_00c202f0::??1CNamedItem@@UAE@XZ

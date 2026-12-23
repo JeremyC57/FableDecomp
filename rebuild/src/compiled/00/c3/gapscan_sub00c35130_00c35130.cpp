@@ -1,15 +1,11 @@
-// Leaf: ?IsMemberNotNull_00c35130@T@@QAE_NXZ
-// Name: IsMemberNotNull_00c35130 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
-#pragma pack(push,1)
-struct T {
-    char pad_0[0x4];
-    int ptr;
-    bool IsMemberNotNull_00c35130();
-};
-#pragma pack(pop)
-bool T::IsMemberNotNull_00c35130() { return this->ptr != 0; }
+// CSingleItemTable::GetRowCount() -- 1 when the entry is set, else 0
+// Leaf: ?GetRowCount@CSingleItemTable@@UAEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35130, 11 bytes. Slot 5 of table 0x012B504C.
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_TABLES
+#include "libpk/CItem.h"
+
+unsigned long CSingleItemTable::GetRowCount()
+{
+    return m_pEntry != 0;
+}

@@ -1,0 +1,68 @@
+addr       parity           behav  name
+00c1ec60   RELOCATION_MATCH PASS   sub_00c1ec60
+00c1edb0   RELOCATION_MATCH PASS   SetMemberConst_00c1edb0
+00c1ede0   WARN STANDIN_LEAF ??_GCItemTable@@UAEPAXI@Z (catalog CVtable_012b3444::ScalarDeletingDestructor; names another function)
+00c1ede0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c1f6a0   MATCH            PASS   sub_00c1f6a0
+00c1f770   MATCH            PASS   sub_00c1f770
+00c1f7a0   MATCH            PASS   sub_00c1f7a0
+00c350f0   MATCH            PASS   Insert
+00c35140   MATCH            PASS   sub_00c35140
+00c35170   WARN STANDIN_LEAF ??0CSingleItemTable@@QAE@XZ (catalog CBaseIntelligentPointer::CBaseIntelligentPointer; names another function)
+00c35170   RELOCATION_MATCH PASS   CBaseIntelligentPointer
+
+WINS: 9
+  00c1ec60 RELOCATION_MATCH _gapscan::?GetName@CItem@@UAEABVCString@@XZ
+  00c1edb0 RELOCATION_MATCH _global::??1CItemTable@@UAE@XZ
+  00c1ede0 RELOCATION_MATCH CVtable_012b3444::??_GCItemTable@@UAEPAXI@Z
+  00c1f6a0 MATCH _gapscan::?GetKey@CHashedItem@@UAEPAXXZ
+  00c1f770 MATCH _gapscan::?GetKey@CKeyedItem@@UBEPBXXZ
+  00c1f7a0 MATCH _gapscan::?GetKeyType@CKeyedItem@@UAEKXZ
+  00c350f0 MATCH CSingleItemTable_012b504c::?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z
+  00c35140 MATCH _gapscan::?GetAt@CSingleItemTable@@UAEPAUCTableEntry@@KK@Z
+  00c35170 RELOCATION_MATCH CBaseIntelligentPointer::??0CSingleItemTable@@QAE@XZ
+addr       parity           behav  name
+00c1ed80   RELOCATION_MATCH PASS   SetMemberConst_00c1ed80
+00c1edc0   MATCH            PASS   sub_00c1edc0
+00c1f540   RELOCATION_MATCH PASS   SetMemberConst_00c1f540
+00c1f6b0   MATCH            PASS   sub_00c1f6b0
+00c1f780   MATCH            PASS   sub_00c1f780
+00c1fea0   WARN STANDIN_LEAF ??1CHashedItem@@UAE@XZ (catalog CVtable_012b3420::CVtable_012b3420; names another function)
+00c1fea0   RELOCATION_MATCH PASS   CVtable_012b3420
+00c35120   MATCH            PASS   GetColumnCount
+00c35150   MATCH            PASS   sub_00c35150
+00c35180   MATCH            PASS   sub_00c35180
+
+WINS: 9
+  00c1ed80 RELOCATION_MATCH _global::??1CItem@@UAE@XZ
+  00c1edc0 MATCH _gapscan::?GetMaxRowCount@CItemTable@@UAEJXZ
+  00c1f540 RELOCATION_MATCH _global::??1CSingleItemTable@@UAE@XZ
+  00c1f6b0 MATCH _gapscan::?GetTable@CHashedItem@@UAEPAVCItemTable@@XZ
+  00c1f780 MATCH _gapscan::?GetKey@CKeyedItem@@UAEPAXXZ
+  00c1fea0 RELOCATION_MATCH CVtable_012b3420::??1CHashedItem@@UAE@XZ
+  00c35120 MATCH CSingleItemTable_012b504c::?GetColumnCount@CSingleItemTable@@UAEKK@Z
+  00c35150 MATCH _gapscan::?GetByIndex@CSingleItemTable@@UAEPAUCTableEntry@@K@Z
+  00c35180 MATCH _gapscan::?GetType@CSingleItemTable@@UAEKXZ
+addr       parity           behav  name
+00c1ed90   WARN STANDIN_LEAF ??_GCItem@@UAEPAXI@Z (catalog CVtable_012b3420::ScalarDeletingDestructor; names another function)
+00c1ed90   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c1edd0   MATCH            PASS   sub_00c1edd0
+00c1f690   MATCH            PASS   sub_00c1f690
+00c1f6c0   MATCH            PASS   sub_00c1f6c0
+00c1f790   MATCH            PASS   sub_00c1f790
+00c1fef0   WARN STANDIN_LEAF ??1CKeyedItem@@UAE@XZ (catalog CVtable_012b3420::CVtable_012b3420; names another function)
+00c1fef0   RELOCATION_MATCH PASS   CVtable_012b3420
+00c35130   MATCH            PASS   sub_00c35130
+00c35160   MATCH            PASS   StoreConstant_00c35160
+012129f0   RELOCATION_MATCH PASS   Unwind@012129f0
+
+WINS: 9
+  00c1ed90 RELOCATION_MATCH CVtable_012b3420::??_GCItem@@UAEPAXI@Z
+  00c1edd0 MATCH _gapscan::?GetMaxColumnCount@CItemTable@@UAEJXZ
+  00c1f690 MATCH _gapscan::?GetKey@CHashedItem@@UBEPBXXZ
+  00c1f6c0 MATCH _gapscan::?GetKeyType@CHashedItem@@UAEKXZ
+  00c1f790 MATCH _gapscan::?GetTable@CKeyedItem@@UAEPAVCItemTable@@XZ
+  00c1fef0 RELOCATION_MATCH CVtable_012b3420::??1CKeyedItem@@UAE@XZ
+  00c35130 MATCH _gapscan::?GetRowCount@CSingleItemTable@@UAEKXZ
+  00c35160 MATCH _unattributed::?Remove@CSingleItemTable@@UAEXKK@Z
+  012129f0 RELOCATION_MATCH _global::Unwind@012129f0

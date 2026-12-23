@@ -1,0 +1,7 @@
+00c1feb0	??0CHashedItem@@QAE@PAUCItemEmitVftable@@@Z	listed: unbooked, unreached
+00c1feb0	??0CItem@@QAE@XZ	listed: unbooked, unreached
+00c1fed0	??0CItem@@QAE@XZ	listed: unbooked, unreached
+00c1fed0	??0CKeyedItem@@QAE@PAUCItemEmitVftable@@@Z	listed: unbooked, unreached
+00c35170	??0CItemTable@@QAE@XZ	listed: unbooked, unreached
+00c35190	??0CItemTable@@QAE@XZ	listed: unbooked, unreached
+00c35190	??0CSingleItemTable@@QAE@PAUCItemEmitVftable@@@Z	listed: unbooked, unreached

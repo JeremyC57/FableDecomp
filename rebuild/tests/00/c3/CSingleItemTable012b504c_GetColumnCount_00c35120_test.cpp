@@ -1,12 +1,14 @@
-// Test for 0x00C35120 CSingleItemTable::GetColumnCount: 1 with an entry, else 0.
+// CSingleItemTable::GetColumnCount: 1 with an entry, else 0.
+#include "../src/compiled/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120.cpp"
 #include <cstdio>
-struct CTableEntry { int id; };
-struct CSingle { CTableEntry* m_pEntry; unsigned int GetColumnCount(unsigned int) { return m_pEntry != 0; } };
+#include <new>
+#define CHECK(x) if (!(x)) { std::printf("00c35120 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CTableEntry a = {1}; CSingle s; s.m_pEntry = 0;
-    unsigned int n0 = s.GetColumnCount(0); s.m_pEntry = &a; unsigned int n1 = s.GetColumnCount(5);
-    if (n0 != 0 || n1 != 1) { std::printf("00c35120_TEST FAIL\n"); return 1; }
+    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
+    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetColumnCount(5) == 1);
+    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
+    m[1] = 0; CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetColumnCount(0) == 0 && m[1] == 0);
     std::printf("00c35120_TEST PASS\n");
     return 0;
 }

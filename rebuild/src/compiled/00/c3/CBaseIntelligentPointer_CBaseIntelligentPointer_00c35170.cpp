@@ -1,19 +1,13 @@
-// CBaseIntelligentPointer::CBaseIntelligentPointer() -- sets the vtable (0x012B504C) and nulls the member at +4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35170, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, ecx ; mov dword ptr [eax], 0x12b504c ; mov dword ptr [eax + 4], 0 ; ret 
-// Tiny-body shape `CtorVtableNull`: a polymorphic class with one pointer member, default-constructed
-// to null (the vtable address is a relocation). The class comes from the manifest label when it is
-// a plain class name; member names are descriptive.
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                         // +4
-    CBaseIntelligentPointer();
-};
+// CSingleItemTable::CSingleItemTable() -- an empty table
+// Leaf: ??0CSingleItemTable@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35170, 16 bytes. Stores class table 0x012B504C and clears the entry at +4.
+// Callers: the item constructors 0x00C1F640, 0x00C1F720 and 0x00C20230 build their member at +8 with it.
+// Flags: /EHsc
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_TABLES
+#include "libpk/CItem.h"
 
-CBaseIntelligentPointer::CBaseIntelligentPointer()
-    : m_pItem(0)
+CSingleItemTable::CSingleItemTable()
+    : m_pEntry(0)
 {
 }

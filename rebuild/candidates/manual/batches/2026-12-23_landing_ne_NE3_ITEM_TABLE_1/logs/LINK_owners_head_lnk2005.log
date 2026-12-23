@@ -1,0 +1,5 @@
+00c1edb0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c1ed80.obj
+00c1f540.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c1ed80.obj
+00c1fed0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c1feb0.obj
+00c35190.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c1feb0.obj
+012129f0.obj : error LNK2005: "public: virtual __thiscall CVtable_012b3420_Derived_00c202f0::~CVtable_012b3420_Derived_00c202f0(void)" (??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ) already defined in 00c202f0.obj

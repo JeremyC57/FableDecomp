@@ -1,0 +1,8 @@
+# leaf ??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b3420@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCVtable_012b3420@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b3444@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCVtable_012b3444@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CBase_00c202f0@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L407
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ

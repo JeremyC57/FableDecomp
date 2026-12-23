@@ -1,13 +1,17 @@
-// Test for 0x00C350F0 CSingleItemTable::Insert: -2 past row 0, -1 when occupied, else 0 and stored.
+// CSingleItemTable::Insert: -2 past row 0, -1 when the table is occupied, else 0 and the entry is stored.
+#include "../src/compiled/00/c3/CSingleItemTable012b504c_Insert_00c350f0.cpp"
 #include <cstdio>
-struct CTableEntry { int id; };
-struct CSingle { CTableEntry* m_pEntry;
-    long Insert(unsigned int row, CTableEntry* e) { if (row > 0) return -2; if (m_pEntry) return -1; m_pEntry = e; return 0; } };
+#include <new>
+#define CHECK(x) if (!(x)) { std::printf("00c350f0 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CTableEntry a = {1}, b = {2}; CSingle s; s.m_pEntry = 0;
-    if (s.Insert(1, &a) != -2 || s.m_pEntry != 0 || s.Insert(0, &a) != 0 || s.m_pEntry != &a || s.Insert(0, &b) != -1 || s.m_pEntry != &a)
-    { std::printf("00c350f0_TEST FAIL\n"); return 1; }
+    long m[3] = { 0x1111, 0, 0x3333 }; CTableEntry* a = reinterpret_cast<CTableEntry*>(0x10); CTableEntry* b = reinterpret_cast<CTableEntry*>(0x20);
+    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(1, a) == -2 && m[1] == 0);
+    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(0xffffffff, a) == -2 && m[1] == 0);
+    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(0, a) == 0 && m[1] == 0x10);
+    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(0, b) == -1 && m[1] == 0x10);
+    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(1, b) == -2 && m[1] == 0x10);
+    CHECK(m[0] == 0x1111 && m[2] == 0x3333);
     std::printf("00c350f0_TEST PASS\n");
     return 0;
 }

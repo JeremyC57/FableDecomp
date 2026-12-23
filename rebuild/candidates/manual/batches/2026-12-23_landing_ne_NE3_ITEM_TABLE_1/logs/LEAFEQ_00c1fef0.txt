@@ -1,0 +1,4 @@
+LEAFEQ_NUMBER_SYMBOL 00c1fef0 +0x3: 0x012b3444 -> ??_7CItemTable@@6B@, a class table of the object: 12 slots, vtgate2 OK, deleting destructor 0x00c1fed0
+LEAFEQ_NUMBER_SYMBOL 00c1fef0 +0x9: 0x012b3420 -> ??_7CItem@@6B@, a class table of the object: 9 slots, vtgate2 OK, deleting destructor 0x00c1fed0
+LEAFEQ_NUMBER_SYMBOL lines used: 2 of 2
+LEAFEQ PASS (14 bytes, 2 relocations, map 1 lines)

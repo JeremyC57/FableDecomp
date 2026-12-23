@@ -1,0 +1,27 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14256 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 12 landed candidate objects
+orphan check: preprocessor cache 18 hits, 0 preprocessed, 18 hits repeated in full, 0 differ
+orphan check: symbol cache 12 hits (6 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b3444@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b3420@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b3444@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c1f540@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c1fea0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c1fef0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c1edc0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c1edd0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c1f6c0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c1f7a0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c35140@T@@QAEHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c35150@T@@QAEHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c1f690@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c1f6a0@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c1f6b0@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c1f770@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c1f780@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c1f790@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsMemberNotNull_00c35130@T@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c1ec60@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnConstant_00c35180@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared

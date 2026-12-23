@@ -1,16 +1,11 @@
-// Leaf: ?GetIntMember_00c35140@T@@QAEHHH@Z
-// Name: GetIntMember_00c35140 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0x4. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x4];
-    int field;
-    int GetIntMember_00c35140(int a0, int a1);
-};
-#pragma pack(pop)
-int T::GetIntMember_00c35140(int a0, int a1) { return this->field; }
+// CSingleItemTable::GetAt(unsigned long row, unsigned long column) -- the entry; row and column are not read
+// Leaf: ?GetAt@CSingleItemTable@@UAEPAUCTableEntry@@KK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35140, 6 bytes, `ret 8`. Slot 6 of table 0x012B504C.
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_TABLES
+#include "libpk/CItem.h"
+
+CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long)
+{
+    return m_pEntry;
+}

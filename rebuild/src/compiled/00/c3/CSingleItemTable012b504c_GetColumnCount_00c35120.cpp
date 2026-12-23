@@ -1,22 +1,11 @@
-// CSingleItemTable::GetColumnCount(unsigned long row) -- slot 4 of the one-entry item table: 1 when the entry is set, else 0
+// CSingleItemTable::GetColumnCount(unsigned long row) -- 1 when the entry is set, else 0; the row is not read
 // Leaf: ?GetColumnCount@CSingleItemTable@@UAEKK@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35120, 13 bytes, thiscall `ret 4` (the row is not read).
-// Identity: slot 4 (GetColumnCount(row), CItemTable slot layout of the landed Validate 0x00C348F0) of vtable 0x012B504C.
-//   Descriptive (libpk, no PDB/RTTI).
-// Shape: `m_pEntry != 0` widened through `xor eax,eax ; test ; setne al`.
-struct CTableEntry;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35120, 13 bytes, `ret 4`. Slot 4 of table 0x012B504C.
+// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
+#define FABLE_RETAIL_CITEM_TABLES
+#include "libpk/CItem.h"
 
-class CSingleItemTable {           // vtable 0x012B504C
-public:
-    virtual unsigned long GetType();                                         // slot 0
-    virtual long v01();                                                      // slot 1
-    virtual long v02();                                                      // slot 2
-    virtual long Insert(unsigned long row, CTableEntry* entry);              // slot 3
-    virtual unsigned long GetColumnCount(unsigned long row);                 // slot 4
-    CTableEntry* m_pEntry;                  // +4
-};
-
-unsigned long CSingleItemTable::GetColumnCount(unsigned long row)
+unsigned long CSingleItemTable::GetColumnCount(unsigned long)
 {
     return m_pEntry != 0;
 }

@@ -1,0 +1,4 @@
+  NEW_OK ??_7CItemTable@@6B@ 012b3444
+  STOP NEW_WRONG ??_7CSingleItemTable@@6B@: ??_7CSingleItemTable@@6B@ retail 012b504c slots 12 BAD notes 0 | BINDING_BY_KIT 012b504c: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b504c from the landed bindings; stored by the instruction at 00c35172 | BAD the address 012b504c is no landed class table: only the kit bin
+  STOP GONE ??_7CBaseIntelligentPointer@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c35170 tables compared: HEAD 1 of 1, now 2 of 2; cured or new 1, gone 0, stopping 2

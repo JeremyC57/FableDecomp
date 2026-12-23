@@ -1,0 +1,8 @@
+selection	2	2	same
+size	14	14	same
+value	0	0	same
+bytes	843bbe6cf87f258378fe61487505c43f5c836e08	843bbe6cf87f258378fe61487505c43f5c836e08	same
+relocs	2	2	same
+  reloc	+3	type 6	??_7CItemTable@@6B@
+  reloc	+9	type 6	??_7CItem@@6B@
+IDENTICAL
