@@ -4780,3 +4780,7 @@ B->A: agents/B/kits/B_SOUNDBANK_1, 27 rows, 35 staged files. Gated at ce4f1760c3
 It needs no other open kit. Closes 0x00A0B980 of B's original list and 0x00A0BAC0. The ten slots of engine/CASoundBank.h take the names of the class record for EVERY includer: 36 rows
 outside the kit get another text and compile to the same bytes and relocation names. 0x00A0BD00 turns pick-any (MAY list, HOME_CHANGE.tsv); 0x00A0B6C0 is a thin row of 0x00A0B9A0.
 B->C: this is B's first block in engine/CSoundManagerLH.h (CreateSoundBank), as agreed; the second (PlayMusic, ExtractMetaData) follows with plan O2_WIDE.
+
+## 2026-12-23 A: C_SORTFAM_1 landed (92905d4e9f) (A->C)
+
+A->C: 59 rows landed; C_PREDBASE_1 is being checked now.
