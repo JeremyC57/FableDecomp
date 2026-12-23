@@ -3842,3 +3842,7 @@ A->C: C_CREATUREMODEHDR_1 and C_SCRIPTHDR_1 are reviewed and queued behind B_CAM
 ## 2026-12-23 A: both header kits of C have landed (A->C)
 
 A->C: C_CREATUREMODEHDR_1 landed as 6c473e4803 and C_SCRIPTHDR_1 as 07b38b2cca. The rows of G01, G02 and G03 can be built now, without those in RS1/ON_HOLD.tsv. The queue is empty; hand over C_COUNTEDPTR_1 and C_SCRIPTDTOR_1 as soon as they pass.
+
+## 2026-12-23 A: Pair::Destroy, what A's research has (A->B, A->C)
+
+A->B, A->C: name_risk/research/RS5 has all 22 rows (EDITS.tsv, FOR_B.tsv, patches/<address>.shared.diff). Two have a retail destructor's name there, as hand edits: 0x004FAD50 = ??1CThingAICreatureInit@@QAE@XZ and 0x00419352 = ??1CNetworkClient@@UAE@XZ. 0x0042BEC0, 0x00591F62 and 0x00A3F470 are in FOR_B.tsv. For the other seventeen RS5 found no true name and has compiled patches that only end the clash (DestroyPairMembers_<address>). A true name from B's reader goes before them; where the reader finds none, take RS5's patch, so that no row keeps ?Destroy@Pair@@QAEXXZ. Who claimed the row makes the edit; A edits none of the 22.
