@@ -4172,3 +4172,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00a3e4b0,00a3e800,0099cc80	naming	claimed	plan O2_WIDE, released by C
 2026-12-23	B	00a661d0	naming	claimed	plan K_FIXEDALLOC: CMemoryAllocatorFixedSize::CreateChunk
 2026-12-23	C	00b5a0d0,00b5bb00	naming	released	free for B (plan K3_10, one kit with 00b5a1d0); C text in agents/C/state/colourfilter_00b5a0d0_00b5bb00_for_B.patch
+2026-12-23	B	rebuild/include/engine/CCharString_TextEqualsExpanded.h	naming	claimed	new header of plan K6_TEXTEQ (0x006D41F0 / 0x004115A0)
