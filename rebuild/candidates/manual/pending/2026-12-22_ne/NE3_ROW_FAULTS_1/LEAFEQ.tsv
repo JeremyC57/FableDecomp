@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+0047eee4	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@	??_C@_17OLAMNCLH@?$AA?4?$AAh?$AAs?$AA?$AA@
+0047eee4	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	??_C@_13EBCNDICG@?$AA?3?$AA?$AA@	??_C@_15ELOONFKJ@?$AA?3?$AA?5?$AA?$AA@
+004804de	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z	??_C@_0BP@GGBPJCFM@PC_RING_PIC_DRAW_FROM_VIEWPORT?$AA@	??_C@_0BK@GBFCAKFI@PC_RING_PIC_SAVE_VIEWPORT?$AA@
+009944a0	??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	??_C@_0BO@MKCKIGDC@CBufferedFileDataOutputStream?$AA@	??_C@_02PCIJFNDE@?$AN?6?$AA@
+0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	__TI2?AUCBBBFileException@@	__TI2?AVCBBBFileException@@
+00cb09a0	?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z	?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z	??_C@_1DE@OLKDJHEA@?$AAA?$AAX?$AAW?$AAa?$AAi?$AAt?$AAD?$AAi?$AAs?$AAp?$AAa?$AAt?$AAc?$AAh?$AAi?$AAn?$AAg?$AAM?$AAe?$AAs@	??_C@_1BE@HIOLCGPK@?$AAA?$AAM?$AAU?$AAn?$AAb?$AAl?$AAo?$AAc?$AAk?$AA?$AA@

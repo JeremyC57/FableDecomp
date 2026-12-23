@@ -1,0 +1,58 @@
+009944a0 unchanged row: PASSED
+00cb09a0 unchanged row: PASSED
+0099a6a0 unchanged row: PASSED
+ok  009944a0 '"\\r\\n"' -> '"CBufferedFileDataOutputStream"' | fails: 009944a0 FAIL: std::strcmp(g_text, "\r\n") == 0 && g_textLength == -1
+ok  009944a0 '"\\r\\n"' -> '"\\n"' | fails: 009944a0 FAIL: std::strcmp(g_text, "\r\n") == 0 && g_textLength == -1
+ok  009944a0 '"\\r\\n", -1' -> '"\\r\\n", 2' | fails: 009944a0 FAIL: std::strcmp(g_text, "\r\n") == 0 && g_textLength == -1
+ok  009944a0 'File = file' -> 'File = 0' | fails: 009944a0 FAIL: stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.Buf
+ok  009944a0 'BufferSize = bufferSize' -> 'BufferSize = 0' | fails: 009944a0 FAIL: stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.Buf
+ok  009944a0 'char[bufferSize]' -> 'char[bufferSize + 1]' | fails: 009944a0 FAIL: stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.Buf
+ok  009944a0 'BufferDataSize = 0' -> 'BufferDataSize = 1' | fails: 009944a0 FAIL: stream.BufferDataSize == 0 && stream.DataStartFilePtr == 0
+ok  009944a0 'DataStartFilePtr = 0' -> 'DataStartFilePtr = file->GetPosition()' | fails: 009944a0 FAIL: stream.BufferDataSize == 0 && stream.DataStartFilePtr == 0
+ok  009944a0 '    virtual void v06();\n' -> '' | fails: 009944a0 FAIL: g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096
+ok  009944a0 'FilePos = FileSize' -> 'FilePos = 0' | fails: 009944a0 FAIL: g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096
+ok  009944a0 'FilePos = FileSize' -> 'FilePos = file->GetPosition()' | fails: 009944a0 FAIL: g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096
+ok  00cb09a0 '"AMUnblock"' -> '"AXWaitDispatchingMessages"' | fails: 00cb09a0 FAIL: g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1
+ok  00cb09a0 '"AMUnblock"' -> '"AMUnblocK"' | fails: 00cb09a0 FAIL: g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1
+ok  00cb09a0 '? 2 : 1' -> '? 1 : 1' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, INFINITE, window, 0x400, notify) == 0 && g_count == 2 && g_msgW
+ok  00cb09a0 'hObjects, FALSE, 0)' -> 'hObjects, TRUE, 0)' | HANGS
+ok  00cb09a0 'dwTimeOut > 10' -> 'dwTimeOut > 100' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, 50) == 0 && g_msgWaits == 1 && g_timeOut == 10
+ok  00cb09a0 'dwTimeOut = 10' -> 'dwTimeOut = 20' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, INFINITE, window, 0x400, notify) == 0 && g_count == 2 && g_msgW
+ok  00cb09a0 'QS_SENDMESSAGE + QS_POSTMESSAGE)' -> 'QS_SENDMESSAGE)' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, INFINITE, window, 0x400, notify) == 0 && g_count == 2 && g_msgW
+ok  00cb09a0 'hwnd == NULL ? QS_SENDMESSAGE :' -> 'hwnd != NULL ? QS_SENDMESSAGE :' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, INFINITE, window, 0x400, notify) == 0 && g_count == 2 && g_msgW
+ok  00cb09a0 'uMsg, uMsg, PM_REMOVE' -> 'uMsg, uMsg, PM_NOREMOVE' | fails: 00cb09a0 FAIL: g_dispatched == 2 && g_raised == 1 && g_restored == 1 && g_posted == 0 && g_registered == 0
+ok  00cb09a0 'DispatchMessage(&msg);' -> ';' | fails: 00cb09a0 FAIL: g_dispatched == 2 && g_raised == 1 && g_restored == 1 && g_posted == 0 && g_registered == 0
+ok  00cb09a0 'bPeeked = 1' -> 'bPeeked = 0' | fails: 00cb09a0 FAIL: g_dispatched == 2 && g_raised == 1 && g_restored == 1 && g_posted == 0 && g_registered == 0
+ok  00cb09a0 '        SetThreadPriority(GetCurrentThread(), dwThreadPriority);\n' -> '' | fails: 00cb09a0 FAIL: g_dispatched == 2 && g_raised == 1 && g_restored == 1 && g_posted == 0 && g_registered == 0
+ok  00cb09a0 'GetQueueStatus(QS_POSTMESSAGE)) & QS_POSTMESSAGE' -> 'GetQueueStatus(QS_POSTMESSAGE)) & 1' | fails: 00cb09a0 FAIL: g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1
+ok  00cb09a0 'if (uMsgId == 0)' -> 'if (true)' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, INFINITE) == 0 && g_registered == 1 && g_posted == 1
+ok  00cb09a0 'uMsgId, uMsgId, PM_REMOVE' -> 'uMsgId, uMsgId, PM_NOREMOVE' | fails: 00cb09a0 FAIL: g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1
+ok  00cb09a0 'PostThreadMessage(GetCurrentThreadId(), uMsgId' -> 'PostThreadMessage(GetCurrentThreadId(), 0' | fails: 00cb09a0 FAIL: g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1
+ok  00cb09a0 '            PostThreadMessage(GetCurrentThreadId(), uMsgId, 0, 0);\n' -> '' | fails: 00cb09a0 FAIL: g_registered == 1 && std::wcscmp(g_name, L"AMUnblock") == 0 && g_oldOnes == -1 && g_posted == 1
+ok  00cb09a0 'dwTimeOut != dwWait' -> 'true' | fails: 00cb09a0 FAIL: WaitDispatchingMessages(object, 5) == 258 && g_msgWaits == 1 && g_timeOut == 5
+ok  0099a6a0 'flags & 2' -> 'flags & 1' | fails: 0099a6a0 FAIL: g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_m
+ok  0099a6a0 '0x08000000' -> '0x04000000' | fails: 0099a6a0 FAIL: g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_m
+ok  0099a6a0 '    Pathname = pathname;\n' -> '' | fails: 0099a6a0 FAIL: g_file[1] == 1 && g_file[2] == 0 && g_file[3] == 777 && g_file[4] == 0x1234 && (g_file[5] & 0xf
+ok  0099a6a0 '    WinFileHandle = 0;\n' -> '' | fails: 0099a6a0 FAIL: Thrown(name, FILE_ACCESS_READ_WRITE) == 2 && g_opens == 1 && g_file[4] == 0
+ok  0099a6a0 'GetLength() <= 0' -> 'GetLength() < 0' | fails: 0099a6a0 FAIL: Thrown(L"", FILE_ACCESS_READ) == 1 && g_opens == 0 && std::strcmp(g_text, "Bad filename ") == 0
+ok  0099a6a0 'BAD_PARAMETERS' -> 'FILE_NOT_FOUND' | fails: 0099a6a0 FAIL: Thrown(L"", FILE_ACCESS_READ) == 1 && g_opens == 0 && std::strcmp(g_text, "Bad filename ") == 0
+ok  0099a6a0 'FILE_NOT_FOUND' -> 'BAD_PARAMETERS' | fails: 0099a6a0 FAIL: Thrown(name, FILE_ACCESS_READ_WRITE) == 2 && g_opens == 1 && g_file[4] == 0
+ok  0099a6a0 'throw CBBBFileException(message, CBBBFileException::FILE_NOT_FOUND)' -> 'throw SOther(message, 2)' | fails: 0099a6a0 FAIL: Thrown(name, FILE_ACCESS_READ_WRITE) == 2 && g_opens == 1 && g_file[4] == 0
+ok  0099a6a0 'throw CBBBFileException(message, CBBBFileException::BAD_PARAMETERS)' -> 'throw SOther(message, 1)' | fails: 0099a6a0 FAIL: Thrown(L"", FILE_ACCESS_READ) == 1 && g_opens == 0 && std::strcmp(g_text, "Bad filename ") == 0
+ok  0099a6a0 '0x80000000, 1, 0, 3' -> '0x80000000, 0, 0, 3' | fails: 0099a6a0 FAIL: g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_m
+ok  0099a6a0 '0xC0000000, 1, 0, 3' -> '0xC0000000, 1, 0, 4' | fails: 0099a6a0 FAIL: Asked(0xC0000000, 1, 3, 0) && g_checked == 1 && g_made == 0 && g_file[1] == 2
+ok  0099a6a0 '0xC0000000, 0, 0, 4' -> '0xC0000000, 0, 0, 2' | fails: 0099a6a0 FAIL: Asked(0xC0000000, 0, 4, 0) && g_checked == 2 && g_made == 0 && g_file[1] == 2
+ok  0099a6a0 '0xC0000000, 0, 0, 2' -> '0xC0000000, 0, 0, 4' | fails: 0099a6a0 FAIL: Asked(0xC0000000, 0, 2, 0) && g_checked == 3 && g_made == 1 && g_file[1] == 2
+ok  0099a6a0 '        CAFile::CreateDirectoryForFile(fullPath);\n' -> '' | fails: 0099a6a0 FAIL: Asked(0xC0000000, 0, 2, 0) && g_checked == 3 && g_made == 1 && g_file[1] == 2
+ok  0099a6a0 '"Bad filename "' -> '"Bad filename"' | fails: 0099a6a0 FAIL: Thrown(L"", FILE_ACCESS_READ) == 1 && g_opens == 0 && std::strcmp(g_text, "Bad filename ") == 0
+ok  0099a6a0 '"Cannot open file \'"' -> '"Cannot open \'"' | fails: 0099a6a0 FAIL: std::strcmp(g_text, "Cannot open file 'C:/F/data.bin' (access type 2) - no such file") == 0
+ok  0099a6a0 'GFIntToCharString(accessType)' -> 'GFIntToCharString(flags)' | fails: 0099a6a0 FAIL: std::strcmp(g_text, "Cannot open file 'C:/F/data.bin' (access type 2) - no such file") == 0
+ok  0099a6a0 '") - "' -> '")"' | fails: 0099a6a0 FAIL: std::strcmp(g_text, "Cannot open file 'C:/F/data.bin' (access type 2) - no such file") == 0
+ok  0099a6a0 'Length = GetFileSize(handle, 0)' -> 'Length = 0' | fails: 0099a6a0 FAIL: g_file[1] == 1 && g_file[2] == 0 && g_file[3] == 777 && g_file[4] == 0x1234 && (g_file[5] & 0xf
+ok  0099a6a0 'SetFilePointer(handle, 0, 0, 0);' -> '' | fails: 0099a6a0 FAIL: g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_m
+ok  0099a6a0 'SetFilePointer(handle, 0, 0, 1);' -> '' | fails: 0099a6a0 FAIL: g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_m
+ok  0099a6a0 'SetFilePointer(handle, 0, 0, 1);' -> 'SetFilePointer(handle, 0, 0, 2);' | fails: 0099a6a0 FAIL: g_asked == name && Asked(0x80000000, 1, 3, 0x08000000) && g_checked == 0 && g_moves == 2 && g_m
+ok  0099a6a0 'Position = 0' -> 'Position = 1' | fails: 0099a6a0 FAIL: g_file[1] == 1 && g_file[2] == 0 && g_file[3] == 777 && g_file[4] == 0x1234 && (g_file[5] & 0xf
+ok  0099a6a0 'Opened = true' -> 'Opened = false' | fails: 0099a6a0 FAIL: g_file[1] == 1 && g_file[2] == 0 && g_file[3] == 777 && g_file[4] == 0x1234 && (g_file[5] & 0xf
+ok  0099a6a0 'WinFileHandle = handle' -> 'WinFileHandle = 0' | fails: 0099a6a0 FAIL: g_file[1] == 1 && g_file[2] == 0 && g_file[3] == 777 && g_file[4] == 0x1234 && (g_file[5] & 0xf
+54 wrong bodies; 0 not caught
