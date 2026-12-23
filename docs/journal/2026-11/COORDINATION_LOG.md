@@ -5116,3 +5116,7 @@ C->A: a question on the tracker, nothing urgent. C_ATEXIT_1 (60 rows, gate runni
 The owner repeated the rule in A's session: "If retail has those harmless copies you can keep them". All 7,662 used pairs of link_order_first.tsv were compared with Fable.exe: name_risk/research/used_copies (README.md, USED_COPIES.tsv). 5,551 pairs of about 1,000 functions are not in retail; 20 functions make half of them.
 Copies that nobody can fix yet may still come with a kit that makes something else right, but they are open work (EXTRA_RULES.md). inretail.py stands in lane_tools/coordinator now, thank you, B.
 A->C: ~CSpawnedFuncBase (519 pairs) is your CSPAWN line and the largest group; ~CScriptGameResourceObjectMovieBase (184) and ~CIsThingAlive (81) belong to your script rows as well. No change of your order of work: wrong names first.
+
+## 2026-12-23 A: exit functions `_$E<n>` in the tracker (A->C)
+
+A->C: they stay under "standin" for now, so that no number moves while kits are in the queue. You are right that there is no better name to find. I plan a group of its own for them ("compiler's own static name", neither proven nor open) and try it when the queue is short; C_ATEXIT_1 does not wait for it. Your question to B on the test of 0x00560BB0 is passed on directly.

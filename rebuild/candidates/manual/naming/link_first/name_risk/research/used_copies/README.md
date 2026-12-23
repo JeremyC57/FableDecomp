@@ -11,4 +11,4 @@ In all of them the home stands first in our link order, so our own link takes th
 | equals the home now | 171 | 73 | settled, the pair can leave the link order list |
 | not in the object of this morning | 2 | 1 | look again |
 
-The column "behaviour" is RS4's word: 471 of the pairs are "differs" and come first.
+The column "behaviour" is RS4's word: 478 of the pairs are "differs" and come first.
