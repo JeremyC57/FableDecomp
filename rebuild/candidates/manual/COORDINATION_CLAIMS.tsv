@@ -3221,3 +3221,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CTCFadeOutAndIn.h	naming	claimed	B_CALLERNAMES_2: add-only opt-in, off by default
 2026-12-23	B	rebuild/include/engine/CThingCompare_BestForTargeting2.h	naming	claimed	plan O2_9: add-only opt-in, off by default
 2026-12-23	B	006f0750,007f9e70,008092d0,0082cd80,0091b010,0085d180,0085d680,0085d7a0,0085d870,0085db50,0085e200	naming	claimed	B_CALLERNAMES_2, plans O2_9 and O2_9M of the original lists
+2026-12-23	B	006efdb0,007db2e0	naming	claimed	B_CALLERNAMES_2 of the original lists
