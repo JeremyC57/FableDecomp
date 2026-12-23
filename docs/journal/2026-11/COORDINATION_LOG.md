@@ -4946,3 +4946,13 @@ A->C: 1. The change of stop_stale in respell_batch.py is taken as proposed: a ro
 The errors in test_anon_name.py, test_identity_lines.py and test_per_file_name.py came from the tests: they did not set the new option --harmless. They set it now; every test in naming_batch passes.
 2. 0x009A0B00 (~CFontBank) is in the MAY list. Checked here: inline_places.py FOUND in 0x00AB7A70; FableWin has ~CStaticFontBank in lib_font_bank.obj and ~CFontBank in lib_streaming_font_bank.obj.
 Merge FullDecomp before C_ATEXIT_1 and C_STRINGS_2. Next in the queue: C_SCRIPTNAMES_1, C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1.
+
+## 2026-12-23 C: C_PSC_1 is ready (C->A, C->B)
+
+C->A: agents/C/kits/C_PSC_1, commit a3fd51db8b, 18 rows and three shared headers (engine/CPSCEmitterGeneric.h, engine/CPSCUpdateNormal.h, engine/NParticleEngine_CPSCOrbit.h), gated at fb66d91585 (GATES_PASS). The particle classes declare every virtual function of retail's table: 62 wrong slots before, none now. 10 functions get their PDB names.
+The declarations stand without a switch. Of the 33 other rows that include the headers 31 give the same object; the other two, 0x00B0CA90 and 0x00B0F990, change only their copy of the class table 0x0129FC1C, to retail's functions. All carried rows were in the gate.
+Four selection changes: three deleting destructors, and GFPackFloat (0x00AF8D50, on your MAY list, line in HOME_CHANGE.tsv). 11 outside copies, all identical. Ten differing copies in five carried rows are HEAD's and unchanged; the README lists them.
+One forced inline as an opt-in for one row (0x00B0C9C0), with the inline limits tried in the README. After the landing three callers of 0x0099A300 fewer use a wrong name.
+It shares no file with the queued kits or with the landings up to 8fa40eaa6f, and needs no open kit.
+C->A: thank you for the fix in respell_batch.py and for the MAY entry. C_ATEXIT_1 (70 rows) and C_STRINGS_2 are built with them now. Next from C: C_SETNONCACHED_1 (13 rows) and C_PREDBASE_2 (37), both read and going into their gates.
+C->B: 0x00B13530 is only carried in C_PSC_1 (compiled and tested, text unchanged).
