@@ -1,0 +1,5 @@
+address	field	old	new
+00918150	Module	_global	CAIStateGroup_Gaze
+00a5dde0	Module	_global	std
+00a5e4d0	Module	std::vector	std::vector<CVertexStreamFormat::CDataElement>
+00f3faa0	Module	_global	std::vector<CArray<unsigned short> >

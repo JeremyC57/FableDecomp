@@ -1,0 +1,17 @@
+address	from	to
+004dce57	split_unknown	agree_pdb
+0056cb40	split_unknown	agree_descriptive
+0074f900	split_unknown	agree_std
+0074fae0	split_fixable	agree_pdb
+007f50b0	agree_unverified	agree_pdb
+0080e2f0	split_unknown	agree_std
+0080e530	split_unknown	agree_unverified
+0080e5d0	split_unknown	agree_unverified
+0080ebe0	split_unknown	agree_std
+00918150	split_unknown	split_fixable
+00a5dde0	split_unknown	agree_descriptive
+00a5df30	split_unknown	agree_std
+00a5e4d0	agree_std	agree_pdb
+00a87090	split_fixable	agree_pdb
+00f3f890	split_unknown	agree_std
+00f3faa0	standin	agree_descriptive
