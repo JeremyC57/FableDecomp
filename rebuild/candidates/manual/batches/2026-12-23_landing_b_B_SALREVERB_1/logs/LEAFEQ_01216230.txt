@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L813 in HEAD, $L858 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CAudioContextEAX@@QAE@XZ -> ??0CSalOpenALReverb@@QAE@XZ
+LEAFEQ_EH map line used: ??3CAudioContextEAX@@SAXPAX@Z -> ??3CCodaObjectBase@@SAXPAX@Z
+LEAFEQ_EH map line used: ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ -> ?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+LEAFEQ_EH map line used: __ehhandler$?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ -> __ehhandler$?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 89 bytes, 2 tied and 0 named sections, 57 bytes, 12 relocations, 4 map lines used)

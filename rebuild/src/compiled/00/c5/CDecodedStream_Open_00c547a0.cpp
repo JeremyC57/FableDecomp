@@ -1,29 +1,24 @@
-// CDecodedStream::Open(const SStreamDesc_00c547a0* desc) -- slot 2: clear the flag byte at +4, take the descriptor's word at +0x58 into +0x220 and initialise the stream; 0 on success, -9 on failure
-// Leaf: ?Open@CDecodedStream@@UAEJPBUSStreamDesc_00c547a0@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C547A0, 35 bytes, thiscall `ret 4`.
-// Identity: slot 2 of the CDecodedStream vtable 0x012B89C4 (the landed PumpBlock 0x00C546E0 is its slot 7, the scalar
-//   deleting destructor 0x00C53AE0 slot 0). The initialiser 0x00C54510 (EH-framed) is unlanded. Descriptive (libpk,
-//   no PDB/RTTI): method, descriptor and field names are not proven.
-// Shape: `Initialise() ? 0 : -9` is `neg al ; sbb eax,eax ; and eax,9 ; add eax,-9`.
-struct SStreamDesc_00c547a0 {
-    unsigned char _pad[0x58];
-    long m_58;                                  // +0x58
-};
+// CSalSwReverb::Create(CSalPlatform*) -- take the mixer of the platform and initialise the reverb; 0 on success, -9 on failure
+// Leaf: ?Create@CSalSwReverb@@UAEHPAVCSalPlatform@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C547A0, 35 bytes, thiscall `ret 4`; slot 1 of the class table 0x012B89C8.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol, in the same slot and with 35 bytes (one source, descriptive line).
+// Callee: CSalSwReverb::Initialize 0x00C54510. The mixer is read inline at +0x58 of the platform.
+// Members: the type record of CSalSwReverb in CODAApiDbg.lib (SalSwReverb.obj), on engine/CSalSwReverb.h.
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATREVERBENGINE_LIFETIME
+#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
+#define FABLE_RETAIL_CHLRVBPARAMS_SETLEVEL_INLINE
+#define FABLE_RETAIL_CSALSWREVERB_MEMBERS
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALPLATFORM_GETMIXER
+#include "rebuild_abi.h"
+#include "engine/CSalPlatform.h"
+#include "engine/CSalSwReverb.h"
 
-class CDecodedStream {                          // vtable 0x012B89C4
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual long Open(const SStreamDesc_00c547a0* desc);   // slot 2
-    bool Initialise();                          // 0x00C54510
-    bool m_04;                                  // +0x04
-    unsigned char _pad05[0x220 - 5];
-    long m_220;                                 // +0x220
-};
 
-long CDecodedStream::Open(const SStreamDesc_00c547a0* desc)
+int CSalSwReverb::Create(CSalPlatform* pPlatform)
 {
-    m_04 = false;
-    m_220 = desc->m_58;
-    return Initialise() ? 0 : -9;
+    m_bActive = false;
+    m_pSystemMixer = pPlatform->GetMixer();
+    return Initialize() ? 0 : -9;
 }

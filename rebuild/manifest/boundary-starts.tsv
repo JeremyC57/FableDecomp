@@ -824,3 +824,4 @@ address	module	name	length	evidence
 00c30ac0	PKCTRList<CLoadMessage>	PKCTRList	18	CX1_PKLIST_2: the only code reference to vftable 0x012B4C30 (PKCTRList<CLoadMessage>); 18 bytes to `ret 4` at 0x00C30AD0; the preceding 0x00C30AB0 ends at 0x00C30AB7, int3 padding to the next start 0x00C30AE0
 00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript	Main	613	B_SPEECH_1: Ego_r.pdb + FableWin.pdb; vftable 0x012F54B4 slot 2; extent = the ret before the padding at the next start 0x00EE9450
 0042a990	CCharString	operator<	39	B_CHARLESS_1: FableWin.pdb; 16-byte boundary after padding that follows the ret of 0x0042A961; extent = the tail jump before the next start 0x0042A9B7; gap line of rebuild/manifest/manifest-gaps.tsv
+00c69840	CFloatReverbConstants	CFloatReverbConstants	37	B_SALREVERB_1: GameCODA SDK 2.10 symbol with the same 37 bytes; starts at a 16-byte boundary after the padding of 0x00C69800 and ends with ret before the padding in front of 0x00C69870

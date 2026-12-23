@@ -1,0 +1,7 @@
+selection	2	2	same
+size	37	37	same
+value	0	0	same
+bytes	f99185f400a80eba875f5772625bb5233a236729	f99185f400a80eba875f5772625bb5233a236729	same
+relocs	1	1	same
+  reloc	+20	type 6	??_7CFloatReverbConstants@@6B@
+IDENTICAL

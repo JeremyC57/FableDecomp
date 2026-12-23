@@ -7,6 +7,9 @@ class CFloatReverbParameters;
 class CHLRvbParams;
 class CFloatReverbParameterTranslator {
 public:
+#ifdef FABLE_RETAIL_CFLOATREVERBPARAMETERTRANSLATOR_CTOR
+ CFloatReverbParameterTranslator();                 // retail opt-in: SDK 2.10 member, 0x00C77770
+#endif
  void Create(CFloatReverbConstants *);
  void Translate(CFloatReverbParameters *,CHLRvbParams *);
 #ifdef FABLE_RETAIL_CFLOATREVERBPARAMETERTRANSLATOR_UPDATEDECAYTIMES

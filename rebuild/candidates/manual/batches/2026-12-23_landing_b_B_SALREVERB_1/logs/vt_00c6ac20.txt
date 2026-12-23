@@ -1,0 +1,5 @@
+00c6ac20.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+GATE2 OK

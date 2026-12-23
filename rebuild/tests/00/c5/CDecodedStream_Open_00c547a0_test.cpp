@@ -1,15 +1,29 @@
-// Test for 0x00C547A0 CDecodedStream::Open: clears +4, copies desc+0x58, 0 when the initialiser succeeds, else -9.
-#include <cstdio>
-struct SDesc { int m_58; };
-struct CStream { bool m_04; int m_220; bool m_initResult;
-    bool Initialise() { return m_initResult; }
-    long Open(const SDesc* d) { m_04 = false; m_220 = d->m_58; return Initialise() ? 0 : -9; } };
+// Behaviour test of 0x00C547A0: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+class CSalPlatform { public: unsigned char m_raw[0x1d8]; };
+class CSalSwReverb {
+public:
+    virtual ~CSalSwReverb() { }
+    virtual int Create(CSalPlatform* pPlatform);
+    unsigned char m_raw[0x820];                          // from +4
+private:
+    bool Initialize();
+};
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+static bool g_result = true; static int g_calls = 0;
+bool CSalSwReverb::Initialize() { ++g_calls; CHECK(m_raw[0] == 0 && *(void**)&m_raw[0x21c] == (void*)&g_calls); return g_result; }
 int main()
 {
-    SDesc d = {77}; CStream s; s.m_04 = true; s.m_220 = 0; s.m_initResult = true;
-    bool ok = s.Open(&d) == 0 && !s.m_04 && s.m_220 == 77;
-    s.m_initResult = false; ok = ok && s.Open(&d) == -9;
-    if (!ok) { std::printf("00c547a0_TEST FAIL\n"); return 1; }
-    std::printf("00c547a0_TEST PASS\n");
+    static CSalPlatform platform; static CSalSwReverb reverb;
+    memset(reverb.m_raw, 0xAB, sizeof(reverb.m_raw));
+    *(void**)&platform.m_raw[0x58] = &g_calls;                                  // m_pMixer
+    CHECK(reverb.CSalSwReverb::Create(&platform) == 0 && g_calls == 1);
+    g_result = false;
+    CHECK(reverb.CSalSwReverb::Create(&platform) == -9 && g_calls == 2);
+    for (int i = 1; i < 0x820; ++i) CHECK((i >= 0x21c && i < 0x220) || reverb.m_raw[i] == 0xAB);
+    if (g_fail) return 1;
+    printf("00c547a0_TEST PASS\n");
     return 0;
 }

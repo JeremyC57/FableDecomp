@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L1816 in HEAD, $L1290 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Initialise@CDecodedStream@@QAE_NXZ -> ?Initialize@CSalSwReverb@@AAE_NXZ
+LEAFEQ_EH map line used: ?g_defaultSourceProperties_012b89f8@@3USSourceProperties@@B -> ?g_defaultSourceProperties_012b89f8@@3U_CENVIRONMENT@@B
+LEAFEQ_EH map line used: __ehhandler$?Initialise@CDecodedStream@@QAE_NXZ -> __ehhandler$?Initialize@CSalSwReverb@@AAE_NXZ
+LEAFEQ_EH other functions in the objects, not compared: 9 in HEAD, 8 in new
+LEAFEQ PASS (--eh: leaf 456 bytes, 2 tied and 0 named sections, 54 bytes, 36 relocations, 3 map lines used)

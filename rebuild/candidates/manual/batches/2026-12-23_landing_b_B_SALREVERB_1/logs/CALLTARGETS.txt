@@ -1,0 +1,2 @@
+stand-in 00c6b050 -> 00c77780 ?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@ | home self ?M@C_00c77780@@QAEXK@Z
+CALLTARGETS B_SALREVERB_1: 159 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 9 funclet rows left out

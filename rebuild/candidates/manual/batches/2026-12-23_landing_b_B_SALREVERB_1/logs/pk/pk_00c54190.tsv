@@ -1,0 +1,24 @@
+# leaf ?Update@CSalSwReverb@@UAEXPBVCCodaEnvironment@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParams@CCodaEnvironment@@QBEABU_CENVIRONMENT@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetLevel@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetLevelLF@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?SetLevelHF@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetLevel@CSalSwReverb@@AAEXH@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?SetLevelHF@CSalSwReverb@@AAEXH@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetLevelLF@CSalSwReverb@@AAEXH@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDecayTime@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDecayHFRatio@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDecayLFRatio@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetReflectionsDelay@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetReverbDelay@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetSize@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDiffusion@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDensity@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetEchoTime@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetEchoDepth@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetModulationTime@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetModulationDepth@CSalSwReverb@@AAEXM@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?SetReflectionsLevel@CSalSwReverb@@AAEXH@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?SetReverbLevel@CSalSwReverb@@AAEXH@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?SetLFReference@CSalSwReverb@@AAEXI@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?SetHFReference@CSalSwReverb@@AAEXI@Z

@@ -1,0 +1,11 @@
+# leaf ?Initialize@CSalSwReverb@@AAE_NXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CReverbConstants@@QAE@XZ
+EQ	EQ	00c53ad0	a,b,c	pickany	7	7	y	y	??1CReverbConstants@@UAE@XZ
+EQ	EQ	00c53ae0	b,c	pickany	31	31	n	y	??_GCReverbConstants@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetLevel@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetLevelLF@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?SetLevelHF@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetReflectionsPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetReverbPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1290
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Initialize@CSalSwReverb@@AAE_NXZ

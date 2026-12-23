@@ -1,0 +1,53 @@
+moves 50 expected 50
+
+MOVE	00c54090	split_unknown	->	agree_descriptive	1	??0CSalSwReverb@@QAE@XZ
+MOVE	00c54100	generated_linkonly	->	agree_descriptive	1	?IsSoftware@CSalSwReverb@@UBE_NXZ
+MOVE	00c54110	split_unknown	->	agree_descriptive	1	??1CSalSwReverb@@UAE@XZ
+MOVE	00c54170	agree_unverified	->	agree_descriptive	1	?Release@CSalSwReverb@@UAEXXZ
+MOVE	00c54510	agree_unverified	->	agree_descriptive	1	?Initialize@CSalSwReverb@@AAE_NXZ
+MOVE	00c54780	standin	->	agree_descriptive	1	??_GCSalSwReverb@@UAEPAXI@Z
+MOVE	00c547a0	standin	->	agree_descriptive	1	?Create@CSalSwReverb@@UAEHPAVCSalPlatform@@@Z
+MOVE	00c69840	-	->	agree_descriptive	1	??0CFloatReverbConstants@@QAE@XZ
+MOVE	00c6a3d0	split_unknown	->	agree_descriptive	1	?Destroy@CFloatReverbDspEngine@@QAEXXZ
+MOVE	00c6a780	split_unknown	->	agree_descriptive	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	00c6abf0	standin	->	agree_descriptive	1	?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z
+MOVE	00c6ac20	split_unknown	->	agree_descriptive	1	??1CSalReverb@@UAE@XZ
+MOVE	00c6ac30	standin	->	agree_descriptive	1	??_GCSalReverb@@UAEPAXI@Z
+MOVE	00c6ac50	split_unknown	->	agree_descriptive	1	??1CSalBaseReverb@@UAE@XZ
+MOVE	00c6ad70	split_unknown	->	agree_descriptive	1	??0CSalBaseReverb@@QAE@XZ
+MOVE	00c6ad90	standin	->	agree_descriptive	1	??_GCSalBaseReverb@@UAEPAXI@Z
+MOVE	00c6adb0	split_unknown	->	agree_descriptive	1	?SetDefaults@CHLRvbParams@@QAEXXZ
+MOVE	00c6ae90	split_unknown	->	agree_descriptive	1	??1CFloatReverbEngine@@QAE@XZ
+MOVE	00c6afc0	standin	->	agree_descriptive	1	??0CFloatReverbEngine@@QAE@XZ
+MOVE	00c71710	agree_unverified	->	agree_descriptive	1	??0CSalOpenALReverb@@QAE@XZ
+MOVE	00c71730	standin	->	agree_descriptive	1	?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z
+MOVE	00c71cd0	standin	->	agree_descriptive	1	??_GCSalOpenALReverb@@UAEPAXI@Z
+MOVE	00c71cf0	split_unknown	->	agree_descriptive	1	??1CSalOpenALReverb@@UAE@XZ
+MOVE	00c77770	split_unknown	->	agree_descriptive	1	??0CFloatReverbParameterTranslator@@QAE@XZ
+MOVE	01216100	standin	->	agree_std	1	??0CSalSwReverb@@QAE@XZ
+MOVE	01216108	-	->	agree_unverified	1	
+MOVE	01216120	standin	->	agree_std	1	??1CSalSwReverb@@UAE@XZ
+MOVE	01216128	-	->	agree_unverified	1	
+MOVE	01216140	agree_unverified	->	agree_std	1	?Initialize@CSalSwReverb@@AAE_NXZ
+MOVE	01216148	-	->	agree_unverified	1	
+MOVE	01216640	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	01216648	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	01216653	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	0121665e	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	0121666c	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	0121667a	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	01216688	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	01216696	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	012166ae	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	012166bc	agree_unverified	->	agree_std	1	??1CFloatReverbDspEngine@@UAE@XZ
+MOVE	012166e0	standin	->	agree_std	1	??1CFloatReverbEngine@@QAE@XZ
+MOVE	012166ee	standin	->	agree_std	1	??1CFloatReverbEngine@@QAE@XZ
+MOVE	012166fc	-	->	agree_unverified	1	
+MOVE	01216710	agree_unverified	->	agree_std	1	??0CFloatReverbEngine@@QAE@XZ
+MOVE	0121671e	-	->	agree_unverified	1	
+MOVE	01216730	agree_unverified	->	agree_std	1	??1CSalOpenALReverb@@UAE@XZ
+MOVE	01216738	-	->	agree_unverified	1	
+MOVE	012b89c4	split_unknown	->	agree_descriptive	1	
+MOVE	012b89c8	split_unknown	->	agree_descriptive	1	
+MOVE	012b95c4	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

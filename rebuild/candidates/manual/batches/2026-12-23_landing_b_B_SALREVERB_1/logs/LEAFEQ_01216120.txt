@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L322 in HEAD, $L1127 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CAIStateGroupMember_00c54110@@QAE@XZ -> ??1CFloatReverbEngine@@QAE@XZ
+LEAFEQ_EH map line used: ??1CAIStateGroupRoot_00c54110@@QAE@XZ -> ??1CSalBaseReverb@@UAE@XZ
+LEAFEQ_EH map line used: ??1CScriptDefinitionManager_00c54110@@QAE@XZ -> ??1CSalSwReverb@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CScriptDefinitionManager_00c54110@@6B@ -> ??_7CSalSwReverb@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CScriptDefinitionManager_00c54110@@QAE@XZ -> __ehhandler$??1CSalSwReverb@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 85 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)

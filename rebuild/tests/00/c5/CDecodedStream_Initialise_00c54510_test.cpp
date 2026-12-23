@@ -1,72 +1,83 @@
-// Behaviour test for CDecodedStream::Initialise 0x00C54510: effect-initialise failure returns false and touches nothing;
-// success copies the default source properties, zeroes both pans, sets room -10000 / LF 0 / HF 0 with their dirty bits,
-// runs the sixteen clamped setters in retail order with retail values, then configures the effect from the block (mode 1).
-#include <cstdio>
-#include <cstring>
-
-struct Vec { float X, Y, Z; };
-struct Format { long size0, size1, rate, channels; Format() : size0(0), size1(0), rate(48000), channels(2) {} };
-struct SourceProps { Vec Position, Velocity; long levels[3]; float values[18]; };
-static const Vec g_zero = { 0.0f, 0.0f, 0.0f };
-static SourceProps g_defaults;
-
-struct Params {
-    unsigned long DirtyFlags; long m_room, m_roomHF, m_roomLF; float m_values[15]; Vec m_reflectionsPan, m_reverbPan; float m_size;
-    void SetReflectionsPan(const Vec& v) { m_reflectionsPan = v; DirtyFlags |= 0x800; }
-    void SetReverbPan(const Vec& v) { m_reverbPan = v; DirtyFlags |= 0x4000; }
-    void SetRoom(long v) { m_room = v; DirtyFlags |= 0x20; }
-    void SetRoomHF(long v) { m_roomHF = v; DirtyFlags |= 0x40; }
-    void SetRoomLF(long v) { m_roomLF = v; DirtyFlags |= 0x80; }
+// Behaviour test of 0x00C54510: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+struct _RVB_VECTOR { float x, y, z; };
+struct _CENVIRONMENT { int m_words[27]; };
+extern const _RVB_VECTOR g_zeroVector_012b89e8; const _RVB_VECTOR g_zeroVector_012b89e8 = { 0.0f, 0.0f, 0.0f };
+extern const _CENVIRONMENT g_defaultSourceProperties_012b89f8;
+const _CENVIRONMENT g_defaultSourceProperties_012b89f8 = { { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 } };
+class CReverbConstants;
+class CHLRvbParams { public:
+    void SetDecayTime(float v);
+    void SetDecayLFRatio(float v);
+    void SetDecayHFRatio(float v);
+    void SetLFReference(float v);
+    void SetHFReference(float v);
+    void SetReflectionsGain(float v);
+    void SetReflectionsDelay(float v);
+    void SetReverbGain(float v);
+    void SetReverbDelay(float v);
+    void SetDiffusion(float v);
+    void SetDensity(float v);
+    void SetEchoTime(float v);
+    void SetEchoDepth(float v);
+    void SetModulationTime(float v);
+    void SetModulationDepth(float v);
+    void SetSize(float v);
 };
-static int g_order[16]; static float g_vals[16]; static int g_n;
-static void Clamped(int id, float v) { if (g_n < 16) { g_order[g_n] = id; g_vals[g_n] = v; } ++g_n; }
-struct Effect {
-    bool initResult; long gotRate, gotChannels; const Params* configured; long mode;
-    Effect() : initResult(true), gotRate(0), gotChannels(0), configured(0), mode(-1) {}
-    bool Initialise(Format* f) { gotRate = f->rate; gotChannels = f->channels; return initResult; }
-    void Configure(const Params* p, long m) { configured = p; mode = m; }
+class CFloatReverbEngine { public: bool Create(CReverbConstants* p); void Commit(CHLRvbParams* p, bool bInitialise); };
+class CSalSwReverb {
+public:
+    unsigned char m_raw[0x824];
+private:
+    bool Initialize();
+    friend int main();
 };
-struct Stream {
-    SourceProps m_properties; Params m_pending; Effect m_effect;
-    Params* GetPendingParameters() { return &m_pending; }
-    bool Initialise()
-    {
-        Format format; format.rate = 44100; format.channels = 4;
-        if (!m_effect.Initialise(&format)) return false;
-        m_properties = g_defaults;
-        GetPendingParameters()->SetReflectionsPan(g_zero);
-        GetPendingParameters()->SetReverbPan(g_zero);
-        GetPendingParameters()->SetRoom(-10000);
-        GetPendingParameters()->SetRoomLF(0);
-        GetPendingParameters()->SetRoomHF(0);
-        Clamped(0x10, 1.0f); Clamped(0x18, 0.5f); Clamped(0x14, 1.0f); Clamped(0x24, 0.0f);
-        Clamped(0x28, 0.02f); Clamped(0x2c, 0.0f); Clamped(0x30, 0.04f); Clamped(0x64, 7.5f);
-        Clamped(0x34, 1.0f); Clamped(0x38, 1.0f); Clamped(0x3c, 0.075f); Clamped(0x40, 0.0f);
-        Clamped(0x44, 0.04f); Clamped(0x48, 0.0f); Clamped(0x1c, 200.0f); Clamped(0x20, 5000.0f);
-        m_effect.Configure(&m_pending, 1);
-        return true;
-    }
-};
+extern "C" void __cdecl CodaFree(void*) { }
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+static void* g_params = 0; static int g_ids[40]; static float g_values[40]; static int g_n = 0;
+static void Hit(void* self, int id, float value) { g_params = self; if (g_n < 40) { g_ids[g_n] = id; g_values[g_n] = value; } ++g_n; }
+void CHLRvbParams::SetDecayTime(float v) { Hit(this, 0x10, v); }
+void CHLRvbParams::SetDecayLFRatio(float v) { Hit(this, 0x14, v); }
+void CHLRvbParams::SetDecayHFRatio(float v) { Hit(this, 0x18, v); }
+void CHLRvbParams::SetLFReference(float v) { Hit(this, 0x1c, v); }
+void CHLRvbParams::SetHFReference(float v) { Hit(this, 0x20, v); }
+void CHLRvbParams::SetReflectionsGain(float v) { Hit(this, 0x24, v); }
+void CHLRvbParams::SetReflectionsDelay(float v) { Hit(this, 0x28, v); }
+void CHLRvbParams::SetReverbGain(float v) { Hit(this, 0x2c, v); }
+void CHLRvbParams::SetReverbDelay(float v) { Hit(this, 0x30, v); }
+void CHLRvbParams::SetDiffusion(float v) { Hit(this, 0x34, v); }
+void CHLRvbParams::SetDensity(float v) { Hit(this, 0x38, v); }
+void CHLRvbParams::SetEchoTime(float v) { Hit(this, 0x3c, v); }
+void CHLRvbParams::SetEchoDepth(float v) { Hit(this, 0x40, v); }
+void CHLRvbParams::SetModulationTime(float v) { Hit(this, 0x44, v); }
+void CHLRvbParams::SetModulationDepth(float v) { Hit(this, 0x48, v); }
+void CHLRvbParams::SetSize(float v) { Hit(this, 0x64, v); }
+static CSalSwReverb g_reverb; static bool g_created = false; static int g_commits = 0;
+bool CFloatReverbEngine::Create(CReverbConstants* p)
+{
+    unsigned int* w = (unsigned int*)p;                                         // m_uiNumOutputs +4, m_uiSamplesPerSecond +8, four sizes
+    CHECK(this == (void*)&g_reverb.m_raw[0x2f8] && w[1] == 4 && w[2] == 44100 && w[3] == 0 && w[4] == 0 && w[5] == 0 && w[6] == 0);
+    return g_created;
+}
+void CFloatReverbEngine::Commit(CHLRvbParams* p, bool bInitialise) { CHECK(p == g_params && bInitialise && g_n == 16); ++g_commits; }
 int main()
 {
-    bool ok = true;
-    std::memset(&g_defaults, 0, sizeof g_defaults); g_defaults.Position.X = 3.0f; g_defaults.levels[1] = -500; g_defaults.values[17] = 2.5f;
-    {
-        Stream s; std::memset(&s.m_properties, 0x11, sizeof s.m_properties); std::memset(&s.m_pending, 0x22, sizeof s.m_pending);
-        s.m_effect.initResult = false; g_n = 0;
-        unsigned char before[sizeof(SourceProps)]; std::memcpy(before, &s.m_properties, sizeof before);
-        ok = ok && !s.Initialise() && s.m_effect.gotRate == 44100 && s.m_effect.gotChannels == 4 && g_n == 0
-                && std::memcmp(before, &s.m_properties, sizeof before) == 0 && s.m_effect.configured == 0;
-    }
-    {
-        Stream s; std::memset(&s.m_pending, 0, sizeof s.m_pending); s.m_pending.DirtyFlags = 0x1; s.m_pending.m_reverbPan.Y = 9.0f;
-        s.m_pending.m_room = 5; g_n = 0;
-        ok = ok && s.Initialise() && std::memcmp(&s.m_properties, &g_defaults, sizeof g_defaults) == 0
-                && s.m_pending.m_reverbPan.Y == 0.0f && s.m_pending.m_room == -10000 && s.m_pending.m_roomLF == 0 && s.m_pending.m_roomHF == 0
-                && s.m_pending.DirtyFlags == (0x1u | 0x800 | 0x4000 | 0x20 | 0x80 | 0x40)
-                && g_n == 16 && g_order[0] == 0x10 && g_order[7] == 0x64 && g_vals[7] == 7.5f && g_order[15] == 0x20 && g_vals[15] == 5000.0f
-                && s.m_effect.configured == &s.m_pending && s.m_effect.mode == 1;
-    }
-    if (ok) std::printf("00c54510_TEST PASS\n"); else std::printf("00c54510_TEST FAIL\n");
-    return ok ? 0 : 1;
+    unsigned char* raw = g_reverb.m_raw; int i;
+    memset(raw, 0xAB, 0x824);
+    CHECK(!g_reverb.Initialize() && g_n == 0 && g_commits == 0);
+    for (i = 0; i < 0x824; ++i) CHECK(raw[i] == 0xAB);                          // no engine: nothing is written
+    g_created = true; *(unsigned int*)&raw[0x290] = 1;
+    CHECK(g_reverb.Initialize() && g_commits == 1 && g_params == (void*)&raw[0x290]);
+    CHECK(memcmp(&raw[0x224], &g_defaultSourceProperties_012b89f8, 0x6c) == 0);
+    CHECK(*(unsigned int*)&raw[0x290] == (1 | 0x20 | 0x40 | 0x80 | 0x800 | 0x4000));
+    CHECK(*(int*)&raw[0x294] == -10000 && *(int*)&raw[0x298] == 0 && *(int*)&raw[0x29c] == 0);
+    for (i = 0x2dc; i < 0x2f4; ++i) CHECK(raw[i] == 0);                         // both pans
+    static const int ids[16] = { 0x10, 0x18, 0x14, 0x24, 0x28, 0x2c, 0x30, 0x64, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x1c, 0x20 };
+    static const float values[16] = { 1.0f, 0.5f, 1.0f, 0.0f, 0.02f, 0.0f, 0.04f, 7.5f, 1.0f, 1.0f, 0.075f, 0.0f, 0.04f, 0.0f, 200.0f, 5000.0f };
+    for (i = 0; i < 16; ++i) CHECK(g_ids[i] == ids[i] && g_values[i] == values[i]);
+    if (g_fail) return 1;
+    printf("00c54510_TEST PASS\n");
+    return 0;
 }

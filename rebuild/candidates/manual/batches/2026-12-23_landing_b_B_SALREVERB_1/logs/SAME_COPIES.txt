@@ -1,0 +1,7 @@
+SAME	0x00C53400 new self (pickany) v 0x00C6B050 (pickany): ??0CHLRvbParams@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C54780 new self (pickany) v 0x00C54110 (pickany): ??_GCSalSwReverb@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C54780 new self (pickany) v 0x01216120 (pickany): ??_GCSalSwReverb@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C71CD0 new self (pickany) v 0x00C71CF0 (pickany): ??_GCSalOpenALReverb@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C71CD0 new self (pickany) v 0x01216730 (pickany): ??_GCSalOpenALReverb@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C69840 new self (pickany) v 0x00C6AFC0 (pickany): ??0CFloatReverbConstants@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C69840 new self (pickany) v 0x01216710 (pickany): ??0CFloatReverbConstants@@QAE@XZ [comdat_cmp IDENTICAL]

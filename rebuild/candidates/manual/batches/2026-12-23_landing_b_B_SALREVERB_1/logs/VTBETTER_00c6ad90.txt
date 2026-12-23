@@ -1,0 +1,4 @@
+  NEW_OK ??_7CCodaObjectBase@@6B@ 012b5868
+  STOP NEW_WRONG ??_7CSalBaseReverb@@6B@: ??_7CSalBaseReverb@@6B@ retail 012b95c4 slots 8 BAD notes 0 | BINDING_BY_KIT 012b95c4: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b95c4 from the landed bindings; stored by the instruction at 00c6ad78 | BAD the address 012b95c4 is no landed class table: only the kit binds 
+  STOP NEW_WRONG ??_7CSalReverb@@6B@: ??_7CSalReverb@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+VTBETTER 00c6ad90 tables compared: HEAD 0 of 0, now 2 of 3; cured or new 1, gone 0, stopping 2

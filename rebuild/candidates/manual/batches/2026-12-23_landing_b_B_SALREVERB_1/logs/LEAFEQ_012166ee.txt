@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L331 in HEAD, $L1067 in new, at section 1 (.text$x) +0xe
+LEAFEQ_EH map line used: ??1CTimerList_00c6ae90@@QAE@XZ -> ??1CFloatReverbDspEngine@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTimerSlot_00c6ae90@@QAE@XZ -> ??1CFloatReverbConstants@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ -> ??1CFloatReverbEngine@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CTimerSlot_00c6ae90@@6B@ -> ??_7CReverbConstants@@6B@
+LEAFEQ_EH map line used: ?Clear@CTimerList_00c6ae90@@QAEXXZ -> ?Destroy@CFloatReverbDspEngine@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ -> __ehhandler$??1CFloatReverbEngine@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 90 bytes, 2 tied and 0 named sections, 82 bytes, 14 relocations, 6 map lines used)

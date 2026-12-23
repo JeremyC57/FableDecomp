@@ -1,20 +1,12 @@
-// CClass_00c6abf0::SetFlagReturnZero_00c6abf0(long) -- stores 0 into the flag byte at +0x4 and returns 0; the argument is not read
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6ABF0, oracle length 9 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov byte ptr [ecx + 4], 0 ; xor eax, eax ; ret 4
-// Tiny-body shape `SetFlagReturnZero` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CClass_00c6abf0 {
-    unsigned char _pad[0x4];
-    unsigned char m_flag;                  // +0x4
-    long SetFlagReturnZero_00c6abf0(long unused);
-};
+// CSalReverb::Create(CSalPlatform*) -- marks the reverb inactive (byte +4) and returns 0 (no error); the platform is not read
+// Leaf: ?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6ABF0, 9 bytes: mov byte ptr [ecx+4],0 ; xor eax,eax ; ret 4. Slot 1 of the vftables 0x012B95A8 (CSalReverb)
+//   and 0x012B95C4 (CSalBaseReverb), inherited in the second.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, and both base tables there hold it.
+#include "engine/CSalOpenALReverb.h"
 
-long CClass_00c6abf0::SetFlagReturnZero_00c6abf0(long)
+int CSalReverb::Create(CSalPlatform*)
 {
-    m_flag = 0;
+    m_bActive = false;
     return 0;
 }

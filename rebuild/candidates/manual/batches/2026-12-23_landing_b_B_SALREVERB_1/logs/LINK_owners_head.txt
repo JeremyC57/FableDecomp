@@ -1,0 +1,14 @@
+rc=145 LNK2005/LNK1169 lines=13
+00c6ac50.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c6ac20.obj
+00c6ad90.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c6ac30.obj
+00c71cd0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c6ac30.obj
+01215100.obj : error LNK2005: "public: int __thiscall CSalPlatform::CreateReverb(class CSalReverb * *)" (?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z) already defined in 00c3e640.obj
+01216100.obj : error LNK2005: "public: __thiscall CAIStateGroupBase_00c54090::CAIStateGroupBase_00c54090(void)" (??0CAIStateGroupBase_00c54090@@QAE@XZ) already defined in 00c54090.obj
+01216120.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager_00c54110::~CScriptDefinitionManager_00c54110(void)" (??1CScriptDefinitionManager_00c54110@@QAE@XZ) already defined in 00c54110.obj
+01216140.obj : error LNK2005: "public: bool __thiscall CDecodedStream::Initialise(void)" (?Initialise@CDecodedStream@@QAE_NXZ) already defined in 00c54510.obj
+01216230.obj : error LNK2005: "public: virtual class CSalBaseReverb * __thiscall CSalOpenAL::CreateReverb(void)" (?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ) already defined in 00c55f00.obj
+012166e0.obj : error LNK2005: "public: __thiscall CVsyncCallbackTimer_00c6ae90::~CVsyncCallbackTimer_00c6ae90(void)" (??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ) already defined in 00c6ae90.obj
+012166ee.obj : error LNK2005: "public: __thiscall CVsyncCallbackTimer_00c6ae90::~CVsyncCallbackTimer_00c6ae90(void)" (??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ) already defined in 00c6ae90.obj
+01216710.obj : error LNK2005: "public: __thiscall CSoundOutput00c6afc0::CSoundOutput00c6afc0(void)" (??0CSoundOutput00c6afc0@@QAE@XZ) already defined in 00c6afc0.obj
+01216730.obj : error LNK2005: "public: __thiscall CAudioContextEAX::~CAudioContextEAX(void)" (??1CAudioContextEAX@@QAE@XZ) already defined in 00c71cf0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_SALREVERB_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

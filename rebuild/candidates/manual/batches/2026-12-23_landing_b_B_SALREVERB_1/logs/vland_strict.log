@@ -1,0 +1,88 @@
+addr       parity           behav  name
+00c69840   RELOCATION_MATCH PASS   CFloatReverbConstants
+00c54090   RELOCATION_MATCH PASS   CSalSwReverb
+00c54170   RELOCATION_MATCH PASS   Release
+00c546e0   WARN RELOC_NAME: ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBM@Z -> 00c58520 labelled 'CUnprovenAudioBuffer_00C591F0::RouteFloat4'
+00c546e0   RELOCATION_MATCH PASS   Process
+00c55f00   RELOCATION_MATCH PASS   CreateReverb
+00c6ac50   RELOCATION_MATCH PASS   ~CSalBaseReverb
+00c6af50   MATCH            PASS   Process
+00c71710   RELOCATION_MATCH PASS   CSalOpenALReverb
+00c71820   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71820   RELOCATION_MATCH PASS   Release
+01215100   RELOCATION_MATCH PASS   Unwind@01215100
+01216140   RELOCATION_MATCH PASS   Unwind@01216140
+012166ee   RELOCATION_MATCH PASS   Unwind@012166ee
+00c71cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 13
+  00c69840 RELOCATION_MATCH CFloatReverbConstants::??0CFloatReverbConstants@@QAE@XZ
+  00c54090 RELOCATION_MATCH CSalSwReverb::??0CSalSwReverb@@QAE@XZ
+  00c54170 RELOCATION_MATCH CSalSwReverb::?Release@CSalSwReverb@@UAEXXZ
+  00c546e0 RELOCATION_MATCH CSalSwReverb::?Process@CSalSwReverb@@UAEXXZ
+  00c55f00 RELOCATION_MATCH CSalOpenAL::?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+  00c6ac50 RELOCATION_MATCH CSalBaseReverb::??1CSalBaseReverb@@UAE@XZ
+  00c6af50 MATCH CFloatReverbEngine::?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z
+  00c71710 RELOCATION_MATCH CSalOpenALReverb::??0CSalOpenALReverb@@QAE@XZ
+  00c71820 RELOCATION_MATCH CSalOpenALReverb::?Release@CSalOpenALReverb@@UAEXXZ
+  01215100 RELOCATION_MATCH _global::?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+  01216140 RELOCATION_MATCH _global::?Initialize@CSalSwReverb@@AAE_NXZ
+  012166ee RELOCATION_MATCH _global::??1CFloatReverbEngine@@QAE@XZ
+  00c71cd0 RELOCATION_MATCH CSalOpenALReverb::??_GCSalOpenALReverb@@UAEPAXI@Z
+addr       parity           behav  name
+00c3e640   WARN STANDIN_LEAF ?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z (catalog CAIStateGroupBase::CAIStateGroupBase::InitializeRendererAndStateGroup; names another function)
+00c3e640   RELOCATION_MATCH PASS   InitializeRendererAndStateGroup
+00c54100   MATCH            PASS   IsSoftware
+00c54190   RELOCATION_MATCH PASS   Update
+00c54780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c6abf0   MATCH            PASS   Create
+00c6adb0   RELOCATION_MATCH PASS   SetDefaults
+00c6afc0   RELOCATION_MATCH PASS   CFloatReverbEngine
+00c71730   MATCH            PASS   Create
+00c71cf0   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c71cf0   RELOCATION_MATCH PASS   ~CSalOpenALReverb
+01216100   RELOCATION_MATCH PASS   Unwind@01216100
+01216230   RELOCATION_MATCH PASS   Unwind@01216230
+01216710   RELOCATION_MATCH PASS   Unwind@01216710
+
+WINS: 12
+  00c3e640 RELOCATION_MATCH CAIStateGroupBase::?CreateReverb@CSalPlatform@@QAEHPAPAVCSalReverb@@@Z
+  00c54100 MATCH CSalSwReverb::?IsSoftware@CSalSwReverb@@UBE_NXZ
+  00c54190 RELOCATION_MATCH CSalSwReverb::?Update@CSalSwReverb@@UAEXPBVCCodaEnvironment@@@Z
+  00c54780 RELOCATION_MATCH CSalSwReverb::??_GCSalSwReverb@@UAEPAXI@Z
+  00c6abf0 MATCH CSalReverb::?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z
+  00c6adb0 RELOCATION_MATCH CHLRvbParams::?SetDefaults@CHLRvbParams@@QAEXXZ
+  00c6afc0 RELOCATION_MATCH CFloatReverbEngine::??0CFloatReverbEngine@@QAE@XZ
+  00c71730 MATCH CSalOpenALReverb::?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z
+  00c71cf0 RELOCATION_MATCH CSalOpenALReverb::??1CSalOpenALReverb@@UAE@XZ
+  01216100 RELOCATION_MATCH _global::??0CSalSwReverb@@QAE@XZ
+  01216230 RELOCATION_MATCH _global::?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+  01216710 RELOCATION_MATCH _global::??0CFloatReverbEngine@@QAE@XZ
+addr       parity           behav  name
+00c53400   MATCH            PASS   CHLRvbParams
+00c54110   RELOCATION_MATCH PASS   ~CSalSwReverb
+00c54510   RELOCATION_MATCH PASS   Initialize
+00c547a0   RELOCATION_MATCH PASS   Create
+00c6ac20   RELOCATION_MATCH PASS   ~CSalReverb
+00c6ae90   RELOCATION_MATCH PASS   ~CFloatReverbEngine
+00c6b050   WARN RELOC_NAME: ?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z -> 00c77780 labelled '_global::SetMember_dword0x28_00c77780'
+00c6b050   RELOCATION_MATCH PASS   Create
+00c71750   MATCH            PASS   GetFrame
+00c77770   MATCH            PASS   CFloatReverbParameterTranslator
+01216120   RELOCATION_MATCH PASS   Unwind@01216120
+012166e0   RELOCATION_MATCH PASS   Unwind@012166e0
+01216730   RELOCATION_MATCH PASS   Unwind@01216730
+
+WINS: 12
+  00c53400 MATCH CHLRvbParams::??0CHLRvbParams@@QAE@XZ
+  00c54110 RELOCATION_MATCH CSalSwReverb::??1CSalSwReverb@@UAE@XZ
+  00c54510 RELOCATION_MATCH CSalSwReverb::?Initialize@CSalSwReverb@@AAE_NXZ
+  00c547a0 RELOCATION_MATCH CSalSwReverb::?Create@CSalSwReverb@@UAEHPAVCSalPlatform@@@Z
+  00c6ac20 RELOCATION_MATCH CSalReverb::??1CSalReverb@@UAE@XZ
+  00c6ae90 RELOCATION_MATCH CFloatReverbEngine::??1CFloatReverbEngine@@QAE@XZ
+  00c6b050 RELOCATION_MATCH CFloatReverbEngine::?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z
+  00c71750 MATCH CSalOpenALReverb::?GetFrame@CSalOpenALReverb@@UAEXPAF@Z
+  00c77770 MATCH CFloatReverbParameterTranslator::??0CFloatReverbParameterTranslator@@QAE@XZ
+  01216120 RELOCATION_MATCH _global::??1CSalSwReverb@@UAE@XZ
+  012166e0 RELOCATION_MATCH _global::??1CFloatReverbEngine@@QAE@XZ
+  01216730 RELOCATION_MATCH _global::??1CSalOpenALReverb@@UAE@XZ

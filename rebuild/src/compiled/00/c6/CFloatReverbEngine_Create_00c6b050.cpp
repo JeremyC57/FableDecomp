@@ -2,10 +2,12 @@
 // Flags: none
 // CFloatReverbEngine::Create [0x00C6B050] -- fill default reverb buffer lengths, configure the translator/DSP engine, and commit the default high-level parameters.
 // Grade: RELOCATION_MATCH -- retail_asm via existing shared FtoL;490bytes,19exact relocations.
+// Callee 0x00C6ADB0 is CHLRvbParams::SetDefaults, a void member; the constructor of CHLRvbParams is empty (home 0x00C53400) and makes no call here.
 // Leaf: ?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z
 // Retail: Fable.exe TLC @0x00C6B050,490bytes,ret4.
 // Retail-asm: existing shared libpk/FtoL.h at 0x00C6B08E, 0x00C6B0CF, 0x00C6B10A, 0x00C6B14B, 0x00C6B1A2, 0x00C6B212; bare `fistp dword ptr [esp+10h]`. Current per-site C++/intrinsic ladder: rounding_ladder/RESULTS.json,336forms plus12actual member-store forms (rounding_member/RESULTS.json),none emitted it.
 #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CHLRVBPARAMS_INLINE_CTOR
 #include "engine/CFloatReverbEngine.h"
 #include "engine/CHLRvbParams.h"
 #include "libpk/FtoL.h"
@@ -43,6 +45,7 @@ bool CFloatReverbEngine::Create(CReverbConstants* pConsts)
     m_Translator.Create(&m_RvbConsts);
     bool bCreated=m_DspEngine.Create(&m_RvbConsts);
     CHLRvbParams params;
+    params.SetDefaults();
     m_Translator.Translate(&m_RvbParams,&params);
     CReverbDspEngine* pEngine=&m_DspEngine;
     pEngine->Commit(&m_RvbParams,true);

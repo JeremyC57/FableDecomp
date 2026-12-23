@@ -173,6 +173,11 @@ public:
  // (0x00C6E937 `mov ecx,[0x0143BC2C] ; mov eax,[ecx+1BCh]`). Declaration with inline body only: no layout change.
  unsigned int GetSWOutputChannels()const{return m_nSWOutputChannels;}
 #endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_GETMIXER
+ // Retail opt-in (row 0x00C547A0; default off): SDK 2.10 inline ?GetMixer@CSalPlatform@@QBEPAVCSalMixer@@XZ (SalSwReverb.obj, pick-any). Retail reads
+ // +0x58 inline there and has no copy of its own.
+ CSalMixer* GetMixer()const{return m_pMixer;}
+#endif
 private:
 #ifdef FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
  // SDK private CreateSwVoices; native00c3f800/caller00c3fca9 proves bool in this fork.

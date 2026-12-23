@@ -1,30 +1,21 @@
-// CAIStateGroupBase_00c54090::CAIStateGroupBase_00c54090() -- EH-framed constructor: out-of-line base constructor (@ 0x00C6AD70), own vtable, the member at +0x2f8 built out of line (@ 0x00C6AFC0)
-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C6AD70 ??0CAudioContextBase@@QAE@XZ (was ??0CAIStateGroupRoot_00c54090@@QAE@XZ); 0x00C6AFC0 ??0CSoundOutput00c6afc0@@QAE@XZ (was ??0CAIStateGroupMember_00c54090@@QAE@XZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C54090, oracle length 77 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; lea ecx,[esi+2F8h] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset vtable ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// The polymorphic base is constructed out of line on `this` (its destructor is non-trivial: EH
-// state 0 once it exists), the derived vtable (0x012B89C8) is stored and the member at +0x2f8 is
-// default-constructed out of line. `this` is kept in the frame for the unwind funclet. The class
-// comes from the manifest label; the base and member are descriptive.
-struct CAudioContextBase {                 // out-of-line constructor and destructor
-    virtual void v00();
-    unsigned char _body[0x2f4];
-    CAudioContextBase();                   // 0x00C6AD70
-    ~CAudioContextBase();
-};
+// CSalSwReverb::CSalSwReverb() -- the software reverb: base constructor, class table, reverb engine
+// Leaf: ??0CSalSwReverb@@QAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C54090, 77 bytes, thiscall, EH-framed, returns `this`. Stores the class table 0x012B89C8.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol (one source, descriptive line). The landed CSalPlatform::CreateReverb 0x00C3E640 calls it under this name.
+// Callees: CSalBaseReverb::CSalBaseReverb 0x00C6AD70, CFloatReverbEngine::CFloatReverbEngine 0x00C6AFC0 for the member at +0x2F8.
+// Retail makes no call for the member at +0x290: the constructor of CHLRvbParams is empty (0x00C53400).
+// TU: VC7.1 emits the class table, the deleting destructor 0x00C54780 and the copy 0x00C53400 here (Option S: both rows include this source).
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATREVERBENGINE_LIFETIME
+#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
+#define FABLE_RETAIL_CHLRVBPARAMS_SETLEVEL_INLINE
+#define FABLE_RETAIL_CSALSWREVERB_MEMBERS
+#define FABLE_RETAIL_CHLRVBPARAMS_INLINE_CTOR
+#define FABLE_RETAIL_CSALBASEREVERB_CTOR
+#include "rebuild_abi.h"
+#include "engine/CSalSwReverb.h"
 
-struct CSoundOutput00c6afc0 {               // +0x2f8
-    unsigned char _body[4];
-    CSoundOutput00c6afc0();                 // 0x00C6AFC0
-    ~CSoundOutput00c6afc0();
-};
-
-struct CAIStateGroupBase_00c54090 : CAudioContextBase {   // vtable 0x012B89C8
-    CSoundOutput00c6afc0 m_member;          // +0x2f8
-    CAIStateGroupBase_00c54090();
-};
-
-CAIStateGroupBase_00c54090::CAIStateGroupBase_00c54090()
-    : m_member()
+CSalSwReverb::CSalSwReverb()
 {
 }

@@ -1,0 +1,43 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14248 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 677 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @FableSub_c54170@4
+orphan check: preprocessor cache 721 hits, 28 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 677 hits (72 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CAIStateGroupBase_00c54090@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAudioContextBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAudioContextEAX@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundOutput00c6afc0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundRecord00c77770@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAIStateGroupMember_00c54110@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAIStateGroupRoot_00c54110@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAudioContextBase_00c71cf0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAudioContextEAX@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptDefinitionManager_00c54110@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTimerList_00c6ae90@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAIStateGroupBase_00c54090@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAudioContextEAX@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CScriptDefinitionManager_00c54110@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTimerSlot_00c6ae90@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6ac20@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c6ac50@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c71cf0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSimpleMemoryPool_vtbl@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeCameraAngle@CEngine2@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CTimerList_00c6ae90@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DisableReverb@CAudioContextEAX@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c54110@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CDecodedStream@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C_00c77770@@QAEPAU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PumpBlock@CDecodedStream@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnTrue_00c54100@T@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetCapacity@@YIPAVCSimpleMemoryPool@@PAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaults@CReverbSettings00c6adb0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlagReturnZero_00c6abf0@CClass_00c6abf0@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlagReturnZero_00c71730@CClass_00c71730@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPosition@C3DSoundSource@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVelocity@C3DSoundSource@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_defaultSourceProperties_012b89f8@@3USSourceProperties@@B: 0 landed objects define or reference it, 0 not cleared
+  @FableSub_c54170@4: 0 landed objects define or reference it, 0 not cleared

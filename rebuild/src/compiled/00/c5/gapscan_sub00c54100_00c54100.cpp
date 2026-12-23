@@ -1,9 +1,11 @@
-// Leaf: ?ReturnTrue_00c54100@T@@QAE_NXZ
-// Name: ReturnTrue_00c54100 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnTrue) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns true. __fastcall this=ecx.
-struct T { bool ReturnTrue_00c54100(); };
-bool T::ReturnTrue_00c54100() { return true; }
+// CSalSwReverb::IsSoftware() const -- true
+// Leaf: ?IsSoftware@CSalSwReverb@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C54100, `mov al,1 ; ret`; slot 3 of the class table 0x012B89C8.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol, in the same slot (one source, descriptive line).
+#include "rebuild_abi.h"
+#include "engine/CSalSwReverb.h"
+
+bool CSalSwReverb::IsSoftware() const
+{
+    return true;
+}

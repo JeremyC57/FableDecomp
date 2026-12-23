@@ -46948,7 +46948,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c53260	Initialise	CDirectSoundDevice	unknown	undefined	0		0	yes	accepted									
 00c53310	Uninitialise	CDirectSoundDevice_00c53310	__thiscall	void	1	CSurface *	1	yes	accepted									
 00c53340	sub_00c53340	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c53400	sub_00c53400	_gapscan	unknown	undefined	0		0			discovered	boundary							
+00c53400	CHLRvbParams	CHLRvbParams	unknown	undefined	0		0			discovered	boundary							
 00c53410	sub_00c53410	_gapscan	unknown	undefined	0		0			discovered	boundary							
 00c53420	sub_00c53420	_gapscan	unknown	undefined	0		0			discovered	boundary							
 00c53430	sub_00c53430	_gapscan	unknown	undefined	0		0			discovered	boundary							
@@ -46972,19 +46972,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c53ae0	ScalarDeletingDestructor	CVtable_012b89c4	unknown	undefined	0		0			discovered	gapscan							
 00c53b10	Pow10	_global	unknown	undefined	0		0	yes	accepted									
 00c53b60	MillibelsToAmplitude_00c53b60	_global	unknown	undefined	0		0	yes	accepted									
-00c53d50	SetPosition	C3DSoundSource	__thiscall	void	3	CSubtitleRenderer *,C2DBoxF *,C2DBoxF *	1	yes	accepted									
-00c53e40	SetVelocity	C3DSoundSource	__thiscall	void	3	CSubtitleRenderer *,C2DBoxF *,C2DBoxF *	1	yes	accepted									
-00c54090	CAIStateGroupBase_00c54090	_unattributed	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
+00c53d50	SetReflectionsPan	CSalSwReverb	__thiscall	void	3	CSubtitleRenderer *,C2DBoxF *,C2DBoxF *	1	yes	accepted									
+00c53e40	SetReverbPan	CSalSwReverb	__thiscall	void	3	CSubtitleRenderer *,C2DBoxF *,C2DBoxF *	1	yes	accepted									
+00c54090	CSalSwReverb	CSalSwReverb	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
 00c540e0	AddSwInput	CSalReverb	unknown	undefined	0		0			discovered	gapscan							
 00c540f0	GetFrame	CSalBaseReverb	unknown	undefined	0		0			discovered	gapscan							
-00c54100	sub_00c54100	_global	unknown	undefined	0		0			discovered	gapscan							
-00c54110	~CScriptDefinitionManager_00c54110	_unattributed	__thiscall	void	1	CScriptDefinitionManager *	1	yes	accepted									
-00c54170	vfunc_2	CVtable_012b89c8	__thiscall	void	1	CEngine *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CEngine_ChangeCameraAngle_00c54170.cpp
-00c54190	SetProperties	CDecodedStream	unknown	undefined	0		0	yes	accepted									
-00c54510	Initialise	CDecodedStream	unknown	undefined	0		0	yes	accepted									
-00c546e0	PumpBlock	CDecodedStream	unknown	undefined	0		0	yes	accepted									
-00c54780	vfunc_0	CVtable_012b89c8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c54780.cpp
-00c547a0	Open	CDecodedStream	unknown	undefined	0		0			discovered	gapscan							
+00c54100	IsSoftware	CSalSwReverb	unknown	undefined	0		0			discovered	gapscan							
+00c54110	~CSalSwReverb	CSalSwReverb	__thiscall	void	1	CScriptDefinitionManager *	1	yes	accepted									
+00c54170	Release	CSalSwReverb	__thiscall	void	1	CEngine *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CEngine_ChangeCameraAngle_00c54170.cpp
+00c54190	Update	CSalSwReverb	unknown	undefined	0		0	yes	accepted									
+00c54510	Initialize	CSalSwReverb	unknown	undefined	0		0	yes	accepted									
+00c546e0	Process	CSalSwReverb	unknown	undefined	0		0	yes	accepted									
+00c54780	`scalar deleting destructor'	CSalSwReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_vectordeletingdestructor_00c54780.cpp
+00c547a0	Create	CSalSwReverb	unknown	undefined	0		0			discovered	gapscan							
 00c547d0	Audio_MixStereoSamples	_global	unknown	undefined	0		0	yes	accepted									
 00c54a80	Pow10_00c54a80	_global	unknown	undefined	0		0	yes	accepted									
 00c54ae0	sal_levelToGain	_global	unknown	undefined	0		0	yes	accepted									
@@ -47041,7 +47041,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c55cd0	CSalOpenAL	CSalOpenAL	__thiscall	undefined	1	pair<NParticleEngine::EPSCType,NParticleEngine::CComponentInstance> *	0	yes	accepted									
 00c55d70	SetHeadroom	CSalOpenAL	unknown	undefined	0		0			discovered	gapscan							
 00c55da0	FindDefaultAudioDevice	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
-00c55f00	Create_C3DAnimationUtil_00c55f00	_global	unknown	undefined	0		0	yes	accepted									
+00c55f00	CreateReverb	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55f60	EAXGet	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c55fe0	ProcessStart	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
 00c56020	ProcessEnd	CSalOpenAL	unknown	undefined	0		0	yes	accepted									
@@ -47505,24 +47505,24 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6a9f0	`scalar deleting destructor'	CFloatReverbDspEngine	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6a9f0.cpp
 00c6aa10	mmxMixUnaligned	_global	unknown	undefined	0		0	yes	accepted									
 00c6aae0	mmxMixFadeUnaligned	_global	unknown	undefined	0		0	yes	accepted									
-00c6abf0	SetFlagReturnZero_00c6abf0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00c6abf0	Create	CSalReverb	unknown	undefined	0		0			discovered	gapscan							
 00c6ac00	Release	CSalReverb	unknown	undefined	0		0			discovered	gapscan							
 00c6ac10	IsSoftware	CSalReverb	unknown	undefined	0		0			discovered	gapscan							
-00c6ac20	SetMemberConst_00c6ac20	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c6ac20.cpp
-00c6ac30	vfunc_0	CVtable_012b95a8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp
-00c6ac50	SetMemberConst_00c6ac50	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c6ac50.cpp
+00c6ac20	~CSalReverb	CSalReverb	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c6ac20.cpp
+00c6ac30	`scalar deleting destructor'	CSalReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp
+00c6ac50	~CSalBaseReverb	CSalBaseReverb	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CBase_CBase_00c6ac50.cpp
 00c6ac60	MixSourceMono	CSalBaseReverb	__thiscall	void	1	CTCCarryable *	1	yes	accepted									
 00c6ac90	MixBlockRamped	CSoundMixer	__thiscall	void	2	CTCCarrying *,void *	1	yes	accepted									
 00c6acc0	MixSourceDiscreteMultichannel	CSalBaseReverb	unknown	undefined	0		0	yes	accepted									
 00c6ad10	MixSourceDiscreteMultichannelFade	CSalBaseReverb	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
-00c6ad70	CAudioContextBase	CAudioContextBase	__thiscall	void	2	CSimpleMemoryPool *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CSimpleMemoryPool_SetCapacity_00c6ad70.cpp
-00c6ad90	vfunc_0	CVtable_012b95c4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
-00c6adb0	SetDefaults	CReverbSettings00c6adb0	__thiscall	undefined	1	C3DDummyObject *	0	yes	accepted									
-00c6ae90	~CVsyncCallbackTimer_00c6ae90	_unattributed	__thiscall	undefined	1	CVsyncCallbackTimer *	0	yes	accepted									
+00c6ad70	CSalBaseReverb	CSalBaseReverb	__thiscall	void	2	CSimpleMemoryPool *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CSimpleMemoryPool_SetCapacity_00c6ad70.cpp
+00c6ad90	`scalar deleting destructor'	CSalBaseReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
+00c6adb0	SetDefaults	CHLRvbParams	__thiscall	undefined	1	C3DDummyObject *	0	yes	accepted									
+00c6ae90	~CFloatReverbEngine	CFloatReverbEngine	__thiscall	undefined	1	CVsyncCallbackTimer *	0	yes	accepted									
 00c6aef0	Commit	CFloatReverbEngine	unknown	undefined	0		0	yes	accepted									
-00c6af50	UpdateProgress	CStreamProgressMonitor	unknown	undefined	0		0	yes	accepted									
-00c6afc0	CSoundOutput00c6afc0	CSoundOutput00c6afc0	__thiscall	undefined	1	C3DMeshMaterial *	0	yes	accepted									
-00c6b050	CTCHeroStats::InitializeAudioEffects	CTCHeroStats	unknown	undefined	0		0	yes	accepted									
+00c6af50	Process	CFloatReverbEngine	unknown	undefined	0		0	yes	accepted									
+00c6afc0	CFloatReverbEngine	CFloatReverbEngine	__thiscall	undefined	1	C3DMeshMaterial *	0	yes	accepted									
+00c6b050	Create	CFloatReverbEngine	unknown	undefined	0		0	yes	accepted									
 00c6b240	FtoL	_global	__cdecl	long	1	float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\global_FtoL_00c6b240.cpp
 00c6b260	salFrameFloatToInt	_global	unknown	undefined	0		0	yes	accepted									
 00c6b3a0	salFrameIntToFloat	_global	unknown	undefined	0		0	yes	accepted									
@@ -47635,14 +47635,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c716c0	~CSalSysMixerCtrl	CSalSysMixerCtrl	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\global_AudioMixerHandleClose_00c716c0.cpp
 00c716c6	waveOutGetDevCapsA	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
 00c716cc	waveOutMessage	WINMM.DLL	unknown	undefined	0		0			discovered	boundary							
-00c71710	CAudioContextEAX	CAudioContextEAX	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00c71730	SetFlagReturnZero_00c71730	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00c71710	CSalOpenALReverb	CSalOpenALReverb	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00c71730	Create	CSalOpenALReverb	unknown	undefined	0		0			discovered	gapscan							
 00c71740	Process	CSalOpenALReverb	unknown	undefined	0		0			discovered	gapscan							
-00c71750	WriteOutput	CAudioContextEAX	unknown	undefined	0		0	yes	accepted									
-00c71820	DisableReverb	CAudioContextEAX	unknown	undefined	0		0			discovered	gapscan							
+00c71750	GetFrame	CSalOpenALReverb	unknown	undefined	0		0	yes	accepted									
+00c71820	Release	CSalOpenALReverb	unknown	undefined	0		0			discovered	gapscan							
 00c71870	Update	CSalOpenALReverb	unknown	undefined	0		0			discovered	gapscan							
-00c71cd0	vfunc_0	CVtable_012bedf4	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
-00c71cf0	~CAudioContextEAX	CAudioContextEAX	unknown	undefined	0		0	yes	accepted									
+00c71cd0	`scalar deleting destructor'	CSalOpenALReverb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
+00c71cf0	~CSalOpenALReverb	CSalOpenALReverb	unknown	undefined	0		0	yes	accepted									
 00c71e00	GetPlayCursor	CSalOpenALVoice	unknown	undefined	0		0			discovered	gapscan							
 00c71e10	sub_00c71e10	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c71e90	sub_00c71e90	_gapscan	unknown	undefined	0		0			discovered	gapscan							
@@ -47777,7 +47777,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c77650	`scalar deleting destructor'	CReverbDspEngine	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_vectordeletingdestructor_00c77650.cpp
 00c77690	Pow10_00c77690	_global	unknown	undefined	0		0	yes	accepted									
 00c77700	mBToLinear	_global	unknown	undefined	0		0	yes	accepted									
-00c77770	Clear	CGameEventPackage	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\Clear_Clear_00c77770.cpp
+00c77770	CFloatReverbParameterTranslator	CFloatReverbParameterTranslator	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\Clear_Clear_00c77770.cpp
 00c77780	SetMember_dword0x28_00c77780	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\AddExclusiveObserver_AddExclusiveObserver_00c77780.cpp
 00c77800	CAudioChannel_SetupAudioFilter	_global	unknown	undefined	0		0	yes	accepted									
 00c77ae0	UpdateReflectionsOutputGain	CFloatReverbParameterTranslator	unknown	undefined	0		0	yes	accepted									
@@ -58991,3 +58991,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00418f47	boost::scoped_ptr<CWorld>::get	boost::scoped_ptr<CWorld>	unknown	undefined	0		0			discovered	function_partition							
 00564b80	boost::scoped_ptr<LHNetworkLib::LHHttp2>::get	boost::scoped_ptr<LHNetworkLib::LHHttp2>	unknown	undefined	0		0			discovered	function_partition							
 0042a990	CCharString::operator<	CCharString	unknown	undefined	0		0			discovered	function_partition							
+00c69840	CFloatReverbConstants::CFloatReverbConstants	CFloatReverbConstants	unknown	undefined	0		0			discovered	function_partition							

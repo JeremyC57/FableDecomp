@@ -6,7 +6,11 @@ class CSalPlatform;
 // Retail omits the later SDK's CCodaObject list base on this mix-only hierarchy.
 class CSalReverb:public CCodaObjectBase {
 public:
+#ifdef FABLE_RETAIL_CSALREVERB_INLINE_DTOR       // opt-in, row 0x00C6AC50: expanded there, no call and no store of the table 0x012B95A8
+ virtual ~CSalReverb() { }
+#else
  virtual ~CSalReverb();
+#endif
  virtual int Create(CSalPlatform*);
  virtual void Release();
  virtual bool IsSoftware()const;
@@ -28,6 +32,9 @@ public:
  void MixSourceDiscreteMultichannel(const short*,unsigned int,unsigned short);
  void MixSourceDiscreteMultichannelFade(const short*,unsigned int,unsigned short,short);
 #endif
+#ifdef FABLE_RETAIL_CSALBASEREVERB_CTOR         // opt-in, row 0x00C71710: declaration only
+ CSalBaseReverb();                              // 0x00C6AD70
+#endif
  virtual ~CSalBaseReverb();
  virtual void GetFrame(short*);
 protected:
@@ -43,6 +50,9 @@ protected:
 // Layout: native ctor00c71710 adds no data; factory allocates0x220 bytes.
 class CSalOpenALReverb:public CSalBaseReverb {
 public:
+#ifdef FABLE_RETAIL_CSALOPENALREVERB_CTOR       // opt-in, row 0x00C71710
+ CSalOpenALReverb();                            // 0x00C71710
+#endif
  virtual ~CSalOpenALReverb();
  virtual int Create(CSalPlatform*);
  virtual void Release();

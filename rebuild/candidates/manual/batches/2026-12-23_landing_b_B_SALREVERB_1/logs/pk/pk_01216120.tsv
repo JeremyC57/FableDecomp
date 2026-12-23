@@ -1,0 +1,4 @@
+# leaf ??1CSalSwReverb@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1127
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalSwReverb@@UAE@XZ
+EQ	EQ	00c54780	b,c	pickany	30	30	n	y	??_GCSalSwReverb@@UAEPAXI@Z

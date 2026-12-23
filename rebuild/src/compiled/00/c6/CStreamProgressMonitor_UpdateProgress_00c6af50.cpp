@@ -1,38 +1,26 @@
-// CStreamProgressMonitor::UpdateProgress(void*, bool, void*, long) -- forwards a progress step to the embedded handler and accumulates the stall count, failing once it exceeds twice the limit
-// Leaf: UpdateProgress
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6AF50, 112 bytes; default /O2 TU, no frame, `ret 10h`.
-// Label correction: the catalog row "CTCHeroStats::UpdateEventProgress" is propagated; the body has nothing to do
-// with CTCHeroStats (this is a library object of the 0xC3xxxx-0xC6xxxx block with a polymorphic member at +0x28C
-// and two counters at +0x524 / +0x528; its only caller is 0x00C54759). Class and member names are descriptive.
-// Callee: the embedded handler's vtable slot 2 (+0x08) with the four arguments.
-// Shape: the handler's verdict stays in al: when it accepted the step and `quiet` is false, the step size is added
-// to the running count and a count above `2 * limit` returns false; otherwise the count resets; in every other
-// case the handler's verdict is returned.
-struct CProgressHandler {
-    virtual void v00();
-    virtual void v01();
-    virtual bool Step(void* source, bool quiet, void* context, long amount);  // slot 2 (+0x08)
-};
+// CFloatReverbEngine::Process(void*, bool, void**, unsigned int) -- run the DSP engine; false when it fails or when the input has been silent for twice the decay time
+// Leaf: ?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AF50, 112 bytes, thiscall `ret 10h`.
+// Name: GameCODA SDK 2.10 CODAApi.lib FloatReverbEngine.obj defines the symbol (one source, descriptive line). Its only caller is CSalSwReverb::Process 0x00C546E0, as in the SDK.
+// Callee: slot 2 of the DSP engine at +0x28C, CReverbDspEngine::Process.
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+#define FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
+#define FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
+#define FABLE_RETAIL_CREVERBCONSTANTS_INLINE_CTOR
+#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
+#define FABLE_RETAIL_CFLOATREVERBENGINE_LIFETIME
+#include "engine/CFloatReverbEngine.h"
 
-struct CStreamProgressMonitor {
-    unsigned char    _pad_0x000[0x28C];
-    CProgressHandler m_handler;                      // +0x28C
-    unsigned char    _pad_0x290[0x294];
-    long             m_limit;                        // +0x524
-    long             m_count;                        // +0x528
-
-    bool UpdateProgress(void* source, bool quiet, void* context, long amount);
-};
-
-bool CStreamProgressMonitor::UpdateProgress(void* source, bool quiet, void* context, long amount)
+bool CFloatReverbEngine::Process(void* pvInput, bool bInputValid, void** ppvOutput, unsigned int uiNumSamples)
 {
-    bool accepted = m_handler.Step(source, quiet, context, amount);
-    if (accepted && !quiet) {
-        m_count += amount;
-        if (m_count > m_limit * 2)
+    bool bResult = m_DspEngine.Process(pvInput, bInputValid, ppvOutput, uiNumSamples);
+    if (bResult && !bInputValid) {
+        m_iSamplesSinceInputInvalid += uiNumSamples;
+        if (m_iSamplesSinceInputInvalid > m_iDecayTimeSamples * 2)
             return false;
     } else {
-        m_count = 0;
+        m_iSamplesSinceInputInvalid = 0;
     }
-    return accepted;
+    return bResult;
 }

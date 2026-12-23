@@ -1,0 +1,6 @@
+# leaf ??_GCSalSwReverb@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c53400	b,c	pickany	3	3	n	n	??0CHLRvbParams@@QAE@XZ
+EQ_AMBIG	EQ	00c54090	b,c	strong	77	77	n	n	??0CSalSwReverb@@QAE@XZ
+EQ_AMBIG	NEQ	01216100	c	strong	77	8	n	n	??0CSalSwReverb@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1135
+EQ	EQ	01216108	a2	static	10	-	n	n	__ehhandler$??0CSalSwReverb@@QAE@XZ

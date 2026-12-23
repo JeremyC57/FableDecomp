@@ -1,0 +1,4 @@
+# leaf ?SetVelocity@C3DSoundSource@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??9C3DVector@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetVelocity@C3DSoundSource@@QBE?AVC3DVector@@XZ

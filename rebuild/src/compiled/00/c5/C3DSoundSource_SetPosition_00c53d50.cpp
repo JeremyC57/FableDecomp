@@ -1,35 +1,27 @@
-// C3DSoundSource::SetPosition(const C3DVector& position) -- when the position changes, store it, mirror it into the pending-parameter block (+0x2dc) and raise the position dirty bit (0x800)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C53D50, 144 bytes; `ret 4`. No callees.
-// Label: the catalog's "CSubtitleRenderer::SetVWindowsForDeprecatedDrawInterface" is propagated: CSubtitleRenderer is
-//        0x128 bytes (Ego_r.pdb) and the real method takes two C2DBoxF; this body sits in the audio module
-//        (0x00C53B60 decibels-to-amplitude) and updates a 3D vector with a dirty-flag word. Class and member names are descriptive.
-// Leaf: SetPosition
-// Shape: the current position comes from an inline by-value getter (x stays on the FPU, y/z are copied to the frame);
-//        `!=` is the inline three-term C3DVector compare (`fucompp ; test ah,44h ; jp`).
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) { }
-    bool operator!=(const C3DVector& o) const { return X != o.X || Y != o.Y || Z != o.Z; }
-};
-struct C3DSoundSource {
-    unsigned char _pad000[0x224];
-    C3DVector     Position;                        // +0x224
-    C3DVector     Velocity;                        // +0x230
-    unsigned char _pad23c[0x54];
-    unsigned long DirtyFlags;                      // +0x290
-    unsigned char _pad294[0x48];
-    C3DVector     PendingPosition;                 // +0x2dc
-    C3DVector     PendingVelocity;                 // +0x2e8
-    C3DVector GetPosition() const { return Position; }
-    void SetPosition(const C3DVector& position);
-};
+// CSalSwReverb::SetReflectionsPan(const CVECTOR*) -- a changed vector goes to the environment (+0x224) and to the reverb parameters (+0x2DC, flag 0x800)
+// Leaf: ?SetReflectionsPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C53D50, 144 bytes, thiscall `ret 4`, no callees.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj has the private member with 144 bytes (one source, descriptive line); Update 0x00C54190 calls it first, as there.
+// Members: the type record of CSalSwReverb in CODAApiDbg.lib (SalSwReverb.obj), on engine/CSalSwReverb.h.
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATREVERBENGINE_LIFETIME
+#define FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
+#define FABLE_RETAIL_CFLOATREVERBENGINE_COMMIT
+#define FABLE_RETAIL_CREVERBCONSTANTS_INLINE_CTOR
+#define FABLE_RETAIL_CHLRVBPARAMS_SETTERS
+#define FABLE_RETAIL_CHLRVBPARAMS_SETLEVEL_INLINE
+#define FABLE_RETAIL_CHLRVBPARAMS_SETPAN_INLINE
+#define FABLE_RETAIL_CSALSWREVERB_MEMBERS
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaVector.h"
+#include "engine/CSalSwReverb.h"
 
-void C3DSoundSource::SetPosition(const C3DVector& position)
+void CSalSwReverb::SetReflectionsPan(const CVECTOR* pvPan)
 {
-    if (position != GetPosition()) {
-        Position = position;
-        PendingPosition = position;
-        DirtyFlags |= 0x800;
+    const CCodaVector v = m_params.vReflectionsPan;
+    if (pvPan->x != v.x || pvPan->y != v.y || pvPan->z != v.z) {
+        m_params.vReflectionsPan = *pvPan;
+        m_reverbParams.SetReflectionsPan((const _RVB_VECTOR&)*pvPan);
     }
 }

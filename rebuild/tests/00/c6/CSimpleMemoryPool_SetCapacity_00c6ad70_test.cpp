@@ -1,19 +1,46 @@
-
+// Behaviour test of 0x00C6AD70: links with the row's object, the callees are supplied here.
 #include <stdio.h>
-class CSimpleMemoryPool { public: void* vtbl; char pad[0x21c-4]; unsigned long capacity; };
-static void* dummy_vtbl;
-static CSimpleMemoryPool* SetCapacity_model(CSimpleMemoryPool* self){
-    self->vtbl=&dummy_vtbl;
-    self->capacity=(((unsigned long)self)+0x1b)&0xfffffff0;
-    return self;
-}
-int main(){
-    CSimpleMemoryPool p; p.vtbl=0; p.capacity=0;
-    CSimpleMemoryPool* r=SetCapacity_model(&p);
-    unsigned long expect=(((unsigned long)&p)+0x1b)&0xfffffff0;
-    if(r!=&p){printf("FAIL ret\n");return 1;}
-    if(p.vtbl!=&dummy_vtbl){printf("FAIL vtbl\n");return 1;}
-    if(p.capacity!=expect){printf("FAIL cap\n");return 1;}
+#include <string.h>
+class CSalPlatform; class CCodaEnvironment;
+class CSalReverb {                                       // the slots of the class table in retail order; both constructors come from the row's unit
+public:
+    CSalReverb();
+    virtual ~CSalReverb();
+    virtual int Create(CSalPlatform*);
+    virtual void Release();
+    virtual bool IsSoftware() const;
+    virtual void AddSwInput(const int*);
+    virtual void Update(const CCodaEnvironment*) { }
+    virtual void Process() { }
+};
+class CSalBaseReverb : public CSalReverb { public: CSalBaseReverb(); virtual ~CSalBaseReverb(); virtual void GetFrame(short*); };
+inline void* operator new(unsigned int, void* p) { return p; }
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+static unsigned char* Raw(void* p, int offset) { return (unsigned char*)p + offset; }
+static void* g_base = 0; static void* g_root = 0; static void* g_freed = 0;
+CSalReverb::~CSalReverb() { g_root = this; }
+CSalBaseReverb::~CSalBaseReverb() { g_base = this; }
+int CSalReverb::Create(CSalPlatform*) { return 11; }
+void CSalReverb::Release() { }
+bool CSalReverb::IsSoftware() const { return true; }
+void CSalReverb::AddSwInput(const int*) { }
+void CSalBaseReverb::GetFrame(short* p) { p[0] = 7; }
+extern "C" void __cdecl CodaFree(void* p) { g_freed = p; }
+int main()
+{
+    static double block[0x240 / 8]; short frame = 0;
+    for (int shift = 0; shift < 16; shift += 4) {
+        unsigned char* at = Raw(block, shift);
+        memset(block, 0xAB, sizeof(block));
+        CSalBaseReverb* p = ::new (at) CSalBaseReverb;
+        unsigned long mix = *(unsigned long*)(at + 0x21c);
+        CHECK(p == (void*)at && (mix & 15) == 0 && mix >= (unsigned long)at + 12 && mix < (unsigned long)at + 28);   // the first 16-byte boundary from +0x0C on
+        for (int i = 4; i < 0x21c; ++i) CHECK(at[i] == 0xAB);
+        p->GetFrame(&frame);
+        CHECK(p->Create(0) == 11 && p->IsSoftware() && frame == 7);
+    }
+    if (g_fail) return 1;
     printf("OK_00c6ad70\n");
     return 0;
 }

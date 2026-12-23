@@ -1,0 +1,4 @@
+# leaf ?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z  source_a=yes  
+EQ	EQ	00c53400	b,c	pickany	3	3	n	n	??0CHLRvbParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDecayTime@CHLRvbParams@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z

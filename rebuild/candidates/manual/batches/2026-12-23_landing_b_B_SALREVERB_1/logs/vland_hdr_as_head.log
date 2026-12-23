@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00c53d50   MATCH            PASS   SetReflectionsPan
+00c6ad70   RELOCATION_MATCH PASS   CSalBaseReverb
+
+WINS: 2
+  00c53d50 MATCH CSalSwReverb::?SetReflectionsPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z
+  00c6ad70 RELOCATION_MATCH CSalBaseReverb::??0CSalBaseReverb@@QAE@XZ
+addr       parity           behav  name
+00c53e40   MATCH            PASS   SetReverbPan
+00c6ad90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c53e40 MATCH CSalSwReverb::?SetReverbPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z
+  00c6ad90 RELOCATION_MATCH CSalBaseReverb::??_GCSalBaseReverb@@UAEPAXI@Z
+addr       parity           behav  name
+00c6ac30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c71cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00c6ac30 RELOCATION_MATCH CSalReverb::??_GCSalReverb@@UAEPAXI@Z
+  00c71cd0 RELOCATION_MATCH CSalOpenALReverb::??_GCSalOpenALReverb@@UAEPAXI@Z

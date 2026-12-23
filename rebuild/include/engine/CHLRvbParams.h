@@ -8,7 +8,15 @@ class CHLRvbParams {
  friend class CFloatReverbParameterTranslator;
 #endif
 public:
+#ifdef FABLE_RETAIL_CHLRVBPARAMS_INLINE_CTOR
+ // Retail opt-in (rows 0x00C54090, 0x00C6ADB0, 0x00C6B050; default off). Retail's constructor is empty: its copy 0x00C53400 is `mov eax,ecx ; ret`, and
+ // CSalSwReverb's constructor 0x00C54090 makes no call for its member at +0x290 (0x00C540AD calls 0x00C6AD70 for the base, 0x00C540C6 calls 0x00C6AFC0
+ // for the member at +0x2F8). The defaults, which SDK 2.10 sets in the constructor, are the void member 0x00C6ADB0 here (it returns with this+0x58 in eax).
+ CHLRvbParams() {}
+ void SetDefaults();                                // descriptive name
+#else
  CHLRvbParams();
+#endif
 private:
  unsigned int m_uiUpdateFlags; // +0x0
  int m_iLevel; // +0x4

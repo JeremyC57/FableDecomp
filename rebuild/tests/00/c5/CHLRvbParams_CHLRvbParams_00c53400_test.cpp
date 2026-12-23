@@ -1,52 +1,57 @@
-// 00c53400 CHLRvbParams::CHLRvbParams
-// Self-contained: exact production source and complete shared original class.
-#include <assert.h>
+// Behaviour test of 0x00C53400: links with the row's object, the callees are supplied here.
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
-#include <new>
-// 00c53400 CHLRvbParams::CHLRvbParams
-// Leaf: ??0CHLRvbParams@@QAE@XZ
-// Flags: none
-// Retail empty constructor; SDK 2.10 initializes defaults instead. See NAMING_EVIDENCE.md.
-#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
-#include "engine/CHLRvbParams.h"
-
-CHLRvbParams::CHLRvbParams()
-{
-}
-
+class CSalPlatform; class CCodaEnvironment;
+class CSalReverb {                                       // the slots of the class table in retail order
+public:
+    virtual ~CSalReverb() { }
+    virtual int Create(CSalPlatform*) { return 1; }
+    virtual void Release() { }
+    virtual bool IsSoftware() const { return false; }
+    virtual void AddSwInput(const int*);
+    virtual void Update(const CCodaEnvironment*) { }
+    virtual void Process() { }
+    virtual void GetFrame(short*) { }
+};
+void CSalReverb::AddSwInput(const int*) { }
+class CSalBaseReverb : public CSalReverb { public: CSalBaseReverb(); virtual ~CSalBaseReverb(); virtual void GetFrame(short*); };
+class CFloatReverbEngine { public: CFloatReverbEngine(); ~CFloatReverbEngine(); };
+class CSalSwReverb : public CSalBaseReverb {
+public:
+    CSalSwReverb();
+    virtual ~CSalSwReverb();
+    virtual int Create(CSalPlatform*);
+    virtual void Release();
+    virtual bool IsSoftware() const;
+    virtual void Update(const CCodaEnvironment*);
+    virtual void Process();
+};
+void CSalBaseReverb::GetFrame(short*) { }
+int CSalSwReverb::Create(CSalPlatform*) { return 11; }
+void CSalSwReverb::Release() { }
+bool CSalSwReverb::IsSoftware() const { return true; }
+void CSalSwReverb::Update(const CCodaEnvironment*) { }
+void CSalSwReverb::Process() { }
+inline void* operator new(unsigned int, void* p) { return p; }
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+static unsigned char* Raw(void* p, int offset) { return (unsigned char*)p + offset; }
+static int g_step = 0;
+static void* g_base = 0; static void* g_engine = 0; static void* g_destroyed = 0; static void* g_freed = 0;
+CSalBaseReverb::CSalBaseReverb() { g_base = this; CHECK(++g_step == 1); }
+CSalBaseReverb::~CSalBaseReverb() { }
+CSalSwReverb::~CSalSwReverb() { g_destroyed = this; }
+CFloatReverbEngine::CFloatReverbEngine() { g_engine = this; CHECK(++g_step == 2); }
+CFloatReverbEngine::~CFloatReverbEngine() { }
+extern "C" void __cdecl CodaFree(void* p) { g_freed = p; }
+class CHLRvbParams { public: CHLRvbParams(); unsigned char m_raw[0x68]; };
 int main()
 {
-    assert(sizeof(CHLRvbParams) == 104);
-    assert(sizeof(_RVB_VECTOR) == 12);
-    unsigned int cases = 0;
-    for (unsigned int pattern = 0; pattern != 256; ++pattern) {
-        // Global operator new supplies real object alignment; the 16-byte prefix preserves it.
-        unsigned char* storage = static_cast<unsigned char*>(::operator new(sizeof(CHLRvbParams) + 32));
-        memset(storage, pattern, sizeof(CHLRvbParams) + 32);
-        unsigned char before[sizeof(CHLRvbParams) + 32];
-        memcpy(before, storage, sizeof(before));
-        CHLRvbParams* object = new (storage + 16) CHLRvbParams;
-        assert(static_cast<void*>(object) == static_cast<void*>(storage + 16));
-        // Inspect object representation through unsigned char, never an indeterminate scalar member.
-        assert(memcmp(storage, before, sizeof(before)) == 0);
-        if (pattern == 0)
-            assert(object->GetDecayTime() == 0.0f);
-        object->~CHLRvbParams();
-        assert(memcmp(storage, before, sizeof(before)) == 0);
-        ::operator delete(storage);
-        ++cases;
-    }
-    { CHLRvbParams normal; assert(sizeof(normal) == 104); }
-    for (unsigned int count = 0; count != 65; ++count) {
-        CHLRvbParams* objects = new CHLRvbParams[count];
-        if (count > 1)
-            assert(reinterpret_cast<unsigned char*>(objects + 1) - reinterpret_cast<unsigned char*>(objects) == 104);
-        delete[] objects;
-        ++cases;
-    }
-    assert(cases == 321);
-    puts("00c53400_TEST PASS");
+    static unsigned char block[0x68];
+    memset(block, 0xAB, sizeof(block));
+    CHECK(::new (block) CHLRvbParams == (void*)block && g_step == 0);
+    for (int i = 0; i < 0x68; ++i) CHECK(block[i] == 0xAB);                     // an empty constructor: nothing is written
+    if (g_fail) return 1;
+    printf("00c53400_TEST PASS\n");
     return 0;
 }

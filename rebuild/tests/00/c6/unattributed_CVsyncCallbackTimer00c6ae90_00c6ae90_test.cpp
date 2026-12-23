@@ -1,10 +1,18 @@
-#include <cstdio>
-static int g_c = 0, g_d = 0; struct Sl { virtual void v() {} ~Sl() {} }; struct Li { unsigned char b[4]; void C() { ++g_c; } ~Li() { ++g_d; } }; struct X { unsigned char p[0x234]; Sl s; unsigned char q[0x54]; Li l; ~X() { l.C(); } };
-static bool Check() { { X* x = new X; delete x; } return g_c == 1 && g_d == 1; }
-
+// Behaviour test of 0x00C6AE90: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+class CFloatReverbDspEngine { public: virtual ~CFloatReverbDspEngine(); void Destroy(); };
+class CFloatReverbEngine { public: ~CFloatReverbEngine(); unsigned char m_raw[0x52c]; };
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+static int g_step = 0; static double g_block[0x530 / 8];
+void CFloatReverbDspEngine::Destroy() { CHECK(++g_step == 1 && this == (void*)((unsigned char*)g_block + 0x28c)); }
+CFloatReverbDspEngine::~CFloatReverbDspEngine() { CHECK(++g_step == 2 && this == (void*)((unsigned char*)g_block + 0x28c)); }
 int main()
 {
-    if (!Check()) { std::printf("00c6ae90_TEST FAIL\n"); return 1; }
-    std::printf("00c6ae90_TEST PASS\n");
+    ((CFloatReverbEngine*)g_block)->~CFloatReverbEngine();
+    CHECK(g_step == 2);
+    if (g_fail) return 1;
+    printf("00c6ae90_TEST PASS\n");
     return 0;
 }

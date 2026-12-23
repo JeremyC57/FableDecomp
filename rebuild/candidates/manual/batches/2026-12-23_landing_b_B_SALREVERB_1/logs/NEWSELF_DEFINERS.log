@@ -1,0 +1,34 @@
+orphan check: 30 symbols to census (--symbols)
+orphan check: 23484 landed candidate objects
+orphan check: preprocessor cache 23725 hits, 468 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 23475 hits (709 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ??0CFloatReverbConstants@@QAE@XZ: 53 landed objects define or reference it, 53 not cleared
+  ??0CFloatReverbEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFloatReverbParameterTranslator@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CHLRvbParams@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSalBaseReverb@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSalOpenALReverb@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSalSwReverb@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFloatReverbEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalBaseReverb@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalOpenALReverb@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalReverb@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSalSwReverb@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalBaseReverb@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalOpenALReverb@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalReverb@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSalSwReverb@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalSwReverb@@UAEHPAVCSalPlatform@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFrame@CSalOpenALReverb@@UAEXPAF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialize@CSalSwReverb@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsSoftware@CSalSwReverb@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Process@CSalSwReverb@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalOpenALReverb@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalSwReverb@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaults@CHLRvbParams@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetReflectionsPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CSalSwReverb@@UAEXPBVCCodaEnvironment@@@Z: 0 landed objects define or reference it, 0 not cleared

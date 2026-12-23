@@ -1,0 +1,7 @@
+??0CReverbConstants@@QAE@XZ
+?GetPendingParameters@CDecodedStream@@QAEPAVCHLRvbParams@@XZ
+?SetLevel@CHLRvbParams@@QAEXH@Z
+?SetLevelHF@CHLRvbParams@@QAEXH@Z
+?SetLevelLF@CHLRvbParams@@QAEXH@Z
+?SetReflectionsPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z
+?SetReverbPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z

@@ -1,10 +1,7 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c54110(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c54110();
-    if (flags & 1) CodaFree(this);
-    return this;
-}
+// CSalSwReverb::`scalar deleting destructor'(unsigned int) -- ~CSalSwReverb 0x00C54110, then the GameCODA free hook 0x00C3C370 when bit 0 of the flags is set; returns this
+// Leaf: ??_GCSalSwReverb@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C54780, thiscall, `ret 4`; slot 0 of the vftable 0x012B89C8, its only reference.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj has the symbol, in slot 0 of the class's table (one source, descriptive line).
+// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
+#include "../src/compiled/00/c5/unattributed_CAIStateGroupBase00c54090_00c54090.cpp"

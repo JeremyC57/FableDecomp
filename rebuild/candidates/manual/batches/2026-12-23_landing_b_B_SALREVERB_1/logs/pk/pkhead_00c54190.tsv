@@ -1,0 +1,22 @@
+# leaf ?SetProperties@CDecodedStream@@UAEXPBUSSourceUpdate@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetLevel@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetLevelLF@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?SetLevelHF@CHLRvbParams@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetRoom@CDecodedStream@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?SetRoomHF@CDecodedStream@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetRoomLF@CDecodedStream@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDecayTime@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDecayHFRatio@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDecayLFRatio@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?SetReflections@CDecodedStream@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetReflectionsDelay@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?SetReverb@CDecodedStream@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetReverbDelay@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetEnvironmentSize@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDiffusion@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetDensity@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetEchoTime@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetEchoDepth@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetModulationTime@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetModulationDepth@CDecodedStream@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?SetLFReference@CDecodedStream@@QAEXK@Z
