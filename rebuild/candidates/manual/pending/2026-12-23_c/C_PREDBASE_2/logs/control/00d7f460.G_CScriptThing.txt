@@ -1,0 +1,94 @@
+??_GCScriptThing@@UAEPAXI@Z
+object new.obj, home 0x004AB170, copy 30 bytes, 70 states
+  flags 0, no block: no call | home: the same
+  flags 0, count 1: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  flags 0, count 2: no call | home: the same
+  flags 0, count 7: no call | home: the same
+  flags 0, count 0: no call | home: the same
+  flags 1, no block: operator delete 0x30000 | home: the same
+  flags 1, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x30000 | home: the same
+  flags 1, count 2: operator delete 0x30000 | home: the same
+  flags 1, count 7: operator delete 0x30000 | home: the same
+  flags 1, count 0: operator delete 0x30000 | home: the same
+  flags 2, no block: no call | home: the same
+  flags 2, count 1: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  flags 2, count 2: no call | home: the same
+  flags 2, count 7: no call | home: the same
+  flags 2, count 0: no call | home: the same
+  70 of 70 states the same; copy: 11 of 11 instructions ran
+  home: 28 of 28 instructions ran
+Control: one change at a time, first state that reports it
+  0x00 push esi                         taken out                                flags 0, no block
+  0x01 mov esi, ecx                     taken out                                flags 0, no block
+  0x01 mov esi, ecx                     register eax                             flags 0, no block
+  0x01 mov esi, ecx                     register edx                             flags 0, no block
+  0x01 mov esi, ecx                     register ebx                             flags 0, no block
+  0x01 mov esi, ecx                     register esi                             flags 0, no block
+  0x01 mov esi, ecx                     register edi                             flags 0, no block
+  0x03 call 0xb04aa840                  taken out                                flags 0, no block
+  0x03 call 0xb04aa840                  target ??3@YAXPAX@Z                      flags 0, no block
+  0x03 call 0xb04aa840                  target ??1CBaseClass@@UAE@XZ             flags 0, no block
+  0x03 call 0xb04aa840                  target ??1CBaseObject@@MAE@XZ            flags 0, no block
+  0x03 call 0xb04aa840                  target ??0CBaseObject@@IAE@XZ            flags 0, no block
+  0x03 call 0xb04aa840                  target ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ flags 0, no block
+  0x03 call 0xb04aa840                  target ??1CScriptGameResourceObjectMovieBase@@UAE@XZ flags 0, no block
+  0x08 test byte ptr [esp + 8], 1       taken out                                flags 0, count 2
+  0x08 test byte ptr [esp + 8], 1       offset +4                                flags 1, no block
+  0x08 test byte ptr [esp + 8], 1       offset -4                                flags 1, no block
+  0x08 test byte ptr [esp + 8], 1       offset +1                                flags 1, no block
+  0x08 test byte ptr [esp + 8], 1       offset -1                                flags 0, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 0                           flags 1, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 1                           flags 2, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 2                           flags 4, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 3                           flags 8, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 4                           flags 16, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 5                           flags 32, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 6                           flags 64, no block
+  0x08 test byte ptr [esp + 8], 1       constant bit 7                           flags 128, no block
+  0x0d je 0x18                          taken out                                flags 0, no block
+  0x0d je 0x18                          branch turned                            flags 0, no block
+  0x0d je 0x18                          branch always                            flags 1, no block
+  0x0d je 0x18                          branch lands 1 instruction late          flags 0, no block
+  0x0f push esi                         taken out                                flags 1, no block
+  0x10 call 0xb0bfe9bc                  taken out                                flags 1, no block
+  0x10 call 0xb0bfe9bc                  target ??1CBaseClass@@UAE@XZ             flags 1, no block
+  0x10 call 0xb0bfe9bc                  target ??1CBaseObject@@MAE@XZ            flags 1, no block
+  0x10 call 0xb0bfe9bc                  target ??0CBaseObject@@IAE@XZ            flags 1, no block
+  0x10 call 0xb0bfe9bc                  target ??1CScriptThing@@UAE@XZ           flags 1, no block
+  0x10 call 0xb0bfe9bc                  target ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ flags 1, no block
+  0x10 call 0xb0bfe9bc                  target ??1CScriptGameResourceObjectMovieBase@@UAE@XZ flags 1, no block
+  0x15 add esp, 4                       taken out                                flags 1, no block
+  0x15 add esp, 4                       constant bit 0                           flags 1, no block
+  0x15 add esp, 4                       constant bit 1                           flags 1, no block
+  0x15 add esp, 4                       constant bit 2                           flags 1, no block
+  0x15 add esp, 4                       constant bit 3                           flags 1, no block
+  0x15 add esp, 4                       constant bit 4                           flags 1, no block
+  0x15 add esp, 4                       constant bit 5                           flags 1, no block
+  0x15 add esp, 4                       constant bit 6                           flags 1, no block
+  0x15 add esp, 4                       constant bit 7                           flags 1, no block
+  0x18 mov eax, esi                     taken out                                flags 0, no block
+  0x18 mov eax, esi                     register eax                             flags 0, no block
+  0x18 mov eax, esi                     register ecx                             flags 0, no block
+  0x18 mov eax, esi                     register edx                             flags 0, no block
+  0x18 mov eax, esi                     register ebx                             flags 0, no block
+  0x18 mov eax, esi                     register edi                             flags 0, no block
+  0x1a pop esi                          taken out                                flags 0, no block
+  0x1b ret 4                            taken out                                flags 0, no block
+  0x1b ret 4                            constant bit 0                           flags 0, no block
+  0x1b ret 4                            constant bit 1                           flags 0, no block
+  0x1b ret 4                            constant bit 2                           flags 0, no block
+  0x1b ret 4                            constant bit 3                           flags 0, no block
+  0x1b ret 4                            constant bit 4                           flags 0, no block
+  0x1b ret 4                            constant bit 5                           flags 0, no block
+  0x1b ret 4                            constant bit 6                           flags 0, no block
+  0x1b ret 4                            constant bit 7                           flags 0, no block
+  0x1b ret 4                            constant bit 8                           flags 0, no block
+  0x1b ret 4                            constant bit 9                           flags 0, no block
+  0x1b ret 4                            constant bit 10                          flags 0, no block
+  0x1b ret 4                            constant bit 11                          flags 0, no block
+  0x1b ret 4                            constant bit 12                          flags 0, no block
+  0x1b ret 4                            constant bit 13                          flags 0, no block
+  0x1b ret 4                            constant bit 14                          flags 0, no block
+  0x1b ret 4                            constant bit 15                          flags 0, no block
+  0x1b ret 4                            ret with no bytes                        flags 0, no block
+73 changes at 11 instructions, 73 reported, 0 not found

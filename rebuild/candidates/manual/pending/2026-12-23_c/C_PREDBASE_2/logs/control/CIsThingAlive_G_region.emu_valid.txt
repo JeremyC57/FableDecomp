@@ -1,0 +1,12 @@
+== 0x00D81C50
+00cdf160  46/45  same  89 runs  blocks home 3/3 copy 3/3    ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+   mistakes found 6 of 6
+== 0x00D83FA0
+00cdf160  46/45  same  89 runs  blocks home 3/3 copy 3/3    ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+   mistakes found 6 of 6
+== 0x00DAA260
+00cdf160  46/45  same  89 runs  blocks home 3/3 copy 3/3    ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+   mistakes found 6 of 6
+== 0x00DAA700
+00cdf160  46/45  same  89 runs  blocks home 3/3 copy 3/3    ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+   mistakes found 6 of 6
