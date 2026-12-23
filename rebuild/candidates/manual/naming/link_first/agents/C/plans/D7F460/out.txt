@@ -1,0 +1,52 @@
+??_GCScriptThing@@UAEPAXI@Z home 0x004AB170, copy 30 bytes
+  flags 0, no block: no call | returns this | SAME
+  flags 0, count 1: DeleteFunc 0x33000, operator delete 0x31000 | returns this | SAME
+  flags 0, count 2: no call | returns this | SAME
+  flags 0, count 0: no call | returns this | SAME
+  flags 1, no block: operator delete 0x30000 | returns this | SAME
+  flags 1, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x30000 | returns this | SAME
+  flags 1, count 2: operator delete 0x30000 | returns this | SAME
+  flags 1, count 0: operator delete 0x30000 | returns this | SAME
+  flags 2, no block: no call | returns this | SAME
+  flags 2, count 1: DeleteFunc 0x33000, operator delete 0x31000 | returns this | SAME
+  flags 2, count 2: no call | returns this | SAME
+  flags 2, count 0: no call | returns this | SAME
+  all runs same ; instructions reached: home 30 copy 34
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z home 0x007E7520, copy 30 bytes
+  flags 0, no weak block, no block: no call | returns this | SAME
+  flags 0, weak count 0, no block: operator delete 0x32000 | returns this | SAME
+  flags 0, weak count 1, no block: no call | returns this | SAME
+  flags 0, no weak block, count 1: DeleteFunc 0x33000, operator delete 0x31000 | returns this | SAME
+  flags 0, weak count 0, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x32000 | returns this | SAME
+  flags 0, weak count 1, count 1: DeleteFunc 0x33000, operator delete 0x31000 | returns this | SAME
+  flags 0, no weak block, count 2: no call | returns this | SAME
+  flags 0, weak count 0, count 2: operator delete 0x32000 | returns this | SAME
+  flags 0, weak count 1, count 2: no call | returns this | SAME
+  flags 0, no weak block, count 0: no call | returns this | SAME
+  flags 0, weak count 0, count 0: operator delete 0x32000 | returns this | SAME
+  flags 0, weak count 1, count 0: no call | returns this | SAME
+  flags 1, no weak block, no block: operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 0, no block: operator delete 0x32000, operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 1, no block: operator delete 0x30000 | returns this | SAME
+  flags 1, no weak block, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 0, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x32000, operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 1, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x30000 | returns this | SAME
+  flags 1, no weak block, count 2: operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 0, count 2: operator delete 0x32000, operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 1, count 2: operator delete 0x30000 | returns this | SAME
+  flags 1, no weak block, count 0: operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 0, count 0: operator delete 0x32000, operator delete 0x30000 | returns this | SAME
+  flags 1, weak count 1, count 0: operator delete 0x30000 | returns this | SAME
+  flags 2, no weak block, no block: no call | returns this | SAME
+  flags 2, weak count 0, no block: operator delete 0x32000 | returns this | SAME
+  flags 2, weak count 1, no block: no call | returns this | SAME
+  flags 2, no weak block, count 1: DeleteFunc 0x33000, operator delete 0x31000 | returns this | SAME
+  flags 2, weak count 0, count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x32000 | returns this | SAME
+  flags 2, weak count 1, count 1: DeleteFunc 0x33000, operator delete 0x31000 | returns this | SAME
+  flags 2, no weak block, count 2: no call | returns this | SAME
+  flags 2, weak count 0, count 2: operator delete 0x32000 | returns this | SAME
+  flags 2, weak count 1, count 2: no call | returns this | SAME
+  flags 2, no weak block, count 0: no call | returns this | SAME
+  flags 2, weak count 0, count 0: operator delete 0x32000 | returns this | SAME
+  flags 2, weak count 1, count 0: no call | returns this | SAME
+  all runs same ; instructions reached: home 46 copy 50
