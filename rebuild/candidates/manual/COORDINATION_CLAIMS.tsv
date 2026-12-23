@@ -3584,3 +3584,4 @@ date	account	item	kind	status	note
 2026-12-23	B	005c04bf,005c0e41,005c12a1,005c1390,005c19a3,005c20d8,005c2a5c,005c0c24,005c1ecc,005bedcb	naming	claimed	kit K_PERITEM: ReleaseData of the inventory item pointer and its callers
 2026-12-23	B	rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	claimed	B_CHUNKTABLES_2: add-only opt-in
 2026-12-23	B	rebuild/include/engine/C3DMeshFileXUVTangentChunk.h	naming	claimed	B_CHUNKTABLES_2: add-only opt-in
+2026-12-23	B	00af4e10	naming	claimed	plan K3_3A (B_ATEXIT_1): constructor of the particle system
