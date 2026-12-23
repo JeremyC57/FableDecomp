@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointer@@6B@	0125c29c	00697c10	respell_batch B_HEROABILITY_1: every binder of this spelling is respelt (00697c10)
+add	?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z	00697c10	00697c10	respell_batch B_HEROABILITY_1: the PDB spelling, bound by 00697c10

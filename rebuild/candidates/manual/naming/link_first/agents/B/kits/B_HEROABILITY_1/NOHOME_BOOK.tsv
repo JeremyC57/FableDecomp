@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z	addr:00812320	B_HEROABILITY_1	slot 0 of the class table 0x012723F0, reached by the leaf that stores the table; the row 0x00812320 is landed under a private name and takes this one in a later kit

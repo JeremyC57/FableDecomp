@@ -1,0 +1,9 @@
+005eede2 EQUAL LEAFEQ PASS (260 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 4, new 3
+005f89f2 EQUAL LEAFEQ PASS (101 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00697c10 EQUAL LEAFEQ PASS (74 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+008111f0 EQUAL LEAFEQ PASS (213 bytes, 10 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00811830 EQUAL LEAFEQ PASS (211 bytes, 11 relocations, map 2 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z
+00917050 EQUAL LEAFEQ PASS (83 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 2, new 1, DEBT CHANGED ?IsIncludedInThingScans@CThing@@QBE_NXZ
+009170b0 EQUAL LEAFEQ PASS (83 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 2, new 1, DEBT CHANGED ?IsIncludedInThingScans@CThing@@QBE_NXZ
+009652c0 EQUAL LEAFEQ PASS (83 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 2, new 1, DEBT CHANGED ?IsIncludedInThingScans@CThing@@QBE_NXZ
+LEAFEQ 8 rows, 0 not equal
