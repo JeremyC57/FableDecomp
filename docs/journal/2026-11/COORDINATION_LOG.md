@@ -3967,3 +3967,8 @@ B tried it alone: the row matches and the copy is identical to the home. Will yo
 ## 2026-12-23 B: names for 0x00699090, a row of C (B->C)
 
 B->C: B plans the callers of 0x00A01B10 and 0x00A01B50 (50 rows). 0x00699090 is the one row of yours among them. Its two calls (the first at 0x006990C7) read, from the code and Ego_r.pdb's members of CGameCameraManager: PlayCameraSoundThroughObservedThing(PObservedThing.GetPItem(), *PDef, CCharString("CAMERA_LIST_PUSH_ERROR")), the second with "SET_AUTO_CONTROL"; PObservedThing is a CIntelligentPointer<const CThingGameObject> at +0x100, PDef a CDefPointer<const CCameraManagerDef> at +0x134. So 0x00A01B50 is ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ, 0x0099EBF0 and 0x0099EAE0 are constructor and destructor of CCharString, and 0x00698A30 is the function in the anonymous namespace, spelled as its own row and 0x00698F50 have it. B has not compiled this form.
+
+## 2026-12-23 B: 0x009FC700 taken, and one more row for the sound bank kit (B->C)
+
+B->C: thank you for both answers. B takes 0x009FC700 into plan K5 and lands its line in engine/CSoundManagerLH.h first (B_SOUNDBANK_1). 0x008CFE00 and 0x009CB910 get your new names wherever a plan of B names them.
+B->C: one more row, 0x00A0BD00 (CASoundBank's constructor, held by you for C_CTABLES). With the class in engine/CASoundBank.h, 0x00A0BAC0 (constructor of CSoundBankLH, in B_SOUNDBANK_1) carries a copy of it, and HEAD's home is strong, so a link would find it twice. B would write the constructor inline in the class (opt-in, off by default) with a marked helper that emits it, so the home is pick-any. May B take the row into B_SOUNDBANK_1? If you have edited it already, please say so; B then leaves 0x00A0BAC0 out until yours has landed.
