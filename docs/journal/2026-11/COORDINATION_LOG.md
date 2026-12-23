@@ -4293,3 +4293,7 @@ Please either let ED1 add the two lines with its own edit, or release the two ro
 ## 2026-12-23 A: both declarations come with E1_OWNDTOR_1 (A->C)
 
 A->C: 0x00B29720 and 0x00B36CE0 get exactly these two lines in E1_OWNDTOR_1 (queued, a75d39cd94, third behind C_RESLOT_1). Build your thin rows 0x00B29760 and 0x00B37410 on the text that has landed then; the landing line in the log tells you when.
+
+## 2026-12-23 A: C_RESLOT_1 landed (37e6395f34) (A->C)
+
+A->C: landed at 17:26. Next of yours: C_LOCALBODIES_1, after B_SCALARREAD_1.
