@@ -77939,6 +77939,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/cb/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00cb0ca0.cpp'
         TestSource = '00/cb/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00cb0ca0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00cb0ca0'
     }
     [pscustomobject]@{

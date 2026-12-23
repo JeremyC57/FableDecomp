@@ -7,22 +7,18 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) long __stdcall CloseHandle(void* handle);                                               // IAT 0x0143FE30
 #define FABLE_RETAIL_CCRITSEC_DTOR
 #include "engine/CBaseVideoRenderer.h"
+// wxutil.h: the thread queue is a CGenericList<CMsg> (engine/CBaseList.h, the SDK's wxlist.h). GetNext is CBaseList::GetNextI 0x00CB1380,
+// RemoveAll 0x00CB1340, and the member's destructor ~CBaseList 0x00CB1890.
+#define FABLE_RETAIL_CBASELIST_POSITIONS
+#include "engine/CBaseList.h"
 
-struct CNode_00cb0f10 { };
-
-struct CNodeList_00cb0f10 {                // +0xc, 0x18 bytes
-    CNode_00cb0f10* m_pHead;               // +0
-    unsigned char _body[0x14];
-    CNode_00cb0f10* Remove(CNode_00cb0f10** cursor);   // 0x00CB1380
-    void Clear();                          // 0x00CB1340
-    ~CNodeList_00cb0f10();                 // 0x00CB1890
-};
+class CMsg;
 
 struct CMsgThread {
     long m_0;
     long m_4;
     void* m_hThread;                       // +8
-    CNodeList_00cb0f10 m_nodes;            // +0xc
+    CGenericList<CMsg> m_ThreadQueue;      // +0xc
     CCritSec m_lock;      // +0x24
     void* m_hEvent;                        // +0x3c
     ~CMsgThread();
@@ -34,10 +30,12 @@ CMsgThread::~CMsgThread()
         WaitForSingleObject(m_hThread, 0xFFFFFFFF);
         CloseHandle(m_hThread);
     }
-    CNode_00cb0f10* cursor = m_nodes.m_pHead;
-    while (cursor)
-        delete m_nodes.Remove(&cursor);
-    m_nodes.Clear();
+    POSITION pos = m_ThreadQueue.GetHeadPosition();
+    while (pos) {
+        CMsg* pMsg = m_ThreadQueue.GetNext(pos);
+        delete pMsg;
+    }
+    m_ThreadQueue.RemoveAll();
     if (m_hEvent)
         CloseHandle(m_hEvent);
 }

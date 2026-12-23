@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/cb/CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00cb0ca0_test.cpp: new local class SNode (no shared header)
+NOTE	rebuild/tests/00/cb/unattributed_CAudioWorker00cb0f10dtor_00cb0f10_test.cpp: new local class SNode (no shared header)

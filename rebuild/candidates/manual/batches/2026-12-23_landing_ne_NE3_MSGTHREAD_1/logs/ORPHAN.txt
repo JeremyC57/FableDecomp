@@ -1,0 +1,10 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14231 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _ForwardTarget_00cb1890
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CNodeList_00cb0f10@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CNodeList_00cb0f10@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00cb1890: 0 landed objects define or reference it, 0 not cleared

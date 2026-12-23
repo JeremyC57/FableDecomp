@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00cb1340	split_unknown	->	agree_std	1	?RemoveAll@CBaseList@@QAEXXZ
+MOVE	00cb1380	split_unknown	->	agree_std	1	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+MOVE	00cb1890	split_unknown	->	agree_std	1	??1CBaseList@@QAE@XZ
+MOVE	012173e0	agree_unverified	->	agree_std	1	??1CBaseList@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

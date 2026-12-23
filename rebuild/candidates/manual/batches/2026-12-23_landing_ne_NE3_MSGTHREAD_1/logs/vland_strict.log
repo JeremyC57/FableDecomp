@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00cb0ca0   RELOCATION_MATCH PASS   TailJmp__CEngineLandscapePatch_00cb1890_00cb0ca0
+012173ab   RELOCATION_MATCH PASS   Unwind@012173ab
+
+WINS: 2
+  00cb0ca0 RELOCATION_MATCH _global::??1?$CGenericList@VCMsg@@@@QAE@XZ
+  012173ab RELOCATION_MATCH _global::??1CMsgThread@@QAE@XZ
+addr       parity           behav  name
+00cb0f10   WARN STANDIN_LEAF ??1CMsgThread@@QAE@XZ (catalog CFileInstaller::CFileInstaller::Destructor; names another function)
+00cb0f10   RELOCATION_MATCH PASS   Destructor
+
+WINS: 1
+  00cb0f10 RELOCATION_MATCH _unattributed::??1CMsgThread@@QAE@XZ
+addr       parity           behav  name
+012173a0   RELOCATION_MATCH PASS   Unwind@012173a0
+
+WINS: 1
+  012173a0 RELOCATION_MATCH _global::??1CMsgThread@@QAE@XZ

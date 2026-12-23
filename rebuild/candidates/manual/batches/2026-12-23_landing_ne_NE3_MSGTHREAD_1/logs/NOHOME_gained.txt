@@ -1,0 +1,4 @@
+00cb0ca0	?GetHeadPosition@?$CGenericList@VCMsg@@@@QBEPAU__POSITION@@XZ	listed: unbooked, unreached
+00cb0ca0	?GetNext@?$CGenericList@VCMsg@@@@QBEPAVCMsg@@AAPAU__POSITION@@@Z	listed: unbooked, unreached
+00cb0f10	?GetHeadPosition@?$CGenericList@VCMsg@@@@QBEPAU__POSITION@@XZ	listed: unbooked, unreached
+00cb0f10	?GetNext@?$CGenericList@VCMsg@@@@QBEPAVCMsg@@AAPAU__POSITION@@@Z	listed: unbooked, unreached

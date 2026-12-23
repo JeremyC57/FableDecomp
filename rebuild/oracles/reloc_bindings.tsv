@@ -4574,9 +4574,6 @@ __imp__InterlockedIncrement@4	0143fd34	00cacb80
 __imp__WaitForSingleObject@8	0143feac	00caf8f0
 __imp__CreateEventW@16	0143fdc8	00cb0190
 __imp__InterlockedExchange@8	0143ff00	00cb0d20
-??1CNodeList_00cb0f10@@QAE@XZ	00cb1890	00cb0f10
-?Clear@CNodeList_00cb0f10@@QAEXXZ	00cb1340	00cb0f10
-?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z	00cb1380	00cb0f10
 __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ?g_IMECursorBytes@@3KA	0143e894	00cb27f0
 ?g_IMECursorChars@@3KA	0143e898	00cb27f0
@@ -41401,7 +41398,6 @@ _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c3f030	00c3f030	00c3f680
-_ForwardTarget_00cb1890	00cb1890	00cb0ca0
 _ForwardTarget_00f25f10	00f25f10	00f25f00
 _Helper	004292c0	004293f2
 _INV_TWO_PI	01237f08	00875a30

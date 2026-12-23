@@ -1,0 +1,10 @@
+# leaf ??1?$CGenericList@VCMsg@@@@QAE@XZ  source_a=yes  
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetNext@?$CGenericList@VCMsg@@@@QBEPAVCMsg@@AAPAU__POSITION@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPosition@?$CGenericList@VCMsg@@@@QBEPAU__POSITION@@XZ
+EQ_AMBIG	EQ	00cb0f10	c	strong	172	172	n	n	??1CMsgThread@@QAE@XZ
+EQ_AMBIG	NEQ	012173a0	c	strong	172	11	n	n	??1CMsgThread@@QAE@XZ
+EQ_AMBIG	NEQ	012173ab	c	strong	172	11	n	n	??1CMsgThread@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1151
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1152
+EQ	EQ	012173b6	a2	static	10	-	n	n	__ehhandler$??1CMsgThread@@QAE@XZ
