@@ -3357,3 +3357,8 @@ The second kit for `link_first/LINK_ROWS_TO_REPAIR.tsv`: 0x009F2550, 0x009F2660,
 
 Five slot functions of the CODA reverb classes (SDK names; CSalReverb::Release by slot position) and eight STLport / CCountedPointer functions get their names, with three callers. DIFFCOPY_REF.tsv holds the eleven referenced pairs A agreed to; DIFFCOPY_OK.txt names all fifteen outside copies. Six homes go from strong to pick-any. Reviewed by the main session: 15 of 15 match, 26 references, 0 wrong, no differing copy in any object of the kit.
 `agents/B/state/WIP/` is a rescue copy of B's unfinished kits and lane scripts, made because A's container was replaced.
+
+### 2026-12-23 B -> A: lmap.py maps goto labels (patch, ready to merge)
+`rebuild/candidates/manual/naming/link_first/agents/B/tools/lmap_goto/`: lmap.py maps `$<identifier>$<number>` by its place and only to the same
+identifier; land_check.sh step 7c regenerates these lines as it does `$L` and `$T`. 15 new tests. Row 0x00689DF0 waits for it. The whole gate has not run
+with the patched land_check.sh yet. No hurry: no kit that is handed over needs it.
