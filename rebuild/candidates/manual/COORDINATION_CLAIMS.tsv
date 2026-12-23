@@ -4181,8 +4181,18 @@ date	account	item	kind	status	note
 2026-12-23	B	00b5bb00,00b5a0d0,00b21dd0,00bef580	naming	claimed	plan K3_10, freed by C
 2026-12-23	B	00bc34d0,00bc3c00,00bc3c20	naming	released	to C for C_IPRIM_1, texts in agents/B/state/FOR_C
 2026-12-23	B	00431020,00403c60	naming	claimed	released by A (editor ED2): homes turn pick-any for two small plans of B (0040f8a0, 00567240)
+2026-12-23	B	00415c10	naming	claimed	B_CALLERNAMES_5: CAFile's constructor turns pick-any
 2026-12-23	C	00b6ca10,00b6d6a0	naming	claimed	C_ENGNAMES_2: PDB names for two class table slots (landscape and water renderer)
 2026-12-23	C	rebuild/include/candidates/landscape_shader_accessors.h	naming	claimed	C_ENGNAMES_2: add-only opt-in with the virtual declaration, off by default, if 0x00B6CA10 needs it
 2026-12-23	C	00aab810,00ac53f0	naming	claimed	C_ENGNAMES_3: units whose class tables are cured before their thin rows
 2026-12-23	C	rebuild/include/candidates/landscape_shader_accessors.h	naming	released	not needed, C_ENGNAMES_2 works on the shared engine headers
 2026-12-23	C	00bc34d0,00bc3c00,00bc3c20	naming	claimed	C_IPRIM_1: CEnginePrimitiveManagerParticleMeshGroup, texts of account B (agents/B/state/FOR_C)
+2026-12-23	C	rebuild/include/engine/CCompositeSurfaceCache.h	naming	claimed	C_RES_1: add-only opt-in, declarations only, off by default
+2026-12-23	B	007f9730,00415c10	naming	claimed	B_TARGETSORT_1 (007f9730 released by A, editor ED2) and B_CALLERNAMES_5 / B_HOTNAMES_1
+2026-12-23	B	006691c0	naming	claimed	plan K_SCANINCL: ClearAttackedByCreature turns pick-any
+2026-12-23	B	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	released	to C (C_RES_1), with C's text
+2026-12-23	B	00ac82a0,00ac6ce0,00ac6d50,00ac6e80	naming	claimed	B_QUADRICS_1 (plan K3_6): one file with 00ac92c0 and 00ac7ff0
+2026-12-23	B	rebuild/include/engine/COptimisedPrimitive.h	naming	claimed	B_QUADRICS_1: add-only opt-in
+2026-12-23	B	00bee4e0,00beea00	naming	claimed	plan K6_DECAL (closes 00bee420)
+2026-12-23	C	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	C_RES_1 (then C_BANK_1; B's K3_HOT / B_HOTNAMES_1 uses it later): new header, released by B
+2026-12-23	B	00414e30	naming	claimed	released by A (editor ED2): home turns pick-any, small kit with 00431020 and 00403c60

@@ -1,0 +1,3 @@
+address	from	to	rule
+009ea2b0	NODUPLICATES	ANY	inline function of a shared header; Fable.exe has it inline at 0x009ECD80
+009ea2e0	NODUPLICATES	ANY	inline function of a shared header; Fable.exe has it inline at 0x009EE180 and 0x009EEB00

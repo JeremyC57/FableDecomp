@@ -1,0 +1,2140 @@
+diff --git a/rebuild/include/engine/CConsoleCommandLine.h b/rebuild/include/engine/CConsoleCommandLine.h
+index 0ed124551f..01f75d387c 100644
+--- a/rebuild/include/engine/CConsoleCommandLine.h
++++ b/rebuild/include/engine/CConsoleCommandLine.h
+@@ -7,7 +7,15 @@
+ class CConsoleCommandLine : public CBaseClass {
+ public:
+     CConsoleCommandLine();
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++    // Opt-in (the rows of the CConsoleCommandLine table 0x0129C400): the special members as the class records of Ego_r.pdb and FableWin.pdb
++    // flag them. Three constructors written by hand; the virtual destructor is compiler-generated, so it is not declared (its deleting form
++    // 0x009EE390 stores no vtable).
++    CConsoleCommandLine(const CConsoleCommandLine& other);                   // 0x009EA2E0
++    CConsoleCommandLine(const CCharString& entry);                           // 0x009EEA10
++#else
+     virtual ~CConsoleCommandLine();
++#endif
+ private:
+     CCharString CurrentEntry;
+     bool UserEntry;
+@@ -23,4 +31,11 @@ private:
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(16, sizeof(CConsoleCommandLine)==0x10);
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++// Opt-in, with FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD: the bodies of 0x009EA2B0 and 0x009EA2E0, which retail expands in other functions of the
++// same unit (0x009ECD80; 0x009EE180, 0x009EEB00). Both leave the base to CBaseClass() 0x0099A2D0.
++inline CConsoleCommandLine::CConsoleCommandLine() : CurrentEntry(""), UserEntry(false), CursorPosition(0) { }
++inline CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine& other)
++    : CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition) { }
++#endif
+ #endif
+diff --git a/rebuild/include/engine/CGraphicBankManager.h b/rebuild/include/engine/CGraphicBankManager.h
+index fdf1f1bb21..7782a7e1d5 100644
+--- a/rebuild/include/engine/CGraphicBankManager.h
++++ b/rebuild/include/engine/CGraphicBankManager.h
+@@ -6,13 +6,31 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #endif
+ #include "stlport/fable_containers.h"
++#ifdef FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CGraphicDataBankInit.h"
++class CGraphicDataBank;
++#endif
+ 
+ // Retail RTTI at 0x0129C7E4 and the list sentinel initialized by 0x009F8690.
+ class CGraphicBankManager : public CBaseClassNonCopyable {
+ public:
+     void FrameEnd();
++#ifdef FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
++    // Opt-in (row 0x009F8780 std::_Construct<CGraphicBankManager::CGraphicDataBankInfo>): the nested record of Ego_r.pdb, 0x38 bytes. The PDBs
++    // keep no access for a nested type; public here because the explicit instantiation names it.
++    class CGraphicDataBankInfo {
++    public:
++        CGraphicDataBankInit              Init;              // +0x00
++        CCharString                       BankHandle;        // +0x2C
++        CCountedPointer<CGraphicDataBank> GraphicDataBank;   // +0x30
++    };
++private:
++#else
+ private:
+     class CGraphicDataBankInfo;
++#endif
+     std::list<CGraphicDataBankInfo> GraphicDataBanks;
+ };
+ FABLE_STATIC_ASSERT_AT(43190,sizeof(CGraphicBankManager)==8);
+diff --git a/rebuild/include/engine/CTCSkeletalMorph.h b/rebuild/include/engine/CTCSkeletalMorph.h
+index e34ffa521e..6a0eafc31f 100644
+--- a/rebuild/include/engine/CTCSkeletalMorph.h
++++ b/rebuild/include/engine/CTCSkeletalMorph.h
+@@ -4,6 +4,9 @@
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CArray.h"
+ #include "engine/CCountedPointer.h"
++#ifdef FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
++#include "fable_string.h"
++#endif
+ 
+ class C3DSkeletalMorph;
+ 
+@@ -30,7 +33,20 @@ public:
+     void AddSkeletalMorph(long id,const CCharString& name,float strength);
+ #endif
+ private:
++#ifdef FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
++public:
++    // Opt-in (row 0x00787120 std::_Destroy<CSkeletalMorph*>): the element type, Ego_r.pdb CTCSkeletalMorph::CSkeletalMorph, 12 bytes; public here
++    // because a free template instance names it. Off by default; the class layout does not change.
++    class CSkeletalMorph {
++    public:
++        long        ID;                                     // +0x0
++        CCharString Name;                                   // +0x4
++        float       Strength;                               // +0x8
++    };
++private:
++#else
+     class CSkeletalMorph;
++#endif
+ #ifdef FABLE_RETAIL_CTCSKELETALMORPH_GETTER_PASS32
+     // The const getter at 00786870 clears this flag after recalculating.
+     void CalculateSkeletalMorph() const;
+diff --git a/rebuild/src/compiled/00/47/std_Construct_0047b590.cpp b/rebuild/src/compiled/00/47/std_Construct_0047b590.cpp
+index 9b00d5e874..2ed83fda96 100644
+--- a/rebuild/src/compiled/00/47/std_Construct_0047b590.cpp
++++ b/rebuild/src/compiled/00/47/std_Construct_0047b590.cpp
+@@ -1,23 +1,14 @@
+-// std::_Construct(CHeroLogBook::CQuestObjectiveDesc*, const CHeroLogBook::CQuestObjectiveDesc&) -- placement copy of a quest objective: id, description string, completed flag
+-// Retail: Fable.exe @ 0x0047B590, 35 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N0047b590 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CQuestObjectiveDesc {                     // CHeroLogBook::CQuestObjectiveDesc (PDB, sizeof 0xC)
+-    unsigned long SubObjectiveID;                // +0x00
+-    CCharString   TextDescription;               // +0x04
+-    bool          QuestObjectiveCompleted;       // +0x08
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CQuestObjectiveDesc* p, const CQuestObjectiveDesc& value)
+-{
+-    if (p != 0)
+-        new (p) CQuestObjectiveDesc(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CHeroLogBook::CQuestObjectiveDesc -- STLport 4.6 _construct.h: null-tested placement copy of a quest objective: id, description string, completed flag
++// Leaf: ??$_Construct@VCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047B590, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x0047B5F0, 0x0047B630).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CHeroLogBook.h"
++#include "stlport/fable_containers.h"
++typedef CHeroLogBook::CQuestObjectiveDesc Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/4b/std_Construct_004b8130.cpp b/rebuild/src/compiled/00/4b/std_Construct_004b8130.cpp
+index 2eb8bb81cb..68a4957618 100644
+--- a/rebuild/src/compiled/00/4b/std_Construct_004b8130.cpp
++++ b/rebuild/src/compiled/00/4b/std_Construct_004b8130.cpp
+@@ -1,25 +1,22 @@
+-// std::_Construct(CQuestManager::CActivateQuestInfo*, const CQuestManager::CActivateQuestInfo&) -- placement copy of a quest-activation record: name string, script-info pointer and two flags
+-// Retail: Fable.exe @ 0x004B8130, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N004b8130 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CScriptInfo;
+-struct CActivateQuestInfo {                      // CQuestManager::CActivateQuestInfo (PDB, sizeof 0xC)
+-    CCharString  QuestName;                      // +0x00
+-    CScriptInfo* PScriptInfo;                    // +0x04
+-    bool         GameScript;                     // +0x08
+-    bool         LoadResources;                  // +0x09
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CActivateQuestInfo* p, const CActivateQuestInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CActivateQuestInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CQuestManager::CActivateQuestInfo -- STLport 4.6 _construct.h: null-tested placement copy of a quest-activation record: name string, script-info pointer, two flags
++// Leaf: ??$_Construct@VCActivateQuestInfo@CQuestManager@@V12@@std@@YIXPAVCActivateQuestInfo@CQuestManager@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B8130, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x004B8190, 0x004B81D0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++class CScriptInfo;
++class CScriptDataBase;
++class CScriptInfoManager;
++#include "engine/CArray.h"
++#include "engine/CVectorMap.h"
++#include "engine/CQuestManager.h"
++#include "stlport/fable_containers.h"
++typedef CQuestManager::CActivateQuestInfo Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/4b/std_Construct_004b8160.cpp b/rebuild/src/compiled/00/4b/std_Construct_004b8160.cpp
+index 33207e6b97..2dfde59510 100644
+--- a/rebuild/src/compiled/00/4b/std_Construct_004b8160.cpp
++++ b/rebuild/src/compiled/00/4b/std_Construct_004b8160.cpp
+@@ -1,26 +1,22 @@
+-// std::_Construct(std::pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo>*, const std::pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo>&) -- placement copy of a named quest-persist record: key string, then quest-name and persist-script strings
+-// Retail: Fable.exe @ 0x004B8160, 45 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x3).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N004b8160 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CPersistInfo {                            // NQuestManager::CRuntimeQuestPersistence::CPersistInfo (PDB, sizeof 8)
+-    CCharString QuestName;                       // +0x00
+-    CCharString PersistScript;                   // +0x04
+-};
+-struct CNamedPersistInfo {                       // std::pair<CCharString, CPersistInfo>
+-    CCharString  first;                          // +0x00
+-    CPersistInfo second;                         // +0x04
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedPersistInfo* p, const CNamedPersistInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedPersistInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> -- STLport 4.6 _construct.h: null-tested placement copy of a named persist record: key, quest name and script strings
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B8160, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: the group's __uninitialized_copy / __uninitialized_fill_n of the same pair stand at 0x004B8210 / 0x004B8260.
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++class CScriptInfo;
++class CScriptDataBase;
++class CScriptInfoManager;
++#include "engine/CArray.h"
++#include "engine/CVectorMap.h"
++#include "engine/CQuestManager.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/4b/std_Construct_004b82f0.cpp b/rebuild/src/compiled/00/4b/std_Construct_004b82f0.cpp
+index 397d8bd0eb..b08b8d245b 100644
+--- a/rebuild/src/compiled/00/4b/std_Construct_004b82f0.cpp
++++ b/rebuild/src/compiled/00/4b/std_Construct_004b82f0.cpp
+@@ -1,24 +1,18 @@
+-// std::_Construct(CQuestManager::CQuestCard*, const CQuestManager::CQuestCard&) -- placement copy of a quest card: two CCharStrings, a flag and a feat index
+-// Retail: Fable.exe @ 0x004B82F0, 43 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N004b82f0 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CQuestCard {                              // CQuestManager::CQuestCard (PDB, sizeof 0x10)
+-    CCharString DefName;                         // +0x00
+-    CCharString ScriptName;                      // +0x04
+-    bool        Replayable;                      // +0x08
+-    long        FeatIndex;                       // +0x0C
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CQuestCard* p, const CQuestCard& value)
+-{
+-    if (p != 0)
+-        new (p) CQuestCard(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CQuestManager::CQuestCard -- STLport 4.6 _construct.h: null-tested placement copy of a quest card: two strings, a flag and a feat index
++// Leaf: ??$_Construct@VCQuestCard@CQuestManager@@V12@@std@@YIXPAVCQuestCard@CQuestManager@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B82F0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: quest-manager unit; the node value of list<CQuestManager::CQuestCard>.
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CArray.h"
++#include "engine/CVectorMap.h"
++#include "engine/CQuestManager.h"
++#include "stlport/fable_containers.h"
++typedef CQuestManager::CQuestCard Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/52/std_Construct_0052b4e0.cpp b/rebuild/src/compiled/00/52/std_Construct_0052b4e0.cpp
+index aebd3d36dd..d311f933ea 100644
+--- a/rebuild/src/compiled/00/52/std_Construct_0052b4e0.cpp
++++ b/rebuild/src/compiled/00/52/std_Construct_0052b4e0.cpp
+@@ -1,30 +1,13 @@
+-// std::_Construct(NThingManager::CEntityRuntimePersistence::CEntityScriptInfo*, const NThingManager::CEntityRuntimePersistence::CEntityScriptInfo&) -- placement copy of an entity script record: script string, save-data byte array, uncompressed size, valid flag
+-// Retail: Fable.exe @ 0x0052B4E0, 43 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30, CArray<unsigned char> copy ctor @ 0x005290E0.
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N0052b4e0 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CArrayByte {                                 // retail 12-byte STLport-vector body (unsigned char)
+-    unsigned char* _M_start;
+-    unsigned char* _M_finish;
+-    unsigned char* _M_end_of_storage;
+-    CArrayByte(const CArrayByte& other);                  // 0x005290E0
+-};
+-struct CEntityScriptInfo {                       // retail sizeof 0x18 (PDB 0x1C with a 16-byte CArray)
+-    CCharString Script;                          // +0x00
+-    CArrayByte  SaveData;                        // +0x04 CArray<unsigned char>
+-    long        UncompressedSize;                // +0x10
+-    bool        Valid;                           // +0x14
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CEntityScriptInfo* p, const CEntityScriptInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CEntityScriptInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = NThingManager::CEntityRuntimePersistence::CEntityScriptInfo -- STLport 4.6 _construct.h: null-tested placement copy of an entity script record: script string, save-data array, size, valid flag
++// Leaf: ??$_Construct@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V123@@std@@YIXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@ABV123@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0052B4E0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_fill_n of the same class (0x0052B510).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/NThingManager_CEntityRuntimePersistence.h"
++#include "stlport/fable_containers.h"
++typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/56/std_Construct_00565780.cpp b/rebuild/src/compiled/00/56/std_Construct_00565780.cpp
+index 4762e2b2b8..f40658f579 100644
+--- a/rebuild/src/compiled/00/56/std_Construct_00565780.cpp
++++ b/rebuild/src/compiled/00/56/std_Construct_00565780.cpp
+@@ -1,27 +1,17 @@
+-// std::_Construct(CTCHeroOnlineScoreboard::CActivity*, const CTCHeroOnlineScoreboard::CActivity&) -- placement copy of a scoreboard activity: three CCharStrings, decimal places and a lower-is-better flag
+-// Retail: Fable.exe @ 0x00565780, 55 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x3).
+-// Leaf: _Construct
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00565780 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CActivity {                               // CTCHeroOnlineScoreboard::CActivity (PDB, sizeof 0x10)
+-    CCharString   Name;                          // +0x00
+-    CCharString   Description;                   // +0x04
+-    CCharString   UnitOfMeasurement;             // +0x08
+-    unsigned char NumDecPlacesToShow;            // +0x0C
+-    bool          LowerIsBetter;                 // +0x0D
+-    FABLE_FORCEINLINE CActivity(const CActivity& o) : Name(o.Name), Description(o.Description), UnitOfMeasurement(o.UnitOfMeasurement), NumDecPlacesToShow(o.NumDecPlacesToShow), LowerIsBetter(o.LowerIsBetter) { }
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CActivity* p, const CActivity& value)
+-{
+-    if (p != 0)
+-        new (p) CActivity(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CTCHeroOnlineScoreboard::CActivity -- STLport 4.6 _construct.h: null-tested placement copy of a scoreboard activity: three strings, decimal places, lower-is-better flag
++// Leaf: ??$_Construct@VCActivity@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCActivity@CTCHeroOnlineScoreboard@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00565780, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_fill_n of the same class (0x005657C0).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++#include "stlport/fable_containers.h"
++typedef CTCHeroOnlineScoreboard::CActivity Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/56/std_Construct_00566180.cpp b/rebuild/src/compiled/00/56/std_Construct_00566180.cpp
+index ffda53bffe..e4738b5117 100644
+--- a/rebuild/src/compiled/00/56/std_Construct_00566180.cpp
++++ b/rebuild/src/compiled/00/56/std_Construct_00566180.cpp
+@@ -1,32 +1,17 @@
+-// std::_Construct(CTCHeroOnlineScoreboard::CClanInfo*, const CTCHeroOnlineScoreboard::CClanInfo&) -- placement copy of a clan record: wide name, id, wide description, home-page string, member count
+-// Retail: Fable.exe @ 0x00566180, 55 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CWideString copy ctor @ 0x0099B720 (x2), CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00566180 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CWideString {
+-    void* m_pData;                               // ref-counted wide string body
+-    CWideString(const CWideString& other);       // 0x0099B720
+-};
+-struct CClanInfo {                               // CTCHeroOnlineScoreboard::CClanInfo (PDB, sizeof 0x14)
+-    CWideString Name;                            // +0x00
+-    long        ClanID;                          // +0x04
+-    CWideString Description;                     // +0x08
+-    CCharString HomePageURL;                     // +0x0C
+-    int         NumMembers;                      // +0x10
+-    FABLE_FORCEINLINE CClanInfo(const CClanInfo& o)   // the implicit copy, spelled out so VC7.1 inlines it into _Construct
+-        : Name(o.Name), ClanID(o.ClanID), Description(o.Description), HomePageURL(o.HomePageURL), NumMembers(o.NumMembers) { }
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CClanInfo* p, const CClanInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CClanInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CTCHeroOnlineScoreboard::CClanInfo -- STLport 4.6 _construct.h: null-tested placement copy of a clan record: wide name, id, wide description, home-page string, member count
++// Leaf: ??$_Construct@VCClanInfo@CTCHeroOnlineScoreboard@@V12@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00566180, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by the CClanMember construct 0x005661C0.
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++#include "stlport/fable_containers.h"
++typedef CTCHeroOnlineScoreboard::CClanInfo Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/61/std_Construct_00613d20.cpp b/rebuild/src/compiled/00/61/std_Construct_00613d20.cpp
+index c991a59ca8..20cd71f905 100644
+--- a/rebuild/src/compiled/00/61/std_Construct_00613d20.cpp
++++ b/rebuild/src/compiled/00/61/std_Construct_00613d20.cpp
+@@ -1,34 +1,17 @@
+-// std::_Construct(CTCInventoryMap::CUIMiniMapMarker*, const CTCInventoryMap::CUIMiniMapMarker&) -- placement copy of an inventory-map marker: region, def-name string, position, name length, graphic, angle
+-// Retail: Fable.exe @ 0x00613D20, 59 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00613d20 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct C2DVector {
+-    float X, Y;
+-    C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) { }           // user memberwise copy
+-};
+-struct CUIMiniMapMarker {                        // CTCInventoryMap::CUIMiniMapMarker (PDB, sizeof 0x1C)
+-    long        Region;                          // +0x00
+-    CCharString UIDefName;                       // +0x04
+-    C2DVector   Position;                        // +0x08
+-    long        DefNameLength;                   // +0x10
+-    long        GraphicIndex;                    // +0x14
+-    float       Angle;                           // +0x18
+-    FABLE_FORCEINLINE CUIMiniMapMarker(const CUIMiniMapMarker& o)   // the implicit memberwise copy, spelled out so VC7.1 inlines it
+-        : Region(o.Region), UIDefName(o.UIDefName), Position(o.Position), DefNameLength(o.DefNameLength),
+-          GraphicIndex(o.GraphicIndex), Angle(o.Angle) { }
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CUIMiniMapMarker* p, const CUIMiniMapMarker& value)
+-{
+-    if (p != 0)
+-        new (p) CUIMiniMapMarker(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CTCInventoryMap::CUIMiniMapMarker -- STLport 4.6 _construct.h: null-tested placement copy of an inventory-map marker: region, def-name string, position, two longs, angle
++// Leaf: ??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YIXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00613D20, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x00613DD0, 0x00613E30).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CTCInventoryMap.h"
++#include "stlport/fable_containers.h"
++typedef CTCInventoryMap::CUIMiniMapMarker Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/6c/std_Construct_006c3170.cpp b/rebuild/src/compiled/00/6c/std_Construct_006c3170.cpp
+index 40eb009dd9..90e6101d66 100644
+--- a/rebuild/src/compiled/00/6c/std_Construct_006c3170.cpp
++++ b/rebuild/src/compiled/00/6c/std_Construct_006c3170.cpp
+@@ -1,25 +1,14 @@
+-// std::_Construct(CMeshBankManager::CMeshDataBankInfo*, const CMeshBankManager::CMeshDataBankInfo&) -- placement copy of a mesh-bank record: bank handle string plus a counted pointer whose count is bumped
+-// Retail: Fable.exe @ 0x006C3170, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N006c3170 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
++// std::_Construct<T, T>(T*, const T&), T = std::pair<const CCharString, CCountedPointer<C3DSkeletalMorphTarget> > -- STLport 4.6 _construct.h: null-tested placement copy of the morph-target map node value: name string and counted pointer
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006C3170, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: stands between the iterator and the _M_find / _M_insert members of map<CCharString, CCountedPointer<C3DSkeletalMorphTarget> > (0x006C3090, 0x006C31B0). It was modelled as CMeshBankManager::CMeshDataBankInfo (same bytes).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-struct CMeshDataBank;
+-struct CMeshDataBankInfo {                       // CMeshBankManager::CMeshDataBankInfo (PDB, sizeof 0xC)
+-    CCharString                     BankHandle;      // +0x00
+-    CCountedPointer<CMeshDataBank>  MeshDataBank;    // +0x04 Data, +0x08 Info
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CMeshDataBankInfo* p, const CMeshDataBankInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CMeshDataBankInfo(value);
+-}
+-}
+\ No newline at end of file
++#include "engine/C3DSkeletalMorph.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<const CCharString, CCountedPointer<C3DSkeletalMorphTarget> > Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/6e/std_Construct_006e6570.cpp b/rebuild/src/compiled/00/6e/std_Construct_006e6570.cpp
+index c90c51d052..c533b0e798 100644
+--- a/rebuild/src/compiled/00/6e/std_Construct_006e6570.cpp
++++ b/rebuild/src/compiled/00/6e/std_Construct_006e6570.cpp
+@@ -1,24 +1,14 @@
+-// std::_Construct(CConversationLine*, const CConversationLine&) -- placement copy of a conversation line: speaker, listener, the line string and the subtitle flag (catalog label CBodyPartMesh is propagated; the 16-byte layout is CConversationLine's)
+-// Retail: Fable.exe @ 0x006E6570, 41 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N006e6570 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CConversationLine {                       // PDB sizeof 0x10
+-    long        PersonSpeaking;                  // +0x00
+-    long        PersonSpokenTo;                  // +0x04
+-    CCharString LineToSay;                       // +0x08
+-    bool        ShowSubtitle;                    // +0x0C
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CConversationLine* p, const CConversationLine& value)
+-{
+-    if (p != 0)
+-        new (p) CConversationLine(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CScriptConversation::CConversationLine -- STLport 4.6 _construct.h: null-tested placement copy of a conversation line: speaker, listener, line string, subtitle flag
++// Leaf: ??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YIXPAVCConversationLine@CScriptConversation@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E6570, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same record (0x006E65A0, 0x006E65F0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CScriptConversation.h"
++#include "stlport/fable_containers.h"
++typedef CScriptConversation::CConversationLine Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/76/global_Consval_007696a0.cpp b/rebuild/src/compiled/00/76/global_Consval_007696a0.cpp
+index c7ad1f4ad6..877309119d 100644
+--- a/rebuild/src/compiled/00/76/global_Consval_007696a0.cpp
++++ b/rebuild/src/compiled/00/76/global_Consval_007696a0.cpp
+@@ -1,36 +1,14 @@
+-// _global::_Cons_val(ParticleAndEndPoints*, const ParticleAndEndPoints&) -- STL construct helper: placement-copy-construct an object-augmentation particle record (two dummy names, three longs) into raw vector storage
++// std::_Construct<T, T>(T*, const T&), T = ParticleAndEndPoints -- STLport 4.6 _construct.h: null-tested placement copy of an object-augmentation particle record: two dummy names, three longs
++// Leaf: ??$_Construct@UParticleAndEndPoints@@U1@@std@@YIXPAUParticleAndEndPoints@@ABU1@@Z
+ // Flags: /Gr
+-// Leaf: _Cons_val
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007696a0, 49 bytes (+ int3 padding).
+-// Callee: CCharString copy ctor 0x0099EC30 (twice).
+-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
+-// placement new's null test (`test esi,esi ; je`) guards the inlined IMPLICIT copy constructor:
+-// two out-of-line string copies, then three dword moves.
+-// Layout: Ego_r.pdb ParticleAndEndPoints (0x14): four unnamed dwords +0..+0x0C, long PeriodicFrames
+-// +0x10.  The first four are named as the landed CTCObjectAugmentations::FireCombatAugEffect
+-// 0x00766A60 names AttackParticleAndEndPoints' (StartDummy, EndDummy, ParticleType, plus one dword);
+-// the bytes show two CCharStrings and two dwords.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace FableCons_007696a0 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-struct ParticleAndEndPoints {                           // 0x14 (PDB)
+-    CCharString StartDummy;                             // +0x00 (descriptive)
+-    CCharString EndDummy;                               // +0x04
+-    long        ParticleType;                           // +0x08
+-    long        m_secondaryValue;                       // +0x0c (unnamed in the PDB; descriptive)
+-    long        PeriodicFrames;                         // +0x10
+-};
+-
+-void __fastcall _Cons_val(ParticleAndEndPoints* ptr, const ParticleAndEndPoints& value)
+-{
+-    new ((void*)ptr) ParticleAndEndPoints(value);
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007696A0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: the group's __uninitialized_copy / __uninitialized_fill_n of the same struct stand at 0x007697C0 / 0x00769810.
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/ParticleAndEndPoints.h"
++#include "stlport/fable_containers.h"
++typedef ParticleAndEndPoints Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/77/std_Construct_0077e250.cpp b/rebuild/src/compiled/00/77/std_Construct_0077e250.cpp
+index 4c8669b2a9..ec30a5b8db 100644
+--- a/rebuild/src/compiled/00/77/std_Construct_0077e250.cpp
++++ b/rebuild/src/compiled/00/77/std_Construct_0077e250.cpp
+@@ -1,24 +1,13 @@
+-// std::_Construct(std::pair<CCharString,C3DVector>*, const std::pair<CCharString,C3DVector>&) -- placement copy of a named vector: the name string, then three floats as dwords
+-// Retail: Fable.exe @ 0x0077E250, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N0077e250 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, C3DVector> -- STLport 4.6 _construct.h: null-tested placement copy of a named vector
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VC3DVector@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DVector@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0077E250, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same pair (0x0077E280, 0x0077E2E0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-struct CNamedVector {                            // std::pair<CCharString, C3DVector>
+-    CCharString first;                           // +0x00
+-    C3DVector   second;                          // +0x04
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedVector* p, const CNamedVector& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedVector(value);
+-}
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++typedef std::pair<CCharString, C3DVector> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/78/global_Consval_00786d60.cpp b/rebuild/src/compiled/00/78/global_Consval_00786d60.cpp
+index 2884ce93b0..5e849f961c 100644
+--- a/rebuild/src/compiled/00/78/global_Consval_00786d60.cpp
++++ b/rebuild/src/compiled/00/78/global_Consval_00786d60.cpp
+@@ -1,34 +1,17 @@
+-// _global::_Cons_val(SKeyedNamedValue*, const SKeyedNamedValue&) -- STL construct helper: placement-copy-construct a 12-byte (long, CCharString, long) record into raw container storage
++// std::_Construct<T, T>(T*, const T&), T = CTCSkeletalMorph::CSkeletalMorph -- STLport 4.6 _construct.h: null-tested placement copy of a skeletal morph entry: id, name string, strength
++// Leaf: ??$_Construct@VCSkeletalMorph@CTCSkeletalMorph@@V12@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV12@@Z
+ // Flags: /Gr
+-// Leaf: _Cons_val
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00786d60, 35 bytes.
+-// Callee: CCharString copy ctor 0x0099EC30.
+-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
+-// placement new's null test guards the inlined IMPLICIT copy constructor: the leading long (stored
+-// while the string's argument is set up), the out-of-line string copy, the trailing long.
+-// Label correction: the propagated `_Cons_val<allocator<CNavRegion>,..>` cannot be right -- Ego_r.pdb
+-// CNavRegion is 0x14 bytes (RegionID, a 12-byte list of connections, MostRecentSearchID) with no
+-// string; this record is {long +0, CCharString +4, long +8}.  No direct callers were found
+-// (xref.py), so the record type stays descriptive.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace FableCons_00786d60 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-struct SKeyedNamedValue {
+-    long        m_key;                                  // +0x00
+-    CCharString m_name;                                 // +0x04
+-    long        m_value;                                // +0x08
+-};
+-
+-void __fastcall _Cons_val(SKeyedNamedValue* ptr, const SKeyedNamedValue& value)
+-{
+-    new ((void*)ptr) SKeyedNamedValue(value);
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00786D60, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x00786DA0, 0x00786DE0). It was modelled as a nameless record.
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CTCSkeletalMorph.h"
++#include "stlport/fable_containers.h"
++typedef CTCSkeletalMorph::CSkeletalMorph Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/88/std_Construct_0088ab90.cpp b/rebuild/src/compiled/00/88/std_Construct_0088ab90.cpp
+index bd6d2846f8..ee30f86a8c 100644
+--- a/rebuild/src/compiled/00/88/std_Construct_0088ab90.cpp
++++ b/rebuild/src/compiled/00/88/std_Construct_0088ab90.cpp
+@@ -1,28 +1,14 @@
+-// std::_Construct(std::pair<CCharString,C3DHelperPoint>*, const std::pair<CCharString,C3DHelperPoint>&) -- placement copy of a named helper point: the name string, then the 16-byte helper point word by word
+-// Retail: Fable.exe @ 0x0088AB90, 43 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N0088ab90 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-#include "engine/C3DVector.h"
+-struct C3DHelperPoint {                          // PDB sizeof 0x10
+-    C3DVector Position;                          // +0x00
+-    long      BoneIndex;                         // +0x0C
+-};
+-struct CNamedHelperPoint {                       // std::pair<CCharString, C3DHelperPoint>
+-    CCharString    first;                        // +0x00
+-    C3DHelperPoint second;                       // +0x04
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedHelperPoint* p, const CNamedHelperPoint& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedHelperPoint(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = C3DSkeletalBoneMorph -- STLport 4.6 _construct.h: null-tested placement copy of a bone morph: name string, name CRC, scaling
++// Leaf: ??$_Construct@VC3DSkeletalBoneMorph@@V1@@std@@YIXPAVC3DSkeletalBoneMorph@@ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0088AB90, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x0088ABC0, 0x0088AC20). It was modelled as pair<CCharString, C3DHelperPoint> (same bytes, that one is 0x00A6ED30).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/C3DSkeletalMorph.h"
++#include "stlport/fable_containers.h"
++typedef C3DSkeletalBoneMorph Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310.cpp b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310.cpp
+index 323bad0035..c5e1228664 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310.cpp
+@@ -1,4 +1,5 @@
+ // CAIStateGroup_RangedCombatUsePreferredFirePoint::CanUseRangedCombat() -- the thing in the creature's primary
++// Leaf: ?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
+ // carrying slot is a projectile weapon.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0095D310, length 138 bytes (+ int3 padding).
+ // Callees: CVectorMap::LowerBound @ 0x004365B0 (twice: inlined GetInterface for type 0x46 = CTCCarrying, bit 6 of
+@@ -136,6 +137,7 @@ class CTCCarrying { public:                            // interface type 0x46
+ };
+ 
+ struct CAIStateGroup_RangedCombatUsePreferredFirePoint : CAIStateGroupBase {
++protected:
+     bool CanUseRangedCombat();
+ };
+ 
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp
+index a492512d42..ac86d781c8 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp
+@@ -1,34 +1,102 @@
+ // CAIStateGroup_RangedCombatUsePreferredFirePoint::GetFirePointList(std::vector<CThing*>&) -- collect unoccupied preferred fire points near the creature
+ // Leaf: ?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+ // Retail: 0x0095D4C0,130 bytes,thiscall
+-#define FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+-#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++// Option S unit: owner 0x0095D4C0 GetFirePointList, thin row 0x0095D590 IsRunnable (one class, one object: Ego_r.pdb order).
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTCMAPWHO
++#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+ #define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHINGAICREATURE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+ #define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT
++#define FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_ISRUNNABLE
++#define FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE_ISOCCUPIED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_C2DVECTOR_FROM3D
+ #define FABLE_RETAIL_C2DBOXF
+ #define FABLE_RETAIL_C2DBOXF_CENTRE
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+-#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CThingAICreature.h"
++#include "engine/CTCTargetingBase.h"
++#include "engine/CTCSinglePersonOccupiable.h"
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIBrain.h"
++#include "engine/ThingAlive.h"
+ #include "engine/C2DBoxI.h"
+ #include "engine/C2DBoxF.h"
++class CTCMapwho;
++#include "engine/CTCMapwho.h"
++#include "engine/NThingMap_CThingMap.h"
+ #include "engine/CThingSearchTools.h"
+ #include "engine/CFilter_Bind2.h"
+ #include "engine/CThingFirePointFilters.h"
++#include "engine/CThingCompare_Nearest.h"
+ #include "engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h"
+-void CAIStateGroup_RangedCombatUsePreferredFirePoint::GetFirePointList(std::vector<CThing*>& fire_points){
+- PeekThingSearchTools().GetAllThingsInRoughArea<CThing>(C2DBoxF(GetCreature().GetPos(),30.0f).ToC2DBoxI(),GFFilter_Bind2(CThingFilter_IsPreferredFirePoint(),std::not1(CThingFilter_IsOccupiableOccupied())),fire_points);
+-}
+\ No newline at end of file
++
++void CAIStateGroup_RangedCombatUsePreferredFirePoint::GetFirePointList(std::vector<CThing*>& fire_points)
++{
++    PeekThingSearchTools().GetAllThingsInRoughArea<CThing>(C2DBoxF(GetCreature().GetPos(), 30.0f).ToC2DBoxI(),
++        GFFilter_Bind2(CThingFilter_IsPreferredFirePoint(), std::not1(CThingFilter_IsOccupiableOccupied())), fire_points);
++}
++
++bool CAIStateGroup_RangedCombatUsePreferredFirePoint::IsRunnable()
++{
++    if (!CanUseRangedCombat())
++        return false;
++    const CTCTargetingBase* ptc_targeting;
++    GetCreature().PeekTC(&ptc_targeting);
++    PEnemy = CIntelligentPointer<CThingCreatureBase>(ptc_targeting->GetPBestEnemyCreatureForAttack());
++    PFirePoint = CIntelligentPointer<CThing>(0);
++    TimeOutCounter = 0;
++    if (IS_THING_ALIVE(PEnemy)) {
++        std::vector<CThing*> fire_points;
++        GetFirePointList(fire_points);
++        std::sort(fire_points.begin(), fire_points.end(), CThingCompare_Nearest(GetCreature().GetPos()));
++        if (fire_points.size() > 0) {
++            PFirePoint = CIntelligentPointer<CThing>(fire_points[0]);
++            CTCSinglePersonOccupiable* ptc_occupiable;
++            PFirePoint->GetTC(&ptc_occupiable);
++            ptc_occupiable->SetOccupier(&GetCreature());
++            return true;
++        }
++    }
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_IsRunnable_0095d590.cpp b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_IsRunnable_0095d590.cpp
+index dd949c6759..340d44b8e4 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_IsRunnable_0095d590.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_IsRunnable_0095d590.cpp
+@@ -1,139 +1,4 @@
+-// CAIStateGroup_RangedCombatUsePreferredFirePoint::IsRunnable() -- with a ranged weapon and a live enemy, take the nearest preferred fire point and reserve it for the creature.
++// CAIStateGroup_RangedCombatUsePreferredFirePoint::IsRunnable()
+ // Leaf: ?IsRunnable@CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAE_NXZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0095D590, length 512 bytes (+ int3 padding). Vtable slot 11.
+-// Callees: CanUseRangedCombat @ 0x0095D310, CVectorMap::LowerBound const @ 0x004365B0 (enemy source, type 8 = bit 8 of
+-// +0x20) and non-const @ 0x0040F020 (fire point, type 0xac = bit 12 of +0x34), the enemy source's virtual GetEnemy
+-// (slot 29, +0x74), CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10
+-// (CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8, CIntelligentPointer<CThing> vtable 0x01238C6C),
+-// GetFirePointList(vector<CThing*>&) @ 0x0095D4C0 (same TU), std::sort over the points with a by-position comparator
+-// @ 0x0095E010 (register-passed first/last; manifest "std_sort_Introsort"), CThing::GetPos @ 0x004C73D0,
+-// CTCSinglePersonOccupiable::SetOccupier(CThingCreatureBase*) @ 0x0087C390 (Ego_r.pdb / FableWin.pdb; engine/CTCSinglePersonOccupiable.h),
+-// free @ 0x00BFEA14 (the vector's storage).
+-// NF79 (round 7, q10956): the interface-172 fire point is CTCSinglePersonOccupiable (shared header; was the stand-in CTCFirePoint with
+-// SetOccupant(CThing*), a name in neither PDB); the brain's creature is typed CThingCreatureBase (engine/CThingCreatureBase.h chain) so
+-// it passes to SetOccupier as retail's CAIBrain::Creature does.
+-// Layout: engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h (PEnemy +0x14, PFirePoint +0x1c, TimeOutCounter +0x24)
+-// over the landed local CAIStateGroupBase model (the generated header flattens the vptr). Retail STLport vector = 12 bytes.
+-// Shape: GetFirePointList gets a same-TU noinline stand-in whose body does not let the vector's address escape: VC then
+-// keeps begin/end in ebp/esi across the sort, reuses the vector's slot for later temporaries (frame = 0xc) and drops the
+-// null test from the success path's free. Intelligent-pointer assignment names the item (`item = other.GetPItem()`);
+-// the fire point lookup is the one-ternary form (component straight into ecx); the comparator is a by-value temporary
+-// built in its argument slot through C3DVector's memberwise copy ctor.
+-class CTCBase;
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CTHINGPHYSICAL
+-#define FABLE_RETAIL_CTHINGGAMEOBJECT
+-#define FABLE_RETAIL_CTHINGCREATUREBASE
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CThing.h"
+-#include "engine/CThingCreatureBase.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-#include "engine/C3DVector.h"
+-
+-class CBaseObject;
+-#include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing> (vtable 0x01238C6C)
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (((CThing*)p.GetPItem()) != 0) {
+-        if (!((CThing*)p.GetPItem())->IsDead())
+-            return true;
+-    }
+-    return false;
+-}
+-extern "C" void __cdecl free(void*);           // 0x00BFEA14
+-struct CThingVector {                           // std::vector<CThing*> (retail STLport: 12 bytes)
+-    CThing** _M_start;
+-    CThing** _M_finish;
+-    CThing** _M_end_of_storage;
+-    CThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CThingVector() { if (_M_start) free(_M_start); }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-};
+-struct CCompareDistanceTo { C3DVector m_pos; CCompareDistanceTo(const C3DVector& pos) : m_pos(pos) { } };
+-void __fastcall SortFirePoints(CThing** first, CThing** last, CCompareDistanceTo compare);   // 0x0095E010 (std::sort)
+-struct CTCEnemySource {                         // interface 8
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+-    virtual CThing* GetEnemy() const;                 // slot 29 (+0x74)
+-};
+-#include "engine/CTCSinglePersonOccupiable.h"
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingCreatureBase* PCreature;              // +0x18
+-};
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Cleanup();
+-    virtual void OnReplace();
+-    virtual bool IsRunnable();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;
+-    unsigned char Enabled;
+-    unsigned char _pad_0x13;
+-};
+-struct CAIStateGroup_RangedCombatUsePreferredFirePoint : CAIStateGroupBase {
+-    CIntelligentPointerCreature PEnemy;         // +0x14
+-    CIntelligentPointerThing PFirePoint;        // +0x1c
+-    long TimeOutCounter;                        // +0x24
+-    bool CanUseRangedCombat();                  // 0x0095D310
+-    void GetFirePointList(CThingVector& points);   // 0x0095D4C0
+-    virtual bool IsRunnable();
+-};
+-CThing** FirePointSink(void* self, long n);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetFirePointList @ 0x0095D4C0 (compiled in retail's TU).
+-__declspec(noinline) void CAIStateGroup_RangedCombatUsePreferredFirePoint::GetFirePointList(CThingVector& points)
+-{
+-    CThing** first = FirePointSink(this, 0);
+-    points._M_start = first;
+-    points._M_finish = FirePointSink(this, 1);
+-    points._M_end_of_storage = points._M_finish;
+-}
+-#pragma auto_inline(on)
+-
+-bool CAIStateGroup_RangedCombatUsePreferredFirePoint::IsRunnable()
+-{
+-    if (!CanUseRangedCombat())
+-        return false;
+-    const CTCEnemySource* source;
+-    PBrain->PCreature->PeekTC(TCI_TARGETING, &source);
+-    PEnemy = CIntelligentPointerCreature(source->GetEnemy());
+-    PFirePoint = CIntelligentPointerThing(0);
+-    TimeOutCounter = 0;
+-    if (IS_THING_ALIVE(PEnemy)) {
+-        CThingVector points;
+-        GetFirePointList(points);
+-        SortFirePoints(points._M_start, points._M_finish, CCompareDistanceTo(PBrain->PCreature->GetPos()));
+-        if (points.size() > 0) {
+-            PFirePoint = CIntelligentPointerThing(*points._M_start);
+-            CTCSinglePersonOccupiable* firePoint;
+-            ((CThing*)PFirePoint.GetPItem())->GetTC(TCI_SINGLE_PERSON_OCCUPIABLE, &firePoint);
+-            firePoint->SetOccupier(PBrain->PCreature);
+-            return true;
+-        }
+-    }
+-    return false;
+-}
+\ No newline at end of file
++// Option S thin row: an ordinary function of the translation unit of GetFirePointList 0x0095D4C0; that unit holds the body and this row has no code of its own.
++#include "../src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_GetFirePointList_0095d4c0.cpp"
+diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2b0.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2b0.cpp
+index db4c25f1e5..53cd14dbcb 100644
+--- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2b0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2b0.cpp
+@@ -1,20 +1,15 @@
+ // CConsoleCommandLine::CConsoleCommandLine() -- the CBaseClass base (0x0099A2D0), this class's vtable (0x0129C400), the line CCharString at +4 built from the empty literal @ 0x0122D70E (CCharString(const char*, long) @ 0x0099EBF0), then the byte at +8 and the dword at +0xc cleared
++// Leaf: ??0CConsoleCommandLine@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EA2B0, length 48 bytes.
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString(const char*, long) @ 0x0099EBF0. Vtable 0x0129C400 names the class; the chunk label is propagated. Shape: `this` in esi, the vtable stored before the string constructor call, one zero register, `ret`.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString(const char* text, long length);    // 0x0099EBF0
+-};
++// Home: the header has the body inline (FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES), because retail expands it in other functions of the unit; this is its COMDAT copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#include <new>
++#include "engine/CConsoleCommandLine.h"
+ 
+-class CConsoleCommandLine : public CBaseClass { public:               // vtable 0x0129C400
+-    CCharString m_line;                            // +0x04
+-    bool        UserEntry;                               // +0x08
+-    long        CursorPosition;                               // +0x0c
+-    CConsoleCommandLine();
+-};
+-
+-CConsoleCommandLine::CConsoleCommandLine()
+-    : CBaseClass(), m_line("", -1), UserEntry(false), CursorPosition(0)
+-{
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
++void EmitConstructor(void* where) { new (where) CConsoleCommandLine; }
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2e0.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2e0.cpp
+index 8a54b9cf12..908713ffb8 100644
+--- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2e0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009ea2e0.cpp
+@@ -1,5 +1,5 @@
+ // CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine&) -- copy constructor of the console's command-line record: base CBase, then the current entry text, the user-entry flag and the cursor position
+-// Leaf: ??0CConsoleCommandLine
++// Leaf: ??0CConsoleCommandLine@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009ea2e0, 50 bytes (+ int3 padding) (+ int3 padding; `ret 4`, returns this).
+ // Callees: CBase::CBase 0x0099A2D0 (out of line; stores the CBase vtable 0x01231710), CCharString
+ // copy ctor 0x0099EC30.
+@@ -11,22 +11,14 @@
+ // Shape: the base is DEFAULT-constructed through its out-of-line ctor (a compiler-generated copy
+ // constructor would inline the base's trivial copy instead), so the copy constructor is user-written
+ // with member initialisers; then the derived vtable store and the members in order.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                      // 0x0099EC30
+-};
++// Home: the header has the body inline (FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES), because retail expands it in other functions of the unit; this is its COMDAT copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#include <new>
++#include "engine/CConsoleCommandLine.h"
+ 
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    CConsoleCommandLine(const CConsoleCommandLine& other);
+-};
+-
+-CConsoleCommandLine::CConsoleCommandLine(const CConsoleCommandLine& other)
+-    : CBaseClass(), CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition)
+-{
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
++void EmitCopyConstructor(void* where, const CConsoleCommandLine& other) { new (where) CConsoleCommandLine(other); }
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
+index eacd163ea2..779d0f2813 100644
+--- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
++++ b/rebuild/src/compiled/00/9e/CConsoleCommandLine_CConsoleCommandLine_009eea10.cpp
+@@ -1,4 +1,5 @@
+ // CConsoleCommandLine::CConsoleCommandLine(const CCharString& entry) -- a command line seeded with
++// Leaf: ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z
+ // a string: CBase(), own vtable, the entry copied, UserEntry cleared and the cursor at the end.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EEA10, length 61 bytes (+ int3 padding).
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+@@ -8,35 +9,11 @@
+ // reads as length 0, otherwise the block's StringLength at +4 (CBasicString<char> layout as in
+ // the landed CCharString::operator= @ 0x0099EFE0), which is why the body forks on the block
+ // pointer with two copies of the epilogue.
+-class CCharStringData { public:
+-    char*         PData;            // +0x00
+-    unsigned long StringLength;     // +0x04
+-};
+-
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);     // 0x0099EC30
+-    long GetLength() const
+-    {
+-        if (PStringData == 0)
+-            return 0;
+-        return PStringData->StringLength;
+-    }
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CConsoleCommandLine : public CBaseClass { public:           // vtable 0x0129C400
+-    CCharString CurrentEntry;       // +0x04
+-    bool        UserEntry;          // +0x08
+-    long        CursorPosition;     // +0x0c
+-    CConsoleCommandLine(const CCharString& entry);
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#include "engine/CConsoleCommandLine.h"
+ 
+ CConsoleCommandLine::CConsoleCommandLine(const CCharString& entry)
+-    : CBaseClass()
+-    , CurrentEntry(entry)
+-    , UserEntry(false)
+-    , CursorPosition(entry.GetLength())
++    : CurrentEntry(entry), UserEntry(false), CursorPosition(entry.GetLength())
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsoleCommandLine_scalardeletingdestructor_009ee390.cpp b/rebuild/src/compiled/00/9e/CConsoleCommandLine_scalardeletingdestructor_009ee390.cpp
+index eb60a10808..cedadec745 100644
+--- a/rebuild/src/compiled/00/9e/CConsoleCommandLine_scalardeletingdestructor_009ee390.cpp
++++ b/rebuild/src/compiled/00/9e/CConsoleCommandLine_scalardeletingdestructor_009ee390.cpp
+@@ -1,13 +1,16 @@
+-#pragma optimize("t", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-void* __fastcall CConsoleCommandLine_CompositeScalarDeletingDestructor(void* line, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(line) + 4))->~CCharString();
+-    ((CBaseClass*)(line))->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(line);
+-    return line;
+-}
+\ No newline at end of file
++// CConsoleCommandLine::`scalar deleting destructor'(unsigned int) -- the string at +4, then ~CBaseClass, then delete on bit 0
++// Leaf: ??_GCConsoleCommandLine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EE390, 40 bytes, thiscall, `ret 4`. Slot 0 of ??_7CConsoleCommandLine 0x0129C400 (its only reference).
++// Form: both PDBs flag the virtual destructor compiler-generated in the class record, and the body stores no vtable, so it is the implicit
++//   destructor, expanded here. Was the free function CConsoleCommandLine_CompositeScalarDeletingDestructor(void*, int, unsigned int).
++// Callees: ~CCharString 0x0099EAE0, ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#include <new>
++#include "engine/CConsoleCommandLine.h"
++
++// Emission harness (owner 2026-12-19, compiler-generated destructors land in their implicit form); not a retail function.
++namespace {   // Fidelity: scaffolding, not retail: makes this file emit the class table and with it the deleting destructor
++void EmitTable(void* where, const CConsoleCommandLine& value) { new (where) CConsoleCommandLine(value); }
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_CConsole_009ecd80.cpp b/rebuild/src/compiled/00/9e/CConsole_CConsole_009ecd80.cpp
+index c6889bff73..d55b96c559 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_CConsole_009ecd80.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_CConsole_009ecd80.cpp
+@@ -1,6 +1,6 @@
+ // CConsole::CConsole() -- build the developer console: binding maps, the front/back command lines, help bar,
+ // registered-input map, the history list and its iterators, and the default window colours
+-// Leaf: ??0CConsole
++// Leaf: ??0CConsole@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009ECD80, 432 bytes. Catalog label "CHeroInformationScreens::Ctor" is a
+ // propagation: the vtable stored first is 0x0129C600 (rtti-vtables: CConsole), and the two embedded objects
+ // store 0x0129C400 (CConsoleCommandLine, landed ctor 0x009EA2B0 inlined here).
+@@ -14,20 +14,12 @@
+ // Active +0x78, ConsoleAlpha +0x7c, five CRGBColour {B,G,R,A} +0x80..+0x90, CursorBlink +0x94, CursorBlinkRate +0x98.
+ // Shape: each STLport _Rb_tree is base (header proxy zeroed, then malloc'd) + derived (count, then
+ // _M_empty_initialize); the list sentinel is linked to itself before it is stored.
+-extern "C" void* malloc(unsigned int size);         // 0x00BFEA0E
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#include "engine/CConsoleCommandLine.h"
+ 
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString();                                  // 0x0099E4B0
+-    CCharString(const char* text, long length);     // 0x0099EBF0
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CConsoleCommandLine : public CBaseClass { public:                // vtable 0x0129C400
+-    CCharString CurrentEntry;                       // +0x04
+-    bool        UserEntry;                          // +0x08
+-    long        CursorPosition;                     // +0x0c
+-    CConsoleCommandLine() : CBaseClass(), CurrentEntry("", -1), UserEntry(false), CursorPosition(0) { }
+-};
++extern "C" void* malloc(unsigned int size);         // 0x00BFEA0E
+ class CRGBColour { public:
+     unsigned char B, G, R, A;
+     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+diff --git a/rebuild/src/compiled/00/9e/STLlistCConsoleCommandLine_insert_009eeb00.cpp b/rebuild/src/compiled/00/9e/STLlistCConsoleCommandLine_insert_009eeb00.cpp
+index b34c81aad7..46fe81f245 100644
+--- a/rebuild/src/compiled/00/9e/STLlistCConsoleCommandLine_insert_009eeb00.cpp
++++ b/rebuild/src/compiled/00/9e/STLlistCConsoleCommandLine_insert_009eeb00.cpp
+@@ -7,77 +7,11 @@
+ // Shape: STLport 4.x insert + _M_create_node inlined (placement-new null test, no EH). The element copy runs the
+ //   out-of-line CBase() DEFAULT constructor, so CConsoleCommandLine has a user copy constructor that does not name
+ //   its base (an implicit one would only store the vptr); members copied in order, the bool as a byte.
+-// Leaf: ?insert@?$list@VCConsoleCommandLine@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@@2@U32@ABVCConsoleCommandLine@@@Z
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);         // 0x0099EC30
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CConsoleCommandLine : public CBaseClass           // vtable 0x0129C400, 16 bytes
+-{
+-public:
+-    CCharString CurrentEntry;                      // +0x04
+-    bool        UserEntry;                         // +0x08
+-    long        CursorPosition;                    // +0x0c
+-    CConsoleCommandLine(const CConsoleCommandLine& other)
+-        : CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition) {}
+-};
+-
+-namespace std {
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp>
+-struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp>
+-struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) {}
+-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) {}
+-};
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp>
+-class list {
+-public:
+-    typedef _List_iterator<_Tp> iterator;
+-    typedef _List_node<_Tp> _Node;
+-    _List_node_base* _M_node;
+-
+-    _Node* _M_create_node(const _Tp& __x)
+-    {
+-        _Node* __p = (_Node*)malloc(sizeof(_Node));
+-        _Construct(&__p->_M_data, __x);
+-        return __p;
+-    }
+-    iterator insert(iterator __position, const _Tp& __x)
+-    {
+-        _Node* __tmp = _M_create_node(__x);
+-        _List_node_base* __n = __position._M_node;
+-        _List_node_base* __prev = __n->_M_prev;
+-        __tmp->_M_next = __n;
+-        __tmp->_M_prev = __prev;
+-        __prev->_M_next = __tmp;
+-        __n->_M_prev = __tmp;
+-        return iterator(__tmp);
+-    }
+-};
+-
+-template list<CConsoleCommandLine>::iterator list<CConsoleCommandLine>::insert(iterator, const CConsoleCommandLine&);
+-
+-}
+\ No newline at end of file
++// Leaf: ?insert@?$list@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAE?AU?$_List_iterator@VCConsoleCommandLine@@U?$_Nonconst_traits@VCConsoleCommandLine@@@std@@@2@U32@ABVCConsoleCommandLine@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/CConsoleCommandLine.h"
++#include "stlport/fable_containers.h"
++template std::list<CConsoleCommandLine>::iterator std::list<CConsoleCommandLine>::insert(std::list<CConsoleCommandLine>::iterator, const CConsoleCommandLine&);
+diff --git a/rebuild/src/compiled/00/9e/global_Consval_009edfe0.cpp b/rebuild/src/compiled/00/9e/global_Consval_009edfe0.cpp
+index 53b04be1b2..7458dd63c6 100644
+--- a/rebuild/src/compiled/00/9e/global_Consval_009edfe0.cpp
++++ b/rebuild/src/compiled/00/9e/global_Consval_009edfe0.cpp
+@@ -1,40 +1,15 @@
+-// _global::_Cons_val(CGenericVar*, const CGenericVar&) -- STL construct helper: placement-copy-construct a generic (typed) variable into raw container storage
++// std::_Construct<T, T>(T*, const T&), T = CGenericVar -- STLport 4.6 _construct.h: null-tested placement copy of a generic variable: vftable, type, string and the values
++// Leaf: ??$_Construct@VCGenericVar@@V1@@std@@YIXPAVCGenericVar@@ABV1@@Z
+ // Flags: /Gr
+-// Leaf: _Cons_val
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009edfe0, 61 bytes.
+-// Callee: CCharString copy ctor 0x0099EC30.
+-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
+-// placement new's null test guards the inlined IMPLICIT copy constructor of a polymorphic class: the
+-// vtable store 0x0129C3E4 (RTTI CGenericVar), then the members in order (the bool as a byte, the
+-// float as a dword).
+-// Layout: Ego_r.pdb CGenericVar (0x1C) = vptr +0, EGenericVarType Type +4, CCharString ValString +8,
+-// long ValSLONG +0x0C, ulong ValULONG +0x10, bool ValBool +0x14, float ValFloat +0x18 (the landed
+-// CGenericVar::ReadFromParser 0x00A64360 models +0 as a plain dword; it is the vptr here).
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace FableCons_009edfe0 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-enum EGenericVarType { GENERIC_VAR_TYPE_NONE };
+-
+-struct CGenericVar {                                    // vtable 0x0129C3E4
+-    virtual void v00();
+-    EGenericVarType Type;                               // +0x04
+-    CCharString     ValString;                          // +0x08
+-    long            ValSLONG;                           // +0x0C
+-    unsigned long   ValULONG;                           // +0x10
+-    bool            ValBool;                            // +0x14
+-    float           ValFloat;                           // +0x18
+-};
+-
+-void __fastcall _Cons_val(CGenericVar* ptr, const CGenericVar& value)
+-{
+-    new ((void*)ptr) CGenericVar(value);
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EDFE0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x009EE0A0, 0x009EE100).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CGenericVar.h"
++#include "stlport/fable_containers.h"
++typedef CGenericVar Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/9e/global_Consval_009ee180.cpp b/rebuild/src/compiled/00/9e/global_Consval_009ee180.cpp
+index 32f1943a17..597abee4f2 100644
+--- a/rebuild/src/compiled/00/9e/global_Consval_009ee180.cpp
++++ b/rebuild/src/compiled/00/9e/global_Consval_009ee180.cpp
+@@ -1,39 +1,15 @@
+-// _global::_Cons_val(CConsoleCommandLine*, const CConsoleCommandLine&) -- STL construct helper: placement-copy-construct a console command-line record into raw container storage
++// std::_Construct<T, T>(T*, const T&), T = CConsoleCommandLine -- STLport 4.6 _construct.h: null-tested placement copy of a console command line
++// Leaf: ??$_Construct@VCConsoleCommandLine@@V1@@std@@YIXPAVCConsoleCommandLine@@ABV1@@Z
+ // Flags: /Gr
+-// Leaf: _Cons_val
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009ee180, 48 bytes.
+-// Callees: CBase::CBase 0x0099A2D0, CCharString copy ctor 0x0099EC30.
+-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
+-// placement new's null test guards the inlined user copy constructor of CConsoleCommandLine (the
+-// out-of-line copy is 0x009EA2E0): base default ctor, vtable 0x0129C400, string copy, the bool as a
+-// byte, the cursor dword.  Layout as the landed CConsole::ResetCommandLineBuffers 0x009EA5A0.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace FableCons_009ee180 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                      // 0x0099EC30
+-};
+-
+-}   // the retail root is file scope
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-namespace FableCons_009ee180 {
+-
+-struct CConsoleCommandLine : CBaseClass {                       // vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;                                   // +0x04
+-    bool        UserEntry;                                      // +0x08
+-    long        CursorPosition;                                 // +0x0c
+-    CConsoleCommandLine(const CConsoleCommandLine& other)
+-        : CBaseClass(), CurrentEntry(other.CurrentEntry), UserEntry(other.UserEntry), CursorPosition(other.CursorPosition)
+-    {
+-    }
+-};
+-
+-void __fastcall _Cons_val(CConsoleCommandLine* ptr, const CConsoleCommandLine& value)
+-{
+-    new ((void*)ptr) CConsoleCommandLine(value);
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EE180, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: vftable 0x0129C400 of CConsoleCommandLine (RTTI), stored by the expanded copy constructor, which both PDBs list as written by hand (it calls CBaseClass() 0x0099A2D0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CConsoleCommandLine.h"
++#include "stlport/fable_containers.h"
++typedef CConsoleCommandLine Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/9e/std_Construct_009e5f60.cpp b/rebuild/src/compiled/00/9e/std_Construct_009e5f60.cpp
+index 2e904ee675..fe40164347 100644
+--- a/rebuild/src/compiled/00/9e/std_Construct_009e5f60.cpp
++++ b/rebuild/src/compiled/00/9e/std_Construct_009e5f60.cpp
+@@ -1,23 +1,15 @@
+-// std::_Construct(CSymbolMap::CSymbolInfo*, const CSymbolMap::CSymbolInfo&) -- placement copy of a symbol entry: two CCharStrings and a long (sizeof 0xC)
+-// Retail: Fable.exe @ 0x009E5F60, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N009e5f60 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CSymbolInfo {                             // CSymbolMap::CSymbolInfo (PDB, sizeof 0xC)
+-    CCharString GroupName;                       // +0x00
+-    CCharString EntryName;                       // +0x04
+-    long        Val;                             // +0x08
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CSymbolInfo* p, const CSymbolInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CSymbolInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CSymbolMap::CSymbolInfo -- STLport 4.6 _construct.h: null-tested placement copy of a symbol entry: two strings and a long
++// Leaf: ??$_Construct@VCSymbolInfo@CSymbolMap@@V12@@std@@YIXPAVCSymbolInfo@CSymbolMap@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009E5F60, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x009E5FA0, 0x009E5FE0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "stlport/fable_containers.h"
++typedef CSymbolMap::CSymbolInfo Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/9e/std_Construct_009eee50.cpp b/rebuild/src/compiled/00/9e/std_Construct_009eee50.cpp
+index 5474bc3640..8f834d7fe8 100644
+--- a/rebuild/src/compiled/00/9e/std_Construct_009eee50.cpp
++++ b/rebuild/src/compiled/00/9e/std_Construct_009eee50.cpp
+@@ -1,25 +1,14 @@
+-// std::_Construct(CMeshBankManager::CMeshDataBankInfo*, const CMeshBankManager::CMeshDataBankInfo&) -- placement copy of a mesh-bank record: bank handle string plus a counted pointer whose count is bumped
+-// Retail: Fable.exe @ 0x009EEE50, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N009eee50 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
++// std::_Construct<T, T>(T*, const T&), T = std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > -- STLport 4.6 _construct.h: null-tested placement copy of the console input map node value: name string and counted pointer
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009EEE50, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: stands behind the _M_find and the destructor of map<CCharString, CCountedPointer<CConsoleInputBase> > (0x009EED20, 0x009EEDC0). It was modelled as CMeshBankManager::CMeshDataBankInfo (same bytes).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-struct CMeshDataBank;
+-struct CMeshDataBankInfo {                       // CMeshBankManager::CMeshDataBankInfo (PDB, sizeof 0xC)
+-    CCharString                     BankHandle;      // +0x00
+-    CCountedPointer<CMeshDataBank>  MeshDataBank;    // +0x04 Data, +0x08 Info
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CMeshDataBankInfo* p, const CMeshDataBankInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CMeshDataBankInfo(value);
+-}
+-}
+\ No newline at end of file
++#include "stlport/fable_containers.h"
++class CConsoleInputBase;
++typedef std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/9f/std_Construct_009f8780.cpp b/rebuild/src/compiled/00/9f/std_Construct_009f8780.cpp
+index f49229c2e5..a0ef8f8c3a 100644
+--- a/rebuild/src/compiled/00/9f/std_Construct_009f8780.cpp
++++ b/rebuild/src/compiled/00/9f/std_Construct_009f8780.cpp
+@@ -1,30 +1,15 @@
+-// std::_Construct(CGraphicBankManager::CGraphicDataBankInfo*, const CGraphicBankManager::CGraphicDataBankInfo&) -- placement copy of a graphic-bank record: the 0x2C-byte init block (rep movsd), the bank handle string and a counted bank pointer
+-// Retail: Fable.exe @ 0x009F8780, 59 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N009f8780 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-#include "engine/CCountedPointer.h"
+-struct CGraphicDataBankInit { unsigned long Words[11]; };   // 0x2C bytes, trivially copied
+-struct CGraphicDataBank;
+-struct CGraphicDataBankInfo {                    // CGraphicBankManager::CGraphicDataBankInfo (PDB, sizeof 0x38)
+-    CGraphicDataBankInit              Init;             // +0x00
+-    CCharString                       BankHandle;       // +0x2C
+-    CCountedPointer<CGraphicDataBank> GraphicDataBank;  // +0x30
+-    FABLE_FORCEINLINE CGraphicDataBankInfo(const CGraphicDataBankInfo& o)   // the implicit memberwise copy, spelled out so VC7.1 inlines it
+-        : Init(o.Init), BankHandle(o.BankHandle), GraphicDataBank(o.GraphicDataBank) { }
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CGraphicDataBankInfo* p, const CGraphicDataBankInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CGraphicDataBankInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CGraphicBankManager::CGraphicDataBankInfo -- STLport 4.6 _construct.h: null-tested placement copy of a graphic-bank record: init block, bank handle, counted bank pointer
++// Leaf: ??$_Construct@VCGraphicDataBankInfo@CGraphicBankManager@@V12@@std@@YIXPAVCGraphicDataBankInfo@CGraphicBankManager@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009F8780, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: stands with the list members of the same class (0x009F8860, 0x009F88C0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CGraphicBankManager.h"
++#include "stlport/fable_containers.h"
++typedef CGraphicBankManager::CGraphicDataBankInfo Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/a3/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a3fb90.cpp b/rebuild/src/compiled/00/a3/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a3fb90.cpp
+index d7497d2e5a..2c70c9afef 100644
+--- a/rebuild/src/compiled/00/a3/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a3fb90.cpp
++++ b/rebuild/src/compiled/00/a3/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a3fb90.cpp
+@@ -1,23 +1,13 @@
+-// _Cons_val for std::pair<CWideString const, float>
+-// __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
+-
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
+-
+-struct WPair {
+-    CWideString first;   // +0 (one pointer)
+-    float second;        // +4
+-};
+-
+-// Free __fastcall: ecx = _Ptr (dest), edx = _Val (source).
+-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+-{
+-    if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
+-        _Ptr->second = _Val->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, CSoundAtmosLH*> -- STLport 4.6 _construct.h: null-tested placement copy of an atmos map entry: name string and the atmos pointer
++// Leaf: ??$_Construct@U?$pair@VCCharString@@PAVCSoundAtmosLH@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@PAVCSoundAtmosLH@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3FB90, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same pair (0x00A3FC40, 0x00A3FC80). It was modelled as pair<CWideString, float>; the callee is the copy constructor of CCharString.
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CSoundAtmosLH;
++typedef std::pair<CCharString, CSoundAtmosLH*> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/a3/global_Consval_00a31e70.cpp b/rebuild/src/compiled/00/a3/global_Consval_00a31e70.cpp
+index 96952e71c9..120f500298 100644
+--- a/rebuild/src/compiled/00/a3/global_Consval_00a31e70.cpp
++++ b/rebuild/src/compiled/00/a3/global_Consval_00a31e70.cpp
+@@ -1,39 +1,13 @@
+-// _global::_Cons_val(C3DGeneratorObject*, const C3DGeneratorObject&) -- STL construct helper: placement-copy-construct a 3D generator object (52-byte POD transform block, object name, bank index, local-origin flag) into raw vector storage
++// std::_Construct<T, T>(T*, const T&), T = C3DGeneratorObject -- STLport 4.6 _construct.h: null-tested placement copy of a mesh generator object: dummy-object base, name string, bank index, flag
++// Leaf: ??$_Construct@VC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@ABV1@@Z
+ // Flags: /Gr
+-// Leaf: _Cons_val
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00a31e70, 52 bytes.
+-// Callee: CCharString copy ctor 0x0099EC30.
+-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (ebx), source in edx (ebp); the
+-// placement new's null test guards the inlined IMPLICIT copy constructor: the leading 0x34-byte POD
+-// as one `rep movsd` (13 dwords; GOTCHAS: rep movsd = a byte/POD block), the out-of-line name copy,
+-// the bank index dword, the flag byte.
+-// Layout: Ego_r.pdb C3DGeneratorObject (0x40) = 13 unnamed dwords +0..+0x30, CCharString ObjectName
+-// +0x34, ulong BankIndex +0x38, bool UseLocalOrigin +0x3C.  The unnamed block is modelled as one POD
+-// member (as the landed __linear_insert 0x00A70FF0 does for its 52-byte record half).
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace FableCons_00a31e70 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
+-struct SGeneratorTransform {                            // 0x34 bytes, POD (unnamed in the PDB)
+-    long m_words[13];
+-};
+-
+-struct C3DGeneratorObject {                             // 0x40 bytes
+-    SGeneratorTransform Transform;                      // +0x00 (descriptive)
+-    CCharString         ObjectName;                     // +0x34
+-    unsigned long       BankIndex;                      // +0x38
+-    bool                UseLocalOrigin;                 // +0x3C
+-};
+-
+-void __fastcall _Cons_val(C3DGeneratorObject* ptr, const C3DGeneratorObject& value)
+-{
+-    new ((void*)ptr) C3DGeneratorObject(value);
+-}
+-
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A31E70, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x00A31EC0, 0x00A31F20).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/C3DGeneratorObject.h"
++#include "stlport/fable_containers.h"
++typedef C3DGeneratorObject Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/a3/std_Construct_00a3fb60.cpp b/rebuild/src/compiled/00/a3/std_Construct_00a3fb60.cpp
+index 764cab180e..58b5eed3df 100644
+--- a/rebuild/src/compiled/00/a3/std_Construct_00a3fb60.cpp
++++ b/rebuild/src/compiled/00/a3/std_Construct_00a3fb60.cpp
+@@ -1,23 +1,13 @@
+-// std::_Construct(CSymbolMap::CSymbolInfo*, const CSymbolMap::CSymbolInfo&) -- placement copy of a symbol entry: two CCharStrings and a long (sizeof 0xC)
+-// Retail: Fable.exe @ 0x00A3FB60, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00a3fb60 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CSymbolInfo {                             // CSymbolMap::CSymbolInfo (PDB, sizeof 0xC)
+-    CCharString GroupName;                       // +0x00
+-    CCharString EntryName;                       // +0x04
+-    long        Val;                             // +0x08
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CSymbolInfo* p, const CSymbolInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CSymbolInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*> -- STLport 4.6 _construct.h: null-tested placement copy of a channel map entry: two name strings and the channel pointer
++// Leaf: ??$_Construct@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@U12@@std@@YIXPAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3FB60, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same pair (0x00A3FBC0, 0x00A3FC00). It was modelled as CSymbolMap::CSymbolInfo (same bytes, that one is 0x009E5F60).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CSoundAtmosChannelLH;
++typedef std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp b/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp
+index 3768e660be..e961de9847 100644
+--- a/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp
++++ b/rebuild/src/compiled/00/a4/global_Consval_00a49b70.cpp
+@@ -1,39 +1,21 @@
+-// _global::_Cons_val(CLipSyncPhonemeSample*, const CLipSyncPhonemeSample&) -- STL construct helper: placement-copy-construct a lip-sync phoneme sample (symbol, id, shared speech frame) into raw vector storage
++// std::_Construct<T, T>(T*, const T&), T = CLipSyncPhonemeSample -- STLport 4.6 _construct.h: null-tested placement copy of a lip-sync phoneme sample: symbol, id, counted speech frame
++// Leaf: ??$_Construct@VCLipSyncPhonemeSample@@V1@@std@@YIXPAVCLipSyncPhonemeSample@@ABV1@@Z
+ // Flags: /Gr
+-// Leaf: _Cons_val
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00a49b70, 43 bytes.
+-// Callee: CCharString copy ctor 0x0099EC30.
+-// Shape: link-time __fastcall (/Gr STL TU): destination in ecx (esi), source in edx (edi); the
+-// placement new's null test guards the inlined IMPLICIT copy constructor: the out-of-line symbol
+-// copy, the id dword, then the counted pointer's copy `Data(o.Data), Info(o.Info) { if (Info)
+-// ++Info->RefCount; }` (count at +0 of the info block; the info pointer reuses edi).
+-// Layout: Ego_r.pdb CLipSyncPhonemeSample (0x10) = CCharString Symbol +0, ulong ID +4,
+-// CCountedPointer<CSpeechFrame> SampleFrame +8 (Data +8, Info +0x0C) -- matches the label.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace FableCons_00a49b70 {
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
+-
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A49B70, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy of the same class (0x00A49BC0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-
+-
++#include "stlport/fable_containers.h"
+ class CSpeechFrame;
+-
+-struct CLipSyncPhonemeSample {                          // 0x10 bytes
+-    CCharString                   Symbol;               // +0x00
+-    unsigned long                 ID;                   // +0x04
+-    CCountedPointer<CSpeechFrame> SampleFrame;          // +0x08
++class CLipSyncPhonemeSample {                               // Ego_r.pdb, 16 bytes
++public:
++    CCharString                   Symbol;                   // +0x00
++    unsigned long                 ID;                       // +0x04
++    CCountedPointer<CSpeechFrame> SampleFrame;              // +0x08
+ };
+-
+-void __fastcall _Cons_val(CLipSyncPhonemeSample* ptr, const CLipSyncPhonemeSample& value)
+-{
+-    new ((void*)ptr) CLipSyncPhonemeSample(value);
+-}
+-
+-}
+\ No newline at end of file
++typedef CLipSyncPhonemeSample Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/a6/std_Construct_00a6ed30.cpp b/rebuild/src/compiled/00/a6/std_Construct_00a6ed30.cpp
+index 14211d9641..7e1a8693d2 100644
+--- a/rebuild/src/compiled/00/a6/std_Construct_00a6ed30.cpp
++++ b/rebuild/src/compiled/00/a6/std_Construct_00a6ed30.cpp
+@@ -1,28 +1,14 @@
+-// std::_Construct(std::pair<CCharString,C3DHelperPoint>*, const std::pair<CCharString,C3DHelperPoint>&) -- placement copy of a named helper point: the name string, then the 16-byte helper point word by word
+-// Retail: Fable.exe @ 0x00A6ED30, 43 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00a6ed30 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-#include "engine/C3DVector.h"
+-struct C3DHelperPoint {                          // PDB sizeof 0x10
+-    C3DVector Position;                          // +0x00
+-    long      BoneIndex;                         // +0x0C
+-};
+-struct CNamedHelperPoint {                       // std::pair<CCharString, C3DHelperPoint>
+-    CCharString    first;                        // +0x00
+-    C3DHelperPoint second;                       // +0x04
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedHelperPoint* p, const CNamedHelperPoint& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedHelperPoint(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, C3DHelperPoint> -- STLport 4.6 _construct.h: null-tested placement copy of a named helper point
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A6ED30, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same pair (0x00A6ED80, 0x00A6EDE0).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/C3DHelperPoint.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<CCharString, C3DHelperPoint> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/a6/std_Construct_00a6fdc0.cpp b/rebuild/src/compiled/00/a6/std_Construct_00a6fdc0.cpp
+index 6f8b365c45..4ce75501a5 100644
+--- a/rebuild/src/compiled/00/a6/std_Construct_00a6fdc0.cpp
++++ b/rebuild/src/compiled/00/a6/std_Construct_00a6fdc0.cpp
+@@ -1,29 +1,13 @@
+-// std::_Construct(std::pair<CCharString,C3DMeshVolume>*, const std::pair<CCharString,C3DMeshVolume>&) -- placement copy of a named mesh volume: key string, then the volume's name string and counted convex-volume pointer
+-// Retail: Fable.exe @ 0x00A6FDC0, 51 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00a6fdc0 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-#include "engine/CCountedPointer.h"
+-struct CContainmentVolume;
+-struct C3DMeshVolume {                           // PDB sizeof 0xC
+-    CCharString                         Name;          // +0x00
+-    CCountedPointer<CContainmentVolume> ConvexVolume;  // +0x04
+-};
+-struct CNamedMeshVolume {                        // std::pair<CCharString, C3DMeshVolume>
+-    CCharString   first;                         // +0x00
+-    C3DMeshVolume second;                        // +0x04
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedMeshVolume* p, const CNamedMeshVolume& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedMeshVolume(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, C3DMeshVolume> -- STLport 4.6 _construct.h: null-tested placement copy of a named mesh volume
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A6FDC0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: the group's __uninitialized_copy / __uninitialized_fill_n of the same pair stand at 0x00A6FED0 / 0x00A6FF40.
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/C3DMeshVolume.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<CCharString, C3DMeshVolume> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/ad/std_Construct_00ad15c0.cpp b/rebuild/src/compiled/00/ad/std_Construct_00ad15c0.cpp
+index cc64b5d376..5bb77e44d7 100644
+--- a/rebuild/src/compiled/00/ad/std_Construct_00ad15c0.cpp
++++ b/rebuild/src/compiled/00/ad/std_Construct_00ad15c0.cpp
+@@ -1,24 +1,14 @@
+-// std::_Construct(QuadricOptimiserInternals::COptimisedBone*, const QuadricOptimiserInternals::COptimisedBone&) -- placement copy of an optimiser bone: name string, parent, remap flag, new index
+-// Retail: Fable.exe @ 0x00AD15C0, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30.
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00ad15c0 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct COptimisedBone {                          // QuadricOptimiserInternals::COptimisedBone (PDB, sizeof 0x10)
+-    CCharString BoneName;                        // +0x00
+-    long        Parent;                          // +0x04
+-    bool        Remapped;                        // +0x08
+-    long        NewIndex;                        // +0x0C
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(COptimisedBone* p, const COptimisedBone& value)
+-{
+-    if (p != 0)
+-        new (p) COptimisedBone(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = QuadricOptimiserInternals::COptimisedBone -- STLport 4.6 _construct.h: null-tested placement copy of an optimiser bone: name string, parent, remap flag, new index
++// Leaf: ??$_Construct@VCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD15C0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: the group's __uninitialized_copy / __uninitialized_fill_n of the same class stand at 0x00AD16C0 / 0x00AD1700.
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_COPTIMISEDSUBMESH_PASS22
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/COptimisedBone.h"
++#include "stlport/fable_containers.h"
++typedef QuadricOptimiserInternals::COptimisedBone Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/af/std_Construct_00af2b70.cpp b/rebuild/src/compiled/00/af/std_Construct_00af2b70.cpp
+index f6e20cc25e..14dfedf4fe 100644
+--- a/rebuild/src/compiled/00/af/std_Construct_00af2b70.cpp
++++ b/rebuild/src/compiled/00/af/std_Construct_00af2b70.cpp
+@@ -1,30 +1,22 @@
+-// std::_Construct(std::pair<CCharString,NParticleEngine::CRegisteredPSCInfo>*, const std::pair<CCharString,NParticleEngine::CRegisteredPSCInfo>&) -- placement copy of a registered particle-component entry: key string, alloc function, type, GUI-name string
+-// Retail: Fable.exe @ 0x00AF2B70, 43 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00af2b70 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> -- STLport 4.6 _construct.h: null-tested placement copy of a registered particle component: key, allocator, type, GUI name
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2B70, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same pair (0x00AF2BA0, 0x00AF2C00).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++namespace NParticleEngine {
++class CPSCBase;
++enum EPSCType { PSC_TYPE_NONE };                            // the enumerators are not recovered
++class CRegisteredPSCInfo {                                  // Ego_r.pdb, 12 bytes
++public:
++    CPSCBase* (__fastcall *AllocFunc)();                    // +0x00
++    EPSCType    ComponentType;                              // +0x04
++    CCharString GUIName;                                    // +0x08
+ };
+-struct CPSCBase;
+-typedef CPSCBase* (__cdecl *PSCAllocFunc)();
+-enum EPSCType { PSC_TYPE_NONE };
+-struct CRegisteredPSCInfo {                      // NParticleEngine::CRegisteredPSCInfo (PDB, sizeof 0xC)
+-    PSCAllocFunc AllocFunc;                      // +0x00
+-    EPSCType     ComponentType;                  // +0x04
+-    CCharString  GUIName;                        // +0x08
+-};
+-struct CNamedPSCInfo {                           // std::pair<CCharString, CRegisteredPSCInfo>
+-    CCharString        first;                    // +0x00
+-    CRegisteredPSCInfo second;                   // +0x04
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedPSCInfo* p, const CNamedPSCInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedPSCInfo(value);
+ }
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/cb/std_Construct_00cb60b0.cpp b/rebuild/src/compiled/00/cb/std_Construct_00cb60b0.cpp
+index 196795ff23..05d674c04e 100644
+--- a/rebuild/src/compiled/00/cb/std_Construct_00cb60b0.cpp
++++ b/rebuild/src/compiled/00/cb/std_Construct_00cb60b0.cpp
+@@ -1,36 +1,14 @@
+-// std::_Construct(std::pair<CCharString,CScriptInfo>*, const std::pair<CCharString,CScriptInfo>&) -- placement copy of a named script registration: key string, the two alloc functions, script name, id and master flag (catalog label CProfileTreeEntry is propagated; neighbours are pair<CCharString,CScriptInfo> helpers)
+-// Retail: Fable.exe @ 0x00CB60B0, 55 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-#include "fable_compiler.h"
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00cb60b0 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CScriptBase; struct CScriptDataBase; struct CGameScriptInterfaceBase;
+-typedef CScriptBase* (__cdecl *ScriptAllocFunc)(CScriptDataBase*, CGameScriptInterfaceBase*);
+-typedef CScriptDataBase* (__cdecl *ScriptDataAllocFunc)();
+-struct CScriptInfo {                             // PDB sizeof 0x14
+-    ScriptAllocFunc     AllocFunc;               // +0x00
+-    ScriptDataAllocFunc MasterScriptDataAlloc;   // +0x04
+-    CCharString         Name;                    // +0x08
+-    long                ID;                      // +0x0C
+-    bool                MasterScript;            // +0x10
+-    FABLE_FORCEINLINE CScriptInfo(const CScriptInfo& o)   // the implicit memberwise copy, spelled out so VC7.1 inlines it
+-        : AllocFunc(o.AllocFunc), MasterScriptDataAlloc(o.MasterScriptDataAlloc), Name(o.Name), ID(o.ID), MasterScript(o.MasterScript) { }
+-};
+-struct CNamedScriptInfo {                        // std::pair<CCharString, CScriptInfo>
+-    CCharString first;                           // +0x00
+-    CScriptInfo second;                          // +0x04
+-    FABLE_FORCEINLINE CNamedScriptInfo(const CNamedScriptInfo& o) : first(o.first), second(o.second) { }   // pair copy, forced inline (VC7.1 otherwise calls it)
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CNamedScriptInfo* p, const CNamedScriptInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CNamedScriptInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = std::pair<CCharString, CScriptInfo> -- STLport 4.6 _construct.h: null-tested placement copy of a named script registration
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VCScriptInfo@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB60B0, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same pair (0x00CB60F0, 0x00CB6160).
++// Name: FableWin.pdb lists the instance (Dinkumware arguments <T, const T&>); spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSCRIPTINFO_CTOR
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "rebuild_abi.h"
++#include "engine/CScriptInfo.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<CCharString, CScriptInfo> Value;
++template void __fastcall std::_Construct(Value*, const Value&);
+diff --git a/rebuild/src/compiled/00/cd/std_Construct_00cd4e30.cpp b/rebuild/src/compiled/00/cd/std_Construct_00cd4e30.cpp
+index e07d16c7ad..816cbb42c9 100644
+--- a/rebuild/src/compiled/00/cd/std_Construct_00cd4e30.cpp
++++ b/rebuild/src/compiled/00/cd/std_Construct_00cd4e30.cpp
+@@ -1,23 +1,13 @@
+-// std::_Construct(CSymbolMap::CSymbolInfo*, const CSymbolMap::CSymbolInfo&) -- placement copy of a symbol entry: two CCharStrings and a long (sizeof 0xC)
+-// Retail: Fable.exe @ 0x00CD4E30, 37 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+-// Callees: CCharString copy ctor @ 0x0099EC30 (x2).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00cd4e30 {
+-struct CCharString {
+-    void* m_pData;                               // ref-counted string body
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-struct CSymbolInfo {                             // CSymbolMap::CSymbolInfo (PDB, sizeof 0xC)
+-    CCharString GroupName;                       // +0x00
+-    CCharString EntryName;                       // +0x04
+-    long        Val;                             // +0x08
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CSymbolInfo* p, const CSymbolInfo& value)
+-{
+-    if (p != 0)
+-        new (p) CSymbolInfo(value);
+-}
+-}
+\ No newline at end of file
++// std::_Construct<T, T>(T*, const T&), T = CDataMarkerOutput::CElement -- STLport 4.6 _construct.h: null-tested placement copy of a data-marker element: two strings and a word
++// Leaf: ??$_Construct@VCElement@CDataMarkerOutput@@V12@@std@@YIXPAVCElement@CDataMarkerOutput@@ABV12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD4E30, __fastcall (destination ecx, source edx); unreferenced in retail (no call, no data).
++// Identity: followed by __uninitialized_copy / __uninitialized_fill_n of the same class (0x00CD4E60, 0x00CD4EA0). It was modelled as CSymbolMap::CSymbolInfo (same bytes, that one is 0x009E5F60).
++// Name: no PDB lists this instance; spelled <T, T> as every landed _Construct row (STLport).
++// Callee: ??0CCharString@@QAE@ABV0@@Z 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CDataMarkerOutput.h"
++#include "stlport/fable_containers.h"
++typedef CDataMarkerOutput::CElement Value;
++template void __fastcall std::_Construct(Value*, const Value&);

@@ -1,0 +1,65 @@
+004abb90   RELOCATION_MATCH PASS   RbTree_Clear_004abb90
+004ac190   RELOCATION_MATCH PASS   RbTree_Clear_004ac190
+004adc70   RELOCATION_MATCH PASS   RbTree_Clear_004adc70
+004c6790   RELOCATION_MATCH PASS   RbTree_Clear_004c6790
+005284e0   RELOCATION_MATCH PASS   RbTree_Clear_005284e0
+005537b0   RELOCATION_MATCH PASS   RbTree_Clear_005537b0
+00553ba0   RELOCATION_MATCH PASS   RbTree_Clear_00553ba0
+005680b0   RELOCATION_MATCH PASS   RbTree_Clear_005680b0
+00568890   RELOCATION_MATCH PASS   RbTree_Clear_00568890
+0056d810   RELOCATION_MATCH PASS   RbTree_Clear_0056d810
+0056dc80   RELOCATION_MATCH PASS   RbTree_Clear_0056dc80
+005e8e10   RELOCATION_MATCH PASS   RbTree_Clear_005e8e10
+005e8f90   RELOCATION_MATCH PASS   RbTree_Clear_005e8f90
+006096e0   RELOCATION_MATCH PASS   ConstructLogbookListPC
+00615250   RELOCATION_MATCH PASS   RbTree_Clear_00615250
+006166e0   RELOCATION_MATCH PASS   RbTree_Clear_006166e0
+006199d0   RELOCATION_MATCH PASS   RbTree_Clear_006199d0
+00619c10   RELOCATION_MATCH PASS   RbTree_Clear_00619c10
+00623a40   RELOCATION_MATCH PASS   RbTree_Clear_00623a40
+006240c0   RELOCATION_MATCH PASS   RbTree_Clear_006240c0
+0067af20   RELOCATION_MATCH PASS   RbTree_Clear_0067af20
+0067af90   RELOCATION_MATCH PASS   RbTree_Clear_0067af90
+0067b000   RELOCATION_MATCH PASS   RbTree_Clear_0067b000
+0067b1c0   RELOCATION_MATCH PASS   RbTree_Clear_0067b1c0
+0067b220   RELOCATION_MATCH PASS   RbTree_Clear_0067b220
+0067b280   RELOCATION_MATCH PASS   RbTree_Clear_0067b280
+006ae460   RELOCATION_MATCH PASS   RbTree_Clear_006ae460
+006c3560   RELOCATION_MATCH PASS   RbTree_Clear_006c3560
+00708dd0   RELOCATION_MATCH PASS   RbTree_Clear_00708dd0
+00739510   RELOCATION_MATCH PASS   RbTree_Clear_00739510
+007397c0   RELOCATION_MATCH PASS   RbTree_Clear_007397c0
+00769f70   RELOCATION_MATCH PASS   RbTree_Clear_00769f70
+0076a620   RELOCATION_MATCH PASS   RbTree_Clear_0076a620
+00776ef0   RELOCATION_MATCH PASS   RbTree_Clear_00776ef0
+007774a0   RELOCATION_MATCH PASS   RbTree_Clear_007774a0
+008832c0   RELOCATION_MATCH PASS   RbTree_Clear_008832c0
+00883c20   RELOCATION_MATCH PASS   RbTree_Clear_00883c20
+00a61210   RELOCATION_MATCH PASS   RbTree_Clear_00a61210
+00a61400   RELOCATION_MATCH PASS   RbTree_Clear_00a61400
+0043027a   WARN STANDIN_LEAF ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ (catalog CTCCarryable::OnKill; names another function)
+0043027a   RELOCATION_MATCH PASS   OnKill
+004ab570   RELOCATION_MATCH PASS   RbTree_Clear_004ab570
+004c3620   RELOCATION_MATCH PASS   RbTree_Clear_004c3620
+004c4cd0   RELOCATION_MATCH PASS   RbTree_Clear_004c4cd0
+00528340   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z -> 00527860 labelled '_unattributed::FreeTree_CTreeOwner_00527860'
+00528340   RELOCATION_MATCH PASS   RbTree_Clear_00528340
+00528b40   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z -> 00527860 labelled '_unattributed::FreeTree_CTreeOwner_00527860'
+00528b40   RELOCATION_MATCH PASS   RbTree_Clear_00528b40
+0052de50   RELOCATION_MATCH PASS   RbTree_Clear_0052de50
+0052dfd0   RELOCATION_MATCH PASS   RbTree_Clear_0052dfd0
+00630b20   RELOCATION_MATCH PASS   RbTree_Clear_00630b20
+00638e50   RELOCATION_MATCH PASS   RbTree_Clear_00638e50
+00674790   RELOCATION_MATCH PASS   RbTree_Clear_00674790
+0067b160   RELOCATION_MATCH PASS   RbTree_Clear_0067b160
+0067b2e0   RELOCATION_MATCH PASS   RbTree_Clear_0067b2e0
+006f4cc0   RELOCATION_MATCH PASS   RbTree_Clear_006f4cc0
+007ace20   RELOCATION_MATCH PASS   RbTree_Clear_007ace20
+007adaf0   RELOCATION_MATCH PASS   RbTree_Clear_007adaf0
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007ae3d0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@_N@std@@@2@@std@@QAEAAU01@XZ -> 007ab8a0 labelled 'CRetailTreeIterator::Increment'
+007ae3d0   RELOCATION_MATCH PASS   TransferMap<bool,CCharString>
+0082f310   RELOCATION_MATCH PASS   RbTree_Clear_0082f310
+strict leaf + headers: 57 / 57 MATCH or RELOCATION_MATCH with PASS

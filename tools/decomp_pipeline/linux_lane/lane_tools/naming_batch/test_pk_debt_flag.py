@@ -104,6 +104,13 @@ class Wiring(unittest.TestCase):
         self.assertIn("pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]", t)
         self.assertIn("W('PK_DEBT.tsv', 'address\\tsymbol\\temitter\\n'", t)
         self.assertIn("a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]", t)
+    def test_P6_debt_line_names_the_emitting_row(self):
+        # strongdef_check.py reads the emitters of a T3 line from `emitted by N row(s): ...`; without it a debt whose home is a row of the same kit stops there (E1_CLEAR_1)
+        import re
+        t = open(os.path.join(HERE, 'respell_batch.py')).read(); i = t.index("        W('T3_ADD.tsv', 'source"); j = t.index('for o, s, e, t in pkd])', i) + len('for o, s, e, t in pkd])'); got = []
+        exec(t[i:j].strip(), dict(W=lambda n, h, rows: got.extend(rows), kid='K', pkd=[('0067b160', COPY, '00678460', '0045110c')]))
+        rx = re.search(r"m = re\.search\(r'([^']*emitted by[^']*)', q\[3\]\)", open(os.path.join(LT, 'coordinator', 'kit', 'strongdef_check.py')).read()).group(1)
+        self.assertEqual(got[0][1], '0x0045110C'); self.assertEqual(re.search(rx, got[0][3]).group(1).split(), ['0067b160'])
     def test_P5_booked_copy_is_not_excused(self):
         # a copy with a --pk-debt line goes to pk_debt_check, whatever retired_copy would say of it (first case 0x0055CBE0 ~list<CObserver *>)
         t = open(os.path.join(HERE, 'respell_batch.py')).read()

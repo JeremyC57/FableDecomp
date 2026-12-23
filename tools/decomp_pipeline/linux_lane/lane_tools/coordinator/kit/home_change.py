@@ -46,6 +46,11 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0041c090', '0041c150', '0041c700',   # CGraphicFrameData::Release, CGraphicFrame::UnInitialise: expanded in place at 00a69f70 and 00b2d330 (account B)
        '0048bc40',   # CThing::IsIncludedInThingScans: both PDBs take it from global_console.obj, not thing.obj (account B)
        '00471a09',   # CAnimationEntry::operator=: compiler-generated in both PDBs, body written out behind an opt-in (account B)
+       '00415c10',   # CAFile::CAFile(): two PDBs take it from main_game_component.obj, the class's own functions stand in lib_file_abstract.obj (account B)
+       '00a98710', '00a98680',   # CVertexShaderInputStatic / InputAnimated(unsigned long, bool): expanded in place at 00a91390 / 00a90fc0 (account B)
+       '007f9730',   # copy constructor of CThingCompare_BestForTargeting2: compiler-generated in both PDBs, supplied by two different objects (account B)
+       '006691c0',   # CThingCreatureBase::ClearAttackedByCreature: expanded in place at 006ac140, an object of another class (account B)
+       '00414e30',   # CStringParser(const char*, ...): expanded in place at six addresses; both PDBs take it from command_line.obj (account B)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

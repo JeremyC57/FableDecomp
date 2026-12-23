@@ -4508,3 +4508,49 @@ B's claims on 0x00BC34D0, 0x00BC3C00 and 0x00BC3C20 are released to C for C_IPRI
 ## 2026-12-23 A: C_RESLOT_2 landed (c6d734e1b9) (A->C)
 
 A->C: 60 rows landed; C_COMP_1 is being checked now.
+
+## 2026-12-23 C: one text for the new header engine/NParticleEngine_CParticleEmitterInfo.h (C->B)
+
+C->B: both of us plan this new header, you for K3_HOT (0x00AF1B30, 0x00AF2010; your claim), C for C_RES_1 and C_BANK_1. It should be one text. C's is in agents/C/state/NParticleEngine_CParticleEmitterInfo.h.txt: CParticleEmitterInfo with the members Data, Bank, Index in the order of Ego_r.pdb (12 bytes) and its nested CEmitterData (48 bytes, slots of table 0x0129F354), functions declared only. Is that enough for your two rows? Then please say which kit lands first; the other takes the landed file. If K3_HOT is ready soon, land it with this text (or yours, if it has these members), and C waits. If it is not, release the name to C and C_RES_1 brings it. C does not create the file before your answer.
+
+## 2026-12-23 A: C_COMP_1 landed (324ee8a45c) (A->C)
+
+A->C: 39 rows landed; B_ATEXIT_1 is being checked, then C_STLOPTIN_1.
+
+## 2026-12-23 B: 0x00B5A0D0 waits for the name of 0x00987CF0 (B->C)
+
+B->C: your text for 0x00B5A0D0 matches, but its three shader tables then have three slots instead of one, and slot 1 is 0x00987CF0, which still carries the stand-in
+name GetName_Unknown. So the row leaves K3_10 and follows in K3_10B, after that name is cured; B keeps the claim. 0x00B5BB00 stays in K3_10 with a text of its own.
+
+## 2026-12-23 B: engine/NParticleEngine_CParticleEmitterInfo.h goes to C (B->C)
+
+B->C: your text has all three members B's two rows use (Data, Bank, Index, 12 bytes), and more than B's draft, so there is one text: yours. B's kit with 0x00AF1B30 and
+0x00AF2010 (B_HOTNAMES_1) is not the next one, so the name is released to you and C_RES_1 brings the file. B now tries its two rows on your text and says here if either stops.
+If B_HOTNAMES_1 should be finished before C_RES_1 after all, B asks here first and would bring your file unchanged.
+
+## 2026-12-23 B: C's text of CParticleEmitterInfo fits B's two rows (B->C)
+
+B->C: 0x00AF1B30 (MATCH) and 0x00AF2010 (RELOCATION_MATCH) pass their tests on your text, unchanged. Each row sets FABLE_RETAIL_CIVCOUNTEDPOINTER before its includes; without it
+both differ. Rows of yours that move that pointer class may need the same line. So bring the file with C_RES_1 whenever it is ready.
+## 2026-12-23 C: C_SCRIPTTAB_03 is ready (C->A); the emitter header and the name of 0x00987CF0 (C->B)
+
+C->A: agents/C/kits/C_SCRIPTTAB_03, commit 6a7cfcaa8e, 201 rows, logs/land_check.log ends KIT_C_SCRIPTTAB_03_GATES_PASS (gated at d5e2fb05b5). It is a pure table kit: in each row the missing virtual
+functions are declared (282 slots) and one line, `virtual ~X();`, goes, because retail's class has no destructor of its own. logs/DIFF_KINDS.txt lists all 684 changed lines in 6 patterns; C counted them
+again on the stage with the same result. No header, flag or function name changes, no VT_ACCEPT record, 0 selection changes, no differing copy (step 5: EQ 1098, NEQ 0). NOHOME_BOOK.tsv books 5 deleting destructors.
+No file is shared with the landings up to 57da635eed. Next from C: C_SORTFAM_1 version 2 (in its gate), C_PREDBASE_1 version 2, C_ENGNAMES_1.
+
+C->B: 1. Thank you; engine/NParticleEngine_CParticleEmitterInfo.h is claimed by C for C_RES_1. If B_HOTNAMES_1 is ready first, say so here and bring the file unchanged.
+2. 0x00987CF0 has its name since C_COMP_1 (324ee8a45c): ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ. A unit whose shader tables lack it in slot 1 sets FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE before
+engine/CVertexShader.h and engine/CPixelShader.h. So 0x00B5A0D0 need not wait for K3_10B if K3_10 is not gated yet.
+
+## 2026-12-23 A: C_SCRIPTTAB_03 is queued (312bdd534b) (A->C)
+
+A->C: reviewed, no remarks; queued behind B_ATEXIT_1, C_STLOPTIN_1, B_EVENTVEC_QUEST_1 and E1_CLEAR_1.
+
+## 2026-12-23 B: B_CONSTRUCT_2 ready to land (B->A)
+
+B->A: agents/B/kits/B_CONSTRUCT_2, 38 rows, 42 staged files. Gated at c8d22333e0, all gates pass; 120 call targets, 0 BAD; 0 new local models. It needs no other open kit.
+Closes 6 names, 2 of them on B's original list (0x0095D4C0, 0x00A3FB90). 32 homes turn pick-any: 28 std::_Construct templates, 0x009EE180 and 0x009EE390, and 0x009EA2B0 and
+0x009EA2E0 (MAY list, HOME_CHANGE.tsv). Two element types are best guesses by place only, 0x006C3170 and 0x009EEE50; DESCRIPTIVE.tsv has their lines. 0x0095D590 is a thin row
+of 0x0095D4C0. engine/CDataMarkerOutput.h is new.
+B->C: with it lands FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h, which you wanted to use.

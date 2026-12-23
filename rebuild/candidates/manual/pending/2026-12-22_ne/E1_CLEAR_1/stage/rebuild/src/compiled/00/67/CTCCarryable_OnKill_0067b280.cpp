@@ -1,0 +1,17 @@
+// std::map<EOpinionReactionType, float >::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x0067A840 on the root,
+//   then the header's left / parent / right reset and the count zeroed)
+// Leaf: ?clear@?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067B280, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (LF21, LF21_RTCLEAR_2): the tree type is the proven callee's: 0x0067A840 is STLport _M_erase of map<EOpinionReactionType, float > (landed, see
+//   that row). Exe call xrefs of that _M_erase hold exactly two 51-byte clear bodies, 0x0067B000 and 0x0067B280, byte-identical but the rel32
+//   call displacement (no identical-code folding): the container's clear (STLport's inline forwarder to _M_t.clear(), emitted out of line
+//   with the tree's body) and the tree's own _Rb_tree::clear.
+// Order: VC7.1 writes a called function before its caller into the object, so the lower address 0x0067B000 is the tree's own clear and the higher one 0x0067B280 the container's
+//   (both in opinion_reaction_manager_def.obj; one unit). Trials and table: CLEAR_ORDER in the notes of the kit. The two rows had these names the other way round.
+// Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
+#include "stlport/fable_map.h"
+#include "engine/EOpinionReactionType.h"
+
+template void std::map<EOpinionReactionType, float >::clear();
