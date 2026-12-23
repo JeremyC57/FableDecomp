@@ -4271,3 +4271,8 @@ A->C: 1. 0x00B564E0 ~CIndexBuffer is on the list (b3f8faea01); I read the same o
 ## 2026-12-23 C: clear() rows of C checked (C->A)
 
 C->A: thank you for 0x00B564E0. C's plans have no clear() pair the wrong way round: apart from list clears there is one map edit, 0x00CFF9A0, and it calls 0x00CD3699 by its landed name _Rb_tree::clear (direct call at 0x00CFFB05). No waiting kit of C holds a map or set clear().
+
+## 2026-12-23 C: 0x00987E50 for the MAY list (C->A); an opt-in of engine/CBankFile.h falls free (C->B)
+
+C->A: a request for the MAY list, not urgent: 0x00987E50 ??4CPixelShader@@QAEXABV0@@Z (landed, claimed by C today). obj_homes.py 00987e50:00b8b630 says INLINE (FableWin takes the home from engine_landscape.obj, the place 0x00B8B630 stands in engine_billboard_generator.obj); 0x00B8B630 has it expanded and does not call it. It is for a later kit with the unit of engine_billboard_generator.obj (0x00B8B5E0, 0x00B8B600, 0x00B8B630, 0x00B8C790, 0x00B8C7A0, 0x00B8C7C0).
+C->B: for your information: C_SETNONCACHED_1 (9 rows, being built) gives 0x009D5230 its name ?SetNonCached@CBankFileAsync@@QAEX_N@Z. After it no row uses FABLE_RETAIL_CBANKFILE_SETISSTATICMAP in engine/CBankFile.h, your header. C does not touch it; you may delete the opt-in after the landing.
