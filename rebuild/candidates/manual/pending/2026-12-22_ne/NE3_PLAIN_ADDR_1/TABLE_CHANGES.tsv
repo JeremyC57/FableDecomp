@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	0088fc40	0088fc40	respell_batch NE3_PLAIN_ADDR_1: the PDB spelling, bound by 0088fc40
+add	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	0088fc50	0088fc50	respell_batch NE3_PLAIN_ADDR_1: the PDB spelling, bound by 0088fc50
