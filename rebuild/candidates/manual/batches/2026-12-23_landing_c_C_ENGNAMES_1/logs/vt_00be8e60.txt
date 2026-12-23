@@ -1,0 +1,21 @@
+00be8e60.obj ??_7CBaseClassNonCopyable@@6B@ retail 0129a7c4 slots 1 BAD notes 1
+  0 BAD 0099a470 ??_ECBaseClassNonCopyable@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00be8e60.obj ??_7CLandscapeBackgroundPatch@@6B@ retail 012a803c slots 3 BAD notes 0
+  0 OK 00be8e60 ??_ECLandscapeBackgroundPatch@@UAEPAXI@Z ??_G bytes EQ (38)
+  1 BAD 00be65a0 ?Verify@CMovableResource@@UBEKXZ want ?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z
+  2 BAD 00be5e50 ?CanRelocateData@CMovableResource@@UBE_NJ@Z want ?CanRelocateData@CLandscapeBackgroundPatch@@UBE_NJ@Z
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 3 emitted (our table is short)
+00be8e60.obj ??_7CLandscapeBackgroundSubNodeBase@@6B@ retail 012a8014 slots 3 BAD notes 0
+  0 OK 00be8d90 ??_ECLandscapeBackgroundSubNodeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00bfea08 ?Verify@CMovableResource@@UBEKXZ want ;__purecall
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 3 emitted (our table is short)
+00be8e60.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 3 BAD notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00bfea08 ?Verify@CMovableResource@@UBEKXZ want ;__purecall
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 3 emitted (our table is short)
+00be8e60.obj ??_7CPatchTesselationEdgeStrip@@6B@ retail 012a8318 slots 1 OK notes 0
+  0 OK 00bfc860 ??_ECPatchTesselationEdgeStrip@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD

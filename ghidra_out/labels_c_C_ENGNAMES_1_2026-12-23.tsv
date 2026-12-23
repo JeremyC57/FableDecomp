@@ -1,0 +1,4 @@
+address	name	evidence
+00a97850	N3DPrimitive::CTriangleList::~CTriangleList	FableWin.pdb ??1CTriangleList@N3DPrimitive@@UAE@XZ; called only by the deleting destructor 0x00A97830, slot 0 of the class table 0x0129DF7C (RTTI)
+00b49660	CDynamicObjectHeap<56,16>::Alloc	FableWin.pdb ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z; as the landed Alloc 0x00B49610
+00b8d0b0	CEngineOcclusionManager::GetResult	Ego_r.pdb and FableWin.pdb ?GetResult@CEngineOcclusionManager@@QAEKK_N@Z; called on NEngineInternal::GPOcclusionManager by 0x00B2F8E0, 0x00B6E260 and 0x00BE79D0

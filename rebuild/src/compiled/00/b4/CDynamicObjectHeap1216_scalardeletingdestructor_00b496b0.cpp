@@ -9,19 +9,39 @@
 // Shape: VC7.1 resets the vptr in a user-written destructor, so the store is the class's own vtable; the destructor body is
 //   one call (`this` is already in ecx), the base destructor follows. The deleting destructor is emitted with the vtable, in
 //   a TU that constructs the class: MakeOne is that construction, nothing more.
+// Constructor: its body is the one of the home 0x00B48BE0 (member names of Ego_r.pdb), so that the copy this unit emits is retail's.
 class CDynamicObjectHeapBase {                          // RTTI base of every CDynamicObjectHeap<N, M>
 public:
     CDynamicObjectHeapBase();
     virtual ~CDynamicObjectHeapBase();                  // 0x00F36C90
     virtual void Release() = 0;                         // slot 1 (_purecall in the base vtable 0x01301CD4)
+    long AllocCount;                                    // +0x04
+    long TotalAllocatorBlocks;                          // +0x08
+    bool RefCountReleaseEnabled;                        // +0x0C
+    CDynamicObjectHeapBase* HeapNext;                   // +0x10
 };
-template <long ObjectSize, long ObjectsPerBlock> class CDynamicObjectHeap : public CDynamicObjectHeapBase {
+template <long ObjectSize, long BlockCount> class CDynamicObjectHeap : public CDynamicObjectHeapBase {
 public:
-    CDynamicObjectHeap(bool enable) { }                 // PDB ??0?$CDynamicObjectHeap@...@@QAE@_N@Z
+    struct CObjectEntry { CObjectEntry* NextEntry; unsigned char Pad[ObjectSize - 4]; };
+    struct CObjectAllocatorBlockEntry { CObjectEntry Blocks[BlockCount]; CObjectAllocatorBlockEntry* NextEntry; };
+    CObjectEntry* FreeList;                             // +0x14
+    CObjectAllocatorBlockEntry StartBlock;              // +0x18
+    bool AllowHeapToGrow;                               // +0xDC
+    CDynamicObjectHeap(bool allowHeapToGrow);           // PDB ??0?$CDynamicObjectHeap@...@@QAE@_N@Z, 0x00B48BE0
     virtual ~CDynamicObjectHeap() { Release(); }
 private:
     virtual void Release();                             // slot 1: 0x00B48C70 (PDB ?Release@?$CDynamicObjectHeap@...@@EAEXXZ)
 };
+template <long ObjectSize, long BlockCount> CDynamicObjectHeap<ObjectSize, BlockCount>::CDynamicObjectHeap(bool allowHeapToGrow)
+{
+    AllowHeapToGrow = allowHeapToGrow;
+    FreeList = 0;
+    StartBlock.NextEntry = 0;
+    for (long i = 0; i < BlockCount; ++i) {
+        StartBlock.Blocks[i].NextEntry = FreeList;
+        FreeList = &StartBlock.Blocks[i];
+    }
+}
 void* MakeOne_00b496b0()
 {
     return new CDynamicObjectHeap<12, 16>(false);

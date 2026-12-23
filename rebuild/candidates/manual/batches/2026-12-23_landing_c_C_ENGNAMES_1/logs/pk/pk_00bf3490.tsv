@@ -1,0 +1,10 @@
+# leaf ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CVertexCompressionParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??0CVertexBufferBase@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexBufferBase@@UAE@XZ
+EQ	EQ	00a8e160	c	pickany	61	61	n	n	??0CVertexBufferWin32@@QAE@XZ
+EQ	EQ	00b564c0	a,b,c	pickany	22	22	y	y	??1CVertexBufferWin32@@UAE@XZ
+EQ	EQ	009e2890	c	pickany	43	43	n	y	??_GCVertexBufferWin32@@UAEPAXI@Z
+EQ	EQ	00bf3250	b,c	pickany	64	64	n	n	??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ
+EQ	EQ	009e2b20	b,c	pickany	30	30	n	n	??_GCVertexBufferBase@@UAEPAXI@Z
+EQ	EQ	00bf3380	b,c	strong	183	183	n	n	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z

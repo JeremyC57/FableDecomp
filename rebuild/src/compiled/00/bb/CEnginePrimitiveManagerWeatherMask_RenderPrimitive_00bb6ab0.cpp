@@ -32,6 +32,7 @@ public:
     CEnginePrimitiveManager*      Manager;          // +0x14
     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
     static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
 };
 
 class CEngineCamera { public:
@@ -49,7 +50,6 @@ public:
 class CEngineSubPrimitiveWeatherMask : public CEngineSubPrimitiveBase {   // vtable 0x012A5704
 public:
     CEngineSubPrimitiveWeatherMask(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }
-    virtual ~CEngineSubPrimitiveWeatherMask();
 };
 class CEngineSubPrimitiveRenderer {
 public:

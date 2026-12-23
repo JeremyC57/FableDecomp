@@ -31,7 +31,9 @@ class CParticleSimulation { public:
     unsigned int Size;
     C4DVector* Positions; C4DVector* LastPositions; C4DVector* SavedPositions;
     C4DVector* Accelerations; float* SimulationAlphas;
-    bool AllocateArrays(CMovableResourceMemoryPool&); // 0x00adf2a0
+private:
+    bool AllocateArrays(CMovableResourceMemoryPool&);   // 0x00adf2a0
+public:
     void SetParticles(const CArray<C3DVector>&,const CArray<float>&,CMovableResourceMemoryPool&);
 };
 void CParticleSimulation::SetParticles(const CArray<C3DVector>& positions,const CArray<float>& alphas,CMovableResourceMemoryPool& pool) {
@@ -56,7 +58,8 @@ class CMovableResourceMemoryPool { public:
     float alphas[6]; unsigned int calls, expectedSize, overrideSize;
     bool success; C3DVector* mutate;
 };
-bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool) {
+bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool)
+{
     CMovableResourceMemoryPool* p=&pool;
     ++p->calls;
     if(Size!=p->expectedSize) { p->calls=999; return false; }

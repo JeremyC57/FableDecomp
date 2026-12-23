@@ -5,14 +5,14 @@ class C3DBoundingBox { public: float mn[3]; float mx[3]; };
 
 class CEngineSceneGrid { public:
     int tag;
-    bool occ(C3DBoundingBox& bbox, int f58, int f5c);
+    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
 };
 
 static CEngineSceneGrid* g_self;
 static C3DBoundingBox* g_bbox;
 static int g_f58, g_f5c;
 
-bool CEngineSceneGrid::occ(C3DBoundingBox& bbox, int f58, int f5c)
+bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c)
 {
     g_self = this;
     g_bbox = &bbox;

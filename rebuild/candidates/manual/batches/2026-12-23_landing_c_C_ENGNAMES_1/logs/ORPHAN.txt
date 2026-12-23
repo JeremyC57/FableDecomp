@@ -1,0 +1,64 @@
+orphan check: 59 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14037 live self addresses added)
+orphan check: 59 symbols lose their last address
+orphan check: 2987 landed candidate objects
+orphan check: preprocessor cache 3010 hits, 62 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2965 hits (85 of them thin rows read from their unit), 22 compiled ($S/orphan_cache)
+  ??1CCountedBufferPair_00a97850@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPatchTesselationEdgeStrip@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailChunkArray@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChildPrimitive@CEngineInternalPrimitiveBase@@QAIKHPAVCEnginePrimitive@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@CDynamicObjectHeap_56_16@@QAEPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateArrays@CParticleSimulation@@QAE_NAAVCMovableResourceMemoryPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateArrays@CParticleSimulation@@QAE_NPAVCMovableResourceMemoryPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimationManager_dtor@@YIXPAVC3DAnimationManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimationManager_scalar_deleting_destructor@@YIPAXPAVC3DAnimationManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveSound_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveSound_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineDynamic3DResource_dtor@@YIXPAUCEngineDynamic3DResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineDynamic3DResource_scalar_deleting_destructor@@YIPAXPAUCEngineDynamic3DResource@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineSubPrimitiveMeshBase_scalar_deleting_destructor@@YIPAXPAVCEngineSubPrimitiveMeshBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavQuadTree_dtor@@YIXPAVCNavQuadTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavQuadTree_scalar_deleting_destructor@@YIPAXPAVCNavQuadTree@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPatchTesselationEdgeStrip_scalar_deleting_destructor@@YIPAXPAVCPatchTesselationEdgeStrip@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTriangleList_dtor@@YIXPAUCTriangleList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTriangleList_scalar_deleting_destructor@@YIPAXPAUCTriangleList@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMoreBlocks@?$CDynamicObjectHeap@$0HE@$0CBB@@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMoreBlocks@?$CDynamicObjectHeap@$0JM@$0IDE@@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateMoreBlocks@CDynamicObjectHeap_56_16@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitive2DViewport@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveAnimatedMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveDecal@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveRepeatedStaticMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveStaticMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveWeaponTrail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CEngineSubPrimitiveWeatherMask@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineInternalAttachedPrimitiveInfo@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineVSConstantLayoutBasic@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeMemory@CEngineSubPrimitive2DViewport@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveAnimatedMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveDecal@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveRepeatedStaticMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveStaticMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveWeaponTrail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveWeatherMask@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetQueryResult@CEngineOcclusionManager@@QAEKJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsQueryVisible@CEngineOcclusionManager@@QAEJK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineInternalAttachedPrimitiveInfo@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveAnimatedMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveDecal@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveRepeatedStaticMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveStaticMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveWeaponTrail@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveWeatherMask@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineVSConstantLayoutBasic@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_00a84cf0@@YIXPAUSElement12_00a84cf0@@0UCCompare_00a84ff0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SubPrim_Delete@@YIXPAVCEngineSubPrimitiveMeshBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SubPrim_ScalarDtor@@YIXPAVCEngineSubPrimitiveMeshBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?destroy@CEngineSubPrimitive2DClockSprite@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?freeMem@CEngineSubPrimitive2DClockSprite@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?insert@CHandleMapper@@QAEPAUSHandlePair@@PAU2@ABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?occ@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@HH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?scalar_deleting_destructor@CEngineSubPrimitive2DViewport@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vec_deleting_destructor@CEngineSubPrimitive2DClockSprite@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

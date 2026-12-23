@@ -1,0 +1,34 @@
+NOTE	rebuild/src/compiled/00/a7/CNavQuadTree_CNavQuadTree_00a7a760.cpp: 1 declarations added to the local model of CNavQuadTree, which has a shared header
+NOTE	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_DrawImmediately_00ba6dc0.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CEngineSubPrimitive2DClockSprite_CEngineSubPrimitive2DClockSprite_00bb1780.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CEngineSubPrimitiveDecal_CEngineSubPrimitiveDecal_00bba260.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bb/CEngineSubPrimitiveWeatherMask_CEngineSubPrimitiveWeatherMask_00bb6950.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEngineSubPrimitiveWeaponTrail_CEngineSubPrimitiveWeaponTrail_00bcc400.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineSubPrimitive2DViewport_CEngineSubPrimitive2DViewport_00be1b50.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/tests/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850_test.cpp: new local class CTriangleList (no shared header)
+NOTE	rebuild/tests/00/aa/CChunkedFileSuperChunk_InitNewInstance_00aa8460_test.cpp: new local class std (no shared header)
+NOTE	rebuild/tests/00/b3/CEngineInternalAttachedPrimitiveInfo_scalardeletingdestructor_00b3ab80_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/b3/CEngineInternalAttachedPrimitiveInfo_scalardeletingdestructor_00b3ab80_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/b8/CEngineOcclusionManager_AllocateOccluderHandleWithRetrivalID_00b8d6c0_test.cpp: new local class std (no shared header)
+NOTE	rebuild/tests/00/b9/CEngineSubPrimitiveMeshBase_scalardeletingdestructor_00b9c150_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/b9/CEngineSubPrimitiveMeshBase_scalardeletingdestructor_00b9c150_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/b9/CEngineSubPrimitiveRepeatedStaticMesh_scalardeletingdestructor_00b9c170_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/b9/CEngineSubPrimitiveRepeatedStaticMesh_scalardeletingdestructor_00b9c170_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/ba/CEngineSubPrimitiveStaticMesh_scalardeletingdestructor_00ba7be0_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/ba/CEngineSubPrimitiveStaticMesh_scalardeletingdestructor_00ba7be0_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphInfo (engine/CEngineInternalPrimitiveMorphInfo.h)
+NOTE	rebuild/tests/00/bb/CEngineSubPrimitiveDecal_scalardeletingdestructor_00bbbb60_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/bb/CEngineSubPrimitiveDecal_scalardeletingdestructor_00bbbb60_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/bb/CEngineSubPrimitiveWeatherMask_scalardeletingdestructor_00bb6c20_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/bb/CEngineSubPrimitiveWeatherMask_scalardeletingdestructor_00bb6c20_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/bc/CEngineSubPrimitiveWeaponTrail_scalardeletingdestructor_00bcc4f0_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/bc/CEngineSubPrimitiveWeaponTrail_scalardeletingdestructor_00bcc4f0_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/bd/CEngineSubPrimitiveAnimatedMesh_scalardeletingdestructor_00bd7cb0_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/bd/CEngineSubPrimitiveAnimatedMesh_scalardeletingdestructor_00bd7cb0_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/tests/00/bd/CEngineVSConstantLayoutBasic_scalardeletingdestructor_00bdbf20_test.cpp: new local class Base (no shared header)
+NOTE	rebuild/tests/00/bd/CEngineVSConstantLayoutBasic_scalardeletingdestructor_00bdbf20_test.cpp: new local class Object (no shared header)
+NOTE	rebuild/src/compiled/00/b4/CDynamicObjectHeap1216_scalardeletingdestructor_00b496b0.cpp: 6 declarations added to the local model of CDynamicObjectHeap, which has a shared header
+NOTE	rebuild/src/compiled/00/b4/CDynamicObjectHeap1216_scalardeletingdestructor_00b496b0.cpp: new local class CObjectAllocatorBlockEntry (no shared header)
+NOTE	rebuild/src/compiled/00/b4/CDynamicObjectHeap1216_scalardeletingdestructor_00b496b0.cpp: new local class CObjectEntry (no shared header)
+NOTE	rebuild/src/compiled/00/b9/CEngineSubPrimitiveMeshBase_CEngineSubPrimitiveMeshBase_00b98b40.cpp: 1 declarations added to the local model of CEngineSubPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_scalardeletingdestructor_00be8e60.cpp: 1 declarations added to the local model of CPatchTesselationEdgeStrip, which has a shared header

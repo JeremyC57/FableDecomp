@@ -19,6 +19,7 @@ class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase 
 class CEnginePrimitiveManager;
 class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
 public:
+    static void __fastcall operator delete(void* object);   // 0x00BEB550
     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
     unsigned long RenderFlags;                           // +0x04
     unsigned char Alpha;                                 // +0x08

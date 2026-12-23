@@ -1,0 +1,18 @@
+SELECTION_CHANGE 00a85e20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNavQuadTree@@UAEPAXI@Z
+SELECTION_CHANGE 00aa4150 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DAnimationManager@@UAEPAXI@Z
+SELECTION_CHANGE 00aac7f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z
+SELECTION_CHANGE 00b3ab80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z
+SELECTION_CHANGE 00b9c150 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z
+SELECTION_CHANGE 00b9c170 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00ba7be0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00bb17b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z
+SELECTION_CHANGE 00bb6c20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z
+SELECTION_CHANGE 00bbbb60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z
+SELECTION_CHANGE 00bcc4f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z
+SELECTION_CHANGE 00bd7cb0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00bdbf20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z
+SELECTION_CHANGE 00be2520 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
+SELECTION_CHANGE 00bf3490 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z
+SELECTION_CHANGE 00bfc860 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
+SELECTION_CHANGE 00a97830 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z
+SELECTION_CHANGE summary: 52 rows measured, 35 unchanged, 17 changed, 0 not measured

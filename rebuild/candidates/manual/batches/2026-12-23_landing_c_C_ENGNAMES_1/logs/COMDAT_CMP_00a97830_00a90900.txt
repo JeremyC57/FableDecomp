@@ -1,0 +1,10 @@
+selection	2	2	same
+size	255	255	same
+value	0	0	same
+bytes	198f9f632fb24d2f640a1c1ad19814a19a4315c5	198f9f632fb24d2f640a1c1ad19814a19a4315c5	same
+relocs	4	4	same
+  reloc	+37	type 20	_malloc
+  reloc	+bb	type 20	??$__uninitialized_copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@@std@@YAPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABU__false_type@0@@Z
+  reloc	+d1	type 20	??$__destroy_aux@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@YAXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@0ABU__false_type@0@@Z
+  reloc	+e1	type 20	_free
+IDENTICAL

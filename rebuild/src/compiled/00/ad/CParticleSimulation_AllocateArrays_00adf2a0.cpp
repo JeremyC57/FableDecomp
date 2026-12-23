@@ -1,4 +1,5 @@
-// CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool*) -- allocates one movable block of Size * 0x44 bytes from the pool and carves it into the positions, last positions, saved positions, accelerations and alphas arrays
+// Leaf: ?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z
+// CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool&) -- allocates one movable block of Size * 0x44 bytes from the pool and carves it into the positions, last positions, saved positions, accelerations and alphas arrays
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADF2A0, 86 bytes (`ret 4`).
 // Callees: CMovableResourceMemoryPool::AllocateResource(long*, CMovableResource*, ulong, ulong) @ 0x00A62E40,
 // CHandleBasedMemoryPool::GetPointerFromHandle(long) @ 0x00A026B0.
@@ -38,13 +39,14 @@ class CParticleSimulation : public CMovableResource { public:
     unsigned char               m_pad30[0x44];
     long                        MemoryHandle;        // +0x74
     CMovableResourceMemoryPool* MemoryPool;          // +0x78
-    bool AllocateArrays(CMovableResourceMemoryPool* pool);
+private:
+    bool AllocateArrays(CMovableResourceMemoryPool& pool);
 };
 
-bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool* pool)
+bool CParticleSimulation::AllocateArrays(CMovableResourceMemoryPool& pool)
 {
-    MemoryPool = pool;
-    if (!pool->AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+    MemoryPool = &pool;
+    if (!pool.AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
         return false;
     long handle = MemoryHandle;
     Positions = (C4DVector*)MemoryPool->GetPointerFromHandle(handle);

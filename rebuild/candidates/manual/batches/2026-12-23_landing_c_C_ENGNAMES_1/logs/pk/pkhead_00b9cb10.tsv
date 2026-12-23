@@ -1,0 +1,4 @@
+# leaf ??0CEngineSubPrimitiveStaticMesh@@QAE@PAVCEngineInternalPrimitiveStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CEngineSubPrimitiveBase@@QAE@PAX0W4ERenderMode@@_N@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NEQ	NEQ	00ba7be0	b,c	pickany	30	28	n	y	??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z

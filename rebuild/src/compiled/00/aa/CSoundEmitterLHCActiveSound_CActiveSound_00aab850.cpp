@@ -1,5 +1,5 @@
 // CSoundEmitterLH::CActiveSound::CActiveSound(void*, void*, void*, void*, bool, bool) -- CBase, the four argument words, the two flag bytes, this class's vtable, a cleared count, an empty name, a cleared word at +0x20
-// Leaf: ??0CActiveSound
+// Leaf: ??0CActiveSound@CSoundEmitterLH@@QAE@PAX000_N1@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAB850, length 84 bytes (+ int3 padding).
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString::CCharString() @ 0x0099E4B0 (on +0x1c).
 // Identity: the manifest label "CTCAISummon::CTCAISummon" is propagated; the vtable stored is 0x0129E67C =
@@ -21,6 +21,7 @@ protected:
 class CCharString { public:
     void* m_pData;
     CCharString();                                 // 0x0099E4B0
+    ~CCharString();                                // 0x0099EAE0
 };
 
 struct CSoundEmitterLH {

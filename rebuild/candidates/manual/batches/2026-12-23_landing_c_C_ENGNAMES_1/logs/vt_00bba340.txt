@@ -1,0 +1,3 @@
+00bba340.obj ??_7CEngineSubPrimitiveDecal@@6B@ retail 012a5adc slots 1 OK notes 0
+  0 OK 00bbbb60 ??_ECEngineSubPrimitiveDecal@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

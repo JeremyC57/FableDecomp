@@ -32,7 +32,7 @@ public:
     SOcclusionQuery* Queries;                      // +0x4014
     long             _pad4018;
     unsigned long    QueryCount;                   // +0x401c
-    long IsQueryVisible(unsigned long id, bool wait);   // 0x00B8D0B0
+    unsigned long GetResult(unsigned long id, bool wait);   // 0x00B8D0B0
     long RenderOcclusionBox(const CMatrix3x4& box);     // 0x00B8D420
     void BeginQuery();                             // 0x00B8D090
     void EndQuery(long id);                        // 0x00B8D0A0
@@ -80,7 +80,7 @@ void CEngineWaterRenderer::RenderBackgroundList(CArray<CEngineWaterBackgroundSub
     for (CEngineWaterBackgroundSubPatch** it = list.First; it != list.Last; ++it) {
         if (OcclusionEnabled) {
             long id;
-            if ((*it)->OcclusionID > 0 && !g_pEngineOcclusionManager->IsQueryVisible((*it)->OcclusionID, true)) {
+            if ((*it)->OcclusionID > 0 && !g_pEngineOcclusionManager->GetResult((*it)->OcclusionID, true)) {
                 CEngineWaterBackgroundSubPatch* patch = *it;
                 long y = patch->MapPos.Y;
                 unsigned short h = patch->Height;
@@ -124,7 +124,8 @@ static int g_rendered, g_begins, g_ends, g_boxes, g_visTests;
 static long g_lastEnd;
 static CMatrix3x4 g_box;
 static long g_visible;          // IsQueryVisible result
-long CEngineOcclusionManager::IsQueryVisible(unsigned long id, bool wait) { ++g_visTests; return wait ? g_visible : 0; }
+unsigned long CEngineOcclusionManager::GetResult(unsigned long id, bool wait)
+{ ++g_visTests; return wait ? g_visible : 0; }
 long CEngineOcclusionManager::RenderOcclusionBox(const CMatrix3x4& box) { g_box = box; ++g_boxes; return 77; }
 void CEngineOcclusionManager::BeginQuery() { ++g_begins; }
 void CEngineOcclusionManager::EndQuery(long id) { ++g_ends; g_lastEnd = id; }

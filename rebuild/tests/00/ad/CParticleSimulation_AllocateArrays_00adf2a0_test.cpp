@@ -21,10 +21,10 @@ class CParticleSimulation : public CMovableResource { public:
     C4DVector* Positions; C4DVector* LastPositions; C4DVector* SavedPositions; C4DVector* Accelerations; float* SimulationAlphas;
     long MemoryHandle;
     CMovableResourceMemoryPool* MemoryPool;
-    bool AllocateArrays(CMovableResourceMemoryPool* pool)
+    bool AllocateArrays(CMovableResourceMemoryPool& pool)
     {
-        MemoryPool = pool;
-        if (!pool->AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
+        MemoryPool = &pool;
+        if (!pool.AllocateResource(&MemoryHandle, this, Size * 0x44, 0))
             return false;
         long handle = MemoryHandle;
         Positions = (C4DVector*)MemoryPool->GetPointerFromHandle(handle);
@@ -40,12 +40,12 @@ int main()
 {
     CMovableResourceMemoryPool pool; pool.m_fail = false;
     CParticleSimulation s; s.Size = 8; s.Positions = 0; s.Accelerations = 0;
-    if (!s.AllocateArrays(&pool) || s.MemoryPool != &pool || pool.m_owner != &s || pool.m_size != 8 * 0x44 || s.MemoryHandle != 5) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
+    if (!s.AllocateArrays(pool) || s.MemoryPool != &pool || pool.m_owner != &s || pool.m_size != 8 * 0x44 || s.MemoryHandle != 5) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
     unsigned char* b = g_block;
     if ((unsigned char*)s.Positions != b || (unsigned char*)s.LastPositions != b + 8 * 16 || (unsigned char*)s.SavedPositions != b + 16 * 16 ||
         (unsigned char*)s.Accelerations != b + 24 * 16 || (unsigned char*)s.SimulationAlphas != b + 32 * 16) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
     CParticleSimulation t; t.Size = 2; t.Positions = 0; pool.m_fail = true;
-    if (t.AllocateArrays(&pool) || t.Positions != 0 || t.MemoryPool != &pool) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
+    if (t.AllocateArrays(pool) || t.Positions != 0 || t.MemoryPool != &pool) { std::printf("00adf2a0_TEST FAIL\n"); return 1; }
     std::printf("00adf2a0_TEST PASS\n");
     return 0;
 }

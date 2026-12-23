@@ -1,0 +1,14 @@
+# leaf ?DrawImmediately@CEnginePrimitiveManagerStaticMeshesBase@@AAEXAAVCEngineInternalPrimitiveStaticMesh@@W4ERenderMode@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CEngineSubPrimitiveBase@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CEngineSubPrimitiveMeshBase@@QAE@AAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveMeshBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CEngineSubPrimitiveStaticMesh@@QAE@AAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveStaticMesh@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$CArray@E@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@?$CArray@E@@QBEPBEXZ
+NEQ	NEQ	00b9c110	c	pickany	30	28	n	n	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
+NEQ	NEQ	00b9c150	b,c	pickany	30	28	n	n	??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z
+NEQ	NEQ	00ba7be0	b,c	pickany	30	28	n	y	??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?GetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEPBEABVC3DMesh2@@@Z

@@ -1,0 +1,4 @@
+00a97830 pk debt (EXTRA_RULES 2026-11-24): ?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z @ 005149f0 object-identical to landed 00a90900's copy
+00a97830 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z @ 00a71550 object-identical to landed 00a90900's copy
+00a97830 pk debt (EXTRA_RULES 2026-11-24): ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z @ 00a96f00 object-identical to landed 00a90900's copy
+00a97830 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z @ 00a97be0 object-identical to landed 00a90900's copy

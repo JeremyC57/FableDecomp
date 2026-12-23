@@ -57,7 +57,7 @@ class CParticleEmitter { public:
     bool IsInitialised() const { return Initialised; }
     bool Initialise(CIEngine* engine);                                                   // 0x00AEE240
     void StartFrame(float interpolate, CEnginePrimitivePrepareInfo* info);               // 0x00AEEBA0
-    void PreparePrimitives(float distance, const CEnginePrimitivePrepareInfo* info);     // 0x00AEE560
+    void PreparePrimitives(float distance, class CEnginePrimitivePrepareInfo const & info);     // 0x00AEE560
 };
 }
 
@@ -121,7 +121,7 @@ void CPSCUpdateNormal::PreparePrimitives(float distance, const CEnginePrimitiveP
             if (!it->Get()->IsInitialised())
                 it->Get()->Initialise(info.Engine);
             it->Get()->StartFrame(distance, const_cast<CEnginePrimitivePrepareInfo*>(&info));
-            it->Get()->PreparePrimitives(distance, &info);
+            it->Get()->PreparePrimitives(distance, info);
             ++it;
         }
     }
@@ -140,7 +140,8 @@ static CIEngine* g_engine = 0;
 static int g_order = 0;
 bool NParticleEngine::CParticleEmitter::Initialise(CIEngine* engine) { g_engine = engine; g_initialised[this - g_pool] = ++g_order; Initialised = 1; return true; }
 void NParticleEngine::CParticleEmitter::StartFrame(float, CEnginePrimitivePrepareInfo*) { g_started[this - g_pool] = ++g_order; }
-void NParticleEngine::CParticleEmitter::PreparePrimitives(float distance, const CEnginePrimitivePrepareInfo*) { if (distance == 2.5f) g_prepared[this - g_pool] = ++g_order; }
+void NParticleEngine::CParticleEmitter::PreparePrimitives(float distance, class CEnginePrimitivePrepareInfo const &)
+{ if (distance == 2.5f) g_prepared[this - g_pool] = ++g_order; }
 static SListNode<CEmitterPointer>* NewNode(void* item)
 {
     SListNode<CEmitterPointer>* n = (SListNode<CEmitterPointer>*)malloc(sizeof(SListNode<CEmitterPointer>));

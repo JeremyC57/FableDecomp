@@ -21,13 +21,24 @@
 #define FABLE_RETAIL_CCHUNKEDFILECHUNK
 #define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
 #include "engine/CChunkedFileSuperChunk.h"
+namespace std {
+template <class> class allocator;
+}
 
 struct CCountedChunk { void* m_pObject; void* m_pCount; };
 
-struct CRetailChunkArray {                                  // retail CArray<CCountedPointer<CChunkedFileChunk>>: {first, last, end}
+template <class> class CCountedPointer;
+class CChunkedFileChunk;
+namespace std {
+template <class, class> class vector;
+// Fidelity: scaffolding, an explicit specialization: the template under its own name with the layout this function reads; not retail text.
+template <> class vector<CCountedPointer<CChunkedFileChunk>, std::allocator<CCountedPointer<CChunkedFileChunk> > > {   // retail CArray<CCountedPointer<CChunkedFileChunk>>: {first, last, end}
+public:
     CCountedChunk* first; CCountedChunk* last; CCountedChunk* end_of_storage;
-    CRetailChunkArray& operator=(const CRetailChunkArray& other);   // 0x00AA9330
+    vector& operator=(const vector& other);   // 0x00AA9330
 };
+}
+typedef std::vector<CCountedPointer<CChunkedFileChunk>, std::allocator<CCountedPointer<CChunkedFileChunk> > > CRetailChunkArray;
 
 CChunkedFileChunk* CChunkedFileSuperChunk::InitNewInstance(CChunkedFileChunk* instance) const
 {

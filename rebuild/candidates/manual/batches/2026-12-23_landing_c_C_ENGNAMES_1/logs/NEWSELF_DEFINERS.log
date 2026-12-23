@@ -1,0 +1,33 @@
+orphan check: 29 symbols to census (--symbols)
+orphan check: 30026 landed candidate objects
+orphan check: preprocessor cache 30623 hits, 7 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30022 hits (604 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CEngineSubPrimitive2DClockSprite@@QAE@PAVCEngineInternalPrimitive2DClockSprite@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEngineSubPrimitive2DViewport@@QAE@PAVCEngineInternalPrimitive2DViewport@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveDecal@@QAE@PAVCEngineInternalPrimitiveDecal@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveWeaponTrail@@QAE@PAVCEngineInternalPrimitiveWeaponTrail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveWeatherMask@@QAE@PAVCEngineInternalPrimitiveWeatherMask@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CTriangleList@N3DPrimitive@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GC3DAnimationManager@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCNavQuadTree@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DrawImmediately@CEnginePrimitiveManagerStaticMeshesBase@@AAEXAAVCEngineInternalPrimitiveStaticMesh@@W4ERenderMode@@W4ERenderPassType@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetResult@CEngineOcclusionManager@@QAEKK_N@Z: 1 landed objects define or reference it, 1 not cleared

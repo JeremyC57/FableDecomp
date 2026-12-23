@@ -1,5 +1,6 @@
-// CDynamicObjectHeap<56,16>::Allocate(unsigned long) -- pops the free-list head, growing the heap when it is empty and growth is allowed
+// CDynamicObjectHeap<56,16>::Alloc(long) -- pops the free-list head, growing the heap when it is empty and growth is allowed
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B49660, length 44 bytes.
+// Leaf: ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z (FableWin.pdb 0x02CF9200)
 // Callees: CDynamicObjectHeap<56,16>::CreateMoreBlocks @ 0x00B49010 (manifest, thiscall on `this`).
 // The manifest label "CAIStateGroupBase::IsStopping" is propagated and rejected: the body is an
 // object-pool allocator -- free-list head at +0x14, live count at +0x04, the can-grow flag at
@@ -9,7 +10,10 @@
 // store head->next) and return the node.
 struct SFreeNode { SFreeNode* next; };
 
-struct CDynamicObjectHeap_56_16 {
+template <long, long> class CDynamicObjectHeap;
+// Fidelity: scaffolding, an explicit specialization: the template under its own name with the layout this function reads; not retail text.
+template <> class CDynamicObjectHeap<56, 16> {
+public:
     void*         __vftable;                // +0x00
     unsigned long m_allocated;              // +0x04
     unsigned char _pad0[0x0c];              // +0x08..+0x14
@@ -17,10 +21,10 @@ struct CDynamicObjectHeap_56_16 {
     unsigned char _pad1[0x384];             // +0x18..+0x39c
     bool          m_bCanGrow;               // +0x39c
     void CreateMoreBlocks();                // 0x00B49010
-    void* Allocate(unsigned long size);
+    void* Alloc(long size);
 };
 
-void* CDynamicObjectHeap_56_16::Allocate(unsigned long size)
+void* CDynamicObjectHeap<56, 16>::Alloc(long size)
 {
     if (m_pFreeList == 0) {
         if (m_bCanGrow)

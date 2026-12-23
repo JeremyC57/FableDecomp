@@ -1,0 +1,3 @@
+00bd7cb0.obj ??_7CEngineSubPrimitiveAnimatedMesh@@6B@ retail 012a6c5c slots 1 OK notes 0
+  0 OK 00bd7cb0 ??_ECEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
