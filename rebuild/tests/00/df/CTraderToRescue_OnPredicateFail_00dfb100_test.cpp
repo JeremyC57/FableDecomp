@@ -30,7 +30,9 @@ static long ThingId(const void* p) { return (long)((void* const*)p)[1]; }
 extern "C" void* __fastcall NF420_GetThingWithScriptName(void*, int, void* ret, const CCharString& name) { Log("thing", name.PStringData); NF420MakeThing(ret, 77); ++g_info.RefCount; return ret; }   // the returned thing owns one reference
 // ---- end of script fixtures
 class CWideString { public: void* PStringData; CWideString(const unsigned short* text); ~CWideString(); };
-class CTraderToRescue { public: void OnPredicateFail(); };
+namespace NScript { class CQ_TraderConflictGoodScript { public: class CTraderToRescue; }; }   // the row is private and virtual in retail: Call is the test's own way in, past the table
+class NScript::CQ_TraderConflictGoodScript::CTraderToRescue { public: static void Call(void* self) { ((CTraderToRescue*)self)->CTraderToRescue::OnPredicateFail(); } private: virtual void OnPredicateFail(); };
+typedef NScript::CQ_TraderConflictGoodScript::CTraderToRescue CTraderToRescue;
 static char g_wide[64]; static char g_quest[] = "QUEST_B11"; static bool g_killed = true; static int g_wides = 0;
 CWideString::CWideString(const unsigned short* text) { PStringData = (void*)text; int i = 0; for (; text[i] && i < 63; ++i) g_wide[i] = (char)text[i]; g_wide[i] = 0; ++g_wides; }
 CWideString::~CWideString() { --g_wides; }
@@ -46,9 +48,9 @@ int main()
 {
     NF420InitVtbls(); g_thingVtbl[18] = (void*)NF420_MsgIsKilledBy; g_gameVtbl[655] = (void*)NF420_GetActiveQuestName; g_gameVtbl[289] = (void*)NF420_SetQuestAsFailed;
     *(void**)(g_obj + 4) = g_game; NF420MakeThing(g_obj + 8, 1);
-    ((CTraderToRescue*)g_obj)->OnPredicateFail();
+    CTraderToRescue::Call(g_obj);
     bool ok = !g_bad && strcmp(g_log, "killedby[]failed[QUEST_B11]message[TEXT_QST_B11_QUEST_FAILED_TRADERS_DIED]") == 0 && g_strings == 0 && g_wides == 0;
-    g_killed = false; g_log[0] = 0; ((CTraderToRescue*)g_obj)->OnPredicateFail();
+    g_killed = false; g_log[0] = 0; CTraderToRescue::Call(g_obj);
     ok = ok && strcmp(g_log, "killedby[]") == 0;
     if (ok) printf("00dfb100_TEST PASS\n");
     else printf("FAIL bad=%d log=%s strings=%d\n", g_bad, g_log, g_strings);

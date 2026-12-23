@@ -43,6 +43,12 @@ public:
     void PauseChantTimer();                                              // 0x00DA2490
     void RunChantTimer();                                                // 0x00DA24F0
     void CheckBriarHit(CScriptThing);                                    // 0x00DA2860
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_MINIONSPAWN
+    // Opt-in (rows 0x00D9EE20 and 0x00D9F1A0; C_SCRIPTNAMES_1): FableWin.pdb ?OnMinionKilled@..@@QAEXXZ and ?ShouldSpawnPointSpawn@..@@QAE_NABVCScriptThing@@@Z.
+    // Declarations only.
+    void OnMinionKilled();                                               // 0x00D9F1B0
+    bool ShouldSpawnPointSpawn(const CScriptThing&);
+#endif
     bool QuestStartScreenShown;                                          // +0x48
     bool IntroDone;                                                      // +0x49
     bool BriarRoseAtAltar;                                               // +0x4a
@@ -139,10 +145,60 @@ public:
     CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);           // 0x00D9E210
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_MinionCampScript(data, game); }
 #endif
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_SPAWNPOINT
+    class CMC_SpawnPoint;   // opt-in, body at the end of this header
+#endif
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
+    class CMC_Minion;   // opt-in, body at the end of this header
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(119, sizeof(NScript::CQ_MinionCampScript) == 0xAC);
 FABLE_STATIC_ASSERT_AT(120, sizeof(NScript::CQ_MinionCampScript::CBriarRose) == 0x50);
 
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_SPAWNPOINT
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CMC_SpawnPoint, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@; Ego_r.pdb layout, sizeof 0x20: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18, DoneIntroMinion +0x1c). Main / Init are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_MinionCampScript::CMC_SpawnPoint : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D9ED50
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_MinionCampScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    bool DoneIntroMinion;
+    virtual void Main();
+    virtual void Init();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CMC_SpawnPoint) == 0x20);
+#endif // FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_SPAWNPOINT
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CMC_Minion, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CMC_Minion@CQ_MinionCampScript@NScript@@; Ego_r.pdb layout, sizeof 0x1c: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18). Main / Init / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_MinionCampScript::CMC_Minion : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D9F0B0
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_MinionCampScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CMC_Minion) == 0x1c);
+#endif // FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_MINIONCAMPSCRIPT_H

@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00cfcb20   MATCH            PASS   OnPredicateFail
+00d8f6a0   MATCH            PASS   OnPredicateFail
+00dd6a00   RELOCATION_MATCH PASS   OnPredicateFail
+00dfe0f0   RELOCATION_MATCH PASS   Main
+00e4a000   RELOCATION_MATCH PASS   OnPredicateFail
+00e54e90   RELOCATION_MATCH PASS   Main
+00e83840   MATCH            PASS   OnPredicateFail
+00eb3d10   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 8
+  00cfcb20 MATCH _unattributed::?OnPredicateFail@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+  00d8f6a0 MATCH _unattributed::?OnPredicateFail@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00dd6a00 RELOCATION_MATCH _unattributed::?OnPredicateFail@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+  00dfe0f0 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CTraderToRescue::?Main@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+  00e4a000 RELOCATION_MATCH _unattributed::?OnPredicateFail@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ
+  00e54e90 RELOCATION_MATCH NScript::CV_BookCollectingScript::CBS_Teacher::?Main@CBS_Teacher@CV_BookCollectingScript@NScript@@EAEXXZ
+  00e83840 MATCH CFisticuffsMember::?OnPredicateFail@CRingFighter@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00eb3d10 RELOCATION_MATCH CMurderTwistAssassin::?OnPredicateFail@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d732a0   RELOCATION_MATCH PASS   OnPredicateFail
+00d9f1a0   RELOCATION_MATCH PASS   OnPredicateFail
+00dfb100   RELOCATION_MATCH PASS   OnPredicateFail
+00e11d80   RELOCATION_MATCH PASS   Init
+00e4a250   MATCH            PASS   OnPredicateFail
+00e7bb00   MATCH            PASS   OnPredicateFail
+00e83990   MATCH            PASS   OnPredicateFail
+00eb7990   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 8
+  00d732a0 RELOCATION_MATCH CVtable_012d29b8::?OnPredicateFail@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d9f1a0 RELOCATION_MATCH _gapscan::?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ
+  00dfb100 RELOCATION_MATCH CTraderToRescue::?OnPredicateFail@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+  00e11d80 RELOCATION_MATCH CHornetDrone::?Init@CHornetDrone@CQ_WaspBossScript@NScript@@EAEXXZ
+  00e4a250 MATCH _unattributed::?OnPredicateFail@CSafeTrader@CV_BanditTollScript@NScript@@EAEXXZ
+  00e7bb00 MATCH _unattributed::?OnPredicateFail@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ
+  00e83990 MATCH CFisticuffsMember::?OnPredicateFail@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00eb7990 RELOCATION_MATCH _unattributed::?OnPredicateFail@CLadyGrey@CV_MayorsInvitationScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d8f5b0   MATCH            PASS   OnPredicateFail
+00da5c30   RELOCATION_MATCH PASS   OnPredicateFail
+00dfca90   RELOCATION_MATCH PASS   Main
+00e33660   RELOCATION_MATCH PASS   OnPredicateFail
+00e4a990   RELOCATION_MATCH PASS   OnPredicateFail
+00e82940   RELOCATION_MATCH PASS   OnPredicateFail
+00ea0ab0   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 7
+  00d8f5b0 MATCH _unattributed::?OnPredicateFail@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00da5c30 RELOCATION_MATCH _unattributed::?OnPredicateFail@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00dfca90 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CBanditExtra::?Main@CBanditExtra@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+  00e33660 RELOCATION_MATCH CAC_Owner::?OnPredicateFail@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@EAEXXZ
+  00e4a990 RELOCATION_MATCH _unattributed::?OnPredicateFail@CBanditLeader@CV_BanditTollScript@NScript@@EAEXXZ
+  00e82940 RELOCATION_MATCH _gapscan::?OnPredicateFail@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00ea0ab0 RELOCATION_MATCH _unattributed::?OnPredicateFail@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ

@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+00d2d900.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ce0ec0.obj
+00e57a80.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00e37660.obj
+00e5fcb0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00d732c0.obj
+00e5fce0.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00d732c0.obj
+00e5fd10.obj : error LNK2005: "void * __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00d732c0.obj
+00e82940.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00d9f1a0.obj
+00e839d0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00e37660.obj
+00ee1be0.obj : error LNK2005: "void * __fastcall CThingSwitch_CompositeScalarDeletingDestructor(void *,int,unsigned int)" (?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00ce0ec0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_SCRIPTNAMES_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

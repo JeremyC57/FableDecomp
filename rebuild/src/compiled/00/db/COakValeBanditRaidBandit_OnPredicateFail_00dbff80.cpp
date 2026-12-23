@@ -1,7 +1,6 @@
-// COakValeBanditRaidBandit::OnPredicateFail() -- when the bandit is killed: flag the raid's bandit-killed byte, and unless the raid is over, re-target the raid's bandit thing to the one nearest the hero and flag it when that bandit is within 8 m of this one
-// Leaf: OnPredicateFail
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit::OnPredicateFail() -- the bandit was killed: note it, and unless the raid is over look for the next bandit near the hero
+// Leaf: ?OnPredicateFail@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CQ_OakValeBanditRaidScript.h (C_SCRIPTNAMES_1).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DBFF80, 259 bytes (+ int3 padding), plain `ret` (virtual).
 // Callees: CScriptThing slot 18 MsgIsKilledBy(const CCharString&) (+0x48) and slot 6 GetPos() (+0x18, const C3DVector&)
 //   on the entity's own thing (+8); CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0; CGameScriptInterface
@@ -13,53 +12,26 @@
 //   the raid script (retail): RaidOver +0x48, BanditKilled +0x61, BanditInRange +0x62, Bandit (CScriptThing) +0x64.
 // Shape: the CScriptThing assignment is the inline CCountedPointer operator= (source words read first); the name string
 //   is the implicit conversion temporary built before the nested GetHero call.
-#include "fable_compiler.h"
-void __cdecl operator delete(void* p);             // 0x00BFE9BC
-#include "engine/C3DVector.h"
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                // 0x0099EAE0
-};
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-struct CScriptThingImp;
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+#include "engine/C3DVector.h"
+#include "engine/CQ_OakValeBanditRaidScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/fable_script_distance.h"
+bool FABLE_FASTCALL IsDistanceFromThingToPositionUnder(const CScriptThing&, const C3DVector&, float);   // 0x00CBE4B7
 FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-bool __fastcall IsDistanceFromThingToPositionUnder(const CScriptThing& thing, const C3DVector& position, float distance);   // 0x00CBE4B7
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-struct CQ_OakValeBanditRaidScript {
-    unsigned char _pad00[0x48];
-    bool          RaidOver;                        // +0x48
-    unsigned char _pad49[0x61 - 0x49];
-    bool          BanditKilled;                    // +0x61
-    bool          BanditInRange;                   // +0x62
-    CScriptThing  Bandit;                          // +0x64
-};
-struct CQ_SunnyvaleMasterData;
-struct COakValeBanditRaidBandit {
-    virtual void v00();
-    CGameScriptInterface*       Game;              // +0x04
-    CScriptThing                Me;                // +0x08
-    CQ_OakValeBanditRaidScript* ParentClass;       // +0x14
-    CQ_SunnyvaleMasterData*     PMasterData;       // +0x18
-    virtual void OnPredicateFail();
-};
 
-void COakValeBanditRaidBandit::OnPredicateFail()
+void NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit::OnPredicateFail()
 {
     if (Me.MsgIsKilledBy("")) {
-        ParentClass->BanditKilled = true;
-        if (!ParentClass->RaidOver) {
-            ParentClass->Bandit = Game->GetNearestWithScriptName(Game->GetHero(), "OakValeBanditRaidBandit");
-            if (IsDistanceFromThingToPositionUnder(ParentClass->Bandit, Me.GetPos(), 8.0f))
-                ParentClass->BanditInRange = true;
+        ParentClass.BanditsKilled = true;
+        if (!ParentClass.BanditsAwareOfPlayer) {
+            ParentClass.BanditInRange = Game->GetNearestWithScriptName(Game->GetHero(), "OakValeBanditRaidBandit");
+            if (IsDistanceFromThingToPositionUnder(ParentClass.BanditInRange, Me.GetPos(), 8.0f))
+                ParentClass.IsBanditInRange = true;
         }
     }
 }

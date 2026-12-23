@@ -38,6 +38,7 @@ public:
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
 public:
     vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+    ~vector();                                              // <CScriptThing> 0x008AC970
 };
 }
 namespace NScript {

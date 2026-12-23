@@ -10,6 +10,14 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_ArcheryCompetitionScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_EMIT_VFTABLE
+public:
+    // Opt-in (row 0x00E37660, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+    // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CV_ArcheryCompetitionScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+    virtual void RegisterMain();   // slot 1 of the class table 0x012E2EE4: 0x00E324A0; ?RegisterMain@CV_ArcheryCompetitionScript@NScript@@UAEXXZ in both PDB name sets
+#endif
 public:
 #ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_CTOR
     // NF174 (q4102): Ego_r.pdb / FableWin.pdb ??0CV_ArcheryCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

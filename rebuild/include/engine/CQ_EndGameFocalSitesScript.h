@@ -172,6 +172,12 @@ class CQ_EndGameFocalSitesScript::CPermanentBarrier : public CEntityScriptBase {
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CPermanentBarrier(parent, data, me)); }
     CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me);   // 0x00D2D7B0
+#ifdef FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_EMIT_VFTABLE
+    // Opt-in (row 0x00D2D900, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+    // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CPermanentBarrier(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
     virtual CScriptBase* GetParentScript() const;
 private:
     virtual void Main();

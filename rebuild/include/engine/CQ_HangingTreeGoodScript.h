@@ -352,6 +352,12 @@ class CQ_HangingTreeGoodScript::CHTG_Executioner : public CEntityScriptBase {
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHTG_Executioner(parent, data, me)); } // 0x00D731A0
     CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00D73220
+#ifdef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_EMIT_VFTABLE
+    // Opt-in (row 0x00D732C0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+    // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CHTG_Executioner(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
     virtual CScriptBase* GetParentScript() const;
 private:
     virtual void Main();

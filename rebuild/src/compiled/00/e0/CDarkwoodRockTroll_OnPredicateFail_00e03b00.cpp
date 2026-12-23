@@ -1,6 +1,6 @@
-// CDarkwoodRockTroll::OnPredicateFail() -- when the rock troll reports it was killed and the parent escort script's attack flag is set, point the active quest card's objective at Barrowfields and clear the flag
-// Leaf: OnPredicateFail
-// Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+// NScript::CQ_TraderEscortScript::CDarkwoodRockTroll::OnPredicateFail() -- the rock troll was killed while the escort waited for it: new objective
+// Leaf: ?OnPredicateFail@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@EAEXXZ
+// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CQ_TraderEscortScript.h (C_SCRIPTNAMES_1).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E03B00, length 226 bytes (+ int3 padding), `ret`.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literals "" @ 0x0122D70E, "BarrowFields" @ 0x012C5D94,
 // "TEXT_QUEST_DARKWOOD_TRADER_ESCORT_OBJECTIVE_03" @ 0x012DF66C), ~CCharString @ 0x0099EAE0, CScriptThing slot 18
@@ -13,38 +13,19 @@
 // conditional form also gives the dead zero store at the result slot); the three literal
 // arguments are implicit conversion temporaries built right to left before the GetActiveQuestName call, whose result
 // is the first argument; the vtable of the second call is fetched (edi) before the first call.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                // 0x0099EAE0
-};
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-struct CQ_TraderEscortScript {
-    unsigned char _pad[0x55];
-    bool TrollAttackPending;                       // +0x55 (unnamed in the PDB)
-};
-struct CQ_SunnyvaleMasterData;
-class CDarkwoodRockTroll {
-public:
-    void*                        __vftable;        // +0x00
-    CGameScriptInterface*        Game;             // +0x04
-    CScriptThing                 Me;               // +0x08
-    CQ_TraderEscortScript*       ParentClass;      // +0x14
-    CQ_SunnyvaleMasterData*      PMasterData;      // +0x18
-    long                         HealthBarID;      // +0x1c
-    void OnPredicateFail();
-};
-void CDarkwoodRockTroll::OnPredicateFail()
+#include "engine/CQ_TraderEscortScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
+
+void NScript::CQ_TraderEscortScript::CDarkwoodRockTroll::OnPredicateFail()
 {
-    if (Me.MsgIsKilledBy("") && ParentClass->TrollAttackPending)
+    if (Me.MsgIsKilledBy("") && ParentClass.TradersShouldBeScared)
     {
         Game->SetQuestCardObjective(Game->GetActiveQuestName(), "TEXT_QUEST_DARKWOOD_TRADER_ESCORT_OBJECTIVE_03", "BarrowFields", "BarrowFields");
-        ParentClass->TrollAttackPending = false;
+        ParentClass.TradersShouldBeScared = false;
     }
 }

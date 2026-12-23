@@ -27,10 +27,31 @@
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "stlport/fable_containers.h"
 class CConversation;
+class CPersistContext;
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_BookCollectingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_EMIT_VFTABLE
 public:
+    // Opt-in (row 0x00E57A80, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+    // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+#endif
+public:
+#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_CTOR
+    // Opt-in (row 0x00E54310, which defines it; C_SCRIPTNAMES_1): the constructor of both PDB name sets. Declaration only.
+    CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+#endif
+#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+    // Opt-in (rows 0x00E54990 and 0x00E57A80; C_SCRIPTNAMES_1): the overrides of both PDB name sets (public, UAE) and the two vector<bool>
+    // members as retail has them: a plain byte vector of 0xc bytes each (0x00E54990 writes +0xa0 and +0xac), so the object is 0xb8 bytes, the
+    // size that 0x00E57A50 allocates. The default keeps the 0x14 of the PDB build.
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();                                                 // 0x00E54990
+    virtual void OnPersist(CPersistContext&);
+#endif
     void AddGossip(CCharString category, CCharString rumour, CCharString village, CCharString faction);   // 0x00E55C60
     void BookReaction(long book);                                        // 0x00E566F0
     bool ReadingBook;                                                    // +0x48
@@ -47,8 +68,13 @@ public:
     long LastBookRequested;                                              // +0x8c
     long BooksInGame;                                                    // +0x90
     std::vector<CCharString> BookDef;                                    // +0x94
+#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+    std::vector<bool> BookDonated;                                       // +0xa0
+    std::vector<bool> BookOwned;                                         // +0xac
+#else
     unsigned char BookDonated[0x14];                                     // +0xa0 vector<bool> (opaque, header debt)
     unsigned char BookOwned[0x14];                                       // +0xb4 vector<bool> (opaque, header debt)
+#endif
     class CBS_Teacher : public CEntityScriptBase {
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BookCollectingScript&, CScriptDataBase*, const CScriptThing&);   // 0x00E54580
@@ -72,7 +98,11 @@ public:
     };
 };
 }
+#ifdef FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript) == 0xb8);
+#else
 FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript) == 0xc8);
+#endif
 FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript::CBS_Teacher) == 0x44);
 
 #endif // FABLE_RETAIL_NSCRIPT

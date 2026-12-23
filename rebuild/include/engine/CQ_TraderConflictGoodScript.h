@@ -83,6 +83,10 @@ private:
     virtual void Init();
 private:
     virtual void Main();
+#ifdef FABLE_RETAIL_CQ_TRADERCONFLICTGOODSCRIPT_CTRADERTORESCUE_VIRTUALS
+private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+    virtual void OnPredicateFail();
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_TraderConflictGoodScript::CTraderToRescue) == 0x20);

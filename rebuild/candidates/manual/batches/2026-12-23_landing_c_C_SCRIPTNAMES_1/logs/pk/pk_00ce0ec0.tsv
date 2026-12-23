@@ -1,0 +1,5 @@
+# leaf ??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@PAUEmitVftable@012@@Z
+NOADDR	NOADDR	-	-	strong	80	-	n	n	?EmitScript@?A0x8abb0eec@@YAPAVCEntityScriptBase@@AAVCPersonalScript_GlobalThingsScript@NScript@@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z

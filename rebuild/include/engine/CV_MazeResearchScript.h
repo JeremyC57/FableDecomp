@@ -44,5 +44,26 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(39, sizeof(NScript::CV_MazeResearchScript) == 0x64);
+#ifdef FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CHISTORYBOOKCASE
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CHistoryBookcase, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CHistoryBookcase@CV_MazeResearchScript@NScript@@; Ego_r.pdb layout, sizeof 0x1c: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18). Main / Init are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CV_MazeResearchScript::CHistoryBookcase : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MazeResearchScript&, CScriptDataBase*, const CScriptThing&);   // 0x00EA7A60
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CV_MazeResearchScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    virtual void Main();
+    virtual void Init();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_MazeResearchScript::CHistoryBookcase) == 0x1c);
+#endif // FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CHISTORYBOOKCASE
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_MAZERESEARCHSCRIPT_H

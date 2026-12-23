@@ -1,0 +1,67 @@
+addr       parity           behav  name
+00cdff50   RELOCATION_MATCH PASS   OnPredicateFail
+00d73220   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d73220   RELOCATION_MATCH PASS   CHTG_Executioner
+00d9ee20   RELOCATION_MATCH PASS   Main
+00e03b00   RELOCATION_MATCH PASS   OnPredicateFail
+00e54310   RELOCATION_MATCH PASS   CV_BookCollectingScript
+00e5f240   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5f240   RELOCATION_MATCH PASS   CHenchmanComment
+00e5fcb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e839d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ebfc10   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 9
+  00cdff50 RELOCATION_MATCH CEndGameBarrier::?OnPredicateFail@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+  00d73220 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d9ee20 RELOCATION_MATCH NScript::CQ_MinionCampScript::CMC_SpawnPoint::?Main@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@EAEXXZ
+  00e03b00 RELOCATION_MATCH CDarkwoodRockTroll::?OnPredicateFail@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e54310 RELOCATION_MATCH NScript::CV_BookCollectingScript::??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e5f240 RELOCATION_MATCH NScript::CV_BodyGuardScript::CHenchmanComment::??0CHenchmanComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e5fcb0 RELOCATION_MATCH CVtable_012e70c8::??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+  00e839d0 RELOCATION_MATCH CVtable_012eb0f8::??_GCFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+  00ebfc10 RELOCATION_MATCH CSecretWhisperingMan::?OnPredicateFail@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ce0ec0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d732c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db7db0   MATCH            PASS   OnPredicateFail
+00e0de90   RELOCATION_MATCH PASS   OnPredicateFail
+00e54990   RELOCATION_MATCH PASS   Init
+00e5f640   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5f640   RELOCATION_MATCH PASS   CHenchmanRegionEntranceComment
+00e5fce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e93020   MATCH            PASS   OnPredicateFail
+00ec80c0   RELOCATION_MATCH PASS   Init
+
+WINS: 9
+  00ce0ec0 RELOCATION_MATCH CVtable_012c3434::??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z
+  00d732c0 RELOCATION_MATCH CVtable_012d29b8::??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00db7db0 MATCH CNOVI_Barrel::?OnPredicateFail@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e0de90 RELOCATION_MATCH CUndeadRisingZombieAttacker::?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e54990 RELOCATION_MATCH NScript::CV_BookCollectingScript::?Init@CV_BookCollectingScript@NScript@@UAEXXZ
+  00e5f640 RELOCATION_MATCH NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::??0CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e5fce0 RELOCATION_MATCH CVtable_012e70e4::??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+  00e93020 MATCH CM_HiddenBooty::?OnPredicateFail@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@EAEXXZ
+  00ec80c0 RELOCATION_MATCH NScript::CV_SickChildScript::CWitch::?Init@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d2d900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d83f20   RELOCATION_MATCH PASS   OnPredicateFail
+00dbff80   RELOCATION_MATCH PASS   OnPredicateFail
+00e37660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e57a80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e5f880   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5f880   RELOCATION_MATCH PASS   CHenchmanRegionExitComment
+00e5fd10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea7b40   RELOCATION_MATCH PASS   Main
+00ee1be0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00d2d900 RELOCATION_MATCH CVtable_012cc48c::??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d83f20 RELOCATION_MATCH CHS_Screamer::?OnPredicateFail@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ
+  00dbff80 RELOCATION_MATCH COakValeBanditRaidBandit::?OnPredicateFail@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+  00e37660 RELOCATION_MATCH CVtable_012e2ee4::??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z
+  00e57a80 RELOCATION_MATCH CVtable_012e5efc::??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z
+  00e5f880 RELOCATION_MATCH NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::??0CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e5fd10 RELOCATION_MATCH CVtable_012e7100::??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+  00ea7b40 RELOCATION_MATCH NScript::CV_MazeResearchScript::CHistoryBookcase::?Main@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ
+  00ee1be0 RELOCATION_MATCH CVtable_012f42b0::??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z

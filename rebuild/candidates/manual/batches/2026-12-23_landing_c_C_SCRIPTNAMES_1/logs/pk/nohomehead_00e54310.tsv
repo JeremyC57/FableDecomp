@@ -1,0 +1,17 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0?$CRetailVector@UCBitWord@@@@QAE@XZ
+??0?$CRetailVector@VCCharString@@@@QAE@XZ
+??0?$CRetailVector@VCConversation@@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAUCBitWord@@U?$allocator@UCBitWord@@@@@@QAE@ABU?$allocator@UCBitWord@@@@PAUCBitWord@@@Z
+??0?$_STLP_alloc_proxy@PAVCCharString@@U?$allocator@VCCharString@@@@@@QAE@ABU?$allocator@VCCharString@@@@PAVCCharString@@@Z
+??0?$_STLP_alloc_proxy@PAVCConversation@@U?$allocator@VCConversation@@@@@@QAE@ABU?$allocator@VCConversation@@@@PAVCConversation@@@Z
+??0?$_Vector_base@UCBitWord@@@@QAE@ABU?$allocator@UCBitWord@@@@@Z
+??0?$_Vector_base@VCCharString@@@@QAE@ABU?$allocator@VCCharString@@@@@Z
+??0?$_Vector_base@VCConversation@@@@QAE@ABU?$allocator@VCConversation@@@@@Z
+??0?$allocator@UCBitWord@@@@QAE@XZ
+??0?$allocator@VCCharString@@@@QAE@XZ
+??0?$allocator@VCConversation@@@@QAE@XZ
+??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1CQuestScriptObject@@UAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ

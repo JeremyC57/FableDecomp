@@ -27,6 +27,11 @@ public:
         CCharString ThingFromWhichHeroMightBeRewardedFrom;
         virtual void Init();
         virtual void Main();
+#ifdef FABLE_RETAIL_CV_HIDDENBOOTYSCRIPT_CM_HIDDENBOOTY_VIRTUALS
+    private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+        virtual void OnPersist(CPersistContext&);
+        virtual void OnPredicateFail();
+#endif
     };
 #ifdef FABLE_RETAIL_CV_HIDDENBOOTYSCRIPT_ALLOC
     // Retail opt-in (NF436, row 0x00E93CF0 Alloc): FableWin.pdb ??_7CV_HiddenBootyScript@NScript@@6B@ / LF_CLASS (all public: the user ctor, static

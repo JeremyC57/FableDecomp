@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0_test.cpp: gains SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+NOTE	rebuild/tests/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0_test.cpp: new local class NScript (no shared header)
+NOTE	rebuild/tests/00/df/CTraderToRescue_OnPredicateFail_00dfb100_test.cpp: gains SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+NOTE	rebuild/tests/00/df/CTraderToRescue_OnPredicateFail_00dfb100_test.cpp: new local class NScript (no shared header)

@@ -32,6 +32,12 @@ public:
     // line is the unchanged default. No layout change.
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CFisticuffsMember(parent, data, me)); }
     CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);   // 0x00E83920
+#ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSMEMBER_EMIT_VFTABLE
+    // Opt-in (row 0x00E839D0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+    // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+    struct EmitVftable;
+    CFisticuffsMember(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
 #else
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript&, CScriptDataBase*, const CScriptThing&);
 #endif
@@ -53,5 +59,50 @@ private:
 FABLE_STATIC_ASSERT_AT(43, sizeof(NScript::CV_FisticuffsClubScript) == 0xc8);
 FABLE_STATIC_ASSERT_AT(44, sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsMember) == 0x30);
 
+#ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSCLUBRING
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CFisticuffsClubRing, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@; Ego_r.pdb layout, sizeof 0x1c: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18). Main / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CV_FisticuffsClubScript::CFisticuffsClubRing : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CV_FisticuffsClubScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    virtual void Main();
+    virtual void OnPredicateFail();
+    void SetRelevantRegion();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsClubRing) == 0x1c);
+#endif // FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSCLUBRING
+#ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CRingFighter, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CRingFighter@CV_FisticuffsClubScript@NScript@@; Ego_r.pdb layout, sizeof 0x20: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18, FirstRingFighterFought +0x1c). Main / Init / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CV_FisticuffsClubScript::CRingFighter : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CV_FisticuffsClubScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    bool FirstRingFighterFought;
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript::CRingFighter) == 0x20);
+#endif // FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_FISTICUFFSCLUBSCRIPT_H

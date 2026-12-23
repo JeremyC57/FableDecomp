@@ -1,0 +1,8 @@
+SAME	0x00D732C0 new self (pickany) v 0x00D73220 (pickany): ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E37660 new self (pickany) v 0x00E32350 (pickany): ??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E57A80 new self (pickany) v 0x00E54310 (pickany): ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E57A80 new self (pickany) v 0x00E57AA0 (pickany): ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E5FCB0 new self (pickany) v 0x00E5F240 (pickany): ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E5FCE0 new self (pickany) v 0x00E5F640 (pickany): ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E5FD10 new self (pickany) v 0x00E5F880 (pickany): ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00E839D0 new self (pickany) v 0x00E839F0 (pickany): ??_GCFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z [comdat_cmp IDENTICAL]

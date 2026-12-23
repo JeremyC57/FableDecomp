@@ -1,0 +1,5 @@
+# leaf ??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@PAUEmitVftable@012@@Z
+NOADDR	NOADDR	-	-	strong	80	-	n	n	?EmitScript@?A0x6fc9bef2@@YAPAVCEntityScriptBase@@AAVCV_TravellingHeroesScript@NScript@@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
