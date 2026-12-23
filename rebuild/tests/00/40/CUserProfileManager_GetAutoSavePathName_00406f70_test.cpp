@@ -26,13 +26,13 @@ class CWideString { public:
     ~CWideString();
 };
 
-CWideString __fastcall WConcat(const wchar16* pre, const CWideString& suf);
-extern "C" long __fastcall CreateSaveGame(CCharString*, CWideString*, long, long, wchar16*, long);
+CWideString __fastcall operator+(const wchar16* pre, const CWideString& suf);
+long __fastcall CreateSaveGame(const CCharString&, const CWideString&, long, long, wchar16*, long);
 
 class CUserProfileManager { public:
     char pad[8];
     CWideString field8;
-    CWideString GetAutoSavePathName();
+    CWideString GetAutoSavePathName() const;
 };
 
 // fake defs so it links
@@ -45,10 +45,10 @@ static const wchar16* g_last_single = 0;
 static const void* g_last_suffix = 0;
 CWideString::CWideString(const wchar16* s) { p = (void*)s; g_last_single = s; }
 CWideString::~CWideString() {}
-CWideString __fastcall WConcat(const wchar16* pre, const CWideString& suf) { g_last_pre = pre; g_last_suffix = suf.p; return CWideString((const wchar16*)0); }
+CWideString __fastcall operator+(const wchar16* pre, const CWideString& suf) { g_last_pre = pre; g_last_suffix = suf.p; return CWideString((const wchar16*)0); }
 
 static long g_ret = 0;
-extern "C" long __fastcall CreateSaveGame(CCharString*, CWideString*, long, long, wchar16*, long) { return g_ret; }
+long __fastcall CreateSaveGame(const CCharString&, const CWideString&, long, long, wchar16*, long) { return g_ret; }
 
 int main() {
     char storage[64] = {0};

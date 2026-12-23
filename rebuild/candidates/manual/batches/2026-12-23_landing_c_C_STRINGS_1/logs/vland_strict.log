@@ -1,0 +1,112 @@
+addr       parity           behav  name
+00403510   RELOCATION_MATCH PASS   CConflict>
+0042feac   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0042feac@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_0042feac; generic placeholder)
+0042feac   RELOCATION_MATCH PASS   ScalarDeletingDtor_0042feac
+004404b0   RELOCATION_MATCH PASS   Dtor_CCharStringBase_004404b0
+00511d40   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00511d40@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00511d40; generic placeholder)
+00511d40   RELOCATION_MATCH PASS   ScalarDeletingDtor_00511d40
+00578cb2   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00578cb2@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00578cb2; generic placeholder)
+00578cb2   RELOCATION_MATCH PASS   ScalarDeletingDtor_00578cb2
+00619f70   WARN STANDIN_LEAF ??0CStringOwner_00619f70@@QAE@XZ (catalog _unattributed::CStringOwner_00619f70; address-only name)
+00619f70   RELOCATION_MATCH PASS   CStringOwner_00619f70
+006ef050   WARN STANDIN_LEAF ?ScalarDeletingDestructor_006ef050@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_006ef050; generic placeholder)
+006ef050   RELOCATION_MATCH PASS   ScalarDeletingDtor_006ef050
+00755830   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00755830@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00755830; generic placeholder)
+00755830   RELOCATION_MATCH PASS   ScalarDeletingDtor_00755830
+0098cec0   WARN STANDIN_LEAF @FableDestVal_0098cec0@4 (catalog _global::Dtor_CCharStringBase_0098cec0; address-only name)
+0098cec0   RELOCATION_MATCH PASS   Dtor_CCharStringBase_0098cec0
+00a3fd40   WARN STANDIN_LEAF @FableDestVal_00a3fd40@4 (catalog _global::Dtor_CCharStringBase_00a3fd40; address-only name)
+00a3fd40   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00a3fd40
+00ad0870   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00ad0870@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00ad0870; generic placeholder)
+00ad0870   RELOCATION_MATCH PASS   ScalarDeletingDtor_00ad0870
+00cd45c0   WARN STANDIN_LEAF @FableDestVal_00cd45c0@4 (catalog _global::Dtor_CCharStringBase_00cd45c0; address-only name)
+00cd45c0   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00cd45c0
+
+WINS: 12
+  00403510 RELOCATION_MATCH _Dest_val<std::allocator<CEditLevelMerger::CConflict>,CEditLevelMerger::?Dest_val@@YIXPAUHost@@@Z
+  0042feac RELOCATION_MATCH _global::?ScalarDeletingDestructor_0042feac@T@@QAEPAXI@Z
+  004404b0 RELOCATION_MATCH _global::?Dest_val@@YIXPAUHost@@@Z
+  00511d40 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00511d40@T@@QAEPAXI@Z
+  00578cb2 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00578cb2@T@@QAEPAXI@Z
+  00619f70 RELOCATION_MATCH _unattributed::??0CStringOwner_00619f70@@QAE@XZ
+  006ef050 RELOCATION_MATCH _global::?ScalarDeletingDestructor_006ef050@T@@QAEPAXI@Z
+  00755830 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00755830@T@@QAEPAXI@Z
+  0098cec0 RELOCATION_MATCH _global::@FableDestVal_0098cec0@4
+  00a3fd40 RELOCATION_MATCH _global::@FableDestVal_00a3fd40@4
+  00ad0870 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00ad0870@T@@QAEPAXI@Z
+  00cd45c0 RELOCATION_MATCH _global::@FableDestVal_00cd45c0@4
+addr       parity           behav  name
+004060e0   WARN STANDIN_LEAF ??0CStringOwner_004060e0@@QAE@XZ (catalog _unattributed::CStringOwner_004060e0; address-only name)
+004060e0   RELOCATION_MATCH PASS   CStringOwner_004060e0
+0043c3f0   WARN STANDIN_LEAF ??0CStringOwner_0043c3f0@@QAE@XZ (catalog _unattributed::CStringOwner_0043c3f0; address-only name)
+0043c3f0   RELOCATION_MATCH PASS   CStringOwner_0043c3f0
+0049378c   WARN STANDIN_LEAF ??0CStringOwner_0049378c@@QAE@XZ (catalog _unattributed::CStringOwner_0049378c; address-only name)
+0049378c   RELOCATION_MATCH PASS   CStringOwner_0049378c
+0055de90   RELOCATION_MATCH PASS   SStringPairRecord_0055de90
+0057f1c7   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_0057f1c7; generic placeholder)
+0057f1c7   RELOCATION_MATCH PASS   ScalarDeletingDtor_0057f1c7
+006c3130   WARN STANDIN_LEAF ?ScalarDeletingDestructor_006c3130@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_006c3130; generic placeholder)
+006c3130   RELOCATION_MATCH PASS   ScalarDeletingDtor_006c3130
+0071ea90   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0071ea90@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_0071ea90; generic placeholder)
+0071ea90   RELOCATION_MATCH PASS   ScalarDeletingDtor_0071ea90
+007ab8e0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_007ab8e0@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_007ab8e0; generic placeholder)
+007ab8e0   RELOCATION_MATCH PASS   ScalarDeletingDtor_007ab8e0
+009e63f0   WARN STANDIN_LEAF @FableDestVal_009e63f0@4 (catalog _global::Dtor_CCharStringBase_009e63f0; address-only name)
+009e63f0   RELOCATION_MATCH PASS   Dtor_CCharStringBase_009e63f0
+00a52170   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00a52170@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00a52170; generic placeholder)
+00a52170   RELOCATION_MATCH PASS   ScalarDeletingDtor_00a52170
+00cb6400   WARN STANDIN_LEAF @FableDestVal_00cb6400@4 (catalog _global::Dtor_CCharStringBase_00cb6400; address-only name)
+00cb6400   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00cb6400
+00cd4600   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00cd4600
+
+WINS: 12
+  004060e0 RELOCATION_MATCH _unattributed::??0CStringOwner_004060e0@@QAE@XZ
+  0043c3f0 RELOCATION_MATCH _unattributed::??0CStringOwner_0043c3f0@@QAE@XZ
+  0049378c RELOCATION_MATCH _unattributed::??0CStringOwner_0049378c@@QAE@XZ
+  0055de90 RELOCATION_MATCH SStringPairRecord_0055de90::??0SStringPairRecord_0055de90@@QAE@XZ
+  0057f1c7 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z
+  006c3130 RELOCATION_MATCH _global::?ScalarDeletingDestructor_006c3130@T@@QAEPAXI@Z
+  0071ea90 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0071ea90@T@@QAEPAXI@Z
+  007ab8e0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_007ab8e0@T@@QAEPAXI@Z
+  009e63f0 RELOCATION_MATCH _global::@FableDestVal_009e63f0@4
+  00a52170 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00a52170@T@@QAEPAXI@Z
+  00cb6400 RELOCATION_MATCH _global::@FableDestVal_00cb6400@4
+  00cd4600 RELOCATION_MATCH _global::?_Dest_val@AllocDestVal_pair_CCharString_CSymbolInfo@@QAEXXZ
+addr       parity           behav  name
+00414ef0   RELOCATION_MATCH PASS   ResetRings
+0043e3b0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0043e3b0@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_0043e3b0; generic placeholder)
+0043e3b0   RELOCATION_MATCH PASS   ScalarDeletingDtor_0043e3b0
+004b8110   WARN STANDIN_LEAF ??1SymPair_Dest_val@@QAE@XZ (catalog std::_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>; names another function)
+004b8110   RELOCATION_MATCH PASS   CSymbolInfo>_>
+0056c820   WARN STANDIN_LEAF ??1SymPair@@QAE@XZ (catalog std::_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>; names another function)
+0056c820   RELOCATION_MATCH PASS   CSymbolInfo>_>
+00592d37   WARN STANDIN_LEAF ??0CStringOwner_00592d37@@QAE@XZ (catalog _unattributed::CStringOwner_00592d37; address-only name)
+00592d37   RELOCATION_MATCH PASS   CStringOwner_00592d37
+006e4a80   WARN STANDIN_LEAF ?ScalarDeletingDestructor_006e4a80@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_006e4a80; generic placeholder)
+006e4a80   RELOCATION_MATCH PASS   ScalarDeletingDtor_006e4a80
+00727a10   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00727a10@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00727a10; generic placeholder)
+00727a10   RELOCATION_MATCH PASS   ScalarDeletingDtor_00727a10
+00927be0   WARN STANDIN_LEAF ?_Dest_val@@YIXPAUSymPair@@PAX@Z (catalog CAIStateGroup_ShopkeeperWatchPlayer::~CAIStateGroup_ShopkeeperWatchPlayer; names another function)
+00927be0   RELOCATION_MATCH PASS   ~CAIStateGroup_ShopkeeperWatchPlayer
+00a294b0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00a294b0@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00a294b0; generic placeholder)
+00a294b0   RELOCATION_MATCH PASS   ScalarDeletingDtor_00a294b0
+00a6e590   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00a6e590@T@@QAEPAXI@Z (catalog _global::ScalarDeletingDtor_00a6e590; generic placeholder)
+00a6e590   RELOCATION_MATCH PASS   ScalarDeletingDtor_00a6e590
+00cd44e0   WARN STANDIN_LEAF @FableDestVal_00cd44e0@4 (catalog _global::Dtor_CCharStringBase_00cd44e0; address-only name)
+00cd44e0   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00cd44e0
+00cd4fd0   WARN STANDIN_LEAF @FableDestVal_00cd4fd0@4 (catalog std::_Destroy<CDataMarkerOutput::CElement>; address-only name)
+00cd4fd0   RELOCATION_MATCH PASS   CElement>
+
+WINS: 12
+  00414ef0 RELOCATION_MATCH CCombatWheel::?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z
+  0043e3b0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0043e3b0@T@@QAEPAXI@Z
+  004b8110 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::??1SymPair_Dest_val@@QAE@XZ
+  0056c820 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::??1SymPair@@QAE@XZ
+  00592d37 RELOCATION_MATCH _unattributed::??0CStringOwner_00592d37@@QAE@XZ
+  006e4a80 RELOCATION_MATCH _global::?ScalarDeletingDestructor_006e4a80@T@@QAEPAXI@Z
+  00727a10 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00727a10@T@@QAEPAXI@Z
+  00927be0 RELOCATION_MATCH CAIStateGroup_ShopkeeperWatchPlayer::?_Dest_val@@YIXPAUSymPair@@PAX@Z
+  00a294b0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00a294b0@T@@QAEPAXI@Z
+  00a6e590 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00a6e590@T@@QAEPAXI@Z
+  00cd44e0 RELOCATION_MATCH _global::@FableDestVal_00cd44e0@4
+  00cd4fd0 RELOCATION_MATCH _global::@FableDestVal_00cd4fd0@4

@@ -5,10 +5,12 @@
 //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
 //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006e4a80(unsigned flags); };
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+struct T { CCharString m_string; void* ScalarDeletingDestructor_006e4a80(unsigned flags); };
 void __cdecl operator delete(void* p);
 void* T::ScalarDeletingDestructor_006e4a80(unsigned flags) {
-    this->Dtor_0099eae0();
+    m_string.~CCharString();
     if (flags & 1) ::operator delete(this);
     return this;
 }

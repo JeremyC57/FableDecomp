@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #pragma optimize("s",on)
 // Leaf: ?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z
 // Name: ScalarDeletingDestructor_0057f1c7 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
@@ -7,10 +9,10 @@
 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
 // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
 // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0057f1c7(unsigned flags); };
+struct T { CCharString m_string; void* ScalarDeletingDestructor_0057f1c7(unsigned flags); };
 void operator delete(void*);
 void* T::ScalarDeletingDestructor_0057f1c7(unsigned flags) {
-    this->Dtor_0099eae0();
+    m_string.CCharString::~CCharString();   // named with its class: the plain call would make the compiler emit a deleting destructor here
     if (flags & 1) operator delete(this);
     return this;
 }

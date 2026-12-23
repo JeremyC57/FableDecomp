@@ -2,8 +2,6 @@
 
 struct SymPair;
 
-void __fastcall memb0c_dtor(void* self);
-
 void __fastcall _Dest_val(SymPair* p, void* al);
 
 static char* g_base;
@@ -22,8 +20,13 @@ CBaseIntelligentPointer::~CBaseIntelligentPointer()
     g_off14 = (int)((char*)self - g_base);
     g_order14 = g_seq++;
 }
-void __fastcall memb0c_dtor(void* self)
+class CCharString {
+public:
+    ~CCharString();
+};
+CCharString::~CCharString()
 {
+    void* self = (void*)this;
     g_off0c = (int)((char*)self - g_base);
     g_order0c = g_seq++;
 }

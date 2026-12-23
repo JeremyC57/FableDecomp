@@ -1,4 +1,6 @@
 #include "rebuild_abi.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 // Leaf: @FableDestVal_00a9c9a0@4
 
 // _Dest_val<std::allocator<...>,...> @ 0x00a9c9a0
@@ -10,13 +12,14 @@ class CChunkedFileSuperChunk {
 public:
     virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
 };
-struct FableDestMember_00a9c9a0;
-struct FableDestHost_00a9c9a0;
+struct FableDestHost_00a9c9a0 {
+    char pad[0x40];
+    CCharString m_40;   // +0x40
+};
 
-extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c9a0(FableDestMember_00a9c9a0* m);
 
 extern "C" void FABLE_FASTCALL FableDestVal_00a9c9a0(FableDestHost_00a9c9a0* self)
 {
-    FableMemberDtor_00a9c9a0((FableDestMember_00a9c9a0*)((char*)self + 0x40));
+    self->m_40.~CCharString();
     ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
 }

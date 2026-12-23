@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00406e30	split_unknown	->	agree_descriptive	1	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
+MOVE	00406f70	split_fixable	->	agree_pdb	1	?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ
+MOVE	0099aed0	split_fixable	->	agree_pdb	1	??0CWideString@@QAE@XZ
+MOVE	0099af00	split_unknown	->	agree_descriptive	1	??BCWideString@@QBEPBGXZ
+MOVE	0099bff0	split_unknown	->	agree_unverified	1	??H@YI?AVCWideString@@PBGABV0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,1 @@
+004404b0.obj : error LNK2005: "void __fastcall Dest_val(struct Host *)" (?Dest_val@@YIXPAUHost@@@Z) already defined in 00403510.obj

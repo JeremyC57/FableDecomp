@@ -78,7 +78,7 @@ address	symbol	status	leaf_given
 00406cc0	?CaptureBackBufferForUIBackground@CUserProfileManager@@QAEXXZ	RELOCATION_MATCH	CaptureBackBufferForUIBackground
 00406df0	?Release@CUserProfileManager@@SIXXZ	RELOCATION_MATCH	?Release@CUserProfileManager@@SIXXZ
 00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	RELOCATION_MATCH	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
-00406f70	?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	GetAutoSavePathName
+00406f70	?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ
 00407040	?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
 004071c0	?GetDirectoryNameFromProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetDirectoryNameFromProfileName
 00407360	?CTCInventoryBase_GetCategoryWithIndex@@YIPAUCCategory@@PAUCTCInventoryBase@@PAXH@Z	MATCH	GetCategoryWithIndex
