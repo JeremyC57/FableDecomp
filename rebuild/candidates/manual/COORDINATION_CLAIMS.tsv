@@ -3469,3 +3469,4 @@ date	account	item	kind	status	note
 2026-12-23	B	009d41b0,009d4380	naming	claimed	plan O2_11A: insert_unique of the tree of 0x009D3E80, same element type
 2026-12-23	B	009d40b0,009d1f90,009d23a0	naming	claimed	plan O2_11A: insert and iterator rows of the tree of 0x009D3E80
 2026-12-23	B	007634e0	naming	claimed	B_CALLERNAMES_2: caller of 0x0075B8D0 (O2_10 takes it up afterwards)
+2026-12-23	B	0098f0e0,009c3ae0,009ce5e0,009d5970,009d6100,009e4470,009e77e0,009eebb0,009eef20,009f1040,00a01290,00a669e0,00a6a440,00a868c0,00aa49d0,00b88ed0,00f3d980,00406cc0,00438570,004404b0,004a8fb0,004abc00,004b7630,00564890,00566550,00699090,006ac910,00870750,008cc8e0,00905550,00881a40,01229ad0,01229f90,01229fa0,0122a5a0,0122a690	naming	claimed	plan K5 of the original lists: callers of names without a plan
