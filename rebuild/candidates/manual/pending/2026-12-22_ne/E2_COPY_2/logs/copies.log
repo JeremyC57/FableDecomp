@@ -1,0 +1,86 @@
+00413c50	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | INDIRECT via ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ 0x00414C90+28 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | INDIRECT via ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ 0x00414C90+3b -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+34 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+d2 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+176 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+21e -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+2b5 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+34c -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+3e3 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+47a -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+514 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+5b0 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+64d -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+6ea -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+787 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+824 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+8c1 -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+95e -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+9fb -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+a9c -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+b3c -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+bdc -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+c7c -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+d1d -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+dbd -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+e5d -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+efd -> 0x00413520 OK
+    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520 | own 0x00413C50+f9d -> 0x00413520 OK
+004350d0	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCDisplayViewManager@@@@QAEXPAVCDisplayViewManager@@@Z -> 00436cc0 | own 0x004350D0+9c -> 0x00436CC0 OK
+    ?Reset@?$CCountedPointer@VCDisplayViewManager@@@@QAEXPAVCDisplayViewManager@@@Z -> 00436cc0 | own 0x004350D0+ad -> 0x00436CC0 OK
+004a6550	BAD	gone=13	unread reference
+    ?Reset@?$CCountedPointer@VCAtmosProcess@@@@QAEXPAVCAtmosProcess@@@Z -> 004ab300 | own 0x004A6550+73 -> 0x004AB300 OK
+    ?Reset@?$CCountedPointer@VCMusicManager@@@@QAEXPAVCMusicManager@@@Z -> 004ae650 | own 0x004A6550+225 -> 0x004AE650 OK
+    ?Reset@?$CCountedPointer@VCQuestManager@@@@QAEXPAVCQuestManager@@@Z INDIRECT via ?Set@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIXPAVCQuestManager@@@Z+7: no landed row of the user
+    ?Reset@?$CCountedPointer@VCQuestManager@@@@QAEXPAVCQuestManager@@@Z -> 004a9a10 | own 0x004A6550+157 -> 0x004A9A10 OK
+    ?Reset@?$CCountedPointer@VCScriptInfoManager@@@@QAEXPAVCScriptInfoManager@@@Z -> 004ab370 | own 0x004A6550+121 -> 0x004AB370 OK
+004b4590	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z -> 004bb9d0 | own 0x004B4590+1bd -> 0x004BB9D0 OK
+    ?Reset@?$CCountedPointer@VCGameScriptThingManager@@@@QAEXPAVCGameScriptThingManager@@@Z -> 004bb9d0 | own 0x004B4590+1d0 -> 0x004BB9D0 OK
+004c7e90	BAD	gone=0	section .text ?HasScriptThing@CThing@@QBE_NXZ differs (size/characteristics/bytes) ; nothing is gone
+004ff080	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@@Z -> 0050faa0 | own 0x004FF080+5b -> 0x0050FAA0 OK
+005424b0	BAD	gone=1	retail goes elsewhere
+    ?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z -> 00419028 | INDIRECT via ?Reset@?$CCountedPointer@VCFontBank@@@@QAEXPAVCFontBank@@@Z 0x0041947A+50 -> 0x5EC68BFF WRONG
+00550010	BAD	gone=1	retail goes elsewhere
+    ?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z -> 00419028 | INDIRECT via ?Reset@?$CCountedPointer@VCFontBank@@@@QAEXPAVCFontBank@@@Z 0x0041947A+50 -> 0x5EC68BFF WRONG
+00550020	BAD	gone=1	retail goes elsewhere
+    ?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z -> 00419028 | INDIRECT via ?Reset@?$CCountedPointer@VCFontBank@@@@QAEXPAVCFontBank@@@Z 0x0041947A+50 -> 0x5EC68BFF WRONG
+00664490	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z -> 00668d90 | own 0x00664490+4c -> 0x00668D90 OK
+00697c60	OK	gone=1	
+    ?DeleteData@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@SIXPAX@Z -> 005ecf50 | INDIRECT via ?Reset@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEXPAVCScriptModuleBase@NCame 0x0069C3D0+50 -> 0x005ECF50 OK
+006faa90	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCManager@NAnimationEvents@@@@QAEXPAVCManager@NAnimationEvents@@@Z -> 006fd460 | own 0x006FAA90+7f -> 0x006FD460 OK
+    ?Reset@?$CCountedPointer@VCManager@NAnimationEvents@@@@QAEXPAVCManager@NAnimationEvents@@@Z -> 006fd460 | own 0x006FAA90+12b -> 0x006FD460 OK
+00717710	OK	gone=3	
+    ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@ -> 00718a00 | own 0x00717710+194 -> 0x00718A00 OK
+0072a090	OK	gone=1	
+    ?DeleteData@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@SIXPAX@Z -> 005ecf50 | INDIRECT via ??0?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAE@PAVCScriptModuleBase@NCameraMo 0x005ED270+26 -> 0x005ECF50 OK
+00786700	BAD	gone=4	unread reference
+    ?DeleteData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@SIXPAX@Z INDIRECT via ??0?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAE@PAVC3DSkeletalMorphParameter@@@Z+26: no landed row of the user
+    ?DeleteData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@SIXPAX@Z -> 00786a30 | own 0x00786700+ce -> 0x00786A30 OK
+    ?Reset@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXPAVCSkeletalMorph INDIRECT via ?Get@?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@SIAAVCSkeletalMorphResourceManage+25: no landed row of the user
+    ?Reset@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXPAVCSkeletalMorph INDIRECT via ?Get@?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@SIAAVCSkeletalMorphResourceManage+38: no landed row of the user
+    ?Reset@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXPAVCSkeletalMorphResourceManager@@@Z -> 004a9a80 | own 0x00786700+73 -> 0x004A9A80 OK
+007a1b20	BAD	gone=7	section .drectve 1 differs (size/characteristics/bytes)
+    ?Update@?$CParticleUpdateParameters@KK@NParticleEngine@@QAEXXZ -> 0076c750 | own 0x007A1B20+9dd -> 0x0076C750 OK
+007a9b10	OK	gone=3	
+    ??0?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAE@PAVCScriptModuleBase@NCameraModes@@@Z -> 005ed270 | own 0x007A9B10+4b -> 0x005ED270 OK
+008320c0	OK	gone=1	
+    ?DeleteData@?$CCountedPointer@VCAIBrain@@@@SIXPAX@Z -> 00834a10 | INDIRECT via ?Reset@?$CCountedPointer@VCAIBrain@@@@QAEXPAVCAIBrain@@@Z 0x00834E40+50 -> 0x00834A10 OK
+0084dc10	BAD	gone=1	section .text ?IsCameraOcclusionFromTo@CBase@NCameraModes@@IBE_NABVC3DVector@@0AAV3@ relocations differ
+008af6e0	BAD	gone=0	section .text ?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z differs (size/characteristics/bytes) ; nothing is gone
+009130d0	OK	gone=1	
+    ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z -> 00912700 | INDIRECT via ?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@ 0x00912840+243 -> 0x00912700 OK
+    ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z -> 00912700 | INDIRECT via ?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allo 0x00912BA0+53 -> 0x00912700 OK
+    ?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z -> 00912700 | INDIRECT via ?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allo 0x00912BA0+42c -> 0x00912700 OK
+00951430	BAD	gone=0	section .text ?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ differs (size/characteristics/bytes) ; nothing is gone
+00952890	BAD	gone=0	section .text ?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ differs (size/characteristics/bytes) ; nothing is gone
+00969ae0	OK	gone=4	
+    ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z -> 00668d90 | own 0x00969AE0+12b -> 0x00668D90 OK
+0097dcb0	BAD	gone=1	section .rdata ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ differs (size/characteristics/bytes)
+    ?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z -> 00668610 | INDIRECT via ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z 0x00668D90+50 -> 0x00668610 OK
+13 of 25 OK
