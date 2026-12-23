@@ -3585,3 +3585,6 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	claimed	B_CHUNKTABLES_2: add-only opt-in
 2026-12-23	B	rebuild/include/engine/C3DMeshFileXUVTangentChunk.h	naming	claimed	B_CHUNKTABLES_2: add-only opt-in
 2026-12-23	B	00af4e10	naming	claimed	plan K3_3A (B_ATEXIT_1): constructor of the particle system
+2026-12-23	B	rebuild/include/fable_threaded_file.h	naming	claimed	plan K5: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h	naming	claimed	plan K5: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CInputEvent.h	naming	claimed	plan K5: add-only opt-in
