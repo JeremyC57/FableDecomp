@@ -12,32 +12,23 @@
 //   names are descriptive; ReplyToUser is the slot's name in the landed interface IUserCallback (0x00C32060, vtable 0x012B32CC).
 // Shape: chunk 436's PK_REPORT_ERROR macro (stream in the push-ecx slot, the CDebugBreak temporary homed in the dead
 //   `message` argument slot); execution continues into the virtual call after the report.
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
 #include "libpk/PKRASlaveCallback.h"
 #include "libpk/PKRASlaveObject.h"
 
-class CString { public:                        // 4 bytes: the message text (the library CString over the shared nil buffer)
-    char* m_pBuffer;
-    CString(char* buffer) : m_pBuffer(buffer) { }
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);         // 0x00C0DF00
-    ~CString();                        // 0x00C0BA40
-};
-
-struct CDebugBreak {                        // empty class whose constructor breaks into the debugger
-    CDebugBreak();                          // 0x00C16750
-};
-
-extern char* _afxPchNil;                // 0x0139C900 (the nil string's buffer)
 extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
 
 // libpk's error report: "<file>(<line>) : <text>\n" to the installed report hook, then a debugger break.
 #define PK_REPORT_ERROR(line, text)                                                         \
     {                                                                                       \
         {                                                                                   \
-            CString s(_afxPchNil);                                                 \
+            CString s;                                                             \
             s << ".\\PKRASlaveObject.cpp" << "(" << (long)(line) << ") : " << text << "\n"; \
             if (g_pfnErrorReport)                                                           \
-                g_pfnErrorReport(s.m_pBuffer);                                              \
+                g_pfnErrorReport(s.m_pchData);                                              \
         }                                                                                   \
         CDebugBreak();                                                                      \
     }

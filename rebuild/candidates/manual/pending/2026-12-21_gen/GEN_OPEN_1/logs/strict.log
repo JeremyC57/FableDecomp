@@ -1,0 +1,83 @@
+addr       parity           behav  name
+009d9c80   RELOCATION_MATCH PASS   DrawBufferedPolys
+00c62bb0   WARN RELOC_NAME: ??1PKRASlaveObject@@UAE@XZ -> 00c62e10 labelled '_global::SetMemberConst_00c62e10'
+00c62bb0   WARN STANDIN_LEAF ??1PKRASlaveObject_Local@@UAE@XZ (catalog _unattributed::~CTCInventoryItem_00c62bb0; names another function)
+00c62bb0   RELOCATION_MATCH PASS   ~CTCInventoryItem_00c62bb0
+00c62c70   WARN STANDIN_LEAF ??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z (catalog CSBAgents::CSBAgents::CSBAgents; names another function)
+00c62c70   RELOCATION_MATCH PASS   CSBAgents
+00c62e20   RELOCATION_MATCH PASS   PKRASlaveObject
+00c62f30   WARN RELOC_NAME: ??1PKRASlaveObject@@UAE@XZ -> 00c62e10 labelled '_global::SetMemberConst_00c62e10'
+00c62f30   WARN STANDIN_LEAF ??_GPKRASlaveObject@@UAEPAXI@Z (catalog CVtable_012b93d4::`scalar deleting destructor'; names another function)
+00c62f30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121649a   RELOCATION_MATCH PASS   Unwind@0121649a
+01229480   RELOCATION_MATCH PASS   CreateCRC
+01215fc3   RELOCATION_MATCH PASS   Unwind@01215fc3
+01215fde   RELOCATION_MATCH PASS   Unwind@01215fde
+01216000   RELOCATION_MATCH PASS   Unwind@01216000
+
+WINS: 10
+  009d9c80 RELOCATION_MATCH CRenderManager2D::?DrawBufferedPolys@CRenderManager2D@@QAEXXZ
+  00c62bb0 RELOCATION_MATCH _unattributed::??1PKRASlaveObject_Local@@UAE@XZ
+  00c62c70 RELOCATION_MATCH CSBAgents::??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+  00c62e20 RELOCATION_MATCH PKRASlaveObject::??0PKRASlaveObject@@QAE@PAX@Z
+  00c62f30 RELOCATION_MATCH CVtable_012b93d4::??_GPKRASlaveObject@@UAEPAXI@Z
+  0121649a RELOCATION_MATCH _global::Unwind@0121649a
+  01229480 RELOCATION_MATCH _global::_$E2
+  01215fc3 RELOCATION_MATCH _global::Unwind@01215fc3
+  01215fde RELOCATION_MATCH _global::Unwind@01215fde
+  01216000 RELOCATION_MATCH _global::Unwind@01216000
+addr       parity           behav  name
+00c4c8b0   WARN RELOC_NAME: ??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z -> 00c62c70 labelled 'CSBAgents::CSBAgents::CSBAgents'
+00c4c8b0   WARN RELOC_NAME: ?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ -> 00c62c20 labelled '_global::GetMember_dword0x14_00c62c20'
+00c4c8b0   WARN RELOC_NAME: ?Reset@CMasterObject_00c4c8b0@@QAEXXZ -> 00c4c330 labelled 'CDebugString::AddString'
+00c4c8b0   WARN RELOC_NAME: ?Commit@CMasterObject_00c4c8b0@@QAEXXZ -> 00c4c6c0 labelled '_global::PKRACDependency_OnFinalized'
+00c4c8b0   WARN STANDIN_LEAF ?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z (catalog _global::PKRACMasterObject_LoadScriptInfo; address-only name)
+00c4c8b0   RELOCATION_MATCH PASS   PKRACMasterObject_LoadScriptInfo
+00c62c20   MATCH            PASS   GetMember_dword0x14_00c62c20
+00c62df0   WARN RELOC_NAME: ??1PKRASlaveObject_Local@@UAE@XZ -> 00c62bb0 labelled '_unattributed::~CTCInventoryItem_00c62bb0'
+00c62df0   WARN STANDIN_LEAF ??_GPKRASlaveObject_Local@@UAEPAXI@Z (catalog CVtable_012b938c::`scalar deleting destructor'; names another function)
+00c62df0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c62e40   RELOCATION_MATCH PASS   OnComplete
+01216480   RELOCATION_MATCH PASS   Unwind@01216480
+012164a2   RELOCATION_MATCH PASS   Unwind@012164a2
+01229e20   RELOCATION_MATCH PASS   CreateCRC
+01215fcb   RELOCATION_MATCH PASS   Unwind@01215fcb
+01215ff0   RELOCATION_MATCH PASS   Unwind@01215ff0
+0121600b   RELOCATION_MATCH PASS   Unwind@0121600b
+
+WINS: 10
+  00c4c8b0 RELOCATION_MATCH PKRACMasterObject::?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z
+  00c62c20 MATCH _global::?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ
+  00c62df0 RELOCATION_MATCH CVtable_012b938c::??_GPKRASlaveObject_Local@@UAEPAXI@Z
+  00c62e40 RELOCATION_MATCH PKRASlaveObject::?OnComplete@PKRASlaveObject@@UAEX_NJ@Z
+  01216480 RELOCATION_MATCH _global::Unwind@01216480
+  012164a2 RELOCATION_MATCH _global::Unwind@012164a2
+  01229e20 RELOCATION_MATCH _global::_$E2
+  01215fcb RELOCATION_MATCH _global::Unwind@01215fcb
+  01215ff0 RELOCATION_MATCH _global::Unwind@01215ff0
+  0121600b RELOCATION_MATCH _global::Unwind@0121600b
+addr       parity           behav  name
+00c4cab0   WARN RELOC_NAME: ?Reset@CMasterObject_00c4c8b0@@QAEXXZ -> 00c4c330 labelled 'CDebugString::AddString'
+00c4cab0   WARN RELOC_NAME: ?Commit@CMasterObject_00c4c8b0@@QAEXXZ -> 00c4c6c0 labelled '_global::PKRACDependency_OnFinalized'
+00c4cab0   RELOCATION_MATCH PASS   LoadSlave
+00c62c30   WARN STANDIN_LEAF ?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z (catalog CVtable_012b938c::OnComplete; names another function)
+00c62c30   RELOCATION_MATCH PASS   OnComplete
+00c62e10   RELOCATION_MATCH PASS   SetMemberConst_00c62e10
+00c62e60   WARN STANDIN_LEAF ?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z (catalog PKRASlaveObject::PassToSlave; names another function)
+00c62e60   RELOCATION_MATCH PASS   PassToSlave
+01216492   RELOCATION_MATCH PASS   Unwind@01216492
+012164c0   RELOCATION_MATCH PASS   Unwind@012164c0
+0122a460   RELOCATION_MATCH PASS   CreateCRC
+01215fd3   RELOCATION_MATCH PASS   Unwind@01215fd3
+01215ff8   RELOCATION_MATCH PASS   Unwind@01215ff8
+
+WINS: 9
+  00c4cab0 RELOCATION_MATCH CMasterObject_00c4c8b0::?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXK1@Z
+  00c62c30 RELOCATION_MATCH CVtable_012b938c::?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z
+  00c62e10 RELOCATION_MATCH _global::??1PKRASlaveObject@@UAE@XZ
+  00c62e60 RELOCATION_MATCH PKRASlaveObject::?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+  01216492 RELOCATION_MATCH _global::Unwind@01216492
+  012164c0 RELOCATION_MATCH _global::Unwind@012164c0
+  0122a460 RELOCATION_MATCH _global::_$E2
+  01215fd3 RELOCATION_MATCH _global::Unwind@01215fd3
+  01215ff8 RELOCATION_MATCH _global::Unwind@01215ff8

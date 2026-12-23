@@ -3,6 +3,9 @@
 
   hdr_gate.py snap  KIT OUT.json   before the kit's files are applied: the warning set of the HEAD text of every staged row source / test
   hdr_gate.py check KIT OUT.json   after: compare the staged text with the snapshot; exit 1 on a stop
+  hdr_gate.py listed KIT ROWS.txt  after the rows are booked: the rows step 4 regrades with LANDVERIFY_STRICT_HEADERS=1 (ROWS.txt without
+                                   HDR_AS_HEAD.txt, and the landed rows that include them) carry no header warning, and every owner's `// Leaf:` line
+                                   is its symbol of OWNERS.tsv (LANDVERIFY_STRICT_LEAF=1); exit 1 names the rows that step 4 would refuse
 
 Warnings are the verifier's own (tools/decomp_pipeline/verify_and_land.py): `SHARED_HEADER_AVAILABLE <class> (<header>)` from
 shared_header_redefinitions(), and `GENERIC_STRUCT` for a throwaway struct name where engine/<module>.h exists (sources only, as the
@@ -98,9 +101,60 @@ def head_text(p):
     r = subprocess.run(['git', 'show', 'HEAD:' + p], capture_output=True)
     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
 
+def as_head(head, new, path, mod):
+    """(listed, gained) of an in-place row: listed = the new text keeps a warning and HEAD's text has every one of them, so the row belongs
+    into HDR_AS_HEAD.txt; gained = the warnings HEAD's text lacks (never listed: step 1e stops them)"""
+    hw, nw = warnings(head, path, mod), warnings(new, path, mod)
+    return bool(nw) and nw <= hw, sorted(nw - hw)
+
+def refused(rows, hah, text_of, includers, pairs=frozenset()):
+    """{address: [warnings]} of the rows the strict regrade of step 4 refuses with HEADER_POLICY. Its rows are ROWS without HAH and every landed
+    row that includes one of them (recheck.py --with-includers; an includer is graded strictly even when HAH names it). text_of(a) gives
+    (text, path, module) or None, includers(addresses) the including rows; a toolchain_library stub is not graded for headers."""
+    strict = [a for a in rows if a not in hah]; out = {}
+    for a in dict.fromkeys(strict + sorted(includers(strict))):
+        x = text_of(a)
+        if x is None or V.purity.classify(x[0]) == 'toolchain_library': continue
+        w = [w for w in sorted(warnings(*x)) if not cleanup_exception(w, a, pairs)]
+        if w: out[a] = w
+    return out
+
+def short_leaves(leaves, text_of):
+    """{address: line} of the owners step 4 refuses with LEAF_MISMATCH: the `// Leaf:` line of the row is not its whole symbol. leaves is
+    {address: symbol} of OWNERS.tsv; anonymous-namespace hashes count as equal; a funclet row (a slice of its parent) is exempt there too"""
+    out = {}
+    for a, sym in leaves.items():
+        x = text_of(a)
+        if x is None or not sym or V.purity.classify(x[0]) == 'toolchain_library' or re.search(r'funclet block offset (0x[0-9a-fA-F]+|\d+)', x[0]): continue
+        m = re.search(r'^//\s*Leaf:\s*(\S+)', x[0], re.M); l = m.group(1) if m else ''
+        if V.anon_norm(l) != V.anon_norm(sym) and not (l.endswith('?A0x') and sym.startswith(l)): out[a] = l or '(no line)'
+    return out
+
+def listed(kit, rowsfile, cat):
+    import naming_status as ns
+    src = {kv['Address'].lower(): p for p, kv in cat[0].items()}
+    p = os.path.join(kit, 'HDR_AS_HEAD.txt'); hah = set(open(p).read().split()) if os.path.exists(p) else set()
+    rows = list(dict.fromkeys(open(rowsfile).read().split()))
+    def text_of(a):
+        q = src.get(a)
+        return (open(q, encoding='utf-8', errors='replace').read(), q, module_of(q, cat)) if q and os.path.exists(q) else None
+    lr = ns.landed_rows()
+    def includers(aa): return {i for a in aa if a in src for i in ns.includers_of(src[a][len('rebuild/src/compiled/'):], lr)} - set(aa)
+    bad = refused(rows, hah, text_of, includers, cleanup_pairs(kit))
+    print('strict headers: %d rows, %d in HDR_AS_HEAD.txt, %d the strict regrade refuses' % (len(rows), len(hah), len(bad)))
+    for a, w in sorted(bad.items()): print('HEADER_POLICY %s: %s%s' % (a, '; '.join(w), '' if a in rows else ' (not a kit row: it includes one)'))
+    p = os.path.join(kit, 'OWNERS.tsv'); own = [l.split('\t') for l in open(p).read().splitlines()[1:]] if os.path.exists(p) else []
+    short = short_leaves({q[0].lower(): q[1] for q in own if len(q) > 1 and q[1]}, text_of)
+    print('strict leaf: %d owners, %d the regrade refuses' % (len(own), len(short)))
+    for a, l in sorted(short.items()): print('LEAF_MISMATCH %s: the // Leaf: line is %s, OWNERS.tsv has the whole symbol' % (a, l))
+    if short and not bad: print('HDR_GATE STOP: write the whole symbol into the // Leaf: line'); sys.exit(1)
+    if bad:
+        print('HDR_GATE STOP: take the shared header, or list a row whose HEAD text has the same warning in HDR_AS_HEAD.txt'); sys.exit(1)
+
 def main():
     mode, kit, out = sys.argv[1:4]
     cat = catalog()
+    if mode == 'listed': return listed(kit, out, cat)
     if mode == 'snap':
         snap = {}
         for p, kind in kit_files(kit):

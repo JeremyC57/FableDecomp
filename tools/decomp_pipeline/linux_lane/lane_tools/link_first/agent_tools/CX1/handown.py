@@ -7,9 +7,14 @@ KDIR/HANDOWN.in (tab): address  old_self  new_self  [callee_old  callee_new  cal
 data pairs are NOT map lines: they come from KDIR/DATA_ADDEND.tsv, which is copied to OUT, and go to RENAME.tsv as notes only).
 Writes per address: stage copy + FILES `replace` line (HEAD sha1), rows.txt, OWNERS, SELF_SYMBOLS (HEAD grade), RENAMED,
 LEAFEQ (head_leaf new_leaf callee_old callee_new), RENAME (self, callees, data notes); drops the address's LEFT lines.
+HDR_AS_HEAD.txt gets the address when the new text keeps a shared-header warning and HEAD's text has every one of them (as respell_batch
+does for its own owners); a gained warning is printed and never listed, gate step 1e stops it.
 Table lines (deletes / adds) stay in KDIR/TABLE_ADD.tsv, residual answers in RESIDUAL_OK.add (mk_cx1 appends both)."""
 import sys, os, subprocess, hashlib, shutil, collections, json
 kd, out = sys.argv[1:3]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'coordinator', 'kit'))
+import hdr_gate as HG   # noqa: E402
+cat = HG.catalog()
 sha = lambda b: hashlib.sha1(b).hexdigest()
 L = [l.rstrip('\n').split('\t') for l in open(os.path.join(kd, 'HANDOWN.in')) if l.strip() and not l.startswith('#')]
 by = collections.OrderedDict()
@@ -43,6 +48,10 @@ for a, qs in by.items():
     app('FILES.tsv', [(sp, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + sp, 'replace', sha(hb))])
     if a not in rows: open(os.path.join(out, 'rows.txt'), 'a').write(a + '\n'); rows.add(a)
     app('OWNERS.tsv', [(a, new)], 'address\tleaf\n')
+    keep, gained = HG.as_head(hb.decode('utf-8', 'replace'), d.decode('utf-8', 'replace'), sp, HG.module_of(sp, cat))
+    hp_ = os.path.join(out, 'HDR_AS_HEAD.txt')
+    if keep and a not in (open(hp_).read().split() if os.path.exists(hp_) else []): app('HDR_AS_HEAD.txt', [(a,)]); print('handown %s: header warnings as at HEAD, listed in HDR_AS_HEAD.txt' % a)
+    if gained: print('handown %s: GAINS %s (not listed; gate step 1e stops it)' % (a, '; '.join(gained)))
     if old != new: app('SELF_SYMBOLS.tsv', [(a, new, hg[a][1] if hg[a][1] in ('MATCH', 'RELOCATION_MATCH') else 'RELOCATION_MATCH', new)])
     if old != new: app('RENAMED.tsv', [(old, a)], 'old_symbol\ttarget\n')   # a binder-only row (self unchanged) renames nothing
     calls = [q[3:6] for q in qs if len(q) >= 6 and q[3]]
