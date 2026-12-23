@@ -1,0 +1,27 @@
+address	field	old	new
+00c16950	Module	CIntelligentPointer<CThingCreatureBase>	PKCWideString
+00c17740	Module	CAutoDeletePointer	PKCAutoDelete<CBankData>
+00c2f030	Module	PKCAutoDelete<CUnprovenTransferRecord_00C3B850>	PKCAutoDelete<SSampleHeader>
+00c2f070	Module	PKCAutoDelete<CUnprovenPKObject_00c2f070>	PKCAutoDelete<SSampleHeader>
+00c2f150	Module	PKCAutoDelete<CUnprovenTransferRecord_00C3B970>	PKCAutoDelete<SDriverRecord>
+00c2f190	Module	PKCAutoDelete<CUnprovenPKObject_00c2f190>	PKCAutoDelete<SDriverRecord>
+00c2f270	Module	PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>	PKCAutoDelete<CEventRecord>
+00c2f2b0	Module	PKCAutoDelete<CUnprovenPKObject_00c2f2b0>	PKCAutoDelete<CEventRecord>
+00c2f7d0	Module	CUnprovenRecordList_00c2f7d0	CBankRecordList<SSampleHeader>
+00c2fa20	Module	CUnprovenRecordList_00c2fa20	CBankRecordList<SDriverRecord>
+00c2fc70	Module	CUnprovenRecordList_00c2fc70	CBankRecordList<CEventRecord>
+00c36260	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c36260	Module	_gapscan	CAllocateVisitor
+00c36690	Module	_global	CAllocateVisitor
+00c366a0	Module	CVtable_012b50cc	CAllocateVisitor
+00c37990	Module	CEntryHost_00c37990	CSoundEmitter
+00c379f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c379f0	Module	_gapscan	CCreateEntryVisitor
+00c37bd0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37bd0	Module	CVtable_012b528c	CCreateEntryVisitor
+00c37c40	Module	CSoundEmitter_00c37c40	CSoundEmitter
+00c37f10	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37f10	Module	_global	CCreateEntryVisitor
+00c37f20	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c37f20	Module	CVtable_012b528c	CCreateEntryVisitor
+00c3baf0	Module	CAutoMapEntry_00c3baf0	SDriverRecord

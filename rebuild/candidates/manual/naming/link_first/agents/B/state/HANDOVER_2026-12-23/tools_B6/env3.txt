@@ -1,0 +1,12 @@
+export S=LANEROOT
+source $S/wine/env.sh >/dev/null 2>&1
+export FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003 PYTHONDONTWRITEBYTECODE=1
+export FABLE_LANE=P2 FABLE_LANE_ALSO="P1 P3 CODEX" FABLE_KIT_PREFIX=B_ HPORT_KIT_PREFIX=B_
+export FABLE_ROOT=$S/p9_b6/wt3 W=$S/p9_b6/wt3 FABLE_P5_WORK=$S/p9_b6 FABLE_KITS_OUT=$S/codex_review/kits
+export FABLE_GATE_SLOT=$S/gate_slot.sh FABLE_VC71_ENV=$S/wine/env.sh FABLE_REMOTE=origin FABLE_BRANCH=FullDecomp
+export T=$S/wt_coord P=$S/wt_coord/tools/decomp_pipeline/linux_lane/lane_tools/pipeline5 LT=tools/decomp_pipeline/linux_lane/lane_tools
+export RB=tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+export FABLE_CENSUS_CACHE=$S/census/cache CENSUS_CACHE=$S/census/cache ORPHAN_JOBS=2
+export INFLIGHT=$S/p7_inflight/B6.txt FABLE_PAUSE_FILES="$S/p7_inflight/A_INFLIGHT.txt LANEROOT/p7_inflight/B4.txt LANEROOT/p7_inflight/B5.txt LANEROOT/p7_inflight/B7.txt "
+export ORPHAN_JOBS=3
+export PK_LEAF_INDEX=$S/p9_b6/w2/leafidx_wt3.tsv

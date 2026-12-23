@@ -1,0 +1,7 @@
+address	file
+005955ab	00/59/NUISystemCFrontEndManager_GetProfileNames_005955ab.cpp
+00596cce	00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp
+00597006	00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp
+00599d5c	00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp
+0084b010	00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+008954a0	00/89/CGameScriptInterface_EntityFollowThing_008954a0.cpp

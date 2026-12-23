@@ -1,0 +1,6 @@
+005955ab	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+00596cce	?RefreshAvailableProfiles@CFrontEndManager@NUISystem@@IAEJXZ	?RefreshAvailableProfiles@CFrontEndManager@NUISystem@@IAEJXZ
+00597006	?RefreshAvailableProfilesForDelete@CFrontEndManager@NUISystem@@IAEJXZ	?RefreshAvailableProfilesForDelete@CFrontEndManager@NUISystem@@IAEJXZ
+00599d5c	?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ	?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ
+0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+008954a0	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z

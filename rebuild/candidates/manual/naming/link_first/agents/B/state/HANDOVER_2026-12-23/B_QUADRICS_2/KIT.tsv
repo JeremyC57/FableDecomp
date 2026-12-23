@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ac7ff0	B6	self	self	hand_port	?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@@QBEMABV12@@Z	00ac7ff0	
+00ad04e0	B6	self	self	hand_port	??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z	00ad04e0	
+00ad04e0	B6	binder	caller	hand_port	??$_M_allocate_and_copy@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@IAEPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@IPAV234@0@Z	00ad4010	

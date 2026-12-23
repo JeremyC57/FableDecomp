@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+00f37d30	std	__copy_backward_ptrs<CGPUScratchBufferTextureManager::CResourceEntry *, CGPUScratchBufferTextureManager::CResourceEntry *>	__copy_backward_ptrs<CGPUScratchBufferTextureManager::CResourceEntry>	std
+00567a40	std	find<std::_List_iterator<CTCHeroOnlineScoreboard::CClanMember>, CWideString>	GetLookDirection	CTCCameraPointScripted
+0043e1c0	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>	~CCountedPointer	ReleaseData	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>
+00a65e70	CMemoryAllocatorFixedSize	RemoveChunkFromList	DeleteChunk	CMemoryAllocatorFixedSize
+00a65ec0	CMemoryAllocatorFixedSize	InsertChunkAtListHead	AddWindow	CGuiWindowManager
+00a65f00	CMemoryAllocatorFixedSize	InsertChunkAtListTail	AddWindowToFront	CGuiWindowManager

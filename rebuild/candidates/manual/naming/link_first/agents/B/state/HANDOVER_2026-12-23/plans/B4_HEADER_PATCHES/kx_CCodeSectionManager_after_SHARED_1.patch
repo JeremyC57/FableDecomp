@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CCodeSectionManager.h
++++ b/rebuild/include/engine/CCodeSectionManager.h
+@@ -43,7 +43,11 @@
+         long Size;                                                      // +0x0C
+     };
+ #endif
++#ifndef FABLE_RETAIL_CCODESECTIONMANAGER_CSECTIONDESC_PUBLIC
++    // K5 opt-in (row 0x009F1040, the map's insert_unique): leaves the nested CSectionDesc public, because VC7.1 RTM checks the access of
++    // the element type in the row's explicit instantiation. Access only: no name and no layout changes. For rows without the class's members.
+ private:
++#endif
+ #ifdef FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
+     // DEF73 opt-in (run dereg): CSectionDesc as the PDBs mangle it (a struct: UCSectionDesc@CCodeSectionManager@@ in every map instance and in
+     // ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z, Ego_r.pdb + FableWin.pdb), and the private accessor at 0x009F0240.

@@ -1,0 +1,5 @@
+address	symbol	emitter
+00414e30	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004a0d90
+004fde80	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00520670
+005079c0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004a0d90
+005079c0	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00520670

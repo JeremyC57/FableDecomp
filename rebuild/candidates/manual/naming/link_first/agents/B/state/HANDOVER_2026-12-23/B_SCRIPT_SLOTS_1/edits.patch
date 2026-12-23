@@ -1,0 +1,1414 @@
+diff --git a/rebuild/include/engine/CPersonalScript_GlobalThingsScript.h b/rebuild/include/engine/CPersonalScript_GlobalThingsScript.h
+index bc50072b149bbe44d1fc68fa094481715d083732..dd8581274c28dabe0a134409d03df164b386234b 100644
+--- a/rebuild/include/engine/CPersonalScript_GlobalThingsScript.h
++++ b/rebuild/include/engine/CPersonalScript_GlobalThingsScript.h
+@@ -123,6 +123,11 @@ public:
+         virtual CScriptBase* GetParentScript() const;
+     private:
+         virtual void Main();
++#ifdef FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES
++        // Opt-in (row 0x00CDFEB0, vtable 0x012C3434): slot 2 0x00CDFF30 ?Init@..@@EAEXXZ, slot 5 0x00CDFF50 ?OnPredicateFail@..@@EAEXXZ. Declarations only.
++        virtual void Init();
++        virtual void OnPredicateFail();
++#endif
+     protected:
+         NScript::CPersonalScript_GlobalThingsScript & ParentClass;
+     protected:
+diff --git a/rebuild/include/engine/CQ_MinionCampScript.h b/rebuild/include/engine/CQ_MinionCampScript.h
+index 8f998a88d9da5525d67da374107d84acfec990dc..353335ac5fdd91910f1fff6564d74f22e9c6055b 100644
+--- a/rebuild/include/engine/CQ_MinionCampScript.h
++++ b/rebuild/include/engine/CQ_MinionCampScript.h
+@@ -133,6 +133,18 @@ public:
+ #endif
+     class CMCSpawnPoint;                                                 // Alloc 0x00D9ED50
+     class CMCMinion;                                                     // Alloc 0x00D9F0B0
++#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
++    // Opt-in (row 0x00D9F1A0): the minion's entity script with its Ego_r.pdb spelling CMC_Minion (the forward declaration above drops the
++    // underscore); its slot 5 ?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ calls the owner. No layout change of the owner.
++    void OnMinionKilled();                                               // 0x00D9F1B0
++    class CMC_Minion : public CEntityScriptBase {
++    protected:
++        CQ_MinionCampScript*    ParentClass;                             // +0x14
++        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
++    private:
++        virtual void OnPredicateFail();                                  // 0x00D9F1A0
++    };
++#endif
+     class CFadeinSummoner;                                               // Alloc 0x00D9F5B0
+ #ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x00DA2F40 NScript::CQ_MinionCampScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+diff --git a/rebuild/include/engine/CTCInventoryExperience.h b/rebuild/include/engine/CTCInventoryExperience.h
+index fa22e25cebdd52cfde812bbea7eadd7c0de4f7ba..58cdbfdb03bff1a47494d7f1337c063075454157 100644
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -161,6 +161,10 @@ public:
+     void InitialiseExperienceSpendValues();                                         // 0x005724CD
+     void ResetExperienceSpendValues();                                              // 0x0056F03D
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_ONITEMSELECTED
++    // Opt-in (row 0x0057A253): FableWin.pdb ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z, the slot-33 override. Declaration only.
++    virtual void OnItemSelected(long itemDefIndex, bool& handled);                  // 0x0057A253 slot 33
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_GLOBALUPDATE
+     // Opt-in (agent DEF35, 2026-12-07, row 0x0056FC5D): Ego_r.pdb / FableWin.pdb ?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z, the
+     // CTCBase slot-26 override (public virtual, out of line at 0x0056FC5D). Declaration only.
+diff --git a/rebuild/include/engine/CTCInventoryMap.h b/rebuild/include/engine/CTCInventoryMap.h
+index 2e782ccf36f311e4598d0f564020b8e20c1c940e..44656cc4e2bda240611304da65e5129bf94061fb 100644
+--- a/rebuild/include/engine/CTCInventoryMap.h
++++ b/rebuild/include/engine/CTCInventoryMap.h
+@@ -100,6 +100,10 @@ public:
+   CUIRegionInfo():Region(0),Shops(0),BarberShops(0),TitleShops(0),TatooShops(0),ShopsForSale(0),HousesForSale(0),ShopsOwned(0),HousesOwned(0),Taverns(0){}
+ #endif
+  };
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_ONITEMSELECTED
++ // Opt-in (row 0x00619F30): FableWin.pdb ?OnItemSelected@CTCInventoryMap@@UAEXJAA_N@Z, the slot-33 override. Declaration only.
++ virtual void OnItemSelected(long itemDefIndex, bool& handled);       // 0x00619F30 slot 33
++#endif
+ protected:
+  virtual void OnSerialise(CPersistContext&,bool);
+ #ifdef FABLE_RETAIL_CTCINVENTORYMAP_OPEN_PASS33
+diff --git a/rebuild/include/engine/CV_ArcheryCompetitionScript.h b/rebuild/include/engine/CV_ArcheryCompetitionScript.h
+index 8caca33ed76b583313449ce4e4ed24381551e8e1..f05b96b0d1073cfae6c1769a5c0412ce1bda8c6c 100644
+--- a/rebuild/include/engine/CV_ArcheryCompetitionScript.h
++++ b/rebuild/include/engine/CV_ArcheryCompetitionScript.h
+@@ -23,6 +23,10 @@ public:
+     // NF174 (q4102): Ego_r.pdb / FableWin.pdb ??0CV_ArcheryCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     //   (0x00E32350; vtable 0x012E2EE4). Declaration only.
+     CV_ArcheryCompetitionScript(CScriptDataBase*, CGameScriptInterfaceBase&);
++#endif
++#ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_REGISTERMAIN
++    // Opt-in (rows 0x00E32350 / 0x00E37660): the slot 1 override of vftable 0x012E2EE4, 0x00E324A0 (Ego_r.pdb and FableWin.pdb). Declaration only.
++    virtual void RegisterMain();
+ #endif
+     virtual void Main();
+     virtual void Init();
+diff --git a/rebuild/src/compiled/00/57/CTCInventoryExperience_OnItemSelected_0057a253.cpp b/rebuild/src/compiled/00/57/CTCInventoryExperience_OnItemSelected_0057a253.cpp
+index 4f85e48a38e6185df39459d1ccdce6a093f06aa2..71fc78c77271f57565a6537d8aaacb56bab79718 100644
+--- a/rebuild/src/compiled/00/57/CTCInventoryExperience_OnItemSelected_0057a253.cpp
++++ b/rebuild/src/compiled/00/57/CTCInventoryExperience_OnItemSelected_0057a253.cpp
+@@ -1,2 +1,14 @@
+-// __stdcall free function: clear the byte pointed to by the SECOND argument.
+-extern "C" void __stdcall Clear(int unused, char* p) { *p = 0; }
+\ No newline at end of file
++// CTCInventoryExperience::OnItemSelected(long, bool&) -- nothing to do here: reports the selection as not handled
++// Leaf: ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0057A253, 10 bytes: `mov eax,[esp+8] ; mov byte ptr [eax],0 ; ret 8`.
++// Name: slot 33 of CTCInventoryExperience's vftable 0x0124F11C (word 0x0124F1A0, its only reference); slot 33 is OnItemSelected in the landed inventory classes
++//   (0x005D8797, 0x005FA39C, 0x00583E26, 0x005B48A2), slots 34 and 35 are the landed OnItemSelectedInHand and OnItemDeselected. Ego_r.pdb and
++//   FableWin.pdb list the override for this class. The same bytes stand once per class.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_ONITEMSELECTED
++#include "engine/CTCInventoryExperience.h"
++void CTCInventoryExperience::OnItemSelected(long itemDefIndex, bool& handled)
++{
++    handled = false;
++}
+diff --git a/rebuild/src/compiled/00/61/CTCInventoryMap_OnItemSelected_00619f30.cpp b/rebuild/src/compiled/00/61/CTCInventoryMap_OnItemSelected_00619f30.cpp
+index 4f85e48a38e6185df39459d1ccdce6a093f06aa2..0a0644d3395707f35b4422777fcdc5fea871c465 100644
+--- a/rebuild/src/compiled/00/61/CTCInventoryMap_OnItemSelected_00619f30.cpp
++++ b/rebuild/src/compiled/00/61/CTCInventoryMap_OnItemSelected_00619f30.cpp
+@@ -1,2 +1,14 @@
+-// __stdcall free function: clear the byte pointed to by the SECOND argument.
+-extern "C" void __stdcall Clear(int unused, char* p) { *p = 0; }
+\ No newline at end of file
++// CTCInventoryMap::OnItemSelected(long, bool&) -- nothing to do here: reports the selection as not handled
++// Leaf: ?OnItemSelected@CTCInventoryMap@@UAEXJAA_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00619F30, 10 bytes: `mov eax,[esp+8] ; mov byte ptr [eax],0 ; ret 8`.
++// Name: slot 33 of CTCInventoryMap's vftable 0x01257A9C (word 0x01257B20, its only reference); slot 33 is OnItemSelected in the landed inventory classes
++//   (0x005D8797, 0x005FA39C, 0x00583E26, 0x005B48A2), slots 34 and 35 are the landed OnItemSelectedInHand and OnItemDeselected. Ego_r.pdb and
++//   FableWin.pdb list the override for this class. The same bytes stand once per class.
++#define FABLE_RETAIL_CTCINVENTORYMAP_ONITEMSELECTED
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCInventoryMap.h"
++void CTCInventoryMap::OnItemSelected(long itemDefIndex, bool& handled)
++{
++    handled = false;
++}
+diff --git a/rebuild/src/compiled/00/72/CTCInventoryMagic_OnItemSelected_0072dd10.cpp b/rebuild/src/compiled/00/72/CTCInventoryMagic_OnItemSelected_0072dd10.cpp
+index 4f85e48a38e6185df39459d1ccdce6a093f06aa2..d4df43db3588aec8ffc36aada296cc3c138f0ec7 100644
+--- a/rebuild/src/compiled/00/72/CTCInventoryMagic_OnItemSelected_0072dd10.cpp
++++ b/rebuild/src/compiled/00/72/CTCInventoryMagic_OnItemSelected_0072dd10.cpp
+@@ -1,2 +1,17 @@
+-// __stdcall free function: clear the byte pointed to by the SECOND argument.
+-extern "C" void __stdcall Clear(int unused, char* p) { *p = 0; }
+\ No newline at end of file
++// CTCInventoryMagic::OnItemSelected(long, bool&) -- nothing to do here: reports the selection as not handled
++// Leaf: ?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0072DD10, 10 bytes: `mov eax,[esp+8] ; mov byte ptr [eax],0 ; ret 8`.
++// Name: slot 33 of CTCInventoryMagic's vftable 0x012668EC (word 0x01266970, its only reference); slot 33 is OnItemSelected in the landed inventory classes
++//   (0x005D8797, 0x005FA39C, 0x00583E26, 0x005B48A2), slots 34 and 35 are the landed OnItemSelectedInHand and OnItemDeselected. Ego_r.pdb and
++//   FableWin.pdb list the override for this class. The same bytes stand once per class.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22
++#define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22_DTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CTCInventoryMagic.h"
++void CTCInventoryMagic::OnItemSelected(long itemDefIndex, bool& handled)
++{
++    handled = false;
++}
+diff --git a/rebuild/src/compiled/00/cd/CEndGameBarrier_OnPredicateFail_00cdff50.cpp b/rebuild/src/compiled/00/cd/CEndGameBarrier_OnPredicateFail_00cdff50.cpp
+index ced735db20c491af43eb28f25fd74455e6d90e8e..805074e6fa36e3374bf0c0c5705bd3db8f849d12 100644
+--- a/rebuild/src/compiled/00/cd/CEndGameBarrier_OnPredicateFail_00cdff50.cpp
++++ b/rebuild/src/compiled/00/cd/CEndGameBarrier_OnPredicateFail_00cdff50.cpp
+@@ -1,19 +1,19 @@
+-// NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::OnPredicateFail() -- both force fields are still there: remove them, each with its fading effect
++// NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::OnPredicateFail() -- while both force fields live: remove them and play their switch-off effects.
+ // Leaf: ?OnPredicateFail@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+-// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CPersonalScript_GlobalThingsScript.h (C_SCRIPTNAMES_1).
+-// Retail00CDFF50,317 bytes; PDB CPersonalScript_GlobalThingsScript::CEndGameBarrier layout52.
+-// Native string pools122D70E empty,12C3470 NEW_RED_FORCEFIELD_IDLE_01_OFF,12C3450 ...02_OFF.
+-// Actual Thing/Game/string headers. Verified Thing slots6 GetPos,10 GetAngleXY,75 IsAlive;
+-// Game slots108 RemoveThing,100 CreateEffect. Returned Thing destructor004AA840; strings99EBF0/99EAE0.
+-#define FABLE_RETAIL_NSCRIPT
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CDFF50, 317 bytes, thiscall; slot 5 of the vftable 0x012C3434, which only the constructor 0x00CDFEB0 stores.
++// Name: Ego_r.pdb and FableWin.pdb.
++// Calls: CScriptThing slots 6 GetPos, 10 GetAngleXY, 75 IsAlive; CGameScriptInterfaceBase slots 108 RemoveThing, 100 CreateEffect; ~CScriptThing 0x004AA840;
++//   CCharString(const char*, long) 0x0099EBF0, ~CCharString 0x0099EAE0.
++// Literals: 0x0122D70E "", 0x012C3470 NEW_RED_FORCEFIELD_IDLE_01_OFF, 0x012C3450 NEW_RED_FORCEFIELD_IDLE_02_OFF.
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_VIRTUALS
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CPersonalScript_GlobalThingsScript.h"
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS
++#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES
+ #include "engine/CGameScriptInterfaceBase.h"
+-
++#include "engine/CPersonalScript_GlobalThingsScript.h"
++#include "engine/C3DVector.h"
+ void NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::OnPredicateFail()
+ {
+     if (ForceField1.IsAlive() && ForceField2.IsAlive()) {
+diff --git a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_CEndGameBarrier_00cdfeb0.cpp b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_CEndGameBarrier_00cdfeb0.cpp
+index 17bd123c9b0a82029512efbae54a07da7d31e04c..23ef72ad8b5261428d0c144bdc2eceb24dbd425b 100644
+--- a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_CEndGameBarrier_00cdfeb0.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_CEndGameBarrier_00cdfeb0.cpp
+@@ -13,47 +13,24 @@
+ // Naming wave 35: identity reg 00cde8cf "EndGameBarrier" in 00cde420; Alloc 00cdfe30; vtable 012c3434; called by the Alloc after operator new; PDB ??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@; refs(call)=Alloc; was under-qualified CEndGameBarrier::CEndGameBarrier (wave3/labels_alloc.tsv); PDB ??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in FableWin.pdb.
+ //   Was `??0CEndGameBarrier@@QAE@PAUCScriptOwner@@PAXABVCScriptThing@@@Z`: the parent stand-in CScriptOwner is the PDB outer NScript::CPersonalScript_GlobalThingsScript and the class is nested in it with the PDB
+ //   parameter types (the parent by reference, as the PDB spells it; same pointer ABI); same bytes.
+-class CScriptDataBase;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Port (link names, 00CE0EC0): the row-local owner, vector and entity models are gone; the entity is the one of engine/CPersonalScript_GlobalThingsScript.h
++//   (opt-in FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00CE0EC0, which is an include row of this one.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
++#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS
++#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES
++#include "engine/CPersonalScript_GlobalThingsScript.h"
++// Retail expands the default constructor for the two members (ForceField1, ForceField2); the destructor stays a call (0x004AA840) in 0x00CE0EC0.
+ inline CScriptThing::CScriptThing() { }
+-inline CScriptThing::~CScriptThing() { }
+-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-namespace NScript {
+-class CPersonalScript_GlobalThingsScript {
+-public:                         // the quest script that owns this entity script
+-    unsigned char _pad00[0x40];
+-    void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
+-public:
+-    class CEndGameBarrier;           // the entity class below (naming wave 35)
+-};
+-}
+-using NScript::CPersonalScript_GlobalThingsScript;
+-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+-    virtual void v00();
+-    void*        Game;                        // +0x04
+-    CScriptThing Me;                          // +0x08
+-    CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+-};
+-
+-namespace NScript {
+-class CPersonalScript_GlobalThingsScript::CEndGameBarrier : public CEntityScriptBase {   // vtable 0x012C3434
+-public:
+-    CPersonalScript_GlobalThingsScript* ParentClass;                // +0x14 CPersonalScript_GlobalThingsScript*
+-    void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
+-    CScriptThing  ForceField1;                      // +0x1c
+-    CScriptThing  ForceField2;                      // +0x28
+-    virtual void v00();
+-    CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-};
+-}
++FABLE_STATIC_ASSERT(sizeof(NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier) == 0x34);
+ 
+ NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-    : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent))
++    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+ {
+-    PMasterData = ((void*)data);
+-}
+\ No newline at end of file
++    PMasterData = (CQ_SunnyvaleMasterData*)data;
++}
++// The destructor text (0x004AA840) stands behind the constructor, which calls the copy constructor: the ??_GCScriptThing of this unit is then the home's 0x004AB170.
++inline CScriptThing::~CScriptThing() { }
+diff --git a/rebuild/src/compiled/00/ce/CThingSwitch_vectordeletingdestructor_00ce0ec0.cpp b/rebuild/src/compiled/00/ce/CThingSwitch_vectordeletingdestructor_00ce0ec0.cpp
+index 5aa96c3e9daee00874dc0b6afe2a9e8f26578a63..4d59c2a5fef6e1d1dedb0a2e7e21211b76020cf3 100644
+--- a/rebuild/src/compiled/00/ce/CThingSwitch_vectordeletingdestructor_00ce0ec0.cpp
++++ b/rebuild/src/compiled/00/ce/CThingSwitch_vectordeletingdestructor_00ce0ec0.cpp
+@@ -1,21 +1,7 @@
+-// NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the two force fields, the base), then free the object when bit 0 is set
++// NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::`scalar deleting destructor'(unsigned int) -- the implicit ~CEndGameBarrier expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CE0EC0.
+-// Name: slot 0 of the entity class table (FableWin); the class body is the shared engine/CPersonalScript_GlobalThingsScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_VIRTUALS
+-#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CPersonalScript_GlobalThingsScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(NScript::CPersonalScript_GlobalThingsScript& parent, CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier(parent, game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CE0EC0, 48 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012C3434, which only the constructor 0x00CDFEB0 stores.
++// Calls: ForceField1, ForceField2 (~CScriptThing 0x004AA840, twice), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00CDFEB0 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_CEndGameBarrier_00cdfeb0.cpp"
+diff --git a/rebuild/src/compiled/00/d2/CThingSwitch_vectordeletingdestructor_00d2d900.cpp b/rebuild/src/compiled/00/d2/CThingSwitch_vectordeletingdestructor_00d2d900.cpp
+index 44a1c0ea80e769de724600e7b696fc10c7fa4c9c..48f76ef92114677fb5368b442de3b1a2b6a9bdf5 100644
+--- a/rebuild/src/compiled/00/d2/CThingSwitch_vectordeletingdestructor_00d2d900.cpp
++++ b/rebuild/src/compiled/00/d2/CThingSwitch_vectordeletingdestructor_00d2d900.cpp
+@@ -1,22 +1,7 @@
+-// NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the two marker vectors, the base), then free the object when bit 0 is set
++// NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier::`scalar deleting destructor'(unsigned int) -- the implicit ~CPermanentBarrier expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00D2D900.
+-// Name: slot 0 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CQ_EndGameFocalSitesScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#define FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_ALLOC_INCLASS
+-#define FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CQ_EndGameFocalSitesScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier(game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00D2D900, 48 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012CC48C, which only the constructor 0x00D2D7B0 stores.
++// Calls: particle_effectVector, MyMarkerVector (~vector<CScriptThing> 0x008AC970, twice), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00D2D7B0 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_CPermanentBarrier_00d2d7b0.cpp"
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_CPermanentBarrier_00d2d7b0.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_CPermanentBarrier_00d2d7b0.cpp
+index 433e27301397c0c3f71f7465c2982bc74ae3bffd..1ad2973ca3153079898feb05c12086fef1243992 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_CPermanentBarrier_00d2d7b0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_CPermanentBarrier_00d2d7b0.cpp
+@@ -14,62 +14,26 @@
+ // Naming wave 35: identity reg 00d2af3b "PermanentBarrier" in 00d2aa40; Alloc 00d2d730; vtable 012cc48c; called by the Alloc after operator new; PDB ??0CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@; refs(call)=Alloc; was under-qualified CPermanentBarrier::CPermanentBarrier (wave3/labels_alloc.tsv); PDB ??0CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in Ego_r.pdb / FableWin.pdb.
+ //   Was `??0CPermanentBarrier@@QAE@PAUCQ_EndGameFocalSitesScript@@PAUCQ_SunnyvaleMasterData@@ABUCScriptThing_Calls@@@Z`: the class is nested in NScript::CQ_EndGameFocalSitesScript with the PDB parameter types; the row's
+ //   CScriptThing_Calls stand-in is spelled CScriptThing (its copy ctor 0x004ABE90 is ??0CScriptThing@@QAE@ABV0@@Z); same bytes.
++// Port (link names, 00D2D900): the row-local owner, vector and entity models are gone; the entity is the one of engine/CQ_EndGameFocalSitesScript.h
++//   (opt-in FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_ALLOC_INCLASS, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00D2D900, which is an include row of this one.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // retail calls ~vector<CScriptThing> 0x008AC970
++#include "fable_string.h"
++#include "engine/C3DVector.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-
+-struct CGameScriptInterface_Calls;
+-
+-struct CQuestScriptBase_Retail {                            // the parent quest script: interface pointer at +0x40
+-    unsigned char         _pad[0x40];
+-    CGameScriptInterface_Calls* GSI;                              // +0x40
+-};
+-
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CQ_EndGameFocalSitesScript : public CQuestScriptBase_Retail {
+-public:
+-    class CPermanentBarrier;            // the entity class below (naming wave 35)
+-};
+-}
+-using NScript::CQ_EndGameFocalSitesScript;
+-using NScript::CQ_SunnyvaleMasterData;
+-class CScriptDataBase;
+-
+-struct CEntityScriptRoot {                                  // root: its vtable store is dead
+-    virtual void v00();
+-    CGameScriptInterface_Calls* PQuest;                           // +0x04
+-    CEntityScriptRoot(CGameScriptInterface_Calls* quest) : PQuest(quest) { }
+-};
+-
+-class CEntityScriptBase : public CEntityScriptRoot { public:              // vtable 0x012C3224
+-    virtual void v00();
+-    CScriptThing Thing;                                     // +0x08
+-    CEntityScriptBase(CQuestScriptBase_Retail* parent, const CScriptThing& thing)
+-        : CEntityScriptRoot(parent->GSI), Thing(thing) { }
+-};
+-
+-struct CScriptThingVector {                                 // retail std::vector<CScriptThing> (12 bytes)
+-    CScriptThing* m_pFirst;
+-    CScriptThing* m_pLast;
+-    CScriptThing* m_pEnd;
+-    CScriptThingVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+-};
+-
+-namespace NScript {
+-class CQ_EndGameFocalSitesScript::CPermanentBarrier : public CEntityScriptBase {
+-public:              // vtable 0x012CC48C, 0x34 bytes
+-    virtual void v00();
+-    CQ_EndGameFocalSitesScript* ParentClass;                // +0x14
+-    CQ_SunnyvaleMasterData*     PMasterData;                // +0x18
+-    CScriptThingVector          particle_effectVector;      // +0x1c
+-    CScriptThingVector          MyMarkerVector;             // +0x28
+-    CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-};
+-}
++#include "engine/CQ_SunnyvaleMasterData.h"
++#include "engine/CEntityScriptBase.h"
++#include "engine/CTimer.h"
++#define FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_ALLOC_INCLASS
++#include "engine/CQ_EndGameFocalSitesScript.h"
+ 
+ NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier::CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-    : CEntityScriptBase(&parent, me), ParentClass(&parent)
++    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+ {
+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/d7/CEngineSubPrimitiveText_scalardeletingdestructor_00d732c0.cpp b/rebuild/src/compiled/00/d7/CEngineSubPrimitiveText_scalardeletingdestructor_00d732c0.cpp
+index 1836ede62432b734defb4308fa94603a3bf66e86..7a3b34a27a2138214175e25bf25782f3095d5e9a 100644
+--- a/rebuild/src/compiled/00/d7/CEngineSubPrimitiveText_scalardeletingdestructor_00d732c0.cpp
++++ b/rebuild/src/compiled/00/d7/CEngineSubPrimitiveText_scalardeletingdestructor_00d732c0.cpp
+@@ -1,24 +1,7 @@
+-// NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the audience vector, the base), then free the object when bit 0 is set
++// NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::`scalar deleting destructor'(unsigned int) -- the implicit ~CHTG_Executioner expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00D732C0.
+-// Name: slot 0 of the entity class table (Ego_d); the class body is the shared engine/CQ_HangingTreeGoodScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT
+-#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
+-#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CEntityScriptBase.h"
+-#include "engine/CQ_HangingTreeGoodScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CQ_HangingTreeGoodScript::CHTG_Executioner(game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00D732C0, 40 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012D29B8, which only the constructor 0x00D73220 stores.
++// Calls: AudienceMembers (~vector<CScriptThing> 0x008AC970), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00D73220 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp"
+diff --git a/rebuild/src/compiled/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0.cpp b/rebuild/src/compiled/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0.cpp
+index d755da2258f66e0164b5ccef5cb72713e5c433ae..98ac3e3164874ab8663ca6d75992de18efedf966 100644
+--- a/rebuild/src/compiled/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0.cpp
++++ b/rebuild/src/compiled/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0.cpp
+@@ -1,22 +1,23 @@
+-// NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::OnPredicateFail() -- the executioner died: the mission fails, with the reason text
++// NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::OnPredicateFail() -- the executioner was killed: note the reason and fail the mission.
+ // Leaf: ?OnPredicateFail@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D732A0.
+-// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CQ_HangingTreeGoodScript.h (C_SCRIPTNAMES_1).
+-// Literal (NF418, 2026-11-25): was an extern char whose address was passed `g_PredMsg` (table ?g_PredMsg@@3DA -> 0x012D29D4); now spelled at the use site:
+-//   "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED", retail's pooled literal at 0x012D29D4 (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
+-// Helper subobject living at obj+0x9c; its method takes a void* stack arg.
+-// Native member => VC7.1 __fastcall (ecx=this, msg on stack, no edx).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00D732A0, 31 bytes, thiscall; slot 5 of the vftable 0x012D29B8, which only the constructor 0x00D73220 stores.
++// Callee: CCharString::operator=(const char*) 0x0099EFE0.
++// Name: Ego_r.pdb and FableWin.pdb.
++// Literal (NF418, 2026-11-25): "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED", retail's pooled literal at 0x012D29D4.
++// Layout: ParentClass +0x14; ReasonForFailing +0x9C and MissionFailed +0x4B of the script, from the shared header.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT
+-#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
+ #include "fable_string.h"
++#include "engine/C3DVector.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
++#include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CEntityScriptBase.h"
++#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT
++#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
+ #include "engine/CQ_HangingTreeGoodScript.h"
+-#include "engine/CGameScriptInterfaceBase.h"
+-
+ void NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::OnPredicateFail()
+ {
+     ParentClass->ReasonForFailing = "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED";
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp
+index 196de6dcc386180750c841eb9c23d4414cf9f12b..b3d60659722cfd0d2dad1db7135299dc3376b86e 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp
+@@ -6,56 +6,26 @@
+ // Callees: CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me).
+ // Shape (family K068, representative 0x00D73220): the PDB constructor: base and ParentClass in the init list, the STLport
+ //   vector's inline default constructor (three zero stores after the vtable store), PMasterData assigned in the body.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-class CWideString;
+-class CCPPointerInfo;
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Port (link names, 00D732C0): the row-local owner, vector and entity models are gone; the entity is the one of engine/CQ_HangingTreeGoodScript.h
++//   (opt-in FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00D732C0, which is an include row of this one.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // retail calls ~vector<CScriptThing> 0x008AC970
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
++#include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CEntityScriptBase.h"
+-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CLevelScriptBase.h"
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    ~vector();                                              // <CScriptThing> 0x008AC970
+-};
+-}
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CQ_HangingTreeGoodScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+-public:
+-    class CHTG_Executioner : public CEntityScriptBase {
+-    public:
+-        CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-        CQ_HangingTreeGoodScript* ParentClass;                             // +0x14
+-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+-        std::vector<CScriptThing> AudienceMembers;                       // +0x1C (STLport, 12 bytes)
+-    };
+-};
+-CQ_HangingTreeGoodScript::CHTG_Executioner::CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
++#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT
++#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
++#include "engine/CQ_HangingTreeGoodScript.h"
++
++NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+ {
+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/d9/gapscan_sub00d9f1a0_00d9f1a0.cpp b/rebuild/src/compiled/00/d9/gapscan_sub00d9f1a0_00d9f1a0.cpp
+index fb6b340b5c9bf5b10ca573eb7b5d619ce3a62a98..7fd70dc3ad122ffb78abdf9f52497646ab0c320c 100644
+--- a/rebuild/src/compiled/00/d9/gapscan_sub00d9f1a0_00d9f1a0.cpp
++++ b/rebuild/src/compiled/00/d9/gapscan_sub00d9f1a0_00d9f1a0.cpp
+@@ -1,19 +1,13 @@
+-// NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail() -- a minion was killed: tell the script
++// NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail() -- the entity is gone: tell the camp script that one minion was killed
+ // Leaf: ?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D9F1A0.
+-// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CQ_MinionCampScript.h (C_SCRIPTNAMES_1).
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00D9F1A0, 8 bytes: `mov ecx,[ecx+14h] ; jmp 0x00D9F1B0` (a void call in tail position).
++// Name: slot 5 of the entity's vftable 0x012D6DAC (its only reference), OnPredicateFail in every entity class (engine/CEntityScriptBase.h); Ego_r.pdb and
++//   FableWin.pdb list the override for this class. The jump goes to the landed CQ_MinionCampScript::OnMinionKilled on ParentClass (+0x14).
++// Model: engine/CQ_MinionCampScript.h (opt-in FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION).
+ #define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_MINIONSPAWN
+ #define FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+ #include "engine/CQ_MinionCampScript.h"
+-#include "engine/CGameScriptInterfaceBase.h"
+-
+ void NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail()
+ {
+-    ParentClass.OnMinionKilled();
++    ParentClass->OnMinionKilled();
+ }
+diff --git a/rebuild/src/compiled/00/e3/CLandscapeBackgroundPatch_vectordeletingdestructor_00e37660.cpp b/rebuild/src/compiled/00/e3/CLandscapeBackgroundPatch_vectordeletingdestructor_00e37660.cpp
+index 31261f0578ae3fefab7f42caa177858291d6617b..816caba1cdb6ee73e98b2423a3350dd0e7067b60 100644
+--- a/rebuild/src/compiled/00/e3/CLandscapeBackgroundPatch_vectordeletingdestructor_00e37660.cpp
++++ b/rebuild/src/compiled/00/e3/CLandscapeBackgroundPatch_vectordeletingdestructor_00e37660.cpp
+@@ -1,23 +1,7 @@
+-// NScript::CV_ArcheryCompetitionScript::`scalar deleting destructor'(unsigned int flags) -- calls the implicit destructor 0x00E37680, then frees the object when bit 0 is set
++// NScript::CV_ArcheryCompetitionScript::`scalar deleting destructor'(unsigned int) -- ~CV_ArcheryCompetitionScript 0x00E37680, then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00E37660.
+-// Name: slot 0 of the script class table (FableWin); the class body is the shared engine/CV_ArcheryCompetitionScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CLEVELSCRIPTBASE
+-#define FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CV_ArcheryCompetitionScript.h"
+-#include "engine/CGameScriptInterfaceBase.h"
+-#include "engine/CTimer.h"
+-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
+-inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }   // expanded in 0x00E37680, as in its landed row
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-{
+-    return new NScript::CV_ArcheryCompetitionScript(data, game, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E37660, 30 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012E2EE4, which only the constructor 0x00E32350 stores.
++// Name: the destructor and the constructor are landed under their PDB names; this is the only caller of the destructor.
++// TU: VC7.1 emits it beside the vftable, in a unit that defines the constructor: 0x00E32350, included below with no code of its own (Option S, the
++//   landed form of 0x00C3CB00).
++#include "../src/compiled/00/e3/NScriptCVArcheryCompetitionScript_CVArcheryCompetitionScript_00e32350.cpp"
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScript_CVArcheryCompetitionScript_00e32350.cpp b/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScript_CVArcheryCompetitionScript_00e32350.cpp
+index 7a1ce72fdeeb5ee6a7ddc1f5c597e3157e0d6180..79cb14db5a568d0537d1474b60900697bae0ee94 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScript_CVArcheryCompetitionScript_00e32350.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScript_CVArcheryCompetitionScript_00e32350.cpp
+@@ -17,12 +17,14 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE   // retail's implicit ~CLevelScriptBase<T> (chunk 713 opt-in)
+ #define FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_CTOR
++#define FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_REGISTERMAIN
+ #include "fable_string.h"
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
+ #include "engine/CTimer.h"
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
++inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }   // expanded in ~CV_ArcheryCompetitionScript 0x00E37680, whose copy this unit emits
+ 
+ #include "engine/CV_ArcheryCompetitionScript.h"
+ 
+diff --git a/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fcb0.cpp b/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fcb0.cpp
+index 2865b1093372d1f82f0ba071c4a29acf395df2bd..06f12fea9fac6406c1d17b7a9a49d71a18798d40 100644
+--- a/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fcb0.cpp
++++ b/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fcb0.cpp
+@@ -1,23 +1,7 @@
+-// NScript::CV_BodyGuardScript::CHenchmanComment::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the henchman vector, the base), then free the object when bit 0 is set
++// NScript::CV_BodyGuardScript::CHenchmanComment::`scalar deleting destructor'(unsigned int) -- the implicit ~CHenchmanComment expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FCB0.
+-// Name: slot 0 of the entity class table (Ego_d); the class body is the shared engine/CV_BodyGuardScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
+-#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CEntityScriptBase.h"
+-#include "engine/CV_BodyGuardScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CV_BodyGuardScript::CHenchmanComment(game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FCB0, 40 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012E70C8, which only the constructor 0x00E5F240 stores.
++// Calls: HenchmanVector (~vector<CScriptThing> 0x008AC970), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00E5F240 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp"
+diff --git a/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fce0.cpp b/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fce0.cpp
+index 246539fba94a5c5651d6b872620fc4f03b72eb3b..297b9fe0a7ee5a84a50ed3b9aeb22e00ff35fd96 100644
+--- a/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fce0.cpp
++++ b/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fce0.cpp
+@@ -1,23 +1,7 @@
+-// NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the henchman vector, the base), then free the object when bit 0 is set
++// NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::`scalar deleting destructor'(unsigned int) -- the implicit ~CHenchmanRegionEntranceComment expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FCE0.
+-// Name: slot 0 of the entity class table (Ego_d); the class body is the shared engine/CV_BodyGuardScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
+-#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CEntityScriptBase.h"
+-#include "engine/CV_BodyGuardScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment(game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FCE0, 40 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012E70E4, which only the constructor 0x00E5F640 stores.
++// Calls: HenchmanVector (~vector<CScriptThing> 0x008AC970), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00E5F640 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp"
+diff --git a/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fd10.cpp b/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fd10.cpp
+index 2cbb7d4adf6f06d548d979a21c7f2a644bd82442..5fe1d8a0c27dd4ed08eaf674bec4de1d573ce7cb 100644
+--- a/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fd10.cpp
++++ b/rebuild/src/compiled/00/e5/CEngineSubPrimitiveText_scalardeletingdestructor_00e5fd10.cpp
+@@ -1,23 +1,7 @@
+-// NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the henchman vector, the base), then free the object when bit 0 is set
++// NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::`scalar deleting destructor'(unsigned int) -- the implicit ~CHenchmanRegionExitComment expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FD10.
+-// Name: slot 0 of the entity class table (Ego_d); the class body is the shared engine/CV_BodyGuardScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
+-#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CEntityScriptBase.h"
+-#include "engine/CV_BodyGuardScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CV_BodyGuardScript::CHenchmanRegionExitComment(game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FD10, 40 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012E7100, which only the constructor 0x00E5F880 stores.
++// Calls: HenchmanVector (~vector<CScriptThing> 0x008AC970), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00E5F880 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp"
+diff --git a/rebuild/src/compiled/00/e5/CLandscapeBackgroundPatch_vectordeletingdestructor_00e57a80.cpp b/rebuild/src/compiled/00/e5/CLandscapeBackgroundPatch_vectordeletingdestructor_00e57a80.cpp
+index 8aec4da01d60f3da88c352d5683de369bbde0e38..3765344b4406f844a7328d0f73328d8caed3c4f4 100644
+--- a/rebuild/src/compiled/00/e5/CLandscapeBackgroundPatch_vectordeletingdestructor_00e57a80.cpp
++++ b/rebuild/src/compiled/00/e5/CLandscapeBackgroundPatch_vectordeletingdestructor_00e57a80.cpp
+@@ -1,26 +1,8 @@
+-// NScript::CV_BookCollectingScript::`scalar deleting destructor'(unsigned int flags) -- calls the implicit destructor 0x00E57AA0, then frees the object when bit 0 is set
++// NScript::CV_BookCollectingScript::`scalar deleting destructor'(unsigned int) -- ~CV_BookCollectingScript 0x00E57AA0, then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00E57A80.
+-// Name: slot 0 of the script class table (Ego_r+FableWin); the class body is the shared engine/CV_BookCollectingScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CLEVELSCRIPTBASE
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+-#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "fable_compiler.h"
+-#include "stlport/fable_containers.h"
+-#include "engine/CConversation.h"
+-#include "engine/CV_BookCollectingScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-{
+-    return new NScript::CV_BookCollectingScript(data, game, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E57A80, 30 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012E5EFC, which only the constructor 0x00E54310 stores.
++// Name: the destructor and the constructor are landed under their PDB names; this is the only caller of the destructor.
++// TU: VC7.1 emits it beside the vftable, in a unit that defines the constructor: 0x00E57AA0, included below with no code of its own (Option S, the
++//   landed form of 0x00C3CB00).
++// Pick-any: ??_GCCharString@@QAEPAXI@Z, 30 bytes, is the copy of 0x00E57AA0 (same text; the homes 0x004509F8 and 0x00CD22A4 have 28). Nothing in this object refers to it.
++#include "../src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp"
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp
+index ac369a6863d7b770912e6cf9f69984fbb0111de3..6eb6eb6ac2a26c79490b3a3bbfdd01e043e01fc3 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp
+@@ -6,56 +6,25 @@
+ // Callees: CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me).
+ // Shape (family K068, representative 0x00D73220): the PDB constructor: base and ParentClass in the init list, the STLport
+ //   vector's inline default constructor (three zero stores after the vtable store), PMasterData assigned in the body.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-class CWideString;
+-class CCPPointerInfo;
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Port (link names, 00E5FCB0): the row-local owner, vector and entity models are gone; the entity is the one of engine/CV_BodyGuardScript.h
++//   (opt-in FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00E5FCB0, which is an include row of this one.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // retail calls ~vector<CScriptThing> 0x008AC970
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
++#include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CEntityScriptBase.h"
+-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CLevelScriptBase.h"
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    ~vector();                                              // <CScriptThing> 0x008AC970
+-};
+-}
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CV_BodyGuardScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+-public:
+-    class CHenchmanComment : public CEntityScriptBase {
+-    public:
+-        CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-        CV_BodyGuardScript* ParentClass;                             // +0x14
+-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+-        std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
+-    };
+-};
+-CV_BodyGuardScript::CHenchmanComment::CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
++#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
++#include "engine/CV_BodyGuardScript.h"
++
++NScript::CV_BodyGuardScript::CHenchmanComment::CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+ {
+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp
+index 9357a40b967ca07a7034b16e557ffd31b8500535..2e7c1b048adfa19fa4ca9c94d24022d763f69a0f 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp
+@@ -6,56 +6,25 @@
+ // Callees: CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me).
+ // Shape (family K068, representative 0x00D73220): the PDB constructor: base and ParentClass in the init list, the STLport
+ //   vector's inline default constructor (three zero stores after the vtable store), PMasterData assigned in the body.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-class CWideString;
+-class CCPPointerInfo;
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Port (link names, 00E5FCE0): the row-local owner, vector and entity models are gone; the entity is the one of engine/CV_BodyGuardScript.h
++//   (opt-in FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00E5FCE0, which is an include row of this one.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // retail calls ~vector<CScriptThing> 0x008AC970
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
++#include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CEntityScriptBase.h"
+-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CLevelScriptBase.h"
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    ~vector();                                              // <CScriptThing> 0x008AC970
+-};
+-}
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CV_BodyGuardScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+-public:
+-    class CHenchmanRegionEntranceComment : public CEntityScriptBase {
+-    public:
+-        CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-        CV_BodyGuardScript* ParentClass;                             // +0x14
+-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+-        std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
+-    };
+-};
+-CV_BodyGuardScript::CHenchmanRegionEntranceComment::CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
++#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
++#include "engine/CV_BodyGuardScript.h"
++
++NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment::CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+ {
+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp
+index 4712619c7fb6f06df17452b48f903287261c10a0..51b0e2c2dce48a3469fc4e46ffc7a4e5350df572 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_CHenchmanRegionExitComment_00e5f880.cpp
+@@ -6,56 +6,25 @@
+ // Callees: CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me).
+ // Shape (family K068, representative 0x00D73220): the PDB constructor: base and ParentClass in the init list, the STLport
+ //   vector's inline default constructor (three zero stores after the vtable store), PMasterData assigned in the body.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-class CWideString;
+-class CCPPointerInfo;
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Port (link names, 00E5FD10): the row-local owner, vector and entity models are gone; the entity is the one of engine/CV_BodyGuardScript.h
++//   (opt-in FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00E5FD10, which is an include row of this one.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // retail calls ~vector<CScriptThing> 0x008AC970
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
++#include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CEntityScriptBase.h"
+-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CLevelScriptBase.h"
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x8
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    ~vector();                                              // <CScriptThing> 0x008AC970
+-};
+-}
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CV_BodyGuardScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
+-public:
+-    class CHenchmanRegionExitComment : public CEntityScriptBase {
+-    public:
+-        CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-        CV_BodyGuardScript* ParentClass;                             // +0x14
+-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+-        std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
+-    };
+-};
+-CV_BodyGuardScript::CHenchmanRegionExitComment::CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
++#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
++#include "engine/CV_BodyGuardScript.h"
++
++NScript::CV_BodyGuardScript::CHenchmanRegionExitComment::CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)
+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+ {
+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp
+index 264e73f9a2218e17e4021ea08658628686f929a3..47d5d4f725aeade194a42b263b565310537d8213 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp
+@@ -1,6 +1,4 @@
+ // CV_BookCollectingScript::CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E5EFC, empty BookReactions vector, the Boy/Girl entity handles and three empty book vectors
+-// Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
+-//   the self: ??0CV_BookCollectingScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z -> ??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r + FableWin)
+ // Leaf: ??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E54310, length 147 bytes (padded to 160), `ret 8`.
+ // Catalog label "CV_BanditCampPathScript" is wrong: the factory 0x00E57A50 (`push 0B8h`, this ctor) is registered
+@@ -9,25 +7,8 @@
+ // Layout (retail; PDB -0x14 up to the first vector, retail STLport vectors are 12 bytes): BookReactions +0x4c,
+ // seh_Boy +0x58, seh_Girl +0x68 (CScriptGameResourceObjectScriptedThingBase, vtable 0x0127094C), bools/longs
+ // +0x78..+0x93 (not initialised), BookDef +0x94, BookDonated +0xa0, BookOwned +0xac (retail size 0xB8).
+-// The class, with its virtual functions and members, is the shared engine/CV_BookCollectingScript.h (C_SCRIPTNAMES_1). The row had a class
+-//   model of its own, whose vectors had no destructor. The empty body is retail's: every store comes from the bases and the members.
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CLEVELSCRIPTBASE
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_BASE_OBJECT
+-#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+-#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_CTOR
+-#include "fable_string.h"
+-#include "fable_compiler.h"
+-#include "stlport/fable_containers.h"
+-#include "engine/CConversation.h"
+-#include "engine/CV_BookCollectingScript.h"
+-
+-namespace NScript {
+-CV_BookCollectingScript::CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+-{
+-}
+-}
++// NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
++// TU: the constructor stands in the unit of its destructor 0x00E57AA0, which holds the shared class engine/CV_BookCollectingScript.h; included below with no code
++//   of its own (Option S). With the local class that stood here the unit emitted another scalar deleting destructor (48 bytes) than 0x00E57A80 (30).
++// Pick-any: ??_GCCharString@@QAEPAXI@Z, 30 bytes, is the copy of 0x00E57AA0 (same text; the homes 0x004509F8 and 0x00CD22A4 have 28). Nothing in this object refers to it.
++#include "../src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp"
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp
+index c591f9dff7bff6870931b3757cb05042eb57a4bd..8f62a4b6267de0f094fb81a8ec73b2d9cb521971 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp
+@@ -25,6 +25,9 @@
+ //   this implicit dtor; only the dtor is graded.
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+ #include "engine/CTimer.h"
+@@ -35,80 +38,14 @@ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ #include "engine/CScriptBase.h"
+-namespace std {
+-// STLport 4.6 stl/_alloc.h, stl/_construct.h, stl/_vector.h (the members this row needs; the malloc-backed allocator of this
+-// build: deallocate = free 0x00BFEA14)
+-template <class _Tp> class allocator { public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    for (; __first != __last; ++__first) _Destroy(&*__first);
+-}
+-template <class _Tp, class _Alloc> class _Vector_base { public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> { public:
+-    typedef _Alloc allocator_type;
+-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-} // namespace std
+-
+-class CCharStringData;
+-class CCharString { public:
+-    CCharString();
+-    ~CCharString();                                         // 0x0099EAE0
+-    CCharStringData* PStringData;
+-};
+-class CConversation { public:                               // retail 92 bytes: vptr + the conversation data (not touched here)
+-    virtual ~CConversation();                               // slot 0 (the scalar deleting destructor)
+-    unsigned char Data[92 - 4];
+-};
+-
+-class CGameScriptInterfaceBase;
+-template <class T> class CLevelScriptBase : public CScriptBase { public:
+-    CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : Game(&game), MasterScriptData((T*)data) {}
+-    T* GetMasterData();
+-    CGameScriptInterfaceBase* Game;                         // +0x40
+-    T*                        MasterScriptData;             // +0x44
+-};
+-
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
++#include "fable_string.h"
++#include "engine/CConversation.h"
++#include "engine/CV_BookCollectingScript.h"
+ namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CV_BookCollectingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+-    CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    bool ReadingBook;                                                    // +0x48
+-    std::vector<CConversation> BookReactions;                            // +0x4C
+-    CScriptGameResourceObjectScriptedThingBase seh_Boy;                  // +0x58
+-    CScriptGameResourceObjectScriptedThingBase seh_Girl;                 // +0x68
+-    bool DoneIntro;                                                      // +0x78
+-    bool HatRewarded;                                                    // +0x79
+-    bool KeyRewarded;                                                    // +0x7A
+-    long GossipState;                                                    // +0x7C
+-    bool HasInformation;                                                 // +0x80
+-    long BooksDonated;                                                   // +0x84
+-    long GoodBooksDonated;                                               // +0x88
+-    long LastBookRequested;                                              // +0x8C
+-    long BooksInGame;                                                    // +0x90
+-    std::vector<CCharString> BookDef;                                    // +0x94
+-    std::vector<bool> BookDonated;                                       // +0xA0
+-    std::vector<bool> BookOwned;                                         // +0xAC
+-};
+ CV_BookCollectingScript::CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E54310
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+ }
+-FABLE_STATIC_ASSERT(sizeof(NScript::CV_BookCollectingScript) == 0xB8);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_Init_00e54990.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_Init_00e54990.cpp
+index 990d7dc70f33fb70aa3fda322a6d024773892f56..ad777a3f1c7cc736b1ab4e6c07e57d40ca6a37b2 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_Init_00e54990.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_Init_00e54990.cpp
+@@ -8,42 +8,22 @@
+ // resize is STLport's inline resize(n, T()) over the out-of-line resize(n, const T&) (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE):
+ // vector<CCharString> 0x0043332C, vector<bool> 0x00467686 (Ego_r.pdb types BookDonated / BookOwned vector<bool>; the landed
+ // 0x00467686 row is std::vector<bool>::resize and 0x00CDD0A0 binds that spelling; retail's vector<bool> is a plain byte vector).
+-// Name (C_SCRIPTNAMES_1): slot 3 of the script class table, a public virtual in both PDBs (UAE); the class is the shared engine/CV_BookCollectingScript.h.
+-// Layout: retail CV_BookCollectingScript (Ego_r.pdb member names): ReadingBook +0x48, BookReactions +0x4c, DoneIntro +0x78 .. BookOwned
+-// +0xac; the base prefix and resource wrappers are untouched here. CScriptDef (header, retail offsets): BookReactions +0x4c8,
++// Layout and class: engine/CV_BookCollectingScript.h, slot 3 of the vftable 0x012E5EFC (public virtual in Ego_r.pdb and FableWin.pdb). CScriptDef (header, retail offsets): BookReactions +0x4c8,
+ // BookDefNames +0x4d4, BooksNumberTotal +0x4ec.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_OVERRIDES
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "stlport/fable_containers.h"
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+ #include "engine/CConversation.h"
+ #include "engine/fable_script_def_global.h"
+ #include "engine/CV_BookCollectingScript.h"
+-
+-void NScript::CV_BookCollectingScript::Init()
+-{
+-    ReadingBook = false;
+-    BookReactions = pGlobalScriptDef->BookReactions;
+-    DoneIntro = false;
+-    HatRewarded = false;
+-    KeyRewarded = false;
+-    GossipState = 0;
+-    HasInformation = false;
+-    BooksDonated = 0;
+-    GoodBooksDonated = 0;
+-    LastBookRequested = -1;
+-    BooksInGame = pGlobalScriptDef->BooksNumberTotal;
+-    BookDef.resize(BooksInGame);
+-    BookDonated.resize(BooksInGame);
+-    BookOwned.resize(BooksInGame);
+-    for (long i = 0; i < BooksInGame; ++i) {
+-        BookDef[i] = pGlobalScriptDef->BookDefNames[i];
+-        BookOwned[i] = false;
+-        BookDonated[i] = false;
+-    }
++namespace NScript{
++void CV_BookCollectingScript::Init(){ReadingBook=false;BookReactions=pGlobalScriptDef->BookReactions;DoneIntro=false;HatRewarded=false;KeyRewarded=false;GossipState=0;HasInformation=false;BooksDonated=0;GoodBooksDonated=0;LastBookRequested=-1;BooksInGame=pGlobalScriptDef->BooksNumberTotal;BookDef.resize(BooksInGame);BookDonated.resize(BooksInGame);BookOwned.resize(BooksInGame);for(long i=0;i<BooksInGame;++i){BookDef[i]=pGlobalScriptDef->BookDefNames[i];BookOwned[i]=false;BookDonated[i]=false;}}
+ }
+diff --git a/rebuild/src/compiled/00/e8/gapscan_sub00e82940_00e82940.cpp b/rebuild/src/compiled/00/e8/gapscan_sub00e82940_00e82940.cpp
+index 4cd6d75077916fb6a5cc74a34c1b2520467400b6..10ae9060eef18ebc3df8607a78eff7b358146a82 100644
+--- a/rebuild/src/compiled/00/e8/gapscan_sub00e82940_00e82940.cpp
++++ b/rebuild/src/compiled/00/e8/gapscan_sub00e82940_00e82940.cpp
+@@ -1,18 +1,19 @@
+-// NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::OnPredicateFail() -- the ring entity is gone: set the script up anew
++// NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::OnPredicateFail() -- the entity is gone: put the club script back to its start values
+ // Leaf: ?OnPredicateFail@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00E82940.
+-// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CV_FisticuffsClubScript.h (C_SCRIPTNAMES_1).
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00E82940, 8 bytes: `mov ecx,[ecx+14h] ; jmp 0x00E82650` (a void call in tail position).
++// Name: slot 5 of the entity's vftable 0x012EB02C (its only reference), OnPredicateFail in every entity class (engine/CEntityScriptBase.h); Ego_r.pdb and
++//   FableWin.pdb list the override for this class. The jump goes to the landed CV_FisticuffsClubScript::InitialiseVariables on ParentClass (+0x14).
++// Model: the owner of engine/NScript_CV_FisticuffsClubScript.h; the header only declares the nested entity, so it is defined here.
+ #define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSCLUBRING
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CV_FisticuffsClubScript.h"
+-#include "engine/CGameScriptInterfaceBase.h"
+-
++#include "engine/NScript_CV_FisticuffsClubScript.h"
++class NScript::CV_FisticuffsClubScript::CFisticuffsClubRing : public CEntityScriptBase {   // Ego_r.pdb; the header declares it
++    CV_FisticuffsClubScript* ParentClass;               // +0x14
++    CQ_SunnyvaleMasterData* PMasterData;                // +0x18
++    virtual void OnPredicateFail();
++};
+ void NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::OnPredicateFail()
+ {
+-    ParentClass.InitialiseVariables();
++    ParentClass->InitialiseVariables();
+ }
+diff --git a/rebuild/src/compiled/00/ee/CThingSwitch_vectordeletingdestructor_00ee1be0.cpp b/rebuild/src/compiled/00/ee/CThingSwitch_vectordeletingdestructor_00ee1be0.cpp
+index f33534648e181a361a3064b18095afc19f6b34c5..2c4e51c2f5aaf97c1ef408602cd8e5b27c800757 100644
+--- a/rebuild/src/compiled/00/ee/CThingSwitch_vectordeletingdestructor_00ee1be0.cpp
++++ b/rebuild/src/compiled/00/ee/CThingSwitch_vectordeletingdestructor_00ee1be0.cpp
+@@ -1,21 +1,7 @@
+-// NScript::CV_TravellingHeroesScript::CTH_SnowTroll::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the entrance and the exit thing, the base), then free the object when bit 0 is set
++// NScript::CV_TravellingHeroesScript::CTH_SnowTroll::`scalar deleting destructor'(unsigned int) -- the implicit ~CTH_SnowTroll expanded (its members, then ~CEntityScriptBase), then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00EE1BE0.
+-// Name: slot 0 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CV_TravellingHeroesScript.h (C_SCRIPTNAMES_1).
+-#define FABLE_RETAIL_NSCRIPT
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_VIRTUALS
+-#define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_EMIT_VFTABLE
+-#include "fable_string.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/CScriptThing.h"
+-#include "engine/CV_TravellingHeroesScript.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+-// vftable and with it the deleting destructor.
+-CEntityScriptBase* EmitScript(NScript::CV_TravellingHeroesScript& parent, CGameScriptInterfaceBase& game, const CScriptThing& me)
+-{
+-    return new NScript::CV_TravellingHeroesScript::CTH_SnowTroll(parent, game, me, 0);
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00EE1BE0, 48 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012F42B0, which only the constructor 0x00EE02C0 stores.
++// Calls: Entrance, Exit (~CScriptThing 0x004AA840, twice), then ~CEntityScriptBase 0x00F35B40 and operator delete 0x00BFE9BC.
++// Name: the constructor 0x00EE02C0 and slots 1 to 3 of the table are landed under their PDB names; both PDBs list the class.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHSnowTroll_CTH_SnowTroll_00ee02c0.cpp"
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHSnowTroll_CTH_SnowTroll_00ee02c0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHSnowTroll_CTH_SnowTroll_00ee02c0.cpp
+index 531a79ac8e33f9214a6f1e39e0917b9dc45bda86..1f331c586d7a8d46405ee1e5e24a1eaee8f74507 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHSnowTroll_CTH_SnowTroll_00ee02c0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHSnowTroll_CTH_SnowTroll_00ee02c0.cpp
+@@ -13,47 +13,23 @@
+ // Naming wave 35: identity reg 00edef4d "TH_SnowTroll" in 00eded10; Alloc 00ee0240; vtable 012f42b0; called by the Alloc after operator new; PDB ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@; refs(call)=Alloc; Anniversary RTTI agrees (high); was under-qualified CTH_SnowTroll::CTH_SnowTroll (wave3/labels_alloc.tsv); PDB ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in FableWin.pdb.
+ //   Was `??0CTH_SnowTroll@@QAE@PAUCScriptOwner@@PAXABVCScriptThing@@@Z`: the parent stand-in CScriptOwner is the PDB outer NScript::CV_TravellingHeroesScript and the class is nested in it with the PDB
+ //   parameter types (the parent by reference, as the PDB spells it; same pointer ABI); same bytes.
+-class CScriptDataBase;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++// Port (link names, 00EE1BE0): the row-local owner, vector and entity models are gone; the entity is the one of engine/CV_TravellingHeroesScript.h
++//   (opt-in FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR, as in the landed Alloc of this class). The unit now emits the class table with
++//   retail's slots and the deleting destructor 0x00EE1BE0, which is an include row of this one.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
++#define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
++#include "engine/CV_TravellingHeroesScript.h"
++// Retail expands the default constructor for the two members (Entrance, Exit); the destructor stays a call (0x004AA840) in 0x00EE1BE0.
+ inline CScriptThing::CScriptThing() { }
+-inline CScriptThing::~CScriptThing() { }
+-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-namespace NScript {
+-class CV_TravellingHeroesScript {
+-public:                         // the quest script that owns this entity script
+-    unsigned char _pad00[0x40];
+-    void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
+-public:
+-    class CTH_SnowTroll;             // the entity class below (naming wave 35)
+-};
+-}
+-using NScript::CV_TravellingHeroesScript;
+-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+-    virtual void v00();
+-    void*        Game;                        // +0x04
+-    CScriptThing Me;                          // +0x08
+-    CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+-};
+-
+-namespace NScript {
+-class CV_TravellingHeroesScript::CTH_SnowTroll : public CEntityScriptBase {   // vtable 0x012F42B0
+-public:
+-    CV_TravellingHeroesScript* ParentClass;                // +0x14 CV_TravellingHeroesScript*
+-    void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
+-    CScriptThing  Entrance;                      // +0x1c
+-    CScriptThing  Exit;                      // +0x28
+-    virtual void v00();
+-    CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+-};
+-}
++FABLE_STATIC_ASSERT(sizeof(NScript::CV_TravellingHeroesScript::CTH_SnowTroll) == 0x34);
+ 
+ NScript::CV_TravellingHeroesScript::CTH_SnowTroll::CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-    : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent))
++    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+ {
+-    PMasterData = ((void*)data);
+-}
+\ No newline at end of file
++    PMasterData = (CQ_SunnyvaleMasterData*)data;
++}
++// The destructor text (0x004AA840) stands behind the constructor, which calls the copy constructor: the ??_GCScriptThing of this unit is then the home's 0x004AB170.
++inline CScriptThing::~CScriptThing() { }
+diff --git a/rebuild/tests/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0_test.cpp b/rebuild/tests/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0_test.cpp
+index e45d62e087f77611c80839dc365a6728d33adeb0..525a2073c638095619659d16092ef113e7ea9419 100644
+--- a/rebuild/tests/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0_test.cpp
++++ b/rebuild/tests/00/d7/CHTGExecutioner_OnPredicateFail_00d732a0_test.cpp
+@@ -1,22 +1,48 @@
+-// Behaviour test for 0x00D732A0 CHTG_Executioner::OnPredicateFail: assigns "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED" (retail 0x012D29D4) to the
+-// CCharString at obj + 0x9c, then sets the byte flag at obj + 0x4b.
+-// NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object and the
+-// callees below are defined under the row's spellings; it asserts the literal text the row passes (a mutated literal fails).
++// Behaviour test for 0x00D732A0 NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::OnPredicateFail: assigns "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED"
++// (retail 0x012D29D4) to the script's ReasonForFailing (+0x9C), then sets MissionFailed (+0x4B).
++// Linked behaviour test (NF418, 2026-11-25): the row function is declared by the shared header, not defined here, so the test links the row object; the callee
++// CCharString::operator=(const char*) is defined below and asserts the literal text the row passes (a mutated literal fails). The function is private: the test
++// is let in as a friend at each access label of the header, which leaves the member's access, and so its symbol, as it is.
+ #include <cstdio>
+ #include <cstring>
+-class CCharString { public: CCharString const& operator=(char const*a0); };
+-namespace NScript { class CQ_HangingTreeGoodScript { public: class CHTG_Executioner; }; }   // the row is private and virtual in retail: Call is the test's own way in, past the table
+-class NScript::CQ_HangingTreeGoodScript::CHTG_Executioner { public: static void Call(void* self) { ((CHTG_Executioner*)self)->CHTG_Executioner::OnPredicateFail(); } private: virtual void OnPredicateFail(); };
+-typedef NScript::CQ_HangingTreeGoodScript::CHTG_Executioner CHTG_Executioner;
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CQ_SunnyvaleMasterData.h"
++#include "engine/CEntityScriptBase.h"
++#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT
++#define FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
++struct TestAccess;
++#define private friend struct TestAccess; private
++#include "engine/CQ_HangingTreeGoodScript.h"
++#undef private
++static union { double align; unsigned char bytes[0x100]; } g_script, g_entity;
+ static const void* g_this = 0; static const char* g_s = 0; static int g_calls = 0, g_flagAtCall = -1;
+-static unsigned char g_obj[0x100];
+-CCharString const& CCharString::operator=(char const* a0) { g_this = this; g_s = a0; ++g_calls; g_flagAtCall = g_obj[0x4b]; return *this; }
++const CCharString& CCharString::operator=(const char* text) { g_this = this; g_s = text; ++g_calls; g_flagAtCall = g_script.bytes[0x4b]; return *this; }
++struct TestAccess {
++    typedef NScript::CQ_HangingTreeGoodScript::CHTG_Executioner Executioner;
++    static void Run()
++    {
++        Executioner* entity = (Executioner*)g_entity.bytes;
++        entity->ParentClass = (NScript::CQ_HangingTreeGoodScript*)g_script.bytes;
++        entity->Executioner::OnPredicateFail();
++    }
++};
+ int main()
+ {
+-    static void* g_entity[6]; g_entity[5] = g_obj;   // ParentClass, +0x14
+-    CHTG_Executioner::Call(g_entity);
+-    if (g_calls == 1 && g_this == (void*)(g_obj + 0x9c) && g_flagAtCall == 0 && g_obj[0x4b] == 1 && g_s != 0
+-        && std::strcmp(g_s, "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED") == 0) { std::printf("PARITY_OK\n"); return 0; }
+-    std::printf("FAIL calls=%d flag=%d s=%s\n", g_calls, g_obj[0x4b], g_s ? g_s : "(null)");
++    unsigned char expected[0x100];
++    std::memset(g_script.bytes, 0, sizeof(g_script.bytes));
++    std::memset(expected, 0, sizeof(expected));
++    expected[0x4b] = 1;
++    TestAccess::Run();
++    if (*(void**)(g_entity.bytes + 0x14) == (void*)g_script.bytes && g_calls == 1 && g_this == (void*)(g_script.bytes + 0x9c) && g_flagAtCall == 0
++        && std::memcmp(g_script.bytes, expected, sizeof(expected)) == 0 && g_s != 0 && std::strcmp(g_s, "TEXT_QST_030_FAILURE_EXECUTIONER_KILLED") == 0) {
++        std::printf("PARITY_OK\n"); return 0; }
++    std::printf("FAIL calls=%d flag=%d s=%s\n", g_calls, g_script.bytes[0x4b], g_s ? g_s : "(null)");
+     return 1;
+ }

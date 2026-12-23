@@ -1,0 +1,3038 @@
+diff --git a/rebuild/include/engine/C3DAnimationInfo.h b/rebuild/include/engine/C3DAnimationInfo.h
+index d8a64834a0..622b4829ca 100644
+--- a/rebuild/include/engine/C3DAnimationInfo.h
++++ b/rebuild/include/engine/C3DAnimationInfo.h
+@@ -55,7 +55,12 @@ public:
+  float GetDuration()const;float GetNonLoopingDuration()const;float GetMovementDistance()const;
+  C3DVector GetMovementVector()const;float GetRotation()const;
+  void TouchAnimation()const;
++#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT
++ // Opt-in (rows 0x00A23F30, 0x00A26830, 0x00A26AA0, 0x00A26AD0): their one file defines IsLoading and BuildSharedAnimation (private const).
++ bool IsLoading()const;                                                // 0x00A23F30
++#else
+  bool IsLoading()const{return !Data.IsNull()&&!Data->FileData.IsNull();}
++#endif
+  bool IsLoaded()const{return !Data.IsNull()&&!Data->SharedAnimation.IsNull();}
+  void BeginLoading(bool)const;void Preload()const;
+  virtual unsigned long Sizeof()const;
+@@ -78,10 +83,14 @@ public:
+   CAnimationData& operator=(const CAnimationData&);
+  };
+ private:
++#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT
++ void BuildSharedAnimation()const;                                     // 0x00A26830
++#else
+  void BuildSharedAnimation()const {
+   if(!IsLoading())BeginLoading(true);
+   Data->RemoveFromResourceList();Data->BuildSharedAnimation();
+  }
++#endif
+  CCountedPointer<C3DAnimation2> BuildAnimationInstance(const C3DMesh2&)const;
+  mutable CIVCountedPointer<CAnimationData> Data;
+  float Duration,NonLoopingDuration;C3DVector MovementVector;float Rotation;
+diff --git a/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523540.cpp b/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523540.cpp
+index f3ed0e7271..3571b58389 100644
+--- a/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523540.cpp
++++ b/rebuild/src/compiled/00/52/CThingManager_CThingManager_00523540.cpp
+@@ -100,8 +100,14 @@ template <class T> class CArray : public std::vector<T> { };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CBaseClassNonCopyable : public CBaseClass { protected: virtual ~CBaseClassNonCopyable();   // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ (Ego_r / FableWin protected virtual; naming wave 25)
+ };
++class CClass;
++class CClassTypeInit;
+ class CClassFactory : public CBaseClassNonCopyable {
+-protected:
++protected:   // the virtual records of both PDBs, slots 0 to 3; the destructor is declared only, so that this file writes no copy of its own (B_HOTNAMES_2; RS3)
++    virtual ~CClassFactory();                               // 0x00A37360
++    virtual void AddNewClassType(const CClassTypeInit&);    // 0x00A36F90
++    virtual void OnCreateClass(CClass&);                    // 0x0051DA20
++    virtual void OnDeleteClass(CClass&);                    // 0x0051DA30
+     CClassFactory(unsigned char maxClassTypeID);            // 0x00A373B0
+ public:
+     void* ClassTypeInfo[3];                                 // +0x04
+@@ -181,7 +187,12 @@ public:
+     CThingManager(const CMainGameComponent& component, const CGameDefinitionManager& definitionManager, CWorld& world,
+                   CPlayerManager& playerManager, CNavigatorManager& navigatorManager, unsigned long* worldSeed,
+                   unsigned long, unsigned long, unsigned long);
++public:
+     virtual ~CThingManager();
++protected:
++    virtual void OnCreateClass(CClass&);                    // 0x005202F0
++    virtual void OnDeleteClass(CClass&);                    // 0x005215F0
++public:
+     void InitThingTypes();                                  // 0x00522A20
+ };
+ 
+diff --git a/rebuild/src/compiled/00/a1/global_UninitCopySElement1600a11210_00a11210.cpp b/rebuild/src/compiled/00/a1/global_UninitCopySElement1600a11210_00a11210.cpp
+index 244899641d..ed853c562b 100644
+--- a/rebuild/src/compiled/00/a1/global_UninitCopySElement1600a11210_00a11210.cpp
++++ b/rebuild/src/compiled/00/a1/global_UninitCopySElement1600a11210_00a11210.cpp
+@@ -1,29 +1,10 @@
+-// _Uninit_copy<SElement16*> -- placement-copy [first, last) to dest (16-byte POD elements), return the advanced dest
++// std::__uninitialized_copy for CPlane -- STLport 4.6
++// Leaf: ??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A11210, oracle length 56 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+ // Retail bytes:  cmp ecx,edx ; mov eax,[dest] ; je E ; push esi ; L: test eax,eax ; je S ; (copy 16 bytes) ; S: add ecx,0x10 ; add eax,0x10 ; cmp ecx,edx ; jne L ; pop esi ; E: ret 8
+-// Dinkumware `_Uninit_copy` (`__fastcall`: first in ecx, last in edx, dest and the by-value
+-// allocator on the stack) for 16-byte trivially-copyable elements: each element is copied in
+-// place under the placement-new null test and the advanced destination is returned.
+-// One of 12 bodies of this shape.
+-#include <new>
+-
+-struct SElement16 {                        // dword members: the copy is memberwise (a byte array copies through pointer registers)
+-    long m_00;
+-    long m_04;
+-    long m_08;
+-    long m_0c;
+-    SElement16(const SElement16& o) : m_00(o.m_00), m_04(o.m_04), m_08(o.m_08), m_0c(o.m_0c) { }   // memberwise copy: direct dword moves, not a block copy through pointer registers
+-};
+-
+-struct CRetailAllocator { };
+-
+-SElement16* __fastcall UninitCopy_SElement16_00a11210(SElement16* first, SElement16* last, SElement16* dest, CRetailAllocator allocator)
+-{
+-    SElement16* d = dest;
+-    for (; first != last; ++first, ++d)
+-        new (d) SElement16(*first);
+-    return d;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
++#include "stlport/fable_containers.h"
++#include "engine/CPlane.h"
++template CPlane* __fastcall std::__uninitialized_copy(CPlane*, CPlane*, CPlane*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a1/vectorC2DLineF_reserve_00a13650.cpp b/rebuild/src/compiled/00/a1/vectorC2DLineF_reserve_00a13650.cpp
+index 5387cf5489..07cb8b6697 100644
+--- a/rebuild/src/compiled/00/a1/vectorC2DLineF_reserve_00a13650.cpp
++++ b/rebuild/src/compiled/00/a1/vectorC2DLineF_reserve_00a13650.cpp
+@@ -19,7 +19,7 @@ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+ inline void* operator new(unsigned int, void* where) { return where; }
+ 
+ // CPlane / C3DVector keep their implicit (trivial) copy: retail 0x00A11210 copies the four dwords with integer moves.
+-#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
++#define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
+ #include "engine/CPlane.h"
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp
+index 41fea67343..5f8bb40ad5 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp
+@@ -2,7 +2,8 @@
+ // Retail: 0x00A26AD0, 383 bytes; thiscall.
+ // Grade: VERIFIED_MATCH; see ROW.json and PROBES.md for verification or remaining residue.
+ // Leaf: ?BuildAnimationInstance@C3DAnimationInfo@@ABE?AV?$CCountedPointer@VC3DAnimation2@@@@ABVC3DMesh2@@@Z
+-// Flags: none
++// Unit: this file is also the source of the thin rows 0x00A23F30 (IsLoading), 0x00A26830 (BuildSharedAnimation) and 0x00A26AA0 (Preload); all four homes
++//   are strong. Ego_r.pdb and FableWin.pdb list them in one object, lib_mesh_data_bank.obj. Retail expands IsLoading and BuildSharedAnimation in the callers.
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+@@ -20,11 +21,27 @@
+ #define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+ #define FABLE_RETAIL_CRESOURCELIST
+ #include "engine/CBankFileAsyncData.h"
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT
+ #include "engine/C3DAnimationInfo.h"
+ #include "engine/C3DAnimation2.h"
+ #include "engine/C3DAnimFileXLoader.h"
+ #include "engine/CMovableResourceMemoryPool.h"
+ #include "engine/C3DMesh2.h"
++bool C3DAnimationInfo::IsLoading() const
++{
++    if (!Data.IsNull() && !Data->FileData.IsNull()) return true; return false;
++}
++void C3DAnimationInfo::BuildSharedAnimation() const
++{
++    if (!IsLoading())
++        BeginLoading(true);
++    Data->RemoveFromResourceList();
++    Data->BuildSharedAnimation();
++}
++void C3DAnimationInfo::Preload() const
++{
++    BuildSharedAnimation();
++}
+ inline bool C3DAnimationInfo::RecoverAnimationMemory(unsigned long step)const {
+  switch(step){
+  case 0:{CMeshDataBank* pbank=GetBank();pbank->GetAnimationResourceBank().GetResourceList().ShrinkResources(0);return true;}
+@@ -33,7 +50,7 @@ inline bool C3DAnimationInfo::RecoverAnimationMemory(unsigned long step)const {
+  return false;
+ }
+ CCountedPointer<C3DAnimation2> C3DAnimationInfo::BuildAnimationInstance(const C3DMesh2& mesh)const {
+- if(!IsLoaded())BuildSharedAnimation();
++ if(Data.IsNull()||Data->SharedAnimation.IsNull())BuildSharedAnimation();
+  unsigned long datatype=GetDataType();
+  bool fit_to_mesh=(datatype&0x80)==0x80;
+  CCountedPointer<C3DAnimation2> animation;
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildSharedAnimation_00a26830.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildSharedAnimation_00a26830.cpp
+index 537c00a9fa..00a36175fa 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildSharedAnimation_00a26830.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_BuildSharedAnimation_00a26830.cpp
+@@ -1,23 +1,8 @@
+ // C3DAnimationInfo::BuildSharedAnimation() const -- make sure the animation data is loading, take it off the unload list and build its shared animation
+ // Leaf: ?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ
+-// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A26830.
+ // Identity: Ego_r.pdb ?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ (private const).
+ // Callees: CResource::IsLoading / BeginLoading, CResource::RemoveFromResourceList 0x009FC440, C3DAnimationData::BuildSharedAnimation.
+ // Shape: `if (!IsLoading()) BeginLoading(true); Data->RemoveFromResourceList(); Data->BuildSharedAnimation();`.
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+-#define FABLE_RETAIL_CMESHDATABANKENTRY
+-#define FABLE_RETAIL_CMESHDATABANK_BASES
+-#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+-#define FABLE_RETAIL_C3DANIMATIONINFO
+-#include "engine/C3DAnimationInfo.h"
+-
+-void C3DAnimationInfo::BuildSharedAnimation() const
+-{
+-    if (!IsLoading())
+-        BeginLoading(true);
+-    Data->RemoveFromResourceList();
+-    Data->BuildSharedAnimation();
+-}
+\ No newline at end of file
++// B_HOTNAMES_2 (2026-12-23): the body is in the file of 0x00A26AD0, which expands it; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfo_IsLoading_00a23f30.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfo_IsLoading_00a23f30.cpp
+index fe529c0224..2d7f424e77 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_IsLoading_00a23f30.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_IsLoading_00a23f30.cpp
+@@ -1,20 +1,5 @@
+-#include "engine/C3DAnimationInfo.h"  // retyped onto the PDB layout; byte parity re-verified
+-
+-// Retail's counted pointee has a loader-state pointer at +0x30. The donor header
+-// intentionally leaves that pointee opaque, so retain only this retail view.
+-struct CAnimationDataLoadingView {
+-    unsigned char _pad_0x00[0x30];
+-    void* LoadingState;
+-};
+-
+-struct C3DAnimationInfo_Methods : C3DAnimationInfo {
+-    bool IsLoading();
+-};
+-
+-bool C3DAnimationInfo_Methods::IsLoading()
+-{
+-    CAnimationDataLoadingView* data =
+-        (CAnimationDataLoadingView*)Data_Object;
+-    if (data && data->LoadingState) return true;
+-    return false;
+-}
++// C3DAnimationInfo::IsLoading() const -- the counted animation data has a loader state
++// Leaf: ?IsLoading@C3DAnimationInfo@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23F30. Name: both PDBs; the caller 0x00694890 binds it.
++// B_HOTNAMES_2 (2026-12-23): the body is in the file of 0x00A26AD0, which expands it; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfo_Preload_00a26aa0.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfo_Preload_00a26aa0.cpp
+index 6bbcf8becd..06fd8afa85 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_Preload_00a26aa0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_Preload_00a26aa0.cpp
+@@ -1,27 +1,7 @@
+ // C3DAnimationInfo::Preload() const -- preload the animation: start loading if needed, keep it off the unload list and build the shared animation (BuildSharedAnimation expanded)
+ // Leaf: ?Preload@C3DAnimationInfo@@QBEXXZ
+-// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A26AA0.
+ // Identity: Ego_r.pdb ?Preload@C3DAnimationInfo@@QBEXXZ (donor order after TouchAnimation).
+ // Shape: `BuildSharedAnimation();` with the private const member body in the TU (inlined).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+-#define FABLE_RETAIL_CMESHDATABANKENTRY
+-#define FABLE_RETAIL_CMESHDATABANK_BASES
+-#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+-#define FABLE_RETAIL_C3DANIMATIONINFO
+-#include "engine/C3DAnimationInfo.h"
+-
+-void C3DAnimationInfo::BuildSharedAnimation() const
+-{
+-    if (!IsLoading())
+-        BeginLoading(true);
+-    Data->RemoveFromResourceList();
+-    Data->BuildSharedAnimation();
+-}
+-
+-void C3DAnimationInfo::Preload() const
+-{
+-    BuildSharedAnimation();
+-}
+\ No newline at end of file
++// B_HOTNAMES_2 (2026-12-23): the body is in the file of 0x00A26AD0, which has the callee it expands; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp"
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp
+index 42cac04fda..ce29e8c2db 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp
+@@ -1,4 +1,5 @@
+ // C3DMeshStats::InitialiseMeshGenerators(CMeshDataBank* bank, const CCharString&) -- resolve each generator's object in the bank, dropping generators the bank does not have
++// Leaf: ?InitialiseMeshGenerators@C3DMeshStats@@QAEXABVCMeshDataBank@@ABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2EC40, oracle length 95 bytes.
+ // Callees: CMeshDataBank lookup by name @ 0x009CCDC0 (thiscall(const CCharString&) returning the bank index, 0 = none;
+ //          the manifest's "CQuestManager::OnQuestStartScreenDisplayed" label is propagated), the SGI-style counted
+@@ -43,11 +44,13 @@ class C3DGeneratorObject { public:
+     bool          UseLocalOrigin;          // +0x3C
+ };
+ 
++namespace std {
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };   // SGI iterator category (user constructor: no zero-init of the temporary, which is built in a dead argument slot)
+ 
+-// SGI `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)` instantiated for C3DGeneratorObject*
+-C3DGeneratorObject* __fastcall CopyGeneratorObjects(C3DGeneratorObject* first, C3DGeneratorObject* last, C3DGeneratorObject* result,
+-                                                    const random_access_iterator_tag&, long*);   // 0x00A32170
++// STLport `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)`, declared only: the home is 0x00A32170.
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++_OutputIter __fastcall __copy(_RandomAccessIter first, _RandomAccessIter last, _OutputIter result, const random_access_iterator_tag&, _Distance*);
++}
+ 
+ struct CGeneratorArray {                   // retail CArray<C3DGeneratorObject>: {first, last, end}
+     C3DGeneratorObject* m_pFirst;
+@@ -58,7 +61,7 @@ struct CGeneratorArray {                   // retail CArray<C3DGeneratorObject>:
+     C3DGeneratorObject* Erase(C3DGeneratorObject* position)
+     {
+         if (position + 1 != m_pLast)
+-            CopyGeneratorObjects(position + 1, m_pLast, position, random_access_iterator_tag(), (long*)0);
++            std::__copy(position + 1, m_pLast, position, std::random_access_iterator_tag(), (int*)0);
+         --m_pLast;
+         m_pLast->~C3DGeneratorObject();
+         return position;
+diff --git a/rebuild/src/compiled/00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0.cpp b/rebuild/src/compiled/00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0.cpp
+index abe67b4e7e..e39a351588 100644
+--- a/rebuild/src/compiled/00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0.cpp
++++ b/rebuild/src/compiled/00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0.cpp
+@@ -1,6 +1,6 @@
+ // CLODStateBlock::~CLODStateBlock() -- release the counted bounding-box range, then destroy the bone-LOD map (clear the tree, free its header)
++// Leaf: ??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2CFE0, length 100 bytes (padded to 112).
+-// Leaf: ??1CLODStateBlock
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Label correction: the catalog "_Dest_val<..., std::pair<unsigned long, CCountedPointer<CFaction>>>" is propagated.
+ // The only caller is ~CMeshBankStateBlock @ 0x00A2D710 (slot 0 of vtable 0x0129CE7C is its deleting destructor
+@@ -13,45 +13,18 @@
+ // Shape: an empty user destructor out of line (the owner calls it); members die in reverse order: the counted pointer
+ // (inline release, both words nulled), then the STLport tree (inline clear(): erase from the root, leftmost / root /
+ // rightmost reset, count zeroed; then the header freed). One zero register (edi) serves every test and store.
+-extern "C" void __cdecl free(void* p);      // 0x00BFEA14
+-void __cdecl operator delete(void* block);  // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-struct _Rb_tree_node_base {
+-    char _M_color;                          // +0x00
+-    _Rb_tree_node_base* _M_parent;          // +0x04
+-    _Rb_tree_node_base* _M_left;            // +0x08
+-    _Rb_tree_node_base* _M_right;           // +0x0c
+-};
+-struct less_CCharString { };
+-struct CBoneLODMap {                        // retail STLport map<CCharString, long> (12 bytes)
+-    _Rb_tree_node_base* _M_header;          // +0x00
+-    unsigned long       _M_node_count;      // +0x04
+-    less_CCharString    _M_key_compare;     // +0x08
+-    void _M_erase(_Rb_tree_node_base* x);   // 0x0043020A
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_header->_M_parent);
+-            _M_header->_M_left = _M_header;
+-            _M_header->_M_parent = 0;
+-            _M_header->_M_right = _M_header;
+-            _M_node_count = 0;
+-        }
+-    }
+-    ~CBoneLODMap()
+-    {
+-        clear();
+-        if (_M_header)
+-            free(_M_header);
+-    }
+-};
+-class C3DBoundingBox;
+-struct CLODStateBlock {
+-    CBoneLODMap                     BoneLODs;      // +0x00
+-    CCountedPointer<C3DBoundingBox> MinXYZRange;   // +0x0c
+-    ~CLODStateBlock();
+-};
++// Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004304E0's copy; a shared header emits it.
++// Pick-any: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004304E0's copy; a shared header emits it.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x0043020A
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_NAMES_DTOR
++#define FABLE_RETAIL_CMESHBANKSTATEBLOCK
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/CMeshBankStateBlock.h"
+ 
+-CLODStateBlock::~CLODStateBlock()
++extern template class std::_Rb_tree<CCharString, std::pair<const CCharString, long>, std::_Select1st<std::pair<const CCharString, long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > >;
++
++CMeshBankStateBlock::CLODStateBlock::~CLODStateBlock()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650.cpp b/rebuild/src/compiled/00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650.cpp
+index 432562bb15..c12424e8a5 100644
+--- a/rebuild/src/compiled/00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650.cpp
++++ b/rebuild/src/compiled/00/a2/CMeshBankStateBlock_CMeshBankStateBlock_00a2d650.cpp
+@@ -65,6 +65,7 @@ public:
+     public:
+         CRetailRbTree<SBoneLOD>         BoneLODs;       // +0x00
+         CCountedPointer<C3DBoundingBox> MinXYZRange;    // +0x0C
++        ~CLODStateBlock();                              // 0x00A2CFE0
+         CLODStateBlock() {}
+     };
+     class CAnimationStateBlock {
+diff --git a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0.cpp b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0.cpp
+index 1c6663acd5..60f16faebf 100644
+--- a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0.cpp
++++ b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0.cpp
+@@ -1,21 +1,45 @@
+-class CCharString { public: void* p; };
+-struct CArrayUL { void* p; };
+-struct Pair { CCharString first; CArrayUL second; };
+-
+-// Allocator/self type. Both pair members are constructed via allocator member ctors:
+-//  0x99ec30 constructs pair->first (CCharString) ; ecx=self (this), &first pushed
+-//  0xa2b970 constructs pair->second (CArray)     ; ecx=self+4 (second subobject), &second pushed
+-struct AllocSecond { void ctor2(CArrayUL* arg); };
+-struct Alloc {
+-    char   first_sub[4];
+-    AllocSecond second_sub;
+-    void ctorFirst(CCharString* dst);
+-};
+-
+-void __fastcall Cons_val(Alloc* self, Pair* dst)
+-{
+-    if (self) {
+-        self->ctorFirst(&dst->first);
+-        self->second_sub.ctor2(&dst->second);
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> >*, const pair<..>&) -- STLport 4.6 _construct.h: null-tested placement copy of the pair
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A2DAF0. Unreferenced.
++// Identity: string copy 0x0099EC30 at +0 and vector<CLipSyncEntry> copy 0x00A2B970 at +4 after the null test, __fastcall (twin of 0x009D3CA0): the node value of the CMeshDataBank::LipSyncA tree.
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY                   // 0x00A2B970
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
++#define FABLE_RETAIL_C3DMESHINFO_RESET
++#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
++#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS       // with the next one: less<CCharString>::operator() comes out as its home 0x0042AAB3
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > LipSyncValue;
++template void std::_Construct(LipSyncValue*, const LipSyncValue&);
+diff --git a/rebuild/src/compiled/00/a2/STLmap_operator_00a2e290.cpp b/rebuild/src/compiled/00/a2/STLmap_operator_00a2e290.cpp
+index 6294dfd98f..736adde918 100644
+--- a/rebuild/src/compiled/00/a2/STLmap_operator_00a2e290.cpp
++++ b/rebuild/src/compiled/00/a2/STLmap_operator_00a2e290.cpp
+@@ -1,5 +1,5 @@
+ // std::map::operator[](const CCharString& k) -- STLport subscript of map<CCharString, vector<CMeshDataBank::CLipSyncEntry> >: lower_bound, insert (k, empty vector) when absent, return the mapped vector
+-// Leaf: ??A?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@
++// Leaf: ??A?$map@VCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@4@@std@@QAEAAV?$CArray@VCLipSyncEntry@CMeshDataBank@@@@ABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A2E290, 224 bytes, __fastcall `ret 4`.
+ // Identity: only caller CMeshDataBank::InitialiseEntry (0x00A27BC8); Ego_r.pdb CMeshDataBank::LipSyncA is a map<CCharString,
+ //   CArray<CMeshDataBank::CLipSyncEntry> > (later build); in TLC the mapped value is a 12-byte STLport vector of the 8-byte
+@@ -14,150 +14,43 @@
+ //   Same-TU stand-in (accepted precedent 0x0075D2B0): the vector copy constructor's body sits in this TU under
+ //   auto_inline(off); seeing that it only reads its argument lets VC7.1 fold the default temporary's ~vector, as
+ //   retail's whole-program knowledge did (retail's copy ctor calls an out-of-line __uninitialized_copy 0x00A2A3C0).
+-template <class C> class CBasicString {
+-public:
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-
+-class CCharString {
+-public:
+-    CBasicString<char>* PData;                           // +0x00
+-    CCharString();                                       // 0x0099E4B0
+-    CCharString(const CCharString& other);               // 0x0099EC30
+-    ~CCharString();                                      // 0x0099EAE0
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PData == PData)
+-            return false;
+-        if (PData == 0)
+-            return true;
+-        if (other.PData == 0)
+-            return false;
+-        return *PData < *other.PData;
+-    }
+-};
+-
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-
+-class CMeshDataBank {
+-public:
+-    class CLipSyncEntry {                                // 8 bytes (Ego_r.pdb; PDB class)
+-    public:
+-        CCharString   PhonemeName;                       // +0
+-        unsigned long AnimationIndex;                    // +4
+-    };
+-};
+-
+-namespace std {
+-
+-template <class _Tp> inline void _Destroy(_Tp* __p) { __p->~_Tp(); }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(__first);
+-}
+-
+-template <class _Tp> inline _Tp* __uninitialized_copy(const _Tp* __first, const _Tp* __last, _Tp* __result)
+-{
+-    for (; __first != __last; ++__first, ++__result)
+-        new (__result) _Tp(*__first);
+-    return __result;
+-}
+-
+-template <class _Tp> class vector {                      // STLport 4.6 vector, malloc allocator
+-public:
+-    _Tp* _M_start;                                       // +0
+-    _Tp* _M_finish;                                      // +4
+-    _Tp* _M_end_of_storage;                              // +8
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    vector(const vector<_Tp>& __x);                      // 0x00A2B970 (body below)
+-    ~vector()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        if (_M_start != 0)
+-            free(_M_start);
+-    }
+-};
+-
+-
+-// Same-TU copy of the out-of-line copy constructor 0x00A2B970 (landed shape: allocate exactly x.size() slots, then copy the
+-// elements); under auto_inline(off) it stays a call, and VC7.1 sees that it only reads `x`, so the default vector
+-// temporary's destructor folds away as in retail (retail's whole-program knowledge).
+-#pragma auto_inline(off)
+-template <class _Tp> vector<_Tp>::vector(const vector<_Tp>& __x)
+-{
+-    unsigned int __n = (unsigned int)(__x._M_finish - __x._M_start);
+-    _M_start = 0;
+-    _M_finish = 0;
+-    _M_end_of_storage = 0;
+-    _M_start = __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0;
+-    _M_finish = _M_start;
+-    _M_end_of_storage = _M_start + __n;
+-    _M_finish = __uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, _M_start);
+-}
+-#pragma auto_inline(on)
+-
+-} // namespace std
+-using std::vector;
+-
+-namespace std {
+-
+-template <class _T1, class _T2> struct pair {             // STLport 4.6 (member templates on)
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) {}
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) {}
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) {}
+-};
+-
+-template <class _Tp> inline _Tp __default_constructed(_Tp*) { return _Tp(); }   // _STLP_DEFAULT_CONSTRUCTED
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    _Value _M_value_field;                               // +0x10
+-};
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) {}
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) {}
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
+-};
+-
+-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree_iterator<value_type> iterator;
+-    _Rb_tree_node_base* _M_header;                       // +0x00
+-    unsigned int        _M_node_count;                   // +0x04
+-    _Compare            _M_key_compare;                  // +0x08
+-    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x00A2AC30
+-    iterator insert_unique(iterator __position, const value_type& __x);  // 0x00A2DEF0 (_Rb_tree::insert_unique)
+-    iterator insert(iterator __position, const value_type& __x) { return insert_unique(__position, __x); }
+-    iterator lower_bound(const _Key& __k) { return iterator(_M_lower_bound(__k)); }
+-    iterator end() { return iterator(_M_header); }
+-    _Compare key_comp() const { return _M_key_compare; }
+-    _Tp& operator[](const _Key& __k)
+-    {
+-        iterator __i = lower_bound(__k);
+-        if (__i == end() || key_comp()(__k, (*__i).first))
+-            __i = insert(__i, value_type(__k, __default_constructed((_Tp*)0)));
+-        return (*__i).second;
+-    }
+-};
+-
+-template vector<CMeshDataBank::CLipSyncEntry> & map<CCharString, vector<CMeshDataBank::CLipSyncEntry> >::operator[](const CCharString&);
+-
+-} // namespace std
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE                   // 0x00A2B970, the body stays visible
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY                          // 0x00A2A3C0
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
++#define FABLE_RETAIL_C3DMESHINFO_RESET
++#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
++#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS       // with the next one: less<CCharString>::operator() comes out as its home 0x0042AAB3
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++template CArray<CMeshDataBank::CLipSyncEntry>& std::map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >::operator[](const CCharString&);
+diff --git a/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0.cpp b/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0.cpp
+index 2e1841a42f..c861f40549 100644
+--- a/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0.cpp
++++ b/rebuild/src/compiled/00/a2/stdRbtreeCCharStringstdpairconstCCharStringCArrayCMeshDataBankCLipSyncEntry_insertunique_00a2def0.cpp
+@@ -4,318 +4,48 @@
+ // Identity (proven): its callers are the landed map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >::operator[] 0x00A2E290 (Ego_r.pdb CMeshDataBank::LipSyncAnimations; family L043's CArray<CLipSyncEntry>::push_back runs on its result) and the map's insert 0x00A2E1A4; bound only as ?insert_unique@?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@... (vector for the CArray, a map stand-in for the tree member).
+ // Callees (this instantiation): insert_unique(v) 0x00A2DD90, _M_insert 0x00A2DC90, iterator operator++ 0x00A290E0 / operator--
+ //   0x00A2A550 (out of line); shared: CBasicString<char>::operator< 0x00429950 and less<CCharString>::operator() 0x0042AAB3.
+-// Shape (family L056): the landed hinted insert_unique 0x00516AF0 (family H006) verbatim -- CCharString::operator< inline
+-//   over the real CBasicString<char>::operator< body as a same-TU noinline function; only the mapped type differs.
+-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-#pragma auto_inline(off)
+-    // 0x00429950 (landed): the real body as a same-TU noinline function, as the STLport-over-CCharString rule asks.
+-    __declspec(noinline) bool operator<(const CBasicString& other) const
+-    {
+-        const T* b = other.m_pData;
+-        const T* a = m_pData;
+-        for (;;) {
+-            if (*a == 0 && *b == 0)
+-                return false;
+-            if (*a < *b)
+-                return true;
+-            if (*a > *b)
+-                return false;
+-            ++a;
+-            ++b;
+-        }
+-    }
+-#pragma auto_inline(on)
+-};
+-
+-class CCharString {
+-public:
+-    CBasicString<char>* PStringData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return *PStringData < *other.PStringData;
+-    }
+-};
+-
+-
+-namespace std {
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Tp _M_data;
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+-{
+-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+-}
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+-    static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+-                                                  _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-    void _M_increment()
+-    {
+-        if (_M_node->_M_right != 0) {
+-            _M_node = _M_node->_M_right;
+-            while (_M_node->_M_left != 0)
+-                _M_node = _M_node->_M_left;
+-        }
+-        else {
+-            _Base_ptr __y = _M_node->_M_parent;
+-            while (_M_node == __y->_M_right) {
+-                _M_node = __y;
+-                __y = __y->_M_parent;
+-            }
+-            if (_M_node->_M_right != __y)
+-                _M_node = __y;
+-        }
+-    }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+-template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+-
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Self& __it) { _M_node = __it._M_node; }
+-    typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    __declspec(noinline) _Self& operator++() { _M_increment(); return *this; }   // out of line in retail (per instantiation)
+-    __declspec(noinline) _Self& operator--()           // out of line in retail (per instantiation)
+-    {
+-        // B1 (kit B_TREEITER_1): retail's out-of-line step (the 0x0056CD10 / fable_map.h form, _Rb_global::_M_decrement inlined) works on
+-        //   a local copy of the node and stores it back once; this copy is now IDENTICAL to the iterator row's (gate 6b). The leaf only calls it.
+-        _Base_ptr __x = _M_node;
+-        if (__x->_M_color == false && __x->_M_parent->_M_parent == __x)
+-            __x = __x->_M_right;
+-        else if (__x->_M_left != 0) {
+-            _Base_ptr __y = __x->_M_left;
+-            while (__y->_M_right != 0)
+-                __y = __y->_M_right;
+-            __x = __y;
+-        }
+-        else {
+-            _Base_ptr __y = __x->_M_parent;
+-            while (__x == __y->_M_left) {
+-                __x = __y;
+-                __y = __y->_M_parent;
+-            }
+-            __x = __y;
+-        }
+-        _M_node = __x;
+-        return *this;
+-    }
+-    bool operator==(const _Self& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _Self& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-
+-    _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+-    unsigned int _M_node_count;                                    // +0x04
+-    _Compare     _M_key_compare;                                   // +0x08
+-
+-    _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+-    void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = _M_allocate_node();
+-        new (&__tmp->_M_value_field) value_type(__x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-    _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+-    static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    // map key access spelled directly (H003): the map's _Select1st reads the same `.first`.
+-    static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
+-
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    iterator end() { return iterator(_M_header._M_data); }
+-
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    unsigned int size() const { return _M_node_count; }
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-            _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+-        __y->_M_value_field.~value_type();
+-        _M_deallocate_node(__y);
+-        --_M_node_count;
+-    }
+-};
+-
+-}   // namespace std
+-
+-namespace std {
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
+-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const value_type& __v)
+-{
+-    if (__position._M_node == _M_header._M_data->_M_left) {   // begin()
+-        if (size() <= 0)
+-            return insert_unique(__v).first;
+-        if (_M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
+-            return _M_insert(__position._M_node, __position._M_node, __v);
+-        else {
+-            bool __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+-            if (__comp_pos_v == false)
+-                return __position;
+-            iterator __after = __position;
+-            ++__after;
+-            if (__after._M_node == _M_header._M_data)
+-                return _M_insert(0, __position._M_node, __v, __position._M_node);
+-            if (_M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node))) {
+-                if (_S_right(__position._M_node) == 0)
+-                    return _M_insert(0, __position._M_node, __v, __position._M_node);
+-                else
+-                    return _M_insert(__after._M_node, __after._M_node, __v);
+-            }
+-            else
+-                return insert_unique(__v).first;
+-        }
+-    }
+-    else if (__position._M_node == _M_header._M_data) {   // end()
+-        if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
+-            return _M_insert(0, _M_rightmost(), __v, __position._M_node);
+-        else
+-            return insert_unique(__v).first;
+-    }
+-    else {
+-        iterator __before = __position;
+-        --__before;
+-        bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
+-        if (__comp_v_pos && _M_key_compare(_S_key(__before._M_node), _KeyOfValue()(__v))) {
+-            if (_S_right(__before._M_node) == 0)
+-                return _M_insert(0, __before._M_node, __v, __before._M_node);
+-            else
+-                return _M_insert(__position._M_node, __position._M_node, __v);
+-        }
+-        else {
+-            iterator __after = __position;
+-            ++__after;
+-            bool __comp_pos_v = !__comp_v_pos;
+-            if (!__comp_v_pos)
+-                __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
+-            if ((!__comp_v_pos) && __comp_pos_v &&
+-                (__after._M_node == _M_header._M_data || _M_key_compare(_KeyOfValue()(__v), _S_key(__after._M_node)))) {
+-                if (_S_right(__position._M_node) == 0)
+-                    return _M_insert(0, __position._M_node, __v, __position._M_node);
+-                else
+-                    return _M_insert(__after._M_node, __after._M_node, __v);
+-            }
+-            else {
+-                if (__comp_v_pos == __comp_pos_v)
+-                    return __position;
+-                else
+-                    return insert_unique(__v).first;
+-            }
+-        }
+-    }
+-}
+-}   // namespace std
+-namespace std {
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector {                                             // STLport 4.6, 12 bytes
+-public:
+-    _Tp* _M_start;                                        // +0x00
+-    _Tp* _M_finish;                                       // +0x04
+-    _Tp* _M_end_of_storage;                               // +0x08
+-};
+-}
+-template <class T> class CArray : public std::vector<T> { };   // retail CArray<T> = the 12-byte STLport vector
+-class CMeshDataBank {
+-public:
+-    class CLipSyncEntry {                                  // Ego_r.pdb, 8 bytes
+-    public:
+-        CCharString PhonemeName;                          // +0x00
+-        unsigned long AnimationIndex;                     // +0x04
+-    };
+-};
+-
+-typedef std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > TValue;
++// Model: the shared STLport body (stlport/fable_map.h) over fable_string.h and engine/CMeshDataBank.h, in the form of the landed
++//   0x009D4380. VC7.1 expands the key compare at five sites and calls less<CCharString>::operator() at the other three.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_CARRAY_PUSHBACK_VALUE_DECL_PASS27
++#define FABLE_RETAIL_CARRAY_AT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_STLP_VECTOR
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CMeshDataBank.h"
++
++typedef std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > TValue;   // CMeshDataBank::LipSyncAnimations (Ego_r.pdb)
+ typedef std::_Rb_tree<CCharString, TValue, std::_Select1st<TValue>, std::less<CCharString>, std::allocator<TValue> > TTree;
+-template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+\ No newline at end of file
++template TTree::iterator TTree::insert_unique(TTree::iterator, const TValue&);
+diff --git a/rebuild/src/compiled/00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0.cpp b/rebuild/src/compiled/00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0.cpp
+index e0965f458d..b3c7c89cc0 100644
+--- a/rebuild/src/compiled/00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0.cpp
++++ b/rebuild/src/compiled/00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0.cpp
+@@ -1,347 +1,40 @@
+-// std::_Rb_tree_iterator<CUnprovenValue_00a290e0, CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0>>::operator++() -- STLport 4.6 iterator operator++(): _Rb_global<bool>::_M_increment inlined (in-order successor)
++// std::_Rb_tree_iterator<pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> >, _Nonconst_traits<..> >::operator++() -- STLport 4.6 iterator increment, _M_increment expanded
++// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A290E0, 62 bytes.
+-// Types: unproven -- no retail evidence names this instantiation's key/value, so they are the per-instantiation
+-//   placeholders CUnprovenKey/Value/KeyOfValue_00a290e0 (key signed (jl/jge) or unobserved); every row of the instantiation shares them.
+-// Iterator traits: CUnprovenTraits_00a290e0 (no const/nonconst evidence).
+-// Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (speed TU); explicit instantiation emits the member as
+-//   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was CRetailTreeIterator::Increment).
+-// Leaf: ??E?$_Rb_tree_iterator@UCUnprovenValue_00a290e0@@U?$CUnprovenTraits_00a290e0@UCUnprovenValue_00a290e0@@@@@std@@QAEAAU01@XZ
+-extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-inline void __cdecl operator delete(void*, void*) { }
+-struct CUnprovenKey_00a290e0 { long _M_unproven; };
+-inline bool operator<(const CUnprovenKey_00a290e0& __x, const CUnprovenKey_00a290e0& __y) { return __x._M_unproven < __y._M_unproven; }
+-struct CUnprovenValue_00a290e0 { CUnprovenKey_00a290e0 _M_key; };
+-struct CUnprovenKeyOfValue_00a290e0 { const CUnprovenKey_00a290e0& operator()(const CUnprovenValue_00a290e0& __v) const { return __v._M_key; } };
+-template <class _Tp> struct CUnprovenTraits_00a290e0 { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+-    typedef _Arg1 first_argument_type;
+-    typedef _Arg2 second_argument_type;
+-    typedef _Result result_type;
+-};
+-template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { for (; __first != __last; ++__first) _Destroy(&*__first); }
+-struct input_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { };
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;
+-    _Base_ptr   _M_parent;
+-    _Base_ptr   _M_left;
+-    _Base_ptr   _M_right;
+-    static _Base_ptr __cdecl _S_minimum(_Base_ptr __x) { while (__x->_M_left != 0) __x = __x->_M_left; return __x; }
+-    static _Base_ptr __cdecl _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __root);                 // 0x0042971D
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* __z, _Rb_tree_node_base*& __root,
+-                                                            _Rb_tree_node_base*& __leftmost,
+-                                                            _Rb_tree_node_base*& __rightmost);              // 0x0042A34E
+-    static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* __x);
+-    static _Rb_tree_node_base* __cdecl _M_decrement(_Rb_tree_node_base* __x);
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-template <class _Dummy>
+-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+-{
+-    if (_M_node->_M_right != 0) {
+-        _M_node = _M_node->_M_right;
+-        while (_M_node->_M_left != 0)
+-            _M_node = _M_node->_M_left;
+-    }
+-    else {
+-        _Base_ptr __y = _M_node->_M_parent;
+-        while (_M_node == __y->_M_right) {
+-            _M_node = __y;
+-            __y = __y->_M_parent;
+-        }
+-        if (_M_node->_M_right != __y)
+-            _M_node = __y;
+-    }
+-    return _M_node;
+-}
+-template <class _Dummy>
+-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+-{
+-    if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+-        _M_node = _M_node->_M_right;
+-    else if (_M_node->_M_left != 0) {
+-        _Base_ptr __y = _M_node->_M_left;
+-        while (__y->_M_right != 0)
+-            __y = __y->_M_right;
+-        _M_node = __y;
+-    }
+-    else {
+-        _Base_ptr __y = _M_node->_M_parent;
+-        while (_M_node == __y->_M_left) {
+-            _M_node = __y;
+-            __y = __y->_M_parent;
+-        }
+-        _M_node = __y;
+-    }
+-    return _M_node;
+-}
+-template <class _Iterator> struct iterator_traits {
+-    typedef typename _Iterator::iterator_category iterator_category;
+-    typedef typename _Iterator::value_type value_type;
+-    typedef typename _Iterator::difference_type difference_type;
+-};
+-template <class _InputIterator>
+-inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+-__distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    typename iterator_traits<_InputIterator>::difference_type __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it; ++__n;
+-    }
+-    return __n;
+-}
+-template <class _InputIterator>
+-inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+-distance(const _InputIterator& __first, const _InputIterator& __last)
+-{
+-    return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+-}
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-};
+-inline bool operator==(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node == __y._M_node; }
+-inline bool operator!=(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node != __y._M_node; }
+-template <class _Tp> struct _Nonconst_traits {
+-    typedef _Tp value_type;
+-    typedef _Tp& reference;
+-    typedef _Tp* pointer;
+-};
+-template <class _Tp> struct _Const_traits {
+-    typedef _Tp value_type;
+-    typedef const _Tp& reference;
+-    typedef const _Tp* pointer;
+-};
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef bidirectional_iterator_tag iterator_category;
+-    typedef int difference_type;
+-    typedef _Value value_type;
+-    typedef typename _Traits::reference reference;
+-    typedef typename _Traits::pointer pointer;
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { _M_node = 0; }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+-    reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    pointer operator->() const { return &(operator*()); }
+-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+-    _Self operator++(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_increment(_M_node); return __tmp; }
+-    _Self& operator--() { _M_node = _Rb_global_inst::_M_decrement(_M_node); return *this; }
+-    _Self operator--(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_decrement(_M_node); return __tmp; }
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef bool _Color_type;
+-public:
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef value_type& reference;
+-    typedef const value_type& const_reference;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-    typedef int difference_type;
+-    typedef typename _Base::allocator_type allocator_type;
+-    enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+-protected:
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = this->_M_header.allocate(1);
+-        _Construct(&__tmp->_M_value_field, __x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-protected:
+-    size_type _M_node_count;
+-    _Compare _M_key_compare;
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    static _Link_type& __cdecl _S_left(_Link_type __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Link_type __x) { return (_Link_type&)(__x->_M_right); }
+-    static _Link_type& __cdecl _S_parent(_Link_type __x) { return (_Link_type&)(__x->_M_parent); }
+-    static reference __cdecl _S_value(_Link_type __x) { return __x->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Link_type __x) { return _KeyOfValue()(_S_value(__x)); }
+-    static _Color_type& __cdecl _S_color(_Link_type __x) { return (_Color_type&)(__x->_M_color); }
+-    static _Link_type& __cdecl _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    static _Link_type& __cdecl _S_parent(_Base_ptr __x) { return (_Link_type&)(__x->_M_parent); }
+-    static reference __cdecl _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(_Link_type(__x))); }
+-    static _Color_type& __cdecl _S_color(_Base_ptr __x) { return (_Color_type&)(_Link_type(__x)->_M_color); }
+-    static _Link_type __cdecl _S_minimum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(__x); }
+-    static _Link_type __cdecl _S_maximum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_maximum(__x); }
+-public:
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-private:
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    void _M_erase(_Link_type __x);
+-public:
+-    _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(_Compare()) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp) : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp, const allocator_type& __a) : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    ~_Rb_tree() { clear(); }
+-    _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& operator=(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x);
+-private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-public:
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    const_iterator begin() const { return const_iterator(_M_leftmost()); }
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    const_iterator end() const { return const_iterator(this->_M_header._M_data); }
+-    bool empty() const { return _M_node_count == 0; }
+-    size_type size() const { return _M_node_count; }
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator insert_equal(iterator __position, const value_type& __x);
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-                                                                           this->_M_header._M_data->_M_parent,
+-                                                                           this->_M_header._M_data->_M_left,
+-                                                                           this->_M_header._M_data->_M_right);
+-        _Destroy(&__y->_M_value_field);
+-        this->_M_header.deallocate(__y, 1);
+-        --_M_node_count;
+-    }
+-    size_type erase(const key_type& __x);
+-    void erase(iterator __first, iterator __last)
+-    {
+-        if (__first == begin() && __last == end())
+-            clear();
+-        else
+-            while (__first != __last) erase(__first++);
+-    }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+-    const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
+-private:
+-    _Rb_tree_node<_Value>* _M_find(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+-            __y = this->_M_header._M_data;
+-        return __y;
+-    }
+-    _Link_type _M_lower_bound(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        return __y;
+-    }
+-    _Link_type _M_upper_bound(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (_M_key_compare(__k, _S_key(__x)))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        return __y;
+-    }
+-public:
+-    size_type count(const key_type& __x) const;
+-    iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+-    const_iterator lower_bound(const key_type& __x) const { return const_iterator(_M_lower_bound(__x)); }
+-    iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+-    const_iterator upper_bound(const key_type& __x) const { return const_iterator(_M_upper_bound(__x)); }
+-    pair<iterator, iterator> equal_range(const key_type& __x) { return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x)); }
+-};
+-template _Rb_tree_iterator<CUnprovenValue_00a290e0, ::CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0 > >& _Rb_tree_iterator<CUnprovenValue_00a290e0, ::CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0 > >::operator++();
+-}
++// Identity: called by insert_unique of the CMeshDataBank::LipSyncA tree (0x00A2DEF0), which binds this name. Was an unnamed instantiation over a local model.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_SPEECH_EXPAND_INCREMENT26
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
++#define FABLE_RETAIL_C3DMESHINFO_RESET
++#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
++#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
++#include "engine/CMeshDataBank.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++typedef std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry> > LipSyncValue;
++template std::_Rb_tree_iterator<LipSyncValue, std::_Nonconst_traits<LipSyncValue> >& std::_Rb_tree_iterator<LipSyncValue, std::_Nonconst_traits<LipSyncValue> >::operator++();
+diff --git a/rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp b/rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp
+index fb3dbe53b6..176c3b37ed 100644
+--- a/rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp
++++ b/rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp
+@@ -2,30 +2,259 @@
+ // Leaf: ?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ
+ // Identity: Own CCRCSymbolMap::DeallocateUnusedMemory00a38590 and LoadFromFile00a39010 trim SLONGMap+4; reserve00a39590, rangeinsert00a39610, DeallocateMemory00a39950. PDB original CArray method and real STLport base templates.
+ // Layout: CArray inherits twelve-byte vector; each type and stride derived independently from own callers.
+-#include <new>
+-#include <stdlib.h>
+-#ifndef _MSC_VER
+-#define __declspec(x)
+-#endif
+-namespace std{
+-struct forward_iterator_tag{forward_iterator_tag(){}};
+-template<class A,class B>struct pair{A first;B second;pair(){}pair(const pair& x):first(x.first),second(x.second){}};
+-template<class T>class allocator{};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;_STLP_alloc_proxy(V p):_M_data(p){}};
+-template<class T,class A>class _Vector_base{public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;_Vector_base():_M_start(0),_M_finish(0),_M_end_of_storage(0){}~_Vector_base(){if(_M_start)free(_M_start);}};
+-template<class T>inline void swap(T& a,T& b){T temp=a;a=b;b=temp;}
+-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:
+-unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}
+-T* begin(){return this->_M_start;}T* end(){return this->_M_finish;}
+-__declspec(noinline) void reserve(unsigned int n){if(capacity()<n){unsigned int used=size();T* p=(T*)malloc(n*sizeof(T));for(unsigned int i=0;i<used;++i)new(p+i)T(this->_M_start[i]);if(this->_M_start)free(this->_M_start);this->_M_start=p;this->_M_finish=p+used;this->_M_end_of_storage._M_data=p+n;}}
+-// Stand-in for the range helper: this caller inserts only at end into sufficient reserved space; all input elements are read, tag untouched.
+-template<class Iter>__declspec(noinline) void _M_range_insert(T* position,Iter first,Iter last,const forward_iterator_tag&){for(;first!=last;++first,++this->_M_finish)new(this->_M_finish)T(*first);}
+-void insert(T* position,const T* first,const T* last){_M_range_insert(position,first,last,forward_iterator_tag());}
+-void swap(vector& other){std::swap(this->_M_start,other._M_start);std::swap(this->_M_finish,other._M_finish);std::swap(this->_M_end_of_storage._M_data,other._M_end_of_storage._M_data);}
+-};}
+-template<class T>class CArray:public std::vector<T>{public:
+-__declspec(noinline) void DeallocateMemory(){if(this->capacity()>0){for(T* p=this->begin();p!=this->end();++p)p->~T();this->_M_finish=this->_M_start;CArray<T>().swap(*this);}}
+-void DeallocateUnusedMemory(){if(this->capacity()>this->size()){CArray<T> temp;temp.reserve(this->size());temp.insert(temp.begin(),this->begin(),this->end());DeallocateMemory();this->swap(temp);}}
++// Model (2026-12-23): the out-of-line helpers carry the text of their homes (0x00A39610, 0x00A39590, 0x00A39330, 0x00A39950, 0x00A39460, 0x009B3100, 0x009B25C0); every pick-any copy equals its home.
++#include "fable_compiler.h"
++extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
++extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
++inline void* operator new(unsigned int, void* p) { return p; }
++
++namespace std {
++struct __false_type { __false_type() { } };
++struct forward_iterator_tag { };
++struct random_access_iterator_tag { };
++
++template <class _T1, class _T2> struct pair {
++    _T1 first;
++    _T2 second;
++    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+ };
+-typedef std::pair<unsigned long,long> Element;
+-template void CArray<Element>::DeallocateUnusedMemory();
+\ No newline at end of file
++
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
++template <class _ForwardIterator>
++FABLE_FORCEINLINE void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
++{
++    for (; __first != __last; ++__first)
++        _Destroy(&*__first);
++}
++template <class _ForwardIterator>
++inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }
++
++template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++// STLport 4.6 _algobase.h: copy -> __copy_ptrs -> __copy(random_access_iterator_tag), all three expanded in 0x00A39460.
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
++                                     const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++template <class _InputIter, class _OutputIter>
++FABLE_FORCEINLINE _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
++{
++    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
++FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
++                                                     const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n)
++        *--__result = *--__last;
++    return __result;
++}
++#pragma auto_inline(off)
++template <class _InputIter, class _ForwardIter>
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
++                                                                  _ForwardIter __result, const __false_type&)
++{                                                                                   // 0x009B25C0
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _InputIter, class _OutputIter>
++__declspec(noinline) _OutputIter __fastcall __copy_backward_ptrs(_InputIter __first, _InputIter __last,
++                                                                 _OutputIter __result, const __false_type&)
++{                                                                                   // 0x009B3100
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++template <class _InputIter, class _OutputIter>
++__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
++{                                                                                   // 0x00A39460
++    return __copy_ptrs(__first, __last, __result, __false_type());
++}
++#pragma auto_inline(on)
++
++template <class _RandomAccessIterator>
++inline int distance(const _RandomAccessIterator& __first, const _RandomAccessIterator& __last)
++{
++    return __last - __first;
++}
++template <class _RandomAccessIterator, class _Distance>
++inline void advance(_RandomAccessIterator& __i, _Distance __n) { __i += __n; }
++
++template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
++
++template <class _Tp> class allocator {
++public:
++    allocator() { }
++    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
++    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
++};
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
++};
++template <class _Tp, class _Alloc> class _Vector_base {
++public:
++    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
++    ~_Vector_base()
++    {
++        if (_M_start != 0)
++            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
++    }
++    _Tp* _M_start;                                         // +0x00
++    _Tp* _M_finish;                                        // +0x04
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;  // +0x08
++};
++template <class _Tp, class _Alloc = allocator<_Tp> >
++class vector : public _Vector_base<_Tp, _Alloc> {
++public:
++    typedef _Tp* pointer;
++    typedef _Tp* iterator;
++    typedef unsigned int size_type;
++    typedef __false_type _TrivialAss;
++    typedef __false_type _IsPODType;
++    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
++    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
++    typedef _Alloc allocator_type;
++    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
++    iterator begin() { return this->_M_start; }
++    iterator end() { return this->_M_finish; }
++    void swap(vector<_Tp, _Alloc>& __x)
++    {
++        std::swap(this->_M_start, __x._M_start);
++        std::swap(this->_M_finish, __x._M_finish);
++        std::swap(this->_M_end_of_storage, __x._M_end_of_storage);
++    }
++    FABLE_FORCEINLINE iterator erase(iterator __first, iterator __last)
++    {
++        iterator __i = __copy_ptrs(__last, this->_M_finish, __first, __false_type());
++        std::_Destroy(__i, this->_M_finish);
++        this->_M_finish = __i;
++        return __first;
++    }
++    void clear() { erase(begin(), end()); }
++    template <class _ForwardIterator>
++    _Tp* _M_allocate_and_copy(size_type __n, _ForwardIterator __first, _ForwardIterator __last);   // 0x00A39330
++#pragma auto_inline(off)
++    __declspec(noinline) void reserve(size_type __n)                       // 0x00A39590
++    {
++        if (capacity() < __n) {
++            const size_type __old_size = size();
++            _Tp* __tmp;
++            if (this->_M_start) {
++                __tmp = _M_allocate_and_copy(__n, this->_M_start, this->_M_finish);
++                _M_clear();
++            } else {
++                __tmp = this->_M_end_of_storage.allocate(__n);
++            }
++            _M_set(__tmp, __tmp + __old_size, __tmp + __n);
++        }
++    }
++#pragma auto_inline(on)
++    template <class _ForwardIterator> void insert(iterator __position, _ForwardIterator __first, _ForwardIterator __last)
++    {
++        _M_range_insert(__position, __first, __last, forward_iterator_tag());
++    }
++protected:
++    void _M_clear()
++    {
++        _Destroy(this->_M_start, this->_M_finish);
++        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
++    }
++    void _M_set(pointer __s, pointer __f, pointer __e)
++    {
++        this->_M_start = __s;
++        this->_M_finish = __f;
++        this->_M_end_of_storage._M_data = __e;
++    }
++public:
++    template <class _ForwardIterator>
++    __declspec(noinline) void _M_range_insert(iterator __position,         // 0x00A39610
++                         _ForwardIterator __first,
++                         _ForwardIterator __last,
++                         const forward_iterator_tag &)
++    {
++        if (__first != __last) {
++            size_type __n = distance(__first, __last);
++
++            if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
++                const size_type __elems_after = this->_M_finish - __position;
++                pointer __old_finish = this->_M_finish;
++                if (__elems_after > __n) {
++                    __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
++                    this->_M_finish += __n;
++                    __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
++                    copy(__first, __last, __position);
++                }
++                else {
++                    _ForwardIterator __mid = __first;
++                    advance(__mid, __elems_after);
++                    __uninitialized_copy(__mid, __last, this->_M_finish, _IsPODType());
++                    this->_M_finish += __n - __elems_after;
++                    __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
++                    this->_M_finish += __elems_after;
++                    copy(__first, __mid, __position);
++                }
++            }
++            else {
++                const size_type __old_size = size();
++                const size_type __len = __old_size + (max)(__old_size, __n);
++                pointer __new_start = this->_M_end_of_storage.allocate(__len);
++                pointer __new_finish = __new_start;
++                __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, _IsPODType());
++                __new_finish = __uninitialized_copy(__first, __last, __new_finish, _IsPODType());
++                __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, _IsPODType());
++                _M_clear();
++                _M_set(__new_start, __new_finish, __new_start + __len);
++            }
++        }
++    }
++};
++} // namespace std
++
++#pragma auto_inline(off)
++// 0x00A39330: in sight, so that VC7.1 sees that reserve does not keep the address of the temporary; not inline, as in retail
++template <class T, class Alloc> template <class Input>
++__declspec(noinline) T* std::vector<T, Alloc>::_M_allocate_and_copy(size_type n, Input first, Input last)
++{
++    T* result = this->_M_end_of_storage.allocate(n);
++    Input cur = first;                                      // __uninitialized_copy, expanded here in retail
++    T* out = result;
++    for (; cur != last; ++cur, ++out) _Construct(&*out, *cur);
++    return result;
++}
++#pragma auto_inline(on)
++template <class T> class CArray : public std::vector<T> {
++public:
++    void DeallocateMemory();
++    void DeallocateUnusedMemory();
++};
++#pragma auto_inline(off)
++template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()   // 0x00A39950
++{
++    if (this->capacity() > 0) {
++        this->clear();
++        CArray<T> empty;
++        this->swap(empty);
++    }
++}
++#pragma auto_inline(on)
++template <class T> void CArray<T>::DeallocateUnusedMemory()
++{
++    if (this->capacity() > this->size()) {
++        CArray<T> temp;
++        temp.reserve(this->size());
++        temp.insert(temp.begin(), this->begin(), this->end());
++        DeallocateMemory();
++        this->swap(temp);
++    }
++}
++template void CArray<std::pair<unsigned long, long> >::DeallocateUnusedMemory();
+diff --git a/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp b/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
+index 84d9c756db..bdb8eb5f2d 100644
+--- a/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
++++ b/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
+@@ -1,4 +1,5 @@
+ // CClassFactory::~CClassFactory() -- store the vtable, destroy ClassList, destroy and free the ClassTypeInfo vector, then ~CBaseClassNonCopyable
++// Leaf: ??1CClassFactory@@MAE@XZ
+ // Retail 0x00A37360, 60 bytes. Stores the CClassFactory vtable 0x0129CF70 (rtti-vtables: CClassFactory
+ // slot 0 = 0x00A38080); reached from the deleting destructor at 0x00A175A0 and a jump at 0x00523535
+ // (ICF-shared bodies); the manifest label "CTCInventoryItem::OnDie" is propagated.
+@@ -9,48 +10,14 @@
+ // by const reference -- homed in the high byte of the `push ecx` frame slot, `lea eax,[esp+7]`), then
+ // `free` 0x00BFEA14 of the block under a null test; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (not a tail jump:
+ // the frame slot is popped after it).
+-// Leaf: ??1CClassFactory@@UAE@XZ
+-
+ #define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-
+-struct SScalarTag {
+-    SScalarTag() { }
+-};
+-
+-class CClassTypeInfo;
+-void __fastcall _Destroy_range(CClassTypeInfo* first, CClassTypeInfo* last, const SScalarTag& tag);   // 0x00A37AF0
+-
+-struct SClassTypeInfoVector {
+-    CClassTypeInfo* _M_start;
+-    CClassTypeInfo* _M_finish;
+-    CClassTypeInfo* _M_end_of_storage;
+-    ~SClassTypeInfoVector()
+-    {
+-        _Destroy_range(_M_start, _M_finish, SScalarTag());
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-class CClass;
+-
+-struct CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-};
+-
+-class CClassFactory : public CBaseClassNonCopyable { public:                     // vtable 0x0129CF70
+-    SClassTypeInfoVector ClassTypeInfo;            // +0x04
+-    unsigned long MaxClassTypeID;                  // +0x10
+-    unsigned long NoAllocatedClasses;              // +0x14
+-    std::list<CClass*> ClassList;                  // +0x18, ~_List_base 0x00A376A0
+-    virtual void v00();
+-    ~CClassFactory();
+-};
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL           // 0x00A37AF0
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CCLASSFACTORY_CLASSLIST
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CClassFactory.h"
+ 
+ CClassFactory::~CClassFactory()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp b/rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp
+index 8602046cfd..30de4509d9 100644
+--- a/rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp
++++ b/rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp
+@@ -1,14 +1,9 @@
+ // CClassFactory::`scalar deleting destructor'(unsigned int flags) -- destroy the class list and the class-type table, run the CBaseClassNonCopyable destructor, free when flags & 1
+-// Leaf: ??_GCClassFactory@@
+-// Naming wave 26 (family cti, chunk 694 decision 2): CClassTypeInfo::AllocFunc is CClass* (__fastcall*)() (FableWin.pdb
+-//   ??0CClassTypeInit@@QAE@JP6IPAVCClass@@XZ_NABVCCharString@@@Z); was __cdecl.
++// Leaf: ??_GCClassFactory@@MAEPAXI@Z
+ // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+ // Retail: Fable.exe @ 0x00A38080, 78 bytes (+ int3 padding), thiscall `ret 4`. Slot 0 of the CClassFactory vtable
+ //   0x0129CF70 (rtti-vtables.tsv; the only reference to the function).
+-// Callees: list<CClass*>::~list 0x00A376A0, __destroy_aux<CClassTypeInfo*> 0x00A37AF0 (landed separately; given its real
+-//   body here as a same-TU noinline function so the empty __false_type temporary shares the LIVE flags slot, as
+-//   retail's `lea eax,[esp+8] ; push eax`), free 0x00BFEA14, CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300,
+-//   operator delete 0x00BFE9BC.
++// Callees: list<CClass*>::~list 0x00A376A0, __destroy_aux<CClassTypeInfo*> 0x00A37AF0, free 0x00BFEA14, ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+ // Label: catalog "CGuiControlTreePane_Destructor" is a fold label.
+ // Layout: as the landed constructor 0x00A373B0 (FableWin.pdb names at the retail offsets): ClassTypeInfo +0x04 (12-byte
+ //   STLport vector), MaxClassTypeID +0x10, NoAllocatedClasses +0x14, ClassList +0x18 (4-byte STLport list).
+@@ -16,149 +11,5 @@
+ //   inlined into the vtable's `??_G` (an in-class `{ }` definition left every member destructor out of line there); members die in reverse order
+ //   (ClassList through its out-of-line destructor, then the vector: _Destroy over [start, finish) and the
+ //   null-tested free of the block), then the base destructor, then the flags test and operator delete.
+-
+-extern "C" void* __cdecl malloc(unsigned int size);         // MSVCR71 import thunk 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                   // MSVCR71 import thunk 0x00BFEA14
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-
+-class CClass;
+-
+-class CCharString {
+-public:
+-    void* PStringData;                                      // +0x00
+-    CCharString();                                          // 0x0099E4B0
+-    ~CCharString();                                         // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
+-};
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    template <class _Tp1> allocator(const allocator<_Tp1>&) { }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;    // retail list = the sentinel pointer only
+-    _List_base(const _Alloc& __a) : _M_node(allocator<_Node>(__a), (_Node*)0)
+-    {
+-        _Node* __n = (_Node*)malloc(sizeof(_Node));
+-        __n->_M_next = __n;
+-        __n->_M_prev = __n;
+-        _M_node._M_data = __n;
+-    }
+-    ~_List_base();                                          // 0x00A376A0 (out of line: clear + free the sentinel)
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    list() : _List_base<_Tp, _Alloc>(_Alloc()) { }
+-    list<_Tp, _Alloc>& operator=(const list<_Tp, _Alloc>& __x);   // 0x00A37940
+-};
+-}
+-
+-typedef CClass* (__fastcall* ClassAllocFunc)();
+-
+-// Retail layout (20 bytes; Ego_r's is 28 because its std::list is 12 bytes), as the landed constructor 0x00A37880.
+-class CClassTypeInfo {
+-public:
+-    std::list<CClass*> TypeList;                           // +0x00
+-    unsigned long       NoAllocated;                        // +0x04
+-    bool                Used;                               // +0x08
+-    bool                Local;                              // +0x09
+-    ClassAllocFunc      AllocFunc;                          // +0x0C
+-    CCharString         Name;                               // +0x10
+-    CClassTypeInfo()
+-        : TypeList()
+-        , Name()
+-    {
+-        Used = false;
+-        NoAllocated = 0;
+-        Local = false;
+-        AllocFunc = 0;
+-    }
+-};
+-
+-void __cdecl operator delete(void* block);                   // MSVCR71 import thunk 0x00BFE9BC
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-public:
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-    protected:
+-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
+-    public:
+-};
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-
+-#pragma auto_inline(off)
+-// 0x00A37AF0 (separate row; same-TU body so the empty tag can share the live flags slot)
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-#pragma auto_inline(on)
+-
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+-{
+-    __destroy_aux(__first, __last, __false_type());
+-}
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _Tp* _M_end_of_storage;                                 // +0x08
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~vector()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-    void resize(unsigned int __new_size);                   // 0x00A38150
+-};
+-}
+-
+-class CClassFactory : public CBaseClassNonCopyable {        // vtable 0x0129CF70
+-protected:
+-    CClassFactory(unsigned char maxClassTypeID);            // 0x00A373B0 (defined below: emits the vtable and ??_G)
+-    virtual ~CClassFactory();
+-    std::vector<CClassTypeInfo> ClassTypeInfo;             // +0x04
+-    unsigned long                MaxClassTypeID;            // +0x10
+-    unsigned long                NoAllocatedClasses;        // +0x14
+-    std::list<CClass*>          ClassList;                 // +0x18
+-};
+-
+-CClassFactory::~CClassFactory()
+-{
+-}
+-
+-CClassFactory::CClassFactory(unsigned char maxClassTypeID)
+-    : MaxClassTypeID(maxClassTypeID)
+-{
+-    NoAllocatedClasses = 0;
+-    ClassTypeInfo.resize(MaxClassTypeID);
+-}
+\ No newline at end of file
++// B_HOTNAMES_2 (2026-12-23): the destructor is in the file of 0x00A37360, whose object holds this function too; the row is that file. Bytes unchanged.
++#include "../src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CVectorMapunsignedlongC3DHelperPoint_Insert_00a34950.cpp b/rebuild/src/compiled/00/a3/CVectorMapunsignedlongC3DHelperPoint_Insert_00a34950.cpp
+index 4aae2e88e6..b118437409 100644
+--- a/rebuild/src/compiled/00/a3/CVectorMapunsignedlongC3DHelperPoint_Insert_00a34950.cpp
++++ b/rebuild/src/compiled/00/a3/CVectorMapunsignedlongC3DHelperPoint_Insert_00a34950.cpp
+@@ -1,5 +1,5 @@
+ // CVectorMap<unsigned long,C3DHelperPoint>::Insert(const pair<unsigned long, C3DHelperPoint>& x) -- append a (key, helper point) entry to the mesh-stats helper-point map and mark it dirty (unsorted)
+-// Leaf: ?Insert@?$CVectorMap@
++// Leaf: ?Insert@?$CVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QAEXABU?$pair@KVC3DHelperPoint@@@std@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A34950, 89 bytes (+ int3 padding), thiscall `ret 4`.
+ // Identity: Ego_r.pdb `?Insert@?$CVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QAEXABU?$pair@
+@@ -11,59 +11,12 @@
+ // Shape: STLport `push_back(x)` -- `if (_M_finish != _M_end_of_storage) { _Construct(_M_finish, x); ++_M_finish; } else
+ //   _M_insert_overflow(_M_finish, x, _IsPODType(), 1UL, true);` (placement new's null test, the pair's memberwise copy,
+ //   the __false_type temporary homed in the dead x slot) -- then `Dirty = true` on both paths.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-#include "engine/C3DVector.h"
+-
+-class C3DHelperPoint { public:                                // 16 bytes (Ego_r.pdb)
+-    C3DVector Position;                                // +0x00
+-    long      BoneIndex;                               // +0x0c
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                       // +0x00
+-    T* _M_finish;                                      // +0x04
+-    T* _M_end_of_storage;                              // +0x08
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00A33D90
+-    void push_back(const T& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            _Construct(_M_finish, x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
+-    }
+-};
+-
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
+-public:
+-    C    Compare;                                      // +0x0c
+-    bool Dirty;                                        // +0x0d
+-    void Insert(const std::pair<K, V>& x)
+-    {
+-        push_back(x);
+-        Dirty = true;
+-    }
+-};
+-
+-template void CVectorMap<unsigned long, C3DHelperPoint, CKeyPairCompareLess<unsigned long, C3DHelperPoint> >::Insert(const std::pair<unsigned long, C3DHelperPoint>& x);
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY               // 0x00A33D90
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VECTOR_PUSHBACK
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++#include "engine/CVectorMap.h"
++template void CVectorMap<unsigned long, C3DHelperPoint, CKeyPairCompareLess<unsigned long, C3DHelperPoint> >::Insert(const std::pair<unsigned long, C3DHelperPoint>&);
+diff --git a/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp b/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp
+index 8384570407..b835b5450f 100644
+--- a/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp
++++ b/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp
+@@ -1,48 +1,11 @@
+-// std::__copy(C3DGeneratorObject* first, C3DGeneratorObject* last, C3DGeneratorObject* result, const random_access_iterator_tag&, int*) -- assign [first, last) element by element onto result (counted loop), return the end of the destination
+-// Leaf: __copy
++// std::__copy for C3DGeneratorObject -- STLport 4.6
++// Leaf: ??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32170, 103 bytes (+ int3 padding), `ret 0Ch` (__fastcall: first in ecx,
+-//   last in edx, result, the tag reference and the distance pointer on the stack).
+-// Identity: called by the landed C3DMeshStats::InitialiseMeshGenerators 0x00A2EC40 (the inlined vector erase) which names it
+-//   the SGI counted copy over C3DGeneratorObject; the catalog's "_Copy_impl<CActionInputControl*,...>" is propagated.
+ //   Callee: CCharString::operator=(const CCharString&) @ 0x0099EFB0.
+-// Element: C3DGeneratorObject (64 bytes, see 0x00A31EC0; implicit assignment = 13-dword `rep movsd` + string assignment +
+-//   dword + byte).
+-// Shape: SGI `for (Distance n = last - first; n > 0; --n) { *result = *first; ++first; ++result; } return result;` -- a
+-//   signed count (`sar edx,6 ; jle`) spilled to the dead tag-argument slot, the early exit returning result unchanged.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CMatrix3x4 { public: float M[12]; };
+-
+-class C3DDummyObject {                                  // 0x34 bytes (Ego_r.pdb)
+-public:
+-    CMatrix3x4 Transform;                               // +0x00
+-    long       BoneIndex;                               // +0x30
+-};
+-
+-class C3DGeneratorObject : public C3DDummyObject {      // 64 bytes; PDB ctor C3DGeneratorObject(const C3DDummyObject&, bool, const CCharString&, unsigned long)
+-public:
+-    CCharString   ObjectName;                           // +0x34
+-    unsigned long BankIndex;                            // +0x38
+-    bool          UseLocalOrigin;                       // +0x3c
+-};
+-
+-namespace std {
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-C3DGeneratorObject* __fastcall __copy(C3DGeneratorObject* first, C3DGeneratorObject* last, C3DGeneratorObject* result,
+-                                      const random_access_iterator_tag&, int*)
+-{
+-    for (int n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+-
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DGeneratorObject.h"
++template C3DGeneratorObject* __fastcall std::__copy(C3DGeneratorObject*, C3DGeneratorObject*, C3DGeneratorObject*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp
+index ca2d8b13db..3ec5f7362a 100644
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a32020.cpp
+@@ -1,5 +1,5 @@
+ // std::__uninitialized_fill_n(pair<unsigned long, C3DHelperPoint>* first, unsigned int n, const pair<unsigned long, C3DHelperPoint>& x, const __false_type&) -- copy-construct n copies of x into raw storage at first, return the end of the copies
+-// Leaf: __uninitialized_fill_n
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@KVC3DHelperPoint@@@std@@IU12@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32020, 61 bytes (+ int3 padding), `ret 8` (__fastcall: first in ecx, n in
+ //   edx, x and the tag reference on the stack). No callees.
+ // Identity: the vector<pair<unsigned long, C3DHelperPoint> > fill helper called by its _M_insert_overflow 0x00A33D90; the
+@@ -9,33 +9,10 @@
+ //   new's null test, and the pair's memberwise copy (key + four words; STLport's explicit pair copy constructor over a
+ //   second with a memberwise user copy constructor, the landed 0x00A33780 model) through a strength-reduced second
+ //   pointer (`lea esi,[eax+0Ch]`).
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace std {
+-
+-struct SRecordInfo {                                   // C3DHelperPoint as words (16 bytes)
+-    unsigned long m_a, m_b, m_c, m_d;
+-    SRecordInfo(const SRecordInfo& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c), m_d(o.m_d) { }
+-};
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-
+-typedef pair<unsigned long, SRecordInfo> TEntry;       // 20 bytes
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-TEntry* __fastcall __uninitialized_fill_n(TEntry* first, unsigned int n, const TEntry& x, const __false_type&)
+-{
+-    TEntry* cur = first;
+-    for (; n > 0; --n, ++cur)
+-        _Construct(&*cur, x);
+-    return cur;
+-}
+-
+-}
+\ No newline at end of file
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++typedef std::pair<unsigned long, C3DHelperPoint> Entry;
++template Entry* __fastcall std::__uninitialized_fill_n(Entry*, unsigned int, const Entry&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a3/STLvector_pushback_00a3d380.cpp b/rebuild/src/compiled/00/a3/STLvector_pushback_00a3d380.cpp
+index 14330d07a0..5cae0da500 100644
+--- a/rebuild/src/compiled/00/a3/STLvector_pushback_00a3d380.cpp
++++ b/rebuild/src/compiled/00/a3/STLvector_pushback_00a3d380.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::push_back(const C3DAnimationStateAlpha& x) -- STLport vector<C3DAnimationStateAlpha>::push_back: copy-construct at _M_finish, or grow through _M_insert_overflow
+-// Leaf: ?push_back@
++// Leaf: ?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z
+ // Retail: Fable.exe @ 0x00A3D380, 90 bytes (+ int3 padding), thiscall `ret 4`.
+ // Caller: 0x00A3C323 in C3DAnimationBlendState::CSharedData's AddCombinationBlend path (the combination-blend vector).
+ // Callee: vector<C3DAnimationStateAlpha>::_M_insert_overflow @ 0x00A3D060 -- given a same-TU noinline STAND-IN body here
+@@ -9,70 +9,15 @@
+ // Shape: STLport 4.6 `if (_M_finish != _M_end_of_storage) { _Construct(_M_finish, x); ++_M_finish; } else
+ //   _M_insert_overflow(_M_finish, x, _IsPODType(), 1UL, true);` -- the implicit copy constructor inline (three vtable
+ //   stores), `add dword [ecx+4],14h`.
+-
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-
+-// Local polymorphic model (engine/C3DAnimationStateAlpha.h flattens the vptr into a data member, which cannot produce
+-// the per-level vtable stores of the implicit copy constructor). Layout per Ego_r.pdb: CIVCountedPointeeBase is
+-// {vptr, IVRefCount} (8 bytes), C3DAnimationState adds AnimationIndex +0x08 / AnimationTime +0x0C, and
+-// C3DAnimationStateAlpha adds AlphaWeight +0x10 (0x14 bytes). Copy constructor and assignment are implicit: the copy
+-// stores the three vtables 0x012354D0 / 0x01249F50 / 0x01265128 in base-to-derived order, the assignment skips them.
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase();                       // slot 0
+-    unsigned long IVRefCount;                               // +0x04
+-};
+-
+-class C3DAnimationState : public CIVCountedPointeeBase {    // vtable 0x01249F50
+-public:
+-    virtual ~C3DAnimationState();
+-    virtual long GetType() const;
+-    virtual void Validate();
+-    long  AnimationIndex;                                   // +0x08
+-    float AnimationTime;                                    // +0x0C
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {   // vtable 0x01265128, sizeof 0x14
+-public:
+-    virtual long GetType() const;                           // 0x0070FE20
+-    virtual void Validate();                                // 0x00A3BE20
+-    float AlphaWeight;                                      // +0x10
+-};
+-
+-extern "C" void* __cdecl malloc(unsigned int size);         // MSVCR71 import thunk 0x00BFEA0E
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _Tp* _M_end_of_storage;                                 // +0x08
+-#pragma auto_inline(off)
+-    // 0x00A3D060 (separate function; same-TU stand-in so the empty tag can share x's slot)
+-    __declspec(noinline) void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend)
+-    {
+-        if (__atend && __fill_len == 1 && __position == _M_finish)
+-            _Construct(_M_start, __x);
+-    }
+-#pragma auto_inline(on)
+-    void push_back(const _Tp& __x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            _Construct(_M_finish, __x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, __x, __false_type(), 1UL, true);
+-    }
+-};
+-}
+-
+-template void std::vector<C3DAnimationStateAlpha>::push_back(const C3DAnimationStateAlpha&);
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY               // 0x00A3D060
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATE_ORIGINAL_CTORS_PASS23
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32          // the class overrides GetType and Validate
++#include "stlport/fable_containers.h"
++#include "engine/C3DAnimationStateAlpha.h"
++template void std::vector<C3DAnimationStateAlpha>::push_back(const C3DAnimationStateAlpha&);
+diff --git a/rebuild/src/compiled/00/a3/STLvectorpairunsignedlongC3DHelperPoint_Minsertoverflow_00a33d90.cpp b/rebuild/src/compiled/00/a3/STLvectorpairunsignedlongC3DHelperPoint_Minsertoverflow_00a33d90.cpp
+index f3dcfbb33a..8378b5f7c2 100644
+--- a/rebuild/src/compiled/00/a3/STLvectorpairunsignedlongC3DHelperPoint_Minsertoverflow_00a33d90.cpp
++++ b/rebuild/src/compiled/00/a3/STLvectorpairunsignedlongC3DHelperPoint_Minsertoverflow_00a33d90.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<pair<unsigned long,C3DHelperPoint> >::_M_insert_overflow(pair<unsigned long, C3DHelperPoint>* position, const pair<unsigned long, C3DHelperPoint>& x, const __false_type&, unsigned int fill_len, bool atend) -- grow the helper-point vector: allocate max(2*size, size+fill_len) slots, copy the head, fill_len copies of x and (unless appending) the tail, free the old block
+-// Leaf: _M_insert_overflow
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@V?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33D90, 232 bytes (+ int3 padding), thiscall `ret 14h`.
+ // Identity: the regrowth of CVectorMap<unsigned long, C3DHelperPoint> (C3DMeshStats::HelperPoints); called by its Insert
+@@ -16,101 +16,11 @@
+ //   carry same-TU `__declspec(noinline)` bodies that never touch the tag, so VC7.1 homes all three `__false_type()`
+ //   temporaries on the live `atend` slot (the landed 0x00569E30 / GOTCHAS 0x4ADB50 lever); only _M_insert_overflow is
+ //   graded.
+-#include <stdlib.h>
+-
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-#include "engine/C3DVector.h"
+-
+-class C3DHelperPoint { public:                                // 16 bytes (Ego_r.pdb)
+-    C3DVector Position;                                // +0x00
+-    long      BoneIndex;                               // +0x0c
+-};
+-
+-namespace std {
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& p) : first(p.first), second(p.second) { }
+-};
+-
+-template <class T> inline const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+-
+-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class ForwardIter> inline void _Destroy(ForwardIter first, ForwardIter last)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-
+-template <class InputIter, class ForwardIter>
+-__declspec(noinline) ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result,
+-                                                                 const __false_type&)
+-{                                                                                      // 0x00A31FD0
+-    ForwardIter cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
+-    return cur;
+-}
+-template <class ForwardIter, class Size, class T>
+-__declspec(noinline) ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+-{                                                                                      // 0x00A32020
+-    ForwardIter cur = first;
+-    for (; n > 0; --n, ++cur)
+-        _Construct(&*cur, x);
+-    return cur;
+-}
+-
+-template <class T> class allocator {
+-public:
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
+-};
+-
+-template <class T> class vector {
+-public:
+-    T*           _M_start;                             // +0x00
+-    T*           _M_finish;                            // +0x04
+-    T*           _M_end_of_storage;                    // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-    void _M_clear()
+-    {
+-        _Destroy(_M_start, _M_finish);
+-        allocator<T>().deallocate(_M_start, _M_end_of_storage - _M_start);
+-    }
+-    void _M_set(T* s, T* f, T* e)
+-    {
+-        _M_start = s;
+-        _M_finish = f;
+-        _M_end_of_storage = e;
+-    }
+-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);
+-};
+-
+-template <class T>
+-void vector<T>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
+-{
+-    const unsigned int old_size = size();
+-    const unsigned int len = old_size + (max)(old_size, fill_len);
+-    T* new_start = allocator<T>().allocate(len);
+-    T* new_finish = new_start;
+-    new_finish = __uninitialized_copy(_M_start, position, new_start, __false_type());
+-    if (fill_len == 1) {
+-        _Construct(new_finish, x);
+-        ++new_finish;
+-    }
+-    else
+-        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
+-    if (!atend)
+-        new_finish = __uninitialized_copy(position, _M_finish, new_finish, __false_type());
+-    _M_clear();
+-    _M_set(new_start, new_finish, new_start + len);
+-}
+-
+-template class vector<pair<unsigned long, C3DHelperPoint> >;
+-
+-}
+\ No newline at end of file
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY                          // 0x00A31FD0
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N                        // 0x00A32020
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++typedef std::pair<unsigned long, C3DHelperPoint> Entry;
++template void std::vector<Entry>::_M_insert_overflow(Entry*, const Entry&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/a3/std_copy_00a39460.cpp b/rebuild/src/compiled/00/a3/std_copy_00a39460.cpp
+index 644a937d6e..ddb165ccd2 100644
+--- a/rebuild/src/compiled/00/a3/std_copy_00a39460.cpp
++++ b/rebuild/src/compiled/00/a3/std_copy_00a39460.cpp
+@@ -1,6 +1,6 @@
+ // std::copy(Input first, Input last, Output result) -- copy the record range forwards.
+-// Leaf: ??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z
+-// Identity: probable function spelling; proven pair<unsigned long,long> from CCRCSymbolMap::SLONGMap. Own range-insert0xA39610 passes exactly three arguments at0xA3969D/F9; ret4 excludes the four-argument __copy_ptrs helper. Const input from source range.
++// Leaf: ??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z
++// Identity: probable function spelling; proven pair<unsigned long,long> from CCRCSymbolMap::SLONGMap. Own range-insert0xA39610 passes exactly three arguments at0xA3969D/F9; ret4 excludes the four-argument __copy_ptrs helper. The input iterator is the plain pair*, as the landed 0xA39610 passes it: its callers insert from a non-const vector and every copy in it goes through the one COMDAT 0x9B25C0.
+ #include "fable_compiler.h"
+ #ifndef _MSC_VER
+ #define __fastcall
+@@ -21,6 +21,6 @@ template<class Input,class Output> Output __fastcall __copy_ptrs(Input first,Inp
+ }
+ 
+ typedef std::pair<unsigned long,long> Element;
+-template Element* __fastcall std::__copy_ptrs<const Element*,Element*>(const Element*,const Element*,Element*,const std::__false_type&);
++template Element* __fastcall std::__copy_ptrs<Element*,Element*>(Element*,Element*,Element*,const std::__false_type&);
+ namespace std { template<class Input,class Output> Output __fastcall copy(Input first,Input last,Output result) { return __copy_ptrs(first,last,result,__false_type()); } }
+-template Element* __fastcall std::copy<const Element*,Element*>(const Element*,const Element*,Element*);
+\ No newline at end of file
++template Element* __fastcall std::copy<Element*,Element*>(Element*,Element*,Element*);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp b/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp
+index af16ec1281..71d248d129 100644
+--- a/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp
++++ b/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp
+@@ -1,66 +1,13 @@
+-// std::__destroy_aux(SListRecord* first, SListRecord* last, const __false_type&) -- destroy a range of 20-byte {list<POD>, three words, CCharString} records
++// std::__destroy_aux for CClassTypeInfo -- STLport 4.6
++// Leaf: ??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A37AF0, length 88 bytes (padded to 96).
+-// Leaf: __destroy_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The stride is 0x14; the
+-// inlined element destructor destroys a CCharString at +0x10 and then an STLport list at +0x00 (inline clear(): walk
+-// from the sentinel's next, advance before freeing each node, re-point the sentinel at itself, then free the sentinel
+ // under a null test). The list holds a trivially destructible type (no per-node destructor). Nine callers
+-// (0x00A3737D CTCInventoryItem::OnDie area ...); the record class is not identified, so it is modelled as SListRecord.
+-// Convention: LTCG register form -- first in ecx, last in edx, the tag pointer on the stack (`ret 4`).
+ // Callees: CCharString::~CCharString @ 0x0099EAE0, free @ 0x00BFEA14 (nodes and sentinel).
+-// Shape: the STLport _List_base (sentinel in an _STLP_alloc_proxy) with clear() inline in ~_List_base; the sentinel
+-// member is re-read after every free (the call may alias it).
+-extern "C" void __cdecl free(void* p);      // 0x00BFEA14
+-class CCharString { public:
+-    void* m_pData;
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-namespace std {
+-struct __false_type { };
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class T> struct _List_node : _List_node_base {
+-    T _M_data;
+-};
+-template <class T> struct allocator {
+-    void deallocate(T* p, unsigned int) { if (p) free(p); }
+-};
+-template <class T, class A> struct _STLP_alloc_proxy : A {
+-    T _M_data;
+-};
+-template <class T> struct _List_base {
+-    _STLP_alloc_proxy<_List_node<T>*, allocator<_List_node<T> > > _M_node;
+-    void clear()
+-    {
+-        _List_node<T>* cur = (_List_node<T>*)_M_node._M_data->_M_next;
+-        while (cur != _M_node._M_data) {
+-            _List_node<T>* tmp = cur;
+-            cur = (_List_node<T>*)cur->_M_next;
+-            _M_node.deallocate(tmp, 1);
+-        }
+-        _M_node._M_data->_M_next = _M_node._M_data;
+-        _M_node._M_data->_M_prev = _M_node._M_data;
+-    }
+-    ~_List_base()
+-    {
+-        clear();
+-        _M_node.deallocate(_M_node._M_data, 1);
+-    }
+-};
+-template <class T> struct list : _List_base<T> { };
+-}
+-struct SListRecord {                        // 20-byte element
+-    std::list<long> m_items;                // +0x00
+-    long m_values[3];                       // +0x04
+-    CCharString m_name;                     // +0x10
+-};
+-namespace std {
+-void __fastcall __destroy_aux(SListRecord* first, SListRecord* last, const __false_type&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CClassTypeInfo.h"
++template void __fastcall std::__destroy_aux(CClassTypeInfo*, CClassTypeInfo*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a3/stdvectorC3DGeneratorObject_erase_00a33510.cpp b/rebuild/src/compiled/00/a3/stdvectorC3DGeneratorObject_erase_00a33510.cpp
+index 1a22479cfc..60fc6b8ab9 100644
+--- a/rebuild/src/compiled/00/a3/stdvectorC3DGeneratorObject_erase_00a33510.cpp
++++ b/rebuild/src/compiled/00/a3/stdvectorC3DGeneratorObject_erase_00a33510.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<C3DGeneratorObject>::erase(iterator first, iterator last) -- STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, destroy each vacated element, set finish to the copy's end, return first
+-// Leaf: ?erase@?$vector@VC3DGeneratorObject@@
++// Leaf: ?erase@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@PAV3@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A33510, 77 bytes, thiscall, `ret 8`, returns first.
+ // Identity (proven): bound ?erase@?$vector@VC3DGeneratorObject@@@std@@...@Z; the landed vector<C3DGeneratorObject>::resize 0x00A34DF0 names this callee; __copy 0x00A32170 is the landed C3DGeneratorObject copy; Ego_r.pdb C3DGeneratorObject is 64 bytes with CCharString ObjectName at +52.
+ // Callees: std::__copy<C3DGeneratorObject*> 0x00A32170 (landed), CCharString::~CCharString 0x0099EAE0 at +0x34 (ObjectName).
+@@ -7,76 +7,10 @@
+ //   _TrivialAss()); _Destroy(__i, _M_finish); _M_finish = __i; return __first;` -- __copy is the /Gr `__fastcall` out-of-line
+ //   template (last in ecx, finish in edx; first, the tag reference in a dead argument slot and `(ptrdiff_t*)0` on the stack),
+ //   then the __destroy_aux loop of direct destructor calls (0x40-byte stride). The landed H009 erase 0x00AD7C20 model.
+-#include <stddef.h>
+-class CCharString {
+-public:
+-    void* PData;                                         // +0x00
+-    const CCharString& operator=(const CCharString& other);    // 0x0099EFB0
+-    ~CCharString();                                      // 0x0099EAE0
+-};
+-class C3DGeneratorObject {                               // Ego_r.pdb, 64 bytes
+-public:
+-    unsigned char _body[0x34];                           // +0x00 .. +0x33 (not touched here)
+-    CCharString ObjectName;                              // +0x34
+-    unsigned long BankIndex;                             // +0x38
+-    bool UseLocalOrigin;                                 // +0x3C
+-    C3DGeneratorObject& operator=(const C3DGeneratorObject& other);
+-};
+-typedef C3DGeneratorObject _Elem;
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-public:
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x00A32170 (same-TU body)
+-__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-template <class _Tp>
+-inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+-}
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef __false_type _TrivialAss;
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        pointer __i = __copy_ptrs(__last, this->_M_finish, __first, _TrivialAss());
+-        _Destroy(__i, this->_M_finish);
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-};
+-template vector<_Elem>::iterator vector<_Elem>::erase(vector<_Elem>::iterator, vector<_Elem>::iterator);
+-} // namespace std
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DGeneratorObject.h"
++template C3DGeneratorObject* std::vector<C3DGeneratorObject>::erase(C3DGeneratorObject*, C3DGeneratorObject*);
+diff --git a/rebuild/src/compiled/00/a3/stdvector_Mrangeinsert_00a39610.cpp b/rebuild/src/compiled/00/a3/stdvector_Mrangeinsert_00a39610.cpp
+index f82fc86c98..f9836aa2a3 100644
+--- a/rebuild/src/compiled/00/a3/stdvector_Mrangeinsert_00a39610.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Mrangeinsert_00a39610.cpp
+@@ -47,6 +47,31 @@ template <class _ForwardIterator>
+ inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }
+ 
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++// STLport 4.6 _algobase.h: copy -> __copy_ptrs -> __copy(random_access_iterator_tag), all three expanded in 0x00A39460.
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
++                                     const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n) {
++        *__result = *__first;
++        ++__first;
++        ++__result;
++    }
++    return __result;
++}
++template <class _InputIter, class _OutputIter>
++FABLE_FORCEINLINE _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
++{
++    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
++FABLE_FORCEINLINE _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
++                                                     const random_access_iterator_tag&, _Distance*)
++{
++    for (_Distance __n = __last - __first; __n > 0; --__n)
++        *--__result = *--__last;
++    return __result;
++}
+ #pragma auto_inline(off)
+ template <class _InputIter, class _ForwardIter>
+ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+@@ -61,19 +86,12 @@ template <class _InputIter, class _OutputIter>
+ __declspec(noinline) _OutputIter __fastcall __copy_backward_ptrs(_InputIter __first, _InputIter __last,
+                                                                  _OutputIter __result, const __false_type&)
+ {                                                                                   // 0x009B3100
+-    for (int __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+ }
+ template <class _InputIter, class _OutputIter>
+ __declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+ {                                                                                   // 0x00A39460
+-    for (int __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
++    return __copy_ptrs(__first, __last, __result, __false_type());
+ }
+ #pragma auto_inline(on)
+ 
+diff --git a/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp b/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp
+index 2fdb9c41bc..64b00b9750 100644
+--- a/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp
++++ b/rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp
+@@ -1,5 +1,5 @@
+ // _global::UninitFillN_SPairCharStringLongCountedPointer_00a49c10(SPairCharStringLongCountedPointer* first, unsigned long count, const SPairCharStringLongCountedPointer& value, CRetailAllocator) -- placement-copy `count` {CCharString, long, CCountedPointer} records, return the advanced pointer
+-// Leaf: UninitFillN_SPairCharStringLongCountedPointer_00a49c10
++// Leaf: ??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A49C10, 66 bytes (+14 int3 pad). Callee: CCharString copy ctor 0x0099EC30.
+ //
+ // Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; push edi ; mov edi,[value] ;
+@@ -12,38 +12,16 @@
+ // 16-byte record: a CCharString (out-of-line copy constructor), a 4-byte scalar and a
+ // CCountedPointer (Data, Info; Info->RefCount bumped when present). The only caller is the
+ // manifest's Vector_Reallocate_CCharString_CountedPointer (0x00A4AC60).
+-#include <new>
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const CCharString& other);       // 0x0099EC30
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++class CSpeechFrame;
++class CLipSyncPhonemeSample {                          // Ego_r.pdb, 16 bytes
++public:
++    CCharString                   Symbol;              // +0x00
++    unsigned long                 ID;                  // +0x04
++    CCountedPointer<CSpeechFrame> SampleFrame;         // +0x08
+ };
+-
+-class CCPPointerInfo { public:
+-    unsigned long RefCount;                       // +0
+-};
+-
+-struct CCountedPointer {
+-    void* Data;                                   // +0
+-    CCPPointerInfo* Info;                         // +4
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->RefCount;
+-    }
+-};
+-
+-struct SPairCharStringLongCountedPointer {
+-    CCharString m_name;                           // +0
+-    unsigned long m_value;                        // +4
+-    CCountedPointer m_pointer;                    // +8
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairCharStringLongCountedPointer* __fastcall UninitFillN_SPairCharStringLongCountedPointer_00a49c10(SPairCharStringLongCountedPointer* first, unsigned long count, const SPairCharStringLongCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairCharStringLongCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++template CLipSyncPhonemeSample* __fastcall std::__uninitialized_fill_n(CLipSyncPhonemeSample*, unsigned int, const CLipSyncPhonemeSample&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncFrameDataCLipSyncFrameData_00a4aa10.cpp b/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncFrameDataCLipSyncFrameData_00a4aa10.cpp
+index fc76c0d8f4..d51544ec96 100644
+--- a/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncFrameDataCLipSyncFrameData_00a4aa10.cpp
++++ b/rebuild/src/compiled/00/a4/std_uninitializedcopyCLipSyncFrameDataCLipSyncFrameData_00a4aa10.cpp
+@@ -4,10 +4,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4AA10, 46 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 8`.
+ // Identity: caller 00a4af00 std::vector<CLipSyncFrameData, std::allocator<CLipSyncFrameData>>::_M_insert_overflow; caller 00a4b020 std::vector<CLipSyncFrameData, std::allocator<CLipSyncFrameData>>::_M_fill_insert; caller 00a4b020 std::vector<CLipSyncFrameData, std::allocator<CLipSyncFrameData>>::_M_fill_insert; binder ??$__uninitialized_copy@PAVCLipSyncFrameData@@PAV1@@std@@YIPAVCLipSyncFrameData@@PAV1@00ABU__false_type@0@@Z
+ // Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over CLipSyncFrameData.
+-#include "stlport/fable_containers.h"
+-class CLipSyncFrameData {
+-public:
+-    unsigned char _body[0xc];
+-    CLipSyncFrameData(const CLipSyncFrameData& other);           // 0x00A49C60
+-};
+-template CLipSyncFrameData* std::__uninitialized_copy<CLipSyncFrameData*,CLipSyncFrameData* >(CLipSyncFrameData*, CLipSyncFrameData*, CLipSyncFrameData*, std::__false_type const&);
++// Pick-any: ??0CLipSyncFrameData@@QAE@ABV0@@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x00A495F0's copy; a shared header emits it.
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY                  // 0x00A49C60
++#include "engine/CLipSyncFrameData.h"
++template CLipSyncFrameData* std::__uninitialized_copy<CLipSyncFrameData*,CLipSyncFrameData* >(CLipSyncFrameData*, CLipSyncFrameData*, CLipSyncFrameData*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/a4/std_uninitializedfillnCLipSyncFrameDataunsignedintCLipSyncFrameData_00a4aa70.cpp b/rebuild/src/compiled/00/a4/std_uninitializedfillnCLipSyncFrameDataunsignedintCLipSyncFrameData_00a4aa70.cpp
+index d97c45110e..0010bef324 100644
+--- a/rebuild/src/compiled/00/a4/std_uninitializedfillnCLipSyncFrameDataunsignedintCLipSyncFrameData_00a4aa70.cpp
++++ b/rebuild/src/compiled/00/a4/std_uninitializedfillnCLipSyncFrameDataunsignedintCLipSyncFrameData_00a4aa70.cpp
+@@ -4,10 +4,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4AA70, 42 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 4`.
+ // Identity: caller 00a4b020 std::vector<CLipSyncFrameData, std::allocator<CLipSyncFrameData>>::_M_fill_insert; binder ??$uninitialized_fill_n@PAVCLipSyncFrameData@@IV1@@std@@YIPAVCLipSyncFrameData@@PAV1@IABV1@@Z
+ // Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over CLipSyncFrameData.
+-#include "stlport/fable_containers.h"
+-class CLipSyncFrameData {
+-public:
+-    unsigned char _body[0xc];
+-    CLipSyncFrameData(const CLipSyncFrameData& other);           // 0x00A49C60
+-};
++// Pick-any: ??0CLipSyncFrameData@@QAE@ABV0@@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x00A495F0's copy; a shared header emits it.
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY                  // 0x00A49C60
++#include "engine/CLipSyncFrameData.h"
+ template CLipSyncFrameData* std::uninitialized_fill_n<CLipSyncFrameData*,unsigned int,CLipSyncFrameData >(CLipSyncFrameData*, unsigned int, CLipSyncFrameData const&);
+diff --git a/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp b/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp
+index 2c83b3cd1a..5ac18221d1 100644
+--- a/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp
++++ b/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp
+@@ -1,6 +1,5 @@
+ // _global::_Adjust_heap(pair<CCharString,C3DDummyObject>*, long, long, pair<CCharString,C3DDummyObject>, CCompareString<C3DDummyObject>) -- heap sift-down of named dummy objects by name, then _Push_heap @ 0x00A6F1D0
+-// Flags: /Gr
+-// Leaf: ?_Adjust_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z
++// Leaf: ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6FB40, 224 bytes.
+ // Callees: 0x009E6530 CCharString::FastCompare (out of line), 0x0099EFB0 CCharString::operator=,
+ // 0x0099EC30 CCharString copy ctor, 0x0099EAE0 ~CCharString, 0x00A6F1D0 _Push_heap (same
+@@ -11,49 +10,17 @@
+ // CCharString call plus `rep movsd` of 13 dwords; edi is needed for the block move, so `first` is
+ // kept in the frame next to `top`.  The by-value pair is destroyed here at the end.
+ // Shape: VC7.1 <algorithm> `_Adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                 // 0x0099EC30
+-    ~CCharString();                                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+-};
+-
+-class CMatrix3x4 { public:
+-    float M[3][4];
+-};
+-
+-class C3DDummyObject { public:
+-    CMatrix3x4 Transform;                                  // +0x00
+-    long BoneIndex;                                        // +0x30
+-};
+-
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-typedef pair<CCharString, C3DDummyObject> TEntry;
+-
+-template<class T> class CCompareString { public:
+-    char m_tag;
+-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+-};
+-typedef CCompareString<C3DDummyObject> TCompare;
+-
+-void __fastcall _Push_heap(TEntry* first, long hole, long top, TEntry value, TCompare pred);   // 0x00A6F1D0
+-
+-void __fastcall _Adjust_heap(TEntry* first, long hole, long bottom, TEntry value, TCompare pred)
+-{
+-    long top = hole;
+-    long idx = 2 * hole + 2;
+-    for (; idx < bottom; idx = 2 * idx + 2) {
+-        if (pred(first[idx], first[idx - 1]))
+-            --idx;
+-        first[hole] = first[idx], hole = idx;
+-    }
+-    if (idx == bottom) {
+-        first[hole] = first[idx - 1];
+-        hole = idx - 1;
+-    }
+-    _Push_heap(first, hole, top, value, pred);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // CCharString::FastCompare declared
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32              // CCompareString
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33                     // its pair overload, through CCharString::FastCompare 0x009E6530
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DDummyObject.h"
++#include "engine/CSymbolMap.h"
++typedef std::pair<CCharString, C3DDummyObject> Entry;
++typedef CCompareString<C3DDummyObject> Compare;
++template void __fastcall std::__adjust_heap(Entry*, int, int, Entry, Compare);
+diff --git a/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp b/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp
+index 501e44eb2e..be0834977a 100644
+--- a/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp
++++ b/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp
+@@ -1,5 +1,6 @@
+ // _global::_Push_heap(pair<CCharString,C3DDummyObject>*, long, long, pair<CCharString,C3DDummyObject>, CCompareString<C3DDummyObject>) -- heap sift-up of named dummy objects by name
+-// Leaf: ?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z
++// Leaf: ??$__push_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F1D0, 147 bytes, `ret 0x40`.
+ // Called by the landed _Adjust_heap @ 0x00A6FB40 (same instantiation; its model is reused here).
+ // Callees: 0x009E6530 CCharString::FastCompare, 0x0099EFB0 CCharString::operator=, 0x0099EAE0 ~CCharString.
+@@ -10,42 +11,17 @@
+ // plus `rep movsd` x13.
+ // CCompareString<T>: `a.first.FastCompare(b.first)` (CCharString::FastCompare @ 0x009E6530, out of line).
+ // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                 // 0x0099EC30
+-    ~CCharString();                                        // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+-};
+-
+-class CMatrix3x4 { public:
+-    float M[3][4];
+-};
+-
+-class C3DDummyObject { public:
+-    CMatrix3x4 Transform;                                  // +0x00
+-    long BoneIndex;                                        // +0x30
+-};
+-
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-typedef pair<CCharString, C3DDummyObject> TEntry;
+-
+-template<class T> class CCompareString { public:
+-    char m_tag;
+-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+-};
+-typedef CCompareString<C3DDummyObject> TCompare;
+-
+-void __fastcall _Push_heap(TEntry* first, long hole, long top, TEntry value, TCompare comp)
+-{
+-    long parent = (hole - 1) / 2;
+-    while (hole > top && comp(first[parent], value)) {
+-        first[hole] = first[parent];
+-        hole = parent;
+-        parent = (hole - 1) / 2;
+-    }
+-    first[hole] = value;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // CCharString::FastCompare declared
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32              // CCompareString
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33                     // its pair overload, through CCharString::FastCompare 0x009E6530
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DDummyObject.h"
++#include "engine/CSymbolMap.h"
++typedef std::pair<CCharString, C3DDummyObject> Entry;
++typedef CCompareString<C3DDummyObject> Compare;
++template void __fastcall std::__push_heap(Entry*, int, int, Entry, Compare);
+diff --git a/rebuild/src/compiled/00/a7/SGI_SortHeapstring5600a71a40_00a71a40.cpp b/rebuild/src/compiled/00/a7/SGI_SortHeapstring5600a71a40_00a71a40.cpp
+index 29c659edde..edde965d53 100644
+--- a/rebuild/src/compiled/00/a7/SGI_SortHeapstring5600a71a40_00a71a40.cpp
++++ b/rebuild/src/compiled/00/a7/SGI_SortHeapstring5600a71a40_00a71a40.cpp
+@@ -1,34 +1,18 @@
+ // 00a71a40 SGI::SortHeap_string56_00a71a40
++// Leaf: ??$sort_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z
+ // Flags: /O2 /Oy /Gr
+-// Leaf: SortHeap
+ // Layout: no engine CCharString header exists; retail holds one data pointer, ctor 0099ec30, assignment 0099efb0, dtor 0099eae0.
+-#include "fable_compiler.h"
+-class CCharString {public: void* data; CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);};
+-struct Payload_00a71a40 {int data[13];};
+-template<class K,class V> struct Pair_00a71a40 { K first;V second;Pair_00a71a40(){}Pair_00a71a40(const Pair_00a71a40& p):first(p.first),second(p.second){} };
+-typedef Pair_00a71a40<CCharString,Payload_00a71a40> Record_00a71a40;
+-struct Compare_00a71a40 {int state;bool operator()(const Record_00a71a40&,const Record_00a71a40&)const;};
+-
+-template<class T,class C> void PushHeap(T* first,int hole,int top,T value,C comp) {
+- int parent=(hole-1)/2;
+- while(hole>top && comp(first[parent],value)) {
+-  first[hole]=first[parent];hole=parent;parent=(hole-1)/2;
+- }
+- first[hole]=value;
+-}
+-template<class T,class C> __declspec(noinline) void AdjustHeap(T* first,int hole,int length,T value,C comp) {
+- int top=hole;int second=2*hole+2;
+- while(second<length){
+-  if(comp(first[second],first[second-1]))--second;
+-  first[hole]=first[second];hole=second;second=2*(second+1);
+- }
+- if(second==length){first[hole]=first[second-1];hole=second-1;}
+- PushHeap(first,hole,top,value,comp);
+-}
+-template<class T,class C> FABLE_FORCEINLINE void PopHeap(T* first,T* last,T* dest,T value,C comp) {
+- *dest=*first;AdjustHeap(first,0,int(last-first),value,comp);
+-}
+-template<class T,class C> void SortHeap(T* first,T* last,C comp) {
+- for(;last-first>1;--last)PopHeap(first,last-1,last-1,*(last-1),comp);
+-}
+-template void SortHeap<Record_00a71a40,Compare_00a71a40>(Record_00a71a40*,Record_00a71a40*,Compare_00a71a40);
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // CCharString::FastCompare declared
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32              // CCompareString
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33                     // its pair overload, through CCharString::FastCompare 0x009E6530
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DDummyObject.h"
++#include "engine/CSymbolMap.h"
++typedef std::pair<CCharString, C3DDummyObject> Entry;
++typedef CCompareString<C3DDummyObject> Compare;
++template void __fastcall std::sort_heap(Entry*, Entry*, Compare);
+diff --git a/rebuild/src/compiled/00/a7/STL_makeheap_00a706b0.cpp b/rebuild/src/compiled/00/a7/STL_makeheap_00a706b0.cpp
+index ff0419ed92..151b0c331b 100644
+--- a/rebuild/src/compiled/00/a7/STL_makeheap_00a706b0.cpp
++++ b/rebuild/src/compiled/00/a7/STL_makeheap_00a706b0.cpp
+@@ -1,5 +1,5 @@
+ // std::__make_heap(pair<CCharString,C3DDummyObject>* first, pair<CCharString,C3DDummyObject>* last, CCompareString<C3DDummyObject> comp, pair<CCharString,C3DDummyObject>*, int*) -- build a heap over the dummy-object map entries (name order) by sifting down every parent from the last one to the root
+-// Leaf: ??$__make_heap@
++// Leaf: ??$__make_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@0PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A706B0, 131 bytes, /Gr `__fastcall` (first in ecx, last in edx; the
+ //   comparator, the value-type and distance-type tag pointers on the stack, `ret 0Ch`).
+ // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30 (the by-value element copy), std::__adjust_heap
+@@ -30,8 +30,7 @@ public:
+ };
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+diff --git a/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp b/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
+index 0f9a9fc1f4..17e32ed525 100644
+--- a/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
++++ b/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
+@@ -1,5 +1,5 @@
+ // std::__partial_sort(pair<CCharString,C3DDummyObject>* first, pair<CCharString,C3DDummyObject>* middle, pair<CCharString,C3DDummyObject>* last, pair<CCharString,C3DDummyObject>*, CCompareString<C3DDummyObject> comp) -- heap-select the smallest (middle - first) dummy-object entries (name order) into [first, middle) and sort them
+-// Leaf: ??$__partial_sort@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
++// Leaf: ??$__partial_sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A72380, 125 bytes (+3 int3), /Gr `__fastcall` (first in ecx, middle
+ //   in edx; last, the value-type tag pointer and the comparator on the stack, `ret 0Ch`).
+ // Callees: std::__make_heap 0x00A706B0, CCharString::FastCompare 0x009E6530 (the CCompareString comparator),
+@@ -32,8 +32,7 @@ public:
+ };
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+diff --git a/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp b/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp
+index f2e4abee80..963a7292f7 100644
+--- a/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp
++++ b/rebuild/src/compiled/00/a7/global_popheap_00a70280.cpp
+@@ -1,5 +1,5 @@
+ // _global::__pop_heap(SDummyPair* first, SDummyPair* last, SDummyPair* result, SDummyPair value, CCompareString comp, long*) -- SGI pop_heap core for a heap of (name, C3DDummyObject) pairs: *result = *first, then sift `value` down from the root
+-// Leaf: __pop_heap
++// Leaf: ??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A70280, length 116 bytes (`ret 44h`: result, the 0x38-byte value,
+ // the comparator and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+ // Label correction: the manifest's "CBlendedEnvironmentTheme::CBlendedEnvironmentTheme" is propagated and wrong;
+@@ -14,35 +14,17 @@
+ // CCharString members, the dummy object as a 13-dword `rep movsd` block; the element count is the reciprocal
+ // multiply by 0x92492493 with `sar edx,5` (divide by 56); the by-value `value` parameter is destroyed by this callee
+ // at the end (only its CCharString has a destructor).
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-class CMatrix3x4 { public:
+-    float m[12];
+-};
+-class C3DDummyObject { public:                       // 0x34 bytes, POD
+-    CMatrix3x4 Transform;                     // +0x00
+-    long       BoneIndex;                     // +0x30
+-};
+-
+-struct SDummyPair {                           // std::pair<CCharString, C3DDummyObject>
+-    CCharString    first;                     // +0x00
+-    C3DDummyObject second;                    // +0x04
+-};
+-
+-struct CCompareString { };                    // CCompareString<C3DDummyObject>, empty, passed by value
+-
+-void __fastcall __adjust_heap(SDummyPair* first, long holeIndex, long len, SDummyPair value,
+-                              CCompareString comp);   // 0x00A6FB40
+-
+-void __fastcall __pop_heap(SDummyPair* first, SDummyPair* last, SDummyPair* result, SDummyPair value,
+-                           CCompareString comp, long*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // CCharString::FastCompare declared
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32              // CCompareString
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33                     // its pair overload, through CCharString::FastCompare 0x009E6530
++#define FABLE_RETAIL_STLP_HEAP
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DDummyObject.h"
++#include "engine/CSymbolMap.h"
++typedef std::pair<CCharString, C3DDummyObject> Entry;
++typedef CCompareString<C3DDummyObject> Compare;
++template void __fastcall std::__pop_heap(Entry*, Entry*, Entry*, Entry, Compare, int*);

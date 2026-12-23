@@ -1,0 +1,27 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a9a2e0	CHUNKEDFILE	self	self	hand_port	??_GC3DAnimFileRootChunk@@UAEPAXI@Z	00a9a2e0	
+00a9ce20	CHUNKEDFILE	self	self	hand_port	??_GC3DMeshFileRootChunk@@UAEPAXI@Z	00a9ce20	
+00aa59c0	CHUNKEDFILE	self	self	hand_port	?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa59c0	
+00aa5b30	CHUNKEDFILE	self	self	hand_port	?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa5b30	
+00aa6a60	CHUNKEDFILE	self	self	hand_port	?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa6a60	
+00aa7590	CHUNKEDFILE	self	self	hand_port	??0CChunkedFileChunk@@IAE@PBD@Z	00aa7590	
+00aa76d0	CHUNKEDFILE	self	self	hand_port	??0CChunkedFileRawDataChunk@@QAE@PBD@Z	00aa76d0	
+00aa7850	CHUNKEDFILE	self	self	hand_port	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa7850	
+00aa83b0	CHUNKEDFILE	self	self	hand_port	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z	00aa83b0	
+00aa8490	CHUNKEDFILE	self	self	hand_port	??1CChunkedFileSuperChunk@@UAE@XZ	00aa8490	
+00aaa0c0	CHUNKEDFILE	self	self	hand_port	?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	00aaa0c0	
+00abd150	CHUNKEDFILE	self	self	hand_port	?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00abd150	
+00abec70	CHUNKEDFILE	self	self	hand_port	?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ	00abec70	
+00ac2920	CHUNKEDFILE	self	self	hand_port	?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00ac2920	
+00ac2970	CHUNKEDFILE	self	self	hand_port	?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac2970	
+00ac29c0	CHUNKEDFILE	self	self	hand_port	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac29c0	
+0075c040	CHUNKEDFILE	binder	binder	hand_port	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	00aa6a60	
+00a96a90	CHUNKEDFILE	binder	binder	hand_port	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z	00abd150	
+00a97040	CHUNKEDFILE	binder	binder	hand_port	?_M_fill_insert@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXPAVC3DVertex2@@IABV3@@Z	00abd150	
+00aa8400	CHUNKEDFILE	binder	binder	hand_port	?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ	00aa8490	
+00aa8490	CHUNKEDFILE	binder	binder	hand_port	??1CChunkedFileSuperChunk@@UAE@XZ	00a9a2e0,00a9c960,00a9ce20	
+00ac27a0	CHUNKEDFILE	binder	binder	hand_port	?WriteToFile@C3DMeshPartitionElement@@QBEXAAVCDataOutputStream@@@Z	00ac2920	
+0129e474	CHUNKEDFILE	binder	binder	hand_port	??_7CChunkedFileChunk@@6B@	00aa7590,00aa76d0,00aa7850,00aa83b0,00aa8490	
+0129e4b8	CHUNKEDFILE	binder	binder	hand_port	??_7CChunkedFileRawDataChunk@@6B@	00aa76d0,00aa7850	
+0129e4f0	CHUNKEDFILE	binder	binder	hand_port	??_7CChunkedFileSuperChunk@@6B@	00aa83b0,00aa8490	
+0129ef4c	CHUNKEDFILE	binder	binder	hand_port	??_7C3DMeshFilePartitionChunk@@6B@	00ac29c0	

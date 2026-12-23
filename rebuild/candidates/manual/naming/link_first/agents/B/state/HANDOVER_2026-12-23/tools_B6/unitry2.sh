@@ -1,0 +1,2 @@
+# unitry2.sh UNIT.cpp OUT ADDR:LEAF .. : one object per address from one unit text (leaf given in a file leafs.tsv), /GS, wt3
+cd LANEROOT/p9_b6; source env3; U=$1; O=$PWD/$2; shift 2; mkdir -p $O; for a in "$@"; do w=$O/$a; rm -rf $w; mkdir -p $w; l=$(grep -hm1 "^// Leaf:" k65/thin/$a.cpp k67/thin/$a.cpp 2>/dev/null | head -1); { echo "$l"; grep -v "^// Leaf:" $U; } > $w/$a.cpp; (cd wt3; timeout -k 5 150 nice -n 12 python3 -I -B $LT/pk_all/one.py $w/$a.cpp $a $w /GS > $w/out 2>&1); echo "$a $(grep -m1 ^grade $w/out | cut -c1-120) NEQ=$(grep -c 'NEQ  ' $w/out)"; done

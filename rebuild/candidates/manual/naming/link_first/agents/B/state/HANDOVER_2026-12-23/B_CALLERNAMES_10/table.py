@@ -1,0 +1,30 @@
+CB='one-source:caller-binding'; RW='Ego_r.pdb and FableWin.pdb'; FW='FableWin.pdb'; ST='shared STLport instance'; SE='NScreenEffect::CScreenEffectPriorityStack'; EI='CEnvironmentSpellEffectInterpolator'; SG='std::pair<CCharString, CSymbolMap::CSymbolInfo>'
+BD='CCreatureAction_BalverineDropInFromSky'; SC='CCreatureAction_SummonerCharge'; SS='CCreatureAction_SummonerChargeSuccess'; SD="`scalar_deleting_destructor'"
+T=[('004fe630','CWorldMap','GetNavigationSectionOffsetInFile',RW,None),
+('006b8310',EI,'RadialBlurSetCenterWorldPos',RW,None),('006b8350',EI,'GetRadialBlurParam',RW,None),
+('007923c0','CDefinitionManager','GetDef<CMessageEventDef>',FW,None),
+('0081a4f0','std','__copy_backward_ptrs<std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*>',ST,CB),
+('00880f60',SE,'GetRadialBlurParam',RW,None),('00881010',SE,'SetAreaCenter',RW,None),('008810c0',SE,'SetBlurCenter',RW,None),('00881150',SE,'SetAreaTrackPos',RW,None),('008811d0',SE,'SetBlurTrackPos',RW,None),
+('008ccbd0',BD,BD,RW,None),('008ccc10',BD,BD,RW,None),
+('009702d0',SC,SC,FW+': a class of an anonymous namespace',None),('00970370',SS,SS,RW+': a class of an anonymous namespace',None),('009703d0',SS,'Initialise',RW+': a class of an anonymous namespace',None),
+('00970500',SC,'Clone',RW+': a class of an anonymous namespace',None),('00970530',SS,'Clone',RW+': a class of an anonymous namespace',None),
+('0098f0e0','CThreadedFile','SetObjectPriority',RW,None),('0098f370','CThreadedFile','WaitForObjectToFinish',RW,None),
+('009b4a20','CArray<unsigned short>','push_back',RW,None),
+('009b5160','std::_Rb_tree<unsigned long, std::pair<const unsigned long, CDefPointer<CDefClassBase>>>','_M_insert',ST,CB),
+('009cbf60','CBankFile','ReadData',RW,None),('009d5630','CBankFileAsyncData','ChangeLoadingPriority',RW,None),
+('009e4470','CJoystick','ProcessMaintainedEvents',RW,None),
+('009ee7b0','std::_List_base<CConsoleCommandLine>','clear',ST,CB),('009eebb0','std::_List_base<CConsoleCommandLine>','~_List_base',ST,CB),('009eef20','std::list<CConsoleCommandLine>','~list',FW,None),
+('009f1040','std::_Rb_tree<unsigned long, std::pair<const unsigned long, CCodeSectionManager::CSectionDesc>>','insert_unique',ST,CB),
+('009fc5c0','CResourceList','~CResourceList',RW,None),
+('00a00460','std','__copy_backward_ptrs<CGraphicInfo*, CGraphicInfo*>',ST,CB),
+('00a669e0','CKeyboard','ProcessMaintainedEventsFromEvent',RW,None),
+('009e6270','std','__uninitialized_copy<%s*, %s*>'%(SG,SG),ST,CB),
+('009e72c0','std::vector<%s>'%SG,'reserve',RW,None),('009e7c70','CArray<%s>'%SG,'DeallocateUnusedMemory',RW,None),
+('009f6a70','CInputEventPackage','~CInputEventPackage',FW,None),
+('009b02e0','CDefinitionManager','~CDefinitionManager',RW,None),('009b9270','CDefinitionManager',SD,RW,None),
+('00450bff','CGameDefinitionManager','~CGameDefinitionManager',RW,None),('00450be3','CGameDefinitionManager',SD,RW,None)]
+_s='the PDB builds use another STL, so no PDB lists this STLport member; '
+WHY={'0081a4f0':_s+'instance for CParticleMorphs::CEntry; called by 0x0081CD00','009b5160':_s+'the definition map of CDefinitionManager; its element type is that of the insert_unique that calls it',
+'009ee7b0':_s+'called by the destructors 0x009EEBB0 and 0x009EEF20','009eebb0':_s+'the base of list<CConsoleCommandLine>, whose destructor 0x009EEF20 FableWin.pdb lists',
+'009f1040':_s+'the section map of CCodeSectionManager','00a00460':_s+'instance for CGraphicInfo; called by 0x00A01290',
+'009e6270':_s+'called by reserve 0x009E72C0, which both PDBs name'}

@@ -1,0 +1,47 @@
+row	kind	address	old	new	note
+0099af00	self	0099af00	(no line)	??BCWideString@@QBEPBGXZ	evidence none
+0099af00	source		00/99/CWideString_operatorconstwcharptr_0099af00.cpp	<plans>/src2/0099af00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099af00	test		00/99/CWideString_operatorconstwcharptr_0099af00_test.cpp	<plans>/src2t/0099af00_test.cpp	PASS (new text)
+0099af10	self	0099af10	(no line)	?GetAsCharArray@CWideString@@QBEPBGXZ	evidence none
+0099af10	source		00/99/CWideString_GetAsCharArray_0099af10.cpp	<plans>/src2/0099af10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099af10	test		00/99/CWideString_GetAsCharArray_0099af10_test.cpp	<plans>/src2t/0099af10_test.cpp	PASS (new text)
+0099cc40	self	0099cc40	(no line)	??0CWideStringData@@QAE@PBGJ@Z	evidence none
+0099cc40	source		00/99/CWideStringData_CWideStringData_0099cc40.cpp	<plans>/src2/0099cc40.cpp	HEAD grade RELOCATION_MATCH; new grade SRC_FAIL
+0099cc40	test		00/99/CWideStringData_CWideStringData_0099cc40_test.cpp	unchanged	PASS
+0099cc40	call	0099c670	?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z	evidence none; is the self
+0099b6b0	self	0099b6b0	??0CWideString@@QAE@PBG@Z	??0CWideString@@QAE@PBG@Z	same
+0099b6b0	source		00/99/CWideString_CWideString_0099b6b0.cpp	<plans>/src2/0099b6b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099b6b0	test		00/99/CWideString_CWideString_0099b6b0_test.cpp	unchanged	PASS
+0099b940	self	0099b940	??YCWideString@@QAEABV0@PBG@Z	??YCWideString@@QAEABV0@PBG@Z	same
+0099b940	source		00/99/CWideString_operatorplusequalswchar_0099b940.cpp	<plans>/src2/0099b940.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099b940	test		00/99/CWideString_operatorplusequalswchar_0099b940_test.cpp	unchanged	PASS
+0099b940	call	0099c7e0	@FableWideStringAppendRange_0099C7E0@20	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z	evidence none; self of target: none
+0099b9a0	self	0099b9a0	??YCWideString@@QAEABV0@G@Z	??YCWideString@@QAEABV0@G@Z	same
+0099b9a0	flags		(default)	/Gr	`// Flags:` line of the source
+0099b9a0	source		00/99/CWideString_operator_0099b9a0.cpp	<plans>/src2/0099b9a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099b9a0	test		00/99/CWideString_operator_0099b9a0_test.cpp	unchanged	PASS
+0099b9a0	call	0099c990	?reserve@CWideBasicString@@QAEXI@Z	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	evidence none; is the self
+0099b9a0	call	005123a0	?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z	evidence none; self of target: none
+0099b9a0	call	0099c550	?_M_throw_length_error@CWideBasicString@@QBEXXZ	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ	evidence none; self of target: none
+0099b9a0	call	0099b3c0	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	evidence none; is the self
+0099be70	self	0099be70	??H@YI?AVCWideString@@ABV0@0@Z	??H@YI?AVCWideString@@ABV0@0@Z	same
+0099be70	source		00/99/global_operator_0099be70.cpp	<plans>/src2/0099be70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099be70	test		00/99/global_operator_0099be70_test.cpp	unchanged	PASS
+0099bf30	self	0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	??H@YI?AVCWideString@@ABV0@PBG@Z	same
+0099bf30	source		00/99/global_operator_0099bf30.cpp	<plans>/src2/0099bf30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099bf30	test		00/99/global_operator_0099bf30_test.cpp	unchanged	PASS
+0099bff0	self	0099bff0	??H@YI?AVCWideString@@PBGABV0@@Z	??H@YI?AVCWideString@@PBGABV0@@Z	same
+0099bff0	source		00/99/global_operator_0099bff0.cpp	<plans>/src2/0099bff0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099bff0	test		00/99/global_operator_0099bff0_test.cpp	unchanged	PASS
+0099c120	self	0099c120	(no line)	??H@YI?AVCWideString@@ABV0@G@Z	evidence none
+0099c120	source		00/99/global_operator_0099c120.cpp	<plans>/src2/0099c120.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0099c120	test		00/99/global_operator_0099c120_test.cpp	unchanged	PASS
+005123a0	move	005123a0	split_unknown	agree_std	
+0099af00	stays_open	0099af00	split_unknown	stays: 009a64b0 binds ??BCWideString@N_0099af00@@QBEPBGXZ	
+0099af10	stays_open	0099af10	split_unknown	stays: 00a0b6e0 binds ??BCCharString@N_0099af10@@QBEPBDXZ	
+0099b3c0	move	0099b3c0	split_unknown	agree_descriptive	
+0099bff0	stays_open	0099bff0	split_unknown	stays: 00406f70 binds ?WConcat@@YI?AVCWideString@@PBGABV1@@Z	
+0099c550	stays_open	0099c550	split_unknown	stays: 0099cc80 binds ?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@	
+0099c670	move	0099c670	split_unknown	agree_std	
+0099c7e0	move	0099c7e0	split_unknown	agree_std	
+0099c990	move	0099c990	split_unknown	agree_std	

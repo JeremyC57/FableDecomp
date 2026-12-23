@@ -1,0 +1,12 @@
+address	field	old	new
+00a13650	name	std::vector<C2DLineF, std::allocator<C2DLineF>>::reserve	std::vector<CPlane>::reserve
+00a290e0	name	std::_Rb_tree_iterator<CUnprovenValue_00a290e0,CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0> >::operator++	std::_Rb_tree_iterator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>::operator++
+00a2cfe0	name	CLODStateBlock::~CLODStateBlock	CMeshBankStateBlock::CLODStateBlock::~CLODStateBlock
+00a2daf0	name	std::_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	std::_Construct<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>>
+00a33510	name	_global::Vector_Insert_CActionInputControl_RangeShift	std::vector<C3DGeneratorObject>::erase
+00a39460	name	std::copy<std::pair<unsigned long, long> const *, std::pair<unsigned long, long> *>	std::copy<std::pair<unsigned long, long> *, std::pair<unsigned long, long> *>
+00a49c10	name	_global::UninitFillN_SPairCharStringLongCountedPointer_00a49c10	std::__uninitialized_fill_n<CLipSyncPhonemeSample *, unsigned int, CLipSyncPhonemeSample>
+00a6f1d0	name	_global::_Push_heap	std::__push_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+00a6fb40	name	_global::_Adjust_heap	std::__adjust_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+00a70280	name	_global::__pop_heap	std::__pop_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+00a71a40	name	SGI::SortHeap_string56_00a71a40	std::sort_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>

@@ -1,0 +1,2 @@
+cd LANEROOT/p9_b4/w2; P="$(tail -n +2 ../k_l2/DIFFCOPY_REF.tsv | awk '{printf "%s:%s ",$1,$2}')00431020:004fde80 00431020:005079c0 004046b0:005079c0 004046b0:00414e30"; T=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py
+{ echo "Each home stands before the object with its differing copy in rebuild/oracles/link_order.txt, so link.exe takes the home (the first pick-any copy)."; echo "The last four pairs are kit rows (PK_DEBT.tsv)."; echo; echo "\$ python3 $T $P"; python3 $T $P; echo "exit $?"; } > ../k_l2/ev/ORDER_LINK.txt

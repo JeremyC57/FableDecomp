@@ -1,0 +1,2 @@
+address	from	to	rule
+00415c10	NODUPLICATES	ANY	inline in the shared header: FableWin.pdb and Ego_d.pdb take it from main_game_component.obj, which has nothing to do with the class; no inline place exists in Fable.exe; MAY list, coordinator 2026-12-23

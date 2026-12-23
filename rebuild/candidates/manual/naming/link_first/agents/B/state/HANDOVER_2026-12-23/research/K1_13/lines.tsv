@@ -1,0 +1,17 @@
+row	kind	address	old	new	note
+004fab40	self	004fab40	?Overlapping@C2DBoxI@@QBEHABV1@@Z	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	evidence Ego_r+FableWin
+004fab40	source		00/4f/C2DBoxI_Overlapping_004fab40.cpp	<plans>/src4/004fab40.cpp	HEAD grade MATCH; new grade MATCH
+004fab40	test		00/4f/C2DBoxI_Overlapping_004fab40_test.cpp	unchanged	PASS
+005a04f7	self	005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	same
+005a04f7	source		00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp	<plans>/src4/005a04f7.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005a04f7	test		00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7_test.cpp	unchanged	PASS
+0065a075	self	0065a075	?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	same
+0065a075	source		00/65/CTCVillage_GetWarningStringForCurrentCrimes_0065a075.cpp	<plans>/src4/0065a075.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065a075	test		00/65/CTCVillage_GetWarningStringForCurrentCrimes_0065a075_test.cpp	unchanged	PASS
+004ff150	self	004ff150	?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	same
+004ff150	source		00/4f/CWorldMap_GetAllMapsInArea_004ff150.cpp	<plans>/src4/004ff150.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004ff150	test		00/4f/CWorldMap_GetAllMapsInArea_004ff150_test.cpp	unchanged	PASS
+0059b79a	self	0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	same
+0059b79a	source		00/59/CTCInventoryTrade_GetMenuBranchFromDefIndex_0059b79a.cpp	<plans>/src4/0059b79a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059b79a	test		00/59/CTCInventoryTrade_GetMenuBranchFromDefIndex_0059b79a_test.cpp	unchanged	PASS
+004fab40	move	004fab40	split_fixable	agree_pdb	

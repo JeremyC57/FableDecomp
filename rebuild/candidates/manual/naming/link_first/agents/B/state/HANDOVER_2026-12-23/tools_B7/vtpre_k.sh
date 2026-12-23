@@ -1,0 +1,4 @@
+#!/bin/bash
+# vtpre_k.sh K.. : class-table pre-check on the prepared objects no/ v hh/ (before a build): rows whose vtgate2 verdict is neither GATE2 OK nor HEAD's
+source LANEROOT/p9_b7/env2; B=$S/p9_b7; cd $W; f() { grep -vE '^\s*[0-9]+ OK ' | sed 's/^[0-9a-z.]*\.obj //'; }
+for k in "$@"; do c=0; for a in $(cat $B/$k/A.txt); do o=$B/$k/no/$a.obj; [ -s $o ] || { echo "$k $a NO OBJECT"; continue; }; [ "$(llvm-nm $o | grep -cF '??_7')" -gt 0 ] || continue; c=$((c+1)); n=$(python3 $LT/coordinator/vtgate2.py $o 2>&1); [ "$(tail -1 <<<"$n")" = "GATE2 OK" ] && continue; [ -s $B/$k/hh/$a.obj ] || { echo "$k $a NO HEAD OBJECT"; }; h=$(python3 $LT/coordinator/vtgate2.py $B/$k/hh/$a.obj 2>&1); [ "$(f <<<"$n")" = "$(f <<<"$h")" ] && continue; echo "== $k $a HEAD: $(f <<<"$h" | tr '\n' '|')"; f <<<"$n"; done; echo "$k: $c rows with a table checked"; done

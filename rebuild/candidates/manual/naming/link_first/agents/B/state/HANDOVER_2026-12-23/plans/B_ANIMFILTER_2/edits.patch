@@ -1,0 +1,578 @@
+diff --git a/rebuild/src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp b/rebuild/src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp
+index 036caeabf851fd3146397b101a437bd7bb4093d5..d9bb6b2c1a078f616896855c122c9193b72564bc 100644
+--- a/rebuild/src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp
++++ b/rebuild/src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741270, GetType 0x00741260.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp b/rebuild/src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp
+index 3e350c1d6325920fe4b466c0eeb1a94d7b428929..ed8783040ce874816018a7951bc6dcf8b0ba12b4 100644
+--- a/rebuild/src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp
++++ b/rebuild/src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740CC0, GetType 0x00740CB0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp b/rebuild/src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp
+index 3d7024cba3527b447dbb252a96c0f4634cccd21f..6e989971ee5f970bcfcdb66c155f2ba2e0c2351e 100644
+--- a/rebuild/src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp
++++ b/rebuild/src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740BF0, GetType 0x00740BE0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp b/rebuild/src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp
+index 33bc2038b6a7191a2e1f6458850c4d09f8321b23..1190a3838b719eb2ff5dc5a0154bcfa576dc1435 100644
+--- a/rebuild/src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp
++++ b/rebuild/src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741620, GetType 0x00741610.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp b/rebuild/src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp
+index d6f5dad9fc91e57f75a4618c0689e84bf7b8163d..5b7bd360adf10ef981eeae46e42a99c56b4ed409 100644
+--- a/rebuild/src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp
++++ b/rebuild/src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740D90, GetType 0x00740D80.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp b/rebuild/src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp
+index 503dd021bcdda1cd86a08290f0bf00f1242ab74f..316feb73a084a35b84547b53d4e6e2ff16ac8b20 100644
+--- a/rebuild/src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp
++++ b/rebuild/src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x007410D0, GetType 0x007410C0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp b/rebuild/src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp
+index 5d92846ba003bbe5e75c4607292b0d8f3a370e86..3f8340437fe0036d0b5ccaf0cb95ba2783454004 100644
+--- a/rebuild/src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp
++++ b/rebuild/src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741890, GetType 0x00741880.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40.cpp b/rebuild/src/compiled/00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40.cpp
+index dc2aa02ac55b9a65bb2bea4523adc401c16392ca..f789a709d35ae5ef8f91a9c13513d1692ae44540 100644
+--- a/rebuild/src/compiled/00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40.cpp
++++ b/rebuild/src/compiled/00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741CD0, GetType 0x00741CC0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp b/rebuild/src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp
+index 508424c3e0cbe5ea577f1525600cb68290ce11f0..1c81af13a847decc2b252b395f1f5c97acef6aaf 100644
+--- a/rebuild/src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp
++++ b/rebuild/src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740F30, GetType 0x00740F20.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp b/rebuild/src/compiled/00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp
+index e08131c7f27277f1908f6444925e9ff6b984f99c..0a7e6f42c3e32798c1bed0e7da2721617054f9eb 100644
+--- a/rebuild/src/compiled/00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp
++++ b/rebuild/src/compiled/00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp
+@@ -17,6 +17,7 @@
+ //   (the Filter member is at +0x40). Members: Ego_r.pdb CModeHoverNormal Filter +0x40. The emitted ??_7CModeHoverNormal@NCreatureMode@@6B@ has retail's 16 slots;
+ //   vtgate2 is OK but for slots 12 / 14, whose landed selves are not the PDB spellings (0x007440E0 ?GetName_STHOVER@global_Methods@@, 0x00744110 QAE where the
+ //   PDB has MBE; NAME_FIXES.tsv).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp b/rebuild/src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp
+index cc8170653f18933d66a00b48eef687cdd9c47c5a..62fe8a154f2ccb9aa1c224a7829fabf344e87c65 100644
+--- a/rebuild/src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp
++++ b/rebuild/src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp
+@@ -12,6 +12,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+ //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741000, GetType 0x00740FF0.
+ // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/CTCStealth_InitialiseSneakSpeed_00747330.cpp b/rebuild/src/compiled/00/74/CTCStealth_InitialiseSneakSpeed_00747330.cpp
+index 0e9965d561cfc7794623c5b17c8b9c54eef9c90f..8bc34c729f9c6cd0fdca3e2bb9377b6297bf0664 100644
+--- a/rebuild/src/compiled/00/74/CTCStealth_InitialiseSneakSpeed_00747330.cpp
++++ b/rebuild/src/compiled/00/74/CTCStealth_InitialiseSneakSpeed_00747330.cpp
+@@ -13,6 +13,7 @@
+ //   CAnimationEntry BankIndex +0.
+ // Shape: the names and the group filter live in a block that closes after the anim lookup; the scaled length and the
+ //   duration are float locals compared with `> 0.0f`.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp
+index 33d9053842bfba0c237998d9d3f9ec885ab0d00b..b46637fc3d2b417a1d38e48799e1b2df84a49a3f 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp
+@@ -14,6 +14,7 @@
+ // Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68, bool OnlyHitEnemies +0x74 (struct_layouts_egor.tsv; the old row called it m_pushed).
+ //   Virtuals declared as the landed sibling rows spell them: GetType 0x007417B0, GetAnimFilter 0x007417C0, OnActivate 0x008D6960,
+ //   OnDeactivate 0x008D6980.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp
+index 21e02f7905cb199229a6fb6f84b68753789451d5..fc9fe46eb5e2ed729654501d21d9e629ebd7935d 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp
+@@ -14,6 +14,7 @@
+ //   in the form of the landed siblings 0x00741730 (ChargeForcePush) and BEH u2 0x00740340 (JackOfBladesFloat).
+ // Members: Ego_r.pdb CModeDrained (struct_layouts_egor.tsv, sizeof 0x80): Filter +0x68, PDrainer +0x74, DrainerMode +0x7C (ulong).
+ //   Virtuals declared as the landed sibling rows spell them: GetType 0x00741460, GetAnimFilter 0x00741470.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+ #define FABLE_RETAIL_CMODESTANDBASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterPowerUpShield_CModeGuildmasterPowerUpShield_00743600.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterPowerUpShield_CModeGuildmasterPowerUpShield_00743600.cpp
+index f56552ae68bfd2c12a662c8d48c9e08a8c5771e4..51e25da309e2c9c0955467da4a790a4e7bc678a0 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterPowerUpShield_CModeGuildmasterPowerUpShield_00743600.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterPowerUpShield_CModeGuildmasterPowerUpShield_00743600.cpp
+@@ -2,6 +2,7 @@
+ // Leaf: ??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ
+ // Retail: 0x00743600,121 bytes,thiscall.
+ // Flags: none
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CMODEGUILDMASTERPOWERUPSHIELD_PASS22_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_00743fe0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_00743fe0.cpp
+index db5f89fe1cd7dd7fd10e48c713d72a7941a10bac..14d2d85eaaa0f9f22f37627a7318da1c082454d4 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_00743fe0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_CModeIceTrollGroundSmashIcicleAssault_00743fe0.cpp
+@@ -19,6 +19,7 @@
+ //   anywhere under rebuild/include: it stays this row's local class (HEAD token) on the shared CModeStandBase base.
+ // Vtable 0x01268774 (NF247, q12682): slots 3 / 4 / 5 / 6 now bind the class's own overrides (retail 0x008DE7A0 / 0x00743CA0 / 0x008D7630 /
+ //   0x008D9650; Ego_r.pdb / FableWin.pdb / Ego_d.pdb), not the CModeBase names.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CMODESTANDBASE
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_00741390.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_00741390.cpp
+index f883709dfa3838e61c27ae2c6401ca3fdb732450..73d0edb1a8072f6a31e21ed5fc2fe340c70a0c7a 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_00741390.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_00741390.cpp
+@@ -24,6 +24,7 @@
+ //   CAnimFilterBase.h / CAnimFilterOfGroup.h (INLINE_CTOR: the implicit, inline ~CAnimFilterOfGroup) and CIntelligentPointer.h.
+ // Vtable 0x012681EC (NF247, q12682): slots 3 / 4 / 5 / 6 now bind the class's own overrides (retail 0x008DA610 / 0x00741360 / 0x008DA410 /
+ //   0x008DA690; Ego_r.pdb / FableWin.pdb / Ego_d.pdb), not the CModeBase names.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CMODESTANDBASE
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp
+index d21df77d9a7751291a1402ba222f7d0e6cc046a4..a20d75ada4fa3274c0ff71cb26bcf33b8cecd955 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp
+@@ -13,6 +13,7 @@
+ //   (CAnimFilterNoGroup, engine/CAnimFilterNoGroup.h, FABLE_RETAIL_CANIMFILTER). Virtuals as the landed slot rows spell them: GetType 0x00743E10,
+ //   GetAnimFilter 0x00743E20, GetAnimPrefix 0x00743E30, GetAnimUpdateType 0x00743E50 (Ego_r / FableWin MBE spellings for the protected two).
+ // Unit (agent BEH64): lands with or after uHN (0x008EAC40's PDB self).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/75/CTCLook_UpdateTurningAnims_00754050.cpp b/rebuild/src/compiled/00/75/CTCLook_UpdateTurningAnims_00754050.cpp
+index 2a5c5d9160bf05a6c10ef0efa91fa65e58d42694..366b7c8521fb01cb665e4f2aebdf7944845d86b5 100644
+--- a/rebuild/src/compiled/00/75/CTCLook_UpdateTurningAnims_00754050.cpp
++++ b/rebuild/src/compiled/00/75/CTCLook_UpdateTurningAnims_00754050.cpp
+@@ -13,6 +13,7 @@
+ //   CAnimFilterNoGroup vtable 0x0122FFDC / CAnimFilterBase 0x0122FFCC (inline temporary filter).
+ // Layout (engine/CTCLook.h): PAppearanceDef +0x18, TurningAnims +0x8C, TurningViaAnimMinAngle +0x98; CAppearanceDef::Animation +0x34.
+ // Overlay opt-ins: FABLE_RETAIL_CMODEBASE_DEFAULTANIMFILTER, FABLE_RETAIL_CANIMATIONENTRY_GETROTATION, FABLE_RETAIL_STLP_CONSTRUCT_BYVAL.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+ #define FABLE_RETAIL_CLOOKDEF
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/77/CTCCreatureHive_Open_0077d230.cpp b/rebuild/src/compiled/00/77/CTCCreatureHive_Open_0077d230.cpp
+index df610880b1d689a1c9806229b53d3ecaf9e33163..c533ad673048e4fc6e4316cfcf2438f3949386f7 100644
+--- a/rebuild/src/compiled/00/77/CTCCreatureHive_Open_0077d230.cpp
++++ b/rebuild/src/compiled/00/77/CTCCreatureHive_Open_0077d230.cpp
+@@ -15,6 +15,7 @@
+ // CThing / CTCCreatureHive stand-ins (and a same-TU stand-in GetSubDef body) onto the shared headers (new engine/CTCCreatureHive.h).
+ // 0x0042B0A2 binds GetSubDef<CAppearanceDef> (was ?GetSubDef@CThingBaseDef@@..V?$CDefPointer@VCAppearanceDef@@@@@Z), 0x005DC340
+ // GetAnim (was GetAnimation returning a pointer), 0x0070C050 CAnimInit::Init (was Set).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+diff --git a/rebuild/src/compiled/00/7f/CTCAnimatingObject_AddQueuedAnimation_007f8c20.cpp b/rebuild/src/compiled/00/7f/CTCAnimatingObject_AddQueuedAnimation_007f8c20.cpp
+index 86d81484495b34fc47073defac945dc0e6edbe37..49ac3006f1af9a0aa5c0b3bcab1d399d07cc1d53 100644
+--- a/rebuild/src/compiled/00/7f/CTCAnimatingObject_AddQueuedAnimation_007f8c20.cpp
++++ b/rebuild/src/compiled/00/7f/CTCAnimatingObject_AddQueuedAnimation_007f8c20.cpp
+@@ -11,6 +11,7 @@
+ // Headers: engine/CAnimatingObjectDef.h is new (Ego_r Animation +0x28; the generated flat model is quarantined), and
+ //   CTCAnimatingObject.h gains FABLE_RETAIL_CTCANIMATINGOBJECT_ADDQUEUEDANIMATION (declaration only). The earlier park (DIFFER 221v221,
+ //   register colouring) used a local class model.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+diff --git a/rebuild/src/compiled/00/7f/CTCAnimatingObject_PlayDefaultAnimation_007f8f30.cpp b/rebuild/src/compiled/00/7f/CTCAnimatingObject_PlayDefaultAnimation_007f8f30.cpp
+index 7c49de312123f1a488f4a489858a2f61855eaf6f..aee699444da3c4367394fa2798f2ed7c9247aa01 100644
+--- a/rebuild/src/compiled/00/7f/CTCAnimatingObject_PlayDefaultAnimation_007f8f30.cpp
++++ b/rebuild/src/compiled/00/7f/CTCAnimatingObject_PlayDefaultAnimation_007f8f30.cpp
+@@ -14,6 +14,7 @@
+ // CTCAnimatingObject stand-ins (and a same-TU stand-in GetSubDef body) onto the shared headers (new engine/CTCAnimatingObject.h).
+ // 0x0042B0A2 binds GetSubDef<CAppearanceDef> (was ?GetSubDef@CThingBaseDef@@..V?$CDefPointer@VCAppearanceDef@@@@@Z), 0x005DC340 GetAnim
+ // (was GetAnimation returning a pointer), 0x0070C050 CAnimInit::Init (was Set).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp b/rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp
+index b16b70233984767ef1660901deeed1e4baf254eb..19ef89ac2bf318eee485c5af8f8f87fa9248e97a 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_AnimExists_00830f20.cpp
+@@ -10,6 +10,7 @@
+ // Name fix (agentNF9 2026-11-11): moved off the local CThingAICreature / mode manager / CAnimFilter / CAppearanceDef models (a same-TU
+ //   stand-in GetSubDef body, the descriptive m_pModeManager / GetAnimFilter_slot4) onto the shared headers; 0x0042B0A2 binds
+ //   ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CTCBASE
+diff --git a/rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp b/rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp
+index a8aa7159a0db7518eafd5c687d4d1d4c8c0066bf..6a9e7f9848dc113824668712a8d7eceb66ced1b9 100644
+--- a/rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp
++++ b/rebuild/src/compiled/00/83/CThingDeadCreature_SetupDeadAnimation_00835e30.cpp
+@@ -20,6 +20,7 @@
+ // pointer), 0x004C7AE0 GetPWorldSeed (was GetRandomSeed), 0x0070EC30 ClearAllAnims (was Reset), 0x0070C050 CAnimInit::Init (was Set),
+ // 0x0070E8B0 CAnimateThing::Update(const CAnimateThingUpdate&) (was UpdateFrameLogic(const CAnimFrameTime&)); the row's own symbol is
+ // the PDB protected IAEXXZ.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CTCBASE
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionUseLamp_Initialise_00847df0.cpp b/rebuild/src/compiled/00/84/CCreatureActionUseLamp_Initialise_00847df0.cpp
+index d9669b953da1868744cbfd3d995c2fa98b07e386..cfdc22636346a09c3ae2c66414faf87ea1146666 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionUseLamp_Initialise_00847df0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionUseLamp_Initialise_00847df0.cpp
+@@ -20,6 +20,7 @@
+ //   them afterwards); CAnimFilterOfGroup has no user-declared destructor (no derived vptr store on the way out, only the base's).
+ // Local declarations: NCameraModes::CScriptModuleBase / CScriptModuleUseLamp have no shared header (sizes from the landed 0x00853120:
+ //   base state to +0x4c, module 0xa0 bytes); only the constructor is used.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdown_Initialise_008664f0.cpp b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdown_Initialise_008664f0.cpp
+index b3eecec570ed8ed87bd780a7b0688d82aa4bf9ba..3faa93a2e3b8bd348eece7763f84f77640b022eb 100644
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdown_Initialise_008664f0.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdown_Initialise_008664f0.cpp
+@@ -1,6 +1,7 @@
+ // 008664f0 CCombatAction_GenericStrikeResponseKnockdown::Initialise
+ // Leaf: ?Initialise@CCombatAction_GenericStrikeResponseKnockdown@@UAEXXZ
+ // Flags:
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+diff --git a/rebuild/src/compiled/00/86/CModeStandBase_scalardeletingdestructor_00863110.cpp b/rebuild/src/compiled/00/86/CModeStandBase_scalardeletingdestructor_00863110.cpp
+index 0df2c9904e4abdf339372fc2582f07410c4fc09e..7ab1ace691985eef09de3d86b8d304bfc6d9ab64 100644
+--- a/rebuild/src/compiled/00/86/CModeStandBase_scalardeletingdestructor_00863110.cpp
++++ b/rebuild/src/compiled/00/86/CModeStandBase_scalardeletingdestructor_00863110.cpp
+@@ -12,6 +12,7 @@
+ //   copy-constructed itself: the helper copy-constructs a concrete derived mode on the shared headers, NCreatureMode::CModeSummonerSummon (the landed 0x008CC310
+ //   helper, verbatim), whose implicit copy constructor expands CModeStandBase's (its vtable store), so the object emits ??_7CModeStandBase@@6B@ and this ??_G
+ //   pick-any. Defines and includes: those of the landed CModeSummonerSummon ??_G row 0x008CC310.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+index ff79f2e4f348b0cd344e12d5387ac20420824ed3..f1be62c1e8b4d746ae82a9eb34d0d582afe98b6f 100644
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_PerformAction_0087f3a0.cpp
+@@ -5,7 +5,7 @@
+ //   ?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ. Landed siblings: Initialise 0x0087E860, GetNextPos 0x0087E770,
+ //   FinishAction 0x0087EBD0, the constructor 0x0087FD20.
+ // Flow (retail addresses):
+-//   1. 0x0087F3A0 refuse while the kicker is more than 0.2 (squared: 0.2f * 0.2f = 0.040000003f, pool 0x01277D30) away from MoveToPos in the ground plane,
++//   1. 0x0087F3A0 refuse while the kicker is more than 0.2 (squared 0.04, pool 0x01277D30) away from MoveToPos in the ground plane,
+ //      more than 1.0 above / below it (fabs, 0x0087F412), or while the target is null / dead (IS_THING_ALIVE, 0x0087F425).
+ //   2. 0x0087F44E the target's CTCEntityEvents (interface 0x42) gets a new NEntityEvents::CEventKicked (8 bytes, vtable 0x01277B5C).
+ //   3. 0x0087F4AF kickable_def = target def's CKickableDef sub-def. With a ShotToAttach: is_kickable, and a creature target
+@@ -32,7 +32,7 @@
+ //   overload) 0x007BF790, CTCCreatureModeManager::AddMode 0x0073AE10, CTCRotate::SetRotationInfo 0x0072A530,
+ //   CTCDParticleEmitter::Create 0x006E0880, CTCHeroOpinionDeedLog::PostDeed 0x006C6990. Data: GFastOneOverSqrtTable 0x013CE558
+ //   (GFFastOneOverSqrt inside C3DVector::Normalise, table load at 0x0087F969), vtables CEventKicked 0x01277B5C,
+-//   CAnimFilterNoGroup 0x0122FFDC, CAnimFilterBase 0x0122FFCC; float pool 0.040000003f (0.2f * 0.2f) 0x01277D30, 1.0f 0x0122DED8, 3.0f 0x0122DED4,
++//   CAnimFilterNoGroup 0x0122FFDC, CAnimFilterBase 0x0122FFCC; float pool 0.04f 0x01277D30, 1.0f 0x0122DED8, 3.0f 0x0122DED4,
+ //   0.5f 0x0122F59C, 0.3f 0x01238170; strings 0x01277D10, 0x0123C260 "CTCAnimatingObject", 0x0123A014 "CTCRotate".
+ // Shape (what each spelling buys; PROVEN = a second source besides this row's grade, FITTED = the row grade only):
+ //   - Visible shared bodies of GetSubDef / GetDef (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY, .._GETDEF_GLOBAL_BODY) give retail's
+@@ -56,6 +56,7 @@
+ //     no SSE: plain C++ throughout, nothing from the shared float-to-long helpers.
+ //   - OPINION_POST_DEED_TYPE_ALL = 7 is the spelling of the landed 0x006D00A0 (CTCWife::Murdered) and 0x00ECB0E0 (script enum
+ //     list: RECIPIENT 1 | WITNESSES 2 | VILLAGE 4); the enumerator list is in no PDB name set on this machine.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+@@ -151,7 +152,7 @@ class CMeleeCombatAbilityDef;
+ 
+ void CCombatAction_KickThingOnGround::PerformAction()
+ {
+-    if ((PCreature->GetPos() - MoveToPos).ToC2DVector().GetSquaredMagnitude() > 0.2f * 0.2f)
++    if ((PCreature->GetPos() - MoveToPos).ToC2DVector().GetSquaredMagnitude() > 0.04f)
+         return;
+     if (fabs(PCreature->GetPos().Z - MoveToPos.Z) > 1.0f)
+         return;
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_EntitySetAsSittingOnFloor_008a8c60.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_EntitySetAsSittingOnFloor_008a8c60.cpp
+index c6d5e30e29a213abbe9fc178e5ab8343968bddf6..61ecd68d19b6aaa9a0703ba4be4c4f6d5f5fd54b 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_EntitySetAsSittingOnFloor_008a8c60.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_EntitySetAsSittingOnFloor_008a8c60.cpp
+@@ -24,6 +24,7 @@
+ //   (0x008AB380 / 0x008AB3D0 store / free DeleteData<CModeSitFloor> 0x008AA810; CCountedPointer<CModeSitBase>'s ctor and dtor are
+ //   0x0094B3A0 / 0x008AB320); SitDown's by-value CCountedPointer<CModeSitBase> is built by the header's converting member template
+ //   (FableWin.pdb ??$?0VCModeSitFloor@NCreatureMode@@@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV?$CCountedPointer@VCModeSitFloor@NCreatureMode@@@@@Z).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac3f0.cpp b/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac3f0.cpp
+index dcc24046276fcef4a1d8009f375b89d90c1fed3b..6c62167a78595591f91802738dccbda74b939ace 100644
+--- a/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac3f0.cpp
++++ b/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac3f0.cpp
+@@ -15,6 +15,7 @@
+ //   .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI type descriptor read from Fable.exe), the header's CIntelligentPointer<const CThing>, not the
+ //   CThingCreatureBase the old model named. The base ctor 0x00861E00 now binds ??0CModeStandBase@@QAE@AAVCThing@@@Z (both PDBs; was
+ //   ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac4d0.cpp b/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac4d0.cpp
+index 7fb23817b8d96cdc89f36140d3346670c719ec8d..fe1296c8ccb41bb7059ccc5a76b44d85e9ac42b6 100644
+--- a/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac4d0.cpp
++++ b/rebuild/src/compiled/00/8a/NCreatureModeCModeScreamerSuperAttack_CModeScreamerSuperAttack_008ac4d0.cpp
+@@ -20,6 +20,7 @@
+ //   CAnimFilterOfGroup.h (INLINE_CTOR: the implicit, inline ~CAnimFilterOfGroup) and CIntelligentPointer.h.
+ // Vtable 0x01278338 (NF247, q12682): slots 3 / 4 / 5 / 6 now bind the class's own overrides (retail 0x008E16A0 / 0x008AC4A0 / 0x008D8330 /
+ //   0x008D79A0; Ego_r.pdb / FableWin.pdb / Ego_d.pdb), not the CModeBase names.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CMODESTANDBASE
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_CModeSummonerLightningOrb_008cc180.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_CModeSummonerLightningOrb_008cc180.cpp
+index 0be2746ec1126165fa79eb3dc7503eaeb25ab7a9..f6ab407ad3040f035c1d88d2bab94fd15cdb182b 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_CModeSummonerLightningOrb_008cc180.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_CModeSummonerLightningOrb_008cc180.cpp
+@@ -15,6 +15,7 @@
+ // (all CIntelligentPointer<CThing>, vtable 0x01238C6C), Timer +0x8c.
+ // Shape: Timer is not initialised by this ctor (no store at +0x8c); the three pointers are built in
+ // declaration order, only the first one through the CThing* ctor.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc0b0.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc0b0.cpp
+index 6199e4bb45942f0d05939c691c8c4d20cddf7058..328a38238d88a6c5e509146c26e6cc57446fc26a 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc0b0.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc0b0.cpp
+@@ -12,6 +12,7 @@
+ //   ??_7 binds every slot as retail 0x01282BA0 (slots 5 / 6 respelt in this run: 0x008D68E0 / 0x008D6900; slot 0 ??_G bytes EQ with 0x008CC310).
+ // Shape: the filter is built from an implicit CCharString conversion temporary of the literal; the target through the CIntelligentPointer<CThing>
+ //   (CThing*) ctor; the vector's three words and the two longs are five zero stores from the register the CRC test zeroed.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc330.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc330.cpp
+index 6d19f2e65dfb89fe5d463f57d022dd4f5b6f6179..32797da90047540850a24311ba61dbb847c701a7 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc330.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_CModeSummonerSummon_008cc330.cpp
+@@ -13,6 +13,7 @@
+ //   emitted the CModeStandBase / CModeBase / CBaseIntelligentPointer vtables and a NEQ CIntelligentPointer copy). The member CAnimFilterOfGroup's
+ //   implicit destructor stores the CAnimFilterBase vptr, so ??_7CAnimFilterBase is still emitted (landing beh42 ruling 4's listed debt). Internal
+ //   to this TU; never called. The CModeStandBase `_ACTIVATE` / `_DEACTIVATE` declarations keep the prelude text equal to 0x008CC310's.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_scalardeletingdestructor_008cc310.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_scalardeletingdestructor_008cc310.cpp
+index bb3d14cd51625683cff3326d69e4a5be410f7efb..70c2ba871615e9fdefa381aa4b6e0bfde346f393 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_scalardeletingdestructor_008cc310.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeSummonerSummon_scalardeletingdestructor_008cc310.cpp
+@@ -16,6 +16,7 @@
+ //   COMDAT that VC7.1 emits with the vtable. The class's constructor is out of line (row 0x008CC0B0), so the anonymous-namespace helper below
+ //   expands the implicit copy constructor instead (its vtable store); this object then emits ??_7 and ??_G pick-any, as the ctor row does.
+ //   Internal to this TU; never called.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_CModeJackOfBladesFlash_008d7e60.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_CModeJackOfBladesFlash_008d7e60.cpp
+index 5619d66c7cbf0292b17421469fcc44b6cd45b232..289be41cc26300fb5afd89a7d89f9f232c4b6b7a 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_CModeJackOfBladesFlash_008d7e60.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_CModeJackOfBladesFlash_008d7e60.cpp
+@@ -19,6 +19,7 @@
+ //   OnDeactivate and the implicit destructor (retail 0x008E3720, called by the slot-0 ??_G 0x008E3700; this object's ??1 COMDAT matches it), so ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ has
+ //   retail's 12 slots.
+ // Shape: PCreature is a ctor-body assignment (stored after every member is built, from ebx).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonHover_CModeDragonHover_008e31a0.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonHover_CModeDragonHover_008e31a0.cpp
+index 8f97d33860dc9d03fb62e0fceecf7cdb8a73ed4c..5636a06b0783d18e9e692a8c22897c81439e077d 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonHover_CModeDragonHover_008e31a0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonHover_CModeDragonHover_008e31a0.cpp
+@@ -23,6 +23,7 @@
+ // Vtable 0x01285900 (NF247, q12682): slots 3 / 5 / 6 now bind CModeDragonFireBeam's own overrides (retail 0x008E0780 / 0x008D6A50 / 0x008DBB00;
+ //   Ego_r.pdb / FableWin.pdb / Ego_d.pdb ?FrameUpdate / ?OnActivate / ?OnDeactivate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ), not the
+ //   CModeDragonHover / CModeBase names.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+ #define FABLE_RETAIL_CMODESTANDBASE
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp
+index 053902364a42ece1dfa5bff84241eec2c89e7d89..a4d887e5a3f2061307062aac93164a21bc123492 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp
+@@ -16,6 +16,7 @@
+ // Shape: init-list members with inline ctors (the vector as the STLport _Vector_base + _STLP_alloc_proxy model, which puts
+ // `mov ecx,edi` between its second and third zero store; zeros share ebx; list zeroes then mallocs its sentinel as in landed 0x0070A520),
+ // then `CurrentName = ""` in the body.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeScorpionKingVulnerable_CModeScorpionKingVulnerable_008e3a20.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeScorpionKingVulnerable_CModeScorpionKingVulnerable_008e3a20.cpp
+index f633fdd0963d3f311ef5bb9f717eb222012ac5c7..0343f43831cd7aef2509be68fd76a8355e3e3a5b 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeScorpionKingVulnerable_CModeScorpionKingVulnerable_008e3a20.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeScorpionKingVulnerable_CModeScorpionKingVulnerable_008e3a20.cpp
+@@ -7,6 +7,7 @@
+ // Retail: 0x008E3A20, 115 bytes, thiscall.
+ // Flags: none
+ // Evidence: FableWin.pdb 0284D450; native RTTI slot 0 at 0128582C calls this body.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CMODESCORPIONKINGVULNERABLE_PASS22_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
+index 131d0ea33bf912fa3cc0b8648cac5e2f37defa39..41ace8008f27384111abbd4ef39aed7d38c84804 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
+@@ -14,6 +14,7 @@
+ // Literal (EVIDENCED): LookAtThing speed 0.0027777f, retail `push 3B360A13h` at 0x0090D3FC / 0x0090D71E / 0x0090D8D8 (1.0f / 360.0f = 3B360B61h).
+ // Locals: this_sex / their_sex / nav_route_calculated / ptc_mode_manager as in the Anniversary PDB (weak source); `initiator` set at both arm
+ //   ends = retail `xor al,al` / `mov al,1` / join store [esp+2Ch] (0x0090D294..0x0090D3BD).
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+@@ -100,7 +101,7 @@ extern const char* GossipGreetingsNear[];          // 0x0138C3C4 (2 entries)
+ extern const char* GossipGreetingsFar[];           // 0x0138C3CC (4)
+ extern const char* GossipTalkAnimsRare[];          // 0x0138C3DC (1)
+ extern const char* GossipTalkAnims[];              // 0x0138C3E0 (10)
+-extern const char* GossipInteractions[9];          // 0x0138C408 (9)
++extern const char* GossipInteractions[];           // 0x0138C408 (9)
+ 
+ void CAIStateGroup_MinionGossip::Update()
+ {
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupGoToBed_Update_0092d7c0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupGoToBed_Update_0092d7c0.cpp
+index 130c433f72f5fee25008bf64b344238375c84aa5..269548f9ec2fb45708ef9d5ad535d518b2c9e35c 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupGoToBed_Update_0092d7c0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupGoToBed_Update_0092d7c0.cpp
+@@ -24,6 +24,7 @@
+ //   with the macro set of the landed MinionSleep rows (0x0092DA20); Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_GoToBed@@UAEXXZ. The
+ //   PlayAnimation constructor binds its tabled PDB spelling (AAVCThingCreatureBase, from 0x00842DB0). Was the row-local public non-virtual
+ //   ?Update@CAIStateGroup_GoToBed@@QAEXXZ.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp
+index d64a3cdd0a93f735182b7389cff8c15074e3d0d1..f6ea5e5b0060765db05e5efbbdedb27744dccc4c 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionSleep_Update_0092da20.cpp
+@@ -1,5 +1,18 @@
+ // Leaf: ?Update@CAIStateGroup_MinionSleep@@UAEXXZ
+ #define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#ifdef FABLE_RETAIL_CREATURE_BED_COPY_ENTRY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
++#define FABLE_RETAIL_CCREATUREACTION_GETINBED
++#define FABLE_CREATURE_BED_COPY_OWNER
++#include "engine/CCreatureAction_GetInBed.h"
++#include "engine/CCreatureAction_GetInBed_copy.inl"
++#else
+ #define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+ #define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+@@ -226,3 +239,4 @@ void CAIStateGroup_MinionSleep::Update()
+     Terminate();
+ }
+ #include "engine/CCreatureAction_GetInBed_copy.inl"
++#endif
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_SitInSeat_00938380.cpp b/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_SitInSeat_00938380.cpp
+index 2ad9cb977d3efe76889d01da62adfcf844fc229d..b4168f57832f23e3d1a4cc7eec5b987960ec3f9d 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_SitInSeat_00938380.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_SitInSeat_00938380.cpp
+@@ -1,6 +1,7 @@
+ // Select the seat mode and animation, then perform the sit-down action.
+ // Leaf: ?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
+ // Flags:
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp b/rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp
+index 98844fe158fe58b2b9dab454dcbe65a03fbc82bf..3827d4477c73eaa84d70b5c312a7df05a3f12224 100644
+--- a/rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp
++++ b/rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?AIAction_InteractWith@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingAICreature@@@@VCCharString@@H_N@Z
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+ #define FABLE_RETAIL_VILLAGER_INTERACTION_POINTER_OWNERS
+ #define FABLE_RETAIL_GROUP_ACTION_NAVIGATION

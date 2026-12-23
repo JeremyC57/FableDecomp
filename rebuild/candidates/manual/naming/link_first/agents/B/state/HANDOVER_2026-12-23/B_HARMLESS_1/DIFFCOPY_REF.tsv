@@ -1,0 +1,6 @@
+home	row	symbol	reason
+005bb346	0070b240	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	87-byte copy (retail 55), new with this kit; shown to do the same, DIFFCOPY_OK.txt
+0070aa50	0070b240	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z	156-byte copy (retail 155), new with this kit; shown to do the same, DIFFCOPY_OK.txt
+005bb346	0070aaf0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	87-byte copy (retail 55), new with this kit; shown to do the same, DIFFCOPY_OK.txt
+00a71550	00ae3c30	?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z	210-byte copy (retail 279), 225 bytes at HEAD; shown to do the same, DIFFCOPY_OK.txt
+00a96f00	00ae3c30	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	305-byte copy (retail 311), 292 bytes at HEAD; shown to do the same, DIFFCOPY_OK.txt

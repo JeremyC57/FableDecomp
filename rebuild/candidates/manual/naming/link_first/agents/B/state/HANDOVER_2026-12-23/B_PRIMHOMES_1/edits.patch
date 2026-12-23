@@ -1,0 +1,1456 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+index 243aefb25c..58fc2d0dbc 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+@@ -7,6 +7,10 @@
+ // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+ #include <stddef.h>
+ #include "rebuild_abi.h"
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++class CEnginePrimitiveHandle;
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
++#endif
+ #if defined(FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES) || defined(FABLE_RETAIL_PASS22_REPEATED_MESH_CLIP_SIMD)
+ // Retail opt-in (chunk 2028, row 0x00B9A4A0 CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive): RTTI .?AVCEnginePrimitiveManagerRepeatedStaticMeshes@@
+ // : CEnginePrimitiveManagerMeshBase : CEnginePrimitiveManagerOcclusionBase : CEnginePrimitiveManager : CEnginePrimitiveRenderUtil (vtable
+@@ -51,6 +55,11 @@ class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveManag
+ public:
+     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);   // 0x00B99D90
+     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++    // Opt-in (rows 0x00B9AB30, 0x00B991D0): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B9AB30
++    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B991D0
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
+     // Nested opt-in (wfE7, row 0x00B33B50 `new`s the class): the two other CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names).
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+@@ -149,6 +158,11 @@ class CVertexShader;
+ #pragma pack(push, 1)
+ class CEnginePrimitiveManagerRepeatedStaticMeshes {
+ public:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++    // Opt-in (rows 0x00B9AB30, 0x00B991D0): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B9AB30
++    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B991D0
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_VIRTUAL_DTOR
+     // Retail opt-in (agentFAM10, 2026-11-12, row 0x00B36080 CCountedPointer<CEnginePrimitiveManagerRepeatedStaticMeshes>::DeleteData): the vptr as the class's own -- vtable
+     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.
+diff --git a/rebuild/include/engine/CEnginePrimitiveRenderer.h b/rebuild/include/engine/CEnginePrimitiveRenderer.h
+index 415f01791e..29269bc2c1 100644
+--- a/rebuild/include/engine/CEnginePrimitiveRenderer.h
++++ b/rebuild/include/engine/CEnginePrimitiveRenderer.h
+@@ -106,6 +106,10 @@ public:
+     void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH
++    // Opt-in (row 0x00B32F70; needs _UPDATEREPEATED's forward declarations): Ego_r.pdb / FableWin.pdb spelling. Declaration only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B32F70
++#endif
+ #ifdef FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
+     void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle&, long);
+ #endif
+@@ -334,6 +338,10 @@ public:
+     void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
+                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH
++    // Opt-in (row 0x00B32F70; needs _UPDATEREPEATED's forward declarations): Ego_r.pdb / FableWin.pdb spelling. Declaration only, no layout change.
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B32F70
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDSTATICMESH
+     // Opt-in (wf1 row 0x00BFA920): Ego_r.pdb / FableWin.pdb
+     // ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+diff --git a/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h b/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
+index 461d22656c..f49576c655 100644
+--- a/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
++++ b/rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h
+@@ -25,6 +25,11 @@ public:
+     float PeekZSpriteFadeEnd() const { return PlainDataBlock.ZSpriteFadeEnd; }
+     bool PeekAlphaIsBoolean() const { return PlainDataBlock.AlphaIsBoolean; }
+     float PeekReceivesShadows() const { return PlainDataBlock.ReceivesShadows; }
++#ifdef FABLE_RETAIL_CLOCALDETAILOBJECTCOLLECTIONTYPE_NORMAL_AND_WIND
++    // Opt-in (row 0x00BF9BC0): two more inline getters of Ego_r.pdb. No layout change.
++    bool HasLandscapeNormalLighting() const { return PlainDataBlock.LandscapeNormalLighting; }
++    float PeekWindSkewRandomFactor() const { return PlainDataBlock.WindSkewRandomFactor; }
++#endif
+ 
+ private:
+     const C3DMeshInfo *Mesh, *ZSpriteMesh, *ShadowMesh;
+@@ -82,7 +87,7 @@ private:
+     bool HasMeshPrimitiveHandles;
+     CEnginePrimitiveHandle ZSpriteHandle;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveBase)==0x38);
+-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveMeshZSpriteBatch)==0x50);
++FABLE_STATIC_ASSERT_AT(85, sizeof(CLocalDetailPrimitiveBase)==0x38);
++FABLE_STATIC_ASSERT_AT(86, sizeof(CLocalDetailPrimitiveMeshZSpriteBatch)==0x50);
+ #endif
+ #endif
+diff --git a/rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h b/rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h
+index 896e279bec..362d8b561c 100644
+--- a/rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h
++++ b/rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h
+@@ -5,6 +5,9 @@
+ #include "engine/C4DVector.h"
+ #include "engine/RepeatedStaticMeshSubsection.h"
+ 
++#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
++#endif
+ // Ego_r TPI 0x5b54f; matching fields and virtual overrides in FableWin.
+ class CLocalDetailPrimitiveRepeatedMesh : public CLocalDetailPrimitiveBase {
+ public:
+@@ -17,6 +20,10 @@ public:
+     virtual void OnPostRelocation();
+     virtual void RelocateData(long, void*, void*, long);
+ private:
++#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
++    // Opt-in (row 0x00BF9BC0): Ego_r.pdb and FableWin.pdb, private. Declaration only, no layout change.
++    NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc SetupPrimitiveDesc();   // 0x00BF9BC0
++#endif
+     float MaxObjectScale;
+     long ObjectCount;
+     long SubSectionsCount;
+@@ -27,7 +34,7 @@ private:
+     float* LandscapeNormalArray;
+     CEnginePrimitiveHandle PrimitiveHandle;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveRepeatedMesh) == 0x60);
+-FABLE_STATIC_ASSERT(sizeof(NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement) == 0x50);
++FABLE_STATIC_ASSERT_AT(30, sizeof(CLocalDetailPrimitiveRepeatedMesh) == 0x60);
++FABLE_STATIC_ASSERT_AT(31, sizeof(NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement) == 0x50);
+ #endif
+ #endif
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
+index d51e701255..38e31441bb 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
+@@ -1,30 +1,17 @@
+-// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
+-// Leaf: ??0CEnginePrimitiveHandle@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041BE50, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CEnginePrimitiveHandle::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x0122F598, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- the inline default constructor: CBaseClass(), the class table, a null Data pointer
++// Leaf: ??0CEnginePrimitiveHandle@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041BE50, 25 bytes, /O2 (16-aligned). FableWin.pdb has the name.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
++// Unit: the inline functions of engine/CEnginePrimitiveHandle.h. One handle that is built and destroyed makes VC7.1 emit them all, each equal to its retail body:
++//   this constructor, Clear 0x0041BE70, the destructor 0x0041C4A0 (a thin row of this unit) and the deleting destructor 0x0041C500.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
+ 
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x4
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:
+-    SZeroed m_data;                        // +0x4
+-    CEnginePrimitiveHandle();
+-};
+-
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
+-    : CBaseClass()
+-    , m_data()
+-{
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. The use that emits the inline functions.
++void UseHandle() { CEnginePrimitiveHandle handle; }
++}
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp
+index 2db6153c4c..e0959c01d8 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp
+@@ -1,48 +1,7 @@
+-// CEnginePrimitiveHandle::~CEnginePrimitiveHandle() -- tell the primitive when this was its last handle, drop the counted reference, then the CBaseClass base
++// CEnginePrimitiveHandle::~CEnginePrimitiveHandle() -- the inline destructor: Clear() (tell the primitive that its last handle goes, release it), then the Data member's own release and ~CBaseClass
+ // Leaf: ??1CEnginePrimitiveHandle@@UAE@XZ
+-// Retail: Fable.exe @ 0x0041C4A0, 93 bytes, tail `jmp` to ~CBaseClass 0x0099A2E0. Catalog label
+-// CLocalDetailPrimitiveMeshZSpriteBatch::CObject::~CObject is wrong: the body stores vptr 0x0122F598, whose COL is
+-// .?AVCEnginePrimitiveHandle@@ : CBaseClass (slots.py), and its slot 0 (0x0041C500) is the matching deleting destructor
+-// (Ego_r.pdb ??_GCEnginePrimitiveHandle@@UAEPAXI@Z).
+-// Body: the inline Clear() (Ego_r.pdb ?Clear@CEnginePrimitiveHandle@@QAEXXZ): if the counted primitive is unique,
+-// its slot 3 (+0xc) is told (this); Data = 0 (release + two zero stores); then the CIVCountedPointer destructor (a second,
+-// null-tested release), then the base destructor.
+-// Layout: Ego_r.pdb CEnginePrimitiveHandle (8 bytes): vptr, CIVCountedPointer<CEnginePersistentPrimitiveBase> Data +0x04,
+-// as the landed CPSCDecalRenderer::~CPSCDecalRenderer 0x00B1FFC0 model of the same inline destructor.
+-// Shape: /O2 (16-aligned entry).
+-#include "fable_compiler.h"
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase {
+-public:
+-    virtual void v000();
+-    virtual void Destroy();                                          // slot 1 (+0x04)
+-    virtual void v002();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
+-    long RefCount;                                                   // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-class CIVCountedPointer {                          // CIVCountedPointer<CEnginePersistentPrimitiveBase>
+-public:
+-    CEnginePersistentPrimitiveBase* Object;
+-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
+-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
+-    FABLE_FORCEINLINE void ReleaseRef() { if (Object) { Object->Release(); Object = 0; } }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int) { ReleaseRef(); Object = 0; return *this; }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { ReleaseRef(); }
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598, 8 bytes
+-public:
+-    CIVCountedPointer Data;                        // +0x04
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.IsUnique())
+-            Data->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    virtual ~CEnginePrimitiveHandle();
+-};
+-CEnginePrimitiveHandle::~CEnginePrimitiveHandle()
+-{
+-    Clear();
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C4A0, 93 bytes, /O2 (16-aligned); stores the class table 0x0122F598 (RTTI .?AVCEnginePrimitiveHandle@@).
++//   Its deleting destructor is slot 0 of that table, 0x0041C500. Ego_r.pdb has ??_GCEnginePrimitiveHandle@@UAEPAXI@Z and ?Clear@CEnginePrimitiveHandle@@QAEXXZ.
++// Callee: CBaseClass::~CBaseClass 0x0099A2E0 (tail jump).
++// Unit: the inline functions of the handle, emitted by the row of the constructor 0x0041BE50, included below with no code of its own (thin row).
++#include "../src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp
+index 037793f155..e68e26b6dd 100644
+--- a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp
++++ b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp
+@@ -1,25 +1,22 @@
+-#pragma optimize("s", on)
+-// Leaf: ??0CEnginePrimitiveHandle@@QAE@J@Z
+-// CEnginePrimitiveHandle::CEnginePrimitiveHandle(long) -- CBaseClass base (@ 0x0099A2D0), own vtable (0x0122F598), null counted Data pointer; the argument is unused (ret 4)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BB32E, length 24 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (stores vtable 0x01231710).
+-// The manifest label (C3DAnimationBlendState::C3DAnimationBlendState) is propagated; the stored
+-// vtable is CEnginePrimitiveHandle's (rtti-vtables.tsv) and the PDB layout is {vptr,
+-// CIVCountedPointer<CEnginePersistentPrimitiveBase> Data +4}. Size-optimised TU (`and [m],0`).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CIVCountedPointeeBase;
+-
+-struct CIVCountedPointer {                 // embedded member with an inline constructor: keeps the
+-    CIVCountedPointeeBase* Object;         // vtable store above its null store
+-    CIVCountedPointer() : Object(0) { }
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:   // vtable 0x0122F598
+-    CIVCountedPointer Data;                // +4
+-    CEnginePrimitiveHandle(long unused);
+-};
+-
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle(long unused)
+-{
+-}
+\ No newline at end of file
++// std::__default_constructed_aux<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, const __false_type&) -- STLport's default value of a type that is no integer: `return CEnginePrimitiveHandle();`
++// Leaf: ??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB32E, 24 bytes, __fastcall (/Gr): ecx is the hidden result, eax returns it, the null pointer in edx is not read, the tag is on the stack (`ret 4`).
++//   A COMDAT of the CTCInventoryClothing object, beside map<long, CEnginePrimitiveHandle>::operator[] 0x005BBFD6, which expands it.
++// Name: STLport 4.6 type_traits.h, called by __default_constructed 0x005BB9E4; as the landed pair 0x00A606C0 / 0x00A60860 of map<.., CChecksumCacheFile::CEntry>.
++//   The row stood under CEnginePrimitiveHandle::CEnginePrimitiveHandle(long), a constructor that no PDB has; its unused argument is the tag.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
++// TU: size-optimised (`and [m],0`); the handle's own inline functions are speed code, as in the row 0x005BBFD6.
++// Flags: /Gr /Os
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // STLport's __default_constructed_aux in fable_map.h
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the constructor expanded in place (the size mode would call it), as retail does
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#pragma optimize("t",on)
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s",on)
++#include "stlport/fable_map.h"
++template CEnginePrimitiveHandle std::__default_constructed_aux<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
+index ab7083f3db..3cd1e692ed 100644
+--- a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
++++ b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
+@@ -1,24 +1,22 @@
+-// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- default constructor: the CBaseClass base, the vtable, then the CIVCountedPointer member's default
+-// Leaf: ??0CEnginePrimitiveHandle@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB9E4, 22 bytes, thiscall, plain `ret` (size-optimised module).
+-// Identity (proven): stores vtable 0x0122F598 (RTTI .?AVCEnginePrimitiveHandle@@); Ego_r.pdb CEnginePrimitiveHandle: Data (CIVCountedPointer<CEnginePersistentPrimitiveBase>, Object = 0) at +4.
+-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+-// Shape (family M031, representative 0x0044C213): `optimize("s", on)` -- the base constructor out of line, the vtable store,
+-//   then the member's inline default constructor as a size-form store (`and dword ptr [esi + 4], 0`).
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
+-{
+-}
+\ No newline at end of file
++// std::__default_constructed<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*) -- STLport's default value of the mapped type: `return CEnginePrimitiveHandle();` through the __false_type helper
++// Leaf: ??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB9E4, 22 bytes, __fastcall (/Gr): ecx is the hidden result, eax returns it, the null pointer in edx is not read; plain `ret`.
++//   A COMDAT of the CTCInventoryClothing object, beside map<long, CEnginePrimitiveHandle>::operator[] 0x005BBFD6, which expands it.
++// Name: STLport 4.6 type_traits.h (_STLP_DEFAULT_CONSTRUCTED in map::operator[]), as the landed pair 0x00A60860 / 0x00A606C0 of map<.., CChecksumCacheFile::CEntry>.
++//   The row stood under CEnginePrimitiveHandle::CEnginePrimitiveHandle(), which is 0x0041BE50 (25 bytes, /O2).
++// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
++// TU: size-optimised (`and [m],0`); the handle's own inline functions are speed code, as in the row 0x005BBFD6.
++// Flags: /Gr /Os
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // STLport's __default_constructed in fable_map.h
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the constructor expanded in place (the size mode would call it), as retail does
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#pragma optimize("t",on)
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s",on)
++#include "stlport/fable_map.h"
++template CEnginePrimitiveHandle std::__default_constructed<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*);
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp
+index 22b2605d34..eb67a902b5 100644
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_AddRepeatedStaticMesh_00b32f70.cpp
+@@ -1,19 +1,20 @@
+ // CEnginePrimitiveRenderer::AddRepeatedStaticMesh(const CAddMeshDesc& desc) -- create a repeated static mesh through the renderer's manager and return its handle
+-// Leaf: AddRepeatedStaticMesh
++// Leaf: ?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B32F70, length 28 bytes (__fastcall, hidden result pointer).
+ // Identity: the catalog label GFPredicateAnd<...> is propagated.
+ // Callees: CEnginePrimitiveManagerRepeatedStaticMeshes::CreatePrimitive 0x00B9AB30.
+ // Model: LOCAL CEnginePrimitiveRenderer next to engine/CEnginePrimitiveRenderer.h: the header puts RepeatedStaticMeshManager 4 bytes
+ //   high (its PDB CArray is 0x10 bytes, retail's 0x0c), retail reads it at +0x290.
+ // Shape: the handle has a user copy ctor and dtor, so the result goes straight through the hidden pointer.
+-struct CAddMeshDesc;
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
++using NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc;
+ class CEnginePrimitiveHandle { public:
+     void* PPrimitive;                                       // the created primitive
+     CEnginePrimitiveHandle(const CEnginePrimitiveHandle& other);
+     ~CEnginePrimitiveHandle();
+ };
+ class CEnginePrimitiveManagerRepeatedStaticMeshes { public:
+-    CEnginePrimitiveHandle CreatePrimitive(const CAddMeshDesc& desc);   // 0x00B9AB30
++    CEnginePrimitiveHandle AddRepeatedStaticMesh(const CAddMeshDesc& desc);   // 0x00B9AB30
+ };
+ class CEnginePrimitiveRenderer { public:
+     unsigned char _pad[0x290];
+@@ -22,5 +23,5 @@ class CEnginePrimitiveRenderer { public:
+ };
+ CEnginePrimitiveHandle CEnginePrimitiveRenderer::AddRepeatedStaticMesh(const CAddMeshDesc& desc)
+ {
+-    return RepeatedStaticMeshManager->CreatePrimitive(desc);
+-}
+\ No newline at end of file
++    return RepeatedStaticMeshManager->AddRepeatedStaticMesh(desc);
++}
+diff --git a/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31fe0.cpp b/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31fe0.cpp
+index 615176e45d..cf7645ae8e 100644
+--- a/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31fe0.cpp
++++ b/rebuild/src/compiled/00/b3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00b31fe0.cpp
+@@ -1,12 +1,16 @@
+-// Forwarder to a member of the sub-object pointer at this+0x290. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00b991d0(); };
+-struct T {
+-    char pad[0x290];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00b991d0(); }
+\ No newline at end of file
++// CEnginePrimitiveRenderer::UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const CAddMeshDesc& desc) -- hand a repeated static mesh's new description to its manager
++// Leaf: ?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B31FE0, 11 bytes: mov ecx,[ecx+290h] ; jmp 0x00B991D0. Twin of landed 0x00B32000.
++// Names: Ego_r.pdb + FableWin.pdb, this function and its callee; RepeatedStaticMeshManager +0x290 (CCountedPointer, Data first).
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
++#include "engine/CEnginePrimitiveRenderer.h"
++#include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
++
++void CEnginePrimitiveRenderer::UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
++                                                        const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc)
++{
++    RepeatedStaticMeshManager->UpdateRepeatedStaticMesh(handle, desc);
++}
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CreatePrimitive_00b9ab30.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CreatePrimitive_00b9ab30.cpp
+index a8a2839f1b..9a4a1df872 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CreatePrimitive_00b9ab30.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CreatePrimitive_00b9ab30.cpp
+@@ -1,20 +1,35 @@
+-// CEnginePrimitiveManagerRepeatedStaticMeshes::CreatePrimitive(const CAddMeshDesc&) -- allocate a repeated static mesh primitive, adopt it into a temporary handle, fill it from the description, mark it non-persistent unless the description asks for persistence, add it to the scene and return a counted copy of the handle
++// CEnginePrimitiveManagerRepeatedStaticMeshes::AddRepeatedStaticMesh(const CAddMeshDesc&) -- allocate a repeated static mesh primitive, adopt it into a temporary handle, fill it from the description, mark it non-persistent unless the description asks for persistence, add it to the scene and return a counted copy of the handle
++// Leaf: ?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9AB30, length 256 bytes (`ret 8`: hidden result + the description).
+ // Callees: operator new @ 0x00BFEA1A, CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase(0x2a, 8) @ 0x00B8FF00, the
+ // primitive-handle base CBaseClass ctor/dtor @ 0x0099A2D0 / 0x0099A2E0, UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle&,
+ // const CAddMeshDesc&) @ 0x00B991D0, CEngineScene::AddPrimitive(CEngineInternalPrimitiveBase*, unsigned long) @ 0x00B94D30.
+ // Vtables: 0x012A3F4C CEngineInternalPrimitiveRepeatedStaticMesh, 0x0122F598 the primitive handle.
+-// Layout: the primitive is engine/CEngineInternalPrimitiveRepeatedStaticMesh.h (0xb0 bytes; BoundingSphere +0x70); the
+-// primitive/handle classes are the native models of the landed sibling CEnginePrimitiveManagerRepeatedZSprites::CreatePrimitive
+-// 0x00BABA70 (occlusion base words +0x48/+0x4c before the vtable, the bounding sphere's inline zeroing ctor after it; the
+-// NonPersistent flag is bit 1 of the +0x34 bitfield byte). The scene is reached as manager +4 -> [0] -> +4 (descriptive names).
++// Handle: the shared engine/CEnginePrimitiveHandle.h.
++// Layout: the primitive's classes stay local as at HEAD (0xb0 bytes; BoundingSphere +0x70): their constructors are expanded here and the shared headers only declare
++// them, and with the shared base this unit would emit a full class table whose overrides are not declared. The occlusion words are cleared before the vtable store,
++// the bounding sphere after it. NonPersistent is bit 1 of the +0x34 bitfield byte. The scene is reached as manager +4 -> [0] -> +4 (descriptive names).
+ // Shape: identical to the sibling apart from the bitfield update (`NonPersistent = !desc.Persistent`, the description kept
+ // in ebp) and the scene registration through the context chain.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
+ #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
+ #include <stddef.h>
+ void* __cdecl operator new(size_t);   // 0x00BFEA1A
+ 
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED              // SetData
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH                  // SetNonPersistent
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CEngineInternalPrimitiveBase.h"
++
+ struct CEnginePrimitiveHandleNative;
+ struct CEngineInternalPrimitiveNative {
+     virtual ~CEngineInternalPrimitiveNative();
+@@ -44,29 +59,17 @@ struct CEngineInternalRepeatedStaticMeshNative : CEngineInternalPrimitiveOcclusi
+     virtual ~CEngineInternalRepeatedStaticMeshNative();
+     CEngineInternalRepeatedStaticMeshNative() : CEngineInternalPrimitiveOcclusionNative(0x2a, 8), BoundingSphere() {}
+ };
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-struct CPrimitiveCountedPointerNative {
+-    CEngineInternalPrimitiveNative* Object;
+-    CPrimitiveCountedPointerNative(CEngineInternalPrimitiveNative* p) : Object(p) {}
+-    CPrimitiveCountedPointerNative(const CPrimitiveCountedPointerNative& o) : Object(o.Object) { if (Object) ++Object->IVRefCount; }
+-    FABLE_FORCEINLINE ~CPrimitiveCountedPointerNative()
+-    { if (Object) { CEngineInternalPrimitiveNative* p = Object; if (!p->RemoveReference()) p->Destroy(); } Object = 0; }
+-};
+-struct CEnginePrimitiveHandleNative : CBaseClass {   // vtable 0x0122F598
+-    CPrimitiveCountedPointerNative Data;
+-    CEnginePrimitiveHandleNative(CEngineInternalPrimitiveNative* p) : Data(p) {}
+-    CEnginePrimitiveHandleNative(const CEnginePrimitiveHandleNative& o) : CBaseClass(o), Data(o.Data) {}
+-    FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandleNative()
+-    { if (Data.Object && Data.Object->IVRefCount == 1) Data.Object->OnLastHandleReleased(this); }
+-};
+ 
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes {
+ struct CAddMeshDesc {
+     unsigned char _pad[0x58];
+     bool          Persistent;                       // +0x58
+ };
++}
++using NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc;
+ 
+ class CEngineScene { public:
+-    void AddPrimitive(CEngineInternalPrimitiveNative* primitive, unsigned long flags);   // 0x00B94D30
++    void AddPrimitive(CEngineInternalPrimitiveBase* primitive, unsigned long flags);   // 0x00B94D30
+ };
+ struct SSceneHolder {
+     void*         _pad00;
+@@ -76,18 +79,14 @@ struct SEngineContext {
+     SSceneHolder* SceneHolder;                      // +0x00
+ };
+ 
+-struct CEnginePrimitiveManagerRepeatedStaticMeshesMethods : CEnginePrimitiveManagerRepeatedStaticMeshes {
+-    SEngineContext* Context() { return *reinterpret_cast<SEngineContext**>(_pad_0x04); }   // +0x04
+-    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandleNative&, const CAddMeshDesc&);   // 0x00B991D0
+-    CEnginePrimitiveHandleNative CreatePrimitive(const CAddMeshDesc& desc);
+-};
+-
+-CEnginePrimitiveHandleNative CEnginePrimitiveManagerRepeatedStaticMeshesMethods::CreatePrimitive(const CAddMeshDesc& desc)
++CEnginePrimitiveHandle CEnginePrimitiveManagerRepeatedStaticMeshes::AddRepeatedStaticMesh(const CAddMeshDesc& desc)
+ {
+     CEngineInternalRepeatedStaticMeshNative* primitive = new CEngineInternalRepeatedStaticMeshNative;
+-    CEnginePrimitiveHandleNative handle(primitive);
++    CEnginePrimitiveHandle handle;
++    CEngineInternalPrimitiveBase* base = reinterpret_cast<CEngineInternalPrimitiveBase*>(primitive);
++    handle.SetData(base);
+     UpdateRepeatedStaticMesh(handle, desc);
+     primitive->NonPersistent = !desc.Persistent;
+-    Context()->SceneHolder->Scene->AddPrimitive(primitive, 1);
++    (*reinterpret_cast<SEngineContext**>(_pad_0x04))->SceneHolder->Scene->AddPrimitive(base, 1);
+     return handle;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateRepeatedStaticMesh_00b991d0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateRepeatedStaticMesh_00b991d0.cpp
+index 928d38be6d..cc40dd1a9f 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateRepeatedStaticMesh_00b991d0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateRepeatedStaticMesh_00b991d0.cpp
+@@ -1,5 +1,4 @@
+-// Flags: 
+-// Leaf: ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
++// Leaf: ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+ // CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle&, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc&) -- replace a repeated-static-mesh primitive's descriptor fields, derived fade values, and conditional mesh load
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail body: 0x00B991D0, 0x127 bytes. Native callers: 0x00B9AB96 (new repeated-mesh primitive) and 0x00B31FE6 (renderer forwards to manager at +0x290).
+@@ -8,6 +7,7 @@
+ // CAddMeshDesc fields follow ghidra_out/struct_layouts_egor.tsv (size 0x68), including CEngineFadeDistance.FadeBeginDistance/MaxDrawDistance. CEnginePrimitiveHandle has no generated header: its actual RTTI vtable is 0x0122F598 and native callers establish its Data pointer at +4. This is a data-only ABI view; the selected function does not call its virtuals or construct it.
+ // 0x01436E80 is a global object pointer used elsewhere as the view record. This body reads only its byte at +4; the byte's native meaning is unresolved, so it stays an unnamed descriptive view field.
+ // 0x00A256F0 is the native C3DMeshInfo::BeginLoading(C3DMeshInfo*, unsigned long, bool, bool) call, confirmed by manifest signature. 0x00A23C50 is only known from the call sequence as ECX=MeshInfo, one stack argument, and a three-byte RET 4 body; the neutral call view below does not claim its owner or meaning.
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
+ #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
+ #include "engine/CEngineInternalPrimitiveBase.h"
+ #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
+@@ -97,12 +97,7 @@ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer
+ // The members read here are modelled by the local SViewRecord_01436E80 view of that object (name debt: the shared
+ // engine/CEnginePrimitiveRenderer.h retail branch).
+ 
+-struct CEnginePrimitiveManagerRepeatedStaticMeshes_Methods : CEnginePrimitiveManagerRepeatedStaticMeshes {
+-    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
+-        const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);
+-};
+-
+-void CEnginePrimitiveManagerRepeatedStaticMeshes_Methods::UpdateRepeatedStaticMesh(
++void CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateRepeatedStaticMesh(
+     const CEnginePrimitiveHandle& handle,
+     const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc)
+ {
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp
+index 769b22e336..56f698bb39 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveBase_RenderUpdate_00bdf6d0.cpp
+@@ -1,3 +1,15 @@
+-// Empty member hook. __fastcall this=ecx.
+-class CLocalDetailPrimitiveBase { public: void RenderUpdate(int camera, int a1, int a2, int a3, int a4); };
+-void CLocalDetailPrimitiveBase::RenderUpdate(int camera, int a1, int a2, int a3, int a4) {}
+\ No newline at end of file
++// CLocalDetailPrimitiveBase::RenderUpdate(const CEngineCamera&, bool, unsigned long, const CLocalDetailObjectCollectionType*, float) -- empty hook of the base class
++// Leaf: ?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDF6D0, 3 bytes, thiscall `ret 14h`.
++// Identity: slot 4 of the class tables 0x012A7DB0 (CLocalDetailPrimitiveBase), 0x012A7E04 (CLocalDetailPrimitiveMesh) and 0x012A82AC (CLocalDetailPrimitiveRepeatedMesh);
++//   FableWin.pdb has the name. The override of the third derived class, slot 4 of 0x012A82D8, is the landed 0x00BFAD90 with the same signature.
++// Naming: the self was ?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z, a non-virtual member with five int parameters on a row-local class.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#include "engine/CLocalDetailPrimitiveMeshZSpriteBatch.h"
++
++void CLocalDetailPrimitiveBase::RenderUpdate(const CEngineCamera&, bool, unsigned long, const CLocalDetailObjectCollectionType*, float)
++{
++}
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp
+index b4730fbc9f..3189eedf2b 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp
+@@ -11,20 +11,14 @@
+ //   Matrix CMatrix3x4 +0x38, Scale +0x68, PrimitiveHandle CEnginePrimitiveHandle +0x6C (0x74 bytes).
+ // Shape: CMovableResource's and the base's inline constructors (their vptr stores dead), C3DBoundingSphere's default
+ //   constructor zeroing centre and radius; the handle's inline constructor (CBaseClass out of line, vtable, Data = 0).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle() { }
+-    virtual ~CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CEnginePrimitiveHandle.h"
+ 
+ #include "engine/C3DVector.h"
+ class C3DBoundingBox {
+@@ -42,16 +36,24 @@ public:
+     float E11, E12, E13, E21, E22, E23, E31, E32, E33, E41, E42, E43;
+ };
+ 
+-class CMovableResource {
+-public:
+-    CMovableResource() { }
+-    virtual ~CMovableResource();
+-};
++#include "engine/CMovableResource.h"   // the empty ~CMovableResource is inline: ??_GCLocalDetailPrimitiveBase here equals 0x00BDF720
+ class CLocalDetailObjectCollectionType;
+ class CLocalDetailCacheMap;
+ 
++class CEngineCamera;
++class CDataInputStream;
++enum LOCAL_DETAIL_PRIMITIVE_TYPE { };
++
+ class CLocalDetailPrimitiveBase : public CMovableResource {
+ public:
++    virtual void RelocateData(long, void*, void*, long);     // slot 1  0x00BDF700
++    virtual bool CanRelocateData(long) const;                // slot 2  0x00BF9A80
++    virtual void RenderUpdate(const CEngineCamera&, bool, unsigned long, const CLocalDetailObjectCollectionType*, float);   // slot 4  0x00BDF6D0
++    virtual void AddObjectsToPrimitiveRenderer() = 0;        // slot 5
++    virtual bool NeedsRenderUpdate();                        // slot 6  0x00BDF6E0
++    virtual void OnPostRelocation();                         // slot 7  0x00BDF6F0
++    virtual bool Load(CDataInputStream&) = 0;                // slot 8
++    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const = 0; // slot 9
+     CLocalDetailPrimitiveBase(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map)
+         : Next(0), Type(type), Map(map) { }
+     CLocalDetailPrimitiveBase* Next;                 // +0x04
+@@ -65,6 +67,11 @@ class CLocalDetailPrimitiveMesh : public CLocalDetailPrimitiveBase {
+ public:
+     CLocalDetailPrimitiveMesh(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map);
+     virtual ~CLocalDetailPrimitiveMesh();
++    virtual void AddObjectsToPrimitiveRenderer();            // slot 5  0x00BFA920
++    virtual bool Load(CDataInputStream&);                    // slot 8  0x00BFA0F0
++    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const;     // slot 9  0x00BDFBA0
++    static void __fastcall operator delete(void* block, CMovableResource* owner);   // 0x00BF9920
++    static void __fastcall operator delete(void* block) { operator delete(block, 0); }   // expanded in the deleting destructor 0x00BDFD60; FableWin.pdb has both forms
+     CMatrix3x4 Matrix;                               // +0x38
+     float Scale;                                     // +0x68
+     CEnginePrimitiveHandle PrimitiveHandle;          // +0x6C
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp
+index a73f9183dc..0db7788d12 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_scalardeletingdestructor_00bdfd60.cpp
+@@ -1,24 +1,8 @@
+-// vector deleting destructor for CLocalDetailPrimitiveMesh @ 0x00bdfd60
+-// Leaf: ?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z
+-// NF263: the deallocator 0x00BF9920 is the class's placement operator delete(void*, CMovableResource*), `__fastcall`
+-// (Ego_r.pdb + FableWin.pdb ??3CLocalDetailPrimitiveMesh@@SIXPAXPAVCMovableResource@@@Z; edx = 0 at 0x00BDFD6F; the
+-// sibling ??2 at 0x00BF9900 is landed on the same placement form); was the free stand-in CLocalDetailPrimitiveMesh_dealloc.
+-// Naming (NF456, r454b unit with 0x00BDFD80): the destructor call is the real one, ??1CLocalDetailPrimitiveMesh@@UAE@XZ (Ego_r + FableWin name sets;
+-//   virtual), written as the qualified call `mesh->CLocalDetailPrimitiveMesh::~CLocalDetailPrimitiveMesh()` (direct, not through the vftable 0x012A7E04);
+-//   was the free stand-in CLocalDetailPrimitiveMesh_dtor. The self stays the free stand-in: retail's ??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z (FableWin
+-//   name set) is compiler-generated and only emitted beside the vftable (the ctor-owned thin-row route), which is not this row's object.
+-class CMovableResource;
+-struct CLocalDetailPrimitiveMesh {
+-    virtual ~CLocalDetailPrimitiveMesh();                                            // 0x00BDFD80
+-    static void __fastcall operator delete(void* block, CMovableResource* owner);   // 0x00BF9920
+-};
+-
+-void* __fastcall CLocalDetailPrimitiveMesh_scalar_deleting_destructor(CLocalDetailPrimitiveMesh* mesh, int edx, unsigned int flags)
+-{
+-    (void)edx;
+-    mesh->CLocalDetailPrimitiveMesh::~CLocalDetailPrimitiveMesh();
+-    if (flags & 1) {
+-        CLocalDetailPrimitiveMesh::operator delete(mesh, 0);
+-    }
+-    return mesh;
+-}
++// CLocalDetailPrimitiveMesh::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: ~CLocalDetailPrimitiveMesh 0x00BDFD80, then the class's operator delete
++//   when bit 0 of flags is set; returns this
++// Leaf: ??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDFD60, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x012A7E04 (RTTI .?AVCLocalDetailPrimitiveMesh@@); FableWin.pdb has the name.
++// Callee: operator delete(void*, CMovableResource*) 0x00BF9920 with a null owner (`xor edx,edx`): the class's one-parameter operator delete is inline and passes it on.
++// TU: VC7.1 emits this function beside the class table, in the unit of the constructor 0x00BDFB50, included below with no code of its own (thin row).
++//   Was a free function ?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z.
++#include "../src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp"
+diff --git a/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp b/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
+index b297b0ea6a..916df8a836 100644
+--- a/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
++++ b/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
+@@ -1,26 +1,9 @@
+-// CMovableResource::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCMovableResource@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDF720, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CMovableResource::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CMovableResource() {}`: it
+-// restores the class's vtable (0x0129B860, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-class CMovableResource { public:
+-    virtual ~CMovableResource() { }
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CMovableResource;
+-}
+-}
+\ No newline at end of file
++// CLocalDetailPrimitiveBase::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the inline empty destructors (only CMovableResource's table store is left), then
++//   operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDF720, 31 bytes, thiscall `ret 4`; slot 0 of the class table 0x012A7DB0.
++// Identity: RTTI .?AVCLocalDetailPrimitiveBase@@ of that table, the only class table that points here; FableWin.pdb has the name (Ego_d.pdb the ??_E alias).
++//   Was ??_GCMovableResource@@UAEPAXI@Z, the name of the root class whose table the body stores.
++// TU: the class is abstract, and VC7.1 emits this function beside its table, in a unit whose code stores that table. The constructor of the derived class CLocalDetailPrimitiveMesh
++//   0x00BDFB50 does; its unit is included below with no code of its own (thin row).
++#include "../src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp"
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp
+index a62b29b0e8..a4d05af3f1 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp
+@@ -9,20 +9,18 @@
+ // Layout (Ego_r.pdb, 0x50): CLocalDetailPrimitiveBase 0x38, Objects +0x38, ZSpriteEntries +0x3C, ObjectCount +0x40,
+ //   HasMeshPrimitiveHandles +0x44, ZSpriteHandle CEnginePrimitiveHandle +0x48.
+ // Shape: the landed 0x00BFAA80 model; ObjectCount is left uninitialised (retail never stores +0x40).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle() { }
+-    virtual ~CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer 0x01436EA8
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CEnginePrimitiveHandle.h"
+ 
+ #include "engine/C3DVector.h"
+ class C3DBoundingBox {
+@@ -36,16 +34,24 @@ public:
+     float Radius;
+ };
+ 
+-class CMovableResource {
+-public:
+-    CMovableResource() { }
+-    virtual ~CMovableResource();
+-};
++#include "engine/CMovableResource.h"   // the empty ~CMovableResource is inline: ??_GCLocalDetailPrimitiveBase here equals 0x00BDF720
+ class CLocalDetailObjectCollectionType;
+ class CLocalDetailCacheMap;
+ 
++class CEngineCamera;
++class CDataInputStream;
++enum LOCAL_DETAIL_PRIMITIVE_TYPE { };
++
+ class CLocalDetailPrimitiveBase : public CMovableResource {
+ public:
++    virtual void RelocateData(long, void*, void*, long);     // slot 1  0x00BDF700
++    virtual bool CanRelocateData(long) const;                // slot 2  0x00BF9A80
++    virtual void RenderUpdate(const CEngineCamera&, bool, unsigned long, const CLocalDetailObjectCollectionType*, float);   // slot 4  0x00BDF6D0
++    virtual void AddObjectsToPrimitiveRenderer() = 0;        // slot 5
++    virtual bool NeedsRenderUpdate();                        // slot 6  0x00BDF6E0
++    virtual void OnPostRelocation();                         // slot 7  0x00BDF6F0
++    virtual bool Load(CDataInputStream&) = 0;                // slot 8
++    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const = 0; // slot 9
+     CLocalDetailPrimitiveBase(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map)
+         : Next(0), Type(type), Map(map) { }
+     CLocalDetailPrimitiveBase* Next;                 // +0x04
+@@ -61,6 +67,14 @@ public:
+     class CObjectEntry;
+     CLocalDetailPrimitiveMeshZSpriteBatch(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map);
+     virtual ~CLocalDetailPrimitiveMeshZSpriteBatch();
++    virtual void RelocateData(long, void*, void*, long);     // slot 1  0x00BFA8A0
++    virtual void RenderUpdate(const CEngineCamera&, bool, unsigned long, const CLocalDetailObjectCollectionType*, float);   // slot 4  0x00BFAD90
++    virtual void AddObjectsToPrimitiveRenderer();            // slot 5  0x00BFACC0
++    virtual bool NeedsRenderUpdate();                        // slot 6  0x00BFBBA0
++    virtual void OnPostRelocation();                         // slot 7  0x00BF9B90
++    virtual bool Load(CDataInputStream&);                    // slot 8  0x00BFB210
++    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const;     // slot 9  0x00BFBBB0
++    static void operator delete(void* p);            // the block comes from the landscape memory manager
+     CObject* Objects;                                // +0x38
+     CObjectEntry* ZSpriteEntries;                    // +0x3C
+     long ObjectCount;                                // +0x40
+@@ -68,6 +82,8 @@ public:
+     CEnginePrimitiveHandle ZSpriteHandle;            // +0x48
+ };
+ 
++inline void CLocalDetailPrimitiveMeshZSpriteBatch::operator delete(void* p) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }   // expanded in the deleting destructor 0x00BFBD80
++
+ CLocalDetailPrimitiveMeshZSpriteBatch::CLocalDetailPrimitiveMeshZSpriteBatch(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map)
+     : CLocalDetailPrimitiveBase(type, map)
+ {
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_AddObjectsToPrimitiveRenderer_00bfaba0.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_AddObjectsToPrimitiveRenderer_00bfaba0.cpp
+index 1efb3e9932..dded24b50c 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_AddObjectsToPrimitiveRenderer_00bfaba0.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_AddObjectsToPrimitiveRenderer_00bfaba0.cpp
+@@ -1,6 +1,9 @@
+ // CLocalDetailPrimitiveRepeatedMesh::AddObjectsToPrimitiveRenderer() -- replace primitive handle using current descriptor
+-// Retail 00bfaba0; native layout from Ego_r; no local-detail generated headers exist.
++// Leaf: ?AddObjectsToPrimitiveRenderer@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ
++// Retail 00bfaba0; native layout from Ego_r; the class is a local model of it (row-local, as at HEAD).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH
+ #include "engine/CEnginePrimitiveRenderer.h"
+ #define CMovableResource CMovableResourceDonor
+ #include "engine/CMovableResource.h"
+@@ -71,6 +74,7 @@ struct CLocalDetailPrimitiveBase : CMovableResource {
+ };
+ class C4DVector { public: float X,Y,Z,W; };
+ struct CSubsectionElement;
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes {
+ struct CAddMeshDesc {
+  void* MeshInfo; float MaxScale; float* VectorNormals; long ObjectCount;
+  CSubsectionElement* SubSections; float BoundingBox[6], BoundingSphere[4];
+@@ -78,14 +82,14 @@ struct CAddMeshDesc {
+  unsigned long EnginePrimitiveFlags; long AlphaRef; float AlphaMipBias;
+  bool Persistent; unsigned long EPFFlags; unsigned char* WindDelayArray; float WindScaleFactor;
+ };
++}
++using NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc;
+ struct CAddPrimitiveDesc {
+  float BoundingSphere[4], BoundingBox[6]; float MaxScale; void* Mesh;
+  float FadeDist[2],FadeInStart,FadeInEnd; void* ObjectEnts; long ObjectCount,AlphaRef; bool Persistent;
+ };
+ struct CLocalDetailRenderer : CEnginePrimitiveRenderer {
+- CEnginePrimitiveHandle AddRepeatedStaticMesh(const CAddMeshDesc&); // 0x00B32F70
+  CEnginePrimitiveHandle AddRepeatedZSprite(const CAddPrimitiveDesc&); // 0x00B32FF0
+- void UpdateRepeatedStaticMesh(CEnginePrimitiveHandle&,const CAddMeshDesc&); // 0x00B31FE0
+ };
+ class CEnginePrimitiveRenderer;
+ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80 (the engine's primitive-renderer component; Codex name fix 2026-11-10)
+@@ -95,7 +99,8 @@ struct CLocalDetailPrimitiveRepeatedMesh : CLocalDetailPrimitiveBase {
+  float MaxObjectScale; long ObjectCount,SubSectionsCount;
+  CSubsectionElement* SubSections; C4DVector *ObjectMatricies,*ObjectOffsets;
+  unsigned char* WindDelayArray; float* LandscapeNormalArray; CEnginePrimitiveHandle PrimitiveHandle;
+- CAddMeshDesc SetupPrimitiveDesc(); // 0x00BF9BC0
++private: CAddMeshDesc SetupPrimitiveDesc(); // 0x00BF9BC0
++public:
+  virtual void AddObjectsToPrimitiveRenderer();
+  virtual void RelocateData(long unused,void* oldBase,void* newBase,long size);
+  virtual void OnPostRelocation(); // 0x00BF9B40
+@@ -139,4 +144,4 @@ typedef void (CLocalDetailPrimitiveRepeatedMesh::*LocalDetailAddPMF)();
+ FABLE_STATIC_ASSERT(sizeof(LocalDetailAddPMF)==4);
+ #endif
+ 
+-void CLocalDetailPrimitiveRepeatedMesh::AddObjectsToPrimitiveRenderer() { PrimitiveHandle=((CLocalDetailRenderer*)NEngineInternal::GPPrimitiveRenderer)->AddRepeatedStaticMesh(SetupPrimitiveDesc()); }
+\ No newline at end of file
++void CLocalDetailPrimitiveRepeatedMesh::AddObjectsToPrimitiveRenderer() { PrimitiveHandle=NEngineInternal::GPPrimitiveRenderer->AddRepeatedStaticMesh(SetupPrimitiveDesc()); }
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaa80.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaa80.cpp
+index 452c0fe187..3abbfeef56 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaa80.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaa80.cpp
+@@ -10,20 +10,18 @@
+ //   PrimitiveHandle +0x58 (0x60 bytes).
+ // Shape: as CLocalDetailPrimitiveMesh 0x00BDFB50, then the eight members cleared in the body (after the handle member is
+ //   constructed), in retail's store order.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle() { }
+-    virtual ~CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER                // FreeVirtual 0x00BD9B90
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CEnginePrimitiveHandle.h"
+ 
+ #include "engine/C3DVector.h"
+ class C3DBoundingBox {
+@@ -41,16 +39,24 @@ public:
+     float E11, E12, E13, E21, E22, E23, E31, E32, E33, E41, E42, E43;
+ };
+ 
+-class CMovableResource {
+-public:
+-    CMovableResource() { }
+-    virtual ~CMovableResource();
+-};
++#include "engine/CMovableResource.h"   // the empty ~CMovableResource is inline: ??_GCLocalDetailPrimitiveBase here equals 0x00BDF720
+ class CLocalDetailObjectCollectionType;
+ class CLocalDetailCacheMap;
+ 
++class CEngineCamera;
++class CDataInputStream;
++enum LOCAL_DETAIL_PRIMITIVE_TYPE { };
++
+ class CLocalDetailPrimitiveBase : public CMovableResource {
+ public:
++    virtual void RelocateData(long, void*, void*, long);     // slot 1  0x00BDF700
++    virtual bool CanRelocateData(long) const;                // slot 2  0x00BF9A80
++    virtual void RenderUpdate(const CEngineCamera&, bool, unsigned long, const CLocalDetailObjectCollectionType*, float);   // slot 4  0x00BDF6D0
++    virtual void AddObjectsToPrimitiveRenderer() = 0;        // slot 5
++    virtual bool NeedsRenderUpdate();                        // slot 6  0x00BDF6E0
++    virtual void OnPostRelocation();                         // slot 7  0x00BDF6F0
++    virtual bool Load(CDataInputStream&) = 0;                // slot 8
++    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const = 0; // slot 9
+     CLocalDetailPrimitiveBase(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map)
+         : Next(0), Type(type), Map(map) { }
+     CLocalDetailPrimitiveBase* Next;                 // +0x04
+@@ -67,6 +73,12 @@ class CLocalDetailPrimitiveRepeatedMesh : public CLocalDetailPrimitiveBase {
+ public:
+     CLocalDetailPrimitiveRepeatedMesh(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map);
+     virtual ~CLocalDetailPrimitiveRepeatedMesh();
++    virtual void RelocateData(long, void*, void*, long);     // slot 1  0x00BF9CC0
++    virtual void AddObjectsToPrimitiveRenderer();            // slot 5  0x00BFABA0
++    virtual void OnPostRelocation();                         // slot 7  0x00BF9B40
++    virtual bool Load(CDataInputStream&);                    // slot 8  0x00BFA2A0
++    virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const;     // slot 9  0x00BFBB90
++    static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }   // expanded in the deleting destructor 0x00BFBC50
+     float MaxObjectScale;                            // +0x38
+     long ObjectCount;                                // +0x3C
+     long SubSectionsCount;                           // +0x40
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaae0.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaae0.cpp
+index 72d5b47a73..ee04852699 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaae0.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaae0.cpp
+@@ -1,5 +1,5 @@
+ // CLocalDetailPrimitiveRepeatedMesh::~CLocalDetailPrimitiveRepeatedMesh() -- free five landscape blocks and release primitive handle
+-// Leaf: ??1CLocalDetailPrimitiveRepeatedMesh
++// Leaf: ??1CLocalDetailPrimitiveRepeatedMesh@@UAE@XZ
+ // Native0x00BFAAE0 length177; MemoryManager donor+F58 differs from retail+6B0.
+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer 0x01436EA8 (landed opt-in)
+ #include "fable_compiler.h"
+@@ -93,11 +93,26 @@ class CEnginePrimitiveRenderer;
+ extern CEnginePrimitiveRenderer* g_pEnginePrimitiveRenderer;   // 0x01436E80 (the engine's primitive-renderer component; Codex name fix 2026-11-10)
+ // The members read here are modelled by the local CLocalDetailRenderer view of that object (name debt: the shared
+ // engine/CEnginePrimitiveRenderer.h retail branch).
++#define CEngineLandscapeMemoryManager CEngineLandscapeMemoryManagerLayout
++#include "engine/CEngineLandscapeMemoryManager.h"
++#undef CEngineLandscapeMemoryManager
++
++class CEngineLandscapeMemoryManager : public CEngineLandscapeMemoryManagerLayout
++{
++public:
++    void FreeVirtual(void*);   // 0x00BD9B90
++    void FreeVirtualAligned(void*);   // 0x00BD9CA0 ?FreeVirtualAligned@CEngineLandscapeMemoryManager@@QAEXPAX@Z (Ego_r + FableWin)
++};
++// Actual complete donor header audited before grade. Native renderer projection follows
++// the retail manager access: 6B0, versus donor F58 after its larger MeshBuilder.
++#include "engine/CEngineLandscapeRenderer.h"
++// The manager is reached as retail does: GPLandscapeRenderer (0x01436EA8) -> MemoryManager (+0x6B0).
+ struct CLocalDetailPrimitiveRepeatedMesh : CLocalDetailPrimitiveBase {
+  float MaxObjectScale; long ObjectCount,SubSectionsCount;
+  CSubsectionElement* SubSections; C4DVector *ObjectMatricies,*ObjectOffsets;
+  unsigned char* WindDelayArray; float* LandscapeNormalArray; CEnginePrimitiveHandle PrimitiveHandle;
+  virtual ~CLocalDetailPrimitiveRepeatedMesh();
++ static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); } // FableWin.pdb; expanded in the deleting destructor 0x00BFBC50
+  CAddMeshDesc SetupPrimitiveDesc(); // 0x00BF9BC0
+  virtual void AddObjectsToPrimitiveRenderer();
+  virtual void RelocateData(long unused,void* oldBase,void* newBase,long size);
+@@ -142,20 +157,6 @@ typedef void (CLocalDetailPrimitiveRepeatedMesh::*LocalDetailAddPMF)();
+ FABLE_STATIC_ASSERT(sizeof(LocalDetailAddPMF)==4);
+ #endif
+ 
+-#define CEngineLandscapeMemoryManager CEngineLandscapeMemoryManagerLayout
+-#include "engine/CEngineLandscapeMemoryManager.h"
+-#undef CEngineLandscapeMemoryManager
+-
+-class CEngineLandscapeMemoryManager : public CEngineLandscapeMemoryManagerLayout
+-{
+-public:
+-    void FreeVirtual(void*);   // 0x00BD9B90
+-    void FreeVirtualAligned(void*);   // 0x00BD9CA0 ?FreeVirtualAligned@CEngineLandscapeMemoryManager@@QAEXPAX@Z (Ego_r + FableWin)
+-};
+-// Actual complete donor header audited before grade. Native renderer projection follows
+-// the retail manager access: 6B0, versus donor F58 after its larger MeshBuilder.
+-#include "engine/CEngineLandscapeRenderer.h"
+-// The manager is reached as retail does: GPLandscapeRenderer (0x01436EA8) -> MemoryManager (+0x6B0).
+ CLocalDetailPrimitiveRepeatedMesh::~CLocalDetailPrimitiveRepeatedMesh()
+ {
+  CEngineLandscapeMemoryManager* manager=NEngineInternal::GPLandscapeRenderer->MemoryManager;
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_RelocateData_00bf9cc0.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_RelocateData_00bf9cc0.cpp
+index 123fa60711..dac310d929 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_RelocateData_00bf9cc0.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_RelocateData_00bf9cc0.cpp
+@@ -1,6 +1,9 @@
+ // CLocalDetailPrimitiveRepeatedMesh::RelocateData(long,void*,void*,long) -- relocate first matching data range and refresh primitive
++// Leaf: ?RelocateData@CLocalDetailPrimitiveRepeatedMesh@@UAEXJPAX0J@Z
+ // Native 0x00BF9CC0 length240; descriptor POD104, handle+58.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH
+ #include "engine/CEnginePrimitiveRenderer.h"
+ #define CMovableResource CMovableResourceDonor
+ #include "engine/CMovableResource.h"
+@@ -71,6 +74,7 @@ struct __declspec(novtable) CLocalDetailPrimitiveBase : CMovableResource {
+ };
+ class C4DVector { public: float X,Y,Z,W; };
+ struct CSubsectionElement;
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes {
+ struct CAddMeshDesc {
+  void* MeshInfo; float MaxScale; float* VectorNormals; long ObjectCount;
+  CSubsectionElement* SubSections; float BoundingBox[6], BoundingSphere[4];
+@@ -78,14 +82,14 @@ struct CAddMeshDesc {
+  unsigned long EnginePrimitiveFlags; long AlphaRef; float AlphaMipBias;
+  bool Persistent; unsigned long EPFFlags; unsigned char* WindDelayArray; float WindScaleFactor;
+ };
++}
++using NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc;
+ struct CAddPrimitiveDesc {
+  float BoundingSphere[4], BoundingBox[6]; float MaxScale; void* Mesh;
+  float FadeDist[2],FadeInStart,FadeInEnd; void* ObjectEnts; long ObjectCount,AlphaRef; bool Persistent;
+ };
+ struct CLocalDetailRenderer : CEnginePrimitiveRenderer {
+- CEnginePrimitiveHandle AddRepeatedStaticMesh(const CAddMeshDesc&); // 0x00B32F70
+  CEnginePrimitiveHandle AddRepeatedZSprite(const CAddPrimitiveDesc&); // 0x00B32FF0
+- void UpdateRepeatedStaticMesh(CEnginePrimitiveHandle&,const CAddMeshDesc&); // 0x00B31FE0
+ };
+ class CEnginePrimitiveRenderer;
+ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80 (the engine's primitive-renderer component; Codex name fix 2026-11-10)
+@@ -95,7 +99,8 @@ struct CLocalDetailPrimitiveRepeatedMesh : CLocalDetailPrimitiveBase {
+  float MaxObjectScale; long ObjectCount,SubSectionsCount;
+  CSubsectionElement* SubSections; C4DVector *ObjectMatricies,*ObjectOffsets;
+  unsigned char* WindDelayArray; float* LandscapeNormalArray; CEnginePrimitiveHandle PrimitiveHandle;
+- CAddMeshDesc SetupPrimitiveDesc(); // 0x00BF9BC0
++private: CAddMeshDesc SetupPrimitiveDesc(); // 0x00BF9BC0
++public:
+  virtual void AddObjectsToPrimitiveRenderer();
+  virtual void RelocateData(long unused,void* oldBase,void* newBase,long size);
+  virtual void OnPostRelocation(); // 0x00BF9B40
+@@ -139,7 +144,7 @@ typedef void (CLocalDetailPrimitiveRepeatedMesh::*LocalDetailAddPMF)();
+ FABLE_STATIC_ASSERT(sizeof(LocalDetailAddPMF)==4);
+ #endif
+ 
+-extern bool __fastcall IsObjectOffsetsInRange(C4DVector**,void*,long); // 0x00BFB750
++template<class T> bool __fastcall GFDataIsInsideBlock(T& data,void* block,long size); // <C4DVector*> 0x00BFB750
+ // Native pointer arithmetic preserves full host width in fixtures.
+ template<class T> FABLE_FORCEINLINE bool IsInRange(T* p,void* base,long size) { return p && (size_t)p >= (size_t)base && (size_t)p < size+(size_t)base; }
+ template<class T> FABLE_FORCEINLINE void Relocate(T*& p,void* oldBase,void* newBase) { if(p) p=(T*)((size_t)p-(size_t)oldBase+(size_t)newBase); }
+@@ -149,7 +154,7 @@ void CLocalDetailPrimitiveRepeatedMesh::RelocateData(long,void* oldBase,void* ne
+  else if(IsInRange(LandscapeNormalArray,oldBase,size)) Relocate(LandscapeNormalArray,oldBase,newBase);
+  else if(IsInRange(SubSections,oldBase,size)) Relocate(SubSections,oldBase,newBase);
+  else if(IsInRange(ObjectMatricies,oldBase,size)) Relocate(ObjectMatricies,oldBase,newBase);
+- else if(IsObjectOffsetsInRange(&ObjectOffsets,oldBase,size)) Relocate(ObjectOffsets,oldBase,newBase);
++ else if(GFDataIsInsideBlock(ObjectOffsets,oldBase,size)) Relocate(ObjectOffsets,oldBase,newBase);
+  CAddMeshDesc desc=SetupPrimitiveDesc();
+- ((CLocalDetailRenderer*)NEngineInternal::GPPrimitiveRenderer)->UpdateRepeatedStaticMesh(PrimitiveHandle,desc);
+-}
+\ No newline at end of file
++ NEngineInternal::GPPrimitiveRenderer->UpdateRepeatedStaticMesh(PrimitiveHandle,desc);
++}
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_SetupPrimitiveDesc_00bf9bc0.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_SetupPrimitiveDesc_00bf9bc0.cpp
+index 5f05f9fe7f..5fa54e1764 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_SetupPrimitiveDesc_00bf9bc0.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_SetupPrimitiveDesc_00bf9bc0.cpp
+@@ -1,22 +1,19 @@
+ // CLocalDetailPrimitiveRepeatedMesh::SetupPrimitiveDesc() -- return repeated-mesh descriptor with fade, lighting flags and scaled wind.
++// Leaf: ?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ
+ // Native0x00bf9bc0 length254; PDB donorAAB060 returns CAddMeshDesc by value, native hidden output+ret4.
+-// All scalar and pointer fields verified against PDB; no generated headers exist for owner/descriptor/type.
++// All scalar and pointer fields verified against PDB; the owner and its type are shared headers, the descriptor has none.
+ #include "fable_compiler.h"
+-#include "engine/C3DMeshInfo.h"
+-class C4DVector;struct CSubsectionElement;
+-class C3DBoundingBox { public: C3DBoundingBox(); // PDB02cfbc90 default constructor
+- float MinX,MinY,MinZ,MaxX,MaxY,MaxZ;
+- C3DBoundingBox(const C3DBoundingBox& b):MinX(b.MinX),MinY(b.MinY),MinZ(b.MinZ),MaxX(b.MaxX),MaxY(b.MaxY),MaxZ(b.MaxZ){}
+-};
+-class C3DBoundingSphere { public: C3DBoundingSphere(); // PDB02d3eb90 default constructor
+- float X,Y,Z,Radius;
+- C3DBoundingSphere(const C3DBoundingSphere& s):X(s.X),Y(s.Y),Z(s.Z),Radius(s.Radius){}
+-};
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_PASS22_REPEATED_MESH_CLIP_SIMD
++#define FABLE_RETAIL_REPEATED_MESH_LOAD_PASS30
++#define FABLE_RETAIL_CLOCALDETAILOBJECTCOLLECTIONTYPE_NORMAL_AND_WIND
++#define FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
++#include "engine/CLocalDetailPrimitiveRepeatedMesh.h"
+ class CEngineFadeDistance { public: float FadeStart,FadeEnd; CEngineFadeDistance(float s,float e):FadeStart(s),FadeEnd(e){} };
+-struct CollectionType { void* vtable;C3DMeshInfo *Mesh,*ZSpriteMesh,*ShadowMesh;long MeshPolyCount,MeshBankIndex,ZSpriteMeshBankIndex,ShadowMeshBankIndex;
+- float FadeStart,FadeEnd;long AlphaRef;float AlphaMipBias,WindSkewConstantFactor,WindSkewRandomFactor,WindSkewSpeedFactor,ZSpriteFadeStart,ZSpriteFadeEnd;long PrimitiveType,CacheGroup;
+- bool AlphaIsBoolean,LandscapeNormalLighting,HasWindSkew,CastsShadows,ReceivesShadows;
+-};
++namespace NEnginePrimitiveManagerRepeatedStaticMeshes {
+ struct CAddMeshDesc {
+  const C3DMeshInfo* MeshInfo;float MaxScale;const float* VectorNormals;long ObjectCount;const CSubsectionElement* SubSections;
+  C3DBoundingBox BoundingBox;C3DBoundingSphere BoundingSphere;CEngineFadeDistance FadeDist;C4DVector* ObjectOffsets;C4DVector* ObjectMatricies;
+@@ -24,13 +21,10 @@ struct CAddMeshDesc {
+  FABLE_FORCEINLINE CAddMeshDesc(const C3DMeshInfo* mesh,long n,C4DVector* matrices,C4DVector* offsets,const float* normals,const CSubsectionElement* sections,const unsigned char* wind,float scale,const C3DBoundingBox& box,const C3DBoundingSphere& sphere,float windscale,const CEngineFadeDistance& fade,unsigned long flags,long alpha,float bias,bool persistent,unsigned long epf):
+  MeshInfo(mesh),MaxScale(scale),VectorNormals(normals),ObjectCount(n),SubSections(sections),BoundingBox(box),BoundingSphere(sphere),FadeDist(fade),ObjectOffsets(offsets),ObjectMatricies(matrices),EnginePrimitiveFlags(flags),AlphaRef(alpha),AlphaMipBias(bias),Persistent(persistent),EPFFlags(epf),WindDelayArray(wind),WindScaleFactor(scale*windscale){}
+ };
+-struct RepeatedMeshView {
+- void* vtable;void* Next;C3DBoundingBox BoundingBox;C3DBoundingSphere BoundingSphere;CollectionType* Type;void* Map;
+- float MaxObjectScale;long ObjectCount,SubSectionsCount;CSubsectionElement* SubSections;C4DVector *ObjectMatricies,*ObjectOffsets;unsigned char* WindDelayArray;float* LandscapeNormalArray;
+- CAddMeshDesc SetupPrimitiveDesc();
+-};
+-CAddMeshDesc RepeatedMeshView::SetupPrimitiveDesc() {
+- CEngineFadeDistance fade(Type->FadeStart,Type->FadeEnd);
+- unsigned long flags=0x100;if(Type->LandscapeNormalLighting) flags=0x8100;
+- return CAddMeshDesc(Type->Mesh,ObjectCount,ObjectMatricies,ObjectOffsets,LandscapeNormalArray,SubSections,WindDelayArray,MaxObjectScale,BoundingBox,BoundingSphere,Type->WindSkewRandomFactor,fade,flags,Type->AlphaRef,Type->AlphaMipBias,true,1);
+-}
+\ No newline at end of file
++}
++NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc CLocalDetailPrimitiveRepeatedMesh::SetupPrimitiveDesc() {
++ CEngineFadeDistance fade(Type->PeekFadeStartBeforeVideoOptionModifier(),Type->PeekFadeEndBeforeVideoOptionModifier());
++ unsigned long flags=0x100;if(Type->HasLandscapeNormalLighting()) flags=0x8100;
++ return NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc(Type->PeekMesh(),ObjectCount,ObjectMatricies,ObjectOffsets,LandscapeNormalArray,SubSections,WindDelayArray,MaxObjectScale,BoundingBox,BoundingSphere,
++  Type->PeekWindSkewRandomFactor(),fade,flags,Type->PeekAlphaRef(),Type->PeekAlphaMipBias(),true,1);
++}
+diff --git a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_scalardeletingdestructor_00bfbc50.cpp b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_scalardeletingdestructor_00bfbc50.cpp
+index b3e1e469d5..97c220129f 100644
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_scalardeletingdestructor_00bfbc50.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_scalardeletingdestructor_00bfbc50.cpp
+@@ -1,33 +1,9 @@
+-// CLocalDetailPrimitiveRepeatedMesh::`scalar deleting destructor'(unsigned int flags) -- the virtual destructor, then (bit 0) the class operator delete: the block goes back to the landscape memory manager
++// CLocalDetailPrimitiveRepeatedMesh::`scalar deleting destructor'(unsigned int flags) -- the virtual destructor, then (bit 0) the class operator delete: the block goes back to the landscape memory
++//   manager; returns this
+ // Leaf: ??_GCLocalDetailPrimitiveRepeatedMesh@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BFBC50, 38 bytes, thiscall, `ret 4`, returns this.
+-// Identity (proven): slot 0 of vtable 0x012A82AC (rtti-vtables: CLocalDetailPrimitiveRepeatedMesh; RTTI bases CLocalDetailPrimitiveBase : CMovableResource); the destructor it calls,
+-//   0x00BFAAE0, is the landed ~CLocalDetailPrimitiveRepeatedMesh; FableWin.pdb ??1CLocalDetailPrimitiveRepeatedMesh@@UAE@XZ (virtual) and the class's own
+-//   ??3CLocalDetailPrimitiveRepeatedMesh@@SIXPAX@Z (static __fastcall operator delete).
+-// Callees: CLocalDetailPrimitiveRepeatedMesh::~CLocalDetailPrimitiveRepeatedMesh() 0x00BFAAE0, CEngineLandscapeMemoryManager::FreeVirtual(void*) 0x00BD9B90 on the manager at +0x6B0
+-//   of the engine global 0x01436EA8.
+-// Shape (family K057, representative 0x00BDF9B0): the landed CLandscapeBackgroundSubNodeSplitBranch ??_G 0x00BF8D10 with the
+-//   destructor out of line; the class operator delete inlines to `mov eax,[global] ; mov ecx,[eax+6B0h] ; push esi ; call`.
+-//   The engine global keeps the landed name and stand-in type g_pLandscapeRenderer (was the stand-in g_pEngine_01436ea8 / SEngine_01436ea8) (descriptive).
+-class CEngineLandscapeMemoryManager {
+-public:
+-    void FreeVirtual(void* block);                       // 0x00BD9B90
+-};
+-// Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
+-//   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
+-#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+-#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
+-class CMovableResource {                                 // vtable 0x0129B860
+-public:
+-    CMovableResource();
+-    virtual ~CMovableResource();
+-};
+-class CLocalDetailPrimitiveBase : public CMovableResource { };      // RTTI base (members not touched here)
+-class CLocalDetailPrimitiveRepeatedMesh : public CLocalDetailPrimitiveBase {
+-public:
+-    CLocalDetailPrimitiveRepeatedMesh() { }                                          // model device: emits the vtable (and ??_G) in this file
+-    virtual ~CLocalDetailPrimitiveRepeatedMesh();                                    // 0x00BFAAE0
+-    static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+-};
+-inline void* operator new(unsigned int, void* where) { return where; }
+-CLocalDetailPrimitiveRepeatedMesh* Construct_00bfbc50(void* where) { return new (where) CLocalDetailPrimitiveRepeatedMesh; }   // not part of the retail body
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BFBC50, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x012A82AC (RTTI .?AVCLocalDetailPrimitiveRepeatedMesh@@).
++// Callees: ~CLocalDetailPrimitiveRepeatedMesh 0x00BFAAE0; the class's static __fastcall operator delete (FableWin.pdb ??3CLocalDetailPrimitiveRepeatedMesh@@SIXPAX@Z), inline here:
++//   CEngineLandscapeMemoryManager::FreeVirtual 0x00BD9B90 on the manager at +0x6B0 of NEngineInternal::GPLandscapeRenderer 0x01436EA8.
++// TU: VC7.1 emits this function beside the class table, in the unit of the constructor 0x00BFAA80, included below with no code of its own (thin row). Was a row-local class with a constructor
++//   made up to bring the table out.
++#include "../src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaa80.cpp"
+diff --git a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp
+index 22d781f0ca..ee52213078 100644
+--- a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp
++++ b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp
+@@ -1,10 +1,30 @@
+-#include <cstdio>
+-static int g_b = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };
+-struct Z { long a, b, c; Z() : a(0), b(0), c(0) {} }; struct D : Base { unsigned char pad[4]; Z z; virtual void v00() {} D() : Base(), z() {} };
+-int main()
+-{
+-    D d; if (g_b != 1 || d.z.a || d.z.b || d.z.c) { std::printf("0041be50_TEST FAIL\n"); return 1; }
++// Behaviour test for 0x0041BE50 CEnginePrimitiveHandle::CEnginePrimitiveHandle(): one base constructor call, and a null primitive in memory that was not zero.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
++#include <new>
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
+ 
+-    std::printf("0041be50_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++int main(void)
++{
++    long raw[2];
++    memset(raw, 0xAA, sizeof(raw));
++    CEnginePrimitiveHandle* handle = new (raw) CEnginePrimitiveHandle;
++    bool ok = sizeof(CEnginePrimitiveHandle) == 8 && (void*)handle == (void*)raw && g_base_ctors == 1 && handle->IsNull() && raw[1] == 0;
++    printf(ok ? "0041be50_TEST PASS\n" : "0041be50_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp
+index caa698a3fc..0e611ccef1 100644
+--- a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp
++++ b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp
+@@ -1,62 +1,50 @@
+-#include "fable_compiler.h"
+-#include <cstdio>
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase {
+-public:
+-    virtual void v000();
+-    virtual void Destroy();                                          // slot 1 (+0x04)
+-    virtual void v002();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
+-    long RefCount;                                                   // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-class CIVCountedPointer {                          // CIVCountedPointer<CEnginePersistentPrimitiveBase>
+-public:
+-    CEnginePersistentPrimitiveBase* Object;
+-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
+-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
+-    FABLE_FORCEINLINE void ReleaseRef() { if (Object) { Object->Release(); Object = 0; } }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int) { ReleaseRef(); Object = 0; return *this; }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { ReleaseRef(); }
+-};
+-class CBaseClass {                                 // vtable 0x01231710
+-public:
+-    virtual ~CBaseClass();                         // 0x0099A2E0
+-};
+-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598, 8 bytes
++// Behaviour test for 0x0041C4A0 CEnginePrimitiveHandle::~CEnginePrimitiveHandle(): only the last handle tells its primitive, before the release; a shared or empty handle does not; ~CBaseClass runs each time.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
++#include <new>
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++class CRecordingPrimitive : public CEnginePersistentPrimitiveBase {
+ public:
+-    CIVCountedPointer Data;                        // +0x04
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.IsUnique())
+-            Data->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    virtual ~CEnginePrimitiveHandle();
++    CRecordingPrimitive() : CEnginePersistentPrimitiveBase(0), Events(0), Told(0) { }
++    mutable int Events;                             // 1 = told, 2 = deleted, in order
++    const CEnginePrimitiveHandle* Told;
++    virtual void Delete() const { Events = Events * 10 + 2; }
++    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle) { Events = Events * 10 + 1; Told = &handle; }
++    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>,
++        std::allocator<std::pair<const unsigned long, unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const { }
+ };
+-CEnginePrimitiveHandle::~CEnginePrimitiveHandle()
+-{
+-    Clear();
+-}
+ 
+-static int g_destroyed, g_told, g_base; static CEnginePrimitiveHandle* g_toldHandle;
+-void CEnginePersistentPrimitiveBase::v000() {}
+-void CEnginePersistentPrimitiveBase::Destroy() { ++g_destroyed; }
+-void CEnginePersistentPrimitiveBase::v002() {}
+-void CEnginePersistentPrimitiveBase::OnLastHandleReleased(CEnginePrimitiveHandle* h) { ++g_told; g_toldHandle = h; }
+-CBaseClass::~CBaseClass() { ++g_base; }
+-int main()
++int main(void)
+ {
+-    CEnginePersistentPrimitiveBase prim; prim.RefCount = 1;
+-    CEnginePrimitiveHandle* h1 = new CEnginePrimitiveHandle; h1->Data.Object = &prim;
+-    CEnginePrimitiveHandle* keep = h1;
+-    delete h1;                                                   // unique: told, then released to 0 -> Destroy
+-    bool ok = g_told == 1 && g_toldHandle == keep && g_destroyed == 1 && prim.RefCount == 0 && g_base == 1;
+-    prim.RefCount = 2;
+-    { CEnginePrimitiveHandle h2; h2.Data.Object = &prim; }      // shared: not told, count 2 -> 1
+-    ok = ok && g_told == 1 && g_destroyed == 1 && prim.RefCount == 1 && g_base == 2;
+-    { CEnginePrimitiveHandle h3; h3.Data.Object = 0; }          // empty
+-    ok = ok && g_told == 1 && g_destroyed == 1 && g_base == 3;
+-    std::printf(ok ? "0041c4a0_TEST PASS\n" : "0041c4a0_TEST FAIL\n");
++    CRecordingPrimitive primitive;
++    long a[2], b[2], c[2];
++    CEnginePrimitiveHandle* first = new (a) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* second = new (b) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* empty = new (c) CEnginePrimitiveHandle;
++    first->SetData(&primitive);
++    second->SetData(&primitive);
++    first->~CEnginePrimitiveHandle();
++    bool ok = primitive.Events == 0 && primitive.GetRefCount() == 1 && a[1] == 0 && g_base_dtors == 1;
++    second->~CEnginePrimitiveHandle();
++    ok = ok && primitive.Events == 12 && primitive.Told == second && primitive.GetRefCount() == 0 && b[1] == 0 && g_base_dtors == 2;
++    empty->~CEnginePrimitiveHandle();
++    ok = ok && primitive.Events == 12 && g_base_dtors == 3;
++    printf(ok ? "0041c4a0_TEST PASS\n" : "0041c4a0_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp
+index c4d2371f68..0912a1208d 100644
+--- a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp
++++ b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp
+@@ -1,13 +1,36 @@
+-#include <cstdio>
++// Behaviour test for 0x005BB32E std::__default_constructed_aux<CEnginePrimitiveHandle>: the returned handle is empty and constructed in the caller's memory; the null pointer argument is not read.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#include "engine/CEnginePrimitiveHandle.h"
++#include "stlport/fable_map.h"
+ #include <new>
+-static int g_base = 0;
+-class CBaseClass { public: virtual void v00() { } CBaseClass() { ++g_base; } };
+-struct CIVCountedPointer { void* Object; CIVCountedPointer() : Object(0) { } };
+-class CEnginePrimitiveHandle : public CBaseClass { public: CIVCountedPointer Data; CEnginePrimitiveHandle(long) { } };
+-int main()
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++int main(void)
+ {
+-    unsigned char raw[sizeof(CEnginePrimitiveHandle)]; for (int k = 0; k < (int)sizeof(raw); ++k) raw[k] = 0xAA;
+-    CEnginePrimitiveHandle* h = new (raw) CEnginePrimitiveHandle(123);
+-    if (sizeof(CEnginePrimitiveHandle) != 8 || g_base != 1 || h->Data.Object != 0) { std::printf("005bb32e_TEST FAIL\n"); return 1; }
+-    std::printf("005bb32e_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    long raw[2];
++    memset(raw, 0xAA, sizeof(raw));
++    CEnginePrimitiveHandle* handle = new (raw) CEnginePrimitiveHandle(std::__default_constructed_aux((CEnginePrimitiveHandle*)0, std::__false_type()));
++    bool ok = handle->IsNull() && raw[1] == 0 && g_base_ctors >= 1;
++    int alive = g_base_ctors - g_base_dtors;
++    handle->~CEnginePrimitiveHandle();
++    ok = ok && alive >= 0 && g_base_dtors >= 1;
++    printf(ok ? "005bb32e_TEST PASS\n" : "005bb32e_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp
+index 2a4bae0855..86002a2098 100644
+--- a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp
++++ b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp
+@@ -1,10 +1,36 @@
+-// behaviour test for 0x005BB9E4: the constructor sets the CIVCountedPointer member to its default and leaves the scalars alone
+-#include <cstdio>
+-struct D { int base; int member; int scalar; D() : base(0), member(12345), scalar(7) { } void Construct() { base = 1; member = 0; } };
+-int main()
++// Behaviour test for 0x005BB9E4 std::__default_constructed<CEnginePrimitiveHandle>: the returned handle is empty and constructed in the caller's memory; the null pointer argument is not read.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#include "engine/CEnginePrimitiveHandle.h"
++#include "stlport/fable_map.h"
++#include <new>
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++int main(void)
+ {
+-    D d; d.Construct();
+-    if (d.base != 1 || d.member != 0 || d.scalar != 7) { std::printf("005bb9e4_TEST FAIL\n"); return 1; }
+-    std::printf("005bb9e4_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    long raw[2];
++    memset(raw, 0xAA, sizeof(raw));
++    CEnginePrimitiveHandle* handle = new (raw) CEnginePrimitiveHandle(std::__default_constructed((CEnginePrimitiveHandle*)0));
++    bool ok = handle->IsNull() && raw[1] == 0 && g_base_ctors >= 1;
++    int alive = g_base_ctors - g_base_dtors;
++    handle->~CEnginePrimitiveHandle();
++    ok = ok && alive >= 0 && g_base_dtors >= 1;
++    printf(ok ? "005bb9e4_TEST PASS\n" : "005bb9e4_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
