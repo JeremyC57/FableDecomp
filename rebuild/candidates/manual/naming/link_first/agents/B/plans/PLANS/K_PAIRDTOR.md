@@ -45,4 +45,62 @@ Rows beside these with wrong or private names, found on the way (not planned her
 | 00cb6200 | ?ScalarDeletingDestructor_00cb6200 | `??_G?$pair@VCCharString@@VCScriptInfo@@@std@@QAEPAXI@Z` |
 | 00cb6400 | @FableDestVal_00cb6400@4 | `??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z` |
 
-(Part 2, the texts for our rows, follows.)
+## 2. Texts for account B: true names of the rows that shared Pair::Destroy, part 2: READY, 8 rows; graded and tested 2026-12-23 (SR29)
+
+**Our rows, state of each**
+- 00419352 = `??1CNetworkClient@@UAE@XZ`: text exists (B_IPTR_1, p9_b7/kip/p/00419352.cpp), right name, implicit form allowed (own record, compiler-generated, both PDBs). Nothing to do here.
+- 0042bec0 = `??1CObservable@NUISystem@@QAE@XZ`: text exists (K1_7, src1/0042bec0.cpp), right name, own record as above. One point for B4: its emitting function EmitObservableDestructor has external linkage; the newer rule wants it in an anonymous namespace.
+- 00591f62 = `??1?$pair@VCCharString@@V1@@std@@QAE@XZ`: text exists in B_STLHOMES_1 (p9_b7/kst/p/00591f62.cpp), right name, own record as above; that kit also cures its users 00592701 and 00593764. Taken out here.
+- The other five and 004b86b0 have their texts here, with two rows more that they need: 0070b8a0 (callee of 0070d510) and 008df3a0 (caller of 0070d510).
+
+**0070d510 is no destructor**: `?ClearCombinationAnims@CAnimateThing@@QAEXXZ`. It clears CurrentAnim.CombinationAnims (+0x58) and DelayedAnim.CombinationAnims (+0x64); both PDBs list the member. The next function 0070d530 clears TransitionAnimSets (+0x54) = ClearTransitionAnims, the same neighbours as in FableWin.pdb (01e966f0, 01e96720). The made-up ClearQueues goes from engine/CAnimateThing.h; its only user is 008df3a0, in the kit.
+
+**0070b8a0** = `?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ`, bound so already by 0070ba90 0070e710 0070e8b0; now instantiated from the shared header. The address keeps private names in 0070b8f0 0070b910 0070b930 0070b990 0070b9b0 0070b9e0 0070ba00 0070ec30; not part of this plan.
+
+**0073cf70 / 0073dec0** = destructor and std::_Destroy of CModeIceTrollGroundSmashIcicleAssault::CIcicleData; between them stands the ??_G 0073d770. **0078df30 / 007936c0** = destructors of CTCDivineWrath::PerCreatureInfo and CTCUnholyPower::PerCreatureInfo. All three records are the class's own, compiler-generated in both PDBs. The list "no record of its own" is empty.
+
+**004b86b0** = std::_Destroy<pair<CCharString, CPersistInfo>>; it no longer defines the name of 006fb460. How sure: the body fits both pairs; the name was taken twice, the unit has the persist-info pair (004b6a80 004b7490 004b7650), and the row stands in the unit's _Construct / _Destroy group.
+
+Kinds: 0070b8a0 0073cf70 0073dec0 0078df30 007936c0 go from strong to pick-any. All landed copies of these names that I compiled (2, 12, 0, 6 and 7 rows) equal retail. No copy changes against HEAD. The unused copies equal their homes or a landed emitter's copy; four have no home and no landed copy to compare with: ??_G of the two PerCreatureInfo, ??_G of pair<CCharString,CPersistInfo>, and ??1CCreatureAction_ScorpionTailPlunge in 008df3a0 (there as at HEAD).
+
+vtpre.sh: VTPRE OK, 0 rows with a class table. In descriptive_names.tsv there is no line for these rows.
+
+To claim besides the rows you claimed: 0070b8a0 008df3a0, and the header engine/CAnimateThing.h.
+
+Rows (8):
+
+- 0070d510 `<plans>/src4/0070d510.cpp`: RELOCATION_MATCH; test PASS; new self ?ClearCombinationAnims@CAnimateThing@@QAEXXZ
+- 0070b8a0 `<plans>/src4/0070b8a0.cpp`: RELOCATION_MATCH; test PASS; new self ?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ
+- 008df3a0 `<plans>/src4/008df3a0.cpp`: RELOCATION_MATCH; test PASS; self stays
+- 0073cf70 `<plans>/src4/0073cf70.cpp`: RELOCATION_MATCH; test PASS; new self ??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ
+- 0073dec0 `<plans>/src4/0073dec0.cpp`: RELOCATION_MATCH; test PASS; new self ??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
+- 0078df30 `<plans>/src4/0078df30.cpp`: RELOCATION_MATCH; test PASS; new self ??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ
+- 007936c0 `<plans>/src4/007936c0.cpp`: RELOCATION_MATCH; test PASS; new self ??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ
+- 004b86b0 `<plans>/src4/004b86b0.cpp`: RELOCATION_MATCH; test PASS; new self ??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z
+
+Names that become equal to the original (5): 0070d510 0073cf70 0073dec0 0078df30 007936c0.
+
+Lines table: `<plans>/K_PAIRDTOR_lines.tsv` (8 self, 8 source, 8 test, 6 call, 2 stays_open, 5 move). lmpre.sh: 0 new models, OK. closes.py: no name that is right today becomes split.
+
+Header patch: `<lane>/K_PAIRDTOR.diff`
+
+```diff
+--- a/rebuild/include/engine/CAnimateThing.h
++++ b/rebuild/include/engine/CAnimateThing.h
+@@ -88,11 +88,10 @@
+  // (landed with that leaf). Declaration only.
+  void ClearAllAnims();                                                 // 0x0070EC30
+ #endif
+-#ifdef FABLE_RETAIL_CANIMATETHING_CLEARQUEUES
+- // NF65 overlay opt-in (row 0x008DF3A0): the out-of-line member at 0x0070D510 that clears the current animation's two anim-set lists
+- // (+0x58 then a tail call for +0x64). DESCRIPTIVE name: the landed self row's catalog name CAnimateThing::ClearQueues (one address, one
+- // name); no PDB spelling is proven for it (Ego_r has ClearTransitionAnims / ClearCombinationAnims separately). Declaration only.
+- void ClearQueues();                                                   // 0x0070D510
++#ifdef FABLE_RETAIL_CANIMATETHING_CLEARCOMBINATIONANIMS
++ // Opt-in (rows 0x0070D510 self, 0x008DF3A0 caller): Ego_r.pdb / FableWin.pdb ?ClearCombinationAnims@CAnimateThing@@QAEXXZ, out of line at
++ // 0x0070D510: clears CurrentAnim.CombinationAnims (+0x58), then DelayedAnim.CombinationAnims (+0x64). Declaration only.
++ void ClearCombinationAnims();                                         // 0x0070D510
+ #endif
+ #ifdef FABLE_RETAIL_CANIMATETHING_SETASFINISHED
+  // Retail opt-in (agentNF11, row 0x00835E30): Ego_r.pdb / FableWin.pdb ?SetAsFinished@CAnimateThing@@QAEXXZ, out of line at 0x0070BE80
+```

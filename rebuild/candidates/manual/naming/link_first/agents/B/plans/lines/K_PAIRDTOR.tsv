@@ -1,0 +1,38 @@
+row	kind	address	old	new	note
+0070d510	self	0070d510	?Destroy@Pair@@QAEXXZ	?ClearCombinationAnims@CAnimateThing@@QAEXXZ	evidence Ego_r+FableWin
+0070d510	source		00/70/CAnimateThing_ClearQueues_0070d510.cpp	<plans>/src4/0070d510.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0070d510	test		00/70/CAnimateThing_ClearQueues_0070d510_test.cpp	unchanged	PASS
+0070d510	call	0070b8a0	?Release_0070b8a0@Part@@QAEXXZ	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ	evidence none; is the self
+0070b8a0	self	0070b8a0	?Clear@CRetailList_0070b8a0@@QAEXXZ	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ	evidence none (STLport form)
+0070b8a0	source		00/70/CRetailList0070b8a0_Clear_0070b8a0.cpp	<plans>/src4/0070b8a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0070b8a0	test		00/70/CRetailList0070b8a0_Clear_0070b8a0_test.cpp	unchanged	PASS
+008df3a0	self	008df3a0	?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ	?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ	same
+008df3a0	source		00/8d/NCreatureModeCModeScorpionKingVulnerable_Recover_008df3a0.cpp	<plans>/src4/008df3a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008df3a0	test		00/8d/NCreatureModeCModeScorpionKingVulnerable_Recover_008df3a0_test.cpp	unchanged	PASS
+008df3a0	call	0070d510	?ClearQueues@CAnimateThing@@QAEXXZ	?ClearCombinationAnims@CAnimateThing@@QAEXXZ	evidence Ego_r+FableWin; is the self
+0073cf70	self	0073cf70	?Destroy@Pair@@QAEXXZ	??1CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ	evidence FableWin
+0073cf70	source		00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70.cpp	<plans>/src4/0073cf70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0073cf70	test		00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70_test.cpp	unchanged	PASS
+0073cf70	call	00a01c10	?Release_00a01c10@Part@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0073dec0	self	0073dec0	?Destroy@Pair@@QAEXXZ	??$_Destroy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@YIXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z	evidence FableWin
+0073dec0	source		00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073dec0.cpp	<plans>/src4/0073dec0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0073dec0	test		00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073dec0_test.cpp	unchanged	PASS
+0073dec0	call	00a01c10	?Release_00a01c10@Part@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+0078df30	self	0078df30	?Destroy@Pair@@QAEXXZ	??1PerCreatureInfo@CTCDivineWrath@@QAE@XZ	evidence FableWin
+0078df30	source		00/78/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0078df30.cpp	<plans>/src4/0078df30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0078df30	test		00/78/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0078df30_test.cpp	unchanged	PASS
+0078df30	call	00a01c10	?Release_00a01c10@Part@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+007936c0	self	007936c0	?Destroy@Pair@@QAEXXZ	??1PerCreatureInfo@CTCUnholyPower@@QAE@XZ	evidence FableWin
+007936c0	source		00/79/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007936c0.cpp	<plans>/src4/007936c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007936c0	test		00/79/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007936c0_test.cpp	unchanged	PASS
+007936c0	call	00a01c10	?Release_00a01c10@Part@@QAEXXZ	??1CBaseIntelligentPointer@@UAE@XZ	evidence Ego_r+FableWin; is the self
+004b86b0	self	004b86b0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z	evidence FableWin
+004b86b0	source		00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0.cpp	<plans>/src4/004b86b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004b86b0	test		00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0_test.cpp	unchanged	PASS
+0070b8a0	stays_open	0070b8a0	split_unknown	stays: 0070b8f0 binds ?CActiveFile_base@@YIXPAUCActiveFile@@@Z 0070b910 binds ?CActiveFile_base@@YIXPAUCActiveFile@@@Z 0070ec30 binds ?clear@?$_List_base@VCAnimSet@@@@QAEXXZ	
+0070d510	move	0070d510	split_unknown	agree_pdb	
+0073cf70	move	0073cf70	standin	agree_pdb	
+0073dec0	move	0073dec0	standin	agree_pdb	
+0078df30	move	0078df30	standin	agree_pdb	
+007936c0	move	007936c0	standin	agree_pdb	
+00a01c10	stays_open	00a01c10	split_fixable	stays: 008da690 binds ??1BaseIntelligentPointer@@UAE@XZ 008da890 binds ??1BaseIntelligentPointer@@UAE@XZ 006a3300 binds ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	

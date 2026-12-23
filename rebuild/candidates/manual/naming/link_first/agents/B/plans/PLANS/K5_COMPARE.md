@@ -18,3 +18,10 @@ open names it calls. SR28's drafts of these rows are given up; K5's texts stand.
 | 009e4470 | same (insert 009e4a20) | K5: shared CJoystick and CMaintainedEvent; SR28: local model, not graded | K5 is better |
 | 00a669e0 | same (insert 009e4a20) | K5: shared CKeyboard and list, but CInputEvent and CMaintainedEvent still local | 009e4470 takes both from engine/CInputEvent.h and engine/CMaintainedEvent.h: worth one trial here too |
 
+## K5 against O2_12 (16 rows) for the joint build, 2026-12-23 (SR28)
+
+- No row is in both kits; neither kit edits a header.
+- 009d5060 (00870750 here, 0086bb60 in O2_12) and 009fc5c0 (home here, caller 009b02e0 in O2_12): the same name in both.
+- 009e6270: 009e77e0 of K5 calls ??$__uninitialized_copy with const pointers (PBU), O2_12 (home 009e6270, caller 009e72c0) and K4_1 (009e73f0) call the plain-pointer form (PAU).
+  Retail has one body for all ten calls. STLport 4.6 passes _M_start and __position without a cast, so the four casts in 009e77e0 go.
+  Text without them: <plans>/src2/009e77e0_for_K5.cpp, RELOCATION_MATCH. The landed test of the row was not run with it.

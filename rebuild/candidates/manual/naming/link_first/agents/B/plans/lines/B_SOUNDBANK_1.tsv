@@ -1,0 +1,123 @@
+row	kind	address	old	new	note
+00a0b630	self	00a0b630	?Load@CSoundBankLH@@UAEXABVCWideString@@@Z	?Open@CSoundBankLH@@UAEXABVCWideString@@@Z	evidence none
+00a0b630	source		00/a0/CSoundBankLH_Load_00a0b630.cpp	<plans>/src4/00a0b630.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0b630	test		00/a0/CSoundBankLH_Load_00a0b630_test.cpp	unchanged	PASS
+00a0b6c0	self	00a0b6c0	?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	?Close@CSoundBankLH@@UAEXXZ	evidence none
+00a0b6c0	source		00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0.cpp	<plans>/src4/00a0b6c0.cpp	HEAD grade MATCH; new grade MATCH
+00a0b6c0	test		00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp	<plans>/src4t/00a0b6c0_test.cpp	PASS (new text)
+00a0b6e0	self	00a0b6e0	?SetName@CNamedOwner_00a0b6e0@@QAEXABUCCharString@N_0099af10@@@Z	?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z	evidence none
+00a0b6e0	source		00/a0/CNamedOwner00a0b6e0_SetName_00a0b6e0.cpp	<plans>/src4/00a0b6e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0b6e0	test		00/a0/CNamedOwner00a0b6e0_SetName_00a0b6e0_test.cpp	unchanged	PASS
+00a0b6e0	call	0099af10	??BCCharString@N_0099af10@@QBEPBDXZ	?GetAsCharArray@CWideString@@QBEPBGXZ	evidence none; is the self
+00a0ba20	self	00a0ba20	?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z	?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z	evidence none
+00a0ba20	source		00/a0/CSoundBankLH_UnprovenSlot0400a0ba20_00a0ba20.cpp	<plans>/src4/00a0ba20.cpp	HEAD grade MATCH; new grade MATCH
+00a0ba20	test		00/a0/CSoundBankLH_UnprovenSlot0400a0ba20_00a0ba20_test.cpp	unchanged	PASS
+00a0b8d0	self	00a0b8d0	?Get@T@@QAE_NHH@Z	?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z	evidence none
+00a0b8d0	source		00/a0/gapscan_sub00a0b8d0_00a0b8d0.cpp	<plans>/src4/00a0b8d0.cpp	HEAD grade MATCH; new grade MATCH
+00a0b8d0	test		00/a0/gapscan_sub00a0b8d0_00a0b8d0_test.cpp	unchanged	PASS
+00a0b900	self	00a0b900	?GetSampleLength@CSoundBankLH@@UAEMJ@Z	?GetSoundDuration@CSoundBankLH@@UBEMJ@Z	evidence none
+00a0b900	source		00/a0/CSoundBankLH_GetSampleLength_00a0b900.cpp	<plans>/src4/00a0b900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0b900	test		00/a0/CSoundBankLH_GetSampleLength_00a0b900_test.cpp	unchanged	PASS
+00a0b900	call	00c08750	??0CSampleQueryLH@@QAE@PAXJJ@Z	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	evidence none; is the self
+00a0b900	call	00c08780	??1CSampleQueryLH@@QAE@XZ	??1CET@LHA@@UAE@XZ	evidence none; is the self
+00a0b980	self	00a0b980	?Hook@T@@QAEXH@Z	?SetAtmosVolume@CSoundBankLH@@UAEXM@Z	evidence none
+00a0b980	source		00/a0/gapscan_sub00a0b980_00a0b980.cpp	<plans>/src4/00a0b980.cpp	HEAD grade MATCH; new grade MATCH
+00a0b980	test		00/a0/gapscan_sub00a0b980_00a0b980_test.cpp	unchanged	PASS
+00a0b990	self	00a0b990	?vfunc_8@CSoundBankLH@@UAEXXZ	?SetAsAtmosBank@CSoundBankLH@@UAEXXZ	evidence none
+00a0b990	source		00/a0/CSoundBankLH_vfunc8_00a0b990.cpp	<plans>/src4/00a0b990.cpp	HEAD grade MATCH; new grade MATCH
+00a0b990	test		00/a0/CSoundBankLH_vfunc8_00a0b990_test.cpp	unchanged	PASS
+00a0ba40	self	00a0ba40	?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z	?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z	evidence none
+00a0ba40	source		00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40.cpp	<plans>/src4/00a0ba40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0ba40	test		00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40_test.cpp	unchanged	PASS
+00a0ba40	call	00c08720	??0CSampleQueryLH@@QAE@PAXPBX@Z	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	evidence none; is the self
+00a0ba40	call	00c08780	??1CSampleQueryLH@@QAE@XZ	??1CET@LHA@@UAE@XZ	evidence none; is the self
+00a0bde0	self	00a0bde0	?IsAtmos@CSoundBankLH@@UAEEXZ	?IsAtmosBank@CSoundBankLH@@UBE_NXZ	evidence none
+00a0bde0	source		00/a0/gapscan_sub00a0bde0_00a0bde0.cpp	<plans>/src4/00a0bde0.cpp	HEAD grade MATCH; new grade MATCH
+00a0bde0	test		00/a0/gapscan_sub00a0bde0_00a0bde0_test.cpp	unchanged	PASS
+00a0b8e0	self	00a0b8e0	?vfunc_11@CSoundBankLH@@UAEJXZ	?GetAudioDriverCount@CSoundBankLH@@UBEIXZ	evidence none
+00a0b8e0	source		00/a0/CSoundBankLH_vfunc11_00a0b8e0.cpp	<plans>/src4/00a0b8e0.cpp	HEAD grade MATCH; new grade MATCH
+00a0b8e0	test		00/a0/CSoundBankLH_vfunc11_00a0b8e0_test.cpp	unchanged	PASS
+00a0bd20	self	00a0bd20	?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z	evidence none
+00a0bd20	source		00/a0/gapscan_sub00a0bd20_00a0bd20.cpp	<plans>/src4/00a0bd20.cpp	HEAD grade MATCH; new grade MATCH
+00a0bd20	test		00/a0/gapscan_sub00a0bd20_00a0bd20_test.cpp	unchanged	PASS
+00a0bd30	self	00a0bd30	?IsAtmos@CASoundBank@@UAEEXZ	?IsAtmosBank@CASoundBank@@UBE_NXZ	evidence none
+00a0bd30	source		00/a0/gapscan_sub00a0bd30_00a0bd30.cpp	<plans>/src4/00a0bd30.cpp	HEAD grade MATCH; new grade MATCH
+00a0bd30	test		00/a0/gapscan_sub00a0bd30_00a0bd30_test.cpp	unchanged	PASS
+00a0bac0	self	00a0bac0	??0CSoundBankLH@@QAE@J@Z	??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	evidence none
+00a0bac0	source		00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp	<plans>/src4/00a0bac0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0bac0	test		00/a0/CSoundBankLH_CSoundBankLH_00a0bac0_test.cpp	unchanged	PASS
+00a0bac0	call	0099a2f0	??0CBaseClass@N_0099a2f0@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ	evidence Ego_r+FableWin; is the self
+00a0b9a0	self	00a0b9a0	??1CSoundBankLH@@UAE@XZ	??1CSoundBankLH@@UAE@XZ	same
+00a0b9a0	source		00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp	<plans>/src4/00a0b9a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0b9a0	test		00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0_test.cpp	unchanged	PASS
+00a3e430	self	00a3e430	?CreateSoundBank@CSoundManagerLH@@UAEPAUCSoundBankLH@@ABVCWideString@@@Z	?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z	evidence none
+00a3e430	source		00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp	<plans>/src4/00a3e430.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a3e430	test		00/a3/CSoundManagerLH_CreateSoundBank_00a3e430_test.cpp	unchanged	PASS
+00a3e430	call	00a0bac0	??0CSoundBankLH@@QAE@PAUCSoundManagerLH@@@Z	??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	evidence none; is the self
+0042e17c	self	0042e17c	?InitialiseSounds@CNewFrontendGameComponent@@AAEXXZ	?InitialiseSounds@CNewFrontendGameComponent@@AAEXXZ	same
+0042e17c	source		00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp	<plans>/src4/0042e17c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042e17c	test		00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c_test.cpp	unchanged	PASS
+00991c10	self	00991c10	?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z	?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z	same
+00991c10	source		00/99/CASoundManager_RegisterAtmosSoundBank_00991c10.cpp	<plans>/src4/00991c10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00991c10	test		00/99/CASoundManager_RegisterAtmosSoundBank_00991c10_test.cpp	unchanged	PASS
+00991c10	call	009922f0	??0CSoundBankRecord@@QAE@ABV0@@Z	??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z	evidence none; is the self
+00991c10	call	00993310	?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABV__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$allocator@U?$pair@JVCRegisteredBank@CASoundManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredBank@CASoundManager@@@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+00991c10	call	00992510	??1CSoundBankRecord@@QAE@XZ	??1CRegisteredBank@CASoundManager@@QAE@XZ	evidence none; is the self
+00991c10	call	009939b0	??$sort@PAU?$pair@JVCSoundBankRecord@@@std@@VCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0VCSoundBankEntryLess@@@Z	??$sort@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@Z	evidence none; is the self
+00991750	self	00991750	?UnloadAllBanks@CASoundManager@@QAEXXZ	?UnloadAllBanks@CASoundManager@@QAEXXZ	same
+00991750	source		00/99/CASoundManager_UnloadAllBanks_00991750.cpp	<plans>/src4/00991750.cpp	HEAD grade MATCH; new grade MATCH
+00991750	test		00/99/CASoundManager_UnloadAllBanks_00991750_test.cpp	unchanged	PASS
+00417a58	self	00417a58	?InitSound@CMainGameComponent@@IAEXXZ	?InitSound@CMainGameComponent@@IAEXXZ	same
+00417a58	source		00/41/CMainGameComponent_InitSound_00417a58.cpp	<plans>/src4/00417a58.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00417a58	test		00/41/CMainGameComponent_InitSound_00417a58_test.cpp	unchanged	PASS
+0066b080	self	0066b080	?InternalPlayAttachedSample@CTCSoundPlayer@@AAEKAAVCASoundBank@@JABVCSoundInit@@_N22@Z	?InternalPlayAttachedSample@CTCSoundPlayer@@AAEKAAVCASoundBank@@JABVCSoundInit@@_N22@Z	same
+0066b080	source		00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp	<plans>/src4/0066b080.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0066b080	test		00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080_test.cpp	unchanged	PASS
+0066a920	self	0066a920	?InternalPlaySoundEventAtPos@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVC3DVector@@ABVCCharString@@_N3@Z	?InternalPlaySoundEventAtPos@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVC3DVector@@ABVCCharString@@_N3@Z	same
+0066a920	source		00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp	<plans>/src4/0066a920.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0066a920	test		00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920_test.cpp	unchanged	PASS
+0066b120	self	0066b120	?InternalPlaySoundEvent@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVCCharString@@_N22J@Z	?InternalPlaySoundEvent@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVCCharString@@_N22J@Z	same
+0066b120	source		00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp	<plans>/src4/0066b120.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0066b120	test		00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120_test.cpp	unchanged	PASS
+0066b280	self	0066b280	?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z	?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z	same
+0066b280	source		00/66/CTCSoundPlayer_PlayAttachedSample_0066b280.cpp	<plans>/src4/0066b280.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0066b280	test		00/66/CTCSoundPlayer_PlayAttachedSample_0066b280_test.cpp	unchanged	PASS
+0066ace0	self	0066ace0	?PlayUnattachedSample@CTCSoundPlayer@@QAEKJABVCSoundInit@@_N1@Z	?PlayUnattachedSample@CTCSoundPlayer@@QAEKJABVCSoundInit@@_N1@Z	same
+0066ace0	source		00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp	<plans>/src4/0066ace0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0066ace0	test		00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0_test.cpp	unchanged	PASS
+00a0b630	descriptive	00a0b630		?Open@CSoundBankLH@@UAEXABVCWideString@@@Z	no PDB line; needs a descriptive_names line
+00a0b6c0	descriptive	00a0b6c0		?Close@CSoundBankLH@@UAEXXZ	no PDB line; needs a descriptive_names line
+00a0b6e0	descriptive	00a0b6e0		?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z	no PDB line; needs a descriptive_names line
+00a0ba20	descriptive	00a0ba20		?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z	no PDB line; needs a descriptive_names line
+00a0b8d0	descriptive	00a0b8d0		?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z	no PDB line; needs a descriptive_names line
+00a0b900	descriptive	00a0b900		?GetSoundDuration@CSoundBankLH@@UBEMJ@Z	no PDB line; needs a descriptive_names line
+00a0b980	descriptive	00a0b980		?SetAtmosVolume@CSoundBankLH@@UAEXM@Z	no PDB line; needs a descriptive_names line
+00a0b990	descriptive	00a0b990		?SetAsAtmosBank@CSoundBankLH@@UAEXXZ	no PDB line; needs a descriptive_names line
+00a0ba40	descriptive	00a0ba40		?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z	no PDB line; needs a descriptive_names line
+00a0bde0	descriptive	00a0bde0		?IsAtmosBank@CSoundBankLH@@UBE_NXZ	no PDB line; needs a descriptive_names line
+00a0b8e0	descriptive	00a0b8e0		?GetAudioDriverCount@CSoundBankLH@@UBEIXZ	no PDB line; needs a descriptive_names line
+00a0bd20	descriptive	00a0bd20		?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z	no PDB line; needs a descriptive_names line
+00a0bd30	descriptive	00a0bd30		?IsAtmosBank@CASoundBank@@UBE_NXZ	no PDB line; needs a descriptive_names line
+00a0bac0	descriptive	00a0bac0		??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	no PDB line; needs a descriptive_names line
+00a3e430	descriptive	00a3e430		?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z	no PDB line; needs a descriptive_names line
+0066ace0	move	0066ace0	split_fixable	agree_pdb	
+009922f0	move	009922f0	split_unknown	agree_descriptive	
+00992510	move	00992510	split_unknown	agree_descriptive	
+00993310	move	00993310	split_unknown	agree_std	
+009939b0	move	009939b0	split_unknown	agree_std	
+0099a2f0	stays_open	0099a2f0	split_fixable	stays: 009d58d0 binds ??0CBase@@QAE@XZ 005177e0 binds ??0CBaseClass@N_0099a2f0@@QAE@XZ 006b4900 binds ??0CBaseObject@N_0099a2f0@@QAE@XZ	
+0099af10	stays_open	0099af10	split_unknown	stays: 00a3e4b0 binds ??BCCharString@N_0099af10@@QBEPBDXZ 00a3e800 binds ??BCCharString@N_0099af10@@QBEPBDXZ	
+00a0b6c0	move	00a0b6c0	standin	agree_descriptive	
+00a0b6e0	move	00a0b6e0	standin	agree_descriptive	
+00a0b8d0	move	00a0b8d0	standin	agree_descriptive	
+00a0b8e0	move	00a0b8e0	agree_unverified	agree_descriptive	
+00a0b980	move	00a0b980	standin	agree_descriptive	
+00a0b990	move	00a0b990	agree_unverified	agree_descriptive	
+00a0ba20	move	00a0ba20	standin	agree_descriptive	
+00a0bac0	move	00a0bac0	split_unknown	agree_descriptive	
+00a0bd20	move	00a0bd20	standin	agree_descriptive	
+00a0bd30	move	00a0bd30	standin	agree_descriptive	
+00a0bde0	move	00a0bde0	standin	agree_descriptive	
+00c08720	move	00c08720	split_unknown	agree_descriptive	
+00c08750	move	00c08750	split_unknown	agree_descriptive	
+00c08780	move	00c08780	split_unknown	agree_descriptive	
