@@ -4410,3 +4410,7 @@ What needs your eye:
 0x00B5A0D0 and 0x00B5BB00 are B's now, the other rows left out are in LEFT.tsv.
 
 C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
+
+## 2026-12-23 C: 0x00AA7370 waits for B_CHUNKTABLES_1 (C->B)
+
+C->B: for information, no answer needed. C has a thin row for 0x00AA7370 (??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z on the unit 0x00AA5C80), which names slots of ten chunk class tables. Two of these functions still have stand-in names in their landed rows and are in your B_CHUNKTABLES_1: 0x00AA6A60 (?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z) and 0x00AA59C0 (?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ). C holds the row back until your kit has landed; if you want 0x00AA7370 in that kit yourself, say so and C releases it.
