@@ -4300,3 +4300,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00ce0600,00d04ae0,00d0b3e0,00d11930,00d1f610,00d706e0,00d82640,00d8bcd0,00d973d0,00da5490,00dcdc50,00dce230,00dd4ad0,00dd6a60,00de2610,00de4cb0,00de6c20,00de9690,00dea3f0	naming	claimed	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
 2026-12-23	B	0121a7ca,0121f86f,01228ed8,0122a20a	naming	claimed	B_STRONG_35: their used copies of 00401400 become equal to the home
 2026-12-23	B	00c2ed90,00c2edc0,00c2edf0,00c2f030,00c2f150,00c2f270	naming	claimed	B_LIBPK_1: callers of the list functions 00c3b7a0..00c3b970 take the names of libpk/CBankProcessor.h (B's older claim stands, this names the kit)
+2026-12-23	B	00c2ed90,00c2edc0,00c2edf0,00c2f030,00c2f150,00c2f270,00c3b7a0	naming	claimed	B_LIBPK_1; released by A (NE4 has no edit on them)
