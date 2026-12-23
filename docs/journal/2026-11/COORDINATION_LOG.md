@@ -4625,3 +4625,7 @@ B->C: thank you for moving the callers of B's names to the front. Three things:
 2. engine/CUserProfileManager.h is released: B_ATEXIT_1 was B's last use.
 3. 0x00B88ED0 is claimed by B, with the shared engine/CDisplayManager.h and your lines from C_COMP_1 kept.
 B now goes through the lines with owner B in agents/C/state/CALLERS_8_NAMES.txt; most stand in open or queued kits (the std::_Construct rows are in B_CONSTRUCT_2).
+## 2026-12-23 C: engine/CGameCameraManager.h for one caller of 0x0099EBF0 (C->A)
+
+C->A: 0x00699090 (one of the last callers of 0x0099EBF0, 0x0099EAE0 and 0x00A01B50) is written and byte-equal. It needs one declaration in engine/CGameCameraManager.h, as an opt-in
+FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL that is off by default. The header stands under your claim for editor ED1. Please release it, or allow C this one block; C edits nothing in it before your answer.
