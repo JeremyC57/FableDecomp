@@ -30,7 +30,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c154a0	NE4	self	self	hand_port	??1?$PKCTRItemAdapter@VCSoundAtmos@@@@UAE@XZ	00c154a0	
 00c154b0	NE4	self	self	hand_port	?Visit@?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEXPAX@Z	00c154b0	
 00c154d0	NE4	self	self	hand_port	??_G?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z	00c154d0	
-00c15540	NE4	self	self	hand_port	?TransferAllFrom@CSoundAtmosBankChannelList@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z	00c15540	
+00c15540	NE4	self	self	hand_port	?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z	00c15540	
 00c2c590	NE4	self	self	hand_port	?SetGainFaderSend@CFlagOverride@@UAEXI_N@Z	00c2c590	
 00c2c600	NE4	self	self	hand_port	?SetPitchFaderSend@CFlagOverride@@UAEXI_N@Z	00c2c600	
 00c2c6b0	NE4	self	self	hand_port	??0CFlagOverride@@QAE@XZ	00c2c6b0	
@@ -47,8 +47,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c2cad0	NE4	self	self	hand_port	?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z	00c2cad0	
 00c2cbd0	NE4	self	self	hand_port	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z	00c2cbd0	
 00c2cc60	NE4	self	self	hand_port	??1CSoundAtmos@@UAE@XZ	00c2cc60	
-00c2cd90	NE4	self	self	hand_port	??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ	00c2cd90	
-00c2cdc0	NE4	self	self	hand_port	?TransferAllFrom@CSoundAtmosChannelList@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z	00c2cdc0	
+00c2cd90	NE4	self	self	hand_port	??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ	00c2cd90	
+00c2cdc0	NE4	self	self	hand_port	?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z	00c2cdc0	
 00c2cfe0	NE4	self	self	hand_port	??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z	00c2cfe0	
 00c2d030	NE4	self	self	hand_port	??1CSoundAtmosChannelList@@UAE@XZ	00c2d030	
 00c2d080	NE4	self	self	hand_port	??_GCSoundAtmosChannelList@@UAEPAXI@Z	00c2d080	

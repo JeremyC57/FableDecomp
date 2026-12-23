@@ -1,0 +1,32 @@
+address	name	evidence
+00c15150	PKCTRList<CSoundAtmosChannel>::~PKCTRList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C15270
+00c15170	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::~PKCTRMultiKeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C158E0
+00c151a0	PKCTRList<CSoundAtmosChannel>::MorphToArray	descriptive (libpk, no PDB or RTTI): slot 5 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c151b0	PKCTRList<CSoundAtmosChannel>::MorphToTree	descriptive (libpk, no PDB or RTTI): slot 6 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c151c0	PKCTRList<CSoundAtmosChannel>::Find	descriptive (libpk, no PDB or RTTI): slot 7 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15200	PKCTRList<CSoundAtmosChannel>::Add	descriptive (libpk, no PDB or RTTI): slot 9 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15270	PKCTRList<CSoundAtmosChannel>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2848
+00c15440	PKCTRUnkeyedList<CSoundAtmos>::~PKCTRUnkeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C158A0
+00c154f0	CSoundAtmosBankChannelList::~CSoundAtmosBankChannelList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C15660
+00c155b0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::FindByKey	descriptive (libpk, no PDB or RTTI): slot 17 of tables 0x012B2968, 0x012B28D8
+00c155d0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B2968, 0x012B28D8
+00c155f0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B2968, 0x012B28D8
+00c15620	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B2968, 0x012B28D8
+00c15640	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B2968, 0x012B28D8
+00c15660	CSoundAtmosBankChannelList::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B28D8
+00c156a0	PKCTRUnkeyedList<CSoundAtmos>::TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of tables 0x012B2920, 0x012B29B0
+00c15710	PKCTRUnkeyedList<CSoundAtmos>::IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B2920, 0x012B29B0
+00c15730	PKCTRUnkeyedList<CSoundAtmos>::IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B2920, 0x012B29B0
+00c15740	PKCTRUnkeyedList<CSoundAtmos>::IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B2920, 0x012B29B0
+00c157f0	PKCTRUnkeyedList<CSoundAtmos>::IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B2920, 0x012B29B0
+00c158a0	PKCTRUnkeyedList<CSoundAtmos>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2920
+00c158e0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2968
+00c15900	CSoundAtmosList::CSoundAtmosList	descriptive (libpk, no PDB or RTTI): stores table 0x012B29B0
+00c15950	CSoundAtmosList::~CSoundAtmosList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C159F0
+00c159a0	CSoundAtmosBankChannelList::CSoundAtmosBankChannelList	descriptive (libpk, no PDB or RTTI): stores table 0x012B28D8
+00c159f0	CSoundAtmosList::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B29B0
+00c2ce30	PKCTRUnkeyedList<CSoundAtmosChannel>::IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of tables 0x012B4670, 0x012B46B8
+00c2ce50	PKCTRUnkeyedList<CSoundAtmosChannel>::IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of tables 0x012B4670, 0x012B46B8
+00c2ce60	PKCTRUnkeyedList<CSoundAtmosChannel>::IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of tables 0x012B4670, 0x012B46B8
+00c2cf10	PKCTRUnkeyedList<CSoundAtmosChannel>::IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of tables 0x012B4670, 0x012B46B8
+00c2cfc0	PKCTRUnkeyedList<CSoundAtmosChannel>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B4670

@@ -1,0 +1,3 @@
+# fob.sh ADDR... : old objects of the kit's rows, from tree A, to $L/a2/ADDR.o.obj; then the new ones of rows given
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; export WINEPREFIX=$S/wine/prefix2; T=$W/tools/decomp_pipeline/linux_lane/lane_tools; O=$L/evT; : > $L/oa2.log
+for a in "$@"; do g=$(cd $W; python3 $L/fl.py $a); [ -z "$g" ] && { sleep 5; g=$(cd $W; python3 $L/fl.py $a); }; cd $O; FABLE_ROOT=$O timeout 90 python3 -I $T/c32x/fx/cc.py $(ls rebuild/src/compiled/*/*/*_$a.cpp) $L/a2/$a.o.obj $g 2>&1 | grep -E "error"; done >> $L/oa2.log 2>&1; echo "## END" >> $L/oa2.log

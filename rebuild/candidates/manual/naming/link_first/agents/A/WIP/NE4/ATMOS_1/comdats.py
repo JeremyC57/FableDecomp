@@ -9,7 +9,7 @@ M={}
 for f in glob.glob('rebuild/src/compiled/00/c[0-3]/*.cpp')+glob.glob('rebuild/src/compiled/00/bf/*.cpp'):
     m=re.search(r'^// Leaf: (\?\S+)',open(f,errors='replace').read(),re.M)
     if m: M.setdefault(m[1],set()).add(int(f[-12:-4],16))
-for n,v in {'CMixerConfiguration@LHA@':0x12b2828,'CFlagOverride@':0x12b4630,'CAtmos@LHA@':0x12b463c,'CSoundAtmos@':0x12b46fc,'CChannel@LHA@':0x12b53a0,'CSoundAtmosChannel@':0x12b53b0,'?$PKCTRList@VCSoundAtmos@@@':0x12b2888,'?$PKCTRList@VCSoundAtmosChannel@@@':0x12b2848,'CSoundAtmosChannelList@':0x12b46b8,'?$PKCTRItemAdapter@VCSoundAtmos@@@':0x12b28d0,'?$PKCTRItemAdapter@VCSoundAtmosChannel@@@':0x12b28c8}.items(): M['??_7%s@6B@'%n]={v}
+for n,v in {'CMixerConfiguration@LHA@':0x12b2828,'CFlagOverride@':0x12b4630,'CAtmos@LHA@':0x12b463c,'CSoundAtmos@':0x12b46fc,'CChannel@LHA@':0x12b53a0,'CSoundAtmosChannel@':0x12b53b0,'?$PKCTRList@VCSoundAtmos@@@':0x12b2888,'?$PKCTRList@VCSoundAtmosChannel@@@':0x12b2848,'CSoundAtmosChannelList@':0x12b46b8,'?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@':0x12b4670,'?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@':0x12b2968,'?$PKCTRItemAdapter@VCSoundAtmos@@@':0x12b28d0,'?$PKCTRItemAdapter@VCSoundAtmosChannel@@@':0x12b28c8}.items(): M['??_7%s@6B@'%n]={v}
 for k,v in {'??_7CTypedListBase@@6B@':0x12b1ab0,'??_GCTypedListBase@@UAEPAXI@Z':0xc09890,'__purecall':0xbfea08,'??3@YAXPAX@Z':0xbfe9bc}.items(): M[k]={v}
 for l in open(os.environ['KEEP']+'/ATMOS_1/leaf.tsv'): a,s=l.split(); M[s]={int(a,16)}
 T=0; U=set()

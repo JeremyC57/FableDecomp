@@ -18,8 +18,8 @@ Built at BASE with `respell_batch.py prep / build --headers` (hand row edits: `l
 | CConstraintRepeat_00c38470, UCEvent of the list | CSoundAtmosChannel (descriptive) | 0x012B53B0 |
 | CConstraintBase_00c38470 | LHA::CChannel (type records) | 0x012B53A0 |
 | CFlagOverrideBase, CConstraintSlot_00c38470, CVtable_012b2828 | LHA::CMixerConfiguration (type records) | 0x012B2828 |
-| CEventContainer, CVtable_012b46b8 | CSoundAtmosChannelList (descriptive) | 0x012B46B8 |
-| CEventIndex | CSoundAtmosBankChannelList (descriptive) | 0x012B28D8 |
+| CEventContainer, CVtable_012b46b8 | CSoundAtmosChannelList (descriptive), on PKCTRUnkeyedList<CSoundAtmosChannel> | 0x012B46B8, base 0x012B4670 |
+| CEventIndex | CSoundAtmosBankChannelList (descriptive), on PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank> | 0x012B28D8, base 0x012B2968 |
 
 libpk has no PDB or RTTI, so the implementing classes are descriptive (DESCRIPTIVE.tsv). They follow the library's pattern: CSoundSystem implements LHA::CSystem. The game's own CSoundAtmosLH and CSoundAtmosChannelLH are other classes; the header says so.
 
@@ -27,13 +27,13 @@ libpk has no PDB or RTTI, so the implementing classes are descriptive (DESCRIPTI
 
 **PKCDeferredBank keeps its name.** That name rests on a decision of the owner of 2026-11-01. A finding for the owner: this class implements LHA::CAtmosSystem, not a bank; its table 0x012B29F8 has the slots of that interface, and the atmospheres and all their channels are its two lists (+0x10, +0x40).
 
-**Headers.** engine/LHA_CAtmos.h and libpk/CSoundAtmos.h are on origin already; this kit gives them their users. In libpk/CSoundAtmos.h and libpk/LHA_CChannel.h slot 2 of the channel now returns LHA::CMixerConfiguration*, as the type records say. libpk/CSoundSystemOwner.h gets a guard round its own small view of PKCDeferredBank. libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h are deleted: no file includes them any more.
+**Headers.** engine/LHA_CAtmos.h and libpk/CSoundAtmos.h are on origin already; this kit gives them their users. libpk/PKCTRKeyedList.h gets PKCTRUnkeyedList<T> (opt-in FABLE_RETAIL_PKCTRUNKEYEDLIST), the class between PKCTRList<T> and a list whose items have no key. The three lists of libpk/CSoundAtmos.h now stand on it or on PKCTRMultiKeyedList (kit NE3_BANK_LISTS_1). So 0x00C2CD90, 0x00C2CDC0 and 0x00C15540 are members of these classes: 0x00C2CDC0 and 0x00C15540 stand in slot 16 of both tables of their list, and 0x00C2CD90 is called by 0x00C2CFC0, the deleting destructor in the table 0x012B4670. ~PKCTRList<CSoundAtmosChannel> is 0x00C15150, called by the deleting destructor 0x00C15270 in the table 0x012B2848. In libpk/CSoundAtmos.h and libpk/LHA_CChannel.h slot 2 of the channel now returns LHA::CMixerConfiguration*, as the type records say. libpk/CSoundSystemOwner.h gets a guard round its own small view of PKCDeferredBank. libpk/CEventScript.h and libpk/CConstraintRepeat_00c38470.h are deleted: no file includes them any more.
 
 **Destructors.** All are written out. ~CFlagOverride 0x00C147D0 was landed as an implicit one and stays so.
 
-**Tables as emitted.** Every entry of the class tables that the units emit was compared with Fable.exe (11 tables, all copies equal). Nine entries name list functions that have no name of their class yet (0x00C15270, 0x00C15200, 0x00C151C0, 0x00C151A0, 0x00C151B0, 0x00C2CE30, 0x00C2CE50, 0x00C2CE60, 0x00C2CF10); they did before too. They come with the next kit, NE3_EVENT_LISTS_1.
+**Tables as emitted.** Every entry of the class tables that the units emit was compared with Fable.exe (13 tables, all copies equal). Ten entries name list functions that have no name of their class yet (0x00C15270, 0x00C2CFC0, 0x00C15200, 0x00C151C0, 0x00C151A0, 0x00C151B0, 0x00C2CE30, 0x00C2CE50, 0x00C2CE60, 0x00C2CF10); they did before too. They come with the next kit, NE3_EVENT_LISTS_1.
 
-**Tests.** 59 rows run their own code now, with one array container and stand-ins that write down what they were asked; before, most only printed PASS or tested a model. 110 wrong bodies were tried and none passes (logs/mutants.log). The 28 unwind funclets run their parent's test. The test of 0x00C08940 is unchanged.
+**Tests.** 59 rows run their own code now, with one array container and stand-ins that write down what they were asked; before, most only printed PASS or tested a model. 111 wrong bodies were tried and none passes (logs/mutants.log). The 28 unwind funclets run their parent's test. The test of 0x00C08940 is unchanged.
 
 **Left open.** 0x00C383D0 and 0x00C2C7B0 (their classes CAmbientDef and CAmbientBankLayer are CSoundAtmosChannel and CSoundAtmos, PKCFlagPatch is CFlagOverride) and 0x00C38510. The two parts of the system that hear of every new and deleted channel: CResourceRegistry (the map system: 0x00C2A490, 0x00C2A7F0, 0x00C2A840, 0x00C2A8C0) and CInstanceRegistry (0x00C2BB10, 0x00C2BCF0, 0x00C2BD40, 0x00C2BD90) keep their landed names, and the rows here call them by their stand-ins as before.
 

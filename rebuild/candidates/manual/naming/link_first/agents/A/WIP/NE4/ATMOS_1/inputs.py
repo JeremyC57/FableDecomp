@@ -6,7 +6,7 @@ new=dict(rows('leaf.tsv')); old=dict(rows('oldself.tsv')); own=list(new); FUN=di
 for a,t,i,c in rows('slots.tsv'): SL.setdefault(a,[]).append((t,int(i),c))
 T={new[a]:a for a in own}
 for n,t in {'CMixerConfiguration@LHA@':'012b2828','CFlagOverride@':'012b4630','CAtmos@LHA@':'012b463c','CSoundAtmos@':'012b46fc','CChannel@LHA@':'012b53a0','CSoundAtmosChannel@':'012b53b0','?$PKCTRList@VCSoundAtmos@@@':'012b2888','?$PKCTRList@VCSoundAtmosChannel@@@':'012b2848',
- 'CSoundAtmosChannelList@':'012b46b8','?$PKCTRItemAdapter@VCSoundAtmos@@@':'012b28d0','?$PKCTRItemAdapter@VCSoundAtmosChannel@@@':'012b28c8','CTypedListBase@':'012b1ab0'}.items(): T['??_7%s@6B@'%n]=t
+ 'CSoundAtmosChannelList@':'012b46b8','?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@':'012b4670','?$PKCTRItemAdapter@VCSoundAtmos@@@':'012b28d0','?$PKCTRItemAdapter@VCSoundAtmosChannel@@@':'012b28c8','CTypedListBase@':'012b1ab0'}.items(): T['??_7%s@6B@'%n]=t
 T.update({'??1CChannel@LHA@@UAE@XZ':'00c383a0','?Create@CEventFactory_00c2ca40@@QAEHPAVCSoundAtmos@@IMMMMM@Z':'00c2a490','?Create@CFactory_00c2cad0@@QAEHPAVCSoundAtmos@@JIMPBVCVector@LHA@@_N2@Z':'00c2bb10','?SetMaskBit16@@YIXK_NPAG1@Z':'00c0aee0','?SetMaskBit8@@YIXK_NPAG1@Z':'00c0af00','??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z':'00c194f0'})
 P={}
 for q in rows('pairs.txt'):
@@ -21,7 +21,7 @@ w('HAND.tsv','owner old new target',out)
 desc={l.split('\t')[0]:l.split('\t')[1] for l in open('rebuild/oracles/descriptive_names.tsv',errors='replace') if '\t' in l}
 def cm(a):
     s=new[a]; m=re.match(r'\?(\?_G|\?0|\?1|\w+@)(.*)$',s); r=m[2]
-    c='PKCTRList<CSoundAtmosChannel>' if r.startswith('?$PKCTRList@VCSoundAtmosChannel') else 'PKCTRList<CSoundAtmos>' if r.startswith('?$PKCTRList') else 'PKCTRItemAdapter<CSoundAtmosChannel>' if r.startswith('?$PKCTRItemAdapter@VCSoundAtmosChannel') else 'PKCTRItemAdapter<CSoundAtmos>' if r.startswith('?$') else 'LHA::'+r.split('@')[0] if r.split('@@')[0].endswith('@LHA') else r.split('@')[0]
+    c='PKCTRUnkeyedList<CSoundAtmosChannel>' if r.startswith('?$PKCTRUnkeyedList') else 'PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>' if r.startswith('?$PKCTRMultiKeyedList') else 'PKCTRList<CSoundAtmosChannel>' if r.startswith('?$PKCTRList@VCSoundAtmosChannel') else 'PKCTRList<CSoundAtmos>' if r.startswith('?$PKCTRList') else 'PKCTRItemAdapter<CSoundAtmosChannel>' if r.startswith('?$PKCTRItemAdapter@VCSoundAtmosChannel') else 'PKCTRItemAdapter<CSoundAtmos>' if r.startswith('?$') else 'LHA::'+r.split('@')[0] if r.split('@@')[0].endswith('@LHA') else r.split('@')[0]
     b=c.split('<')[0].split('::')[-1]; return c,{'?0':b,'?1':'~'+b,'?_G':"`scalar deleting destructor'"}.get(m[1]) or m[1][:-1]
 A=[a for a in own if old[a]!=new[a]]     # rows whose own name changes
 CALL={'00c147d0':'called by the deleting destructor 0x00C2C6E0','00c14ad0':'deletes every channel of one bank; called by 0x00C08940 alone','00c08940':'an event of the sound system','00c15160':'called by the deleting destructor 0x00C15380','00c15290':'stores table 0x012B2888','00c153f0':'called by the deleting destructor 0x00C15420','00c154a0':'called by the deleting destructor 0x00C154D0',

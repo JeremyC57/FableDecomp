@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c088d0	CSoundSystem	DeleteAtmosSystem	ReleaseDevice_00c088d0	_unattributed
+00c147f0	PKCDeferredBank	GetGeneralMixerConfiguration	sub_00c147f0	_global
+00c14800	PKCDeferredBank	GetAmbientMixerConfiguration	sub_00c14800	_global
+00c14810	PKCDeferredBank	GetSFXMixerConfiguration	sub_00c14810	_global
+00c148c0	PKCDeferredBank	SetMapHandleGain	Transfer_00c148c0	_unattributed
+00c14b50	PKCDeferredBank	MuteMaps	SetOptionCC	PKCDeferredBank
+00c14bc0	PKCDeferredBank	FreezeMaps	SetOptionCD	PKCDeferredBank
+00c14c30	PKCDeferredBank	DeleteMe	sub_00c14c30	_global
+00c14c40	PKCDeferredBank	NewAtmos	Clone	CCombatActionBase

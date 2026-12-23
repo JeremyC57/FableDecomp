@@ -1,0 +1,32 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c15150	PKCTRList<CSoundAtmosChannel>	~PKCTRList	SetMemberConst_00c15150	_global
+00c15170	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	~PKCTRMultiKeyedList	SetMemberConst_00c15170	_global
+00c151a0	PKCTRList<CSoundAtmosChannel>	MorphToArray	sub_00c151a0	_global
+00c151b0	PKCTRList<CSoundAtmosChannel>	MorphToTree	sub_00c151b0	_global
+00c151c0	PKCTRList<CSoundAtmosChannel>	Find	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c15200	PKCTRList<CSoundAtmosChannel>	Add	vfunc_9	CVtable_012b2848
+00c15270	PKCTRList<CSoundAtmosChannel>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2848
+00c15440	PKCTRUnkeyedList<CSoundAtmos>	~PKCTRUnkeyedList	SetMemberConst_00c15440	_global
+00c154f0	CSoundAtmosBankChannelList	~CSoundAtmosBankChannelList	~CVtable_012b28d8	CVtable_012b28d8
+00c155b0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	FindByKey	vfunc_17	CVtable_012b28d8
+00c155d0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsEqual	sub_00c155d0	_global
+00c155f0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsLess	Less	CVtable_012b28d8
+00c15620	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsKeyEqual	EqualToKey	CVtable_012b28d8
+00c15640	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	IsKeyLess	LessThanKey	CVtable_012b28d8
+00c15660	CSoundAtmosBankChannelList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b28d8
+00c156a0	PKCTRUnkeyedList<CSoundAtmos>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c156a0	_unattributed
+00c15710	PKCTRUnkeyedList<CSoundAtmos>	IsEqual	sub_00c15710	_global
+00c15730	PKCTRUnkeyedList<CSoundAtmos>	IsLess	sub_00c15730	_global
+00c15740	PKCTRUnkeyedList<CSoundAtmos>	IsKeyEqual	NScript_CreatePredicateChain_00c15740	_global
+00c157f0	PKCTRUnkeyedList<CSoundAtmos>	IsKeyLess	NScript_BuildFilterPredicate_00c157f0	_global
+00c158a0	PKCTRUnkeyedList<CSoundAtmos>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2920
+00c158e0	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2968
+00c15900	CSoundAtmosList	CSoundAtmosList	CVtable_012b29b0	CVtable_012b29b0
+00c15950	CSoundAtmosList	~CSoundAtmosList	~CVtable_012b29b0	CVtable_012b29b0
+00c159a0	CSoundAtmosBankChannelList	CSoundAtmosBankChannelList	CVtable_012b28d8	CVtable_012b28d8
+00c159f0	CSoundAtmosList	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b29b0
+00c2ce30	PKCTRUnkeyedList<CSoundAtmosChannel>	IsEqual	sub_00c2ce30	_global
+00c2ce50	PKCTRUnkeyedList<CSoundAtmosChannel>	IsLess	sub_00c2ce50	_global
+00c2ce60	PKCTRUnkeyedList<CSoundAtmosChannel>	IsKeyEqual	PKCTRList_KeyErrorHandler_00c2ce60	_global
+00c2cf10	PKCTRUnkeyedList<CSoundAtmosChannel>	IsKeyLess	PKCTRList_KeyErrorHandler_00c2cf10	_global
+00c2cfc0	PKCTRUnkeyedList<CSoundAtmosChannel>	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b4670

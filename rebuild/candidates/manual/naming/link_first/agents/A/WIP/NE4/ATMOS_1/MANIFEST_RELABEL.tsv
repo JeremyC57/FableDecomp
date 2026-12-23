@@ -28,7 +28,7 @@ address	module	name	manifest_name_now	manifest_module_now
 00c154a0	PKCTRItemAdapter<CSoundAtmos>	~PKCTRItemAdapter	SetMemberConst_00c154a0	_global
 00c154b0	PKCTRItemAdapter<CSoundAtmos>	Visit	sub_00c154b0	_global
 00c154d0	PKCTRItemAdapter<CSoundAtmos>	`scalar deleting destructor'	Slot19_ScalarDeletingDestructor	CVtable_012b2888
-00c15540	CSoundAtmosBankChannelList	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c15540	_unattributed
+00c15540	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c15540	_unattributed
 00c2c590	CFlagOverride	SetGainFaderSend	GetLeafDataFromWindow_00c2c590	_unattributed
 00c2c600	CFlagOverride	SetPitchFaderSend	GetLeafDataFromWindow_00c2c600	_unattributed
 00c2c6e0	CFlagOverride	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b4630
@@ -44,8 +44,8 @@ address	module	name	manifest_name_now	manifest_module_now
 00c2cad0	CSoundAtmos	Play	GetMeshesUsed	CTCGraphicAppearanceAnimatedMesh
 00c2cbd0	CSoundAtmos	CSoundAtmos	CQ_GuildTrainingPreMeleeScript_Initialize	_global
 00c2cc60	CSoundAtmos	~CSoundAtmos	~CEventScript	CEventScript
-00c2cd90	PKCTRList<CSoundAtmosChannel>	~PKCTRList	~PKCTRList	PKCTRList<CEvent>
-00c2cdc0	CSoundAtmosChannelList	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c2cdc0	_unattributed
+00c2cd90	PKCTRUnkeyedList<CSoundAtmosChannel>	~PKCTRUnkeyedList	~PKCTRList	PKCTRList<CEvent>
+00c2cdc0	PKCTRUnkeyedList<CSoundAtmosChannel>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c2cdc0	_unattributed
 00c2cfe0	CSoundAtmosChannelList	CSoundAtmosChannelList	CVtable_012b46b8	CVtable_012b46b8
 00c2d030	CSoundAtmosChannelList	~CSoundAtmosChannelList	~CEventContainer	CEventContainer
 00c2d080	CSoundAtmosChannelList	`scalar deleting destructor'	`scalar deleting destructor'	CEventContainer

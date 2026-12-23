@@ -25,7 +25,12 @@ def lists():
         I='%s<%s, %s, &%s::%s>'%(TM,T,V,T,g); A=dict(zip('IsEqual IsLess IsKeyEqual IsKeyLess TransferAllFrom FindByKey'.split(),cmp_.split())); mk=TM=='PKCTRMultiKeyedList'
         ident='of the tables 0x%s (%s) and 0x%s, the keyed list below it. Class: libpk/PKCTRKeyedList.h; item, key and list: libpk/CStreamSoundBank.h.'%(t,C,tm)
         B={'IsEqual':('(const void* a, const void* b) const','    return %s;\n'%('a == b' if mk else G%'a'+' == '+G%'b'),'whether the two are one object: two drivers may have the same sample' if mk else 'whether two %ss have the same %s'%(noun,key)),
-           'IsLess':('(const void* a, const void* b) const',('    if (%s != %s)\n        return %s < %s;\n    return a < b;\n'%(G%'a',G%'b',G%'a',G%'b') if mk else '    return %s < %s;\n'%(G%'a',G%'b')),'the order of two drivers: by sample, then by their own addresses' if mk else 'whether the first %s\'s %s is below the second\'s (unsigned)'%(noun,key)),
+           'IsLess':('(const void* a, const void* b) const',('''    const T* x = static_cast<const T*>(a);
+    const T* y = static_cast<const T*>(b);
+    if ((x->*Getter)() == (y->*Getter)())
+        return x < y;
+    return (x->*Getter)() < (y->*Getter)();
+''' if mk else '    return %s < %s;\n'%(G%'a',G%'b')),'the order of two drivers: by sample, then by their own addresses' if mk else 'whether the first %s\'s %s is below the second\'s (unsigned)'%(noun,key)),
            'IsKeyEqual':('(const void* key, const void* item) const','    return *static_cast<const V*>(key) == %s;\n'%(G%'item'),'whether the %s has the %s given as the key'%(noun,key)),
            'IsKeyLess':('(const void* key, const void* item) const','    return *static_cast<const V*>(key) < %s;\n'%(G%'item'),'whether the key is below the %s\'s %s (unsigned)'%(noun,key))}
         for i,n in enumerate(B):

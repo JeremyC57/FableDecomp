@@ -12,7 +12,7 @@ def gen():
     X='(static_cast<const T*>(%s)->*Getter)()'
     for q in('00c0fc90 00c0fcb0 00c0fcd0 00c0fcf0 00c0fc00 00c0fc70','00c0f860 00c0f880 00c0f8a0 00c0f8c0 00c0f7d0 00c0f840','00c0fa60 00c0fa80 00c0faa0 00c0fac0 00c0f9d0 00c0fa40','00c0f660 00c0f680 00c0f6a0 00c0f6c0 00c0f5d0 00c0f640'):
         e,l,ke,kl,tr,fi=q.split(); mk=e=='00c0f660'; P='    return %s'%X; eq=P%'a'+' == '+X%'b'; lt=P%'a'+' < '+X%'b'
-        if mk: m(e,('    return a == b','    return a != b'),('    return a == b','    return '+X%'a'+' == '+X%'b')); m(l,('    return a < b','    return a > b'),('    return a < b','    return 0'),(' != ',' == '),('        return '+X%'a'+' < '+X%'b','        return (long)'+X%'a'+' < (long)'+X%'b'))
+        if mk: m(e,('    return a == b','    return a != b'),('    return a == b','    return '+X%'a'+' == '+X%'b')); m(l,('return x < y','return x > y'),('return x < y','return 0'),(' == (y->',' != (y->'),('return (x->*Getter)() < ','return (x->*Getter)() > '),('return (x->*Getter)() < (y->*Getter)()','return (long)(x->*Getter)() < (long)(y->*Getter)()'))
         else: m(e,(eq,eq.replace('==','!=')),(eq,'    return a == b'),(eq,eq.replace('==','<='))); m(l,(lt,lt.replace(' < ',' > ')),(lt,lt.replace(' < ',' <= ')),(lt,lt.replace('return ','return (long)').replace(' < ',' < (long)')))
         kq='return *static_cast<const V*>(key) == '+X%'item'; kk=kq.replace('==','<')
         m(ke,(kq,kq.replace('==','!=')),(kq,kq.replace('==','>='))); m(kl,(kk,kk.replace(' < ',' <= ')),(kk,kk.replace(' < ',' > ')),(kk,kk.replace('return ','return (long)').replace(' < ',' < (long)')))
