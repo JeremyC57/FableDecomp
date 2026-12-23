@@ -3059,3 +3059,5 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NPlayerTargeting.h	naming	claimed	B_TARGETING_1: one declaration of an existing opt-in moves into the unnamed namespace
 2026-12-23	B	01212100	naming	claimed	B_SUBEVENT_1: unwinding row that includes 0x00C196A0
 2026-12-23	B	00661ec0,006aee40,0056cb60,00799fb0,008e60d0,008e57d0,006689e0,006fe5b0,00877eb0,00877f40	naming	claimed	B_CALLTARGETS_2: callers with their own names
+2026-12-23	B	rebuild/include/engine/CTCRegionFollower.h	naming	claimed	B_CALLTARGETS_2: add-only opt-in, off by default
+2026-12-23	B	rebuild/include/engine/CThingFilter_OverlappingSphere.h	naming	claimed	B_CALLTARGETS_2: add-only opt-in, off by default
