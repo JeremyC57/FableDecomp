@@ -1,0 +1,24 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004509f8	ED1	self	self	hand_port	?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z	004509f8	
+004b75e0	ED1	self	self	hand_port	?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z	004b75e0	
+004b77e0	ED1	self	self	hand_port	?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z	004b77e0	
+006f8fa0	ED1	self	self	hand_port	?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z	006f8fa0	
+0073d7a0	ED1	self	self	hand_port	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z	0073d7a0	
+0077e0a0	ED1	self	self	hand_port	?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z	0077e0a0	
+009a9940	ED1	self	self	hand_port	?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z	009a9940	
+00a3f730	ED1	self	self	hand_port	?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z	00a3f730	
+00a6e570	ED1	self	self	hand_port	?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z	00a6e570	
+00cd22a4	ED1	self	self	hand_port	?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z	00cd22a4	
+0043dd40	ED1	self	self	hand_port	?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z	0043dd40	
+0043f960	ED1	self	self	hand_port	?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z	0043f960	
+004852d1	ED1	self	self	hand_port	?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z	004852d1	
+005d8135	ED1	self	self	hand_port	?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z	005d8135	
+00a606f0	ED1	self	self	hand_port	?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z	00a606f0	
+005ecfd0	ED1	self	self	hand_port	??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z	005ecfd0	
+0087b7e0	ED1	self	self	hand_port	??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z	0087b7e0	
+0087b9f0	ED1	self	self	hand_port	??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z	0087b9f0	
+00850780	ED1	self	self	hand_port	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedPoint@@@Z	00850780	
+00737160	ED1	self	self	hand_port	??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z	00737160	
+0076d850	ED1	self	self	hand_port	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z	0076d850	
+00982db0	ED1	self	self	hand_port	??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z	00982db0	
+009e23f0	ED1	self	self	hand_port	?GFYToX@@YIMM@Z	009e23f0	
