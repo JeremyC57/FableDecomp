@@ -1,0 +1,6 @@
+26
+??_7CIntelligentPointer@@6B@ ['01231c4c', '01237f14', '01237f1c', '01238c6c', '0123e7d8', '0123e7e0', '0125a858', '0125aaec', '0125c29c', '01264bac', '0126552c', '0127b4d8']
+??_7T@@6B@ ['012354d0', '0129d264', '012b1aa0', '012b1ab0', '012b2238', '012b260c', '012b2834', '012b2fb8', '012b4150', '012b4160', '012b44a8', '012b465c', '012b4964', '012b496c', '012b4974', '012b4e00', '012b4f38', '012b50c4', '012b527c', '012beffc', '01301cd4']
+??_7CIntelligentPointerConstThing@@6B@ ['01237f1c', '0123e7d8']
+??_7CCreatureAction_SummonerFlameSlice@@6B@ ['01264214', '012b8fcc']
+??_7CIntelligentPointerConstCreature@@6B@ ['0125aaec', '01264bac']

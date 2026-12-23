@@ -39,7 +39,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CGuardMotherEscape();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_PrisonEscapeRescueMotherScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
@@ -47,6 +46,8 @@ public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
 private:
     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ (slot 5)
+private:
+    virtual void Init();
 };
 };
 

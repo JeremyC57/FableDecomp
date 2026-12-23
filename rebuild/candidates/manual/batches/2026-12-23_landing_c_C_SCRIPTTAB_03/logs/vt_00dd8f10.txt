@@ -1,0 +1,8 @@
+00dd8f10.obj ??_7CCellDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@ retail 012dc528 slots 7 OK notes 0
+  BOUND 012dc528 from the landed bindings; stored by the instruction at 00dd8f44
+  0 OK 00dd90a0 ??_ECCellDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012dc544 starts here, stored by the instruction at 00dd90f4
+00dd8f10.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

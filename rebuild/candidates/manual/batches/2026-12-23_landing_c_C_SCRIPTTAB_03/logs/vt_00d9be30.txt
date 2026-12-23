@@ -1,0 +1,8 @@
+00d9be30.obj ??_7CDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@6B@ retail 012d6b10 slots 7 OK notes 0
+  BOUND 012d6b10 from the landed bindings; stored by the instruction at 00d9be64
+  0 OK 00d9bef0 ??_ECDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012d6b2c starts here, stored by the instruction at 00d9c204
+00d9be30.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

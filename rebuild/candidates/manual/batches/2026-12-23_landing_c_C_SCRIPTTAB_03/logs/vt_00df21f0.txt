@@ -1,0 +1,7 @@
+00df21f0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00df21f0.obj ??_7CSummonerAttacker@CQ_SummoningTheShipScript@NScript@@6B@ retail 012de274 slots 7 OK notes 0
+  BOUND 012de274 from the landed bindings; stored by the instruction at 00df2224
+  0 OK 00df22f0 ??_ECSummonerAttacker@CQ_SummoningTheShipScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

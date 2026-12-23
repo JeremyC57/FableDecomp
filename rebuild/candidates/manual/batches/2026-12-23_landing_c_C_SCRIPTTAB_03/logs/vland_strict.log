@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00ded1a0   RELOCATION_MATCH PASS   Alloc
+00ded290   RELOCATION_MATCH PASS   Alloc
+00ded450   RELOCATION_MATCH PASS   Alloc
+00ded720   RELOCATION_MATCH PASS   Alloc
+00deda90   RELOCATION_MATCH PASS   Alloc
+00dede40   RELOCATION_MATCH PASS   Alloc
+00dee1a0   RELOCATION_MATCH PASS   Alloc
+00deef00   RELOCATION_MATCH PASS   Alloc
+00def190   MATCH            PASS   GetParentScript
+
+WINS: 9
+  00ded1a0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger::?Alloc@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ded290 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_NymphTrigger::?Alloc@CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ded450 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_AmbushGuard::?Alloc@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ded720 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_SecretPassageGuard::?Alloc@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00deda90 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_InvestigatingGuard::?Alloc@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dede40 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_DeskGuard::?Alloc@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dee1a0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CMotherTorture::?Alloc@CMotherTorture@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00deef00 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CTortureDoorCourtyard::?Alloc@CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00def190 MATCH NScript::CQ_SecretPassageScript::CDoorToMothersTortureChamber::?GetParentScript@CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+addr       parity           behav  name
+00ded240   MATCH            PASS   GetParentScript
+00ded330   MATCH            PASS   GetParentScript
+00ded4f0   MATCH            PASS   GetParentScript
+00ded7c0   MATCH            PASS   GetParentScript
+00dedb30   MATCH            PASS   GetParentScript
+00dedee0   MATCH            PASS   GetParentScript
+00dee240   MATCH            PASS   GetParentScript
+00deefa0   MATCH            PASS   GetParentScript
+
+WINS: 8
+  00ded240 MATCH NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger::?GetParentScript@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ded330 MATCH NScript::CQ_SecretPassageScript::CSP_NymphTrigger::?GetParentScript@CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ded4f0 MATCH NScript::CQ_SecretPassageScript::CSP_AmbushGuard::?GetParentScript@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ded7c0 MATCH NScript::CQ_SecretPassageScript::CSP_SecretPassageGuard::?GetParentScript@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00dedb30 MATCH NScript::CQ_SecretPassageScript::CSP_InvestigatingGuard::?GetParentScript@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00dedee0 MATCH NScript::CQ_SecretPassageScript::CSP_DeskGuard::?GetParentScript@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00dee240 MATCH NScript::CQ_SecretPassageScript::CMotherTorture::?GetParentScript@CMotherTorture@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+  00deefa0 MATCH NScript::CQ_SecretPassageScript::CTortureDoorCourtyard::?GetParentScript@CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
+addr       parity           behav  name
+00ded260   MATCH            PASS   OnPredicateFail
+00ded350   MATCH            PASS   OnPredicateFail
+00ded510   MATCH            PASS   OnPredicateFail
+00ded7e0   MATCH            PASS   OnPredicateFail
+00dedb50   MATCH            PASS   OnPredicateFail
+00dedf00   MATCH            PASS   OnPredicateFail
+00dee2b0   MATCH            PASS   OnPredicateFail
+00def0f0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 8
+  00ded260 MATCH NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger::?OnPredicateFail@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00ded350 MATCH NScript::CQ_SecretPassageScript::CSP_NymphTrigger::?OnPredicateFail@CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00ded510 MATCH NScript::CQ_SecretPassageScript::CSP_AmbushGuard::?OnPredicateFail@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00ded7e0 MATCH NScript::CQ_SecretPassageScript::CSP_SecretPassageGuard::?OnPredicateFail@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00dedb50 MATCH NScript::CQ_SecretPassageScript::CSP_InvestigatingGuard::?OnPredicateFail@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00dedf00 MATCH NScript::CQ_SecretPassageScript::CSP_DeskGuard::?OnPredicateFail@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00dee2b0 MATCH NScript::CQ_SecretPassageScript::CMotherTorture::?OnPredicateFail@CMotherTorture@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00def0f0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CDoorToMothersTortureChamber::?Alloc@CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

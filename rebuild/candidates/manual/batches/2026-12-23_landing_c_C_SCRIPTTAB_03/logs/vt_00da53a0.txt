@@ -1,0 +1,8 @@
+00da53a0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00da53a0.obj ??_7CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@6B@ retail 012d7510 slots 7 OK notes 0
+  BOUND 012d7510 from the landed bindings; stored by the instruction at 00da53d4
+  0 OK 00da5470 ??_ECMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012d752c starts here, stored by the instruction at 00da57d4
+GATE2 OK

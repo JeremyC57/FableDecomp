@@ -1,0 +1,8 @@
+00dc83e0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00dc83e0.obj ??_7CSecretPassageGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@ retail 012da9e4 slots 7 OK notes 0
+  BOUND 012da9e4 from the landed bindings; stored by the instruction at 00dc8414
+  0 OK 00dc84c0 ??_ECSecretPassageGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012daa00 starts here, stored by the instruction at 00dc8514
+GATE2 OK

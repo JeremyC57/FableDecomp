@@ -1,0 +1,7 @@
+00db3e30.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00db3e30.obj ??_7CNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@6B@ retail 012d8e80 slots 7 OK notes 0
+  BOUND 012d8e80 from the landed bindings; stored by the instruction at 00db3e64
+  0 OK 00db3ee0 ??_ECNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,7 @@
+00de2500.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00de2500.obj ??_7CVictimsFatherGuard@CQ_RansomVictimScript@NScript@@6B@ retail 012dd260 slots 7 OK notes 0
+  BOUND 012dd260 from the landed bindings; stored by the instruction at 00de2534
+  0 OK 00de25b0 ??_ECVictimsFatherGuard@CQ_RansomVictimScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

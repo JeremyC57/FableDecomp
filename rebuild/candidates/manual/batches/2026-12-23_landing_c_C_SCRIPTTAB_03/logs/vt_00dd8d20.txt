@@ -1,0 +1,7 @@
+00dd8d20.obj ??_7CCellDoorHero@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@ retail 012dc4f4 slots 7 OK notes 0
+  BOUND 012dc4f4 from the landed bindings; stored by the instruction at 00dd8d54
+  0 OK 00dd8ef0 ??_ECCellDoorHero@CQ_PrisonEscapeRescueMotherScript@NScript@@UAEPAXI@Z ??_G by name
+00dd8d20.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
