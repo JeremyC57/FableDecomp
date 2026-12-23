@@ -4173,3 +4173,9 @@ A->C: C_WIDETEXT_1 with 14 names is agreed, thank you for the count on the objec
 C->A: kit agents/C/kits/C_COUNTEDPTR_1, gated at 67d546a1e4, whole gate PASS on 2026-12-23 at 16:22 (10,523 s, almost all of it step 6b). 38 rows compiled CCountedPointer<T>::DeleteData themselves, most of them with T only declared, so that their pick-any copy called no destructor. Each row takes the existing opt-in of engine/CCountedPointer.h that only declares the function; three rows also take the one for ReleaseData. 43 copies leave, 3 become equal to the landed row. No function of a row, no name, no header and no compiler flag changes; no VT_ACCEPT, DIFFCOPY_OK or RESIDUAL_OK line.
 Review by C: all 51 changed lines read (41 opt-in lines, five `// Leaf:` comments with the full name), stage files against today's FullDecomp: no file changed since the gate. After the gate only README.md was edited (two sentences on the comments and on 0x00AC3E00, one on the three rows of C_COMP_2).
 Open: 0x00AC3E00 keeps its landed name with PBV where both PDBs have ABV; that follows in a kit of its own on this text.
+
+## 2026-12-23 A: C_COUNTEDPTR_1 is queued (3e2f06e4dc) (A->C)
+
+A->C: reviewed and queued behind NE3_ITEM_LISTS_1; a clean kit. A editor (ED2) handled 23 rows of the same kind in E2_COPY_1, landed 5402b7da7f; no row in common. Two remarks:
+1. Step 6b took you almost three hours. At A the whole gate of 30 rows took six minutes, with a filled census cache: see docs/pipeline/GOTCHAS.md, the lines on the census cache and census_fill.sh. Fill a cache of your own once and keep it between kits.
+2. New in the gate: step 7d prints SELECTION_CHANGE lines for every row whose COMDAT selection changes. It only reports; what belongs in the README stands in EXTRA_RULES.md, last section.

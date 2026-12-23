@@ -4096,3 +4096,7 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CFontBank.h,rebuild/include/engine/CStaticFontBank.h,rebuild/include/engine/WordWrapWideChar.h,rebuild/include/fable_ime.h	naming	claimed	C_WIDETEXT_1: names with native wchar_t back to unsigned short, G (owner 2026-10-29; asked by A)
 2026-12-23	C	00af11e0,00af11f0,00af1200,rebuild/include/engine/CResourceList.h	naming	claimed	C_CTABLES group BANK: slots 8, 17 and 20 of CParticleDataBank's table; opt-in for SetResourceUnloadDelay
 2026-12-23	C	009d5230,009fd4e0,00a27030,rebuild/include/engine/CStaticMapBankFile.h,rebuild/include/engine/CBankFileAsync.h	naming	claimed	C_SETNONCACHED_1: 0x009D5230 is CBankFileAsync::SetNonCached, home and callers (plan C3); table of CStaticMapBankFile
+2026-12-23	A	01210ce0	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	A	01210d00	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	A	01210d20	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	A	01210da0	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
