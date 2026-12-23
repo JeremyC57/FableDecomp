@@ -1,0 +1,151 @@
+symbol ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+lines of reloc_bindings.tsv: []
+file	object	defines the name	refers to the name in
+rebuild/src/compiled/00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442980.cpp	ok	no	none
+rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_0048d870.cpp	ok	no	none
+rebuild/src/compiled/00/4a/CLandscapeBackgroundPatch_vectordeletingdestructor_004a8380.cpp	ok	no	none
+rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp	ok	own function 0x004B7630	none
+rebuild/src/compiled/00/4c/CLandscapeBackgroundPatch_vectordeletingdestructor_004c4870.cpp	ok	no	none
+rebuild/src/compiled/00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004d1fc0.cpp	ok	no	none
+rebuild/src/compiled/00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00512030.cpp	ok	no	none
+rebuild/src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e860.cpp	ok	no	none
+rebuild/src/compiled/00/5b/CLandscapeBackgroundPatch_vectordeletingdestructor_005b157d.cpp	ok	own function 0x005B157D	none
+rebuild/src/compiled/00/66/CLandscapeBackgroundPatch_vectordeletingdestructor_006685f0.cpp	ok	no	none
+rebuild/src/compiled/00/67/CLandscapeBackgroundPatch_vectordeletingdestructor_00675770.cpp	ok	no	none
+rebuild/src/compiled/00/67/CLandscapeBackgroundPatch_vectordeletingdestructor_00675bc0.cpp	ok	no	none
+rebuild/src/compiled/00/70/CLandscapeBackgroundPatch_vectordeletingdestructor_0070bb60.cpp	ok	no	none
+rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_007108e0.cpp	ok	own function 0x007108E0	none
+rebuild/src/compiled/00/76/CLandscapeBackgroundPatch_vectordeletingdestructor_0076b4d0.cpp	ok	no	none
+rebuild/src/compiled/00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007a40b0.cpp	ok	no	none
+rebuild/src/compiled/00/7c/CLandscapeBackgroundPatch_vectordeletingdestructor_007ca500.cpp	ok	own function 0x007CA500	none
+rebuild/src/compiled/00/7f/CLandscapeBackgroundPatch_vectordeletingdestructor_007f3dc0.cpp	ok	no	none
+rebuild/src/compiled/00/81/CHitParameters_scalardeletingdestructor_00812110.cpp	ok	no	none
+rebuild/src/compiled/00/84/CLandscapeBackgroundPatch_vectordeletingdestructor_008413d0.cpp	ok	no	none
+rebuild/src/compiled/00/85/CLandscapeBackgroundPatch_vectordeletingdestructor_008503f0.cpp	ok	no	none
+rebuild/src/compiled/00/9f/CInputEvent_scalardeletingdestructor_009f61c0.cpp	ok	no	none
+rebuild/src/compiled/00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a82360.cpp	ok	no	none
+rebuild/src/compiled/00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a857b0.cpp	ok	own function 0x00A857B0	none
+rebuild/src/compiled/00/ab/CLandscapeBackgroundPatch_vectordeletingdestructor_00ab3620.cpp	ok	no	none
+rebuild/src/compiled/00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad79e0.cpp	ok	no	none
+rebuild/src/compiled/00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecb60.cpp	ok	no	none
+rebuild/src/compiled/00/ae/CLandscapeBackgroundPatch_vectordeletingdestructor_00aecc10.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09f10.cpp	ok	own function 0x00C09F10	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a140.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a430.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f490.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f4b0.cpp	ok	own function 0x00C0F4B0	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f560.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f760.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f960.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0fb60.cpp	ok	no	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0fb80.cpp	ok	own function 0x00C0FB80	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0fba0.cpp	ok	own function 0x00C0FBA0	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0fdd0.cpp	ok	own function 0x00C0FDD0	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0ff80.cpp	ok	own function 0x00C0FF80	none
+rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0ffa0.cpp	ok	own function 0x00C0FFA0	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10820.cpp	ok	no	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10840.cpp	ok	no	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590.cpp	ok	no	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp	ok	own function 0x00C14720	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15090.cpp	ok	own function 0x00C15090	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c158e0.cpp	ok	own function 0x00C158E0	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0.cpp	ok	own function 0x00C159F0	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c16280.cpp	ok	own function 0x00C16280	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660.cpp	ok	no	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b6b0.cpp	ok	own function 0x00C1B6B0	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b970.cpp	ok	own function 0x00C1B970	none
+rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1dd30.cpp	ok	own function 0x00C1DD30	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp	ok	own function 0x00C202D0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp	ok	own function 0x00C234D0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234f0.cpp	ok	own function 0x00C234F0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp	ok	own function 0x00C23990	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c243a0.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24450.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24500.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0.cpp	ok	own function 0x00C24BE0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp	ok	own function 0x00C24C00	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp	ok	own function 0x00C24C20	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640.cpp	ok	own function 0x00C25640	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660.cpp	ok	own function 0x00C25660	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680.cpp	ok	own function 0x00C25680	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26a80.cpp	ok	own function 0x00C26A80	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26ee0.cpp	ok	own function 0x00C26EE0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp	ok	own function 0x00C2AA70	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp	ok	own function 0x00C2AA90	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2abb0.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b010.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b0b0.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b150.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b200.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b640.cpp	ok	own function 0x00C2B640	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b660.cpp	ok	own function 0x00C2B660	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b8d0.cpp	ok	own function 0x00C2B8D0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf40.cpp	ok	own function 0x00C2BF40	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf70.cpp	ok	own function 0x00C2BF70	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c0a0.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c150.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c460.cpp	ok	own function 0x00C2C460	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c570.cpp	ok	own function 0x00C2C570	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0.cpp	ok	own function 0x00C2C6E0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2dca0.cpp	ok	own function 0x00C2DCA0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ddc0.cpp	ok	no	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp	ok	own function 0x00C2F3C0	none
+rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp	ok	own function 0x00C2F3F0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30290.cpp	ok	own function 0x00C30290	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303a0.cpp	ok	own function 0x00C303A0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303c0.cpp	ok	own function 0x00C303C0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303e0.cpp	ok	own function 0x00C303E0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30a90.cpp	ok	own function 0x00C30A90	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30db0.cpp	ok	own function 0x00C30DB0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30e70.cpp	ok	own function 0x00C30E70	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp	ok	own function 0x00C33020	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp	ok	own function 0x00C330C0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c34790.cpp	ok	own function 0x00C34790	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp	ok	own function 0x00C36740	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp	ok	own function 0x00C36770	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36890.cpp	ok	no	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36a90.cpp	ok	own function 0x00C36A90	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b50.cpp	ok	own function 0x00C36B50	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp	ok	own function 0x00C37370	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp	ok	own function 0x00C373E0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37700.cpp	ok	own function 0x00C37700	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp	ok	own function 0x00C37F20	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38040.cpp	ok	no	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38240.cpp	ok	own function 0x00C38240	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp	ok	own function 0x00C38680	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3afd0.cpp	ok	own function 0x00C3AFD0	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b090.cpp	ok	own function 0x00C3B090	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b560.cpp	ok	own function 0x00C3B560	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp	ok	own function 0x00C3C810	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp	ok	no	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp	ok	no	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f470.cpp	ok	no	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f640.cpp	ok	no	none
+rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp	ok	own function 0x00C3F7D0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp	ok	own function 0x00C449A0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp	ok	own function 0x00C45080	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c451f0.cpp	ok	no	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c452a0.cpp	ok	no	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp	ok	own function 0x00C45640	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp	ok	own function 0x00C457A0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457c0.cpp	ok	own function 0x00C457C0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0.cpp	ok	own function 0x00C46AC0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp	ok	own function 0x00C46D80	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp	ok	own function 0x00C474B0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47cf0.cpp	ok	own function 0x00C47CF0	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp	ok	own function 0x00C47E50	none
+rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp	ok	own function 0x00C4CEB0	none
+rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660.cpp	ok	own function 0x00C55660	none
+rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c56e40.cpp	ok	no	none
+rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c572d0.cpp	ok	no	none
+rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ec80.cpp	ok	no	none
+rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6e1d0.cpp	ok	own function 0x00C6E1D0	none
+rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ecb0.cpp	ok	own function 0x00C6ECB0	none
+rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cdbd00.cpp	ok	own function 0x00CDBD00	none
+rebuild/src/compiled/00/d0/CLandscapeBackgroundPatch_vectordeletingdestructor_00d005c0.cpp	ok	no	none
+rebuild/src/compiled/00/ea/CLandscapeBackgroundPatch_vectordeletingdestructor_00ea5130.cpp	ok	own function 0x00EA5130	none
+rebuild/src/compiled/00/f2/CLandscapeBackgroundPatch_vectordeletingdestructor_00f25e20.cpp	ok	no	none
+rebuild/src/compiled/00/f2/CLandscapeBackgroundPatch_vectordeletingdestructor_00f29ce0.cpp	ok	no	none
+objects outside the kit that refer to the name: 0
