@@ -1,4 +1,5 @@
 #!/bin/bash
+[ -n "$1" ] || { echo "KIT missing"; exit 1; }
 # strict.sh KIT : (ED3, from NE4) the gate's step 4 (strict leaf + strict headers) and 4c (call targets) for the rows of a built kit, with the kit's edits standing in the worktree
 # (right after `build`, before restore.sh). Writes <kit>/logs/strict_leaf.log. The pre-check skips these steps.
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED3.env; export WINEPREFIX=$S/wine/prefix2; cd $W

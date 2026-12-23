@@ -1,0 +1,353 @@
+diff --git a/rebuild/src/compiled/00/41/global_InitialiseConsoleVariables_00413c50.cpp b/rebuild/src/compiled/00/41/global_InitialiseConsoleVariables_00413c50.cpp
+index 481424c221..9c815081ac 100644
+--- a/rebuild/src/compiled/00/41/global_InitialiseConsoleVariables_00413c50.cpp
++++ b/rebuild/src/compiled/00/41/global_InitialiseConsoleVariables_00413c50.cpp
+@@ -48,6 +48,7 @@ namespace std
+ }
+ class CGenericVar;
+ class CFontBank;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CConsole> is 0x00413520
+ #include "engine/CCountedPointer.h"
+ extern "C" void __cdecl free(void* p);                                              // 0x00BFEA14
+ enum EGenericVarType { };
+diff --git a/rebuild/src/compiled/00/43/CDisplayEngine_Init_004350d0.cpp b/rebuild/src/compiled/00/43/CDisplayEngine_Init_004350d0.cpp
+index 9b5114d011..fd7775bbd5 100644
+--- a/rebuild/src/compiled/00/43/CDisplayEngine_Init_004350d0.cpp
++++ b/rebuild/src/compiled/00/43/CDisplayEngine_Init_004350d0.cpp
+@@ -35,6 +35,7 @@ public:
+     long m_first;
+     long m_second;
+ };
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CDisplayViewManager> is 0x00436CC0
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CDisplayEngine : public CBaseClass {               // vtable 0x01231574
+diff --git a/rebuild/src/compiled/00/4a/CWorld_PostInit_004a6550.cpp b/rebuild/src/compiled/00/4a/CWorld_PostInit_004a6550.cpp
+index d548c8c14b..2627e18c5f 100644
+--- a/rebuild/src/compiled/00/4a/CWorld_PostInit_004a6550.cpp
++++ b/rebuild/src/compiled/00/4a/CWorld_PostInit_004a6550.cpp
+@@ -29,6 +29,7 @@ inline void* operator new(unsigned int, void* where) { return where; }
+ class CMainGameComponent;
+ class CPlayerManager;
+ class CGameDefinitionManager;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset is 0x004AB300, 0x004AB370, 0x004A9A10, 0x004AE650 (CAtmosProcess, CScriptInfoManager, CQuestManager, CMusicManager)
+ #include "engine/CCountedPointer.h"
+ class CWorld;
+ class CDisplayEngine;
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_CQuestManager_004b4590.cpp b/rebuild/src/compiled/00/4b/CQuestManager_CQuestManager_004b4590.cpp
+index 1f55912ce6..be63c669a7 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_CQuestManager_004b4590.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_CQuestManager_004b4590.cpp
+@@ -67,6 +67,7 @@ class CGameScriptThingManager { public:
+     unsigned char _pad[0x10];
+     CGameScriptThingManager();                       // 0x00704A80
+ };
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CGameScriptThingManager> is 0x004BB9D0
+ #include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+diff --git a/rebuild/src/compiled/00/4c/CThing_IsUnderScriptSupervision_004c7e90.cpp b/rebuild/src/compiled/00/4c/CThing_IsUnderScriptSupervision_004c7e90.cpp
+index eaa995a4c6..461ef74ce1 100644
+--- a/rebuild/src/compiled/00/4c/CThing_IsUnderScriptSupervision_004c7e90.cpp
++++ b/rebuild/src/compiled/00/4c/CThing_IsUnderScriptSupervision_004c7e90.cpp
+@@ -29,8 +29,10 @@ FABLE_FORCEINLINE CScriptThing::~CScriptThing(){}
+ CScriptThing CThing::GetScriptThing()const{
+  return CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PGameScriptThingManager_Data->CreateScriptThing(*this);
+ }
+-bool CThing::HasScriptThing()const{
+- return CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PGameScriptThingManager_Data->HasScriptThing(*this);
++bool CThing::HasScriptThing() const
++{
++    CGameScriptThingManager* manager = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PGameScriptThingManager_Data;
++    return manager->HasScriptThing(*this);
+ }
+ bool CThing::IsUnderScriptSupervision()const{
+  return HasScriptThing() && GetScriptThing().GetScriptCounter()>0;
+diff --git a/rebuild/src/compiled/00/4f/CWorldMap_LoadTopologyFromFile_004ff080.cpp b/rebuild/src/compiled/00/4f/CWorldMap_LoadTopologyFromFile_004ff080.cpp
+index ee98015e7e..b7fba4a1b5 100644
+--- a/rebuild/src/compiled/00/4f/CWorldMap_LoadTopologyFromFile_004ff080.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_LoadTopologyFromFile_004ff080.cpp
+@@ -24,6 +24,7 @@
+ // Shape: the vector's operator[] is STLport's `*(begin() + n)` through an inline begin() accessor (`_SweepBegin1()`): the element
+ //   address is formed from the accessor's returned pointer plus the scaled index as retail; `first[n]` folds the index into the
+ //   load and recolours the registers (the GOTCHAS wave-25 rule, confirmed on the RTM compiler).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CMap> is 0x0050FAA0
+ #include "engine/CCountedPointer.h"
+ 
+ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_CIconText_005424b0.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_CIconText_005424b0.cpp
+index 06789a318b..8e6e6ddb92 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_CIconText_005424b0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_CIconText_005424b0.cpp
+@@ -19,6 +19,7 @@
+ //   stores); the CIVCountedPointer release dec-tests the pointee's IVRefCount through a local copy (`dec [ecx+4]`), while the
+ //   CDefPointer release calls the pointee's Release() (long from the unsigned count: the `mov edx,edi` copy) on a copy taken
+ //   inside the null test.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+ #include "fable_compiler.h"
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ void operator delete(void* block);                      // 0x00BFE9BC
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
+index e4e5ae6b8e..2fe7c74796 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550010.cpp
+@@ -10,6 +10,7 @@
+ // the compiler emit ??_G and both thunks.
+ // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
+ // Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
+index 919ba838ab..01ac183750 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCText_vectordeletingdestructor_00550020.cpp
+@@ -10,6 +10,7 @@
+ // the compiler emit ??_G and both thunks.
+ // Callees: ??_GCText@NUISystem@@UAEPAXI@Z 0x00550030.
+ // Headers: engine/CText.h (retail branch + FABLE_RETAIL_CTEXT_LAYOUT, chunk 749), engine/CSystemManager.h (GetFontManager).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CFontBank> is 0x00419028
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_AddQueuedAction_00664490.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_AddQueuedAction_00664490.cpp
+index 1257022489..e4289f33e9 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_AddQueuedAction_00664490.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_AddQueuedAction_00664490.cpp
+@@ -15,6 +15,7 @@
+ // with STLport's inline push_back -> insert(end(), x) -> _M_create_node: the empty temporary's copy (count bump) and
+ // destruction fold away into the two zero stores behind the placement null test; back() re-reads the sentinel.
+ // No pragma (speed TU: `add esp,4` after malloc).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CCreatureActionBase> is 0x00668D90
+ #include <stddef.h>
+ 
+ extern "C" void* __cdecl malloc(size_t size);      // 0x00BFEA0E
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_UpdateCleanupFlags_00697c60.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_UpdateCleanupFlags_00697c60.cpp
+index 5b951e2a38..94125b5886 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_UpdateCleanupFlags_00697c60.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_UpdateCleanupFlags_00697c60.cpp
+@@ -9,6 +9,7 @@
+ //   Was the address-named CMapInfo_00697c60::Clear stand-in (local CCountedPointer / count-block models; the CMapInfo label was propagated).
+ // Callees: CCountedPointer<NCameraModes::CScriptModuleBase>::operator= 0x0069C380 (out of line, FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY),
+ //   operator delete 0x00BFE9BC (the inline release of the count block).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CScriptModuleBase> is 0x005ECF50
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CRESOURCELIST
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp b/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
+index e31003c65b..b59f6c7581 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
+@@ -36,6 +36,7 @@ public:
+     unsigned char _body[0x24];
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<NAnimationEvents::CManager> is 0x006FD460
+ #include "engine/CCountedPointer.h"
+ 
+ namespace NAnimationEvents {
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnActivate_00717710.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnActivate_00717710.cpp
+index 25fa14a6a1..0033b993c5 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnActivate_00717710.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnActivate_00717710.cpp
+@@ -27,6 +27,7 @@
+ //   twice); the target's tests call GetThing() again for each use except the creature local; the target's living test
+ //   is an inline helper over one GetThing() result; the mode manager pointer starts null and is tested again before the
+ //   mode is re-added.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // only declared: the constructor of CCountedPointer<CModeBase> is 0x00718A00
+ #include "fable_compiler.h"
+ #include "engine/CCountedPointer.h"
+ class CTCBase;
+diff --git a/rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GlobalUpdate_0072a090.cpp b/rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GlobalUpdate_0072a090.cpp
+index dc772bb858..7891f2cfb2 100644
+--- a/rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GlobalUpdate_0072a090.cpp
++++ b/rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GlobalUpdate_0072a090.cpp
+@@ -25,6 +25,7 @@
+ //   store (it fixed the camera-point vcall loading the component straight into ecx), the inline template
+ //   CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointTrack> (its out-of-line COMDAT sits at 0x0072A430) and the engine
+ //   CCountedPointer (mode Data kept in esi across SetPCameraPoint). The prior's three register residues all came from stand-ins.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CScriptModuleBase> is 0x005ECF50
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/78/CTCSkeletalMorph_CalculateSkeletalMorph_00786700.cpp b/rebuild/src/compiled/00/78/CTCSkeletalMorph_CalculateSkeletalMorph_00786700.cpp
+index f2c404f45d..d77a9eb6be 100644
+--- a/rebuild/src/compiled/00/78/CTCSkeletalMorph_CalculateSkeletalMorph_00786700.cpp
++++ b/rebuild/src/compiled/00/78/CTCSkeletalMorph_CalculateSkeletalMorph_00786700.cpp
+@@ -16,6 +16,8 @@
+ //   engine/CSkeletalMorphResourceManager.h (overlay opt-ins _INLINE_CTOR and _GETMORPHTARGET, PDB GetMorphTarget returns a
+ //   non-const reference), the counted pointers are engine/CCountedPointer.h, CCharString is fable_string.h. Local
+ //   SCountBlock / CCountedPointer / CMorphMap / CSkeletalMorphResourceManager / CCharString models deleted.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<C3DSkeletalMorphParameter> is 0x00786A30
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CSkeletalMorphResourceManager> is 0x004A9A80
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_INLINE_CTOR
+ #define FABLE_RETAIL_CSKELETALMORPHRESOURCEMANAGER_GETMORPHTARGET
+diff --git a/rebuild/src/compiled/00/7a/CTCAssassinRush_ResetCameraOnStick_007a9b10.cpp b/rebuild/src/compiled/00/7a/CTCAssassinRush_ResetCameraOnStick_007a9b10.cpp
+index a03d4e9657..d7d5eb8af7 100644
+--- a/rebuild/src/compiled/00/7a/CTCAssassinRush_ResetCameraOnStick_007a9b10.cpp
++++ b/rebuild/src/compiled/00/7a/CTCAssassinRush_ResetCameraOnStick_007a9b10.cpp
+@@ -14,6 +14,7 @@
+ //   the landed CTCDRumble 0x007F1930 model), operator new 0x00BFEA1A (0x68 bytes), NCameraModes::
+ //   CScriptModuleCameraOnAStick ctor 0x007AB450 (the landed `void*` spelling), CCountedPointer<CScriptModuleBase>(T*)
+ //   0x005ED270, CGameCameraManager::SetGameScriptedCameraMode(CCountedPointer<CScriptModuleBase>, bool) 0x00697B70.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // only declared: the constructor of CCountedPointer<CScriptModuleBase> is 0x005ED270
+ #include "engine/C3DVector.h"
+ class CThing;
+ namespace NCameraModes {
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightningCLightningBeam_FrameUpdate_007a1b20.cpp b/rebuild/src/compiled/00/7a/CTCWillLightningCLightningBeam_FrameUpdate_007a1b20.cpp
+index ab8ff6953d..1aa3c8ee8c 100644
+--- a/rebuild/src/compiled/00/7a/CTCWillLightningCLightningBeam_FrameUpdate_007a1b20.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightningCLightningBeam_FrameUpdate_007a1b20.cpp
+@@ -11,6 +11,7 @@
+ //   asserts without a direction read (any count 1..7 at function / case / clock / either copy) do not match; the X-only test and 1..4
+ //   copies of the three-component test match (1 kept).
+ // FITTED: the assert condition (chosen by grading among plausible validity checks of a freshly computed direction).
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_UPDATE_DECL_PASS26   // only declared: CParticleUpdateParameters::Update is 0x0076C750
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp b/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp
+index 77f85c00d6..17414006c6 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_008320c0.cpp
+@@ -93,6 +93,7 @@ class set { public:
+ };
+ } // namespace std
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CAIBrain> is 0x00834A10
+ #include "engine/CCountedPointer.h"
+ 
+ class CCharString { public:
+diff --git a/rebuild/src/compiled/00/84/NCameraModesCBase_FrameUpdate_0084dc10.cpp b/rebuild/src/compiled/00/84/NCameraModesCBase_FrameUpdate_0084dc10.cpp
+index 202138b766..4823c52552 100644
+--- a/rebuild/src/compiled/00/84/NCameraModesCBase_FrameUpdate_0084dc10.cpp
++++ b/rebuild/src/compiled/00/84/NCameraModesCBase_FrameUpdate_0084dc10.cpp
+@@ -118,13 +118,13 @@ bool CBase::IsCameraOcclusionFromTo(const C3DVector& from_pos,const C3DVector& t
+     C3DVector shooter_perp,shooter_up;
+     shooter_perp.Z=0;
+     bool perform_extended_checks=GetCameraModeDef()->PerformExtendedOcclusionTests;
+-    if (fabs(look_dir.Y)>0.0001f) {
++    if (fabs(look_dir.Y)>DELTA_NOTIONAL_ZERO) {
+         shooter_perp.X=1;
+         shooter_perp.Y=-shooter_perp.X*look_dir.X/look_dir.Y;
+         shooter_perp.AccurateNormalise();
+         shooter_up=look_dir.Cross(shooter_perp);
+         shooter_up.AccurateNormalise();
+-    } else if (fabs(look_dir.X)>0.0001f) {
++    } else if (fabs(look_dir.X)>DELTA_NOTIONAL_ZERO) {
+         shooter_perp.Y=1;
+         shooter_perp.X=-shooter_perp.Y*look_dir.Y/look_dir.X;
+         shooter_perp.AccurateNormalise();
+diff --git a/rebuild/src/compiled/00/8a/CombatDialogueManager_CanSaySpeech_008af6e0.cpp b/rebuild/src/compiled/00/8a/CombatDialogueManager_CanSaySpeech_008af6e0.cpp
+index 69e04809de..9db2c7fc11 100644
+--- a/rebuild/src/compiled/00/8a/CombatDialogueManager_CanSaySpeech_008af6e0.cpp
++++ b/rebuild/src/compiled/00/8a/CombatDialogueManager_CanSaySpeech_008af6e0.cpp
+@@ -26,10 +26,12 @@
+ #include "engine/CMainGameComponent.h"
+ #include "engine/CombatDialogueManager.h"
+ 
+-bool CombatDialogueManager::IsSpeechGroupAllowed(unsigned long textGroup) const
++bool CombatDialogueManager::IsSpeechGroupAllowed(unsigned long group) const
+ {
+-    long frame = CMainGameComponent::Get()->GetCurrentWorldFrame();
+-    return frame >= SpeechGroupInfoMap.find(textGroup)->second.NextAllowedFrame;
++    const long frame = CMainGameComponent::Get()->GetCurrentWorldFrame();
++    std::map<unsigned long, TSpeechGroupInfo>::const_iterator it = SpeechGroupInfoMap.find(group);
++    bool allowed = frame >= it->second.NextAllowedFrame;
++    return allowed;
+ }
+ 
+ bool CombatDialogueManager::CanSaySpeech(CThingCreatureBase& creature, unsigned long textGroup) const
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AIActionRandomFlyToPos_009130d0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AIActionRandomFlyToPos_009130d0.cpp
+index 56bfbb5283..8a4bbd6233 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AIActionRandomFlyToPos_009130d0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_AIActionRandomFlyToPos_009130d0.cpp
+@@ -132,23 +132,7 @@ void deque<_Tp, _Alloc>::_M_reallocate_map(size_type __nodes_to_add, bool __add_
+     this->_M_finish._M_set_node(__new_nstart + __old_num_nodes - 1);
+ }
+ }
+-bool CAIStateGroup_FlyingThingBase::GetRandomFlightPos(const C3DVector& from_pos, float dist_to_keep_within, C3DVector& random_pos, bool avoid_themes) const
+-{
+-    if (PeekWorldMap().GetMapNumberAt(from_pos) != PeekWorldMap().GetMapNumberAt(GetCreature().GetPos()))
+-        return false;
+-    CTCCreatureNavigation* pnav;
+-    GetCreature().GetTC(TCI_NAVIGATION, &pnav);
+-    unsigned long nav_type = pnav->GetNavigatorType();
+-    pnav->SetNavigatorToType(NAVIGATOR_TYPE_FLYER);
+-    if (!pnav->GetNearbyWanderPosition(from_pos, dist_to_keep_within, random_pos, true))
+-        return false;
+-    pnav->SetNavigatorToType(nav_type);
+-    random_pos.Z = GetCreature().GetHeightZBelowAt(ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM + random_pos, true, true) + MinHeightToKeepAboveGround;
+-    float theme_height = PeekWorldMap().GetThemeSizeZAt(random_pos);
+-    if (theme_height > random_pos.Z)
+-        random_pos.Z = theme_height;
+-    return true;
+-}
++// GetRandomFlightPos is 0x00912700, another landed row: only declared here.
+ 
+ 
+ 
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_IntoGroundSwoop_00951430.cpp b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_IntoGroundSwoop_00951430.cpp
+index d64758939c..b5ba99ec45 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_IntoGroundSwoop_00951430.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_IntoGroundSwoop_00951430.cpp
+@@ -75,7 +75,9 @@
+ // The same-TU IsStillRunnable (retail 0x0094FDF0: alive enemy and not stopping), visible so VC7.1 can expand it.
+ bool CAIStateGroup_JackDragon::IsStillRunnable()
+ {
+-    return IS_THING_ALIVE(PEnemy) && !IsStopping();
++    if (!IS_THING_ALIVE(PEnemy)) return false;
++    if (IsStopping()) return false;
++    return true;
+ }
+ 
+ // The same-TU constructor (retail 0x009537B0, landed), visible but kept out of line as in the retail TU.
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_UpdateGround_00952890.cpp b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_UpdateGround_00952890.cpp
+index f39445e81b..3f3029e616 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_UpdateGround_00952890.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_UpdateGround_00952890.cpp
+@@ -90,7 +90,9 @@
+ // The same-TU IsStillRunnable (retail 0x0094FDF0: alive enemy and not stopping), visible so VC7.1 can expand it at the final check.
+ bool CAIStateGroup_JackDragon::IsStillRunnable()
+ {
+-    return IS_THING_ALIVE(PEnemy) && !IsStopping();
++    if (!IS_THING_ALIVE(PEnemy)) return false;
++    if (IsStopping()) return false;
++    return true;
+ }
+ 
+ void CAIStateGroup_JackDragon::UpdateGround()
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp
+index daea2a92bc..3a746640bb 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSleepOnFloor_OnReplace_00969ae0.cpp
+@@ -25,6 +25,7 @@
+ //   creature goes by reference as the PDB declares (R489-3).
+ class CTCBase;
+ class CThingCreatureBase;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CCreatureActionBase> is 0x00668D90
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp
+index f382c973cc..5ea29cc018 100644
+--- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp
+@@ -18,6 +18,7 @@
+ //   out-of-line Reset(T*) 0x00668D90 (was a stand-in operator=(T*) at that address), the inline ctor release is the header ReleaseData.
+ // Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
+ //   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CCreatureActionBase> is 0x00668610
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CThing { public:
+@@ -33,7 +34,6 @@ class CBaseObject;
+ // FableWin.pdb. Name and access only (C03-2): the stand-in's v00 virtual is kept, so this object's copy of the vftable COMDAT has two
+ // slots where retail 0x01237F1C has one (0x0048A4F0); debt for a later port onto engine/CIntelligentPointer.h. Leaf bytes unchanged.
+ template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
+-    virtual void v00();
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+     CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }

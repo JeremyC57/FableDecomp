@@ -1,5 +1,4 @@
 address	module	name	manifest_name_now	manifest_module_now
-004133a0	_global	ScalarDeletingDestructor_004133a0	`scalar deleting destructor'	CCharString
 004509f8	_global	ScalarDeletingDestructor_004509f8	`scalar deleting destructor'	CCharString
 004b75e0	_global	ScalarDeletingDestructor_004b75e0	`scalar deleting destructor'	CCharString
 004b77e0	_global	ScalarDeletingDestructor_004b77e0	`scalar deleting destructor'	CCharString

@@ -1,0 +1,116 @@
+objects: 31 of 31
+== new-self scan
+rc 0
+strong-definition pre-check: 31 row objects, 59 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+== call targets (gate step 4c)
+CALLTARGETS E3_CTCTAB_1: 144 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+== slot names
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+== class tables (vtgate2 with the name tables as the kit leaves them)
+class tables with the kit's name tables: 31 objects, 0 bad
+== calls of every new object against self_symbols and the bindings (undefined names no landed row defines and no table binds)
+   004d3161 ['??_ECTCMeshAutomaticEntityCreator@@UAEPAXI@Z', '??_GCTCMeshAutomaticEntityCreator@@UAEPAXI@Z', '?GetInterfaceType@CTCMeshAutomaticEntityCreator@@UBE?AW4ETCInterfaceType@@XZ', '?OnInitialActivate@CTCMeshAutomaticEntityCreator@@UAEXXZ']
+   004d34ab ['??_ECTCWeatherVane@@UAEPAXI@Z', '??_GCTCWeatherVane@@UAEPAXI@Z', '?FrameUpdate@CTCWeatherVane@@UAEXXZ', '?GetInterfaceType@CTCWeatherVane@@UBE?AW4ETCInterfaceType@@XZ']
+   004d5341 ['??_ECTCOnHeroPush@@UAEPAXI@Z', '??_GCTCOnHeroPush@@UAEPAXI@Z', '?FrameUpdate@CTCOnHeroPush@@UAEXXZ', '?GetInterfaceType@CTCOnHeroPush@@UBE?AW4ETCInterfaceType@@XZ']
+   004d61ca ['??_ECTCWobble@@UAEPAXI@Z', '??_GCTCWobble@@UAEPAXI@Z', '?GetInterfaceType@CTCWobble@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCWobble@@UBE_NXZ']
+   004d7e46 ['??_ECTCOwnedEntity@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCOwnedEntity@@UAEPAXI@Z', '?GetInterfaceType@CTCOwnedEntity@@UBE?AW4ETCInterfaceType@@XZ']
+   004d966f ['??_ECTCFlourishTarget@@UAEPAXI@Z', '??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z', '??_GCTCFlourishTarget@@UAEPAXI@Z', '?GetInterfaceType@CTCFlourishTarget@@UBE?AW4ETCInterfaceType@@XZ']
+   004d975c ['??_ECTCAvoidRegionExit@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCAvoidRegionExit@@UAEPAXI@Z', '?GetInterfaceType@CTCAvoidRegionExit@@UBE?AW4ETCInterfaceType@@XZ']
+   004e3325 ['??_ECTCNymph@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z', '??_GCTCNymph@@UAEPAXI@Z']
+   004e6d17 ['??_ECTCLightningNode@@UAEPAXI@Z', '??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCLightningNode@@UAEPAXI@Z']
+   00639900 ['??_ECTCRegionDisplay@@UAEPAXI@Z', '?GetInterfaceType@CTCRegionDisplay@@UBE?AW4ETCInterfaceType@@XZ', '?GlobalUpdate@CTCRegionDisplay@@UAEX_N@Z', '?HasFrameUpdate@CTCRegionDisplay@@UBE_NXZ']
+   006bf8a0 ['??1CTCBuyableHouse@@UAE@XZ', '??_ECTCBuyableHouse@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCBuyableHouse@@UAEPAXI@Z']
+   0072f0f0 ['??_ECTCDummyVillager@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z', '??_GCTCDummyVillager@@UAEPAXI@Z']
+   0075c180 ['??_ECTCCameraPointDefinitionBase@@UAEPAXI@Z', '??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z', '?FrameUpdate@CTCCameraPointDefinitionBase@@UAEXXZ', '?GetActiveCameraPosition@CTCCameraPointDefinitionBase@@MBE?AVC3DVector@@XZ']
+   007673c0 ['??1CTCObjectAugmentations@@UAE@XZ', '??_ECTCObjectAugmentations@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCObjectAugmentations@@UAEPAXI@Z']
+   007785e0 ['??_ECTCTimeAppearanceFade@@UAEPAXI@Z', '??_GCTCTimeAppearanceFade@@UAEPAXI@Z', '?GetInterfaceType@CTCTimeAppearanceFade@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCTimeAppearanceFade@@UBE_NXZ']
+   00782770 ['??_ECTCBoastingArea@@UAEPAXI@Z', '??_GCTCBoastingArea@@UAEPAXI@Z', '?GetInterfaceType@CTCBoastingArea@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCBoastingArea@@UBE_NXZ']
+   0079a620 ['??_ECTCSummonSpell@@UAEPAXI@Z', '?GetInterfaceType@CTCSummonSpell@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCSummonSpell@@UBE_NXZ', '?OnKill@CTCSummonSpell@@UAEXXZ']
+   0079c200 ['?GetInterfaceType@CTCSummonableCreature@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCSummonableCreature@@UBE_NXZ']
+   007a4310 ['??_ECTCWillEnflame@@UAEPAXI@Z', '?GetInterfaceType@CTCWillEnflame@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCWillEnflame@@UBE_NXZ', '?OnKill@CTCWillEnflame@@UAEXXZ']
+   007a5460 ['??_ECTCForcePushPower@@UAEPAXI@Z', '?GetInterfaceType@CTCForcePushPower@@UBE?AW4ETCInterfaceType@@XZ']
+   007a9e40 ['??1CTCAssassinRush@@UAE@XZ', '??_ECTCAssassinRush@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCAssassinRush@@UAEPAXI@Z']
+   007aee10 ['??_ECTCRockTrollShield@@UAEPAXI@Z', '??_GCTCRockTrollShield@@UAEPAXI@Z', '?FrameUpdate@CTCRockTrollShield@@UAEXXZ', '?GetInterfaceType@CTCRockTrollShield@@UBE?AW4ETCInterfaceType@@XZ']
+   007b06c0 ['?FrameUpdate@CTCFishingSpot@@UAEXXZ', '?GetInterfaceType@CTCFishingSpot@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCFishingSpot@@UBE_NXZ', '?IsComponentSerialisable@CTCFishingSpot@@UBE_NXZ']
+   007b2db0 ['??1CTCGuard@@UAE@XZ', '??_ECTCGuard@@UAEPAXI@Z', '??_GCTCGuard@@UAEPAXI@Z', '?GetInterfaceType@CTCGuard@@UBE?AW4ETCInterfaceType@@XZ']
+   007c31c0 ['??_ECTCDrainLife@@UAEPAXI@Z', '??_GCTCDrainLife@@UAEPAXI@Z', '?FrameUpdate@CTCDrainLife@@UAEXXZ', '?GetInterfaceType@CTCDrainLife@@UBE?AW4ETCInterfaceType@@XZ']
+   007c9720 ['??_ECTCCreatureGeneratorCreator@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCCreatureGeneratorCreator@@UAEPAXI@Z', '?GetInterfaceType@CTCCreatureGeneratorCreator@@UBE?AW4ETCInterfaceType@@XZ']
+   007de4a0 ['??_ECTCWallMount@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCWallMount@@UAEPAXI@Z', '?GetInterfaceType@CTCWallMount@@UBE?AW4ETCInterfaceType@@XZ']
+   007e0db0 ['?GetInterfaceType@CTCEffectOnDie@@UBE?AW4ETCInterfaceType@@XZ', '?HasFrameUpdate@CTCEffectOnDie@@UBE_NXZ', '?OnDie@CTCEffectOnDie@@UAEXXZ']
+   007e0e30 ['??_ECTCAICreatureWillPowerIndicator@@UAEPAXI@Z', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCTCAICreatureWillPowerIndicator@@UAEPAXI@Z', '?GetInterfaceType@CTCAICreatureWillPowerIndicator@@UBE?AW4ETCInterfaceType@@XZ']
+   007e2500 ['??_ECTCDiggingSpot@@UAEPAXI@Z', '??_GCTCDiggingSpot@@UAEPAXI@Z', '?GetInterfaceType@CTCDiggingSpot@@UBE?AW4ETCInterfaceType@@XZ', '?IsComponentSerialisable@CTCDiggingSpot@@UBE_NXZ']
+   007e35a0 ['??_ECTCAtmosPlayer@@UAEPAXI@Z', '??_GCTCAtmosPlayer@@UAEPAXI@Z', '?GetInterfaceType@CTCAtmosPlayer@@UBE?AW4ETCInterfaceType@@XZ', '?IsComponentSerialisable@CTCAtmosPlayer@@UBE_NXZ']
+undefined names not found: 176
+== files
+KIT_E3_CTCTAB_1_PRECHECK_PASS
+KIT_TESTS E3_CTCTAB_1 31 rows, 0 not PASS
+== gate step 6 as the gate reads it
+004d3161 OK
+004d34ab OK
+004d5341 OK
+004d61ca OK
+004d7e46 OK
+004d966f OK
+004d975c OK
+004e3325 OK
+004e6d17 OK
+00639900 OK
+006bf8a0 OK
+0072f0f0 OK
+0075c180 OK
+007673c0 OK
+007785e0 OK
+00782770 OK
+0079a620 OK
+0079c200 OK
+007a4310 OK
+007a5460 OK
+007a9e40 OK
+007aee10 OK
+007b06c0 OK
+007b2db0 OK
+007c31c0 OK
+007c9720 OK
+007de4a0 OK
+007e0db0 OK
+007e0e30 OK
+007e2500 OK
+007e35a0 OK
+vthead E3_CTCTAB_1: 31 objects, 0 refused
+== pk_all (gate step 5)
+004d3161 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d34ab no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d5341 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d61ca no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d7e46 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d966f no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004d975c no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e3325 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e6d17 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00639900 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006bf8a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0072f0f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0075c180 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007673c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007785e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00782770 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0079a620 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0079c200 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007a4310 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007a5460 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007a9e40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007aee10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007b06c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+007b2db0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007c31c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007c9720 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007de4a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007e0db0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+007e0e30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007e2500 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007e35a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 40 NOADDR 123 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 4; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+PKGATE E3_CTCTAB_1 PASS

@@ -18,7 +18,6 @@ for a in rows:
     else:
         c=man[a][1]; m,n='_global','ScalarDeletingDestructor_'+a; e='generated link-only: deleting destructor that calls ~%s on this; class open'%c
         D.append('\t'.join(('add',a,leaf[a],'generated:link-only:dtor-shape',"generated link-only stand-in, insufficient naming evidence: deleting destructor, no reference in Fable.exe (no call, jump, table or constant); class not determinable. It calls ~%s on this: ??_G of that class and of every class whose first member is a %s compile alike. was ??_G%s@@QAEPAXI@Z, a name shared by %s addresses"%(c,c,c,{'CCharString':'eleven','CWideString':'six'}[c]))))
-    if a=='0076d850': D.append('\t'.join(('add',a,leaf[a],'one-source:stlport-member',"STLport 4.6 _algo.h find over list<CIntelligentPointer<const CThing> >::const_iterator: calls the landed std::__find 0x0076D760 over the same iterator; twin of 0x0076D6F0 over iterator; the PDB builds use another STL, FableWin.pdb has the same find over its own const_iterator")))
     if man[a]!=(n,m): M.append('\t'.join((a,m,n,man[a][0],man[a][1])))
     B.append('\t'.join((a,n if m=='_global' else m+'::'+n,e)))
 for f,x in (('DESCRIPTIVE',D),('MANIFEST_RELABEL',M),('LABELS',B)): open(d+f+'.tsv','w').write('\n'.join(x)+'\n'); print(f,len(x)-1)

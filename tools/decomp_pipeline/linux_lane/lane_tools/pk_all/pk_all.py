@@ -11,6 +11,8 @@ Address sources, per copy symbol:
   a2  transitively, the relocations of a copy already proven EQ (same formula as `a`, applied to that copy at its retail address).
   b   rebuild/oracles/reloc_bindings.tsv (every target listed for the symbol).
   c   rebuild/oracles/self_symbols.tsv (the graded symbol of each landed row; last line per address wins).
+      (account B, 2026-12-23) A landed row without a line there (25,000 rows) counts with its source's own `// Leaf:` line when that is a full name and no
+      other landed row has it: leaf_index(). Before, a copy of such a home read NOADDR and was compared with nothing.
   o   --addrs=FILE (symbol<TAB>hex address lines): caller-given addresses, authoritative like a (controls whose leaf no longer
       grades, e.g. the same row recompiled without its /d2inl flag, with the addresses its flagged build mapped).
 TU-local symbols (storage class 3, and anonymous-namespace `?A0x` names) are resolved by a / a2 only: their names are per TU.
@@ -151,6 +153,26 @@ def unwind_parents(last):
     return out
 
 _TAB = None
+def leaf_index(last):
+    """{full name: address} of the landed rows without a self_symbols line, from their `// Leaf:` lines; a name of two rows is left out (it names no
+    one home), and so are anonymous-namespace names. The 25,000 files are read once: PK_LEAF_INDEX=FILE keeps the result for the next call
+    (land_check.sh makes a new file per gate)."""
+    keep = os.environ.get('PK_LEAF_INDEX')
+    if keep and os.path.exists(keep): return dict(l.rstrip('\n').split('\t') for l in open(keep, encoding='utf-8'))
+    d = collections.defaultdict(set)
+    for f in glob.glob(os.path.join(ROOT, 'rebuild', 'src', 'compiled', '*', '*', '*.cpp')):
+        m = re.search(r'_([0-9a-f]{8})\.cpp$', f)
+        if not m or m[1] in last: continue
+        with open(f, encoding='utf-8', errors='replace') as h: t = h.read(8000)
+        n = re.search(r'^// Leaf:[ \t]*([?@_]\S+)', t, re.M)
+        if n and '?A0x' not in n[1] and 'funclet block offset' not in t: d[n[1]].add(m[1])
+    out = {n: min(v) for n, v in d.items() if len(v) == 1}
+    if keep:
+        t = '%s.%d' % (keep, os.getpid())
+        with open(t, 'w', encoding='utf-8') as h: h.writelines('%s\t%s\n' % x for x in sorted(out.items()))
+        os.replace(t, keep)
+    return out
+
 def tables():
     global _TAB
     if _TAB is None:
@@ -168,6 +190,8 @@ def tables():
             if s:
                 try: c[s].add(int(up.get(a, a), 16))
                 except ValueError: pass
+        for n, at in leaf_index(last).items():
+            if n not in c and n not in b: c[n].add(int(at, 16))
         cat = {}
         for l in open(os.path.join(ROOT, 'rebuild/oracles/auto-re-candidates.tsv'), encoding='utf-8', errors='replace').read().splitlines()[1:]:
             f = l.split('\t')

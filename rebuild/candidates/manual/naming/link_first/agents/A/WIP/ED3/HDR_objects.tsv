@@ -1,0 +1,792 @@
+00415fc1	EQUAL	
+0041afa0	EQUAL	
+0041b550	EQUAL	
+0041bf60	EQUAL	
+0041c680	EQUAL	
+0041c690	EQUAL	
+0041c6a0	EQUAL	
+0041c6b0	EQUAL	
+0041c6c0	EQUAL	
+0041c6d0	EQUAL	
+0041c6e0	EQUAL	
+0041c6f0	EQUAL	
+0041d21b	DIFFERS	SYMBOL only in HEAD (mapped): $L12628 def | SYMBOL only in HEAD (mapped): $L12632 def | SYMBOL only in HEAD (mapped): $L12636 def | SYMBOL only in HEAD (mapped): $L12640 def
+0041da2d	EQUAL	
+0041e6d3	DIFFERS	SYMBOL only in HEAD (mapped): $L15164 def | SYMBOL only in HEAD (mapped): $L15175 def | SYMBOL only in HEAD (mapped): $L15282 def | SYMBOL only in HEAD (mapped): $L15317 def
+00427216	EQUAL	
+00428494	EQUAL	
+00429a79	EQUAL	
+00429a85	EQUAL	
+00429b52	EQUAL	
+0042a2ca	EQUAL	
+0042b040	EQUAL	
+0042bed4	EQUAL	
+0042cd84	EQUAL	
+00449980	EQUAL	
+0047e196	EQUAL	
+0047e651	EQUAL	
+0047e9ae	EQUAL	
+0047ed76	EQUAL	
+004804de	EQUAL	
+004830a1	EQUAL	
+004a3740	DIFFERS	SYMBOL only in HEAD (mapped): $L27048 def | SYMBOL only in HEAD (mapped): $L27319 def | SYMBOL only in HEAD (mapped): $L27337 def | SYMBOL only in HEAD (mapped): $L27347 def
+004ac030	EQUAL	
+004bd6e0	DIFFERS	SYMBOL only in HEAD (mapped): $L7760 def | SYMBOL only in HEAD (mapped): $L7965 def | SYMBOL only in HEAD (mapped): $L8066 def | SYMBOL only in HEAD (mapped): $L8150 def
+004c0560	DIFFERS	SYMBOL only in HEAD (mapped): $L8662 def | SYMBOL only in HEAD (mapped): $L8717 def | SYMBOL only in HEAD (mapped): $L8816 def | SYMBOL only in new: $L8665 def
+004c08c0	DIFFERS	SYMBOL only in HEAD (mapped): $L8922 def | SYMBOL only in HEAD (mapped): $L8977 def | SYMBOL only in HEAD (mapped): $L9076 def | SYMBOL only in new: $L8925 def
+004c1060	DIFFERS	SYMBOL only in HEAD (mapped): $L7811 def | SYMBOL only in HEAD (mapped): $L7877 def | SYMBOL only in HEAD (mapped): $L7976 def | SYMBOL only in new: $L7814 def
+004c3cd0	DIFFERS	SYMBOL only in HEAD (mapped): $L7761 def | SYMBOL only in HEAD (mapped): $L7966 def | SYMBOL only in HEAD (mapped): $L8067 def | SYMBOL only in HEAD (mapped): $L8151 def
+004c9920	EQUAL	
+004d3a1b	EQUAL	
+004d3a22	EQUAL	
+004d3a29	EQUAL	
+004d3a2f	EQUAL	
+004d3a8f	EQUAL	
+004d3add	EQUAL	
+004d3b2a	EQUAL	
+004d3b88	EQUAL	
+004d3bc7	EQUAL	
+004d3f2b	EQUAL	
+004d3f30	EQUAL	
+004d3f40	EQUAL	
+004d4212	EQUAL	
+004d422f	EQUAL	
+004d428e	EQUAL	
+004d42e2	EQUAL	
+004d5484	EQUAL	
+004d548a	EQUAL	
+004d5519	EQUAL	
+004d56b0	EQUAL	
+004d62ce	EQUAL	
+004d8164	EQUAL	
+004d81c6	EQUAL	
+004da95d	EQUAL	
+004da964	EQUAL	
+004da9c7	EQUAL	
+004daa6c	EQUAL	
+004daabc	EQUAL	
+004dab0c	EQUAL	
+004dab5c	EQUAL	
+004dabac	EQUAL	
+004dac4e	EQUAL	
+004dac79	EQUAL	
+004dacaa	EQUAL	
+004daced	EQUAL	
+004dad42	EQUAL	
+004dad92	EQUAL	
+004db255	EQUAL	
+004dc2bc	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dcda4	EQUAL	
+005458a0	EQUAL	
+005465c0	DIFFERS	SYMBOL only in HEAD (mapped): ??1CChangingStateComponent@NUISystem@@UAE@XZ und | SYMBOL only in HEAD (mapped): ??_ECComponentContainer@NUISystem@@W3AEPAXI@Z def | SYMBOL only in HEAD (mapped): ??_ECComponentContainer@NUISystem@@WBI@AEPAXI@Z def | SYMBOL only in HEAD (mapped): ??_GCComponentContainer@NUISystem@@UAEPAXI@Z def
+0056f69f	EQUAL	
+00605570	DIFFERS	SYMBOL only in HEAD (mapped): $L13745 def | SYMBOL only in HEAD (mapped): $L13800 def | SYMBOL only in HEAD (mapped): $L13911 def | SYMBOL only in new: $L13763 def
+00627be0	DIFFERS	SYMBOL only in HEAD (mapped): $L12521 def | SYMBOL only in HEAD (mapped): $L12522 def | SYMBOL only in HEAD (mapped): $L12523 def | SYMBOL only in HEAD (mapped): $L12524 def
+0062e9b0	EQUAL	
+006e0fc0	EQUAL	
+006e25c0	EQUAL	
+006f7e20	DIFFERS	SYMBOL only in HEAD (mapped): ?FinishAction@CCreatureActionBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?FrameUpdate@CCreatureActionBase@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ und | SYMBOL only in HEAD (mapped): ?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ und
+00724c20	EQUAL	
+00742f00	EQUAL	
+00743cb0	EQUAL	
+0074db60	EQUAL	
+00792460	EQUAL	
+007bcc40	EQUAL	
+0083afe0	EQUAL	
+008bc8c0	EQUAL	
+008bdee0	EQUAL	
+008c92c0	EQUAL	
+008ca600	EQUAL	
+008cc3e0	EQUAL	
+008ccb80	EQUAL	
+008e6690	DIFFERS	SYMBOL only in HEAD (mapped): $L7121 def | SYMBOL only in HEAD (mapped): $L7174 def | SYMBOL only in HEAD (mapped): $L7258 def | SYMBOL only in new: $L7167 def
+008fd7a2	EQUAL	
+008ff247	DIFFERS	SYMBOL only in new: ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ und | SYMBOL only in new: ?Cleanup@CAIStateGroupBase@@MAEXXZ und | SYMBOL only in new: ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ und | SYMBOL only in new: ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ und
+008ff29f	EQUAL	
+008ff38b	DIFFERS	SYMBOL only in new: ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ und | SYMBOL only in new: ?Cleanup@CAIStateGroupBase@@MAEXXZ und | SYMBOL only in new: ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ und | SYMBOL only in new: ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ und
+008ff462	EQUAL	
+008ff5d6	DIFFERS	SYMBOL only in new: ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ und | SYMBOL only in new: ?Cleanup@CAIStateGroupBase@@MAEXXZ und | SYMBOL only in new: ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ und | SYMBOL only in new: ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ und
+0090027f	DIFFERS	SYMBOL only in new: ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ und | SYMBOL only in new: ?Cleanup@CAIStateGroupBase@@MAEXXZ und | SYMBOL only in new: ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ und | SYMBOL only in new: ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ und
+009011e6	EQUAL	
+00901ea9	EQUAL	
+00902045	EQUAL	
+009022ec	EQUAL	
+0090236e	EQUAL	
+00903079	EQUAL	
+009031f3	EQUAL	
+00906630	EQUAL	
+00906a80	EQUAL	
+00906db0	EQUAL	
+00908510	EQUAL	
+00908b50	EQUAL	
+009174d0	EQUAL	
+0091cdc0	EQUAL	
+00920710	EQUAL	
+0093b740	EQUAL	
+0095a6c0	EQUAL	
+0095e0b0	EQUAL	
+0095fb40	DIFFERS	SYMBOL only in HEAD (mapped): $L6302 def | SYMBOL only in HEAD (mapped): $L6355 def | SYMBOL only in HEAD (mapped): $L6439 def | SYMBOL only in new: $L6309 def
+009658b0	DIFFERS	SYMBOL only in HEAD (mapped): $L7571 def | SYMBOL only in HEAD (mapped): $L7624 def | SYMBOL only in HEAD (mapped): $L7708 def | SYMBOL only in HEAD (mapped): $L7792 def
+0096ec10	EQUAL	
+0097b6f0	EQUAL	
+00983ec0	EQUAL	
+00984800	EQUAL	
+0122a20a	EQUAL	
+00536c64	EQUAL	
+0053b321	EQUAL	
+0053b91e	EQUAL	
+0053d120	EQUAL	
+0053d130	EQUAL	
+0053d140	EQUAL	
+0053d200	DIFFERS	SYMBOL only in HEAD (mapped): $L9076 def | SYMBOL only in HEAD (mapped): $L9077 def | SYMBOL only in HEAD (mapped): $L9439 def | SYMBOL only in new: $L9106 def
+0053d4b0	EQUAL	
+0053d720	EQUAL	
+0053ddd0	EQUAL	
+0053dfe0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und
+0053e4e0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und
+0053e8a0	EQUAL	
+0053e8b0	EQUAL	
+0053e8c0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und
+0053e8d0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und
+0053e8e0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und
+0053eda0	EQUAL	
+0053f1c0	EQUAL	
+00540320	EQUAL	
+00540e20	EQUAL	
+00540e30	EQUAL	
+00540e40	EQUAL	
+00541850	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und | SYMBOL only in HEAD (mapped): ?RemoveChild@CComponent@NUISystem@@UAEXK@Z und
+00541860	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und | SYMBOL only in HEAD (mapped): ?RemoveChild@CComponent@NUISystem@@UAEXK@Z und
+005419c0	EQUAL	
+005419d0	EQUAL	
+005419e0	EQUAL	
+005419f0	EQUAL	
+00541a00	EQUAL	
+00541fd0	EQUAL	
+00542780	EQUAL	
+00542a30	EQUAL	
+005430f0	EQUAL	
+00543a60	EQUAL	
+00543aa0	EQUAL	
+00543ab0	EQUAL	
+00543ac0	EQUAL	
+00543ad0	EQUAL	
+00543b40	DIFFERS	SYMBOL only in HEAD (mapped): ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?MakeUnavailableDynamically@CComponent@NUISystem@@UAEXXZ und | SYMBOL only in new: ?GetSize@CIconText@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in new: ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ und
+00543c70	DIFFERS	SYMBOL only in HEAD (mapped): ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?MakeUnavailableDynamically@CComponent@NUISystem@@UAEXXZ und | SYMBOL only in new: ?GetSize@CIconText@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in new: ?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ und
+00543c90	EQUAL	
+00543ed0	EQUAL	
+00544090	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und
+005440a0	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und
+00544d20	DIFFERS	SYMBOL only in HEAD (mapped): $L6860 def | SYMBOL only in HEAD (mapped): $L6863 def | SYMBOL only in HEAD (mapped): $L6874 def | SYMBOL only in HEAD (mapped): $L6875 def
+00545610	EQUAL	
+00546060	EQUAL	
+00546070	EQUAL	
+00546080	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?RemoveChild@CComponent@NUISystem@@UAEXK@Z und | SYMBOL only in new: ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ und | SYMBOL only in new: ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@ und
+00546090	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?RemoveChild@CComponent@NUISystem@@UAEXK@Z und | SYMBOL only in new: ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ und | SYMBOL only in new: ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@ und
+005465b0	DIFFERS	SYMBOL only in HEAD (mapped): ??1CChangingStateComponent@NUISystem@@UAE@XZ und | SYMBOL only in HEAD (mapped): ??_ECComponentContainer@NUISystem@@W3AEPAXI@Z def | SYMBOL only in HEAD (mapped): ??_ECComponentContainer@NUISystem@@WBI@AEPAXI@Z def | SYMBOL only in HEAD (mapped): ??_GCComponentContainer@NUISystem@@UAEPAXI@Z def
+00546be0	EQUAL	
+00546c00	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und
+00546c10	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und
+00546ee0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in new: ?AddChild@CTextContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und | SYMBOL only in new: ?Initialise@CTextContainer@NUISystem@@UAEXXZ und
+00546ef0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in new: ?AddChild@CTextContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z und | SYMBOL only in new: ?Initialise@CTextContainer@NUISystem@@UAEXXZ und
+00547240	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in HEAD (mapped): ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z und
+00547250	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in HEAD (mapped): ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z und
+00547970	EQUAL	
+00547980	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in new: ?IsRandomSwap@CSwappingStateComponent@NUISystem@@UBE_NXZ und
+00547990	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in new: ?IsRandomSwap@CSwappingStateComponent@NUISystem@@UBE_NXZ und
+0054ac90	DIFFERS	SYMBOL only in HEAD (mapped): $L10219 def | SYMBOL only in HEAD (mapped): $L10262 def | SYMBOL only in HEAD (mapped): $L10274 def | SYMBOL only in HEAD (mapped): $L10419 def
+0054b240	EQUAL	
+0054b2d0	EQUAL	
+0054b360	EQUAL	
+0054b4b0	EQUAL	
+0054c050	EQUAL	
+0054c130	EQUAL	
+0054c140	EQUAL	
+0054c150	EQUAL	
+0054c1b0	EQUAL	
+0054c320	EQUAL	
+0054c330	EQUAL	
+0054c340	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CSprite@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?ChangeState@CListArrow@NUISystem@@UAEXK@Z und
+0054c350	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CSprite@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?ChangeState@CListArrow@NUISystem@@UAEXK@Z und
+0054d660	EQUAL	
+0054db40	EQUAL	
+0054ded0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+0054e1a0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+0054e1b0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+0054e1c0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+0054e550	EQUAL	
+0054e560	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnLeftClicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und | SYMBOL only in new: ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und
+0054e570	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnLeftClicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und | SYMBOL only in new: ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und
+0054ec90	EQUAL	
+0054eca0	EQUAL	
+0054ef00	EQUAL	
+0054f370	EQUAL	
+0054f410	EQUAL	
+0054fbc0	EQUAL	
+0054ff10	EQUAL	
+0054ff20	EQUAL	
+0054ff50	EQUAL	
+0054ff90	EQUAL	
+0054ffa0	EQUAL	
+0054ffe0	EQUAL	
+00550010	DIFFERS	SYMBOL only in HEAD (mapped): ?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z und | SYMBOL only in HEAD (mapped): ?GetDynamicSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und
+00550020	DIFFERS	SYMBOL only in HEAD (mapped): ?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z und | SYMBOL only in HEAD (mapped): ?GetDynamicSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und
+00550c50	EQUAL	
+00550dc0	EQUAL	
+00551340	EQUAL	
+005518e0	EQUAL	
+00551bc0	EQUAL	
+00551ea0	EQUAL	
+00553040	EQUAL	
+00553520	EQUAL	
+00553c50	EQUAL	
+00553fd0	DIFFERS	SYMBOL only in HEAD (mapped): ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVe und
+00553fe0	DIFFERS	SYMBOL only in HEAD (mapped): ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVe und
+00554030	EQUAL	
+005540d0	DIFFERS	SYMBOL only in HEAD (mapped): ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z und | SYMBOL only in new: ?ConstructHorizontalLine@CTable@NUISystem@@MAEXV?$CCountedPointer@VCComponent@NUISystem@@@@0AAVC2DVe und
+00554110	EQUAL	
+00554130	EQUAL	
+00554140	EQUAL	
+005542f0	EQUAL	
+005546f0	EQUAL	
+00554740	EQUAL	
+00555100	EQUAL	
+00555110	EQUAL	
+00555120	EQUAL	
+00555130	EQUAL	
+00555140	EQUAL	
+00555390	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+00555a90	EQUAL	
+00555cf0	DIFFERS	SYMBOL only in HEAD (mapped): $L10558 def | SYMBOL only in HEAD (mapped): $L10560 def | SYMBOL only in HEAD (mapped): $L9862 def | SYMBOL only in HEAD (mapped): $L9864 def
+005562d0	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+005562e0	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+00556520	EQUAL	
+00556540	EQUAL	
+00556570	EQUAL	
+00556930	EQUAL	
+00556a40	DIFFERS	SYMBOL only in HEAD (mapped): $L11378 def | SYMBOL only in HEAD (mapped): $L11383 def | SYMBOL only in HEAD (mapped): $L13301 def | SYMBOL only in HEAD (mapped): $L13313 def
+00557000	EQUAL	
+00557080	EQUAL	
+005570f0	EQUAL	
+00557340	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+00557350	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+005577a0	EQUAL	
+00557850	EQUAL	
+00558540	EQUAL	
+00558660	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+00558aa0	EQUAL	
+00558b10	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+00558b20	DIFFERS	SYMBOL only in HEAD (mapped): ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z und | SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnHovered@CClickable@NUISystem@@MAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und
+00558d80	EQUAL	
+00558e10	EQUAL	
+00558ec0	DIFFERS	SYMBOL only in HEAD (mapped): ??1CHoverable@NUISystem@@UAE@XZ und | SYMBOL only in HEAD (mapped): ??_ECDraggableInto@NUISystem@@W3AEPAXI@Z def | SYMBOL only in HEAD (mapped): ??_ECDraggableInto@NUISystem@@WBI@AEPAXI@Z def | SYMBOL only in HEAD (mapped): ??_GCDraggableInto@NUISystem@@UAEPAXI@Z def
+005590a0	EQUAL	
+005590b0	EQUAL	
+005590c0	EQUAL	
+005595a0	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in new: ?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISyste und | SYMBOL only in new: ?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISyste und
+005595b0	DIFFERS	SYMBOL only in HEAD (mapped): ?Initialise@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ und | SYMBOL only in new: ?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISyste und | SYMBOL only in new: ?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISyste und
+005595f0	EQUAL	
+00559690	EQUAL	
+005596a0	EQUAL	
+005596b0	EQUAL	
+005596c0	EQUAL	
+00559a90	EQUAL	
+0055a330	EQUAL	
+0055a360	EQUAL	
+0055a370	EQUAL	
+0055a380	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnDraggedDown@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDraggedUp@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCActi
+0055a390	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnDraggedDown@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDraggedUp@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCActi
+0055a3a0	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnDraggedDown@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDraggedUp@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCActi
+0055a3d0	EQUAL	
+0055a630	EQUAL	
+0055a660	EQUAL	
+0055a740	EQUAL	
+0055a7c0	EQUAL	
+0055ac50	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?IsClickable@CClickable@NUISystem@@UBE_NXZ und | SYMBOL only in new: ?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und
+0055ac60	DIFFERS	SYMBOL only in HEAD (mapped): ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und | SYMBOL only in HEAD (mapped): ?IsClickable@CClickable@NUISystem@@UBE_NXZ und | SYMBOL only in new: ?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z und
+0055c5b0	EQUAL	
+0055c5d0	EQUAL	
+0055c600	EQUAL	
+0055c6f0	EQUAL	
+0055c8b0	DIFFERS	SYMBOL only in HEAD (mapped): ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?Initialise@CSprite@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+0055c8c0	DIFFERS	SYMBOL only in HEAD (mapped): ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ und | SYMBOL only in HEAD (mapped): ?Initialise@CSprite@NUISystem@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z und
+0055fec0	DIFFERS	SYMBOL only in HEAD (mapped): $L10209 def | SYMBOL only in HEAD (mapped): $L9763 def | SYMBOL only in HEAD (mapped): $L9951 def | SYMBOL only in new: $L10227 def
+00563920	DIFFERS	SYMBOL only in HEAD (mapped): $L11202 def | SYMBOL only in HEAD (mapped): $L11496 def | SYMBOL only in HEAD (mapped): $L11645 def | SYMBOL only in new: $L11220 def
+0056ad40	DIFFERS	SYMBOL only in HEAD (mapped): $L17193 def | SYMBOL only in HEAD (mapped): $L17687 def | SYMBOL only in HEAD (mapped): $L18134 def | SYMBOL only in HEAD (mapped): $L18218 def
+0056f8a4	EQUAL	
+00570332	DIFFERS	SYMBOL only in HEAD (mapped): $L13717 def | SYMBOL only in new: $L13735 def | OBJEQ_RENAME FAIL (0 map lines, 117 sections, 165 symbols)
+00571280	DIFFERS	SYMBOL only in HEAD (mapped): $L13718 def | SYMBOL only in new: $L13736 def | OBJEQ_RENAME FAIL (0 map lines, 117 sections, 165 symbols)
+005726a0	EQUAL	
+005729d8	DIFFERS	SYMBOL only in HEAD (mapped): $L12951 def | SYMBOL only in new: $L12968 def | OBJEQ_RENAME FAIL (0 map lines, 129 sections, 176 symbols)
+00573792	DIFFERS	SYMBOL only in HEAD (mapped): $L12952 def | SYMBOL only in new: $L12969 def | OBJEQ_RENAME FAIL (0 map lines, 129 sections, 176 symbols)
+00574885	EQUAL	
+005759bf	EQUAL	
+00577216	DIFFERS	SYMBOL only in HEAD (mapped): $L13021 def | SYMBOL only in new: $L13038 def | OBJEQ_RENAME FAIL (0 map lines, 93 sections, 120 symbols)
+00577ac0	EQUAL	
+00581a0d	EQUAL	
+00581a11	EQUAL	
+00582ace	EQUAL	
+0058315b	EQUAL	
+00584b86	EQUAL	
+005850fd	EQUAL	
+0058578b	EQUAL	
+00587847	EQUAL	
+00587a41	EQUAL	
+0058807d	EQUAL	
+00589402	EQUAL	
+0058a0c7	EQUAL	
+0058af10	DIFFERS	SYMBOL only in HEAD (mapped): $L13311 def | SYMBOL only in HEAD (mapped): $L13314 def | SYMBOL only in HEAD (mapped): $L13317 def | SYMBOL only in HEAD (mapped): $L13320 def
+0058e208	EQUAL	
+0058e99f	DIFFERS	SYMBOL only in HEAD (mapped): $L5781 def | SYMBOL only in HEAD (mapped): $L5782 def | SYMBOL only in HEAD (mapped): $L5783 def | SYMBOL only in HEAD (mapped): $L5784 def
+0058f016	EQUAL	
+0058f9bc	EQUAL	
+005907ab	EQUAL	
+00590f0b	EQUAL	
+00592495	DIFFERS	SYMBOL only in HEAD (mapped): $L13312 def | SYMBOL only in HEAD (mapped): $L13315 def | SYMBOL only in HEAD (mapped): $L13318 def | SYMBOL only in HEAD (mapped): $L13321 def
+005932a3	EQUAL	
+005936c2	EQUAL	
+00593ade	EQUAL	
+00593b03	EQUAL	
+00593b1a	EQUAL	
+005940d5	EQUAL	
+00594803	EQUAL	
+00594be4	EQUAL	
+00594be7	EQUAL	
+00595cc1	EQUAL	
+00596cce	EQUAL	
+00597006	EQUAL	
+00598463	EQUAL	
+00598a1c	DIFFERS	SYMBOL only in HEAD (mapped): $L11191 def | SYMBOL only in HEAD (mapped): $L11194 def | SYMBOL only in HEAD (mapped): $L11197 def | SYMBOL only in HEAD (mapped): $L11200 def
+0059b79a	EQUAL	
+0059ca95	EQUAL	
+0059cb90	EQUAL	
+0059cfbd	EQUAL	
+0059d0b8	EQUAL	
+0059d1b1	EQUAL	
+0059d270	EQUAL	
+0059d65a	EQUAL	
+0059d761	EQUAL	
+0059e4d7	EQUAL	
+0059ed42	EQUAL	
+0059f51e	EQUAL	
+0059fee3	EQUAL	
+005a04f7	EQUAL	
+005a29f4	EQUAL	
+005a30a1	EQUAL	
+005a3734	EQUAL	
+005a4cdd	EQUAL	
+005a5b31	EQUAL	
+005a6769	EQUAL	
+005a6ca1	DIFFERS	SYMBOL only in HEAD (mapped): $L12970 def | SYMBOL only in HEAD (mapped): $L13023 def | SYMBOL only in HEAD (mapped): $L13134 def | SYMBOL only in new: $L13006 def
+005a8175	EQUAL	
+005a8a5d	EQUAL	
+005a8c66	EQUAL	
+005a94bd	DIFFERS	SYMBOL only in HEAD (mapped): $L22013 def | SYMBOL only in new: $L22016 def | OBJEQ_RENAME FAIL (0 map lines, 436 sections, 523 symbols)
+005a9cbe	EQUAL	
+005aaf28	EQUAL	
+005ac10e	DIFFERS	SYMBOL only in HEAD (mapped): $L17854 def | SYMBOL only in new: $L17857 def | OBJEQ_RENAME FAIL (0 map lines, 296 sections, 348 symbols)
+005aceda	DIFFERS	SYMBOL only in HEAD (mapped): $L16982 def | SYMBOL only in HEAD (mapped): $L17035 def | SYMBOL only in HEAD (mapped): $L17521 def | SYMBOL only in new: $L16985 def
+005ad305	EQUAL	
+005ad571	EQUAL	
+005aecc0	EQUAL	
+005af64e	EQUAL	
+005b01fe	EQUAL	
+005b0aac	EQUAL	
+005b34cd	EQUAL	
+005b34d1	EQUAL	
+005b690b	EQUAL	
+005b6a66	EQUAL	
+005b70b8	EQUAL	
+005b76d1	EQUAL	
+005b8743	EQUAL	
+005bb3d1	EQUAL	
+005c323a	EQUAL	
+005c3444	EQUAL	
+005c3e91	EQUAL	
+005c47d5	EQUAL	
+005c574e	EQUAL	
+005c5f11	EQUAL	
+005c69aa	EQUAL	
+005c8459	EQUAL	
+005c90fc	EQUAL	
+005c9a95	EQUAL	
+005cacb9	EQUAL	
+005cb2b0	EQUAL	
+005cb974	EQUAL	
+005e4be0	EQUAL	
+005e5f30	DIFFERS	SYMBOL only in HEAD (mapped): $L19084 def | SYMBOL only in HEAD (mapped): $L19117 def | SYMBOL only in HEAD (mapped): $L19119 def | SYMBOL only in HEAD (mapped): $L19121 def
+005e78f0	DIFFERS	SYMBOL only in HEAD (mapped): $L15914 def | SYMBOL only in HEAD (mapped): $L16045 def | SYMBOL only in new: $L15917 def | SYMBOL only in new: $L16048 def
+005eeff2	DIFFERS	SYMBOL only in HEAD (mapped): $L13668 def | SYMBOL only in HEAD (mapped): $L13670 def | SYMBOL only in HEAD (mapped): $L13671 def | SYMBOL only in HEAD (mapped): $L15627 def
+005f077f	EQUAL	
+005f0dc5	EQUAL	
+005f1526	EQUAL	
+005f1b10	DIFFERS	SYMBOL only in HEAD (mapped): $L13247 def | SYMBOL only in HEAD (mapped): $L13249 def | SYMBOL only in HEAD (mapped): $L13250 def | SYMBOL only in HEAD (mapped): $L15874 def
+005f3f7b	EQUAL	
+005f45b5	EQUAL	
+005f4c8f	EQUAL	
+005f519f	DIFFERS	SYMBOL only in HEAD (mapped): $L16863 def | SYMBOL only in new: $L16909 def | OBJEQ_RENAME FAIL (0 map lines, 305 sections, 352 symbols)
+005f59c7	DIFFERS	SYMBOL only in HEAD (mapped): $L13874 def | SYMBOL only in HEAD (mapped): $L13927 def | SYMBOL only in new: $L13918 def | SYMBOL only in new: $L13971 def
+005f88ed	EQUAL	
+005f8944	EQUAL	
+005f8f6f	EQUAL	
+005fad30	EQUAL	
+005fd5e0	DIFFERS	SYMBOL only in HEAD (mapped): $L10801 def | SYMBOL only in HEAD (mapped): $L10923 def | SYMBOL only in HEAD (mapped): $L11007 def | SYMBOL only in new: $L10804 def
+005fe090	EQUAL	
+005fe840	EQUAL	
+005ff190	DIFFERS	SYMBOL only in HEAD (mapped): $L18411 def | SYMBOL only in HEAD (mapped): $L18413 def | SYMBOL only in HEAD (mapped): $L18415 def | SYMBOL only in HEAD (mapped): $L18417 def
+006001e0	DIFFERS	SYMBOL only in HEAD (mapped): $L16723 def | SYMBOL only in HEAD (mapped): $L17051 def | SYMBOL only in HEAD (mapped): $L17135 def | SYMBOL only in new: $L16741 def
+00600b60	DIFFERS	SYMBOL only in HEAD (mapped): $L16175 def | SYMBOL only in HEAD (mapped): $L16503 def | SYMBOL only in HEAD (mapped): $L16587 def | SYMBOL only in new: $L16193 def
+00601310	EQUAL	
+00603000	DIFFERS	SYMBOL only in HEAD (mapped): $L30691 def | SYMBOL only in HEAD (mapped): $L32109 def | SYMBOL only in HEAD (mapped): $L32183 def | SYMBOL only in HEAD (mapped): $L34039 def
+00607330	DIFFERS	SYMBOL only in HEAD (mapped): $L12386 def | SYMBOL only in HEAD (mapped): $L12557 def | SYMBOL only in HEAD (mapped): $L12558 def | SYMBOL only in HEAD (mapped): $L12559 def
+006096e0	DIFFERS	SYMBOL only in HEAD (mapped): $L12876 def | SYMBOL only in HEAD (mapped): $L13047 def | SYMBOL only in HEAD (mapped): $L13048 def | SYMBOL only in HEAD (mapped): $L13049 def
+0060c900	DIFFERS	SYMBOL only in HEAD (mapped): $L18477 def | SYMBOL only in HEAD (mapped): $L18479 def | SYMBOL only in HEAD (mapped): $L18481 def | SYMBOL only in HEAD (mapped): $L18483 def
+0060eeb0	DIFFERS	SYMBOL only in HEAD (mapped): $L18473 def | SYMBOL only in HEAD (mapped): $L18475 def | SYMBOL only in HEAD (mapped): $L18477 def | SYMBOL only in HEAD (mapped): $L18479 def
+00612db0	EQUAL	
+0061a260	EQUAL	
+0061b610	DIFFERS	SYMBOL only in HEAD (mapped): $L25012 def | SYMBOL only in HEAD (mapped): $L26527 def | SYMBOL only in HEAD (mapped): $L27457 def | SYMBOL only in new: $L25037 def
+0061e6d0	DIFFERS	SYMBOL only in HEAD (mapped): $L24420 def | SYMBOL only in HEAD (mapped): $L25768 def | SYMBOL only in HEAD (mapped): $L26646 def | SYMBOL only in new: $L24445 def
+00621f70	DIFFERS	SYMBOL only in HEAD (mapped): $L12891 def | SYMBOL only in HEAD (mapped): $L13075 def | SYMBOL only in new: $L12933 def | SYMBOL only in new: $L13117 def
+006224c0	DIFFERS	SYMBOL only in HEAD (mapped): $L27803 def | SYMBOL only in HEAD (mapped): $L28765 def | SYMBOL only in HEAD (mapped): $L29565 def | SYMBOL only in new: $L27828 def
+00622a00	DIFFERS	SYMBOL only in HEAD (mapped): $L27779 def | SYMBOL only in HEAD (mapped): $L29423 def | SYMBOL only in HEAD (mapped): $L30639 def | SYMBOL only in HEAD (mapped): $L30925 def
+00625af0	DIFFERS	SYMBOL only in HEAD (mapped): $L11852 def | SYMBOL only in HEAD (mapped): $L11905 def | SYMBOL only in new: $L11892 def | SYMBOL only in new: $L11945 def
+00626110	DIFFERS	SYMBOL only in HEAD (mapped): $L10381 def | SYMBOL only in HEAD (mapped): $L10650 def | SYMBOL only in HEAD (mapped): $L11059 def | SYMBOL only in new: $L10417 def
+00626750	DIFFERS	SYMBOL only in HEAD (mapped): $L10201 def | SYMBOL only in HEAD (mapped): $L10461 def | SYMBOL only in HEAD (mapped): $L9934 def | SYMBOL only in new: $L10237 def
+00628000	DIFFERS	SYMBOL only in HEAD (mapped): $L12521 def | SYMBOL only in HEAD (mapped): $L12522 def | SYMBOL only in HEAD (mapped): $L12523 def | SYMBOL only in HEAD (mapped): $L12524 def
+01228e50	EQUAL	
+004c0c80	DIFFERS	SYMBOL only in HEAD (mapped): $L8921 def | SYMBOL only in HEAD (mapped): $L8976 def | SYMBOL only in HEAD (mapped): $L9075 def | SYMBOL only in new: $L8924 def
+004c10e0	DIFFERS	SYMBOL only in HEAD (mapped): $L7718 def | SYMBOL only in HEAD (mapped): $L7784 def | SYMBOL only in HEAD (mapped): $L7883 def | SYMBOL only in new: $L7721 def
+004d3a1f	EQUAL	
+004d3a26	EQUAL	
+004d3a2c	EQUAL	
+004d3a32	EQUAL	
+004d3acd	EQUAL	
+004d3b1a	EQUAL	
+004d3b78	EQUAL	
+004d3bb7	EQUAL	
+004d5483	EQUAL	
+004d5487	EQUAL	
+004d54ca	EQUAL	
+004d558d	EQUAL	
+004d81b6	EQUAL	
+004da959	EQUAL	
+004da961	EQUAL	
+004da99f	EQUAL	
+004da9fb	EQUAL	
+004daa94	EQUAL	
+004daae4	EQUAL	
+004dab34	EQUAL	
+004dab84	EQUAL	
+004dac07	EQUAL	
+004dac5e	EQUAL	
+004dac9a	EQUAL	
+004dacc5	EQUAL	
+004dad15	EQUAL	
+004dad6a	EQUAL	
+004dadba	EQUAL	
+004dadca	EQUAL	
+004dade5	EQUAL	
+004dae0d	EQUAL	
+004dae1d	EQUAL	
+004dae38	EQUAL	
+004dae71	EQUAL	
+004dae99	EQUAL	
+004dafba	EQUAL	
+004db09d	EQUAL	
+004db114	EQUAL	
+004db18b	EQUAL	
+004db1da	EQUAL	
+004db27d	EQUAL	
+004db2a5	EQUAL	
+004db386	EQUAL	
+004db58d	EQUAL	
+004dbfaf	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dbfe8	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc082	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc0bb	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc0f4	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc12d	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc166	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc19f	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc1d8	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc211	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc24a	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc2a0	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc2f5	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc32e	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc367	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc3a0	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc3d9	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc412	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc44b	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc484	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc4bd	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc4f6	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc52f	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc568	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc5ab	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc69e	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc805	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc953	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dc9c2	EQUAL	
+004dca52	EQUAL	
+004dca81	EQUAL	
+004dcaa9	EQUAL	
+004dcad9	EQUAL	
+004dcb01	EQUAL	
+004dcb11	EQUAL	
+004dcb79	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dcc0b	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dcc44	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dcc7d	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dcd88	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004dcf8b	DIFFERS	SYMBOL only in HEAD (mapped): ?OnCreate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?OnInitialActivate@CTCBase@@UAEXXZ und | SYMBOL only in new: ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ und | SYMBOL only in new: ?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NX und
+004de73e	EQUAL	
+004e0ad5	EQUAL	
+004e0ad9	EQUAL	
+004e0adc	EQUAL	
+004e0ae1	EQUAL	
+004e0ae4	EQUAL	
+004e0ae5	EQUAL	
+004e0ae8	EQUAL	
+004e0b13	EQUAL	
+004e0b3b	EQUAL	
+004e48c7	EQUAL	
+004e6f0b	EQUAL	
+004e6f74	EQUAL	
+004e70c1	EQUAL	
+004e70cf	EQUAL	
+004e711e	EQUAL	
+004e726b	EQUAL	
+004e7279	EQUAL	
+004e787c	EQUAL	
+004e78e4	EQUAL	
+004e794c	EQUAL	
+0051f0e0	DIFFERS	SYMBOL only in HEAD (mapped): $L13828 def | SYMBOL only in HEAD (mapped): $L13881 def | SYMBOL only in HEAD (mapped): $L13965 def | SYMBOL only in HEAD (mapped): $L14049 def
+00521cf0	DIFFERS	SYMBOL only in HEAD (mapped): $L16736 def | SYMBOL only in HEAD (mapped): $L16923 def | SYMBOL only in HEAD (mapped): $L17062 def | SYMBOL only in HEAD (mapped): $L17146 def
+0056e330	EQUAL	
+0057d23b	DIFFERS	SYMBOL only in HEAD (mapped): $L8795 def | SYMBOL only in HEAD (mapped): $L8848 def | SYMBOL only in new: $L8801 def | SYMBOL only in new: $L8854 def
+0057f9bf	EQUAL	
+00580a0b	EQUAL	
+005b9641	EQUAL	
+005bc1b0	EQUAL	
+005bedcb	DIFFERS	SYMBOL only in HEAD (mapped): $L5396 def | SYMBOL only in new: $L5397 def | OBJEQ_RENAME FAIL (0 map lines, 56 sections, 68 symbols)
+005ca68e	EQUAL	
+005cda50	DIFFERS	SYMBOL only in HEAD (mapped): $L7825 def | SYMBOL only in HEAD (mapped): $L7878 def | SYMBOL only in new: $L7827 def | SYMBOL only in new: $L7880 def
+006286f0	DIFFERS	SYMBOL only in HEAD (mapped): $L11828 def | SYMBOL only in HEAD (mapped): $L11881 def | SYMBOL only in new: $L11834 def | SYMBOL only in new: $L11887 def
+00629060	DIFFERS	SYMBOL only in HEAD (mapped): $L11017 def | SYMBOL only in HEAD (mapped): $L11070 def | SYMBOL only in HEAD (mapped): $L11154 def | SYMBOL only in HEAD (mapped): $L11238 def
+0062b5b0	DIFFERS	SYMBOL only in HEAD (mapped): $L10418 def | SYMBOL only in HEAD (mapped): $L10471 def | SYMBOL only in HEAD (mapped): $L10555 def | SYMBOL only in HEAD (mapped): $L10639 def
+0064b8b3	DIFFERS	SYMBOL only in HEAD (mapped): $L13023 def | SYMBOL only in HEAD (mapped): $L13076 def | SYMBOL only in new: $L13033 def | SYMBOL only in new: $L13086 def
+0064bfba	EQUAL	
+006666a0	DIFFERS	SYMBOL only in HEAD (mapped): $L9029 def | SYMBOL only in HEAD (mapped): $L9082 def | SYMBOL only in HEAD (mapped): $L9166 def | SYMBOL only in HEAD (mapped): $L9250 def
+00667310	DIFFERS	SYMBOL only in HEAD (mapped): $L6491 def | SYMBOL only in HEAD (mapped): $L6544 def | SYMBOL only in HEAD (mapped): $L6628 def | SYMBOL only in HEAD (mapped): $L6712 def
+00667d30	DIFFERS	SYMBOL only in HEAD (mapped): $L8635 def | SYMBOL only in HEAD (mapped): $L8688 def | SYMBOL only in new: $L8641 def | SYMBOL only in new: $L8694 def
+00683c10	DIFFERS	SYMBOL only in HEAD (mapped): $L10024 def | SYMBOL only in HEAD (mapped): $L10108 def | SYMBOL only in HEAD (mapped): $L9551 def | SYMBOL only in HEAD (mapped): $L9604 def
+0068dd00	DIFFERS	SYMBOL only in HEAD (mapped): $L10000 def | SYMBOL only in HEAD (mapped): $L10084 def | SYMBOL only in HEAD (mapped): $L9359 def | SYMBOL only in HEAD (mapped): $L9412 def
+0069a2a0	DIFFERS	SYMBOL only in HEAD (mapped): $L8251 def | SYMBOL only in HEAD (mapped): $L8304 def | SYMBOL only in HEAD (mapped): $L8388 def | SYMBOL only in HEAD (mapped): $L8472 def
+0069dea0	EQUAL	
+0069df80	EQUAL	
+0069e2e0	DIFFERS	SYMBOL only in HEAD (mapped): $L5869 def | SYMBOL only in HEAD (mapped): $L5922 def | SYMBOL only in HEAD (mapped): $L6006 def | SYMBOL only in new: $L5900 def
+0069e3d0	EQUAL	
+0069e460	EQUAL	
+0069e5d0	EQUAL	
+0069e6e0	EQUAL	
+0069e730	EQUAL	
+0069fce0	DIFFERS	SYMBOL only in HEAD (mapped): $L3907 def | SYMBOL only in HEAD (mapped): $L3960 def | SYMBOL only in new: $L3908 def | SYMBOL only in new: $L3961 def
+006a02b0	DIFFERS	SYMBOL only in HEAD (mapped): $L6724 def | SYMBOL only in HEAD (mapped): $L6923 def | SYMBOL only in HEAD (mapped): $L7109 def | SYMBOL only in HEAD (mapped): $L7193 def
+006aca30	DIFFERS	SYMBOL only in HEAD (mapped): $L10022 def | SYMBOL only in HEAD (mapped): $L14082 def | SYMBOL only in HEAD (mapped): $L8961 def | SYMBOL only in HEAD (mapped): $L9014 def
+006ca7f0	EQUAL	
+006d5d30	DIFFERS	SYMBOL only in HEAD (mapped): $L10445 def | SYMBOL only in HEAD (mapped): $L10538 def | SYMBOL only in new: $L10495 def | SYMBOL only in new: $L10588 def
+006ddd30	DIFFERS	SYMBOL only in HEAD (mapped): $L13407 def | SYMBOL only in HEAD (mapped): $L13460 def | SYMBOL only in HEAD (mapped): $L13544 def | SYMBOL only in new: $L13408 def
+006de080	DIFFERS	SYMBOL only in HEAD (mapped): $L12413 def | SYMBOL only in HEAD (mapped): $L12466 def | SYMBOL only in HEAD (mapped): $L12550 def | SYMBOL only in HEAD (mapped): $L12634 def
+006de280	DIFFERS	SYMBOL only in HEAD (mapped): $L11843 def | SYMBOL only in HEAD (mapped): $L11896 def | SYMBOL only in HEAD (mapped): $L11980 def | SYMBOL only in HEAD (mapped): $L12064 def
+006de8b0	EQUAL	
+006de8c0	DIFFERS	SYMBOL only in HEAD (mapped): $L10078 def | SYMBOL only in HEAD (mapped): $L10162 def | SYMBOL only in HEAD (mapped): $L10246 def | SYMBOL only in HEAD (mapped): $L9605 def
+006deee0	DIFFERS	SYMBOL only in HEAD (mapped): $L9661 def | SYMBOL only in HEAD (mapped): $L9714 def | SYMBOL only in HEAD (mapped): $L9798 def | SYMBOL only in HEAD (mapped): $L9882 def
+006df860	EQUAL	
+006dfa20	EQUAL	
+006fe660	EQUAL	
+00700780	DIFFERS	SYMBOL only in HEAD (mapped): $L4254 def | SYMBOL only in HEAD (mapped): $L4307 def | SYMBOL only in new: $L4261 def | SYMBOL only in new: $L4314 def
+007008c0	DIFFERS	SYMBOL only in HEAD (mapped): $L4382 def | SYMBOL only in HEAD (mapped): $L4435 def | SYMBOL only in new: $L4389 def | SYMBOL only in new: $L4442 def
+00700ae0	DIFFERS	SYMBOL only in HEAD (mapped): $L8397 def | SYMBOL only in HEAD (mapped): $L8462 def | SYMBOL only in HEAD (mapped): $L8655 def | SYMBOL only in HEAD (mapped): $L8739 def
+00701010	DIFFERS	SYMBOL only in HEAD (mapped): $L14031 def | SYMBOL only in HEAD (mapped): $L14099 def | SYMBOL only in HEAD (mapped): $L14207 def | SYMBOL only in HEAD (mapped): $L14291 def
+00701590	DIFFERS	SYMBOL only in HEAD (mapped): $L11886 def | SYMBOL only in HEAD (mapped): $L11954 def | SYMBOL only in HEAD (mapped): $L12160 def | SYMBOL only in HEAD (mapped): $L12244 def
+007039a0	DIFFERS	SYMBOL only in HEAD (mapped): $L10083 def | SYMBOL only in HEAD (mapped): $L10167 def | SYMBOL only in HEAD (mapped): $L10251 def | SYMBOL only in HEAD (mapped): $L10335 def
+0070b3c0	EQUAL	
+0070b3d0	EQUAL	
+0070b440	EQUAL	
+0070b450	EQUAL	
+0070b460	EQUAL	
+0070b470	EQUAL	
+0070b480	EQUAL	
+0070b4d0	EQUAL	
+00713740	DIFFERS	SYMBOL only in HEAD (mapped): $L5615 def | SYMBOL only in HEAD (mapped): $L5668 def | SYMBOL only in new: $L5618 def | SYMBOL only in new: $L5671 def
+0071c120	DIFFERS	SYMBOL only in HEAD (mapped): $L11842 def | SYMBOL only in HEAD (mapped): $L11963 def | SYMBOL only in new: $L11847 def | SYMBOL only in new: $L11968 def
+0071c2d0	EQUAL	
+0071c360	EQUAL	
+0071c790	EQUAL	
+0071c7c0	DIFFERS	SYMBOL only in HEAD (mapped): $L8710 def | SYMBOL only in HEAD (mapped): $L8776 def | SYMBOL only in new: $L8715 def | SYMBOL only in new: $L8781 def
+0071c9f0	EQUAL	
+0071cf70	DIFFERS	SYMBOL only in HEAD (mapped): $L11842 def | SYMBOL only in HEAD (mapped): $L11963 def | SYMBOL only in new: $L11847 def | SYMBOL only in new: $L11968 def
+0071d020	EQUAL	
+0071d3b0	DIFFERS	SYMBOL only in HEAD (mapped): $L11842 def | SYMBOL only in HEAD (mapped): $L11963 def | SYMBOL only in new: $L11847 def | SYMBOL only in new: $L11968 def
+0071d7c0	EQUAL	
+0071d940	EQUAL	
+0071da70	EQUAL	
+0071dbd0	DIFFERS	SYMBOL only in HEAD (mapped): $L11842 def | SYMBOL only in HEAD (mapped): $L11963 def | SYMBOL only in new: $L11847 def | SYMBOL only in new: $L11968 def
+0071dd50	EQUAL	
+0071de20	EQUAL	
+0071de80	DIFFERS	SYMBOL only in HEAD (mapped): $L11841 def | SYMBOL only in HEAD (mapped): $L11962 def | SYMBOL only in new: $L11846 def | SYMBOL only in new: $L11967 def
+0071f5e0	EQUAL	
+0071fcf0	EQUAL	
+0071ff00	EQUAL	
+00720270	EQUAL	
+00720310	EQUAL	
+00720610	EQUAL	
+00720710	EQUAL	
+00720cb0	EQUAL	
+00721060	EQUAL	
+00721600	EQUAL	
+00721960	EQUAL	
+00721a50	EQUAL	
+00721d30	EQUAL	
+00722270	EQUAL	
+007222b0	EQUAL	
+007222f0	EQUAL	
+007223a0	EQUAL	
+007235e0	EQUAL	
+007236a0	EQUAL	
+007236c0	EQUAL	
+007236e0	EQUAL	
+00723730	EQUAL	
+00723750	EQUAL	
+00723a10	EQUAL	
+00723a60	EQUAL	
+00723b30	EQUAL	
+00723b90	EQUAL	
+00723c00	EQUAL	
+00723e50	EQUAL	
+00724240	EQUAL	
+007243c0	EQUAL	
+00724630	DIFFERS	SYMBOL only in HEAD (mapped): $L6866 def | SYMBOL only in HEAD (mapped): $L6919 def | SYMBOL only in HEAD (mapped): $L7003 def | SYMBOL only in new: $L6915 def
+00724ba0	EQUAL	
+00724bb0	EQUAL	
+00724bc0	EQUAL	
+00724bd0	EQUAL	
+00724be0	EQUAL	
+00724bf0	EQUAL	
+00724c00	EQUAL	
+00724c10	EQUAL	
+00724c30	EQUAL	
+00724c40	EQUAL	
+00724c50	EQUAL	
+00724c70	EQUAL	
+00724c80	EQUAL	
+00724c90	EQUAL	
+00724ca0	EQUAL	
+00724cb0	EQUAL	
+00724cc0	EQUAL	
+00724cd0	EQUAL	
+00724ce0	EQUAL	
+00724cf0	EQUAL	
+00724d00	EQUAL	
+00724d20	EQUAL	
+00724d30	EQUAL	
+00725000	EQUAL	
+00725250	EQUAL	
+007254b0	EQUAL	
+00725500	DIFFERS	SYMBOL only in HEAD (mapped): $L5154 def | SYMBOL only in HEAD (mapped): $L5207 def | SYMBOL only in new: $L5231 def | SYMBOL only in new: $L5284 def
+00725c40	DIFFERS	SYMBOL only in HEAD (mapped): $L5177 def | SYMBOL only in HEAD (mapped): $L5256 def | SYMBOL only in new: $L5248 def | SYMBOL only in new: $L5327 def
+00725e60	EQUAL	
+00726980	EQUAL	
+00726ce0	EQUAL	
+00727100	EQUAL	
+00727110	EQUAL	
+00727120	EQUAL	
+007275b0	EQUAL	
+007280c0	DIFFERS	SYMBOL only in HEAD (mapped): $L10140 def | SYMBOL only in HEAD (mapped): $L10260 def | SYMBOL only in HEAD (mapped): $L10384 def | SYMBOL only in new: $L10145 def
+007283f0	EQUAL	
+007284f0	EQUAL	
+0072a610	EQUAL	
+0072a710	EQUAL	
+0072b160	EQUAL	
+0072e7f0	EQUAL	
+0072eb40	DIFFERS	SYMBOL only in HEAD (mapped): $L6429 def | SYMBOL only in HEAD (mapped): $L6482 def | SYMBOL only in HEAD (mapped): $L6566 def | SYMBOL only in new: $L6438 def
+0072ef40	EQUAL	
+00730580	EQUAL	
+007305a0	EQUAL	
+00730630	DIFFERS	SYMBOL only in HEAD (mapped): ?BulletTimeFrameUpdate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?FrameUpdate@CTCBase@@UAEXXZ und | SYMBOL only in HEAD (mapped): ?HasFrameUpdate@CTCBase@@UBE_NXZ und | SYMBOL only in HEAD (mapped): ?IsComponentSerialisable@CTCBase@@UBE_NXZ und
+00730a00	DIFFERS	SYMBOL only in HEAD (mapped): $L5197 def | SYMBOL only in HEAD (mapped): $L5250 def | SYMBOL only in HEAD (mapped): $L5334 def | SYMBOL only in new: $L5208 def
+007310c0	EQUAL	
+00731170	EQUAL	
+007312c0	EQUAL	
+007312e0	EQUAL	
+007312f0	EQUAL	
+00731300	EQUAL	
+00731330	EQUAL	
+0074c130	DIFFERS	SYMBOL only in HEAD (mapped): $L11380 def | SYMBOL only in HEAD (mapped): $L11478 def | SYMBOL only in new: $L11395 def | SYMBOL only in new: $L11493 def
+0074e080	EQUAL	
+0074e140	EQUAL	
+0074e240	EQUAL	
+0074e6e0	EQUAL	
+0074e860	DIFFERS	SYMBOL only in HEAD (mapped): $L6810 def | SYMBOL only in HEAD (mapped): $L6863 def | SYMBOL only in HEAD (mapped): $L6947 def | SYMBOL only in new: $L6822 def
+0074ec50	DIFFERS	SYMBOL only in HEAD (mapped): $L7877 def | SYMBOL only in HEAD (mapped): $L8057 def | SYMBOL only in HEAD (mapped): $L8368 def | SYMBOL only in HEAD (mapped): $L8452 def
+0074fca0	EQUAL	
+0074fcb0	EQUAL	
+00750010	EQUAL	
+00753b40	DIFFERS	SYMBOL only in HEAD (mapped): $L6423 def | SYMBOL only in HEAD (mapped): $L6487 def | SYMBOL only in new: $L6426 def | SYMBOL only in new: $L6490 def
+0075c280	EQUAL	
+0075c420	EQUAL	
+0075c4f0	EQUAL	
+0075c5f0	EQUAL	
+0075c9b0	EQUAL	
+0075cfe0	EQUAL	
+0075d0a0	EQUAL	
+0075d140	EQUAL	
+0075d580	EQUAL	
+0075d8b0	EQUAL	
+0075d940	DIFFERS	SYMBOL only in HEAD (mapped): $L7835 def | SYMBOL only in HEAD (mapped): $L7888 def | SYMBOL only in HEAD (mapped): $L7972 def | SYMBOL only in new: $L7850 def
+0075daa0	DIFFERS	SYMBOL only in HEAD (mapped): $L7836 def | SYMBOL only in HEAD (mapped): $L7889 def | SYMBOL only in HEAD (mapped): $L7973 def | SYMBOL only in new: $L7851 def
+0075dcf0	EQUAL	
+0075ddf0	EQUAL	
+0075edd0	EQUAL	
+0075edf0	EQUAL	
+0075fbd0	EQUAL	
+0075fbf0	EQUAL	
+00766d70	EQUAL	
+0076e6a0	DIFFERS	SYMBOL only in HEAD (mapped): $L11741 def | SYMBOL only in HEAD (mapped): $L11794 def | SYMBOL only in new: $L11744 def | SYMBOL only in new: $L11797 def
+0076efa0	DIFFERS	SYMBOL only in HEAD (mapped): $L11817 def | SYMBOL only in HEAD (mapped): $L11943 def | SYMBOL only in new: $L11850 def | SYMBOL only in new: $L11976 def
+00771100	EQUAL	
+007712f0	EQUAL	
+00771510	EQUAL	
+00771a40	EQUAL	
+007891ef	EQUAL	
+0078bed0	EQUAL	
+0078bee0	EQUAL	
+0078bef0	EQUAL	
+0078bf00	EQUAL	
+0078c150	EQUAL	
+0078c210	DIFFERS	SYMBOL only in HEAD (mapped): $L8690 def | SYMBOL only in HEAD (mapped): $L8787 def | SYMBOL only in HEAD (mapped): $L8934 def | SYMBOL only in HEAD (mapped): $L9018 def
+0078c900	DIFFERS	SYMBOL only in HEAD (mapped): $L10365 def | SYMBOL only in HEAD (mapped): $L10418 def | SYMBOL only in HEAD (mapped): $L11562 def | SYMBOL only in HEAD (mapped): $L8918 def
+0078cd80	DIFFERS	SYMBOL only in HEAD (mapped): $L12512 def | SYMBOL only in HEAD (mapped): $L12515 def | SYMBOL only in HEAD (mapped): $L12518 def | SYMBOL only in HEAD (mapped): $L12521 def
+0078d210	EQUAL	
+0078d250	DIFFERS	SYMBOL only in HEAD (mapped): $L12282 def | SYMBOL only in HEAD (mapped): $L12458 def | SYMBOL only in new: $L12348 def | SYMBOL only in new: $L12524 def
+0078dad0	EQUAL	
+0078fd60	DIFFERS	SYMBOL only in HEAD (mapped): $L20516 def | SYMBOL only in HEAD (mapped): $L21105 def | SYMBOL only in HEAD (mapped): $L22399 def | SYMBOL only in HEAD (mapped): $L22750 def
+007934f0	DIFFERS	SYMBOL only in HEAD (mapped): $L20517 def | SYMBOL only in HEAD (mapped): $L21106 def | SYMBOL only in HEAD (mapped): $L22400 def | SYMBOL only in HEAD (mapped): $L22751 def
+00795300	DIFFERS	SYMBOL only in HEAD (mapped): $L20611 def | SYMBOL only in HEAD (mapped): $L21200 def | SYMBOL only in HEAD (mapped): $L21654 def | SYMBOL only in HEAD (mapped): $L22609 def
+007978c0	EQUAL	
+00798330	DIFFERS	SYMBOL only in HEAD (mapped): $L20612 def | SYMBOL only in HEAD (mapped): $L21201 def | SYMBOL only in HEAD (mapped): $L21655 def | SYMBOL only in HEAD (mapped): $L22610 def
+0079c640	EQUAL	
+0079c740	EQUAL	
+0079c750	EQUAL	
+0079c880	EQUAL	
+0079cc80	DIFFERS	SYMBOL only in HEAD (mapped): $L7224 def | SYMBOL only in HEAD (mapped): $L7277 def | SYMBOL only in HEAD (mapped): $L7361 def | SYMBOL only in new: $L7230 def
+0079ce80	DIFFERS	SYMBOL only in HEAD (mapped): $L3924 def | SYMBOL only in HEAD (mapped): $L3977 def | SYMBOL only in HEAD (mapped): $L4061 def | SYMBOL only in new: $L3930 def
+0079cf30	DIFFERS	SYMBOL only in HEAD (mapped): $L5390 def | SYMBOL only in HEAD (mapped): $L5443 def | SYMBOL only in HEAD (mapped): $L5527 def | SYMBOL only in new: $L5396 def
+0079d360	DIFFERS	SYMBOL only in HEAD (mapped): $L13532 def | SYMBOL only in HEAD (mapped): $L13646 def | SYMBOL only in HEAD (mapped): $L13900 def | SYMBOL only in HEAD (mapped): $L13984 def
+0079d7c0	EQUAL	
+0079d7d0	EQUAL	
+0079d7e0	DIFFERS	SYMBOL only in HEAD (mapped): $L11246 def | SYMBOL only in HEAD (mapped): $L11360 def | SYMBOL only in HEAD (mapped): $L11444 def | SYMBOL only in new: $L11252 def
+0079dc60	EQUAL	
+0079dc80	EQUAL	

@@ -1,6 +1,6 @@
 #!/bin/bash
 # handover.sh KIT : (NE4) the builder's checks after PRECHECK_PASS and kit_tests, on the objects the builder kept in <kit>/_work/obj. Changes no tool and no tree file. Log: <kit>/logs/newself_scan.log
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1
 T=$W/tools/decomp_pipeline/linux_lane/lane_tools; k=$1; K=$KITS/$k; O=$K/_work/obj; D=$L/ho_$k; rm -rf "$D"; mkdir -p $D/own_head
 rows=$(cat $K/rows.txt | tr -d '\r'); n=0
 for a in $rows; do mkdir -p $D/lv/${a:0:2}/${a:2:2}/$a; cp $O/$a.new.obj $D/lv/${a:0:2}/${a:2:2}/$a/$a.obj && cp $O/$a.head.obj $D/own_head/$a.obj && n=$((n+1)); done; echo "objects: $n of $(wc -w <<<"$rows")"

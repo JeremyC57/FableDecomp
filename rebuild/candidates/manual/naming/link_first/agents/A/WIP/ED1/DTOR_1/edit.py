@@ -20,25 +20,10 @@ for l in open(K+'/dtors.tsv'):
     else: s=s[:j].rstrip()+' public: virtual ~%s(); '%c+s[j:]
     if a=='00778ae0': s=sub(s,'CTCBase(CThing&); CThing* ParentThing;','CTCBase(CThing&); virtual ~CTCBase(); CThing* ParentThing;')
     if a=='00a5b710':
-        s=sub(s,'''struct CByteArray {                             // retail CArray<unsigned char>: {first, last} + capacity
-    unsigned char* m_pFirst;
-    unsigned char* m_pLast;
-    CByteArray() : m_pFirst(0), m_pLast(0) { }
-};
-'''.replace('\n',nl),'''struct CByteArrayRange {                        // retail CArray<unsigned char>: {first, last} ...
-    unsigned char* m_pFirst;
-    unsigned char* m_pLast;
-    CByteArrayRange() : m_pFirst(0), m_pLast(0) { }
-};
-
-struct CByteArrayEnd {                          // ... + the end-of-storage word, its own inline-constructed part
-    unsigned char* m_pEnd;
-    CByteArrayEnd() : m_pEnd(0) { }
-};
-
-struct CByteArray : CByteArrayRange {           // as in the landed copy constructor 0x00A5B760
-    CByteArrayEnd m_end;
-};
-'''.replace('\n',nl))
-        s=sub(s,'    long            DataBufferCapacity;         // +0x14'+nl,''); s=sub(s,'DataBuffer(), DataBufferCapacity(0), Pathname()','DataBuffer(), Pathname()')
+        i_=s.index('#include <stddef.h>'); s=s[:i_]+open(os.environ['KEEP']+'/DTOR_1/a5b710_tail.txt').read().replace('\n',nl)
+        s=sub(s,'+0xC DataBuffer ({first,last} zeroed by its inline constructor) and +0x14 its','+0xC DataBuffer (CArray<unsigned char>, its three words'); s=sub(s,'// capacity word (initialised separately -- see the note on the include line), +0x18 Pathname','// zeroed by the inline vector constructor), +0x18 Pathname')
+        s=sub(s,'// CCachedFile::Copy @ 0x00A5B650. Vtable','// CCachedFile::Copy @ 0x00A5B650, all from engine/CCachedFile.h. Vtable')
+        h='rebuild/include/engine/CCachedFile.h'; t=rd(h); o='    CCachedFile(long bufferSize);  '; hn='\r\n' if '\r\n' in t else '\n'
+        t=sub(t,o,open(os.environ['KEEP']+'/DTOR_1/a5b710_header.txt').read().replace('\n',hn)+o); d='    virtual ~CCachedFile() { Close(); }'; k=t.index(d); e_=t.index('\n',k)+1; assert t.count(d)==1
+        wr(h,t[:k]+hn.join(('#ifdef FABLE_RETAIL_CCACHEDFILE_DTOR_DECL_ONLY','    // Opt-in (E1_OWNDTOR_1, row 0x00A5B710): declaration only, the deleting destructor in slot 0 calls the landed 0x00826380.','    virtual ~CCachedFile();','#else',''))+t[k:e_]+'#endif'+hn+t[e_:])
     wr(f,s)

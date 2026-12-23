@@ -1,0 +1,9 @@
+#define FABLE_RETAIL_CCACHEDFILE_COPY
+#define FABLE_RETAIL_CCACHEDFILE_COPY_CTOR_INLINE
+#define FABLE_RETAIL_CCACHEDFILE_DTOR_DECL_ONLY           // ~CCachedFile 0x00826380 stays a call
+#include "engine/CCachedFile.h"
+
+CAFile* CCachedFile::Clone() const
+{
+    return new CCachedFile(*this);
+}

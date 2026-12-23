@@ -1,0 +1,7 @@
+00c0f000 1 -> 2 NOT STATED ??1CFindDriverByIndex@@UAE@XZ
+00c0f4b0 1 -> 2 NOT STATED ??_GCFindDriverByIndex@@UAEPAXI@Z
+00c0ffa0 1 -> 2 NOT STATED ??_GCStreamSoundBank@@UAEPAXI@Z
+00c1dd30 1 -> 2 NOT STATED ??_GCStreamedSample@@UAEPAXI@Z
+00c1e230 1 -> 2 NOT STATED ??_GCBufferedSample@@UAEPAXI@Z
+00c1ec40 1 -> 2 NOT STATED ??_GCSample@@UAEPAXI@Z
+BANK_CLASS_1 146 rows 6 change; 0 stated; not measured: -

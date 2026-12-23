@@ -1,0 +1,26 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00413c50	RS4 COPY	copy	caller	row_edit	?InitialiseConsoleVariables@@YIXXZ	00413c50	-
+004350d0	RS4 COPY	copy	caller	row_edit	?Init@CDisplayEngine@@QAEXXZ	004350d0	-
+004a6550	RS4 COPY	copy	caller	row_edit	?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z	004a6550	-
+004b4590	RS4 COPY	copy	caller	row_edit	??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z	004b4590	-
+004c7e90	RS4 COPY	copy	caller	row_edit	?IsUnderScriptSupervision@CThing@@QBE_NXZ	004c7e90	-
+004ff080	RS4 COPY	copy	caller	row_edit	?LoadTopologyFromFile@CWorldMap@@UAEXJV?$CCountedPointer@VCAFile@@@@AAVCASuspendableProcess@@@Z	004ff080	-
+005424b0	RS4 COPY	copy	caller	row_edit	??1CIconText@NUISystem@@UAE@XZ	005424b0	-
+00550010	RS4 COPY	copy	caller	row_edit	??_ECText@NUISystem@@W3AEPAXI@Z	00550010	-
+00550020	RS4 COPY	copy	caller	row_edit	??_ECText@NUISystem@@WBI@AEPAXI@Z	00550020	-
+00664490	RS4 COPY	copy	caller	row_edit	?AddQueuedAction@CThingCreatureBase@@QAEXABVCCreatureActionBase@@@Z	00664490	-
+00697c60	RS4 COPY	copy	caller	row_edit	?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ	00697c60	-
+006faa90	RS4 COPY	copy	caller	row_edit	?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z	006faa90	-
+00717710	RS4 COPY	copy	caller	row_edit	?OnActivate@CActionTalkBase@NTCScriptedControl@@UAEXXZ	00717710	-
+0072a090	RS4 COPY	copy	caller	row_edit	?GlobalUpdate@CTCActionUseScriptedHook@@UAEX_N@Z	0072a090	-
+00786700	RS4 COPY	copy	caller	row_edit	?CalculateSkeletalMorph@CTCSkeletalMorph@@ABEXXZ	00786700	-
+007a1b20	RS4 COPY	copy	caller	row_edit	?FrameUpdate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@PAK@Z	007a1b20	-
+007a9b10	RS4 COPY	copy	caller	row_edit	?ResetCameraOnStick@CTCAssassinRush@@AAEXXZ	007a9b10	-
+008320c0	RS4 COPY	copy	caller	row_edit	??1CThingAICreature@@UAE@XZ	008320c0	-
+0084dc10	RS4 COPY	copy	caller	row_edit	?FrameUpdate@CBase@NCameraModes@@QAEXXZ	0084dc10	-
+008af6e0	RS4 COPY	copy	caller	row_edit	?CanSaySpeech@CombatDialogueManager@@QBE_NAAVCThingCreatureBase@@K@Z	008af6e0	-
+009130d0	RS4 COPY	copy	caller	row_edit	?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z	009130d0	-
+00951430	RS4 COPY	copy	caller	row_edit	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ	00951430	-
+00952890	RS4 COPY	copy	caller	row_edit	?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ	00952890	-
+00969ae0	RS4 COPY	copy	caller	row_edit	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ	00969ae0	-
+0097dcb0	RS4 COPY	copy	caller	row_edit	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z	0097dcb0	-

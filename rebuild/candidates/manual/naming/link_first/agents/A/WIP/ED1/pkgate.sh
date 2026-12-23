@@ -1,7 +1,7 @@
 #!/bin/bash
 # pkgate.sh KIT : gate step 5 (pk_all, the pick-any copies) as land_check.sh judges it: that step's own text, run on the objects handover.sh left in $L/ho_KIT, in a view of
 # the worktree whose reloc_bindings.tsv, self_symbols.tsv and nohome_copies.tsv are as the kit leaves them (its steps 3 and 3n). Changes no tree file. Last line: PKGATE KIT PASS / STOP.
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; k=$1; NR=$KITS/$k; HO=$L/ho_$k; cd $W
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1; k=$1; NR=$KITS/$k; HO=$L/ho_$k; cd $W
 [ -d $HO/lv ] || { echo "PKGATE $k STOP: no objects in $HO"; exit 1; }
 X=$(mktemp -d $L/pkw.XXXX); V=$X/tree; mkdir -p $V/rebuild/oracles $X/l; ln -s $HO/lv $X/l/lv; ln -s $HO/own_head $X/l/own_head
 for p in $(ls -A | grep -vxE 'rebuild|\.git'); do ln -s "$W/$p" "$V/$p"; done; for p in $(ls rebuild | grep -vx oracles); do ln -s "$W/rebuild/$p" "$V/rebuild/$p"; done

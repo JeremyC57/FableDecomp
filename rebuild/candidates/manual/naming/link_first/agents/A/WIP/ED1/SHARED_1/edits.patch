@@ -1,27 +1,8 @@
-diff --git a/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp b/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
-index 6597fd39ab..54fdf9359e 100644
---- a/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
-+++ b/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
-@@ -1,10 +1,11 @@
--class CLandscapeBackgroundPatch;
--// Leaf: `vector_deleting_destructor'
-+// Leaf: ?ScalarDeletingDestructor_004133a0@@YIPAXPAXHI@Z
-+// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.
-+//   It calls ~CCharString on this: the class itself and every class whose first member is a CCharString compile alike, so the class stays open.
- class CCharString { public:
-     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
- };
- 
--void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int /*edx_pad*/, unsigned int flags)
-+void* __fastcall ScalarDeletingDestructor_004133a0(void* self, int /*edx_pad*/, unsigned int flags)
- {
-     ((CCharString*)self)->~CCharString();
-     if (flags & 1) {
 diff --git a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp
-index b6a64116ba..3eebc16377 100644
+index b6a64116ba..0476766a1d 100644
 --- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp
 +++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40.cpp
-@@ -1,10 +1,11 @@
+@@ -1,13 +1,14 @@
 -class CLandscapeBackgroundPatch { public: void* vftable; };
 -// Leaf: `vector_deleting_destructor'
 +// Leaf: ?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z
@@ -35,12 +16,16 @@ index b6a64116ba..3eebc16377 100644
 +void* __fastcall ScalarDeletingDestructor_0043dd40(void* self, int edx_dummy, unsigned int flags)
  {
      (void)edx_dummy;
-     ((CWideString*)self)->~CWideString();
+-    ((CWideString*)self)->~CWideString();
++    ((CWideString*)self)->CWideString::~CWideString();
+     if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp
-index 81861788a4..6d50ba4a28 100644
+index 81861788a4..b3797f395e 100644
 --- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp
 +++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f960.cpp
-@@ -1,11 +1,13 @@
+@@ -1,12 +1,14 @@
  // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
 -// Leaf: `vector_deleting_destructor'
 +// Leaf: ?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z
@@ -53,15 +38,18 @@ index 81861788a4..6d50ba4a28 100644
 +struct T {  void* ScalarDeletingDestructor_0043f960(unsigned flags); };
  void __cdecl operator delete(void* p);
 -void* T::VecDel(unsigned flags) {
+-    ((CWideString*)this)->~CWideString();
 +void* T::ScalarDeletingDestructor_0043f960(unsigned flags) {
-     ((CWideString*)this)->~CWideString();
++    ((CWideString*)this)->CWideString::~CWideString();
      if (flags & 1) ::operator delete(this);
      return this;
+ }
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp
-index d43b54e094..84db93a604 100644
+index d43b54e094..ed565cc2e5 100644
 --- a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp
 +++ b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp
-@@ -1,20 +1,12 @@
+@@ -1,23 +1,15 @@
  #pragma optimize("s",on)
 -// Leaf: `vector_deleting_destructor'
 -struct CInner { int a; };
@@ -85,12 +73,16 @@ index d43b54e094..84db93a604 100644
 +void* __fastcall ScalarDeletingDestructor_004509f8(void* self, int edx, unsigned int flags)
  {
      (void)edx;
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
+     if (flags & 1) {
+         operator delete(self);
+     }
 diff --git a/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp b/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
-index 5b944da7f7..3897552e21 100644
+index 5b944da7f7..731e8c1762 100644
 --- a/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
 +++ b/rebuild/src/compiled/00/48/CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
-@@ -1,13 +1,15 @@
+@@ -1,14 +1,16 @@
  #pragma optimize("s",on)
 -// Leaf: `vector_deleting_destructor'
 +// Leaf: ?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z
@@ -105,15 +97,18 @@ index 5b944da7f7..3897552e21 100644
 +struct T {  void* ScalarDeletingDestructor_004852d1(unsigned flags); };
  void operator delete(void*);
 -void* T::VecDel(unsigned flags) {
+-    ((CWideString*)this)->~CWideString();
 +void* T::ScalarDeletingDestructor_004852d1(unsigned flags) {
-     ((CWideString*)this)->~CWideString();
++    ((CWideString*)this)->CWideString::~CWideString();
      if (flags & 1) operator delete(this);
      return this;
+ }
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp
-index 90b17a6d92..3238222a44 100644
+index 90b17a6d92..9011535026 100644
 --- a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp
 +++ b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b75e0.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -130,13 +125,16 @@ index 90b17a6d92..3238222a44 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_004b75e0(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp
-index 90b17a6d92..df49d501ad 100644
+index 90b17a6d92..6f8eb3b591 100644
 --- a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp
 +++ b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b77e0.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -153,13 +151,16 @@ index 90b17a6d92..df49d501ad 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_004b77e0(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp b/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
-index 5b944da7f7..6bfdc13da0 100644
+index 5b944da7f7..917caba4a8 100644
 --- a/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
 +++ b/rebuild/src/compiled/00/5d/CLandscapeBackgroundPatch_vectordeletingdestructor_005d8135.cpp
-@@ -1,13 +1,15 @@
+@@ -1,14 +1,16 @@
  #pragma optimize("s",on)
 -// Leaf: `vector_deleting_destructor'
 +// Leaf: ?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z
@@ -174,10 +175,13 @@ index 5b944da7f7..6bfdc13da0 100644
 +struct T {  void* ScalarDeletingDestructor_005d8135(unsigned flags); };
  void operator delete(void*);
 -void* T::VecDel(unsigned flags) {
+-    ((CWideString*)this)->~CWideString();
 +void* T::ScalarDeletingDestructor_005d8135(unsigned flags) {
-     ((CWideString*)this)->~CWideString();
++    ((CWideString*)this)->CWideString::~CWideString();
      if (flags & 1) operator delete(this);
      return this;
+ }
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp b/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
 index 9902834d51..5e7bfc106d 100644
 --- a/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
@@ -219,10 +223,10 @@ index 9902834d51..5e7bfc106d 100644
 +template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted**);
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp b/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp
-index 90b17a6d92..eedeb74a54 100644
+index 90b17a6d92..5200d78e87 100644
 --- a/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp
 +++ b/rebuild/src/compiled/00/6f/CLandscapeBackgroundPatch_vectordeletingdestructor_006f8fa0.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -239,13 +243,16 @@ index 90b17a6d92..eedeb74a54 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_006f8fa0(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp b/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp
-index 90b17a6d92..0be939eead 100644
+index 90b17a6d92..7c53c917ca 100644
 --- a/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp
 +++ b/rebuild/src/compiled/00/73/CLandscapeBackgroundPatch_vectordeletingdestructor_0073d7a0.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -262,8 +269,11 @@ index 90b17a6d92..0be939eead 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_0073d7a0(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp b/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
 index 185cb5b18e..1af25e4bd1 100644
 --- a/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
@@ -373,10 +383,10 @@ index 36ff707328..8b60d9875b 100644
 +typedef std::list<CIntelligentPointer<const CThing> >::const_iterator EnemyConstIterator;
 +template EnemyConstIterator __fastcall std::find<EnemyConstIterator, const CThing*>(EnemyConstIterator, EnemyConstIterator, const CThing* const&);
 diff --git a/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp b/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp
-index 90b17a6d92..8325ef83fc 100644
+index 90b17a6d92..0406c4b23b 100644
 --- a/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp
 +++ b/rebuild/src/compiled/00/77/CLandscapeBackgroundPatch_vectordeletingdestructor_0077e0a0.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -393,8 +403,11 @@ index 90b17a6d92..8325ef83fc 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_0077e0a0(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp b/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp
 index c0f1ee687b..d99479947e 100644
 --- a/rebuild/src/compiled/00/85/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00850780.cpp
@@ -646,10 +659,10 @@ index cb48361ff3..f0f6ce3f1f 100644
 +}
 +}
 diff --git a/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp b/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp
-index 90b17a6d92..7a8c5d8992 100644
+index 90b17a6d92..c2c45b3ae9 100644
 --- a/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp
 +++ b/rebuild/src/compiled/00/9a/CLandscapeBackgroundPatch_vectordeletingdestructor_009a9940.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -666,8 +679,11 @@ index 90b17a6d92..7a8c5d8992 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_009a9940(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp b/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp
 index 0faa057531..097d62c08a 100644
 --- a/rebuild/src/compiled/00/9e/global_GFXToY_009e23f0.cpp
@@ -707,10 +723,10 @@ index 0faa057531..097d62c08a 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp b/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp
-index 90b17a6d92..a5d4c67a59 100644
+index 90b17a6d92..05905670d4 100644
 --- a/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp
 +++ b/rebuild/src/compiled/00/a3/CLandscapeBackgroundPatch_vectordeletingdestructor_00a3f730.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -727,13 +743,16 @@ index 90b17a6d92..a5d4c67a59 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_00a3f730(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
-index 81861788a4..443bbe10f6 100644
+index 81861788a4..661fafc618 100644
 --- a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
 +++ b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a606f0.cpp
-@@ -1,11 +1,13 @@
+@@ -1,12 +1,14 @@
  // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
 -// Leaf: `vector_deleting_destructor'
 +// Leaf: ?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z
@@ -746,15 +765,18 @@ index 81861788a4..443bbe10f6 100644
 +struct T {  void* ScalarDeletingDestructor_00a606f0(unsigned flags); };
  void __cdecl operator delete(void* p);
 -void* T::VecDel(unsigned flags) {
+-    ((CWideString*)this)->~CWideString();
 +void* T::ScalarDeletingDestructor_00a606f0(unsigned flags) {
-     ((CWideString*)this)->~CWideString();
++    ((CWideString*)this)->CWideString::~CWideString();
      if (flags & 1) ::operator delete(this);
      return this;
+ }
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp
-index 90b17a6d92..16e278ee56 100644
+index 90b17a6d92..38e3492d20 100644
 --- a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp
 +++ b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e570.cpp
-@@ -1,14 +1,12 @@
+@@ -1,16 +1,14 @@
 -class CLandscapeBackgroundPatch { public:
 -// Leaf: `vector_deleting_destructor'
 -    void* vftable;
@@ -771,13 +793,16 @@ index 90b17a6d92..16e278ee56 100644
 -void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_00a6e570(void* self, int edx_unused, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
+         operator delete(self);
+     return self;
 diff --git a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp
-index 076da62c23..8bcbf66e9f 100644
+index 076da62c23..43c824d2f5 100644
 --- a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp
 +++ b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cd22a4.cpp
-@@ -1,9 +1,11 @@
+@@ -1,11 +1,13 @@
  #pragma optimize("s", on)
 -// Leaf: `vector_deleting_destructor'
 +// Leaf: ?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z
@@ -789,63 +814,11 @@ index 076da62c23..8bcbf66e9f 100644
 -void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
 +void* __fastcall ScalarDeletingDestructor_00cd22a4(void* self, int, unsigned int flags)
  {
-     ((CCharString*)self)->~CCharString();
+-    ((CCharString*)self)->~CCharString();
++    ((CCharString*)self)->CCharString::~CCharString();
      if (flags & 1)
-diff --git a/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp b/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp
-index 150756c30b..16106f85f5 100644
---- a/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp
-+++ b/rebuild/tests/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0_test.cpp
-@@ -1,30 +1,23 @@
-+// Behaviour test for 0x004133A0, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
-+#include "../src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp"
- #include <cstdio>
--class CLandscapeBackgroundPatch { public: int x; };
--static int g_dtor_called = 0;
--static int g_delete_called = 0;
--extern "C" void __fastcall CLandscapeBackgroundPatch_dtor(CLandscapeBackgroundPatch* self) { g_dtor_called++; (void)self; }
--extern "C" void operator_delete_stub(void* p) { g_delete_called++; (void)p; }
--
--void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int, unsigned int flags)
-+#include <cstdlib>
-+static int g_destroyed = 0, g_freed = 0;
-+static void* g_destroyedAt = 0;
-+static void* g_freedAt = 0;
-+static void* g_watched = 0;
-+CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
-+void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
-+static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_004133a0(object, 0, flags); }
-+int main()
- {
--    CLandscapeBackgroundPatch_dtor(self);
--    if (flags & 1) {
--        operator_delete_stub((void*)self);
--    }
--    return (void*)self;
--}
--
--int main() {
--    CLandscapeBackgroundPatch obj; obj.x = 7;
--    g_dtor_called = 0; g_delete_called = 0;
--    void* r1 = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 0);
--    if (r1 != &obj) { std::printf("FAIL ret1\n"); return 1; }
--    if (g_dtor_called != 1) { std::printf("FAIL dtor1\n"); return 1; }
--    if (g_delete_called != 0) { std::printf("FAIL del1\n"); return 1; }
--    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 1);
--    if (r2 != &obj) { std::printf("FAIL ret2\n"); return 1; }
--    if (g_dtor_called != 2) { std::printf("FAIL dtor2\n"); return 1; }
--    if (g_delete_called != 1) { std::printf("FAIL del2\n"); return 1; }
-+    long storage[2] = { 1, 2 };
-+    g_watched = storage;
-+    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004133a0 FAIL flags 0\n"); return 1; }
-+    g_destroyedAt = 0;
-+    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004133a0 FAIL flags 2\n"); return 1; }
-+    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004133a0 FAIL flags 3\n"); return 1; }
-+    if (storage[0] != 1 || storage[1] != 2) { std::printf("004133a0 FAIL storage\n"); return 1; }
-     std::printf("CLandscapeBackgroundPatch_004133a0_TEST PASS\n");
-     return 0;
--}
-\ No newline at end of file
-+}
+         operator delete(self);
+     return self;
 diff --git a/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp b/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp
 index 847710fc93..8212a23442 100644
 --- a/rebuild/tests/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043dd40_test.cpp

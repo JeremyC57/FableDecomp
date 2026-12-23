@@ -2206,8 +2206,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?IsPlayHitResponse_0085ee90@@YI_NPAUCThing_008685a0@@@Z	0085ee90	008685a0
 ?Erase@CRetailTree_erase00869bb0@@QAEXPAUnode@1@@Z	00869bb0	00869e70
 ?push_back@SEntryVector@@QAEXABUSEntry@@@Z	0086e880	0086bde0
-?__copy_backward@@YIPAUSElement16@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	0086a4a0	0086c620
-?__unguarded_linear_insert@@YIXPAUSElement16@@U1@USKeyLess@@@Z	0086a6e0	0086c620
 ?InsertionSort_0086c7b0@@YIXPAUSElement12@@0USCompare@@@Z	0086c7b0	0086cff0
 ?UnguardedInsertionSortAux_0086aea0@@YIXPAUSElement12@@00USCompare@@@Z	0086aea0	0086cff0
 ?FinalInsertionSort_0086cff0@@YIXPAUSElement12@@0USCompare@@@Z	0086cff0	0086dd20
@@ -7513,7 +7511,6 @@ _lzo1x_999_compress_internal	00c07af0	00c08130
 ?Update@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ	00b21160	00b215e0
 ?GetClosestParameterisedControlPoints@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@AAE_NABV?$CParticleUpdateParameters@KK@3@MAAVC3DVector@@111@Z	00b214c0	00b216f0
 ?Reset@?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEXPAVCCompositeSurfaceCache@@@Z	00b2e290	00b2c460
-?_M_decrement@_Rb_tree_base_iterator@std@@QAEXXZ	00b2e5e0	0042bd4a
 ??$__uninitialized_copy@PAUCDebugScriptElement@CEngineCamera@@PAU12@@std@@YIPAUCDebugScriptElement@CEngineCamera@@PAU12@00ABU__false_type@0@@Z	00b31a30	00b31b10
 ??$__uninitialized_fill_n@PAUCDebugScriptElement@CEngineCamera@@IU12@@std@@YIPAUCDebugScriptElement@CEngineCamera@@PAU12@IABU12@ABU__false_type@0@@Z	00b31a90	00b31b10
 ?IsFinished@CSprite@@QAE_NXZ	00c15b00	00c08ae0
@@ -28929,7 +28926,6 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ?EndRound@CTCTavernGameCardBase@@UAEXXZ	008f1720	007d4f40
 ?SelectCard@CTCTavernGameCardBase@@UAE_NXZ	008f09c0	007d5890
 ?NewRound@CTCTavernGameCardBase@@UAEXXZ	008f0960	007d5a00
-??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	004cc220	004c8310
 ?GetData@CGameEventDataPackage@@QAEXJPAX@Z	009f18f0	004165e8
 ?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z	009f17a0	004165e8
 ?PeekWorldChecksum@CMainGameComponent@@QBEKXZ	00416392	004165e8
@@ -38508,7 +38504,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ	00438570	00643d8c
 ?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d68a0	00bdc450
 ?Erase@CRetailTree_erase005149b0@@QAEXPAUnode@1@@Z	005149b0	005192b0
-?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	0050e540	006d6870
 ?Get@CEngineManager@@SIAAV1@XZ	00436fb0	005022f0
 ?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z	0099c670	0099cc40
 ?_M_throw_length_error@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEXXZ	0099c550	0099cc80
@@ -38865,7 +38860,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@W4EClothingSuitPart@@@1@@Z	005bb025	005bb3b3
 ??0?$_Vector_base@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@IABV?$allocator@VCEngineLocalDetailObjectDef@@@1@@Z	00477530	004774d6
 ??0?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@IABV?$allocator@VCEngineTextureMorph@@@1@@Z	005ba5ad	005bbdf1
-??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z	0042ab01	0041e3f6
 ??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	0042bf06	0042cd84
 ??0?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE@ABV01@@Z	0062f610	0062f3b0
 ??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@ABV01@@Z	0062ee80	0062ebc0

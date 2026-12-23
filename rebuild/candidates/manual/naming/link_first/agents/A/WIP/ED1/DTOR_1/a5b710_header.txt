@@ -1,0 +1,5 @@
+#ifdef FABLE_RETAIL_CCACHEDFILE_COPY_CTOR_INLINE
+    // Opt-in (E1_OWNDTOR_1, row 0x00A5B710): the copy constructor, inline: Clone expands it, 0x00A5B760 is its out-of-line copy.
+    // Needs FABLE_RETAIL_CCACHEDFILE_COPY. Position to BufferValid are left to Copy, as in retail.
+    CCachedFile(const CCachedFile& other) : CAFile() { Copy(other); }
+#endif

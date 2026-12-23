@@ -1,7 +1,7 @@
 #!/bin/bash
 # strict.sh KIT : (NE4) the gate's step 4 (strict leaf + strict headers) and 4c (call targets) for the rows of a built kit, with the kit's edits standing in the worktree
 # (right after `build`, before restore.sh). Writes <kit>/logs/strict_leaf.log. The pre-check skips these steps.
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; cd $W
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1; cd $W
 T=tools/decomp_pipeline/linux_lane/lane_tools; k=$1; K=$KITS/$k; D=$L/st_$k; rm -rf "$D"; mkdir -p $D/rs $D/rp; log=$K/logs/strict_leaf.log; : > $log
 while IFS=$'\t' read -r p r; do cmp -s <(tr -d '\r' < "$p") <(tr -d '\r' < "$K/stage/$p") || echo "TREE DIFFERS FROM KIT $p"; done < <(tail -n +2 $K/FILES.tsv) | tee -a $log
 hp=$(cat $K/HDR_AS_HEAD.txt 2>/dev/null | tr '\n' ' '); all=$(tr -d '\r' < $K/rows.txt); st=$(grep -v -x -F -f <(tr ' ' '\n' <<<"$hp" | grep . || echo NONE) <<<"$all" | tr '\n' ' '); n=0

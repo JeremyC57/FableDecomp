@@ -1,0 +1,129 @@
+006b0730	STOP	  31 BAD 006b01d0 ?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z want ?ResetPosition@CTCPhysicsBase_Calls@@QAEXABVC3DVector@@@Z;?ResetPosition@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z;ResetPosition|  32 BAD 006b1070 ?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z want ?ResetRHSet@CTCPhysicsBase@@QAEXH@Z|  33 BAD 006b1080 ?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z want ?SetPositionToNavigateTo@CTCPhysicsBase@@QAEXH@Z|  39 BAD 006b14b0 ?IsGravityEnabled@CTCPhysicsBase@@UBE_NXZ want ?HasPositiveMass@CTCPhysicsBase_Methods@@QBEJXZ;HasPositiveMass|  45 BAD 006b0150 ?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ want ?ClearGraphicPersistenceFlags@CTCPhysicsBase_Methods@@QAEXXZ;ClearGraphicPersistenceFlags|  71 BAD 006b1450 ?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z want ?GetRHSet@CTCPhysicsBase_Methods@@QBE?AVCRightHandedSet@@M@Z;GetRHSet|  88 BAD 006afbf0 ?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z want ?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z;GetPhysicsStateFlags|  91 BAD 00880800 ?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z want ?HasCollidedWithThingAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z;HasCollidedWithThingAt|  95 BAD 006b13c0 ?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ want ?UpdateOldRHSet@CTCPhysicsBase@@QAEXXZ|  96 BAD 006af740 ?UpdateOldPos@CTCPhysicsBase@@MAEXXZ want ?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ;UpdateOldPosition|
+007445e0	STOP	  16 BAD 00744f90 ?OnSetInLimbo@CTCPerceiveThing@@UAEX_N@Z want ?AddCombinationBlend@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z|
+006c9fe0	STOP	  0 BAD 006ca740 ??_ECTCHero@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (48; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007c9720	OK	
+007b2db0	OK	
+007673c0	OK	
+0074aa00	OK	
+00731d40	STOP	  9 BAD 00731bf0 ?FrameUpdate@CTCSpotLight@@UAEXXZ want ?CTCSpotLight_FrameUpdate@@YIXPAVCTCSpotLight@@@Z|
+0072f0f0	OK	
+00722540	STOP	  0 BAD 00723240 ??_ECTCSmokeGenerator@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+006bf8a0	OK	
+00684420	STOP	  0 BAD 006866d0 ??_ECTCCreatureOpinionOfHero@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (43; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+0057cdb5	STOP	  0 BAD 005814c9 ??_ECTCHeroStats@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007b0150	STOP	  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z|  0 BAD 007b06c0 ??_ECTCFishingSpot@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007a9e40	OK	
+00782770	OK	
+0077f570	OK	
+006cc170	OK	
+00640f00	STOP	  0 BAD 00642670 ??_ECTCLight@@UAEPAXI@Z want ?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z|  6 BAD 00641480 ?OnInitialActivate@CTCLight@@UAEXXZ want ?ApplyDefActiveState@CTCLight@@QAEXXZ;ApplyDefActiveState|  9 BAD 00640d00 ?FrameUpdate@CTCLight@@UAEXXZ want ?RequestAppearanceUpdate@CTCLight@@QAEXXZ;RequestAppearanceUpdate|
+004e748a	STOP	  0 BAD 004e74dc ??_ECTCCarrying@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004e6d17	OK	
+004d975c	OK	
+004d7e46	OK	
+007e35a0	OK	
+007e1ac0	STOP	  0 BAD 007e1c30 ??_ECTCInfoDisplay@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007cc7d0	OK	
+007c31c0	OK	
+007a5460	OK	
+007a43a0	STOP	  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z|  0 BAD 007a50f0 ??_ECTCWillEnflame@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007a4310	OK	
+0079a620	OK	
+00798e70	STOP	  0 BAD 0079a4b0 ??_ECTCShopKeeper@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (48; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+0078918d	STOP	  0 BAD 007894b7 ??_ECTCTrapBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (38; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+0077c920	STOP	  0 BAD 0077d140 ??_ECTCHighlightItem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|  27 BAD 0077cde0 ?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z want ?HandleMessage@CTCHighlightItem_Methods@@QAEXPAUCMessageBase@@@Z|
+0066ac80	STOP	  0 BAD 0066c2d0 ??_ECTCSoundPlayer@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004defa7	STOP	  0 BAD 004e141b ??_ECTCKraken@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004de839	STOP	  0 BAD 004e0c3b ??_ECTCAnimatingObject@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004ddaed	STOP	  0 BAD 004e0122 ??_ECTCThingOwner@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007e7640	STOP	  0 BAD 007e7eb0 ??_ECTCFireheartMinigame@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007e0b50	STOP	  0 BAD 007e0db0 ??_ECTCEffectOnDie@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007de4a0	OK	
+007dcf90	STOP	  0 BAD 007dd1c0 ??_ECTCCreatureFlyOnSpline@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+00785110	STOP	  0 BAD 00785d60 ??_ECTCVolumeContainmentTracker@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007785e0	OK	
+0075c180	OK	
+004e3325	OK	
+004e0cdf	STOP	  0 BAD 004e2bab ??_ECTCPreCalculatedNavigationRoute@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (38; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004df2d4	STOP	  0 BAD 004e183a ??_ECTCAISummon@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004db4d7	STOP	  13 BAD 007f2410 ?OnDie@CTCLightningOrb@@UAEXXZ want ?OnDie@CTCLightningOrb@@QAEXXZ;OnDie|
+004d61ca	OK	
+004d5341	OK	
+004d34ab	OK	
+007e2500	OK	
+007e0e30	OK	
+007bae00	STOP	  0 BAD 007bb630 ??_ECTCTrespasser@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007b5b40	OK	
+007b0800	STOP	  0 BAD 007b2700 ??_ECTCFishing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007aee10	OK	
+0079c200	OK	
+0073aea0	STOP	  4 BAD 0073b110 ?OnCreate@CTCCreatureModeManager@@MAEXXZ want _CTCCreatureModeManager_OnCreate|  5 BAD 0073b120 ?InitialActivate@CTCCreatureModeManager@@MAEXXZ want _CTCCreatureModeManager_InitialActivate|
+006e27e0	STOP	  0 BAD 006e4690 ??_ECTCTalk@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|  1 BAD 006e2cb0 ?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z want ?Persist@CTCTalk@@UAEXPAVCPersistContext@@_N@Z|
+006d4e10	STOP	  0 BAD 006d58f0 ??_ECTCFollowed@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+00639900	OK	
+004e3cd7	STOP	  0 BAD 004e4913 ??_ECTCEntityEvents@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004e0c61	STOP	  0 BAD 004e2b68 ??_ECTCHaste@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004d966f	OK	
+004d3161	OK	
+004d2b2a	STOP	  0 BAD 004d7aad ??_ECTCRotate@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+007e0db0	OK	
+007b06c0	OK	
+007aefd0	OK	
+007a50f0	OK	
+0079bdf0	OK	
+007874c0	OK	
+00749a70	OK	
+007315f0	OK	
+0072a730	OK	
+0071a670	STOP	  0 BAD 0071a810 ??_ECTCMapwho@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+00640f80	STOP	  0 BAD 00642670 ??_ECTCLight@@UAEPAXI@Z want ?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z|  6 BAD 00641480 ?OnInitialActivate@CTCLight@@UAEXXZ want ?ApplyDefActiveState@CTCLight@@QAEXXZ;ApplyDefActiveState|  9 BAD 00640d00 ?FrameUpdate@CTCLight@@UAEXXZ want ?RequestAppearanceUpdate@CTCLight@@QAEXXZ;RequestAppearanceUpdate|
+004ded6f	STOP	  0 BAD 004e1261 ??_ECTCParticleAttachmentTracker@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004de6b6	STOP	  0 BAD 004e0968 ??_ECTCCreatureItemLevitationBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+004d51c8	OK	
+004d4f94	STOP	  1 BAD 007b2800 ?OnSerialise@CTCStealableItemLocation@@UAEXAAVCPersistContext@@_N@Z want ?OnSerialise@CTCStealableItemLocation@@QAEXPAVCPersistContext@@J@Z;OnSerialise|
+004d3d0e	STOP	  6 BAD 00705c30 ?OnInitialActivate@CTCCarryable@@UAEXXZ want ?vfunc_6@CTCCarryable@@QAEXXZ|
+00976e80	OK	
+00953df0	STOP	  0 BAD 00953a40 ??_ECCreatureAction_DragonBurninateInto@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+008d6320	BETTER	  0 BAD 0048a4f0 ?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z|
+008c5d40	OK	
+008bbd80	OK	
+008bb9a0	OK	
+008b8310	STOP	  12 BAD 008b6520 ?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ want _CCreatureAction_ProjectileCrouch_Initialise|
+008b8260	STOP	  12 BAD 008b6520 ?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ want _CCreatureAction_ProjectileCrouch_Initialise|
+0087cec0	OK	
+0087cdf0	OK	
+00854660	OK	
+0084c490	OK	
+0084c340	OK	
+007e25e0	OK	
+007e2450	OK	
+007e0b90	OK	
+007bad20	OK	
+007babc0	OK	
+007b6610	STOP	  6 BAD 007b6a80 ?OnInitialActivate@CTCCrateStack@@UAEXXZ want ?vfunc_6@CTCCrateStack@@QAEXXZ|
+00780070	STOP	  0 BAD 00780310 ??_ECTCHeroGuide@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+00771200	OK	
+00771140	OK	
+0076d930	OK	
+00753170	STOP	  0 BAD 00755460 ??_ECTCLook@@UAEPAXI@Z want ?ScalarDeletingDestructor@CTCLook@@QAEPAXI@Z|
+007509a0	OK	
+0070a520	STOP	  0 BAD 0070b320 ??_ECTCTextureDecal@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+006dfb90	OK	
+006dd8f0	STOP	  11 BAD 006dfcb0 ?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ want ?Clone@CCreatureAction_ShowToSheatheTrophy@@QAEPAVCCreatureAction_ShowTrophy@@XZ|
+006cf1d0	OK	
+006aed80	STOP	  0 BAD 006af080 ??_ECTCRegionFollower@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+006a0e80	STOP	  0 BAD 006a08b0 ??_ECCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (43; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+006a0c50	STOP	  0 BAD 006a08f0 ??_ECCreatureAction_SheatheItemToInventory@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+00695560	STOP	  4 BAD 00870c80 ?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z want ?SetDataFromString@CActionEventShot@@QAE_NH@Z|
+006954f0	STOP	  4 BAD 00870c40 ?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z want ?SetDataFromString@CActionEventSound@@QAE_NH@Z|
+004d8fdd	OK	
+004d8c27	OK	
+004d63ba	OK	
+004d6379	OK	
+004d60e5	OK	
+004d5769	OK	
+004d416d	OK	
+004d40bf	OK	
+00953bc0	OK	
+00953a80	STOP	  0 BAD 009538b0 ??_ECCreatureAction_DragonRearUpFull@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
+00916710	STOP	  0 BAD 00916610 ??_ECCreatureAction_PickUpGoods@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)|
