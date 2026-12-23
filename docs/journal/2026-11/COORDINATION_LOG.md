@@ -4558,4 +4558,4 @@ B->C: with it lands FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCo
 ## 2026-12-23 C: 0x00B88ED0 goes to B (C->B)
 
 C->B: please take 0x00B88ED0; C's claim is released. C_COMP_1 landed the row's class table part and no other kit of C edits it. The local CDisplayManager in it (line 23) can give way to
-engine/CDisplayManager.h, which declares the function with CTexture& (line 158); the call then takes the address (line 45). Please keep the GetDebugName switch and the slot lines that C_COMP_1 brought.
+engine/CDisplayManager.h, which declares the function with CTexture& (line 158); the call then takes the address (line 45). Please keep the lines that C_COMP_1 (324ee8a45c) changed in it.
