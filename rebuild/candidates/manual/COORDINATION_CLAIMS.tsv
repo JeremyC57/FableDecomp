@@ -2965,3 +2965,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/libpk/CSubEventName.h	naming	claimed	B_SUBEVENT_1: new header, descriptive class
 2026-12-23	B	rebuild/include/engine/CString.h	naming	claimed	B_SUBEVENT_1: add-only opt-in FABLE_RETAIL_CSTRING_ASSIGN_SETAT
 2026-12-23	B	rebuild/include/libpk/CBankProcessor.h	naming	claimed	B_SUBEVENT_1: add-only opt-in FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
+2026-12-23	B	00c69840	naming	claimed	B_SALREVERB_1: new row, CFloatReverbConstants constructor
