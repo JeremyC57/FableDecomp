@@ -16,9 +16,10 @@ for f in sorted(os.listdir(OBJ))[2000:]:
     if b'??_C@_0' in b and text_of(b) is not None: rows.append(f[:8])
     if len(rows)==60: break
 t=tempfile.mkdtemp(); fails=0
-def run(name,rs,want,see='',objs=None):
+def run(name,rs,want,see='',objs=None,files=()):
     global fails
     k=f'{t}/{name}'; os.makedirs(k+'/o'); open(k+'/rows.txt','w').write('\n'.join(rs)+'\n')
+    for f,x in files: os.makedirs(os.path.dirname(f'{k}/{f}'),exist_ok=True); open(f'{k}/{f}','w').write(x)
     for r,p in (objs or {r:f'{OBJ}/{r}.obj' for r in rs}).items(): shutil.copy(p,f'{k}/o/{r}.obj')
     p=subprocess.run([sys.executable,'-I',H+'/rowdata.py',k,k+'/o','--exe',EXE],capture_output=True,text=True); ok=p.returncode==want and see in p.stdout
     fails+=not ok; print('ok  ' if ok else 'FAIL',name,p.returncode,p.stdout.strip().split('\n')[-1],p.stderr[-300:]); return p.stdout
@@ -32,4 +33,8 @@ assert len(good)==5,'no rows to test with'
 run('good',good,0,'5 rows read'); run('changed_text',good,1,'DIFFERS  '.strip()+' '+good[2],{**{r:f'{OBJ}/{r}.obj' for r in good},good[2]:f'{t}/x_{good[2]}.obj'})
 run('missing_object',good+['00ffffff'],1,'NO OBJECT 00ffffff',{r:f'{OBJ}/{r}.obj' for r in good})
 run('wrong_address',[good[0]],1,'NOT READ',{good[0]:f'{OBJ}/{good[1]}.obj'}); run('no_rows',[],1,'0 rows read',{})
+H1=('stage/rebuild/include/engine/A.h','x'); OWN='address\tsymbol\n'   # an empty rows.txt passes for a header-only kit alone
+run('header_only',[],0,'header-only kit',{},[H1,('ROWS.txt',''),('OWNERS.tsv',OWN)]); run('header_only_row_staged',[],1,'0 rows read',{},[H1,('stage/rebuild/src/compiled/00/40/A_00401000.cpp','x')])
+run('header_only_row_listed',[],1,'0 rows read',{},[H1,('ROWS.txt','00401000\n')]); run('header_only_owner',[],1,'0 rows read',{},[H1,('OWNERS.tsv',OWN+'00401000\t?a@@YAXXZ\n')])
+run('header_only_with_a_bad_row',['00ffffff'],1,'NO OBJECT 00ffffff',{good[0]:f'{OBJ}/{good[0]}.obj'},[H1])
 shutil.rmtree(t); print('FAILED' if fails else 'PASS'); sys.exit(bool(fails))

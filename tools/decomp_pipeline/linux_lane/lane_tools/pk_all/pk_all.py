@@ -134,6 +134,22 @@ def tu_local(name, cls):
     return cls == 3 or '?A0x' in name
 
 # ---------------------------------------------------------------- tables
+def unwind_parents(last):
+    """(NE3_ITEM_LISTS_1, 2026-12-23) {row: parent row} of the EH unwind funclets among the self_symbols lines `last` ({address: name}). Such a row is
+    graded inside its parent's object and its line carries the parent's name; the name's address is the parent's, not the funclet's. First case
+    ??0CItemList: its only self line is that of 0x01210D80 (8 bytes), and every pick-any copy of the 79-byte constructor read NEQ there.
+    A parent whose own line has another name: the funclet's line is out of date and keeps its own address, so a stale name gets no real function."""
+    files = {}; out = {}
+    for d in glob.glob(os.path.join(ROOT, 'rebuild', 'src', 'compiled', '01', '*')):   # the linker placed all unwind blocks at 0x0121xxxx to 0x0122xxxx
+        for f in os.listdir(d):
+            if f.endswith('.cpp'): files[f[-12:-4]] = os.path.join(d, f)
+    for a, name in last.items():
+        if not name or a not in files: continue
+        s = open(files[a], encoding='utf-8', errors='replace').read()
+        m = re.search(r'^[ \t]*#[ \t]*include[ \t]*"\.\./src/compiled/[^"]*_([0-9a-f]{8})\.cpp"', s, re.M)
+        if m and 'funclet block offset' in s and last.get(m.group(1), name) in ('', name): out[a] = m.group(1)
+    return out
+
 _TAB = None
 def tables():
     global _TAB
@@ -147,10 +163,10 @@ def tables():
         for l in open(os.path.join(ROOT, 'rebuild/oracles/self_symbols.tsv'), encoding='utf-8', errors='replace').read().splitlines()[1:]:
             f = l.split('\t')
             if len(f) >= 2: last[f[0].lower()] = f[1]
-        c = collections.defaultdict(set)
+        c = collections.defaultdict(set); up = unwind_parents(last)
         for a, s in last.items():
             if s:
-                try: c[s].add(int(a, 16))
+                try: c[s].add(int(up.get(a, a), 16))
                 except ValueError: pass
         cat = {}
         for l in open(os.path.join(ROOT, 'rebuild/oracles/auto-re-candidates.tsv'), encoding='utf-8', errors='replace').read().splitlines()[1:]:
