@@ -1,3 +1,5 @@
+// Leaf: ?Query@CClothingSuitPartMap_00c19cb0@@QAEJPAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // CClothingSuitPartMap_00c19cb0::Query(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the node found out of line (@ 0x00C19680) answers through virtual slot 15 of its member at +0x10; the result survives the lock's destructor in esi
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19CB0, oracle length 109 bytes. Built under /EHsc.
@@ -7,6 +9,8 @@
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
+
+#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
 
 struct CPartTarget_00c19cb0 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -21,12 +25,11 @@ struct CNode_00c19cb0 {
 };
 
 struct CClothingSuitPartMap_00c19cb0 {
-    CNode_00c19cb0* Find(void* key);       // 0x00C19680
     long Query(void* key);
 };
 
 long CClothingSuitPartMap_00c19cb0::Query(void* key)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    return Find(key)->m_target.Query();
+    return reinterpret_cast<CNode_00c19cb0*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)))->m_target.Query();
 }

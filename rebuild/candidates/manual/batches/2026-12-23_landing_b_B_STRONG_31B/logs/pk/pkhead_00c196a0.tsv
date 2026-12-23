@@ -1,0 +1,4 @@
+# leaf ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z  source_a=yes  
+EQ	EQ	00c19680	a	strong	20	20	y	y	?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L366
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z

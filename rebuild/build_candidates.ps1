@@ -40852,6 +40852,7 @@ $catalog = @(
         Module = 'CObjectMap'
         Source = '00/c1/CObjectMap_GetScope_00c19680.cpp'
         TestSource = '00/c1/CObjectMap_GetScope_00c19680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c19680_TEST PASS'
     }
     [pscustomobject]@{
@@ -127785,7 +127786,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bf2c6'
-        Module = 'CCategory'
+        Module = 'NInventory::CCategory'
         Source = '00/5b/CCategory_GetAllItemsInCategory_005bf2c6.cpp'
         TestSource = '00/5b/CCategory_GetAllItemsInCategory_005bf2c6_test.cpp'
         PassPattern = '005bf2c6_TEST PASS'
@@ -191304,7 +191305,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c133d0'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0.cpp'
         TestSource = '00/c1/unattributed_ResolveSuitEntry00c133d0_00c133d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193399,7 +193400,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c13310'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_LoadLayer00c13310_00c13310.cpp'
         TestSource = '00/c1/unattributed_LoadLayer00c13310_00c13310_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -204330,7 +204331,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bf03c'
-        Module = 'CItem'
+        Module = 'NInventory::CItem'
         Source = '00/5b/CItem_GetItemThings_005bf03c.cpp'
         TestSource = '00/5b/CItem_GetItemThings_005bf03c_test.cpp'
         PassPattern = '005bf03c_TEST PASS'
@@ -305493,7 +305494,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c196a0'
-        Module = 'CObjectMap_00c196a0'
+        Module = 'CObjectMap'
         Source = '00/c1/CObjectMap00c196a0_Find_00c196a0.cpp'
         TestSource = '00/c1/CObjectMap00c196a0_Find_00c196a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -368350,7 +368351,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c131c0'
-        Module = 'CSoundSystem_00c131c0'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0.cpp'
         TestSource = '00/c1/CSoundSystem00c131c0_PlaySoundList_00c131c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

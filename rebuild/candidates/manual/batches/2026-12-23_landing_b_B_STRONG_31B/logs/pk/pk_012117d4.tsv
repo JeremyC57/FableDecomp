@@ -1,0 +1,3 @@
+# leaf ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2615
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z

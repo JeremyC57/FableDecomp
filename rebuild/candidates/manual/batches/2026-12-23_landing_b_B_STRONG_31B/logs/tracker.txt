@@ -1,0 +1,21 @@
+moves 18 expected 18
+
+MOVE	005bf03c	split_unknown	->	agree_pdb	1	?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+MOVE	005bf2c6	split_fixable	->	agree_pdb	1	?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+MOVE	005bf482	split_fixable	->	agree_pdb	1	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+MOVE	00c10120	split_unknown	->	agree_unverified	1	?FindByHash@CNamedSet@@QAEPAVCNamedEntry@@K@Z
+MOVE	00c10140	split_unknown	->	agree_unverified	1	?FindItem@CItemDispatcher@@QAEPAUCItem@@J@Z
+MOVE	00c131c0	standin	->	agree_descriptive	1	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+MOVE	00c13310	standin	->	agree_descriptive	1	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+MOVE	00c133d0	standin	->	agree_descriptive	1	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+MOVE	00c19680	split_unknown	->	agree_descriptive	1	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
+MOVE	00c196a0	split_unknown	->	agree_descriptive	1	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+MOVE	012117d4	standin	->	agree_std	1	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+MOVE	012117dc	-	->	agree_unverified	1	
+MOVE	012117e6	standin	->	agree_std	1	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+MOVE	012117ee	-	->	agree_unverified	1	
+MOVE	012117f8	standin	->	agree_std	1	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+MOVE	01211800	-	->	agree_unverified	1	
+MOVE	01212100	standin	->	agree_std	1	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z
+MOVE	01212108	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

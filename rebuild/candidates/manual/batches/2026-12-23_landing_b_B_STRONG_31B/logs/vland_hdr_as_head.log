@@ -1,0 +1,26 @@
+addr       parity           behav  name
+005bf77d   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005bf77d   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005bf77d   RELOCATION_MATCH PASS   GetResurrectionItemInInventory
+005bf03c   RELOCATION_MATCH PASS   GetItemThings
+01212100   RELOCATION_MATCH PASS   Unwind@01212100
+
+WINS: 3
+  005bf77d RELOCATION_MATCH CTCInventoryBase::?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ
+  005bf03c RELOCATION_MATCH NInventory::CItem::?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  01212100 RELOCATION_MATCH _global::Unwind@01212100
+addr       parity           behav  name
+00c19680   MATCH            PASS   GetScope
+005bf2c6   RELOCATION_MATCH PASS   GetAllItemsInCategory
+
+WINS: 2
+  00c19680 MATCH CObjectMap::?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
+  005bf2c6 RELOCATION_MATCH NInventory::CCategory::?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+addr       parity           behav  name
+00c196a0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c196a0   RELOCATION_MATCH PASS   Find
+005bf482   RELOCATION_MATCH PASS   GetAllItems
+
+WINS: 2
+  00c196a0 RELOCATION_MATCH CObjectMap::?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+  005bf482 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z

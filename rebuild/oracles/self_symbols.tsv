@@ -5694,9 +5694,9 @@ address	symbol	status	leaf_given
 005be119	?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ	RELOCATION_MATCH	GetInventoryShoppingValidity
 005be62c	?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	RELOCATION_MATCH	GetPrerequisitesString
 005bec40	??0CItem@@QAE@JJPBUCPerItemData@@J@Z	RELOCATION_MATCH	??0CItem@
-005bf03c	?GetItemThings@CItem_Methods@@QAEXPAUCItemPairVector_005bf03c@@@Z	RELOCATION_MATCH	GetItemThings
+005bf03c	?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	RELOCATION_MATCH	?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
 005bf24a	?RemoveSelectedItem@CCategory_Retail@@QAEXXZ	RELOCATION_MATCH	RemoveSelectedItem
-005bf2c6	?GetAllItemsInCategory@CCategory_Methods@@QAEXPAX@Z	RELOCATION_MATCH	GetAllItemsInCategory
+005bf2c6	?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	RELOCATION_MATCH	?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
 005bf414	?UpdateItemStatsForThing@CTCInventoryBase_Retail@@QAEXABVCThing@@@Z	RELOCATION_MATCH	UpdateItemStatsForThing
 005bf4ed	?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z
 005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	RELOCATION_MATCH	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z
@@ -22246,8 +22246,8 @@ address	symbol	status	leaf_given
 00c12270	?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z	RELOCATION_MATCH	CTCHero_OnEntityCreatedByScript
 00c12300	?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z	RELOCATION_MATCH	GetItemStatistics
 00c12d50	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	RELOCATION_MATCH	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
-00c13310	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	RELOCATION_MATCH	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
-00c133d0	?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	RELOCATION_MATCH	Navigation_LoadAndInitializeLayer
+00c13310	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	RELOCATION_MATCH	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+00c133d0	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	RELOCATION_MATCH	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
 00c13840	?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
 00c138f0	?_Xlen@?$vector@PAUPKCRequest_00c14630@@V?$allocator@PAUPKCRequest_00c14630@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
 00c13a00	??0logic_error@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0logic_error@std@@QAE@ABV01@@Z
@@ -22375,7 +22375,7 @@ address	symbol	status	leaf_given
 00c19610	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	MATCH	GetNoLevels
 00c19640	?Free@PKCTRAllocator@@UAEXPAX@Z	RELOCATION_MATCH	?Free@PKCTRAllocator@@UAEXPAX@Z
 00c19650	?Allocate@PKCTRAllocator@@UAEPAXXZ	RELOCATION_MATCH	?Allocate@PKCTRAllocator@@UAEPAXXZ
-00c196a0	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	RELOCATION_MATCH	?Find@CObjectMap_00c196a0@
+00c196a0	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	RELOCATION_MATCH	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
 00c19760	?QueryDamage@CHeroExperience_00c19760@@QAEJPAUIStats_00c19760@@KK@Z	RELOCATION_MATCH	HeroExperience_QueryDamageWithRange
 00c19850	?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z	RELOCATION_MATCH	GetDamageValue_00c19850
 00c198c0	?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z	RELOCATION_MATCH	HeroExperience_QueryClampedValue
@@ -25777,9 +25777,9 @@ address	symbol	status	leaf_given
 01211781	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	RELOCATION_MATCH	Unwind@01211781
 01211793	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	RELOCATION_MATCH	Unwind@01211793
 012117c2	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z	RELOCATION_MATCH	Unwind@012117c2
-012117d4	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	RELOCATION_MATCH	Unwind@012117d4
-012117e6	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	RELOCATION_MATCH	Unwind@012117e6
-012117f8	?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	RELOCATION_MATCH	Unwind@012117f8
+012117d4	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	RELOCATION_MATCH	Unwind@012117d4
+012117e6	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	RELOCATION_MATCH	Unwind@012117e6
+012117f8	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	RELOCATION_MATCH	Unwind@012117f8
 0121180a	??1CSoundEventManager@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventManager@@QAE@XZ
 01211815	??1CSoundEventManager@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventManager@@QAE@XZ
 01211823	??1CSoundEventManager@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventManager@@QAE@XZ
@@ -33258,7 +33258,7 @@ address	symbol	status	leaf_given
 009915c0	?CanAllocateEmitter@CASoundManager@@UAE_NXZ	RELOCATION_MATCH	?CanAllocateEmitter@CASoundManager@@UAE_NXZ
 009926f0	??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$pair@JVCRegisteredBank@CASoundManager@@@std@@QAEPAXI@Z
 00992db0	??$__pop_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@H@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@PAH@Z	RELOCATION_MATCH	??$__pop_heap@PAU?$pair@JVCRegisteredBank@CASoundManager@@@std@@U12@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@H@std@@YIXPAU?$pair@JVCRegisteredBank@CASoundManager@@@0@00U10@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@PAH@Z
-00c131c0	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	RELOCATION_MATCH	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z
+00c131c0	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	RELOCATION_MATCH	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
 00c13700	?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z	RELOCATION_MATCH	?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z
 00c21f20	?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ	RELOCATION_MATCH	?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ
 00c22a40	?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z	RELOCATION_MATCH	?Return@?$PKCFrallocStatic@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
@@ -33430,3 +33430,5 @@ address	symbol	status	leaf_given
 00c1fed0	??_GCKeyedItem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCKeyedItem@@UAEPAXI@Z
 00c1fef0	??1CKeyedItem@@UAE@XZ	RELOCATION_MATCH	??1CKeyedItem@@UAE@XZ
 00c35190	??_GCSingleItemTable@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSingleItemTable@@UAEPAXI@Z
+005bf482	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	RELOCATION_MATCH	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+00c19680	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	RELOCATION_MATCH	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z

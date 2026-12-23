@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 1127 landed candidate objects
+orphan check: preprocessor cache 1224 hits, 10 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1127 hits (107 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z: 33 landed objects define or reference it, 33 not cleared
+  ?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z: 0 landed objects define or reference it, 0 not cleared

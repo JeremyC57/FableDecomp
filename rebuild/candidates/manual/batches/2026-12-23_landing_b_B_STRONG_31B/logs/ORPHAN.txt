@@ -1,0 +1,25 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14254 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 1113 landed candidate objects
+orphan check: preprocessor cache 61 hits, 1159 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1104 hits (107 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ?Find@CAnimationTable_00c199a0@@QAEPAUIAnimationSet_00c199a0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitMap_00c19ad0@@QAEPAUCEntry_00c19ad0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitMap_00c19b70@@QAEPAUCEntry_00c19b70@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitMap_00c19c10@@QAEPAUCEntry_00c19c10@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitMap_00c19d90@@QAEPAUCNode_00c19d90@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitPartMap_00c19cb0@@QAEPAUCNode_00c19cb0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CClothingSuitPartMap_00c19d20@@QAEPAUCNode_00c19d20@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindByAltId@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindById@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindByName@CScope_00c196a0@@QAEPAUCObject_00c196a0@@ABVCString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllItems@CTCInventoryBase@NInventory@@QAEXAAUCItemVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllItemsInCategory@CCategory_Methods@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemThings@CItemCalls@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemThings@CItem_Methods@@QAEXPAUCItemPairVector_005bf03c@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z: 0 landed objects define or reference it, 0 not cleared

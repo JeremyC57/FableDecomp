@@ -11827,7 +11827,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bec92	AddItem	NInventory::CItem	__thiscall	void	4	CItem *,long,long,long	1	yes	accepted									
 005bedcb	UpdateItemStats	NInventory::CItem	__thiscall	void	2	CItem *,CThing *	1	yes	accepted									
 005bf00b	RemoveItem	NInventory::CItem	__thiscall	void	2	CItem *,long	1	yes	accepted									
-005bf03c	GetItemThings	CItem	__thiscall	void	2	CItem *,vector<std::pair<long,long>,std::allocator<std::pair<long,long>_>_> *	1	yes	accepted									
+005bf03c	GetItemThings	NInventory::CItem	__thiscall	void	2	CItem *,vector<std::pair<long,long>,std::allocator<std::pair<long,long>_>_> *	1	yes	accepted									
 005bf060	AddItem	NInventory::CCategory	__thiscall	bool	5	CCategory *,long,bool,long,long	1	yes	accepted									
 005bf103	AddInventoryItem	NInventory::CCategory	__thiscall	bool	2	CCategory *,CItem *	1	yes	accepted									
 005bf16e	UpdateItemStatsForThing	NInventory::CCategory	__thiscall	void	2	CCategory *,CThing *	1	yes	accepted									
@@ -11835,7 +11835,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bf1d7	GetAmountOfItemsContainable	NInventory::CCategory	__thiscall	long	2	CCategory *,long	1	yes	accepted									
 005bf221	RemoveItem	NInventory::CCategory	__thiscall	void	3	CCategory *,long,long	1	yes	accepted									
 005bf24a	RemoveSelectedItem	CCategory	__thiscall	void	1	CCategory *	1	yes	accepted									
-005bf2c6	GetAllItemsInCategory	CCategory	__thiscall	void	2	CCategory *,vector<std::pair<long,long>,std::allocator<std::pair<long,long>_>_> *	1	yes	accepted									
+005bf2c6	GetAllItemsInCategory	NInventory::CCategory	__thiscall	void	2	CCategory *,vector<std::pair<long,long>,std::allocator<std::pair<long,long>_>_> *	1	yes	accepted									
 005bf2ed	IsSpaceInInventoryForItem	NInventory::CTCInventoryBase	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_GetItemDescription_005bf2ed.cpp
 005bf30d	GetAmountOfItemsContainable	NInventory::CTCInventoryBase	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CTCInventoryBase_GetItemDescription_005bf30d.cpp
 005bf32d	AddItemToInventory	NInventory::CTCInventoryBase	__thiscall	bool	7	CTCInventoryBase *,long,long,bool,bool,long,bool	1	yes	accepted									
@@ -44136,9 +44136,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c12d50	Combat_ResolveBlockWithGeometry	_global	unknown	undefined	0		0	yes	accepted									
 00c12e50	Combat_ExecuteSequenceAction	_global	unknown	undefined	0		0	yes	accepted									
 00c13140	Play	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
-00c131c0	PlaySoundList	CSoundSystem_00c131c0	unknown	undefined	0		0	yes	accepted									
-00c13310	CNavigationLayer_LoadAndInitialize	_global	unknown	undefined	0		0	yes	accepted									
-00c133d0	Navigation_LoadAndInitializeLayer	_global	unknown	undefined	0		0	yes	accepted									
+00c131c0	PlaySoundList	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c13310	PlaySoundList	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
+00c133d0	PlayEvent	CSoundEventManager	unknown	undefined	0		0	yes	accepted									
 00c13470	~CSoundEventManager	CSoundEventManager	__thiscall	void	1	C3DMesh2 *	1	yes	accepted									
 00c13590	`scalar deleting destructor'	CTimerHost	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c13590.cpp
 00c135b0	`scalar deleting destructor'	CAudioResources	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c135b0.cpp
@@ -44379,7 +44379,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c19650	AllocateConstant_00c19650	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c19660	`scalar deleting destructor'	PKCTRRedblackTree	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660.cpp
 00c19680	GetScope	CObjectMap	__fastcall	void	3	allocator<std::pair<EClothingSuitPart_const_,long>_> *,pair<EClothingSuitPart_const_,long> *,pair<EClothingSuitPart,long> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\ConsvalstdallocatorstdpairEClothingSuitPartconstlongstdpairEClothingSuitPartcons_pairEClothingSuitPartlong_00c19680.cpp
-00c196a0	Find	CObjectMap_00c196a0	unknown	undefined	0		0	yes	accepted									
+00c196a0	Find	CObjectMap	unknown	undefined	0		0	yes	accepted									
 00c19760	HeroExperience_QueryDamageWithRange	_global	unknown	undefined	0		0	yes	accepted									
 00c19850	GetDamageValue_00c19850	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c198c0	HeroExperience_QueryClampedValue	_global	unknown	undefined	0		0	yes	accepted									

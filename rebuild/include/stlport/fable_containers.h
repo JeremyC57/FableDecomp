@@ -2112,6 +2112,11 @@ public:
     __declspec(noinline)
 #endif
     ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
+#elif defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY)
+    // Per-TU opt-in (rows 0x00770990 / 0x00770D60, vector<list<CWeaponTrailEntry> >): ~_List_base declared only, so the TU calls its home
+    // (0x004DB5BB for list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>) and emits no copy of it. Unlike FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+    // it leaves the constructor inline, in the form that the constructor opt-ins above select. Define it before the first include of this header.
+    ~_List_base();
 #elif defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29)
     // Inline-budget: both 004046b0 destructor spellings expand clear/free in full.
     FABLE_FORCEINLINE ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
@@ -2712,7 +2717,7 @@ template<> inline bool bitset<274>::test(size_t n) const
 // _Tp = NUISystem::CComponent*, token for token (STLport 4.6 _list.h). Define the macro before the first include of this header, with no
 // optimize pragma above that include (nf189). It sits below the header's last abort() (__stl_throw_out_of_range), beside bitset's
 // per-type specializations, so no `__LINE__` an includer routes through abort() moves (tests `#define abort() fixtureAbort(__LINE__)`).
-#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
+#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
 #error FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY specializes the default inline ~_List_base only
 #endif
 }
@@ -2729,7 +2734,7 @@ template<> inline _List_base<NUISystem::CComponent*,allocator<NUISystem::CCompon
 // the default ~list and ~_List_base above with _Tp = CIntelligentPointer<CThing>, token for token (STLport 4.6 _list.h); ~list is forceinline so that a
 // size-mode caller still expands it. Use with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (clear 0x004B8050 stays a call in both homes). Define the macros before
 // the first include of this header. Ends with optimize("", on), the command-line mode: a size-mode row sets its optimize pragma after this include.
-#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
+#if !defined(FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST) || defined(FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) || defined(FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26) || defined(FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY)
 #error FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY specializes the default inline ~list and ~_List_base, with clear declared only
 #endif
 }
@@ -4233,4 +4238,33 @@ template<> inline void vector<unsigned long>::resize(size_type n,const unsigned 
 #endif
 }
 #endif
+#endif
+#if defined(FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER) && !defined(FABLE_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_DONE)
+#define FABLE_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_DONE
+// Per-type opt-in, off by default. Owner of the bytes: 0x00513A80, __uninitialized_fill_n<pair<long, long>*, unsigned int, pair<long, long> > (40 bytes, /O2, landed).
+// User: the size unit of 0x005BF77D NInventory::CTCInventoryBase::GetResurrectionItemInInventory, which must see the body (declared only, _M_insert_overflow
+// 0x0059400C puts the tag at another stack byte) and whose own end-of-TU instance has 35 bytes. Fidelity: scaffolding, not retail. An explicit specialization takes
+// the optimize mode at its own point, so it is compiled under optimize("ty", on); optimize("", on) then restores the command line's mode, and the includer sets
+// its size mode after the include. One instance only; the body is FABLE_STLP_OUTOFLINE_UNINIT_FILL_N's, token for token.
+#if !defined(FABLE_STLP_OUTOFLINE_UNINIT_FILL_N) || !defined(_MSC_VER)
+#ifdef _MSC_VER
+typedef char FableStlpPairLongFillNSpeedOwnerNeedsGuard[FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_needs_FABLE_STLP_OUTOFLINE_UNINIT_FILL_N];
+#else
+#error FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER needs FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#endif
+#endif
+#if defined(FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL) || defined(FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29) || defined(FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27)
+#ifdef _MSC_VER
+typedef char FableStlpPairLongFillNSpeedOwnerExcludesGuard[FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER_excludes_UNINIT_FALSE_FASTCALL_DECL_QUEST_SECTION_OVERFLOW_PASS29_and_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27];
+#else
+#error FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER excludes FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL, FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29 and FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
+#endif
+#endif
+#pragma optimize("ty", on)
+namespace std {
+template<> inline __declspec(noinline) pair<long,long>* __fastcall __uninitialized_fill_n(pair<long,long>* first,unsigned int n,const pair<long,long>& x,const __false_type&) {
+    pair<long,long>* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
+}
+}
+#pragma optimize("", on)
 #endif

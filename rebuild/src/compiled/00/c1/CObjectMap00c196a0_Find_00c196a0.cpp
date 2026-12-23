@@ -1,5 +1,5 @@
-// CObjectMap_00c196a0::Find(const SObjectKey_00c196a0* key) -- resolves a lookup key: picks the scope (the key's own scope record, else the map owner's default at +4 +0x3c), then looks the object up by name when the key carries one, else by its value through the scope's id finder (type 0) or the scope's second finder (type 1); 0 for any other type
-// Leaf: ?Find@CObjectMap_00c196a0@
+// CObjectMap::Find(const LHA::CET& key) -- resolves a lookup key: picks the scope (the key's own scope record, else the map owner's default at +4 +0x3c), then looks the object up by name when the key carries one, else by its value through the scope's id finder (type 0) or the scope's second finder (type 1); 0 for any other type
+// Leaf: ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C196A0, 186 bytes (+ int3 padding), __fastcall `ret 4`, EH-framed.
 // Identity: the libpk map lookup the landed Resolve rows 0x00C19AD0 / 0x00C19B70 / 0x00C19C10 call as their Find
@@ -12,63 +12,59 @@
 //   first and lays it out last, sharing the final epilogue with the default; GetScope's body sits above (the retail TU
 //   holds it right before this function).
 // Label correction: the catalog's `TemplateConstruct_AndFindAnimation` is propagated; descriptive names.
+// Name (strong-copy rows, 2026-12-22): descriptive (libpk has no PDB); the class is the landed home 0x00C19680's CObjectMap, without this row's old address suffix.
+// Key: LHA::CET (engine/LHA_CET.h, both PDBs). The offsets read here are NumType +4, NumId +8, TextId +0xc and Bank +0x10; FindEvent 0x00C11AC0 passes its CET on.
+// TU: Option S. This file also holds GetScope 0x00C19680, whose row includes it. Likely one source file, not proven: the two are adjacent, and with GetScope only declared this
+//   function is 190 v 186 bytes.
 class CString { public:                  // MFC-style string: one word
     char* m_pchData;
     CString(const char* text);    // 0x00C0BFE0
     ~CString();                   // 0x00C0BA40
 };
 
-struct CObject_00c196a0;
-
-struct CScope_00c196a0 {
-    CObject_00c196a0* FindByName(const CString& name, long flags);   // 0x00C101D0
-    CObject_00c196a0* FindById(long id);           // 0x00C10140
-    CObject_00c196a0* FindByAltId(long id);        // 0x00C10120
+struct CItem;                             // the keyed item
+class CNamedEntry;
+struct CItemDispatcher {                  // the landed spelling of the set's id finder
+    CItem* FindItem(long id);                              // 0x00C10140
 };
-
-struct SObjectKey_00c196a0 {
-    long m_0;
-    long m_type;                           // +0x04: 0 id, 1 alternate id
-    long m_value;                          // +0x08
-    const char* m_pName;                   // +0x0c
-    unsigned char* m_pScope;               // +0x10: a scope record (the scope sits at its +0xc)
+class CNamedSet { public:                 // the named set in a scope record
+    CItem* Find(const CString& name, long* index);         // 0x00C101D0
+    CNamedEntry* FindByHash(unsigned long hash);           // 0x00C10120
 };
-
-struct CObjectMapOwner_00c196a0 {
+struct SScopeRecord {                     // the part of the bank read here
+    unsigned char _pad[0xc];
+    unsigned char m_set[4];                // +0x0c
+};
+struct CObjectMapOwner {
     unsigned char _pad[0x3c];
-    unsigned char m_defaultScope[4];       // +0x3c
+    unsigned char m_defaultSet[4];         // +0x3c
 };
-
-struct CObjectMap_00c196a0 {
-    long m_0;
-    CObjectMapOwner_00c196a0* m_pOwner;    // +0x04
-    CScope_00c196a0* GetScope(unsigned char* record);
-    CObject_00c196a0* Find(const SObjectKey_00c196a0* key);
-};
+#include "engine/LHA_CET.h"                // the key
+#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
 
 #pragma auto_inline(off)
-CScope_00c196a0* CObjectMap_00c196a0::GetScope(unsigned char* record)   // 0x00C19680
+CNamedSet* CObjectMap::GetScope(LHA::CBank* bank)       // 0x00C19680
 {
-    unsigned char* scope = m_pOwner->m_defaultScope;
-    if (record)
-        scope = record + 0xc;
-    return (CScope_00c196a0*)scope;
+    CNamedSet* scope = (CNamedSet*)m_pOwner->m_defaultSet;
+    if (bank)
+        scope = (CNamedSet*)reinterpret_cast<SScopeRecord*>(bank)->m_set;
+    return scope;
 }
 #pragma auto_inline(on)
 
-CObject_00c196a0* CObjectMap_00c196a0::Find(const SObjectKey_00c196a0* key)
+CNamedEntry* CObjectMap::Find(const LHA::CET& key)        // 0x00C196A0
 {
-    CScope_00c196a0* scope = GetScope(key->m_pScope);
-    CObject_00c196a0* result = 0;
-    if (key->m_pName) {
-        result = scope->FindByName(key->m_pName, 0);
+    CNamedSet* scope = GetScope(key.Bank);
+    CNamedEntry* result = 0;
+    if (key.TextId) {
+        result = reinterpret_cast<CNamedEntry*>(scope->Find(key.TextId, 0));
     } else {
-        switch (key->m_type) {
-        case 0:
-            result = scope->FindById(key->m_value);
+        switch (key.NumType) {
+        case LHA::CET::E_TYPE_NUM_ID:
+            result = reinterpret_cast<CNamedEntry*>(reinterpret_cast<CItemDispatcher*>(scope)->FindItem(key.NumId));
             break;
-        case 1:
-            result = scope->FindByAltId(key->m_value);
+        case LHA::CET::E_TYPE_HASHED_TEXT:
+            result = scope->FindByHash(key.NumId);
             break;
         }
     }

@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp: new local class CItemDispatcher (no shared header)
+NOTE	rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp: new local class CNamedSet (no shared header)
+NOTE	rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp: new local class CObjectMapOwner (no shared header)
+NOTE	rebuild/src/compiled/00/c1/CObjectMap00c196a0_Find_00c196a0.cpp: new local class SScopeRecord (no shared header)

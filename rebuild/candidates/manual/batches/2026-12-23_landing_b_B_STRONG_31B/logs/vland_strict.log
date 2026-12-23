@@ -1,0 +1,83 @@
+addr       parity           behav  name
+005bf03c   RELOCATION_MATCH PASS   GetItemThings
+00c11ac0   RELOCATION_MATCH PASS   FindEvent
+00c13310   RELOCATION_MATCH PASS   PlaySoundList
+00c19ad0   WARN RELOC_NAME: ?ResolveEntry@CClothingSuitMap_00c19ad0@@QAEJPAUCEntry_00c19ad0@@PAX1@Z -> 00c19760 labelled '_global::HeroExperience_QueryDamageWithRange'
+00c19ad0   WARN STANDIN_LEAF ?Resolve@CClothingSuitMap_00c19ad0@@QAEJPAX00@Z (catalog CVtable_012b2f98::vfunc_1; address-only name)
+00c19ad0   RELOCATION_MATCH PASS   vfunc_1
+00c19cb0   WARN STANDIN_LEAF ?Query@CClothingSuitPartMap_00c19cb0@@QAEJPAX@Z (catalog _global::ClothingSuitPartMap_InsertNode_c19cb0; address-only name)
+00c19cb0   RELOCATION_MATCH PASS   ClothingSuitPartMap_InsertNode_c19cb0
+00c29ec0   MATCH            PASS   AddMember
+012117d4   RELOCATION_MATCH PASS   Unwind@012117d4
+0121160a   RELOCATION_MATCH PASS   Unwind@0121160a
+0121216c   RELOCATION_MATCH PASS   Unwind@0121216c
+012121a2   RELOCATION_MATCH PASS   Unwind@012121a2
+012121c4   RELOCATION_MATCH PASS   Unwind@012121c4
+
+WINS: 11
+  005bf03c RELOCATION_MATCH NInventory::CItem::?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  00c11ac0 RELOCATION_MATCH CSoundEventManager::?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z
+  00c13310 RELOCATION_MATCH CSoundEventManager::?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+  00c19ad0 RELOCATION_MATCH CVtable_012b2f98::?Resolve@CClothingSuitMap_00c19ad0@@QAEJPAX00@Z
+  00c19cb0 RELOCATION_MATCH _unattributed::?Query@CClothingSuitPartMap_00c19cb0@@QAEJPAX@Z
+  00c29ec0 MATCH CSoundEventGroup::?AddMember@CSoundEventGroup@@QAEXPAUCSoundEvent@@@Z
+  012117d4 RELOCATION_MATCH _global::?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+  0121160a RELOCATION_MATCH _global::Unwind@0121160a
+  0121216c RELOCATION_MATCH _global::Unwind@0121216c
+  012121a2 RELOCATION_MATCH _global::Unwind@012121a2
+  012121c4 RELOCATION_MATCH _global::Unwind@012121c4
+addr       parity           behav  name
+005bf2c6   RELOCATION_MATCH PASS   GetAllItemsInCategory
+00c12d50   WARN STANDIN_LEAF ?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z (catalog _global::Combat_ResolveBlockWithGeometry; names another function)
+00c12d50   RELOCATION_MATCH PASS   Combat_ResolveBlockWithGeometry
+00c133d0   RELOCATION_MATCH PASS   PlayEvent
+00c19b70   WARN RELOC_NAME: ?ResolveEntry@CClothingSuitMap_00c19b70@@QAEJPAUCEntry_00c19b70@@@Z -> 00c19850 labelled '_unattributed::GetDamageValue_00c19850'
+00c19b70   WARN STANDIN_LEAF ?Resolve@CClothingSuitMap_00c19b70@@QAEJPAX@Z (catalog _global::HeroExperience_GetDamageValue; address-only name)
+00c19b70   RELOCATION_MATCH PASS   HeroExperience_GetDamageValue
+00c19d20   WARN STANDIN_LEAF ?Query@CClothingSuitPartMap_00c19d20@@QAEJPAX@Z (catalog _unattributed::Query_00c19d20; address-only name)
+00c19d20   RELOCATION_MATCH PASS   Query_00c19d20
+00c29f70   RELOCATION_MATCH PASS   Initialise
+012117e6   RELOCATION_MATCH PASS   Unwind@012117e6
+01212148   RELOCATION_MATCH PASS   Unwind@01212148
+0121217e   RELOCATION_MATCH PASS   Unwind@0121217e
+012121b4   RELOCATION_MATCH PASS   Unwind@012121b4
+
+WINS: 10
+  005bf2c6 RELOCATION_MATCH NInventory::CCategory::?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  00c12d50 RELOCATION_MATCH _unattributed::?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
+  00c133d0 RELOCATION_MATCH CSoundEventManager::?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+  00c19b70 RELOCATION_MATCH _unattributed::?Resolve@CClothingSuitMap_00c19b70@@QAEJPAX@Z
+  00c19d20 RELOCATION_MATCH _unattributed::?Query@CClothingSuitPartMap_00c19d20@@QAEJPAX@Z
+  00c29f70 RELOCATION_MATCH CSoundEventGroup::?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z
+  012117e6 RELOCATION_MATCH _global::?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
+  01212148 RELOCATION_MATCH _global::?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
+  0121217e RELOCATION_MATCH _global::Unwind@0121217e
+  012121b4 RELOCATION_MATCH _global::Unwind@012121b4
+addr       parity           behav  name
+005bf482   RELOCATION_MATCH PASS   GetAllItems
+00c131c0   RELOCATION_MATCH PASS   PlaySoundList
+00c199a0   WARN RELOC_NAME: ?GetMaxDist@CSoundPlayParameters@@QBEMXZ -> 00c1ba70 labelled 'CSoundPlayParameters::GetLoopEnd'
+00c199a0   WARN STANDIN_LEAF ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z (catalog _global::Weapon_GetMaxDamageInAnimation; address-only name)
+00c199a0   RELOCATION_MATCH PASS   Weapon_GetMaxDamageInAnimation
+00c19c10   WARN RELOC_NAME: ?ResolveEntry@CClothingSuitMap_00c19c10@@QAEJPAUCEntry_00c19c10@@PAX@Z -> 00c198c0 labelled '_global::HeroExperience_QueryClampedValue'
+00c19c10   WARN STANDIN_LEAF ?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z (catalog CVtable_012b2f98::vfunc_3; address-only name)
+00c19c10   RELOCATION_MATCH PASS   vfunc_3
+00c19d90   WARN STANDIN_LEAF ?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z (catalog _global::ClothingSuitPartMap_InsertNode_c19d90; address-only name)
+00c19d90   RELOCATION_MATCH PASS   ClothingSuitPartMap_InsertNode_c19d90
+01211793   RELOCATION_MATCH PASS   Unwind@01211793
+012117f8   RELOCATION_MATCH PASS   Unwind@012117f8
+0121215a   RELOCATION_MATCH PASS   Unwind@0121215a
+01212190   RELOCATION_MATCH PASS   Unwind@01212190
+012121bc   RELOCATION_MATCH PASS   Unwind@012121bc
+
+WINS: 10
+  005bf482 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  00c131c0 RELOCATION_MATCH CSoundEventManager::?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+  00c199a0 RELOCATION_MATCH CAnimationTable::?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
+  00c19c10 RELOCATION_MATCH CVtable_012b2f98::?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z
+  00c19d90 RELOCATION_MATCH _unattributed::?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z
+  01211793 RELOCATION_MATCH _global::?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
+  012117f8 RELOCATION_MATCH _global::?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+  0121215a RELOCATION_MATCH _global::Unwind@0121215a
+  01212190 RELOCATION_MATCH _global::Unwind@01212190
+  012121bc RELOCATION_MATCH _global::Unwind@012121bc

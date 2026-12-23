@@ -1,0 +1,5 @@
+stand-in 00c196a0 -> 00c101d0 ?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z | home self ?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z
+stand-in 00c19ad0 -> 00c19760 ?ResolveEntry@CClothingSuitMap_00c19ad0@@QAEJPAUCEntry_00c19ad0@@PAX1@ | home self ?QueryDamage@CHeroExperience_00c19760@@QAEJPAUIStats_00c19760@@KK@Z
+stand-in 00c19b70 -> 00c19850 ?ResolveEntry@CClothingSuitMap_00c19b70@@QAEJPAUCEntry_00c19b70@@@Z | home self ?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z
+stand-in 00c19c10 -> 00c198c0 ?ResolveEntry@CClothingSuitMap_00c19c10@@QAEJPAUCEntry_00c19c10@@PAX@Z | home self ?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z
+CALLTARGETS B_STRONG_31B: 160 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 4 funclet rows left out

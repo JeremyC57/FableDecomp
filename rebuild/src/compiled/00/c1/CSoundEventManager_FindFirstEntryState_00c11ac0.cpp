@@ -40,7 +40,7 @@ struct CUnprovenEntryTable_00C11AC0 {               // the object's entry table 
     virtual CEntry_00c119d0* GetEntry(unsigned long group, unsigned long index); // slot 6
 };
 
-struct CObject_00c196a0 {                           // what CObjectMap_00c196a0::Find returns (landed spelling)
+struct CObject_00c196a0 {                           // the entry CObjectMap::Find returns
     virtual void UnprovenSlot00();
     virtual void UnprovenSlot01();
     virtual void UnprovenSlot02();
@@ -49,21 +49,17 @@ struct CObject_00c196a0 {                           // what CObjectMap_00c196a0:
     virtual CUnprovenEntryTable_00C11AC0* GetEntryTable();                      // slot 5
 };
 
-struct SObjectKey_00c196a0;
-struct CObjectMap_00c196a0 {
-    CObject_00c196a0* Find(const SObjectKey_00c196a0* key);                     // 0x00C196A0
-};
+#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
 
 struct CUnprovenOwner_00C11AC0 {                    // the manager's +4 owner
     unsigned char _pad[0x68];
-    CObjectMap_00c196a0* m_pObjectMap;              // +0x68
+    CObjectMap* m_pObjectMap;                       // +0x68
 };
 
 int CSoundEventManager::FindEvent(unsigned int tag, const LHA::CET& et)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    const SObjectKey_00c196a0* key = reinterpret_cast<const SObjectKey_00c196a0*>(&et);
-    CObject_00c196a0* object = reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(key);
+    CObject_00c196a0* object = reinterpret_cast<CObject_00c196a0*>(reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(et));
     if (object == 0)
         return -1;
     for (unsigned long group = 0; group < object->GetEntryTable()->GetGroupCount(); ++group) {

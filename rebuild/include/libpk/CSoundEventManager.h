@@ -195,7 +195,7 @@ namespace LHA { class CEventPlayOptions; }
 #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
 struct CDriver;
 namespace LHA { class CET; }
-struct SObjectKey_00c196a0;
+#include "libpk/CObjectMap.h"   // CObjectMap::Find 0x00C196A0, CNamedEntry
 struct CSoundDriverList {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -206,7 +206,7 @@ struct CSoundDriverList {
     virtual void Slot6() = 0;
     virtual CDriver* GetItem(unsigned long) = 0;
 };
-struct CObject_00c196a0 {
+class CNamedEntry { public:        // what CObjectMap::Find returns
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -214,13 +214,13 @@ struct CObject_00c196a0 {
     virtual void Slot4() = 0;
     virtual CSoundDriverList* GetList() = 0;
 };
-struct CObjectMap_00c196a0 {
-    CObject_00c196a0* Find(const SObjectKey_00c196a0*);
-};
 struct CSoundSystem {
     unsigned char Unrecovered00[0x68];
-    CObjectMap_00c196a0* EventMap;
+    CObjectMap* EventMap;                    // +0x68
 };
+//
+//
+//
 #endif
 struct CDriver;
 struct CSoundEvent;
@@ -269,8 +269,8 @@ struct CSoundEventManager {
  // LHA::CEngine slots 15 and 16, Ego_r 0x62CC0 / FableWin 0x70BEC.
  virtual int PlayEvent(LHA::CDriver*,float,const LHA::CEventPlayOptions&);
  virtual int PlayEvent(const LHA::CET&,const LHA::CEventPlayOptions&);
- long PlaySoundList(CObject_00c196a0*,const LHA::CEventPlayOptions&);
- long PlaySoundList(CObject_00c196a0*,const CPKVoiceParams*);
+ long PlaySoundList(CNamedEntry*,const LHA::CEventPlayOptions&);
+ long PlaySoundList(CNamedEntry*,const CPKVoiceParams*);
 #endif
 #else
  virtual long PlayStreamed(CStreamSoundBank*,long,unsigned long,const Input*);

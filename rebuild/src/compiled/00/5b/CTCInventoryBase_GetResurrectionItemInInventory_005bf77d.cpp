@@ -4,27 +4,34 @@
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF77D, 334 bytes, plain `ret`. Size TU with a frame pointer:
 //   `#pragma optimize("s", on)`.
-// Callees: CTCInventoryBase::GetAllItems(vector<NInventory::CItem>&) @ 0x005BF482 (landed), CTCBase::GetDefinitions
+// Callees: CTCInventoryBase::GetAllItems(vector<pair<long,long> >&) const @ 0x005BF482 (landed), CTCBase::GetDefinitions
 //   @ 0x006869D0, CDefinitionManager::GetDef<CThingDef> @ 0x0042AF3C, CDefClassBase::GetSubDef<CResurrectionItemDef>
 //   @ 0x005C0CFB (landed), CTCInventoryBase::CreateInventoryObject(long) @ 0x005BE8F3, std::bitset<>::test @ 0x00410DE0
 //   and CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x1A), the 0x1A
 //   component's 0x005D8E50, the CRT free thunk @ 0x00BFEA14 (the item vector's storage), the defs' virtual slot 1.
-// Shape: same-TU `auto_inline(off)` stand-ins for GetDef / GetSubDef (as 0x00801A50) keep the thing def in edi, and one
-//   for GetAllItems (retail 0x005BF482 is a TU-mate, landed) tells VC7.1 the item vector does not escape, so the element
-//   address is formed once per pass and homed; the count is read once before the loop; the def-pointer releases are
-//   `__forceinline`; the item vector's destructor frees its storage with free().
-// Layout: NInventory::CItem is 8 bytes (def index first); retail CThing bitset +0x20, interface map +0x44.
+// Layout: retail CThing bitset +0x20, interface map +0x44.
+// TU: Option S owner: 0x005BF03C CItem::GetItemThings, 0x005BF2C6 CCategory::GetAllItemsInCategory, 0x005BF482 GetAllItems (thin rows) and this row, functions 177 to
+//   180 of tc_inventory_base.obj (Ego_r.pdb). The caller only matches when VC7.1 sees that `items` does not escape, so every function that takes it is
+//   visible and out of line, down to the vector's push_back and _M_insert_overflow (the PUSHBACK_NOINLINE / OVERFLOW_OUTOFLINE pair, as 0x00596CCE).
 #include "fable_compiler.h"
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+#include "rebuild_abi.h"
 #pragma optimize("s", on)
 
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 
 class CTCBase;
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is /O2 code
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#pragma optimize("s", on)                                    // the opt-in above ends in the command line's mode
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing {
 public:
@@ -67,80 +74,58 @@ struct CTCInterface1A {
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CRESURRECTIONITEMDEF_VIRTUAL_MODEL
 #define FABLE_RETAIL_CRESURRECTIONITEMDEF_TYPENAME_INLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
+#define FABLE_RETAIL_CTCINVENTORYBASE_CREATEOBJECT
+#define FABLE_RETAIL_CTCINVENTORYBASE_RESURRECTIONITEM
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
 #include "fable_string.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CResurrectionItemDef.h"
-#include "engine/CDefinitionManager.h"
-class CGameDefinitionManager : public CDefinitionManager
-{
-};
+#include "engine/CGameDefinitionManager.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
-
-namespace NInventory {
-class CItem { public:
-    long DefIndex;                                          // +0x00
-    long Count;                                             // +0x04
-};
-}
-struct CItemVector {                                        // STLport vector<NInventory::CItem> (12 bytes)
-    NInventory::CItem* _M_start;
-    NInventory::CItem* _M_finish;
-    NInventory::CItem* _M_end_of_storage;
-    CItemVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CItemVector()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-    unsigned long size() const { return _M_finish - _M_start; }
-    NInventory::CItem& operator[](unsigned long n) { return _M_start[n]; }
-};
-
-class CTCBase
-{
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-
-namespace NInventory {
-class CTCInventoryBase : public CTCBase { public:
-    void*         __vftable;                                // +0x00
-    CThing*       ParentThing;                              // +0x04 CTCBase
-
-    void GetAllItems(CItemVector& items);                   // 0x005BF482
-    CThing* GetResurrectionItemInInventory();
-protected:
-    CThing* CreateInventoryObject(long defIndex);           // 0x005BE8F3 (Ego_r.pdb IAE)               // Ego_r.pdb ?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ
-};
-}
-using NInventory::CTCInventoryBase;
-
-NInventory::CItem* LookUpItems(const CTCInventoryBase* inventory, unsigned long* count);
 #pragma auto_inline(off)
-void CTCInventoryBase::GetAllItems(CItemVector& items)
+namespace NInventory {
+void CItem::GetItemThings(std::vector<std::pair<long, long> >& items) const                      // 0x005BF03C
 {
-    unsigned long count;
-    items._M_start = LookUpItems(this, &count);
-    items._M_finish = items._M_start + count;
+    if (NumberOfItems > 0)
+        items.push_back(std::pair<long, long>(ItemType, NumberOfItems));
+}
+
+void CCategory::GetAllItemsInCategory(std::vector<std::pair<long, long> >& items) const          // 0x005BF2C6
+{
+    for (std::vector<CItem>::const_iterator it = ItemsInCategory.begin(); it < ItemsInCategory.end(); ++it) {
+        if (!it->IsSlotEmpty())
+            it->GetItemThings(items);
+    }
+}
+
+void CTCInventoryBase::GetAllItems(std::vector<std::pair<long, long> >& items) const             // 0x005BF482
+{
+    for (std::vector<CCategory>::const_iterator it = Categories.begin(); it != Categories.end(); ++it)
+        it->GetAllItemsInCategory(items);
+}
 }
 #pragma auto_inline(on)
 
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?Notify@CTCInterface1A@@QAEXXZ)
+// 0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ through a bodiless declaration, as before.
 class CTCInventoryItem { public: void ReturnToInventory(); };
-CThing* CTCInventoryBase::GetResurrectionItemInInventory()
+CThing* NInventory::CTCInventoryBase::GetResurrectionItemInInventory()
 {
-    CItemVector items;
+    std::vector<std::pair<long, long> > items;
     GetAllItems(items);
     unsigned long count = items.size();
     for (unsigned long i = 0; i < count; ++i) {
-        NInventory::CItem& item = items[i];
+        std::pair<long, long>& item = items[i];
         CDefPointer<const CThingBaseDef> thingDef;
-        GetDefinitionManager().GetDef(item.DefIndex, &thingDef);
+        GetDefinitionManager().CDefinitionManager::GetDef(item.first, &thingDef);
         CDefPointer<const CResurrectionItemDef> resurrectionDef;
         if (thingDef->GetSubDef(&resurrectionDef)) {
-            CThing* object = CreateInventoryObject(item.DefIndex);
+            CThing* object = CreateInventoryObject(item.first);
             if (object->HasTC(0xe1))
                 return object;
             CTCInterface1A* component = 0;

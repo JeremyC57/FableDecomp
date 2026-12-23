@@ -1,3 +1,5 @@
+// Leaf: ?Resolve@CClothingSuitMap_00c19b70@@QAEJPAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // CClothingSuitMap_00c19b70::Resolve(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the key is not found (@ 0x00C196A0), else the entry resolved out of line (@ 0x00C19850); the result survives the lock's destructor in esi
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19B70, oracle length 150 bytes. Built under /EHsc.
@@ -7,10 +9,11 @@
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
 
+#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+
 struct CEntry_00c19b70;
 
 struct CClothingSuitMap_00c19b70 {
-    CEntry_00c19b70* Find(void* key);      // 0x00C196A0
     long ResolveEntry(CEntry_00c19b70* entry);   // 0x00C19850
     long Resolve(void* key);
 };
@@ -18,7 +21,7 @@ struct CClothingSuitMap_00c19b70 {
 long CClothingSuitMap_00c19b70::Resolve(void* key)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CEntry_00c19b70* entry = Find(key);
+    CEntry_00c19b70* entry = reinterpret_cast<CEntry_00c19b70*>(reinterpret_cast<CObjectMap*>(this)->Find(*reinterpret_cast<const LHA::CET*>(key)));
     if (!entry)
         return -1;
     return ResolveEntry(entry);

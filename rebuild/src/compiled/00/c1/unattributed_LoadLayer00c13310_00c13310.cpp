@@ -1,4 +1,4 @@
-// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z
+// Leaf: ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z
 // Flags: /O2 /Oy /W3 /EHsc
 // Descriptive: libpk manager and event types follow the list, voice and driver operations.
 #define FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
@@ -25,7 +25,7 @@ FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
 FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
 FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
 
-long CSoundEventManager::PlaySoundList(CObject_00c196a0* source,const LHA::CEventPlayOptions& options)
+long CSoundEventManager::PlaySoundList(CNamedEntry* source,const LHA::CEventPlayOptions& options)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
     CPKVoiceParams voice;

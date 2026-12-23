@@ -1,0 +1,4 @@
+# leaf ?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z  source_a=yes  
+EQ	EQ	00c10a30	b	pickany	57	57	n	n	??0CPKVoiceParams@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2614
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z

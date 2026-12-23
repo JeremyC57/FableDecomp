@@ -1123,8 +1123,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?FindItemOfType@@YIPAUCItem_Methods@@PAU1@0USItemTypeBinder@@@Z	005c13e3	005bdec1
 ??0CPerItemData@@QAE@ABU0@@Z	005c14c4	005bec40
 ?Reset@CCountedPointer_PerItemData@@QAEXPAUCPerItemData@@@Z	005c1946	005bec40
-?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z	005947b6	005bf03c
-?GetItemThings@CItemCalls@@QAEXPAX@Z	005bf03c	005bf2c6
 ?EndMinigame@CTCTrophy@@QAEXXZ	006dda50	005bf4ed
 ?PushBack@CItemVectorCalls@@QAEXABUCItem@@@Z	005c2996	005bf97d
 ?GetAllNonEmptyInventoryItemsInCategory@CCategory_Retail@@QAEXAAUCItemVector@@_N@Z	005bf97d	005bfa44
@@ -4043,7 +4041,6 @@ __imp__memmove	01440144	00c0d970
 ?Update@CView_00c11860@@QAEXXZ	00c25ea0	00c11860
 ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z	00c21e20	00c11c00
 ?IsWaiting@CSoundEvent@@QAEJXZ	00c20ef0	00c125e0
-?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z	00c196a0	00c133d0
 ??1CSoundEventSet@@QAE@XZ	00c22520	00c13470
 ?Shutdown@CSoundEventManager@@QAEXXZ	00c123b0	00c13470
 ??_7CVtable_012b2828@@6B@	012b2828	00c147b0
@@ -4085,19 +4082,12 @@ __imp__memmove	01440144	00c0d970
 ??_7CVtable_012b2db0@@6B@	012b2db0	00c17af0
 ??_7CPixelShaderDataBase@@6B@	012b2db0	00c17b10
 ?FindNthInSubtree@CVtable_012b2f0c@@QAEPAXPAUSNode@@JPAJ@Z	00c18d90	00c190f0
-?Find@CAnimationTable_00c199a0@@QAEPAUIAnimationSet_00c199a0@@PAX@Z	00c196a0	00c199a0
-?Find@CClothingSuitMap_00c19ad0@@QAEPAUCEntry_00c19ad0@@PAX@Z	00c196a0	00c19ad0
 ?ResolveEntry@CClothingSuitMap_00c19ad0@@QAEJPAUCEntry_00c19ad0@@PAX1@Z	00c19760	00c19ad0
-?Find@CClothingSuitMap_00c19b70@@QAEPAUCEntry_00c19b70@@PAX@Z	00c196a0	00c19b70
 ?ResolveEntry@CClothingSuitMap_00c19b70@@QAEJPAUCEntry_00c19b70@@@Z	00c19850	00c19b70
-?Find@CClothingSuitMap_00c19c10@@QAEPAUCEntry_00c19c10@@PAX@Z	00c196a0	00c19c10
 ?ResolveEntry@CClothingSuitMap_00c19c10@@QAEJPAUCEntry_00c19c10@@PAX@Z	00c198c0	00c19c10
-?Find@CClothingSuitPartMap_00c19cb0@@QAEPAUCNode_00c19cb0@@PAX@Z	00c19680	00c19cb0
-?Find@CClothingSuitPartMap_00c19d20@@QAEPAUCNode_00c19d20@@PAX@Z	00c19680	00c19d20
 ??_7CNodeVisitor_00c19d90@@6B@	012b2f90	00c19d90
 ??_7CPartVisitor_00c19d90@@6B@	012b2f88	00c19d90
 ??_7CVisitorBase_00c19d90@@6B@	012b260c	00c19d90
-?Find@CClothingSuitMap_00c19d90@@QAEPAUCNode_00c19d90@@PAX@Z	00c19680	00c19d90
 ??_7CVtable_012b2f98@@6B@	012b2f98	00c19e40
 ??1CRequestQueue@@QAE@XZ	00c1b2a0	00c1a230
 ??_7PKCFileManager@@6B@	012b2fb8	00c1a230
@@ -7839,9 +7829,6 @@ __imp__wcslen	01440084	00c16760
 ?VisitInOrder@PKCTRRedblackTree_00c18d50@@QAEXPAUPKCTRRedblackNode_00c18d50@@PAVPKCTRVisitor_00c18d50@@@Z	00c18d50	00c18d50
 ?FindNth@PKCTRRedblackTree_00c18d90@@QAEPAXPAUPKCTRRedblackNode_00c18d90@@JPAJ@Z	00c18d90	00c18d90
 ?CountNodes@PKCTRRedblackTree_00c18df0@@QAEXPAUPKCTRRedblackNode_00c18df0@@PAJ@Z	00c18df0	00c18df0
-?FindByAltId@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z	00c10120	00c196a0
-?FindById@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z	00c10140	00c196a0
-?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z	00c19680	00c196a0
 ?InsertFixup@PKCTRRedblackMap_00c1b720@@QAEXPAUPKCTRRedblackNode_00c1b720@@@Z	00c1b470	00c1b720
 ?g_falloffExponent@@3MA	0139c974	00c1bda0
 ??_7length_error@std@@6B@	012b2644	00c13840
@@ -15591,7 +15578,6 @@ _FtoL	00c6b240	00c6b490
 ?_M_insert_overflow@?$vector@VC3DBoundingSphere@@V?$allocator@VC3DBoundingSphere@@@std@@@std@@IAEXPAVC3DBoundingSphere@@ABV3@ABU__false_type@2@I_N@Z	00bdfe70	00bdff50
 _swd_initdict	00c06de0	00c06f30
 _swd_insertdict	00c06e50	00c06f30
-?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	00c196a0	00c11ac0
 __onexit	00401296	004012bc
 _D3DXFilterTexture@16	00bfefce	009f9e60
 _D3DXMatrixInverse@12	00bfefe0	00a5cb00
@@ -16643,7 +16629,6 @@ _crc_table	012af780	00c059d0
 ??$__uninitialized_fill_n@PAU?$pair@JVCCharString@@@std@@IU12@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@IABU10@ABU__false_type@0@@Z	0074f530	0074fce0
 ?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z	00485f3a	00b67ec0
 ??0CString@@QAE@XZ	00c08880	00c0b200
-?FindByName@CScope_00c196a0@@QAEPAUCObject_00c196a0@@ABVCString@@J@Z	00c101d0	00c196a0
 ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	00c44eb0	00c36180
 ??1CAmbientEmitter@@QAE@XZ	00c44f80	00c36290
 ?ClearEvents@CAmbientEmitter@@QAEXXZ	00c44d30	00c44f80
@@ -20879,7 +20864,6 @@ _MusicFadeTimes	0137fae8	006bd9b0
 ?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z	005bc4c0	005b5be6
 ?SetThingAsWearingClothingSuit@CTCInventoryClothing@@AAEXAAVCThing@@J@Z	005b3d7a	005b5be6
 ??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	005c0cfb	005bf77d
-?GetAllItems@CTCInventoryBase@NInventory@@QAEXAAUCItemVector@@@Z	005bf482	005bf77d
 ?InitialiseInventoryWithItems@CTCInventoryBase@NInventory@@AAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	005bf8cb	005bf9e3
 ??$GetSubDef@VCVillageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillageDef@@@@@Z	0065f440	00659164
 ?ResetCrier@CTCVillage@@QAEXXZ	00658e73	00659164
@@ -47034,10 +47018,8 @@ __real@37800080	012b3230	00c1bb00
 ?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z	00c13700	00c11f50
 ?Update@CCodaPlayback@@QAEXXZ	00c276b0	00c11f50
 ?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ	00c27760	00c127c0
-?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	00c131c0	00c131c0
 ?AllocateGroup@CSoundEventSet@@QAEPAVCSoundEventGroup@@XZ	00c21f20	00c131c0
 ?Initialise@CSoundEventGroup@@QAEXPAUCSoundEventManager@@JPAUCSoundEvent@@@Z	00c29f70	00c131c0
-?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	00c13310	00c13310
 ?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z	00c27a60	00c20b50
 ?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z	00c21ea0	00c21ea0
 ?Free@?$PKCFrallocStatic@VCSoundEvent@@@@QAEXAAPAVCSoundEvent@@@Z	00c22820	00c21f30
@@ -47492,3 +47474,14 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ?GetType@CSingleItemTable@@UAEKXZ	00c35180	00c35180
 ??_GCSingleItemTable@@UAEPAXI@Z	00c35190	00c35190
 ??_7CKeyedItem@@6B@	012b3498	00c1fed0
+?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	005bf03c	005bf03c
+?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0	00c11ac0
+?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0	00c131c0
+__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	012117dc	00c131c0
+?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	00c13310	00c13310
+__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	012117ee	00c13310
+?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	00c133d0	00c133d0
+__ehhandler$?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	01211800	00c133d0
+?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19680	00c19680
+?FindByHash@CNamedSet@@QAEPAVCNamedEntry@@K@Z	00c10120	00c196a0
+__ehhandler$?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	01212108	00c196a0

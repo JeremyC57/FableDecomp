@@ -1,12 +1,10 @@
-// Leaf: ?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z
+// Leaf: ?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
 // Flags: /O2 /Oy /W3 /EHsc
-// CTCHeroExperience_00c133d0::ResolveSuitEntry(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, -1 when the suit map at +0x68 of the owner at +4 does not know the key (@ 0x00C196A0), else the entry resolved out of line with the second argument (@ 0x00C13310); the result survives the lock's destructor in esi
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C133D0, oracle length 159 bytes. Built under /EHsc.
-// Retail bytes:  ... mov eax,[key] ; mov ecx,[esi+4] ; mov ecx,[ecx+68h] ; push eax ; mov dword ptr [esp+18h],0 ; call CClothingSuitMap::Find ; test eax,eax ; jne hit ; ... or eax,-1 ; ... ret 8 ; hit: mov edx,[arg] ; push edx ; push eax ; mov ecx,esi ; call ResolveEntry ; ...
-// The map's find is the one used by the clothing-suit queries landed at 0x00C19B70 / 0x00C19C10.
-// The manifest label is propagated; the class is named by address.
-// Naming (NE3, 2026-12-22): the call of 0x00C13310 takes that function's name, CSoundEventManager::PlaySoundList (was a member ResolveEntry of this row's own class). Nothing else changes.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C133D0, 159 bytes. Under the lock 0x0143BB14: the entry of the event key from the owner's map, -1 without one,
+//   else the entry's sound list is played with the options (0x00C13310).
+// Name: slot 16 of the class table 0x012B2748. LHA::CEngine::PlayEvent(const LHA::CET&, const LHA::CEventPlayOptions&) has that slot in the type records of
+//   Ego_r.pdb and FableWin.pdb. The class name is descriptive (libpk has no PDB), as in the neighbours 0x00C12D50 (slot 15) and 0x00C12E50 (slot 14).
+// Descriptive: libpk manager and event types follow the list, voice and driver operations.
 #define FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
 #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
@@ -22,32 +20,20 @@
 #include "libpk/CPKVoiceParams.h"
 #include "libpk/CCustomDriver.h"
 #include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+#include <string.h>
+extern PKCCriticalSection g_lock_0143bb14;
+FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_events)==0x2c);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,ActiveGroups)==0xd8);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventSet,Groups)==0x318);
+FABLE_STATIC_ASSERT(offsetof(CSoundEventManager,m_nextId)==0x88c);
 
-
-struct CEntry_00c133d0;
-struct CClothingSuitMap_00c133d0 {
-    CEntry_00c133d0* Find(void* key);      // 0x00C196A0
-};
-
-struct COwner_00c133d0 {
-    unsigned char _pad[0x68];
-    CClothingSuitMap_00c133d0* m_pSuitMap; // +0x68
-};
-
-
-struct CTCHeroExperience_00c133d0 {
-    unsigned char _pad[4];
-    COwner_00c133d0* m_pOwner;             // +4
-    long ResolveSuitEntry(void* key, void* argument);
-};
-
-long CTCHeroExperience_00c133d0::ResolveSuitEntry(void* key, void* argument)
+int CSoundEventManager::PlayEvent(const LHA::CET& event,const LHA::CEventPlayOptions& options)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CEntry_00c133d0* entry = m_pOwner->m_pSuitMap->Find(key);
-    if (!entry)
+    CNamedEntry* source = Owner->EventMap->Find(event);
+    if (!source)
         return -1;
-    return reinterpret_cast<CSoundEventManager*>(this)->PlaySoundList(reinterpret_cast<CObject_00c196a0*>(entry), *static_cast<const LHA::CEventPlayOptions*>(argument));
+    return PlaySoundList(source,options);
 }

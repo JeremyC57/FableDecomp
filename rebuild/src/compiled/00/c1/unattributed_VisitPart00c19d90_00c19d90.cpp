@@ -1,3 +1,5 @@
+// Leaf: ?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // CClothingSuitMap_00c19d90::VisitPart(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the node found out of line (@ 0x00C19680) accepts two 8-byte stack visitors holding the second argument: the first (vtable 0x012B2F88) through virtual slot 10 of its member at +0x10, the second (vtable 0x012B2F90) through its own virtual slot 10; both visitors' inlined base destructors store the base vtable (0x012B260C); returns 0
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19D90, oracle length 170 bytes. Built under /EHsc.
@@ -8,6 +10,8 @@
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
+
+#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
 
 struct CVisitorBase_00c19d90 {             // vtable 0x012B260C
     virtual void v00();
@@ -39,14 +43,13 @@ struct CNode_00c19d90 {
 };
 
 struct CClothingSuitMap_00c19d90 {
-    CNode_00c19d90* Find(void* key);       // 0x00C19680
     long VisitPart(void* key, void* argument);
 };
 
 long CClothingSuitMap_00c19d90::VisitPart(void* key, void* argument)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CNode_00c19d90* node = Find(key);
+    CNode_00c19d90* node = reinterpret_cast<CNode_00c19d90*>(reinterpret_cast<CObjectMap*>(this)->GetScope(reinterpret_cast<LHA::CBank*>(key)));
     CPartVisitor_00c19d90 partVisitor(argument);
     CNodeVisitor_00c19d90 nodeVisitor(argument);
     node->m_part.Accept(&partVisitor);
