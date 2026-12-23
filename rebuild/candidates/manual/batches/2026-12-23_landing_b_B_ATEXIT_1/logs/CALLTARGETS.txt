@@ -1,0 +1,20 @@
+stand-in 004a6e30 -> 00a15670 ??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@ | home self ??0CNavigatorManager@@QAE@PAX0PAUIProvider_00a15670@@@Z
+stand-in 00718650 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00718710 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 0071a430 -> 0099a300 ??1CActionBase@CTCScriptedControl@@UAE@XZ | home self ??1CBaseClassNonCopyable@@MAE@XZ
+stand-in 009039d0 -> 00712c20 ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScripte | home self ?SetLocked@CTCScriptedControl@@QAEXPAVCBaseObject@@J@Z
+stand-in 00904af0 -> 00903590 ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@ | home self ??0CActionPlayCombatAnimation@@QAE@ABVCCharString@@_N1111@Z
+stand-in 00931390 -> 0082de20 ?IsLocked@CThingBuilding@@QBE_NXZ | home self ?CountMoneyBags@CThing@@QBE_NXZ
+stand-in 00931390 -> 0082de20 ?IsLocked@CThingBuilding@@QBE_NXZ | home self ?CountMoneyBags@CThing@@QBE_NXZ
+stand-in 00931390 -> 0082dd90 ?IsLockable@CThingBuilding@@QBE_NXZ | home self ?CountMoneyBags@CThing@@QAE_NXZ
+stand-in 00931390 -> 0082de20 ?IsLocked@CThingBuilding@@QBE_NXZ | home self ?CountMoneyBags@CThing@@QBE_NXZ
+stand-in 00931390 -> 0082de20 ?IsLocked@CThingBuilding@@QBE_NXZ | home self ?CountMoneyBags@CThing@@QBE_NXZ
+stand-in 00975bb0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00983770 -> 007c2930 ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntellig | home self ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+stand-in 00983770 -> 007c2930 ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntellig | home self ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+stand-in 00985a60 -> 0057ae53 ?GetWivesInMarriageState@CTCHeroStats@@QBEXAAV?$list@PBVCThingAICreatu | home self ?GetWivesInMarriageState@CTCHeroStats@@QBEXAAUCThingList@@J@Z
+stand-in 00986830 -> 007c2930 ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntellig | home self ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+stand-in 00aeefe0 -> 00aeef40 ?AddParticleSystem@CParticleEmitter@NParticleEngine@@QAEXPAVCParticleS | home self ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z
+stand-in 00af5690 -> 00af5430 ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@P | home self ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V
+stand-in 00af58d0 -> 00af5430 ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@P | home self ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V
+CALLTARGETS B_ATEXIT_1: 2040 references, 0 BAD, 0 BAD VALUE, 19 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 28 funclet rows left out

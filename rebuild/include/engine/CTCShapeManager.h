@@ -26,6 +26,9 @@ namespace NShape { class CShape; }
 namespace NShape { class CShape; enum EShape; }
 #endif
 #endif
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
+#include "stlport/fable_containers.h"
+#endif
 // Ego_r TPI0x2cd5b; original CTCBase and vector reduction put complete native extent at30.
 class CTCShapeManager : public CTCBase {
 public:
@@ -90,6 +93,10 @@ private:
 #endif
     bool Activated,NewShapeActivated,LeavingShape;
     C2DBoxF ClosedShapeBounds;
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_REGISTEREDINSTANTIATIONS
+    // Opt-in (static initializer pair 0x0121EE20 / 0x01229AB0): Ego_d exact, private static. Declaration only: no layout change.
+    static std::vector<CTCShapeManager*> RegisteredInstantiations;   // 0x013BAD80
+#endif
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals the declarations above lack, declaration only (no layout change; the
     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;

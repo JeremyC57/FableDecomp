@@ -1,5 +1,5 @@
 // NSpeechGainManager::UpdateDialogueElement(CActiveDialogueInfo& info, long elapsedFrames, const vector<CDialogueLayerDef>& layerDefs) -- move a speaking line's output gain toward its target gain by at most the layer's attack/release delta per elapsed frame and push it to the speaker's sound player; false once the speaker is gone, dead, soundless or the line has stopped playing
-// Leaf: ?UpdateDialogueElement@NSpeechGainManager@@
+// Leaf: ?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E3440, 316 bytes (+ int3 padding to 320), `__fastcall` (ecx = info, edx =
 //   elapsedFrames), `ret 4`, bool in al.
@@ -90,7 +90,8 @@ inline float __fastcall GFFloatAbs(float f)
 extern const float DELTA_NOTIONAL_ZERO;  // 0x0129BA3C (1e-4f)
 
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;
@@ -123,7 +124,7 @@ public:
     float ReleaseMaxDeltaPerFrame;                          // +0x04
 };
 
-extern std::vector<CResponseTimes> g_ResponseTimes;         // 0x013BABA4
+extern std::vector<CResponseTimes> LayerResponseTimes;         // 0x013BABA4
 
 float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vector<CDialogueLayerDef>& layerDefs);   // 0x006E2B70
 
@@ -138,8 +139,8 @@ bool __fastcall UpdateDialogueElement(CActiveDialogueInfo& info, long elapsedFra
                 float targetGain = GetTargetGain(info, layerDefs);
                 float diff = targetGain - info.OutputGain;
                 if (GFFloatAbs(diff) > DELTA_NOTIONAL_ZERO) {
-                    float step = elapsedFrames * (diff > 0.0f ? g_ResponseTimes[info.Layer].AttackMaxDeltaPerFrame
-                                                              : g_ResponseTimes[info.Layer].ReleaseMaxDeltaPerFrame);
+                    float step = elapsedFrames * (diff > 0.0f ? LayerResponseTimes[info.Layer].AttackMaxDeltaPerFrame
+                                                              : LayerResponseTimes[info.Layer].ReleaseMaxDeltaPerFrame);
                     info.OutputGain = GFFloatAbs(diff) > GFFloatAbs(step) ? step + info.OutputGain : targetGain;
                     player->SetSpecificSampleVolume(info.SoundID, info.OutputGain);
                 }

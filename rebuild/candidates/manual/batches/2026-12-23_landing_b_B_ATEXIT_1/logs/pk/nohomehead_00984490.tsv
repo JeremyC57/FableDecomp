@@ -1,0 +1,7 @@
+??0CSoundPair@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z

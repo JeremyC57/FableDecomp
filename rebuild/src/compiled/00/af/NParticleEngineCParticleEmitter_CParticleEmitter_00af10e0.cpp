@@ -1,11 +1,11 @@
 // NParticleEngine::CParticleEmitter::~CParticleEmitter() -- destroy the emitter's members in reverse order (name, interpolators, primitive group handle, update parameters, particle-system vector), then the CBaseObject base
-// Leaf: ??1CParticleEmitter
+// Leaf: ??1CParticleEmitter@NParticleEngine@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF10E0, length 178 bytes, plain `ret`. Called by the vector deleting destructor
 // 0x00AF10C0 = NParticleEngine::CParticleEmitter vtable 0x0129F348 slot 0 (rtti-vtables.tsv).
 // Label correction: the catalog's "CCreatureAction_DragonFireBlastBase::~CCreatureAction_DragonFireBlastBase" is a propagated label;
 // the body and its only caller belong to NParticleEngine::CParticleEmitter (graphics/particle layer -- owner note: replacement work).
 // Callees: ~CCharString 0x0099EAE0 (Name), CBaseClass::~CBaseClass 0x0099A2E0 (the two interpolators and the handle's base),
-// the handle's persistent primitive virtual slots 3 (last-handle notification) and 1 (destroy), SUpdateParameters dtor 0x006E2500,
+// the handle's persistent primitive virtual slots 3 (last-handle notification) and 1 (destroy), the CParticleUpdateParameters<unsigned long, unsigned long> destructor 0x006E2500,
 // the `__fastcall` std::__destroy_aux<CCountedPointer<NParticleEngine::CParticleSystem>*> 0x00AF0D80 (first in ecx, last in edx, the
 // std::__false_type tag in the high byte of the `push ecx` slot), free 0x00BFEA14, CBaseObject::~CBaseObject 0x0099A430 (vtable 0x0129A7D8).
 // Shape: the emitter's own body is empty, so its vtable is never re-stored; the CEnginePrimitiveHandle (vtable 0x0122F598) inline
@@ -14,10 +14,14 @@
 // ParticleSystems +0x08, UpdateParameters +0x14, PrimitiveGroupHandle +0x38, OrientationInterpolator +0x60,
 // PositionInterpolator +0x94, Transform/InverseTransform/EndTransform +0xb0, Name +0x140.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
-#include "stlport/fable_containers.h"                 // std::__destroy_aux (declaration-only /Gr COMDAT), std::__false_type
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30       // the parameter descriptor inherits the base destructor
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
 
+#include "engine/CParticleUpdateParameters.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 
 class CEnginePrimitiveHandle;
@@ -66,9 +70,10 @@ class CCharString { public:
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 
-namespace NParticleEngine {
+namespace NParticleEngine { class CParticleSystem; }
+namespace std { template <> void FABLE_FASTCALL __destroy_aux(CCountedPointer<NParticleEngine::CParticleSystem>*, CCountedPointer<NParticleEngine::CParticleSystem>*, const __false_type&); }   // 0x00AF0D80, called out of line
 
-class CParticleSystem;
+namespace NParticleEngine {
 
 struct SParticleSystemVector {                     // std::vector<CCountedPointer<CParticleSystem>> (retail 12 bytes)
     CCountedPointer<CParticleSystem>* _M_start;
@@ -82,11 +87,6 @@ struct SParticleSystemVector {                     // std::vector<CCountedPointe
     }
 };
 
-struct SUpdateParameters {                         // CParticleUpdateParameters<unsigned long, unsigned long>
-    unsigned char _body[0x24];
-    ~SUpdateParameters();                          // 0x006E2500
-};
-
 struct C3DOrientationInterpolator : CBaseClass {   // 0x34 bytes
     unsigned char _body[0x30];
 };
@@ -96,7 +96,7 @@ struct C3DPositionInterpolator : CBaseClass {      // 0x1c bytes
 
 struct __declspec(novtable) CParticleEmitter : CBaseObject {   // vtable 0x0129F348 (novtable here: the destructor never re-stores it)
     SParticleSystemVector  ParticleSystems;        // +0x08
-    SUpdateParameters      UpdateParameters;       // +0x14
+    CParticleUpdateParameters<unsigned long, unsigned long> UpdateParameters;   // +0x14, ~ 0x006E2500
     CEnginePrimitiveHandle PrimitiveGroupHandle;   // +0x38
     unsigned char          _flags40[0x20];         // +0x40 bit-fields, OldPos, Velocity
     C3DOrientationInterpolator OrientationInterpolator;   // +0x60

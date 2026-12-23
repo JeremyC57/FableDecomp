@@ -1,0 +1,14 @@
+??$_Destroy@PAPAVCSuspendableProcessMicrothread@@@std@@YAXPAPAVCSuspendableProcessMicrothread@@0@Z
+??$__destroy@PAPAVCSuspendableProcessMicrothread@@PAV1@@std@@YAXPAPAVCSuspendableProcessMicrothread@@00@Z
+??$__destroy_aux@PAPAVCSuspendableProcessMicrothread@@@std@@YAXPAPAVCSuspendableProcessMicrothread@@0ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCSuspendableProcessMicrothread@@PAV1@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAE@ABV?$allocator@PAVCSuspendableProcessMicrothread@@@1@PAPAVCSuspendableProcessMicrothread@@@Z
+??0?$_Vector_base@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAE@ABV?$allocator@PAVCSuspendableProcessMicrothread@@@1@@Z
+??0?$allocator@PAVCSuspendableProcessMicrothread@@@std@@QAE@ABV01@@Z
+??0?$allocator@PAVCSuspendableProcessMicrothread@@@std@@QAE@XZ
+??0?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAE@ABV?$allocator@PAVCSuspendableProcessMicrothread@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCSuspendableProcessMicrothread@@PAV1@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCSuspendableProcessMicrothread@@@std@@QAE@XZ
+??1?$vector@PAVCSuspendableProcessMicrothread@@V?$allocator@PAVCSuspendableProcessMicrothread@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCSuspendableProcessMicrothread@@@std@@QAEXPAPAVCSuspendableProcessMicrothread@@I@Z

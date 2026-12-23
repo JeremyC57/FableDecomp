@@ -1,8 +1,4 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CParticleSystem { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CParticleSystem::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NParticleEngine::CParticleSystem::`scalar deleting destructor'(unsigned int) -- slot 0 of the vtable 0x0129F4E8
+// Leaf: ??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF7CC0. The compiler emits it with the destructor 0x00AF5900.
+#include "../src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af5900.cpp"

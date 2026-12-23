@@ -1,0 +1,17 @@
+# leaf ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+EQ	EQ	00af5fd0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@ABV0@@Z
+NEQ	NEQ	00af5e10	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXXZ
+NEQ	NEQ	00af5cd0	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@SIXPAX@Z
+EQ	EQ	00af6120	a	pickany	83	83	y	y	?UpperBound@?$CVectorMap@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@ABJ@Z
+EQ	EQ	00af6550	c	pickany	30	30	n	n	??0CComponentInstance@NParticleEngine@@QAE@XZ
+EQ	EQ	00af6570	c	pickany	60	60	n	n	??1CComponentInstance@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAE@XZ
+EQ	EQ	00af6010	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CComponentInstance@NParticleEngine@@QAE@ABV01@@Z
+EQ	EQ	00af6b90	c	pickany	81	81	n	y	??_GCComponentInstance@NParticleEngine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAE@ABJABVCComponentInstance@1@@Z

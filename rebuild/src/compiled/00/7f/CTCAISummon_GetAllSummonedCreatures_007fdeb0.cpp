@@ -1,5 +1,5 @@
 // CTCAISummon::GetAllSummonedCreatures() -- the global list of every creature any summoner has summoned, first purged of entries whose creature has gone (null intelligent pointers)
-// Leaf: ?GetAllSummonedCreatures@CTCAISummon@@
+// Leaf: ?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007FDEB0, 61 bytes (+ int3 padding). Ego_r.pdb / FableWin.pdb
 //   `?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@...@std@@XZ` (public static
 //   `__fastcall`, returns the list by reference); caller MakeSummonedCreaturesImmuneToTrap 0x0080F240. Catalog label
@@ -15,7 +15,6 @@ class CThing;
 class CBaseObject;
 
 struct CBaseIntelligentPointer {
-    virtual void v00();
     CThing* PItem;                                              // +0x04
     CBaseIntelligentPointer();                                  // 0x00A01B10
     virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
@@ -25,7 +24,6 @@ struct CBaseIntelligentPointer {
 
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>: vtable 0x01238C6C
 public:
-    virtual void v00();
     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
 };
 
@@ -43,8 +41,8 @@ template <class T, class _Alloc = allocator<T> > class list { public:           
 }
 
 class CTCAISummon {
+    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14 (private, Ego_d)
 public:
-    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14
     static std::list<CIntelligentPointer<CThing> >& __fastcall GetAllSummonedCreatures();
 };
 

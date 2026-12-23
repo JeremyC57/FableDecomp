@@ -1,0 +1,95 @@
+addr       parity           behav  name
+006e3440   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e3440   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e3440   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+006e3440   RELOCATION_MATCH PASS   UpdateDialogueElement
+00716de0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+00716de0   RELOCATION_MATCH PASS   Update
+00aed1b0   WARN RELOC_NAME: ?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ -> 00af3f30 labelled 'NParticleEngine::CParticleSystem::GetNoActiveDecals'
+00aed1b0   RELOCATION_MATCH PASS   HasAllocatedParticles
+00aee1e0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee1e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee1e0   RELOCATION_MATCH PASS   GetPParticleSystemFromName
+00af0d00   RELOCATION_MATCH PASS   CParticleSystem> *, int>
+00af4530   RELOCATION_MATCH PASS   AddComponent
+00af58a0   RELOCATION_MATCH PASS   ClearAllParticles
+00af6690   RELOCATION_MATCH PASS   operator=
+00af7cc0   WARN STANDIN_LEAF ??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleSystem::`scalar_deleting_destructor'; names another function)
+00af7cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  006e3440 RELOCATION_MATCH NSpeechGainManager::?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
+  00716de0 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?Update@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+  00aed1b0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ
+  00aee1e0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z
+  00af0d00 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00af4530 RELOCATION_MATCH NParticleEngine::CParticleSystem::?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
+  00af58a0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+  00af6690 RELOCATION_MATCH NParticleEngine::CComponentInstance::??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z
+  00af7cc0 RELOCATION_MATCH NParticleEngine::CParticleSystem::??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z
+addr       parity           behav  name
+006e37d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006e37d0   WARN SHARED_HEADER_AVAILABLE CGlobalDef (engine/CGlobalDef.h)
+006e37d0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006e37d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e37d0   RELOCATION_MATCH PASS   Update
+007fdeb0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007fdeb0   WARN SHARED_HEADER_AVAILABLE CTCAISummon (engine/CTCAISummon.h)
+007fdeb0   RELOCATION_MATCH PASS   GetAllSummonedCreatures
+00aed220   RELOCATION_MATCH PASS   HasAllocatedDecals
+00aeefe0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aeefe0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeefe0   RELOCATION_MATCH PASS   DatabaseCopy
+00af10e0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00af10e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00af10e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00af10e0   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00af10e0   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00af10e0   RELOCATION_MATCH PASS   ~CParticleEmitter
+00af4e10   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af4e10   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4e10   RELOCATION_MATCH PASS   CParticleSystem
+00af58d0   RELOCATION_MATCH PASS   ClearAllDecals
+00af6e10   RELOCATION_MATCH PASS   CComponentInstance> *, int>
+00bc67d0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionBase (engine/CEngineInternalPrimitiveOcclusionBase.h)
+00bc67d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  006e37d0 RELOCATION_MATCH NSpeechGainManager::?Update@NSpeechGainManager@@YIXABVCWorld@@@Z
+  007fdeb0 RELOCATION_MATCH CTCAISummon::?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ
+  00aed220 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?HasAllocatedDecals@CParticleEmitter@NParticleEngine@@QAE_NXZ
+  00aeefe0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z
+  00af10e0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::??1CParticleEmitter@NParticleEngine@@UAE@XZ
+  00af4e10 RELOCATION_MATCH NParticleEngine::CParticleSystem::??0CParticleSystem@NParticleEngine@@QAE@XZ
+  00af58d0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+  00af6e10 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00bc67d0 RELOCATION_MATCH CEngineInternalPrimitiveGroup::?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+addr       parity           behav  name
+00716b30   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+00716b30   RELOCATION_MATCH PASS   SetUpTextAndSpeech
+007fdf60   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007fdf60   WARN SHARED_HEADER_AVAILABLE CSummonDef (engine/CSummonDef.h)
+007fdf60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007fdf60   WARN SHARED_HEADER_AVAILABLE CTCAISummon (engine/CTCAISummon.h)
+007fdf60   RELOCATION_MATCH PASS   GetNumberCanSummon
+00aee180   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee180   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee180   RELOCATION_MATCH PASS   GetPParticleSystemFromName
+00af0650   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00af0650   RELOCATION_MATCH PASS   DatabaseClone
+00af4360   RELOCATION_MATCH PASS   GetComponentOfType
+00af5690   RELOCATION_MATCH PASS   DeleteDecal
+00af5900   WARN RELOC_NAME: ??$__destroy_aux@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU__false_type@0@@Z -> 00af6f90 labelled 'std::_Destroy_range'
+00af5900   RELOCATION_MATCH PASS   ~CParticleSystem
+00af7730   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af7730   RELOCATION_MATCH PASS   insert
+
+WINS: 8
+  00716b30 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?SetUpTextAndSpeech@CActionTalkBase@NTCScriptedControl@@AAEXXZ
+  007fdf60 RELOCATION_MATCH CTCAISummon::?GetNumberCanSummon@CTCAISummon@@QBEJXZ
+  00aee180 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z
+  00af0650 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ
+  00af4360 RELOCATION_MATCH NParticleEngine::CParticleSystem::?GetComponentOfType@CParticleSystem@NParticleEngine@@QAEPAVCPSCBase@2@W4EPSCType@2@K@Z
+  00af5690 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z
+  00af5900 RELOCATION_MATCH NParticleEngine::CParticleSystem::??1CParticleSystem@NParticleEngine@@UAE@XZ
+  00af7730 RELOCATION_MATCH std::vector::?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z

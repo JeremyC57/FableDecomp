@@ -1,5 +1,5 @@
 // CParticleSystem::ClearAllDecals(CEnginePrimitiveHandle*) -- runs ClearDecal on every decal of the system's decal list
-// Leaf: ClearAllDecals
+// Leaf: ?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF58D0, 47 bytes (`ret 4`, the handle argument unused).
 // Callees: CParticleSystem::ClearDecal(const iterator&) @ 0x00AF5430.
 // Label: the decal half of the 0x00AF58A0 / 0x00AF58D0 pair (walks Decals, +0x20, calling ClearDecal).
@@ -10,45 +10,40 @@
 // frame after every call (retail was built with whole-program optimisation and knew ClearDecal leaves it
 // alone); a temporary copy stores it right before the call. Walking the node and re-pointing the iterator
 // object after each step is the source form that gives the retail order.
-namespace NParticleEngine { class CParticle; class CDecal; }
-class CEnginePrimitiveHandle;
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_CDECAL
+#define FABLE_RETAIL_CPARTICLESYSTEM
+#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+#define FABLE_RETAIL_CPARTICLESYSTEM_CLEARDECAL
+#define FABLE_RETAIL_CPARTICLESYSTEM_DECAL_OWNERS
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#include "engine/CParticleSystem.h"
 
-// STLport list (retail: ONE word, the sentinel node pointer): node = next, prev, data.
-template <class T> struct SListNode {
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;
-};
-
-template <class T> struct CRetailList {
-    struct iterator {
-        SListNode<T>* _M_node;
-        iterator() {}
-        iterator(SListNode<T>* n) : _M_node(n) {}
-        T& operator*() const { return _M_node->_M_data; }
-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-    };
-    SListNode<T>* _M_node;
-    iterator begin() const { return iterator(_M_node->_M_next); }
-    iterator end() const { return iterator(_M_node); }
-};
-
-struct CParticleSystem {
-    unsigned char                           m_pad00[0x1c];
-    CRetailList<NParticleEngine::CParticle*> Particles;   // +0x1c
-    CRetailList<NParticleEngine::CDecal*>    Decals;      // +0x20
-    void ClearDecal(const CRetailList<NParticleEngine::CDecal*>::iterator& it);         // 0x00AF5430
-    void ClearAllDecals(CEnginePrimitiveHandle* handle);
-};
-
-void CParticleSystem::ClearAllDecals(CEnginePrimitiveHandle* handle)
+namespace NParticleEngine {
+void CParticleSystem::ClearAllDecals(CEnginePrimitiveHandle&)
 {
-    CRetailList<NParticleEngine::CDecal*>::iterator it = Decals.begin();
-    SListNode<NParticleEngine::CDecal*>* node = it._M_node;
-    while (node != Decals._M_node) {
+    std::list<CDecal*>::iterator it = Decals.begin();
+    std::_List_node_base* node = it._M_node;                         // retail keeps the node in a register over the call
+    while (node != Decals.end()._M_node) {
         ClearDecal(it);
         node = node->_M_next;
         it._M_node = node;
     }
+}
 }

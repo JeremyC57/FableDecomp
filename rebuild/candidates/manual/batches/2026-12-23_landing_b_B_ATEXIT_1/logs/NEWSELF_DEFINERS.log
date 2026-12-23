@@ -1,0 +1,32 @@
+orphan check: 26 symbols to census (--symbols)
+orphan check: 33045 landed candidate objects
+orphan check: 689 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E2
+orphan check: preprocessor cache 33631 hits, 14 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33031 hits (600 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1CParticleSystem@NParticleEngine@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Drink@CAIStateGroup_GoToPub@@IAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetComponentOfType@CParticleSystem@NParticleEngine@@QAEPAVCPSCBase@2@W4EPSCType@2@K@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetNumberCanSummon@CTCAISummon@@QBEJXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasAllocatedDecals@CParticleEmitter@NParticleEngine@@QAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Initialise@NSpeechGainManager@@YIXABVCWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUpTextAndSpeech@CActionTalkBase@NTCScriptedControl@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Update@CActionTalkBase@NTCScriptedControl@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  _$E2: 704 landed objects define or reference it, 704 not cleared

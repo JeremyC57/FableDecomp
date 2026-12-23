@@ -1,0 +1,12 @@
+# leaf ??1CParticleEmitter@NParticleEngine@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1SParticleSystemVector@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DPositionInterpolator@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@PAVCEnginePersistentPrimitiveBase@@@Z
+EQ	EQ	0041c4a0	c	pickany	93	93	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

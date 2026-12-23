@@ -1,0 +1,5 @@
+??$_Destroy@VCActiveDialogueInfo@@@std@@YAXPAVCActiveDialogueInfo@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CActiveDialogueInfo@@QAE@XZ
+??_GCActiveDialogueInfo@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@VCActiveDialogueInfo@@@std@@@std@@QAEXPAU?$_List_node@VCActiveDialogueInfo@@@2@I@Z

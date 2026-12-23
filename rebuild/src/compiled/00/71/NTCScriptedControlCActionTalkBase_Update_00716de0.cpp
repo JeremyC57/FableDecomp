@@ -146,8 +146,8 @@ protected:
     float ThingLookingFromPos[3], ThingLookingAtPos[3];                         // +0x74 C3DVector x2
     bool ThingLookingPosSet, ParentIsDemonDoor, GettingUp, SkippedCurrentLine;  // +0x8C
     static long CurrentCameraTagIndex;                                          // 0x01380C34 (descriptive; -1 initially)
-    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18
 private:
+    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18 (private, Ego_d)
     bool IsCameraToBeSetupDueToMovedSetupPositions(const CSubtitledMessage::CCameraTag& tag) const;   // 0x00713010
     void SetUpCamera(const CSubtitledMessage::CCameraTag& tag);                 // 0x00715A70
     void SetUpTextAndSpeech();                                                  // 0x00716B30

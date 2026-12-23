@@ -19,6 +19,12 @@ protected:
     float GetSpeechDurationSeconds() const;
     bool IsSoundPlaying() const { return SoundStartedPlaying; }
     virtual void DisplayText() = 0;
+#ifdef FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
+    // Opt-in (row 0x0121EC80): the private static of Ego_d.pdb (0x013BAD18). No layout change.
+private:
+    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;
+protected:
+#endif
     CScriptThing PTargetThing;
     long UpdateCounter;
     double TimeCurrentLineStarted;

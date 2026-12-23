@@ -26,7 +26,8 @@
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;
@@ -52,7 +53,7 @@ template <class T> struct _List_iterator {
     bool operator==(const _List_iterator& x) const { return _M_node == x._M_node; }
     bool operator!=(const _List_iterator& x) const { return _M_node != x._M_node; }
 };
-template <class T> class list {
+template <class T, class A = allocator<T> > class list {
 public:
     typedef _List_iterator<T> iterator;
     _List_node<T>* _M_node;                                 // the sentinel node
@@ -130,28 +131,28 @@ namespace NSpeechGainManager {
 bool __fastcall UpdateDialogueElement(CActiveDialogueInfo& info, long elapsedFrames,
                                       const std::vector<CDialogueLayerDef>& layerDefs);   // 0x006E3440
 
-extern std::list<CActiveDialogueInfo> g_ActiveDialogue;     // 0x013BABA0
-extern std::vector<short> g_LayerSpeakerCounts;             // 0x013BAB94
-extern long g_LastUpdateFrame;                              // 0x013BAB8C
+extern std::list<CActiveDialogueInfo> ActiveDialogue;     // 0x013BABA0
+extern std::vector<unsigned short> LayerCount;             // 0x013BAB94
+extern long LastUpdateFrame;                              // 0x013BAB8C
 
 void __fastcall Update(const CWorld& world)
 {
-    if (!g_ActiveDialogue.empty()) {
-        long elapsedFrames = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame() - g_LastUpdateFrame;
+    if (!ActiveDialogue.empty()) {
+        long elapsedFrames = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame() - LastUpdateFrame;
         const std::vector<CDialogueLayerDef>& layerDefs = world.PDefinitionManager->PGlobalDef->DialogueLayers;
-        std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin();
+        std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin();
         std::list<CActiveDialogueInfo>::iterator next = it;
-        while (it != g_ActiveDialogue.end()) {
+        while (it != ActiveDialogue.end()) {
             ++next;
-            it->IsLayerHead = it == g_ActiveDialogue.begin();
+            it->IsLayerHead = it == ActiveDialogue.begin();
             if (!UpdateDialogueElement(*it, elapsedFrames, layerDefs)) {
-                --g_LayerSpeakerCounts[it->Layer];
-                next = g_ActiveDialogue.erase(it);
+                --LayerCount[it->Layer];
+                next = ActiveDialogue.erase(it);
             }
             it = next;
         }
     }
-    g_LastUpdateFrame = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame();
+    LastUpdateFrame = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame();
 }
 
 }

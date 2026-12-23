@@ -17,7 +17,6 @@ class CThing;
 class CBaseObject;
 
 struct CBaseIntelligentPointer {
-    virtual void v00();
     CThing* PItem;                                              // +0x04
     CBaseIntelligentPointer();                                  // 0x00A01B10
     virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10
@@ -26,7 +25,6 @@ struct CBaseIntelligentPointer {
 
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>: vtable 0x01238C6C
 public:
-    virtual void v00();
     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
 };
 
@@ -80,7 +78,9 @@ public:
     CDefPointer<const CSummonDef>          PSummonDef;          // +0x0c
     std::list<CIntelligentPointer<CThing> >  MySummonedCreatures; // +0x10
     long                                   LastSummonTick;      // +0x14
-    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14
+private:
+    static std::list<CIntelligentPointer<CThing> > AllSummonedCreatures;   // 0x013BAF14 (private, Ego_d)
+public:
     static std::list<CIntelligentPointer<CThing> >& __fastcall GetAllSummonedCreatures()
     {
         AllSummonedCreatures.remove(CIntelligentPointer<CThing>(0));

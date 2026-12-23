@@ -1,0 +1,9 @@
+??0__false_type@std@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1C3DOrientationInterpolator@NParticleEngine@@UAE@XZ
+??1C3DPositionInterpolator@NParticleEngine@@UAE@XZ
+??1SParticleSystemVector@NParticleEngine@@QAE@XZ
+??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@PAVCEnginePersistentPrimitiveBase@@@Z
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ

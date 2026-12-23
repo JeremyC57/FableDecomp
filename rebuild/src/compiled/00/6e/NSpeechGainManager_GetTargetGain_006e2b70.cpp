@@ -1,5 +1,5 @@
 // NSpeechGainManager::GetTargetGain(const CActiveDialogueInfo& info, const vector<CDialogueLayerDef>& layerDefs) -- the gain a speaking line should fade to: 1 when speech-gain management is off, otherwise the layer def's high/mid/low level picked from the line's layer, whether it heads its layer and how many lines speak on the layers above it
-// Leaf: ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z
+// Leaf: ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E2B70, 137 bytes (+ int3 padding), `__fastcall` (ecx = info, edx = layerDefs),
 //   float in st(0), plain `ret`.
@@ -19,7 +19,8 @@
 //   Ego_d.pdb LF_FIELDLIST 0x14C96, installed-game header_enums.csv): DIALOGUE_LAYER_FOREGROUND 0, _MIDGROUND 1, _BACKGROUND 2, _LAST 3;
 //   were the stand-ins DIALOGUE_LAYER_0 / _1 / _2 / _NONE / _COUNT or a bare cast.
 namespace std {
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;
@@ -57,7 +58,7 @@ public:
     float FocusShiftDistanceThreshold;                      // +0x3C
 };
 
-extern std::vector<short> g_LayerSpeakerCounts;             // 0x013BAB94
+extern std::vector<unsigned short> LayerCount;             // 0x013BAB94
 
 float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vector<CDialogueLayerDef>& layerDefs)
 {
@@ -69,17 +70,17 @@ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vecto
         gain = layerDefs[0].GainLevelHigh;
         break;
     case DIALOGUE_LAYER_MIDGROUND:
-        if (g_LayerSpeakerCounts[0] == 0 && info.IsLayerHead)
+        if (LayerCount[0] == 0 && info.IsLayerHead)
             gain = layerDefs[1].GainLevelHigh;
         else
             gain = layerDefs[1].GainLevelLow;
         break;
     case DIALOGUE_LAYER_BACKGROUND:
-        if (g_LayerSpeakerCounts[0] == 0)
+        if (LayerCount[0] == 0)
             gain = layerDefs[2].GainLevelHigh;
         else
             gain = layerDefs[2].GainLevelLow;
-        if (!(gain > 0.0f) || g_LayerSpeakerCounts[1] != 0)
+        if (!(gain > 0.0f) || LayerCount[1] != 0)
             gain = layerDefs[2].GainLevelMid;
         break;
     }

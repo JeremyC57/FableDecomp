@@ -1,0 +1,5 @@
+??0random_access_iterator_tag@@QAE@XZ
+??1CParticleSystemPtr@@QAE@XZ
+??4CParticleSystemPtr@@QAEAAU0@ABU0@@Z
+??_GCParticleSystemPtr@@QAEPAXI@Z
+?erase@CParticleSystemPtrVector@@QAEPAUCParticleSystemPtr@@PAU2@@Z

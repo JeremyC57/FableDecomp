@@ -1,0 +1,15 @@
+??0?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE@PAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@1@@Z
+??1CActiveDialogueInfo@NSpeechGainManager@@QAE@XZ
+??8?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBE_NABU01@@Z
+??9?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBE_NABU01@@Z
+??A?$vector@GV?$allocator@G@std@@@std@@QAEAAGI@Z
+??C?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBEPAVCActiveDialogueInfo@NSpeechGainManager@@XZ
+??D?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBEAAVCActiveDialogueInfo@NSpeechGainManager@@XZ
+??E?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAEAAU01@XZ
+??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?begin@?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE?AU?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@2@XZ
+?begin@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ
+?empty@?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QBE_NXZ
+?end@?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE?AU?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@2@XZ
+?erase@?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE?AU?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@2@U32@@Z

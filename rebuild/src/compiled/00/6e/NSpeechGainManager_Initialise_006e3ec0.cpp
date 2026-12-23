@@ -42,14 +42,14 @@ enum EDialogueLayer { DIALOGUE_LAYER_LAST = 3 };
 
 void __fastcall Initialise(const CWorld& world)
 {
-    g_LastUpdateFrame = 0;
-    g_LayerSpeakerCounts.resize(DIALOGUE_LAYER_LAST, 0);
-    g_ActiveDialogue.clear();
-    g_ResponseTimes.resize(DIALOGUE_LAYER_LAST);
+    LastUpdateFrame = 0;
+    LayerCount.resize(DIALOGUE_LAYER_LAST, 0);
+    ActiveDialogue.clear();
+    LayerResponseTimes.resize(DIALOGUE_LAYER_LAST);
     const std::vector<CDialogueLayerDef>& layers = world.PeekDefinitionManager().PeekGlobalDef().DialogueLayers;
-    g_ResponseTimes[0] = CResponseTimes(layers[0].ResponseTimeSecsAttack, layers[0].ResponseTimeSecsRelease);
-    g_ResponseTimes[1] = CResponseTimes(layers[1].ResponseTimeSecsAttack, layers[1].ResponseTimeSecsRelease);
-    g_ResponseTimes[2] = CResponseTimes(layers[2].ResponseTimeSecsAttack, layers[2].ResponseTimeSecsRelease);
+    LayerResponseTimes[0] = CResponseTimes(layers[0].ResponseTimeSecsAttack, layers[0].ResponseTimeSecsRelease);
+    LayerResponseTimes[1] = CResponseTimes(layers[1].ResponseTimeSecsAttack, layers[1].ResponseTimeSecsRelease);
+    LayerResponseTimes[2] = CResponseTimes(layers[2].ResponseTimeSecsAttack, layers[2].ResponseTimeSecsRelease);
 }
 
 }

@@ -1,0 +1,9 @@
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QAE@XZ
+??4?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+??_G?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QAEPAXI@Z
+?ReleaseData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QAEXPAVCParticleSystem@NParticleEngine@@PAVCCPPointerInfo@@@Z
+?erase@CParticleSystemPtrVector@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV2@@Z

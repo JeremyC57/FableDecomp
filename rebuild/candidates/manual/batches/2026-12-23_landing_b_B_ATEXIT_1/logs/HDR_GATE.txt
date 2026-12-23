@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp: 1 declarations added to the local model of CParticleSystem, which has a shared header

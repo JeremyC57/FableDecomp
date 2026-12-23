@@ -1,0 +1,6 @@
+# leaf ?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXPAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActiveDialogueInfo@NSpeechGainManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCActiveDialogueInfo@NSpeechGainManager@@@std@@YAXPAVCActiveDialogueInfo@NSpeechGainManager@@@Z

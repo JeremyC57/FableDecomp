@@ -1,5 +1,6 @@
 // CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const -- returns the first particle system whose Name equals `name` (inline CCharString ==: same data block, or equal lengths and Compare == 0), else null
-// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@@QBEPBUCParticleSystem@@ABVCCharString@@@Z
+// Leaf: ?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z
+// Name: both PDBs (class in the namespace); the caller DatabaseCopy 0x00AEEFE0 uses it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEE1E0, length 86 bytes (`ret 4`).
 // Overloads: this is the const lookup (called on the SOURCE emitter by CParticleEmitter::DatabaseCopy
 // 0x00AEF059); the byte-identical non-const twin 0x00AEE180 is called on `this` (0x00AEF00D).
@@ -28,7 +29,9 @@
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
 #include "fable_string.h"
 
-struct CParticleSystem {
+namespace NParticleEngine {
+class CParticleSystem {
+public:
     unsigned char _state[0x6c];
     CCharString   Name;                                                   // +0x6c
     const CCharString& GetName() const { return Name; }
@@ -45,14 +48,16 @@ struct CParticleSystemPtrVector {                                         // ret
     CParticleSystemPtr* m_end;
 };
 
-struct CParticleEmitter {
+class CParticleEmitter {
+public:
     virtual void v00();
     unsigned char            _base4[4];                                   // +0x04
     CParticleSystemPtrVector ParticleSystems;                             // +0x08
     const CParticleSystem* GetPParticleSystemFromName(const CCharString& name) const;
 };
+}
 
-const CParticleSystem* CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const
+const NParticleEngine::CParticleSystem* NParticleEngine::CParticleEmitter::GetPParticleSystemFromName(const CCharString& name) const
 {
     for (const CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
         const CCharString* systemName = &it->m_pObject->GetName();

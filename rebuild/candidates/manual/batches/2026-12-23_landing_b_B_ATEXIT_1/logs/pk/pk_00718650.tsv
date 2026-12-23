@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_AimMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CSoundPair@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+EQ	EQ	00717f90	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@XZ
+NEQ	NEQ	0065d7ba	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	y	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z

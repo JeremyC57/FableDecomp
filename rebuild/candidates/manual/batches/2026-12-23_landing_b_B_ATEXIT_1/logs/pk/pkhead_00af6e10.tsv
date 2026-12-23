@@ -1,0 +1,4 @@
+# leaf ?CopyBackward_PairPSCTypeComponentInstance_00af6e10@@YIPAUPairPSCTypeComponentInstance@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z  source_a=yes  
+EQ	EQ	00704580	b	pickany	72	72	n	n	??4CCountedPointer@@QAEAAU0@ABU0@@Z
+EQ	EQ	00af6690	b,c	pickany	88	88	n	n	??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4PairPSCTypeComponentInstance@@QAEAAU0@ABU0@@Z

@@ -1,0 +1,52 @@
+moves 49 expected 49
+
+MOVE	006e2b70	split_fixable	->	agree_pdb	1	?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
+MOVE	006e3440	agree_std	->	agree_pdb	1	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z
+MOVE	00aed1b0	split_fixable	->	agree_pdb	1	?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ
+MOVE	00aed220	split_fixable	->	agree_pdb	1	?HasAllocatedDecals@CParticleEmitter@NParticleEngine@@QAE_NXZ
+MOVE	00aee180	split_unknown	->	agree_pdb	1	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z
+MOVE	00aee1e0	split_unknown	->	agree_pdb	1	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z
+MOVE	00aeef40	split_fixable	->	split_pdb_multi	2	?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z
+MOVE	00aeefe0	split_unknown	->	agree_pdb	1	?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z
+MOVE	00af0380	split_fixable	->	agree_pdb	1	??0CParticleEmitter@NParticleEngine@@QAE@XZ
+MOVE	00af0650	split_fixable	->	agree_pdb	1	?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ
+MOVE	00af0d00	split_unknown	->	agree_std	1	??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00af3f30	split_fixable	->	agree_pdb	1	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+MOVE	00af3f70	split_fixable	->	agree_pdb	1	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
+MOVE	00af5690	split_unknown	->	agree_std	1	?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@AAU34@@Z
+MOVE	00af58a0	split_fixable	->	agree_pdb	1	?ClearAllParticles@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+MOVE	00af58d0	split_unknown	->	split_fixable	2	?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z
+MOVE	00af5900	split_unknown	->	agree_pdb	1	??1CParticleSystem@NParticleEngine@@UAE@XZ
+MOVE	00af60c0	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z
+MOVE	00af6120	split_unknown	->	agree_std	1	?UpperBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z
+MOVE	00af6690	split_fixable	->	agree_pdb	1	??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z
+MOVE	00af6e10	split_unknown	->	agree_std	1	??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00af6f90	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU__false_type@0@@Z
+MOVE	00af7210	split_fixable	->	agree_pdb	1	??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
+MOVE	00af7730	split_unknown	->	agree_std	1	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z
+MOVE	00af7cc0	agree_unverified	->	agree_pdb	1	??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z
+MOVE	012288d0	split_unknown	->	standin	1	_$E2
+MOVE	01228f14	split_unknown	->	standin	1	_$E2
+MOVE	012294f0	split_unknown	->	standin	1	_$E2
+MOVE	01229510	split_unknown	->	standin	1	_$E2
+MOVE	01229530	split_unknown	->	standin	1	_$E2
+MOVE	01229990	split_unknown	->	standin	1	_$E2
+MOVE	01229ab0	split_unknown	->	standin	1	_$E2
+MOVE	01229e40	split_unknown	->	standin	1	_$E2
+MOVE	01229e60	split_unknown	->	standin	1	_$E2
+MOVE	01229ef0	split_unknown	->	standin	1	_$E2
+MOVE	0122a660	split_unknown	->	standin	1	_$E2
+MOVE	0122aa80	split_unknown	->	standin	1	_$E2
+MOVE	0122aab0	split_unknown	->	standin	1	_$E2
+MOVE	0122aaf0	split_unknown	->	standin	1	_$E2
+MOVE	013b7d4c	split_fixable	->	agree_pdb	1	
+MOVE	013bab8c	agree_descriptive	->	agree_pdb	1	
+MOVE	013bab94	split_unknown	->	agree_std	1	
+MOVE	013baba0	split_unknown	->	agree_std	1	
+MOVE	013baba4	split_unknown	->	agree_std	1	
+MOVE	013baf14	split_unknown	->	agree_std	1	
+MOVE	013c5a88	split_fixable	->	agree_pdb	1	
+MOVE	013d2828	split_unknown	->	agree_std	1	
+MOVE	013d2d1c	split_unknown	->	agree_std	1	
+MOVE	013d2d48	split_unknown	->	split_fixable	3	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

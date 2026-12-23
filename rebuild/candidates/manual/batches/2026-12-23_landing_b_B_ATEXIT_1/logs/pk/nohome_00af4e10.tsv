@@ -1,0 +1,16 @@
+??0?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailList@PAVCParticle@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailVectorBase@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailVectorBase@USParamDesc@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailVectorBase@USVectorParam@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailVectorMap@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailVectorMap@USParamDesc@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$CRetailVectorMap@USVectorParam@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??0?$SRetailAllocProxy@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAE@PAUSComponentEntry@1@@Z
+??0?$SRetailAllocProxy@USParamDesc@NParticleEngine@@@NParticleEngine@@QAE@PAUSParamDesc@1@@Z
+??0?$SRetailAllocProxy@USVectorParam@NParticleEngine@@@NParticleEngine@@QAE@PAUSVectorParam@1@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CParticleUpdateParameters@NParticleEngine@@QAE@XZ
+??1CParticleUpdateParameters@NParticleEngine@@UAE@XZ
+??_GCParticleUpdateParameters@NParticleEngine@@UAEPAXI@Z
