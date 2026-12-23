@@ -1,0 +1,25 @@
+# leaf ??$TransferVectorOfSubComponents@VCEngineLocalDetailObjectDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	100	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?size@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CEngineLocalDetailObjectDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineLocalDetailObjectDef@@UAE@XZ
+NEQ	NEQ	00477943	c	pickany	31	28	n	y	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@XZ
+NEQ	NEQ	00477964	b	pickany	297	294	n	y	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEAAVCEngineLocalDetailObjectDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$__copy@PAVCEngineLocalDetailObjectDef@@PAV1@H@std@@YIPAVCEngineLocalDetailObjectDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$__destroy_aux@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??$__copy_ptrs@PAVCEngineLocalDetailObjectDef@@PAV1@@std@@YAPAVCEngineLocalDetailObjectDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$__destroy@PAVCEngineLocalDetailObjectDef@@V1@@std@@YAXPAVCEngineLocalDetailObjectDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0@Z
+NEQ	NEQ	00477e36	b,c	pickany	111	88	n	n	?erase@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@PAV3@0@Z
+NEQ	NEQ	00477dea	a,b,c	pickany	137	76	y	y	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXI@Z

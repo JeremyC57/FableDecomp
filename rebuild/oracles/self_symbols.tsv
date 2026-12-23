@@ -1752,9 +1752,9 @@ address	symbol	status	leaf_given
 00475cdd	?equal_range@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@U12@@2@ABVCCharString@@@Z	RELOCATION_MATCH	?equal_range@?$_Rb_tree@
 00475dc7	??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VC2DVector@@@@YIXAAVCDataOutputStream@@AAV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@Z
 00475e92	?resize@CArrayPair@@QAEXIABUPair@@@Z	RELOCATION_MATCH	push_back
-00476123	?resize@CArrayElem@@QAEXIABUElem@@@Z	RELOCATION_MATCH	push_back
+00476123	?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z
 004761aa	??$__copy_ptrs@PAVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	__copy_ptrs
-00476212	?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@
+00476212	?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
 00476497	??$__copy_backward_ptrs@PAVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	__copy_backward_ptrs
 00476505	??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z
 00476672	?erase@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCAbilityButtonGuiDef@@
@@ -1779,7 +1779,7 @@ address	symbol	status	leaf_given
 00477964	??4CEngineLocalDetailObjectDef@@QAEPAV0@AAV0@@Z	RELOCATION_MATCH	operator=
 00477ab7	??4?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCEngineLocalDetailObjectDef@@
 00477c65	?Copy@CEngineLocalDetailLayerDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
-00477dea	?push_back@CArrayPair@@QAEXIABUPair@@@Z	RELOCATION_MATCH	push_back
+00477dea	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
 00477e36	?erase@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCEngineLocalDetailObjectDef@@
 0047800e	?_M_insert_overflow@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@IAEXPAVCEngineLocalDetailObjectDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCEngineLocalDetailObjectDef@@
 0047812d	?Copy@CHeroStatsDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CHeroStatsDef@@UAEXPBVCDefClassBase@@@Z
@@ -1803,7 +1803,7 @@ address	symbol	status	leaf_given
 004788ca	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z
 00478a02	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ
 00478a68	?Copy@CAbilityTrackDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
-00478be4	?resize@CArrayElem@@QAEXIABUElem@@@Z	RELOCATION_MATCH	push_back
+00478be4	?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z
 00478c2d	?erase@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEPAVCAbilityTrackLevelDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCAbilityTrackLevelDef@@
 00478c79	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@
 00478dd6	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z
@@ -3998,12 +3998,12 @@ address	symbol	status	leaf_given
 004ecb4d	?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 004ecd36	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z
 004ecd6b	??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z
-004ed07d	?resize@CArrayElem@@QAEXIABUElem@@@Z	RELOCATION_MATCH	push_back
+004ed07d	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z
 004ed102	?CopyPtrs_CShopItemDef_004ed102@@YIPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@@@Z	RELOCATION_MATCH	CopyPtrs_CShopItemDef_004ed102
 004ed161	?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
 004ed2f1	?CopyBackwardPtrs_Element48_004ed2f1@@YIPAUSElement48@@PAU1@00ABU__false_type@@@Z	RELOCATION_MATCH	CopyBackwardPtrs_Element48_004ed2f1
 004ed353	?_M_insert_overflow@?$vector@VCShopItemDef@@@std@@QAEXPAVCShopItemDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
-004eda6c	?resize@?$CArray@USElement48@@@@QAEXKABUSElement48@@@Z	RELOCATION_MATCH	resize
+004eda6c	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z
 004edb3e	?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
 004edc9b	??0CPrizeScoreDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CPrizeScoreDef@
 004edcc2	??$__copy_backward_ptrs@VCPrizeScoreDef@@@std@@YIPAVCPrizeScoreDef@@PBV1@0PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	__copy_backward_ptrs
@@ -4018,7 +4018,7 @@ address	symbol	status	leaf_given
 004f94d2	??$__copy_ptrs@PAVCAttackHistoryCombo@@PAV1@@std@@YIPAVCAttackHistoryCombo@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_ptrs@
 004f962f	?_M_clear@?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@IAEXXZ
 004f963d	?_M_clear@?$vector@VCAttackHistoryCombo@@@std@@QAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCAttackHistoryCombo@@
-004f9d32	?resize@CArrayElem@@QAEXIABUElem@@@Z	RELOCATION_MATCH	push_back
+004f9d32	?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z	RELOCATION_MATCH	?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z
 004f9db7	??$__copy_ptrs@PAVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_ptrs@
 004f9df8	?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
 004f9f62	??$__copy_backward_ptrs@PAVCCardPositionsDef@@PAV1@@std@@YIPAVCCardPositionsDef@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_backward_ptrs@
@@ -4077,7 +4077,7 @@ address	symbol	status	leaf_given
 004fdab0	?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	SetAsUsingWAD
 004fdbc0	?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ	RELOCATION_MATCH	LoadLoadableGlobalThings
 004fdde0	?Clear@CMapInfo@@QAEXXZ	RELOCATION_MATCH	Clear
-004fde50	??0CMapInfo@@QAE@XZ	RELOCATION_MATCH	??0CMapInfo@
+004fde50	??0CMapInfo@@QAE@XZ	RELOCATION_MATCH	??0CMapInfo@@QAE@XZ
 004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	SaveGameState
 004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@
 004fe2a0	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
@@ -4280,7 +4280,7 @@ address	symbol	status	leaf_given
 0051baf0	??$__introsort_loop@PAPAVCThingBuilding@@PAV1@HVCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@00HVCIsHouseLargerThan@@@Z	RELOCATION_MATCH	??$__introsort_loop@PAPAVCThingBuilding@@PAV1@HVCIsHouseLargerThan@@@std@@
 0051bb80	?Cons_val_pair@@YIXPAUPairKV@@0@Z	RELOCATION_MATCH	??0?$pair@
 0051bcd0	??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@
-0051be20	?resize@CMapInfoVector@@QAEXI@Z	RELOCATION_MATCH	resize
+0051be20	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
 0051bec0	??0?$vector@VCRegion@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@VCRegion@@
 0051bf90	??A?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@U?$less@PAVCThingBuilding@@@3@@std@@QAEAAV?$list@PAVCThingAICreature@@@1@ABQAVCThingBuilding@@@Z	RELOCATION_MATCH	??A?$map@PAVCThingBuilding@@
 0051c110	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@
@@ -19610,7 +19610,7 @@ address	symbol	status	leaf_given
 00a972a0	?Sizeof@CTriangleListArray@@QBEKXZ	MATCH	Sizeof
 00a97830	?CTriangleList_scalar_deleting_destructor@@YIPAXPAUCTriangleList@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a97850	??1CCountedBufferPair_00a97850@@QAE@XZ	RELOCATION_MATCH	??1CCountedBufferPair_00a97850@
-00a97a50	?resize@?$vector@VC3DTriangle2@@@std@@QAEXIABVC3DTriangle2@@@Z	RELOCATION_MATCH	?resize@?$vector@
+00a97a50	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z	RELOCATION_MATCH	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z
 00a97ab0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DClothPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 00a97ce0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 00a97e10	??_GCBufferOwner_00a97e10@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00a97e10
@@ -33479,3 +33479,12 @@ address	symbol	status	leaf_given
 009dc2c0	?Add2DLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z	RELOCATION_MATCH	?Add2DLine@CRenderManager2D@@AAEXABVCTVertexRHWColSpecTex1@@0JPAVCTexture@@@Z
 00471be9	?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z	RELOCATION_MATCH	?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z
 00729360	??0CTCCreatureExpression@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCCreatureExpression@@QAE@AAVCThing@@@Z
+00476024	??$TransferVectorOfSubComponents@VCQuickAccessItemButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCQuickAccessItemButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@@Z
+00477cd2	??$TransferVectorOfSubComponents@VCEngineLocalDetailObjectDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCEngineLocalDetailObjectDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@@Z
+00478ae5	??$TransferVectorOfSubComponents@VCAbilityTrackLevelDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCAbilityTrackLevelDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@@Z
+004ecf6e	??$TransferVectorOfSubComponents@VCShopItemDef@@@CPersistContext@@QAEXAAV?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCShopItemDef@@@CPersistContext@@QAEXAAV?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@@Z
+004ed04d	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXI@Z
+004ed953	??$TransferVectorOfSubComponents@VCPrizeScoreDef@@@CPersistContext@@QAEXAAV?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCPrizeScoreDef@@@CPersistContext@@QAEXAAV?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@@Z
+004eda32	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z
+004f9c07	??$TransferVectorOfSubComponents@VCCardPositionsDef@@@CPersistContext@@QAEXAAV?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCCardPositionsDef@@@CPersistContext@@QAEXAAV?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@@Z
+00507650	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	RELOCATION_MATCH	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z

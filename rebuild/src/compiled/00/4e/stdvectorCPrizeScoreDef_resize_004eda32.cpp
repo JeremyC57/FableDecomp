@@ -9,6 +9,7 @@
 //   FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), CResource::~CResource @ 0x009FC550.
 // Shape: a frame-pointer size TU (ebp frame, `leave`): `#pragma optimize("y", off)` + `("s", on)`; the temporary's inline
 //   destructor chain leaves the CDefPointeeBase store and the root destructor call; `ret 4`.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING

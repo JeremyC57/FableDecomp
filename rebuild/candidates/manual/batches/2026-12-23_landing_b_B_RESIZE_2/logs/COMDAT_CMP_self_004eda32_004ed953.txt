@@ -1,0 +1,11 @@
+selection	2	2	same
+size	58	58	same
+value	0	0	same
+bytes	3fddd0bc3ae97a2a55e7f03c721bf3470eebed96	3fddd0bc3ae97a2a55e7f03c721bf3470eebed96	same
+relocs	5	5	same
+  reloc	+d	type 20	??0CSubDefClassBase@@QAE@XZ
+  reloc	+1d	type 6	??_7CPrizeScoreDef@@6B@
+  reloc	+22	type 20	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z
+  reloc	+2c	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+31	type 20	??1CResource@@UAE@XZ
+IDENTICAL

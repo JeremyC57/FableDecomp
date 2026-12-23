@@ -13,9 +13,13 @@
 //   +0x6c, LoadedMaps (long) +0x90.
 // Shape: STLport erase(begin(), end()) (copy-down, destroy of the tail, finish store) then resize(1); the loaded-map
 //   list is emptied by its erase (byte-count memmove copy-down) and its storage freed when it has any capacity.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL        // 0x00515250
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
+#include "stlport/fable_containers.h"
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
-namespace std { template <class T> inline void swap(T& a, T& b) { T tmp = a; a = b; b = tmp; } }
 class CThingManager { public:
     void DeleteAllThings();                             // 0x0051FBA0
 };
@@ -34,47 +38,10 @@ class CWorld { public:
     unsigned char      _pad04[0x48 - 4];
     CNavigatorManager* PNavigationManager;              // +0x48
 };
-struct __false_type { };
 class CMapInfo { public:                                       // 0x48 bytes
     unsigned char _body[0x48];
     CMapInfo& operator=(const CMapInfo& other);         // 0x00513BF0
     void Clear();                                       // 0x004FDDE0
-};
-void __fastcall DestroyRange(CMapInfo* first, CMapInfo* last, const __false_type& tag);   // 0x00515250
-struct CMapInfoVector {
-    CMapInfo* _M_start;
-    CMapInfo* _M_finish;
-    CMapInfo* _M_end_of_storage;
-    long size() const { return _M_finish - _M_start; }
-    CMapInfo& operator[](long n) { return _M_start[n]; }
-    CMapInfo* begin() { return _M_start; }
-    CMapInfo* end() { return _M_finish; }
-    static CMapInfo* copy(CMapInfo* first, CMapInfo* last, CMapInfo* result)
-    {
-        for (long n = last - first; n > 0; --n) {
-            *result = *first;
-            ++first;
-            ++result;
-        }
-        return result;
-    }
-    CMapInfo* erase(CMapInfo* first, CMapInfo* last)
-    {
-        CMapInfo* i = copy(last, _M_finish, first);
-        __false_type tag;
-        DestroyRange(i, _M_finish, tag);
-        _M_finish = i;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-    void resize(unsigned int n);                        // 0x0051BE20
-};
-struct CShortVector {
-    unsigned short* _M_start;
-    unsigned short* _M_finish;
-    unsigned short* _M_end_of_storage;
-    unsigned int size() const { return _M_finish - _M_start; }
-    unsigned short& operator[](unsigned int n) { return _M_start[n]; }
 };
 struct CLongArray {
     long* _M_start;
@@ -115,16 +82,16 @@ class CWorldMap { public:
     long           f4;                                  // +0x04
     CWorld*        World;                               // +0x08
     unsigned char  _pad0c[0x20 - 0x0c];
-    CMapInfoVector Maps;                                // +0x20
+    std::vector<CMapInfo> Maps;                         // +0x20
     unsigned char  _pad2c[0x6c - 0x2c];
-    CShortVector   MapPlacement;                        // +0x6c
+    std::vector<unsigned short> MapPlacement;           // +0x6c
     unsigned char  _pad78[0x90 - 0x78];
-    CLongArray     LoadedMaps;                          // +0x90
+    CLongArray     LoadedMaps;                     // +0x90
 };
 void CWorldMap::DeleteAllLevels()
 {
     World->GetThingManager()->DeleteAllThings();
-    for (long i = 1; i < Maps.size(); ++i) {
+    for (long i = 1; i < (long)Maps.size(); ++i) {
         World->PNavigationManager->RemoveNavigationMap(i);
         CEngineManager::Get().RemoveMap(i);
         Maps[i].Clear();

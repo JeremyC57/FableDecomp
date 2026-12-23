@@ -1,0 +1,6 @@
+stand-in 00476212 -> 00476497 ??$__copy_backward_ptrs@VCQuickAccessItemButtonGuiDef@@@std@@YIPAVCQui | home self ??$__copy_backward_ptrs@PAVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YI
+stand-in 005022f0 -> 00436fb0 ?Get@CEngineManager@@SIAAV1@XZ | home self ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+stand-in 005022f0 -> 00515250 ??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0 | home self ?_Destroy_range_CMapInfo@@YIXPAVCMapInfo@@0USAllocator@@@Z
+stand-in 00506f30 -> 00436fb0 ?Get@CEngineManager@@SIAAV1@XZ | home self ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+stand-in 00507c30 -> 0051d200 ?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXA | home self ?PushBack_CRegion_0051d200@CRetailVector_CRegion@@QAEXABVCRegion@@@Z
+CALLTARGETS B_RESIZE_2: 679 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

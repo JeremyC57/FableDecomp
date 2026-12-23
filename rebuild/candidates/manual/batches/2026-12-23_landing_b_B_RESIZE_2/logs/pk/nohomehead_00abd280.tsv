@@ -1,0 +1,10 @@
+??0C3DTriangle2@@QAE@XZ
+?GetData@?$CArray@VC3DTriangle2@@@@QAEPAVC3DTriangle2@@XZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadULong@CDataInputStream@@QAEKXZ
+?_M_fill_insert@?$CArray@VC3DTriangle2@@@@QAEXPAVC3DTriangle2@@KABV2@@Z
+?_M_insert_overflow@?$CArray@VC3DTriangle2@@@@QAEXPAVC3DTriangle2@@ABV2@ABU__false_type@@K_N@Z
+?erase@?$CArray@VC3DTriangle2@@@@QAEPAVC3DTriangle2@@PAV2@0@Z
+?resize@?$CArray@VC3DTriangle2@@@@QAEXK@Z
+?size@?$CArray@VC3DTriangle2@@@@QBEKXZ

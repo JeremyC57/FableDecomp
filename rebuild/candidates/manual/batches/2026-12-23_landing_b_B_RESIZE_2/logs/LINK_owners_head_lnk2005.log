@@ -1,0 +1,4 @@
+00478be4.obj : error LNK2005: "public: void __thiscall CArrayElem::resize(unsigned int,struct Elem const &)" (?resize@CArrayElem@@QAEXIABUElem@@@Z) already defined in 00476123.obj
+004ed07d.obj : error LNK2005: "public: void __thiscall CArrayElem::resize(unsigned int,struct Elem const &)" (?resize@CArrayElem@@QAEXIABUElem@@@Z) already defined in 00476123.obj
+004f9d32.obj : error LNK2005: "public: void __thiscall CArrayElem::resize(unsigned int,struct Elem const &)" (?resize@CArrayElem@@QAEXIABUElem@@@Z) already defined in 00476123.obj
+0051be20.obj : error LNK2005: "public: __thiscall CMapInfo::CMapInfo(void)" (??0CMapInfo@@QAE@XZ) already defined in 004fde50.obj

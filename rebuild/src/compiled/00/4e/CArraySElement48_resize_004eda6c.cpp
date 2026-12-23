@@ -1,31 +1,15 @@
+// std::vector<CPrizeScoreDef>::resize(unsigned int new_size, const CPrizeScoreDef& x) -- erase the tail past new_size, or fill-insert copies of x at the end
+// Leaf: ?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004EDA6C, 75 bytes, `ret 8`. Caller: 0x004EDA32. Callees: erase(first, last) 0x004EDAB7, _M_fill_insert(pos, n, x) 0x004EDB3E.
+// Name: STLport 4.6 _vector.h with the element type of its caller (48-byte elements: size() is a real signed idiv by 30h, size-optimised TU).
+// Form: explicit instantiation of the shared header's body; end() and size() are read again on the insert branch.
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPRIZESCOREDEF
+#include "fable_string.h"
+#include "engine/CPrizeScoreDef.h"
+#include "stlport/fable_containers.h"
 #pragma optimize("s", on)
-// CArray<SElement48>::resize(unsigned long n, const SElement48& value) -- shrink by erasing [begin()+n, end()) or grow
-// by inserting n - size() copies of `value` at the end.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004EDA6C, length 75 bytes.
-// Callees: CArray<SElement48>::Erase(first, last) 0x004EDAB7, CArray<SElement48>::Insert(where, count, value)
-//          0x004EDB3E (both __fastcall). The manifest label (push_back) is propagated: `ret 8` with an index compared
-//          against size() (`jae`, unsigned) and two calls is the VC6-era vector resize.
-// Retail CArray<T> is {first, last, end_of_storage} (12 bytes); size() is the signed pointer difference divided by
-// the 0x30-byte stride (`cdq ; idiv`), compared unsigned with n. Size-optimised TU (`push 30h ; pop esi`); `last`
-// and size() are re-read for the insert branch.
-struct SElement48 {
-    unsigned char _body[0x30];
-};
-
-template<class T> class CArray { public:
-    T* first; T* last; T* end_of_storage;
-    unsigned long size() const { return (unsigned long)(last - first); }
-    void Erase(T* f, T* l);                              // 0x004EDAB7
-    void Insert(T* where, unsigned long count, const T& value);   // 0x004EDB3E
-    void resize(unsigned long n, const T& value);
-};
-
-template<class T> void CArray<T>::resize(unsigned long n, const T& value)
-{
-    if (n < size())
-        Erase(first + n, last);
-    else
-        Insert(last, n - size(), value);
-}
-
-template class CArray<SElement48>;
+template void std::vector<CPrizeScoreDef>::resize(unsigned int, const CPrizeScoreDef&);

@@ -1,0 +1,3 @@
+# leaf ?AllocateNewMap@CWorldMap@@MAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CMapInfoArray@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACMapInfoArray@@QAEAAVCMapInfo@@I@Z

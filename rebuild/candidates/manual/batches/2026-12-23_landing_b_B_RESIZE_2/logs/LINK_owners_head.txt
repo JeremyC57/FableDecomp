@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00478be4.obj : error LNK2005: "public: void __thiscall CArrayElem::resize(unsigned int,struct Elem const &)" (?resize@CArrayElem@@QAEXIABUElem@@@Z) already defined in 00476123.obj
+004ed07d.obj : error LNK2005: "public: void __thiscall CArrayElem::resize(unsigned int,struct Elem const &)" (?resize@CArrayElem@@QAEXIABUElem@@@Z) already defined in 00476123.obj
+004f9d32.obj : error LNK2005: "public: void __thiscall CArrayElem::resize(unsigned int,struct Elem const &)" (?resize@CArrayElem@@QAEXIABUElem@@@Z) already defined in 00476123.obj
+0051be20.obj : error LNK2005: "public: __thiscall CMapInfo::CMapInfo(void)" (??0CMapInfo@@QAE@XZ) already defined in 004fde50.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_RESIZE_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

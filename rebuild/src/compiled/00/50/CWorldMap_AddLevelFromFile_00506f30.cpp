@@ -2,7 +2,7 @@
 // Leaf: ?AddLevelFromFile@CWorldMap@@IAEJABVC2DCoordI@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00506F30, 314 bytes (320 with padding), `ret 8`.
 //   PDB ?AddLevelFromFile@CWorldMap@@QAEJABVC2DCoordI@@ABVCCharString@@@Z.
-// Callees: CArray<CMapInfo>::resize 0x0051BE20 (label "GetAnimsWithNameStartingWith" is wrong, GOTCHAS chunk 173/179),
+// Callees: std::vector<CMapInfo>::resize(unsigned int) 0x0051BE20 (label "GetAnimsWithNameStartingWith" is wrong, GOTCHAS chunk 173/179),
 //   CCharString::operator=(const CCharString&) 0x0099EFB0, CWorldMap::GetLevelDimensions(const CCharString&) 0x00506E30
 //   (C2DBoxI by hidden pointer), AllocateMapUID 0x004FCE20, CTBaseSingleton<CEngineManager>::Get 0x00436FB0 (label
 //   "CGameJoystickManager" is wrong), CEngineManager::AddMap 0x006403A0, LoadLoadableGlobalThingsForLevel 0x004FBF60.
@@ -11,34 +11,16 @@
 // Shape: a null-initialised slot pointer set inside the search loop (VC drops the test on the loop-exhausted path),
 //   size() re-evaluated each iteration (`imul 38E38E39h ; sar 4` = /0x48); the box is a struct assignment, then
 //   translated so its top-left sits at the position.
-class CCharString { public:
-    void* PStringData;
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
-class C2DCoordI { public: long X, Y; };
-class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
-class CMap;
-class CMapInfo { public:                                      // 0x48 bytes (Ego_r.pdb = retail)
-    C2DBoxI       Area;                                // +0x00
-    CMap*         PMap_Data;                           // +0x10 CCountedPointer<CMap>
-    void*         PMap_Info;                           // +0x14
-    CCharString   LevelName;                           // +0x18
-    CCharString   LevelScriptName;                     // +0x1C
-    unsigned long MapUID;                              // +0x20
-    bool          Used;                                // +0x24
-    bool          Placed;                              // +0x25
-    bool          Activated;                           // +0x26
-    bool          Loading;                             // +0x27
-    unsigned char _body[0x20];
-};
-template <class T> class CArray { public:                     // retail 12-byte STLport-style vector
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned int size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned int i) { return *(_M_start + i); }
-    void resize(unsigned int n);                       // 0x0051BE20
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#include "fable_string.h"
+#include "engine/C2DCoordI.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CMapInfo.h"
+#include "stlport/fable_containers.h"
 class CEngineManager { public:
     static CEngineManager& __fastcall Get();           // 0x00436FB0 CTBaseSingleton<CEngineManager>::Get
     void AddMap(long map);                             // 0x006403A0
@@ -46,7 +28,7 @@ class CEngineManager { public:
 class CWorldMap {
 public:
     unsigned char  _pad00[0x20];
-    CArray<CMapInfo> Maps;                             // +0x20
+    std::vector<CMapInfo> Maps;                        // +0x20
 protected: unsigned long AllocateMapUID(long map); public:   // 0x004FCE20 (Ego_r + FableWin IAEKJ, protected)
     protected:
     void LoadLoadableGlobalThingsForLevel(long map);

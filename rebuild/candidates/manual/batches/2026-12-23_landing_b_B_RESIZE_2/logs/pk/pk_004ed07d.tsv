@@ -1,0 +1,4 @@
+# leaf ?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEPAVCShopItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEPAVCShopItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QBEIXZ

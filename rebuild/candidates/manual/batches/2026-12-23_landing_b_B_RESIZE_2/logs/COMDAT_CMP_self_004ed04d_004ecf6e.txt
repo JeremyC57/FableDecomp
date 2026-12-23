@@ -1,0 +1,10 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	dbdb06ee014d823b48ffe4c4cd94f2b4e5b11c9b	dbdb06ee014d823b48ffe4c4cd94f2b4e5b11c9b	same
+relocs	4	4	same
+  reloc	+d	type 20	??0CShopItemDef@@QAE@XZ
+  reloc	+18	type 20	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z
+  reloc	+22	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+27	type 20	??1CResource@@UAE@XZ
+IDENTICAL

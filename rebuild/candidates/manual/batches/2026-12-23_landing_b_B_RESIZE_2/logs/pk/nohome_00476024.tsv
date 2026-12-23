@@ -1,0 +1,10 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0C2DVector@@QAE@XZ
+??0CQuickAccessItemButtonGuiDef@@QAE@XZ
+??1CQuickAccessItemButtonGuiDef@@UAE@XZ
+??A?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEAAVCQuickAccessItemButtonGuiDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@XZ
+?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QBEIXZ

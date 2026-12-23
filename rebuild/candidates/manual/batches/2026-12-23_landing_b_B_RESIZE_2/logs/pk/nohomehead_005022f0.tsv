@@ -1,0 +1,17 @@
+??$swap@PAJ@std@@YAXAAPAJ0@Z
+??0CLongArray@@QAE@XZ
+??1CLongArray@@QAE@XZ
+??ACMapInfoVector@@QAEAAVCMapInfo@@J@Z
+??ACShortVector@@QAEAAGI@Z
+?CopyDown@CLongArray@@SAPAJPAJ00@Z
+?Erase@CLongArray@@QAEXPAJ0@Z
+?Reset@CLongArray@@QAEXXZ
+?begin@CMapInfoVector@@QAEPAVCMapInfo@@XZ
+?capacity@CLongArray@@QBEIXZ
+?clear@CMapInfoVector@@QAEXXZ
+?copy@CMapInfoVector@@SAPAVCMapInfo@@PAV2@00@Z
+?end@CMapInfoVector@@QAEPAVCMapInfo@@XZ
+?erase@CMapInfoVector@@QAEPAVCMapInfo@@PAV2@0@Z
+?size@CMapInfoVector@@QBEJXZ
+?size@CShortVector@@QBEIXZ
+?swap@CLongArray@@QAEXAAU1@@Z

@@ -1,0 +1,29 @@
+orphan check: 24 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14224 live self addresses added)
+orphan check: 24 symbols lose their last address
+orphan check: 33261 landed candidate objects
+orphan check: preprocessor cache 33711 hits, 176 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33247 hits (626 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ?Erase@?$CArray@USElement48@@@@QAEXPAUSElement48@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CArray@USElement48@@@@QAEXPAUSElement48@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_00476212@CArrayElem@@QAEXPAUElem@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_00477e8e@CArrayPair@@QAEXPAUPair@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_00478c79@CArrayElem@@QAEXPAUElem@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_004ed161@CArrayElem@@QAEXPAUElem@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Insert_n_004f9df8@CArrayElem@@QAEXPAUElem@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VC3DTriangle2@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_0047616e@CArrayElem@@QAEXPAUElem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_00477e36@CArrayPair@@QAEXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_00478c2d@CArrayElem@@QAEXPAUElem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_004ed0c6@CArrayElem@@QAEXPAUElem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase_004f9d7b@CArrayElem@@QAEXPAUElem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CArrayPair@@QAEXIABUPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@USElement48@@@@QAEXKABUSElement48@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@VC3DTriangle2@@@@QAEXKABVC3DTriangle2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@VCMapInfo@@@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VC3DTriangle2@@@std@@QAEXIABVC3DTriangle2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CArrayElem@@QAEXIABUElem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CMapInfoArray@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CMapInfoVector@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CMapInfoVector@@QAEXIABVCMapInfo@@@Z: 0 landed objects define or reference it, 0 not cleared

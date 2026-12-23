@@ -1,0 +1,10 @@
+004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+00410f30	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+004360f0	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+00485ff3	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+0050d240	?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+00519a50	?_M_insert_overflow@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@IAEXPAVCMapInfo@@ABV3@ABU__false_type@2@I_N@Z
+0051a6d0	?_M_fill_insert@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXPAVCMapInfo@@IABV3@@Z
+0051b770	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z
+0051be20	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
+0051cf10	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z

@@ -26,6 +26,11 @@ public:
     // in retail: the row writes the ten triangles' indices as in-order immediate word stores.
     void SetVertexIndex(unsigned long index, unsigned short value) { VertexIndex[index] = value; }
 #endif
+#ifdef FABLE_RETAIL_C3DTRIANGLE2_DEFAULT_CTOR
+    // Opt-in (row 0x00ABD280 C3DMeshFileTrianglesChunk::ReadFromFile): FableWin.pdb 0x02E67070 ??0C3DTriangle2@@QAE@XZ, an empty body: T() leaves
+    // the element unwritten.
+    C3DTriangle2() {}
+#endif
 private:
     unsigned short VertexIndex[3];
 };

@@ -11,59 +11,22 @@
 // sits 4/8/12.. bytes lower in retail: Maps +0x20 (PDB +0x24), Granularity +0x50 (PDB +0x60),
 // MapPlacementPitch +0x58 (PDB +0x68), Area +0x5C..+0x68 (PDB +0x6C..+0x78), MapPlacement +0x6C
 // (PDB +0x7C), PlayerPositionInfo +0x78 (PDB +0x8C), LoadedMaps +0x90 (PDB +0xAC)).
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-
-
-class C2DBoxI
-{ public:
-    long TLX;
-    long TLY;
-    long BRX;
-    long BRY;
-    bool Overlapping(const C2DBoxI& other) const;                 // 0x004FAB40
-};
+#include "engine/C2DBoxI.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CMapInfo.h"
+#include "stlport/fable_containers.h"
 
 class CMap
 {
 public:
     bool IsPassableAt(const C2DCoordI& pos) const;                // 0x0081F3D0
     bool IsCameraPassableAt(const C2DCoordI& pos) const;          // 0x0081F460
-};
-
-// CMapInfo (PDB: 72 bytes): Area C2DBoxI +0x00, PMap +0x10, LevelName +0x18, LevelScriptName +0x1C,
-// MapUID +0x20, Used +0x24, Placed +0x25, Activated +0x26, Loading +0x27, ... IsSea +0x40.
-class CMapInfo
-{ public:
-    C2DBoxI        Area;                 // +0x00
-    void*          PMap_Data;            // +0x10
-    void*          PMap_Info;            // +0x14
-    void*          LevelName;            // +0x18
-    void*          LevelScriptName;      // +0x1C
-    unsigned long  MapUID;               // +0x20
-    bool           Used;                 // +0x24
-    bool           Placed;               // +0x25
-    bool           Activated;            // +0x26
-    bool           Loading;              // +0x27
-    bool           LoadedOnPlayerProximity; // +0x28
-    unsigned char  _pad29[3];
-    void*          SerialiseScript;      // +0x2C
-    unsigned long  LevStamp[2];          // +0x30
-    unsigned long  TngStamp[2];          // +0x38
-    bool           IsSea;                // +0x40
-    unsigned char  _pad41[7];
-};
-
-// STLport vector<CMapInfo> (CArray<CMapInfo>), 12 bytes in retail.
-struct CMapInfoArray
-{
-    CMapInfo* _M_start;
-    CMapInfo* _M_finish;
-    CMapInfo* _M_end_of_storage;
-    CMapInfo* begin() const { return _M_start; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    const CMapInfo& operator[](unsigned int n) const { return *(begin() + n); }
-    CMapInfo& operator[](unsigned int n) { return *(_M_start + n); }
-    void resize(unsigned int n);                                     // 0x0051BE20
 };
 
 class CWorldMap
@@ -96,7 +59,7 @@ public:
     void*           Component;             // +0x0C
     void*           PThingMapManager;      // +0x10
     unsigned long   LoadedScriptedMapBrushes[3]; // +0x14 STLport map (12 bytes)
-    CMapInfoArray   Maps;                  // +0x20 CArray<CMapInfo>
+    std::vector<CMapInfo> Maps;            // +0x20
     unsigned long   Regions[3];            // +0x2C vector<CRegion>
     unsigned long   RegionTime[3];         // +0x38 vector<long>
     void*           PRegionGraph_Data;     // +0x44

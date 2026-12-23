@@ -1,0 +1,5 @@
+00507c30.obj ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ retail 0123156c slots 1 OK notes 1
+  0 OK 004360f0 ??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00507c30.obj ??_7CEngineManager@@6B@ retail 01231584 slots 1 OK notes 0
+  0 OK 00437020 ??_ECEngineManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

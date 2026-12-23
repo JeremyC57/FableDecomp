@@ -1,5 +1,5 @@
 // std::vector<CQuickAccessItemButtonGuiDef>::_M_fill_insert(CQuickAccessItemButtonGuiDef* position, unsigned int n, const CQuickAccessItemButtonGuiDef& x) -- STLport insert of n copies of a quick-access button def: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
+// Leaf: ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00476212, 411 bytes, thiscall `ret 0Ch`; size TU with a frame pointer.
 // Identity: the only caller is vector<CQuickAccessItemButtonGuiDef>::insert(position, n, x) 0x00476163; stride 0x50
 //   with the element copy constructor 0x0046EE2D and the __copy_backward_ptrs instance 0x00476497 (both landed). The
@@ -78,20 +78,22 @@ template <class _Tp> FABLE_FORCEINLINE void fill(_Tp* __first, _Tp* __last, cons
         *__first = __val;
 }
 
-template <class _Tp> class vector {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     _Tp* _M_start;
     _Tp* _M_finish;
     _Tp* _M_end_of_storage;
 
+    void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
+protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
                             bool __atend = false);                                                    // 0x004763AF
-    void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
 };
 
-template <class _Tp>
-void vector<_Tp>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
 {
     if (__n != 0) {
         if ((unsigned int)(_M_end_of_storage - _M_finish) >= __n) {

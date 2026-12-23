@@ -1,0 +1,12 @@
+# leaf ?ReadFromFile@C3DMeshFileTrianglesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULong@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DTriangle2@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?size@?$CArray@VC3DTriangle2@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	281	-	n	y	?_M_insert_overflow@?$CArray@VC3DTriangle2@@@@QAEXPAVC3DTriangle2@@ABV2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	314	-	n	y	?_M_fill_insert@?$CArray@VC3DTriangle2@@@@QAEXPAVC3DTriangle2@@KABV2@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?erase@?$CArray@VC3DTriangle2@@@@QAEPAVC3DTriangle2@@PAV2@0@Z
+NEQ	NEQ	00a97a50	a	pickany	90	85	y	y	?resize@?$CArray@VC3DTriangle2@@@@QAEXKABVC3DTriangle2@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?resize@?$CArray@VC3DTriangle2@@@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetData@?$CArray@VC3DTriangle2@@@@QAEPAVC3DTriangle2@@XZ

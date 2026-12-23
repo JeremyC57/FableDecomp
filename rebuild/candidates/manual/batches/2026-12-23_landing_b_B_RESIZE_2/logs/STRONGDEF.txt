@@ -1,0 +1,28 @@
+SAME	0x004ED04D new self (pickany) v 0x004ECF6E (pickany): ?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004EDA32 new self (pickany) v 0x004ED953 (pickany): ?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0051BE20 new self (pickany) v 0x00507650 (pickany): ?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00A90900 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00ABD280 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00AE3C30 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3B970 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3BA70 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3CF50 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3D200 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3D830 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3D980 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3E120 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3EA50 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3F3A0 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3F5A0 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3F820 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A97A50 new self (pickany) v 0x00F3F890 (pickany): ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z [comdat_cmp IDENTICAL]
+SAME	0x004FDE50 selection 1 -> 2 (pickany) v 0x00507650 (pickany): ??0CMapInfo@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004FDE50 selection 1 -> 2 (pickany) v 0x00515AD0 (pickany): ??0CMapInfo@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004FDE50 selection 1 -> 2 (pickany) v 0x0051BE20 (pickany): ??0CMapInfo@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	004ed953 (pickany) v 0x007D10C0 (strong): ??0CPrizeScoreDef@@QAE@XZ
+HEAD	004eda32 (pickany) v 0x007D10C0 (strong): ??0CPrizeScoreDef@@QAE@XZ
+HEAD	00507650 (pickany) v 0x00436D30 (strong): ??0CEngineManager@@QAE@XZ
+HEAD	00507650 (pickany) v 0x0050F910 (strong): ??1CMapInfo@@QAE@XZ
+HEAD	00507650 (pickany) v 0x00519B80 (strong): ??4CRegion@@QAEAAV0@ABV0@@Z
+HEAD	00507c30 (pickany) v 0x00436D30 (strong): ??0CEngineManager@@QAE@XZ
+HEAD	0051be20 (pickany) v 0x0050F910 (strong): ??1CMapInfo@@QAE@XZ

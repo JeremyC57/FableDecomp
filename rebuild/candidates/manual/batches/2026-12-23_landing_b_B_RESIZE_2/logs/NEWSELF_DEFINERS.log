@@ -1,0 +1,23 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: 30695 landed candidate objects
+orphan check: preprocessor cache 31190 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30695 hits (495 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$TransferVectorOfSubComponents@VCAbilityTrackLevelDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVectorOfSubComponents@VCCardPositionsDef@@@CPersistContext@@QAEXAAV?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVectorOfSubComponents@VCEngineLocalDetailObjectDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVectorOfSubComponents@VCPrizeScoreDef@@@CPersistContext@@QAEXAAV?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVectorOfSubComponents@VCQuickAccessItemButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$TransferVectorOfSubComponents@VCShopItemDef@@@CPersistContext@@QAEXAAV?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CMapInfo@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z: 14 landed objects define or reference it, 14 not cleared
+  ?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z: 0 landed objects define or reference it, 0 not cleared

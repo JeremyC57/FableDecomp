@@ -1,0 +1,10 @@
+004360f0	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+0050d240	?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+00519a50	?_M_insert_overflow@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@IAEXPAVCMapInfo@@ABV3@ABU__false_type@2@I_N@Z
+00519b80	??4CRegion@@QAEAAV0@ABV0@@Z
+0051a6d0	?_M_fill_insert@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXPAVCMapInfo@@IABV3@@Z
+0051b770	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z
+0051be20	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
+0051cf10	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z
+0051d0a0	?_M_fill_insert@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXPAVCRegion@@IABV3@@Z
+0099a300	??1CAFile@@UAE@XZ

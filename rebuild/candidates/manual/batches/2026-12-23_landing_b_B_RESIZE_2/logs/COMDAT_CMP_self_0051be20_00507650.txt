@@ -1,0 +1,15 @@
+selection	2	2	same
+size	147	147	same
+value	0	0	same
+bytes	c0b3012744ad3cb7330bfd4b2f57443df1f4e15c	c0b3012744ad3cb7330bfd4b2f57443df1f4e15c	same
+relocs	9	9	same
+  reloc	+1b	type 20	??0CCharString@@QAE@XZ
+  reloc	+24	type 20	??0CCharString@@QAE@XZ
+  reloc	+2d	type 20	??0CCharString@@QAE@XZ
+  reloc	+36	type 20	?Clear@CMapInfo@@QAEXXZ
+  reloc	+47	type 20	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z
+  reloc	+50	type 20	??1CCharString@@QAE@XZ
+  reloc	+59	type 20	??1CCharString@@QAE@XZ
+  reloc	+62	type 20	??1CCharString@@QAE@XZ
+  reloc	+86	type 20	??3@YAXPAX@Z
+IDENTICAL

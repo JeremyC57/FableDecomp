@@ -3586,7 +3586,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00475ed0	_M_fill_insert	std::vector<C2DVector, std::allocator<C2DVector>>	unknown	undefined	0		0	yes	accepted									
 00476001	uninitialized_fill_n<C2DVector*,unsigned int,C2DVector>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00476024	TransferVectorOfSubComponents<CQuickAccessItemButtonGuiDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
-00476123	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairunsignedlong_pushback_00476123.cpp
+00476123	resize	std::vector<CQuickAccessItemButtonGuiDef>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairunsignedlong_pushback_00476123.cpp
 0047616e	erase	std::vector<CQuickAccessItemButtonGuiDef, std::allocator<CQuickAccessItemButtonGuiDef>>	unknown	undefined	0		0	yes	accepted									
 004761aa	__copy_ptrs	std	unknown	undefined	0		0	yes	accepted									
 00476212	_M_fill_insert	std::vector<CQuickAccessItemButtonGuiDef>	unknown	undefined	0		0	yes	accepted									
@@ -3639,7 +3639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00477c6a	_M_allocate_and_copy<CEngineLocalDetailLayerDef const *>	std::vector<CEngineLocalDetailLayerDef, std::allocator<CEngineLocalDetailLayerDef>>	unknown	undefined	0		0	yes	accepted									
 00477cb1	Transfer	CEngineLocalDetailLayerDef	__thiscall	bool	2	CEngine *,C3DBoundingBox *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CEngineLocalDetailLayerDef_TransferCEngineLocalDetailLayerDefUAEXAAVCPersis_00477cb1.cpp
 00477cd2	TransferVectorOfSubComponents<CEngineLocalDetailObjectDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
-00477dea	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairunsignedlong_pushback_00477dea.cpp
+00477dea	resize	std::vector<CEngineLocalDetailObjectDef>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairunsignedlong_pushback_00477dea.cpp
 00477e36	erase	std::vector<CEngineLocalDetailObjectDef>	unknown	undefined	0		0	yes	accepted									
 00477e8e	_M_fill_insert	std::vector<CEngineLocalDetailObjectDef, std::allocator<CEngineLocalDetailObjectDef>>	unknown	undefined	0		0	yes	accepted									
 0047800e	_M_insert_overflow	std::vector<CEngineLocalDetailObjectDef>	unknown	undefined	0		0	yes	accepted									
@@ -3679,7 +3679,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00478a6d	_M_allocate_and_copy<CAbilityTrackDef const *>	std::vector<CAbilityTrackDef, std::allocator<CAbilityTrackDef>>	unknown	undefined	0		0	yes	accepted									
 00478ab7	Transfer	CAbilityTrackDef	__thiscall	bool	2	CEngine *,C3DBoundingBox *	1	yes	accepted									
 00478ae5	TransferVectorOfSubComponents<CAbilityTrackLevelDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
-00478be4	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairunsignedlong_pushback_00478be4.cpp
+00478be4	resize	std::vector<CAbilityTrackLevelDef>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairunsignedlong_pushback_00478be4.cpp
 00478c2d	erase	std::vector<CAbilityTrackLevelDef>	unknown	undefined	0		0	yes	accepted									
 00478c79	insert	std::vector::std::vector	unknown	undefined	0		0	yes	accepted									
 00478dd6	_M_insert_overflow	std::vector<CAbilityTrackLevelDef>	unknown	undefined	0		0	yes	accepted									
@@ -8136,7 +8136,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ecee6	_M_insert	std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType >, std::allocator<std::pair<EOpinionAttitudeType const, float> > >	unknown	undefined	0		0	yes	accepted									
 004ecf6e	TransferVectorOfSubComponents<CShopItemDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
 004ed04d	resize	std::vector<CShopItemDef>	__thiscall	void	3	CPersistContext *,char *,CAnimationSet *	1	yes	accepted									
-004ed07d	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CArraystdpairunsignedlong_pushback_004ed07d.cpp
+004ed07d	resize	std::vector<CShopItemDef>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CArraystdpairunsignedlong_pushback_004ed07d.cpp
 004ed0c6	erase	std::vector<CShopItemDef, std::allocator<CShopItemDef>>	unknown	undefined	0		0	yes	accepted									
 004ed102	CopyPtrs_CShopItemDef_004ed102	_global	__fastcall	pair<unsigned_long,C3DDummyObject> *	3	pair<unsigned_long,class_C3DDummyObject> *,pair<unsigned_long,class_C3DDummyObject> *,pair<unsigned_long,class_C3DDummyObject> *	1	yes	accepted									
 004ed161	_M_fill_insert	std::vector<CShopItemDef>	unknown	undefined	0		0	yes	accepted									
@@ -8147,7 +8147,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ed472	Transfer	CTavernGameDef	__fastcall	void	0		1	yes	accepted									
 004ed953	TransferVectorOfSubComponents<CPrizeScoreDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
 004eda32	resize	std::vector<CPrizeScoreDef>	__thiscall	void	1	WaypointData *	1	yes	accepted									
-004eda6c	resize	CArray<SElement48>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
+004eda6c	resize	std::vector<CPrizeScoreDef>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
 004edab7	erase	std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>	unknown	undefined	0		0	yes	accepted									
 004edaf3	Vector_InsertCopyRange_0x30	_global	unknown	undefined	0		0	yes	accepted									
 004edb3e	_M_fill_insert	std::vector<CPrizeScoreDef>	unknown	undefined	0		0	yes	accepted									
@@ -8195,7 +8195,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004f9c07	TransferVectorOfSubComponents<CCardPositionsDef>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<CAbilityButtonGuiDef,std::allocator<CAbilityButtonGuiDef>_> *	1	yes	accepted									
 004f9cfc	~CCardPositionsDef	CCardPositionsDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CTCInventoryItem_OnDie_004f9cfc.cpp
 004f9d15	CCardPositionsDef	CCardPositionsDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
-004f9d32	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CArraystdpairunsignedlong_pushback_004f9d32.cpp
+004f9d32	resize	std::vector<CCardPositionsDef>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CArraystdpairunsignedlong_pushback_004f9d32.cpp
 004f9d7b	erase	std::vector<CCardPositionsDef, std::allocator<CCardPositionsDef>>	unknown	undefined	0		0	yes	accepted									
 004f9db7	__copy_ptrs<CCardPositionsDef*,CCardPositionsDef*>	std	unknown	undefined	0		0	yes	accepted									
 004f9df8	_M_fill_insert	std::vector<CCardPositionsDef>	unknown	undefined	0		0	yes	accepted									

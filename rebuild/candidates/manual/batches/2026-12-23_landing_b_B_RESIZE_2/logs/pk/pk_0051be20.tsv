@@ -1,0 +1,6 @@
+# leaf ?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCMap@@@@QAE@XZ
+EQ	EQ	0050d280	c	pickany	53	53	n	n	??1?$CCountedPointer@VCMap@@@@QAE@XZ
+EQ	EQ	0050f910	b	pickany	73	73	n	n	??1CMapInfo@@QAE@XZ
+EQ	EQ	004fde50	b,c	pickany	46	46	n	n	??0CMapInfo@@QAE@XZ

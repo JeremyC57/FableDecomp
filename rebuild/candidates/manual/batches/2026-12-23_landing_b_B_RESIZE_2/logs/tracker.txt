@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	00476123	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z
+MOVE	0047616e	split_unknown	->	agree_std	1	?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z
+MOVE	00476212	split_unknown	->	agree_descriptive	1	?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
+MOVE	004763af	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@IAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00477dea	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
+MOVE	00477e36	split_unknown	->	agree_std	1	?erase@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@PAV3@0@Z
+MOVE	00477e8e	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXPAVCEngineLocalDetailObjectDef@@IABV3@@Z
+MOVE	00478be4	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z
+MOVE	00478c2d	split_unknown	->	agree_std	1	?erase@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEPAVCAbilityTrackLevelDef@@PAV3@0@Z
+MOVE	00478c79	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@IABV3@@Z
+MOVE	004ed07d	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z
+MOVE	004ed0c6	split_unknown	->	agree_std	1	?erase@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEPAVCShopItemDef@@PAV3@0@Z
+MOVE	004ed161	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z
+MOVE	004eda6c	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z
+MOVE	004edab7	split_unknown	->	agree_std	1	?erase@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEPAVCPrizeScoreDef@@PAV3@0@Z
+MOVE	004edb3e	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z
+MOVE	004f9d32	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z
+MOVE	004f9d7b	split_unknown	->	agree_std	1	?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z
+MOVE	004f9df8	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z
+MOVE	0051b770	split_unknown	->	agree_std	1	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z
+MOVE	0051be20	split_fixable	->	agree_pdb	1	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
+MOVE	00a96f00	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z
+MOVE	00a97a50	split_unknown	->	agree_descriptive	1	?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

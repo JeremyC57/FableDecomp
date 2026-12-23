@@ -9,6 +9,7 @@
 //   (kept out of line in this TU: FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), the def root destructor @ 0x009FC550.
 // Shape: a frame-pointer size TU (`sub esp,48h`, `push dword ptr [ebp+8]`, `leave`): `#pragma optimize("y", off)` +
 // `("s", on)`; the temporary's inline destructor chain leaves the CDefPointeeBase store and the root destructor call; `ret 4`.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING

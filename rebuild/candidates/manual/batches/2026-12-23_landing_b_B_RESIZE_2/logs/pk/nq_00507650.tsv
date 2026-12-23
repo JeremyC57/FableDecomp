@@ -1,0 +1,5 @@
+004360f0	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+00519b80	??4CRegion@@QAEAAV0@ABV0@@Z
+0051cf10	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z
+0051d0a0	?_M_fill_insert@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXPAVCRegion@@IABV3@@Z
+0099a300	??1CAFile@@UAE@XZ

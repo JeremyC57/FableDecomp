@@ -1,0 +1,11 @@
+address	name	evidence
+00476123	std::vector<CQuickAccessItemButtonGuiDef>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x00476024
+00476212	std::vector<CQuickAccessItemButtonGuiDef>::_M_fill_insert	its callee _M_insert_overflow 0x004763AF is landed under this type with the allocator argument; caller vector::resize 0x00476123
+00477dea	std::vector<CEngineLocalDetailObjectDef>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x00477CD2
+00478be4	std::vector<CAbilityTrackLevelDef>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x00478AE5
+004ed07d	std::vector<CShopItemDef>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x004ED04D
+004eda6c	std::vector<CPrizeScoreDef>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x004EDA32
+004f9d32	std::vector<CCardPositionsDef>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x004F9C07
+0051be20	std::vector<CMapInfo>::resize	Ego_r.pdb and FableWin.pdb, the one-argument overload; caller CWorldMap::LoadWorldFromBinaryFile 0x00507650
+00a97a50	std::vector<C3DTriangle2>::resize	Ego_r.pdb and FableWin.pdb list the one-argument resize of this vector; the value overload is bound under this type by the landed caller 0x00A90900
+004fde50	CMapInfo::CMapInfo	Ego_r.pdb and FableWin.pdb

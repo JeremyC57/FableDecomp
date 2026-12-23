@@ -1,0 +1,18 @@
+# leaf ?DeleteAllLevels@CWorldMap@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CMapInfoVector@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACMapInfoVector@@QAEAAVCMapInfo@@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CMapInfoVector@@QAEPAVCMapInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CMapInfoVector@@QAEPAVCMapInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?copy@CMapInfoVector@@SAPAVCMapInfo@@PAV2@00@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?erase@CMapInfoVector@@QAEPAVCMapInfo@@PAV2@0@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?clear@CMapInfoVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@CShortVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACShortVector@@QAEAAGI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@CLongArray@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CopyDown@CLongArray@@SAPAJPAJ00@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?Erase@CLongArray@@QAEXPAJ0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLongArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CLongArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAJ@std@@YAXAAPAJ0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@CLongArray@@QAEXAAU1@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?Reset@CLongArray@@QAEXXZ

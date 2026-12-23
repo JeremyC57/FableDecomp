@@ -31598,7 +31598,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00476123'
-        Module = 'CArray<std::pair<unsigned_long'
+        Module = 'std::vector<CQuickAccessItemButtonGuiDef>'
         Source = '00/47/CArraystdpairunsignedlong_pushback_00476123.cpp'
         TestSource = '00/47/CArraystdpairunsignedlong_pushback_00476123_test.cpp'
         PassPattern = 'CARRAY_PUSH_BACK_00476123_TEST PASS'
@@ -31626,14 +31626,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00477dea'
-        Module = 'CArray<std::pair<unsigned_long'
+        Module = 'std::vector<CEngineLocalDetailObjectDef>'
         Source = '00/47/CArraystdpairunsignedlong_pushback_00477dea.cpp'
         TestSource = '00/47/CArraystdpairunsignedlong_pushback_00477dea_test.cpp'
         PassPattern = 'PUSH_BACK_RESIZE_STRIDE88_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00478be4'
-        Module = 'CArray<std::pair<unsigned_long'
+        Module = 'std::vector<CAbilityTrackLevelDef>'
         Source = '00/47/CArraystdpairunsignedlong_pushback_00478be4.cpp'
         TestSource = '00/47/CArraystdpairunsignedlong_pushback_00478be4_test.cpp'
         PassPattern = 'CARRAY_PUSH_BACK_00478BE4_TEST PASS'
@@ -92142,14 +92142,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ed07d'
-        Module = 'CArray<std::pair<unsigned_long'
+        Module = 'std::vector<CShopItemDef>'
         Source = '00/4e/CArraystdpairunsignedlong_pushback_004ed07d.cpp'
         TestSource = '00/4e/CArraystdpairunsignedlong_pushback_004ed07d_test.cpp'
         PassPattern = 'PASS_004ed07d'
     }
     [pscustomobject]@{
         Address = '004f9d32'
-        Module = 'CArray<std::pair<unsigned_long'
+        Module = 'std::vector<CCardPositionsDef>'
         Source = '00/4f/CArraystdpairunsignedlong_pushback_004f9d32.cpp'
         TestSource = '00/4f/CArraystdpairunsignedlong_pushback_004f9d32_test.cpp'
         PassPattern = 'PASS_004f9d32'
@@ -192140,7 +192140,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004eda6c'
-        Module = 'CArray<SElement48>'
+        Module = 'std::vector<CPrizeScoreDef>'
         Source = '00/4e/CArraySElement48_resize_004eda6c.cpp'
         TestSource = '00/4e/CArraySElement48_resize_004eda6c_test.cpp'
         PassPattern = '004eda6c_TEST PASS'
@@ -264217,6 +264217,7 @@ $catalog = @(
         Module = 'C3DMeshFileTrianglesChunk'
         Source = '00/ab/C3DMeshFileTrianglesChunk_ReadFromFile_00abd280.cpp'
         TestSource = '00/ab/C3DMeshFileTrianglesChunk_ReadFromFile_00abd280_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00abd280_TEST PASS'
     }
     [pscustomobject]@{

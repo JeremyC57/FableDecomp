@@ -10,6 +10,7 @@
 // EVIDENCED: the buffer is a std::vector<char> named `text` (Xbox Anniversary PDB S_REGREL32 `text`, std::vector<char>; retail calls the
 //   out-of-line vector<char>(size_type) 0x00410F30, as the FableWin twin calls ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z at
 //   0x01C79A1F (DEF60 bq409; was CArray<char>)); the unread CParsedItem (Xbox PDB `parsed_item`); ReadLineAsString 0x009BA390.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI

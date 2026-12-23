@@ -1,0 +1,10 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	c92b1e38b61002c71f0a5bde71bad8ff6b0138c0	c92b1e38b61002c71f0a5bde71bad8ff6b0138c0	same
+relocs	4	4	same
+  reloc	+f	type 20	??0CCharString@@QAE@XZ
+  reloc	+17	type 20	??0CCharString@@QAE@XZ
+  reloc	+1f	type 20	??0CCharString@@QAE@XZ
+  reloc	+26	type 20	?Clear@CMapInfo@@QAEXXZ
+IDENTICAL

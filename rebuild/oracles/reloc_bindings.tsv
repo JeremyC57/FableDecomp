@@ -808,8 +808,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??4CCardPositionsVector@@QAEAAU0@ABU0@@Z	004ebca9	004ebc16
 ??1CAugmentationParticleMap@@QAE@XZ	004eb98f	004ecafd
 ??0CShopItemDef@@QAE@XZ	004d405a	004ed04d
-?Erase@?$CArray@USElement48@@@@QAEXPAUSElement48@@0@Z	004edab7	004eda6c
-?Insert@?$CArray@USElement48@@@@QAEXPAUSElement48@@KABU2@@Z	004edb3e	004eda6c
 ??_7CPrizeScoreDef@@6B@	012437d4	004edc9b
 ??_7CCardPositionsDef@@6B@	012439dc	004f9d15
 ??_7CIDrawWorldMap@@6B@	01244284	004fa550
@@ -823,7 +821,6 @@ __stricmp	00bfeba8	004fb880
 ?UnloadLevel@CWorldMap@@IAEXJ@Z	004fede0	004ff8a0
 ?index@MapSub@@QAEPAPAXH@Z	00519230	004ff900
 ?transform@KeyHolder@@QAEHXZ	0082e250	004ff900
-?resize@CMapInfoArray@@QAEXI@Z	0051be20	00502460
 ??0CBase_009d5f80@@QAE@XZ	009d5f80	0050b420
 ??_7CWADBank@@6B@	012442dc	0050b420
 ?FreeTree_CTreeOwner_00510da0@CTreeOwner_00510da0@@QAEXPAUSNode@@@Z	00510da0	00510da0
@@ -6129,7 +6126,6 @@ _g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	00405350
 ?AllocateBuffers@C3DMeshStats@@AAE_NKKK@Z	00a2e760	00a2f2d0
 ?resize@CGeneratorArray@@QAEXK@Z	00a34df0	00a2f2d0
 ?resize@CMeshVolumeMap@@QAEXK@Z	00a35580	00a2f2d0
-?resize@CMapInfoVector@@QAEXI@Z	0051be20	005022f0
 _s_BlockCornerOffsets	01385818	0063aee0
 ?CheckAnyBanditsKilled@CQ_BanditCampScript@NScript@@QAEXXZ	00d032f0	00d00af0
 ?WatchForCostume@CQ_BanditCampScript@NScript@@QAEXXZ	00d00fd0	00d00af0
@@ -8342,7 +8338,6 @@ _wcsstr	00bfeb2e	0099af20
 ??$__copy@PAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@H@std@@YIPAVC3DVectorWord@C3DAnimationSequenceData@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00a52120	00a55670
 ?_M_fill_insert@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@@std@@QAEXPAVC3DVectorWord@C3DAnimationSequenceData@@IABV34@@Z	00a552b0	00a55670
 ??$__copy@PAVC3DTriangle2@@PAV1@H@std@@YIPAVC3DTriangle2@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a744b0	00a97a50
-?_M_fill_insert@?$vector@VC3DTriangle2@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	00a96f00	00a97a50
 ?_M_fill_insert@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2@IABU32@@Z	00ae7340	00ae7d10
 ?erase@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEPAU?$pair@VCCharString@@K@2@PAU32@0@Z	00ae6a20	00ae7d10
 ?_M_fill_insert@?$vector@UCPaletteEntry@CEngineTexturePalette@@@std@@QAEXPAUCPaletteEntry@CEngineTexturePalette@@IABU34@@Z	00bf95d0	00bf97a0
@@ -10370,7 +10365,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4COpinionDeedEffectsDef@@QAEAAV0@ABV0@@Z	00471a77	00471a72
 ??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z	00450a14	00472bdd
 ??$__copy_backward_ptrs@VCQuickAccessItemButtonGuiDef@@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	00476497	00476212
-?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z	004763af	00476212
 ?_M_clear@?$vector@VCEnvironmentThemeDef@@@std@@QAEXXZ	00473023	00477169
 ??0?$_Vector_base@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@IABV?$allocator@VCAbilityTrackLevelDef@@@1@@Z	004787be	0047876b
 ??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z	004773f1	00479c94
@@ -10628,7 +10622,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsCameraPassableAt@CMap@@QBE_NABVC2DCoordI@@@Z	0081f460	004fcce0
 ??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z	008224e0	004ff080
 ?Reset@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@@Z	0050faa0	004ff080
-?DestroyRange@@YIXPAVCMapInfo@@0ABU__false_type@@@Z	00515250	005022f0
+?DestroyRange@@YIXPAVCMapInfo@@0ABU__false_type@@@Z	00515250	0051b560
 ?DestroyMapInfoRange@@YIXPAVCMapInfo@@0ABUSAllocTag@@@Z	00515250	00506940
 ?Get@CEngineManager@@SIPAV1@XZ	00436fb0	00506940
 ?InitialiseGraph@CRegionConnectionGraph@@QAEXABVCCharString@@ABVCWorldMap@@@Z	00828710	00506d40
@@ -10643,7 +10637,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z	004fa7f0	0051b940
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatMapHeader7@@VCOldFileFormatMapHeader6@@@@SI?AV?$CCountedPointer@VCOldFileFormatMapHeader7@@@@PAX@Z	0051b0a0	0051b940
 ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z	0050ceb0	0051b940
-?resize@CMapInfoVector@@QAEXIABVCMapInfo@@@Z	0051b770	0051be20
 ?ConvertFromOld@CFileFormatMapHeader@@QAEXPBVCOldFileFormatMapHeader8@@@Z	004fa860	0051c2f0
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatMapHeader8@@VCOldFileFormatMapHeader7@@@@SI?AV?$CCountedPointer@VCOldFileFormatMapHeader8@@@@PAX@Z	0051b940	0051c2f0
 ?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z	0050cdd0	0051c2f0
@@ -11763,7 +11756,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Insert@?$CArray@VC3DVertexBlend2@@@@QAEXPAVC3DVertexBlend2@@ABV2@ABUSInsertTag@@JJ@Z	00abeb40	00abcc20
 ?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z	00a96a90	00abd150
 ?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z	00a97040	00abd150
-?resize@?$CArray@VC3DTriangle2@@@@QAEXKABVC3DTriangle2@@@Z	00a97a50	00abd280
 ?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	009ccdf0	00abf840
 ?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ	009945e0	00ac0010
 ?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ	00ac0ce0	00ac1020
@@ -28092,7 +28084,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ??4?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAEAAV01@ABV01@@Z	004e5878	004e5839
 ?AddMap@CEngineManager@@QAEXJ@Z	006403a0	00506f30
 ?AllocateMapUID@CWorldMap@@IAEKJ@Z	004fce20	00506f30
-?resize@?$CArray@VCMapInfo@@@@QAEXI@Z	0051be20	00506f30
 ??1LHHttp2@LHNetworkLib@@QAE@XZ	008410d0	00562e70
 ?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ	00562e10	00562e70
 ?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC3DVector@@JABV2@@Z	004fc2a0	0063a300
@@ -40954,11 +40945,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?ZBUFFER_PARTITION_MAIN_SCENE_START@@3MB	01399d44	00b31160
 ?_Insert_n_00470a9c@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00470a9c	00470a28
 ?_Insert_n_00475ed0@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00475ed0	00475e92
-?_Insert_n_00476212@CArrayElem@@QAEXPAUElem@@IABU2@@Z	00476212	00476123
-?_Insert_n_00477e8e@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00477e8e	00477dea
-?_Insert_n_00478c79@CArrayElem@@QAEXPAUElem@@IABU2@@Z	00478c79	00478be4
-?_Insert_n_004ed161@CArrayElem@@QAEXPAUElem@@IABU2@@Z	004ed161	004ed07d
-?_Insert_n_004f9df8@CArrayElem@@QAEXPAUElem@@IABU2@@Z	004f9df8	004f9d32
 ?_Insert_n_006568f2@CArrayPair@@QAEXPAUPair@@IABU2@@Z	006568f2	00656f6d
 ?_Insert_n_00656a40@CArrayPair@@QAEXPAUPair@@IABU2@@Z	00656a40	00656fab
 ?_M_clone_node@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@PAU32@@Z	0042be11	0042cb90
@@ -41209,11 +41195,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?erase@CArrayPair@@QAEXPAUPair@@0@Z	00440e00	00475e92
 ?erase@MyList@@QAE?AUListIt@@U2@@Z	00429b02	00655a2e
 ?erase_00470a66@CArrayPair@@QAEXPAUPair@@0@Z	00470a66	00470a28
-?erase_0047616e@CArrayElem@@QAEXPAUElem@@0@Z	0047616e	00476123
-?erase_00477e36@CArrayPair@@QAEXPAUPair@@0@Z	00477e36	00477dea
-?erase_00478c2d@CArrayElem@@QAEXPAUElem@@0@Z	00478c2d	00478be4
-?erase_004ed0c6@CArrayElem@@QAEXPAUElem@@0@Z	004ed0c6	004ed07d
-?erase_004f9d7b@CArrayElem@@QAEXPAUElem@@0@Z	004f9d7b	004f9d32
 ?erase_00515c20@CArrayPair@@QAEXPAUPair@@0@Z	00515c20	00656fab
 ?erase_00656202@CArrayPair@@QAEXPAUPair@@0@Z	00656202	00656f6d
 ?find_0079f210@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	0079f210	0079dd80
@@ -47487,3 +47468,19 @@ __ehhandler$?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	01217388	00cb00
 ?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	0055ad30	0055ad30
 ?OnDeactivate@CClickable@NUISystem@@MAEXXZ	0055af30	0055af30
 __TI2?AVCChunkedFileException@@	01369548	00aa79c0
+?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z	0047616e	00476123
+?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z	00476212	00476123
+?_M_insert_overflow@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@IAEXPAVCQuickAccessItemButtonGuiDef@@ABV3@ABU__false_type@2@I_N@Z	004763af	00476212
+?erase@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@PAV3@0@Z	00477e36	00477dea
+?_M_fill_insert@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXPAVCEngineLocalDetailObjectDef@@IABV3@@Z	00477e8e	00477dea
+?erase@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEPAVCAbilityTrackLevelDef@@PAV3@0@Z	00478c2d	00478be4
+?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@IABV3@@Z	00478c79	00478be4
+?erase@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEPAVCShopItemDef@@PAV3@0@Z	004ed0c6	004ed07d
+?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z	004ed161	004ed07d
+?erase@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEPAVCPrizeScoreDef@@PAV3@0@Z	004edab7	004eda6c
+?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z	004edb3e	004eda6c
+?erase@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEPAVCCardPositionsDef@@PAV3@0@Z	004f9d7b	004f9d32
+?_M_fill_insert@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXPAVCCardPositionsDef@@IABV3@@Z	004f9df8	004f9d32
+??0CMapInfo@@QAE@XZ	004fde50	004fde50
+?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	00507c30	00507c30
+?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z	0051b770	0051be20

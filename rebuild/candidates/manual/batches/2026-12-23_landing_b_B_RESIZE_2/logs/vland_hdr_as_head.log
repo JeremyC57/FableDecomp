@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00476212   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00476212   WARN SHARED_HEADER_AVAILABLE CQuickAccessItemButtonGuiDef (engine/CQuickAccessItemButtonGuiDef.h)
+00476212   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCQuickAccessItemButtonGuiDef@@IV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@IABV1@@Z -> 00476505 labelled 'std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+00476212   RELOCATION_MATCH PASS   _M_fill_insert
+005022f0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+005022f0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+005022f0   WARN RELOC_NAME: ??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z -> 00515250 labelled '_global::_Destroy_range_CMapInfo'
+005022f0   RELOCATION_MATCH PASS   DeleteAllLevels
+0051be20   RELOCATION_MATCH PASS   resize
+
+WINS: 3
+  00476212 RELOCATION_MATCH std::vector<CQuickAccessItemButtonGuiDef>::?_M_fill_insert@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXPAVCQuickAccessItemButtonGuiDef@@IABV3@@Z
+  005022f0 RELOCATION_MATCH CWorldMap::?DeleteAllLevels@CWorldMap@@UAEXXZ
+  0051be20 RELOCATION_MATCH std::vector<CMapInfo>::?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+004eda6c   RELOCATION_MATCH PASS   resize
+00502460   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+00502460   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00502460   RELOCATION_MATCH PASS   AllocateNewMap
+00a97a50   RELOCATION_MATCH PASS   resize
+
+WINS: 3
+  004eda6c RELOCATION_MATCH std::vector<CPrizeScoreDef>::?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXIABVCPrizeScoreDef@@@Z
+  00502460 RELOCATION_MATCH CWorldMap::?AllocateNewMap@CWorldMap@@MAEJXZ
+  00a97a50 RELOCATION_MATCH std::vector<C3DTriangle2>::?resize@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXIABVC3DTriangle2@@@Z
+addr       parity           behav  name
+004fde50   RELOCATION_MATCH PASS   CMapInfo
+00506f30   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00506f30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00506f30   RELOCATION_MATCH PASS   AddLevelFromFile
+00abd280   RELOCATION_MATCH PASS   ReadFromFile
+
+WINS: 3
+  004fde50 RELOCATION_MATCH CMapInfo::??0CMapInfo@@QAE@XZ
+  00506f30 RELOCATION_MATCH CWorldMap::?AddLevelFromFile@CWorldMap@@IAEJABVC2DCoordI@@ABVCCharString@@@Z
+  00abd280 RELOCATION_MATCH C3DMeshFileTrianglesChunk::?ReadFromFile@C3DMeshFileTrianglesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z

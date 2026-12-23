@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00476024   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CQuickAccessItemButtonGuiDef>
+00477dea   RELOCATION_MATCH PASS   resize
+004ecf6e   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CShopItemDef>
+004ed953   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CPrizeScoreDef>
+004f9d32   RELOCATION_MATCH PASS   resize
+
+WINS: 5
+  00476024 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCQuickAccessItemButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@@Z
+  00477dea RELOCATION_MATCH std::vector<CEngineLocalDetailObjectDef>::?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
+  004ecf6e RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCShopItemDef@@@CPersistContext@@QAEXAAV?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@@Z
+  004ed953 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCPrizeScoreDef@@@CPersistContext@@QAEXAAV?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@@Z
+  004f9d32 RELOCATION_MATCH std::vector<CCardPositionsDef>::?resize@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEXIABVCCardPositionsDef@@@Z
+addr       parity           behav  name
+00476123   RELOCATION_MATCH PASS   resize
+00478ae5   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CAbilityTrackLevelDef>
+004ed04d   RELOCATION_MATCH PASS   resize
+004eda32   RELOCATION_MATCH PASS   resize
+00507650   RELOCATION_MATCH PASS   LoadWorldFromBinaryFile
+
+WINS: 5
+  00476123 RELOCATION_MATCH std::vector<CQuickAccessItemButtonGuiDef>::?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z
+  00478ae5 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCAbilityTrackLevelDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@@Z
+  004ed04d RELOCATION_MATCH std::vector<CShopItemDef>::?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXI@Z
+  004eda32 RELOCATION_MATCH std::vector<CPrizeScoreDef>::?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z
+  00507650 RELOCATION_MATCH CWorldMap::?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
+addr       parity           behav  name
+00477cd2   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CEngineLocalDetailObjectDef>
+00478be4   RELOCATION_MATCH PASS   resize
+004ed07d   RELOCATION_MATCH PASS   resize
+004f9c07   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CCardPositionsDef>
+00507c30   RELOCATION_MATCH PASS   LoadFromFile
+
+WINS: 5
+  00477cd2 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCEngineLocalDetailObjectDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@@Z
+  00478be4 RELOCATION_MATCH std::vector<CAbilityTrackLevelDef>::?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z
+  004ed07d RELOCATION_MATCH std::vector<CShopItemDef>::?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXIABVCShopItemDef@@@Z
+  004f9c07 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCCardPositionsDef@@@CPersistContext@@QAEXAAV?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@@Z
+  00507c30 RELOCATION_MATCH CWorldMap::?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z

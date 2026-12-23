@@ -16,6 +16,7 @@
 //   CCardPositionsDef::CCardPositionsDef() 0x004F9D15, std::vector<CCardPositionsDef>::resize(unsigned int, const CCardPositionsDef&) 0x004F9D32, CCardPositionsDef::~CCardPositionsDef() 0x004F9CFC, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
 // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CCardPositionsDef
 //   (engine/CCardPositionsDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING

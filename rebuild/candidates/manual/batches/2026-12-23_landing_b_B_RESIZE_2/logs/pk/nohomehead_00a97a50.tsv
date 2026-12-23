@@ -1,0 +1,11 @@
+??$_Destroy@PAVC3DTriangle2@@@std@@YIXPAVC3DTriangle2@@0@Z
+??$_Destroy@VC3DTriangle2@@@std@@YIXPAVC3DTriangle2@@@Z
+??$__copy_ptrs@PAVC3DTriangle2@@PAV1@@std@@YIPAVC3DTriangle2@@PAV1@00ABU__false_type@0@@Z
+??$__destroy_aux@PAVC3DTriangle2@@@std@@YIXPAVC3DTriangle2@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@VC3DTriangle2@@@std@@QAEPAVC3DTriangle2@@XZ
+?end@?$vector@VC3DTriangle2@@@std@@QAEPAVC3DTriangle2@@XZ
+?erase@?$vector@VC3DTriangle2@@@std@@QAEPAVC3DTriangle2@@PAV3@0@Z
+?insert@?$vector@VC3DTriangle2@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z
+?size@?$vector@VC3DTriangle2@@@std@@QBEIXZ
