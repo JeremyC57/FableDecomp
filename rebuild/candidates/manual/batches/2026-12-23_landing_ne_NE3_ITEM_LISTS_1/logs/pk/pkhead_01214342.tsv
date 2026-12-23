@@ -1,0 +1,7 @@
+# leaf ??0CSingleRowTable@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c1edb0	a,b,c	pickany	7	7	y	y	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItemTable@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L987
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSingleRowTable@@QAE@XZ
+EQ	EQ	00c34b00	b,c	pickany	30	30	n	y	??_GCSingleRowTable@@UAEPAXI@Z

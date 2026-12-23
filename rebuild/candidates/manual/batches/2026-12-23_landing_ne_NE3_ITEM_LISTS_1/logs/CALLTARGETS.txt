@@ -1,0 +1,21 @@
+stand-in 00c08940 -> 00c14ad0 ?Handle@COptionalHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z | home self ?ReleaseTarget@CEntryOwner_00c14ad0@@QAEXPAX@Z
+stand-in 00c09380 -> 00c08a80 ?FrameUpdate@CSoundSystem@@QAEXXZ | home self ?FrameUpdate@CCreatureActionHeroJump_00c08a80@@QAEXXZ
+stand-in 00c09380 -> 00c08a00 ?ProcessAll@CSoundSystem@@QAEXXZ | home self ?ProcessAll@CEventQueue_00c08a00@@QAEXXZ
+stand-in 00c09380 -> 00c088d0 ?ReleaseDevice@CSoundSystem@@QAEXXZ | home self ?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ
+stand-in 00c094a0 -> 00c194f0 ??0CTreeHeader@@QAE@H@Z | home self ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+stand-in 00c094a0 -> 00c1be20 ?SetSteeringOption@@YIXH_N@Z | home self ?M@C00c1be20@@QAEXXZ
+stand-in 00c094a0 -> 00c1be20 ?SetSteeringOption@@YIXH_N@Z | home self ?M@C00c1be20@@QAEXXZ
+stand-in 00c094a0 -> 00c1be00 ?SetSteeringMode@@YIXHHH@Z | home self ?M@C00c1be00@@QAEXH@Z
+stand-in 00c094a0 -> 00c1bd80 ?SetSteeringTimeStep@@YGXM@Z | home self ?SetAlphaFalloffSharpness@@YGXM@Z
+stand-in 00c094a0 -> 00c1b9a0 ?SetSteeringRange@@YGXHH@Z | home self ?SetDefaultRange@@YGXMM@Z
+stand-in 00c094a0 -> 00c1b950 ??0CSBAgents@@QAE@H@Z | home self ??0CVtable_012b3224@@QAE@PAX@Z
+stand-in 00c094a0 -> 00c1ac40 ??0CSBDefaultAgents@@QAE@H@Z | home self ??0PKCDefaultFileManager@@QAE@PAX@Z
+stand-in 00c094a0 -> 00c19e40 ??0CSteeringHelper68@@QAE@PAUCSoundSystem@@@Z | home self ??0CVtable_012b2f98@@QAE@PAX@Z
+stand-in 00c0ece0 -> 00c0eb40 ?Stop1@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?DeleteAllGroups@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0eaf0 ?Stop2@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?DeleteAllScripts@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0ec60 ?Stop3@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?ClearAll@CScriptHost@@QAEXXZ
+stand-in 00c0ece0 -> 00c0ea10 ?Stop4@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ | home self ?ClearEvents@CScriptHost@@QAEXXZ
+stand-in 00c0edf0 -> 00c194f0 ??0CNode_00c0edf0@@QAE@J@Z | home self ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+stand-in 00c34c40 -> 00c1e640 ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z | home self ?Expand@?$CUnprovenPointerArray@VCUnprovenPointerElement_00C1E640@@@@Q
+stand-in 00c42b50 -> 00c1e640 ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z | home self ?Expand@?$CUnprovenPointerArray@VCUnprovenPointerElement_00C1E640@@@@Q
+CALLTARGETS NE3_ITEM_LISTS_1: 340 references, 0 BAD, 0 BAD VALUE, 20 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 73 funclet rows left out

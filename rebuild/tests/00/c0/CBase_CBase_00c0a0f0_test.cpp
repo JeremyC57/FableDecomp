@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C0A0F0 (PKCTRItemAdapter<CListItem>, the adapter of PKCTRList<CListItem>::ForEach): one destructor run, no free
+// Behaviour test for 0x00C0A0F0 (PKCTRItemAdapter<CItem>, the adapter of PKCTRList<CItem>::ForEach): one destructor run, no free
 #include <cstdio>
 #include <cstdlib>
 #include <new>

@@ -5,8 +5,8 @@
 #include <new>
 static void* g_freed; static int g_frees, g_visits;
 void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
-void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
-void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
+void CValidateKeyedItems::Visit(CItem*) { ++g_visits; }
+void CValidateHashedItems::Visit(CItem*) { g_visits += 100; }
 #define CHECK(x) if (!(x)) { std::printf("01211343 FAIL: %s\n", #x); return 1; }
 static int g_others, g_calls; static void* g_list[4]; static void* g_visitor[4]; static void* g_table[4]; static int g_seen[4];
 struct SList {                                              // a class table of its own: only slot 10 may be called; it visits one item

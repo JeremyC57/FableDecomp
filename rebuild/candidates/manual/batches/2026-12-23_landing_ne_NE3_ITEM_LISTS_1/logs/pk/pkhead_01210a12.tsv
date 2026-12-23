@@ -1,0 +1,3 @@
+# leaf ?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L952
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z

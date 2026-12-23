@@ -1,23 +1,15 @@
-// Leaf: ?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBKPAUCListItem@@@Z
-// Retail 0x00C0A080. Descriptive keyed comparator, getter selected through the vcall thunk.
-// 012b1c40 and 012b1d50 slot 3 perform unsigned probe ordering against an item key. Slots 11 to 15 also match PKCTRList<CListItem> at 012b1bc0. Constructor 00c0a6d0 builds this list alongside 012b1b78. This specialization uses getter slot 0 via 0043e420.
-struct CListItem {
-    virtual const unsigned long& GetKey() const;
-    virtual const unsigned long& GetSecondaryKey() const;
-};
+// PKCTRKeyedList<CItem, unsigned long, &CItem::GetKey>::IsKeyLess -- whether the key is below the item's key (unsigned)
+// Leaf: ?IsKeyLess@?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A080, 24 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B1C40 (CItemKeyList) and 0x012B1D50, the keyed list between it and PKCTRList<CItem>. Class and slot map: libpk/PKCTRKeyedList.h; the item is CItem (libpk/CItem.h).
+// Naming (kit NE3_ITEM_LISTS_1, 2026-12-23): the item type was CListItem and the parameters were the item's and the key's own; the container calls these slots with untyped words, so they take the header's const void*.
+// Shape: the getter is the item's virtual slot 0, reached through the compiler's vcall thunk.
+#include "libpk/CItemList.h"
 
-template <class T, class K, const K& (T::*GetKeyFn)() const> class PKCTRKeyedList {
-public:
-    virtual int IsEqual(T* a, T* b) const;                  // 0x00C0A010
-    virtual int IsLess(T* a, T* b) const;                   // 0x00C0A040
-    virtual int IsKeyEqual(const K* key, T* item) const;    // 0x00C0A060
-    virtual int IsKeyLess(const K* key, T* item) const;     // 0x00C0A080
-};
-
-template <class T, class K, const K& (T::*GetKeyFn)() const>
-int PKCTRKeyedList<T, K, GetKeyFn>::IsKeyLess(const K* key, T* item) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
 {
-    return *key < (item->*GetKeyFn)();
+    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
 }
 
-template class PKCTRKeyedList<CListItem, unsigned long, &CListItem::GetKey>;
+template int PKCTRKeyedList<CItem, unsigned long, &CItem::GetKey>::IsKeyLess(const void* key, const void* item) const;

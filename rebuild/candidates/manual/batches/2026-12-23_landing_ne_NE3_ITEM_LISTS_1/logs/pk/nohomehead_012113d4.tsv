@@ -1,0 +1,14 @@
+??0CCollectFreeMatchesA@@QAE@PAUCItemList@@PAUCEvent_00c08940@@@Z
+??0CCollectFreeMatchesB@@QAE@PAUCVtable_012b1c40@@PAUCEvent_00c08940@@@Z
+??0CItemVisitor@@QAE@XZ
+??0CTypedListBase@@QAE@PAVPKCTRMorphable@@@Z
+??0CVtable_012b1c40@@QAE@J@Z
+??1CItemList@@QAE@XZ
+??1CItemVisitor@@UAE@XZ
+??1CVtable_012b1c40@@QAE@XZ
+?GetCount@CItemList@@QAEIXZ
+?GetCount@CVtable_012b1c40@@QAEIXZ
+?GetFirst@CItemList@@QAEPAUCListItem@@XZ
+?GetFirst@CVtable_012b1c40@@QAEPAUCListItem@@XZ
+?Remove@CItemList@@QAEXPAUCListItem@@@Z
+?Remove@CVtable_012b1c40@@QAEXPAUCListItem@@@Z

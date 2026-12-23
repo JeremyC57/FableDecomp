@@ -1,0 +1,26 @@
+0121115c.obj ??_7CCombatAbilityStrafeDef_00c0edf0@@6B@ retail 012b25a8 slots 1 BAD notes 0
+  BOUND 012b25a8 from the landed bindings; stored by the instruction at 00c0ed00, 00c0ee1b
+  0 BAD 00c0e970 ?v00@CDefBase_00c0edf0@@UAEXXZ want ?Post@CScriptHost@@UAEXXZ
+  RETAIL_LONGER next dword 00c0e980 is a manifest function start
+0121115c.obj ??_7CContainerA_00c0edf0@@6B@ retail 012b2560 slots 1 BAD notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  0 BAD 00c0fc90 ?v00@CRootA_00c0edf0@@UAEXXZ want ?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z
+  RETAIL_LONGER next dword 00c0fcb0 is a manifest function start
+0121115c.obj ??_7CContainerB_00c0edf0@@6B@ retail 012b2350 slots 1 BAD notes 0
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  0 BAD 00c0f660 ?v00@CRootB_00c0edf0@@UAEXXZ want ?PKCTRList_IsEqual_00c0f660@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0f680 is a manifest function start
+0121115c.obj ??_7CContainerC_00c0edf0@@6B@ retail 012b23a0 slots 1 BAD notes 0
+  BOUND 012b23a0 from the landed bindings; stored by the instruction at 00c0ed5b, 00c0ee91, 00c0f79d
+  0 BAD 00c0f860 ?v00@CRootC_00c0edf0@@UAEXXZ want ?PKCTRList_IsEqual_00c0f860@@YG_NPAUT@@0@Z
+  RETAIL_LONGER next dword 00c0f880 is a manifest function start
+0121115c.obj ??_7CContainerD_00c0edf0@@6B@ retail 012b23f0 slots 1 BAD notes 0
+  BOUND 012b23f0 from the landed bindings; stored by the instruction at 00c0ed3b, 00c0eeb6, 00c0f99d
+  0 BAD 00c0fa60 ?v00@CRootD_00c0edf0@@UAEXXZ want ?PKCTRList_IsEqual_00c0fa60@@YG_NPAUT@@0@Z
+  RETAIL_LONGER next dword 00c0fa80 is a manifest function start
+??_7CDefBase_00c0edf0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootA_00c0edf0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootB_00c0edf0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootC_00c0edf0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRootD_00c0edf0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

@@ -1,0 +1,4 @@
+# leaf ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c35050	b,c	pickany	39	39	n	n	?Add@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L987
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z

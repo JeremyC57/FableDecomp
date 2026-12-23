@@ -1,0 +1,14 @@
+# leaf ??1CNavButton_00c10320@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c098c0	a	pickany	7	7	y	y	??1CRoot_00c10320@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerA_00c10320@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L560
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerA_00c10320@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerB_00c10320@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L577
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerB_00c10320@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?FirstEntry@CNavButton_00c10320@@QAEPAUIEntry_00c10320@@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L593
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L594
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L602
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L613
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CNavButton_00c10320@@UAE@XZ

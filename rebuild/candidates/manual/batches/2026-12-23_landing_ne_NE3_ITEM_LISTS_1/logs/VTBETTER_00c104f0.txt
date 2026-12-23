@@ -1,0 +1,10 @@
+  NEW_OK ??_7?$PKCTRList@UCItem@@@@6B@ 012b1bc0
+  CURED ??_7CCollectFreeMatchesA@@6B@ 012b2614
+  CURED ??_7CCollectFreeMatchesB@@6B@ 012b261c
+  NEW_OK ??_7CItemKeyList@@6B@ 012b1c40
+  CURED ??_7CItemList@@6B@ 012b1b78
+  CURED ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@: ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@ retail 012b1d98 slots 18 BAD notes 0 | BINDING_BY_KIT 012b1d98: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1d98 from the landed bindings; stored by the instruction at 00c0a4d9 | BAD the address 012b1d98 is no landed class t
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@6B@: ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@6B@ retail 012b1d50 slots 18 BAD notes 0 | BINDING_BY_KIT 012b1d50: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1d50 from the landed bindings; stored by the instruction at 00c0a499 | BAD the address 012b1d50 is no landed class 
+  STOP GONE ??_7CVtable_012b1c40@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c104f0 tables compared: HEAD 5 of 6, now 9 of 9; cured or new 6, gone 0, stopping 3

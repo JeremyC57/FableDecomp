@@ -1,0 +1,6 @@
+  NEW_OK ??_7?$PKCTRList@UCItem@@@@6B@ 012b1bc0
+  CURED ??_7CCollectAllItems@@6B@ 012b2624
+  CURED ??_7CItemList@@6B@ 012b1b78
+  CURED ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@: ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@ retail 012b1d98 slots 18 BAD notes 0 | BINDING_BY_KIT 012b1d98: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b1d98 from the landed bindings; stored by the instruction at 00c0a4d9 | BAD the address 012b1d98 is no landed class t
+VTBETTER 01211392 tables compared: HEAD 4 of 4, now 6 of 6; cured or new 4, gone 0, stopping 1

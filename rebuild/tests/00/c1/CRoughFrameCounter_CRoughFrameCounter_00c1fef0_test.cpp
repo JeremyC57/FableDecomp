@@ -17,15 +17,15 @@ CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
 CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
 void CSingleItemTable::Remove(unsigned long, unsigned long) { }
 // ... of the item class, whose table a /Od build refers to.
-const void* CKeyedItem::GetKey() const { return 0; }
-void* CKeyedItem::GetKey() { return 0; }
+const unsigned long& CKeyedItem::GetKey() const { return *reinterpret_cast<const unsigned long*>(this); }
+const unsigned long& CKeyedItem::GetHash() const { return *reinterpret_cast<const unsigned long*>(this); }
 void CKeyedItem::Validate() { }
 unsigned long CKeyedItem::GetKeyType() { return 0; }
 CItemTable* CKeyedItem::GetTable() { return 0; }
 void CKeyedItem::Attach(CItemDispatcher*) { }
 void CKeyedItem::Detach(CItemDispatcher*) { }
 struct SNamed : CItem {                                 // an item with every slot, to have an object that is no CItem alone
-    virtual void* GetKey() { return 0; } virtual const void* GetKey() const { return 0; } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
+    virtual const unsigned long& GetKey() const { return *reinterpret_cast<const unsigned long*>(this); } virtual const unsigned long& GetHash() const { return *reinterpret_cast<const unsigned long*>(this); } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
     virtual void Validate() { } virtual unsigned long GetKeyType() { return 0; } virtual CItemTable* GetTable() { return 0; }
     virtual void Attach(CItemDispatcher*) { } virtual void Detach(CItemDispatcher*) { }
 };

@@ -1,19 +1,15 @@
-// CListItem::ContainsValue(long value) -- 1 when any entry of any group of the item's claim source equals the value, else 0
-// Leaf: ?ContainsValue@CListItem@@QAEJJ@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1ECF0, 133 bytes (`ret 4`). Descriptive name (no PDB covers this library): the
-//   manifest's "Container_SearchByValue" is a placeholder. No references in the image (no call, jump or vtable slot).
-//   Same item class as MatchesKey 0x00C1EC70 (slot 5 = the claim source).
-// Callees: the item's slot 5 (+0x14), re-fetched before every source call; the source's GetGroupCount slot 5 (+0x14),
-//   GetCount slot 4 (+0x10, group) and GetAt slot 6 (+0x18, group, index).
-// Shape: two rotated unsigned `for` loops (`jbe` / `jb`), group in ebx, index in edi, the value in ebp; the two returns
-//   are full-register 1 / 0 (a long, not a bool); `value == GetAt(...)` with the value on the left gives `cmp ebp,eax`.
+// CItem::Contains(CTableEntry* entry) -- 1 when the item's table holds the entry, else 0
+// Leaf: ?Contains@CItem@@QAEJPAUCTableEntry@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1ECF0, 133 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 5 of the item (GetTable) is fetched for every call; slots 5, 4 and 6 of the table are GetRowCount, GetColumnCount and GetAt (libpk/CItem.h). No code reference.
+// Naming (kit NE3_ITEM_LISTS_1, 2026-12-23): the self was ?ContainsValue@CListItem@@QAEJJ@Z; the item was CListItem and its table CClaimSource.
 #include "libpk/CItemList.h"
 
-long CListItem::ContainsValue(long value)
+long CItem::Contains(CTableEntry* entry)
 {
-    for (unsigned long group = 0; group < GetClaimSource()->GetGroupCount(); ++group)
-        for (unsigned long index = 0; index < GetClaimSource()->GetCount(group); ++index)
-            if (value == GetClaimSource()->GetAt(group, index))
+    for (unsigned long row = 0; row < GetTable()->GetRowCount(); ++row)
+        for (unsigned long column = 0; column < GetTable()->GetColumnCount(row); ++column)
+            if (entry == GetTable()->GetAt(row, column))
                 return 1;
     return 0;
 }

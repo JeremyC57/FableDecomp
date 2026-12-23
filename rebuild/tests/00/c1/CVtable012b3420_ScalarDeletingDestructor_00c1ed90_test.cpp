@@ -6,7 +6,7 @@
 static long g_rootName[1];
 const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
 struct SNamed : CItem {                                 // an item with every slot, to have an object that is no CItem alone
-    virtual void* GetKey() { return 0; } virtual const void* GetKey() const { return 0; } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
+    virtual const unsigned long& GetKey() const { return *reinterpret_cast<const unsigned long*>(this); } virtual const unsigned long& GetHash() const { return *reinterpret_cast<const unsigned long*>(this); } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
     virtual void Validate() { } virtual unsigned long GetKeyType() { return 0; } virtual CItemTable* GetTable() { return 0; }
     virtual void Attach(CItemDispatcher*) { } virtual void Detach(CItemDispatcher*) { }
 };

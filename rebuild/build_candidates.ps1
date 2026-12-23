@@ -42014,14 +42014,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09be0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09be0.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09be0_test.cpp'
         PassPattern = 'OK_00c09be0'
     }
     [pscustomobject]@{
         Address = '00c09c00'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09c00.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09c00_test.cpp'
         PassPattern = 'OK_00c09c00'
@@ -54898,7 +54898,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a140'
-        Module = 'CVtable_012b1c40'
+        Module = 'PKCTRItemAdapter<CItem>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a140.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a140_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -54914,10 +54914,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a450'
-        Module = 'CVtable_012b1c40'
+        Module = 'CItemKeyList'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a450.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a450_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00c0a450_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c0a450_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0a6b0'
@@ -81847,14 +81848,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09dc0'
-        Module = 'CVtable_012b1b78'
+        Module = 'CItemList'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09dc0.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09dc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c09dc0'
     }
     [pscustomobject]@{
         Address = '00c09e00'
-        Module = 'CVtable_012b1bc0'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09e00.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09e00_test.cpp'
         PassPattern = 'PASS_00c09e00'
@@ -81868,16 +81870,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a4b0'
-        Module = 'CVtable_012b1d50'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a4b0.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a4b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c0a4b0'
     }
     [pscustomobject]@{
         Address = '00c0a4f0'
-        Module = 'CVtable_012b1d98'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a4f0.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a4f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c0a4f0'
     }
     [pscustomobject]@{
@@ -106831,14 +106835,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f690'
-        Module = '_gapscan'
+        Module = 'CHashedItem'
         Source = '00/c1/gapscan_sub00c1f690_00c1f690.cpp'
         TestSource = '00/c1/gapscan_sub00c1f690_00c1f690_test.cpp'
         PassPattern = 'PASS_00c1f690'
     }
     [pscustomobject]@{
         Address = '00c1f6a0'
-        Module = '_gapscan'
+        Module = 'CHashedItem'
         Source = '00/c1/gapscan_sub00c1f6a0_00c1f6a0.cpp'
         TestSource = '00/c1/gapscan_sub00c1f6a0_00c1f6a0_test.cpp'
         PassPattern = 'PASS_00c1f6a0'
@@ -106859,14 +106863,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f770'
-        Module = '_gapscan'
+        Module = 'CKeyedItem'
         Source = '00/c1/gapscan_sub00c1f770_00c1f770.cpp'
         TestSource = '00/c1/gapscan_sub00c1f770_00c1f770_test.cpp'
         PassPattern = 'PASS_00c1f770'
     }
     [pscustomobject]@{
         Address = '00c1f780'
-        Module = '_gapscan'
+        Module = 'CKeyedItem'
         Source = '00/c1/gapscan_sub00c1f780_00c1f780.cpp'
         TestSource = '00/c1/gapscan_sub00c1f780_00c1f780_test.cpp'
         PassPattern = 'PASS_00c1f780'
@@ -116046,14 +116050,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09bc0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/gapscan_sub00c09bc0_00c09bc0.cpp'
         TestSource = '00/c0/gapscan_sub00c09bc0_00c09bc0_test.cpp'
         PassPattern = 'PASS_00c09bc0'
     }
     [pscustomobject]@{
         Address = '00c09bd0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/gapscan_sub00c09bd0_00c09bd0.cpp'
         TestSource = '00/c0/gapscan_sub00c09bd0_00c09bd0_test.cpp'
         PassPattern = 'PASS_00c09bd0'
@@ -116074,7 +116078,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a120'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CItem>'
         Source = '00/c0/gapscan_sub00c0a120_00c0a120.cpp'
         TestSource = '00/c0/gapscan_sub00c0a120_00c0a120_test.cpp'
         PassPattern = 'PASS_00c0a120'
@@ -118734,14 +118738,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09c20'
-        Module = 'CVtable_012b1b78'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09c20.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09c20_test.cpp'
         PassPattern = 'PASS_00c09c20'
     }
     [pscustomobject]@{
         Address = '00c09d00'
-        Module = 'CVtable_012b1b78'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09d00.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09d00_test.cpp'
         PassPattern = 'PASS_00c09d00'
@@ -118755,7 +118759,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09ff0'
-        Module = 'CVtable_012b1c40'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09ff0.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09ff0_test.cpp'
         PassPattern = 'PASS_00c09ff0'
@@ -121394,16 +121398,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c098b0'
-        Module = '_global'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/CBase_CBase_00c098b0.cpp'
         TestSource = '00/c0/CBase_CBase_00c098b0_test.cpp'
         PassPattern = 'PASS_00c098b0'
     }
     [pscustomobject]@{
         Address = '00c098c0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CBase_CBase_00c098c0.cpp'
         TestSource = '00/c0/CBase_CBase_00c098c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c098c0'
     }
     [pscustomobject]@{
@@ -121430,9 +121435,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09b60'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CBase_CBase_00c09b60.cpp'
         TestSource = '00/c0/CBase_CBase_00c09b60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c09b60'
     }
     [pscustomobject]@{
@@ -121444,7 +121450,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a0f0'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CItem>'
         Source = '00/c0/CBase_CBase_00c0a0f0.cpp'
         TestSource = '00/c0/CBase_CBase_00c0a0f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -121743,7 +121749,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ee00'
-        Module = 'CDateAndTime'
+        Module = 'CItemAction'
         Source = '00/c1/CDateAndTime_CDateAndTime_00c1ee00.cpp'
         TestSource = '00/c1/CDateAndTime_CDateAndTime_00c1ee00_test.cpp'
         PassPattern = 'PASS_00c1ee00'
@@ -157406,7 +157412,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09f30'
-        Module = 'CVtable_012b1c40'
+        Module = 'CItemKeyList'
         Source = '00/c0/CVtable012b1c40_CVtable012b1c40_00c09f30.cpp'
         TestSource = '00/c0/CVtable012b1c40_CVtable012b1c40_00c09f30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157734,7 +157740,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a0a0'
-        Module = '_unattributed'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/unattributed_Call00c0a0a0_00c0a0a0.cpp'
         TestSource = '00/c0/unattributed_Call00c0a0a0_00c0a0a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158226,7 +158232,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a5c0'
-        Module = 'CVtable_012b1c40'
+        Module = 'CItemKeyList'
         Source = '00/c0/CVtable012b1c40_CVtable012b1c40_00c0a5c0.cpp'
         TestSource = '00/c0/CVtable012b1c40_CVtable012b1c40_00c0a5c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -169996,14 +170002,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09c90'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/unattributed_TransferAllFromCItemCollectionOwner00c09c90_00c09c90.cpp'
         TestSource = '00/c0/unattributed_TransferAllFromCItemCollectionOwner00c09c90_00c09c90_test.cpp'
         PassPattern = '00c09c90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09f80'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/unattributed_TransferAllFromCItemCollectionOwner00c09f80_00c09f80.cpp'
         TestSource = '00/c0/unattributed_TransferAllFromCItemCollectionOwner00c09f80_00c09f80_test.cpp'
         PassPattern = '00c09f80_TEST PASS'
@@ -189923,7 +189929,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a6d0'
-        Module = 'CVtable_012b1b78'
+        Module = 'CItemDispatcher'
         Source = '00/c0/unattributed_CCombatAbilityStrafeDef00c0a6d0ctor_00c0a6d0.cpp'
         TestSource = '00/c0/unattributed_CCombatAbilityStrafeDef00c0a6d0ctor_00c0a6d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196374,7 +196380,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10320'
-        Module = 'CNavButton'
+        Module = 'CItemDispatcher'
         Source = '00/c1/CNavButton_CNavButton00c10320dtor_00c10320.cpp'
         TestSource = '00/c1/CNavButton_CNavButton00c10320dtor_00c10320_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -305745,14 +305751,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ec70'
-        Module = 'CVisitedItem'
+        Module = 'CItem'
         Source = '00/c1/CVisitedItem_MatchesKey_00c1ec70.cpp'
         TestSource = '00/c1/CVisitedItem_MatchesKey_00c1ec70_test.cpp'
         PassPattern = '00c1ec70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1ecf0'
-        Module = 'CVisitedItem'
+        Module = 'CItem'
         Source = '00/c1/CVisitedItem_ContainsValue_00c1ecf0.cpp'
         TestSource = '00/c1/CVisitedItem_ContainsValue_00c1ecf0_test.cpp'
         PassPattern = '00c1ecf0_TEST PASS'
@@ -333930,14 +333936,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09d90'
-        Module = 'CUnprovenKeyedList_00c09d90'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CUnprovenKeyedList00c09d90_IsKeyLess_00c09d90.cpp'
         TestSource = '00/c0/CUnprovenKeyedList00c09d90_IsKeyLess_00c09d90_test.cpp'
         PassPattern = '00c09d90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0a080'
-        Module = 'CUnprovenKeyedList_00c0a080'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CUnprovenKeyedList00c0a080_IsKeyLess_00c0a080.cpp'
         TestSource = '00/c0/CUnprovenKeyedList00c0a080_IsKeyLess_00c0a080_test.cpp'
         PassPattern = '00c0a080_TEST PASS'
@@ -341926,42 +341932,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09d20'
-        Module = 'CUnprovenCompare_00c09d20'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CUnprovenCompare00c09d20_Equal_00c09d20.cpp'
         TestSource = '00/c0/CUnprovenCompare00c09d20_Equal_00c09d20_test.cpp'
         PassPattern = '00c09d20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09d50'
-        Module = 'CUnprovenCompare_00c09d20'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CUnprovenCompare00c09d20_Less_00c09d50.cpp'
         TestSource = '00/c0/CUnprovenCompare00c09d20_Less_00c09d50_test.cpp'
         PassPattern = '00c09d50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09d70'
-        Module = 'CUnprovenCompare_00c09d20'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>'
         Source = '00/c0/CUnprovenCompare00c09d20_EqualToValue_00c09d70.cpp'
         TestSource = '00/c0/CUnprovenCompare00c09d20_EqualToValue_00c09d70_test.cpp'
         PassPattern = '00c09d70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0a010'
-        Module = 'CUnprovenCompare_00c0a010'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CUnprovenCompare00c0a010_Equal_00c0a010.cpp'
         TestSource = '00/c0/CUnprovenCompare00c0a010_Equal_00c0a010_test.cpp'
         PassPattern = '00c0a010_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0a040'
-        Module = 'CUnprovenCompare_00c0a010'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CUnprovenCompare00c0a010_Less_00c0a040.cpp'
         TestSource = '00/c0/CUnprovenCompare00c0a010_Less_00c0a040_test.cpp'
         PassPattern = '00c0a040_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0a060'
-        Module = 'CUnprovenCompare_00c0a010'
+        Module = 'PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>'
         Source = '00/c0/CUnprovenCompare00c0a010_EqualToValue_00c0a060.cpp'
         TestSource = '00/c0/CUnprovenCompare00c0a010_EqualToValue_00c0a060_test.cpp'
         PassPattern = '00c0a060_TEST PASS'
@@ -370680,7 +370686,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c104f0'
-        Module = 'CMemberHandler_00c08940'
+        Module = 'CItemDispatcher'
         Source = '00/c1/CMemberHandler00c08940_Handle_00c104f0.cpp'
         TestSource = '00/c1/CMemberHandler00c08940_Handle_00c104f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -389861,35 +389867,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09c40'
-        Module = 'PKCTRList<CListItem>'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/PKCTRListCListItem_GetFirst_00c09c40.cpp'
         TestSource = '00/c0/PKCTRListCListItem_GetFirst_00c09c40_test.cpp'
         PassPattern = '00c09c40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09c50'
-        Module = 'PKCTRList<CListItem>'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/PKCTRListCListItem_GetLast_00c09c50.cpp'
         TestSource = '00/c0/PKCTRListCListItem_GetLast_00c09c50_test.cpp'
         PassPattern = '00c09c50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09c60'
-        Module = 'PKCTRList<CListItem>'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/PKCTRListCListItem_GetItemByIndex_00c09c60.cpp'
         TestSource = '00/c0/PKCTRListCListItem_GetItemByIndex_00c09c60_test.cpp'
         PassPattern = '00c09c60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09c70'
-        Module = 'PKCTRList<CListItem>'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/PKCTRListCListItem_Reserve_00c09c70.cpp'
         TestSource = '00/c0/PKCTRListCListItem_Reserve_00c09c70_test.cpp'
         PassPattern = '00c09c70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09c80'
-        Module = 'PKCTRList<CListItem>'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/PKCTRListCListItem_GetCount_00c09c80.cpp'
         TestSource = '00/c0/PKCTRListCListItem_GetCount_00c09c80_test.cpp'
         PassPattern = '00c09c80_TEST PASS'
@@ -417280,7 +417286,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09de0'
-        Module = 'PKCTRList<CListItem>'
+        Module = 'PKCTRList<CItem>'
         Source = '00/c0/PKCTRListCListItem_PKCTRList_00c09de0.cpp'
         TestSource = '00/c0/PKCTRListCListItem_PKCTRList_00c09de0_test.cpp'
         PassPattern = '00c09de0_TEST PASS'

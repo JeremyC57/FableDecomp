@@ -1,0 +1,1 @@
+OBJEQ_RENAME PASS (10 map lines, 19 sections, 43 symbols)
