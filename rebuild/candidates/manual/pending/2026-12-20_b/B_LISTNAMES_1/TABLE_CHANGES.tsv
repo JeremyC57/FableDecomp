@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??0CElement16_00654dd4@@QAE@ABU0@@Z	00654dd4	00656ef2	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (00656ef2)
+delete	?DestructMember_00729900@@YIXPAX@Z	00729900	00729a00	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (00729a00)
+delete	?FirstPass@CRenderHelper_006f9b20@@QAEXPAX0@Z	006f9240	006f9b20	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (006f9b20)
+rewitness	?GetAnimationStats@C3DAnimationInfo@@QAE?AUCCountedPointer_C3DAnimationStats@@XZ	00a269c0	006f9790	respell_batch B_LISTNAMES_1: the witness is respelt; 1 binders remain
+delete	?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90	006f9240	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (006f9240)
+delete	?InsertGrow@CRetailVector_CElement16_00654dd4@@QAEXPAUCElement16_00654dd4@@ABU2@ABUSScalarTag@@K_N@Z	00656d5e	00656ef2	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (00656ef2)
+delete	?InsertRange@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1ABUSTag_00471c19@@@Z	00471c40	00471c19	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (00471c19)
+delete	?SecondPass@CRenderHelper_006f9b20@@QAEXPAX0@Z	006f9ac0	006f9b20	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (006f9b20)
+delete	?erase@CRetailList_00471b73@@QAE?AUSListIterator@@U2@0@Z	00471be9	00471b73	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (00471b73)
+delete	?insert@CRetailList_00471b73@@QAEXUSListIterator@@USListConstIterator@@1@Z	00471c19	00471b73	respell_batch B_LISTNAMES_1: every binder of this spelling is respelt (00471b73)
+add	?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z	00471be9	00471b73	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 00471b73
+add	??$insert@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1@Z	00471c19	00471b73	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 00471b73
+add	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z	00656d5e	00656ef2	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 00656ef2
+add	?GetEmbeddedEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9240	006f9240	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 006f9240
+add	?GetAllEventNames@C3DAnimationStats@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00a4ef90	006f9240	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 006f9240
+add	?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9ac0	006f9ac0	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 006f9ac0
+add	??_GCTCCreatureExpression@@UAEPAXI@Z	00729a00	00729a00	respell_batch B_LISTNAMES_1: the PDB spelling, bound by 00729a00

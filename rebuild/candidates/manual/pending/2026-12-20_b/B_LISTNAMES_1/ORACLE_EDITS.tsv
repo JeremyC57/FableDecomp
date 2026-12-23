@@ -1,0 +1,6 @@
+address	field	old	new
+00471b73	name	CRetailList_00471b73::operator=	std::list<COpinionTransientOffset>::operator=
+00471be9	name	CRetailList_SListValue18::erase	std::list<COpinionTransientOffset>::erase
+00471c19	name	CRetailList_00471c19::Insert	std::list<COpinionTransientOffset>::insert
+00656ef2	name	_global::PushBack_CElement16_00654dd4_00656ef2	std::vector<std::pair<C3DVector,CCharString> >::push_back
+006f9240	name	CAnimationEventQuery_006f9240::GetEmbeddedEventNames	NAnimationEvents::CManager::GetEmbeddedEventNames
