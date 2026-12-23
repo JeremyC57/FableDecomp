@@ -1,0 +1,3 @@
+0079c200.obj ??_7CTCSummonableCreature@@6B@ retail 0126c41c slots 28 OK notes 0
+  0 OK 0079c570 ??_ECTCSummonableCreature@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK

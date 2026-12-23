@@ -1,0 +1,16 @@
+0042992b.obj ??_7CControllerDisconnect@NUISystem@@6BCActionParam@1@@ retail 0122fd34 slots 1 OK notes 0
+  BINDING_BY_KIT 0122fd34: HEAD binds no such name; HEAD's names of this address: ??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@
+  BOUND 0122fd34 from the landed bindings; stored by the instruction at 0041cc04
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00429837 ??_ECControllerDisconnect@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0042992b.obj ??_7CControllerDisconnect@NUISystem@@6BCObserver@1@@ retail 0122fd3c slots 8 OK notes 0
+  BINDING_BY_KIT 0122fd3c: HEAD binds no such name; HEAD's names of this address: ??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@
+  BOUND 0122fd3c from the landed bindings; stored by the instruction at 0041cbfd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0042982f ??_ECControllerDisconnect@NUISystem@@W3AEPAXI@Z ??_G by name
+0042992b.obj ??_7CControllerDisconnect@NUISystem@@6BCUIInterface@1@@ retail 0122fd64 slots 142 OK notes 0
+  BINDING_BY_KIT 0122fd64: HEAD binds no such name; HEAD's names of this address: ??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@
+  BOUND 0122fd64 from the landed bindings; stored by the instruction at 0041cbf7
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0042992b ??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,12 @@
+# leaf ??0CTCLightningNode@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CLightningDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLightningBranchVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+NEQ	NEQ	004a9710	c	pickany	28	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	0048a4f0	c	pickany	28	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	??_GCTCLightningNode@@UAEPAXI@Z
+NEQ	NEQ	004e769f	b,c	pickany	35	64	n	y	??1CTCLightningNode@@UAE@XZ

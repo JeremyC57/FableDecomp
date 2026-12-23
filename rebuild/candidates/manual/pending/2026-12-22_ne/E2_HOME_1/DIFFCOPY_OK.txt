@@ -1,0 +1,211 @@
+Differing copies of the homes of this kit that stay, all "same behaviour" (owner, 2026-12-23: harmless copies may stay). Each copy is in its object at HEAD under this name; the kit does not change that object.
+Shown by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x0047D21C, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x0047D78B, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x0047E9AE, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x0048DD94, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x00492BAB, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x0057DF85, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x005BC527, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159B0 ??0CGameEvent@@QAE@J@Z: 0x0064D6A8, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159E0 ?AddUBYTE@CGameEvent@@QAEXE@Z: 0x0048DD94, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004159E0 ?AddUBYTE@CGameEvent@@QAEXE@Z: 0x00492BAB, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F36E0, not used in its object; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F39A0, not used in its object; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F3B00, used by the row; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F3DA0, not used in its object; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F4190, not used in its object; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F4390, not used in its object; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00415BF0 ?GetHeight@CSurface@@QBEKXZ: 0x009F4590, not used in its object; every block ran, 86 runs, blocks 1/1 1/1
+- home 0x00419220 ??0CGameEventPackage@@QAE@XZ: 0x009F1A80, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x0041C850 ??0CPixelFormat@@QAE@JJJJ@Z: 0x0041E6D3, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x005E5F30, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x00629DE0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x00629F50, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x0066A920, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x0066B120, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x006E3580, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x007CACB0, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x007E60F0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x0088F570, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x00891170, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x008A0A20, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0041C930 ??0CSoundInit@@QAE@XZ: 0x009BD910, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429880 ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ: 0x00570332, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429880 ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ: 0x00571280, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429880 ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ: 0x00BAE2D0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429880 ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ: 0x00BB30A0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429880 ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ: 0x00BB3E80, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429E29 ??0CUIState@NUISystem@@QAE@ABV01@@Z: 0x005331A0, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429E29 ??0CUIState@NUISystem@@QAE@ABV01@@Z: 0x005FF190, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429E29 ??0CUIState@NUISystem@@QAE@ABV01@@Z: 0x00603000, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429E29 ??0CUIState@NUISystem@@QAE@ABV01@@Z: 0x0060C900, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00429E29 ??0CUIState@NUISystem@@QAE@ABV01@@Z: 0x0060EEB0, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x00544C10, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x00549B20, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x0054B4B0, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x00601310, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x006096E0, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x0060C900, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x0060EEB0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x0061B610, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x0061E6D0, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x00622A00, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x00626110, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0042BE50 ??0CAction@NUISystem@@QAE@XZ: 0x00626750, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00434840 ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z: 0x0048E78E, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004348D0 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ: 0x0048E78E, used by the row; every block ran, 90 runs, blocks 9/9 9/9
+- home 0x00436560 ??0CFadeInFadeOutBase@@QAE@XZ: 0x00434E10, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0044C32D ??0CCreatureStatsDef@@QAE@XZ: 0x006765A0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0046F6AF ??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z: 0x004769D0, not used in its object; every block ran, 56 runs, blocks 1/1 1/1
+- home 0x0046F6DC ??0CLensFlareElementDef@@QAE@ABV0@@Z: 0x00476D9D, used by the row; every block ran, 54 runs, blocks 1/1 1/1
+- home 0x0047CFEE ?SetAsStarting3DRendering@CWorld@@QAEXXZ: 0x004A3740, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x00485CF1 ??1CPersistContextReadSection@@QAE@XZ: 0x005253F0, not used in its object; every block ran, 33 runs, blocks 1/1 1/1
+- home 0x0048DB13 ?IsPerformingRegionLoad@CWorld@@QBE_NXZ: 0x005E78F0, not used in its object; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x0048DB13 ?IsPerformingRegionLoad@CWorld@@QBE_NXZ: 0x007E2790, not used in its object; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x0048DB13 ?IsPerformingRegionLoad@CWorld@@QBE_NXZ: 0x0082B7E0, not used in its object; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x0048DB13 ?IsPerformingRegionLoad@CWorld@@QBE_NXZ: 0x0092FAB0, used by the row; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x0048DB35 ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ: 0x006286F0, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x0048DB35 ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ: 0x007173D0, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x0048DB35 ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ: 0x0088F890, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x004979A0 ??1CRenderTarget@@UAE@XZ: 0x00B86C00, not used in its object; every block ran, 84 runs, blocks 1/1 1/1
+- home 0x004979A0 ??1CRenderTarget@@UAE@XZ: 0x00B891B0, not used in its object; every block ran, 84 runs, blocks 1/1 1/1
+- home 0x004C3090 ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 0x006992A0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004C3090 ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 0x00761280, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004C3090 ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 0x00761980, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004C3090 ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 0x007FD650, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004C3090 ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 0x00833C00, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004C3090 ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 0x00875FB0, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004C3120 ??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z: 0x00833C00, used by the row; every block ran, 88 runs, blocks 1/1 1/1
+- home 0x004D6C66 ??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z: 0x004E1D20, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004D78C5 ??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z: 0x004E1D20, used by the row; every block ran, 88 runs, blocks 1/1 1/1
+- home 0x004EB864 ??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z: 0x004EE219, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004EDC9B ??0CPrizeScoreDef@@QAE@ABV0@@Z: 0x004EDB3E, used by the row; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x005110B0 ??0CMapInfo@@QAE@ABV0@@Z: 0x00514DB0, used by the row; every block ran, 88 runs, blocks 3/3 3/3
+- home 0x00535CD0 ?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z: 0x005379F5, used by the row; same source text, other flags or pragmas
+- home 0x005485B0 ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ: 0x0059697A, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x00548610 ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: 0x00651B04, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x00548610 ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: 0x00652FA4, not used in its object; every block ran, 90 runs, blocks 3/3 3/3
+- home 0x005812AE ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 0x00694020, not used in its object; every block ran, 24 runs, blocks 1/1 1/1
+- home 0x005812AE ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 0x006A02B0, not used in its object; every block ran, 24 runs, blocks 1/1 1/1
+- home 0x005812AE ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 0x0078B410, not used in its object; every block ran, 24 runs, blocks 1/1 1/1
+- home 0x005812AE ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 0x008C7280, not used in its object; every block ran, 24 runs, blocks 1/1 1/1
+- home 0x005812AE ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 0x008CDD40, not used in its object; every block ran, 24 runs, blocks 1/1 1/1
+- home 0x005812AE ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 0x008E6780, not used in its object; every block ran, 24 runs, blocks 1/1 1/1
+- home 0x005B12F4 ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z: 0x005A3734, used by the row; every block ran, 88 runs, blocks 1/1 1/1
+- home 0x005B12F4 ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z: 0x005A8175, used by the row; every block ran, 88 runs, blocks 1/1 1/1
+- home 0x005B12F4 ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z: 0x005AF64E, used by the row; every block ran, 88 runs, blocks 1/1 1/1
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x00665860, used by the row; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x0070B4D0, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x00732850, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x00752F30, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x0077D230, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x007F8C20, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x007F8F30, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x007F9010, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x00835E30, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x008D6AC0, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x008EA9F0, not used in its object; same source text, other flags or pragmas
+- home 0x005B33F4 ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 0x008EACB0, not used in its object; same source text, other flags or pragmas
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x006CA8C0, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x006CB0D0, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x006CB390, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x006CB470, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x00707B10, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x00B2F060, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x005BB9FA ??0CEngineTextureMorph@@QAE@ABV0@@Z: 0x00B2F5E0, not used in its object; every block ran, 58 runs, blocks 1/1 1/1
+- home 0x0063EF50 ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z: 0x0063FD40, used by another copy; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x0063EF50 ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z: 0x0066A1E0, used by another copy; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x0063EF50 ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z: 0x00750E30, not used in its object; every block ran, 90 runs, blocks 4/4 5/5
+- home 0x0063EF50 ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z: 0x007512E0, not used in its object; every block ran, 90 runs, blocks 4/4 4/4
+- home 0x00642000 ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z: 0x00641C30, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073E970, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073EC70, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073ED50, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073EE30, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073EF00, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073EFD0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F0A0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F170, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F240, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F310, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F3E0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F4B0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F580, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F650, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F720, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F7F0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F8C0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073F990, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FA60, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FB30, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FC10, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FCE0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FF70, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740040, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740420, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740570, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740640, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740750, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740820, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x007408F0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x007409C0, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740A90, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740B60, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740C30, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740D00, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740DD0, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740EA0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00740F70, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741040, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741110, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x007411E0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741390, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x007413C0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x007414C0, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741590, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741660, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741730, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741800, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741C40, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741D60, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00743600, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00743FE0, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00744040, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00747330, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00847DF0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008664F0, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00867010, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00867200, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008AC3F0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008AC4D0, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008BD7F0, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008CC0B0, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008CC180, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008D7C20, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008D7D60, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008D7DE0, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008D7E60, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008D82B0, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008E3A20, not used in its object; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008E72D0, used by another copy; every block ran, 64 runs, blocks 7/7 7/7
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0090F830, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0094B530, not used in its object; every block ran, 64 runs, blocks 7/7 4/4
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0096DD10, not used in its object; every block ran, 64 runs, blocks 7/7 1/1
+- home 0x007D10C0 ??0CPrizeScoreDef@@QAE@XZ: 0x004ED953, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x007D10C0 ??0CPrizeScoreDef@@QAE@XZ: 0x004EDA32, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x007D7A00 ??0CCardDef@@QAE@XZ: 0x004FA0A9, not used in its object; every block ran, 90 runs, blocks 1/1 1/1
+- home 0x004979A0 ??1CRenderTarget@@UAE@XZ: 0x00B89050, not used in its object; bytes and references equal to the copy in 0x00B86C00, which is shown above
+- home 0x004979A0 ??1CRenderTarget@@UAE@XZ: 0x00B8B5B0, not used in its object; bytes and references equal to the copy in 0x00B86C00, which is shown above
+- home 0x00548610 ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: 0x00643CDA, not used in its object; bytes and references equal to the copy in 0x00651B04, which is shown above
+- home 0x00548610 ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: 0x00645292, not used in its object; bytes and references equal to the copy in 0x00651B04, which is shown above
+- home 0x00548610 ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: 0x0064546F, not used in its object; bytes and references equal to the copy in 0x00651B04, which is shown above
+- home 0x00642000 ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z: 0x006414A0, not used in its object; bytes and references equal to the copy in 0x00641C30, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FCB0, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x0073FD80, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00741370, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00743D40, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x00744130, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008AC4B0, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008E3700, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above
+- home 0x0073E8F0 ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 0x008E3720, not used in its object; bytes and references equal to the copy in 0x0073E970, which is shown above

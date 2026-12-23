@@ -56,7 +56,10 @@ class CTCInventoryBase:public CTCBase{
 };
 }
 template<class T>__declspec(noinline)bool CDefinitionManager::GetDef(long index,CDefPointer<const T>*out)const{
- if(index<=0)return false;CDefPointer<const CDefClassBase>value=GetPDefFromGlobalIndex(index);if(value.IsNull())return false;out->SetDynamicCast(value);return true;
+ if(index>0){CDefPointer<const CDefClassBase>def=GetPDefFromGlobalIndex(index);if(def.Get()){
+  if(out->Object!=def.InternalGetObject()){out->Release();out->Object=def.InternalGetObject();if(out->Object)out->Object->AddRef();}   // SetDynamicCast, expanded here as in the home
+  return true;}}
+ return false;
 }
 void NInventory::CTCInventoryBase::OnCreate(){
  InventorySelectionState=static_cast<EInventorySelectionState>(0);

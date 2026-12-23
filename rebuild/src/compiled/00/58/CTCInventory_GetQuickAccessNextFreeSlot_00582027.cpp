@@ -1,37 +1,43 @@
+// Leaf: ?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z
+// Option S unit for CTCInventory: owner 0x00582027 GetQuickAccessNextFreeSlot, thin row 0x0058509F OnItemAdded (one class, one object). Retail
+// does not reload ecx after the call: VC7.1 knows the callee leaves it alone only when the callee is compiled earlier in the same TU.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCInventory.h"
 #pragma optimize("s", on)
-// CTCInventory::GetQuickAccessNextFreeSlot(long item) -- first empty quick-access slot, or -1 when none is free or the item is already assigned before it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00582027, length 76 bytes; size-optimised TU ("s").
-// Callees: none.
-// Ego_r PDB: ?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z.
-// Retail layout: engine/CTCInventory.h is the wider Ego_r.pdb layout (QuickAccessItems at PDB +0x168, 16-byte
-// vectors); the shipped object keeps QuickAccessItems as a 12-byte {first,last,end} vector<long> at +0x148,
-// so `this` is modelled locally.
-// Shape: the result starts at -1 (`or eax,-1` before the loop); a zero slot stores the index and breaks, a
-// positive slot equal to the item breaks with -1; the loop walks an element pointer (`add esi,4`).
-struct CLongVector {
-    long* first;                                     // +0x00
-    long* last;                                      // +0x04
-    long* end_of_storage;                            // +0x08
-    unsigned long size() const { return (unsigned long)(last - first); }
-    long& operator[](unsigned long n) { return first[n]; } const long& operator[](unsigned long n) const { return first[n]; }
-};
-
-class CTCInventory { public:
-    unsigned char _pad_0x000[0x148];
-    CLongVector   QuickAccessItems;                  // +0x148 (PDB +0x168)
-    long GetQuickAccessNextFreeSlot(long item) const;
-};
 
 long CTCInventory::GetQuickAccessNextFreeSlot(long item) const
 {
     long result = -1;
     for (unsigned long i = 0; i < QuickAccessItems.size(); ++i) {
-        if (QuickAccessItems[i] == 0) {
+        if (QuickAccessItems.begin()[i] == 0) {
             result = i;
             break;
         }
-        if (QuickAccessItems[i] > 0 && QuickAccessItems[i] == item)
+        if (QuickAccessItems.begin()[i] > 0 && QuickAccessItems.begin()[i] == item)
             break;
     }
     return result;
+}
+#pragma optimize("y", off)
+void CTCInventory::OnItemAdded(long item, bool assign_quick_access, bool silent)
+{
+    NInventory::CTCInventoryBase::OnItemAdded(item, assign_quick_access, silent);
+    if (assign_quick_access) {
+        long slot = GetQuickAccessNextFreeSlot(item);
+        if (slot != -1)
+            SetThingAsQuickAccessItem(item, slot, false);
+    }
+    ContextSensitiveUpdate = true;
 }

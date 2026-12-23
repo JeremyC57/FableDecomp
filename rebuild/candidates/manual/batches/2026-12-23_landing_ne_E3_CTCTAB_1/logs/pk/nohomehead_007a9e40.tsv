@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@QAE@XZ
+??0?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??_GCTCAssassinRush@@UAEPAXI@Z
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBE_NJ@Z

@@ -28,6 +28,13 @@ public:
  bool IsDecapitate() const { return Decapitate; }
  static EEventType FABLE_FASTCALL StatGetType() { return EVENT_HIT_THING; }
 #endif
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITTHING_FLOURISH
+ // Opt-in (row 0x008D4E30): FableWin.pdb ?IsFlourish@CEventHitThing@NEntityEvents@@QBE_NXZ 0x02B0A300 (the byte at +0x13, inline in retail) and StatGetType 0x025A9650 (29).
+ bool IsFlourish() const { return Flourish; }
+#ifndef FABLE_RETAIL_COMBAT_DIALOGUE_EVENTS_PASS32
+ static EEventType FABLE_FASTCALL StatGetType() { return EVENT_HIT_THING; }
+#endif
+#endif
 private:
  CIntelligentPointer<CThing> PThingHit;
  bool HitEnemy,UsedMeleeWeapon,UsedRangedWeapon,Flourish,Decapitate;

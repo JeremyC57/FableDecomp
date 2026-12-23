@@ -18,6 +18,7 @@
 class CThing;
 
 #include "engine/C3DVector.h"
+class C3DVector; class CGuiVarTransferStruct; class CPersistContext; enum ECameraPointType; enum ETCInterfaceType;
 
 class CRightHandedSet { public:
     C3DVector Up;
@@ -25,7 +26,24 @@ class CRightHandedSet { public:
     CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(1.0f, 0.0f, 0.0f) {}
 };
 
-class CTCCameraPointDefinitionBase : public CTCBase { public:
+class CTCCameraPointDefinitionBase : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual ECameraPointType GetCameraPointType() const = 0;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual bool IsLeafCriteriaMet();
+    virtual bool IsHeroTheSubject() const;
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void SetLeafDataInWindow(CGuiVarTransferStruct &) const;
+    virtual void GetLeafDataFromWindow(const CGuiVarTransferStruct &);
+    virtual void OnSerialseLeaf(CPersistContext &);
+protected:
+    virtual void UpdateActiveCameraPosition();
+    virtual C3DVector GetActiveCameraPosition() const;
+ public:
     bool            CutInto;                        // +0x0c
     bool            CutOutOf;                       // +0x0d
     bool            TestAngleBeforeActivation;      // +0x0e

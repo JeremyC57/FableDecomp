@@ -22,6 +22,7 @@
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "engine/EHeroAbility.h"   // NF34: ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z (Ego_r + FableWin)
 #include "fable_compiler.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CBaseObject;
 class CTCBase;
@@ -139,7 +140,18 @@ struct SCountBlock;
 class CCreatureActionBase;
 
 #pragma pack(push, 1)
-class CTCAssassinRush : public CTCBase {            // vtable 0x0126CF2C
+class CTCAssassinRush : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCAssassinRush();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+            // vtable 0x0126CF2C
 public:
     CIntelligentPointer<CThing> PTarget;            // +0x0c
     CDefPointer<const CSpecialAbilitiesAssassinRushDef> PDef;   // +0x14

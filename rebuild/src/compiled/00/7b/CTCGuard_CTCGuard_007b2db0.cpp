@@ -15,6 +15,7 @@
 // (-0x0CCCCCCC = LONG_MIN / 10 for the two "long ago" frames, -0x40000000 = LONG_MIN / 2 for the bribe frame).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CCrimeWaitingForBribe { public: long Crime; long Frame; };
 template <class T> struct CDequeIterator {      // STLport _Deque_iterator
     T*  _M_cur;
@@ -42,7 +43,18 @@ template <class T> class CDefPointer { public:
     CDefPointer() : Object(0) {}
 };
 class CGuardDef;
-class CTCGuard : public CTCBase {               // vtable 0x0126D80C
+class CTCGuard : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void OnDie();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+               // vtable 0x0126D80C
 public:
     CDefPointer<const CGuardDef>        PDef;                       // +0x0c
     long                                BribePool;                  // +0x10

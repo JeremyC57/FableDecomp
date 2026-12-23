@@ -18,9 +18,18 @@ class CBaseObject;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 
 
-class CTCWallMount : public CTCBase { public:              // vtable 0x0126FB7C
+class CTCWallMount : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+ public:              // vtable 0x0126FB7C
     long                        BoughtForAmount;   // +0x0c
     CIntelligentPointer<CThing> Trophy;            // +0x10
     unsigned __int64            TrophyID;          // +0x18

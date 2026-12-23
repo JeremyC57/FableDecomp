@@ -15,6 +15,21 @@ public:
     CCharString IniFile;                                     // +0x10
     CCharString OutiFile;                                    // +0x14
     CCharString QuestCardDefName;                            // +0x18
+#ifdef FABLE_RETAIL_CTESTQUEST_ASSIGN_INLINE_BODY
+    // Per-TU opt-in (row 0x004A8F50; off by default): the copy assignment written out, member by member in declaration order, so that its home is a pick-any
+    // copy like those that the vector and algorithm rows of CTestQuest emit. Every other user keeps the implicit one, whose body is the same.
+    CTestQuest& operator=(const CTestQuest& other)           // 0x004A8F50
+    {
+        QuestName = other.QuestName;
+        HSPName = other.HSPName;
+        ColourIndex = other.ColourIndex;
+        DisplayName = other.DisplayName;
+        IniFile = other.IniFile;
+        OutiFile = other.OutiFile;
+        QuestCardDefName = other.QuestCardDefName;
+        return *this;
+    }
+#endif
 };
 #ifdef FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
 #ifdef FABLE_RETAIL_CTESTQUEST_NAMECOMPARE_BINARY_FUNCTION

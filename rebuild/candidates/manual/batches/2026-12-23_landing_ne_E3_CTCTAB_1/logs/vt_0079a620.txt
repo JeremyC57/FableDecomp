@@ -1,0 +1,3 @@
+0079a620.obj ??_7CTCSummonSpell@@6B@ retail 0126c2b4 slots 28 OK notes 0
+  0 OK 0079bdf0 ??_ECTCSummonSpell@@UAEPAXI@Z ??_G bytes EQ (78)
+GATE2 OK

@@ -20,6 +20,10 @@
 //   "AddQuest" 0x01238EA8, "AddTestQuest" 0x01238E98.
 // Shape: CCharString::EqualsCaseInsensitive is the inline _stricmp body (retail expands it, 0x004A1028); CTestQuest's default
 //   constructor and destructor are the implicit ones (expanded), its copy constructor out of line.
+// The three helpers of vector<CTestQuest>::_M_insert_overflow stay out of line, as in its home 0x004ADB50: the copy that this object calls is equal to it.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CQUESTMANAGER
@@ -40,6 +44,21 @@
 #include "engine/CTestQuest.h"
 #include "fable_string.h"
 #include <string.h>
+
+// Fidelity: scaffolding, not retail. Two forced-inline specializations of the library helpers for CCharString. The copy of each that this
+//   object emits is unused and equal to its home (0x0044B120, 0x0044B150). The three opt-ins above put
+//   the helpers of vector<CTestQuest>::_M_insert_overflow out of line, as its home 0x004ADB50 has them; vector<CCharString>::_M_insert_overflow has them inline
+//   (home 0x00433530). With this pair both copies in this object are equal to their homes. Forms that failed: `extern template` of either member (row 2742 v 2733);
+//   the opt-ins alone (the 0x00433530 copy goes from 280 to 238 bytes, not equal); FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE / _FILL_N_FORCEINLINE are switches for
+//   the whole unit and exclude the first three. Bodies: token for token those of stlport/fable_containers.h.
+namespace std {
+template <> FABLE_FORCEINLINE CCharString* __fastcall __uninitialized_copy<CCharString*, CCharString*>(CCharString* first, CCharString* last, CCharString* result, const __false_type&) {
+    CCharString* cur=result;for(;first!=last;++first,++cur) _Construct(&*cur,*first);return cur;
+}
+template <> FABLE_FORCEINLINE CCharString* __fastcall __uninitialized_fill_n<CCharString*, unsigned int, CCharString>(CCharString* first, unsigned int n, const CCharString& x, const __false_type&) {
+    CCharString* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
+}
+}
 
 void CWorld::LoadQuestsFromFile(CAFile& file, bool clearRegisteredQuests)
 {

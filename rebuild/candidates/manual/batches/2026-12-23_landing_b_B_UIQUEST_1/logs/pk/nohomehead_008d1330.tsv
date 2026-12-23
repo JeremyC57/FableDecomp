@@ -1,0 +1,10 @@
+??0Bind4@@QAE@ABUScriptNameFilter@@ABUFlourishFilter@@ABUCreatedBeforeOrOn@@ABUCreatedAfter@@@Z
+??0CreatedAfter@@QAE@J@Z
+??0CreatedBeforeOrOn@@QAE@J@Z
+??0ScriptNameFilter@@QAE@ABVCCharString@@@Z
+??1ScriptNameFilter@@QAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?CurrentFrame@@YAJPAUActiveQuest@@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?Get@PointerView@@QBEPAUCThingNative@@XZ
+?LastFrame@@YAJPAUActiveQuest@@@Z

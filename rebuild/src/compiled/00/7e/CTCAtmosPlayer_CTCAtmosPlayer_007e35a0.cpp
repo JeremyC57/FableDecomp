@@ -10,10 +10,20 @@
 // 0x007AEE10). Shape: both zeroes share one `xor eax,eax` register and are stored before the vtable.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 struct CASoundEmitter;
 
-struct CTCAtmosPlayer : CTCBase {                     // vtable 0x01270484
+struct CTCAtmosPlayer : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnKill();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+                     // vtable 0x01270484
     CASoundEmitter* PSoundEmitter;                          // +0x0c
     long            AtmosDefIndex;                          // +0x10
     CTCAtmosPlayer(CThing& thing);

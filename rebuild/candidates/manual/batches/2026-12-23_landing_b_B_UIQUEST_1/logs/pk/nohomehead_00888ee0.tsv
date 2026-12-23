@@ -1,0 +1,11 @@
+??$_Destroy@USElement12@@@std@@YAXPAUSElement12@@0@Z
+??$__copy_ptrs@PBUSElement12@@PAU1@@std@@YAPAUSElement12@@PBU1@0PAU1@ABU__false_type@0@@Z
+??$__destroy_aux@PAUSElement12@@@std@@YAXPAUSElement12@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?_M_allocate_and_copy@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@IAEPAUSElement12@@IPBU3@0@Z
+?_M_clear@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@IAEXXZ
+?allocate@?$allocator@USElement12@@@std@@QAEPAUSElement12@@I@Z
+?capacity@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@USElement12@@@std@@QAEXPAUSElement12@@I@Z
+?size@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QBEIXZ

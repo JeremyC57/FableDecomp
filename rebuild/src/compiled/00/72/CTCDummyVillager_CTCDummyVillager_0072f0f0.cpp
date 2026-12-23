@@ -22,8 +22,20 @@ class CThingAICreature;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 
-class CTCDummyVillager : public CTCBase { public:                         // vtable 0x01266CDC
+class CTCDummyVillager : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+ public:                         // vtable 0x01266CDC
     unsigned long                         DefType;          // +0x0c
     CIntelligentPointer<CThingBuilding>   HomeBuilding;     // +0x10
     unsigned __int64                      HomeBuildingUID;  // +0x18

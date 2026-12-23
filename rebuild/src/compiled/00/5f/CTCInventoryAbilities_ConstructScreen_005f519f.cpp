@@ -7,6 +7,9 @@
 //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes; likewise 0x00429160 = ReleaseData<CAction>, dtor jmp 0x00429B72). Header opt-in FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA.
 // CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
 //   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
@@ -69,6 +72,12 @@
 #include "engine/CTCInventoryExperience.h"
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 #include "engine/CHeroAbilityDef.h"
+
+// Only declared: the vector<pair<long, long> > copies of this unit call the homes 0x00592D43 and 0x0059400C (bodies here would be differing copies).
+namespace std {
+template <> pair<long, long>* FABLE_FASTCALL __uninitialized_copy<pair<long, long>*, pair<long, long>*>(pair<long, long>*, pair<long, long>*, pair<long, long>*, const __false_type&);
+template <> void vector<pair<long, long>, allocator<pair<long, long> > >::_M_insert_overflow(pair<long, long>*, const pair<long, long>&, const __false_type&, unsigned int, bool);
+}
 CWideString FABLE_FASTCALL GFIntToWideString(long value);
 NUISystem::CComponent* CTCInventoryAbilities::ConstructScreen(NUISystem::CComponent* parent)
 {

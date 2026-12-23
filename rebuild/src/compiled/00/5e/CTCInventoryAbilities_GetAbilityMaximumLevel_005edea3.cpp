@@ -1,64 +1,86 @@
-// CTCInventoryAbilities::GetAbilityMaximumLevel(EHeroAbility) -- the highest level an ability can be upgraded to: one less than its upgrade-cost count, clamped to 0..3 (0 for no ability / no def)
-#pragma optimize("y", off)
+// Leaf: ?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+// Option S unit for CTCInventoryAbilities: owner 0x005EDEA3 GetAbilityMaximumLevel, thin rows 0x005EEEE6 UpgradeAbility and 0x005EEF84
+// ForceAbilityLevelTo (one class, one object: Ego_r.pdb + FableWin.pdb). The callers keep registers live across the call, which VC7.1 does
+// only when the callee is compiled earlier in the same TU.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_LEARNABILITY
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_UPGRADEABILITY
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_FORCELEVEL
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_AGE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_GLOBALDEF
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CCLASS
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CGlobalDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CHeroAbilityDef.h"
+#include "engine/CTCInventoryAbilities.h"
 #pragma optimize("s", on)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005EDEA3, length 72 bytes.
-// Callees: none. Reads the constant 3 through its .rdata home @ 0x01256188 (a `const long` bound to the
-//          Dinkumware-style `min` reference).
-// Pragmas: frame-pointer size TU (`optimize("y", off)` + `("s", on)`): the clamped level lives in the dead
-//          `ability` argument slot ([ebp+8]) because `min` takes it by reference.
-// Layout: engine/CTCInventoryAbilities.h is the Ego_r.pdb layout (16-byte vectors); in the shipped class
-//         Abilities (vector<pair<long, CDefPointer<const CHeroAbilityDef>>>, 8-byte entries) is at +0x160.
-//         Retail CHeroAbilityDef keeps ExperienceCostsToUpgrade at +0x80 (PDB +0x8C: the def base and the two
-//         vectors before it are 4 bytes narrower each).
-// Shape: `level < 0` reset is a store into the address-taken local (`jns ; xor eax,eax ; mov [ebp+8],eax`),
-//        then `Min(level, MAX_ABILITY_LEVEL)` = `max < level ? max : level` picks an address (`cmp eax,3 ; jg`)
-//        and loads through it.
-
-struct CLongVector {
-    long* first;                                  // +0x00
-    long* last;                                   // +0x04
-    long* end_of_storage;                         // +0x08
-    unsigned long size() const { return (unsigned long)(last - first); }
-};
-
-class CHeroAbilityDef { public:
-    unsigned char _pad_0x00[0x80];
-    CLongVector   ExperienceCostsToUpgrade;       // +0x80 (PDB +0x8C)
-};
-
-struct SAbilityEntry {                            // pair<long, CDefPointer<const CHeroAbilityDef>>
-    long                   Level;                 // +0x00
-    const CHeroAbilityDef* PDef;                  // +0x04 CDefPointer::Object
-};
-
-struct CAbilityEntryVector {
-    SAbilityEntry* first;                         // +0x00
-    SAbilityEntry* last;                          // +0x04
-    SAbilityEntry* end_of_storage;                // +0x08
-    SAbilityEntry& operator[](unsigned long n) { return first[n]; }
-};
 
 template <class T> inline const T& Min(const T& left, const T& right) { return right < left ? right : left; }
-
 static const long MAX_ABILITY_LEVEL = 3;          // 0x01256188
 
-struct CTCInventoryAbilities_Retail {
-    unsigned char       _pad_0x000[0x160];
-    CAbilityEntryVector Abilities;                // +0x160 (PDB +0x180)
-
-    long GetAbilityMaximumLevel(long ability);
-};
-
-long CTCInventoryAbilities_Retail::GetAbilityMaximumLevel(long ability)
+#pragma optimize("y", off)
+long CTCInventoryAbilities::GetAbilityMaximumLevel(EHeroAbility ability) const
 {
     if (ability != 0) {
-        const CHeroAbilityDef* def = Abilities[ability].PDef;
-        if (def != 0) {
-            long level = def->ExperienceCostsToUpgrade.size() - 1;
+        const CHeroAbilityDef* pdef = Abilities[ability].second.Get();
+        if (pdef != 0) {
+            long level = pdef->ExperienceCostsToUpgrade.size() - 1;
             if (level < 0)
                 level = 0;
             return Min(level, MAX_ABILITY_LEVEL);
         }
     }
     return 0;
+}
+
+void CTCInventoryAbilities::UpgradeAbility(EHeroAbility ability)
+{
+    long level = Abilities[ability].first;
+    if (level > -1) {
+        if (level < GetAbilityMaximumLevel(ability)) {
+            ++Abilities[ability].first;
+            UpdateWillMorph();
+        }
+    } else {
+        static_cast<CThingPlayerCreature*>(ParentThing)->LearnAbility(ability, true, -1, true);
+    }
+    CTCHeroStats* pstats;
+    if (ParentThing->GetTC(&pstats))
+        pstats->SetAge(GetDefinitionManager().PeekGlobalDef().AgeIncreasePerLevelUp + pstats->GetAge());
+}
+#pragma optimize("y", on)
+void CTCInventoryAbilities::ForceAbilityLevelTo(EHeroAbility ability, long level)
+{
+    long maximum = GetAbilityMaximumLevel(ability);
+    if (level < 0)
+        level = 0;
+    else if (level > maximum)
+        level = maximum;
+    Abilities[ability].first = level;
+    UpdateWillMorph();
 }

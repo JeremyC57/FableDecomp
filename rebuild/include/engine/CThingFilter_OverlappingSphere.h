@@ -16,6 +16,11 @@ public:
     // PDB build and retail (0x006689E0; its landed caller 0x00785DD0 binds it). Declaration only; the default keeps the inline body.
     bool operator()(const CThing& test_thing) const;
 #else
+#ifdef FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGSPHERE_FORCEINLINE
+    // Inline-budget: rows 0x006FE5B0 (a CFilter_Bind2 call operator) and 0x008E60D0 expand this operator in retail:
+    // both call CTCPhysicsBase::GetBoundingInfo 0x006AF640 themselves, and neither calls 0x006689E0.
+    FABLE_FORCEINLINE
+#endif
     bool operator()(const CThing& test_thing) const {
         float radius;
         C3DVector test_pos;

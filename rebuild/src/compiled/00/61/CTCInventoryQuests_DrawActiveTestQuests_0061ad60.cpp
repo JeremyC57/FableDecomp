@@ -1,5 +1,9 @@
 // CTCInventoryQuests::DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info) -- the test-quest overlay of the quest screen: a four-colour full-screen backdrop, the "Test Quest Mode" title, up to 12 test quests from the top index (each in its colour, the selected one flashing white and remembered, active ones marked " [Active]", "..." above / below when the list is cut), then the selected quest's HSP name and the three button hints
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI   // __uninitialized_fill_n<CTestQuest*> takes its tag in the register form that 0x004ADB50 _M_insert_overflow has
 // Leaf: ?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Pick-any: this TU also carries an unused copy of ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+// Pick-any: (retail 0x0045BB8F, size mode; here /O2), byte for byte that of the landed row 0x0082C690.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0061AD60, 1631 bytes, thiscall `ret 4` (speed TU, esp frame 0x6C). Identity (two sources):
 //   Ego_r.pdb 0x005987B0 ?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z, right after
 //   GetTestQuestsToDisplay 0x005982E0 in donor order (= retail 0x0061A8A0, which this row calls); its only caller is
@@ -41,12 +45,14 @@
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_OPENPC
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUESTS
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_GETTESTQUESTSTODISPLAY_BODY
 #define FABLE_RETAIL_CINVENTORYDEF_FULL
 #define FABLE_RETAIL_CRGBCOLOUR
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE_BINARY_FUNCTION
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLD_ACTIVETESTQUESTS
 #define FABLE_RETAIL_C2DBOXF
@@ -58,6 +64,8 @@
 #define FABLE_RETAIL_CQUESTMANAGER
 #define FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE
 // The overlay STLport header comes first so that its FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL branch is the one included.
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/C2DVector.h"
@@ -94,24 +102,6 @@ extern double VIRTUAL_SCREEN_WIDTH;                     // 0x013961E8
 extern double VIRTUAL_SCREEN_HEIGHT;                    // 0x013961F0
 extern CRenderManager* GPRenderManager;                  // 0x013B8384 (Ego_r / FableWin / Ego_d publics; NF236: was PRenderManager)
 void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
-
-// 0x0061A8A0 (landed), the same TU, compiled before this function: its body is visible here but not expanded (retail calls it,
-// 0x0061AF99), so VC7.1 sees that it does not capture the local vector (the vector's start stays in esi for the final destroy
-// and free, 0x0061B37A..0x0061B392, and the colour vector's start in eax, 0x0061AD9B).
-#pragma auto_inline(off)
-void CTCInventoryQuests::GetTestQuestsToDisplay(std::vector<CTestQuest>& quests)
-{
-    quests = PeekWorld().GetActiveTestQuests();
-    std::sort(quests.begin(), quests.end(), CTestQuestNameCompare());
-    if (TestQuestShowAll)
-        return;
-    std::vector<CTestQuest> active;
-    for (unsigned long i = 0; i < quests.size(); ++i)
-        if (CQuestManager::Get().IsQuestActive(quests[i].QuestName))
-            active.push_back(quests[i]);
-    quests = active;
-}
-#pragma auto_inline(on)
 
 void CTCInventoryQuests::DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info)
 {

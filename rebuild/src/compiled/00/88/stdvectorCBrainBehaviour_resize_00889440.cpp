@@ -74,7 +74,6 @@ public:
         else
             insert(end(), __new_size - size(), __x);
     }
-protected:
     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x008890F0
 };
 }   // namespace std

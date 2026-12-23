@@ -1,0 +1,9 @@
+# leaf ?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	005f79bd	a	strong	38	31	y	y	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z
+NEQ	NEQ	005f7c13	a	strong	40	39	y	y	?__copy_backward@std@@YIPAW4EHeroAbility@@PAW42@00ABUrandom_access_iterator_tag@1@PAH@Z
+NEQ	NEQ	005f8220	a	strong	30	27	y	y	?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?__copy_backward_ptrs@std@@YAPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$fill@PAW4EHeroAbility@@W41@@std@@YAXPAW4EHeroAbility@@0ABW41@@Z

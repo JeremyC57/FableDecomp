@@ -1,0 +1,3 @@
+007e2500.obj ??_7CTCDiggingSpot@@6B@ retail 0127017c slots 28 OK notes 0
+  0 OK 007e25c0 ??_ECTCDiggingSpot@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

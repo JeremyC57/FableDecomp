@@ -1,0 +1,11 @@
+??0CTestQuestLess@@QAE@XZ
+??0CTestQuestVector@@QAE@XZ
+??0__false_type@@QAE@XZ
+??1CTestQuestVector@@QAE@XZ
+??ACTestQuestVector@@QAEAAVCTestQuest@@K@Z
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?begin@CTestQuestVector@@QAEPAVCTestQuest@@XZ
+?end@CTestQuestVector@@QAEPAVCTestQuest@@XZ
+?push_back@CTestQuestVector@@QAEXABVCTestQuest@@@Z
+?size@CTestQuestVector@@QBEKXZ

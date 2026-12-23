@@ -1,0 +1,4 @@
+00889230	??$__uninitialized_fill_n@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@IABU10@ABU__false_type@0@@Z
+00889300	??$__uninitialized_copy@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABU__false_type@0@@Z
+008893d0	??$__copy_backward@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+008895f0	??$fill@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIXPAUCEnvironmentThemePriorityStackEntry@0@0ABU10@@Z

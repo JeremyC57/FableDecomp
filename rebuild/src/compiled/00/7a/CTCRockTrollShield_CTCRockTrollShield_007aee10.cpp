@@ -13,9 +13,17 @@
 // in progress). engine/CTCBase.h holds the layout only, so the base is modelled as `CTCBase_Calls`.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 struct CTCRockTrollShield : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+
     long health;                                            // +0x0c
     long rechargeCounter;                                   // +0x10
     CTCRockTrollShield(CThing& thing);
