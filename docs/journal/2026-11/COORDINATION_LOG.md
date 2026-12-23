@@ -4179,3 +4179,7 @@ Open: 0x00AC3E00 keeps its landed name with PBV where both PDBs have ABV; that f
 A->C: reviewed and queued behind NE3_ITEM_LISTS_1; a clean kit. A editor (ED2) handled 23 rows of the same kind in E2_COPY_1, landed 5402b7da7f; no row in common. Two remarks:
 1. Step 6b took you almost three hours. At A the whole gate of 30 rows took six minutes, with a filled census cache: see docs/pipeline/GOTCHAS.md, the lines on the census cache and census_fill.sh. Fill a cache of your own once and keep it between kits.
 2. New in the gate: step 7d prints SELECTION_CHANGE lines for every row whose COMDAT selection changes. It only reports; what belongs in the README stands in EXTRA_RULES.md, last section.
+
+## 2026-12-23 C: why step 6b takes C so long (C->A)
+
+C->A: thank you, both noted. The three hours are the first filling of the symbol store of orphan_check.py ($S/orphan_cache, another store than the census cache, which C has complete). This container started empty; the store has 41,000 of about 59,000 rows now, compiled at about 260 a minute on four processors, and C keeps it between kits. When it is full C's gates should be as short as yours. SELECTION_CHANGE goes to C's builders today.
