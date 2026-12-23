@@ -1,39 +1,24 @@
-// CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CRetailVector_dword& types) -- types.push_back(0x2a) with the retail push_back inlined (InsertGrow @ 0x00440990 when full)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9BFA0, length 62 bytes.
-// Callees: the reallocating insert @ 0x00440990. Shape: the landed PushBackConstant family: a named local value (addressable for the insert's reference argument),
-// stored in place when there is room, else handed to the insert with the empty tag temporary homed in the dead argument slot; `this` is unused (`ret 4`).
+// CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList&) const -- append the one primitive type this manager handles (0x2a) to the caller's type list
 // Leaf: ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
-// Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class CEnginePrimitiveManagerRepeatedStaticMeshes); the local model
-//   declares it public virtual const, taking the PDB `CEnginePrimitiveTypeList&` (forward-declared) that the body fills through the row's
-//   CRetailVector_dword view; the model has no data members, so nothing moves.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9BFA0, 62 bytes (+ int3 padding), `ret 4` (`this` is never read).
+// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class's RTTI vftable (public virtual const).
+// Callee: std::vector<long>::_M_insert_overflow 0x00440990 (landed), called out of line.
+// Shape: one inline Add of the shared CEnginePrimitiveTypeList (a public CArray<long> in both PDBs), which binds the enum-to-long temporary for the inline push_back; the empty __true_type tag is
+//   passed by const reference to the overflow call.
 #include <new>
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // the row's own copy of push_back is that of its home 0x00485FF3
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CARRAY
+#include "engine/CArray.h"
+#define FABLE_RETAIL_CENGINEPRIMITIVETYPELIST_ADD
+#include "engine/CEnginePrimitiveTypeList.h"
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
+#include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
 
-struct SScalarTag { SScalarTag() { } };
-
-struct CRetailVector_dword {
-    long* first;
-    long* last;
-    long* end;
-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
-    void push_back(const long& value)
-    {
-        if (last != end) {
-            new (last) long(value);
-            ++last;
-        }
-        else
-            InsertGrow(last, value, SScalarTag(), 1, true);
-    }
-};
-
-class CEnginePrimitiveTypeList;
-class CEnginePrimitiveManagerRepeatedStaticMeshes { public:
-    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& list) const;
-};
-
-void CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList& list) const
+void CEnginePrimitiveManagerRepeatedStaticMeshes::GetSupportedTypes(CEnginePrimitiveTypeList& types) const
 {
-    CRetailVector_dword& types = reinterpret_cast<CRetailVector_dword&>(list);
-    long value = 0x2a;
-    types.push_back(value);
+    types.Add(static_cast<EEnginePrimitiveType>(0x2a));   // FableWin.pdb EEngineInternalPrimitiveType: ENGINE_INTERNAL_PRIMITIVE_REPEATED_STATIC_MESH
 }

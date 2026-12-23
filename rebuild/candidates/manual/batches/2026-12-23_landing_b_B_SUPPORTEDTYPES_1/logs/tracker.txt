@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00440990	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+MOVE	00ba7770	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00babf30	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bacd10	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bb1600	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bb6be0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bbac20	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bbcf30	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bbea30	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bc5bc0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bc6540	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bc97c0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bca910	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bcc7c0	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00bce030	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+MOVE	00be2280	rtti_identified	->	agree_pdb	1	?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

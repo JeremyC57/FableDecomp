@@ -1,0 +1,7 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14145 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: 32236 landed candidate objects
+orphan check: preprocessor cache 32775 hits, 109 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32165 hits (648 of them thin rows read from their unit), 71 compiled ($S/orphan_cache)
+  ?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJABJABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

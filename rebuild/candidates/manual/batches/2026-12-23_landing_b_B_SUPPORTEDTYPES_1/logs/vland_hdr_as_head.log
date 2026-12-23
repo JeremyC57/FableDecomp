@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00b9bfa0   RELOCATION_MATCH PASS   GetSupportedTypes
+00be1a80   RELOCATION_MATCH PASS   GetSupportedTypes
+
+WINS: 2
+  00b9bfa0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+  00be1a80 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+addr       parity           behav  name
+00ba6ef0   RELOCATION_MATCH PASS   GetSupportedTypes
+
+WINS: 1
+  00ba6ef0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+addr       parity           behav  name
+00bd27f0   RELOCATION_MATCH PASS   GetSupportedTypes
+
+WINS: 1
+  00bd27f0 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
