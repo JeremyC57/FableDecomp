@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00c69840	CFloatReverbConstants	CFloatReverbConstants	37	8bc133c9c7400880bb0000c740040200000089480c894810894814894818c70084952b01c3	00/c6/CFloatReverbConstants_CFloatReverbConstants_00c69840.cpp	00/c6/CFloatReverbConstants_CFloatReverbConstants_00c69840_test.cpp	00c69840_TEST PASS	/EHsc		add

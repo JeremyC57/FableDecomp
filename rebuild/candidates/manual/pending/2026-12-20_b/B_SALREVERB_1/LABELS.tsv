@@ -1,0 +1,33 @@
+address	name	evidence
+00c53400	CHLRvbParams::CHLRvbParams	landed name, one-source:gamecoda-sdk
+00c53d50	CSalSwReverb::SetReflectionsPan	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the private member; Update 0x00C54190 calls it first, as there
+00c53e40	CSalSwReverb::SetReverbPan	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the private member; Update 0x00C54190 calls it second, as there
+00c54090	CSalSwReverb::CSalSwReverb	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; retail stores the class table 0x012B89C8
+00c54100	CSalSwReverb::IsSoftware	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; slot 3 of 0x012B89C8
+00c54110	CSalSwReverb::~CSalSwReverb	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; called by slot 0 of 0x012B89C8
+00c54170	CSalSwReverb::Release	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; slot 2 of 0x012B89C8
+00c54190	CSalSwReverb::Update	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; slot 5 of 0x012B89C8
+00c54510	CSalSwReverb::Initialize	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; called by Create 0x00C547A0 only, as there
+00c546e0	CSalSwReverb::Process	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; slot 6 of 0x012B89C8
+00c54780	CSalSwReverb::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; slot 0 of 0x012B89C8
+00c547a0	CSalSwReverb::Create	GameCODA SDK 2.10 CODAApi.lib SalSwReverb.obj defines the symbol; slot 1 of 0x012B89C8
+00c55f00	CSalOpenAL::CreateReverb	landed name, one-source:gamecoda-sdk
+00c6abf0	CSalReverb::Create	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines the symbol; slot 1 of 0x012B95A8 and 0x012B95C4
+00c6ac20	CSalReverb::~CSalReverb	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines the symbol; called by slot 0 of 0x012B95A8
+00c6ac30	CSalReverb::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines the symbol; slot 0 of 0x012B95A8
+00c6ac50	CSalBaseReverb::~CSalBaseReverb	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines the symbol; called by 0x00C6AD90, 0x00C71CF0 and 0x00C54110
+00c6ad70	CSalBaseReverb::CSalBaseReverb	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines the symbol; retail stores the class table 0x012B95C4
+00c6ad90	CSalBaseReverb::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines the symbol; slot 0 of 0x012B95C4
+00c6adb0	CHLRvbParams::SetDefaults	what it does: it sets the 26 fields of CHLRvbParams to the defaults that the constructor of GameCODA SDK 2.10 sets, and returns void; retail has an empty constructor, 0x00C53400
+00c6ae90	CFloatReverbEngine::~CFloatReverbEngine	GameCODA SDK 2.10 CODAApi.lib FloatReverbEngine.obj defines the symbol; called by 0x00C54110 for the member at +0x2F8
+00c6af50	CFloatReverbEngine::Process	GameCODA SDK 2.10 CODAApi.lib FloatReverbEngine.obj defines the symbol; called by CSalSwReverb::Process 0x00C546E0 only, as there
+00c6afc0	CFloatReverbEngine::CFloatReverbEngine	GameCODA SDK 2.10 CODAApi.lib FloatReverbEngine.obj defines the symbol; called by 0x00C54090 for the member at +0x2F8
+00c6b050	CFloatReverbEngine::Create	landed name, one-source:gamecoda-sdk
+00c71710	CSalOpenALReverb::CSalOpenALReverb	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj defines the symbol; retail calls 0x00C6AD70, then stores the class table 0x012BEDF4
+00c71730	CSalOpenALReverb::Create	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj defines the symbol; slot 1 of 0x012BEDF4
+00c71750	CSalOpenALReverb::GetFrame	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has the name in the last slot of the class table; slot 7, the last, of 0x012BEDF4
+00c71820	CSalOpenALReverb::Release	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj defines the symbol; slot 2 of 0x012BEDF4
+00c71cd0	CSalOpenALReverb::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj defines the symbol; slot 0 of 0x012BEDF4
+00c71cf0	CSalOpenALReverb::~CSalOpenALReverb	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj defines the symbol; called by slot 0 of 0x012BEDF4
+00c77770	CFloatReverbParameterTranslator::CFloatReverbParameterTranslator	GameCODA SDK 2.10 CODAApi.lib FloatReverbParameterTranslator.obj defines the symbol; called by 0x00C6AFC0 only, for the member at +0x260
+00c69840	CFloatReverbConstants::CFloatReverbConstants	GameCODA SDK 2.10 CODAApi.lib FloatReverbDspEngine.obj; stores the class table 0x012B9584
