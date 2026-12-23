@@ -3179,3 +3179,5 @@ date	account	item	kind	status	note
 2026-12-23	B	00450a14,00466281,00850240,00616870,00a37850,0099a2f0,009d31b0	naming	claimed	plan K1_A of the original lists: callers that A has released
 2026-12-23	B	00419650	naming	claimed	plan K1_2b of the original lists: home of GetPRegionDef const on the shared header
 2026-12-23	B	00471a09	naming	claimed	plan K1_3 of the original lists: home of CAnimationEntry::operator= on the shared header
+2026-12-23	B	rebuild/include/engine/CTCInventoryAbilities.h	naming	claimed	plan K1_5: add-only opt-in, declarations only
+2026-12-23	B	rebuild/include/engine/CCategory.h	naming	claimed	plan K1_5: add-only opt-in, declarations only
