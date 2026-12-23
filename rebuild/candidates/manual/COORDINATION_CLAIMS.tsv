@@ -4157,3 +4157,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CIDrawEnvironment.h	naming	claimed	B_LEFTOVER_1: CThemeChannel for rows 0x006B6180 0x006B6560 0x006B6B30, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	claimed	B_LEFTOVER_1: one comment line (790)
 2026-12-23	C	009b54e0	naming	released	C_LOCALBODIES_1 has landed; free for B (plan O2_12B)
+2026-12-23	B	00c17400,00c37c90,00c379f0,00c37f10,00c37f20	naming	claimed	K_LIBPK (released by A, 00c17400 from NE4)
