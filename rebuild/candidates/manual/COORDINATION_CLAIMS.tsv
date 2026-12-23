@@ -2984,3 +2984,4 @@ date	account	item	kind	status	note
 2026-12-23	B	01216140,01216230,01216730	naming	claimed	B_SALREVERB_1: unwind funclets
 2026-12-23	B	00548550,00cbfb7d	naming	claimed	B_MOVIE_1: 00548550; B_FINDSYMBOL_1: 00cbfb7d
 2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	claimed	B_FINDSYMBOL_1: add-only opt-in FABLE_RETAIL_CUTSCENE_STRING_INSERT_UNIQUE_DECL_ONLY
+2026-12-23	B	00603000,0064a639,00595cc1,009c46b0	naming	claimed	B_CUTSCENECOPY_1: rows with their own differing copy of _M_find
