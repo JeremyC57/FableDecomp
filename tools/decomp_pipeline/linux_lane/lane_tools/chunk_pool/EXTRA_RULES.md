@@ -1759,6 +1759,8 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - If the holder's home has not landed yet, hold and retry after it lands.
   - If the holder differs from its home because of TU flags, hold under the TU-flag ruling (35870614a5).
   - A new shared-header declaration-only opt-in needs the same evidence; it is not a way round the check.
+- Amendment (coordinator, 2026-12-23, asked by ED2): if declaring the holder changes the row's own function or another COMDAT, the member may be declared on a chain read in Fable.exe: call in the own function -> the holder's landed row -> the same
+  offset in the holder's home and in the copy -> the member's landed home. The holder's copy is IDENTICAL to its home apart from that reference, or behaves the same; the object loses only the differing copy. One table line per row in the README; a tool may accept it only by proving the line itself.
 - Held rows stay claimed (LF1.txt or a held list that owned.py reads), so GEN batches never generate a name for a row whose T is fixed.
 - A sandwich whose T contradicts itself is no evidence: the T already has that member at another address. Those rows go back to GEN as Q/iii, with the contradiction in the note.
 
