@@ -1,0 +1,677 @@
+diff --git a/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp b/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
+index 0c775de7b9..299071994c 100644
+--- a/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
++++ b/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
+@@ -26,6 +26,11 @@
+ #define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
+ #define FABLE_RETAIL_C2DBOXF
+ #define FABLE_RETAIL_C2DBOXF_INITIALISE
++#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONSOLD
++#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHAADDITIVE_PASS22
++#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHAMULTIPLY_PASS22
++#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHABOOLEAN_PASS22
++#define FABLE_RETAIL_CSTATEBLOCKFUNCTIONALPHATEXT_PASS22
+ #include <string.h>
+ #include <stdlib.h>
+ #include "engine/IDirect3DDevice9.h"
+@@ -40,7 +45,23 @@
+ #include "engine/CScopedVertexShaderConstantLayout.h"
+ #include "engine/CRenderStateCaptureBlock.h"
+ #include "engine/CVertexShaderConstantLayoutEmpty.h"
++#include "engine/CStateBlockFunctionSold.h"
++#include "engine/CStateBlockFunctionAlphaAdditive.h"
++#include "engine/CStateBlockFunctionAlphaMultiply.h"
++#include "engine/CStateBlockFunctionAlphaBoolean.h"
++#include "engine/CStateBlockFunctionAlphaText.h"
+ static CVertexShaderConstantLayoutEmpty GVertexShaderConstantLayoutEmpty;
++// The table 0x01396510 and its five state functions 0x01396530 .. 0x01396540, one word (the class table) each, as the .data section holds
++// them: table first, objects behind it. Names of the objects: FableWin.pdb (`dynamic initializer for 'StateBlockFunctionSolid'' and so on).
++static CStateBlockFunctionSold StateBlockFunctionSolid;                      // 0x01396530
++static CStateBlockFunctionAlphaAdditive StateBlockFunctionAlphaAdditive;     // 0x01396534
++static CStateBlockFunctionAlphaMultiply StateBlockFunctionAlphaMultiply;     // 0x01396538
++static CStateBlockFunctionAlphaBoolean StateBlockFunctionAlphaBoolean;       // 0x0139653C
++static CStateBlockFunctionAlphaText StateBlockFunctionAlphaText;             // 0x01396540
++CStateBlockFunctionBase* CRenderManager2D::LibraryStateBlockFunctions[7] = {
++    0, &StateBlockFunctionSolid, &StateBlockFunctionAlphaAdditive, &StateBlockFunctionAlphaMultiply, &StateBlockFunctionAlphaBoolean,
++    &StateBlockFunctionAlphaText, 0
++};
+ int __cdecl CompareQuickDrawTriDepth(const void* left, const void* right);       // 0x009D8C30
+ int __cdecl CompareTriangleAverageDepth(const void* left, const void* right);    // 0x009D8CB0
+ 
+diff --git a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
+index 5e22205f46..dcdea117eb 100644
+--- a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
++++ b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
+@@ -25,8 +25,11 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
+ };
+ 
+ struct CMasterObject_00c4c8b0;
+-struct CSlaveClass_00c4c8b0 { void* m_vtable; };   // the global slave class object at 0x0139CA38
+-extern CSlaveClass_00c4c8b0 g_slaveClass_0139ca38;
++class PKRASlaveCallback {                  // vtable 0x012B93DC: the reader's completion callback, an IUserCallback (0x00C62E60)
++public:
++    virtual void ReplyToUser(bool success, void* message);
++};
++extern PKRASlaveCallback g_RASlaveCallback;   // 0x0139CA38 (PKRASlaveObject.cpp, defined by the row 0x00C62E60)
+ 
+ struct PKRASlaveObject {             // the 8-byte slave object
+     virtual void Destroy(int flags);       // deleting destructor
+@@ -36,7 +39,7 @@ struct PKRASlaveObject {             // the 8-byte slave object
+ 
+ struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
+     virtual void v00();
+-    virtual bool Load(void* a, unsigned long stride, unsigned long size, void* d, PKRASlaveObject* slave, CSlaveClass_00c4c8b0* slaveClass);
++    virtual bool Load(void* a, unsigned long stride, unsigned long size, void* d, PKRASlaveObject* slave, PKRASlaveCallback* callback);
+     virtual unsigned long GetCount();
+ };
+ 
+@@ -71,7 +74,7 @@ void CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a,
+         }
+         CDebugBreak();
+     }
+-    if (!reader->Load(a, stride, reader->GetCount() * stride, d, slave, &g_slaveClass_0139ca38)) {
++    if (!reader->Load(a, stride, reader->GetCount() * stride, d, slave, &g_RASlaveCallback)) {
+         if (slave)
+             slave->Destroy(1);
+         Reset();
+diff --git a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
+index 70dc3b8179..d2f99f1354 100644
+--- a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
++++ b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
+@@ -20,8 +20,11 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
+ };
+ 
+ struct CMasterObject_00c4c8b0;
+-struct CSlaveClass_00c4c8b0 { void* m_vtable; };   // the global slave class object at 0x0139CA38
+-extern CSlaveClass_00c4c8b0 g_slaveClass_0139ca38;
++class PKRASlaveCallback {                  // vtable 0x012B93DC: the reader's completion callback, an IUserCallback (0x00C62E60)
++public:
++    virtual void ReplyToUser(bool success, void* message);
++};
++extern PKRASlaveCallback g_RASlaveCallback;   // 0x0139CA38 (PKRASlaveObject.cpp, defined by the row 0x00C62E60)
+ 
+ struct CSBAgents_00c4c8b0 {                // the script-slave buffer, 0x1c bytes
+     virtual void Destroy(int flags);       // deleting destructor
+@@ -32,7 +35,7 @@ struct CSBAgents_00c4c8b0 {                // the script-slave buffer, 0x1c byte
+ 
+ struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
+     virtual void v00();
+-    virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, CSBAgents_00c4c8b0* agents, CSlaveClass_00c4c8b0* slaveClass);
++    virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, CSBAgents_00c4c8b0* agents, PKRASlaveCallback* callback);
+     virtual unsigned long GetCount();
+ };
+ 
+@@ -68,7 +71,7 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
+         }
+         CDebugBreak();
+     }
+-    if (!reader->Load(a, stride, b + d, agents->GetBuffer(), agents, &g_slaveClass_0139ca38)) {
++    if (!reader->Load(a, stride, b + d, agents->GetBuffer(), agents, &g_RASlaveCallback)) {
+         if (agents)
+             agents->Destroy(1);
+         Reset();
+diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
+index e5913d1d77..b2593aba55 100644
+--- a/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
++++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
+@@ -1,14 +1,17 @@
+-// PKRASlaveObject::PassToSlave(void* data, PKRASlaveObject* slave) -- hand the data to another slave object's completion slot, reporting a null slave
+-// Leaf: ?PassToSlave@PKRASlaveObject@@
++// PKRASlaveCallback::ReplyToUser(bool success, void* message) -- the read callback of the libpk RA slave objects: `message` is the slave the read was started for; hand it the result, reporting a null slave
++// Leaf: ?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C62E60, 195 bytes (thiscall, `ret 8`; `this` unused). Vtable 0x012B93D4 slot 2
+-//   (slot 0 = the deleting destructor 0x00C62F30, slot 1 = 0x00C62E40: hand `data` to the owner 0x00C4C7A0, then delete this).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C62E60, 195 bytes (thiscall, `ret 8`; `this` unused): slot 0 and only slot of the vtable
++//   0x012B93DC. The two words before it, 0x012B93D4 / 0x012B93D8, are the whole table of PKRASlaveObject (deleting destructor
++//   0x00C62F30, OnComplete 0x00C62E40); the constructor 0x00C62F50 stores 0x012B93DC alone.
+ // Callees: the libpk message stream (`__fastcall operator<<` text 0x00C0DEC0 / number 0x00C0DF00, destructor 0x00C0BA40),
+-//   the report hook 0x0143BB2C, CDebugBreak 0x00C16750, then `slave` vtable slot 1 (+4) with (data, 0).
+-// Identity: the manifest's "PKRASlaveObject_ExecuteAction" names the class from the file string ".\PKRASlaveObject.cpp";
+-//   the message is "Null slave object" at line 0x1c (28). No PDB covers libpk: member and slot names are descriptive.
++//   the report hook 0x0143BB2C, CDebugBreak 0x00C16750, then the slave's vtable slot 1 (+4) with (success, 0).
++// Data: this unit defines the one object of the class, 0x0139CA38 (.data, the word 0x012B93DC). The master object passes its address
++//   as the last argument (IUserCallback*) of the reader's block read, behind the slave (0x00C4C8B0, 0x00C4CAB0).
++// Identity: file string ".\PKRASlaveObject.cpp", message "Null slave object" at line 0x1c (28). No PDB covers libpk: the class and object
++//   names are descriptive; ReplyToUser is the slot's name in the landed interface IUserCallback (0x00C32060, vtable 0x012B32CC).
+ // Shape: chunk 436's PK_REPORT_ERROR macro (stream in the push-ecx slot, the CDebugBreak temporary homed in the dead
+-//   `slave` argument slot); execution continues into the virtual call after the report.
++//   `message` argument slot); execution continues into the virtual call after the report.
+ class CString { public:                        // 4 bytes: the message text (the library CString over the shared nil buffer)
+     char* m_pBuffer;
+     CString(char* buffer) : m_pBuffer(buffer) { }
+@@ -39,14 +42,20 @@ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+ class PKRASlaveObject {                     // vtable 0x012B93D4
+ public:
+     virtual ~PKRASlaveObject();                                  // slot 0 (deleting wrapper 0x00C62F30)
+-    virtual void OnComplete(void* data, long flags);             // slot 1 (0x00C62E40)
+-    virtual void PassToSlave(void* data, PKRASlaveObject* slave);   // slot 2
++    virtual void OnComplete(bool success, long flags);           // slot 1 (0x00C62E40)
+     void* m_pOwner;                         // +0x04
+ };
+ 
+-void PKRASlaveObject::PassToSlave(void* data, PKRASlaveObject* slave)
++class PKRASlaveCallback {                   // vtable 0x012B93DC, an IUserCallback
++public:
++    virtual void ReplyToUser(bool success, void* message);       // slot 0
++};
++PKRASlaveCallback g_RASlaveCallback;        // 0x0139CA38
++
++void PKRASlaveCallback::ReplyToUser(bool success, void* message)
+ {
++    PKRASlaveObject* slave = (PKRASlaveObject*)message;
+     if (!slave)
+         PK_REPORT_ERROR(0x1c, "Null slave object");
+-    slave->OnComplete(data, 0);
+-}
+\ No newline at end of file
++    slave->OnComplete(success, 0);
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
+index 212ff2d4c9..5e51cf782f 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012164C0 of PKRASlaveObject::PassToSlave (parent @ 0x00C62E60): VC7.1 emits the
++// EH unwind funclet @ 0x012164C0 of PKRASlaveCallback::ReplyToUser (parent @ 0x00C62E60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
+index 5c96e3bf46..2728a8369d 100644
+--- a/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
++++ b/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
+@@ -1,16 +1,9 @@
+-struct AutoTinyReverseLoopTarget
+-{
+-    unsigned char storage[4];
+-    void Invoke();
+-};
+-extern AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_013bab40[16];
+-void __fastcall CreateCRC()
+-{
+-    AutoTinyReverseLoopTarget* cursor =
+-        g_AutoTinyReverseLoopObjects_013bab40 + 16;
+-    for (int remaining = 16; remaining != 0; --remaining)
+-    {
+-        --cursor;
+-        cursor->Invoke();
+-    }
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CTCWife::WifeAppearanceDialogueGroupStemNames'' -- destroys the static array CTCWife::WifeAppearanceDialogueGroupStemNames at exit, last element first (??1CCharString@@QAE@XZ)
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229480, 32 bytes: the `_$E2` that the initializer row 0x0121E260 registers with _atexit.
++// Name: Ego_r.pdb and FableWin.pdb have `dynamic atexit destructor for 'CTCWife::WifeAppearanceDialogueGroupStemNames''.
++//   The static: 0x013BAB40, 16 CCharString, defined by the initializer row's TU.
++// Initializer / atexit pair unit: VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an
++//   Option S thin row of the initializer's unit (the 0x012294A0 / 0x0122A890 form): it includes that file and has no code of its own.
++//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
++#include "../src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
+index 05e1255daf..5daef1bfda 100644
+--- a/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
++++ b/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
+@@ -1,16 +1,9 @@
+-struct AutoTinyReverseLoopTarget
+-{
+-    unsigned char storage[4];
+-    void Invoke();
+-};
+-extern AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_013baeb0[16];
+-void __fastcall CreateCRC()
+-{
+-    AutoTinyReverseLoopTarget* cursor =
+-        g_AutoTinyReverseLoopObjects_013baeb0 + 16;
+-    for (int remaining = 16; remaining != 0; --remaining)
+-    {
+-        --cursor;
+-        cursor->Invoke();
+-    }
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CTCFireheartMinigame::BlockNames'' -- destroys the static array CTCFireheartMinigame::BlockNames at exit, last element first (??1CCharString@@QAE@XZ)
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x01229E20, 32 bytes: the `_$E2` that the initializer row 0x0121F2D0 registers with _atexit.
++// Name: Ego_r.pdb and FableWin.pdb have `dynamic atexit destructor for 'CTCFireheartMinigame::BlockNames''.
++//   The static: 0x013BAEB0, 4 x 4 CCharString, defined by the initializer row's TU.
++// Initializer / atexit pair unit: VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an
++//   Option S thin row of the initializer's unit (the 0x012294A0 / 0x0122A890 form): it includes that file and has no code of its own.
++//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
++#include "../src/compiled/01/21/CTCFireheartMinigame_EBlockNames_0121f2d0.cpp"
+diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
+index cd1b107436..f2653b65db 100644
+--- a/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
++++ b/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
+@@ -1,16 +1,9 @@
+-struct AutoTinyReverseLoopTarget
+-{
+-    unsigned char storage[40];
+-    void Invoke();
+-};
+-extern AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_013bb768[79];
+-void __fastcall CreateCRC()
+-{
+-    AutoTinyReverseLoopTarget* cursor =
+-        g_AutoTinyReverseLoopObjects_013bb768 + 79;
+-    for (int remaining = 79; remaining != 0; --remaining)
+-    {
+-        --cursor;
+-        cursor->Invoke();
+-    }
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CAIStateGroup_OpinionReactionRoot::Behaviours'' -- destroys the static array CAIStateGroup_OpinionReactionRoot::Behaviours at exit, last element first (??1CCharString@@QAE@XZ)
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122A460, 32 bytes: the `_$E2` that the initializer row 0x01221D20 registers with _atexit.
++// Name: Ego_r.pdb and FableWin.pdb have `dynamic atexit destructor for 'CAIStateGroup_OpinionReactionRoot::Behaviours''.
++//   The static: 0x013BB748, 79 COpinionReactionBehaviour of 40 bytes, defined by the initializer row's TU. The loop walks the CCharString member Name (+0x20) of each entry, the only member with a destructor, hence retail's start address 0x013BB768 + 79 * 40.
++// Initializer / atexit pair unit: VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an
++//   Option S thin row of the initializer's unit (the 0x012294A0 / 0x0122A890 form): it includes that file and has no code of its own.
++//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
++#include "../src/compiled/01/22/CAIStateGroupOpinionReactionRoot_dynamicinitializerforBehavioursobjectsymbolE1ofi_01221d20.cpp"
+diff --git a/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp b/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
+index f7fc89a4cb..2752296cff 100644
+--- a/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
++++ b/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
+@@ -1,30 +1,49 @@
+-// behaviour test for 0x00C62E60 PKRASlaveObject::PassToSlave: forwards (data, 0) to the slave's slot 1; a null slave is reported
+-#include <cstdio>
+-#include <cstring>
+-static char g_report[128];
+-static int g_reports = 0;
+-static void Report(const char* file, long line, const char* text)
++// Behaviour test for 0x00C62E60 PKRASlaveCallback::ReplyToUser, with the row's own source: the result goes to slot 1 of the slave that
++// comes as `message`, with flags 0; the object 0x0139CA38 answers through its class table; a null slave is reported and then breaks.
++#include <stdio.h>
++#include <string.h>
++#include "../src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp"
++
++static char g_nil[1] = { 0 };
++char* _afxPchNil = g_nil;
++static char g_text[256];
++static int g_reports = 0, g_breaks = 0, g_released = 0;
++static void __fastcall Report(const char* text) { ++g_reports; if (strcmp(text, ".\\PKRASlaveObject.cpp(28) : Null slave object\n") != 0) g_reports += 100; }
++void (__fastcall* g_pfnErrorReport)(const char* text) = Report;
++CString& __fastcall CString::operator<<(const char* text)
+ {
+-    std::sprintf(g_report, "%s(%ld) : %s\n", file, line, text);
+-    ++g_reports;
++    if (m_pBuffer == _afxPchNil) { g_text[0] = 0; m_pBuffer = g_text; }
++    strcat(m_pBuffer, text);
++    return *this;
+ }
+-struct PKRASlaveObject {
+-    void* m_lastData; long m_lastFlags; int m_calls;
+-    void OnComplete(void* data, long flags) { m_lastData = data; m_lastFlags = flags; ++m_calls; }
+-    void PassToSlave(void* data, PKRASlaveObject* slave)
+-    {
+-        if (!slave) { Report(".\\PKRASlaveObject.cpp", 0x1c, "Null slave object"); return; }   // retail then breaks
+-        slave->OnComplete(data, 0);
+-    }
++CString& __fastcall CString::operator<<(long value) { sprintf(m_pBuffer + strlen(m_pBuffer), "%ld", value); return *this; }
++CString::~CString() { ++g_released; }
++struct NullSlave {};
++CDebugBreak::CDebugBreak() { ++g_breaks; throw NullSlave(); }        // retail stops here; the test leaves before the call through the null slave
++PKRASlaveObject::~PKRASlaveObject() {}
++void PKRASlaveObject::OnComplete(bool, long) {}
++
++class CSlave : public PKRASlaveObject {
++public:
++    CSlave() : m_calls(0), m_success(false), m_flags(7) {}
++    virtual void OnComplete(bool success, long flags) { ++m_calls; m_success = success; m_flags = flags; }
++    int m_calls; bool m_success; long m_flags;
+ };
++
+ int main()
+ {
+-    PKRASlaveObject a = { 0, 0, 0 }, b = { 0, 7, 0 };
+-    int payload = 3;
+-    a.PassToSlave(&payload, &b);
+-    if (b.m_calls != 1 || b.m_lastData != &payload || b.m_lastFlags != 0 || g_reports != 0) { std::printf("00c62e60_TEST FAIL\n"); return 1; }
+-    a.PassToSlave(&payload, 0);
+-    if (g_reports != 1 || std::strcmp(g_report, ".\\PKRASlaveObject.cpp(28) : Null slave object\n") != 0) { std::printf("00c62e60_TEST FAIL\n"); return 1; }
+-    std::printf("00c62e60_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    CSlave slave, other;
++    PKRASlaveObject* message = &slave;
++    PKRASlaveCallback* callback = &g_RASlaveCallback;
++    bool ok = sizeof(PKRASlaveCallback) == 4;
++    callback->ReplyToUser(true, message);
++    ok = ok && slave.m_calls == 1 && slave.m_success && slave.m_flags == 0;
++    callback->ReplyToUser(false, message);
++    ok = ok && slave.m_calls == 2 && !slave.m_success && slave.m_flags == 0;
++    ok = ok && other.m_calls == 0 && g_reports == 0 && g_breaks == 0 && g_released == 0;
++    bool left = false;
++    try { callback->ReplyToUser(true, 0); } catch (NullSlave&) { left = true; }
++    ok = ok && left && g_reports == 1 && g_breaks == 1 && g_released == 1 && slave.m_calls == 2;
++    printf(ok ? "00c62e60_TEST PASS\n" : "00c62e60_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp b/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
+index b720bc73e3..30558ce2cc 100644
+--- a/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
+@@ -1,30 +1,11 @@
+-// behaviour test for 0x00C62E60 PKRASlaveObject::PassToSlave: forwards (data, 0) to the slave's slot 1; a null slave is reported
+-#include <cstdio>
+-#include <cstring>
+-static char g_report[128];
+-static int g_reports = 0;
+-static void Report(const char* file, long line, const char* text)
+-{
+-    std::sprintf(g_report, "%s(%ld) : %s\n", file, line, text);
+-    ++g_reports;
+-}
+-struct PKRASlaveObject {
+-    void* m_lastData; long m_lastFlags; int m_calls;
+-    void OnComplete(void* data, long flags) { m_lastData = data; m_lastFlags = flags; ++m_calls; }
+-    void PassToSlave(void* data, PKRASlaveObject* slave)
+-    {
+-        if (!slave) { Report(".\\PKRASlaveObject.cpp", 0x1c, "Null slave object"); return; }   // retail then breaks
+-        slave->OnComplete(data, 0);
+-    }
+-};
++// Behaviour test for the unwind funclet 0x012164C0 of 0x00C62E60 PKRASlaveCallback::ReplyToUser: the test of the parent function, whose
++// null-slave case leaves the function by an exception.
++#define main ParentTest
++#include "../tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp"
++#undef main
+ int main()
+ {
+-    PKRASlaveObject a = { 0, 0, 0 }, b = { 0, 7, 0 };
+-    int payload = 3;
+-    a.PassToSlave(&payload, &b);
+-    if (b.m_calls != 1 || b.m_lastData != &payload || b.m_lastFlags != 0 || g_reports != 0) { std::printf("00c62e60_TEST FAIL\n"); return 1; }
+-    a.PassToSlave(&payload, 0);
+-    if (g_reports != 1 || std::strcmp(g_report, ".\\PKRASlaveObject.cpp(28) : Null slave object\n") != 0) { std::printf("00c62e60_TEST FAIL\n"); return 1; }
+-    std::printf("012164c0_TEST PASS\n");
++    if (ParentTest() != 0) { printf("012164c0_TEST FAIL\n"); return 1; }
++    printf("012164c0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp b/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
+index b69d7fe215..1927cb7ee5 100644
+--- a/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
++++ b/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
+@@ -1,29 +1,34 @@
+-#include <cstdio>
+-static int g_AutoTinyReverseLoopCalls = 0;
+-struct AutoTinyReverseLoopTarget
++// Behaviour test for the atexit destructor (0x01229480) of CTCWife::WifeAppearanceDialogueGroupStemNames: at exit it destroys the 16 strings of the table,
++// the last one first, each exactly once.
++// The row's own source is included, so the compiler generates the initializer and the atexit destructor of the table here too. CExitCheck is
++// constructed before the table, so its destructor runs after the table's atexit destructor and sees what that did.
++#include <stdio.h>
++enum { kStrings = 16 };
++static int g_built = 0, g_destroyed = 0;
++static const void* g_builtAt[kStrings];             // the table's strings in the order of their construction
++static const void* g_destroyedAt[kStrings];
++static void Built(const void* string) { if (g_built < kStrings) g_builtAt[g_built] = string; ++g_built; }
++static void Destroyed(const void* string) { if (g_destroyed < kStrings) g_destroyedAt[g_destroyed] = string; ++g_destroyed; }
++static bool g_mainPassed = false;
++struct CExitCheck { ~CExitCheck(); };
++static CExitCheck g_exitCheck;
++#include "../src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp"
++
++CCharString::CCharString(const char*, long) : PStringData(0) { Built(this); }
++CCharString::~CCharString() { Destroyed(this); }
++
++CExitCheck::~CExitCheck()
+ {
+-    unsigned char storage[4];
+-    void Invoke();
+-};
+-AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_013bab40[16] = {0};
+-void AutoTinyReverseLoopTarget::Invoke()
+-{
+-    ++g_AutoTinyReverseLoopCalls;
+-}
+-void __fastcall CreateCRC()
+-{
+-    AutoTinyReverseLoopTarget* cursor =
+-        g_AutoTinyReverseLoopObjects_013bab40 + 16;
+-    for (int remaining = 16; remaining != 0; --remaining)
+-    {
+-        --cursor;
+-        cursor->Invoke();
+-    }
++    bool ok = g_mainPassed && g_built == kStrings && g_destroyed == kStrings;
++    for (int index = 0; ok && index < kStrings; ++index)
++        ok = g_destroyedAt[index] == g_builtAt[kStrings - 1 - index];
++    printf(ok ? "AUTO_TINY_01229480_TEST PASS\n" : "AUTO_TINY_01229480_TEST FAIL\n");
+ }
++
+ int main()
+ {
+-    CreateCRC();
+-    if (g_AutoTinyReverseLoopCalls == 16) { std::printf("AUTO_TINY_01229480_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_01229480_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    if (g_built != kStrings || g_destroyed != 0) return 1;       // nothing of the table is destroyed before the exit
++    g_destroyed = 0;
++    g_mainPassed = true;
++    return 0;
++}
+diff --git a/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp b/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
+index b11229f868..b37a6862af 100644
+--- a/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
++++ b/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
+@@ -1,29 +1,34 @@
+-#include <cstdio>
+-static int g_AutoTinyReverseLoopCalls = 0;
+-struct AutoTinyReverseLoopTarget
++// Behaviour test for the atexit destructor (0x01229E20) of CTCFireheartMinigame::BlockNames: at exit it destroys the 16 strings of the table,
++// the last one first, each exactly once.
++// The row's own source is included, so the compiler generates the initializer and the atexit destructor of the table here too. CExitCheck is
++// constructed before the table, so its destructor runs after the table's atexit destructor and sees what that did.
++#include <stdio.h>
++enum { kStrings = 16 };
++static int g_built = 0, g_destroyed = 0;
++static const void* g_builtAt[kStrings];             // the table's strings in the order of their construction
++static const void* g_destroyedAt[kStrings];
++static void Built(const void* string) { if (g_built < kStrings) g_builtAt[g_built] = string; ++g_built; }
++static void Destroyed(const void* string) { if (g_destroyed < kStrings) g_destroyedAt[g_destroyed] = string; ++g_destroyed; }
++static bool g_mainPassed = false;
++struct CExitCheck { ~CExitCheck(); };
++static CExitCheck g_exitCheck;
++#include "../src/compiled/01/21/CTCFireheartMinigame_EBlockNames_0121f2d0.cpp"
++
++CCharString::CCharString(const char*, long) : PStringData(0) { Built(this); }
++CCharString::~CCharString() { Destroyed(this); }
++
++CExitCheck::~CExitCheck()
+ {
+-    unsigned char storage[4];
+-    void Invoke();
+-};
+-AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_013baeb0[16] = {0};
+-void AutoTinyReverseLoopTarget::Invoke()
+-{
+-    ++g_AutoTinyReverseLoopCalls;
+-}
+-void __fastcall CreateCRC()
+-{
+-    AutoTinyReverseLoopTarget* cursor =
+-        g_AutoTinyReverseLoopObjects_013baeb0 + 16;
+-    for (int remaining = 16; remaining != 0; --remaining)
+-    {
+-        --cursor;
+-        cursor->Invoke();
+-    }
++    bool ok = g_mainPassed && g_built == kStrings && g_destroyed == kStrings;
++    for (int index = 0; ok && index < kStrings; ++index)
++        ok = g_destroyedAt[index] == g_builtAt[kStrings - 1 - index];
++    printf(ok ? "AUTO_TINY_01229e20_TEST PASS\n" : "AUTO_TINY_01229e20_TEST FAIL\n");
+ }
++
+ int main()
+ {
+-    CreateCRC();
+-    if (g_AutoTinyReverseLoopCalls == 16) { std::printf("AUTO_TINY_01229e20_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_01229e20_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    if (g_built != kStrings || g_destroyed != 0) return 1;       // nothing of the table is destroyed before the exit
++    g_destroyed = 0;
++    g_mainPassed = true;
++    return 0;
++}
+diff --git a/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp b/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
+index 64adf82488..08e1c4857d 100644
+--- a/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
++++ b/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
+@@ -1,29 +1,120 @@
+-#include <cstdio>
+-static int g_AutoTinyReverseLoopCalls = 0;
+-struct AutoTinyReverseLoopTarget
++// Behaviour test for the atexit destructor (0x0122A460) of CAIStateGroup_OpinionReactionRoot::Behaviours: at exit it destroys the Name of
++// the 79 entries, the last one first, each exactly once.
++// The row's own source is included, so the compiler generates the initializer and the atexit destructor of the table here too. CExitCheck is
++// constructed before the table, so its destructor runs after the table's atexit destructor and sees what that did.
++#include <stdio.h>
++enum { kStrings = 79 };
++static int g_built = 0, g_destroyed = 0;
++static const void* g_builtAt[kStrings];             // the table's strings in the order of their construction
++static const void* g_destroyedAt[kStrings];
++static void Built(const void* string) { if (g_built < kStrings) g_builtAt[g_built] = string; ++g_built; }
++static void Destroyed(const void* string) { if (g_destroyed < kStrings) g_destroyedAt[g_destroyed] = string; ++g_destroyed; }
++static bool g_mainPassed = false;
++struct CExitCheck { ~CExitCheck(); };
++static CExitCheck g_exitCheck;
++#include "../src/compiled/01/22/CAIStateGroupOpinionReactionRoot_dynamicinitializerforBehavioursobjectsymbolE1ofi_01221d20.cpp"
++
++CCharString::CCharString(const char*, long) : PStringData(0) {}                        // the converted literal, a temporary
++CCharString::CCharString(const CCharString&) : PStringData(0) { Built(this); }         // the entry's Name
++CCharString::~CCharString() { Destroyed(this); }
++// The table stores the addresses of these handlers; the test calls none of them.
++#define HANDLER(name) bool CAIStateGroup_OpinionReactionRoot::name() { return false; }
++HANDLER(AngryPointUpdate)
++HANDLER(BackAwayIsRunnable)
++HANDLER(BackAwayUpdate)
++HANDLER(BellyLaughUpdate)
++HANDLER(BooIsRunnable)
++HANDLER(BooUpdate)
++HANDLER(BowingLargeUpdate)
++HANDLER(BowingSmallUpdate)
++HANDLER(CallingChildrenIsRunnable)
++HANDLER(CallingChildrenUpdate)
++HANDLER(CheerLargeIsRunnable)
++HANDLER(CheerLargeUpdate)
++HANDLER(CheerSmallUpdate)
++HANDLER(ClapLargeUpdate)
++HANDLER(ClapSmallUpdate)
++HANDLER(CommentAboutHeroIsRunnable)
++HANDLER(CommentAboutHeroUpdate)
++HANDLER(CommentAtHeroIsRunnable)
++HANDLER(CommentAtHeroUpdate)
++HANDLER(CommentToSelfIsRunnable)
++HANDLER(CommentToSelfUpdate)
++HANDLER(CowerUpdate)
++HANDLER(DismissUpdate)
++HANDLER(FleeIsRunnable)
++HANDLER(FleeUpdate)
++HANDLER(FollowCloseIsRunnable)
++HANDLER(FollowCloseUpdate)
++HANDLER(FollowFarIsRunnable)
++HANDLER(FollowFarUpdate)
++HANDLER(FriendlyGreetUpdate)
++HANDLER(GetOutUpdate)
++HANDLER(GrovelLargeUpdate)
++HANDLER(GrovelSmallUpdate)
++HANDLER(HeroImitationPlayIsRunnable)
++HANDLER(HeroImitationPlayUpdate)
++HANDLER(HeroTitleAtHeroIsRunnable)
++HANDLER(HeroTitleAtHeroUpdate)
++HANDLER(HeroTitleToSelfIsRunnable)
++HANDLER(HeroTitleToSelfUpdate)
++HANDLER(HideUpdate)
++HANDLER(MarriageCommentIsRunnable)
++HANDLER(MarriageCommentUpdate)
++HANDLER(OfferGiftFriendlyUpdate)
++HANDLER(OfferGiftWorshipUpdate)
++HANDLER(PickFightUpdate)
++HANDLER(PointIsRunnable)
++HANDLER(PointLaughUpdate)
++HANDLER(PointUpdate)
++HANDLER(RespectfulGreetIsRunnable)
++HANDLER(RespectfulGreetUpdate)
++HANDLER(ShakeFistUpdate)
++HANDLER(ShoutAweIsRunnable)
++HANDLER(ShoutAweUpdate)
++HANDLER(SniggerUpdate)
++HANDLER(ThumbsDownIsRunnable)
++HANDLER(ThumbsDownUpdate)
++HANDLER(WatchUpdate)
++HANDLER(WifeClothingDislikeUpdate)
++HANDLER(WifeClothingHateUpdate)
++HANDLER(WifeClothingIsRunnable)
++HANDLER(WifeClothingLikeUpdate)
++HANDLER(WifeClothingLoveUpdate)
++HANDLER(WifeClothingNeutralUpdate)
++HANDLER(WifeFeelingDislikeUpdate)
++HANDLER(WifeFeelingHateUpdate)
++HANDLER(WifeFeelingLikeUpdate)
++HANDLER(WifeFeelingLoveUpdate)
++HANDLER(WifeFeelingNeutralUpdate)
++HANDLER(WifeGeneralDislikeUpdate)
++HANDLER(WifeGeneralHateUpdate)
++HANDLER(WifeGeneralLikeUpdate)
++HANDLER(WifeGeneralLoveUpdate)
++HANDLER(WifeGeneralNeutralUpdate)
++HANDLER(WifeGiftWantedIsRunnable)
++HANDLER(WifeGiftWantedUpdate)
++HANDLER(WifeJustMarriedIsRunnable)
++HANDLER(WifeJustMarriedUpdate)
++HANDLER(WifeNotWhileJustMarriedIsRunnable)
++HANDLER(WifeToHerselfDislikeUpdate)
++HANDLER(WifeToHerselfHateUpdate)
++HANDLER(WifeToHerselfLikeUpdate)
++HANDLER(WifeToHerselfLoveUpdate)
++HANDLER(WifeToHerselfNeutralUpdate)
++
++CExitCheck::~CExitCheck()
+ {
+-    unsigned char storage[40];
+-    void Invoke();
+-};
+-AutoTinyReverseLoopTarget g_AutoTinyReverseLoopObjects_013bb768[79] = {0};
+-void AutoTinyReverseLoopTarget::Invoke()
+-{
+-    ++g_AutoTinyReverseLoopCalls;
+-}
+-void __fastcall CreateCRC()
+-{
+-    AutoTinyReverseLoopTarget* cursor =
+-        g_AutoTinyReverseLoopObjects_013bb768 + 79;
+-    for (int remaining = 79; remaining != 0; --remaining)
+-    {
+-        --cursor;
+-        cursor->Invoke();
+-    }
++    bool ok = g_mainPassed && g_built == kStrings && g_destroyed == kStrings;
++    for (int index = 0; ok && index < kStrings; ++index)
++        ok = g_destroyedAt[index] == g_builtAt[kStrings - 1 - index];
++    printf(ok ? "AUTO_TINY_0122a460_TEST PASS\n" : "AUTO_TINY_0122a460_TEST FAIL\n");
+ }
++
+ int main()
+ {
+-    CreateCRC();
+-    if (g_AutoTinyReverseLoopCalls == 79) { std::printf("AUTO_TINY_0122a460_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_0122a460_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    if (g_built != kStrings || g_destroyed != kStrings) return 1;       // only the 79 temporaries of the converted literals are gone
++    g_destroyed = 0;
++    g_mainPassed = true;
++    return 0;
++}

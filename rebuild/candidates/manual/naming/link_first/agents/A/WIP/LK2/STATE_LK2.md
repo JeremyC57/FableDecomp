@@ -21,3 +21,11 @@
 - gen_layouts.py: 12 names of LINK_STILL_OPEN.tsv proven as vendor data (39 blocks). carry.sh itself has never been run; carry.py only on the synthetic repo.
 - Working on: gen_data.py (Layouts, _PDATA, .text data section, declared types, blocks), check_data.py. The reconstructed line tails are to be marked for main.
 - Lesson: an `rm` with a bare variable is refused as a whole command; send reports only after the step has finished.
+- Patches 1 and 2 are pushed to FullDecomp by main. README has to say that carry.sh is unproven until a later snapshot is carried from the one I take now.
+- Check (2) of the copies tool, corrected by B: a caller missing in moved.tsv is a fault only if ALL THREE hold: not in moved.tsv; the name is no alias of the row at retail_address;
+  the object's own copy lacks the exe's bytes. 150 of B's 320 caller uses are untested, my complete run settles them. 107 of the 184 pairs are placeholder bodies around a helper no
+  object defines (may also be open names). Sheet: agents/B/state/STRONG/research/sheets/WRONG_BODY/ on FullDecomp (README, three tables). Read it from git show, do not move wt_lk.
+- gen_data.py and check_data.py are placed from the change files (all code lines present); one deliberate change: decide() uses class members for `T*`/`T[]` names only if the name is known to be an array.
+- From GEN6 via main: gSkinIME (013ac708) is no row fault: the word at +4 is a colour (member symbolColor), a number. Take it from the member types of the declared class; only if that is not known, a
+  one-line entry with this reason. GEN6's next kit gives CODA its full size in 01224ba0 and removes the names of places inside it (0143bb5c, 0143bb70, 0143bbd4, 0143bbfc) and inside g_SalCaps
+  (0139c988..): until it lands mark them "known, GEN6" in the open list.

@@ -43,5 +43,7 @@ int main()
     return 0;
 }
 ''' % (f, n, g('Source'), c, n, c, f, n, f, g('PassPattern')))
+    if a[:4] == '005b':   # engine/CTCInventoryClothing.h only names CCharString
+        t = open(q, newline='').read(); open(q, 'w', newline='').write(t.replace('#include <cstdio>', '#define FABLE_RETAIL_CCHARSTRING\n#include "fable_string.h"\n#include <cstdio>', 1))
     lines.append((a, '1', v, '?%s@?A0x00000000@@3VCCharString@@%s' % (n, 'B' if c else 'A'), g('Source')))
 open(OUT + '/NUMBER_SYMBOL.tsv', 'w').write('address\toffset\tnumber\tsymbol\n' + ''.join('\t'.join(x[:4]) + '\n' for x in lines)); open(OUT + '/plan.txt', 'w').write(''.join(x[0] + '\t' + x[4] + '\n' for x in lines))

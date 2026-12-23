@@ -19,3 +19,17 @@ Item 2
 - g_slaveClass_0139ca38: a static PKRASlaveObject-like object with vtable 012b93dc (inline ctor 00c62f50 stores it; PassToSlave 00c62e60 is a slot). It is the callback handed to ReadBlocks: rows 00c4c8b0, 00c4cab0 (00c4cab0 in NE3.txt).
 Item 1
 - The 0139c988 block is g_SalCaps (engine/CodaCaps.h), 012b5ad8 = SAL_DefaultCaps, 0143bb58 = CODA (engine/CCodaContext.h), 0143bc2c = g_pSal, 0143bc00 = CODA_Buffers, 0143bdb0 = g_OpenAL. Rows with other names: 00c448a0 00c4d340 00c43910 00c449c0 00c418c0 00c3e260 00c3f110 00c448d0 00c43390 (block); 00c336a0 00c33600 00c44360 00c33670 00c334d0 00c43390 00c3dde0 00c3cd00 (CODA); 00c57460 (g_OpenAL).
+
+## Kit GEN_OPEN_1 (item 2): edits done in the worktree, patch in GEN_OPEN_1/edits.patch
+Rows 01229480 01229e20 0122a460 (thin), 009d9c80 (defines LibraryStateBlockFunctions + five statics), 00c62e60 (PKRASlaveCallback::ReplyToUser, defines g_RASlaveCallback 0139ca38), 012164c0 (its funclet), 00c4c8b0, 00c4cab0. Leaves proven by hand, tests PASS (rt.sh). To do: build after the census; bindings ??_7PKRASlaveCallback@@6B@ 012b93dc; homes of the inline constructors (009d8bd0..009d8c00, 009de7b0, 00c62f50) in NOHOME_BOOK if asked.
+
+## Item 1, plan (01:45 UTC)
+SDK library objects extracted to $L/sdk (not kept). Names found by reading ApiGlobal.obj: 00c33470 = _CODA_GetPlatformDefaults@4 (calls _SAL_GetPlatformDefaults 00c3e260), 00c334d0 = _CODA_Create@8 (CCodaContext::Create 00c3dfd0 on CODA), 00c333e0 = _CODA_DebugSetMessages@4, 00c33770 = _CODA_HRTFFull@0, 00c3fd20 = CSalPlatform::Create, 00c3ec30 = CSalPlatform::CreateHw (retail returns bool), 00c4d340 = CSalContext::Create.
+Tools: databind.py LO HI (names bound in an address range), namers.py (rows that refer to g_SalCaps / CODA / CODA_Buffers / g_pSal / g_OpenAL without the name).
+What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224ba0 defines CODA at full size, every name inside CODA (0143bb5c, ..70, ..d4, ..fc). Names at offset 0 are aliases the data tool can make.
+
+## Main's answer on the claims (after 01:50 UTC)
+- Granted: the five rows from NE3.txt, the 42 free ones, and the funclet rows of the parents I change (47 addresses are in p7_inflight/GEN5.txt). Main tells NE4 and LK2.
+- 00c33590 and 00c1c700: main asks B; do not touch until main writes. GEN_OPEN_1 (8 rows) is its own kit and goes first if I must build before.
+- Checks for item 1: (1) 01224ba0 must define CODA with the exe's size and the same first values; (2) the names inside CODA (0143bb5c, 0143bb70, 0143bbd4, 0143bbfc) must disappear from the tables and from every landed object that refers to them; list the referring rows from the census cache once it is full.
+- PKRASlaveCallback::ReplyToUser is fine; class and slot get descriptive_names lines with the basis given.

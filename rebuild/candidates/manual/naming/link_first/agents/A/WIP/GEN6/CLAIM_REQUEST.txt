@@ -1,0 +1,15 @@
+01210d60	012b1c40 funclet of ctor
+01210ca0	012b1c40 funclet of dtor
+012112c0	012b23a0 funclet of ctor
+012111e0	012b23a0 funclet of dtor
+01213e70	012b4bd8 funclet of ctor
+01213e10	012b4bd8 funclet of dtor
+00c3b5d0	012b5650 dtor
+01214dc0	012b5650 funclet of ctor
+01214de0	012b5650 funclet of dtor
+00c3b560	012b5650 middle deleting dtor (table 012b5608)
+
+2026-12-23 01:50 GEN6: rows for GEN_OPEN_1 (item 2) and GEN_SDK_3 with NE3_SAL_MIXER_1 (item 1)
+from NE3.txt: 00c62e60 00c4cab0 00c3df10 00c52980 00c1c230
+free: 012164c0 00c336f0 00c3dcd0 00c43570 00c43890 00c43980 00c43a10 00c43b30 00c54f30 00c59820 00c3f110 00c418c0 00c448a0 00c43910 00c449c0 00c43390 00c448d0 00c5b250 00c71f10 00c720c0 00c72130 00c72200 00c72800 00c33600 00c33670 00c336a0 00c33810 00c33820 00c33dc0 00c35980 00c35990 00c35a10 00c35ec0 00c3cd00 00c44360 00c44460 00c1c110 00c1bed0 00c271f0 00c27a60 00c49650 00c49820, and the funclet rows of these
+held by B (long claim line of 2026-12-22): 00c33590 (needs CODA.m_pSal), 00c1c700 (its caller)
