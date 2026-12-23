@@ -1,6 +1,6 @@
-// NScript::CV_SickChildScript::CWitch::Init() -- reset the witch's state; remove her unless the parent script's flag is set, else make her unpushable, informative, unkillable and not combo-scoring
-// Leaf: ?Init@CWitch
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCount (= CCPPointerInfo) members m_references->RefCount are the header CCPPointerInfo's (same offsets).
+// NScript::CV_SickChildScript::CWitch::Init() -- start values; the witch goes away unless the script wants her, else she cannot be pushed or killed
+// Leaf: ?Init@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+// Name: slot 2 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CV_SickChildScript.h (C_SCRIPTNAMES_1).
 // Retail: Fable.exe @ 0x00EC80C0, 149 bytes (+int3). PDB ?Init@CWitch@CV_SickChildScript@NScript@@EAEXXZ (private virtual).
 // Callees (CGameScriptInterface at +4, slot names from rtti-vtables.tsv vtable 0x01260F0C + the manifest):
 //   108 RemoveThing(const CScriptThing&, bool, bool) 0x008910D0, 844 SetIsPushableByHero(CScriptThing, bool) 0x008A6DD0
@@ -13,47 +13,20 @@
 // the interface re-read for every call; the by-value CScriptThing is built in the argument area by its inline copy
 // constructor, which here stores both vtables (CBaseClass 0x01231710 then CScriptThing 0x01238C8C) before the
 // counted PImp copy (`inc` of the count block).
-class CThing;
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+#include "engine/CV_SickChildScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
 
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-struct CV_SickChildScript {
-    unsigned char _pad[0x6a];
-    bool          m_flag6A;                      // +0x6A (unnamed in the PDB: padding run before seh_Witch +0x6C)
-};
-struct CQ_SunnyvaleMasterData;
-
-class CWitch {
-public:
-    void*                   __vftable;           // +0x00
-    CGameScriptInterface*   Game;                // +0x04
-    CScriptThing            Me;                  // +0x08
-    CV_SickChildScript*     ParentClass;         // +0x14
-    CQ_SunnyvaleMasterData* PMasterData;         // +0x18
-    bool                    IntroDone;           // +0x1C
-    long                    ThingsForPotionGot;  // +0x20
-    void Init();
-};
-
-void CWitch::Init()
+void NScript::CV_SickChildScript::CWitch::Init()
 {
     IntroDone = false;
     ThingsForPotionGot = 0;
-    if (!ParentClass->m_flag6A)
+    if (!ParentClass.MotherIntroDone)
     {
         Game->RemoveThing(Me, false, true);
         return;

@@ -1,15 +1,26 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// NScript::CV_BookCollectingScript::`scalar deleting destructor'(unsigned int flags) -- calls the implicit destructor 0x00E57AA0, then frees the object when bit 0 is set
+// Leaf: ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00E57A80.
+// Name: slot 0 of the script class table (Ego_r+FableWin); the class body is the shared engine/CV_BookCollectingScript.h (C_SCRIPTNAMES_1).
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_VIRTUALS
+#define FABLE_RETAIL_CV_BOOKCOLLECTINGSCRIPT_EMIT_VFTABLE
+#include "fable_string.h"
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CConversation.h"
+#include "engine/CV_BookCollectingScript.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00e57aa0(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+// vftable and with it the deleting destructor.
+CScriptBase* EmitScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {
-    CLandscapeBackgroundPatch_dtor_00e57aa0(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CV_BookCollectingScript(data, game, 0);
+}
 }

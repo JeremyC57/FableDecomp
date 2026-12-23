@@ -1,0 +1,10 @@
+00e5f880.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00e5f880.obj ??_7CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@6B@ retail 012e7100 slots 7 BAD notes 0
+  BOUND 012e7100 from the landed bindings; stored by the instruction at 00e5f8aa
+  0 OK 00e5fd10 ??_ECHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00e5f8f0 __purecall want ?Main@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@EAEXXZ
+  2 BAD 00e5f8e0 ?Init@CEntityScriptBase@@UAEXXZ want ?Init@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@EAEXXZ
+  3 BAD 00e5f8d0 __purecall want ?GetParentScript@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ
+GATE2 BAD

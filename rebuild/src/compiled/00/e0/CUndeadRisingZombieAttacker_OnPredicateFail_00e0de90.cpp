@@ -1,5 +1,6 @@
-// CUndeadRisingZombieAttacker::OnPredicateFail() -- when the zombie's predicate fails within 6 units of the Undead Rising centre, spawn the parent quest's ActivateNextLamp
-// Leaf: ?OnPredicateFail@CUndeadRisingZombieAttacker@
+// NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::OnPredicateFail() -- a zombie near the centre died: the next lamp lights up, in a thread of the script
+// Leaf: ?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+// Name: slot 5 of the entity class table (Ego_r.pdb and FableWin.pdb name sets); the class body is the shared engine/CQ_UndeadRisingScript.h (C_SCRIPTNAMES_1).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E0DE90, 428 bytes (432 with padding), plain `ret`.
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, operator+(const CCharString&,
 //   const CCharString&) 0x0099F570 (`__fastcall`), operator new 0x00BFEA1A, CSpawnedFuncBase 0x00CDD450 (CSpawnedFunc
@@ -11,63 +12,26 @@
 // Layout: the entity-script base {vptr, Game +4, Me +8}, ParentClass +0x14 (Ego_r.pdb).
 // Shape: the spawned name is two explicit temporaries joined by operator+ and the region an explicit CCharString(""),
 //   built after the new-expression; the distance test is the inline (a - b).MagSquared() against 36.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    float MagSquared() const { return X * X + Y * Y + Z * Z; }
-};
-inline C3DVector operator-(const C3DVector& a, const C3DVector& b) { return C3DVector(a.X - b.X, a.Y - b.Y, a.Z - b.Z); }
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
-void* __cdecl operator new(unsigned int size);              // 0x00BFEA1A
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::~CScriptThing() { }
-// NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
-// NF326 one-definition respell: the body in the shape of the self row 0x004AB150 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-inline bool CScriptThing::IsNull() const { const CScriptThing* imp = PImp.Data; return imp == 0 || imp->IsNull(); }
-// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
-//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
-//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKER
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+inline CScriptThing::~CScriptThing() { }
+inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
+inline bool CScriptThing::IsNull() const { const CScriptThing* imp = PImp.Data; return imp == 0 || imp->IsNull(); }
+#include "engine/CQ_UndeadRisingScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CSpawnedFuncBase.h"
-#include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
+#include "engine/CSpawnedFunc.h"
 
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-namespace NScript {
-class CQ_UndeadRisingScript : public CScriptBase { public:
-    void ActivateNextLamp();                                // 0x00E0E040
-};
-}
-using NScript::CQ_UndeadRisingScript;
-class CUndeadRisingZombieAttacker {
-public:
-    void*                  __vftable;                       // +0x00
-    CGameScriptInterface*  Game;                            // +0x04
-    CScriptThing           Me;                              // +0x08
-    CQ_UndeadRisingScript* ParentClass;                     // +0x14
-    void OnPredicateFail();
-};
-
-void CUndeadRisingZombieAttacker::OnPredicateFail()
+void NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::OnPredicateFail()
 {
     CScriptThing centre = Game->GetThingWithScriptName("UndeadRisingCentre");
-    if (!centre.IsNull() && (Me.GetPos() - centre.GetPos()).MagSquared() < 36.0f)
-        ParentClass->AddSpawnedFunction(new CSpawnedFunc<CQ_UndeadRisingScript>(CCharString("ParentClass.") + CCharString("ActivateNextLamp"), 0, ParentClass, &CQ_UndeadRisingScript::ActivateNextLamp), CCharString(""));
+    if (!centre.IsNull() && (Me.GetPos() - centre.GetPos()).GetSquaredMagnitude() < 36.0f)
+        ParentClass.AddSpawnedFunction(new CSpawnedFunc<CQ_UndeadRisingScript>(CCharString("ParentClass.") + CCharString("ActivateNextLamp"), 0, &ParentClass, &CQ_UndeadRisingScript::ActivateNextLamp), CCharString(""));
 }

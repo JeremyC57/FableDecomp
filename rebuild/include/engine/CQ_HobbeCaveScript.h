@@ -266,5 +266,27 @@ FABLE_STATIC_ASSERT_AT(244, sizeof(NScript::CQ_HobbeCaveScript::CNymph) == 0x20)
 FABLE_STATIC_ASSERT_AT(245, sizeof(NScript::CQ_HobbeCaveScript::CJames) == 0x28);
 #endif
 
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CHOBBELARDER
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CHobbeLarder, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CHobbeLarder@CQ_HobbeCaveScript@NScript@@; Ego_r.pdb layout, sizeof 0x1c: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18). Main / Init / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_HobbeCaveScript::CHobbeLarder : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D8F5E0
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_HobbeCaveScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HobbeCaveScript::CHobbeLarder) == 0x1c);
+#endif // FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CHOBBELARDER
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HOBBECAVESCRIPT_H

@@ -1,0 +1,46 @@
+orphan check: 42 symbols to census (--symbols)
+orphan check: 566 landed candidate objects
+orphan check: preprocessor cache 429 hits, 139 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 566 hits (2 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Init@CHornetDrone@CQ_WaspBossScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CV_BookCollectingScript@NScript@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CWitch@CV_SickChildScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?OnPredicateFail@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CBanditLeader@CV_BanditTollScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnPredicateFail@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CLadyGrey@CV_MayorsInvitationScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CRingFighter@CV_FisticuffsClubScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CSafeTrader@CV_BanditTollScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared

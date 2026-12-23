@@ -1,15 +1,23 @@
-#pragma optimize("t", on)
-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-// Naming wave 28 (family esb): the base destructor is ??1CEntityScriptBase@@UAE@XZ 0x00F35B40 (chunk 696: stores vtable 0x012C3224, the
-//   engine/CEntityScriptBase.h class; Ego_r.pdb + FableWin.pdb), called qualified. Was the free
-//   __fastcall ?AutoTinyCompositeDestructor_00f35b40@@YIXPAX@Z stand-in.
-extern void __fastcall AutoTinyMemberDestructor_008ac970(void* member);
-class CEntityScriptBase { public: virtual ~CEntityScriptBase(); };   // 0x00F35B40 (vtable 0x012C3224)
-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+// NScript::CV_BodyGuardScript::CHenchmanComment::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the henchman vector, the base), then free the object when bit 0 is set
+// Leaf: ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00E5FCB0.
+// Name: slot 0 of the entity class table (Ego_d); the class body is the shared engine/CV_BodyGuardScript.h (C_SCRIPTNAMES_1).
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
+#define FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CV_BodyGuardScript.h"
+
+namespace {
+// Fidelity: scaffolding, not retail -- constructs an object through the header's scaffolding constructor, so that the unit emits the
+// vftable and with it the deleting destructor.
+CEntityScriptBase* EmitScript(CGameScriptInterfaceBase& game, const CScriptThing& me)
 {
-    AutoTinyMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 28);
-    ((CEntityScriptBase*)(self))->CEntityScriptBase::~CEntityScriptBase();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new NScript::CV_BodyGuardScript::CHenchmanComment(game, me, 0);
+}
 }

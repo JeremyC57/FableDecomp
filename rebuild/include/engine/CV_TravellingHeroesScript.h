@@ -62,6 +62,12 @@ public:
     };
     class CTH_SnowTroll : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_EMIT_VFTABLE
+        // Opt-in (row 0x00EE1BE0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+        // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CTH_SnowTroll(CV_TravellingHeroesScript& parent, CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me), ParentClass(parent) { }
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TravellingHeroesScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
     private:
@@ -74,6 +80,11 @@ public:
         CScriptThing Entrance;
     private:
         CScriptThing Exit;
+#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_VIRTUALS
+    private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+        virtual void Init();
+        virtual void OnPredicateFail();
+#endif
     };
     class CTH_Thunder : public CEntityScriptBase {
     public:

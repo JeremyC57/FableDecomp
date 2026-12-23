@@ -51,6 +51,11 @@ public:
         long TalkedToHero;
     private:
         CTimer TalkFrequency;
+#ifdef FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CBANDITLEADER_VIRTUALS
+    private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+        virtual void Init();
+        virtual void OnPredicateFail();
+#endif
     };
     class CBlockingBandit : public CEntityScriptBase {
     public:
@@ -117,6 +122,11 @@ public:
         NScript::CV_BanditTollScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CRELUCTANTTRADER_VIRTUALS
+    private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+        virtual void Init();
+        virtual void OnPredicateFail();
+#endif
     };
     class CSafeTrader : public CEntityScriptBase {
     public:
@@ -132,6 +142,11 @@ public:
         bool WarnedHero;
     private:
         bool AttackedByHero;
+#ifdef FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CSAFETRADER_VIRTUALS
+    private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+        virtual void Init();
+        virtual void OnPredicateFail();
+#endif
     };
     class CTauntingBandit : public CEntityScriptBase {
     public:

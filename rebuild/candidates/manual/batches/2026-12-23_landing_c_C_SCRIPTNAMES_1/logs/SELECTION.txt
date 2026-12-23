@@ -1,0 +1,11 @@
+SELECTION_CHANGE 00ce0ec0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00d2d900 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00d732c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00e37660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00e57a80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00e5fcb0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00e5fce0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00e5fd10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00e839d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE 00ee1be0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE summary: 50 rows measured, 40 unchanged, 10 changed, 0 not measured

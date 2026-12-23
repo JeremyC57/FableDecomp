@@ -97,6 +97,12 @@ public:
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHenchmanComment(parent, data, me)); } // 0x00E5F1C0
         CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E5F240
+#ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+        // Opt-in (row 0x00E5FCB0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+        // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CHenchmanComment(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
         virtual CScriptBase* GetParentScript() const;
     private:
         virtual void Main();
@@ -110,6 +116,12 @@ public:
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHenchmanRegionEntranceComment(parent, data, me)); } // 0x00E5F5C0
         CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E5F640
+#ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+        // Opt-in (row 0x00E5FCE0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+        // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CHenchmanRegionEntranceComment(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
         virtual CScriptBase* GetParentScript() const;
     private:
         virtual void Main();
@@ -123,6 +135,12 @@ public:
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHenchmanRegionExitComment(parent, data, me)); } // 0x00E5F800
         CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E5F880
+#ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_EMIT_VFTABLE
+        // Opt-in (row 0x00E5FD10, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+        // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CHenchmanRegionExitComment(CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me) { }
+#endif
         virtual CScriptBase* GetParentScript() const;
     private:
         virtual void Main();

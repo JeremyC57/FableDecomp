@@ -263,5 +263,27 @@ FABLE_STATIC_ASSERT_AT(91,sizeof(NScript::CQ_AwakeningTheOracleScript) == 0x98);
 FABLE_STATIC_ASSERT_AT(93,sizeof(NScript::CQ_AwakeningTheOracleScript::COracleTablet) == 0x20);
 #endif
 
+#ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CNECROPOLISENEMY
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CNecropolisEnemy, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@; Ego_r.pdb layout, sizeof 0x1c: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18). Main / Init / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_AwakeningTheOracleScript::CNecropolisEnemy : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AwakeningTheOracleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00CFCA60
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_AwakeningTheOracleScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AwakeningTheOracleScript::CNecropolisEnemy) == 0x1c);
+#endif // FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CNECROPOLISENEMY
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_AWAKENINGTHEORACLESCRIPT_H

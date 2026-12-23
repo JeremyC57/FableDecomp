@@ -104,6 +104,12 @@ public:
     };
     class CEndGameBarrier : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_EMIT_VFTABLE
+        // Opt-in (row 0x00CE0EC0, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so
+        // that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
+        struct EmitVftable;
+        CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CGameScriptInterfaceBase& game, const CScriptThing& me, EmitVftable*) : CEntityScriptBase(game, me), ParentClass(parent) { }
+#endif
 #ifdef FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS
         // Opt-in (agent BEH4, 2026-12-06, row 0x00CDFE30; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
         // Alloc inline, 581 of 581): ?Alloc@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
@@ -125,6 +131,11 @@ public:
         CScriptThing ForceField1;
     private:
         CScriptThing ForceField2;
+#ifdef FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_VIRTUALS
+    private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets (EAE); declarations only, no layout change
+        virtual void Init();
+        virtual void OnPredicateFail();
+#endif
     };
     class CFifteenKeyChest : public CEntityScriptBase {
     public:

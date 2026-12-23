@@ -1,0 +1,7 @@
+# leaf ??_GCFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@PAUEmitVftable@012@@Z
+NOADDR	NOADDR	-	-	strong	81	-	n	n	?EmitScript@?A0xfd37687a@@YAPAVCEntityScriptBase@@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00e839f0	a,b	pickany	45	45	y	y	??1CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAE@XZ

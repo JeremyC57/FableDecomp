@@ -245,5 +245,28 @@ protected:
 FABLE_STATIC_ASSERT_AT(90, sizeof(NScript::CQ_MinionClifftopChaseScript::CMapKeeper) == 0x2c);
 #endif
 
+#ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_CMINIONFIELDGENERATOR
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CMinionFieldGenerator, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@; Ego_r.pdb layout, sizeof 0x20: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18, DoneIntro +0x1c). Main / Init / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_MinionClifftopChaseScript::CMinionFieldGenerator : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DA5B40
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_MinionClifftopChaseScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    bool DoneIntro;
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CMinionFieldGenerator) == 0x20);
+#endif // FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_CMINIONFIELDGENERATOR
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_MINIONCLIFFTOPCHASESCRIPT_H

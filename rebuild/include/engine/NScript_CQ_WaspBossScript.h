@@ -50,7 +50,32 @@ public:
     // Main 0x00E0F8A0). A row defines the class body after the include.
     class CWaspHelper;
 #endif
+#ifdef FABLE_RETAIL_CQ_WASPBOSSSCRIPT_HORNETDRONE
+    class CHornetDrone;   // opt-in, body at the end of this header
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(48, sizeof(NScript::CQ_WaspBossScript)==0x5c);
+#ifdef FABLE_RETAIL_CQ_WASPBOSSSCRIPT_HORNETDRONE
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CHornetDrone, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CHornetDrone@CQ_WaspBossScript@NScript@@; Ego_r.pdb layout, sizeof 0x20: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18, EatNow +0x1c). Main / Init are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_WaspBossScript::CHornetDrone : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_WaspBossScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_WaspBossScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    long EatNow;
+    virtual void Main();
+    virtual void Init();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_WaspBossScript::CHornetDrone) == 0x20);
+#endif // FABLE_RETAIL_CQ_WASPBOSSSCRIPT_HORNETDRONE
 #endif

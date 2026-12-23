@@ -56,10 +56,35 @@ public:
     CV_FishermanScript(CScriptDataBase* data, CGameScriptInterfaceBase& game); // FableWin.pdb ??0CV_FishermanScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00E7E0B0
 #endif
+#ifdef FABLE_RETAIL_CV_FISHERMANSCRIPT_CFISHERMANWASP
+    class CFishermanWasp;   // opt-in, body at the end of this header
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(53, sizeof(NScript::CV_FishermanScript) == 0x58);
 FABLE_STATIC_ASSERT_AT(54, sizeof(NScript::CV_FishermanScript::CFisherman) == 0x20);
 
+#ifdef FABLE_RETAIL_CV_FISHERMANSCRIPT_CFISHERMANWASP
+// Opt-in (C_SCRIPTNAMES_1): the nested entity script CFishermanWasp, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CFishermanWasp@CV_FishermanScript@NScript@@; Ego_r.pdb layout, sizeof 0x1c: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18). Main / Init / OnPredicateFail are private virtual (EAE), GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CV_FishermanScript::CFishermanWasp : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FishermanScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CV_FishermanScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_FishermanScript::CFishermanWasp) == 0x1c);
+#endif // FABLE_RETAIL_CV_FISHERMANSCRIPT_CFISHERMANWASP
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_FISHERMANSCRIPT_H
