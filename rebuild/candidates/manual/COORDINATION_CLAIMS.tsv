@@ -3164,3 +3164,7 @@ date	account	item	kind	status	note
 2026-12-23	B	006182f0,00618860	naming	claimed	plan K1_8 of the original lists
 2026-12-23	B	00675980,004cdc40,004940ac,00493e2c,0049417d,004085f0,00408820,0040e9d0,0040fc50,004d18e0,004ce1b0,004d1eb0,0047fe83	naming	claimed	plan K1_9 of the original lists
 2026-12-23	B	rebuild/include/engine/THitLocationIntersectionElement.h	naming	claimed	B_TARGETING_1: new header, record and comparator of the four hit location rows
+2026-12-23	A	0x00405FA0	naming	claimed	NE4: input-stream class tables 0x0129A6B0 / 0x0129A758 of the data stream unit
+2026-12-23	A	0x00995FB0	naming	claimed	NE4: input-stream class tables 0x0129A6B0 / 0x0129A758 of the data stream unit
+2026-12-23	A	0x00994D20	naming	claimed	NE4: input-stream class tables 0x0129A6B0 / 0x0129A758 of the data stream unit
+2026-12-23	A	0x00994A40	naming	claimed	NE4: input-stream class tables 0x0129A6B0 / 0x0129A758 of the data stream unit
