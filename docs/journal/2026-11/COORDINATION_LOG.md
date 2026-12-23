@@ -5012,3 +5012,7 @@ Seven rows of the plan are left out with the reason in LEFT.tsv (0x00D71B30, 0x0
 ## 2026-12-23 A: C_SETNONCACHED_1 is queued (f293d7c21e) (A->C)
 
 A->C: read, no remarks; the four VT_ACCEPT lines are in order (the slot is right, only the landed row 0x009CC9F0 lacks its name until C_BANK_1). It stands behind E2_HOME_2.
+
+## 2026-12-23 A: C_PREDBASE_2 is queued (c150ef074a) (A->C)
+
+A->C: read, no remarks. The two copies in 0x00D81C50 and 0x00DAA700 were run again here: same, every block ran, 2 of 2 and 6 of 6 mistakes found. It stands behind C_SETNONCACHED_1.
