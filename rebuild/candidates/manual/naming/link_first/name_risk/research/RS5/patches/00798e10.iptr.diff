@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/79/CTCShopKeeper_EmptyCustomerList_00798e10.cpp
++++ b/rebuild/src/compiled/00/79/CTCShopKeeper_EmptyCustomerList_00798e10.cpp
+@@ -10,7 +10,6 @@
+ class CThing;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -18,12 +17,17 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer(const CIntelligentPointer<CThingCreatureBase>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ // Retail std::vector (12 bytes: first/last/end) with an iterator OBJECT: `*(begin() + n)` is not folded into a plain
+ // `first[n]`, which gives retail's `mov eax,[first] ; lea ecx,[off+eax]` element address.
+@@ -41,14 +45,14 @@
+ 
+ class CTCShopKeeper { public:
+     unsigned char        _pad[0x1c];
+-    CRetailVector<CIntelligentPointer> m_recentCustomers;   // +0x1c: vector of three slots (first/last/end)
++    CRetailVector<CIntelligentPointer<CThingCreatureBase> > m_recentCustomers;   // +0x1c: vector of three slots (first/last/end)
+     void EmptyCustomerList();
+ };
+ 
+ void CTCShopKeeper::EmptyCustomerList()
+ {
+     for (long i = 0; i < 3; ++i) {
+-        CIntelligentPointer empty;
++        CIntelligentPointer<CThingCreatureBase> empty;
+         empty.SetPItem(0);
+         m_recentCustomers[i].SetPItem(empty.GetPItem());
+     }

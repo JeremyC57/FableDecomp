@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
++++ b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp
+@@ -11,16 +11,21 @@
+ };
+ 
+ struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     void* m_pItem;                                 // +0x04
+     CBaseIntelligentPointer();                     // 0x00A01B10
+     void SetPItem(void* item);                     // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
++class CThingAICreature;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01238C6C
+     CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CIVCountedPointeeBase { public:
+     virtual void Destroy(int flags);               // slot 0
+     virtual void Delete();                         // slot 1
+@@ -49,7 +54,7 @@
+ namespace NEntityEvents {
+ class CEventVillagerInteraction : public CEventBase_NEntityEvents { public:   // vtable 0x012995A8; byte-packed
+     unsigned char       m_flag;                    // +0x08
+-    CIntelligentPointer m_villager;                // +0x09 .. +0x11
++    CIntelligentPointer<CThingAICreature> m_villager;                // +0x09 .. +0x11
+     unsigned char       _pad11[3];                 // +0x11 .. +0x14 (not initialised)
+     CIVCountedPointer   m_data;                    // +0x14
+     unsigned char       m_state;                   // +0x18

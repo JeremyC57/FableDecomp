@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098ab00.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098ab00.cpp
+@@ -117,6 +117,7 @@
+     CVector<void*>              BoneMatrices;               // +0x3dc CArray<CPreTransposedBoneMatrix>
+ 
+     CShaderRenderManager();
++    public: virtual ~CShaderRenderManager();   // its own function in retail
+ };
+ 
+ CShaderRenderManager::CShaderRenderManager()

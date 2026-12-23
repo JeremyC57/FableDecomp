@@ -1,0 +1,54 @@
+--- a/rebuild/src/compiled/00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp
++++ b/rebuild/src/compiled/00/78/CTCDivineWrath_OnCreate_0078f4d0.cpp
+@@ -41,23 +41,23 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                                    // +0x04
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
+     CBaseObject* GetPItem() const;                           // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                        // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:  // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ struct CIntelligentPointerVector {                            // STLport vector<CIntelligentPointer<CThing>>
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    void push_back(const CIntelligentPointer& value);   // 0x004AD520
++    CIntelligentPointer<CThing>* _M_start;
++    CIntelligentPointer<CThing>* _M_finish;
++    CIntelligentPointer<CThing>* _M_end_of_storage;
++    void push_back(const CIntelligentPointer<CThing>& value);   // 0x004AD520
+ };
+ class CTCDPhysicalObstruction { public:
+     // NF123 (2026-11-20, q6402): Ego_r.pdb 0x007F8750 + FableWin.pdb ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+@@ -70,7 +70,7 @@
+     virtual void v00();
+     CThing* ParentThing;                                // +0x04 (CTCBase)
+     unsigned char _pad08[0xc0 - 0x08];
+-    CIntelligentPointer PObstruction;                   // +0xc0 (PDB +0xcc)
++    CIntelligentPointer<CThing> PObstruction;                   // +0xc0 (PDB +0xcc)
+     CTCPhysicsBase* GetPhysics() const { return ParentThing->PhysicsTC; }
+     virtual void OnCreate();
+ };
+@@ -81,7 +81,7 @@
+     CThing* barrier = CTCDPhysicalObstruction::Create(position, position, GetPhysics()->Radius);
+     if (barrier && !(barrier->Flags91 & 1)) {
+         CTCDPhysicalObstruction* driver = barrier->GetObstructionDriver();
+-        driver->ThingsToIgnoreObstruction.push_back(CIntelligentPointer(ParentThing));
+-        PObstruction = CIntelligentPointer(barrier);
++        driver->ThingsToIgnoreObstruction.push_back(CIntelligentPointer<CThing>(ParentThing));
++        PObstruction = CIntelligentPointer<CThing>(barrier);
+     }
+ }
+\ No newline at end of file

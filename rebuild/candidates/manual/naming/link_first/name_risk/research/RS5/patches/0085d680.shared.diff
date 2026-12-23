@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/85/std_fill_0085d680.cpp
++++ b/rebuild/src/compiled/00/85/std_fill_0085d680.cpp
+@@ -1,8 +1,8 @@
+-// std::fill(CTextureManagerPoolInfo* first, CTextureManagerPoolInfo* last, const CTextureManagerPoolInfo& value) -- assign value to every 20-byte pool record of [first, last)
+-// Leaf: ??$fill@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085D680, length 61 bytes (+3 int3). STLport `fill`, compiled /Gr like the
++// std::fill_0085d680(CTextureManagerPoolInfo* first, CTextureManagerPoolInfo* last, const CTextureManagerPoolInfo& value) -- assign value to every 20-byte pool record of [first, last)
++// Leaf: ??$fill_0085d680@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085D680, length 61 bytes (+3 int3). STLport `fill_0085d680`, compiled /Gr like the
+ //   other SGI algorithm instantiations: `__fastcall` (first in ecx, last in edx, the value reference on the stack, `ret 4`).
+-// Mangled (Ego_r.pdb): ??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z.
++// Mangled (Ego_r.pdb): ??$fill_0085d680@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z.
+ // Callers: vector<CTextureManagerPoolInfo>::_M_fill_insert 0x0085E570 (landed; calls at 0x0085E62A, 0x0085E687).
+ // Layout: CTextureManagerPoolInfo (Ego_r.pdb, 20 bytes): Width, Height, PixelFormat (engine/CPixelFormat.h), UseMipmaps, Count;
+ //   UseMipmaps is a PDB `bool` but the retail memberwise copy moves its whole word, so it is modelled as a dword.
+@@ -21,11 +21,11 @@
+ };
+ namespace std {
+ template<class _ForwardIter, class _Tp>
+-void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
++void __fastcall fill_0085d680(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+ {
+     for (; __first != __last; ++__first)
+         *__first = __val;
+ }
+-template void __fastcall fill<CTextureManagerPoolInfo*, CTextureManagerPoolInfo>(CTextureManagerPoolInfo*, CTextureManagerPoolInfo*,
++template void __fastcall fill_0085d680<CTextureManagerPoolInfo*, CTextureManagerPoolInfo>(CTextureManagerPoolInfo*, CTextureManagerPoolInfo*,
+                                                                                  const CTextureManagerPoolInfo&);
+ }
+\ No newline at end of file

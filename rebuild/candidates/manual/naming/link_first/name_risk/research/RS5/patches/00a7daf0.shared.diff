@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a7/CThingComponentSet_CThingComponentSet_00a7daf0.cpp
++++ b/rebuild/src/compiled/00/a7/CThingComponentSet_CThingComponentSet_00a7daf0.cpp
+@@ -1,13 +1,13 @@
+ // Free function at 0xbfeb1c: cdecl, takes the freed pointer as its arg.
+ void operator delete[](void*);
+ 
+-class CThingComponentSet { public:
++class FlaggedArray_00a7daf0 { public:
+     void* m_data;   // +0x00
+     char  m_flag;   // +0x04
+-    ~CThingComponentSet();
++    ~FlaggedArray_00a7daf0();
+ };
+ 
+-CThingComponentSet::~CThingComponentSet()
++FlaggedArray_00a7daf0::~FlaggedArray_00a7daf0()
+ {
+     operator delete[](m_data);
+     m_data = 0;

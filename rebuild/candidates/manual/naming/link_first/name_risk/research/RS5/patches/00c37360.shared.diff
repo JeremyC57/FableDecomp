@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c37360.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c37360.cpp
+@@ -1,9 +1,10 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++// CGridRestartVisitor::~CGridRestartVisitor(): empty, only the base class's table store is left
++// Leaf: ??1CGridRestartVisitor@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37360
++// Name: called by the deleting destructor 00c37370, slot 1 of table 012b51c8; class by the functions that stand only in this table; base table 0x012B4160: the functions that stand only in this table.
++struct CResourceWorldVisitor {   // table 0x012B4160
++    virtual void v0() = 0;
++    virtual ~CResourceWorldVisitor() { }
+ };
+-T::~T() {}
+\ No newline at end of file
++struct CGridRestartVisitor : CResourceWorldVisitor { virtual ~CGridRestartVisitor(); };
++CGridRestartVisitor::~CGridRestartVisitor() { }
+\ No newline at end of file

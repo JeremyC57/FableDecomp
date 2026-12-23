@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/86/CVillageTaskPatrol_AssignCreatureToTask_00860a00.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskPatrol_AssignCreatureToTask_00860a00.cpp
+@@ -10,7 +10,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                        // +0x04
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -18,22 +17,23 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() {}
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++    CIntelligentPointer<const CThing>& operator=(const CIntelligentPointer<const CThing>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ class CVillageTaskPatrol { public:
+     virtual void v00();
+     void*               m_pVillage;                 // +0x04
+-    CIntelligentPointer PatrolStart;                // +0x08
+-    CIntelligentPointer CreatureAssignedToTask;     // +0x10
++    CIntelligentPointer<const CThing> PatrolStart;                // +0x08
++    CIntelligentPointer<const CThing> CreatureAssignedToTask;     // +0x10
+     bool                TaskLocked;                 // +0x18
+     virtual void AssignCreatureToTask(const CThing& creature);
+ };
+ void CVillageTaskPatrol::AssignCreatureToTask(const CThing& creature)
+ {
+     TaskLocked = false;
+-    CreatureAssignedToTask = CIntelligentPointer(const_cast<CThing*>(&creature));
++    CreatureAssignedToTask = CIntelligentPointer<const CThing>(const_cast<CThing*>(&creature));
+ }
+\ No newline at end of file

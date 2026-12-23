@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
++++ b/rebuild/src/compiled/00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp
+@@ -1,7 +1,7 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query through vtable slot 3: if the virtual type id is 1, store this in *out and return true
+-// Leaf: GetPointType
++// CTCCameraPointDefinitionBase::GetIfTypeOne_00737160<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query through vtable slot 3: if the virtual type id is 1, store this in *out and return true
++// Leaf: ??$GetIfTypeOne_00737160@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z
+ //
+-// Retail 0x00737160, 31 bytes. Same template shape as the CTCCameraPointDefinitionBase::GetPointType<T>
++// Retail 0x00737160, 31 bytes. Same template shape as the CTCCameraPointDefinitionBase::GetIfTypeOne_00737160<T>
+ // twins (0x005ECFD0 and friends), but the type getter sits in vtable slot 3 (`call [eax+0Ch]`),
+ // so this instantiation belongs to a different polymorphic root than the camera-point classes (whose
+ // getter is slot 28): the manifest label is propagated over the byte-identical shape and the real
+@@ -16,7 +16,7 @@
+     virtual void v00(); virtual void v01(); virtual void v02();
+     virtual long GetPointTypeID() const;            // slot 3 (+0x0c)
+ 
+-    template <class T> bool GetPointType(T** out)
++    template <class T> bool GetIfTypeOne_00737160(T** out)
+     {
+         if (GetPointTypeID() == T::POINT_TYPE_ID)
+         {
+@@ -33,4 +33,4 @@
+     enum { POINT_TYPE_ID = 1 };
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetIfTypeOne_00737160<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file

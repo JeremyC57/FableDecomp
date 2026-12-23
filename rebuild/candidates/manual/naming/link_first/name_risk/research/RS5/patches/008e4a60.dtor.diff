@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
+@@ -37,6 +37,7 @@
+     CCombatActionBase(CThingCreatureBase& creature, long value, const CSoundPair& sound);   // 0x00858030
+ protected:
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);  // 0x008561A0
++    public: virtual ~CCombatActionBase();   // its own function in retail
+ };
+ class CCreatureAction_DragonFireBeamOutOf : public CCombatActionBase {
+ public:

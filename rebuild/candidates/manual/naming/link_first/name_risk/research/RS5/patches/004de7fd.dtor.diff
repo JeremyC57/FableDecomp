@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCParticleAttacher_CTCParticleAttacher_004de7fd.cpp
++++ b/rebuild/src/compiled/00/4d/CTCParticleAttacher_CTCParticleAttacher_004de7fd.cpp
+@@ -30,6 +30,7 @@
+     CDefPointer PDef;                       // +0x0c
+     CThingPointerVector ParticleList;       // +0x10
+     CTCParticleAttacher(CThing& parent);
++    public: virtual ~CTCParticleAttacher();   // its own function in retail
+ };
+ 
+ CTCParticleAttacher::CTCParticleAttacher(CThing& parent)

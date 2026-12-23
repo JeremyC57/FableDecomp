@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
+@@ -11,21 +11,23 @@
+ };
+ 
+ struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     void* m_pItem;                                 // +0x04
+     CBaseIntelligentPointer();                     // 0x00A01B10
+     void SetPItem(void* item);                     // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01238C6C
+     CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
+ 
+ class CThing;
+ namespace NEntityEvents {
+ class CEventHitThing : public CEventBase_NEntityEvents { public: // vtable 0x01272390
+-    CIntelligentPointer m_thing;                   // +0x08
++    CIntelligentPointer<CThing> m_thing;                   // +0x08
+     bool                m_a;                       // +0x10
+     bool                m_b;                       // +0x11
+     bool                m_c;                       // +0x12

@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
++++ b/rebuild/src/compiled/00/41/CLandscapeBackgroundPatch_vectordeletingdestructor_004133a0.cpp
+@@ -1,10 +1,10 @@
+ class CLandscapeBackgroundPatch;
+-// Leaf: `vector_deleting_destructor'
++// Leaf: ?ScalarDeletingDestructor_004133a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+ class CCharString { public:
+     ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+ };
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int /*edx_pad*/, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_004133a0(CLandscapeBackgroundPatch* self, int /*edx_pad*/, unsigned int flags)
+ {
+     ((CCharString*)self)->~CCharString();
+     if (flags & 1) {

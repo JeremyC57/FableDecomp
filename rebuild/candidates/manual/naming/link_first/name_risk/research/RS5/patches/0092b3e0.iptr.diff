@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
+@@ -34,16 +34,16 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+     CThing* GetPItem() const;                   // 0x00A01B50
+     void SetPItem(CBaseObject* item);          // 0x00A01B90
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    FABLE_FORCEINLINE CIntelligentPointer(const CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ class CThingCreatureBase;
+ class CCombatManager { public:
+@@ -90,7 +90,7 @@
+     unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
+     public:
+     protected: EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
+-    long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   protected: // 0x0097D6F0
++    long AIAction_LookAtThing(long repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   protected: // 0x0097D6F0
+     EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
+     protected: EAIActionReturn AIAction_MinionWander(EMovementType movementType, CThingBuilding* building); public:   // 0x0097F870 (NF313: IAE, both PDBs)
+     FABLE_FORCEINLINE unsigned long Random()
+@@ -144,7 +144,7 @@
+     if (!MoveToAppropriateDummy() || !IsDummyTypeLegal(DummyType))
+         goto failed;
+     for (long i = 0; i < repetitions; ++i) {
+-        if (AIAction_LookAtThing(1, CIntelligentPointerConstThing(PDummy), 1, 0.0027777f) != 2)
++        if (AIAction_LookAtThing(1, CIntelligentPointer<const CThing>(PDummy), 1, 0.0027777f) != 2)
+             goto failed;
+         bool stepFailed;
+         if (DummyType == 1) {

@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
+@@ -30,15 +30,20 @@
+ CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();              // 0x00A01B10
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0125A858
+-    virtual void v00();
++class CThingObject;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x0125A858
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+@@ -47,7 +52,7 @@
+ };
+ 
+ class CCreatureAction_AddRealObjectToInventory : public CCreatureActionBase { public:   // vtable 0x01270D5C
+-    CIntelligentPointer PObject;            // +0xa8: the real object to add
++    CIntelligentPointer<CThingObject> PObject;            // +0xa8: the real object to add
+     virtual void v00();
+     CCreatureAction_AddRealObjectToInventory(CThingCreatureBase* owner, CThing* object);
+ };

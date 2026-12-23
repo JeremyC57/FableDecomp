@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
+@@ -33,7 +33,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     CBaseObject* GetPItem() const;                   // 0x00A01B50
+@@ -133,10 +132,15 @@
+     unsigned char _pad[0x18];
+     CBaseIntelligentPointer PUser;              // +0x18
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++class CThingAICreature;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:   // vtable 0x0123E7E0
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CTCCreatureModeManager { public:                 // interface 0x31
+     void RemoveMode(unsigned long mode);        // 0x0073ABA0
+ };
+@@ -189,7 +193,7 @@
+         CTCBarPoint* bar;
+         ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);
+         FreeBarPoint();
+-        bar->PUser = CIntelligentPointerCreature(0);
++        bar->PUser = CIntelligentPointer<CThingAICreature>(0);
+     }
+     SetPushableByHero(true);
+ }
+\ No newline at end of file

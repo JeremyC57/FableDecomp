@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
+@@ -120,14 +120,18 @@
+     unsigned char _pad[0x0c];
+     CThing* m_pHolder;                              // +0x0c
+ };
+-struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject> (vtable 0x0125A858)
+-    virtual void v00();
+-    CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++class CThingObject;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingObject> (vtable 0x0125A858)
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingObject>& operator=(const CIntelligentPointer<CThingObject>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CAIStateGroup_TavernServer : CAIStateGroupBase {
+-    CIntelligentPointerObject PJug;                 // +0x14
++    CIntelligentPointer<CThingObject> PJug;                 // +0x14
+     CBaseIntelligentPointer PBar;                   // +0x1c
+     CBaseIntelligentPointer PTable;                 // +0x24
+     CBaseIntelligentPointer PTankard;               // +0x2c
+@@ -157,7 +161,7 @@
+             holder->m_pHolder = 0;
+         }
+     }
+-    PJug = CIntelligentPointerObject(0);
++    PJug = CIntelligentPointer<CThingObject>(0);
+     ServingActionPointIndex = -1;
+     return true;
+ }
+\ No newline at end of file

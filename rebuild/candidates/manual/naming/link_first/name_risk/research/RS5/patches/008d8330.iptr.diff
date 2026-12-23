@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScreamerSuperAttack_OnActivate_008d8330.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScreamerSuperAttack_OnActivate_008d8330.cpp
+@@ -69,11 +69,11 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ struct CModeStandBase {                         // retail sizeof 0x68
+@@ -88,7 +88,7 @@
+ struct CModeScreamerSuperAttack : CModeStandBase {
+     unsigned char            _pad68[0x74 - 0x68];
+     CBaseIntelligentPointer  PTarget;           // +0x74 CIntelligentPointer<const CThing>
+-    CIntelligentPointerThing PLightningBeamParticleEmitter;   // +0x7C
++    CIntelligentPointer<CThing> PLightningBeamParticleEmitter;   // +0x7C
+     virtual void OnActivate();
+ };
+ 
+@@ -106,7 +106,7 @@
+     slot.Get()->GetEffectFromString("SUPER_ATTACK_BEAM", effectType);
+     CThing* beam = CTCDParticleEmitter::Create(effectType, *(&ParentThing->GetPos()), false);
+     if (beam && !beam->Dead)
+-        PLightningBeamParticleEmitter = CIntelligentPointerThing(beam);
++        PLightningBeamParticleEmitter = CIntelligentPointer<CThing>(beam);
+ }
+ 
+ }
+\ No newline at end of file

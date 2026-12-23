@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
+@@ -12,7 +12,6 @@
+ class CThingCreatureBase;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;
+     CBaseIntelligentPointer();                      // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+@@ -20,10 +19,14 @@
+     void SetPItem(CBaseObject* item);               // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CWorld { public:
+     static long __fastcall GetFrame();                    // 0x0049D870
+@@ -39,7 +42,7 @@
+ void CThingCreatureBase::SetAttackedByCreature(CThingCreatureBase* attacker)
+ {
+     WFLastAttackedByCreature = CWorld::GetFrame();
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)attacker);
+     PLastAttackedByCreature.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file

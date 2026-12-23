@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/6f/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_006f89f0.cpp
++++ b/rebuild/src/compiled/00/6f/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_006f89f0.cpp
+@@ -12,15 +12,17 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:
++    CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+ struct CBase_0062f3b0 {
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_SummonerFlameSlice : public CBase_0062f3b0 { public:
+     unsigned char _pad[0x110];
+-    CIntelligentPointer m_target;                       // +0x114
++    CIntelligentPointer<CThing> m_target;                       // +0x114
+     virtual void v00();
+     CCreatureAction_SummonerFlameSlice(const CCreatureAction_SummonerFlameSlice& other);
+ };

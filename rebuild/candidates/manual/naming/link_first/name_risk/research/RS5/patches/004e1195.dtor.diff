@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
+@@ -44,6 +44,7 @@
+     unsigned char                     _pad25[0x47];     // ControlType .. PackOffset (+0x28 .. +0x6B)
+     std::vector<CCardPositionsDef>    CardOrders;       // +0x6C
+     std::vector<CCardDef>             CardPack;         // +0x78
++    public: virtual ~CTavernGameCardBaseDef();   // its own function in retail
+ };
+ CTavernGameCardBaseDef::CTavernGameCardBaseDef()
+ {

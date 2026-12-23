@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/7f/CTCTargetingBase_SetPScriptOverrideInterestingThing_007f5890.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingBase_SetPScriptOverrideInterestingThing_007f5890.cpp
+@@ -13,7 +13,6 @@
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                    // +0x04
+     CBaseIntelligentPointer();               // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();              // 0x00A01C10
+@@ -21,8 +20,9 @@
+     void SetPItem(CBaseObject* item);        // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01238C6C
+     CIntelligentPointer() { }
+     CIntelligentPointer(CThing* thing) { SetPItem((CBaseObject*)thing); }
+ };
+@@ -32,8 +32,8 @@
+     CThing*       ParentThing;               // +0x04
+     unsigned char _pad_0x08[4];              // CTCBase flags
+     bool          ScriptOverrideIgnoreEverything;            // +0x0c
+-    CIntelligentPointer PNearestInterestingThing;            // +0x0d
+-    CIntelligentPointer PScriptOverrideInterestingThing;     // +0x15
++    CIntelligentPointer<CThing> PNearestInterestingThing;            // +0x0d
++    CIntelligentPointer<CThing> PScriptOverrideInterestingThing;     // +0x15
+     void SetPScriptOverrideInterestingThing(CThing* thing);
+ };
+ #pragma pack(pop)
+@@ -41,7 +41,7 @@
+ void CTCTargetingBase::SetPScriptOverrideInterestingThing(CThing* thing)
+ {
+     if (ParentThing != thing) {
+-        CIntelligentPointer pointer(thing);
++        CIntelligentPointer<CThing> pointer(thing);
+         PScriptOverrideInterestingThing.SetPItem(pointer.GetPItem());
+     }
+ }
+\ No newline at end of file

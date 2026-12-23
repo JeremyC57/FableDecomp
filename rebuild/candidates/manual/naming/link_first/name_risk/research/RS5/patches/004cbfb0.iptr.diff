@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/4c/CTCAssassinRush_SetThingCollisionPtr_004cbfb0.cpp
++++ b/rebuild/src/compiled/00/4c/CTCAssassinRush_SetThingCollisionPtr_004cbfb0.cpp
+@@ -14,7 +14,6 @@
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                      // +0x04
+     CBaseIntelligentPointer();                 // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                // 0x00A01C10
+@@ -22,10 +21,11 @@
+     void SetPItem(CBaseObject* item);          // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer(CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)thing); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -43,7 +43,7 @@
+     long                TrailDelay;            // +0x28
+     bool                StartTrailDelay;       // +0x2c
+     C3DVector           PositionStartedFrom;   // +0x2d
+-    CIntelligentPointer CollidedThing;         // +0x39
++    CIntelligentPointer<CThing> CollidedThing;         // +0x39
+     void SetThingCollisionPtr(CThing* thing);
+ };
+ #pragma pack(pop)

@@ -3433,3 +3433,22 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01210CC0	naming	claimed	NE4: CItem lists and dispatcher (NE3_ITEM_LISTS_1)
 2026-12-23	B	rebuild/include/engine/CConsoleCommandBase.h	naming	claimed	plan O2_8: add-only opt-in
 2026-12-23	B	00b2aa50,00b31c70	naming	claimed	plan O2_8 of the original lists
+2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	released	plan K1_16 does not need it
+2026-12-23	B	rebuild/include/engine/CTCInventoryTrade.h	naming	released	plan K1_16 does not need it
+2026-12-23	B	rebuild/include/engine/CTCInventoryTrade_ComponentMapFinds.h	naming	claimed	plan K1_16: new header, ten rows share two map find bodies
+2026-12-23	B	00722f30,0076b320,0084f740,007b4f70,007b5270,007b4980,005fa10a,005f9f5a,005f83d7,005bbb7d,005bacec,005f915d,005f91e5,0059db82,0059e6bd,0059fafe,005af64e,0059d0b8,0059d1b1,0059d65a,0059d761,005a3734,005a8175,005e3c60,005dd440	naming	claimed	plans K1_23, K1_16 and K1_22 of the original lists
+2026-12-23	B	00622a00,0077d5b0,007f8860,0095ab50,006d1e30,006d2bd0,00626110,00859ef0,00b52250,00b86c00,00b8d780	naming	claimed	B_CALLERNAMES_6 and B_SOUND_GETDEF_1 (six constructors: leaf comment line only)
+2026-12-23	B	rebuild/include/engine/CCodeSectionManager.h	naming	claimed	plan K3_SHARED: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CTCKrakenTentacle.h	naming	claimed	plan K3_SHARED: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/NParticleEngine_CRegisteredPSCInfo.h	naming	claimed	plan K3_SHARED: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CVertexShaderInput.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CVertexStreamConverter.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/N3DPrimitive_CVertexShaderInputStatic.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/N3DPrimitive_CVertexShaderInputAnimated.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CQ_AmbushTradersScript.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CFireHeartPatternDef.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CGPUScratchBufferTextureManager.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CPSCSplineBase.h	naming	claimed	plan K3_10: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveParticleDecalGroup.h	naming	claimed	plan K3_10: new header or add-only opt-in
+2026-12-23	B	00923cb0,009b8990,009b94f0,009e7ec0,00a34950,00a6f1d0,00a72380,00a92740,00a98680,00a986b0,00a98710,00a98740,00aacd00,00ab4690,00ac44c0,00aea8e0,00af3080,00b059f0,00b15b50,00b179a0,00beeb80	naming	claimed	plans K3_SHARED, K3_HOT, K3_8, K3_6, K3_10, K3_5, K3_13 of the original lists

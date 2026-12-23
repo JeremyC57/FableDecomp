@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/70/COpinionReactionManager_COpinionReactionManager_007004b0.cpp
++++ b/rebuild/src/compiled/00/70/COpinionReactionManager_COpinionReactionManager_007004b0.cpp
+@@ -72,15 +72,18 @@
+ };
+ 
+ struct CBaseIntelligentPointerReal {
+-    virtual void ip00();
++    virtual ~CBaseIntelligentPointerReal();                          // 0x00A01C10
+     void* m_pItem;
+     CBaseIntelligentPointerReal();                   // 0x00A01B10
+ };
+-struct CIntelligentPointerThing : CBaseIntelligentPointerReal {          // vtable 0x01238C6C
+-    virtual void ip00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointerReal {
++ public:          // vtable 0x01238C6C
+ };
+-struct CIntelligentPointerConstCreature : CBaseIntelligentPointerReal {  // vtable 0x01264BAC
+-    virtual void ip00();
++class CThingAICreature;
++template<> class CIntelligentPointer<const CThingAICreature> : public CBaseIntelligentPointerReal {
++ public:  // vtable 0x01264BAC
+ };
+ 
+ class CCharString { public: void* PStringData; };
+@@ -126,9 +129,9 @@
+     unsigned long          ReactionReenableFrame;    // +0x550
+     bool                   AttitudeMask[79];         // +0x554
+     long                   DeedReactionSpeechPlaying[92];   // +0x5a4
+-    CIntelligentPointerThing PThingOpinionSource;    // +0x714
++    CIntelligentPointer<CThing> PThingOpinionSource;    // +0x714
+     CRetailList2           OpinionSourcesList;       // +0x71c
+-    CIntelligentPointerConstCreature DebugCreature;  // +0x720
++    CIntelligentPointer<const CThingAICreature> DebugCreature;  // +0x720
+     COpinionReactionManager(const CWorld& world);
+ };
+ 

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp
+@@ -55,6 +55,7 @@
+     CCharString          EyeRightDummyPointName;    // +0x68
+     virtual void v00();
+     CSpecialAbilitiesSummonSpellDef();
++    public: virtual ~CSpecialAbilitiesSummonSpellDef();   // its own function in retail
+ };
+ 
+ CSpecialAbilitiesSummonSpellDef::CSpecialAbilitiesSummonSpellDef()

@@ -1,0 +1,143 @@
+name	rows_compared	rows_count	rows
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	different code	98	004b7630 005b157d 007108e0 007ca500 00a857b0 00c09f10 00c0a450 00c0f4b0 00c0fb80 00c0fba0 00c0fdd0 00c0ff80 00c0ffa0 00c107e0 00c10800 00c14720 00c15090 00c158e0 00c159f0 00c16280 00c1b6b0 00c1b970 00c1dd30 00c202d0 00c234d0 00c234f0 00c23990 00c24be0 00c24c00 00c24c20 00c25640 00c25660 00c25680 00c26a80 00c26ee0 00c2aa70 00c2aa90 00c2b640 00c2b660 00c2b8d0 00c2bf40 00c2bf70 00c2c460 00c2c570 00c2c6e0 00c2dca0 00c2f3c0 00c2f3f0 00c30290 00c303a0 00c303c0 00c303e0 00c30a90 00c30db0 00c30e70 00c33020 00c330c0 00c34790 00c36740 00c36770 00c36a90 00c36b50 00c37370 00c373e0 00c37700 00c37f20 00c38240 00c38680 00c3afd0 00c3b090 00c3b560 00c3c810 00c3f7d0 00c449a0 00c45080 00c45640 00c457a0 00c457c0 00c46ac0 00c46d80 00c474b0 00c47cf0 00c47e50 00c4ceb0 00c554c0 00c554f0 00c55520 00c55550 00c55580 00c555b0 00c55660 00c6e1d0 00c6ecb0 00cdbd00 00e37660 00e57a80 00e839d0 00ea5130
+?Destroy@Pair@@QAEXXZ	different code	30	00419352 0042bec0 004a8fb0 004abc00 004af240 004b65c0 004b83b0 004fad50 00525df0 00564890 00566550 00591f62 006f8fc0 0070d510 0073cf70 0073dec0 00754b90 007699e0 0078df30 007936c0 0098c8a0 009a9010 009aa470 009c5be0 009f0080 009f00f0 00a3f470 00aec550 00aec8a0 00cb6000
+?VecDel@T@@QAEPAXI@Z	different code	19	00428d39 0053e880 00c09dc0 00c0a470 00c0f380 00c15660 00c15a10 00c1ec40 00c23510 00c24c40 00c32f10 00c33170 00c3c600 00c3f090 00c3f690 00c5edf0 00c5ef40 00cd2ccc 00ecca10
+??_GCCharString@@QAEPAXI@Z	different code	11	004133a0 004509f8 004b75e0 004b77e0 006f8fa0 0073d7a0 0077e0a0 009a9940 00a3f730 00a6e570 00cd22a4
+?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	different code	8	00ba81b0 00bd9a40 00bd9a70 00d732c0 00e00660 00e5fcb0 00e5fce0 00e5fd10
+??_GCWideString@@QAEPAXI@Z	different code	6	0040ec50 0043dd40 0043f960 004852d1 005d8135 00a606f0
+??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	different code	5	005ecfd0 00737160 00850780 0087b7e0 0087b9f0
+?Run@T@@QAEXXZ	different code	5	006d5ac0 008fcf30 00b31fe0 00d9f1a0 00e82940
+?resize@CArrayElem@@QAEXIABUElem@@@Z	different code	4	00476123 00478be4 004ed07d 004f9d32
+?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	different code	3	00419764 00455e59 007d9ef0
+?U@C@@QAEXAAUP@@K@Z	different code	3	00b9e570 00bd2b70 00bd2d50
+?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	different code	3	00513a00 009e62e0 00b28f60
+??0CEnginePrimitiveHandle@@QAE@XZ	different code	2	0041be50 005bb9e4
+??RCThingFilter_HasBuildingAsHome@@QBE_NABVCThingAICreature@@@Z	different code	2	006a7f70 00982db0
+?Cons_val@@YIXPAUPair@@0@Z	different code	2	005e0f40 00a48650
+?Dest_val@@YIXPAUHost@@@Z	different code	2	00403510 004404b0
+?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	different code	2	0076d6f0 0076d850
+?GFXToY@@YIMM@Z	different code	2	009e23a0 009e23f0
+?Get@T@@QAEDH@Z	different code	2	00c26670 00c37980
+?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	different code	2	007fdb10 008e60d0
+?GetMagnitudeAndNormalise@C3DVector@@QAEMXZ	different code	2	00a14480 00c258d0
+?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z	different code	2	007bed10 00923cb0
+?OnDie@@YIXPAVCTCInventoryItem@@@Z	different code	2	0047955b 00953890
+?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	different code	2	0065de8a 0076d7b0
+_CPUAheadCounterCallback	different code	2	009e2540 00c52a80
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	same bytes, other callees	43	0047c880 0047cae0 004c3620 004c4cd0 00528340 00528b40 0052de50 0052dfd0 0056dfe0 00630b20 00638e50 00674790 0067b160 0067b2e0 006daec0 006f4cc0 00783d90 00783e20 007ace20 007adaf0 00801570 008015b0 0082f310 009aabe0 009aad20 009ab640 009b4d20 009d31b0 009eef90 009ef2e0 009efa10 009efdb0 00a21b20 00a22060 00ad22c0 00ad2e80 00ad5e90 00ad6560 00b964c0 00b96a10 00b97940 00b98590 00bd8cc0
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	same bytes, other callees	16	005e3d70 006bf720 007220c0 007442f0 0076c360 0076c6b0 0081e1b0 0081e1d0 0086e070 0086e090 009b8ab0 009b9510 009e7ee0 00aea900 00af3c10 00cbe030
+?DisplayProgress@@YIXXZ	same bytes, other callees	9	01228f14 012294f0 01229530 01229990 01229ab0 0122a660 0122aa80 0122aab0 0122aaf0
+_Forward	same bytes, other callees	8	004ae2f0 0051d2d0 008fda24 00ac4410 00afe900 00c3f680 00c3f7f0 00f25f00
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	same bytes, other callees	7	004405d0 00440cb0 00440d40 00512890 005142e0 007cbc20 00aacd80
+?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	same bytes, other callees	7	004ebace 006a3f80 00722070 007442d0 0076c180 0076c380 00bef810
+?GetCellBoundingBox@@YADKK@Z	same bytes, other callees	5	00580133 005b1975 005baeac 005cbfc1 005d847a
+?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	same bytes, other callees	5	004d2600 005e3cb0 005e3d50 00681420 006bf700
+??0C3DAnimationUtil@@QAE@XZ	same bytes, other callees	4	00c3d970 00c3f660 00c3f7b0 00c573e0
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	same bytes, other callees	4	005f9f14 005f9f37 00cd325f 00cd3d0b
+?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	same bytes, other callees	4	005790fc 0057f992 005ba7f9 00cd26d7
+?f@@YIPAHPAXHH@Z	same bytes, other callees	4	00a98600 00b840a0 00b84200 00b982b0
+?resize@CArrayPair@@QAEXIABUPair@@@Z	same bytes, other callees	4	00470a28 00475e92 00656f6d 00656fab
+?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	same bytes, other callees	3	0045ce06 005938d5 0065e935
+?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	same bytes, other callees	3	00ce0ec0 00d2d900 00ee1be0
+??1CRetailTree_erase00817280@@QAE@XZ	same bytes, other callees	2	00817af0 00817fb0
+??1CRetailTree_erase008b1d40@@QAE@XZ	same bytes, other callees	2	008b27d0 008b2c60
+??1CRetailTree_erase008b1d80@@QAE@XZ	same bytes, other callees	2	008b2860 008b2cf0
+??1CRetailTree_erase008b1dc0@@QAE@XZ	same bytes, other callees	2	008b28f0 008b2d80
+?Cons_val_pair@@YIXPAUPairT@@0@Z	same bytes, other callees	2	00518b60 009aa570
+?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z	same bytes, other callees	2	0052e0a0 00535320
+?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	same bytes, other callees	2	005ba222 00cd2410
+?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z	same bytes, other callees	2	004b8330 00755c60
+?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	same bytes, other callees	2	004706f6 00579ef5
+?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z	same bytes, other callees	2	00f34c50 00f35450
+@Fill_n_0047a6e7@12	same bytes, other callees	2	00479875 0047a6e7
+??1T@@QAE@XZ	same code	83	00550800 00c098c0 00c098d0 00c09ad0 00c09b60 00c09db0 00c0ef90 00c0f000 00c0f040 00c0f050 00c0f060 00c0f4d0 00c107a0 00c107d0 00c15100 00c15150 00c15170 00c15440 00c16620 00c17ad0 00c19f00 00c19f10 00c1b990 00c227b0 00c227c0 00c227d0 00c227e0 00c227f0 00c22e80 00c22e90 00c22ea0 00c22eb0 00c22ec0 00c22ed0 00c22ee0 00c24310 00c243c0 00c24470 00c2aca0 00c2acb0 00c2acd0 00c2ace0 00c2acf0 00c2b170 00c2bee0 00c2bf30 00c2bf60 00c2bfa0 00c2c0c0 00c2cd40 00c2f3b0 00c2f3e0 00c2f410 00c2f970 00c2fbc0 00c2fe10 00c30bd0 00c31e80 00c33040 00c330e0 00c366d0 00c36730 00c36760 00c368b0 00c37360 00c37390 00c373d0 00c37460 00c37ec0 00c37f10 00c38060 00c3ade0 00c3b370 00c45070 00c45210 00c452c0 00c469c0 00c46ae0 00c47820 00c478d0 00c73ea0 00c88890 00f36c90
+??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	same code	10	00654d58 007c2930 0090dea0 00910bb0 00911600 00926660 00930d20 00935500 00935a40 00936860
+??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z	same code	7	0065e37e 0093e870 0093edb0 0093fa90 009405a0 009407e0 00943aa0
+?Fill_n_unsigned_long@@YIXPAKIAAK@Z	same code	5	0046420b 00465a57 004699c9 0046ccfc 004e887d
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	same code	4	004a9730 006a2ba0 0080dec0 0080e1a0
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	same code	4	0044c160 0044f6a0 00676ad0 00a7bf70
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	same code	4	008b2580 00af0a60 00b82cc0 00b95f60
+?_Cons_val@@YIXPAUWPair@@0@Z	same code	4	004b82d0 006f0560 0086aaf0 00a3fb90
+??1CRetailTree_erase004aa650@@QAE@XZ	same code	3	004ac4e0 004ad1d0 004ad960
+??1CRetailTree_erase004ae490@@QAE@XZ	same code	3	004ae6c0 004ae710 004ae760
+??1CRetailTree_erase00bd8a10@@QAE@XZ	same code	3	00bd9010 00bd90c0 00bd9200
+??1CThingComponentSet@@QAE@XZ	same code	3	00450ba0 00a7dad0 00a7daf0
+??_GCAllocator@@UAEPAXI@Z	same code	3	00a3e290 00a3f9c0 00a3f9e0
+??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	same code	3	0067f710 0067f770 0067f7b0
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	same code	3	0042fc66 00655230 00cd23da
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	same code	3	00405f40 004347d0 00c46ed0
+?UnInitialise@CGraphicFrame@@QAEXXZ	same code	3	0041c150 0041c700 00a00b90
+@fill_C3DClothQuad@12	same code	3	0046b81d 004ea0e3 004eb5bb
+_Clear@8	same code	3	0057a253 00619f30 0072dd10
+??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	same code	2	00819320 0085d680
+??$swap@U?$pair@_K_N@std@@@std@@YIXAAU?$pair@_K_N@0@0@Z	same code	2	00a7d520 00a7ef90
+??$swap@VC3DVector@@@std@@YIXAAVC3DVector@@0@Z	same code	2	008e2db0 008e3150
+??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	same code	2	004b6830 006c4ce0
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	same code	2	0050f410 006d4d10
+??0?$CSTLportVector@USHandle@@@@QAE@K@Z	same code	2	00a6b680 00b2ec80
+??0?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z	same code	2	00711cb0 00711d70
+??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z	same code	2	004cbb80 0080def0
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	same code	2	004ad460 00a2d050
+??0CObjectAugmentationSoundSet@@QAE@XZ	same code	2	00765cc0 00768fa0
+??1?$pair@VCCharString@@VC3DMeshVolume@@@std@@QAE@XZ	same code	2	00a6f390 00a70130
+??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	same code	2	004b86b0 006fb460
+??1CDualArrayRecord@@QAE@XZ	same code	2	007f3de0 0090ba20
+??1CRetailTree_erase0047c6a0@@QAE@XZ	same code	2	0048d6e0 0048d770
+??1CRetailTree_erase004ad690@@QAE@XZ	same code	2	004adff0 004ae200
+??1CRetailTree_erase004c2950@@QAE@XZ	same code	2	004c3f10 004c4310
+??1CRetailTree_erase004c4490@@QAE@XZ	same code	2	004c53b0 004c5840
+??1CRetailTree_erase00510da0@@QAE@XZ	same code	2	00514620 005159e0
+??1CRetailTree_erase00527950@@QAE@XZ	same code	2	00528e90 00529ee0
+??1CRetailTree_erase005286d0@@QAE@XZ	same code	2	00529fb0 0052af40
+??1CRetailTree_erase00553690@@QAE@XZ	same code	2	00553c00 00553f20
+??1CRetailTree_erase00567980@@QAE@XZ	same code	2	005689c0 00569260
+??1CRetailTree_erase00569a80@@QAE@XZ	same code	2	0056a320 0056a5c0
+??1CRetailTree_erase0056d440@@QAE@XZ	same code	2	0056dd20 0056de00
+??1CRetailTree_erase0056de50@@QAE@XZ	same code	2	0056e450 0056e4e0
+??1CRetailTree_erase005e1f30@@QAE@XZ	same code	2	005e2980 005e30c0
+??1CRetailTree_erase006196d0@@QAE@XZ	same code	2	00619d00 00619e70
+??1CRetailTree_erase00630a10@@QAE@XZ	same code	2	00630d00 00630f90
+??1CRetailTree_erase00696970@@QAE@XZ	same code	2	00696d60 00696eb0
+??1CRetailTree_erase006efc30@@QAE@XZ	same code	2	006f19a0 006f2350
+??1CRetailTree_erase006f4c20@@QAE@XZ	same code	2	006f4df0 006f5040
+??1CRetailTree_erase00738eb0@@QAE@XZ	same code	2	00739910 00739ab0
+??1CRetailTree_erase00755e80@@QAE@XZ	same code	2	00756720 00756ab0
+??1CRetailTree_erase00782fe0@@QAE@XZ	same code	2	00783e60 00783ff0
+??1CRetailTree_erase00792300@@QAE@XZ	same code	2	00792880 00792b70
+??1CRetailTree_erase00797840@@QAE@XZ	same code	2	00797c20 00797e70
+??1CRetailTree_erase007e8fe0@@QAE@XZ	same code	2	007e99a0 007e9d00
+??1CRetailTree_erase00824830@@QAE@XZ	same code	2	00825830 00825f20
+??1CRetailTree_erase00824870@@QAE@XZ	same code	2	00825880 00825f70
+??1CRetailTree_erase00869bb0@@QAE@XZ	same code	2	00869e70 00869f00
+??1CRetailTree_erase0098d120@@QAE@XZ	same code	2	0098d910 0098dbe0
+??1CRetailTree_erase00999e50@@QAE@XZ	same code	2	0099a020 0099a0f0
+??1CRetailTree_erase009aa7c0@@QAE@XZ	same code	2	009ab700 009ac200
+??1CRetailTree_erase009aa880@@QAE@XZ	same code	2	009ab7c0 009ac3c0
+??1CRetailTree_erase009b40f0@@QAE@XZ	same code	2	009b6010 009b6f80
+??1CRetailTree_erase009d3e80@@QAE@XZ	same code	2	009d4330 009d4710
+??1CRetailTree_erase009d7430@@QAE@XZ	same code	2	009d7b80 009d7e50
+??1CRetailTree_erase009d8460@@QAE@XZ	same code	2	009d84e0 009d8570
+??1CRetailTree_erase00a21640@@QAE@XZ	same code	2	00a22130 00a223a0
+??1CRetailTree_erase00a60a00@@QAE@XZ	same code	2	00a61460 00a61770
+??1CRetailTree_erase00b97580@@QAE@XZ	same code	2	00b97d90 00b98040
+??1CRetailTree_erase00b98350@@QAE@XZ	same code	2	00b98800 00b98890
+??1CShape@NShape@@QAE@XZ	same code	2	00761bd0 00765050
+??1CSubTitle@@QAE@XZ	same code	2	009bde90 009bdfa0
+??_GCInputTypeBase@@UAEPAXI@Z	same code	2	004455d0 00447ab0
+??_GCMovableResource@@UAEPAXI@Z	same code	2	009d5110 00bdf720
+??_GCStringAndCageBase@@UAEPAXI@Z	same code	2	0069e6b0 008734c0
+?Clear@CScopedMemoryHandle@@QAEXXZ	same code	2	00a03870 00a8d190
+?Increment@CRetailTreeIterator@@QAEAAU1@XZ	same code	2	0050f850 007ab8a0
+?Init@T@@QAEPAU1@H@Z	same code	2	008ac5a0 00cd2d28
+?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z	same code	2	00cba190 00cba1f0
+?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ	same code	2	00a0a550 00a0a610
+?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	same code	2	00a0d530 00a0d5f0
+?SetAsSubString@CCharString@@QAEXPBDJ@Z	same code	2	0099ef40 009a0880
+?_Fill_n_v12@@YIPAUV12@@PAU1@IPBU1@@Z	same code	2	00466f54 00467445
+?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	same code	2	0041c7e0 00ad01f0
+?clear@CRetailList_CountedPointer@@QAEXXZ	same code	2	005356a0 007a3910
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	same code	2	00a96ae0 00abea40
+?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	same code	2	00a4a8c0 00a4ab10
+@CCountedPtr_assign@12	same code	2	0069c380 00764400
+@DeleteIfSet@4	same code	2	0044ac20 00991e10
+@ilog@4	same code	2	00c9fe70 00ca1790

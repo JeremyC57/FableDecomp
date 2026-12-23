@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10.cpp
++++ b/rebuild/src/compiled/00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10.cpp
+@@ -21,6 +21,7 @@
+ class CVertexShaderInput : public CBaseClass { public:
+     SVertexShaderInputState m_state;            // +0x04
+     CVertexShaderInput();
++    public: virtual ~CVertexShaderInput();   // its own function in retail
+ };
+ 
+ CVertexShaderInput::CVertexShaderInput()

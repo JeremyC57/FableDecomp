@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp
++++ b/rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp
+@@ -522,6 +522,7 @@
+     long                         MouseOverlayGraphic;                        // +0xab0
+     virtual void v00();
+     CPlayerGuiDef();
++    public: virtual ~CPlayerGuiDef();   // its own function in retail
+ };
+ 
+ CPlayerGuiDef::CPlayerGuiDef()

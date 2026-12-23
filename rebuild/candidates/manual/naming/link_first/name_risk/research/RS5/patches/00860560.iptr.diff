@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskTorch_AssignCreatureToTask_00860560.cpp
+@@ -12,7 +12,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -20,8 +19,10 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -33,7 +34,7 @@
+ 
+ void CVillageTaskTorch::AssignCreatureToTask(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<const CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file

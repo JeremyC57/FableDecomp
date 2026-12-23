@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Initialise_00902233.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Initialise_00902233.cpp
+@@ -25,7 +25,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     void* m_pItem;                          // +4
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -33,10 +32,12 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x01231C4C
++class CThingPlayerCreature;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThingPlayerCreature> : public CBaseIntelligentPointer { public:    // vtable 0x01231C4C
+     // __forceinline: under optimize("s") VC7.1 otherwise calls these small inline members out of line
+     FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointer<CThingPlayerCreature>& operator=(const CIntelligentPointer<CThingPlayerCreature>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ class CAIStateGroupBase { public:
+@@ -49,7 +50,7 @@
+     void* m_pWarningSource;                 // +0x14
+     long m_frameWarned;                     // +0x18
+     long m_lastWarningId;                   // +0x1c
+-    CIntelligentPointer PPlayer;            // +0x20 CIntelligentPointer<CThingPlayerCreature>
++    CIntelligentPointer<CThingPlayerCreature> PPlayer;            // +0x20 CIntelligentPointer<CThingPlayerCreature>
+     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority, const CCharString& name);
+ };
+ 

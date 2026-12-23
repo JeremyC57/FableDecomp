@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/cd/CIVCountedPointerN3DPrimitiveCTriangleList_Attach_00cd23da.cpp
++++ b/rebuild/src/compiled/00/cd/CIVCountedPointerN3DPrimitiveCTriangleList_Attach_00cd23da.cpp
+@@ -1,11 +1,11 @@
+-// CIVCountedPointer<N3DPrimitive::CTriangleList>::Attach(N3DPrimitive::CTriangleList* p) -- releases the held object, then takes p without adding a reference
+-// Leaf: Attach@?$CIVCountedPointer
++// CIVCountedPointer<N3DPrimitive::CTriangleList>::Attach_00cd23da(N3DPrimitive::CTriangleList* p) -- releases the held object, then takes p without adding a reference
++// Leaf: ?Attach_00cd23da@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD23DA, 32 bytes, `ret 4`; no code references (an unreferenced
+-// instantiation). Byte-identical to the landed CIVCountedPointer<T>::Attach 0x0042FC66 and to 0x00655230; this model is the
++// instantiation). Byte-identical to the landed CIVCountedPointer<T>::Attach_00cd23da 0x0042FC66 and to 0x00655230; this model is the
+ // landed one. The catalog label std::_Dest_val<allocator<CIVCountedPointer<...>>> is propagated: _Dest_val takes the
+ // allocator and pointer as arguments, this is a thiscall on the pointer object itself (the pointee type is not
+ // recoverable from the bytes; CTriangleList is the label's). Body: `if (Object) { Object->Release(); Object = 0; }`
+-// (IVRefCount +4, slot 1 on zero) then `Object = p` with no add-ref. The name Attach is behavioural (no Ego_r.pdb match).
++// (IVRefCount +4, slot 1 on zero) then `Object = p` with no add-ref. The name Attach_00cd23da is behavioural (no Ego_r.pdb match).
+ // Opt: size TU (`and dword ptr [esi],0`) -- `#pragma optimize("s", on)`.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+@@ -19,7 +19,7 @@
+ template <class T> class CIVCountedPointer {
+ public:
+     T* Object;
+-    void Attach(T* p)
++    void Attach_00cd23da(T* p)
+     {
+         if (Object) {
+             Object->Release();

@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/c2/unattributed_CLineCountedMemoryDataOutputStream00c2be10dtor_00c2be10.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CLineCountedMemoryDataOutputStream00c2be10dtor_00c2be10.cpp
+@@ -23,7 +23,11 @@
+ #define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+ #include "libpk/PKCTRRedblackTree.h"
+ 
+-struct CContainerA_00c2be10 : CContainerBase_00c2be10 {   // vtable 0x012B45E8
++struct CVtable_012b4558 : CContainerBase_00c2be10 {   // the typed list below CContainerA_00c2be10
++    virtual void v00();
++    ~CVtable_012b4558() { }
++};
++struct CContainerA_00c2be10 : CVtable_012b4558 {   // vtable 0x012B45E8
+     PKCTRRedblackTree m_map;                   // +8
+     ~CContainerA_00c2be10() { }
+ };

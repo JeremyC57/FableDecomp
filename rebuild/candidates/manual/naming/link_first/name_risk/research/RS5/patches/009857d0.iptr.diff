@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_HeroTitleAtHeroUpdate_009857d0.cpp
++++ b/rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_HeroTitleAtHeroUpdate_009857d0.cpp
+@@ -42,14 +42,19 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointer<const CThing>
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++class CThing;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<const CThing>
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {       // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:       // CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -69,8 +74,8 @@
+     unsigned char Priority;                     // +0x11
+     unsigned char Enabled;                      // +0x12
+     unsigned char _pad_0x13;
+-    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker,
+-        CIntelligentPointerConstThing target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
++    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,
++        CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
+ };
+ 
+ #pragma pack(push, 1)

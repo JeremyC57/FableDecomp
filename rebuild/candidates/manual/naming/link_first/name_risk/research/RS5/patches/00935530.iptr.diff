@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionFaceHero_Cleanup_00935530.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionFaceHero_Cleanup_00935530.cpp
+@@ -13,7 +13,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     void* m_pItem;                          // +4
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -21,9 +20,11 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x01237F14
++class CThingPlayerCreature;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThingPlayerCreature> : public CBaseIntelligentPointer { public:    // vtable 0x01237F14
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++    CIntelligentPointer<const CThingPlayerCreature>& operator=(const CIntelligentPointer<const CThingPlayerCreature>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ class CAIStateGroupBase { public:
+@@ -32,7 +33,7 @@
+ };
+ 
+ struct CAIStateGroup_MinionFaceHero : CAIStateGroupBase {
+-    CIntelligentPointer PHero;              // +0x14 CIntelligentPointer<CThingPlayerCreature>
++    CIntelligentPointer<const CThingPlayerCreature> PHero;              // +0x14 CIntelligentPointer<CThingPlayerCreature>
+     long m_frameCleanedUp;                  // +0x1c
+     virtual void Cleanup();
+ };

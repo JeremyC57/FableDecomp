@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb00.cpp
++++ b/rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb00.cpp
+@@ -68,6 +68,7 @@
+     CTimingEventMultimap TimingEvents;                  // +0x20
+     C3DAnimationStats();
+     virtual void v00();
++    public: virtual ~C3DAnimationStats();   // its own function in retail
+ };
+ #pragma pack(pop)
+ 

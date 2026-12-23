@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatRing_Reset_006e8b60.cpp
+@@ -14,7 +14,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -22,11 +21,16 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    virtual void v00();
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // vtable 0x0123E7D8
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -34,7 +38,7 @@
+     bool Blocked;                          // +0x00
+     C3DVector Prong;                       // +0x04
+     long ProngBlockageTimer;               // +0x10
+-    CIntelligentPointer POccupier;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> POccupier;         // +0x14
+ };
+ 
+ struct CCombatRing {
+@@ -52,5 +56,5 @@
+ {
+     RingThickness = 0.0f;
+     for (CProng* prong = Prongs_first; prong != Prongs_last; ++prong)
+-        prong->POccupier = CIntelligentPointer(0);
++        prong->POccupier = CIntelligentPointer<CThingCreatureBase>(0);
+ }
+\ No newline at end of file

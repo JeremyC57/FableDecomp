@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
++++ b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
+@@ -25,17 +25,18 @@
+ #include "engine/CThing.h"
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     const CThing* PItem;                        // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+     void SetPItem(CBaseObject* item);          // 0x00A01B90
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-typedef CIntelligentPointerConstThing CPtr;
++typedef CIntelligentPointer<const CThing> CPtr;
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ CPtr* __fastcall find(CPtr* first, CPtr* last, const CPtr& value, const random_access_iterator_tag& tag);   // 0x007379D0
+ CPtr* __fastcall remove_copy(CPtr* first, CPtr* last, CPtr* result, const CPtr& value);                  // 0x00737AD0

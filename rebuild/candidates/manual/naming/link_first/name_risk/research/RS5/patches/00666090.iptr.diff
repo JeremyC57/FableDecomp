@@ -1,0 +1,55 @@
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_CThingCreatureBase_00666090.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_CThingCreatureBase_00666090.cpp
+@@ -25,14 +25,19 @@
+ //   16-byte self-linked header node; the flag bits are body assignments merged into whole-byte stores.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CThingPointer : CBaseIntelligentPointer {            // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CThingPointer() { }
++class CThing;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:            // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
+ };
+-struct CCreaturePointer : CBaseIntelligentPointer {         // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CCreaturePointer() { }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:         // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+ 
+@@ -42,7 +47,7 @@
+     CThingPhysical(unsigned long type);                  // 0x005296B0
+ };
+ class CThingGameObject : public CThingPhysical { public:      // vtable 0x01244F7C
+-    CThingPointer PThingStandingOn;             // +0xc0
++    CIntelligentPointer<CThing> PThingStandingOn;             // +0xc0
+     unsigned char m_gameObjectFlags;            // +0xc8 (bitfield group, not initialised here)
+     unsigned char _padc9[7];
+     virtual void v00();
+@@ -104,7 +109,7 @@
+     CCreatureDefPointer    PDef;                          // +0xe0
+     long                   ShotAccuracyPercentage;        // +0xe4
+     C3DVector              InitialPos;                    // +0xe8
+-    CCreaturePointer       PLastAttackedByCreature;       // +0xf4
++    CIntelligentPointer<CThingCreatureBase>       PLastAttackedByCreature;       // +0xf4
+     unsigned long          WFLastAttackedByCreature;      // +0xfc
+     CActionPointer         PCurrentAction;                // +0x100
+     CActionList            PQueuedActions;                // +0x108
+@@ -118,7 +123,7 @@
+     long                   PreviousActionHandednessWF;    // +0x13c
+     CReorienterPointer     BodyReorienter;                // +0x140
+     CPrimitiveHandleVector CombatDebugGraphics;           // +0x144
+-    CThingPointer          PItemToUnsheatheAfterCutscene; // +0x150
++    CIntelligentPointer<CThing>          PItemToUnsheatheAfterCutscene; // +0x150
+     char*                  DebugText;                     // +0x158
+     bool CurrentlyFrameUpdating : 1;                      // +0x15c
+     bool Blinking : 1;

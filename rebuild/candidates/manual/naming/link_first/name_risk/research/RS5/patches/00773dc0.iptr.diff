@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_AddShopper_00773dc0.cpp
+@@ -8,7 +8,6 @@
+ class CThing;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -16,17 +15,22 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer(const CIntelligentPointer<CThingCreatureBase>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CThingCreatureBase;
+ 
+ struct CShopperList {
+-    void PushBack(const CIntelligentPointer& shopper);   // 0x0074DA40
++    void PushBack(const CIntelligentPointer<CThingCreatureBase>& shopper);   // 0x0074DA40
+ };
+ 
+ class CTCShop { public:
+@@ -39,7 +43,7 @@
+ void CTCShop::AddShopper(CThingCreatureBase* shopper)
+ {
+     RemoveShopper(shopper);
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)shopper);
+     m_shoppers.PushBack(pointer);
+ }
+\ No newline at end of file

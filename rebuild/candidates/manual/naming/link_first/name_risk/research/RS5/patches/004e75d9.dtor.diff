@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4e/CTCHitLocations_CTCHitLocations_004e75d9.cpp
++++ b/rebuild/src/compiled/00/4e/CTCHitLocations_CTCHitLocations_004e75d9.cpp
+@@ -42,6 +42,7 @@
+     float                   BoundingSphereRadius;          // +0x2c
+     bool                    CachedBoundingSphere;          // +0x30
+     CTCHitLocations(CThing& parent);
++    public: virtual ~CTCHitLocations();   // its own function in retail
+ };
+ 
+ CTCHitLocations::CTCHitLocations(CThing& parent)

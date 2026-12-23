@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_FinishAction_008c91e0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_FinishAction_008c91e0.cpp
+@@ -29,7 +29,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                            // +4
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+@@ -37,8 +36,10 @@
+     void SetPItem(CBaseObject*a0);                // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -90,7 +91,7 @@
+     PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(PCreature.GetPItem()))));
+     if (IS_THING_ALIVE(PStuckThing)) {
+         ((CThing*)PStuckThing.GetPItem())->Kill(true);
+-        CIntelligentPointer none;
++        CIntelligentPointer<CThing> none;
+         none.SetPItem(0);
+         PStuckThing.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+     }

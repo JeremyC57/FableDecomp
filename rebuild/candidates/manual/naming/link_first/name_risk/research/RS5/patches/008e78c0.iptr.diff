@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_008e78c0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeBriarRoseConcentrate_CModeBriarRoseConcentrate_008e78c0.cpp
+@@ -58,14 +58,17 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
+ };
+ 
+ template <class T> struct CAllocator {     // STLport allocator<T>: empty
+@@ -101,12 +104,12 @@
+ class CModeBriarRoseConcentrate : public CModeStandBase { public:   // vtable 0x01268548
+     CAnimFilterOfGroup                  Filter;       // +0x68
+     long                                Timer;        // +0x74
+-    CIntelligentPointerCreature         PTarget;      // +0x78
+-    CVector<CIntelligentPointerThing>   Imposters;    // +0x80
++    CIntelligentPointer<CThingCreatureBase>         PTarget;      // +0x78
++    CVector<CIntelligentPointer<CThing> >   Imposters;    // +0x80
+     bool                                Imposter;     // +0x8c
+     CDefPointer<const CBriarRoseDef>    PDef;         // +0x90
+-    CIntelligentPointerThing            PBodyEffect;  // +0x94
+-    CIntelligentPointerThing            PSwordEffect; // +0x9c
++    CIntelligentPointer<CThing>            PBodyEffect;  // +0x94
++    CIntelligentPointer<CThing>            PSwordEffect; // +0x9c
+     virtual void v00();
+     CModeBriarRoseConcentrate(CThing& thing, CThingCreatureBase& target, bool imposter);
+ };

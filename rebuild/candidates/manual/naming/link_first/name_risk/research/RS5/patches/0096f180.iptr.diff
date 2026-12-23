@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp
+@@ -54,18 +54,18 @@
+ };
+ 
+ struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointerCtor();              // 0x00A01B10
+     CThing* GetPItem() const;                   // 0x00A01B50
+     void SetPItem(CThing* item);                // 0x00A01B90
+-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
++    virtual ~CBaseIntelligentPointerCtor();             // 0x00A01C10
+ };
+ 
+ // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* const& item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointerCtor { public:
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* const& item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
++    FABLE_FORCEINLINE CIntelligentPointer<const CThing>& operator=(const CIntelligentPointer<const CThing>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ 
+ class C2DBoxI { public: long MinX, MinY, MaxX, MaxY; };
+@@ -88,7 +88,7 @@
+ 
+ struct CAIStateGroup_MinionBehaviourSad : CAIStateGroupBase {
+     unsigned char _pad_0x14[0x20];              // +0x14..+0x33
+-    CIntelligentPointerThing PDeadSpouse;       // +0x34
++    CIntelligentPointer<const CThing> PDeadSpouse;       // +0x34
+     private:
+     bool FoundDeadSpouse();
+     public:

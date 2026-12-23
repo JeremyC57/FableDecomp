@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillEnflameSpell_FinishAction_008ba3c0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillEnflameSpell_FinishAction_008ba3c0.cpp
+@@ -71,15 +71,15 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                                  // +4
+     CBaseIntelligentPointer();                        // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
+     CBaseObject* GetPItem() const;                         // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                      // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+     operator CThing*() const { return ((CThing*)GetPItem()); }
+ };
+@@ -143,7 +143,7 @@
+ void CCreatureAction_CastWillEnflameSpell::FinishAction()
+ {
+     CCombatActionBase::FinishAction();
+-    CIntelligentPointer item;
++    CIntelligentPointer<CThing> item;
+     item.SetPItem((CBaseObject*)(((CThing*)PItemRemoved.GetPItem())));
+     if (IS_THING_ALIVE(item)) {
+         CTCCarrying* carrying;

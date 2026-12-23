@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp
+@@ -21,22 +21,27 @@
+     ~CNode_00c47340();
+ };
+ 
+-struct CRoot_00c47340 {                    // the root owns the vptr and the node pointer
++struct CTypedListBase {                    // the root owns the vptr and the node pointer
+     virtual void v00();
+     CNode_00c47340* m_pNode;               // +4
+-    CRoot_00c47340(CNode_00c47340* node) : m_pNode(node) { }
+-    ~CRoot_00c47340() { }
++    CTypedListBase(CNode_00c47340* node) : m_pNode(node) { }
++    ~CTypedListBase() { }
+ };
+ 
+-struct CContainerA_00c47340 : CRoot_00c47340 {   // vtable 0x012B7F88
++struct CVtable_012b7f40 : CTypedListBase {   // the typed list below CContainerB_00c47340
++    CVtable_012b7f40(CNode_00c47340* node) : CTypedListBase(node) { }
++    virtual void v00();
++    ~CVtable_012b7f40() { }
++};
++struct CContainerA_00c47340 : CTypedListBase {   // vtable 0x012B7F88
+     CNode_00c47340 m_node;                 // +8
+-    CContainerA_00c47340() : CRoot_00c47340(&m_node), m_node(0) { }
++    CContainerA_00c47340() : CTypedListBase(&m_node), m_node(0) { }
+     ~CContainerA_00c47340() { }
+ };
+ 
+-struct CContainerB_00c47340 : CRoot_00c47340 {   // vtable 0x012B7FD0
++struct CContainerB_00c47340 : CVtable_012b7f40 {   // vtable 0x012B7FD0
+     CNode_00c47340 m_node;                 // +8
+-    CContainerB_00c47340() : CRoot_00c47340(&m_node), m_node(0) { }
++    CContainerB_00c47340() : CVtable_012b7f40(&m_node), m_node(0) { }
+     ~CContainerB_00c47340() { }
+ };
+ 

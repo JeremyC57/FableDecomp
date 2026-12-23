@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CHeroStatsDef_CHeroStatsDef_004560e1.cpp
++++ b/rebuild/src/compiled/00/45/CHeroStatsDef_CHeroStatsDef_004560e1.cpp
+@@ -80,6 +80,7 @@
+     CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+     virtual void v00();
+     CHeroStatsDef();
++    public: virtual ~CHeroStatsDef();   // its own function in retail
+ };
+ 
+ CHeroStatsDef::CHeroStatsDef()

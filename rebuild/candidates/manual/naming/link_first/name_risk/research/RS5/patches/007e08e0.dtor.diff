@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_CTCHeroSpecialMovement_007e08e0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_CTCHeroSpecialMovement_007e08e0.cpp
+@@ -18,6 +18,7 @@
+     long  m_target;                                // +0x14
+     SZeroWord_007e08e0 m_timer;                    // +0x18 (a member object: its inline constructor runs after the vtable store)
+     CTCHeroSpecialMovement(CThing& owner);
++    public: virtual ~CTCHeroSpecialMovement();   // its own function in retail
+ };
+ 
+ CTCHeroSpecialMovement::CTCHeroSpecialMovement(CThing& owner)

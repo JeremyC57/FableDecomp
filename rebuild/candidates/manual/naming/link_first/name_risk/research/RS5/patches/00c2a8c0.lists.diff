@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp
+@@ -9,17 +9,32 @@
+     ~CNode_00c2a8c0();                         // 0x00C19250
+ };
+ 
+-struct CRoot_00c2a8c0 {                    // vtable 0x012B1AB0
++struct CTypedListBase {                    // vtable 0x012B1AB0
+     virtual void v00();
+     CNode_00c2a8c0* m_pNode;                   // +4
+-    CRoot_00c2a8c0(CNode_00c2a8c0* node) : m_pNode(node) { }
+-    ~CRoot_00c2a8c0() { }
++    CTypedListBase(CNode_00c2a8c0* node) : m_pNode(node) { }
++    ~CTypedListBase() { }
+ };
+ 
+-struct CContainerA_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerA_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerA_00c2a8c0() { } };   // vtable 0x012B4460, +8
+-struct CContainerB_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerB_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerB_00c2a8c0() { } };   // vtable 0x012B4268, +0x38
+-struct CContainerC_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerC_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerC_00c2a8c0() { } };   // vtable 0x012B42B0, +0x68
+-struct CContainerD_00c2a8c0 : CRoot_00c2a8c0 { CNode_00c2a8c0 m_node; CContainerD_00c2a8c0() : CRoot_00c2a8c0(&m_node), m_node(0) { } ~CContainerD_00c2a8c0() { } };   // vtable 0x012B42F8, +0x98
++struct CVtable_012b4388 : CTypedListBase {   // the typed list below CContainerB_00c2a8c0
++    CVtable_012b4388(CNode_00c2a8c0* node) : CTypedListBase(node) { }
++    virtual void v00();
++    ~CVtable_012b4388() { }
++};
++struct CVtable_012b43d0 : CTypedListBase {   // the typed list below CContainerC_00c2a8c0
++    CVtable_012b43d0(CNode_00c2a8c0* node) : CTypedListBase(node) { }
++    virtual void v00();
++    ~CVtable_012b43d0() { }
++};
++struct CVtable_012b4418 : CTypedListBase {   // the typed list below CContainerD_00c2a8c0
++    CVtable_012b4418(CNode_00c2a8c0* node) : CTypedListBase(node) { }
++    virtual void v00();
++    ~CVtable_012b4418() { }
++};
++struct CContainerA_00c2a8c0 : CTypedListBase { CNode_00c2a8c0 m_node; CContainerA_00c2a8c0() : CTypedListBase(&m_node), m_node(0) { } ~CContainerA_00c2a8c0() { } };   // vtable 0x012B4460, +8
++struct CContainerB_00c2a8c0 : CVtable_012b4388 { CNode_00c2a8c0 m_node; CContainerB_00c2a8c0() : CVtable_012b4388(&m_node), m_node(0) { } ~CContainerB_00c2a8c0() { } };   // vtable 0x012B4268, +0x38
++struct CContainerC_00c2a8c0 : CVtable_012b43d0 { CNode_00c2a8c0 m_node; CContainerC_00c2a8c0() : CVtable_012b43d0(&m_node), m_node(0) { } ~CContainerC_00c2a8c0() { } };   // vtable 0x012B42B0, +0x68
++struct CContainerD_00c2a8c0 : CVtable_012b4418 { CNode_00c2a8c0 m_node; CContainerD_00c2a8c0() : CVtable_012b4418(&m_node), m_node(0) { } ~CContainerD_00c2a8c0() { } };   // vtable 0x012B42F8, +0x98
+ 
+ struct CTCDPhysicalObstruction_00c2a8c0 {
+     void* m_pOwner;                        // +0

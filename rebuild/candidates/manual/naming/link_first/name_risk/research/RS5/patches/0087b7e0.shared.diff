@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp
++++ b/rebuild/src/compiled/00/87/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_0087b7e0.cpp
+@@ -1,12 +1,12 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 1, store this in *out and return true
+-// Leaf: GetPointType
++// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedDolly>(CTCCameraPointFixedDolly** out) -- typed downcast query: if the virtual point-type id is 1, store this in *out and return true
++// Leaf: ??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z
+ //
+ // Retail 0x0087B7E0, 31 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
+ // template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
+ // compared with the instantiation's type id (1 here), then `*out = this ; return true` or
+ // `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
+ // across the virtual call, so it is reused for the store. The manifest label names the
+-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 1 is what this
++// CTCCameraPointFixedDolly instantiation on every byte-identical twin; the type id 1 is what this
+ // body actually tests (the label is propagated, the T is not proven). With id 1, eax already holds
+ // 1 on the taken branch, so VC7.1 writes the `true` result as `mov al,al` (same source, no `mov al,1`).
+ // No callees except the virtual slot.
+@@ -23,21 +23,21 @@
+     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+     virtual long GetPointTypeID() const;            // slot 28 (+0x70)
+ 
+-    template <class T> bool GetPointType(T** out)
++    template <class T> bool GetPointType(const T** out) const
+     {
+         if (GetPointTypeID() == T::POINT_TYPE_ID)
+         {
+-            *out = static_cast<T*>(this);
++            *out = static_cast<const T*>(this);
+             return true;
+         }
+         return false;
+     }
+ };
+ 
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
++class CTCCameraPointFixedDolly : public CTCCameraPointDefinitionBase
+ {
+ public:
+     enum { POINT_TYPE_ID = 1 };
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedDolly>(const CTCCameraPointFixedDolly**) const;
+\ No newline at end of file

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBankEntry_CStreamingFontDataBankEntry_00a5f110.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBankEntry_CStreamingFontDataBankEntry_00a5f110.cpp
+@@ -21,6 +21,7 @@
+     long m_b;                                      // +0x10
+     long m_a;                                      // +0x14
+     CStreamingFontDataBankEntry(long a, long b, long c);
++    public: virtual ~CStreamingFontDataBankEntry();   // its own function in retail
+ };
+ 
+ CStreamingFontDataBankEntry::CStreamingFontDataBankEntry(long a, long b, long c)

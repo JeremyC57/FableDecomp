@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupRockTroll_IsRunnable_0094dac0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupRockTroll_IsRunnable_0094dac0.cpp
+@@ -216,14 +216,18 @@
+ class CThingPhysical : public CThing { public:
+     const C3DVector& PeekPos() const;      // 0x006A4D00 (the +0x60 physics sub-object's position)
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CAIStateGroup_TrollBase : CAIStateGroupBase {
+-    CIntelligentPointerCreature PEnemy;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x14
+     long EnemyKnockDownFrame;                   // +0x1c
+     long ShotCounter;                           // +0x20
+     float TROLL_MAX_THROWING_DISTANCE;          // +0x24
+@@ -248,7 +252,7 @@
+         delta.x = creaturePos.x - enemyPos.x;
+         delta.y = creaturePos.y - enemyPos.y;
+         if (delta.GetLength() < TROLL_MAX_THROWING_DISTANCE) {
+-            PEnemy = CIntelligentPointerCreature(enemy);
++            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+             EnemyKnockDownFrame = GetWorld().GetFrame();
+             return true;
+         }

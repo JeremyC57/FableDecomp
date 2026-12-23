@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp
++++ b/rebuild/src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp
+@@ -23,9 +23,10 @@
+     CBaseObject* GetPItem() const;              // 0x00A01B50
+     void SetPItem(CBaseObject* item);           // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing const>, vtable 0x01237F1C
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing const>, vtable 0x01237F1C
+     CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
++    CIntelligentPointer<const CThing>& operator=(const CIntelligentPointer<const CThing>& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
+ };
+ #include "engine/CCountedPointer.h"
+ template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
+@@ -44,7 +45,7 @@
+     CThing*   ParentThing;                      // +0x04
+     bool      ToBeRemoved;                      // +0x08
+     bool      IsInGlobalUpdateTCs;              // +0x09
+-    CIntelligentPointer PerceivedThing;         // +0x0c
++    CIntelligentPointer<const CThing> PerceivedThing;         // +0x0c
+     float     DistanceFromPerceivedThingSquared;// +0x14
+     float     AwarenessTimer;                   // +0x18
+     long      FramesSinceDirectlyPerceivedThing;// +0x1c
+@@ -81,7 +82,7 @@
+ void CTCPerceiveThing::SetPerceivedThing(const CThing* thing)
+ {
+     {
+-        CIntelligentPointer newThing(thing);
++        CIntelligentPointer<const CThing> newThing(thing);
+         PerceivedThing = newThing;
+     }
+     UpdateDrawPerceivers();

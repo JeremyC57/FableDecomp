@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_CTCHeroMorph_0071e180.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_CTCHeroMorph_0071e180.cpp
+@@ -102,6 +102,7 @@
+     float         Tan;                               // +0x5C
+     bool          Teenager;                          // +0x60
+     CTCHeroMorph(CThing& thing);
++    public: virtual ~CTCHeroMorph();   // its own function in retail
+ };
+ 
+ CTCHeroMorph::CTCHeroMorph(CThing& thing)

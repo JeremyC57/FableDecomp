@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c37980_00c37980.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c37980_00c37980.cpp
+@@ -4,7 +4,7 @@
+ struct T {
+     char pad[0x20];
+     char field;
+-    char Get(int a0);
++    char GetByteMember_00c37980(int a0);
+ };
+ #pragma pack(pop)
+-char T::Get(int a0) { return this->field; }
+\ No newline at end of file
++char T::GetByteMember_00c37980(int a0) { return this->field; }
+\ No newline at end of file

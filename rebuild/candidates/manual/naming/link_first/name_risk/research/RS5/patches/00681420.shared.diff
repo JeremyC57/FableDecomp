@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/68/CGuiVarTransferBool_TransferToGui_00681420.cpp
++++ b/rebuild/src/compiled/00/68/CGuiVarTransferBool_TransferToGui_00681420.cpp
+@@ -1,20 +1,13 @@
+-// CGuiVarTransferBool::TransferToGui @ 0x00681420
+-// Leaf: TransferToGui
++// CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long > >::Sort()
++// Leaf: ?Sort@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00681420
++// Name: the landed Update 00681440 calls the same sort; the sort it calls works on elements of that size; FableWin instance (one PDB set).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/EReactionSpeechType.h"
++#include "engine/CVectorMap.h"
+ 
+-class CGuiVarTransferBool
+-{ public:
+-    void*         field0;   // +0x00 -> ecx to helper
+-    void*         field4;   // +0x04 -> edx to helper
+-    int           field8;   // +0x08
+-    bool          valueC;   // +0x0c bool value pushed
+-    unsigned char valueD;   // +0x0d cleared to 0
+-};
+-
+-// helper @ 0x6813a0, __fastcall(ecx=field0, edx=field4, stack: bool value)
+-extern void __fastcall guivar_bool_helper(void* self, void* edx, bool value);
+-
+-void __fastcall TransferToGui(CGuiVarTransferBool* self)
+-{
+-    guivar_bool_helper(self->field0, self->field4, self->valueC);
+-    self->valueD = 0;
+-}
+\ No newline at end of file
++template void CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long > >::Sort();
+\ No newline at end of file

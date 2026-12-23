@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWithBuilding0094d480_Cleanup_0094d480.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWithBuilding0094d480_Cleanup_0094d480.cpp
+@@ -12,7 +12,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     CBaseObject* GetPItem() const;                   // 0x00A01B50
+@@ -20,14 +19,19 @@
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7E0
++class CThingAICreature;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer { public:    // vtable 0x0123E7E0
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++    CIntelligentPointer<CThingAICreature>& operator=(const CIntelligentPointer<CThingAICreature>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CAIStateGroupWithBuilding_0094d480 {
+     unsigned char _pad[0xd0];                  // vtable, CAIStateGroupBase members, earlier state
+-    CIntelligentPointer PBuilding;              // +0xd0
++    CIntelligentPointer<CThingAICreature> PBuilding;              // +0xd0
+     void Cleanup();
+ };
+ 

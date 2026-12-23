@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_IsRunnable_0095b5a0.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_IsRunnable_0095b5a0.cpp
+@@ -163,14 +163,17 @@
+     void RegisterCombatant(CThingCreatureBase& creature, CThingCreatureBase& target, bool notify);
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
+-    CIntelligentPointerCreature PTargetThing;   // +0x14
++    CIntelligentPointer<CThingCreatureBase> PTargetThing;   // +0x14
+     protected:
+     void SetupArena();
+     public:
+@@ -186,7 +189,7 @@
+     if (!enemy)
+         enemy = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+     if (enemy) {
+-        PTargetThing = CIntelligentPointerCreature(enemy);
++        PTargetThing = CIntelligentPointer<CThingCreatureBase>(enemy);
+         CThing* creature = PBrain->PCreature;
+         CCombatManager* manager = GetWorld().CombatManager;
+         manager->RegisterCombatant(*(CThingCreatureBase*)creature, *(CThingCreatureBase*)(((CThing*)PTargetThing.GetPItem())), true);

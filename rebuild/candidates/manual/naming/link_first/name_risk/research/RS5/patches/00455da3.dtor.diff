@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CCombatTypeDef_CCombatTypeDef_00455da3.cpp
++++ b/rebuild/src/compiled/00/45/CCombatTypeDef_CCombatTypeDef_00455da3.cpp
+@@ -66,6 +66,7 @@
+     float                                   RearLimit;                             // +0x7C
+     float                                   PreferredCombatDistance;               // +0x80
+     std::map<ECombatCreatureType, long>     AttackPatterns;                        // +0x84
++    public: virtual ~CCombatTypeDef();   // its own function in retail
+ };
+ CCombatTypeDef::CCombatTypeDef()
+ {

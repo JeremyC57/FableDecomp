@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
++++ b/rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp
+@@ -42,16 +42,20 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     void* m_pItem;                               // +4
+     CBaseIntelligentPointer();                   // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+     CBaseObject* GetPItem() const;                    // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(const CIntelligentPointer<CThingCreatureBase>& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -88,10 +92,10 @@
+     long                    m_OnhitEveryFrame;   // +0x6c
+     long                    m_nFrameCount;       // +0x70
+     CSpecialAbilitiesLightningSpellDef* PDef;    // +0x74 CDefPointer
+-    void Deactivate(CIntelligentPointer player);
++    void Deactivate(CIntelligentPointer<CThingCreatureBase> player);
+ };
+ 
+-void CLightningBeam::Deactivate(CIntelligentPointer player)
++void CLightningBeam::Deactivate(CIntelligentPointer<CThingCreatureBase> player)
+ {
+     if (m_lsState == 3 || m_lsState == 2 || m_lsState == 1) {
+         m_vDestination = m_vEndPos;

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
++++ b/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
+@@ -1,4 +1,4 @@
+-// _Cons_val for std::pair<CWideString const, float>
++// ConstructPairCopy_0086aaf0 for std::pair<CWideString const, float>
+ // __fastcall: ecx = dest pair*, edx = source pair*
+ typedef unsigned int size_t_;
+ inline void* operator new(size_t_, void* p) { return p; }
+@@ -14,7 +14,7 @@
+ };
+ 
+ // Free __fastcall: ecx = _Ptr (dest), edx = _Val (source).
+-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
++void __fastcall ConstructPairCopy_0086aaf0(WPair* _Ptr, WPair* _Val)
+ {
+     if (_Ptr != 0) {
+         new (_Ptr) CWideString(_Val->first);

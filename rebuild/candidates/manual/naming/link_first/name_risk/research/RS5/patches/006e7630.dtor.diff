@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7630.cpp
++++ b/rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovie_CScriptGameResourceObjectMovie_006e7630.cpp
+@@ -47,6 +47,7 @@
+     CGameScriptInterface* ScriptInterface;     // +0x10
+     bool                  SetConversationInputProcess;   // +0x14
+     CScriptGameResourceObjectMovie(CGameScriptInterface* scriptInterface, bool setConversationInputProcess);
++    public: virtual ~CScriptGameResourceObjectMovie();   // its own function in retail
+ };
+ 
+ CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface* scriptInterface, bool setConversationInputProcess)

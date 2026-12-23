@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorph_C3DSkeletalMorph_00a44e80.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorph_C3DSkeletalMorph_00a44e80.cpp
+@@ -33,6 +33,7 @@
+     CArray          MorphParameters;       // +0x4
+     CCountedPointer CombinedMorph;         // +0x10
+     C3DSkeletalMorph();
++    public: virtual ~C3DSkeletalMorph();   // its own function in retail
+ };
+ 
+ C3DSkeletalMorph::C3DSkeletalMorph()

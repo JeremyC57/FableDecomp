@@ -1,0 +1,29 @@
+group	method	closes	edits	files_touched	rows_to_recompile_with_uses	risk	claims	must_come_first
+done at HEAD	auto_respell	6	6	3	3	none	B-claim 1	
+class of the table	auto_respell	6	2	2	4	name only	free 2	closes C21 C26 C33 only together
+NE4: class of the table	auto_respell	3	1	1	21	name only	NE4 1	closes C21 C26 C33 only together
+libpk visitors	auto_respell	26	11	11	11	a base class with inline destructor is added: 13 of 13 equal; a base without an inline constructor changes bytes under auto_inline(off)	free 11	
+NE4: libpk visitors	auto_respell	4	2	2	2	a base class with inline destructor is added: 13 of 13 equal; a base without an inline constructor changes bytes under auto_inline(off)	NE4 2	
+libpk typed lists	auto_respell	24	9	9	9	one class level is added: 14 of 14 equal	free 9	the D1 rows of 0x00C2xxxx (retail destructors), whose new names the patches use
+NE4: libpk typed lists	auto_respell	5	5	5	5	one class level is added: 14 of 14 equal	NE4 5	the D1 rows of 0x00C2xxxx (retail destructors), whose new names the patches use
+variables: thin rows	auto_respell	51	62	62	62	the row is compiled with the owner's flags; an owner edit regrades its includers; the owner needs a full Leaf line (s_unit_check)	free 61 B-claim 1	
+own destructors	auto_respell	87	130	130	130	the class model gets one declaration; the pick-any deleting destructors call another function: 130 of 130 rows and 134 of 136 copies equal	free 129 B-list 1	rows that get the called name: 00456FD8, 00458A4F (B), 004E3C6E, 00781CE0, 0077EE70, 0066A4F0
+link-only names	auto_respell	26	65	65	69	name only	free 64 B-list 1	
+retail destructors	auto_respell	52	138	138	302	real STLport templates replace stand-in classes; 91 of 100 tree rows equal. The uses in USES.tsv must change in the same kit	B-list 14 free 120 B-claim 4	USES.tsv rows of the same address in the same kit
+NE4: retail destructors	auto_respell	9	22	22	80	real STLport templates replace stand-in classes; 91 of 100 tree rows equal. The uses in USES.tsv must change in the same kit	NE4 22	USES.tsv rows of the same address in the same kit
+typed names	auto_respell	9	47	47	48	template bodies from the shared headers; hand rows: inline budget and register order	free 47	
+deleting destructors	auto_respell	6	116	116	175	the row changes its own identifier; equal. 28-byte forms need #pragma optimize("s",on)	free 101 B-claim 15	retail destructors of the same class
+NE4: deleting destructors	auto_respell	1	22	22	27	the row changes its own identifier; equal. 28-byte forms need #pragma optimize("s",on)	NE4 22	retail destructors of the same class
+pointer tables	auto_respell	29	244	244	250	none seen: 244 of 244 rows equal after the edit; tables and pointer copies change name only	free 232 B-claim 12	
+companion names	hand	0	9	9	38	name only; USES in the same kit	free 9	same kit as the rows that call them (retail destructors, typed names)
+retail destructors	hand	17	31	31	39	real STLport templates replace stand-in classes; 91 of 100 tree rows equal. The uses in USES.tsv must change in the same kit	free 23 B-list 4 B-claim 4	USES.tsv rows of the same address in the same kit
+typed names	hand	40	62	62	81	template bodies from the shared headers; hand rows: inline budget and register order	free 33 B-claim 29	
+deleting destructors	hand	7	19	19	40	the row changes its own identifier; equal. 28-byte forms need #pragma optimize("s",on)	free 17 B-claim 2	retail destructors of the same class
+NE4: deleting destructors	hand	1	2	2	2	the row changes its own identifier; equal. 28-byte forms need #pragma optimize("s",on)	NE4 2	retail destructors of the same class
+pointer tables	hand	4	5	5	5	none seen: 244 of 244 rows equal after the edit; tables and pointer copies change name only		
+calls by hand	hand	55	53	78	108	the caller's type changes: argument passing and inlining must be compared	free 47 B 3 B-claim 1	names of the called rows
+NE4: calls by hand	hand	2	2	1	1	the caller's type changes: argument passing and inlining must be compared	NE4 2	names of the called rows
+static pairs	hand	26	26	26	26	the initializer must define the real class with its inline destructor	free 26	
+variables by hand	hand	22	22	16	16	as static pairs; extern declarations can change nothing but the name		static pairs (same rows)
+one unit	hand	39	39	26	26	whole files join: inlining of the static functions changes	free 24 B-claim 2	
+NE4: one unit	hand	9	9	7	7	whole files join: inlining of the static functions changes	NE4 7	

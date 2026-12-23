@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14f90.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14f90.cpp
+@@ -26,7 +26,10 @@
+     virtual ~CDiceRuleHolderBase() { }
+     PKCTRRedblackTree* Rules;                                // +0x04
+ };
+-class CDiceRuleHolderA : public CDiceRuleHolderBase {        // vtable 0x012B29B0
++struct CVtable_012b2920 : CDiceRuleHolderBase {   // the typed list below CDiceRuleHolderA
++    virtual ~CVtable_012b2920() { }
++};
++class CDiceRuleHolderA : public CVtable_012b2920 {        // vtable 0x012B29B0
+ public:
+     virtual ~CDiceRuleHolderA() { }
+     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();

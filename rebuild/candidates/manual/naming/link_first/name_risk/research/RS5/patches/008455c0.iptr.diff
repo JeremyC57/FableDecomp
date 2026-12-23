@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionShowTrophy_PerformAction_008455c0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionShowTrophy_PerformAction_008455c0.cpp
+@@ -94,11 +94,11 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentThingPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentThingPointer() : CBaseIntelligentPointer() { }
+-    FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentThingPointer& operator=(const CIntelligentThingPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+ class CCreatureActionBase {
+ public:
+@@ -110,10 +110,10 @@
+ };
+ class CCreatureAction_ShowTrophy : public CCreatureActionBase {
+ public:
+-    CIntelligentThingPointer PTrophyBeingShown; // +0xa8 (PDB +0xb4)
++    CIntelligentPointer<CThing> PTrophyBeingShown; // +0xa8 (PDB +0xb4)
+     unsigned long            ShowingTrophyDeedHandle;   // +0xb0
+     bool                     PostedDeed;        // +0xb4
+-    CIntelligentThingPointer PEmitter;          // +0xb5 (packed)
++    CIntelligentPointer<CThing> PEmitter;          // +0xb5 (packed)
+     virtual void PerformAction();
+     FABLE_FORCEINLINE CTCTrophy* GetTrophy() const
+     {
+@@ -138,7 +138,7 @@
+             GetCreature()->GetDummyObject("WEAPON_FOCUS_01", &position, &orientation);
+             CThing* effect = CTCDParticleEmitter::Create(effectType, *(&position), false);
+             if (effect) {
+-                PEmitter = CIntelligentThingPointer(effect);
++                PEmitter = CIntelligentPointer<CThing>(effect);
+                 CTCDParticleEmitter* emitter;
+                 if (((CThing*)PEmitter.GetPItem())->GetInterface(&emitter, 0x4b))
+                     emitter->AttachToThing(*GetCreature(), 10, PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, 0, 0.0f);

@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
+@@ -9,7 +9,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -18,8 +17,10 @@
+     CBaseObject* GetPItem() const;   // 0x00A01B50
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CScriptGameResourceObjectScriptedThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CScriptGameResourceObjectScriptedThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -36,7 +37,7 @@
+ void CTCScriptedControl::ClearLocked()
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> pointer;
+         pointer.SetPItem(0);
+         m_pController.SetPItem(pointer.GetPItem());
+     }

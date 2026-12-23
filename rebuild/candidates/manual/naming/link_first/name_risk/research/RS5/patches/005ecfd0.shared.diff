@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_005ecfd0.cpp
+@@ -1,12 +1,12 @@
+-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 6, store this in *out and return true
+-// Leaf: GetPointType
++// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted** out) -- typed downcast query: if the virtual point-type id is 6, store this in *out and return true
++// Leaf: ??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z
+ //
+ // Retail 0x005ECFD0, 31 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
+ // template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
+ // compared with the instantiation's type id (6 here), then `*out = this ; return true` or
+ // `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
+ // across the virtual call, so it is reused for the store. The manifest label names the
+-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 6 is what this
++// CTCCameraPointScripted instantiation on every byte-identical twin; the type id 6 is what this
+ // body actually tests (the label is propagated, the T is not proven).
+ // No callees except the virtual slot.
+ 
+@@ -33,10 +33,10 @@
+     }
+ };
+ 
+-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
++class CTCCameraPointScripted : public CTCCameraPointDefinitionBase
+ {
+ public:
+     enum { POINT_TYPE_ID = 6 };
+ };
+ 
+-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+\ No newline at end of file
++template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted**);
+\ No newline at end of file

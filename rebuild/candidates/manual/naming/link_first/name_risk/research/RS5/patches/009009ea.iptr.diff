@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp
+@@ -21,17 +21,22 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerOfThing : CBaseIntelligentPointer {          // vtable 0x01237F1C
+-    CIntelligentPointerOfThing() { }
++class CThing;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:          // vtable 0x01237F1C
++    CIntelligentPointer() { }
+ };
+-struct CIntelligentPointerOfCrowd : CBaseIntelligentPointer {          // vtable 0x0128B0B8
+-    CIntelligentPointerOfCrowd() { }
++class CVillageTaskCrowd;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (008feb05)
++template<> class CIntelligentPointer<CVillageTaskCrowd> : public CBaseIntelligentPointer { public:          // vtable 0x0128B0B8
++    CIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CMessageEvent;
+ 
+ struct CAIStateGroup_MinionBehaviourCrowdBase : CAIStateGroupBase {   // vtable 0x0128C494
+-    CIntelligentPointerOfThing       m_pTargetThing;    // +0x14
+-    CIntelligentPointerOfCrowd       m_pCrowd;          // +0x1c
++    CIntelligentPointer<const CThing>       m_pTargetThing;    // +0x14
++    CIntelligentPointer<CVillageTaskCrowd>       m_pCrowd;          // +0x1c
+     CIntelligentPointer<const CMessageEvent> MyMessageEvent;   // +0x24 (Ego_r.pdb; vtable 0x0128B0C0)
+     CAIStateGroup_MinionBehaviourCrowdBase();
+ };

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp
++++ b/rebuild/src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp
+@@ -32,6 +32,7 @@
+     CDefPointer<const CDegradableDef> PDefinition;       // +0x10
+     CDegradableInfo* PCurrentDegradableInfo;             // +0x14
+     CThingPhysical* PParentThingPhysical;                // +0x18
++    public: virtual ~CTCDegradableBase();   // its own function in retail
+ };
+ CTCDegradableBase::CTCDegradableBase(CThing& thing)
+     : CTCBase(thing)

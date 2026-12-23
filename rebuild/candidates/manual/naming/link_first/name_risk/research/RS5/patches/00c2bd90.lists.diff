@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/c2/unattributed_CTCDiceGame00c2bd90ctor_00c2bd90.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CTCDiceGame00c2bd90ctor_00c2bd90.cpp
+@@ -11,22 +11,27 @@
+     ~CNode_00c2bd90();
+ };
+ 
+-struct CRoot_00c2bd90 {                    // the root owns the vptr and the node pointer
++struct CTypedListBase {                    // the root owns the vptr and the node pointer
+     virtual void v00();
+     CNode_00c2bd90* m_pNode;               // +4
+-    CRoot_00c2bd90(CNode_00c2bd90* node) : m_pNode(node) { }
+-    ~CRoot_00c2bd90() { }
++    CTypedListBase(CNode_00c2bd90* node) : m_pNode(node) { }
++    ~CTypedListBase() { }
+ };
+ 
+-struct CContainerA_00c2bd90 : CRoot_00c2bd90 {   // vtable 0x012B45E8
++struct CVtable_012b45a0 : CTypedListBase {   // the typed list below CContainerB_00c2bd90
++    CVtable_012b45a0(CNode_00c2bd90* node) : CTypedListBase(node) { }
++    virtual void v00();
++    ~CVtable_012b45a0() { }
++};
++struct CContainerA_00c2bd90 : CTypedListBase {   // vtable 0x012B45E8
+     CNode_00c2bd90 m_node;                 // +8
+-    CContainerA_00c2bd90() : CRoot_00c2bd90(&m_node), m_node(0) { }
++    CContainerA_00c2bd90() : CTypedListBase(&m_node), m_node(0) { }
+     ~CContainerA_00c2bd90() { }
+ };
+ 
+-struct CContainerB_00c2bd90 : CRoot_00c2bd90 {   // vtable 0x012B4510
++struct CContainerB_00c2bd90 : CVtable_012b45a0 {   // vtable 0x012B4510
+     CNode_00c2bd90 m_node;                 // +8
+-    CContainerB_00c2bd90() : CRoot_00c2bd90(&m_node), m_node(0) { }
++    CContainerB_00c2bd90() : CVtable_012b45a0(&m_node), m_node(0) { }
+     ~CContainerB_00c2bd90() { }
+ };
+ 

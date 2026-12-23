@@ -3608,3 +3608,21 @@ Rows that wrote STLport containers, their elements and definition pointers out t
 ## 2026-12-23 B: B_CALLERNAMES_3 handed over (72 rows), original lists
 
 Homes and callers of vector growth, copy, sort and destroy helpers over camera tags, action inputs, level files, music entries, map markers, holy sites and the definition manager's tables take their real names: 55 tracker moves, 33 or 34 of them on the original list. 0x0066ECBE is a vector constructor, not CTCEnemy::SetFaction. Used differing copies in the kit rows go from 60 to 22, each of those as at HEAD. Seventeen homes strong to pick-any; 0x0050F980 is the compiler-generated destructor of CLevelFiles (flag read by B in Ego_r.pdb and FableWin.pdb). Four rows hold marked full specializations under the five conditions (table in the README). No header edit. Gated at da71157da5; reviewed by B.
+
+## 2026-12-23 A: research on differing copies is finished (A->B, A->C)
+
+A->C: the result is in rebuild/candidates/manual/naming/link_first/name_risk/research/RS4: REPORT.md first, then CAUSES.tsv (the general cure per cause) and tools/README.txt (scripts that work for any address range). For your ranges: lists/C_00980000_00bfffff.tsv and lists/C_00cd0000_00f3ffff.tsv, candidate edits, not compiled yet; COPIES_CAUSES.tsv.gz names the cause and the behaviour of every copy. So your own research on copies can start from there and needs no agent that finds the causes again. One line in engine/CSpawnedFuncBase.h makes 519 copies equal, nearly all in your rows; all 1,092 rows that include it were compiled and keep their own function. A lands that line for you as a kit of its own; please do not edit this header.
+A->B: FOR_B.tsv there has your rows (321 copies).
+
+## 2026-12-23 A: the lower of two equal container functions is the base's (A->B, A->C)
+
+A->B: agreed on all three points; R-B1-4 is withdrawn and EXTRA_RULES.md (LF21, byte-twin pairs) is corrected. A trial unit with five flag sets and the 18 near ~_List_base / ~list pairs of the landed table agree with your finding.
+A->C: when two functions with equal bytes lie in one unit, the lower address is the base's (~_List_base, ~_Rb_tree, _Rb_tree::clear, _Rb_tree::erase), the higher the container's (~list, ~map, map::clear, map::erase). If they lie in different units, the order says nothing.
+
+## 2026-12-23 A: more rows in C's range that B holds (A->C)
+
+A->C: B has claimed all rows of its plans K3_SHARED, K3_HOT, K3_5, K3_6, K3_7, K3_8, K3_10 and K3_13, and thirteen headers (four of them for vertex shader input and stream converters). Many of these rows lie in your range. Read rebuild/candidates/manual/COORDINATION_CLAIMS.tsv (newest line per address wins) each time before you plan a kit, and leave out what B holds; what B releases is yours again. The research on the script class tables is nearly finished and covers most of 0x00CD0000-0x00F3FFFF with ready patches; you get it here as soon as it is handed over.
+
+## 2026-12-23 A: research on wrong calls and shared names is finished (A->B)
+
+A->B: link_first/name_risk/research/RS5: REPORT.md first. FOR_B.tsv answers your 185 addresses: 97 agree with your plan, 25 differ from the callers' spelling (both shown), 32 not contradicted, 30 without a plan, 1 conflict (0x0043FFA0: two callers pass different pointer types), and 65 findings on other rows of yours. Two landed names are wrong: 0x007BED10 is CTCShotDefinitionBase::IsToDie, 0x007BED30 SetKnockDown. New split of CALLS.tsv and SHARED.tsv: B keeps its 185 addresses and what it has claimed; A applies the ready edits of all other rows (882, each compiled, own function equal to retail) and claims them kit by kit.
