@@ -1007,7 +1007,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # table: per (X, T) respelt
     done = collections.defaultdict(set)
     for x, p, o, t, s in renames:
-        if x == p: continue   # (P2_VIL_4) an identity HAND line (old == new) respells nothing: no table delete for its binding
+        if NUM.N(x) == NUM.N(p): continue   # (P2_VIL_4) an identity HAND line (old == new) respells nothing: no table delete for its binding; nor does a new ?A0x hash (below)
         if re.fullmatch(r'[0-9a-f]{8}', t or ''): done[(x, t)].add(o)
     tch, moves_pred = [], {}
     tabset = {(q[0], q[1]) for q in tab if len(q) > 1}
@@ -1016,9 +1016,12 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         if (x, t) in tabset:
             if not rem: tch.append(('delete', x, t, wit[(x, t)], 'respell_batch %s: every binder of this spelling is respelt (%s)' % (kid, ','.join(sorted(os_)))))
             elif wit[(x, t)] in os_: tch.append(('rewitness', x, t, rem[0], 'respell_batch %s: the witness is respelt; %d binders remain' % (kid, len(rem))))
+    # (account B, 2026-12-23; first case B_CALLERNAMES_2) anonymous-namespace names count as one name without their ?A0x hash, which every file has anew:
+    # apply_table.py refuses the second line of such a name as a duplicate, be the first at HEAD or in this kit
+    hasn = {(NUM.N(x), t) for x, t in tabset}
     for x, p, o, t, s in renames:
         if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
-        if (p, t) not in tabset and not per_file(p) and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
+        if (NUM.N(p), t) not in hasn and not per_file(p) and not any(c[0] == 'add' and NUM.N(c[1]) == NUM.N(p) and c[2] == t for c in tch):
             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
     tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
     tch, rok = residual_ok(tch, ent, files, P_, left, L, rd_)
