@@ -3738,6 +3738,7 @@ date	account	item	kind	status	note
 2026-12-23	B	00970500,00970530,009703d0,00f381f0	naming	claimed	plans K5 (summoner charge states) and K3_7 (00f381f0)
 2026-12-23	B	rebuild/include/engine/CAnimateThing.h	naming	claimed	plan K_PAIRDTOR: ClearQueues becomes ClearCombinationAnims (both PDBs)
 2026-12-23	C	rebuild/include/engine/CGraphicFrame.h	naming	claimed	C_COMP_2: add-only opt-in for 0x00B2B820 (released by B on 2026-12-23)
+2026-12-23	C	00b9c6f0	naming	claimed	C_IPRIM: one more row of the engine internal primitives' class tables
 2026-12-23	A	0x00C14B50	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	A	0x00C14BC0	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	A	0x00C148C0	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)

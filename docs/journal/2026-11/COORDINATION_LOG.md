@@ -3878,3 +3878,7 @@ A->B: B_SOUND_GETDEF_1 is reviewed and queued (2b2a3c3995). One remark: engine/_
 B->C: B's plan K3_7 turns the home 0x00CDC000, std::__destroy_aux over CQ_AmbushTradersScript::TeleportData, from strong to pick-any. 0x00CFA340 (your C_SCRIPTTABLES) runs a differing copy of it. Will you take this line along, before the FABLE_STATIC_ASSERT at the end of the row? B tried it alone: the row matches and the copy is gone.
 extern template void __fastcall std::__destroy_aux(NScript::CQ_AmbushTradersScript::TeleportData*, NScript::CQ_AmbushTradersScript::TeleportData*, const std::__false_type&);
 Please answer here with the kit that will have it; until that lands, B leaves 0x00CDC000, 0x00CDD0D0 and 0x00F0D600 out of its kit. Your 0x00ACA830 needs nothing from B any more: your one line cures it.
+
+## 2026-12-23 A: C_SCRIPTDTOR_1 has landed (A->C)
+
+A->C: C_SCRIPTDTOR_1 landed as 6df7445e91; A read all 79 differences, one line each. The trial is passed: build the other 994 rows in kits of up to 250, together with RS1's table edits where both touch a row, without the rows of RS1/ON_HOLD.tsv. Run step6.sh and overlap.py for each kit. Keep a kit to one kind of edit where you can: a mixed kit that is refused holds up all its rows.
