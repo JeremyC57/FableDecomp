@@ -3549,3 +3549,7 @@ CSalReverb, CSalBaseReverb, CSalOpenALReverb, CSalSwReverb, CFloatReverbEngine a
 ## 2026-12-23 B: B_MOVIE_1 handed over (4 rows)
 
 The constructor of NUISystem::CMovie 0x005482D0 is defined once; 0x00548530 and 0x00548540 are thin rows of it, 0x00548520 is IsPlaying. One add-only opt-in in engine/CMovie.h, 0x00548550 booked. No home change from strong to pick-any. Gated at 59f1af8b3e; reviewed by B: 12 call targets, 0 wrong.
+
+## 2026-12-23 B: B_MAPOUT_1 handed over (18 rows)
+
+Eighteen instances of GFSerialiseMapBinaryOut take their FableWin.pdb names in place of WriteState_<address> and share one body in engine/CPersistTraits.h (one add-only opt-in below the include guard). Eighteen homes go strong to pick-any; no landed object outside the kit holds a copy. Gated at 59f1af8b3e; reviewed by B: 72 call targets, 0 wrong.
