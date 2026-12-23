@@ -1,0 +1,7 @@
+selection	2	2	same
+size	29	50	DIFF
+value	0	0	same
+bytes	00bceef6341fcdc56610244de87382b701402c85	01d3b9e5e9dec8cc191c1758a058507a6981bd89	DIFF
+relocs	1	0	DIFF
+  reloc	+d	type 20	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z
+DIFFERENT

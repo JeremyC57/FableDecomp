@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14348 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 28228 landed candidate objects
+orphan check: preprocessor cache 9410 hits, 18818 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 15849 hits, 12379 compiled ($S/orphan_cache)
+  ??$__destroy_aux@PAUCRecordWithCharStringAtC@@@std@@YIXPAUCRecordWithCharStringAtC@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume_0053cc6a@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c540e0@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c540f0@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c6ac00@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c71740@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_005b1b5e@CFlash@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnFalse_00c6ac10@T@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @Pair_Dtor@4: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_004d799a: 0 landed objects define or reference it, 0 not cleared

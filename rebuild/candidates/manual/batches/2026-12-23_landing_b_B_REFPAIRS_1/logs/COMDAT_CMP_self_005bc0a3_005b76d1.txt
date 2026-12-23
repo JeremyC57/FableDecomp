@@ -1,0 +1,8 @@
+selection	2	2	same
+size	35	30	DIFF
+value	0	0	same
+bytes	45a1b7a2fe5c9f11b40420221b6d6d245d017154	8877907106524c0a1d4fabb52a1b92a8483a59b7	DIFF
+relocs	2	2	DIFF
+  reloc	+f	type 20	??$__destroy_aux@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@0ABU__false_type@0@@Z
+  reloc	+1b	type 20	_free
+DIFFERENT

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	29	29	same
+value	0	0	same
+bytes	00bceef6341fcdc56610244de87382b701402c85	00bceef6341fcdc56610244de87382b701402c85	same
+relocs	1	1	same
+  reloc	+d	type 20	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z
+IDENTICAL

@@ -1,0 +1,22 @@
+addr       parity           behav  name
+0053cda0   RELOCATION_MATCH PASS   _M_clear
+
+WINS: 1
+  0053cda0 RELOCATION_MATCH std::vector<std::map<unsigned long,NUISystem::CUIState> >::?_M_clear@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXXZ
+addr       parity           behav  name
+00721240   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00721240   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00721240   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00721240   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00721240   RELOCATION_MATCH PASS   reserve
+
+WINS: 1
+  00721240 RELOCATION_MATCH std::vector::?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+007223d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007223d0   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+007223d0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@Z -> 0071f8f0 labelled '_unattributed::FreeTree_CTreeOwner_0071f8f0'
+007223d0   RELOCATION_MATCH PASS   ~CTCHeroMorph
+
+WINS: 1
+  007223d0 RELOCATION_MATCH CTCHeroMorph::??1CTCHeroMorph@@UAE@XZ

@@ -1,0 +1,4 @@
+# leaf ?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@I@Z

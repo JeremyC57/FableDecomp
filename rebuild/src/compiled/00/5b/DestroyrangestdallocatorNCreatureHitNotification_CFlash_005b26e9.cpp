@@ -1,19 +1,20 @@
-#pragma optimize("s",on)
-// Leaf: ?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z
-// _Destroy_range<std::allocator<NCreatureHitNotification::CFlash>>
-// Retail 0x005b26e9: __fastcall(first, last, alloc*, tag)
-// Loops [first,last) stride 4 calling first->Dtor(0) via __fastcall.
-
-struct CFlash {
-    void *vptr; // makes sizeof==4 so ++first strides by 4 (retail 'add esi,4')
-    // one int arg (the retail 'push 0'): scalar-deleting-destructor style.
-    void Dtor_005b1b5e(int flags);
-};
-
-struct Alloc {};
-
-void __fastcall _Destroy_range_CFlash(CFlash *first, CFlash *last, Alloc *al)
-{
-    for (; first != last; ++first)
-        first->Dtor_005b1b5e(0);
+// std::__destroy_aux<CDefPointer<const CThingBaseDef>*>(first, last, __false_type) -- STLport 4.6: destroy a range of definition pointers
+// Leaf: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005B26E9, 29 bytes, __fastcall (first in ecx, last in edx), `ret 4`, size TU.
+// Identity: the landed vector members 0x005B31EC (_M_clear) and 0x00721150 (operator=) of vector<CDefPointer<const CThingBaseDef> > and 0x0071D940, 0x0076BF80 bind
+//   this name here. Each element goes through its deleting destructor 0x005B1B5E (??_G?$CDefPointer@$$CBVCThingBaseDef@@) with flags 0.
+// Was the stand-in _Destroy_range_CFlash (propagated label NCreatureHitNotification::CFlash).
+// Form: the landed 0x005F939F with the other element type (the same 29 bytes apart from the call target).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+namespace std {
+template void __destroy_aux<CDefPointer<const CThingBaseDef>*>(CDefPointer<const CThingBaseDef>*, CDefPointer<const CThingBaseDef>*, const __false_type&);
 }

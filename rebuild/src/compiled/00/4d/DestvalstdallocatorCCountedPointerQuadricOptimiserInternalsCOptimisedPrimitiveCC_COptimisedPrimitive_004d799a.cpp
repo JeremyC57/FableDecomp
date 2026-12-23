@@ -1,14 +1,20 @@
-#pragma optimize("s",on)
-// CCountedPointer<CUnprovenPointee_004d799a>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCUnprovenPointee_004d799a@@@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004D799A, 44 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
-//
-// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
-// freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
-// ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
-// order of the two stores is the destructor's, not ReleaseData's (Info first).
-// T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
-// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
+// CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData() -- drop the shared count (at zero the DeleteFunc runs and the block is freed), then zero Data and Info
+// Leaf: ?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D799A.
+// Name: FableWin.pdb 0x01C43B66 (one PDB name set). 0x004DA6F7 = ~CCountedPointer of this type jumps here; the range destructor 0x004DFC27 of the same
+//   element is called by vector<CCountedPointer<CLightningBranch> >::_M_insert_overflow 0x007F47F0. Was ~CCountedPointer<CUnprovenPointee_004d799a>.
+// Same body + jmp pair as the landed 0x004291DE / 0x00429C53 (CCountedPointer<NUISystem::CComponent>).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE
+#define FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL
 #include "engine/CCountedPointer.h"
-class CUnprovenPointee_004d799a;
-template CCountedPointer<CUnprovenPointee_004d799a>::~CCountedPointer();
+#include "engine/CThing.h"
+#include "engine/CTCLightningNode.h"
+template void CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData();

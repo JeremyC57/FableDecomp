@@ -604,7 +604,7 @@ address	symbol	status	leaf_given
 00440a70	?_M_clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXXZ
 00440b40	??$__destroy_aux@U?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@YIXU?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	__destroy_aux
 00440ba0	??$__destroy_aux@PAUCRecordWithWideStringAt0@@@std@@YIXPAUCRecordWithWideStringAt0@@0ABU__false_type@0@@Z	RELOCATION_MATCH	__destroy_aux
-00440bd0	??$__destroy_aux@PAUCRecordWithCharStringAtC@@@std@@YIXPAUCRecordWithCharStringAtC@@0ABU__false_type@0@@Z	RELOCATION_MATCH	__destroy_aux
+00440bd0	??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YIXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YIXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z
 00440c00	??$__destroy_aux@U?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@std@@@std@@YIXU?$_Deque_iterator@U?$pair@VCCharString@@J@std@@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	__destroy_aux
 00440c90	??0list_T_0x18_00440c90@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x18_00440c90@std@@
 00440cb0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
@@ -3209,7 +3209,7 @@ address	symbol	status	leaf_given
 004da655	??$__destroy_aux@PAVCMultiStaticMeshEntryDef@@@std@@YIXPAVCMultiStaticMeshEntryDef@@0ABU__false_type@0@@Z	MATCH	??$__destroy_aux@
 004da6a9	??_G?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAEPAXI@Z
 004da6c8	??1CHitLocation_004da6c8@@QAE@XZ	MATCH	??1CHitLocation_004da6c8@
-004da6f7	_Forward	RELOCATION_MATCH	_Forward
+004da6f7	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ
 004da6fc	??$swap@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0@Z	RELOCATION_MATCH	??$swap@
 004da7ad	?Create_CVillageMemberDef@@YAPAVCVillageMemberDef@@XZ	RELOCATION_MATCH	Alloc
 004da926	?GetClassTypeName@CTCTargeted@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTargeted@@UBE?AVCCharString@@XZ
@@ -4569,7 +4569,7 @@ address	symbol	status	leaf_given
 0053cc90	?Forward_CForwarder_0053cc90@CForwarder_0053cc90@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_0053cc90
 0053cd46	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ
 0053cd69	?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@PAV32@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@
-0053cda0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+0053cda0	?_M_clear@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXXZ
 0053cdc3	?GetSelectedChild@CList@NUISystem@@UAEJXZ	MATCH	?GetSelectedChild@CList@NUISystem@@UAEJXZ
 0053cdca	?GetPositionOffset@CList@NUISystem@@UAE?AVC2DVector@@XZ	MATCH	GetPositionOffset
 0053cde1	?GetAlphaOffset@CList@NUISystem@@UAEMXZ	MATCH	?GetAlphaOffset@CList@NUISystem@@UAEMXZ
@@ -5642,8 +5642,8 @@ address	symbol	status	leaf_given
 005bbc4e	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAEAA_NABW4EClothingSuitPart@@@Z	RELOCATION_MATCH	??A?$map
 005bbe32	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@J
 005bbfd6	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z	RELOCATION_MATCH	??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z
-005bc080	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
-005bc0a3	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+005bc080	??1?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAE@XZ
+005bc0a3	?_M_clear@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@IAEXXZ
 005bc216	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ	RELOCATION_MATCH	??1CEnginePrimitive2DMorphedAnimatingMesh@@QAE@XZ
 005bc237	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z	RELOCATION_MATCH	?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z
 005bc2d7	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@QAE@XZ
@@ -23579,8 +23579,8 @@ address	symbol	status	leaf_given
 00c53d50	?SetPosition@C3DSoundSource@@QAEXABVC3DVector@@@Z	MATCH	SetPosition
 00c53e40	?SetVelocity@C3DSoundSource@@QAEXABVC3DVector@@@Z	MATCH	SetVelocity
 00c54090	??0CAIStateGroupBase_00c54090@@QAE@XZ	RELOCATION_MATCH	CAIStateGroupBase_00c54090
-00c540e0	?DoNothing_00c540e0@T@@QAEXH@Z	MATCH	?DoNothing_00c540e0@T@@QAEXH@Z
-00c540f0	?DoNothing_00c540f0@T@@QAEXH@Z	MATCH	?DoNothing_00c540f0@T@@QAEXH@Z
+00c540e0	?AddSwInput@CSalReverb@@UAEXPBH@Z	MATCH	?AddSwInput@CSalReverb@@UAEXPBH@Z
+00c540f0	?GetFrame@CSalBaseReverb@@UAEXPAF@Z	MATCH	?GetFrame@CSalBaseReverb@@UAEXPAF@Z
 00c54100	?ReturnTrue_00c54100@T@@QAE_NXZ	MATCH	?ReturnTrue_00c54100@T@@QAE_NXZ
 00c54110	??1CScriptDefinitionManager_00c54110@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager_00c54110@
 00c54170	?ChangeCameraAngle@CEngine2@@QAEXXZ	RELOCATION_MATCH	ChangeCameraAngle
@@ -23768,8 +23768,8 @@ address	symbol	status	leaf_given
 00c6a8b0	?Configure@BufferState@@QAE_NPBUConfiguration@@@Z	RELOCATION_MATCH	BeginScript
 00c6aae0	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	RELOCATION_MATCH	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
 00c6abf0	?SetFlagReturnZero_00c6abf0@CClass_00c6abf0@@QAEJJ@Z	MATCH	SetFlagReturnZero_00c6abf0
-00c6ac00	?DoNothing_00c6ac00@T@@QAEXXZ	MATCH	?DoNothing_00c6ac00@T@@QAEXXZ
-00c6ac10	?ReturnFalse_00c6ac10@T@@QAE_NXZ	MATCH	?ReturnFalse_00c6ac10@T@@QAE_NXZ
+00c6ac00	?Release@CSalReverb@@UAEXXZ	MATCH	?Release@CSalReverb@@UAEXXZ
+00c6ac10	?IsSoftware@CSalReverb@@UBE_NXZ	MATCH	?IsSoftware@CSalReverb@@UBE_NXZ
 00c6ad70	?SetCapacity@@YIPAVCSimpleMemoryPool@@PAV1@@Z	RELOCATION_MATCH	SetCapacity
 00c6adb0	?SetDefaults@CReverbSettings00c6adb0@@QAEXXZ	RELOCATION_MATCH	SetDefaults
 00c6ae90	??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ	RELOCATION_MATCH	??1CVsyncCallbackTimer_00c6ae90@
@@ -23823,7 +23823,7 @@ address	symbol	status	leaf_given
 00c716c6		LIBRARY_MISMATCH	waveOutGetDevCapsA
 00c716cc		LIBRARY_MISMATCH	waveOutMessage
 00c71730	?SetFlagReturnZero_00c71730@CClass_00c71730@@QAEJJ@Z	MATCH	SetFlagReturnZero_00c71730
-00c71740	?DoNothing_00c71740@T@@QAEXXZ	MATCH	?DoNothing_00c71740@T@@QAEXXZ
+00c71740	?Process@CSalOpenALReverb@@UAEXXZ	MATCH	?Process@CSalOpenALReverb@@UAEXXZ
 00c71e00	?GetPlayCursor@CSalOpenALVoice@@UBEIXZ	MATCH	?GetPlayCursor@CSalOpenALVoice@@UBEIXZ
 00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?SetPitchProperties@CAudioSource
 00c71f80	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	RELOCATION_MATCH	?ComputePitchScale@CAudioSource
@@ -33285,3 +33285,6 @@ address	symbol	status	leaf_given
 00c74450	??1CReverbDspProcessor@@UAE@XZ	RELOCATION_MATCH	??1CReverbDspProcessor@@UAE@XZ
 00c77410	?StartBlend@CVtable_012bf0c8@@QAEXXZ	RELOCATION_MATCH	?StartBlend@CVtable_012bf0c8@@QAEXXZ
 00c77430	?StopBlend@CVtable_012bf0c8@@QAEXXZ	RELOCATION_MATCH	?StopBlend@CVtable_012bf0c8@@QAEXXZ
+004d799a	?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ	RELOCATION_MATCH	?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+0053cc6a	??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YIXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YIXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z
+005b26e9	??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z

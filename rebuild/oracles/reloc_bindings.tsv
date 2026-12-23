@@ -5010,7 +5010,6 @@ __wcsupr	00f3fb8a	00557a10
 ??1CModifierEntryVectorVector@@QAE@XZ	00709580	00706e00
 ?DestroyModifierGraphics_00709350@@YIXPAUCModifierGraphic@@0ABUCNonTrivialDestructorTag@@@Z	00709350	00706e00
 ??_7CTCHeroMorph@@6B@	01265cf4	007223d0
-?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	005b26e9	007223d0
 ?clear_CRetailList_004b8050@CRetailList_004b8050@@QAEXXZ	004b8050	007223d0
 ??_7CBankFileManager@@6B@	0129b018	009a7b70
 ?Close@CBankFileManager@@QAEXXZ	009a7990	009a7b70
@@ -12779,8 +12778,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_G?$pair@$$CB_KVCGroupMemberData@@@std@@QAEPAXI@Z	004dbe39	004dfb8f
 ??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z	004e366b	004e76fd
 ??_G?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@QAEPAXI@Z	004e41a1	004e7772
-?Consume_0053cc6a@@YIXPAX0PAD@Z	0053cc6a	0053cda0
-?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	005bbdcc	005bc080
 ??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z	005bc29e	005bc2d7
 ??$__destroy_aux@PAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@0@0ABU__false_type@0@@Z	00770670	007898cc
 ?Release_007b3b50@T@@QAEXPAX0@Z	007b3b50	007b3fa0
@@ -41035,7 +41032,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor_004aa840@T@@QAEXXZ	004aa840	00cd2ccc
 ?Dtor_004d799a@T@@QAEXXZ	004d799a	004dbee7
 ?Dtor_0053fd00@T@@QAEXXZ	0053fd00	00428d39
-?Dtor_005b1b5e@CFlash@@QAEXH@Z	005b1b5e	005b26e9
 ?Dtor_0099eae0@T@@QAEXXZ	0099eae0	0042feac
 ?Dtor_00a01c10@T@@QAEXXZ	00a01c10	0043f700
 ?Dtor_00c098c0@T@@QAEXXZ	00c098c0	00c0a4f0
@@ -41827,7 +41823,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 @CreateSaveGame@24	00406e30	00406f70
 @FableCharStringAppendCString_0099F600@12	0099f600	00401c00
 @FableSpellConsume_6a4dd0_00487bd0@4	00487bd0	00449b40
-@Pair_Dtor@4	0042b755	0053cc6a
 @pair_dtor@4	00c258d0	00c1d4e0
 @vorbis_synthesis_halfrate_p@4	00c8f050	00c8a920
 _CLOUD_MAX_XY_DIAMETER	0143782c	00b61dd0
@@ -41838,7 +41833,6 @@ _ForwardTarget	00859a20	008ec210
 _ForwardTarget_00472038	00472038	00472033
 _ForwardTarget_004ae040	004ae040	004ae2f0
 _ForwardTarget_004c7d50	004c7d50	006a4cf0
-_ForwardTarget_004d799a	004d799a	004da6f7
 ??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	004ead07	004ead02
 _ForwardTarget_0051d0a0	0051d0a0	0051d2d0
 _ForwardTarget_00615420	00615420	00616870
@@ -45051,10 +45045,7 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?SetIntMember_00c41310@T@@QAEXH@Z	00c41310	00c41310
 ?CompareMembersGreaterEqual_00c48df0@T@@QAEHXZ	00c48df0	00c48df0
 ?CompareMembersGreaterEqual_00c4bc10@T@@QAEHXZ	00c4bc10	00c4bc10
-?DoNothing_00c540e0@T@@QAEXH@Z	00c540e0	00c540e0
-?DoNothing_00c540f0@T@@QAEXH@Z	00c540f0	00c540f0
 ?ReturnTrue_00c54100@T@@QAE_NXZ	00c54100	00c54100
-?ReturnFalse_00c6ac10@T@@QAE_NXZ	00c6ac10	00c6ac10
 ?ReturnConstant_00c888b0@T@@QAEHHH@Z	00c888b0	00c888b0
 ?ReturnConstant_00c888c0@T@@QAEHHH@Z	00c888c0	00c888c0
 ?clear_0042a1e3@List@@QAEXXZ	0042a1e3	0042a1e3
@@ -45230,8 +45221,6 @@ _ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?ReturnConstant_00c5ed80@T@@QAEHXZ	00c5ed80	00c5ed80
 ?GetMemberAddress_00c5eea0@T@@QAEPAUSub@@XZ	00c5eea0	00c5eea0
 ?ReturnConstant_00c5eee0@T@@QAEHXZ	00c5eee0	00c5eee0
-?DoNothing_00c6ac00@T@@QAEXXZ	00c6ac00	00c6ac00
-?DoNothing_00c71740@T@@QAEXXZ	00c71740	00c71740
 ?GetIntMember_00c73ed0@T@@QAEHXZ	00c73ed0	00c73ed0
 ?GetIntMember_00c73ee0@T@@QAEHXZ	00c73ee0	00c73ee0
 ?DoNothing_00c77590@T@@QAEXXZ	00c77590	00c77590
@@ -47519,3 +47508,10 @@ __ehhandler$?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	012167db	00c74360
 ??_GCReverbDspProcessor@@UAEPAXI@Z	00c74480	00c74480
 ?StartBlend@CVtable_012bf0c8@@QAEXXZ	00c77410	00c77410
 ?StopBlend@CVtable_012bf0c8@@QAEXXZ	00c77430	00c77430
+??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z	005b1b5e	005b26e9
+??$__destroy_aux@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@0ABU__false_type@0@@Z	005bbdcc	005bc080
+?AddSwInput@CSalReverb@@UAEXPBH@Z	00c540e0	00c540e0
+?GetFrame@CSalBaseReverb@@UAEXPAF@Z	00c540f0	00c540f0
+?Release@CSalReverb@@UAEXXZ	00c6ac00	00c6ac00
+?IsSoftware@CSalReverb@@UBE_NXZ	00c6ac10	00c6ac10
+?Process@CSalOpenALReverb@@UAEXXZ	00c71740	00c71740

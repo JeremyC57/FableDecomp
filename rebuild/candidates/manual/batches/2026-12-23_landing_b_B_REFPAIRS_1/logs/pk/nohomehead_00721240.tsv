@@ -1,0 +1,6 @@
+??$_Destroy@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?allocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPBX@Z
+?deallocate@?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@I@Z

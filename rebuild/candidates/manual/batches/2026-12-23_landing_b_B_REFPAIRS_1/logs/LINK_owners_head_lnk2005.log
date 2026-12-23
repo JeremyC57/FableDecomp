@@ -1,0 +1,1 @@
+005bc0a3.obj : error LNK2005: "void __fastcall OnReadFinished(struct AutoTinyActiveFile *)" (?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) already defined in 005bc080.obj

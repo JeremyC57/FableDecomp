@@ -5,8 +5,8 @@
 // (slot 0 of CTCHeroMorph's vtable 0x01265CF4); the catalog label "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip"
 // is propagated.
 // Callees: the map<CCharString, pair<long, CDateAndTime> > tree's STLport _M_erase @ 0x0071F8F0 (out of line), the 4-byte
-//          element range destructor @ 0x005B26E9 (__fastcall first/last + allocator; landed under the name
-//          _Destroy_range_CFlash, kept here so the address has one symbol -- the Tattoos elements are CDefPointers), the list
+//          element range destructor @ 0x005B26E9 (__fastcall first/last + allocator; std::__destroy_aux for the
+//          CDefPointer<const CThingBaseDef> elements of Tattoos), the list
 //          clear @ 0x004B8050 (landed CRetailList_004b8050::clear_CRetailList_004b8050, x2), free @ 0x00BFEA14 (x4),
 //          operator delete @ 0x00BFE9BC (the count block), CTCBase::~CTCBase @ 0x00686830.
 // Layout: Ego_r.pdb CTCHeroMorph at retail offsets: PMeshMorphSet +0x0c (CCountedPointer), ParticleEmitters +0x14 and
@@ -22,6 +22,8 @@
 //   pick-any copies this unit still emits are identical to their homes 0x007208E0 / 0x00720E80.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL      // 0x005B26E9, declared only
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
@@ -57,18 +59,17 @@ struct CRetailList_004b8050 {                               // STLport list<CInt
     }
 };
 
-struct CFlash;                                              // the landed element name of 0x005B26E9
-struct Alloc {};
-void __fastcall _Destroy_range_CFlash(CFlash* first, CFlash* last, Alloc* al);   // 0x005B26E9
+class CThingBaseDef;
+template<class T> class CDefPointer;
+typedef CDefPointer<const CThingBaseDef> CThingBaseDefPointer;
 
 struct CThingBaseDefPointerVector {                         // vector<CDefPointer<const CThingBaseDef>>
-    CFlash* _M_start;
-    CFlash* _M_finish;
-    CFlash* _M_end_of_storage;
+    CThingBaseDefPointer* _M_start;
+    CThingBaseDefPointer* _M_finish;
+    CThingBaseDefPointer* _M_end_of_storage;
     ~CThingBaseDefPointerVector()
     {
-        Alloc allocator;
-        _Destroy_range_CFlash(_M_start, _M_finish, &allocator);
+        std::__destroy_aux(_M_start, _M_finish, std::__false_type());     // 0x005B26E9
         if (_M_start)
             free(_M_start);
     }

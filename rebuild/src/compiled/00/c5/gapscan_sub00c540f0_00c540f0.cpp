@@ -1,9 +1,9 @@
-// Leaf: ?DoNothing_00c540f0@T@@QAEXH@Z
-// Name: DoNothing_00c540f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c540f0(int a0); };
-void T::DoNothing_00c540f0(int a0) {}
+// CSalBaseReverb::GetFrame(short*) -- the base class has no frame to give; CSalOpenALReverb overrides it (0x00C71750)
+// Leaf: ?GetFrame@CSalBaseReverb@@UAEXPAF@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C540F0, 3 bytes (ret 4). Slot 7 of the vftables 0x012B95C4 (CSalBaseReverb) and 0x012B89C8 (CSalSwReverb), inherited in the second.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, in the last slot of the class's table; CSalSwReverb's table holds it too.
+#include "engine/CSalOpenALReverb.h"
+
+void CSalBaseReverb::GetFrame(short*)
+{
+}

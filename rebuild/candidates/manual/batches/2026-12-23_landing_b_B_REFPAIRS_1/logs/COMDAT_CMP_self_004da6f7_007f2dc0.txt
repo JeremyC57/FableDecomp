@@ -1,0 +1,7 @@
+selection	2	2	same
+size	5	53	DIFF
+value	0	0	same
+bytes	1c6805f0905b4f0651666bbd7d1c393e82239b4c	6cc2c27502143e71852f74824bf60cc16ed55d9a	DIFF
+relocs	1	1	DIFF
+  reloc	+1	type 20	?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+DIFFERENT

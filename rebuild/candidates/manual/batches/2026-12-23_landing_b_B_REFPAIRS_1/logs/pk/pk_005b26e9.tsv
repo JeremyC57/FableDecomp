@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+EQ	EQ	005b1b5e	a,b	pickany	42	42	y	y	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z

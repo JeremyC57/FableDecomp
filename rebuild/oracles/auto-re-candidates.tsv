@@ -2973,7 +2973,7 @@ address	name	length	bytes
 005b31ac	std::vector<CDefPointer<CThingBaseDef const>,std::allocator<CDefPointer<CThingBaseDef const>>>::~vector	35	51568bf18b56048b0e8d44240750e82af5ffff8b3685f6740756e849b86400595e59c3
 005b31ec	std::vector<CDefPointer<const CThingBaseDef> >::_M_clear	35	51568bf18b56048b0e8d44240750e8eaf4ffff8b3685f6740756e809b86400595e59c3
 005bc080	std::vector<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>,std::allocator<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>>>::~vector	35	51568bf18b56048b0e8d44240750e839fdffff8b3685f6740756e875296400595e59c3
-005bc0a3	_global::StdList_Dtor_005bc0a3	35	51568bf18b56048b0e8d44240750e816fdffff8b3685f6740756e852296400595e59c3
+005bc0a3	std::vector<std::vector<std::pair<long,long> > >::_M_clear	35	51568bf18b56048b0e8d44240750e816fdffff8b3685f6740756e852296400595e59c3
 005c1f1f	std::vector<NInventory::CItem>::_M_clear	35	51568bf18b56048b0e8d44240750e894f9ffff8b3685f6740756e8d6ca6300595e59c3
 005c2c1f	std::vector<NInventory::CCategory>::~vector	35	51568bf18b56048b0e8d44240750e85cfeffff8b3685f6740756e8d6bd6300595e59c3
 005c2c42	std::vector<NInventory::CCategory>::_M_clear	35	51568bf18b56048b0e8d44240750e839feffff8b3685f6740756e8b3bd6300595e59c3
@@ -6957,7 +6957,7 @@ address	name	length	bytes
 004fc130	CWorldMap::GetMapAt	29	568bf18b4c24088b06518bceff50448d14c08b46208b44d0105ec20400
 0059ab5f	_global::RbTreeIterator_PreIncrement_0059ab5f	17	568bf1ff36e857e7e8ff8906598bc65ec3
 005b200c	std::_Rb_tree<NUISystem::CComponent*, std::pair<NUISystem::CComponent* const, std::pair<long, long> >, std::_Select1st<std::pair<NUISystem::CComponent* const, std::pair<long, long> > >, std::less<NUISystem::CComponent* >, std::allocator<std::pair<NUISystem::CComponent* const, std::pair<long, long> > > >::_M_create_node	29	566a1ce8fac964008b54240c8bf0598d4e10e8fdfaffff8bc65ec20400
-005b26e9	_global::ForEachElem0x4__scalar_deleting_destruct_005b26e9	29	56578bfa8bf1eb0c6a008bcee864f4ffff83c6043bf775f05f5ec20400
+005b26e9	std::__destroy_aux	29	56578bfa8bf1eb0c6a008bcee864f4ffff83c6043bf775f05f5ec20400
 005ba4f1	CCountedPointer<class_C3DSkeletalMorph>::~CCountedPointer<class_C3DSkeletalMorph>	5	e902fcffff
 005bbf80	std::__destroy_aux<CEngineTextureMorph*>	29	56578bfa8bf1eb0c6a008bcee83dfcffff83c6143bf775f05f5ec20400
 005cbe9d	CPersistContext_TransferableComponent<CDefIndex>::TransferIn	29	558bec51ff71048365fc00ff750c8d4dfcff7508e81a224700c9c20800
@@ -10492,7 +10492,7 @@ address	name	length	bytes
 0042f974	CCountedPointer<CIEngine>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e826f07c0059832600836604005ec3
 00433cc0	CCountedPointer<CStartupDefinitionManager>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e8daac7c0059832600836604005ec3
 004850f9	CCountedPointer<NUISystem::CMenuEntry>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e8a198770059832600836604005ec3
-004d799a	_global::CCountedPointer_Release_004d799a	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e80070720059832600836604005ec3
+004d799a	CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e80070720059832600836604005ec3
 005ba0cc	CCountedPointer<class_C3DSkeletalMorph_const>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e8ce48640059832600836604005ec3
 005ba0f8	CCountedPointer<class_C3DSkeletalMorph>::ReleaseData	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e8a248640059832600836604005ec3
 005c04bf	CCountedPointer<NInventory::CPerItemData>::~CCountedPointer	44	568bf18b460485c07419ff088b4604833800750f8b4808ff5004ff7604e8dbe4630059832600836604005ec3
@@ -12927,7 +12927,7 @@ address	name	length	bytes
 00461f3b	std::vector<std::pair<unsigned long,CAnimationEntry>>::~vector	35	51568bf18b56048b0e8d44240750e8b624ffff8b3685f6740756e8baca7900595e59c3
 004dfa35	std::vector<CCardDef,std::allocator<CCardDef>>::~vector	35	51568bf18b56048b0e8d44240750e8eeabffff8b3685f6740756e8c0ef7100595e59c3
 004e1bfb	std::vector<std::pair<CCharString,CTCBase::CRegisteredTCInfo> >::_M_clear	35	51568bf18b56048b0e8d44240750e880a2ffff8b3685f6740756e8facd7100595e59c3
-0053cda0	_global::StdList_Dtor_0053cda0	35	51568bf18b56048b0e8d44240750e8b7feffff8b3685f6740756e8551c6c00595e59c3
+0053cda0	std::vector<std::map<unsigned long,NUISystem::CUIState> >::_M_clear	35	51568bf18b56048b0e8d44240750e8b7feffff8b3685f6740756e8551c6c00595e59c3
 00594be8	std::vector<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>,std::allocator<std::pair<long,CDefPointer<CContextSensitiveItemDef const>>>>::~vector	35	51568bf18b56048b0e8d44240750e89cfaffff8b3685f6740756e80d9e6600595e59c3
 005bc0d3	std::vector<CEngineTextureMorph>::~vector	35	51568bf18b56048b0e8d44240750e89afeffff8b3685f6740756e822296400595e59c3
 005c1e30	std::vector<NInventory::CItem>::~vector	35	51568bf18b56048b0e8d44240750e883faffff8b3685f6740756e8c5cb6300595e59c3
@@ -13125,7 +13125,7 @@ address	name	length	bytes
 00686d60	CTCBase::PeekComponent	9	a11c8a3b018b401cc3
 005c1390	NInventory::CItem::`scalar deleting destructor'	31	568bf18d4e08e824f1fffff644240801740756e814d66300598bc65ec20400
 004e1c5c	_global::ForEachElem0x1c__CHitLocation_004da6c8_004e1c5c	27	56578bfa8bf1eb0a8bcee85d8affff83c61c3bf775f25f5ec20400
-0053cc6a	_global::ForEachElem0xc_OnReadFinished_0053cc6a	27	56578bfa8bf1eb0a8bcee8dceaeeff83c60c3bf775f25f5ec20400
+0053cc6a	std::__destroy_aux	27	56578bfa8bf1eb0a8bcee8dceaeeff83c60c3bf775f25f5ec20400
 004dbe8e	_global::ForEachElem0x10__Dest_val_std__allocator__004dbe8e	27	56578bfa8bf1eb0a8bcee865aaffff83c6103bf775f25f5ec20400
 006cd9b0	CGroundNavigatorExternalInterface::GetTerrainDesirabilityAt	9	d905d8de2201c20400
 004df46e	CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed	9	d905dcde2201c20400
@@ -16255,8 +16255,8 @@ address	name	length	bytes
 00c49410	CCodaFrameStreamer::GetSampleRate	4	8b4140c3
 00c49b10	PKCStaticQueue<CCodaFrame *>::GetCount	4	8b410cc3
 00c4bc00	sub_00c4bc00	4	8b410cc3
-00c540e0	sub_00c540e0	3	c20400
-00c540f0	sub_00c540f0	3	c20400
+00c540e0	CSalReverb::AddSwInput	3	c20400
+00c540f0	CSalBaseReverb::GetFrame	3	c20400
 00c54100	sub_00c54100	3	b001c3
 00c551a0	CSalSw3DVoice::Is3D	3	b001c3
 00c551b0	CSalSw3DVoice::MixChannel	3	c20c00
@@ -16273,10 +16273,10 @@ address	name	length	bytes
 00c5ee10	sub_00c5ee10	5	b001c20c00
 00c5eea0	sub_00c5eea0	4	8d4104c3
 00c5eee0	sub_00c5eee0	6	b880000000c3
-00c6ac00	sub_00c6ac00	1	c3
-00c6ac10	sub_00c6ac10	3	32c0c3
+00c6ac00	CSalReverb::Release	1	c3
+00c6ac10	CSalReverb::IsSoftware	3	32c0c3
 00c6e690	CSalRender::ClearFilterHistory	1	c3
-00c71740	sub_00c71740	1	c3
+00c71740	CSalOpenALReverb::Process	1	c3
 00c71e00	CSalOpenALVoice::GetPlayCursor	3	33c0c3
 00c73ed0	sub_00c73ed0	4	8b410cc3
 00c73ee0	sub_00c73ee0	6	b802000000c3
@@ -36933,7 +36933,7 @@ address	name	length	bytes
 00440730	std::_List_base<CMiniMapDisplay::CMarkerInfo, std::allocator<CMiniMapDisplay::CMarkerInfo>>::clear	56	538bd98b03568b303bf07420578d49008bfe8b368d4f08e8c4145c0057e8c2e27b008b0383c4043bf075e55f8b0389008b1b5e895b045bc3
 00440770	std::_List_base<CEnginePrimitive2DText>::clear	56	538bd98b03568b303bf07420578d49008bfe8b368d4f2ce884ad550057e882e27b008b0383c4043bf075e55f8b0389008b1b5e895b045bc3
 00440ba0	_global::ForEachElem0x14__CCharString_00440ba0	35	56578bfa8bf13bf774148d9b000000008bcee859a9550083c6143bf775f25f5ec20400
-00440bd0	_global::ForEachElem0x10__CCharString_00440bd0	36	56578bfa8bf13bf774158d9b000000008d4e0ce8f8de550083c6103bf775f15f5ec20400
+00440bd0	std::__destroy_aux	36	56578bfa8bf13bf774158d9b000000008d4e0ce8f8de550083c6103bf775f15f5ec20400
 00441380	NHeroInformationScreens::CManager::~CManager	53	568bf18b461c85c0740950e884d67b0083c4048b461085c0740950e874d67b0083c4048b760485f6740956e864d67b0083c4045ec3
 004425c0	CRecordWithThreeVectors::`scalar deleting destructor'	73	568bf18b461c85c0740950e844c47b0083c4048b461085c0740950e834c47b0083c4048b460485c0740950e824c47b0083c404f644240801740956e8bcc37b0083c4048bc65ec20400
 00442770	std::vector<unsigned int, std::allocator<unsigned int>>::resize	87	8b54240456578bf98b47048b378bc82bcec1f9023bd1732a3bc08d0c96750a8bc18947045f5ec208008bf02bf0565051e841c37b0083c40c03c68947045f5ec208008b742410562bd152508bcfe85ee8ffff5f5ec20800

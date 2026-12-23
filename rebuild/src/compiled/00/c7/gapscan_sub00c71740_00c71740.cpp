@@ -1,9 +1,9 @@
-// Leaf: ?DoNothing_00c71740@T@@QAEXXZ
-// Name: DoNothing_00c71740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c71740(); };
-void T::DoNothing_00c71740() {}
+// CSalOpenALReverb::Process() -- empty: the reverb runs in the EAX driver, nothing is mixed in software
+// Leaf: ?Process@CSalOpenALReverb@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C71740, 1 byte (ret). Slot 6 of the vftable 0x012BEDF4, its only reference; pure in both base tables.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has this body and name in the slot after Update.
+#include "engine/CSalOpenALReverb.h"
+
+void CSalOpenALReverb::Process()
+{
+}

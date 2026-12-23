@@ -21001,7 +21001,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc0a3'
-        Module = '_global'
+        Module = 'std::vector<std::vector<std::pair<long,long> > >'
         Source = '00/5b/CActiveFile_OnReadFinished_005bc0a3.cpp'
         TestSource = '00/5b/CActiveFile_OnReadFinished_005bc0a3_test.cpp'
         PassPattern = 'AUTO_TINY_005bc0a3_TEST PASS'
@@ -49136,7 +49136,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b26e9'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5b/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005b26e9.cpp'
         TestSource = '00/5b/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005b26e9_test.cpp'
         PassPattern = 'DESTROY_RANGE_OK'
@@ -73958,7 +73958,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d799a'
-        Module = '_global'
+        Module = 'CCountedPointer<CTCLightningNode::CLightningBranch>'
         Source = '00/4d/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d799a.cpp'
         TestSource = '00/4d/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004d799a_test.cpp'
         PassPattern = 'PASS_004d799a'
@@ -91102,7 +91102,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cda0'
-        Module = '_global'
+        Module = 'std::vector<std::map<unsigned long,NUISystem::CUIState> >'
         Source = '00/53/CActiveFile_OnReadFinished_0053cda0.cpp'
         TestSource = '00/53/CActiveFile_OnReadFinished_0053cda0_test.cpp'
         PassPattern = 'PASS_0053cda0'
@@ -92497,7 +92497,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cc6a'
-        Module = '_global'
+        Module = 'std'
         Source = '00/53/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0053cc6a.cpp'
         TestSource = '00/53/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_0053cc6a_test.cpp'
         PassPattern = 'PASS_0053cc6a'
@@ -107542,14 +107542,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c540e0'
-        Module = '_gapscan'
+        Module = 'CSalReverb'
         Source = '00/c5/gapscan_sub00c540e0_00c540e0.cpp'
         TestSource = '00/c5/gapscan_sub00c540e0_00c540e0_test.cpp'
         PassPattern = 'PASS_00c540e0'
     }
     [pscustomobject]@{
         Address = '00c540f0'
-        Module = '_gapscan'
+        Module = 'CSalBaseReverb'
         Source = '00/c5/gapscan_sub00c540f0_00c540f0.cpp'
         TestSource = '00/c5/gapscan_sub00c540f0_00c540f0_test.cpp'
         PassPattern = 'PASS_00c540f0'
@@ -107669,14 +107669,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6ac00'
-        Module = '_gapscan'
+        Module = 'CSalReverb'
         Source = '00/c6/gapscan_sub00c6ac00_00c6ac00.cpp'
         TestSource = '00/c6/gapscan_sub00c6ac00_00c6ac00_test.cpp'
         PassPattern = 'PASS_00c6ac00'
     }
     [pscustomobject]@{
         Address = '00c6ac10'
-        Module = '_gapscan'
+        Module = 'CSalReverb'
         Source = '00/c6/gapscan_sub00c6ac10_00c6ac10.cpp'
         TestSource = '00/c6/gapscan_sub00c6ac10_00c6ac10_test.cpp'
         PassPattern = 'PASS_00c6ac10'
@@ -107691,7 +107691,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c71740'
-        Module = '_gapscan'
+        Module = 'CSalOpenALReverb'
         Source = '00/c7/gapscan_sub00c71740_00c71740.cpp'
         TestSource = '00/c7/gapscan_sub00c71740_00c71740_test.cpp'
         PassPattern = 'PASS_00c71740'
@@ -260708,7 +260708,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440bd0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/44/std_destroyauxCRecordWithCharStringAtC_00440bd0.cpp'
         TestSource = '00/44/std_destroyauxCRecordWithCharStringAtC_00440bd0_test.cpp'
         PassPattern = '00440bd0_TEST PASS'
