@@ -1,0 +1,4 @@
+# leaf ??1?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@@std@@QAE@XZ

@@ -1,5 +1,5 @@
 // std::vector::erase(iterator first, iterator last) -- (vector<NInventory::CItem >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, destroy the vacated tail through the out-of-line __destroy_aux, set finish to the copy's end, return first
-// Leaf: ?erase@?$vector@VCItem@NInventory@@
+// Leaf: ?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1ECC, 55 bytes (size-optimised TU, frame pointer, odd entry), thiscall, `ret 8`, returns first.
 // Identity: std::vector<NInventory::CItem >::erase(iterator, iterator) -- proven; evidence: its callers are CTCInventoryBase::ReturnAllConfiscatedItems 0x005BF91A and OnSerialise 0x005BFD5E, which erase [begin, end) of the vector at +0xAC = Ego_r.pdb CTCInventoryBase::ConfiscatedItems (+0xBC less four 4-byte vector shrinks; vector<NInventory::CItem>), the clear() 0x005C2761 and resize 0x005C2A13; the 0x14-byte element's operator= 0x005C0C24 copies ItemType / NumberOfItems, assigns the CCountedPointer PPerItemData at +8 (0x005C077F) and copies AverageBoughtPrice (+0x10), and the destroy loop calls CItem's scalar deleting destructor 0x005C1390 (the PDB names a non-virtual ??_GCItem); the PDB name sets hold vector<NInventory::CItem>::erase
@@ -10,6 +10,7 @@
 // Body: STLport 4.6 `pointer __i = __copy_ptrs(__last, _M_finish, __first, _TrivialAss()); _Destroy(__i, _M_finish);
 //   _M_finish = __i; return __first;` -- the family G067 body with __copy left out of line: both callees are same-TU noinline
 //   `__fastcall` bodies that never touch their tag, so VC7.1 homes both tags in the live `first` slot ([ebp+0Bh]) as retail does.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF
 #include "fable_compiler.h"
 // Mode and copies (NF416, T3 nf409 R-NF409-1 b): there is no `#pragma optimize("y", off)`. No CompilerFlags. The erase leaf is
 //   framed without it too: its section is byte-equal with and without the pragma. The pragma framed only the end-of-TU template
@@ -36,6 +37,7 @@ public:
     long                          NumberOfItems;             // +0x04
     CCountedPointer<CPerItemData> PPerItemData;              // +0x08
     long                          AverageBoughtPrice;        // +0x10
+    CItem& operator=(const CItem& other);                    // 0x005C0C24, declared: its strong home is the only definition
     // ~CItem implicit (NF416): retail's ??_GCItem 0x005C1390 calls ~CCountedPointer<CPerItemData> 0x005C04BF on +8 directly
 };
 }

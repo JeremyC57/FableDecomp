@@ -1,29 +1,11 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_00aea880(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_00aea880(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// CVectorMap<long, CCountedPointer<NParticleEngine::CParticleEmitter> >::Update() -- if Dirty: std::sort over the elements, then clear Dirty
+// Leaf: ?Update@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEA900; unreferenced in retail (no call, no data).
+// Identity: it calls the std::sort instance 0x00AEA880, which the landed 0x00AE8C30 binds with this element.
+// Twin: 0x00AEA8E0 is the Sort of the same map.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "engine/CCountedPointer.h"
+#include "engine/CVectorMap.h"
+namespace NParticleEngine { class CParticleEmitter; }
+template void CVectorMap<long, CCountedPointer<NParticleEngine::CParticleEmitter> >::Update();

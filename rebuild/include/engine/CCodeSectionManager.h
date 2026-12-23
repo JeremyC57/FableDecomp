@@ -32,6 +32,17 @@ public:
     // Declaration only.
     void SetEnableSectionLoading(bool enable);                          // 0x009F0140
 #endif
+#ifdef FABLE_RETAIL_CCODESECTIONMANAGER_DEBUGINFO
+    // Add-only opt-in (kit K3_SHARED, row 0x009F00F0): the struct ?GetDebugInfoByIndex@CCodeSectionManager@@QAE?AUCDebugInfo@1@J@Z returns
+    // (Ego_r.pdb + FableWin.pdb; FableWin has its constructors and its destructor). Layout from the retail copy constructor 0x009F0110: two strings,
+    // a byte, a dword. The member names are descriptive (the same four as CSectionDesc). No layout change of the manager.
+    struct CDebugInfo {
+        CCharString ShortName;                                          // +0x00
+        CCharString LongName;                                           // +0x04
+        bool Loaded;                                                    // +0x08
+        long Size;                                                      // +0x0C
+    };
+#endif
 private:
 #ifdef FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
     // DEF73 opt-in (run dereg): CSectionDesc as the PDBs mangle it (a struct: UCSectionDesc@CCodeSectionManager@@ in every map instance and in

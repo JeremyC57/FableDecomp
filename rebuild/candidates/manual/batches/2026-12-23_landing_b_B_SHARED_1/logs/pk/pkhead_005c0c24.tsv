@@ -1,0 +1,4 @@
+# leaf ??4CItem@NInventory@@QAEAAV01@ABV01@@Z  source_a=yes  
+NEQ	NEQ	005c04bf	a2,b,c	pickany	44	44	n	y	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ
+EQ	EQ	005c04eb	a2,b,c	pickany	38	38	n	y	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z
+EQ	EQ	005c077f	a,b,c	pickany	23	23	y	y	??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z

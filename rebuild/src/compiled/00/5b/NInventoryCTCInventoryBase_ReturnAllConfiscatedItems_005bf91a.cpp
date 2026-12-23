@@ -43,6 +43,7 @@
 #define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL
 #define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // ~CCountedPointer<CPerItemData> calls ReleaseData 0x005C04BF, as retail
 #include "engine/NInventory_CTCInventoryBase.h"
 namespace NInventory {
 void CTCInventoryBase::ReturnAllConfiscatedItems()

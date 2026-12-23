@@ -15,56 +15,15 @@
 // Layout: Ego_r.pdb CSymbolMap (CBaseClassNonCopyable): SLONGMap (CVectorMap, 0x10: Data CArray 12, Compare byte +0x0C, Dirty +0x0D) at
 //   +0x04, NamesUsed (set<CCharString>), CheckForDuplicateSymbols -- the trailing members are not modelled (no size claim). CSymbolInfo:
 //   GroupName, EntryName, Val (pair size 0x10). No engine header exists for CSymbolMap.
-// Shape: the landed UpdateDirtyQuick 0x009E5C60 model (mutable SLONGMap in a const member) with the Data trim added.
+// Shape: SLONGMap +0x04 is the shared CVectorMap (vector 12, empty Compare +12, Dirty +13): Update tests Dirty and calls Sort. The members behind it are not modelled.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CARRAY_DEALLOCATEUNUSEDMEMORY
 #include "engine/CBaseClassNonCopyable.h"
-class CCharStringData;
-class CCharString {
-public:
-    bool FastCompare(const CCharString& other) const;
-private:
-    CCharStringData* PStringData;
-};
-namespace std {
-template <class _Tp> class allocator { public: };
-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public: _Value _M_data; };
-template <class _Tp, class _Alloc> class _Vector_base {
-protected:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> {
-public:
-    _Tp* begin() { return this->_M_start; }
-    _Tp* end() { return this->_M_finish; }
-};
-template <class _RandomAccessIter, class _Compare>
-void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);   // 0x009E7E40
-}
-template <class T> class CArray : public std::vector<T> {
-public:
-    void DeallocateUnusedMemory();                         // 0x009E7C70
-};
-template <class K, class V> class CKeyPairCompareLess { };
-template <class V> class CCompareString {
-public:
-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
-};
-template <class K, class V, class Cmp = CKeyPairCompareLess<K, V> > class CVectorMap {
-public:
-    void Sort()
-    {
-        if (Dirty) {
-            std::sort(Data.begin(), Data.end(), Compare);
-            Dirty = false;
-        }
-    }
-    CArray<std::pair<K, V> > Data;                         // +0x00
-    Cmp Compare;                                           // +0x0C
-    bool Dirty;                                            // +0x0D
-};
+#include "fable_string.h"
+#include "engine/CVectorMap.h"
+template <class V> class CCompareString { };
 class CSymbolMap : public CBaseClassNonCopyable {
 public:
     class CSymbolInfo {
@@ -80,6 +39,6 @@ private:
 
 void CSymbolMap::UpdateDirty() const
 {
-    SLONGMap.Sort();
-    SLONGMap.Data.DeallocateUnusedMemory();
+    SLONGMap.Update();
+    SLONGMap.DeallocateUnusedMemory();
 }

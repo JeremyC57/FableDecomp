@@ -1,37 +1,18 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::_Rb_tree of std::map<CCharString, CCountedPointer<CConsoleInputBase> >::clear() -- STLport 4.6 _tree.h clear(): erase the tree, reset the header, zero the count
+// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009EFA10; unreferenced in retail (no call, no data).
+// Identity: it calls 0x009EF6E0, the _M_erase of the tree of std::map<CCharString, CCountedPointer<CConsoleInputBase> > (landed 0x009EFF10 and 0x009EFFA0; CConsole::RegisteredConsoleInputs).
+// Order (ORIG_OPEN/CLEAR_ORDER.md): the twin 0x009EFDB0 has the same body and the same callee. VC7.1 writes the callee first, and the two lie in
+//   one unit: the lower one is the tree's clear, the higher one the container's. Best-guess name (descriptive_names.tsv line, basis
+//   one-source:callee-tree).
+// Was a shared stand-in name (CTCCarryable_OnKill).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x009EF6E0
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_map.h"
+class CConsoleInputBase;
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_009ef6e0(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_009ef6e0(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+typedef std::pair<const CCharString, CCountedPointer<CConsoleInputBase> > Value;
+template void std::_Rb_tree<CCharString, Value, std::_Select1st<Value>, std::less<CCharString>, std::allocator<Value> >::clear();

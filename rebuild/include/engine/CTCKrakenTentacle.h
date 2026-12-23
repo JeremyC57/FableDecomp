@@ -19,6 +19,10 @@ public:
 #endif
 public:
     const CKrakenTentacleDef& GetTentacleDef() const { return *PTentacleDef; }
+#ifdef FABLE_RETAIL_CTCKRAKENTENTACLE_ISREADYTORISE
+    // Opt-in (row 0x00923CB0): FableWin.pdb ?IsReadyToRise@CTCKrakenTentacle@@QBE_NXZ. Declaration only, no layout change.
+    bool IsReadyToRise() const;
+#endif
 private:
     void TrackTarget();
     CDefPointer<const CKrakenTentacleDef> PTentacleDef;

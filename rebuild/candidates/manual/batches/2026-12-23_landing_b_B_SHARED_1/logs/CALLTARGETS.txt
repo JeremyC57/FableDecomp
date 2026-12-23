@@ -1,0 +1,21 @@
+stand-in 005c19a3 -> 005bec40 ??0CItem@NInventory@@QAE@JJPBVCPerItemData@1@J@Z | home self ??0CItem@@QAE@JJPBUCPerItemData@@J@Z
+stand-in 005c2118 -> 005bec40 ??0CItem@NInventory@@QAE@JJPBVCPerItemData@1@J@Z | home self ??0CItem@@QAE@JJPBUCPerItemData@@J@Z
+stand-in 005c2831 -> 005c135e ?__copy_backward@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iter | home self ??$__copy_backward@PAUCItem_Assignable@@PAU1@H@std@@YIPAUCItem_Assigna
+stand-in 005c2831 -> 005c1121 ?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z | home self ?Destroy_range_pair_unsigned_long_CAnimationEntry@@YIXPAUPair@@0PAUAll
+stand-in 009b8990 -> 009b8520 ??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pai | home self ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 009b8ab0 -> 009b8520 ??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pai | home self ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 009b94f0 -> 009b9490 ??$sort@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPai | home self ?Sort_SElement24_009b9490@@YIXPAUSElement24@@0USCompare@@@Z
+stand-in 009b9510 -> 009b9490 ??$sort@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPai | home self ?Sort_SElement24_009b9490@@YIXPAUSElement24@@0USCompare@@@Z
+stand-in 009e5c30 -> 009e7e40 ??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCom | home self ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z
+stand-in 009e5c30 -> 009e7c70 ?DeallocateUnusedMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CS | home self ?DeallocateUnusedMemory@?$CArray@USSymbolPair@@@@QAEXXZ
+stand-in 009e5c60 -> 009e7e40 ??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCom | home self ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z
+stand-in 009e7ec0 -> 009e7e40 ??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCom | home self ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z
+stand-in 009e7ee0 -> 009e7e40 ??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCom | home self ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z
+stand-in 00a38fe0 -> 009b8520 ??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pai | home self ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 00a39010 -> 009b8520 ??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pai | home self ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 00aea8e0 -> 00aea880 ??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngin | home self ?Sort_SElement12_00aea880@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 00aea900 -> 00aea880 ??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngin | home self ?Sort_SElement12_00aea880@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 00bd8cc0 -> 00bd8a10 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_S | home self ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z
+stand-in 00bd9010 -> 00bd8a10 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_S | home self ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z
+stand-in 00bd90c0 -> 00bd8a10 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_S | home self ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z
+CALLTARGETS B_SHARED_1: 303 references, 0 BAD, 0 BAD VALUE, 20 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

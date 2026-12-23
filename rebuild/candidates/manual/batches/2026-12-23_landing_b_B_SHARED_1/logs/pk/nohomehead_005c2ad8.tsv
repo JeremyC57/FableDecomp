@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+??0?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ
+??0CItem@NInventory@@QAE@XZ
+??1?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ
+??1CItem@NInventory@@QAE@XZ
+??A?$vector@VCItem@NInventory@@@std@@QAEAAVCItem@NInventory@@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?begin@?$vector@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@XZ

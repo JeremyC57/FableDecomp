@@ -1,0 +1,14 @@
+??$_Destroy@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0@Z
+??$_Destroy@VCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@@Z
+??$__copy_ptrs@PAVCItem@NInventory@@PAV12@@std@@YAPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+??$__destroy@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@00@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CItem@NInventory@@QAE@XZ
+??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z
+?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+?clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXXZ
+?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

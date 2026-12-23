@@ -1,19 +1,10 @@
-// std::list<T_00aacd00>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00AACC60) then free the sentinel node
-// Leaf: ??1list_T_00aacd00@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/aa/CActiveFile_OnReadFinished_00aacd00.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00AACC60) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AACD00, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_00aacd00 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x00AACC60 (_List_base::clear, out of line)
-    ~list_T_00aacd00();
-};
-}
-std::list_T_00aacd00::~list_T_00aacd00()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+// std::_List_base<CCountedPointer<CSoundEmitterLH::CActiveSound> >::~_List_base() -- STLport 4.6 _list.h: clear(), then the node freed
+// Leaf: ??1?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AACD00; unreferenced in retail (no call, no data).
+// Identity: it calls 0x00AACC60, the clear() of CSoundEmitterLH::ActiveSounds (bound by ~CSoundEmitterLH 0x00AAC4F0). The twin 0x00AACD80 has
+//   the same body: the lower one is ~_List_base, the higher one ~list, as in 0x00442330 / 0x00443290 (descriptive_names.tsv line).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE                  // 0x00AACC60
+#include "engine/CSoundEmitterLH.h"
+template std::_List_base<CCountedPointer<CSoundEmitterLH::CActiveSound>, std::allocator<CCountedPointer<CSoundEmitterLH::CActiveSound> > >::~_List_base();

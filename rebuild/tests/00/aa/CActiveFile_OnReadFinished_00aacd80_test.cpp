@@ -1,46 +1,45 @@
+// Behaviour of std::list<CCountedPointer<CSoundEmitterLH::CActiveSound> >::~list() 0x00AACD80: _List_base::clear() (0x00AACC60) once, then the head
+// node is freed, unless it is null.
 #include <cstdio>
 
-struct CActiveFile {
-    void* field0;
-};
+template <class T> class CCountedPointer;
+class CSoundEmitterLH { public: class CActiveSound; };
+namespace std {
+template <class T> class allocator;
+template <class T, class A> class _List_base { public: void clear(); void* Node; };
+template <class T, class A> class list { public: ~list(); void* Node; };
+}
+typedef CCountedPointer<CSoundEmitterLH::CActiveSound> Element;
+typedef std::_List_base<Element, std::allocator<Element> > Base;
+typedef std::list<Element, std::allocator<Element> > List;
 
-static int g_postCalls = 0;
+static int g_clears = 0;
+static void* g_clearedThis = 0;
 static void* g_freed = (void*)-1;
-
-void __fastcall CActiveFile_PostReadStep(CActiveFile* self) {
-    (void)self;
-    ++g_postCalls;
+static bool g_hook = false;                                  // the CRT frees its own blocks before main
+namespace std {
+template <> void _List_base<Element, allocator<Element> >::clear() { ++g_clears; g_clearedThis = this; }
 }
-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
-extern "C" void __cdecl free(void* p)
+extern "C" void __cdecl free(void* p) { if (g_hook) g_freed = p; }
+
+union Storage { void* Node; };
+
+static bool Run(void* node, void* expected)
 {
-    if (!g_free_hook) return;
-    g_freed = p;
+    Storage s; s.Node = node;
+    g_clears = 0; g_clearedThis = 0; g_freed = (void*)-1;
+    g_hook = true;
+    ((List*)&s)->~List();
+    g_hook = false;
+    return g_clears == 1 && g_clearedThis == &s && g_freed == expected;
 }
 
-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self);
-
-int main() {
-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
-    // Case 1: non-null field0 -> PostReadStep called, FreeBlock(field0)
-    int dummy = 0;
-    CActiveFile a;
-    a.field0 = &dummy;
-    g_postCalls = 0; g_freed = (void*)-1;
-    CActiveFile_OnReadFinished(&a);
-    bool ok1 = (g_postCalls == 1) && (g_freed == &dummy);
-
-    // Case 2: null field0 -> PostReadStep called, FreeBlock NOT called
-    CActiveFile b;
-    b.field0 = 0;
-    g_postCalls = 0; g_freed = (void*)-1;
-    CActiveFile_OnReadFinished(&b);
-    bool ok2 = (g_postCalls == 1) && (g_freed == (void*)-1);
-
-    if (ok1 && ok2) {
-        printf("ONREADFINISHED_OK\n");
-        return 0;
-    }
-    printf("FAIL c1=%d c2=%d\n", ok1, ok2);
+int main()
+{
+    int node = 0;
+    bool with = Run(&node, &node);
+    bool without = Run(0, (void*)-1);
+    if (with && without) { std::printf("ONREADFINISHED_OK\n"); return 0; }
+    std::printf("FAIL with=%d without=%d\n", with, without);
     return 1;
 }

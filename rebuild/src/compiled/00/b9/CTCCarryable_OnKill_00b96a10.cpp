@@ -1,37 +1,15 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::map<EEngineRenderLayer, CEngineSceneRenderStats>::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() expanded (erase the tree, reset the header, zero the count)
+// Leaf: ?clear@?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B96A10; unreferenced in retail (no call, no data).
+// Identity: it calls 0x00B95EE0, the _M_erase of the tree of std::map<EEngineRenderLayer, CEngineSceneRenderStats> (landed ~_Rb_tree 0x00B96B60, ~map 0x00B97170 and map::operator[] 0x00B97B60).
+// Order (ORIG_OPEN/CLEAR_ORDER.md): the twin 0x00B964C0 has the same body and the same callee. VC7.1 writes the callee first, and the two lie in
+//   one unit: the lower one is the tree's clear, the higher one the container's. Best-guess name (descriptive_names.tsv line, basis
+//   one-source:callee-tree).
+// Was a shared stand-in name (CTCCarryable_OnKill).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00B95EE0
+#include "engine/CEnginePrimitiveEnums.h"
+#include "engine/CEngineSceneRenderStats.h"
+#include "stlport/fable_map.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00b95ee0(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00b95ee0(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::map<EEngineRenderLayer, CEngineSceneRenderStats>::clear();

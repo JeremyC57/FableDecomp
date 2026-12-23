@@ -1,37 +1,16 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::_Rb_tree of std::map<unsigned long, CDefPointer<CDefClassBase> >::clear() -- STLport 4.6 _tree.h clear(): erase the tree, reset the header, zero the count
+// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B4D20; unreferenced in retail (no call, no data).
+// Identity: it calls 0x009B40F0, the _M_erase of the tree of std::map<unsigned long, CDefPointer<CDefClassBase> > (landed 0x009B40F0 and map::operator[] 0x009B7BC0).
+//   It is the only out-of-line clear of this tree, so it takes the tree's own clear, which the destructors and operator= use (descriptive_names.tsv
+//   line, basis one-source:callee-tree).
+// Was a shared stand-in name (CTCCarryable_OnKill).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x009B40F0
+#include "engine/CDefPointer.h"
+#include "stlport/fable_map.h"
+class CDefClassBase;
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_009b40f0(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_009b40f0(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+typedef std::pair<const unsigned long, CDefPointer<CDefClassBase> > Value;
+template void std::_Rb_tree<unsigned long, Value, std::_Select1st<Value>, std::less<unsigned long>, std::allocator<Value> >::clear();

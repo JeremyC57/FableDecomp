@@ -20,6 +20,7 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
 #define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
 #define FABLE_RETAIL_NINVENTORY_CITEM_DEFAULT_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF; ~CCountedPointer is expanded
 #include "engine/CStringParser.h"
 #include "engine/CPersistContext.h"
 #include "engine/CDataOutputStream.h"

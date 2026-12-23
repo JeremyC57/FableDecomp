@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/5c/stdvector_erase_005c1ecc.cpp: 1 declarations added to the local model of CItem, which has a shared header
+NOTE	rebuild/src/compiled/00/5c/stdvectorNInventoryCItem_Mfillinsert_005c2831.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/98/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0098c8a0.cpp: new local class CInitialisedValue (no shared header)
+NOTE	rebuild/src/compiled/00/9f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f0080.cpp: new local class EmitSectionDesc (no shared header)
+NOTE	rebuild/src/compiled/00/9f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f00f0.cpp: new local class EmitDebugInfo (no shared header)
+NOTE	rebuild/tests/00/aa/CActiveFile_OnReadFinished_00aacd80_test.cpp: gains SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+NOTE	rebuild/tests/00/aa/CActiveFile_OnReadFinished_00aacd80_test.cpp: new local class _List_base (no shared header)
+NOTE	rebuild/tests/00/aa/CActiveFile_OnReadFinished_00aacd80_test.cpp: new local class list (no shared header)

@@ -155,8 +155,8 @@ template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorM
     C                        Compare;                   // +0x0c
     bool                     Dirty;                     // +0x0d
     void DeallocateMemory();                            // 0x00A39900
-    void Sort() { if (Dirty) { std::sort(Data.begin(), Data.end(), Compare); Dirty = false; } }
-    void Update() { Sort(); Data.DeallocateUnusedMemory(); }
+    void Sort() { std::sort(Data.begin(), Data.end(), Compare); Dirty = false; }
+    void Update() { if (Dirty) Sort(); }
 };
 
 class CCRCSymbolMap : public CBaseClassNonCopyable { public:      // vtable 0x0129CF84
@@ -180,6 +180,7 @@ void CCRCSymbolMap::Clear()
 void CCRCSymbolMap::UpdateDirty() const
 {
     SLONGMap.Update();
+    SLONGMap.Data.DeallocateUnusedMemory();
 }
 
 bool CCRCSymbolMap::LoadFromFile(const CWideString& filename, const CCharString& enumName)

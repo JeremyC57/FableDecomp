@@ -1,27 +1,29 @@
-// CVectorMap<T_009b94f0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_009b94f0@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/9b/CGuiVarTransferBool_TransferToGui_009b94f0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `std::sort<ClassInfoPair24>`; the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_009b94f0::Sort  @ 009b94f0
-
-// The call at 0x9b9490 receives ecx and edx explicitly set plus one stack arg:
-//   ecx = self->m_pFirst, edx = self->m_pSecond, stack = (unsigned char)self->m_value
-// That is a __fastcall free function with two register params and a stack param.
-void __fastcall GuiVarSetBool(void* pFirst, int pSecond, unsigned char v);
-
-struct CVectorMap_T_009b94f0
-{
-    void*         m_pFirst;   // +0x00
-    int           m_pSecond;  // +0x04
-    // +0x08 padding/other
-    int           m_pad08;    // +0x08
-    unsigned char m_value;    // +0x0c
-    unsigned char m_flag;     // +0x0d
-
-    void Sort();
-};
-
-void CVectorMap_T_009b94f0::Sort()
-{
-    GuiVarSetBool(this->m_pFirst, this->m_pSecond, this->m_value);
-    this->m_flag = 0;
-}
+// CVectorMap<unsigned long, CDefinitionManager::CDefClassInfo>::Sort() -- std::sort over the elements with Compare, then clear Dirty
+// Leaf: ?Sort@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B94F0; unreferenced in retail (no call, no data).
+// Identity: it calls the std::sort instance 0x009B9490, the sort of the definition manager's 24-byte class records.
+// Twin: 0x009B9510 is the Update of the same map.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_ADDSYMBOLDIRTY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATEDEF
+#define FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23
+#define FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CLASSINFO_QUERIES
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#include "engine/CCRC.h"
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CVectorMap.h"
+template void CVectorMap<unsigned long, CDefinitionManager::CDefClassInfo>::Sort();

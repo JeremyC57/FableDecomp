@@ -1,37 +1,28 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::map<unsigned long, QuadricOptimiserInternals::CContractionReference>::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() expanded (erase the tree, reset the header, zero the count)
+// Leaf: ?clear@?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6560; unreferenced in retail (no call, no data).
+// Identity: it calls 0x00AD5240, the _M_erase of the tree of std::map<unsigned long, QuadricOptimiserInternals::CContractionReference> (landed 0x00AD5240 and 0x00AD6810).
+// Order (ORIG_OPEN/CLEAR_ORDER.md): the twin 0x00AD5E90 has the same body and the same callee. VC7.1 writes the callee first, and the two lie in
+//   one unit: the lower one is the tree's clear, the higher one the container's. Best-guess name (descriptive_names.tsv line, basis
+//   one-source:callee-tree).
+// Was a shared stand-in name (CTCCarryable_OnKill).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00AD5240
+#include <new>
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/QuadricOptimiserTypes.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00ad5240(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00ad5240(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::map<unsigned long, QuadricOptimiserInternals::CContractionReference>::clear();

@@ -1,23 +1,9 @@
-struct Sub;
-// Leaf: OnInitialActivate
-
-extern void __fastcall Sub_Do(Sub* self, int a, unsigned char b);
-
-class CTCVillage { public:
-    Sub* m0;        // +0
-    int  ParentThing;        // +4
-    unsigned char ToBeRemoved;
-    unsigned char IsInGlobalUpdateTCs;
-    unsigned char ma;
-    unsigned char mb;
-    unsigned char mC;   // +0xc
-    unsigned char mD;   // +0xd
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->mD) {
-        Sub_Do((Sub*)self->m0, self->ParentThing, self->mC);
-        self->mD = 0;
-    }
-}
+// CVectorMap<unsigned long, long>::Update() -- if Dirty: std::sort over the elements, then clear Dirty
+// Leaf: ?Update@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B8AB0; unreferenced in retail (no call, no data).
+// Identity: it calls the std::sort instance 0x009B8520, which the landed 0x00A38FE0 binds with this element.
+// Twin: 0x009B8990 is the Sort of the same map.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "engine/CVectorMap.h"
+template void CVectorMap<unsigned long, long>::Update();

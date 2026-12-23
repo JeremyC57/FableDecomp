@@ -1,0 +1,9 @@
+??0?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+??0?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ
+??0CItem@NInventory@@QAE@XZ
+??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+??1?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ
+??1CItem@NInventory@@QAE@XZ
+??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z
+?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

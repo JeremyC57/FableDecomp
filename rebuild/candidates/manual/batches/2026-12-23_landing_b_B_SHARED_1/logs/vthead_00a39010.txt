@@ -1,0 +1,5 @@
+00a39010.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD

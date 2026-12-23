@@ -1,16 +1,11 @@
-// std::pair _Dest_val: release the second member, then tail-call the first
-// Leaf: ?Destroy@Pair@@QAEXXZ
-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
-#pragma pack(push,1)
-struct Part { void Release_0099b510(); };
-struct Pair {
-    Part first;
-    char pad[0x3];
-    Part second;
-    void Destroy();
-};
-#pragma pack(pop)
-void Pair::Destroy() {
-    this->second.Release_0099b510();
-    this->first.Release_0099b510();
+// CFileInstaller::CFileInfo::~CFileInfo() -- the inline destructor: DstPath +4, then SrcPath +0 (tail jump)
+// Leaf: ??1CFileInfo@CFileInstaller@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009C5BE0; unreferenced in retail (no call, no data).
+// Identity: two CWideString members at +0 and +4 in the file installer's object; the record of 0x009C3130 and 0x009C6640. Name: both PDBs' class.
+#define FABLE_RETAIL_CFILEINSTALLER_CFILEINFO_INLINE_DTOR
+#include "engine/CCountedPointer.h"
+#include "engine/CFileInstaller.h"
+namespace {
+// Fidelity: scaffolding, not retail: emits the header's implicit-inline destructor.
+void DestroyLocalInput(const CFileInstaller::CFileInfo& other) { CFileInstaller::CFileInfo input(other); }
 }

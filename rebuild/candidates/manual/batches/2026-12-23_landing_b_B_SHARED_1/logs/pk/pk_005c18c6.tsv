@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CItem@NInventory@@QAE@XZ
+EQ	EQ	005c1390	a,b,c	pickany	31	31	y	y	??_GCItem@NInventory@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCItem@NInventory@@@std@@YAXPAVCItem@NInventory@@@Z

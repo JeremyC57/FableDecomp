@@ -1,33 +1,26 @@
-// CRetailTree_erase00a21640::~CRetailTree_erase00a21640() -- std::map/set destructor: erase all nodes through 0x00A21640, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A22130, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00A21640 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree of std::map<long, CNavigatorAStar::CAStarState>::~_Rb_tree() -- STLport 4.6 _tree.h ~_Rb_tree(): clear(), then the base frees the header node
+// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A22130; unreferenced in retail (no call, no data).
+// Identity: it calls 0x00A21640, the _M_erase of the tree of std::map<long, CNavigatorAStar::CAStarState> (landed 0x00A21640 and insert_unique 0x00A221B0).
+// Order (ruling RC1): the twin 0x00A223A0 has the same body and the same callee; the lower one is the tree's destructor, the higher one the container's. Best-guess name
+//   (descriptive_names.tsv line, basis one-source:callee-tree).
+// Was a shared stand-in name (~CRetailTree_erase00a21640).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_NAV_NODETYPE_ORIGINAL_POLYMORPHISM_PASS23
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_OUTOFLINE
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_CNAVIGATORBASE
+#define FABLE_RETAIL_CNAVIGATORBASE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
+#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CNAVIGATORMANAGER
+#define FABLE_RETAIL_CNAVIGATORMANAGER_QUEUE_PASS23
+#define FABLE_RETAIL_CPRIORITYQUEUE_API_PASS23
+#define FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00A21640
+#include "engine/CNavigatorAStar.h"
 
-struct CRetailTree_erase00a21640 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00A21640
-    ~CRetailTree_erase00a21640();
-};
-
-CRetailTree_erase00a21640::~CRetailTree_erase00a21640()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+typedef std::pair<const long, CNavigatorAStar::CAStarState> Value;
+template std::_Rb_tree<long, Value, std::_Select1st<Value>, std::less<long>, std::allocator<Value> >::~_Rb_tree();

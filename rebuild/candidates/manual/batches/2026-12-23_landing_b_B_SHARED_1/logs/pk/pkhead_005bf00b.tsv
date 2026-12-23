@@ -1,0 +1,6 @@
+# leaf ?RemoveItem@CItem@NInventory@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ClampToZero@@YAJAAJ@Z
+NEQ	NEQ	005c04bf	a,a2,b,c	pickany	44	44	y	y	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ
+NEQ	NEQ	005c18e3	a2,b	pickany	8	12	n	n	?DeleteData@?$CCountedPointer@VCPerItemData@NInventory@@@@SIXPAX@Z
+EQ	EQ	005c1946	b,c	pickany	59	59	n	n	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z

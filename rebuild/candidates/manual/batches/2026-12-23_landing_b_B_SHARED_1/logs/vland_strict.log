@@ -1,0 +1,92 @@
+addr       parity           behav  name
+005bedcb   RELOCATION_MATCH PASS   UpdateItemStats
+005c04bf   RELOCATION_MATCH PASS   ReleaseData
+005c18c6   WARN RELOC_NAME: ??_GCItem@NInventory@@QAEPAXI@Z -> 005c1390 labelled 'NInventory::CItem::`scalar deleting destructor''
+005c18c6   RELOCATION_MATCH PASS   CItem*>
+005c2118   RELOCATION_MATCH PASS   TransferIn
+009a9010   RELOCATION_MATCH PASS   ~pair
+009b8990   RELOCATION_MATCH PASS   Sort
+009e2540   MATCH            PASS   GFGetCycleCount
+009f0080   RELOCATION_MATCH PASS   ~CSectionDesc
+00a223a0   RELOCATION_MATCH PASS   ~map
+00a61770   RELOCATION_MATCH PASS   ~map
+00aea8e0   RELOCATION_MATCH PASS   Sort
+00afe900   RELOCATION_MATCH PASS   insert
+00b98800   WARN STANDIN_LEAF ??1?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ (catalog std::_Rb_tree<long,std::pair<const long,std::map<long,CCountedPointer<CEngineSceneMap> > >,...>::~_Rb_tree; names another function)
+00b98800   RELOCATION_MATCH PASS   ~_Rb_tree
+00bd90c0   RELOCATION_MATCH PASS   ~map
+
+WINS: 14
+  005bedcb RELOCATION_MATCH NInventory::CItem::?UpdateItemStats@CItem@NInventory@@QAEXABVCThing@@@Z
+  005c04bf RELOCATION_MATCH CCountedPointer<NInventory::CPerItemData>::?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ
+  005c18c6 RELOCATION_MATCH std::??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
+  005c2118 RELOCATION_MATCH CPersistTraits<NInventory::CItem>::?TransferIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCItem@NInventory@@@Z
+  009a9010 RELOCATION_MATCH std::pair<const CCharString,CCharString>::??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ
+  009b8990 RELOCATION_MATCH CVectorMap<unsigned long,long,...>::?Sort@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ
+  009e2540 MATCH _global::?GFGetCycleCount@@YI_JXZ
+  009f0080 RELOCATION_MATCH CCodeSectionManager::CSectionDesc::??1CSectionDesc@CCodeSectionManager@@QAE@XZ
+  00a223a0 RELOCATION_MATCH std::map<long,CNavigatorAStar::CAStarState>::??1?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAE@XZ
+  00a61770 RELOCATION_MATCH std::map<CWideString,CChecksumCacheFile::CEntry>::??1?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@5@@std@@QAE@XZ
+  00aea8e0 RELOCATION_MATCH CVectorMap<long,CCountedPointer<NParticleEngine::CParticleEmitter>,...>::?Sort@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXXZ
+  00afe900 RELOCATION_MATCH std::vector<CArray<long> >::?insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
+  00b98800 RELOCATION_MATCH std::_Rb_tree<long,std::pair<const long,std::map<long,CCountedPointer<CEngineSceneMap> > >,...>::??1?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ
+  00bd90c0 RELOCATION_MATCH std::map<unsigned long,CArray<C3DVector> >::??1?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAE@XZ
+addr       parity           behav  name
+005bf91a   RELOCATION_MATCH PASS   ReturnAllConfiscatedItems
+005c0e41   RELOCATION_MATCH PASS   TransferOut
+005c1946   RELOCATION_MATCH PASS   Reset
+005c2a5c   WARN STANDIN_LEAF ?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z (catalog _unattributed::ClearEntry; names another function)
+005c2a5c   RELOCATION_MATCH PASS   ClearEntry
+009aa470   RELOCATION_MATCH PASS   pair<const CCharString,CCharString> >
+009b94f0   RELOCATION_MATCH PASS   Sort
+009e62e0   RELOCATION_MATCH PASS   CSymbolInfo> >
+009f00f0   RELOCATION_MATCH PASS   ~CDebugInfo
+00a48650   RELOCATION_MATCH PASS   _Construct<CLipSyncPhoneme,CLipSyncPhoneme>
+00aacd00   RELOCATION_MATCH PASS   ~_List_base
+00aec550   RELOCATION_MATCH PASS   ~pair
+00b84200   RELOCATION_MATCH PASS   resize
+00b98890   RELOCATION_MATCH PASS   ~map
+
+WINS: 13
+  005bf91a RELOCATION_MATCH NInventory::CTCInventoryBase::?ReturnAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ
+  005c0e41 RELOCATION_MATCH CPersistContext_TransferableVector<NInventory::CItem>::?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  005c1946 RELOCATION_MATCH CCountedPointer::?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z
+  005c2a5c RELOCATION_MATCH _unattributed::?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z
+  009aa470 RELOCATION_MATCH std::??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YIXPAU?$pair@$$CBVCCharString@@V1@@0@@Z
+  009b94f0 RELOCATION_MATCH CVectorMap<unsigned long,CDefinitionManager::CDefClassInfo,...>::?Sort@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ
+  009e62e0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  009f00f0 RELOCATION_MATCH CCodeSectionManager::CDebugInfo::??1CDebugInfo@CCodeSectionManager@@QAE@XZ
+  00a48650 RELOCATION_MATCH std::??$_Construct@VCLipSyncPhoneme@@V1@@std@@YIXPAVCLipSyncPhoneme@@ABV1@@Z
+  00aacd00 RELOCATION_MATCH std::_List_base<CCountedPointer<CSoundEmitterLH::CActiveSound> >::??1?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+  00aec550 RELOCATION_MATCH std::pair<CCharString,NParticleEngine::CRegisteredPSCInfo>::??1?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@QAE@XZ
+  00b84200 RELOCATION_MATCH std::vector<CCountedPointer<CEngineSimulationBase> >::?resize@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXI@Z
+  00b98890 RELOCATION_MATCH std::map<long,std::map<long,CCountedPointer<CEngineSceneMap> > >::??1?$map@JV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ
+addr       parity           behav  name
+005bf969   RELOCATION_MATCH PASS   RemoveAllConfiscatedItems
+005c1390   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005c20d8   RELOCATION_MATCH PASS   TransferIn
+0098c8a0   RELOCATION_MATCH PASS   ~pair
+009aa570   RELOCATION_MATCH PASS   pair<const CCharString,CCharString> >
+009c5be0   RELOCATION_MATCH PASS   ~CFileInfo
+009e7ec0   RELOCATION_MATCH PASS   Sort
+00a22130   RELOCATION_MATCH PASS   ~_Rb_tree
+00a61460   RELOCATION_MATCH PASS   ~_Rb_tree
+00ac4410   RELOCATION_MATCH PASS   insert
+00aec8a0   RELOCATION_MATCH PASS   CRegisteredPSCInfo> >
+00b982b0   RELOCATION_MATCH PASS   resize
+00bd9010   RELOCATION_MATCH PASS   ~_Rb_tree
+
+WINS: 13
+  005bf969 RELOCATION_MATCH NInventory::CTCInventoryBase::?RemoveAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ
+  005c1390 RELOCATION_MATCH _global::??_GCItem@NInventory@@QAEPAXI@Z
+  005c20d8 RELOCATION_MATCH CPersistContext_TransferableVector<NInventory::CItem>::?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  0098c8a0 RELOCATION_MATCH std::pair<const std::pair<CCharString,CCharString>,CInitialisedValue<unsigned long,0> >::??1?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x89c16ccf@@@std@@QAE@XZ
+  009aa570 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@V1@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V1@@0@ABU10@@Z
+  009c5be0 RELOCATION_MATCH CFileInstaller::CFileInfo::??1CFileInfo@CFileInstaller@@QAE@XZ
+  009e7ec0 RELOCATION_MATCH CVectorMap<CCharString,CSymbolMap::CSymbolInfo,...>::?Sort@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ
+  00a22130 RELOCATION_MATCH std::_Rb_tree<long,std::pair<const long,CNavigatorAStar::CAStarState>,...>::??1?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE@XZ
+  00a61460 RELOCATION_MATCH std::_Rb_tree<CWideString,std::pair<const CWideString,CChecksumCacheFile::CEntry>,...>::??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE@XZ
+  00ac4410 RELOCATION_MATCH std::vector<C3DVertexBlend2>::?insert@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXPAVC3DVertexBlend2@@IABV3@@Z
+  00aec8a0 RELOCATION_MATCH std::??$_Destroy@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@@Z
+  00b982b0 RELOCATION_MATCH std::vector<CCountedPointer<CEngineSceneGrid> >::?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXI@Z
+  00bd9010 RELOCATION_MATCH std::_Rb_tree<unsigned long,std::pair<const unsigned long,CArray<C3DVector> >,...>::??1?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE@XZ

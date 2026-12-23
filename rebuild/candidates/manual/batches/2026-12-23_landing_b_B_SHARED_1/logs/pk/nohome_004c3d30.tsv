@@ -1,0 +1,13 @@
+??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z
+??0C3DAnimationBlendState@@QAE@ABV0@@Z
+??0C3DAnimationInterpolator@@QAE@ABV0@@Z
+??0C3DOrientationInterpolator@@QAE@ABV0@@Z
+??0C3DPositionInterpolator@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ
+??1C3DOrientationInterpolator@@UAE@XZ
+??1C3DPositionInterpolator@@UAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

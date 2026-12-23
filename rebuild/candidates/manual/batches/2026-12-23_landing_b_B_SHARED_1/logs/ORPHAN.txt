@@ -1,0 +1,52 @@
+orphan check: 46 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14031 live self addresses added)
+orphan check: 46 symbols lose their last address
+orphan check: 35642 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _ForwardTarget_00ac42f0 _ForwardTarget_00afe7c0
+orphan check: preprocessor cache 36263 hits, 88 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35582 hits (709 of them thin rows read from their unit), 60 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCItem@NInventory@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCItem@NInventory@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCItem@NInventory@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00a21640@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00a60a00@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase00b98350@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_00aacd00@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_PostReadStep@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_Apply_00aea880@@YIXPAXH_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00a851e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callee@@YIXPAX0E@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyFrom@CCharString@@QAEXPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009aa7c0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009b40f0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009eecc0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009ef6e0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00a21640@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00ad5240@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00b95ee0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00b97580@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00b98350@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00bd8a10@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00a60a00@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00b98350@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiVarSetBool@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GuiVarTransferBoolCommit@@YIXPAXHE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_009e7e40@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_00aea880@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_009b94f0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_12_00aea8e0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_16_009e7ec0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_8_009b8990@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sub_Do@@YIXPAUSub@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCItem@NInventory@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCItem@NInventory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCItem@NInventory@@@@QBEXAAUCDataOutputStreamWriter@@PBVCItem@NInventory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBoolHelper@@YIXPAX0_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@CItemVector@@QAEXPAVCItem@NInventory@@IABV23@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CItemVector@@QAEXPAVCItem@NInventory@@ABV23@ABU__false_type@std@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?callee_a98540_00b840c0@@YIPAHPAXHHPAUIter8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?callee_a98540_00b98170@@YIPAHPAXHHPAUIter8@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00aacd00@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCItem@NInventory@@@std@@QAEXIABVCItem@NInventory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00ac42f0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00afe7c0: 0 landed objects define or reference it, 0 not cleared

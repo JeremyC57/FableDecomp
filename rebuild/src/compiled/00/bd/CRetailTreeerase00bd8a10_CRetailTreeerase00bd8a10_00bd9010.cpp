@@ -1,33 +1,16 @@
-// CRetailTree_erase00bd8a10::~CRetailTree_erase00bd8a10() -- std::map/set destructor: erase all nodes through 0x00BD8A10, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9010, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00BD8A10 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// std::_Rb_tree of std::map<unsigned long, CArray<C3DVector> >::~_Rb_tree() -- STLport 4.6 _tree.h ~_Rb_tree(): clear(), then the base frees the header node
+// Leaf: ??1?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD9010; unreferenced in retail (no call, no data).
+// Identity: it calls 0x00BD8A10, the _M_erase of the tree of std::map<unsigned long, CArray<C3DVector> > (landed _M_insert 0x00BD8A60, _M_copy 0x00BD8B30 and map::operator[] 0x00BD9110).
+// Order (ruling RC1): the twin 0x00BD90C0 has the same body and the same callee; the lower one is the tree's destructor, the higher one the container's. Best-guess name
+//   (descriptive_names.tsv line, basis one-source:callee-tree).
+// Was a shared stand-in name (~CRetailTree_erase00bd8a10).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00BD8A10
+#include "engine/C3DVector.h"
+#include "engine/CArray.h"
+#include "stlport/fable_map.h"
 
-struct CRetailTree_erase00bd8a10 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00BD8A10
-    ~CRetailTree_erase00bd8a10();
-};
-
-CRetailTree_erase00bd8a10::~CRetailTree_erase00bd8a10()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+typedef std::pair<const unsigned long, CArray<C3DVector> > Value;
+template std::_Rb_tree<unsigned long, Value, std::_Select1st<Value>, std::less<unsigned long>, std::allocator<Value> >::~_Rb_tree();

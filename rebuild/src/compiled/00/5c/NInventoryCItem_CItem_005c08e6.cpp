@@ -9,6 +9,7 @@
 // Callees: CCountedPointer<NInventory::CPerItemData>::CCountedPointer(const CCountedPointer&) 0x005C05D5.
 // Shape: written out as the implicit memberwise copy, member order.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // ~CCountedPointer<CPerItemData> calls ReleaseData 0x005C04BF, as retail
 #include "engine/CCountedPointer.h"
 namespace NInventory { class CPerItemData; }
 namespace NInventory {

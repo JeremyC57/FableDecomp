@@ -13,7 +13,7 @@
 //   vector<long>::resize(n, const long&) 0x004428F0, CCharString::operator!=(const char*) 0x0099E960 ("" 0x0122D70E,
 //   "NULL" 0x012393E4), CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410,
 //   ~CCharString 0x0099EAE0, NInventory::CItem::CItem 0x005BEC40, CItem::operator= 0x005C0C24,
-//   CCountedPointer<CPerItemData> release/dtor 0x005C04BF, free 0x00BFEA14 (the local vector's storage).
+//   CCountedPointer<CPerItemData> ReleaseData 0x005C04BF, free 0x00BFEA14 (the local vector's storage).
 // Shape: a has-data byte, then (optionally) the per-item data block read into a frame-local CPerItemData whose address is
 //   passed to the CItem ctor (pData declared first: its zero store leads the frame init); the augmentation index goes through
 //   a named local so the call result is computed before the element address; the name/len/int temporaries live in the dead
@@ -21,6 +21,7 @@
 //   (retail CDefinitionManager branch); the CMemoryDataInputStream / CDataInputStream::ReadString, CCountedPointer and
 //   NInventory::CItem / CPerItemData models are row-local as in the landed same-TU siblings 0x005C2AD8 / 0x00614AF0
 //   (engine/CItem.h flattens the counted pointer; the retail CDataInputStream branch has no ReadString; see NOTES.md).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF; ~CCountedPointer is expanded
 #include "fable_compiler.h"
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).

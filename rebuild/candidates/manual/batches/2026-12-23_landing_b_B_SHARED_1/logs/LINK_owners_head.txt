@@ -1,0 +1,34 @@
+rc=145 LNK2005/LNK1169 lines=33
+005c1ecc.obj : error LNK2005: "public: class NInventory::CItem & __thiscall NInventory::CItem::operator=(class NInventory::CItem const &)" (??4CItem@NInventory@@QAEAAV01@ABV01@@Z) already defined in 005c0c24.obj
+009a9010.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+009aa470.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+009ab640.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+009b4d20.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+009b9510.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 009b8ab0.obj
+009c5be0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+009e7ee0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 009b8ab0.obj
+009eef90.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+009ef2e0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+009efa10.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+009efdb0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+009f0080.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+009f00f0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+00a21b20.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00a22060.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00a223a0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00a21640::~CRetailTree_erase00a21640(void)" (??1CRetailTree_erase00a21640@@QAE@XZ) already defined in 00a22130.obj
+00a61770.obj : error LNK2005: "public: __thiscall CRetailTree_erase00a60a00::~CRetailTree_erase00a60a00(void)" (??1CRetailTree_erase00a60a00@@QAE@XZ) already defined in 00a61460.obj
+00ad5e90.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00ad6560.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00aea900.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 009b8ab0.obj
+00aec550.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+00aec8a0.obj : error LNK2005: "public: void __thiscall Pair::Destroy(void)" (?Destroy@Pair@@QAEXXZ) already defined in 0098c8a0.obj
+00afe900.obj : error LNK2005: _Forward already defined in 00ac4410.obj
+00b964c0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00b96a10.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00b97940.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00b982b0.obj : error LNK2005: "int * __fastcall f(void *,int,int)" (?f@@YIPAHPAXHH@Z) already defined in 00b84200.obj
+00b98590.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00b98890.obj : error LNK2005: "public: __thiscall CRetailTree_erase00b98350::~CRetailTree_erase00b98350(void)" (??1CRetailTree_erase00b98350@@QAE@XZ) already defined in 00b98800.obj
+00bd8cc0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 009aabe0.obj
+00bd90c0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00bd8a10::~CRetailTree_erase00bd8a10(void)" (??1CRetailTree_erase00bd8a10@@QAE@XZ) already defined in 00bd9010.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_SHARED_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,4 @@
+# leaf ?Update@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$allocator@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@2@@std@@QAEPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$allocator@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@2@@std@@QAEPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@2@XZ
+EQ	EQ	009b94f0	b,c	pickany	25	25	n	n	?Sort@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ

@@ -1,0 +1,5 @@
+# leaf ?UpdateDirtyQuick@CSymbolMap@@QBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ
+EQ	EQ	009e7ec0	b,c	pickany	25	25	n	n	?Sort@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ
+EQ	EQ	009e7ee0	b,c	pickany	32	32	n	n	?Update@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ

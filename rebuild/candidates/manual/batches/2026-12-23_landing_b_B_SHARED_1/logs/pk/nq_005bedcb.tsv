@@ -1,0 +1,4 @@
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00440590	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z

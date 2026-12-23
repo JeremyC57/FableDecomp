@@ -10,6 +10,7 @@
 //   reference (retail addresses it through `lea eax,[esi+4]` and re-tests with `cmp ebx,ebx`); written inline in the
 //   body VC7.1 folds the test into the `sub` flags (`jns`). ClampToZero is a descriptive name (the helper is not recovered).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF
 #include "engine/CThing.h"
 #include "engine/CCountedPointer.h"
 namespace NInventory { class CPerItemData; }

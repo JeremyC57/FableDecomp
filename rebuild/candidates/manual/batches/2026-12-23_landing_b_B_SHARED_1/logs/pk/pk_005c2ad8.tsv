@@ -1,0 +1,12 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CItem@NInventory@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CItem@NInventory@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$CPersistTraits@VCItem@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z

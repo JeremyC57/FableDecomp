@@ -1,5 +1,5 @@
 // CPersistTraits<NInventory::CItem>::TransferIn(CPersistContext& persist_context, CStringParser& parser, NInventory::CItem& val) -- text load of an inventory item "( has_per_item_data , [ ( number_of_augmentations , augmentation... , kills , wielded , trophy [ , quest_persistent , ref_count ] ) , ] item_type_def_name , number_of_items , average_bought_price )": augmentation names other than "" / "NULL" become def indices, integer entries are skipped; any missing separator returns with the item unchanged
-// Inline-budget: no flag (/d2inlT50..200 change nothing in this /Os TU); one per-TU FABLE_FORCEINLINE contract and two body / declaration opt-ins: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ (existing; retail expands CCharString::operator==(const char*) at every separator, the null-data `repe cmpsb` against "" and the Compare 0x00411570 call; without it DIFFER(1115v1569)); FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO (existing; the visible CBasicString<char>::operator==(const char*) body, expanded inside it; without it DIFFER(1447v1569)); FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN (new; besides declaring the 4-argument constructor it leaves ~CItem implicit, so the temporary's destruction expands to the ~CCountedPointer<CPerItemData> 0x005C04BF call at 0x005C270E; with the out-of-line ~CItem still declared: DIFFER(1569v1569), a ??1CItem call).
+// Inline-budget: no flag (/d2inlT50..200 change nothing in this /Os TU); one per-TU FABLE_FORCEINLINE contract and two body / declaration opt-ins: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ (existing; retail expands CCharString::operator==(const char*) at every separator, the null-data `repe cmpsb` against "" and the Compare 0x00411570 call; without it DIFFER(1115v1569)); FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO (existing; the visible CBasicString<char>::operator==(const char*) body, expanded inside it; without it DIFFER(1447v1569)); FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN (new; besides declaring the 4-argument constructor it leaves ~CItem implicit, so the temporary's destruction expands to the ReleaseData 0x005C04BF call at 0x005C270E; with the out-of-line ~CItem still declared: DIFFER(1569v1569), a ??1CItem call).
 // Leaf: ?TransferIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCItem@NInventory@@@Z
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005C2118, 1569 bytes, thiscall `ret 0Ch` (the traits `this` unused); size TU with an ebp frame
@@ -24,13 +24,13 @@
 //     augmentation_def_name block (the != "" && != "NULL" test 40 B, the def-index store 31 B); 254 the integer skipped.
 //   - 264 (16 B) `CCharString symbol = parser.ReadAsSymbol();` 265 (24 B) `if (symbol == ",")`; 277 (6 B) pper_item_data = &per_item_data.
 //   - 279..281 item_type_def_name and item_type; 290 (74 B) `val = NInventory::CItem(...)`: the temporary's implicit destructor is
-//     ~CCountedPointer<CPerItemData> 0x005C04BF on its +8 (0x005C270E).
+//     ReleaseData 0x005C04BF on its +8 (0x005C270E).
 // Callees: CCharString() 0x0099E4B0 / ~CCharString 0x0099EAE0 / operator!= 0x0099E960, CStringParser::ReadAsSymbol 0x009BA790 /
 //   PeekNextItemType 0x009BA900 / ReadAsInteger 0x009BA540, CBasicString<char>::Compare 0x00411570, CPersistTraits<bool>::TransferIn
 //   0x00403FF0, CPersistTraits<CCharString>::TransferIn 0x0040E510, CPersistTraitsSLONG::TransferIn 0x009E2590,
 //   vector<long>::resize(n, const long&) 0x004428F0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDefGlobalIndexFromName
 //   0x009AD410, NInventory::CItem(long, long, const CPerItemData*, long) 0x005BEC40, CItem::operator= 0x005C0C24,
-//   ~CCountedPointer<NInventory::CPerItemData> 0x005C04BF, free 0x00BFEA14.
+//   ReleaseData 0x005C04BF, free 0x00BFEA14.
 // Overlay (add-only opt-ins): engine/NInventory_CTCInventoryBase.h FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN (the CItem(long, long, const
 //   CPerItemData*, long) declaration; the implicit destructor); engine/CPersistTraits.h FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_TRANSFERIN_DECL.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
@@ -54,6 +54,7 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
 #define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_CTOR
 #define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF; ~CCountedPointer is expanded
 #include <string.h>
 #include "engine/CStringParser.h"
 #include "engine/CPersistContext.h"

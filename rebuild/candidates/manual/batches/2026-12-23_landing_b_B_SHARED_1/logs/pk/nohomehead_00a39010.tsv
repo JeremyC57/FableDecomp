@@ -1,0 +1,14 @@
+??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@IABV?$allocator@D@1@@Z
+??0?$allocator@D@std@@QAE@XZ
+??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+??A?$vector@DV?$allocator@D@std@@@std@@QAEAADI@Z
+??_GCDiskFileWin32@@UAEPAXI@Z
+?_M_leftmost@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@IBEAAPAU_Rb_tree_node_base@2@XZ
+?_M_rightmost@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@IBEAAPAU_Rb_tree_node_base@2@XZ
+?_M_root@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@IBEAAPAU_Rb_tree_node_base@2@XZ
+?allocate@?$allocator@D@std@@QAEPADI@Z
+?begin@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@XZ
+?deallocate@?$allocator@D@std@@QAEXPADI@Z
+?end@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@XZ

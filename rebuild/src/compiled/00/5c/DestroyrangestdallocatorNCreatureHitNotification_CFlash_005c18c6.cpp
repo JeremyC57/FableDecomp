@@ -17,6 +17,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
 #define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // ~CCountedPointer<CPerItemData> calls ReleaseData 0x005C04BF, as retail
 #include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "engine/NInventory_CTCInventoryBase.h"

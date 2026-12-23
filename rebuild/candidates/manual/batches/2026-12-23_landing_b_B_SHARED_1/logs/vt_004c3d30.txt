@@ -1,0 +1,11 @@
+004c3d30.obj ??_7C3DAnimationBlendState@@6B@ retail 01239838 slots 1 OK notes 0
+  0 OK 004c3cd0 ??_EC3DAnimationBlendState@@UAEPAXI@Z ??_G bytes EQ (56)
+004c3d30.obj ??_7C3DAnimationInterpolator@@6B@ retail 01239840 slots 1 OK notes 0
+  0 OK 004c3d10 ??_EC3DAnimationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+004c3d30.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+004c3d30.obj ??_7C3DPositionInterpolator@@6B@ retail 0123981c slots 1 OK notes 0
+  0 OK 004c20f0 ??_EC3DPositionInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+004c3d30.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

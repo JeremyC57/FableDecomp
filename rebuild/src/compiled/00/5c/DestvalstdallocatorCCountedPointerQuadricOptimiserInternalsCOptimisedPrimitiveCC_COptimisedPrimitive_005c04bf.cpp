@@ -1,14 +1,12 @@
-#pragma optimize("s",on)
-// CCountedPointer<NInventory::CPerItemData>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+// CCountedPointer<NInventory::CPerItemData>::ReleaseData() -- release one counted pointer
+// Leaf: ?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005C04BF, 44 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
-//
-// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
-// freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
-// ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
-// order of the two stores is the destructor's, not ReleaseData's (Info first).
-// T = NInventory::CPerItemData: catalog T NInventory::CPerItemData + caller binding (005c12a1,005c19a3,005c2831,005c2aa9,005c2ad8) + PDB fablewin ??1 symbol.
-// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
+// The count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is freed. Data and then Info are cleared.
+// Name: FableWin.pdb 0x01F922D0 (?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ). The body equals ReleaseData<CComponent> 0x004291DE instruction by
+//   instruction; ShareData 0x005C04EB and Reset 0x005C1946 call it; the destructor is the 5-byte `jmp 005C04BF` at 0x005C077A (as 0x00429C53 for CComponent).
+//   Was landed as ~CCountedPointer: the callers that destroy a CItem expand the destructor and call this body.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #include "engine/CCountedPointer.h"
+#pragma optimize("s", on)
 namespace NInventory { class CPerItemData; }
-template CCountedPointer<NInventory::CPerItemData>::~CCountedPointer();
+template void CCountedPointer<NInventory::CPerItemData>::ReleaseData();

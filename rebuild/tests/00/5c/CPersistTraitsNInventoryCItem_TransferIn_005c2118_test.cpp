@@ -4,7 +4,7 @@
 // Every out-of-line callee is a recording stub with the native calling convention: CStringParser::ReadAsSymbol (hidden result),
 // CBasicString<char>::Compare, CCharString ctor / dtor / operator!=, the bool / CCharString / SLONG traits readers, PeekNextItemType,
 // ReadAsInteger, CGameDefinitionManager::Get / GetDefGlobalIndexFromName, NInventory::CItem(type, number, data, price) (snapshots the
-// per-item data it is handed), CItem::operator=, ~CCountedPointer<CPerItemData> (the TU's own COMDAT: the stub constructor hands the temporary a count block at
+// per-item data it is handed), CItem::operator=, CCountedPointer<CPerItemData>::ReleaseData (a stub that drops one reference: the stub constructor hands the temporary a count block at
 // RefCount 2, so the release must leave it at 1). Each run checks the item handed over (or none), the
 // CCharString construct / destroy balance and how many tokens were consumed.
 #include <stdio.h>
@@ -30,6 +30,7 @@ static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x;
 #pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z=@StubFillInsert@20")
 #pragma comment(linker, "/alternatename:??0CItem@NInventory@@QAE@JJPBVCPerItemData@1@J@Z=@StubItemCtor@24")
 #pragma comment(linker, "/alternatename:??4CItem@NInventory@@QAEAAV01@ABV01@@Z=@StubItemAssign@12")
+#pragma comment(linker, "/alternatename:?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ=@StubReleaseData@8")
 
 static int g_fail = 0, g_run = 0;
 static void Check(bool ok, int line) { if (!ok) { g_fail = 1; printf("check failed at line %d (run %d)\n", line, g_run); } }
@@ -42,6 +43,8 @@ struct PerItem { Vec aug; long kills, wielded, trophy; bool quest; unsigned char
 struct Item { long type, number; void* data; void* info; long price; };
 struct Block { unsigned long refs; void (__fastcall* del)(void*); void* data; };
 static Block g_block;
+extern "C" void __fastcall StubReleaseData(void** self, void*)       // Data, Info: one reference dropped, both words cleared
+{ Block* b = (Block*)self[1]; if (b && --b->refs == 0) b->del(b->data); self[0] = 0; self[1] = 0; }
 
 static const char* const* g_tok; static int g_pos, g_ntok; static int g_str = 0; static void* g_parser; static void* g_ctx;
 static const char* Next() { CHECK(g_pos < g_ntok); return g_pos < g_ntok ? g_tok[g_pos++] : ")"; }

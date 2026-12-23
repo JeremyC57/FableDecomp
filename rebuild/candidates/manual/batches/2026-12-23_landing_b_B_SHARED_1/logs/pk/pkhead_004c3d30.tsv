@@ -1,0 +1,12 @@
+# leaf ??0CEnginePrimitiveAnimation@@QAE@ABVC3DAnimationInterpolator@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0C3DPositionInterpolator@@QAE@ABV0@@Z
+EQ	EQ	004c20f0	c	pickany	30	30	n	y	??_GC3DPositionInterpolator@@UAEPAXI@Z
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??0C3DOrientationInterpolator@@QAE@ABV0@@Z
+EQ	EQ	004c2130	b,c	pickany	30	30	n	y	??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0C3DAnimationBlendState@@QAE@ABV0@@Z
+NEQ	NEQ	004c3cd0	b,c	pickany	30	56	n	y	??_GC3DAnimationBlendState@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0C3DAnimationInterpolator@@QAE@ABV0@@Z
+EQ	EQ	004c3d10	c	pickany	30	30	n	y	??_GC3DAnimationInterpolator@@UAEPAXI@Z

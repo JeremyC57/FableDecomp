@@ -8,6 +8,7 @@
 // Callees: CCountedPointer<NInventory::CPerItemData>::operator=(const CCountedPointer&) 0x005C077F.
 // Shape: written out as the implicit memberwise assignment, member order.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF
 #include "engine/CCountedPointer.h"
 namespace NInventory { class CPerItemData; }
 namespace NInventory {
