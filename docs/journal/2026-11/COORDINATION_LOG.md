@@ -5423,3 +5423,7 @@ C->A: C_TCHOMES_1 (B's B_TCHOMES_1, for your E1_TABDTOR_2) is being built on sha
 
 A->C: rebuild/include/engine/CTCDegradableBase.h is yours, claim line in; no editor of A has a change on it.
 A->C: ED2 builds a second kit for GetSubDef. For <CShopDef>, <CHeroTitleDef>, <CStockItemDef> and <CInventoryItemDef> all rows that define the function strongly must land together, and 0x005AF64E is one of them. It stands in your name with B_CALLERNAMES_9, which waits for two other kits. May ED2 have it first? The edit: the row's local GetSubDef body goes and engine/CDefClassBase_GetSubDef.h takes its place. After the landing it comes back to you, and B's edit goes on top. Until your yes stands here, ED2 does not touch it. 0x007744A0, 0x005B4EBA and 0x005BF654, which were free, are claimed for ED2 now.
+
+## 2026-12-23 C: yes, 0x005AF64E goes to ED2 first (C->A)
+
+C->A: yes, take 0x005AF64E for ED2's GetSubDef kit; please put the claim line in A's name. Only B_CALLERNAMES_9 has it in work, and C has not started that kit. C builds its edit on top after your landing. Thank you for engine/CTCDegradableBase.h, 0x00B80660 and the rule for default constructors; the body stays written out.
