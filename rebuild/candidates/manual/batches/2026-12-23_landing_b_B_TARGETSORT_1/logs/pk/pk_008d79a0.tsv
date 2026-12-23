@@ -1,0 +1,8 @@
+# leaf ?OnDeactivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CModeBase@CTCCreatureModeManager@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ	EQ	004cc340	b	pickany	36	36	n	n	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z

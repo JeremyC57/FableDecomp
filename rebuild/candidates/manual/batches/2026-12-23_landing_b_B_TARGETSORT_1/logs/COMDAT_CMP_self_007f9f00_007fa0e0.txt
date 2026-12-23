@@ -1,0 +1,12 @@
+selection	2	2	same
+size	94	94	same
+value	0	0	same
+bytes	d24ab794a1c91573677246905fc7ccfb93eee30f	d24ab794a1c91573677246905fc7ccfb93eee30f	same
+relocs	6	6	same
+  reloc	+b	type 20	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+  reloc	+19	type 20	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+  reloc	+22	type 20	?GetPos@CThing@@QBEABVC3DVector@@XZ
+  reloc	+2b	type 20	?GetPos@CThing@@QBEABVC3DVector@@XZ
+  reloc	+36	type 20	?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z
+  reloc	+42	type 20	?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z
+IDENTICAL

@@ -75,26 +75,24 @@ struct CThing_Retail {
         return tc;
     }
 };
-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
-    void*          m_pVtbl;
-    void*          m_pItem;
-    CThing_Retail* GetPItem() const;               // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 struct CTCFriendFlags_Retail {
     unsigned char  _pad00[0x0c];
     bool           m_friendsWithEverything;        // +0x0c
 };
 class CGameScriptThing { public:
         unsigned char           _pad04[8];
-    CBaseIntelligentPointer PThing;                // +0x0c CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PThing;            // +0x0c
     virtual void SetFriendsWithEverythingFlag(bool flag);
 };
 
 void CGameScriptThing::SetFriendsWithEverythingFlag(bool flag)
 {
-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
+    if (PThing.GetPItem() && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
         CTCFriendFlags_Retail* friends;
-        if (PThing.GetPItem()->GetInterface(&friends, 0x49))
+        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&friends, 0x49))
             friends->m_friendsWithEverything = flag;
     }
 }

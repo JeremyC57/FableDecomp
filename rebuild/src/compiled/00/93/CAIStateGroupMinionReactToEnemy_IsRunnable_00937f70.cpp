@@ -1,4 +1,5 @@
 // CAIStateGroup_MinionReactToEnemy::IsRunnable() -- runnable when the creature's interface-8 component names a live
+// Leaf: ?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // enemy (virtual slot 29) that the creature can see; remember it in PEnemy.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00937F70, length 174 bytes.
@@ -82,20 +83,18 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+class CThingCreatureBase;
+#pragma optimize("s", on)      // the deleting destructor of this class (0x004D6915) is compiled for size
+template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
+    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
 };
+class CBaseObject;
+#pragma optimize("", on)
 
 struct CTCEnemySource {                         // the interface-8 component
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -111,7 +110,7 @@ class CThingAICreature;
 namespace NCreatureAI { bool __fastcall IsAwareOfThing(const CThingAICreature* viewer, const CThing* target, bool ignoreLight); }   // 0x008645E0
 
 struct CAIStateGroup_MinionReactToEnemy : CAIStateGroupBase {
-    CIntelligentPointerThing PEnemy;            // +0x14
+    CIntelligentPointer<CThingCreatureBase> PEnemy;            // +0x14
     virtual bool IsRunnable();
 };
 

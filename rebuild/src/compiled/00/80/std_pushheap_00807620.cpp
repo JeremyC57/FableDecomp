@@ -1,5 +1,5 @@
 // std::__push_heap(pair<C3DVector, long>* first, int holeIndex, int topIndex, pair<C3DVector, long> val, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport heap sift-up for the first-person targeting position sort (best-for-targeting score, larger first)
-// Leaf: ??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+// Leaf: ??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xefb6c488@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xefb6c488@@@Z
 //   (full: ??$__push_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x<tu-hash>@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x<tu-hash>@@@Z;
 //   the anonymous-namespace hash is per TU -- retail's is ?A0x58ed6966 -- so the Leaf stops before it, as the landed TU sibling 0x00807170)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00807620, 164 bytes, /Gr `__fastcall` (first in ecx, holeIndex in edx, topIndex,
@@ -17,6 +17,7 @@
 //   implicit copy is four dword moves.
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
 #include "stlport/fable_containers.h"
 #include "engine/CVectorCompare_BestForTargeting.h"
 

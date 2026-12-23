@@ -1,0 +1,14 @@
+??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z
+??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z
+??$__median@VCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIABVCTargetPoint@NPlayerTargeting@@ABV12@00VCThingCompare_BestForTargeting2@@@Z
+??$__uninitialized_copy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABU__false_type@0@@Z
+??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0xcae9c638@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0xcae9c638@@@Z
+??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x4d99c013@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x4d99c013@@@@@Z
+??0CThingCompare_BestForTargeting2@@QAE@ABV0@@Z
+??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z
+?FrameUpdate@CModeDrained@NCreatureMode@@UAEXXZ
+?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z
+?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z
+?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ

@@ -1,0 +1,5 @@
+# leaf ?SetActivationTriggerStatus@CGameScriptThing@@UAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing_Retail@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing_Retail@@QAEPAUCTCBase_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?GetTCIfPresent@CThing_Retail@@QAEPAUCTCBase_Retail@@J@Z

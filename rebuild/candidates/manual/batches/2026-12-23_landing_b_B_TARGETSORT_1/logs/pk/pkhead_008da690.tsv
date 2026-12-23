@@ -1,0 +1,7 @@
+# leaf ?OnDeactivate@ModeScreamer@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetInterface@ThingNative@@QAEPAXH@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0IntelligentThingPointer@@QAE@PAUThingNative@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4IntelligentThingPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1IntelligentThingPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	105	-	n	n	??$GetInterface@UCombatNative@@@ThingNative@@QAE_NAAPAUCombatNative@@H@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GIntelligentThingPointer@@UAEPAXI@Z

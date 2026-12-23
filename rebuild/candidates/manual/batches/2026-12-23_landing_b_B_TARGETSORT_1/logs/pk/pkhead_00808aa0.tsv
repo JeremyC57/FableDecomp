@@ -1,0 +1,20 @@
+# leaf ??$__linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xbfdd7b77@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xbfdd7b77@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??XC3DVector@@QAEABV0@M@Z
+EQ	EQ	007f9480	b,c	pickany	109	109	n	y	?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z
+NEQ	NEQ	007f9660	a,b	pickany	126	130	y	y	?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??0CVectorCompare_BestForTargeting@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$pair@VC3DVector@@J@std@@QAE@ABU01@@Z
+EQ	EQ	00806310	a,b	pickany	68	68	y	y	??$__copy_backward@PAU?$pair@VC3DVector@@J@std@@PAU12@H@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??RCVectorCompare_BestForTargeting@@QBE_NABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??RCCompareTargetedPositionsForFirstPersonTargeting@?A0xbfdd7b77@@QBE_NABU?$pair@VC3DVector@@J@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??0CCompareTargetedPositionsForFirstPersonTargeting@?A0xbfdd7b77@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAU?$pair@VC3DVector@@J@std@@PAU12@@std@@YAPAU?$pair@VC3DVector@@J@0@PAU10@00@Z

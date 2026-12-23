@@ -1,0 +1,7 @@
+004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+0076b760	?_M_insert_overflow@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@IAEXPAUAttackParticleAndEndPoints@@ABU3@ABU__false_type@2@I_N@Z
+0076b850	?_M_insert_overflow@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXPAUParticleAndEndPoints@@ABU3@ABU__false_type@2@I_N@Z
+0076c470	?_M_insert_overflow@?$vector@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@V?$allocator@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@2@@std@@IAEXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z
+0076c590	?_M_insert_overflow@?$vector@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@V?$allocator@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@2@@std@@IAEXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z

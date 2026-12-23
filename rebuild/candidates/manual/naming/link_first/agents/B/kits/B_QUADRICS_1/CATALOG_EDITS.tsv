@@ -1,0 +1,8 @@
+address	field	old	new	evidence
+00ad1a00	Module	_global	std	an STLport template instance (README)
+00ad22c0	Module	_global	std::_Rb_tree<unsigned long,std::pair<const unsigned long,float>,...>	an STLport template instance (README)
+00ad2e80	Module	_global	std::map<unsigned long,float>	an STLport template instance (README)
+00ad54f0	Module	std	std::vector<QuadricOptimiserInternals::COptimisedFace>	an STLport template instance (README)
+00ad5ce0	Module	std::vector	CArray<QuadricOptimiserInternals::COptimisedEdge>	the PDB name (README)
+00ad6ae0	Module	_global	std	an STLport template instance (README)
+00ad7e80	Module	std	std::vector<QuadricOptimiserInternals::CUniqueVertex>	an STLport template instance (README)

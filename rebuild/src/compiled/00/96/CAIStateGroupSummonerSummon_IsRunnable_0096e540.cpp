@@ -1,4 +1,5 @@
 // CAIStateGroup_SummonerSummon::IsRunnable() -- runnable when the creature's interface-8 component names a live
+// Leaf: ?IsRunnable@CAIStateGroup_SummonerSummon@@UAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // target and its summon component (interface 0xFA) still allows creatures; remember the target in PTarget.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096E540, length 208 bytes (+ int3 padding).
@@ -108,24 +109,11 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004A96F0
+#include "engine/CIntelligentPointer.h"
 
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
-struct CIntelligentPointerConstThing : CBaseIntelligentPointerCtor {
-    CIntelligentPointerConstThing(CThing* item);    // 0x004A96F0
-};
 
 struct CTCTargetSource {                        // the interface-8 component
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -142,7 +130,7 @@ class CTCAISummon { public:                            // interface 0xFA
 };
 
 struct CAIStateGroup_SummonerSummon : CAIStateGroupBase {
-    CBaseIntelligentPointerCtor PTarget;        // +0x14 CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PTarget;        // +0x14 CIntelligentPointer<CThing>
     virtual bool IsRunnable();
 };
 
@@ -152,7 +140,7 @@ bool CAIStateGroup_SummonerSummon::IsRunnable()
         CThing* target = ((CTCTargetSource*)PBrain->PCreature->FindEntry(8)->second)->GetEnemy();
         if (target != 0 && !(target->m_flags91 & 1) && PBrain->PCreature->HasTC(0xFA)
             && ((CTCAISummon*)PBrain->PCreature->FindEntryConst(0xFA)->second)->GetNumberCanSummon() != 0) {
-            CIntelligentPointerConstThing converted(target);
+            CIntelligentPointer<CThing> converted(target);
             PTarget.SetPItem(converted.GetPItem());
             return true;
         }

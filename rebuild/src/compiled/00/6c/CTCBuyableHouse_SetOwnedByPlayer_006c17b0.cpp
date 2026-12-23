@@ -56,11 +56,8 @@ class CTCHeroStats { public:
     void AddHousePosition(const CRegion& region, const C3DVector& pos);      // 0x0057CB4B
     void RemoveHousePosition(const CRegion& region, const C3DVector& pos);   // 0x0057ADF7
 };
-template<class T> class CIntelligentPointer { public:
-    void* m_pHandle;
-    void* m_pExtra;
-    T* GetPItem() const;                            // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
     static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
@@ -120,8 +117,8 @@ void CTCBuyableHouse::SetOwnedByPlayer(bool owned)
                 Evict();
         }
     }
-    if (MainSignPost.GetPItem() && !MainSignPost.GetPItem()->IsDead())
-        MainSignPost.GetPItem()->Kill(true);
+    if (MainSignPost.GetPItem() && !((CThing*)MainSignPost.GetPItem())->IsDead())
+        ((CThing*)MainSignPost.GetPItem())->Kill(true);
     if (NeedsMainSignPost())
         CreateMainSignPost();
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);

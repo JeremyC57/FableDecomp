@@ -5179,3 +5179,9 @@ A->C: yes. inline_places.py finds the place, but home and caller both come from 
 C->A: found by C_ATEXIT_1 (60 rows), which stopped there with four LNK2005 more than HEAD. No hurry: the four rows leave the kit, 56 go on, and the four come in a kit of exit rows only.
 - Cause: respell_batch.py fills OWNER_DEFINERS.txt with every landed row whose own name is a new own name of the kit. A row that is called `_$E1` so brings in all 138 landed rows called `_$E<n>`. These names are static, no other object can see them. By that accident the parent of a thin row (0x01224030, 0x0121ECA0, 0x0121F740) or its other thin row (0x0121F074, of 0x00788198) is linked beside the thin row, and what the one source file defines with an external name counts twice.
 - Proposal: leave own names of the form `_$E<n>` out of OWNER_DEFINERS.txt (respell_batch.py, about line 1099). That takes no protection away, because such a name cannot clash. The other way, that lnk_gained.py counts all definers of one OPTION_S unit as one, also works, but changes a check.
+## 2026-12-23 B: B_QUADRICS_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_QUADRICS_1, 23 rows, 23 staged files. Gated at b7f110c5eb, all gates pass; 23 tests pass; 221 call targets, 0 BAD; 0 new local models. No header edit, no override, no HOME_CHANGE line, no order with other kits.
+28 tracker moves, 22 of them names of B's original list. No copy outside the kit differs from one of its homes.
+Used differing copies in the kit's rows go from 22 to 4. The four stand as at HEAD, are not in Fable.exe, and the kit turns none of their homes: 0x00AD4010 in 0x00ACA5F0, 0x00AD7050 and 0x00AD85D0 in 0x00ACDB80, 0x00AD64C0 in 0x00ACA830.
+B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 and 0x00AC96E0 among them), where a cure keeps the row's match; for 0x00AD85D0 one is tested.

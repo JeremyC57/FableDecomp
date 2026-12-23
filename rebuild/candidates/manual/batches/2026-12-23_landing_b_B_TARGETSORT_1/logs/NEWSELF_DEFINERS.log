@@ -1,0 +1,19 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: operator ??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z: 61 class-token rows, 42 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 31811 landed candidate objects
+orphan check: preprocessor cache 32460 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31811 hits (620 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$__median@VCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIABVCTargetPoint@NPlayerTargeting@@ABV12@00VCThingCompare_BestForTargeting2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0x@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0x@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CThingCompare_BestForTargeting2@@QAE@ABV0@@Z: 26 landed objects define or reference it, 26 not cleared
+  ??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z: 3 landed objects define or reference it, 3 not cleared
+  ?FrameUpdate@CModeDrained@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared

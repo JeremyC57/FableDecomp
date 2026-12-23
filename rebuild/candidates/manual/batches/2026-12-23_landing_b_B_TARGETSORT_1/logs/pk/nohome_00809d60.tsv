@@ -1,0 +1,16 @@
+??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThingFilter_IsInFOV@@VCTargetPointFilter_IsStealableStockItem@?A0x608a0b28@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+??$PeekTC@$$CBVCTCStockItem@@@CThing@@QBE_NPAPBVCTCStockItem@@@Z
+??$PeekTC@$$CBVCTCStockItem@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCStockItem@@@Z
+??4CTargetPoint@NPlayerTargeting@@QAEAAV01@ABV01@@Z
+??RCTargetPointFilter_IsStealableStockItem@?A0x608a0b28@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsStealable@CTCStockItem@@QBE_NXZ
+?StatGetInterfaceType@CTCStockItem@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

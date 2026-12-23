@@ -1,5 +1,5 @@
 // std::__linear_insert(pair<C3DVector, long>* first, pair<C3DVector, long>* last, pair<C3DVector, long> val, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport insertion-sort step of the first-person targeting sort: if val scores better than *first, shift [first, last) up one slot and put val first, else insert it from the back
-// Leaf: ??$__linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+// Leaf: ??$__linear_insert@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3cdab998@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x3cdab998@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00808AA0, 229 bytes, /Gr `__fastcall` (first in ecx, last in edx), the 16-byte
 //   value and the 0x2c-byte comparator by value on the stack, `ret 3Ch`.
 // Name: STLport `__linear_insert` (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS); Ego_r.pdb's Dinkumware
@@ -14,6 +14,7 @@
 //   out-of-line score calls. The comparator's two values are named locals (the header's operator()).
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
 #define FABLE_RETAIL_STLP_SORT_INTERNALS
 #include "stlport/fable_containers.h"
 #include "engine/CVectorCompare_BestForTargeting.h"

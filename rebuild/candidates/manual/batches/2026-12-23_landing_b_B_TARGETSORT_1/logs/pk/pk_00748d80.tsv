@@ -1,0 +1,6 @@
+# leaf ??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0x6ca7fc43@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0x6ca7fc43@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+EQ	EQ	005ed300	b	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??RCDeadDangerThing@?A0x6ca7fc43@@QBE_NABU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??4?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEAAU01@ABU01@@Z

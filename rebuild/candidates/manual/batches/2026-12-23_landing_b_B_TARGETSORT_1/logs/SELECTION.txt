@@ -1,0 +1,10 @@
+SELECTION_CHANGE 006a31d0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABU__false_type@0@@Z
+SELECTION_CHANGE 006a3300 NODUPLICATES -> ANY NOT STATED (template) ??$__adjust_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+SELECTION_CHANGE 0076bd70 NODUPLICATES -> ANY NOT STATED (template) ??$__destroy_aux@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z
+SELECTION_CHANGE 0076bdd0 NODUPLICATES -> ANY NOT STATED (template) ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@0ABU__false_type@0@@Z
+SELECTION_CHANGE 007f9480 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z
+SELECTION_CHANGE 007f9660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z
+SELECTION_CHANGE 007f9730 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CThingCompare_BestForTargeting2@@QAE@ABV0@@Z
+SELECTION_CHANGE 007f9e70 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+SELECTION_CHANGE 007f9f00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z
+SELECTION_CHANGE summary: 76 rows measured, 67 unchanged, 9 changed, 0 not measured

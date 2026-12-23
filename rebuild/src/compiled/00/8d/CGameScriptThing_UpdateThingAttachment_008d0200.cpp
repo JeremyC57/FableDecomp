@@ -25,11 +25,9 @@ struct CThing_Retail {
     void SetToKillOnLevelUnload(long kill);        // 0x004C9C40
     long GetCurrentStateGroupType();               // 0x006D5AE0 (the label "_Cons_val<...>" is propagated)
 };
-struct CIntelligentPointer_Retail {                // 8 bytes: vptr + the pointee link
-    virtual void v00();
-    void* m_pItem;
-    CThing_Retail* GetPItem();                     // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 struct CThingManager_Retail {
     CThing_Retail* GetThingWithUID(__int64 uid);   // 0x0051ED80
 };
@@ -42,21 +40,23 @@ class CWorld { public:
 class CGameScriptThing { public:                          // packed to 4: the 64-bit UID must not push the members past the vptr
     virtual void v00();
     unsigned char             _pad04[8];
-    CIntelligentPointer_Retail m_thing;            // +0x0c
+    CIntelligentPointer<CThing> m_thing;            // +0x0c
     unsigned char             _pad14[4];
     __int64                   m_uid;               // +0x18
     unsigned char             _pad20[0x24];
     CWorld*                   m_pWorld;            // +0x44
-    void InitFromThing(CThing_Retail* thing);      // 0x008CFFE0
+private:
+    void InitFromThing(const CThing& thing);       // 0x008CFFE0 (Ego_r.pdb, FableWin.pdb: private)
+public:
     virtual void UpdateThingAttachment();
 };
 #pragma pack(pop)
 
 void CGameScriptThing::UpdateThingAttachment()
 {
-    if (m_thing.GetPItem() == 0 || m_thing.GetPItem()->m_dead) {
+    if (m_thing.GetPItem() == 0 || ((CThing_Retail*)m_thing.GetPItem())->m_dead) {
         CThing_Retail* found = reinterpret_cast<CThing_Retail*>(reinterpret_cast<CThingManager*>((m_pWorld->GetThingManager()))->CThingManager::GetPThingWithUID((unsigned __int64)(m_uid)));
         if (found)
-            InitFromThing(found);
+            InitFromThing(*(const CThing*)found);
     }
 }

@@ -1,4 +1,5 @@
 // CAIStateGroup_ScorpionKing::Cleanup() -- leave the combat manager if the creature is a combatant; unless the
+// Leaf: ?Cleanup@CAIStateGroup_ScorpionKing@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // creature is alive with at least 1.0 health, reset every live trap thing that has the trap interface (0x7D).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0097B780, length 236 bytes (+ int3 padding).
@@ -89,25 +90,14 @@ protected:
     CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
+        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
             return true;
     }
     return false;
@@ -133,17 +123,17 @@ struct CTCTrap {                                // the interface-0x7D component
 };
 
 struct CIntelligentPointerVector {              // std::vector<CIntelligentPointer<CThing>> (16 bytes)
-    CBaseIntelligentPointerCtor* First;         // +0x00
-    CBaseIntelligentPointerCtor* Last;          // +0x04
-    CBaseIntelligentPointerCtor* End;           // +0x08
+    CIntelligentPointer<CThing>* First;         // +0x00
+    CIntelligentPointer<CThing>* Last;          // +0x04
+    CIntelligentPointer<CThing>* End;           // +0x08
     unsigned long _alloc;                       // +0x0c
     unsigned long size() const { return Last - First; }
-    CBaseIntelligentPointerCtor* begin() { return First; }
-    CBaseIntelligentPointerCtor& operator[](unsigned long i) { return *(begin() + i); }
+    CIntelligentPointer<CThing>* begin() { return First; }
+    CIntelligentPointer<CThing>& operator[](unsigned long i) { return *(begin() + i); }
 };
 
 struct CAIStateGroup_ScorpionKing : CAIStateGroupBase {
-    CIntelligentPointerThing PArenaCentre;      // +0x14
+    CIntelligentPointer<CThing> PArenaCentre;      // +0x14
     CIntelligentPointerVector TrapThings;       // +0x1c
     virtual void Cleanup();
 };
@@ -160,7 +150,7 @@ void CAIStateGroup_ScorpionKing::Cleanup()
         return;
     for (unsigned long i = 0; i < TrapThings.size(); ++i) {
         if (IS_THING_ALIVE(TrapThings[i])) {
-            CThing* trap = TrapThings[i].GetPItem();
+            CThing* trap = (CThing*)TrapThings[i].GetPItem();
             if (trap->HasTC(0x7d))
                 ((CTCTrap*)trap->FindEntry(0x7d)->second)->Reset();
         }

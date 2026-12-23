@@ -1,0 +1,10 @@
+selection	2	2	same
+size	130	130	same
+value	0	0	same
+bytes	da8a10cd126ed0a0599fbbdc122f2f4b6a78a75c	da8a10cd126ed0a0599fbbdc122f2f4b6a78a75c	same
+relocs	4	4	same
+  reloc	+1f	type 6	__real@00000000
+  reloc	+39	type 6	__real@38d1b717
+  reloc	+4c	type 6	__real@3f800000
+  reloc	+7b	type 20	?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z
+IDENTICAL

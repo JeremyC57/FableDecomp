@@ -1,0 +1,9 @@
+# leaf ?FrameUpdate@CCombatActionBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEventBase@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GetInterface@Creature@@QAE_NPAPAVCTCEntityEvents@@J@Z
+EQ	EQ	0057a502	c	pickany	29	29	n	y	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+EQ	EQ	0085a7b0	b,c	pickany	31	31	n	y	??_GCEventAttackedWithMeleeWeaponWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z
+EQ	EQ	0085a7d0	b,c	pickany	31	31	n	y	??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z

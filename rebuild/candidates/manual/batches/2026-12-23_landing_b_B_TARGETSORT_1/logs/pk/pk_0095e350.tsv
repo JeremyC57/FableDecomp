@@ -1,0 +1,9 @@
+# leaf ?IsRunnable@CAIStateGroup_ReactToDeadLeader@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThing@@@Z
+EQ	EQ	00668b80	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetMagnitudeSquared@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsMyDeadLeader@@QAE@ABVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMessageEventManager@CWorld@@QBEPAVCMessageEventManager@@XZ
+EQ	EQ	004d6915	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

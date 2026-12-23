@@ -1,0 +1,11 @@
+selection	2	2	same
+size	131	131	same
+value	0	0	same
+bytes	a2bbbe1ec73bfd947704a63396808d8fdd9688fc	a2bbbe1ec73bfd947704a63396808d8fdd9688fc	same
+relocs	5	5	same
+  reloc	+17	type 6	__real@00000000
+  reloc	+3c	type 20	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  reloc	+5a	type 6	__real@3dcccccd
+  reloc	+68	type 20	?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z
+  reloc	+7a	type 6	__real@3f800000
+IDENTICAL

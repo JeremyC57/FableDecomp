@@ -30,18 +30,11 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 // (the CVectorMap LowerBound bodies are the shared header's same-TU noinline templates)
 #pragma auto_inline(on)
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* PItem;                              // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject* item);                // 0x00A01B90
-};
-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
-    virtual void v00();
-    CBuildingPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CBuildingPointer& operator=(const CBuildingPointer& other) { SetPItem((CBaseObject*)(other.CBaseIntelligentPointer::GetPItem())); return *this; }
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+template <> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer { public:   // vtable 0x01244344
+    CIntelligentPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.CBaseIntelligentPointer::GetPItem()); return *this; }
     CThingBuilding* GetPItem() const { return (CThingBuilding*)CBaseIntelligentPointer::GetPItem(); }
 };
 class CThing { public:
@@ -65,7 +58,7 @@ class CThing { public:
 class CThingPlayerCreature : public CThing { };
 class CThingAICreature : public CThing { public:
     unsigned char _pad2[0x170 - sizeof(CThing)];
-    CBuildingPointer WorkBuilding;              // +0x170
+    CIntelligentPointer<CThingBuilding> WorkBuilding;              // +0x170
 };
 class CTCFollowed { public:                            // interface 0xbc
     bool IsFollower(const CThing* thing) const;      // 0x006D4D70 (Ego_r.pdb)
@@ -116,7 +109,7 @@ class CAIStateGroupBase { public:
     public:
 };
 struct CAIStateGroup_GameMaster : CAIStateGroupBase {
-    CBuildingPointer PTavern;                   // +0x14 (descriptive)
+    CIntelligentPointer<CThingBuilding> PTavern;                   // +0x14 (descriptive)
     protected:
     virtual bool IsRunnable();
     public:
@@ -124,7 +117,7 @@ struct CAIStateGroup_GameMaster : CAIStateGroupBase {
 
 bool CAIStateGroup_GameMaster::IsRunnable()
 {
-    PTavern = CBuildingPointer(GetCreature()->WorkBuilding.GetPItem());
+    PTavern = CIntelligentPointer<CThingBuilding>(GetCreature()->WorkBuilding.GetPItem());
     CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (hero) {
         if (hero->HasTC(0xbc)) {
@@ -138,7 +131,7 @@ bool CAIStateGroup_GameMaster::IsRunnable()
                 return false;
         }
     }
-    if (IS_THING_ALIVE(GetCreature()->WorkBuilding.CBaseIntelligentPointer::GetPItem()) && GetCreature()->HasTC(0x23)) {
+    if (IS_THING_ALIVE((CThing*)GetCreature()->WorkBuilding.CBaseIntelligentPointer::GetPItem()) && GetCreature()->HasTC(0x23)) {
         CTCVillageMember* member = GetCreature()->GetTC<CTCVillageMember>(0x23);
         if (v14()) {
             v10();

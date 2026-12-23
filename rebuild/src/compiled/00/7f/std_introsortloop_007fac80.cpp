@@ -1,5 +1,5 @@
 // std::__introsort_loop(CThing** first, CThing** last, CThing**, int depth_limit, CThingCompare_BestForTargeting2 comp) -- STLport introsort recursion of the targeting candidates: partition around the median of three, recurse on the right part, loop on the left; partial_sort fallback when the depth runs out
-// Leaf: ??$__introsort_loop@
+// Leaf: ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00HVCThingCompare_BestForTargeting2@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007FAC80, 466 bytes, /Gr `__fastcall` (first ecx, last edx; the value-type
@@ -13,109 +13,23 @@
 //   first) / 2), *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }`
 //   -- the by-value comparator copies are memberwise (the CompareInXYPlane byte cached in bl) except the partial_sort
 //   one, which calls the out-of-line implicit copy constructor.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCTARGETED
+#define FABLE_RETAIL_CTCENEMY_QUERIES
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
+#define FABLE_RETAIL_CTHINGCOMPARE_BESTFORTARGETING2_BODIES
+#define FABLE_RETAIL_TARGETING_THING_POINTER_ORDER
+#define FABLE_RETAIL_TARGETING_THING_POINTER_ORDER_BODY
+#include <math.h>
 #include "fable_compiler.h"
-extern "C" double __cdecl sqrt(double x);
-#pragma intrinsic(sqrt)
-
 #include "engine/C3DVector.h"
-
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CTCInterface9 {                                           // the component behind ETCInterfaceType 9
-public:
-    unsigned char _pad[0xc];
-    unsigned long m_flags;                                      // +0x0c (bit 2: low-priority target)
-};
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                             // +0x20
-    CInterfaceMap m_interfaces;                                 // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char Dead : 1;                                     // +0x91 bit 0
-    const C3DVector& GetPos() const;                             // 0x004C73D0
-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-bool __fastcall AreThingsEnemies(CThing* a, CThing* b);         // 0x0076D2F0
-FABLE_FORCEINLINE bool IS_THING_ALIVE(CThing* p) { return p && !p->Dead; }
-
-class CVectorCompare_BestForTargeting { public:                        // Ego_r.pdb, 44 bytes
-    C3DVector AnchorPos;                                        // +0x00
-    C3DVector PreferredLine;                                    // +0x0c
-    float     AngleCompare;                                     // +0x18
-    float     SqrDistCompare;                                   // +0x1c
-    float     OverrideShortDistanceFactor;                      // +0x20
-    float     OverrideShortDistanceFalloff;                     // +0x24
-    bool      CompareInXYPlane;                                 // +0x28
-    float GetCompareValue(float sqrDist, float angleDot) const;     // 0x007F9480
-    float GetCompareValueForPoint(const C3DVector& point) const;    // 0x007F9660 (same-TU body below)
-};
-
-class CThingCompare_BestForTargeting2 {                         // Ego_r.pdb, 52 bytes
-public:
-    CThing* Hero;                                               // +0x00
-    CVectorCompare_BestForTargeting VectorCompare;              // +0x04
-    float EnemyPreferenceFactor;                                // +0x30
-    float GetThingCompareMultiplier(CThing* thing) const;       // 0x007F9E70 (same-TU body below)
-    bool operator()(CThing* a, CThing* b)                       // the landed 0x007F9F00 body, inlined here
-    {
-        float multiplierA = GetThingCompareMultiplier(a);
-        float multiplierB = GetThingCompareMultiplier(b);
-        const C3DVector& posB = b->GetPos();
-        const C3DVector& posA = a->GetPos();
-        float valueA = VectorCompare.GetCompareValueForPoint(posA);
-        float valueB = VectorCompare.GetCompareValueForPoint(posB);
-        if (valueA > valueB)
-            return true;
-        return false;
-    }
-};
-
-// The comparator's out-of-line scorers are in this TU (0x007F9660 / 0x007F9E70 sit just below the sort helpers):
-// noinline bodies, the landed ones for GetCompareValueForPoint and GetThingCompareMultiplier, a read-only stand-in for
-// GetCompareValue 0x007F9480 (as in the 0x0080AC10 source); the TU model shared with the insertion sort 0x007FA450.
-#pragma auto_inline(off)
-__declspec(noinline) float CVectorCompare_BestForTargeting::GetCompareValue(float sqrDist, float angleDot) const
-{
-    long scale = 1L << (long)CompareInXYPlane;
-    return (sqrDist * SqrDistCompare + (1.0f - angleDot) * AngleCompare) * (float)scale;
-}
-__declspec(noinline) float CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector& point) const
-{
-    C3DVector d = point - AnchorPos;
-    if (CompareInXYPlane)
-        d.Z = 0.0f;
-    float sqrDist = d.GetSquaredMagnitude();
-    if (sqrDist > 1e-4f)
-        d *= 1.0f / (float)sqrt(sqrDist);
-    return GetCompareValue(sqrDist, d.Dot(PreferredLine));
-}
-__declspec(noinline) float CThingCompare_BestForTargeting2::GetThingCompareMultiplier(CThing* thing) const
-{
-    if (!IS_THING_ALIVE(thing))
-        return 0.0f;
-    CTCInterface9* tc;
-    if (thing->GetInterface(&tc, 9) && (tc->m_flags & 4))
-        return 0.1f;
-    if (AreThingsEnemies(Hero, thing))
-        return EnemyPreferenceFactor;
-    return 1.0f;
-}
-#pragma auto_inline(on)
+#include "engine/CThing.h"
+#include "engine/CThingCompare_BestForTargeting2.h"
 
 namespace std {
 template <class _Tp, class _Compare>

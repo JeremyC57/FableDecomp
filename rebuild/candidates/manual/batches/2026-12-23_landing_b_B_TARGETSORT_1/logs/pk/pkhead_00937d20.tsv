@@ -1,0 +1,5 @@
+# leaf ?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerThing@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@QAE@XZ

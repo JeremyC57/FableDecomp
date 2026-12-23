@@ -1,0 +1,13 @@
+# leaf ??0COpinionReactionManager@@QAE@ABVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CRetailList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CRetailList2@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointerReactionDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointerReactionDef@@QBEPBVCOpinionReactionManagerDef@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerConstCreature@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CRetailMap@J@@QBEPAU?$SMapNode@J@@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?find@?$CRetailMap@J@@QBEPAU?$SMapNode@J@@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CRetailMap@M@@QBEPAU?$SMapNode@M@@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?find@?$CRetailMap@M@@QBEPAU?$SMapNode@M@@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CRetailMap@_N@@QBEPAU?$SMapNode@_N@@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?find@?$CRetailMap@_N@@QBEPAU?$SMapNode@_N@@J@Z

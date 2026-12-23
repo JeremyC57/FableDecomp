@@ -71,21 +71,16 @@ struct CRetailList2 {                                // list<CIntelligentPointer
     }
 };
 
-struct CBaseIntelligentPointerReal {
-    virtual void ip00();
-    void* m_pItem;
-    CBaseIntelligentPointerReal();                   // 0x00A01B10
-};
-struct CIntelligentPointerThing : CBaseIntelligentPointerReal {          // vtable 0x01238C6C
-    virtual void ip00();
-};
-struct CIntelligentPointerConstCreature : CBaseIntelligentPointerReal {  // vtable 0x01264BAC
-    virtual void ip00();
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CThingAICreature;
 
 class CCharString { public: void* PStringData; };
-class COpinionReactionManagerDef { public:
-    unsigned char       _pad00[0x48];
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+class COpinionReactionManagerDef : public CDefPointeeBase { public:
+    unsigned char       _pad00[0x48 - sizeof(CDefPointeeBase)];
     CRetailMap<long>    AttitudeCondition;           // +0x48
     CRetailMap<long>    TargetingCondition;          // +0x54
     CRetailMap<float>   PreReactionDelay;            // +0x60
@@ -95,13 +90,8 @@ class COpinionReactionManagerDef { public:
     CRetailMap<bool>    AllowWhileCarrying;          // +0x90
     CRetailMap<bool>    AllowWhileFollowingPlayer;   // +0x9c
 };
-struct CDefPointerReactionDef {
-    const COpinionReactionManagerDef* Data;
-    CDefPointerReactionDef() : Data(0) {}
-    const COpinionReactionManagerDef* operator->() const { return Data; }
-};
 class CDefinitionManager { public:
-    bool GetDef(const CCharString& name, CDefPointerReactionDef* out);   // 0x00701C90
+    template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const;   // 0x00701C90
 };
 class CWorld { public:
     unsigned char       _pad00[0x10];
@@ -111,7 +101,7 @@ namespace { extern CCharString REACTION_MANAGER_DEF_INSTANTIATION_NAME; }  // 0x
 
 class COpinionReactionManager {
 public:
-    CDefPointerReactionDef PDef;                     // +0x000
+    CDefPointer<const COpinionReactionManagerDef> PDef;                     // +0x000
     CWorld*                World;                    // +0x004
     bool                   ReactionFlagsTemp[79];    // +0x008
     CRetailList            Reactions;                // +0x058
@@ -126,9 +116,9 @@ public:
     unsigned long          ReactionReenableFrame;    // +0x550
     bool                   AttitudeMask[79];         // +0x554
     long                   DeedReactionSpeechPlaying[92];   // +0x5a4
-    CIntelligentPointerThing PThingOpinionSource;    // +0x714
+    CIntelligentPointer<CThing> PThingOpinionSource;    // +0x714, vtable 0x01238C6C
     CRetailList2           OpinionSourcesList;       // +0x71c
-    CIntelligentPointerConstCreature DebugCreature;  // +0x720
+    CIntelligentPointer<const CThingAICreature> DebugCreature;  // +0x720, vtable 0x01264BAC
     COpinionReactionManager(const CWorld& world);
 };
 

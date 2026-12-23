@@ -34,13 +34,12 @@ public:
     float GetCompareValueForPoint(const C3DVector&) const;   // 0x007F9660
 };
 
-class CThingCompare_BestForTargeting2 {                         // Ego_r.pdb, 52 bytes (a class: V in every PDB symbol)
+class CThingCompare_BestForTargeting2 {                         // Ego_r.pdb, 52 bytes
 public:
     CThing* Hero;                                               // +0x00
     CVectorCompare_BestForTargeting VectorCompare;              // +0x04
     float EnemyPreferenceFactor;                                // +0x30
-    float GetThingCompareMultiplier(CThing* thing);             // 0x007F9E70
-    bool operator()(CThing* a, CThing* b)                       // the landed 0x007F9F00 body, inlined here
+    bool operator()(const CThing* a, const CThing* b) const     // the landed 0x007F9F00 body, inlined here
     {
         float multiplierA = GetThingCompareMultiplier(a);
         float multiplierB = GetThingCompareMultiplier(b);
@@ -52,6 +51,8 @@ public:
             return true;
         return false;
     }
+private:
+    float GetThingCompareMultiplier(const CThing* thing) const;  // 0x007F9E70
 };
 
 namespace std {

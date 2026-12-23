@@ -1,0 +1,11 @@
+# leaf ??$__median@U?$pair@VC3DVector@@J@std@@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6028b67@@@std@@YIABU?$pair@VC3DVector@@J@0@ABU10@00VCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6028b67@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??XC3DVector@@QAEABV0@M@Z
+EQ	EQ	007f9480	b,c	pickany	109	109	n	y	?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z
+NEQ	NEQ	007f9660	a,b	pickany	126	130	y	y	?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??RCVectorCompare_BestForTargeting@@QBE_NABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??RCCompareTargetedPositionsForFirstPersonTargeting@?A0xf6028b67@@QBE_NABU?$pair@VC3DVector@@J@std@@0@Z

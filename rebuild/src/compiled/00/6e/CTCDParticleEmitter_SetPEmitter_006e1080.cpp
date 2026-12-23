@@ -24,25 +24,17 @@ class CParticleEmitter { public:
 //   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00A01B90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z (was ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z)
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                              // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void* GetPItem() const;                     // 0x00A01B50
-    void SetPItem(CBaseObject*);                  // 0x00A01B90
-};
-struct CIntelligentPointerEmitter : CBaseIntelligentPointer {   // vtable 0x0125A26C
-    virtual void v00();
-    CIntelligentPointerEmitter() {}
-    CIntelligentPointerEmitter(NParticleEngine::CParticleEmitter* item) { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
-    CIntelligentPointerEmitter& operator=(const CIntelligentPointerEmitter& other)
-    {
-        SetPItem(reinterpret_cast<CBaseObject*>(other.CBaseIntelligentPointer::GetPItem()));
-        return *this;
-    }
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#pragma optimize("s", on)      // the deleting destructor of this class (0x006548A5) is compiled for size
+template <> class CIntelligentPointer<NParticleEngine::CParticleEmitter> : public CBaseIntelligentPointer { public:   // vtable 0x0125A26C
+    CIntelligentPointer() {}
+    CIntelligentPointer(NParticleEngine::CParticleEmitter* item) { SetPItem((CBaseObject*)item); }
+    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.CBaseIntelligentPointer::GetPItem()); return *this; }
     NParticleEngine::CParticleEmitter* GetPItem() const { return (NParticleEngine::CParticleEmitter*)CBaseIntelligentPointer::GetPItem(); }
 };
+class CBaseObject;
+#pragma optimize("", on)
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x006E0E80 ?SendCreationCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z (was ?SendCreationCriteriaSound@@YIXPAVCThing@@@Z)
@@ -53,7 +45,7 @@ class CTCDParticleEmitter { public:
     unsigned char _base08[0x4];
     CCharString EmitterName;                    // +0x0c
     long ParticleTypeID;                        // +0x10
-    CIntelligentPointerEmitter PEmitter;        // +0x14
+    CIntelligentPointer<NParticleEngine::CParticleEmitter> PEmitter;        // +0x14
     private:
     void SetPEmitter(NParticleEngine::CParticleEmitter* emitter);
     public:
@@ -66,7 +58,7 @@ void CTCDParticleEmitter::SetPEmitter(NParticleEngine::CParticleEmitter* emitter
             CTCDParticleEmitter::SendDestructionCriteriaSound(*(ParentThing));
             PEmitter.GetPItem()->Kill();
         }
-        PEmitter = CIntelligentPointerEmitter(emitter);
+        PEmitter = CIntelligentPointer<NParticleEngine::CParticleEmitter>(emitter);
         EmitterName = PEmitter.GetPItem()->Name;
         CTCDParticleEmitter::SendCreationCriteriaSound(*(ParentThing));
     }

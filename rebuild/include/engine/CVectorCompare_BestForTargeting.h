@@ -61,14 +61,30 @@ inline float CVectorCompare_BestForTargeting::GetCompareValue(float sqrDist, flo
     return (float)((exp((double)-(sqrDist * SqrDistCompare)) + OverrideShortDistanceFactor * exp((double)-(sqrDist * OverrideShortDistanceFalloff)))
                    * exp((double)-((1.0f - angleDot) * AngleCompare)));
 }
+#ifdef FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
+// Add-only opt-in (rows 0x0080AD90, 0x0080BAB0, 0x0080BD30): the squared length comes from an inline function, as in the landed row
+// 0x007F9660 (its GetLengthSquared), so the copy of GetCompareValueForPoint equals retail's 130 bytes (126 without it). static: expanded
+// in place, no symbol of its own; the name is descriptive.
+static inline float SquaredLengthYXZ(const C3DVector& v)
+{
+    float sum = v.Y * v.Y;
+    sum += v.X * v.X;
+    sum += v.Z * v.Z;
+    return sum;
+}
+#endif
 inline float CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector& point) const
 {
     C3DVector d = point - AnchorPos;
     if (CompareInXYPlane)
         d.Z = 0.0f;
+#ifdef FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
+    float sqrDist = SquaredLengthYXZ(d);
+#else
     float sqrDist = d.Y * d.Y;
     sqrDist += d.X * d.X;
     sqrDist += d.Z * d.Z;
+#endif
     if (sqrDist > 1e-4f)
         d *= 1.0f / (float)sqrt(sqrDist);
     return GetCompareValue(sqrDist, d.Dot(PreferredLine));

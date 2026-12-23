@@ -1,0 +1,3 @@
+0093e8c0.obj ??_7?$CIntelligentPointer@VCVillageTaskTorch@@@@6B@ retail 0128b088 slots 1 OK notes 0
+  0 OK 008fea5d ??_E?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

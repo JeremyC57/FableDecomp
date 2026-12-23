@@ -1,5 +1,5 @@
 // std::__adjust_heap(pair<C3DVector, long>* first, int holeIndex, int len, pair<C3DVector, long> val, CCompareTargetedPositionsForFirstPersonTargeting comp) -- sift a hole down to a leaf, then push_heap the value back up
-// Leaf: ??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@
+// Leaf: ??$__adjust_heap@PAU?$pair@VC3DVector@@J@std@@HU12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xaa60fbe2@@@std@@YIXPAU?$pair@VC3DVector@@J@0@HHU10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0xaa60fbe2@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008082C0, 317 bytes, __fastcall (first in ecx, holeIndex in edx;
 //   len, the 16-byte pair and the 0x2C-byte comparator on the stack), `ret 40h`.
 // PDB: Ego_r 0x00801CA0 and FableWin 0x024E24A0 both spell the Dinkumware
@@ -16,6 +16,7 @@
 //   4.6 (std::__adjust_heap). The anonymous-namespace hash is per TU.
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
 #include "stlport/fable_containers.h"
 #include "engine/CVectorCompare_BestForTargeting.h"
 

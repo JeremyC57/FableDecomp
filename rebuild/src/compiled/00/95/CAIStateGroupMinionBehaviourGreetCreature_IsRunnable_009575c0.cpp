@@ -1,4 +1,5 @@
 // CAIStateGroup_MinionBehaviourGreetCreature::IsRunnable() -- runnable when the creature's interface-8 component
+// Leaf: ?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // offers a creature to greet (virtual slot 32 with `true`) that the creature can see; remember it in PCreatureToGreet.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009575C0, length 170 bytes.
@@ -82,19 +83,13 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+template <> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
+    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
 };
 
 struct CTCGreetSource {                         // the interface-8 component
@@ -112,7 +107,7 @@ class CThingAICreature;
 namespace NCreatureAI { bool __fastcall IsAwareOfThing(const CThingAICreature* viewer, const CThing* target, bool ignoreLight); }   // 0x008645E0
 
 struct CAIStateGroup_MinionBehaviourGreetCreature : CAIStateGroupBase {
-    CIntelligentPointerThing PCreatureToGreet;  // +0x14
+    CIntelligentPointer<const CThing> PCreatureToGreet;  // +0x14
     virtual bool IsRunnable();
 };
 

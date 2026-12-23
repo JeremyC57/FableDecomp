@@ -10,21 +10,21 @@
 //   BESTFORTARGETING_BODIES, as the landed 0x00807170 / 0x00808AA0 sort rows): c2 then knows the comparator is not captured and
 //   reloads the posB reference and pushes it (`mov ecx,[esp+10h] ; push ecx`, retail 0x007FA1BE) before the `fstp` of valueA.
 //   The October drafts' local model with a declaration-only scorer stored first (2 lines). No parentheses needed here.
-// Callees: CThingCompare_BestForTargeting2::GetThingCompareMultiplier(CThing*) 0x007F9E70, CThing::GetPos() const 0x004C73D0,
+// Callees: CThingCompare_BestForTargeting2::GetThingCompareMultiplier(const CThing*) const 0x007F9E70, CThing::GetPos() const 0x004C73D0,
 //   CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector&) const 0x007F9660 (reloc_bindings.tsv).
 // Layout: Ego_r.pdb CThingCompare_BestForTargeting2 { CThing* Hero; CVectorCompare_BestForTargeting VectorCompare; float
 //   EnemyPreferenceFactor; } (52 bytes; no shared header yet, the landed siblings' model).
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
 #include "engine/CThing.h"
 #include "engine/CVectorCompare_BestForTargeting.h"
 
-class CThingCompare_BestForTargeting2 {
+class CThingCompare_BestForTargeting2 {                         // Ego_r.pdb, 52 bytes
 public:
     CThing* Hero;                                               // +0x00
     CVectorCompare_BestForTargeting VectorCompare;              // +0x04
     float EnemyPreferenceFactor;                                // +0x30
-    float GetThingCompareMultiplier(CThing* thing);             // 0x007F9E70
-    bool operator()(CThing* a, CThing* b)
+    bool operator()(const CThing* a, const CThing* b) const     // the landed 0x007F9F00 body, inlined here
     {
         float multiplierA = GetThingCompareMultiplier(a);
         float multiplierB = GetThingCompareMultiplier(b);
@@ -36,6 +36,8 @@ public:
             return true;
         return false;
     }
+private:
+    float GetThingCompareMultiplier(const CThing* thing) const;  // 0x007F9E70
 };
 
 namespace std {

@@ -13,46 +13,13 @@
 //   (`aValue > bValue` over two GetCompareValueForPoint calls, the first result spilled to the `push ecx` word), every
 //   by-value comparator copied memberwise (CompareInXYPlane cached in bl), the pair temporary built in its slot.
 // B_SH_FPTARGETSORT (2026-12-22): the comparator is a class, not a struct, as in Ego_r.pdb and FableWin.pdb (letter V). Bytes unchanged.
-extern "C" double __cdecl sqrt(double x);
-#pragma intrinsic(sqrt)
-
+// The comparator's two scorers come from the shared header (inline bodies kept out of line; both only read, so VC7.1 knows that the
+// inline comparator leaves the by-value comparator alone and caches its CompareInXYPlane byte in bl across the loop as retail does).
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
+#include <math.h>
 #include "engine/C3DVector.h"
-
-class CVectorCompare_BestForTargeting { public:                   // Ego_r.pdb, 0x2c bytes
-    C3DVector AnchorPos;                                   // +0x00
-    C3DVector PreferredLine;                               // +0x0c
-    float AngleCompare;                                    // +0x18
-    float SqrDistCompare;                                  // +0x1c
-    float OverrideShortDistanceFactor;                     // +0x20
-    float OverrideShortDistanceFalloff;                    // +0x24
-    bool CompareInXYPlane;                                 // +0x28
-    float GetCompareValue(float sqrDist, float angleDot) const;     // 0x007F9480
-    float GetCompareValueForPoint(const C3DVector& point) const;   // 0x007F9660
-};
-
-// The comparator's two out-of-line scorers in the TU, noinline: GetCompareValueForPoint with its real (landed) body,
-// GetCompareValue as a read-only STAND-IN (not the retail body 0x007F9480: that one's inline exp code never touches
-// ecx, and VC7.1 would then keep the comparator's address in ecx across the second call; the variable shift makes the
-// stand-in clobber ecx like any out-of-line call). Both only read, so VC7.1 knows the inline comparator leaves the
-// by-value comparator alone and caches its CompareInXYPlane byte in bl across the loop as retail (LTCG) does;
-// declared-only, the lane caches `last` instead and re-copies the byte through cl.
-#pragma auto_inline(off)
-__declspec(noinline) float CVectorCompare_BestForTargeting::GetCompareValue(float sqrDist, float angleDot) const
-{
-    long scale = 1L << (long)CompareInXYPlane;
-    return (sqrDist * SqrDistCompare + (1.0f - angleDot) * AngleCompare) * (float)scale;
-}
-__declspec(noinline) float CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector& point) const
-{
-    C3DVector d = point - AnchorPos;
-    if (CompareInXYPlane)
-        d.Z = 0.0f;
-    float sqrDist = d.GetSquaredMagnitude();
-    if (sqrDist > 1e-4f)
-        d *= 1.0f / (float)sqrt(sqrDist);
-    return GetCompareValue(sqrDist, d.Dot(PreferredLine));
-}
-#pragma auto_inline(on)
+#include "engine/CVectorCompare_BestForTargeting.h"
 
 namespace std {
 template <class _T1, class _T2> struct pair {

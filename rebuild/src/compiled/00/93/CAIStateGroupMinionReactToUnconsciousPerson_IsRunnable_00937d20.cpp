@@ -25,17 +25,14 @@ class CThingAICreature;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -71,22 +68,18 @@ class CAIStateGroupBase { public:
 long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
-struct CBaseIntelligentPointerCtor {            // the full CBaseIntelligentPointer interface (converting temporaries)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
 
 // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment (the landed
 // 0x00902045 shape): base constructor, the derived vtable store, SetPItem on the temporary, GetPItem from it,
 // SetPItem on the member, destructor.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+class CThingCreatureBase;
+#pragma optimize("s", on)      // the deleting destructor of this class (0x004D6915) is compiled for size
+template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
+    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
 };
+class CBaseObject;
+#pragma optimize("", on)
 
 // 0x00662010 (NF115, PRIORITY q4488; was the stand-in CThingCreatureState::GetLifeState): FableWin.pdb / Ego_r.pdb
 // ?GetProperty@CThingCreatureBase@@QBEKXZ (the creature def's Property), declared by the shared flattened header (NF115 opt-in).
@@ -94,7 +87,7 @@ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
 #include "engine/CThingCreatureBase.h"
 
 struct CAIStateGroup_MinionReactToUnconsciousPerson : CAIStateGroupBase {
-    CIntelligentPointerThing PPerson;           // +0x14 CIntelligentPointer<CThingCreatureBase>
+    CIntelligentPointer<CThingCreatureBase> PPerson;           // +0x14 CIntelligentPointer<CThingCreatureBase>
     // Naming (NF439 gen, 2026-11-25): callee 0x00937B10 binds its PDB spelling ?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ (T1 target; was ?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@QAEPAVCThing@@XZ).
     private: CThingCreatureBase * FindUndiscoveredUnconsciousPerson() const; public:
     // Naming (NF439 gen, 2026-11-25): callee 0x00937C20 binds its PDB spelling ?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ (T1 target; was ?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@QAEPAVCThing@@XZ).

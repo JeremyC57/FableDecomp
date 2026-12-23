@@ -1,5 +1,5 @@
 // HasGuardProperty::operator()(CIntelligentPointer<CThingAICreature> creature) const -- true when the creature's AI property (virtual slot 48) is 3, the guard property; the by-value pointer is destroyed on the way out
-// Leaf: ??RHasGuardProperty
+// Leaf: ??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICreature@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065F152, 41 bytes (`ret 8`: the 8-byte intelligent pointer by value). Size-optimised
 // TU (odd address, the CTCVillage security-sweep TU): `#pragma optimize("s", on)`.
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the creature's virtual slot 48 (+0xc0, GetAIProperty: retail
@@ -21,15 +21,8 @@ class CThingAICreature { public:
     virtual long GetAIProperty() const;               // slot 48 (+0xc0)
 };
 
-struct CBaseIntelligentPointer {
-    void* PItem;
-    CBaseIntelligentPointer(const CBaseIntelligentPointer& other);   // (built by the caller)
-    virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
-    void* GetPItem() const;                           // 0x00A01B50
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    FABLE_FORCEINLINE T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 struct HasGuardProperty {
     bool operator()(CIntelligentPointer<CThingAICreature> creature) const;
@@ -37,5 +30,5 @@ struct HasGuardProperty {
 
 bool HasGuardProperty::operator()(CIntelligentPointer<CThingAICreature> creature) const
 {
-    return creature.GetPItem()->GetAIProperty() == 3;
+    return ((CThingAICreature*)creature.GetPItem())->GetAIProperty() == 3;
 }

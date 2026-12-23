@@ -51,25 +51,14 @@ class CAIBrain { public:
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIStateGroup_WorkBase.h"
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
+        if (!((CThing*)p.GetPItem())->IsDead())
             return true;
     }
     return false;
@@ -84,7 +73,7 @@ inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
 
 struct CAIStateGroup_MinionHawkingFromStall : CAIStateGroup_WorkBase<CAIStateGroupBase> {
     unsigned char _pad_0x14[0x4];               // +0x14
-    CBaseIntelligentPointerCtor PHawkTarget;    // +0x18
+    CIntelligentPointer<CThing> PHawkTarget;    // +0x18
     virtual bool IsStillValid() const;
 };
 
@@ -94,10 +83,10 @@ bool CAIStateGroup_MinionHawkingFromStall::IsStillValid() const
     PBrain->PCreature->GetTC(TCI_SHOP_KEEPER, &keeper);
     if (keeper->GetShopTC() != 0 && StayInShop() && IS_THING_ALIVE(PHawkTarget)) {
         CThing* self = PBrain->PCreature;
-        if (PHawkTarget.GetPItem() == self)
+        if ((CThing*)PHawkTarget.GetPItem() == self)
             return true;
         CThing* shopThing = keeper->GetCustomer();
-        if (shopThing == PHawkTarget.GetPItem())
+        if (shopThing == (CThing*)PHawkTarget.GetPItem())
             return true;
     }
     return false;

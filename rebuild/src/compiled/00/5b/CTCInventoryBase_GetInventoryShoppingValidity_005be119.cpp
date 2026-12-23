@@ -53,14 +53,11 @@ class CThingPlayerCreature : public CThing { };
 #include "engine/ThingAlive.h"
 #pragma optimize("s", on)
 
-struct CBaseIntelligentPointer {
-    void* __vftable;
-    void* m_pItem;
-    CThingCreatureBase* GetPItem() const;                   // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 class CTCShop { public:                                            // interface 0x53
     unsigned char _pad00[0x10];
-    CBaseIntelligentPointer PKeeper;                        // +0x10
+    CIntelligentPointer<CThingCreatureBase> PKeeper;        // +0x10
 };
 struct CTCFacing {                                          // interface 2
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -111,7 +108,7 @@ bool CTCInventoryBase::GetInventoryShoppingValidity()
         CThing* keeper = PShopKeeper;
         CTCShop* shop;
         if (keeper->GetTC(TCI_SHOP, &shop)) {
-            CThingCreatureBase* creature = shop->PKeeper.GetPItem();
+            CThingCreatureBase* creature = (CThingCreatureBase*)shop->PKeeper.GetPItem();
             if (IS_THING_ALIVE(creature)) {
                 if (creature->IsFreeToFinishAction())
                     creature->FinishCurrentAction();

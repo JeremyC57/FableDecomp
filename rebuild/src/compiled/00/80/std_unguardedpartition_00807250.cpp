@@ -1,5 +1,5 @@
 // std::__unguarded_partition(pair<C3DVector, long>* first, pair<C3DVector, long>* last, pair<C3DVector, long> pivot, CCompareTargetedPositionsForFirstPersonTargeting comp) -- STLport introsort partition step of the first-person targeting sort: move first up past entries that score better than the pivot and last down past entries that score worse, swap the two and repeat until they cross; returns the split point
-// Leaf: ??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x
+// Leaf: ??$__unguarded_partition@PAU?$pair@VC3DVector@@J@std@@U12@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x640b0e5e@@@std@@YIPAU?$pair@VC3DVector@@J@0@PAU10@0U10@VCCompareTargetedPositionsForFirstPersonTargeting@?A0x640b0e5e@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00807250, 199 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx, last in
 //   edx), the 16-byte pivot and the 0x2c-byte comparator by value on the stack, `ret 3Ch`.
 // Name: STLport `__unguarded_partition` (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS); Ego_r.pdb's Dinkumware
@@ -15,6 +15,7 @@
 //   The TU sees the scoring bodies as inline definitions, as its sibling 0x00808AA0 needs (no change to this row).
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING
 #define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_BODIES
+#define FABLE_RETAIL_CVECTORCOMPARE_BESTFORTARGETING_LENGTH_HELPER
 #define FABLE_RETAIL_STLP_SORT_INTERNALS
 #include "stlport/fable_containers.h"
 #include "engine/CVectorCompare_BestForTargeting.h"

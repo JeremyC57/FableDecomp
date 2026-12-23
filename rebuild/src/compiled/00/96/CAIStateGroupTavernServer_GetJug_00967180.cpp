@@ -1,4 +1,5 @@
 // CAIStateGroup_TavernServer::GetJug() -- keep a live jug; otherwise ask the bar's tavern-bar component
+// Leaf: ?GetJug@CAIStateGroup_TavernServer@@QAE_NXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // (interface 0xB9) for a free jug point for this creature and adopt the jug standing there.
@@ -85,26 +86,15 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 };
 
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
-
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 
 
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
+        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
             return true;
     }
     return false;
@@ -113,20 +103,21 @@ inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
 class CRightHandedSet { public: float m[6]; };         // 0x18 bytes
 #include "engine/C3DVector.h"
 
-struct CIntelligentPointerObject : CBaseIntelligentPointerCtor { };   // CIntelligentPointer<CThingObject>
+class CThingObject;
+class CThingBuilding;
 
 class CTCTavernBar { public:                           // interface 0xB9
     bool GetPickupSlot(CThing& creature, C3DVector& pos, CRightHandedSet& rhSet, long& actionPointIndex,
                          long& jugIndex, bool reserve);              // 0x007BA000
-    CIntelligentPointerObject GetJug(long index);                    // 0x007B9F60
+    CIntelligentPointer<CThingObject> GetJug(long index);                    // 0x007B9F60
 };
 
 struct CAIStateGroup_TavernServer : CAIStateGroupBase {
-    CBaseIntelligentPointerCtor PJug;           // +0x14 CIntelligentPointer<CThingObject>
-    CBaseIntelligentPointerCtor PBar;           // +0x1c CIntelligentPointer<CThingObject>
-    CBaseIntelligentPointerCtor PTable;         // +0x24 CIntelligentPointer<CThingObject>
-    CBaseIntelligentPointerCtor PTankard;       // +0x2c CIntelligentPointer<CThingObject>
-    CBaseIntelligentPointerCtor PPub;           // +0x34 CIntelligentPointer<CThingBuilding>
+    CIntelligentPointer<CThingObject> PJug;           // +0x14 CIntelligentPointer<CThingObject>
+    CIntelligentPointer<CThingObject> PBar;           // +0x1c CIntelligentPointer<CThingObject>
+    CIntelligentPointer<CThingObject> PTable;         // +0x24 CIntelligentPointer<CThingObject>
+    CIntelligentPointer<CThingObject> PTankard;       // +0x2c CIntelligentPointer<CThingObject>
+    CIntelligentPointer<CThingBuilding> PPub;           // +0x34 CIntelligentPointer<CThingBuilding>
     long JugIndex;                              // +0x3c
     long ServingActionPointIndex;               // +0x40
     C3DVector ServingPos;                       // +0x44
@@ -144,7 +135,7 @@ bool CAIStateGroup_TavernServer::GetJug()
 {
     if (IS_THING_ALIVE(PJug))
         return true;
-    CThing* bar = PBar.GetPItem();
+    CThing* bar = (CThing*)PBar.GetPItem();
     if (bar->HasTC(0xB9)) {
         CTCTavernBar* tavernBar = (CTCTavernBar*)bar->FindEntry(0xB9)->second;
         CThing* creature = PBrain->PCreature;

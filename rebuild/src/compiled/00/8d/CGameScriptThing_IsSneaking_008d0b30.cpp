@@ -52,26 +52,24 @@ struct CThing_Retail {
         return tc;
     }
 };
-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
-    void*          m_pVtbl;
-    void*          m_pItem;
-    CThing_Retail* GetPItem() const;               // 0x00A01B50
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+class CThing;
 struct CTCSneak_Retail {
     unsigned char  _pad00[0x0f];
     bool           m_sneaking;                     // +0x0f
 };
 class CGameScriptThing { public:
         unsigned char           _pad04[8];
-    CBaseIntelligentPointer PThing;                // +0x0c CIntelligentPointer<CThing>
+    CIntelligentPointer<CThing> PThing;            // +0x0c
     virtual bool IsSneaking() const;
 };
 
 bool CGameScriptThing::IsSneaking() const
 {
-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
+    if (PThing.GetPItem() && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
         const CTCSneak_Retail* sneak;
-        if (PThing.GetPItem()->GetInterface(&sneak, 0x36))
+        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&sneak, 0x36))
             return sneak->m_sneaking;
     }
     return false;
