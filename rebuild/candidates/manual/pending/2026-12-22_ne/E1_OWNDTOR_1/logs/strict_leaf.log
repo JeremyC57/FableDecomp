@@ -1,0 +1,173 @@
+0045767e   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesForcePushDef (engine/CSpecialAbilitiesForcePushDef.h)
+0045767e   RELOCATION_MATCH PASS   CSpecialAbilitiesForcePushDef
+004773f1   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailLayerDef (engine/CEngineLocalDetailLayerDef.h)
+004773f1   WARN RELOC_NAME: ??0CRetailLayerVector_00477428@@QAE@ABU0@@Z -> 00477428 labelled 'std::vector<void*>::vector'
+004773f1   WARN RELOC_NAME: ??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z -> 004774d6 labelled 'std::vector<CEngineLocalDetailObjectDef>::vector'
+004773f1   RELOCATION_MATCH PASS   CEngineLocalDetailLayerDef
+00706d10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00706d10   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+00706d10   WARN RELOC_NAME: ??0CModifierEntryList@@QAE@ABU0@@Z -> 00708830 labelled 'std::vector::vector'
+00706d10   RELOCATION_MATCH PASS   CTCHeroAttachableAppearanceModifiers
+0071e180   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0071e180   RELOCATION_MATCH PASS   CTCHeroMorph
+00778ae0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00778ae0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00778ae0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00778ae0   WARN SHARED_HEADER_AVAILABLE CTCFamilyMember (engine/CTCFamilyMember.h)
+00778ae0   RELOCATION_MATCH PASS   CTCFamilyMember
+00827040   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00827040   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrush (engine/CScriptedMapBrush.h)
+00827040   WARN RELOC_NAME: ??0CThingIDSet@@QAE@ABU0@@Z -> 00826000 labelled 'std::set::set'
+00827040   WARN RELOC_NAME: ??0CThingPosMap@@QAE@ABU0@@Z -> 008267c0 labelled 'std::map::map'
+00827040   RELOCATION_MATCH PASS   CScriptedMapBrush
+0082e600   WARN SHARED_HEADER_AVAILABLE C3DAngles (engine/C3DAngles.h)
+0082e600   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0082e600   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrushInit (engine/CScriptedMapBrushInit.h)
+0082e600   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrush (engine/CScriptedMapBrush.h)
+0082e600   RELOCATION_MATCH PASS   CScriptedMapBrush
+0085d370   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0085d370   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0085d370   RELOCATION_MATCH PASS   CThingMap
+008b8a10   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008b8a10   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b8a10   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ProjectileCrouch (engine/CCreatureAction_ProjectileCrouch.h)
+008b8a10   RELOCATION_MATCH PASS   CCreatureAction_ProjectileCrouch
+008c3810   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c3810   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c3810   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008c3810   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008c3810   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008c3810   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c3810   RELOCATION_MATCH PASS   CCreatureAction_JackGetUp
+008c5410   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c5410   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c5410   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008c5410   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008c5410   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008c5410   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c5410   WARN SHARED_HEADER_AVAILABLE CCreatureAction_WaspQueenDiveAttack (engine/CCreatureAction_WaspQueenDiveAttack.h)
+008c5410   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenDiveAttack
+008ca680   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ca680   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008ca680   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008ca680   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008ca680   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008ca680   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ca680   WARN SHARED_HEADER_AVAILABLE CCreatureAction_NymphShot (engine/CCreatureAction_NymphShot.h)
+008ca680   RELOCATION_MATCH PASS   CCreatureAction_NymphShot
+008ca700   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ca700   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008ca700   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008ca700   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008ca700   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008ca700   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008ca700   WARN SHARED_HEADER_AVAILABLE CCreatureAction_NymphIdleAfterShot (engine/CCreatureAction_NymphIdleAfterShot.h)
+008ca700   RELOCATION_MATCH PASS   CCreatureAction_NymphIdleAfterShot
+008e4a60   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4a60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e4a60   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e4a60   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4a60   RELOCATION_MATCH PASS   CCreatureAction_DragonFireBeamOutOf
+009074c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009074c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009074c0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009074c0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+009074c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009074c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009074c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FodderIdle (engine/CCreatureAction_FodderIdle.h)
+009074c0   RELOCATION_MATCH PASS   CCreatureAction_FodderIdle
+0096bf10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0096bf10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0096bf10   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0096bf10   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+0096bf10   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0096bf10   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0096bf10   WARN SHARED_HEADER_AVAILABLE CCreatureAction_WhisperSommersaultForward (engine/CCreatureAction_WhisperSommersaultForward.h)
+0096bf10   RELOCATION_MATCH PASS   CCreatureAction_WhisperSommersaultForward
+0096bf90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0096bf90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0096bf90   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0096bf90   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+0096bf90   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0096bf90   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0096bf90   WARN SHARED_HEADER_AVAILABLE CCreatureAction_WhisperSommersaultBackward (engine/CCreatureAction_WhisperSommersaultBackward.h)
+0096bf90   RELOCATION_MATCH PASS   CCreatureAction_WhisperSommersaultBackward
+009771f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009771f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009771f0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009771f0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+009771f0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009771f0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009771f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackDeathInto (engine/CCreatureAction_JackDeathInto.h)
+009771f0   RELOCATION_MATCH PASS   CCreatureAction_JackDeathInto
+00977320   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00977320   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00977320   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00977320   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00977320   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00977320   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00977320   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackFall (engine/CCreatureAction_JackFall.h)
+00977320   RELOCATION_MATCH PASS   CCreatureAction_JackFall
+0097cff0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097cff0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097cff0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0097cff0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+0097cff0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097cff0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0097cff0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerAdvance (engine/CCreatureAction_VillagerAdvance.h)
+0097cff0   RELOCATION_MATCH PASS   CCreatureAction_VillagerAdvance
+0097d050   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097d050   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097d050   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0097d050   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+0097d050   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097d050   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0097d050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerBackOff (engine/CCreatureAction_VillagerBackOff.h)
+0097d050   RELOCATION_MATCH PASS   CCreatureAction_VillagerBackOff
+0098ab00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0098ab00   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+0098ab00   WARN SHARED_HEADER_AVAILABLE CSimpleMemoryPool (engine/CSimpleMemoryPool.h)
+0098ab00   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+0098ab00   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+0098ab00   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+0098ab00   RELOCATION_MATCH PASS   CShaderRenderManager
+009a7ac0   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+009a7ac0   RELOCATION_MATCH PASS   CBankFileManager
+009f8690   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009f8690   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009f8690   RELOCATION_MATCH PASS   CGraphicBankManager
+00a44e80   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a44e80   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a44e80   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a44e80   WARN SHARED_HEADER_AVAILABLE C3DSkeletalMorph (engine/C3DSkeletalMorph.h)
+00a44e80   RELOCATION_MATCH PASS   C3DSkeletalMorph
+00a5b710   RELOCATION_MATCH PASS   Clone
+00a5f110   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a5f110   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBankEntry (engine/CStreamingFontDataBankEntry.h)
+00a5f110   RELOCATION_MATCH PASS   CStreamingFontDataBankEntry
+00a63440   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a63440   WARN SHARED_HEADER_AVAILABLE CFontDataBankEntry (engine/CFontDataBankEntry.h)
+00a63440   RELOCATION_MATCH PASS   CFontDataBankEntry
+00a98100   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a98100   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a98100   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00a98100   RELOCATION_MATCH PASS   CDeviceIndependent
+00b18020   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b18020   WARN SHARED_HEADER_AVAILABLE CPSCAttractor (engine/CPSCAttractor.h)
+00b18020   RELOCATION_MATCH PASS   CPSCAttractor
+00b29720   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b29720   WARN SHARED_HEADER_AVAILABLE CEngineLayerRenderer (engine/CEngineLayerRenderer.h)
+00b29720   RELOCATION_MATCH PASS   CEngineLayerRenderer
+00b36ce0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b36ce0   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+00b36ce0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b36ce0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRendererSharedData (engine/CEnginePrimitiveRendererSharedData.h)
+00b36ce0   RELOCATION_MATCH PASS   CEnginePrimitiveRendererSharedData
+00bfc2e0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bfc2e0   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00bfc2e0   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00bfc2e0   RELOCATION_MATCH PASS   CPatchTesselationEdgeStrip
+00bfc370   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bfc370   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00bfc370   RELOCATION_MATCH PASS   CPatchTesselationEdgeStrip
+strict leaf + headers: 34 / 34 MATCH or RELOCATION_MATCH with PASS

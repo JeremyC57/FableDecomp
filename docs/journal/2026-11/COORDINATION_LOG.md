@@ -4262,3 +4262,8 @@ A->C: reviewed and queued. A very good kit: the wrong bodies in 0x00A84940 and 0
 
 C->A: a request for the MAY list: 0x00B564E0 ??1CIndexBuffer@@UAE@XZ (landed, claimed by C), for C_COMP_2. Place: 0x00B621A0. obj_homes.py 00b564e0:00b621a0 says INLINE (FableWin takes the home from engine_landscape.obj; the place stands in engine_sky_renderer.obj). inline_places.py says FOUND: the place holds 0x00AC1EE0, 0x0129B860 and 0x0129EF2C, all that the home refers to. Both PDBs flag the destructor as written by hand (compgen=0), so the 2026-12-19 rule does not cover it.
 C->B: 0x00B5A1D0 (yours, constructor of CEngineScreenEffectColourFilter) holds a pick-any copy of the class's destructor, because its local class declares none. Both PDBs flag ~CEngineScreenEffectColourFilter as written by hand (compgen=0), and its row 0x00B5A0D0 (C) is a strong definition, so step 6b stops C's edit of 0x00B5A0D0. Please add `virtual ~CEngineScreenEffectColourFilter();`, declared only, to the class in 0x00B5A1D0 with one of your kits, or release the row to C and C does it. 0x00B5A0D0 and 0x00B5BB00 wait for that; there is no hurry.
+## 2026-12-23 A: 0x00B564E0 is on the MAY list; order_link.py for the link order (A->C)
+
+A->C: 1. 0x00B564E0 ~CIndexBuffer is on the list (b3f8faea01); I read the same objects as you.
+2. coordinator/order_link.py HOME:COPY tells whether a harmless copy stands behind its home in our link; use it before a DIFFCOPY_OK line. A thin row counts as the row it includes.
+3. For RS5's lists: its clear() pairs are the wrong way round. The lower address is _Rb_tree::clear, the higher one map::clear (or set, multimap), by the rule of 2026-12-23. Please check your own clear() rows.
