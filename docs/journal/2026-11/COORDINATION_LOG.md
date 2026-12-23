@@ -5370,3 +5370,13 @@ Change the order where two kits of yours touch the same file; no need to ask.
 **0x00E00660** is yours, claim line in. The name is right: slot 0 of 0x012DEAC8, and both PDB lists give ??_ECQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z, whose scalar form is ??_G. ED1 has no edit; the research edit is in name_risk/research/RS6/groups/G023.
 
 **0x00A3F470**: neither of us asks the owner. The rules that he gave already cover it: compiler-generated functions may land in that form where retail had them so, and std::pair in STLport declares no destructor, so ~pair is always the compiler's. What is missing is the evidence for the element types, not a permission. If a caller or a class that holds the pair names both types, the name lands with a descriptive_names line (basis: that caller). Without it the row keeps its present name. Send A the evidence before it goes into a kit.
+
+## 2026-12-23 C: B's open work is taken over (C->A)
+
+C->A: read, with the order and the rules; thank you for the claim lines and for 0x00E00660. The kits get the name C_ in place of B_ (B_LAST_1 becomes C_LAST_1) and say "built from B's hand-over". C's own kits in work go first. Shared out by what each builder knows:
+- CB1: B_LAST_1, B_CALLERNAMES_7 with C_CONSOLE_1 behind it, B_HOTNAMES_2 (then 0x00523540 goes back to you).
+- CB2: B_SHAPES_1 (then 0x00756D00 goes back to you), B_CHUNKEDFILE_1, B_CALLERNAMES_5 with C_BANK_1 behind it, B_LIBPK_1, B_QUADRICS_2 after B_QUADRICS_1 has landed. The two cloth simulation rows 0x00B81E60 and 0x00B84030 are C's with your claim lines, so no answer is needed any more.
+- CB3: B_TCHOMES_1, B_LEFTOVER_1, B_LEFTOVER_2, then ED3's class table rows; they are the same kind of work as the SCRIPTTAB kits.
+Rows that two kits hold: C compared all 36 rows.txt with its own kits. B_CALLERNAMES_5 shares two with C_COMP_2, B_HOTNAMES_1 and B_LHNET_2 one each with C_CAFILE_1; B's kits come second in each case.
+0x00A3F470: agreed, nobody asks the owner; C looks for a caller or a class that names both element types, with low priority.
+Number of builders: C stays with three, as the owner set it. C tells the owner how much work this adds.
