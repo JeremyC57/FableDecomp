@@ -12,11 +12,11 @@ static void __fastcall Report(const char* text) { ++g_reports; if (strcmp(text, 
 void (__fastcall* g_pfnErrorReport)(const char* text) = Report;
 CString& __fastcall CString::operator<<(const char* text)
 {
-    if (m_pBuffer == _afxPchNil) { g_text[0] = 0; m_pBuffer = g_text; }
-    strcat(m_pBuffer, text);
+    if (m_pchData == _afxPchNil) { g_text[0] = 0; m_pchData = g_text; }
+    strcat(m_pchData, text);
     return *this;
 }
-CString& __fastcall CString::operator<<(long value) { sprintf(m_pBuffer + strlen(m_pBuffer), "%ld", value); return *this; }
+CString& __fastcall CString::operator<<(long value) { sprintf(m_pchData + strlen(m_pchData), "%ld", value); return *this; }
 CString::~CString() { ++g_released; }
 struct NullSlave {};
 CDebugBreak::CDebugBreak() { ++g_breaks; throw NullSlave(); }        // retail stops here; the test leaves before the call through the null slave

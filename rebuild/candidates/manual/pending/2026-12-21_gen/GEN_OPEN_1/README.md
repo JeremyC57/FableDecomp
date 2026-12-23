@@ -21,6 +21,8 @@
 
 **Include rows.** 0x00C62F30 and 0x00C62DF0 include the source of the constructors 0x00C62E20 and 0x00C62C70. VC7.1 emits the class table, and with it the deleting destructor, in the unit of the constructor. The emitted functions have 30 bytes and equal the exe. This form was granted for these two rows on 2026-12-23, on the grounds of 0x00C3CFC0 and 0x00826420: the constructor's unit emits the table and the function, and no other row calls the stand-in names. The comparison of the copies is in logs/gdtor_copies.txt.
 
+**CString.** 0x00C62C70, 0x00C62E60, 0x00C4C8B0 and 0x00C4CAB0 had a local copy of CString. They take engine/CString.h now (FABLE_RETAIL_CSTRING_BUILDERS, _ALLOCCOPY, _DEFAULT_CTOR); the header is unchanged. Their code is unchanged. HDR_AS_HEAD.txt is empty. 0x00C4C8B0 and 0x00C4CAB0 also have their full `// Leaf:` line now. All rows of the kit and the eight that include them were graded with strict headers and strict leaf: logs/strict.log.
+
 **Left.** None. Every landed file that has PKRASlaveObject in a class body was read, and all of them include the shared header now.
 
 ## Landing
