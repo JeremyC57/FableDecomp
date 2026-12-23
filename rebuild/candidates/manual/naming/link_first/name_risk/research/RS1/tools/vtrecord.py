@@ -23,7 +23,9 @@ for t, L in sorted(n.items()):
     r = subprocess.run([sys.executable, C + '/kit/comdat_cmp.py', '??_G' + m[2], f'{K}/_work/obj/{a}.new.obj', f'{K}/_work/obj/{a}.head.obj'], capture_output=True, text=True)
     if r.returncode: print(a, 'no record: the copy of ??_G' + m[2], 'is not HEAD\'s'); sys.exit(1)
     cop.append((m[1], '??_G' + m[2], t))
-if [t for t in h if t not in n]: print(a, 'no record: a table left the object:', [t for t in h if t not in n][0]); sys.exit(1)
+G = {tuple(l.rstrip('\n').split('\t')[:2]) for l in open(K + '/VT_GONE.tsv')} if os.path.exists(K + '/VT_GONE.tsv') else set()   # the emitter behind the line is judged by vtbetter (its GONE stops)
+gone = [t for t in h if t not in n and (a, t) not in G]
+if gone: print(a, 'no record: a table left the object without a VT_GONE.tsv line:', gone[0]); sys.exit(1)
 if not cop: print(a, 'no record: nothing to record'); sys.exit(1)
 if mode == 'write':
     os.makedirs(K + '/logs', exist_ok=True); open(f'{K}/logs/vt_{a}.expected', 'w').write(open(N, errors='replace').read().replace(a + '.new.obj', a + '.obj'))

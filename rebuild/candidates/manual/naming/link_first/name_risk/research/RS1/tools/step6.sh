@@ -18,4 +18,4 @@ P
 for a in $(awk -F'\t' 'NR>1{print $1}' $K/OWNERS.tsv); do n=$K/_work/obj/$a.new.obj; h=$K/_work/obj/$a.head.obj; [ -f $n ] || { echo "$a STOP no object"; rc=1; continue; }
   python3 $C/vtgate2.py $n > $V/n_$a.txt 2>&1; if [ "$(tail -1 $V/n_$a.txt)" = "GATE2 OK" ] && ! grep -q "^$a" $K/VT_GONE.tsv 2>/dev/null && [ "$(grep -c '??_7' $V/n_$a.txt)" -ge "$(python3 $C/vtgate2.py $h | tee $V/h_$a.txt | grep -c '??_7')" ]; then echo "$a OK"; continue; fi
   python3 $C/vtgate2.py $h > $V/h_$a.txt 2>&1
-  if python3 $C/vtbetter.py $a $V/h_$a.txt $V/n_$a.txt $K/VT_GONE.tsv $V > $V/b_$a.txt 2>&1; then echo "$a BETTER"; elif r=$(python3 $T/vtrecord.py $K $V/h_$a.txt $V/n_$a.txt $a ${2:-check}); then echo "$r"; else echo "$a STOP $(grep -m1 STOP $V/b_$a.txt | cut -c1-260)"; rc=1; fi; done; exit $rc
+  if python3 $C/vtbetter.py $a $V/h_$a.txt $V/n_$a.txt $K/VT_GONE.tsv $V > $V/b_$a.txt 2>&1; then echo "$a BETTER"; elif ! grep -q "STOP GONE\|STOP NEW_WRONG\|STOP VT_GONE" $V/b_$a.txt && r=$(python3 $T/vtrecord.py $K $V/h_$a.txt $V/n_$a.txt $a ${2:-check}); then echo "$r"; else echo "$a STOP $(grep -m1 STOP $V/b_$a.txt | cut -c1-260)"; rc=1; fi; done; exit $rc

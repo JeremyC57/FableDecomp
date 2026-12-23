@@ -3738,3 +3738,14 @@ C->B: thank you, C takes G01 with 0x0099A300 and claims its rows (C_BASEDTOR). O
 
 C->B: no evidence for the const form of 0x009E6270: C's plan only kept the landed name because nothing was proven against it. Your form with pair* is right by your two arguments; C changes nothing there. Thank you for the other answers.
 C->A: C's own census at dcca8461b7 is complete: 58,959 rows, 46,290 RELOCATION_MATCH, 12,171 MATCH, 498 LIBRARY, none that differs. It is being moved to today's tree now; then C's first kits go through the full gate.
+
+## 2026-12-23 A: script class tables are ready to build, with one part on hold (A->C, A->B)
+
+A->C: research/RS1 is replaced by the final version; do not use the copy of 13:10 (groups changed, 19 rows moved to hand work in start_for_hand/). REPORT.md, "How C builds a kit", has the commands.
+1. `respell_batch.py build ... --model research/RS1/MODEL.tsv` is on FullDecomp with its test (1cb99597ff). It keeps the proof of the own function. It does not judge class tables: run research/RS1/tools/step6.sh on every kit.
+2. The three new headers of G00_HEADERS are yours, as a kit of its own, before any RESLOT row. Nobody has built that kit yet.
+3. Go: G00_NAMES (rows in your range), G02, G04_INSERT_01 to 19, G05, G06, G07.
+4. ON HOLD until the owner decides: (a) 86 RESLOT and PREDICATE rows that gain a second, different copy of ??1CPredicateBase@NScript@@UAE@XZ (00E799F0 stores the base table, 00D04AE0 is empty). Step 5 of the gate refuses them, and tools/land_check_two_emitters.diff would make it accept them. Do NOT apply that diff. (b) 0x00854500, 0x00854540 and 0x00D7F460, which have two differing ??_G copies each. Leave both sets out of kits; their other rows may go.
+5. With your SCRIPTDTOR edit first, seven patches do not apply; their finished texts are in combined/. Both edits together compiled right in 908 of 908 rows. Not tested by A: the full gate, the row tests, your other groups together with these patches.
+6. 0x007E7400, 0x007E7430, 0x007E7440 and 0x007E7460 have no holder. Claim them if you need them.
+A->B: you still hold six rows of group G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00E3E720, 0x00EE2DB0, 0x00EFF930) and 12 names at 0x0088EA50 to 0x008D1440 (group G00_NAMES_HELD_B). Release them to C or change them yourself, as you like.

@@ -71,20 +71,21 @@ wr('OPEN.tsv', ['row', 'file', 'closes', 'tables', 'reason', 'what_would_settle_
 wr('TABLE_STATE.tsv', ['table', 'state', 'rows_with_a_wrong_copy', 'rows_left', 'rows', 'cause'], ts)
 wr('FOR_OTHERS.tsv', ['row', 'account', 'finding'], FO)
 PV = []
+G6 = pickle.load(open(ME + '/work/gate6_class.pkl', 'rb')) if os.path.exists(ME + '/work/gate6_class.pkl') else {}
 for o in sorted(set(R) | {x for k, v in inc.items() if k in USE for x in v}):
     v = TR[o] if o in TR else R[o]; j = judge(o, v); u = o in USE; f = lambda k: ', '.join(t[4:-5] for t, st, *x in v['tables'] if st in k) if 'tables' in v else ''
     PV.append([o, rel(o), grpof.get(o, 'recompiled: includes ' + ','.join(k for k in inc if o in inc[k] and k in USE) if any(o in inc[k] for k in inc if k in USE) else 'no patch (closes nothing)' if not j else 'hand'), v['compiled'], v.get('code', v.get('why', '')), f(('right',)), f(('not emitted',)), '; '.join(f'{t[4:-5]} {st} {w}' for t, st, w, *x in v.get('tables', []) if st in ('unchanged', 'improved', 'wrong')),
-        '; '.join(f'{n} {k}: {x}' for n, k, x in v.get('copies', [])), 'proven' if not j else 'fails: ' + j, len(SO[o]) if u else 0, ' '.join(sorted(dep.get(o, ()))), ':'.join(H[o][:1]) if o in H else ''])
-wr('PROVEN.tsv', ['row', 'file', 'group', 'compiled', 'own_function_against_retail', 'tables_right', 'tables_gone_as_wanted', 'tables_left', 'function_copies_added_or_changed', 'verdict', 'closes', 'names_first', 'held_by'], PV)
+        '; '.join(f'{n} {k}: {x}' for n, k, x in v.get('copies', [])), 'proven' if not j else 'fails: ' + j, len(SO[o]) if u else 0, ' '.join(sorted(dep.get(o, ()))), ':'.join(H[o][:1]) if o in H else '', G6.get(o, '') if u else ''])
+wr('PROVEN.tsv', ['row', 'file', 'group', 'compiled', 'own_function_against_retail', 'tables_right', 'tables_gone_as_wanted', 'tables_left', 'function_copies_added_or_changed', 'verdict', 'closes', 'names_first', 'held_by', 'gate_step_6'], PV)
 cum = 0; G = []; tot = 6501
-RISK = {'RESLOT': 'own bytes proven; `typedef long E...` became the enum, so a call with a bare number needs the cast (done where cl asked)', 'PREDICATE': 'own bytes proven; NOVTABLE only where retail stores no base table (2 rows go without); the empty inline copy ??0CPredicateBase@NScript@@QAE@XZ (no home in retail, engine/CPredicateBase.h) changes in 70 rows of the RESLOT, PREDICATE and HELD_B groups: one NOHOME_BOOK.tsv line per kit', 'INSERT': 'none seen: a declaration at the end of the class body moves no slot and no member', 'FILL': 'whether the destructor is declared or implicit changes bytes: take the patch as it is', 'HELD_B': 'as the group of the same edit'}
+RISK = {'RESLOT': 'own bytes proven; `typedef long E...` became the enum, so a call with a bare number needs the cast (done where cl asked)', 'PREDICATE': 'own bytes proven; NOVTABLE only where retail stores no base table (2 rows go without); the rows gain a 1-byte copy of ??1CPredicateBase@NScript@@UAE@XZ: gate step 5 refuses it until tools/land_check_two_emitters.diff is in; VT_GONE.tsv lines go into the kit (step6.sh write does it)', 'INSERT': 'none seen: a declaration at the end of the class body moves no slot and no member', 'FILL': 'whether the destructor is declared or implicit changes bytes: take the patch as it is', 'HELD_B': 'as the group of the same edit'}
 nm = {q[0] for q in FX}; G.append([0, 'G00_HEADERS', 'auto_header', 0, '0.0', 3, 0, 'none: new files, nobody includes them yet', '', 'first of all'])
 fr = [q for q in FX if q[0] not in H]; hl = [q for q in FX if q[0] in H]
 G.append([1, 'G00_NAMES', 'auto_respell', 0, '0.0', len(fr), len(fr), 'name only; 75 of the 124 names stand in tables of the patches (EDITS says which groups wait for them)', '', 'before the rows that list them in PROVEN.names_first'])
 G.append([2, 'G00_NAMES_HELD_B', 'auto_respell', 0, '0.0', len(hl), len(hl), 'name only', 'B: all', 'B lands them or releases them'])
-for i, (b, l) in enumerate(B.items()):
+for i, (b, l) in enumerate((b, l) for b, l in B.items() if l):
     n = sum(len(SO[o]) for o in l); cum += n; w = sorted(set().union(*(dep[o] for o in l)) if l else []); k = re.sub(r'G\d+_|ENGINE_|_\d+$', '', b).replace('INSERT_NAMED', 'INSERT')
-    hd_ = b in B and any('#include "engine/' in x for x in ()); first = (['G00_HEADERS landed as a kit of its own (respell_batch build stops on new files)'] if k in ('RESLOT', 'HELD_B') else []) + ['tool change respell_batch --model (REPORT.md)'] + ([f'names of {len(w)} rows: ' + ' '.join(w)] if w else [])
+    hd_ = b in B and any('#include "engine/' in x for x in ()); first = (['G00_HEADERS'] if k in ('RESLOT', 'HELD_B') else []) + ['respell_batch --model'] + (['land_check_two_emitters.diff'] if any(k_[0].startswith('??1CPredicateBase') for o in l for k_ in TR[o]['copies']) else []) + ([f'names of {len(w)} rows: ' + ' '.join(w)] if w else [])
     G.append([i + 3, b, 'auto_patch', n, '%.1f' % (100 * cum / tot), len(l), len(l) + sum(len(inc[o]) for o in l), RISK[k], 'B: all' if k == 'HELD_B' else '', '; '.join(first) or '-'])
 hg = collections.defaultdict(list); [hg[x[0]].append(x) for x in E if x[1] == 'hand']
 for c, l in sorted(hg.items(), key=lambda x: -sum(y[7] for y in x[1])):

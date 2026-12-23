@@ -1,0 +1,1874 @@
+row	group	class	in_patch	declaration	position	c1_deletes_it	both_edits_together
+004abe90	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+004abe90	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+004abec0	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+004abec0	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+004abf00	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+004abf00	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+004abf40	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+004abf40	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+004abf80	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+004abf80	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+004bb600	G02_ENGINE_RESLOT	CBaseClass	kept	virtual ~CBaseClass();			
+004bb600	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing() { ... }			
+004bb600	G02_ENGINE_RESLOT	CGameScriptThingManager	kept	~CGameScriptThingManager();			
+005ed240	G07_ENGINE_FILL	CScriptModuleBase	kept	virtual ~CScriptModuleBase();			
+005ed240	G07_ENGINE_FILL	CScriptModuleGoToLookInDirection	kept	virtual ~CScriptModuleGoToLookInDirection();			
+005ed240	G07_ENGINE_FILL	CScriptModuleTavernGame	kept	virtual ~CScriptModuleTavernGame();			
+00704730	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+00704730	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+00714d30	G07_ENGINE_FILL	CBaseObject	ADDED	virtual ~CBaseObject();			
+00714d30	G07_ENGINE_FILL	CScriptConversation	ADDED	virtual ~CScriptConversation();			
+00714d30	G07_ENGINE_FILL	CActionBase	kept	virtual ~CActionBase();			
+00714d30	G07_ENGINE_FILL	CBaseObject	REMOVED	virtual ~CBaseObject();			
+00714d30	G07_ENGINE_FILL	CScriptConversation	REMOVED	virtual ~CScriptConversation();			
+00715a70	G07_ENGINE_FILL	CScriptModuleBase	kept	virtual ~CScriptModuleBase();			
+00715a70	G07_ENGINE_FILL	CScriptModuleGoToLookAt	kept	virtual ~CScriptModuleGoToLookAt();			
+007ab450	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+008524c0	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+00852510	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+008525f0	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+00852710	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+00852d10	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+00852d90	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+00854500	G07_ENGINE_FILL	CScriptModuleBase	kept	virtual ~CScriptModuleBase();			
+00854500	G07_ENGINE_FILL	CScriptModuleSelfTerminateBase	kept	virtual ~CScriptModuleSelfTerminateBase();			
+00854540	G07_ENGINE_FILL	CScriptModuleBase	kept	virtual ~CScriptModuleBase();			
+00854540	G07_ENGINE_FILL	CScriptModuleSelfTerminateBase	kept	virtual ~CScriptModuleSelfTerminateBase();			
+00891610	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+00891610	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+00891d50	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+00891d50	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+00892b50	G07_ENGINE_FILL	CScriptModuleBase	kept	virtual ~CScriptModuleBase();			
+00892b50	G07_ENGINE_FILL	CCountedPointer	kept	~CCountedPointer();			
+00892c20	G07_ENGINE_FILL	CScriptModuleBase	kept	virtual ~CScriptModuleBase();			
+00892c20	G07_ENGINE_FILL	CCountedPointer	kept	~CCountedPointer();			
+00896120	G02_ENGINE_RESLOT	CCharString	kept	~CCharString();			
+0089a6e0	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing() { ... }			
+008a37b0	G02_ENGINE_RESLOT	CScriptThing	kept	~CScriptThing() { ... }			
+008a5ff0	G02_ENGINE_RESLOT	CScriptThing	kept	~CScriptThing() { ... }			
+008aae80	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+008aaef0	G07_ENGINE_FILL	CScriptModuleBase	ADDED	virtual ~CScriptModuleBase();			
+008ac180	G02_ENGINE_RESLOT	CBase	kept	virtual ~CBase();			
+008ac180	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+008adf90	G02_ENGINE_RESLOT	CScriptThing	kept	virtual ~CScriptThing();			
+008d4740	G02_ENGINE_RESLOT	CCharString	kept	~CCharString();			
+00903810	G02_ENGINE_RESLOT	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00cb8110	G07_ENGINE_FILL	CBaseClassNonCopyable	kept	virtual ~CBaseClassNonCopyable();			
+00cb8110	G07_ENGINE_FILL	CScriptBase	kept	virtual ~CScriptBase();			
+00cbd4f0	G07_ENGINE_FILL	CBaseClassNonCopyable	kept	virtual ~CBaseClassNonCopyable();			
+00cbd4f0	G07_ENGINE_FILL	CScriptBase	kept	virtual ~CScriptBase();			
+00cdd5b0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00cddba0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00cdeb40	G06_FILL	CEntityScriptRoot	kept	virtual ~CEntityScriptRoot();			
+00cdeb40	G06_FILL	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00cdeb40	G06_FILL	CArcheryCompetitionSignpost	kept	virtual ~CArcheryCompetitionSignpost();		yes	proven
+00cdebf0	G04_INSERT_01	CClickableDoor	kept	virtual ~CClickableDoor();		yes	proven
+00cdec30	G06_FILL	CEntityScriptRoot	kept	virtual ~CEntityScriptRoot();			
+00cdec30	G06_FILL	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00cdec30	G06_FILL	CArcheryCompetitionSignpost	kept	virtual ~CArcheryCompetitionSignpost();		yes	proven
+00cded90	G06_FILL	CEntityScriptRoot	kept	virtual ~CEntityScriptRoot();			
+00cded90	G06_FILL	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00cdee10	G04_INSERT_01	CClickableDoor	kept	virtual ~CClickableDoor();		yes	proven
+00cdf930	G04_INSERT_01	CTestGateSwitch	kept	virtual ~CTestGateSwitch();		yes	proven
+00cdfa10	G04_INSERT_01	CBSGateGuard	kept	virtual ~CBSGateGuard();		yes	proven
+00cdfad0	G04_INSERT_01	CBSGateGuard	kept	virtual ~CBSGateGuard();		yes	proven
+00cdfb00	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00cdfd40	G04_INSERT_01	CTargetForKey	kept	virtual ~CTargetForKey();		yes	proven
+00cdfeb0	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00ce0090	G04_INSERT_01	CLadyGreysBed	kept	virtual ~CLadyGreysBed();		yes	proven
+00ce0280	G04_INSERT_01	CInvisibleBarrier	kept	virtual ~CInvisibleBarrier();		yes	proven
+00ce0600	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ce0600	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00ce15b0	G04_INSERT_01	CTargetForKey	kept	virtual ~CTargetForKey();		yes	proven
+00ce1a00	G04_INSERT_01	CHeroBoastsScript	kept	virtual ~CHeroBoastsScript();		yes	proven
+00ce6c40	G04_INSERT_01	CHeroBoastsScript	kept	virtual ~CHeroBoastsScript();			
+00cef9d0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00cf0680	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00cf06a0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00cf0b60	G04_INSERT_01	CEntranceGuard	kept	virtual ~CEntranceGuard();		yes	proven
+00cf17f0	G04_INSERT_01	COakvaleFan	kept	virtual ~COakvaleFan();		yes	proven
+00cf1890	G04_INSERT_01	COakvaleFan	kept	virtual ~COakvaleFan();		yes	proven
+00cf2a90	G04_INSERT_01	CBowerstoneFan	kept	virtual ~CBowerstoneFan();		yes	proven
+00cf2b30	G04_INSERT_01	CBowerstoneFan	kept	virtual ~CBowerstoneFan();		yes	proven
+00cf3c40	G04_INSERT_01	CHookCoastFan	kept	virtual ~CHookCoastFan();		yes	proven
+00cf3ce0	G04_INSERT_01	CHookCoastFan	kept	virtual ~CHookCoastFan();		yes	proven
+00cf6890	G04_INSERT_01	CEntranceGuard	kept	virtual ~CEntranceGuard();		yes	proven
+00cf88a0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00cf88c0	G04_INSERT_01	CLadyGreyWifeManagerScript	kept	virtual ~CLadyGreyWifeManagerScript();			
+00cf9210	G04_INSERT_01	CCharString	kept	~CCharString();			
+00cf9350	G04_INSERT_01	CCharString	kept	~CCharString();			
+00cfa320	G04_INSERT_01	CCharString	kept	~CCharString();			
+00cfa340	G04_INSERT_01	_Vector_base	kept	~_Vector_base() { ... }			
+00cfa340	G04_INSERT_01	vector	kept	~vector() { ... }			
+00cfa340	G04_INSERT_01	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00cfa340	G04_INSERT_01	_Rb_tree	kept	~_Rb_tree() { ... }			
+00cfa340	G04_INSERT_01	CCharString	kept	~CCharString();			
+00cfac20	G06_FILL	CQ_ArenaScript	ADDED	virtual ~CQ_ArenaScript();			
+00cfac20	G06_FILL	CQ_ArenaScript	REMOVED	virtual ~CQ_ArenaScript();			
+00cfac40	G04_INSERT_01	_Vector_base	kept	~_Vector_base() { ... }			
+00cfac40	G04_INSERT_01	vector	kept	~vector() { ... }			
+00cfac40	G04_INSERT_01	CCharString	kept	~CCharString();			
+00cfbb20	G04_INSERT_01	COracleTablet	kept	virtual ~COracleTablet();		yes	proven
+00cfbbc0	G04_INSERT_01	COracleTablet	kept	virtual ~COracleTablet();		yes	proven
+00cfbc00	G04_INSERT_01	CFinalTabletSarcophagus	kept	virtual ~CFinalTabletSarcophagus();		yes	proven
+00cfbca0	G04_INSERT_01	CFinalTabletSarcophagus	kept	virtual ~CFinalTabletSarcophagus();		yes	proven
+00cfbce0	G04_INSERT_01	CNecropolisGhost	kept	virtual ~CNecropolisGhost();		yes	proven
+00cfbd80	G04_INSERT_01	CNecropolisGhost	kept	virtual ~CNecropolisGhost();		yes	proven
+00cfc8a0	G04_INSERT_01	CChunkCollectionIndicator	kept	virtual ~CChunkCollectionIndicator();		yes	proven
+00cfc940	G04_INSERT_01	CChunkCollectionIndicator	kept	virtual ~CChunkCollectionIndicator();		yes	proven
+00cfc990	G03_PREDICATE	CCharString	kept	~CCharString();			
+00cfc990	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00cfc990	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00cfca60	G05_INSERT_NAMED_01	CNecropolisEnemy	kept	virtual ~CNecropolisEnemy();		yes	proven
+00cfcb00	G05_INSERT_NAMED_01	CNecropolisEnemy	kept	virtual ~CNecropolisEnemy();		yes	proven
+00cfd5d0	G04_INSERT_01	CATO_MagicBarrier	kept	virtual ~CATO_MagicBarrier();		yes	proven
+00cfd670	G04_INSERT_01	CATO_MagicBarrier	kept	virtual ~CATO_MagicBarrier();		yes	proven
+00cfd6c0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00cfd6c0	G03_PREDICATE	CScriptThing	kept	virtual ~CScriptThing();			
+00cfd6c0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00cfd6c0	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00cfdca0	G04_INSERT_01	CFinalSummoner	kept	virtual ~CFinalSummoner();		yes	proven
+00cfdd40	G04_INSERT_01	CFinalSummoner	kept	virtual ~CFinalSummoner();		yes	proven
+00cfdfd0	G04_INSERT_01	COracleTablet	kept	virtual ~COracleTablet();		yes	proven
+00cfe000	G04_INSERT_01	CNecropolisGhost	kept	virtual ~CNecropolisGhost();		yes	proven
+00cffb60	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00cffb60	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00cffb60	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d005e0	G04_INSERT_01	CCharString	kept	~CCharString();			
+00d005e0	G04_INSERT_01	vector	kept	~vector() { ... }			
+00d005e0	G04_INSERT_01	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00d005e0	G04_INSERT_01	_Rb_tree	kept	~_Rb_tree() { ... }			
+00d006a0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d01560	G04_INSERT_01	CGate1GuardOuter	kept	virtual ~CGate1GuardOuter();		yes	proven
+00d02a70	G04_INSERT_01	CGate1GuardInner	kept	virtual ~CGate1GuardInner();		yes	proven
+00d02b10	G04_INSERT_01	CGate1GuardInner	kept	virtual ~CGate1GuardInner();		yes	proven
+00d02b80	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d02b80	G01_RESLOT_01	CBase	kept	virtual ~CBase();			
+00d02b80	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d02b80	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00d02b80	G01_RESLOT_01	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d02b80	G01_RESLOT_01	CScriptGameResourceObjectMovieFull	kept	~CScriptGameResourceObjectMovieFull();			
+00d03580	G04_INSERT_01	CQ_BanditCampScript	kept	virtual ~CQ_BanditCampScript();			
+00d035c0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d035e0	G04_INSERT_01	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d04990	G04_INSERT_01	CAssassin1	kept	virtual ~CAssassin1();		yes	proven
+00d04a30	G04_INSERT_01	CAssassin1	kept	virtual ~CAssassin1();		yes	proven
+00d066b0	G04_INSERT_01	CBCGameMaster	kept	virtual ~CBCGameMaster();		yes	proven
+00d06750	G04_INSERT_01	CBCGameMaster	kept	virtual ~CBCGameMaster();		yes	proven
+00d06770	G04_INSERT_02	CBCGameMaster	kept	virtual ~CBCGameMaster();		yes	proven
+00d07290	G04_INSERT_02	CGate2Guard1	kept	virtual ~CGate2Guard1();		yes	proven
+00d073e0	G04_INSERT_02	CGate3Guard	kept	virtual ~CGate3Guard();		yes	proven
+00d07dc0	G04_INSERT_02	CCampHostage	kept	virtual ~CCampHostage();		yes	proven
+00d08670	G04_INSERT_02	CCampHostage2	kept	virtual ~CCampHostage2();		yes	proven
+00d08710	G04_INSERT_02	CCampHostage2	kept	virtual ~CCampHostage2();		yes	proven
+00d08790	G03_PREDICATE	CCharString	kept	~CCharString();			
+00d08790	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d08ef0	G04_INSERT_02	CCampHostageGuard	kept	virtual ~CCampHostageGuard();		yes	proven
+00d0a700	G04_INSERT_02	CBanditKing	kept	virtual ~CBanditKing();		yes	proven
+00d0a7a0	G04_INSERT_02	CBanditKing	kept	virtual ~CBanditKing();		yes	proven
+00d0c360	G04_INSERT_02	CBanditForger	kept	virtual ~CBanditForger();		yes	proven
+00d0ee10	G04_INSERT_02	CBCGameMaster	kept	virtual ~CBCGameMaster();		yes	proven
+00d0ee40	G04_INSERT_02	CBanditForger	kept	virtual ~CBanditForger();		yes	proven
+00d12920	G04_INSERT_02	CQ_BanditCampBossBattleScript	kept	virtual ~CQ_BanditCampBossBattleScript();			
+00d12960	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d12980	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d12c20	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d12c90	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d12cb0	G04_INSERT_02	CQ_BountyHuntScript	kept	virtual ~CQ_BountyHuntScript();			
+00d15510	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d15510	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d15510	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d15510	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d15510	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d15a40	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d15a40	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d15a40	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d15a40	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d1cc10	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d1dde0	G04_INSERT_02	CKG_ChiefBreakSiege	kept	virtual ~CKG_ChiefBreakSiege();		yes	proven
+00d1df20	G04_INSERT_02	CKG_Sheriff	kept	virtual ~CKG_Sheriff();		yes	proven
+00d1e090	G04_INSERT_02	CImprisonedBanditLeader	kept	virtual ~CImprisonedBanditLeader();		yes	proven
+00d1e230	G04_INSERT_02	CGuardHoldingBandit	kept	virtual ~CGuardHoldingBandit();		yes	proven
+00d1e2e0	G04_INSERT_02	CGuardHoldingBandit	kept	virtual ~CGuardHoldingBandit();		yes	proven
+00d1e3e0	G09_HELD_B	CCharString	kept	~CCharString();			
+00d1e3e0	G09_HELD_B	CBase	kept	virtual ~CBase();			
+00d1e3e0	G09_HELD_B	CIsThingConscious	kept	~CIsThingConscious() { ... }			
+00d1e3e0	G09_HELD_B	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00d1e3e0	G09_HELD_B	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d1e3e0	G09_HELD_B	CScriptGameResourceObjectMovieFull	kept	~CScriptGameResourceObjectMovieFull();			
+00d1ea10	G04_INSERT_02	CGuardToHelpDefend	kept	virtual ~CGuardToHelpDefend();		yes	proven
+00d1f510	G04_INSERT_02	CBanditAttacker	kept	virtual ~CBanditAttacker();		yes	proven
+00d1f5e0	G04_INSERT_02	CBanditAttacker	kept	virtual ~CBanditAttacker();		yes	proven
+00d1f610	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d1f910	G04_INSERT_02	CBanditFirstWave	kept	virtual ~CBanditFirstWave();		yes	proven
+00d1fc30	G04_INSERT_02	CDisplacedTrader	kept	virtual ~CDisplacedTrader();		yes	proven
+00d21010	G04_INSERT_02	CKG_Sheriff	kept	virtual ~CKG_Sheriff();		yes	proven
+00d21b10	G04_INSERT_02	CDisplacedTrader	kept	virtual ~CDisplacedTrader();		yes	proven
+00d23c80	G04_INSERT_02	CQ_BreakSiegeScript	kept	virtual ~CQ_BreakSiegeScript();			
+00d23cc0	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d23ce0	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d24210	G04_INSERT_02	CBowerstoneIntroGuard	kept	virtual ~CBowerstoneIntroGuard();		yes	proven
+00d242b0	G04_INSERT_02	CBowerstoneIntroGuard	kept	virtual ~CBowerstoneIntroGuard();		yes	proven
+00d242f0	G04_INSERT_02	CBowerstoneIntroGuard	kept	virtual ~CBowerstoneIntroGuard();		yes	proven
+00d24300	G04_INSERT_02	CBowerstoneIntroGuard	kept	virtual ~CBowerstoneIntroGuard();		yes	proven
+00d24330	G04_INSERT_02	CBowerstoneIntroGuardToPosh	kept	virtual ~CBowerstoneIntroGuardToPosh();		yes	proven
+00d243d0	G04_INSERT_02	CBowerstoneIntroGuardToPosh	kept	virtual ~CBowerstoneIntroGuardToPosh();		yes	proven
+00d253f0	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d257d0	G04_INSERT_02	CDragon	kept	virtual ~CDragon();		yes	proven
+00d25870	G04_INSERT_02	CDragon	kept	virtual ~CDragon();		yes	proven
+00d25c60	G04_INSERT_02	CDBMinion	kept	virtual ~CDBMinion();		yes	proven
+00d25d00	G04_INSERT_02	CDBMinion	kept	virtual ~CDBMinion();		yes	proven
+00d25d80	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d25d80	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d25e30	G04_INSERT_02	CDBSummoner	kept	virtual ~CDBSummoner();		yes	proven
+00d25ed0	G04_INSERT_02	CDBSummoner	kept	virtual ~CDBSummoner();		yes	proven
+00d25f50	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d25f50	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d27290	G04_INSERT_02	CCharString	kept	~CCharString();			
+00d27290	G04_INSERT_02	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00d27290	G04_INSERT_02	_Rb_tree	kept	~_Rb_tree() { ... }			
+00d27290	G04_INSERT_02	_Vector_base	kept	~_Vector_base() { ... }			
+00d27290	G04_INSERT_02	vector	kept	~vector() { ... }			
+00d27370	G04_INSERT_02	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d28f70	G04_INSERT_02	CHookCoastTeleporter	kept	virtual ~CHookCoastTeleporter();		yes	proven
+00d290a0	G04_INSERT_03	CM_UndeadSpawn	kept	virtual ~CM_UndeadSpawn();		yes	proven
+00d29230	G04_INSERT_03	CGatewayUndead	kept	virtual ~CGatewayUndead();		yes	proven
+00d29460	G04_INSERT_03	CMK_GHC_HERO3	kept	virtual ~CMK_GHC_HERO3();		yes	proven
+00d29570	G04_INSERT_03	CMazeJournal	kept	virtual ~CMazeJournal();		yes	proven
+00d2a800	G04_INSERT_03	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d2c140	G04_INSERT_03	CEndGameFocalSite	kept	virtual ~CEndGameFocalSite();		yes	proven
+00d2c1e0	G04_INSERT_03	CEndGameFocalSite	kept	virtual ~CEndGameFocalSite();		yes	proven
+00d2c260	G04_INSERT_03	CEndGameJackOfBlades	kept	virtual ~CEndGameJackOfBlades();		yes	proven
+00d2c300	G04_INSERT_03	CEndGameJackOfBlades	kept	virtual ~CEndGameJackOfBlades();		yes	proven
+00d2c340	G04_INSERT_03	CBattleMinion	kept	virtual ~CBattleMinion();		yes	proven
+00d2c3e0	G04_INSERT_03	CBattleMinion	kept	virtual ~CBattleMinion();		yes	proven
+00d2c400	G04_INSERT_03	CBattleMinion	kept	virtual ~CBattleMinion();		yes	proven
+00d2c430	G04_INSERT_03	CBattleGuard	kept	virtual ~CBattleGuard();		yes	proven
+00d2c4d0	G04_INSERT_03	CBattleGuard	kept	virtual ~CBattleGuard();		yes	proven
+00d2c500	G04_INSERT_03	CBattleGuard	kept	virtual ~CBattleGuard();		yes	proven
+00d2c650	G04_INSERT_03	CEndGameScythe	kept	virtual ~CEndGameScythe();		yes	proven
+00d2c6f0	G04_INSERT_03	CEndGameScythe	kept	virtual ~CEndGameScythe();		yes	proven
+00d2c730	G04_INSERT_03	CEndGameThunder	kept	virtual ~CEndGameThunder();		yes	proven
+00d2c7d0	G04_INSERT_03	CEndGameThunder	kept	virtual ~CEndGameThunder();		yes	proven
+00d2c810	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d2c810	G01_RESLOT_01	CBase	kept	virtual ~CBase();			
+00d2c810	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d2c810	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d2cf80	G04_INSERT_03	CEndGameScarletRobe	kept	virtual ~CEndGameScarletRobe();		yes	proven
+00d2d020	G04_INSERT_03	CEndGameScarletRobe	kept	virtual ~CEndGameScarletRobe();		yes	proven
+00d2f640	G04_INSERT_03	CCharString	kept	~CCharString();			
+00d2f6b0	G04_INSERT_03	CQ_EndGameBossBattleScript	kept	virtual ~CQ_EndGameBossBattleScript();		yes	proven
+00d2fa40	G04_INSERT_03	CEndGameJackOfBladesBoss	kept	virtual ~CEndGameJackOfBladesBoss();		yes	proven
+00d2fae0	G04_INSERT_03	CEndGameJackOfBladesBoss	kept	virtual ~CEndGameJackOfBladesBoss();		yes	proven
+00d2fc00	G04_INSERT_03	CEndGameSister	kept	virtual ~CEndGameSister();		yes	proven
+00d2fca0	G04_INSERT_03	CEndGameSister	kept	virtual ~CEndGameSister();		yes	proven
+00d2fce0	G04_INSERT_03	CSwordVoid	kept	virtual ~CSwordVoid();		yes	proven
+00d2fd80	G04_INSERT_03	CSwordVoid	kept	virtual ~CSwordVoid();		yes	proven
+00d2fdc0	G04_INSERT_03	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d2fe60	G04_INSERT_03	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d34470	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d362b0	G04_INSERT_03	CDF_Fireheart	kept	virtual ~CDF_Fireheart();		yes	proven
+00d36350	G04_INSERT_03	CDF_Fireheart	kept	virtual ~CDF_Fireheart();		yes	proven
+00d36370	G04_INSERT_03	CDF_Fireheart	kept	virtual ~CDF_Fireheart();		yes	proven
+00d36540	G04_INSERT_03	CFH_Prisoner	kept	virtual ~CFH_Prisoner();		yes	proven
+00d365e0	G04_INSERT_03	CFH_Prisoner	kept	virtual ~CFH_Prisoner();		yes	proven
+00d365f0	G04_INSERT_03	CFH_Prisoner	kept	virtual ~CFH_Prisoner();		yes	proven
+00d36680	G04_INSERT_03	CProphetCage	kept	virtual ~CProphetCage();		yes	proven
+00d36720	G04_INSERT_03	CProphetCage	kept	virtual ~CProphetCage();		yes	proven
+00d36760	G04_INSERT_03	CProphetCage	kept	virtual ~CProphetCage();		yes	proven
+00d36790	G04_INSERT_03	CFH_GuildMaster	kept	virtual ~CFH_GuildMaster();		yes	proven
+00d36830	G04_INSERT_03	CFH_GuildMaster	kept	virtual ~CFH_GuildMaster();		yes	proven
+00d37140	G04_INSERT_03	CFH_Scythe	kept	virtual ~CFH_Scythe();		yes	proven
+00d371e0	G04_INSERT_03	CFH_Scythe	kept	virtual ~CFH_Scythe();		yes	proven
+00d37240	G04_INSERT_03	CFH_BriarRose	kept	virtual ~CFH_BriarRose();		yes	proven
+00d372e0	G04_INSERT_03	CFH_BriarRose	kept	virtual ~CFH_BriarRose();		yes	proven
+00d373d0	G04_INSERT_03	CFH_Villager	kept	virtual ~CFH_Villager();		yes	proven
+00d37470	G04_INSERT_03	CFH_Villager	kept	virtual ~CFH_Villager();		yes	proven
+00d37530	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d37530	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00d37530	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00d37530	G01_RESLOT_01	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d37530	G01_RESLOT_01	CScriptGameResourceObjectMovieFull	kept	~CScriptGameResourceObjectMovieFull();			
+00d3aff0	G06_FILL	CQ_FireHeartScript	ADDED	virtual ~CQ_FireHeartScript();			
+00d3aff0	G06_FILL	CQ_FireHeartScript	REMOVED	virtual ~CQ_FireHeartScript();			
+00d3b010	G04_INSERT_03	_Vector_base	kept	~_Vector_base() { ... }			
+00d3b010	G04_INSERT_03	vector	kept	~vector() { ... }			
+00d3b010	G04_INSERT_03	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00d3b010	G04_INSERT_03	_Rb_tree	kept	~_Rb_tree() { ... }			
+00d3b010	G04_INSERT_03	CCharString	kept	~CCharString();			
+00d3b010	G04_INSERT_03	CFireHeartPatternDef	kept	virtual ~CFireHeartPatternDef();			
+00d3b390	G04_INSERT_03	CQ_GuildTrainingScript	kept	virtual ~CQ_GuildTrainingScript();			
+00d3d060	G04_INSERT_03	CAppleGirl	kept	virtual ~CAppleGirl();		yes	proven
+00d3d100	G04_INSERT_03	CAppleGirl	kept	virtual ~CAppleGirl();		yes	proven
+00d3d120	G04_INSERT_03	CAppleGirl	kept	virtual ~CAppleGirl();		yes	proven
+00d3e1f0	G04_INSERT_03	CApprenticeSpeedTest	kept	virtual ~CApprenticeSpeedTest();		yes	proven
+00d3e290	G04_INSERT_04	CApprenticeSpeedTest	kept	virtual ~CApprenticeSpeedTest();		yes	proven
+00d3e2b0	G04_INSERT_04	CApprenticeSpeedTest	kept	virtual ~CApprenticeSpeedTest();		yes	proven
+00d409e0	G04_INSERT_04	CRaceMarker	kept	virtual ~CRaceMarker();		yes	proven
+00d40a80	G04_INSERT_04	CRaceMarker	kept	virtual ~CRaceMarker();		yes	proven
+00d40b30	G04_INSERT_04	CHeroBed	kept	virtual ~CHeroBed();		yes	proven
+00d40bd0	G04_INSERT_04	CHeroBed	kept	virtual ~CHeroBed();		yes	proven
+00d40c10	G04_INSERT_04	CMeleeApprentice	kept	virtual ~CMeleeApprentice();		yes	proven
+00d40cb0	G04_INSERT_04	CMeleeApprentice	kept	virtual ~CMeleeApprentice();		yes	proven
+00d41a30	G04_INSERT_04	CCombatApprentice	kept	virtual ~CCombatApprentice();		yes	proven
+00d41ad0	G04_INSERT_04	CCombatApprentice	kept	virtual ~CCombatApprentice();		yes	proven
+00d41b10	G04_INSERT_04	CSkillApprentice	kept	virtual ~CSkillApprentice();		yes	proven
+00d41bb0	G04_INSERT_04	CSkillApprentice	kept	virtual ~CSkillApprentice();		yes	proven
+00d41bf0	G04_INSERT_04	CSkillTarget	kept	virtual ~CSkillTarget();		yes	proven
+00d41c90	G04_INSERT_04	CSkillTarget	kept	virtual ~CSkillTarget();		yes	proven
+00d41cd0	G04_INSERT_04	CSkillTarget	kept	virtual ~CSkillTarget();		yes	proven
+00d42f40	G04_INSERT_04	CBirdKiller	kept	virtual ~CBirdKiller();		yes	proven
+00d42fe0	G04_INSERT_04	CBirdKiller	kept	virtual ~CBirdKiller();		yes	proven
+00d43010	G04_INSERT_04	CBirdKiller	kept	virtual ~CBirdKiller();		yes	proven
+00d43040	G04_INSERT_04	CKillBird	kept	virtual ~CKillBird();		yes	proven
+00d430e0	G04_INSERT_04	CKillBird	kept	virtual ~CKillBird();		yes	proven
+00d43280	G04_INSERT_04	CWillApprentice	kept	virtual ~CWillApprentice();		yes	proven
+00d43320	G04_INSERT_04	CWillApprentice	kept	virtual ~CWillApprentice();		yes	proven
+00d43360	G04_INSERT_04	CWillDummy	kept	virtual ~CWillDummy();		yes	proven
+00d43cd0	G04_INSERT_04	CPreMeleeMaze	kept	virtual ~CPreMeleeMaze();		yes	proven
+00d43d70	G04_INSERT_04	CPreMeleeMaze	kept	virtual ~CPreMeleeMaze();		yes	proven
+00d446a0	G04_INSERT_04	CApprenticeSpeedTest	kept	virtual ~CApprenticeSpeedTest();		yes	proven
+00d496f0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d496f0	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00d496f0	G01_RESLOT_01	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d49a20	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d49a20	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00d49a20	G01_RESLOT_01	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d49d50	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d49d50	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d49d50	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00d49d50	G01_RESLOT_01	CScriptGameResourceObjectMovieBase	kept	virtual ~CScriptGameResourceObjectMovieBase();			
+00d50600	G04_INSERT_04	CQ_GuildTrainingScript	kept	virtual ~CQ_GuildTrainingScript();			
+00d50680	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d509d0	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d50a70	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d50c60	G01_RESLOT_01	CBaseObject	ADDED	virtual ~CBaseObject();			
+00d50c60	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d50c60	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00d50c60	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00d50c60	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive();			
+00d50c60	G01_RESLOT_01	CResourcePImp	kept	~CResourcePImp();			
+00d50c60	G01_RESLOT_01	CBaseObject	REMOVED	virtual ~CBaseObject();			
+00d51400	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d51420	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d51e20	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d51f00	G04_INSERT_04	CPreMeleeDummy	kept	virtual ~CPreMeleeDummy();		yes	proven
+00d52230	G04_INSERT_04	CPreMeleeWhisper	kept	virtual ~CPreMeleeWhisper();		yes	proven
+00d55d50	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d55d70	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d55e90	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d55e90	G01_RESLOT_01	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d565c0	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d56660	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d566a0	G04_INSERT_04	CMeleeOpponent	kept	virtual ~CMeleeOpponent();		yes	proven
+00d56740	G04_INSERT_04	CMeleeOpponent	kept	virtual ~CMeleeOpponent();		yes	proven
+00d57fa0	G04_INSERT_04	CMeleeThunder	kept	virtual ~CMeleeThunder();		yes	proven
+00d58040	G04_INSERT_04	CMeleeThunder	kept	virtual ~CMeleeThunder();		yes	proven
+00d58080	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d58080	G01_RESLOT_01	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d5aa30	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d5aa50	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d5abe0	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d5ac80	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d5dc30	G04_INSERT_04	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d5dde0	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d5de80	G04_INSERT_04	CTheRealGuildmaster	kept	virtual ~CTheRealGuildmaster();		yes	proven
+00d62270	G04_INSERT_04	CFinalMaze	kept	virtual ~CFinalMaze();		yes	proven
+00d62310	G04_INSERT_04	CFinalMaze	kept	virtual ~CFinalMaze();		yes	proven
+00d62330	G04_INSERT_04	CFinalMaze	kept	virtual ~CFinalMaze();		yes	proven
+00d62360	G04_INSERT_04	CArtifactThief	kept	virtual ~CArtifactThief();		yes	proven
+00d62400	G04_INSERT_04	CArtifactThief	kept	virtual ~CArtifactThief();		yes	proven
+00d62450	G04_INSERT_04	CArtifactThief	kept	virtual ~CArtifactThief();		yes	proven
+00d63cc0	G04_INSERT_05	CScorpionHome	kept	virtual ~CScorpionHome();		yes	proven
+00d63d60	G04_INSERT_05	CScorpionHome	kept	virtual ~CScorpionHome();		yes	proven
+00d63d70	G04_INSERT_05	CScorpionHome	kept	virtual ~CScorpionHome();		yes	proven
+00d643a0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00d66ba0	G04_INSERT_05	CScorpionHome	kept	virtual ~CScorpionHome();		yes	proven
+00d66c40	G04_INSERT_05	CScorpionHome	kept	virtual ~CScorpionHome();		yes	proven
+00d66c50	G04_INSERT_05	CScorpionHome	kept	virtual ~CScorpionHome();		yes	proven
+00d67270	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00d68720	G04_INSERT_05	CWillWhisper	kept	virtual ~CWillWhisper();		yes	proven
+00d687c0	G04_INSERT_05	CWillWhisper	kept	virtual ~CWillWhisper();		yes	proven
+00d687e0	G04_INSERT_05	CWillWhisper	kept	virtual ~CWillWhisper();		yes	proven
+00d68f00	G04_INSERT_05	CQ_HangingTreeEvilScript	kept	virtual ~CQ_HangingTreeEvilScript();			
+00d69450	G04_INSERT_05	CQ_HangingTreeEvilScript	kept	virtual ~CQ_HangingTreeEvilScript();			
+00d69d50	G04_INSERT_05	CHTE_AmbushPoint	kept	virtual ~CHTE_AmbushPoint();		yes	proven
+00d69df0	G04_INSERT_05	CHTE_AmbushPoint	kept	virtual ~CHTE_AmbushPoint();		yes	proven
+00d69e30	G04_INSERT_05	CHTE_Prisoner	kept	virtual ~CHTE_Prisoner();		yes	proven
+00d69ed0	G04_INSERT_05	CHTE_Prisoner	kept	virtual ~CHTE_Prisoner();		yes	proven
+00d69f50	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d69f50	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d69fd0	G04_INSERT_05	CHTE_Executioner	kept	virtual ~CHTE_Executioner();		yes	proven
+00d6a070	G04_INSERT_05	CHTE_Executioner	kept	virtual ~CHTE_Executioner();		yes	proven
+00d6a0d0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d6a0d0	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d6a3d0	G04_INSERT_05	CHTE_FreedomFighter	kept	virtual ~CHTE_FreedomFighter();		yes	proven
+00d6a470	G04_INSERT_05	CHTE_FreedomFighter	kept	virtual ~CHTE_FreedomFighter();		yes	proven
+00d6ad70	G04_INSERT_05	CHTE_AssaultGuard	kept	virtual ~CHTE_AssaultGuard();		yes	proven
+00d6ae10	G04_INSERT_05	CHTE_AssaultGuard	kept	virtual ~CHTE_AssaultGuard();		yes	proven
+00d6aea0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d6aea0	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d6aea0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d6aea0	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d6aea0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d6b180	G04_INSERT_05	CHTE_Audience	kept	virtual ~CHTE_Audience();		yes	proven
+00d6b220	G04_INSERT_05	CHTE_Audience	kept	virtual ~CHTE_Audience();		yes	proven
+00d6b240	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d6b240	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d6b240	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d6b240	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d6b240	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d6ed40	G04_INSERT_05	CQ_HangingTreeEvilScript	kept	virtual ~CQ_HangingTreeEvilScript();			
+00d6ed60	G04_INSERT_05	_Vector_base	kept	~_Vector_base() { ... }			
+00d6ed60	G04_INSERT_05	vector	kept	~vector() { ... }			
+00d6ed60	G04_INSERT_05	CCharString	kept	~CCharString();			
+00d6fd70	G04_INSERT_05	CHTG_AmbushPoint	kept	virtual ~CHTG_AmbushPoint();		yes	proven
+00d6fe10	G04_INSERT_05	CHTG_AmbushPoint	kept	virtual ~CHTG_AmbushPoint();		yes	proven
+00d6fe50	G04_INSERT_05	CHTG_AmbushPointCond	kept	virtual ~CHTG_AmbushPointCond();		yes	proven
+00d6fef0	G04_INSERT_05	CHTG_AmbushPointCond	kept	virtual ~CHTG_AmbushPointCond();		yes	proven
+00d6ff30	G04_INSERT_05	CHTG_AmbushPointRear	kept	virtual ~CHTG_AmbushPointRear();		yes	proven
+00d6ffd0	G04_INSERT_05	CHTG_AmbushPointRear	kept	virtual ~CHTG_AmbushPointRear();		yes	proven
+00d700e0	G04_INSERT_05	CHTG_FreedomFighter	kept	virtual ~CHTG_FreedomFighter();		yes	proven
+00d70180	G04_INSERT_05	CHTG_FreedomFighter	kept	virtual ~CHTG_FreedomFighter();		yes	proven
+00d701c0	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive();			
+00d701c0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d701c0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d701c0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d70520	G04_INSERT_05	CHTG_Guard	kept	virtual ~CHTG_Guard();		yes	proven
+00d705c0	G04_INSERT_05	CHTG_Guard	kept	virtual ~CHTG_Guard();		yes	proven
+00d71980	G04_INSERT_05	CHTG_Prisoner	kept	virtual ~CHTG_Prisoner();		yes	proven
+00d71a20	G04_INSERT_05	CHTG_Prisoner	kept	virtual ~CHTG_Prisoner();		yes	proven
+00d71b30	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d71b30	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00d71b30	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d72200	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00d72200	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d72200	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d72200	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d72200	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d724d0	G04_INSERT_05	CHTG_Boss	kept	virtual ~CHTG_Boss();		yes	proven
+00d72570	G04_INSERT_05	CHTG_Boss	kept	virtual ~CHTG_Boss();		yes	proven
+00d72590	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00d72590	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d72590	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d72590	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d72590	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d73f40	G03_PREDICATE	CCharString	kept	~CCharString();			
+00d73f40	G03_PREDICATE	CBase	kept	virtual ~CBase();			
+00d73f40	G03_PREDICATE	CScriptThing	kept	virtual ~CScriptThing();			
+00d73f40	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d782c0	G06_FILL	CQ_HangingTreeGoodScript	ADDED	virtual ~CQ_HangingTreeGoodScript();			
+00d782c0	G06_FILL	CQ_HangingTreeGoodScript	REMOVED	virtual ~CQ_HangingTreeGoodScript();			
+00d782e0	G04_INSERT_05	_Vector_base	kept	~_Vector_base() { ... }			
+00d782e0	G04_INSERT_05	vector	kept	~vector() { ... }			
+00d782e0	G04_INSERT_05	CCharString	kept	~CCharString();			
+00d784d0	G04_INSERT_05	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d79d50	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d79d50	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00d79d50	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d79d50	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d79d50	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00d7a360	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d7a360	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00d7a360	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d7a360	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00d7a360	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00d7ac90	G04_INSERT_05	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d7b400	G04_INSERT_05	CHeroThunder	kept	virtual ~CHeroThunder();		yes	proven
+00d7b4a0	G04_INSERT_05	CHeroThunder	kept	virtual ~CHeroThunder();		yes	proven
+00d7c700	G04_INSERT_05	CQ_HeroSoulsArenaScript	kept	virtual ~CQ_HeroSoulsArenaScript();			
+00d7dc90	G04_INSERT_05	CSummonerToKill	kept	virtual ~CSummonerToKill();		yes	proven
+00d7dd80	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d7f020	G04_INSERT_05	CHeroSoulsEnemy	kept	virtual ~CHeroSoulsEnemy();		yes	proven
+00d7f380	G04_INSERT_05	CDyingVillager	kept	virtual ~CDyingVillager();		yes	proven
+00d7f460	G01_RESLOT_02	CBaseClass	ADDED	virtual ~CBaseClass();			
+00d7f460	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00d7f460	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d7f460	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d7f460	G01_RESLOT_02	CBaseObject	kept	virtual ~CBaseObject();			
+00d7f460	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d7f460	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d7f880	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00d7f880	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d7f880	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d7f880	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d81630	G04_INSERT_05	CBriarRose	kept	virtual ~CBriarRose();		yes	proven
+00d816d0	G04_INSERT_05	CBriarRose	kept	virtual ~CBriarRose();		yes	proven
+00d816f0	G04_INSERT_05	CBriarRose	kept	virtual ~CBriarRose();		yes	proven
+00d81820	G03_PREDICATE	CCharString	kept	~CCharString();			
+00d81820	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d81b60	G04_INSERT_05	CHSB_MagicBarrier	kept	virtual ~CHSB_MagicBarrier();		yes	proven
+00d81c00	G04_INSERT_05	CHSB_MagicBarrier	kept	virtual ~CHSB_MagicBarrier();		yes	proven
+00d81c50	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d81c50	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00d81c50	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00d823a0	G09_HELD_B	CCharString	kept	~CCharString();			
+00d823a0	G09_HELD_B	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00d823a0	G09_HELD_B	CMovieImpPointer	kept	~CMovieImpPointer();			
+00d83350	G04_INSERT_05	CCharString	kept	~CCharString();			
+00d83350	G04_INSERT_05	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00d83350	G04_INSERT_05	_Rb_tree	kept	~_Rb_tree() { ... }			
+00d83dc0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d83e60	G05_INSERT_NAMED_01	CHS_Screamer	kept	virtual ~CHS_Screamer();		yes	proven
+00d83f00	G05_INSERT_NAMED_01	CHS_Screamer	kept	virtual ~CHS_Screamer();		yes	proven
+00d83fa0	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00d83fa0	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00d85a30	G04_INSERT_06	CGuildmaster_HS	kept	virtual ~CGuildmaster_HS();		yes	proven
+00d85ad0	G04_INSERT_06	CGuildmaster_HS	kept	virtual ~CGuildmaster_HS();		yes	proven
+00d85fa0	G04_INSERT_06	CGuardOutsideWoods	kept	virtual ~CGuardOutsideWoods();		yes	proven
+00d86040	G04_INSERT_06	CGuardOutsideWoods	kept	virtual ~CGuardOutsideWoods();		yes	proven
+00d86150	G03_PREDICATE	CCharString	kept	~CCharString();			
+00d86150	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d86390	G04_INSERT_06	CGuardInWoods	kept	virtual ~CGuardInWoods();		yes	proven
+00d86430	G04_INSERT_06	CGuardInWoods	kept	virtual ~CGuardInWoods();		yes	proven
+00d86560	G04_INSERT_06	CWaitingGuardInWoods	kept	virtual ~CWaitingGuardInWoods();		yes	proven
+00d86600	G04_INSERT_06	CWaitingGuardInWoods	kept	virtual ~CWaitingGuardInWoods();		yes	proven
+00d86680	G03_PREDICATE	CScriptThing	kept	virtual ~CScriptThing();			
+00d86680	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d86c30	G03_PREDICATE	CCharString	kept	~CCharString();			
+00d86c30	G03_PREDICATE	CBase	kept	virtual ~CBase();			
+00d86c30	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d874f0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00d874f0	G03_PREDICATE	CBase	kept	virtual ~CBase();			
+00d874f0	G03_PREDICATE	CScriptThing	kept	virtual ~CScriptThing();			
+00d874f0	G03_PREDICATE	CScriptThingCopy	kept	~CScriptThingCopy();			
+00d874f0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d87ae0	G04_INSERT_06	CQ_HeroSoulsNostroScript	kept	virtual ~CQ_HeroSoulsNostroScript();			
+00d88420	G04_INSERT_06	CSummonerToKill	kept	virtual ~CSummonerToKill();		yes	proven
+00d884c0	G04_INSERT_06	CSummonerToKill	kept	virtual ~CSummonerToKill();		yes	proven
+00d88540	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00d890a0	G04_INSERT_06	CSUMMONED_CREATURE	kept	virtual ~CSUMMONED_CREATURE();		yes	proven
+00d89140	G04_INSERT_06	CSUMMONED_CREATURE	kept	virtual ~CSUMMONED_CREATURE();		yes	proven
+00d892a0	G04_INSERT_06	CNostro	kept	virtual ~CNostro();		yes	proven
+00d89340	G04_INSERT_06	CNostro	kept	virtual ~CNostro();		yes	proven
+00d89cf0	G04_INSERT_06	CQ_HeroSoulsNostroScript	kept	virtual ~CQ_HeroSoulsNostroScript();			
+00d89d70	G04_INSERT_06	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d8a4b0	G04_INSERT_06	CGhostFisherman	kept	virtual ~CGhostFisherman();		yes	proven
+00d8a550	G04_INSERT_06	CGhostFisherman	kept	virtual ~CGhostFisherman();		yes	proven
+00d8a650	G04_INSERT_06	CFishermansWife	kept	virtual ~CFishermansWife();		yes	proven
+00d8a6f0	G04_INSERT_06	CFishermansWife	kept	virtual ~CFishermansWife();		yes	proven
+00d8ab70	G04_INSERT_06	CGhostFisherman	kept	virtual ~CGhostFisherman();		yes	proven
+00d8aba0	G04_INSERT_06	CFishermansWife	kept	virtual ~CFishermansWife();		yes	proven
+00d8d5e0	G04_INSERT_06	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00d8d600	G04_INSERT_06	CQ_HobbeCaveScript	kept	virtual ~CQ_HobbeCaveScript();			
+00d8f310	G04_INSERT_06	CHobbeSpawn	kept	virtual ~CHobbeSpawn();		yes	proven
+00d8f3b0	G04_INSERT_06	CHobbeSpawn	kept	virtual ~CHobbeSpawn();		yes	proven
+00d8f3f0	G04_INSERT_06	CHobbeTorrent	kept	virtual ~CHobbeTorrent();		yes	proven
+00d8f490	G04_INSERT_06	CHobbeTorrent	kept	virtual ~CHobbeTorrent();		yes	proven
+00d8f4f0	G05_INSERT_NAMED_01	CHobbeRoaming	kept	virtual ~CHobbeRoaming();		yes	proven
+00d8f590	G05_INSERT_NAMED_01	CHobbeRoaming	kept	virtual ~CHobbeRoaming();		yes	proven
+00d8f5e0	G05_INSERT_NAMED_01	CHobbeLarder	kept	virtual ~CHobbeLarder();		yes	proven
+00d8f680	G05_INSERT_NAMED_01	CHobbeLarder	kept	virtual ~CHobbeLarder();		yes	proven
+00d8f6d0	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00d8f6d0	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00d8f6d0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d8f950	G04_INSERT_06	CHobbeLeader	kept	virtual ~CHobbeLeader();		yes	proven
+00d8f9f0	G04_INSERT_06	CHobbeLeader	kept	virtual ~CHobbeLeader();		yes	proven
+00d8fc70	G04_INSERT_06	CGranny	kept	virtual ~CGranny();		yes	proven
+00d8fd10	G04_INSERT_06	CGranny	kept	virtual ~CGranny();		yes	proven
+00d8fe30	G04_INSERT_06	CNymph	kept	virtual ~CNymph();		yes	proven
+00d8fed0	G04_INSERT_06	CNymph	kept	virtual ~CNymph();		yes	proven
+00d8ffa0	G04_INSERT_06	CJames	kept	virtual ~CJames();		yes	proven
+00d90040	G04_INSERT_06	CJames	kept	virtual ~CJames();		yes	proven
+00d901b0	G04_INSERT_06	CBanditCommentMarker	kept	virtual ~CBanditCommentMarker();		yes	proven
+00d90250	G04_INSERT_06	CBanditCommentMarker	kept	virtual ~CBanditCommentMarker();		yes	proven
+00d906d0	G05_INSERT_NAMED_01	CJamesCommentMarker	kept	virtual ~CJamesCommentMarker();		yes	proven
+00d90770	G05_INSERT_NAMED_01	CJamesCommentMarker	kept	virtual ~CJamesCommentMarker();		yes	proven
+00d90a50	G05_INSERT_NAMED_01	CJamesCommentMarkerAdv	kept	virtual ~CJamesCommentMarkerAdv();		yes	proven
+00d90af0	G05_INSERT_NAMED_01	CJamesCommentMarkerAdv	kept	virtual ~CJamesCommentMarkerAdv();		yes	proven
+00d90e90	G04_INSERT_06	CBanditSacrifice	kept	virtual ~CBanditSacrifice();		yes	proven
+00d90f30	G04_INSERT_06	CBanditSacrifice	kept	virtual ~CBanditSacrifice();		yes	proven
+00d90ff0	G04_INSERT_06	CBanditInRoomSample	kept	virtual ~CBanditInRoomSample();		yes	proven
+00d91090	G04_INSERT_06	CBanditInRoomSample	kept	virtual ~CBanditInRoomSample();		yes	proven
+00d91470	G04_INSERT_06	CInvisibleCage	kept	virtual ~CInvisibleCage();		yes	proven
+00d91510	G04_INSERT_06	CInvisibleCage	kept	virtual ~CInvisibleCage();		yes	proven
+00d91930	G04_INSERT_06	CHobbeTorrent	kept	virtual ~CHobbeTorrent();		yes	proven
+00d99dc0	G04_INSERT_06	CQ_HobbeCaveScript	kept	virtual ~CQ_HobbeCaveScript();			
+00d9b7c0	G04_INSERT_06	CQ_HobbeToothHobbe	kept	virtual ~CQ_HobbeToothHobbe();		yes	proven
+00d9b860	G04_INSERT_06	CQ_HobbeToothHobbe	kept	virtual ~CQ_HobbeToothHobbe();		yes	proven
+00d9be30	G04_INSERT_06	CDrinkingHobbe	kept	virtual ~CDrinkingHobbe();		yes	proven
+00d9bed0	G04_INSERT_06	CDrinkingHobbe	kept	virtual ~CDrinkingHobbe();		yes	proven
+00d9bf60	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00d9bf60	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00d9bf60	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d9c1d0	G04_INSERT_06	CDrinkersReactMarker	kept	virtual ~CDrinkersReactMarker();		yes	proven
+00d9c270	G04_INSERT_06	CDrinkersReactMarker	kept	virtual ~CDrinkersReactMarker();		yes	proven
+00d9c3c0	G04_INSERT_06	CHobbeBarrel	kept	virtual ~CHobbeBarrel();		yes	proven
+00d9c460	G04_INSERT_06	CHobbeBarrel	kept	virtual ~CHobbeBarrel();		yes	proven
+00d9ce80	G04_INSERT_07	CSpawnNewHobbe	kept	virtual ~CSpawnNewHobbe();		yes	proven
+00d9cf20	G04_INSERT_07	CSpawnNewHobbe	kept	virtual ~CSpawnNewHobbe();		yes	proven
+00d9cf60	G04_INSERT_07	CQ_HobbeToothWhisper	kept	virtual ~CQ_HobbeToothWhisper();		yes	proven
+00d9d000	G04_INSERT_07	CQ_HobbeToothWhisper	kept	virtual ~CQ_HobbeToothWhisper();		yes	proven
+00d9e210	G04_INSERT_07	CQ_MinionCampScript	kept	virtual ~CQ_MinionCampScript();			
+00d9e930	G01_RESLOT_02	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00d9e930	G01_RESLOT_02	CBriarRose	ADDED	virtual ~CBriarRose();			
+00d9ed50	G05_INSERT_NAMED_01	CMC_SpawnPoint	kept	virtual ~CMC_SpawnPoint();		yes	proven
+00d9edf0	G05_INSERT_NAMED_01	CMC_SpawnPoint	kept	virtual ~CMC_SpawnPoint();		yes	proven
+00d9f0b0	G05_INSERT_NAMED_01	CMC_Minion	kept	virtual ~CMC_Minion();		yes	proven
+00d9f150	G05_INSERT_NAMED_01	CMC_Minion	kept	virtual ~CMC_Minion();		yes	proven
+00d9f270	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00d9f270	G01_RESLOT_01	CIsThingConscious	kept	virtual ~CIsThingConscious() { ... }			
+00d9f270	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00d9f5b0	G04_INSERT_07	CFadeinSummoner	kept	virtual ~CFadeinSummoner();		yes	proven
+00d9f650	G04_INSERT_07	CFadeinSummoner	kept	virtual ~CFadeinSummoner();		yes	proven
+00da2ca0	G01_RESLOT_02	CBaseObject	ADDED	virtual ~CBaseObject();			
+00da2ca0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00da2ca0	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00da2ca0	G01_RESLOT_02	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00da2ca0	G01_RESLOT_02	_Rb_tree	kept	~_Rb_tree() { ... }			
+00da2ca0	G01_RESLOT_02	CBaseObject	REMOVED	virtual ~CBaseObject();			
+00da2f90	G04_INSERT_07	_List_base	kept	~_List_base() { ... }			
+00da4250	G04_INSERT_07	CMapKeeper	kept	virtual ~CMapKeeper();		yes	proven
+00da42f0	G04_INSERT_07	CMapKeeper	kept	virtual ~CMapKeeper();		yes	proven
+00da4490	G04_INSERT_07	CMinionEscort	kept	virtual ~CMinionEscort();		yes	proven
+00da4530	G04_INSERT_07	CMinionEscort	kept	virtual ~CMinionEscort();		yes	proven
+00da4690	G04_INSERT_07	CMinionEscortEnd	kept	virtual ~CMinionEscortEnd();		yes	proven
+00da4730	G04_INSERT_07	CMinionEscortEnd	kept	virtual ~CMinionEscortEnd();		yes	proven
+00da47a0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00da47a0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da4920	G04_INSERT_07	CMinionWarningGuard	kept	virtual ~CMinionWarningGuard();		yes	proven
+00da49c0	G04_INSERT_07	CMinionWarningGuard	kept	virtual ~CMinionWarningGuard();		yes	proven
+00da4a30	G04_INSERT_07	CMinionAttackingGuard	kept	virtual ~CMinionAttackingGuard();		yes	proven
+00da4ad0	G04_INSERT_07	CMinionAttackingGuard	kept	virtual ~CMinionAttackingGuard();		yes	proven
+00da4b80	G04_INSERT_07	CBalverineFightingGuard	kept	virtual ~CBalverineFightingGuard();		yes	proven
+00da4c20	G04_INSERT_07	CBalverineFightingGuard	kept	virtual ~CBalverineFightingGuard();		yes	proven
+00da4d40	G04_INSERT_07	CMagicBarrier	kept	virtual ~CMagicBarrier();		yes	proven
+00da4de0	G04_INSERT_07	CMagicBarrier	kept	virtual ~CMagicBarrier();		yes	proven
+00da4e30	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00da4e30	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00da4e30	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00da53a0	G04_INSERT_07	CMagicBarrierGraveyard	kept	virtual ~CMagicBarrierGraveyard();		yes	proven
+00da5440	G04_INSERT_07	CMagicBarrierGraveyard	kept	virtual ~CMagicBarrierGraveyard();		yes	proven
+00da5490	G03_PREDICATE	CCharString	kept	~CCharString();			
+00da5490	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da57a0	G04_INSERT_07	CInvisibleCage	kept	virtual ~CInvisibleCage();		yes	proven
+00da5840	G04_INSERT_07	CInvisibleCage	kept	virtual ~CInvisibleCage();		yes	proven
+00da5b40	G05_INSERT_NAMED_01	CMinionFieldGenerator	kept	virtual ~CMinionFieldGenerator();		yes	proven
+00da5be0	G05_INSERT_NAMED_01	CMinionFieldGenerator	kept	virtual ~CMinionFieldGenerator();		yes	proven
+00da5c90	G04_INSERT_07	CCorneredGuard	kept	virtual ~CCorneredGuard();		yes	proven
+00da5d30	G04_INSERT_07	CCorneredGuard	kept	virtual ~CCorneredGuard();		yes	proven
+00da5f40	G03_PREDICATE	CCharString	kept	~CCharString();			
+00da5f40	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da5f40	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00da6560	G04_INSERT_07	CGuardToLeadTheWay	kept	virtual ~CGuardToLeadTheWay();		yes	proven
+00da6600	G04_INSERT_07	CGuardToLeadTheWay	kept	virtual ~CGuardToLeadTheWay();		yes	proven
+00da68e0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00da68e0	G03_PREDICATE	CBase	kept	virtual ~CBase();			
+00da68e0	G03_PREDICATE	CScriptThing	kept	~CScriptThing();			
+00da68e0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da6d50	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00da6d50	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da6d50	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00da7830	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00da7830	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da7830	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00da84e0	G04_INSERT_07	CMinionEscort	kept	virtual ~CMinionEscort();		yes	proven
+00da9c70	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00da9c70	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00da9c70	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00da9c70	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00da9c70	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00daa260	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00daa260	G01_RESLOT_02	CScriptThing	kept	~CScriptThing() { ... }			
+00daa260	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00daa260	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00daa260	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00daa700	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00daa700	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00daa700	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00daa700	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00daac00	G04_INSERT_07	CQ_NewOakValeIntroScript	kept	virtual ~CQ_NewOakValeIntroScript();			
+00dac2c0	G04_INSERT_07	CNOVI_LiveFather	kept	virtual ~CNOVI_LiveFather();		yes	proven
+00dac360	G04_INSERT_07	CNOVI_LiveFather	kept	virtual ~CNOVI_LiveFather();		yes	proven
+00dac420	G04_INSERT_07	CNOVI_Theresa	kept	virtual ~CNOVI_Theresa();		yes	proven
+00dac4c0	G04_INSERT_07	CNOVI_Theresa	kept	virtual ~CNOVI_Theresa();		yes	proven
+00dac580	G04_INSERT_07	CNOVI_Guard	kept	virtual ~CNOVI_Guard();		yes	proven
+00dac620	G04_INSERT_07	CNOVI_Guard	kept	virtual ~CNOVI_Guard();		yes	proven
+00dade50	G04_INSERT_07	CNOVI_Villager	kept	virtual ~CNOVI_Villager();		yes	proven
+00dadef0	G04_INSERT_07	CNOVI_Villager	kept	virtual ~CNOVI_Villager();		yes	proven
+00daec60	G04_INSERT_07	CNOVI_Bully	kept	virtual ~CNOVI_Bully();		yes	proven
+00daed00	G04_INSERT_07	CNOVI_Bully	kept	virtual ~CNOVI_Bully();		yes	proven
+00daede0	G04_INSERT_07	CNOVI_Victim	kept	virtual ~CNOVI_Victim();		yes	proven
+00daee80	G04_INSERT_07	CNOVI_Victim	kept	virtual ~CNOVI_Victim();		yes	proven
+00daef50	G04_INSERT_07	CNOVI_TeddyGirl	kept	virtual ~CNOVI_TeddyGirl();		yes	proven
+00daeff0	G04_INSERT_07	CNOVI_TeddyGirl	kept	virtual ~CNOVI_TeddyGirl();		yes	proven
+00db0880	G04_INSERT_07	CNOVI_AffairMan	kept	virtual ~CNOVI_AffairMan();		yes	proven
+00db0920	G04_INSERT_07	CNOVI_AffairMan	kept	virtual ~CNOVI_AffairMan();		yes	proven
+00db1db0	G04_INSERT_07	CNOVI_AffairWoman	kept	virtual ~CNOVI_AffairWoman();		yes	proven
+00db1e50	G04_INSERT_07	CNOVI_AffairWoman	kept	virtual ~CNOVI_AffairWoman();		yes	proven
+00db29a0	G04_INSERT_07	CNOVI_AffairWife	kept	virtual ~CNOVI_AffairWife();		yes	proven
+00db2a40	G04_INSERT_07	CNOVI_AffairWife	kept	virtual ~CNOVI_AffairWife();		yes	proven
+00db3e30	G04_INSERT_07	CNOVI_BookTrader	kept	virtual ~CNOVI_BookTrader();		yes	proven
+00db3ed0	G04_INSERT_07	CNOVI_BookTrader	kept	virtual ~CNOVI_BookTrader();		yes	proven
+00db51b0	G04_INSERT_08	CNOVI_BarrelMan	kept	virtual ~CNOVI_BarrelMan();		yes	proven
+00db5250	G04_INSERT_08	CNOVI_BarrelMan	kept	virtual ~CNOVI_BarrelMan();		yes	proven
+00db6b40	G04_INSERT_08	CNOVI_BarrelThug	kept	virtual ~CNOVI_BarrelThug();		yes	proven
+00db6be0	G04_INSERT_08	CNOVI_BarrelThug	kept	virtual ~CNOVI_BarrelThug();		yes	proven
+00db7d00	G05_INSERT_NAMED_01	CNOVI_Barrel	kept	virtual ~CNOVI_Barrel();		yes	proven
+00db7da0	G05_INSERT_NAMED_01	CNOVI_Barrel	kept	virtual ~CNOVI_Barrel();		yes	proven
+00db81b0	G04_INSERT_08	COVI_DeadFather	kept	virtual ~COVI_DeadFather();		yes	proven
+00db8250	G04_INSERT_08	COVI_DeadFather	kept	virtual ~COVI_DeadFather();		yes	proven
+00db8260	G04_INSERT_08	COVI_DeadFather	kept	virtual ~COVI_DeadFather();		yes	proven
+00db8300	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00db8300	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00db8300	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00db8300	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00db8300	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00dbefa0	G06_FILL	CQ_NewOakValeIntroScript	ADDED	virtual ~CQ_NewOakValeIntroScript();			
+00dbefa0	G06_FILL	CQ_NewOakValeIntroScript	REMOVED	virtual ~CQ_NewOakValeIntroScript();			
+00dbefc0	G04_INSERT_08	CCharString	kept	~CCharString();			
+00dbefc0	G04_INSERT_08	vector	kept	~vector() { ... }			
+00dbf2d0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00dbf2d0	G01_RESLOT_02	CWideString	kept	~CWideString();			
+00dbf2d0	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00dbf2d0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00dbf2d0	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00dbfdd0	G05_INSERT_NAMED_01	COakValeBanditRaidBandit	kept	virtual ~COakValeBanditRaidBandit();		yes	proven
+00dc0090	G04_INSERT_08	CM_RestartMarker	kept	virtual ~CM_RestartMarker();		yes	proven
+00dc2570	G04_INSERT_08	CQ_OpeningGraveyardSecretPassageScript	kept	virtual ~CQ_OpeningGraveyardSecretPassageScript();			
+00dc3ee0	G04_INSERT_08	CGraveyardDemon	kept	virtual ~CGraveyardDemon();		yes	proven
+00dc3fc0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00dc3fc0	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00dc3fc0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dc3fc0	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00dc3fc0	G01_RESLOT_02	CScriptGameResourceObjectMovieFull	kept	~CScriptGameResourceObjectMovieFull();			
+00dc4420	G04_INSERT_08	CSecretPassageSarcophagos	kept	virtual ~CSecretPassageSarcophagos();		yes	proven
+00dc4520	G04_INSERT_08	CCeremonialEffect	kept	virtual ~CCeremonialEffect();		yes	proven
+00dc4aa0	G04_INSERT_08	CSecretPassageGraveyardKeeper	kept	virtual ~CSecretPassageGraveyardKeeper();		yes	proven
+00dc4c40	G04_INSERT_08	CSecretPassageMan	kept	virtual ~CSecretPassageMan();		yes	proven
+00dc5e50	G04_INSERT_08	CSecretPassageWoman	kept	virtual ~CSecretPassageWoman();		yes	proven
+00dc7020	G04_INSERT_08	CStartGravekeeperCutsceneMarker	kept	virtual ~CStartGravekeeperCutsceneMarker();		yes	proven
+00dc71c0	G04_INSERT_08	CUndeadSpawnCutscene	kept	virtual ~CUndeadSpawnCutscene();		yes	proven
+00dc7360	G04_INSERT_08	CSecretPassageKeeperFriend	kept	virtual ~CSecretPassageKeeperFriend();		yes	proven
+00dc7f50	G04_INSERT_08	CSecretPassageFirstGate	kept	virtual ~CSecretPassageFirstGate();		yes	proven
+00dc8030	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00dc83e0	G04_INSERT_08	CSecretPassageGate	kept	virtual ~CSecretPassageGate();		yes	proven
+00dc84e0	G04_INSERT_08	CSpeakingMarker	kept	virtual ~CSpeakingMarker();		yes	proven
+00dc85c0	G04_INSERT_08	CUndeadLieutenant	kept	virtual ~CUndeadLieutenant();		yes	proven
+00dc8890	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00dc8890	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00dc8c80	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00dc8c80	G01_RESLOT_01	CWideString	kept	~CWideString();			
+00dc8c80	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00dcc040	G04_INSERT_08	CCharString	kept	~CCharString();			
+00dcc040	G04_INSERT_08	CWideString	kept	~CWideString();			
+00dcc040	G04_INSERT_08	vector	kept	~vector();			
+00dcc040	G04_INSERT_08	CQ_OrchardFarmRaidScript	kept	virtual ~CQ_OrchardFarmRaidScript();			
+00dcc140	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00dcdb80	G04_INSERT_08	CArtefact	kept	virtual ~CArtefact();		yes	proven
+00dcdc20	G04_INSERT_08	CArtefact	kept	virtual ~CArtefact();		yes	proven
+00dcdc50	G03_PREDICATE	CCharString	kept	~CCharString();			
+00dcdc50	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dcde20	G04_INSERT_08	CCrateTeamMember	kept	virtual ~CCrateTeamMember();		yes	proven
+00dcdec0	G04_INSERT_08	CCrateTeamMember	kept	virtual ~CCrateTeamMember();		yes	proven
+00dcef50	G04_INSERT_08	COrchardFarmWhisper	kept	virtual ~COrchardFarmWhisper();		yes	proven
+00dceff0	G04_INSERT_08	COrchardFarmWhisper	kept	virtual ~COrchardFarmWhisper();		yes	proven
+00dcf3d0	G04_INSERT_08	CFarmRearEntrance	kept	virtual ~CFarmRearEntrance();		yes	proven
+00dcf470	G04_INSERT_08	CFarmRearEntrance	kept	virtual ~CFarmRearEntrance();		yes	proven
+00dd1af0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00dd1af0	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00dd1f40	G04_INSERT_08	CCharString	kept	~CCharString();			
+00dd1f40	G04_INSERT_08	CWideString	kept	~CWideString();			
+00dd1f40	G04_INSERT_08	_Vector_base	kept	~_Vector_base() { ... }			
+00dd1f40	G04_INSERT_08	vector	kept	~vector() { ... }			
+00dd1f40	G04_INSERT_08	CCrateTeamManager	kept	~CCrateTeamManager();			
+00dd1fe0	G04_INSERT_08	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00dd2340	G04_INSERT_08	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00dd2360	G04_INSERT_08	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00dd26c0	G04_INSERT_08	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00dd26e0	G04_INSERT_08	CQ_PrisonEscapeRescueMotherScript	kept	virtual ~CQ_PrisonEscapeRescueMotherScript();			
+00dd43d0	G04_INSERT_08	CPrisonGuard	kept	virtual ~CPrisonGuard();		yes	proven
+00dd4470	G04_INSERT_08	CPrisonGuard	kept	virtual ~CPrisonGuard();		yes	proven
+00dd44a0	G04_INSERT_08	CPrisonGuard	kept	virtual ~CPrisonGuard();		yes	proven
+00dd44c0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00dd44c0	G03_PREDICATE	CBase	kept	virtual ~CBase();			
+00dd44c0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dd49a0	G04_INSERT_08	CPrisonerAccomplice	kept	virtual ~CPrisonerAccomplice();		yes	proven
+00dd4a40	G04_INSERT_08	CPrisonerAccomplice	kept	virtual ~CPrisonerAccomplice();		yes	proven
+00dd5940	G04_INSERT_08	CPrisoner	kept	virtual ~CPrisoner();		yes	proven
+00dd59e0	G04_INSERT_08	CPrisoner	kept	virtual ~CPrisoner();		yes	proven
+00dd6330	G04_INSERT_08	CPrisonEscapeGuard	kept	virtual ~CPrisonEscapeGuard();		yes	proven
+00dd63d0	G04_INSERT_08	CPrisonEscapeGuard	kept	virtual ~CPrisonEscapeGuard();		yes	proven
+00dd6440	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00dd6440	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00dd6440	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00dd6440	G01_RESLOT_02	CScriptThingCopy	kept	~CScriptThingCopy();			
+00dd6440	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00dd6440	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00dd68a0	G05_INSERT_NAMED_01	CMotherTorture	kept	virtual ~CMotherTorture();		yes	proven
+00dd6940	G05_INSERT_NAMED_01	CMotherTorture	kept	virtual ~CMotherTorture();		yes	proven
+00dd83c0	G04_INSERT_08	CGuardMotherEscape	kept	virtual ~CGuardMotherEscape();		yes	proven
+00dd8460	G04_INSERT_08	CGuardMotherEscape	kept	virtual ~CGuardMotherEscape();		yes	proven
+00dd8480	G04_INSERT_08	CGuardMotherEscape	kept	virtual ~CGuardMotherEscape();		yes	proven
+00dd84b0	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00dd84b0	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00dd84b0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00dd84b0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00dd8790	G04_INSERT_08	CInventoryChest	kept	virtual ~CInventoryChest();		yes	proven
+00dd8830	G04_INSERT_08	CInventoryChest	kept	virtual ~CInventoryChest();		yes	proven
+00dd88d0	G04_INSERT_08	CTortureDoorPassage	kept	virtual ~CTortureDoorPassage();		yes	proven
+00dd8970	G04_INSERT_08	CTortureDoorPassage	kept	virtual ~CTortureDoorPassage();		yes	proven
+00dd8ae0	G04_INSERT_09	CTortureDoorCourtyard	kept	virtual ~CTortureDoorCourtyard();		yes	proven
+00dd8b80	G04_INSERT_09	CTortureDoorCourtyard	kept	virtual ~CTortureDoorCourtyard();		yes	proven
+00dd8d20	G04_INSERT_09	CCellDoorHero	kept	virtual ~CCellDoorHero();		yes	proven
+00dd8dc0	G04_INSERT_09	CCellDoorHero	kept	virtual ~CCellDoorHero();		yes	proven
+00dd8f10	G04_INSERT_09	CCellDoor	kept	virtual ~CCellDoor();		yes	proven
+00dd8fb0	G04_INSERT_09	CCellDoor	kept	virtual ~CCellDoor();		yes	proven
+00dd90c0	G04_INSERT_09	CPrisonKeyDoor	kept	virtual ~CPrisonKeyDoor();		yes	proven
+00dd9160	G04_INSERT_09	CPrisonKeyDoor	kept	virtual ~CPrisonKeyDoor();		yes	proven
+00dd9490	G04_INSERT_09	CPrisonerAccomplice	kept	virtual ~CPrisonerAccomplice();		yes	proven
+00dd94c0	G04_INSERT_09	CPrisoner	kept	virtual ~CPrisoner();		yes	proven
+00dd94f0	G05_INSERT_NAMED_01	CMotherTorture	kept	virtual ~CMotherTorture();		yes	proven
+00ddacb0	G04_INSERT_09	CQ_PrisonEscapeRescueMotherScript	kept	virtual ~CQ_PrisonEscapeRescueMotherScript();			
+00ddad30	G04_INSERT_09	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ddad90	G04_INSERT_09	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ddb4a0	G04_INSERT_09	CPrisonRaceGuard	kept	virtual ~CPrisonRaceGuard();		yes	proven
+00ddb540	G04_INSERT_09	CPrisonRaceGuard	kept	virtual ~CPrisonRaceGuard();		yes	proven
+00ddbf90	G04_INSERT_09	CPrisonRaceWinningPostGuard	kept	virtual ~CPrisonRaceWinningPostGuard();		yes	proven
+00ddc030	G04_INSERT_09	CPrisonRaceWinningPostGuard	kept	virtual ~CPrisonRaceWinningPostGuard();		yes	proven
+00ddc2d0	G04_INSERT_09	CPrisonRaceWarden	kept	virtual ~CPrisonRaceWarden();		yes	proven
+00ddc370	G04_INSERT_09	CPrisonRaceWarden	kept	virtual ~CPrisonRaceWarden();		yes	proven
+00ddc3e0	G04_INSERT_09	CPrisonRacer	kept	virtual ~CPrisonRacer();		yes	proven
+00ddc480	G04_INSERT_09	CPrisonRacer	kept	virtual ~CPrisonRacer();		yes	proven
+00ddc500	G04_INSERT_09	CPrisonRaceStartingGuard	kept	virtual ~CPrisonRaceStartingGuard();		yes	proven
+00ddc5a0	G04_INSERT_09	CPrisonRaceStartingGuard	kept	virtual ~CPrisonRaceStartingGuard();		yes	proven
+00ddc5e0	G04_INSERT_09	CWaypointSpeedCheck	kept	virtual ~CWaypointSpeedCheck();		yes	proven
+00ddc680	G04_INSERT_09	CWaypointSpeedCheck	kept	virtual ~CWaypointSpeedCheck();		yes	proven
+00dddc70	G04_INSERT_09	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00dddc90	G04_INSERT_09	CQ_PrisonWardenGameScript	kept	virtual ~CQ_PrisonWardenGameScript();			
+00dddcd0	G04_INSERT_09	CQ_PrisonWardenGameScript	kept	virtual ~CQ_PrisonWardenGameScript();			
+00dde630	G04_INSERT_09	CPrisonWarden	kept	virtual ~CPrisonWarden();		yes	proven
+00dde6d0	G04_INSERT_09	CPrisonWarden	kept	virtual ~CPrisonWarden();		yes	proven
+00dde720	G04_INSERT_09	CSecretBook	kept	virtual ~CSecretBook();		yes	proven
+00dde7c0	G04_INSERT_09	CSecretBook	kept	virtual ~CSecretBook();		yes	proven
+00dde940	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00de0290	G04_INSERT_09	CQ_PrisonWardenGameScript	kept	virtual ~CQ_PrisonWardenGameScript();			
+00de0320	G04_INSERT_09	CCharString	kept	~CCharString();			
+00de18e0	G04_INSERT_09	CVictimsFather	kept	virtual ~CVictimsFather();		yes	proven
+00de1a50	G04_INSERT_09	CVictim	kept	virtual ~CVictim();		yes	proven
+00de1ba0	G04_INSERT_09	CRansommer	kept	virtual ~CRansommer();		yes	proven
+00de1d00	G04_INSERT_09	CRansomHelper	kept	virtual ~CRansomHelper();		yes	proven
+00de1e60	G04_INSERT_09	CVictimsBrother	kept	virtual ~CVictimsBrother();		yes	proven
+00de1fb0	G04_INSERT_09	CVictimsBrotherHelper	kept	virtual ~CVictimsBrotherHelper();		yes	proven
+00de21d0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00de21d0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00de2500	G04_INSERT_09	CVictimsFatherGuard	kept	virtual ~CVictimsFatherGuard();		yes	proven
+00de3830	G03_PREDICATE	CCharString	kept	~CCharString();			
+00de3830	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00de3c00	G04_INSERT_09	CNPCComment	kept	virtual ~CNPCComment();		yes	proven
+00de3f90	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00debcb0	G04_INSERT_09	CCharString	kept	~CCharString();			
+00debe10	G04_INSERT_09	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00dec7d0	G04_INSERT_09	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ded1a0	G04_INSERT_09	CSP_ScreamerTrigger	kept	virtual ~CSP_ScreamerTrigger();		yes	proven
+00ded240	G04_INSERT_09	CSP_ScreamerTrigger	kept	virtual ~CSP_ScreamerTrigger();		yes	proven
+00ded260	G04_INSERT_09	CSP_ScreamerTrigger	kept	virtual ~CSP_ScreamerTrigger();		yes	proven
+00ded290	G04_INSERT_09	CSP_NymphTrigger	kept	virtual ~CSP_NymphTrigger();		yes	proven
+00ded330	G04_INSERT_09	CSP_NymphTrigger	kept	virtual ~CSP_NymphTrigger();		yes	proven
+00ded350	G04_INSERT_09	CSP_NymphTrigger	kept	virtual ~CSP_NymphTrigger();		yes	proven
+00ded450	G04_INSERT_09	CSP_AmbushGuard	kept	virtual ~CSP_AmbushGuard();		yes	proven
+00ded4f0	G04_INSERT_09	CSP_AmbushGuard	kept	virtual ~CSP_AmbushGuard();		yes	proven
+00ded510	G04_INSERT_10	CSP_AmbushGuard	kept	virtual ~CSP_AmbushGuard();		yes	proven
+00ded540	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ded540	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00ded540	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ded720	G04_INSERT_10	CSP_SecretPassageGuard	kept	virtual ~CSP_SecretPassageGuard();		yes	proven
+00ded7c0	G04_INSERT_10	CSP_SecretPassageGuard	kept	virtual ~CSP_SecretPassageGuard();		yes	proven
+00ded7e0	G04_INSERT_10	CSP_SecretPassageGuard	kept	virtual ~CSP_SecretPassageGuard();		yes	proven
+00ded810	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ded810	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00deda90	G04_INSERT_10	CSP_InvestigatingGuard	kept	virtual ~CSP_InvestigatingGuard();		yes	proven
+00dedb30	G04_INSERT_10	CSP_InvestigatingGuard	kept	virtual ~CSP_InvestigatingGuard();		yes	proven
+00dedb50	G04_INSERT_10	CSP_InvestigatingGuard	kept	virtual ~CSP_InvestigatingGuard();		yes	proven
+00dedb80	G03_PREDICATE	CCharString	kept	~CCharString();			
+00dedb80	G03_PREDICATE	CScriptThing	kept	virtual ~CScriptThing();			
+00dedb80	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dede40	G04_INSERT_10	CSP_DeskGuard	kept	virtual ~CSP_DeskGuard();		yes	proven
+00dedee0	G04_INSERT_10	CSP_DeskGuard	kept	virtual ~CSP_DeskGuard();		yes	proven
+00dedf00	G04_INSERT_10	CSP_DeskGuard	kept	virtual ~CSP_DeskGuard();		yes	proven
+00dedf30	G03_PREDICATE	CCharString	kept	~CCharString();			
+00dedf30	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dee1a0	G04_INSERT_10	CMotherTorture	kept	virtual ~CMotherTorture();		yes	proven
+00dee240	G04_INSERT_10	CMotherTorture	kept	virtual ~CMotherTorture();		yes	proven
+00dee2b0	G04_INSERT_10	CMotherTorture	kept	virtual ~CMotherTorture();		yes	proven
+00deef00	G04_INSERT_10	CTortureDoorCourtyard	kept	virtual ~CTortureDoorCourtyard();		yes	proven
+00deefa0	G04_INSERT_10	CTortureDoorCourtyard	kept	virtual ~CTortureDoorCourtyard();		yes	proven
+00def0f0	G04_INSERT_10	CDoorToMothersTortureChamber	kept	virtual ~CDoorToMothersTortureChamber();		yes	proven
+00def190	G04_INSERT_10	CDoorToMothersTortureChamber	kept	virtual ~CDoorToMothersTortureChamber();		yes	proven
+00def3b0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00def3b0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing();			
+00def3b0	G01_RESLOT_01	CScriptThingVector	kept	~CScriptThingVector();			
+00def3b0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00df0200	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00df0200	G01_RESLOT_01	CWideString	kept	~CWideString();			
+00df0200	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00df0200	G01_RESLOT_01	vector	kept	~vector();			
+00df0750	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00df0750	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00df0750	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00df0b70	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00df0b70	G01_RESLOT_02	CWideString	kept	~CWideString();			
+00df0b70	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00df0b70	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00df0b70	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00df10d0	G04_INSERT_10	CCharString	kept	~CCharString();			
+00df10d0	G04_INSERT_10	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00df10d0	G04_INSERT_10	_Rb_tree	kept	~_Rb_tree() { ... }			
+00df11f0	G04_INSERT_10	CQ_SummoningTheShipScript	kept	virtual ~CQ_SummoningTheShipScript();			
+00df16b0	G04_INSERT_10	CSTS_BriarRose	kept	virtual ~CSTS_BriarRose();		yes	proven
+00df21f0	G04_INSERT_10	CSummonerAttacker	kept	virtual ~CSummonerAttacker();		yes	proven
+00df2380	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00df2380	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00df2960	G04_INSERT_10	CSummonerMinion	kept	virtual ~CSummonerMinion();		yes	proven
+00df2c20	G04_INSERT_10	CFireHeartHolder	kept	virtual ~CFireHeartHolder();		yes	proven
+00df2e90	G04_INSERT_10	CFireHeart	kept	virtual ~CFireHeart();		yes	proven
+00df3460	G04_INSERT_10	CM_ActivateLighthouse	kept	virtual ~CM_ActivateLighthouse();		yes	proven
+00df4070	G04_INSERT_10	CQ_SummoningTheShipScript	kept	virtual ~CQ_SummoningTheShipScript();			
+00df40f0	G04_INSERT_10	CQ_TentacleKrakenBossFightScript	kept	virtual ~CQ_TentacleKrakenBossFightScript();			
+00df4210	G04_INSERT_10	CQ_TentacleKrakenBossFightScript	kept	virtual ~CQ_TentacleKrakenBossFightScript();			
+00df4520	G04_INSERT_10	CKrakenMinion	kept	virtual ~CKrakenMinion();		yes	proven
+00df45c0	G04_INSERT_10	CKrakenMinion	kept	virtual ~CKrakenMinion();		yes	proven
+00df45e0	G04_INSERT_10	CKrakenMinion	kept	virtual ~CKrakenMinion();		yes	proven
+00df4730	G04_INSERT_10	CTheKraken	kept	virtual ~CTheKraken();		yes	proven
+00df47d0	G04_INSERT_10	CTheKraken	kept	virtual ~CTheKraken();		yes	proven
+00df47f0	G04_INSERT_10	CTheKraken	kept	virtual ~CTheKraken();		yes	proven
+00df5c00	G04_INSERT_10	CQ_TentacleKrakenBossFightScript	kept	virtual ~CQ_TentacleKrakenBossFightScript();			
+00df5c90	G04_INSERT_10	CQ_TraderConflictEvilScript	kept	virtual ~CQ_TraderConflictEvilScript();			
+00df7f90	G04_INSERT_10	CTC_BanditFollower	kept	virtual ~CTC_BanditFollower();		yes	proven
+00df8030	G04_INSERT_10	CTC_BanditFollower	kept	virtual ~CTC_BanditFollower();		yes	proven
+00df80b0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00df80b0	G01_RESLOT_02	CResourcePImp	kept	~CResourcePImp();			
+00df80b0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00df80b0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00df8890	G04_INSERT_10	CTC_BanditFighter	kept	virtual ~CTC_BanditFighter();		yes	proven
+00df8930	G04_INSERT_10	CTC_BanditFighter	kept	virtual ~CTC_BanditFighter();		yes	proven
+00df8970	G03_PREDICATE	CCharString	kept	~CCharString();			
+00df8970	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00df9180	G03_PREDICATE	CCharString	kept	~CCharString();			
+00df9180	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dfa020	G04_INSERT_10	CQ_TraderConflictEvilScript	kept	virtual ~CQ_TraderConflictEvilScript();			
+00dfb050	G05_INSERT_NAMED_01	CTraderToRescue	kept	virtual ~CTraderToRescue();		yes	proven
+00dfb0f0	G05_INSERT_NAMED_01	CTraderToRescue	kept	virtual ~CTraderToRescue();		yes	proven
+00dfb320	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00dfb320	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00dfb320	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00dfba60	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00dfba60	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00dfba60	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00dfba60	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00dfba60	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e00690	G04_INSERT_10	CQ_TraderEscortScript	kept	virtual ~CQ_TraderEscortScript();		yes	proven
+00e01670	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00e01670	G06_FILL	CDarkwoodTrader	ADDED	virtual ~CDarkwoodTrader();			
+00e02390	G04_INSERT_10	CFleshEatingBalverine	kept	virtual ~CFleshEatingBalverine();		yes	proven
+00e02470	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e02470	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00e02470	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e02470	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e02470	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e02870	G05_INSERT_NAMED_01	CInfectedBalverine	kept	virtual ~CInfectedBalverine();		yes	proven
+00e02950	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e02950	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00e02950	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00e02c90	G04_INSERT_10	CTraderComment	kept	virtual ~CTraderComment();		yes	proven
+00e02d70	G04_INSERT_10	CDarkwoodAssassinSpawn	kept	virtual ~CDarkwoodAssassinSpawn();		yes	proven
+00e033a0	G04_INSERT_10	CDarkwoodBalverineTrader	kept	virtual ~CDarkwoodBalverineTrader();		yes	proven
+00e03500	G04_INSERT_10	CTE_BanditLeader	kept	virtual ~CTE_BanditLeader();		yes	proven
+00e03730	G04_INSERT_10	CBanditCronies	kept	virtual ~CBanditCronies();		yes	proven
+00e03970	G04_INSERT_10	CRockTrollTrigger	kept	virtual ~CRockTrollTrigger();		yes	proven
+00e03a50	G05_INSERT_NAMED_01	CDarkwoodRockTroll	kept	virtual ~CDarkwoodRockTroll();		yes	proven
+00e03e80	G04_INSERT_10	CMagicBarrier	kept	virtual ~CMagicBarrier();		yes	proven
+00e046f0	G04_INSERT_10	CDW5_Bandit	kept	virtual ~CDW5_Bandit();		yes	proven
+00e04890	G04_INSERT_11	CDW5_Balv	kept	virtual ~CDW5_Balv();		yes	proven
+00e04a30	G04_INSERT_11	CEndTrader	kept	virtual ~CEndTrader();		yes	proven
+00e04bd0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e04bd0	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00e04bd0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing();			
+00e04bd0	G01_RESLOT_01	CSpawnedFuncBase	kept	virtual ~CSpawnedFuncBase();			
+00e04bd0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e05360	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e0ad40	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e0af60	G04_INSERT_11	CQ_TraderEscortScript	kept	virtual ~CQ_TraderEscortScript();			
+00e0c970	G04_INSERT_11	CUndeadRisingFirefly	kept	virtual ~CUndeadRisingFirefly();		yes	proven
+00e0ca10	G04_INSERT_11	CUndeadRisingFirefly	kept	virtual ~CUndeadRisingFirefly();		yes	proven
+00e0cf20	G05_INSERT_NAMED_01	CUndeadRisingZombieAttacker	kept	virtual ~CUndeadRisingZombieAttacker();		yes	proven
+00e0cfc0	G05_INSERT_NAMED_01	CUndeadRisingZombieAttacker	kept	virtual ~CUndeadRisingZombieAttacker();		yes	proven
+00e0d130	G04_INSERT_11	CUndeadRisingBoss	kept	virtual ~CUndeadRisingBoss();		yes	proven
+00e0d1d0	G04_INSERT_11	CUndeadRisingBoss	kept	virtual ~CUndeadRisingBoss();		yes	proven
+00e0d590	G05_INSERT_NAMED_01	CUndeadRisingZombieAttackerBoss	kept	virtual ~CUndeadRisingZombieAttackerBoss();		yes	proven
+00e0d630	G05_INSERT_NAMED_01	CUndeadRisingZombieAttackerBoss	kept	virtual ~CUndeadRisingZombieAttackerBoss();		yes	proven
+00e0d6a0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e0d760	G04_INSERT_11	CUndeadRisingCentre	kept	virtual ~CUndeadRisingCentre();		yes	proven
+00e0d800	G04_INSERT_11	CUndeadRisingCentre	kept	virtual ~CUndeadRisingCentre();		yes	proven
+00e0e2e0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e0e2e0	G01_RESLOT_02	CIsThingConscious	kept	virtual ~CIsThingConscious() { ... }			
+00e0e2e0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e0e2e0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e0e760	G04_INSERT_11	CQ_UndeadRisingScript	kept	virtual ~CQ_UndeadRisingScript();			
+00e0e7e0	G04_INSERT_11	CQ_WaspBossScript	kept	virtual ~CQ_WaspBossScript();			
+00e0e9f0	G04_INSERT_11	CQ_WaspBossScript	kept	virtual ~CQ_WaspBossScript();			
+00e0f400	G04_INSERT_11	CFleeingWoman	kept	virtual ~CFleeingWoman();		yes	proven
+00e0f4a0	G04_INSERT_11	CFleeingWoman	kept	virtual ~CFleeingWoman();		yes	proven
+00e0f4e0	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e0f4e0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e0f4e0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e0f7c0	G04_INSERT_11	CWaspHelper	kept	virtual ~CWaspHelper();		yes	proven
+00e0f860	G04_INSERT_11	CWaspHelper	kept	virtual ~CWaspHelper();		yes	proven
+00e109d0	G04_INSERT_11	CGratefulVillagerSpawn	kept	virtual ~CGratefulVillagerSpawn();		yes	proven
+00e10a70	G04_INSERT_11	CGratefulVillagerSpawn	kept	virtual ~CGratefulVillagerSpawn();		yes	proven
+00e10bf0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e10bf0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e10d70	G04_INSERT_11	CWaspChaseWoman	kept	virtual ~CWaspChaseWoman();		yes	proven
+00e10e10	G04_INSERT_11	CWaspChaseWoman	kept	virtual ~CWaspChaseWoman();		yes	proven
+00e11450	G03_PREDICATE	CCharString	kept	~CCharString();			
+00e11450	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e11450	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e11580	G04_INSERT_11	CWaspVictim	kept	virtual ~CWaspVictim();		yes	proven
+00e11620	G04_INSERT_11	CWaspVictim	kept	virtual ~CWaspVictim();		yes	proven
+00e11ad0	G04_INSERT_11	CQueenHornet	kept	virtual ~CQueenHornet();		yes	proven
+00e11b70	G04_INSERT_11	CQueenHornet	kept	virtual ~CQueenHornet();		yes	proven
+00e11cd0	G05_INSERT_NAMED_02	CHornetDrone	kept	virtual ~CHornetDrone();		yes	proven
+00e11d70	G05_INSERT_NAMED_02	CHornetDrone	kept	virtual ~CHornetDrone();		yes	proven
+00e11dc0	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e11dc0	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00e11dc0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e11dc0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00e11dc0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e12300	G04_INSERT_11	CWaspHelper	kept	virtual ~CWaspHelper();		yes	proven
+00e12330	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e12330	G01_RESLOT_02	CCountedPointer	kept	~CCountedPointer();			
+00e12330	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e12330	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e12330	G01_RESLOT_02	map	kept	~map();			
+00e12f20	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e12f20	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e12f20	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00e13c20	G04_INSERT_11	CQ_WhiteBalverineKnotholeGladeScript	kept	virtual ~CQ_WhiteBalverineKnotholeGladeScript();			
+00e13ee0	G04_INSERT_11	CQ_WhiteBalverineKnotholeGladeScript	kept	virtual ~CQ_WhiteBalverineKnotholeGladeScript();			
+00e15750	G04_INSERT_11	CWB_WhiteBalverine	kept	virtual ~CWB_WhiteBalverine();		yes	proven
+00e157f0	G04_INSERT_11	CWB_WhiteBalverine	kept	virtual ~CWB_WhiteBalverine();		yes	proven
+00e15800	G04_INSERT_11	CWB_WhiteBalverine	kept	virtual ~CWB_WhiteBalverine();		yes	proven
+00e16990	G04_INSERT_11	CWB_ScaredVillager	kept	virtual ~CWB_ScaredVillager();		yes	proven
+00e16a30	G04_INSERT_11	CWB_ScaredVillager	kept	virtual ~CWB_ScaredVillager();		yes	proven
+00e16a50	G04_INSERT_11	CWB_ScaredVillager	kept	virtual ~CWB_ScaredVillager();		yes	proven
+00e16b50	G04_INSERT_11	CWB_Villager	kept	virtual ~CWB_Villager();		yes	proven
+00e16bf0	G04_INSERT_11	CWB_Villager	kept	virtual ~CWB_Villager();		yes	proven
+00e16c10	G04_INSERT_11	CWB_Villager	kept	virtual ~CWB_Villager();		yes	proven
+00e16d10	G04_INSERT_11	CWB_Guard1	kept	virtual ~CWB_Guard1();		yes	proven
+00e16db0	G04_INSERT_11	CWB_Guard1	kept	virtual ~CWB_Guard1();		yes	proven
+00e16dd0	G04_INSERT_11	CWB_Guard1	kept	virtual ~CWB_Guard1();		yes	proven
+00e17230	G04_INSERT_11	CWB_Guard2	kept	virtual ~CWB_Guard2();		yes	proven
+00e172d0	G04_INSERT_11	CWB_Guard2	kept	virtual ~CWB_Guard2();		yes	proven
+00e172f0	G04_INSERT_11	CWB_Guard2	kept	virtual ~CWB_Guard2();		yes	proven
+00e17750	G04_INSERT_11	CKG_Chief	kept	virtual ~CKG_Chief();		yes	proven
+00e177f0	G04_INSERT_11	CKG_Chief	kept	virtual ~CKG_Chief();		yes	proven
+00e17810	G04_INSERT_11	CKG_Chief	kept	virtual ~CKG_Chief();		yes	proven
+00e183b0	G04_INSERT_11	CQ_WhiteBalverineKnotholeGladeScript	kept	virtual ~CQ_WhiteBalverineKnotholeGladeScript();			
+00e18440	G04_INSERT_11	CQ_WhiteBalverineWWScript	kept	virtual ~CQ_WhiteBalverineWWScript();			
+00e190a0	G04_INSERT_11	CWBWW_WhiteBalverine	kept	virtual ~CWBWW_WhiteBalverine();		yes	proven
+00e19140	G04_INSERT_11	CWBWW_WhiteBalverine	kept	virtual ~CWBWW_WhiteBalverine();		yes	proven
+00e19190	G04_INSERT_11	CWBWW_WhiteBalverine	kept	virtual ~CWBWW_WhiteBalverine();		yes	proven
+00e191e0	G04_INSERT_11	CWBWW_SoldierBalverine	kept	virtual ~CWBWW_SoldierBalverine();		yes	proven
+00e19280	G04_INSERT_11	CWBWW_SoldierBalverine	kept	virtual ~CWBWW_SoldierBalverine();		yes	proven
+00e192e0	G04_INSERT_11	CKG_Chief	kept	virtual ~CKG_Chief();		yes	proven
+00e19380	G04_INSERT_11	CKG_Chief	kept	virtual ~CKG_Chief();		yes	proven
+00e1a770	G04_INSERT_11	CQ_WhiteBalverineWWScript	kept	virtual ~CQ_WhiteBalverineWWScript();			
+00e1a800	G04_INSERT_11	CQ_WizardBattleScript	kept	virtual ~CQ_WizardBattleScript();			
+00e1ae50	G04_INSERT_12	CChasingScreamer	kept	virtual ~CChasingScreamer();		yes	proven
+00e1aef0	G04_INSERT_12	CChasingScreamer	kept	virtual ~CChasingScreamer();		yes	proven
+00e1af30	G03_PREDICATE	CCharString	kept	~CCharString();			
+00e1af30	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e1b100	G04_INSERT_12	CHKC_VillagerScreamer	kept	virtual ~CHKC_VillagerScreamer();		yes	proven
+00e1b1a0	G04_INSERT_12	CHKC_VillagerScreamer	kept	virtual ~CHKC_VillagerScreamer();		yes	proven
+00e1b1c0	G04_INSERT_12	CHKC_VillagerScreamer	kept	virtual ~CHKC_VillagerScreamer();		yes	proven
+00e1b1f0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e1b1f0	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e1b1f0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e1b1f0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00e1b1f0	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00e1b1f0	G01_RESLOT_02	CScriptGameResourceObjectMovieFull	kept	~CScriptGameResourceObjectMovieFull();			
+00e1b660	G04_INSERT_12	CHKC_ScreamerPoint	kept	virtual ~CHKC_ScreamerPoint();		yes	proven
+00e1b700	G04_INSERT_12	CHKC_ScreamerPoint	kept	virtual ~CHKC_ScreamerPoint();		yes	proven
+00e1b720	G04_INSERT_12	CHKC_ScreamerPoint	kept	virtual ~CHKC_ScreamerPoint();		yes	proven
+00e1b750	G03_PREDICATE	CCharString	kept	~CCharString();			
+00e1b750	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive() { ... }			
+00e1b950	G04_INSERT_12	CHKC_Maze	kept	virtual ~CHKC_Maze();		yes	proven
+00e1b9f0	G04_INSERT_12	CHKC_Maze	kept	virtual ~CHKC_Maze();		yes	proven
+00e1ba10	G04_INSERT_12	CHKC_Maze	kept	virtual ~CHKC_Maze();		yes	proven
+00e1ba60	G04_INSERT_12	CEndGameBarrier	kept	virtual ~CEndGameBarrier();		yes	proven
+00e1bb00	G04_INSERT_12	CEndGameBarrier	kept	virtual ~CEndGameBarrier();		yes	proven
+00e1bb80	G05_INSERT_NAMED_02	CInitialScreamerPoint	kept	virtual ~CInitialScreamerPoint();		yes	proven
+00e1bc20	G05_INSERT_NAMED_02	CInitialScreamerPoint	kept	virtual ~CInitialScreamerPoint();		yes	proven
+00e1bc40	G05_INSERT_NAMED_02	CInitialScreamerPoint	kept	virtual ~CInitialScreamerPoint();		yes	proven
+00e1c580	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e1c580	G01_RESLOT_02	CWideString	kept	~CWideString();			
+00e1c580	G01_RESLOT_02	CScriptThing	kept	~CScriptThing() { ... }			
+00e1c580	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e1cd40	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e1cd40	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00e1cfd0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e1cfd0	G01_RESLOT_01	CWideString	kept	~CWideString();			
+00e1cfd0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00e1e880	G04_INSERT_12	CM_BanditTrigger	kept	virtual ~CM_BanditTrigger();		yes	proven
+00e205d0	G04_INSERT_12	CM_BanditTrigger	kept	virtual ~CM_BanditTrigger();		yes	proven
+00e245a0	G03_PREDICATE	CPredicate_And	kept	virtual ~CPredicate_And() { ... }			
+00e24dd0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e259b0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e259d0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e25c70	G04_INSERT_12	CMazeAtTavern	kept	virtual ~CMazeAtTavern();		yes	proven
+00e25d10	G04_INSERT_12	CMazeAtTavern	kept	virtual ~CMazeAtTavern();		yes	proven
+00e25f40	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e267c0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e267e0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e26af0	G04_INSERT_12	CMazeAtTavern	kept	virtual ~CMazeAtTavern();		yes	proven
+00e27820	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e27840	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e27bb0	G04_INSERT_12	CGTDI_Maze	kept	virtual ~CGTDI_Maze();		yes	proven
+00e27c50	G04_INSERT_12	CGTDI_Maze	kept	virtual ~CGTDI_Maze();		yes	proven
+00e27c80	G04_INSERT_12	CGTDI_Maze	kept	virtual ~CGTDI_Maze();		yes	proven
+00e27e60	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e28ce0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e28d00	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e295e0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e295e0	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e295e0	G01_RESLOT_02	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00e295e0	G01_RESLOT_02	_Rb_tree	kept	~_Rb_tree() { ... }			
+00e299d0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e2a020	G04_INSERT_12	CScytheNearOracle	kept	virtual ~CScytheNearOracle();		yes	proven
+00e2a0c0	G04_INSERT_12	CScytheNearOracle	kept	virtual ~CScytheNearOracle();		yes	proven
+00e2a320	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e2a320	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e2a320	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e2a320	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e2a320	G01_RESLOT_02	CResourcePImp	kept	~CResourcePImp();			
+00e2a320	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	~CScriptGameResourceObjectScriptedThingBase();			
+00e2a900	G09_HELD_B	CCharString	kept	~CCharString();			
+00e2a900	G09_HELD_B	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e2a900	G09_HELD_B	CMovieImpPointer	kept	~CMovieImpPointer();			
+00e2bb60	G04_INSERT_12	CAS_Ambusher	kept	virtual ~CAS_Ambusher();		yes	proven
+00e2bc90	G04_INSERT_12	CAS_Trickster	kept	virtual ~CAS_Trickster();		yes	proven
+00e2bec0	G04_INSERT_12	CAS_Buddy	kept	virtual ~CAS_Buddy();		yes	proven
+00e334c0	G04_INSERT_12	CAC_HighScorePost	kept	virtual ~CAC_HighScorePost();		yes	proven
+00e33580	G04_INSERT_12	CAC_HighScorePost	kept	virtual ~CAC_HighScorePost();		yes	proven
+00e335b0	G05_INSERT_NAMED_02	CAC_Owner	kept	virtual ~CAC_Owner();		yes	proven
+00e33800	G04_INSERT_12	CM_AC_DummyStatic	kept	virtual ~CM_AC_DummyStatic();		yes	proven
+00e33a20	G04_INSERT_12	CM_AC_DummyMoving	kept	virtual ~CM_AC_DummyMoving();		yes	proven
+00e33bc0	G04_INSERT_12	CAC_DummyStatic	kept	virtual ~CAC_DummyStatic();		yes	proven
+00e33d30	G04_INSERT_12	CAC_DummyMoving	kept	virtual ~CAC_DummyMoving();		yes	proven
+00e376d0	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e376d0	G04_INSERT_12	CCharString	kept	~CCharString();			
+00e376d0	G04_INSERT_12	CV_AssassinAttacksScript	kept	virtual ~CV_AssassinAttacksScript();			
+00e37d50	G04_INSERT_12	CCharString	kept	~CCharString();			
+00e37d50	G04_INSERT_12	CM_AssassinTrigger	kept	virtual ~CM_AssassinTrigger();		yes	proven
+00e37e10	G04_INSERT_12	CCharString	kept	~CCharString();			
+00e382c0	G04_INSERT_12	CAttackingAssassin	kept	virtual ~CAttackingAssassin();		yes	proven
+00e38370	G04_INSERT_12	CAttackingAssassin	kept	virtual ~CAttackingAssassin();		yes	proven
+00e383a0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e385d0	G04_INSERT_12	CChestHidingAssassin	kept	virtual ~CChestHidingAssassin();		yes	proven
+00e388f0	G04_INSERT_12	CAssassinChest	kept	virtual ~CAssassinChest();		yes	proven
+00e389b0	G04_INSERT_12	CAssassinChest	kept	virtual ~CAssassinChest();		yes	proven
+00e39880	G04_INSERT_12	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e39880	G04_INSERT_12	CCharString	kept	~CCharString();			
+00e39880	G04_INSERT_12	CV_AssassinAttacksScript	kept	virtual ~CV_AssassinAttacksScript();			
+00e398a0	G04_INSERT_12	vector	kept	~vector() { ... }			
+00e398f0	G04_INSERT_12	CV_BordelloScript	kept	virtual ~CV_BordelloScript();			
+00e3aab0	G04_INSERT_12	CMadame	kept	virtual ~CMadame();		yes	proven
+00e3ab90	G04_INSERT_13	CCharString	kept	~CCharString();			
+00e3ab90	G04_INSERT_13	CBordelloLady	kept	virtual ~CBordelloLady();		yes	proven
+00e3ac40	G04_INSERT_13	CCharString	kept	~CCharString();			
+00e3ae60	G04_INSERT_13	CBordelloGuard	kept	virtual ~CBordelloGuard();		yes	proven
+00e3af90	G04_INSERT_13	CMagicman	kept	virtual ~CMagicman();		yes	proven
+00e3b0f0	G04_INSERT_13	CBordelloClient	kept	virtual ~CBordelloClient();		yes	proven
+00e3ba50	G04_INSERT_13	CMadame	kept	virtual ~CMadame();		yes	proven
+00e3ba80	G04_INSERT_13	CCharString	kept	~CCharString();			
+00e3ba80	G04_INSERT_13	CBordelloLady	kept	virtual ~CBordelloLady();		yes	proven
+00e3bad0	G04_INSERT_13	CMagicman	kept	virtual ~CMagicman();		yes	proven
+00e3e720	G09_HELD_B	CCharString	kept	~CCharString();			
+00e46a30	G06_FILL	CV_BordelloScript	ADDED	virtual ~CV_BordelloScript();			
+00e46a30	G06_FILL	CV_BordelloScript	REMOVED	virtual ~CV_BordelloScript();			
+00e46a50	G04_INSERT_13	CCharString	kept	~CCharString();			
+00e46a50	G04_INSERT_13	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00e46a50	G04_INSERT_13	_Rb_tree	kept	~_Rb_tree() { ... }			
+00e46bd0	G04_INSERT_13	CV_BanditCampPathScript	kept	virtual ~CV_BanditCampPathScript();			
+00e47500	G04_INSERT_13	CBCP_Bandit	kept	virtual ~CBCP_Bandit();		yes	proven
+00e475a0	G04_INSERT_13	CBCP_Bandit	kept	virtual ~CBCP_Bandit();		yes	proven
+00e475d0	G04_INSERT_13	CBCP_Bandit	kept	virtual ~CBCP_Bandit();		yes	proven
+00e477d0	G06_FILL	CV_BanditCampPathScript	ADDED	virtual ~CV_BanditCampPathScript();			
+00e477d0	G06_FILL	CV_BanditCampPathScript	REMOVED	virtual ~CV_BanditCampPathScript();			
+00e477f0	G04_INSERT_13	_Vector_base	kept	~_Vector_base() { ... }			
+00e477f0	G04_INSERT_13	vector	kept	~vector() { ... }			
+00e478a0	G04_INSERT_13	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e48950	G04_INSERT_13	CM_TollBandit	kept	virtual ~CM_TollBandit();		yes	proven
+00e48b40	G04_INSERT_13	CTollBandit	kept	virtual ~CTollBandit();		yes	proven
+00e48d00	G04_INSERT_13	CM_TauntingBandit	kept	virtual ~CM_TauntingBandit();		yes	proven
+00e48de0	G04_INSERT_13	CTauntingBandit	kept	virtual ~CTauntingBandit();		yes	proven
+00e49850	G04_INSERT_13	CBlockingBandit	kept	virtual ~CBlockingBandit();		yes	proven
+00e49980	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e49980	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e49980	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e49980	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e49f10	G05_INSERT_NAMED_02	CReluctantTrader	kept	virtual ~CReluctantTrader();		yes	proven
+00e4a190	G05_INSERT_NAMED_02	CSafeTrader	kept	virtual ~CSafeTrader();		yes	proven
+00e4a280	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e4a660	G04_INSERT_13	CM_BanditLeader	kept	virtual ~CM_BanditLeader();		yes	proven
+00e4a890	G05_INSERT_NAMED_02	CBanditLeader	kept	virtual ~CBanditLeader();		yes	proven
+00e4af50	G04_INSERT_13	CGuildSealWarning	kept	virtual ~CGuildSealWarning();		yes	proven
+00e4b400	G04_INSERT_13	CTollBandit	kept	virtual ~CTollBandit();		yes	proven
+00e4f590	G04_INSERT_13	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e503d0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e503d0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00e507e0	G04_INSERT_13	CBB_BeardyBaldyMan	kept	virtual ~CBB_BeardyBaldyMan();		yes	proven
+00e50880	G04_INSERT_13	CBB_BeardyBaldyMan	kept	virtual ~CBB_BeardyBaldyMan();		yes	proven
+00e508d0	G04_INSERT_13	CBB_BeardyBaldyMan	kept	virtual ~CBB_BeardyBaldyMan();		yes	proven
+00e508e0	G04_INSERT_13	CBB_BeardyBaldyMan	kept	virtual ~CBB_BeardyBaldyMan();		yes	proven
+00e54580	G04_INSERT_13	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e54580	G04_INSERT_13	CBS_Teacher	kept	virtual ~CBS_Teacher();		yes	proven
+00e54620	G04_INSERT_13	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e54620	G04_INSERT_13	CBS_Teacher	kept	virtual ~CBS_Teacher();		yes	proven
+00e546a0	G04_INSERT_13	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e566f0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00e57aa0	G05_INSERT_NAMED_02	_Vector_base	kept	~_Vector_base() { ... }			
+00e57aa0	G05_INSERT_NAMED_02	vector	kept	~vector() { ... }			
+00e57aa0	G05_INSERT_NAMED_02	CCharString	kept	~CCharString();			
+00e57aa0	G05_INSERT_NAMED_02	CConversation	kept	virtual ~CConversation();			
+00e58c60	G04_INSERT_13	CLookoutPointBeggar	kept	virtual ~CLookoutPointBeggar();		yes	proven
+00e58d00	G04_INSERT_13	CLookoutPointBeggar	kept	virtual ~CLookoutPointBeggar();		yes	proven
+00e5dde0	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00e5f2b0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00e5f2b0	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive() { ... }			
+00e5f2b0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e5f6b0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e5f6b0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00e5f6b0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e5f8f0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00e5f8f0	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive();			
+00e5f8f0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e5f8f0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e62760	G06_FILL	CV_BodyGuardScript	ADDED	virtual ~CV_BodyGuardScript();			
+00e62760	G06_FILL	CV_BodyGuardScript	REMOVED	virtual ~CV_BodyGuardScript();			
+00e62780	G04_INSERT_13	_Vector_base	kept	~_Vector_base() { ... }			
+00e62780	G04_INSERT_13	vector	kept	~vector() { ... }			
+00e634b0	G04_INSERT_13	CChickenMaster	kept	virtual ~CChickenMaster();		yes	proven
+00e63550	G04_INSERT_13	CChickenMaster	kept	virtual ~CChickenMaster();		yes	proven
+00e63660	G04_INSERT_13	CSpectator	kept	virtual ~CSpectator();		yes	proven
+00e68b20	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e68b20	G01_RESLOT_02	CBaseObject	kept	virtual ~CBaseObject();			
+00e68b20	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e68b20	G01_RESLOT_02	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00e68b20	G01_RESLOT_02	_Rb_tree	kept	~_Rb_tree() { ... }			
+00e68e90	G06_FILL	CV_ChickenKickingScript	ADDED	virtual ~CV_ChickenKickingScript();			
+00e68e90	G06_FILL	CV_ChickenKickingScript	REMOVED	virtual ~CV_ChickenKickingScript();			
+00e68eb0	G04_INSERT_13	CCharString	kept	~CCharString();			
+00e68eb0	G04_INSERT_13	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00e68eb0	G04_INSERT_13	_Rb_tree	kept	~_Rb_tree() { ... }			
+00e68f70	G04_INSERT_13	CV_ChapelOfEvilScript	kept	virtual ~CV_ChapelOfEvilScript();		yes	proven
+00e6a500	G04_INSERT_13	CCOE_AcolyteEvil	kept	virtual ~CCOE_AcolyteEvil();		yes	proven
+00e6a5a0	G04_INSERT_13	CCOE_AcolyteEvil	kept	virtual ~CCOE_AcolyteEvil();		yes	proven
+00e6a5b0	G04_INSERT_13	CCOE_AcolyteEvil	kept	virtual ~CCOE_AcolyteEvil();		yes	proven
+00e6a5c0	G04_INSERT_13	CCOE_AcolyteEvil	kept	virtual ~CCOE_AcolyteEvil();		yes	proven
+00e6a600	G04_INSERT_13	CCOE_Victim	kept	virtual ~CCOE_Victim();		yes	proven
+00e6a6a0	G04_INSERT_13	CCOE_Victim	kept	virtual ~CCOE_Victim();		yes	proven
+00e6a6e0	G04_INSERT_13	CCOE_AltarEvil	kept	virtual ~CCOE_AltarEvil();		yes	proven
+00e6a780	G04_INSERT_13	CCOE_AltarEvil	kept	virtual ~CCOE_AltarEvil();		yes	proven
+00e6af20	G03_PREDICATE	CCharString	kept	~CCharString();			
+00e6af20	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e6e230	G04_INSERT_13	CV_ChapelOfEvilScript	kept	virtual ~CV_ChapelOfEvilScript();			
+00e6ea30	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e6ea30	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e6ea30	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00e6ea30	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00e6f1c0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e6f1c0	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e6f1c0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e6f710	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e6f710	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e71450	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e71450	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e71980	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e71980	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e71980	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e71980	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00e71980	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00e73410	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e73410	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e73410	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e73930	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e73930	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e73930	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e76360	G04_INSERT_13	CEM_SuspiciousVillager	kept	virtual ~CEM_SuspiciousVillager();		yes	proven
+00e76400	G04_INSERT_13	CEM_SuspiciousVillager	kept	virtual ~CEM_SuspiciousVillager();		yes	proven
+00e76470	G04_INSERT_13	CEM_Sheriff	kept	virtual ~CEM_Sheriff();		yes	proven
+00e76510	G04_INSERT_13	CEM_Sheriff	kept	virtual ~CEM_Sheriff();		yes	proven
+00e765d0	G04_INSERT_13	CEM_Rhodri	kept	virtual ~CEM_Rhodri();		yes	proven
+00e76670	G04_INSERT_14	CEM_Rhodri	kept	virtual ~CEM_Rhodri();		yes	proven
+00e77690	G04_INSERT_14	CEM_SuspiciousVillager	kept	virtual ~CEM_SuspiciousVillager();		yes	proven
+00e776c0	G04_INSERT_14	CEM_Sheriff	kept	virtual ~CEM_Sheriff();		yes	proven
+00e7b2c0	G06_FILL	CV_ExposeMayorScript	ADDED	virtual ~CV_ExposeMayorScript();			
+00e7b2c0	G06_FILL	CV_ExposeMayorScript	REMOVED	virtual ~CV_ExposeMayorScript();			
+00e7b2e0	G04_INSERT_14	CCharString	kept	~CCharString();			
+00e7b3f0	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e7b7b0	G04_INSERT_14	CFisherman	kept	virtual ~CFisherman();		yes	proven
+00e7b850	G04_INSERT_14	CFisherman	kept	virtual ~CFisherman();		yes	proven
+00e7b890	G04_INSERT_14	CM_FishermanWaspSpawn	kept	virtual ~CM_FishermanWaspSpawn();		yes	proven
+00e7b930	G04_INSERT_14	CM_FishermanWaspSpawn	kept	virtual ~CM_FishermanWaspSpawn();		yes	proven
+00e7ba40	G05_INSERT_NAMED_02	CFishermanWasp	kept	virtual ~CFishermanWasp();		yes	proven
+00e7bae0	G05_INSERT_NAMED_02	CFishermanWasp	kept	virtual ~CFishermanWasp();		yes	proven
+00e7bb30	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e7bbe0	G04_INSERT_14	CFishermanBulletinBoard	kept	virtual ~CFishermanBulletinBoard();		yes	proven
+00e7bc80	G04_INSERT_14	CFishermanBulletinBoard	kept	virtual ~CFishermanBulletinBoard();		yes	proven
+00e7e0f0	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e7e110	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e7e110	G04_INSERT_14	CCharString	kept	~CCharString();			
+00e7e110	G04_INSERT_14	CV_FishingCompetitionScript	kept	virtual ~CV_FishingCompetitionScript();			
+00e7e640	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e7e640	G01_RESLOT_02	CScriptThing	kept	~CScriptThing() { ... }			
+00e7e640	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00e7e640	G01_RESLOT_02	CScriptGameResourceObjectMovieFull	kept	~CScriptGameResourceObjectMovieFull();			
+00e7ef70	G01_RESLOT_02	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00e7ef70	G01_RESLOT_02	CFishCompOrganiser	ADDED	virtual ~CFishCompOrganiser();			
+00e7f7f0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e81eb0	G04_INSERT_14	CV_FishingCompetitionScript	kept	virtual ~CV_FishingCompetitionScript();			
+00e81f10	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e81f10	G04_INSERT_14	CCharString	kept	~CCharString();			
+00e81f10	G04_INSERT_14	CV_FishingCompetitionScript	kept	virtual ~CV_FishingCompetitionScript();			
+00e82870	G05_INSERT_NAMED_02	CFisticuffsClubRing	kept	virtual ~CFisticuffsClubRing();		yes	proven
+00e82910	G05_INSERT_NAMED_02	CFisticuffsClubRing	kept	virtual ~CFisticuffsClubRing();		yes	proven
+00e82950	G03_PREDICATE	CBase	kept	virtual ~CBase();			
+00e82950	G03_PREDICATE	CScriptThing	kept	~CScriptThing();			
+00e82950	G03_PREDICATE	CScriptThingCopy	kept	~CScriptThingCopy();			
+00e82950	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e83570	G04_INSERT_14	CCharString	kept	~CCharString();			
+00e83570	G04_INSERT_14	CTyler	kept	virtual ~CTyler();		yes	proven
+00e836c0	G04_INSERT_14	CCharString	kept	~CCharString();			
+00e83780	G05_INSERT_NAMED_02	CRingFighter	kept	virtual ~CRingFighter();		yes	proven
+00e83820	G05_INSERT_NAMED_02	CRingFighter	kept	virtual ~CRingFighter();		yes	proven
+00e83920	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00e83920	G06_FILL	CFisticuffsMember	ADDED	virtual ~CFisticuffsMember();			
+00e83a20	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e83a20	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00e83a20	G01_RESLOT_01	CScriptThing	kept	~CScriptThing();			
+00e83a20	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e8b730	G06_FILL	CV_FisticuffsClubScript	ADDED	virtual ~CV_FisticuffsClubScript();			
+00e8b730	G06_FILL	CV_FisticuffsClubScript	REMOVED	virtual ~CV_FisticuffsClubScript();			
+00e8b750	G04_INSERT_14	CCharString	kept	~CCharString();			
+00e8b850	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e8bd30	G04_INSERT_14	CGhostGrannyNecklace	kept	virtual ~CGhostGrannyNecklace();		yes	proven
+00e8be10	G04_INSERT_14	CGhostGrannyDaughterInLaw	kept	virtual ~CGhostGrannyDaughterInLaw();		yes	proven
+00e8ca60	G04_INSERT_14	CGhostGrannySon	kept	virtual ~CGhostGrannySon();		yes	proven
+00e90730	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e90750	G04_INSERT_14	CV_GuildMasterScript	kept	virtual ~CV_GuildMasterScript();		yes	proven
+00e908d0	G04_INSERT_14	CGuildMasterGameFlow	kept	virtual ~CGuildMasterGameFlow();		yes	proven
+00e90970	G04_INSERT_14	CGuildMasterGameFlow	kept	virtual ~CGuildMasterGameFlow();		yes	proven
+00e92900	G04_INSERT_14	CV_GuildMasterScript	kept	virtual ~CV_GuildMasterScript();			
+00e92970	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e92f70	G05_INSERT_NAMED_02	CCharString	kept	~CCharString();			
+00e92f70	G05_INSERT_NAMED_02	CM_HiddenBooty	kept	virtual ~CM_HiddenBooty();		yes	proven
+00e93050	G05_INSERT_NAMED_02	CCharString	kept	~CCharString();			
+00e93d30	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e96e30	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e96fb0	G04_INSERT_14	CBS_Teacher	kept	virtual ~CBS_Teacher();		yes	proven
+00e97050	G04_INSERT_14	CBS_Teacher	kept	virtual ~CBS_Teacher();		yes	proven
+00e98610	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e98680	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e986a0	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e996b0	G04_INSERT_14	CThunder	kept	virtual ~CThunder();		yes	proven
+00e99750	G04_INSERT_14	CThunder	kept	virtual ~CThunder();		yes	proven
+00e997b0	G04_INSERT_14	CThunder	kept	virtual ~CThunder();		yes	proven
+00e997e0	G04_INSERT_14	CSpectator	kept	virtual ~CSpectator();		yes	proven
+00e99880	G04_INSERT_14	CSpectator	kept	virtual ~CSpectator();		yes	proven
+00e998c0	G04_INSERT_14	CSpectator	kept	virtual ~CSpectator();		yes	proven
+00e998f0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e998f0	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00e998f0	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00e998f0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e998f0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e9a5c0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00e9a5c0	G03_PREDICATE	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00e9a5c0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00e9aeb0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e9aeb0	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00e9bbc0	G01_RESLOT_02	CBaseObject	ADDED	virtual ~CBaseObject();			
+00e9bbc0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00e9bbc0	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00e9bbc0	G01_RESLOT_02	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00e9bbc0	G01_RESLOT_02	_Rb_tree	kept	~_Rb_tree() { ... }			
+00e9bbc0	G01_RESLOT_02	CBaseObject	REMOVED	virtual ~CBaseObject();			
+00e9c340	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00e9cee0	G04_INSERT_14	CTrophiesIntroWatcher	kept	virtual ~CTrophiesIntroWatcher();		yes	proven
+00e9cf80	G04_INSERT_14	CTrophiesIntroWatcher	kept	virtual ~CTrophiesIntroWatcher();		yes	proven
+00e9d700	G04_INSERT_14	CTrophiesBriarTrophy	kept	virtual ~CTrophiesBriarTrophy();		yes	proven
+00e9d7a0	G04_INSERT_14	CTrophiesBriarTrophy	kept	virtual ~CTrophiesBriarTrophy();		yes	proven
+00e9d7d0	G04_INSERT_14	CTrophiesBriarTrophy	kept	virtual ~CTrophiesBriarTrophy();		yes	proven
+00e9d800	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00e9d800	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00e9d9d0	G04_INSERT_14	CBriarRose	kept	virtual ~CBriarRose();		yes	proven
+00e9da70	G04_INSERT_14	CBriarRose	kept	virtual ~CBriarRose();		yes	proven
+00e9da80	G04_INSERT_14	CBriarRose	kept	virtual ~CBriarRose();		yes	proven
+00e9fbd0	G04_INSERT_14	CV_KnotholeGladeGatesScript	kept	virtual ~CV_KnotholeGladeGatesScript();			
+00e9ff70	G04_INSERT_14	CKGG_VillagerOutside	kept	virtual ~CKGG_VillagerOutside();		yes	proven
+00ea0010	G04_INSERT_14	CKGG_VillagerOutside	kept	virtual ~CKGG_VillagerOutside();		yes	proven
+00ea0020	G04_INSERT_14	CKGG_VillagerOutside	kept	virtual ~CKGG_VillagerOutside();		yes	proven
+00ea0060	G04_INSERT_14	CKGG_VillagerOutside	kept	virtual ~CKGG_VillagerOutside();		yes	proven
+00ea09f0	G05_INSERT_NAMED_02	CKGG_SurpriseBalverine	kept	virtual ~CKGG_SurpriseBalverine();		yes	proven
+00ea0a90	G05_INSERT_NAMED_02	CKGG_SurpriseBalverine	kept	virtual ~CKGG_SurpriseBalverine();		yes	proven
+00ea2c60	G04_INSERT_14	CV_KnotholeGladeGatesScript	kept	virtual ~CV_KnotholeGladeGatesScript();			
+00ea2cf0	G04_INSERT_14	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ea34f0	G04_INSERT_14	CLostTraderTrader	kept	virtual ~CLostTraderTrader();		yes	proven
+00ea5150	G04_INSERT_14	CLostTraderBanditSpawn	kept	virtual ~CLostTraderBanditSpawn();		yes	proven
+00ea5960	G04_INSERT_14	CLostTraderTrader	kept	virtual ~CLostTraderTrader();		yes	proven
+00ea7680	G04_INSERT_15	CV_LostTraderScript	kept	virtual ~CV_LostTraderScript();			
+00ea76c0	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ea76e0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00ea7990	G04_INSERT_15	CEmptyGrave	kept	virtual ~CEmptyGrave();		yes	proven
+00ea7a30	G04_INSERT_15	CEmptyGrave	kept	virtual ~CEmptyGrave();		yes	proven
+00ea7a60	G05_INSERT_NAMED_02	CHistoryBookcase	kept	virtual ~CHistoryBookcase();		yes	proven
+00ea7b00	G05_INSERT_NAMED_02	CHistoryBookcase	kept	virtual ~CHistoryBookcase();		yes	proven
+00ea8130	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00ea8130	G01_RESLOT_01	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ea8130	G01_RESLOT_01	CScriptGameResourceObjectMovieBase	kept	virtual ~CScriptGameResourceObjectMovieBase();			
+00ea8e50	G04_INSERT_15	CMurderTwistLeader	kept	virtual ~CMurderTwistLeader();		yes	proven
+00eaae40	G04_INSERT_15	CMurderTwistBrotherYounger	kept	virtual ~CMurderTwistBrotherYounger();		yes	proven
+00eaaf10	G04_INSERT_15	CMurderTwistBrother	kept	virtual ~CMurderTwistBrother();		yes	proven
+00eaba10	G04_INSERT_15	CMurderTwistBrotherOlder	kept	virtual ~CMurderTwistBrotherOlder();		yes	proven
+00eac4e0	G04_INSERT_15	CMurderTwistBrotherFriend	kept	virtual ~CMurderTwistBrotherFriend();		yes	proven
+00eacde0	G04_INSERT_15	CMurderTwistBrotherOlderFriend	kept	virtual ~CMurderTwistBrotherOlderFriend();		yes	proven
+00ead730	G04_INSERT_15	CMurderTwistBuriedGem	kept	virtual ~CMurderTwistBuriedGem();		yes	proven
+00ead800	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00eae910	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00eae910	G01_RESLOT_01	CV_MurderTwistFinalScript	kept	virtual ~CV_MurderTwistFinalScript();			
+00eaed90	G01_RESLOT_02	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00eb3c60	G05_INSERT_NAMED_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb3c60	G05_INSERT_NAMED_02	CMurderTwistAssassin	kept	virtual ~CMurderTwistAssassin();		yes	proven
+00eb3d00	G05_INSERT_NAMED_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb3d00	G05_INSERT_NAMED_02	CMurderTwistAssassin	kept	virtual ~CMurderTwistAssassin();		yes	proven
+00eb5450	G04_INSERT_15	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb5450	G04_INSERT_15	CMurderTwistAssassinGuard	kept	virtual ~CMurderTwistAssassinGuard();		yes	proven
+00eb54f0	G04_INSERT_15	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb54f0	G04_INSERT_15	CMurderTwistAssassinGuard	kept	virtual ~CMurderTwistAssassinGuard();		yes	proven
+00eb6310	G05_INSERT_NAMED_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb6340	G04_INSERT_15	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb69d0	G04_INSERT_15	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eb69d0	G04_INSERT_15	CMurderTwistAssassinGuard	kept	virtual ~CMurderTwistAssassinGuard();		yes	proven
+00eb6a90	G06_FILL	CV_MurderTwistFinalScript	ADDED	virtual ~CV_MurderTwistFinalScript();			
+00eb6a90	G06_FILL	CV_MurderTwistFinalScript	REMOVED	virtual ~CV_MurderTwistFinalScript();			
+00eb6ab0	G04_INSERT_15	_Vector_base	kept	~_Vector_base() { ... }			
+00eb6ab0	G04_INSERT_15	vector	kept	~vector() { ... }			
+00eb6b90	G04_INSERT_15	CV_MayorsInvitationScript	kept	virtual ~CV_MayorsInvitationScript();			
+00eb75f0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00eb75f0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00eb78b0	G05_INSERT_NAMED_02	CLadyGrey	kept	virtual ~CLadyGrey();		yes	proven
+00eb7950	G05_INSERT_NAMED_02	CLadyGrey	kept	virtual ~CLadyGrey();		yes	proven
+00eb79f0	G04_INSERT_15	CWiseVillager	kept	virtual ~CWiseVillager();		yes	proven
+00eb7a90	G04_INSERT_15	CWiseVillager	kept	virtual ~CWiseVillager();		yes	proven
+00eb8810	G04_INSERT_15	CMI_InfoKeeper	kept	virtual ~CMI_InfoKeeper();		yes	proven
+00eb88b0	G04_INSERT_15	CMI_InfoKeeper	kept	virtual ~CMI_InfoKeeper();		yes	proven
+00eb88d0	G04_INSERT_15	CMI_InfoKeeper	kept	virtual ~CMI_InfoKeeper();		yes	proven
+00eb9950	G04_INSERT_15	CMI_InfoKeeper	kept	virtual ~CMI_InfoKeeper();		yes	proven
+00ebcc10	G04_INSERT_15	CV_MayorsInvitationScript	kept	virtual ~CV_MayorsInvitationScript();			
+00ebce80	G04_INSERT_15	CVO_OracleMarker	kept	virtual ~CVO_OracleMarker();		yes	proven
+00ebcf20	G04_INSERT_15	CVO_OracleMarker	kept	virtual ~CVO_OracleMarker();		yes	proven
+00ebe540	G04_INSERT_15	CVO_Woman	kept	virtual ~CVO_Woman();		yes	proven
+00ebe5e0	G04_INSERT_15	CVO_Woman	kept	virtual ~CVO_Woman();		yes	proven
+00ebee90	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ebfb00	G05_INSERT_NAMED_02	CSecretWhisperingMan	kept	virtual ~CSecretWhisperingMan();		yes	proven
+00ec0900	G04_INSERT_15	CPW_NecklaceDiggingSpot	kept	virtual ~CPW_NecklaceDiggingSpot();		yes	proven
+00ec0a50	G04_INSERT_15	CSecretWhisperingFriend	kept	virtual ~CSecretWhisperingFriend();		yes	proven
+00ec0ba0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ec0ba0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ec11f0	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ec13f0	G04_INSERT_15	CPAAWB_Villager	kept	virtual ~CPAAWB_Villager();		yes	proven
+00ec1490	G04_INSERT_15	CPAAWB_Villager	kept	virtual ~CPAAWB_Villager();		yes	proven
+00ec14e0	G04_INSERT_15	CPAAWB_Guard	kept	virtual ~CPAAWB_Guard();		yes	proven
+00ec1580	G04_INSERT_15	CPAAWB_Guard	kept	virtual ~CPAAWB_Guard();		yes	proven
+00ec17e0	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ec1840	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ec1b70	G04_INSERT_15	CRandomPopulationCreature	kept	virtual ~CRandomPopulationCreature();		yes	proven
+00ec1c10	G04_INSERT_15	CRandomPopulationCreature	kept	virtual ~CRandomPopulationCreature();		yes	proven
+00ec1ef0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ec1ef0	G01_RESLOT_02	CScriptThing	kept	~CScriptThing() { ... }			
+00ec1ef0	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ec1ef0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ec1ef0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ec3bc0	G04_INSERT_15	CV_RandomPopulationSimScript	kept	virtual ~CV_RandomPopulationSimScript();			
+00ec3c00	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ec3c20	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ec41f0	G04_INSERT_15	CM_RTFERockTrollTrigger	kept	virtual ~CM_RTFERockTrollTrigger();		yes	proven
+00ec4290	G04_INSERT_15	CM_RTFERockTrollTrigger	kept	virtual ~CM_RTFERockTrollTrigger();		yes	proven
+00ec42b0	G04_INSERT_15	CM_RTFERockTrollTrigger	kept	virtual ~CM_RTFERockTrollTrigger();		yes	proven
+00ec42c0	G04_INSERT_15	CM_RTFERockTrollTrigger	kept	virtual ~CM_RTFERockTrollTrigger();		yes	proven
+00ec42f0	G03_PREDICATE	CScriptThing	kept	virtual ~CScriptThing();			
+00ec42f0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ec42f0	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ec4490	G04_INSERT_15	CRTFE_RockTroll	kept	virtual ~CRTFE_RockTroll();		yes	proven
+00ec4530	G04_INSERT_15	CRTFE_RockTroll	kept	virtual ~CRTFE_RockTroll();		yes	proven
+00ec4590	G04_INSERT_15	CRTFE_RockTroll	kept	virtual ~CRTFE_RockTroll();		yes	proven
+00ec45c0	G04_INSERT_15	CRTFE_Sparrow	kept	virtual ~CRTFE_Sparrow();		yes	proven
+00ec4660	G04_INSERT_15	CRTFE_Sparrow	kept	virtual ~CRTFE_Sparrow();		yes	proven
+00ec4680	G04_INSERT_15	CRTFE_Sparrow	kept	virtual ~CRTFE_Sparrow();		yes	proven
+00ec5010	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ec5010	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ec53a0	G04_INSERT_15	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ec53c0	G04_INSERT_15	CV_SickChildScript	kept	virtual ~CV_SickChildScript();		yes	proven
+00ec5bc0	G04_INSERT_15	CSickChildsMother	kept	virtual ~CSickChildsMother();		yes	proven
+00ec5cd0	G04_INSERT_15	CSickChild	kept	virtual ~CSickChild();		yes	proven
+00ec67b0	G04_INSERT_16	CSickChildsSister	kept	virtual ~CSickChildsSister();		yes	proven
+00ec7ff0	G05_INSERT_NAMED_02	CWitch	kept	virtual ~CWitch();		yes	proven
+00ec8160	G04_INSERT_16	CManInLove	kept	virtual ~CManInLove();		yes	proven
+00ec9c00	G04_INSERT_16	CMansLover	kept	virtual ~CMansLover();		yes	proven
+00ecafa0	G04_INSERT_16	CIngredientOwner	kept	virtual ~CIngredientOwner();		yes	proven
+00ecbc80	G04_INSERT_16	CTalkingTrader1	kept	virtual ~CTalkingTrader1();		yes	proven
+00ecd2d0	G04_INSERT_16	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ecd2d0	G04_INSERT_16	CWomanToAttract	kept	virtual ~CWomanToAttract();		yes	proven
+00ecd450	G04_INSERT_16	CSickChildFishingSpot	kept	virtual ~CSickChildFishingSpot();		yes	proven
+00ecd5d0	G04_INSERT_16	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ece460	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ece460	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00ece460	G01_RESLOT_02	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00ece460	G01_RESLOT_02	_Rb_tree	kept	~_Rb_tree() { ... }			
+00ed0e60	G04_INSERT_16	vector	kept	~vector() { ... }			
+00ed1420	G04_INSERT_16	CSingingStone	kept	virtual ~CSingingStone();		yes	proven
+00ed14c0	G04_INSERT_16	CSingingStone	kept	virtual ~CSingingStone();		yes	proven
+00ed14d0	G04_INSERT_16	CSingingStone	kept	virtual ~CSingingStone();		yes	proven
+00ed39d0	G04_INSERT_16	vector	kept	~vector() { ... }			
+00ed39f0	G04_INSERT_16	vector	kept	~vector() { ... }			
+00ed3a50	G04_INSERT_16	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ed40c0	G04_INSERT_16	CStatueMasterStatue	kept	virtual ~CStatueMasterStatue();		yes	proven
+00ed4160	G04_INSERT_16	CStatueMasterStatue	kept	virtual ~CStatueMasterStatue();		yes	proven
+00ed41d0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00ed41d0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ed44c0	G04_INSERT_16	CStatueMasterCellarDoors	kept	virtual ~CStatueMasterCellarDoors();		yes	proven
+00ed4560	G04_INSERT_16	CStatueMasterCellarDoors	kept	virtual ~CStatueMasterCellarDoors();		yes	proven
+00ed45a0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00ed45a0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ed4770	G04_INSERT_16	CStatueMasterChest	kept	virtual ~CStatueMasterChest();		yes	proven
+00ed4810	G04_INSERT_16	CStatueMasterChest	kept	virtual ~CStatueMasterChest();		yes	proven
+00ed4a80	G04_INSERT_16	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ed5130	G04_INSERT_16	CSwordOfStrength	kept	virtual ~CSwordOfStrength();		yes	proven
+00ed51d0	G04_INSERT_16	CSwordOfStrength	kept	virtual ~CSwordOfStrength();		yes	proven
+00ed5230	G04_INSERT_16	CSwordOfStrength	kept	virtual ~CSwordOfStrength();		yes	proven
+00ed5260	G04_INSERT_16	CSwordCrowd	kept	virtual ~CSwordCrowd();		yes	proven
+00ed5300	G04_INSERT_16	CSwordCrowd	kept	virtual ~CSwordCrowd();		yes	proven
+00ed54d0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing();			
+00ed54d0	G01_RESLOT_01	CIsThingAlive	kept	~CIsThingAlive();			
+00ed54d0	G01_RESLOT_01	vector	kept	~vector();			
+00ed54d0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00ed54d0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ed7320	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ed7320	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ed7620	G06_FILL	CV_SwordInTheStoneScript	ADDED	virtual ~CV_SwordInTheStoneScript();			
+00ed7620	G06_FILL	CV_SwordInTheStoneScript	REMOVED	virtual ~CV_SwordInTheStoneScript();			
+00ed7d50	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00ed7d50	G06_FILL	CTB_Bard	ADDED	virtual ~CTB_Bard();			
+00ed7db0	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00ed7db0	G06_FILL	CTB_Bard	ADDED	virtual ~CTB_Bard();			
+00ed7db0	G06_FILL	CEntityScriptBase	REMOVED	virtual ~CEntityScriptBase();			
+00ed7db0	G06_FILL	CTB_Bard	REMOVED	virtual ~CTB_Bard();			
+00ed9790	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ed9790	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00edacf0	G06_FILL	CV_TalentlessBardScript	ADDED	virtual ~CV_TalentlessBardScript();			
+00edacf0	G06_FILL	CV_TalentlessBardScript	REMOVED	virtual ~CV_TalentlessBardScript();			
+00edad10	G04_INSERT_16	_Vector_base	kept	~_Vector_base() { ... }			
+00edad10	G04_INSERT_16	vector	kept	~vector() { ... }			
+00edad10	G04_INSERT_16	CCharString	kept	~CCharString();			
+00edadf0	G04_INSERT_16	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00edc010	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00edc010	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00edc1d0	G04_INSERT_16	CTOL_AcolyteGood	kept	virtual ~CTOL_AcolyteGood();		yes	proven
+00edc270	G04_INSERT_16	CTOL_AcolyteGood	kept	virtual ~CTOL_AcolyteGood();		yes	proven
+00edc280	G04_INSERT_16	CTOL_AcolyteGood	kept	virtual ~CTOL_AcolyteGood();		yes	proven
+00edc290	G04_INSERT_16	CTOL_AcolyteGood	kept	virtual ~CTOL_AcolyteGood();		yes	proven
+00edc2d0	G04_INSERT_16	CTOL_AltarGood	kept	virtual ~CTOL_AltarGood();		yes	proven
+00edc370	G04_INSERT_16	CTOL_AltarGood	kept	virtual ~CTOL_AltarGood();		yes	proven
+00edcb80	G03_PREDICATE	CCharString	kept	~CCharString();			
+00edcb80	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00edeb80	G04_INSERT_16	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00edeba0	G04_INSERT_16	CCharString	kept	~CCharString();			
+00edf2b0	G04_INSERT_16	CTH_ThunderBoy	kept	virtual ~CTH_ThunderBoy();		yes	proven
+00edf370	G04_INSERT_16	CTH_ThunderBoy	kept	virtual ~CTH_ThunderBoy();		yes	proven
+00edf3a0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00edf3a0	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00edf3a0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00edf3a0	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00edf3a0	G01_RESLOT_01	CBaseObject	kept	virtual ~CBaseObject();			
+00edf3a0	G01_RESLOT_01	CResourcePImp	kept	~CResourcePImp();			
+00edf910	G04_INSERT_16	CTH_ThunderGirl	kept	virtual ~CTH_ThunderGirl();		yes	proven
+00edf9d0	G04_INSERT_16	CTH_ThunderGirl	kept	virtual ~CTH_ThunderGirl();		yes	proven
+00edfa00	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00edfa00	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00edfa00	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00edfa00	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00edfa00	G01_RESLOT_01	CBaseObject	kept	virtual ~CBaseObject();			
+00edfa00	G01_RESLOT_01	CResourcePImp	kept	~CResourcePImp();			
+00edff70	G04_INSERT_16	CTH_Thunder	kept	virtual ~CTH_Thunder();		yes	proven
+00ee0060	G04_INSERT_16	CTH_Maze	kept	virtual ~CTH_Maze();		yes	proven
+00ee0120	G04_INSERT_16	CTH_Maze	kept	virtual ~CTH_Maze();		yes	proven
+00ee0150	G04_INSERT_16	CTH_Whisper	kept	virtual ~CTH_Whisper();		yes	proven
+00ee0210	G04_INSERT_16	CTH_Whisper	kept	virtual ~CTH_Whisper();		yes	proven
+00ee02c0	G06_FILL	CEntityScriptBase	ADDED	virtual ~CEntityScriptBase();			
+00ee03e0	G04_INSERT_16	CTH_Trigger_Guild_Maze	kept	virtual ~CTH_Trigger_Guild_Maze();		yes	proven
+00ee04a0	G04_INSERT_16	CTH_Trigger_Guild_Maze	kept	virtual ~CTH_Trigger_Guild_Maze();		yes	proven
+00ee04d0	G04_INSERT_16	CTH_Trigger_Guild_Rose	kept	virtual ~CTH_Trigger_Guild_Rose();		yes	proven
+00ee0590	G04_INSERT_16	CTH_Trigger_Guild_Rose	kept	virtual ~CTH_Trigger_Guild_Rose();		yes	proven
+00ee05c0	G04_INSERT_16	CTH_Trigger_Oakvale_Gossip	kept	virtual ~CTH_Trigger_Oakvale_Gossip();		yes	proven
+00ee0680	G04_INSERT_16	CTH_Trigger_Oakvale_Gossip	kept	virtual ~CTH_Trigger_Oakvale_Gossip();		yes	proven
+00ee0930	G04_INSERT_16	CTH_Trigger_Oakvale	kept	virtual ~CTH_Trigger_Oakvale();		yes	proven
+00ee09f0	G04_INSERT_16	CTH_Trigger_Oakvale	kept	virtual ~CTH_Trigger_Oakvale();		yes	proven
+00ee0b60	G04_INSERT_17	CTH_Trigger_Bowerstone	kept	virtual ~CTH_Trigger_Bowerstone();		yes	proven
+00ee0c20	G04_INSERT_17	CTH_Trigger_Bowerstone	kept	virtual ~CTH_Trigger_Bowerstone();		yes	proven
+00ee1400	G04_INSERT_17	CTH_MagicBarrier	kept	virtual ~CTH_MagicBarrier();		yes	proven
+00ee1500	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ee1500	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ee1af0	G04_INSERT_17	CTH_Trigger_NorthernWastes	kept	virtual ~CTH_Trigger_NorthernWastes();		yes	proven
+00ee1bb0	G04_INSERT_17	CTH_Trigger_NorthernWastes	kept	virtual ~CTH_Trigger_NorthernWastes();		yes	proven
+00ee1e40	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ee1e40	G01_RESLOT_02	CScriptThing	kept	~CScriptThing() { ... }			
+00ee1e40	G01_RESLOT_02	vector	kept	~vector();			
+00ee1e40	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ee1e40	G01_RESLOT_02	CResourcePImp	kept	~CResourcePImp();			
+00ee1e40	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ee2db0	G09_HELD_B	CCharString	kept	~CCharString();			
+00ee2db0	G09_HELD_B	CMovieImpPointer	kept	~CMovieImpPointer();			
+00ee3b20	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ee3b20	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ee3b20	G03_PREDICATE	CPredicateBase	REMOVED	virtual ~CPredicateBase();			
+00ee3ee0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ee3ee0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ee3ee0	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ee40d0	G06_FILL	CV_TravellingHeroesScript	ADDED	virtual ~CV_TravellingHeroesScript();			
+00ee40d0	G06_FILL	CV_TravellingHeroesScript	REMOVED	virtual ~CV_TravellingHeroesScript();			
+00ee40f0	G04_INSERT_17	CCharString	kept	~CCharString();			
+00ee40f0	G04_INSERT_17	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00ee40f0	G04_INSERT_17	_Rb_tree	kept	~_Rb_tree() { ... }			
+00ee4bb0	G04_INSERT_17	CTourGuideGuide	kept	virtual ~CTourGuideGuide();		yes	proven
+00ee4c50	G04_INSERT_17	CTourGuideGuide	kept	virtual ~CTourGuideGuide();		yes	proven
+00ee4cc0	G04_INSERT_17	CTourGuideGuide	kept	virtual ~CTourGuideGuide();		yes	proven
+00ee4cf0	G04_INSERT_17	CTourGuideFollower	kept	virtual ~CTourGuideFollower();		yes	proven
+00ee4d90	G04_INSERT_17	CTourGuideFollower	kept	virtual ~CTourGuideFollower();		yes	proven
+00ee6c30	G06_FILL	CV_TourGuideScript	ADDED	virtual ~CV_TourGuideScript();			
+00ee6c30	G06_FILL	CV_TourGuideScript	REMOVED	virtual ~CV_TourGuideScript();			
+00ee6c50	G04_INSERT_17	CCharString	kept	~CCharString();			
+00ee7340	G04_INSERT_17	CTrophyDealerInCave	kept	virtual ~CTrophyDealerInCave();		yes	proven
+00ee73e0	G04_INSERT_17	CTrophyDealerInCave	kept	virtual ~CTrophyDealerInCave();		yes	proven
+00ee7430	G04_INSERT_17	CDemonDoorFace	kept	virtual ~CDemonDoorFace();		yes	proven
+00ee74d0	G04_INSERT_17	CDemonDoorFace	kept	virtual ~CDemonDoorFace();		yes	proven
+00ee76f0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ee76f0	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00ee76f0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ee7a20	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ee7a20	G01_RESLOT_02	CBase	kept	virtual ~CBase();			
+00ee7a20	G01_RESLOT_02	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ee7a20	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	~CScriptGameResourceObjectBase() { ... }			
+00ee7a20	G01_RESLOT_02	CScriptGameResourceObjectMovieBase	kept	~CScriptGameResourceObjectMovieBase();			
+00ee8c30	G04_INSERT_17	CCharString	kept	~CCharString();			
+00ee8c30	G04_INSERT_17	_Vector_base	kept	~_Vector_base() { ... }			
+00ee8c30	G04_INSERT_17	vector	kept	~vector() { ... }			
+00ee8c30	G04_INSERT_17	_Rb_tree_base	kept	~_Rb_tree_base() { ... }			
+00ee8c30	G04_INSERT_17	_Rb_tree	kept	~_Rb_tree() { ... }			
+00eed280	G04_INSERT_17	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00eed4d0	G04_INSERT_17	CBurningPerson	kept	virtual ~CBurningPerson();		yes	proven
+00eed5d0	G04_INSERT_17	CSignpost	kept	virtual ~CSignpost();		yes	proven
+00eed7d0	G04_INSERT_17	CStopDrawing	kept	virtual ~CStopDrawing();		yes	proven
+00eee710	G04_INSERT_17	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00ef1050	G04_INSERT_17	CCrate1	kept	virtual ~CCrate1();		yes	proven
+00ef10f0	G04_INSERT_17	CCrate1	kept	virtual ~CCrate1();		yes	proven
+00ef1130	G04_INSERT_17	CCrate2	kept	virtual ~CCrate2();		yes	proven
+00ef11d0	G04_INSERT_17	CCrate2	kept	virtual ~CCrate2();		yes	proven
+00ef1210	G04_INSERT_17	CCrateDeathMarker	kept	virtual ~CCrateDeathMarker();		yes	proven
+00ef12b0	G04_INSERT_17	CCrateDeathMarker	kept	virtual ~CCrateDeathMarker();		yes	proven
+00ef15b0	G04_INSERT_17	CWhispie	kept	virtual ~CWhispie();		yes	proven
+00ef1650	G04_INSERT_17	CWhispie	kept	virtual ~CWhispie();		yes	proven
+00ef1c10	G04_INSERT_17	CBanditWalker	kept	virtual ~CBanditWalker();		yes	proven
+00ef1c50	G04_INSERT_17	CLookAtMe1	kept	virtual ~CLookAtMe1();		yes	proven
+00ef1cf0	G04_INSERT_17	CLookAtMe1	kept	virtual ~CLookAtMe1();		yes	proven
+00ef1d30	G04_INSERT_17	CTrappedMan	kept	virtual ~CTrappedMan();		yes	proven
+00ef1dd0	G04_INSERT_17	CTrappedMan	kept	virtual ~CTrappedMan();		yes	proven
+00ef2030	G04_INSERT_17	CCinemaMan	kept	virtual ~CCinemaMan();		yes	proven
+00ef2070	G04_INSERT_17	CKillMan	kept	virtual ~CKillMan();		yes	proven
+00ef2110	G04_INSERT_17	CKillMan	kept	virtual ~CKillMan();		yes	proven
+00ef2150	G03_PREDICATE	CScriptThing	kept	~CScriptThing();			
+00ef2150	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef2150	G03_PREDICATE	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ef21b0	G04_INSERT_17	CSwordChest	kept	virtual ~CSwordChest();		yes	proven
+00ef2250	G04_INSERT_17	CSwordChest	kept	virtual ~CSwordChest();		yes	proven
+00ef2420	G04_INSERT_17	CArcherMan	kept	virtual ~CArcherMan();		yes	proven
+00ef2500	G04_INSERT_17	CTriggerCrate	kept	virtual ~CTriggerCrate();		yes	proven
+00ef25a0	G04_INSERT_17	CTriggerCrate	kept	virtual ~CTriggerCrate();		yes	proven
+00ef2820	G04_INSERT_17	CStealthGuard	kept	virtual ~CStealthGuard();		yes	proven
+00ef28c0	G04_INSERT_17	CStealthGuard	kept	virtual ~CStealthGuard();		yes	proven
+00ef2900	G04_INSERT_17	CGoalChest	kept	virtual ~CGoalChest();		yes	proven
+00ef29a0	G04_INSERT_17	CGoalChest	kept	virtual ~CGoalChest();		yes	proven
+00ef2ac0	G04_INSERT_17	CScrumpyCrate	kept	virtual ~CScrumpyCrate();		yes	proven
+00ef2b60	G04_INSERT_17	CScrumpyCrate	kept	virtual ~CScrumpyCrate();		yes	proven
+00ef2ba0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ef2ba0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef2f20	G04_INSERT_17	CDoor	kept	virtual ~CDoor();		yes	proven
+00ef2fc0	G04_INSERT_17	CDoor	kept	virtual ~CDoor();		yes	proven
+00ef3120	G04_INSERT_17	CBeggar	kept	virtual ~CBeggar();		yes	proven
+00ef31c0	G04_INSERT_18	CBeggar	kept	virtual ~CBeggar();		yes	proven
+00ef33c0	G04_INSERT_18	CUndeadDude	kept	virtual ~CUndeadDude();		yes	proven
+00ef3460	G04_INSERT_18	CUndeadDude	kept	virtual ~CUndeadDude();		yes	proven
+00ef34a0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ef34a0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef3660	G04_INSERT_18	COpinionMan	kept	virtual ~COpinionMan();		yes	proven
+00ef3700	G04_INSERT_18	COpinionMan	kept	virtual ~COpinionMan();		yes	proven
+00ef3740	G04_INSERT_18	CTestPos	kept	virtual ~CTestPos();		yes	proven
+00ef37e0	G04_INSERT_18	CTestPos	kept	virtual ~CTestPos();		yes	proven
+00ef39c0	G04_INSERT_18	CWalker	kept	virtual ~CWalker();		yes	proven
+00ef3a60	G04_INSERT_18	CWalker	kept	virtual ~CWalker();		yes	proven
+00ef3aa0	G03_PREDICATE	CCharString	kept	~CCharString();			
+00ef3aa0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef3c60	G04_INSERT_18	CChatter1	kept	virtual ~CChatter1();		yes	proven
+00ef3d40	G04_INSERT_18	CChatter2	kept	virtual ~CChatter2();		yes	proven
+00ef3e20	G05_INSERT_NAMED_02	CLeader	kept	virtual ~CLeader();		yes	proven
+00ef3ec0	G05_INSERT_NAMED_02	CLeader	kept	virtual ~CLeader();		yes	proven
+00ef4130	G04_INSERT_18	CFollower	kept	virtual ~CFollower();		yes	proven
+00ef41d0	G04_INSERT_18	CFollower	kept	virtual ~CFollower();		yes	proven
+00ef4210	G04_INSERT_18	CMeanBandit	kept	virtual ~CMeanBandit();		yes	proven
+00ef42b0	G04_INSERT_18	CMeanBandit	kept	virtual ~CMeanBandit();		yes	proven
+00ef44d0	G04_INSERT_18	CGhostDude	kept	virtual ~CGhostDude();		yes	proven
+00ef4570	G04_INSERT_18	CGhostDude	kept	virtual ~CGhostDude();		yes	proven
+00ef45b0	G01_RESLOT_02	CScriptThing	kept	virtual ~CScriptThing();			
+00ef45b0	G01_RESLOT_02	CIsThingAlive	kept	~CIsThingAlive();			
+00ef45b0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ef45b0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();	near		
+00ef45b0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00ef47c0	G04_INSERT_18	CUndeadFellow	kept	virtual ~CUndeadFellow();		yes	proven
+00ef4860	G04_INSERT_18	CUndeadFellow	kept	virtual ~CUndeadFellow();		yes	proven
+00ef48a0	G04_INSERT_18	CVillager	kept	virtual ~CVillager();		yes	proven
+00ef4940	G04_INSERT_18	CVillager	kept	virtual ~CVillager();		yes	proven
+00ef4a60	G04_INSERT_18	CTestPerson	kept	virtual ~CTestPerson();		yes	proven
+00ef4b00	G04_INSERT_18	CTestPerson	kept	virtual ~CTestPerson();		yes	proven
+00ef5200	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00ef5200	G01_RESLOT_01	vector	kept	~vector() { ... }			
+00ef5200	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing() { ... }			
+00ef5b80	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef5b80	G03_PREDICATE	CIsThingConscious	kept	virtual ~CIsThingConscious();			
+00ef5b80	G03_PREDICATE	CPredicate_And	kept	virtual ~CPredicate_And() { ... }			
+00ef5b80	G03_PREDICATE	CPredicateBase	REMOVED	virtual ~CPredicateBase() { ... }			
+00ef6ec0	G03_PREDICATE	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef6ec0	G03_PREDICATE	CIsThingConscious	kept	virtual ~CIsThingConscious();			
+00ef6ec0	G03_PREDICATE	CPredicate_And	kept	virtual ~CPredicate_And() { ... }			
+00ef6ec0	G03_PREDICATE	CPredicateBase	REMOVED	virtual ~CPredicateBase() { ... }			
+00ef7b10	G03_PREDICATE	CPredicate_And	kept	virtual ~CPredicate_And() { ... }			
+00ef84d0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00ef84d0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00ef8700	G03_PREDICATE	CPredicate_And	kept	virtual ~CPredicate_And() { ... }			
+00ef87d0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00ef87d0	G01_RESLOT_01	CScriptThing	kept	virtual ~CScriptThing() { ... }			
+00ef87d0	G01_RESLOT_01	CPredicateBase	kept	virtual ~CPredicateBase() { ... }			
+00ef87d0	G01_RESLOT_01	CIsThingAlive	kept	virtual ~CIsThingAlive();			
+00ef87d0	G01_RESLOT_01	CPredicate_And	kept	virtual ~CPredicate_And() { ... }			
+00ef87d0	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00efa0b0	G04_INSERT_18	Chenchmen	kept	virtual ~Chenchmen();		yes	proven
+00efa150	G04_INSERT_18	Chenchmen	kept	virtual ~Chenchmen();		yes	proven
+00efaa60	G04_INSERT_18	Cwelcome_guy	kept	virtual ~Cwelcome_guy();		yes	proven
+00efab00	G04_INSERT_18	Cwelcome_guy	kept	virtual ~Cwelcome_guy();		yes	proven
+00efb280	G04_INSERT_18	CProximityPodium	kept	virtual ~CProximityPodium();		yes	proven
+00efb320	G04_INSERT_18	CProximityPodium	kept	virtual ~CProximityPodium();		yes	proven
+00efb7e0	G04_INSERT_18	CHitSwitch	kept	virtual ~CHitSwitch();		yes	proven
+00efb880	G04_INSERT_18	CHitSwitch	kept	virtual ~CHitSwitch();		yes	proven
+00efbd40	G04_INSERT_18	CGuildSealTrigger	kept	virtual ~CGuildSealTrigger();		yes	proven
+00efbde0	G04_INSERT_18	CGuildSealTrigger	kept	virtual ~CGuildSealTrigger();		yes	proven
+00efc4c0	G04_INSERT_18	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00efc8a0	G04_INSERT_18	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00efc8d0	G04_INSERT_18	CPersonalScript_AardvarkScript	kept	virtual ~CPersonalScript_AardvarkScript();			
+00efc910	G04_INSERT_18	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00efcb70	G04_INSERT_18	CTestMan	kept	virtual ~CTestMan();		yes	proven
+00efd680	G04_INSERT_18	CGift	kept	virtual ~CGift();		yes	proven
+00efd720	G04_INSERT_18	CGift	kept	virtual ~CGift();		yes	proven
+00efe620	G04_INSERT_18	CDummy	kept	virtual ~CDummy();		yes	proven
+00efe6c0	G04_INSERT_18	CDummy	kept	virtual ~CDummy();		yes	proven
+00efe700	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00efe7f0	G04_INSERT_18	CFader	kept	virtual ~CFader();		yes	proven
+00efe890	G04_INSERT_18	CFader	kept	virtual ~CFader();		yes	proven
+00efea80	G04_INSERT_18	CBalvMarker	kept	virtual ~CBalvMarker();		yes	proven
+00efeb20	G04_INSERT_18	CBalvMarker	kept	virtual ~CBalvMarker();		yes	proven
+00eff3f0	G04_INSERT_18	CDummy	kept	virtual ~CDummy();		yes	proven
+00eff490	G04_INSERT_18	CDummy	kept	virtual ~CDummy();		yes	proven
+00eff4d0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00eff930	G09_HELD_B	CCharString	kept	~CCharString();			
+00effd30	G04_INSERT_18	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00f00000	G04_INSERT_18	COracleGamesmaster	kept	virtual ~COracleGamesmaster();		yes	proven
+00f00bb0	G04_INSERT_18	COracleSpectator	kept	virtual ~COracleSpectator();		yes	proven
+00f01370	G04_INSERT_18	CScriptDataBase	kept	virtual ~CScriptDataBase();			
+00f01480	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00f01480	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00f01480	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00f01b60	G04_INSERT_18	CDummy	kept	virtual ~CDummy();		yes	proven
+00f01c00	G04_INSERT_18	CDummy	kept	virtual ~CDummy();		yes	proven
+00f01c20	G04_INSERT_19	CDummy	kept	virtual ~CDummy();		yes	proven
+00f01c50	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00f02210	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00f02210	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00f02210	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00f037a0	G04_INSERT_19	CAT_BanditAlly	kept	virtual ~CAT_BanditAlly();		yes	proven
+00f03840	G04_INSERT_19	CAT_BanditAlly	kept	virtual ~CAT_BanditAlly();		yes	proven
+00f038a0	G04_INSERT_19	CAT_Phase1Guard	kept	virtual ~CAT_Phase1Guard();		yes	proven
+00f03940	G04_INSERT_19	CAT_Phase1Guard	kept	virtual ~CAT_Phase1Guard();		yes	proven
+00f03950	G04_INSERT_19	CAT_Phase1Guard	kept	virtual ~CAT_Phase1Guard();		yes	proven
+00f03f20	G04_INSERT_19	CAT_Phase1Archer	kept	virtual ~CAT_Phase1Archer();		yes	proven
+00f03fc0	G04_INSERT_19	CAT_Phase1Archer	kept	virtual ~CAT_Phase1Archer();		yes	proven
+00f03fd0	G04_INSERT_19	CAT_Phase1Archer	kept	virtual ~CAT_Phase1Archer();		yes	proven
+00f04280	G04_INSERT_19	CAT_ConvoyMember	kept	virtual ~CAT_ConvoyMember();		yes	proven
+00f04320	G04_INSERT_19	CAT_ConvoyMember	kept	virtual ~CAT_ConvoyMember();		yes	proven
+00f04330	G04_INSERT_19	CAT_ConvoyMember	kept	virtual ~CAT_ConvoyMember();		yes	proven
+00f04360	G04_INSERT_19	CAT_ConvoySpy	kept	virtual ~CAT_ConvoySpy();		yes	proven
+00f04400	G04_INSERT_19	CAT_ConvoySpy	kept	virtual ~CAT_ConvoySpy();		yes	proven
+00f04470	G04_INSERT_19	CAT_ConvoySpy	kept	virtual ~CAT_ConvoySpy();		yes	proven
+00f04510	G04_INSERT_19	CAT_Sentry	kept	virtual ~CAT_Sentry();		yes	proven
+00f045b0	G04_INSERT_19	CAT_Sentry	kept	virtual ~CAT_Sentry();		yes	proven
+00f045e0	G01_RESLOT_02	CBaseClass	kept	virtual ~CBaseClass();			
+00f045e0	G01_RESLOT_02	CBaseObject	kept	virtual ~CBaseObject();			
+00f045e0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00f04bd0	G04_INSERT_19	CAT_Phase3Archer	kept	virtual ~CAT_Phase3Archer();		yes	proven
+00f04c70	G04_INSERT_19	CAT_Phase3Archer	kept	virtual ~CAT_Phase3Archer();		yes	proven
+00f04c80	G04_INSERT_19	CAT_Phase3Archer	kept	virtual ~CAT_Phase3Archer();		yes	proven
+00f04c90	G04_INSERT_19	CAT_Phase3Archer	kept	virtual ~CAT_Phase3Archer();		yes	proven
+00f04cc0	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00f04cc0	G01_RESLOT_02	CScriptGameResourceObjectScriptedThingBase	kept	virtual ~CScriptGameResourceObjectScriptedThingBase();			
+00f04cc0	G01_RESLOT_02	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00f050e0	G04_INSERT_19	CAT_Phase3Guard	kept	virtual ~CAT_Phase3Guard();		yes	proven
+00f05180	G04_INSERT_19	CAT_Phase3Guard	kept	virtual ~CAT_Phase3Guard();		yes	proven
+00f05190	G04_INSERT_19	CAT_Phase3Guard	kept	virtual ~CAT_Phase3Guard();		yes	proven
+00f051a0	G04_INSERT_19	CAT_Phase3Guard	kept	virtual ~CAT_Phase3Guard();		yes	proven
+00f056a0	G04_INSERT_19	CAT_BanditContactEnd	kept	virtual ~CAT_BanditContactEnd();		yes	proven
+00f05740	G04_INSERT_19	CAT_BanditContactEnd	kept	virtual ~CAT_BanditContactEnd();		yes	proven
+00f05760	G04_INSERT_19	CAT_BanditContactEnd	kept	virtual ~CAT_BanditContactEnd();		yes	proven
+00f05770	G04_INSERT_19	CAT_BanditContactEnd	kept	virtual ~CAT_BanditContactEnd();		yes	proven
+00f057e0	G04_INSERT_19	CAT_BanditContact	kept	virtual ~CAT_BanditContact();		yes	proven
+00f05880	G04_INSERT_19	CAT_BanditContact	kept	virtual ~CAT_BanditContact();		yes	proven
+00f05890	G04_INSERT_19	CAT_BanditContact	kept	virtual ~CAT_BanditContact();		yes	proven
+00f058a0	G04_INSERT_19	CAT_BanditContact	kept	virtual ~CAT_BanditContact();		yes	proven
+00f05f30	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00f05f30	G01_RESLOT_01	CScriptThing	kept	~CScriptThing();			
+00f05f30	G01_RESLOT_01	CEntityScriptBase	kept	virtual ~CEntityScriptBase();			
+00f07b80	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00f081e0	G01_RESLOT_01	CScriptThingParam	ADDED	~CScriptThingParam();			
+00f081e0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00f081e0	G01_RESLOT_01	CScriptThing	kept	~CScriptThing() { ... }			
+00f081e0	G01_RESLOT_01	CScriptThingParam	REMOVED	~CScriptThingParam();			
+00f08e90	G01_RESLOT_01	CBaseClass	kept	virtual ~CBaseClass();			
+00f08e90	G01_RESLOT_01	CScriptThing	kept	~CScriptThing();			
+00f08e90	G01_RESLOT_01	CSpawnedFuncBase	kept	virtual ~CSpawnedFuncBase();			
+00f09cd0	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00f0a8e0	G04_INSERT_19	CAT_BanditAlly	kept	virtual ~CAT_BanditAlly();		yes	proven
+00f0a930	G04_INSERT_19	CAT_Sentry	kept	virtual ~CAT_Sentry();		yes	proven
+00f0b130	G01_RESLOT_01	CCharString	kept	~CCharString();			
+00f0bb10	G01_RESLOT_02	CCharString	kept	~CCharString();			
+00f0bb10	G01_RESLOT_02	CScriptGameResourceObjectBase	kept	virtual ~CScriptGameResourceObjectBase() { ... }			
+00f0bb10	G01_RESLOT_02	CMovieImpPointer	kept	~CMovieImpPointer();			
+00f14560	G04_INSERT_19	CRoth	kept	virtual ~CRoth();		yes	proven
+00f14670	G04_INSERT_19	CCham	kept	virtual ~CCham();		yes	proven
+00f14980	G04_INSERT_19	CFlick	kept	virtual ~CFlick();		yes	proven
+00f15550	G04_INSERT_19	CNeedle	kept	virtual ~CNeedle();		yes	proven
+00f161a0	G04_INSERT_19	CShadow	kept	virtual ~CShadow();		yes	proven
+00f16fe0	G04_INSERT_19	CCellWhisper	kept	virtual ~CCellWhisper();		yes	proven
+00f17b70	G04_INSERT_19	CArenaCellDoorGuard	kept	virtual ~CArenaCellDoorGuard();		yes	proven
+00f19ab0	G04_INSERT_19	CArenaCellDoorGuard2	kept	virtual ~CArenaCellDoorGuard2();		yes	proven
+00f1a810	G04_INSERT_19	CArenaEnemy	kept	virtual ~CArenaEnemy();		yes	proven
+00f1b0f0	G04_INSERT_19	CSUMMONED_CREATURE	kept	virtual ~CSUMMONED_CREATURE();		yes	proven
+00f1b5b0	G04_INSERT_19	CArenaSpawn	kept	virtual ~CArenaSpawn();		yes	proven
+00f1b800	G04_INSERT_19	CWhisperAlly	kept	virtual ~CWhisperAlly();		yes	proven
+00f1b8e0	G04_INSERT_19	CArenaCellExitGuard	kept	virtual ~CArenaCellExitGuard();		yes	proven
+00f1ca30	G04_INSERT_19	CCagedBalverine	kept	virtual ~CCagedBalverine();		yes	proven
