@@ -330,7 +330,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??_7CDialogueLayerDef@NSpeechGainManager@@6B@	0123543c	004663e7
 ??_7CIVCountedPointeeBase@@6B@	012354d0	0046649a
 ??_7CResource@@6B@	012354a4	0046649a
-?Construct@@YIXPAUCElement@@ABU1@@Z	0045bb8f	00469149
 ??_7CQuickAccessItemButtonGuiDef@@6B@	012360a4	0046ee2d
 ??_7CAbilityButtonGuiDef@@6B@	0123610c	0046f1b4
 ??4?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0046f565	0046f4f0
@@ -10454,9 +10453,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GFSerialiseVectorBinaryOut_CActionInputC_00467090@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	00467090	00467062
 ?SetString@CDefString@@QAEXABVCCharString@@@Z	009d5060	004670f5
 ?resize@?$vector@VCRGBColour@@@std@@QAEXIABVCRGBColour@@@Z	00468fa5	00468f15
-?_M_insert_overflow@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z	0046916b	00469012
-?uninitialized_fill_n@std@@YIPAVCRGBColour@@PAV2@IABV2@@Z	00469149	00469012
-?_Construct@std@@YIXPAVCRGBColour@@ABV2@@Z	0045bb8f	0046916b
 ?_M_insert_overflow@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXPAVCReverbEnvironmentEntry@@ABV3@ABU__false_type@2@I_N@Z	0046c18c	0046c022
 ?uninitialized_fill_n@std@@YIPAVCReverbEnvironmentEntry@@PAV2@IABV2@@Z	0046c16a	0046c022
 ?GFSerialiseVectorBinaryIn_CRGBColour_0046c31c@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	0046c31c	0046c2a4
@@ -47493,3 +47489,5 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ?Tick@CAudioResources@@UAEXXZ	00c1c110	00c1c110
 ?TimerUpdate@CSoundSystem@@QAEXXZ	00c092d0	00c1c110
 ?Update@CSoundPlayer@@QAEXXZ	00c15c70	00c092d0
+??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@@Z	00469149	00469012
+?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z	0046916b	00469012

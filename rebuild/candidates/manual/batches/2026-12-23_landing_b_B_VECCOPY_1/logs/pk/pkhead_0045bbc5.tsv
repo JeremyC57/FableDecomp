@@ -1,0 +1,3 @@
+# leaf ?_M_allocate_and_copy@?$vector@VCRGBColour@@U?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@IPBV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCRGBColour@@@std@@QAEPAVCRGBColour@@I@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PBVCRGBColour@@PAV1@@std@@YAPAVCRGBColour@@PBV1@0PAV1@ABU__false_type@0@@Z

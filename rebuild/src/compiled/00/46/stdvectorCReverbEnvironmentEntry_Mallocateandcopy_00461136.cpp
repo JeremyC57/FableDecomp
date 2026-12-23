@@ -1,59 +1,20 @@
-// std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy(unsigned int n, const CReverbEnvironmentEntry* first, const CReverbEnvironmentEntry* last) -- STLport: malloc n 84-byte reverb entries (none for zero), placement-copy [first, last) into them, return the new block
-// Leaf: _M_allocate_and_copy
+// std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy(size_type n, const CReverbEnvironmentEntry* first, const CReverbEnvironmentEntry* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+// Leaf: ??$_M_allocate_and_copy@PBVCReverbEnvironmentEntry@@@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEPAVCReverbEnvironmentEntry@@IPBV2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00461136, length 68 bytes, `ret 0Ch` (thiscall: n, first, last).
-// Callees: malloc @ 0x00BFEA0E.
-// Label: the catalog "Vector_AllocateAndCopy_84" is behavioural. The single caller is vector<CReverbEnvironmentEntry>::operator=
-// (landed 0x00461017, which names this callee); PDB CReverbEnvironmentEntry is 84 bytes (float Params[21]).
-// Model: STLport 4.x _M_allocate_and_copy = allocate(n) + __uninitialized_copy(first, last, result, __false_type) with
-// _Construct inlined (`new (p) T(value)`: the null test, then the implicit copy as a 21-dword `rep movsd` block).
-// Shape: `imul eax,eax,54h`, `push 15h ; pop ecx` and `pop ecx` after malloc = size TU (#pragma optimize("s", on)).
-#include "fable_compiler.h"
-#pragma optimize("s", on)), no frame pointer.
+// Identity (proven): its one caller is the operator= of the same vector, 0x00461017, which binds this name.
+// Callees: malloc 0x00BFEA0E (not called for n == 0).
+// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CSoundDef.h; it had a vector of its own.
 #pragma optimize("s", on)
-#include <stddef.h>
-
-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
-inline void* operator new(unsigned int, void* where) { return where; }
-
-class CReverbEnvironmentEntry { public:                   // PDB 84 bytes
-    float Params[21];
-};
-
-namespace std {
-struct __false_type { };
-
-template <class T1, class T2> FABLE_FORCEINLINE void _Construct(T1* p, const T2& value)
-{
-    new (p) T1(value);
-}
-
-template <class InputIter, class ForwardIter>
-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
-{
-    ForwardIter cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
-}
-
-template <class T> struct allocator {
-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
-};
-
-template <class T, class A = allocator<T> > class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    struct : A { T* _M_data; } _M_end_of_storage;
-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last);
-};
-
-template <class T, class A> T* vector<T, A>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last)
-{
-    T* result = _M_end_of_storage.allocate(n);
-    __uninitialized_copy(first, last, result, __false_type());
-    return result;
-}
-
-template class vector<CReverbEnvironmentEntry, allocator<CReverbEnvironmentEntry> >;
-}
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CSoundDef.h"
+template CReverbEnvironmentEntry* std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy<const CReverbEnvironmentEntry*>(unsigned int, const CReverbEnvironmentEntry*, const CReverbEnvironmentEntry*);

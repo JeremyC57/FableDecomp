@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00454586   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00461136   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 2
+  00454586 RELOCATION_MATCH std::vector<CDegradableInfo>::??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEPAVCDegradableInfo@@IPBV2@0@Z
+  00461136 RELOCATION_MATCH std::vector<CReverbEnvironmentEntry>::??$_M_allocate_and_copy@PBVCReverbEnvironmentEntry@@@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEPAVCReverbEnvironmentEntry@@IPBV2@0@Z
+addr       parity           behav  name
+00460bec   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00469149   RELOCATION_MATCH PASS   uninitialized_fill_n
+
+WINS: 2
+  00460bec RELOCATION_MATCH std::vector<CSoundBankEntry>::??$_M_allocate_and_copy@PBVCSoundBankEntry@@@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEPAVCSoundBankEntry@@IPBV2@0@Z
+  00469149 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@@Z
+addr       parity           behav  name
+00460fc6   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004e70cf   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 2
+  00460fc6 RELOCATION_MATCH std::vector<CMusicSetEntry>::??$_M_allocate_and_copy@PBVCMusicSetEntry@@@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@IAEPAVCMusicSetEntry@@IPBV2@0@Z
+  004e70cf RELOCATION_MATCH std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@1@IPBU21@0@Z

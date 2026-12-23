@@ -1,32 +1,57 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-struct CEntry { unsigned long MorphName; short Priority; bool SupressesLowerMorphs; };
-struct T { unsigned long first; CEntry second; T() { } T(const T& p) : first(p.first), second(p.second) { } };
-static void Fill(T& t, int i) { t.first = 0xABC0u + i; t.second.MorphName = 77u * i; t.second.Priority = (short)(-3 * i); t.second.SupressesLowerMorphs = (i % 3) == 0; }
-static bool Same(const T& a, const T& b) { return a.first == b.first && a.second.MorphName == b.second.MorphName && a.second.Priority == b.second.Priority && a.second.SupressesLowerMorphs == b.second.SupressesLowerMorphs; }
-static int g_mallocs = 0;
-static T* AllocateAndCopy(unsigned long n, const T* first, const T* last)
-{
-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
-    if (result) ++g_mallocs;
-    T* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) T(*first);
-    return result;
+// Behaviour test for 0x004E741D std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+
+class CSkeletalMorphs { public: class CEntry { public: unsigned long W[2]; }; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+};
 }
+typedef std::pair<unsigned long, CSkeletalMorphs::CEntry> Element;
+
+enum { WORDS = 3 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
 int main()
 {
-    bool ok = true;
-    T src[4];
-    for (int i = 0; i < 4; ++i) Fill(src[i], i + 1);
-    T* p = AllocateAndCopy(6, src, src + 4);              // capacity above the copied count
-    if (!p || g_mallocs != 1) ok = false;
-    for (int i = 0; ok && i < 4; ++i) if (!Same(p[i], src[i])) ok = false;
-    std::free(p);
-    T* q = AllocateAndCopy(0, src, src);                  // nothing: no allocation, null result
-    if (q != 0 || g_mallocs != 1) ok = false;
-    if (!ok) { std::printf("004e741d_TEST FAIL\n"); return 1; }
-    std::printf("004e741d_TEST PASS\n");
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("004e741d_TEST PASS\n");
     return 0;
 }

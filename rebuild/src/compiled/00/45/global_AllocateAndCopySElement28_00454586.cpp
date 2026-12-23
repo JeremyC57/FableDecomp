@@ -1,28 +1,14 @@
-#pragma optimize("s", on)
-// AllocateAndCopy_SElement28(unsigned long count, SElement28* first, SElement28* last) -- allocates a buffer for `count` 28-byte elements (none for zero) and placement-copies [first, last) into it; returns the buffer
+// std::vector<CDegradableInfo>::_M_allocate_and_copy(size_type n, const CDegradableInfo* first, const CDegradableInfo* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+// Leaf: ??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEPAVCDegradableInfo@@IPBV2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454586, length 68 bytes.
-// Callees: malloc @ 0x00BFEA0E.
-// Pragma: #pragma optimize("s", on) -- `pop ecx` after malloc and `push 7 ; pop ecx` for the block
-// copy count are the size-optimised forms.
-// Shape: a __stdcall free function (three stack arguments, `ret 0xc`, no register argument; the
-// manifest's "CActiveFile::ReallocateAndCopy" label is propagated). The allocation is the
-// `count ? malloc(count * 28) : 0` of a vector grow path; the copy loop is the Dinkumware
-// uninitialised copy: each element goes through placement new (hence the null test on the
-// destination) as a 7-dword block (a plain POD, so `rep movsd`); the destination is written as the
-// byte offset `buffer + ((char*)p - (char*)first)`, which VC folds to the hoisted byte delta `buffer - first` in ebx added to
-// the running source pointer (`lea edi,[ebx+edx]`) -- a two-pointer loop keeps two counters. The
-// buffer is returned in eax.
-#include <new>
-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
-
-struct SElement28 {                                          // 28-byte POD record (block-copied)
-    unsigned char _body[0x1c];
-};
-
-SElement28* __stdcall AllocateAndCopy_SElement28(unsigned long count, SElement28* first, SElement28* last)
-{
-    SElement28* buffer = count ? (SElement28*)malloc(count * sizeof(SElement28)) : 0;
-    for (SElement28* p = first; p != last; ++p)
-        new ((SElement28*)((char*)buffer + ((char*)p - (char*)first))) SElement28(*p);
-    return buffer;
-}
+// Identity (proven): its one caller is the operator= of the same vector, 0x00454467, which binds this name.
+// Callees: malloc 0x00BFEA0E (not called for n == 0).
+// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CDegradableInfo.h; it had a vector of its own.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "stlport/fable_containers.h"
+#include "engine/CDegradableInfo.h"
+template CDegradableInfo* std::vector<CDegradableInfo>::_M_allocate_and_copy<const CDegradableInfo*>(unsigned int, const CDegradableInfo*, const CDegradableInfo*);

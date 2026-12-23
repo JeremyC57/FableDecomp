@@ -1,24 +1,56 @@
-#include <cstdio>
+// Behaviour test for 0x00454586 std::vector<CDegradableInfo>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
 
-#include <new>
-#include <cstdlib>
-#include <cstring>
-struct SElement28 { unsigned char _body[0x1c]; };
-static unsigned int g_mallocSize = 0;
-static void* FakeMalloc(unsigned int size) { g_mallocSize = size; return std::malloc(size); }
-SElement28* __stdcall AllocateAndCopy_SElement28(unsigned long count, SElement28* first, SElement28* last)
-{
-    SElement28* buffer = count ? (SElement28*)FakeMalloc(count * sizeof(SElement28)) : 0;
-    for (SElement28* p = first; p != last; ++p)
-        new ((SElement28*)((char*)buffer + ((char*)p - (char*)first))) SElement28(*p);
-    return buffer;
+class CDegradableInfo { public: unsigned long W[7]; };
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+};
 }
+typedef CDegradableInfo Element;
+
+enum { WORDS = 7 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
 int main()
 {
-    SElement28 src[3]; for (int i = 0; i < 3; ++i) std::memset(src[i]._body, 0x10 + i, 0x1c);
-    SElement28* b = AllocateAndCopy_SElement28(5, src, src + 3);
-    if (!b || g_mallocSize != 5 * 0x1c || std::memcmp(b, src, 3 * 0x1c) != 0) { std::printf("00454586_TEST FAIL\n"); return 1; }
-    std::free(b);
-    if (AllocateAndCopy_SElement28(0, src, src) != 0) { std::printf("00454586_TEST FAIL\n"); return 1; }
-    std::printf("00454586_TEST PASS\n"); return 0;
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("00454586_TEST PASS\n");
+    return 0;
 }

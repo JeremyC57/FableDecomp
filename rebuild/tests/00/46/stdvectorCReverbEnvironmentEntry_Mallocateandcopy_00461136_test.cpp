@@ -1,30 +1,56 @@
-// Behaviour test for 0x00461136 vector<CReverbEnvironmentEntry>::_M_allocate_and_copy: allocate n elements and copy-construct [first, last) into them
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-struct T { float Params[21]; };
-static void Fill(T& t, int k) { for (int i = 0; i < 21; ++i) t.Params[i] = (float)(k * 100 + i); }
-static bool Same(const T& a, const T& b) { for (int i = 0; i < 21; ++i) if (a.Params[i] != b.Params[i]) return false; return true; }
-static int g_copies = 0;
-static void Construct(T* p, const T& v) { if (p) { new (p) T(v); ++g_copies; } }
-static T* AllocateAndCopy(unsigned int n, const T* first, const T* last)
-{
-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
-    T* cur = result;
-    for (; first != last; ++first, ++cur)
-        Construct(cur, *first);
-    return result;
+// Behaviour test for 0x00461136 std::vector<CReverbEnvironmentEntry>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+
+class CReverbEnvironmentEntry { public: unsigned long W[21]; };
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+};
 }
+typedef CReverbEnvironmentEntry Element;
+
+enum { WORDS = 21 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
 int main()
 {
-    if (sizeof(T) != 84) { std::printf("00461136_TEST FAIL\n"); return 1; }
-    T src[3];
-    for (int i = 0; i < 3; ++i) Fill(src[i], i + 1);
-    T* p = AllocateAndCopy(5, src, src + 3);
-    if (p == 0 || g_copies != 3) { std::printf("00461136_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 3; ++i) if (!Same(p[i], src[i])) { std::printf("00461136_TEST FAIL\n"); return 1; }
-    std::free(p);
-    if (AllocateAndCopy(0, src, src) != 0) { std::printf("00461136_TEST FAIL\n"); return 1; }
-    std::printf("00461136_TEST PASS\n");
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("00461136_TEST PASS\n");
     return 0;
 }

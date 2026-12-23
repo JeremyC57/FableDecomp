@@ -1,0 +1,6 @@
+# leaf ?_M_fill_insert@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@IABV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@VCRGBColour@@@std@@YAPAVCRGBColour@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$fill@VCRGBColour@@@std@@YAXPAVCRGBColour@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__copy_backward@VCRGBColour@@@std@@YAPAVCRGBColour@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__copy_backward_ptrs@VCRGBColour@@@std@@YAPAVCRGBColour@@PAV1@00ABU__false_type@0@@Z

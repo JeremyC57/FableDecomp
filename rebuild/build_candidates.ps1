@@ -180698,7 +180698,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00469149'
-        Module = '_global'
+        Module = 'std'
         Source = '00/46/global_UninitFillN00469149_00469149.cpp'
         TestSource = '00/46/global_UninitFillN00469149_00469149_test.cpp'
         PassPattern = '00469149_TEST PASS'
@@ -191090,7 +191090,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00454586'
-        Module = '_global'
+        Module = 'std::vector<CDegradableInfo>'
         Source = '00/45/global_AllocateAndCopySElement28_00454586.cpp'
         TestSource = '00/45/global_AllocateAndCopySElement28_00454586_test.cpp'
         PassPattern = '00454586_TEST PASS'
@@ -289583,21 +289583,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e70cf'
-        Module = 'std::vector<pair<EHeroMorphType,CTextureMorphEntry>>'
+        Module = 'std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >'
         Source = '00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf.cpp'
         TestSource = '00/4e/STLvectorpairEHeroMorphTypeCTextureMorphEntry_Mallocateandcopy_004e70cf_test.cpp'
         PassPattern = '004e70cf_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e7279'
-        Module = 'std::vector<pair<EHeroMorphType,CParticleMorphs::CEntry>>'
+        Module = 'std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >'
         Source = '00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279.cpp'
         TestSource = '00/4e/STLvectorpairEHeroMorphTypeCParticleMorphsCEntry_Mallocateandcopy_004e7279_test.cpp'
         PassPattern = '004e7279_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e741d'
-        Module = 'std::vector<pair<unsigned long,CSkeletalMorphs::CEntry>>'
+        Module = 'std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >'
         Source = '00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d.cpp'
         TestSource = '00/4e/STLvectorpairunsignedlongCSkeletalMorphsCEntry_Mallocateandcopy_004e741d_test.cpp'
         PassPattern = '004e741d_TEST PASS'
@@ -330761,7 +330761,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047204b'
-        Module = 'std::vector'
+        Module = 'std::vector<COpinionDeedReactionDef>'
         Source = '00/47/stdvector_Mallocateandcopy_0047204b.cpp'
         TestSource = '00/47/stdvector_Mallocateandcopy_0047204b_test.cpp'
         PassPattern = '0047204b_TEST PASS'
@@ -343647,14 +343647,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00460e66'
-        Module = 'std::vector'
+        Module = 'std::vector<CMusicEntry>'
         Source = '00/46/stdvector_Mallocateandcopy_00460e66.cpp'
         TestSource = '00/46/stdvector_Mallocateandcopy_00460e66_test.cpp'
         PassPattern = '00460e66_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00460fc6'
-        Module = 'std::vector'
+        Module = 'std::vector<CMusicSetEntry>'
         Source = '00/46/stdvector_Mallocateandcopy_00460fc6.cpp'
         TestSource = '00/46/stdvector_Mallocateandcopy_00460fc6_test.cpp'
         PassPattern = '00460fc6_TEST PASS'
@@ -344397,7 +344397,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e3047'
-        Module = 'std::vector'
+        Module = 'std::vector<CExplosionRing>'
         Source = '00/4e/stdvector_Mallocateandcopy_004e3047.cpp'
         TestSource = '00/4e/stdvector_Mallocateandcopy_004e3047_test.cpp'
         PassPattern = '004e3047_TEST PASS'

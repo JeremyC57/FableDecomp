@@ -1,0 +1,7 @@
+# leaf ??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCExplosionRing@@@std@@QAEPAVCExplosionRing@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Construct@VCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__uninitialized_copy@PBVCExplosionRing@@PAV1@@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Instantiate@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEXIPBVCExplosionRing@@0@Z

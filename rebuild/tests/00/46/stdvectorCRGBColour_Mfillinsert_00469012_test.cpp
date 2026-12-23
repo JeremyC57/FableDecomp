@@ -1,106 +1,103 @@
-// Behaviour test for 0x00469012 vector<CRGBColour>::_M_fill_insert: both in-place paths (tail longer / shorter than n)
-// and the overflow hand-off, checked against a reference insert.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00469012 std::vector<CRGBColour>::_M_fill_insert(position, n, x): both branches inside the spare room, nothing for n == 0, x inside the vector, and the hand-over to _M_insert_overflow when there is no room.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour() : B(0), G(0), R(0), A(0) {}
-    CRGBColour(const CRGBColour& other) { R = other.R; G = other.G; B = other.B; A = other.A; }
-};
-
-static int g_overflow_calls = 0;
-
-static void _Construct(CRGBColour* p, const CRGBColour& value) { new (p) CRGBColour(value); }
-static CRGBColour* uninitialized_fill_n(CRGBColour* first, unsigned int n, const CRGBColour& x)
-{
-    for (; n > 0; --n, ++first) _Construct(first, x);
-    return first;
-}
+class CRGBColour { public: unsigned long W[1]; };
+namespace std {
 struct __false_type { };
-
-template <class _Tp> _Tp* __uninitialized_copy(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
-{
-    _Tp* __cur = __result;
-    for (; __first != __last; ++__first, ++__cur) _Construct(__cur, *__first);
-    return __cur;
-}
-template <class _Tp> _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
-{
-    for (int __n = int(__last - __first); __n > 0; --__n) *--__result = *--__last;
-    return __result;
-}
-template <class _Tp> void fill(_Tp* __first, _Tp* __last, const _Tp& __val) { for (; __first != __last; ++__first) *__first = __val; }
-
-template <class _Tp> struct vector {
-    _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage;
-    void _M_insert_overflow(_Tp* pos, const _Tp& x, const __false_type&, unsigned int n, bool atend = false)
-    {
-        ++g_overflow_calls;
-        unsigned int old = _M_finish - _M_start, len = old + (old > n ? old : n);
-        _Tp* ns = (_Tp*)std::malloc(len * sizeof(_Tp));
-        _Tp* nf = __uninitialized_copy(_M_start, pos, ns, __false_type());
-        nf = uninitialized_fill_n(nf, n, x);
-        if (!atend) nf = __uninitialized_copy(pos, _M_finish, nf, __false_type());
-        std::free(_M_start); _M_start = ns; _M_finish = nf; _M_end_of_storage = ns + len;
-    }
-    void _M_fill_insert(_Tp* __position, unsigned int __n, const _Tp& __x)
-    {
-        if (__n != 0) {
-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= __n) {
-                _Tp __x_copy = __x;
-                const unsigned int __elems_after = _M_finish - __position;
-                _Tp* __old_finish = _M_finish;
-                if (__elems_after > __n) {
-                    __uninitialized_copy(_M_finish - __n, _M_finish, _M_finish, __false_type());
-                    _M_finish += __n;
-                    __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
-                    fill(__position, __position + __n, __x_copy);
-                } else {
-                    uninitialized_fill_n(_M_finish, __n - __elems_after, __x_copy);
-                    _M_finish += __n - __elems_after;
-                    __uninitialized_copy(__position, __old_finish, _M_finish, __false_type());
-                    _M_finish += __elems_after;
-                    fill(__position, __old_finish, __x_copy);
-                }
-            } else
-                _M_insert_overflow(__position, __x, __false_type(), __n);
-        }
-    }
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
+}
+typedef CRGBColour Element;
 
-static CRGBColour C(int v) { CRGBColour c; c.R = (unsigned char)v; c.G = (unsigned char)(v + 1); c.B = (unsigned char)(v + 2); c.A = 0xff; return c; }
+// The landed std::_Construct 0x0045BB8F; it counts here.
+static int g_copies = 0;
+namespace std {
+template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
+template <> void __fastcall _Construct(CRGBColour* p, const CRGBColour& value) { ++g_copies; *p = value; }
+}
 
-static int Run(int size, int cap, int pos, int n)
+// The landed std::uninitialized_fill_n 0x00469149.
+namespace std {
+template <class _I, class _S, class _T> _I __fastcall uninitialized_fill_n(_I first, _S n, const _T& x);
+template <> CRGBColour* __fastcall uninitialized_fill_n(CRGBColour* first, unsigned int n, const CRGBColour& x) { for (; n > 0; --n) *first++ = x; return first; }
+}
+
+enum { WORDS = 1 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
 {
-    vector<CRGBColour> v;
-    v._M_start = (CRGBColour*)std::malloc(cap * sizeof(CRGBColour));
-    for (int i = 0; i < size; ++i) new (v._M_start + i) CRGBColour(C(i * 10));
-    v._M_finish = v._M_start + size; v._M_end_of_storage = v._M_start + cap;
-    CRGBColour x = C(200);
-    v._M_fill_insert(v._M_start + pos, n, x);
-    int ok = (v._M_finish - v._M_start) == size + n;
-    for (int i = 0; ok && i < size + n; ++i) {
-        int expect = i < pos ? i * 10 : (i < pos + n ? 200 : (i - n) * 10);
-        CRGBColour e = C(expect);
-        if (v._M_start[i].R != e.R || v._M_start[i].G != e.G || v._M_start[i].B != e.B || v._M_start[i].A != e.A) ok = 0;
-    }
-    std::free(v._M_start);
-    return ok;
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+// The landed growth path it calls; it only records the call here.
+static int g_overflows = 0;
+static Element* g_position;
+static unsigned int g_n;
+static bool g_atEnd;
+namespace std {
+template <> void vector<Element, allocator<Element> >::_M_insert_overflow(Element* position, const Element& x, const __false_type&, unsigned int n, bool atEnd)
+{
+    if (Is(&x, 99)) ++g_overflows;
+    g_position = position; g_n = n; g_atEnd = atEnd;
+}
+}
+
+// size elements 1, 2, 3 .. in a block for twelve, then n copies of 99 (or of element inside) before element pos
+static bool Run(int size, int pos, unsigned int n, int inside)
+{
+    static unsigned long block[12 * WORDS];
+    unsigned long one[WORDS];
+    std::vector<Element> v;
+    int i;
+    memset(block, 0xEE, sizeof(block));
+    v._M_start = (Element*)block;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_start + 12;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    v._M_fill_insert(v._M_start + pos, n, inside >= 0 ? v._M_start[inside] : *(Element*)one);
+    const int total = size + (int)n;
+    const int value = inside >= 0 ? inside + 1 : 99;
+    if (v._M_start != (Element*)block || v._M_finish - v._M_start != total || v._M_end_of_storage - v._M_start != 12) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? value : i - (int)n + 1)) return false;
+    for (i = total * WORDS; i < 12 * WORDS; ++i) if (block[i] != 0xEEEEEEEE) return false;
+    return g_overflows == 0;
 }
 
 int main()
 {
-    int ok = 1;
-    ok &= Run(5, 10, 1, 2);    // elems_after 4 > n 2
-    ok &= Run(5, 10, 3, 4);    // elems_after 2 <= n 4
-    ok &= Run(5, 10, 5, 3);    // append
-    ok &= Run(5, 10, 2, 0);    // n == 0: no change
-    int before = g_overflow_calls;
-    ok &= Run(5, 6, 1, 3);     // no room: overflow
-    if (g_overflow_calls != before + 1) ok = 0;
-    if (!ok) { std::printf("00469012_TEST FAIL\n"); return 1; }
-    std::printf("00469012_TEST PASS\n");
+    if (!Run(5, 2, 0, -1)) { printf("FAIL none\n"); return 1; }
+    if (!Run(6, 1, 2, -1)) { printf("FAIL long tail\n"); return 1; }
+    if (!Run(5, 3, 2, -1)) { printf("FAIL equal tail\n"); return 1; }
+    if (!Run(5, 4, 4, -1)) { printf("FAIL short tail\n"); return 1; }
+    if (!Run(5, 5, 3, -1)) { printf("FAIL at the end\n"); return 1; }
+    if (!Run(6, 1, 2, 3)) { printf("FAIL x inside\n"); return 1; }
+    if (!Run(9, 0, 3, -1)) { printf("FAIL exact room\n"); return 1; }
+
+    static unsigned long full[3 * WORDS], one[WORDS];
+    std::vector<Element> v;
+    v._M_start = (Element*)full;
+    v._M_finish = v._M_start + 2;
+    v._M_end_of_storage = v._M_start + 3;
+    Fill((Element*)one, 99);
+    v._M_fill_insert(v._M_start + 1, 2, *(Element*)one);
+    if (g_overflows != 1 || g_position != v._M_start + 1 || g_n != 2 || g_atEnd || v._M_finish != v._M_start + 2) { printf("FAIL no room\n"); return 1; }
+    printf("00469012_TEST PASS\n");
     return 0;
 }

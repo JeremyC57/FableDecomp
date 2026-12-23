@@ -1,30 +1,64 @@
-// Behaviour test for 0x0045BBC5 std::vector<CRGBColour>::_M_allocate_and_copy(n, first, last)
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour() { }
-    CRGBColour(const CRGBColour& o) : B(o.B), G(o.G), R(o.R), A(o.A) { }
+// Behaviour test for 0x0045BBC5 std::vector<CRGBColour>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+
+class CRGBColour { public: unsigned long W[1]; };
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
 };
-static void Construct(CRGBColour* p, const CRGBColour& v) { new (p) CRGBColour(v); }
-static CRGBColour* AllocateAndCopy(unsigned int n, const CRGBColour* first, const CRGBColour* last)
-{
-    CRGBColour* result = n != 0 ? static_cast<CRGBColour*>(std::malloc(n * sizeof(CRGBColour))) : 0;
-    CRGBColour* cur = result;
-    for (; first != last; ++first, ++cur)
-        Construct(cur, *first);
-    return result;
 }
+typedef CRGBColour Element;
+
+// The landed std::_Construct 0x0045BB8F; it counts here.
+static int g_copies = 0;
+namespace std {
+template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
+template <> void __fastcall _Construct(CRGBColour* p, const CRGBColour& value) { ++g_copies; *p = value; }
+}
+
+enum { WORDS = 1 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
 int main()
 {
-    CRGBColour src[4];
-    for (int i = 0; i < 4; ++i) { src[i].B = (unsigned char)i; src[i].G = (unsigned char)(i + 10); src[i].R = (unsigned char)(i + 20); src[i].A = 255; }
-    CRGBColour* p = AllocateAndCopy(6, src, src + 4);
-    for (int i = 0; i < 4; ++i)
-        if (p[i].B != i || p[i].G != i + 10 || p[i].R != i + 20 || p[i].A != 255) { std::printf("0045bbc5_TEST FAIL\n"); return 1; }
-    std::free(p);
-    if (AllocateAndCopy(0, src, src) != 0) { std::printf("0045bbc5_TEST FAIL\n"); return 1; }
-    std::printf("0045bbc5_TEST PASS\n");
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    if (g_copies != 4) { printf("FAIL copies %d\n", g_copies); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("0045bbc5_TEST PASS\n");
     return 0;
 }

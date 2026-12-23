@@ -1,0 +1,6 @@
+# leaf ??$_M_allocate_and_copy@PBVCDegradableInfo@@@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEPAVCDegradableInfo@@IPBV2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCDegradableInfo@@@std@@QAEPAVCDegradableInfo@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Construct@VCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBVCDegradableInfo@@PAV1@@std@@YAPAVCDegradableInfo@@PBV1@0PAV1@ABU__false_type@0@@Z

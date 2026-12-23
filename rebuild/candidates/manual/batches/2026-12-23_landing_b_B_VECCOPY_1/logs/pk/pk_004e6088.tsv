@@ -1,0 +1,6 @@
+# leaf ??$_M_allocate_and_copy@PBVCEngineGraphic@@@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@IAEPAVCEngineGraphic@@IPBV2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCEngineGraphic@@@std@@QAEPAVCEngineGraphic@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Construct@VCEngineGraphic@@V1@@std@@YAXPAVCEngineGraphic@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBVCEngineGraphic@@PAV1@@std@@YAPAVCEngineGraphic@@PBV1@0PAV1@ABU__false_type@0@@Z

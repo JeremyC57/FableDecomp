@@ -1,0 +1,5 @@
+??$_Construct@VCMusicSetEntry@@V1@@std@@YAXPAVCMusicSetEntry@@ABV1@@Z
+??$__uninitialized_copy@PBVCMusicSetEntry@@PAV1@@std@@YAPAVCMusicSetEntry@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?Instantiate@?$vector@VCMusicSetEntry@@V?$allocator@VCMusicSetEntry@@@std@@@std@@QAEXIPBVCMusicSetEntry@@0@Z
+?allocate@?$allocator@VCMusicSetEntry@@@std@@QAEPAVCMusicSetEntry@@I@Z

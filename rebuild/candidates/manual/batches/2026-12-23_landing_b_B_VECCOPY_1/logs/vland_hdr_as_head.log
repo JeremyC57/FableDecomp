@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0045bbc5   RELOCATION_MATCH PASS   _M_allocate_and_copy
+0046916b   RELOCATION_MATCH PASS   _M_insert_overflow
+004e6088   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 3
+  0045bbc5 RELOCATION_MATCH std::vector<CRGBColour>::??$_M_allocate_and_copy@PBVCRGBColour@@@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEPAVCRGBColour@@IPBV2@0@Z
+  0046916b RELOCATION_MATCH std::vector<CRGBColour>::?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z
+  004e6088 RELOCATION_MATCH std::vector<CEngineGraphic>::??$_M_allocate_and_copy@PBVCEngineGraphic@@@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@IAEPAVCEngineGraphic@@IPBV2@0@Z
+addr       parity           behav  name
+00460e66   RELOCATION_MATCH PASS   _M_allocate_and_copy
+0047204b   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004e7279   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 3
+  00460e66 RELOCATION_MATCH std::vector<CMusicEntry>::??$_M_allocate_and_copy@PBVCMusicEntry@@@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@IAEPAVCMusicEntry@@IPBV2@0@Z
+  0047204b RELOCATION_MATCH std::vector<COpinionDeedReactionDef>::??$_M_allocate_and_copy@PBVCOpinionDeedReactionDef@@@?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@IAEPAVCOpinionDeedReactionDef@@IPBV2@0@Z
+  004e7279 RELOCATION_MATCH std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@1@IPBU21@0@Z
+addr       parity           behav  name
+00469012   RELOCATION_MATCH PASS   _M_fill_insert
+004e3047   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004e741d   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 3
+  00469012 RELOCATION_MATCH std::vector<CRGBColour>::?_M_fill_insert@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEXPAVCRGBColour@@IABV3@@Z
+  004e3047 RELOCATION_MATCH std::vector<CExplosionRing>::??$_M_allocate_and_copy@PBVCExplosionRing@@@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@IAEPAVCExplosionRing@@IPBV2@0@Z
+  004e741d RELOCATION_MATCH std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::??$_M_allocate_and_copy@PBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEPAU?$pair@KVCEntry@CSkeletalMorphs@@@1@IPBU21@0@Z

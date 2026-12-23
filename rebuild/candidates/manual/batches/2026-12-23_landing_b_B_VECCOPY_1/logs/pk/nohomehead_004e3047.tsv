@@ -1,0 +1,5 @@
+??$_Construct@VCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@ABV1@@Z
+??$__uninitialized_copy@PBVCExplosionRing@@PAV1@@std@@YAPAVCExplosionRing@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?Instantiate@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEXIPBVCExplosionRing@@0@Z
+?allocate@?$allocator@VCExplosionRing@@@std@@QAEPAVCExplosionRing@@I@Z

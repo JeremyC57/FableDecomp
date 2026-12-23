@@ -1,0 +1,10 @@
+address	name	evidence
+00454586	std::vector<CDegradableInfo>::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x00454467, which binds this name.
+00460e66	std::vector<CMusicEntry>::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x00460D75, which binds this name.
+00460fc6	std::vector<CMusicSetEntry>::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x00460EB5, which binds this name.
+00469149	std::uninitialized_fill_n	its one caller is _M_fill_insert 0x00469012 of vector<CRGBColour>.
+0047204b	std::vector<COpinionDeedReactionDef>::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x00471CC5, which binds this name.
+004e3047	std::vector<CExplosionRing>::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x004E2F56, which binds this name.
+004e70cf	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x004E6F74, which binds this name.
+004e7279	std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x004E711E, which binds this name.
+004e741d	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::_M_allocate_and_copy	its one caller is the operator= of the same vector, 0x004E72C8, which binds this name.

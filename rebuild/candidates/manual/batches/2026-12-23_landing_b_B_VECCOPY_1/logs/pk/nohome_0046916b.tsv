@@ -1,0 +1,12 @@
+??$_Destroy@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0@Z
+??$_Destroy@VCRGBColour@@@std@@YAXPAVCRGBColour@@@Z
+??$__destroy@PAVCRGBColour@@V1@@std@@YAXPAVCRGBColour@@00@Z
+??$__destroy_aux@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCRGBColour@@PAV1@@std@@YAPAVCRGBColour@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YAPAVCRGBColour@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_set@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@00@Z
+?allocate@?$allocator@VCRGBColour@@@std@@QAEPAVCRGBColour@@IPBX@Z
+?deallocate@?$allocator@VCRGBColour@@@std@@QAEXPAVCRGBColour@@I@Z
+?size@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ

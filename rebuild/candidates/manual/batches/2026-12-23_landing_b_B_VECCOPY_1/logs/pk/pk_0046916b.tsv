@@ -1,0 +1,14 @@
+# leaf ?_M_insert_overflow@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXPAVCRGBColour@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCRGBColour@@@std@@QAEPAVCRGBColour@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?deallocate@?$allocator@VCRGBColour@@@std@@QAEXPAVCRGBColour@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@PAVCRGBColour@@PAV1@@std@@YAPAVCRGBColour@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YAPAVCRGBColour@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCRGBColour@@@std@@YAXPAVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCRGBColour@@V1@@std@@YAXPAVCRGBColour@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0@Z
+EQ	EQ	0045bbb7	b,c	pickany	14	14	n	n	?_M_clear@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXXZ

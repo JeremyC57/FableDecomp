@@ -1,32 +1,58 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-struct CEntry { long MorphType; bool Blending; long Location; unsigned long LocationName; long LocationIndex, ParticleIndex, SecondParticleIndex; float StartAtMorphStrength, EndAtMorphStrength; };
-struct T { long first; CEntry second; T() { } T(const T& p) : first(p.first), second(p.second) { } };
-static void Fill(T& t, int i) { t.first = i; t.second.MorphType = i; t.second.Blending = (i & 1) != 0; t.second.Location = 2 * i; t.second.LocationName = 0x1000u + i; t.second.LocationIndex = i + 5; t.second.ParticleIndex = 9 * i; t.second.SecondParticleIndex = -i; t.second.StartAtMorphStrength = 0.25f * i; t.second.EndAtMorphStrength = 1.0f + i; }
-static bool Same(const T& a, const T& b) { return a.first == b.first && a.second.Blending == b.second.Blending && a.second.LocationName == b.second.LocationName && a.second.SecondParticleIndex == b.second.SecondParticleIndex && a.second.EndAtMorphStrength == b.second.EndAtMorphStrength && a.second.ParticleIndex == b.second.ParticleIndex; }
-static int g_mallocs = 0;
-static T* AllocateAndCopy(unsigned long n, const T* first, const T* last)
-{
-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
-    if (result) ++g_mallocs;
-    T* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) T(*first);
-    return result;
+// Behaviour test for 0x004E7279 std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+
+enum EHeroMorphType { HERO_MORPH_0 };
+class CParticleMorphs { public: class CEntry { public: unsigned long W[9]; }; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+};
 }
+typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> Element;
+
+enum { WORDS = 10 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
 int main()
 {
-    bool ok = true;
-    T src[4];
-    for (int i = 0; i < 4; ++i) Fill(src[i], i + 1);
-    T* p = AllocateAndCopy(6, src, src + 4);              // capacity above the copied count
-    if (!p || g_mallocs != 1) ok = false;
-    for (int i = 0; ok && i < 4; ++i) if (!Same(p[i], src[i])) ok = false;
-    std::free(p);
-    T* q = AllocateAndCopy(0, src, src);                  // nothing: no allocation, null result
-    if (q != 0 || g_mallocs != 1) ok = false;
-    if (!ok) { std::printf("004e7279_TEST FAIL\n"); return 1; }
-    std::printf("004e7279_TEST PASS\n");
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("004e7279_TEST PASS\n");
     return 0;
 }

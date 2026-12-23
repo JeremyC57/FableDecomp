@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14263 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 33907 landed candidate objects
+orphan check: preprocessor cache 34380 hits, 141 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33875 hits (614 of them thin rows read from their unit), 32 compiled ($S/orphan_cache)
+  ?AllocateAndCopy_SElement28@@YGPAUSElement28@@KPAU1@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@@YIXPAUCElement@@ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_00469149@@YIPAUCElement@@PAU1@KABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Construct@std@@YIXPAVCRGBColour@@ABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@U?$pair@KUCSkeletalMorphEntry@std@@@std@@@std@@QAEPAU?$pair@KUCSkeletalMorphEntry@std@@@2@IPBU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@U?$pair@W4EHeroMorphType@std@@UCParticleMorphEntry@2@@std@@@std@@QAEPAU?$pair@W4EHeroMorphType@std@@UCParticleMorphEntry@2@@2@IPBU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@U?$pair@W4EHeroMorphType@std@@UCTextureMorphEntry@2@@std@@@std@@QAEPAU?$pair@W4EHeroMorphType@std@@UCTextureMorphEntry@2@@2@IPBU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@UCEngineGraphic@std@@@std@@QAEPAUCEngineGraphic@2@IPBU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VCRGBColour@@U?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@IPBV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VCReverbEnvironmentEntry@@U?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEPAVCReverbEnvironmentEntry@@IPBV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VCSoundBankEntry@@U?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@IPBV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?uninitialized_fill_n@std@@YIPAVCRGBColour@@PAV2@IABV2@@Z: 0 landed objects define or reference it, 0 not cleared

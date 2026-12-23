@@ -1,37 +1,64 @@
-// behaviour test for 0x0047204b std::vector<COpinionDeedReactionDef >::_M_allocate_and_copy: n elements of 0x50 bytes are allocated (none for
-// n == 0), [first, last) is copy-constructed into the front of the block through the element's copy constructor, and the block is returned
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int gAllocs = 0;
-static int gCopies = 0;
-class Elem50 {                                         // test-only element of the retail size 0x50
+// Behaviour test for 0x0047204B std::vector<COpinionDeedReactionDef>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+
+// The landed copy constructor 0x00471F60 of the element; it counts here.
+static int g_copies = 0;
+class COpinionDeedReactionDef {
 public:
-    int Words[20];
-    Elem50() { for (int i = 0; i < 20; ++i) Words[i] = 0; }
-    Elem50(const Elem50& other) { ++gCopies; for (int i = 0; i < 20; ++i) Words[i] = other.Words[i]; }
+    COpinionDeedReactionDef(const COpinionDeedReactionDef& other);
+    unsigned long W[20];
 };
-static Elem50* AllocateAndCopy(unsigned int n, const Elem50* first, const Elem50* last)
-{
-    Elem50* result = n != 0 ? (++gAllocs, (Elem50*)std::malloc(n * sizeof(Elem50))) : 0;
-    Elem50* cur = result;
-    for (; first != last; ++first, ++cur)
-        if (cur) new (cur) Elem50(*first);
-    return result;
+COpinionDeedReactionDef::COpinionDeedReactionDef(const COpinionDeedReactionDef& other) { ++g_copies; memcpy(this, &other, sizeof(*this)); }
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+};
 }
+typedef COpinionDeedReactionDef Element;
+
+enum { WORDS = 20 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
 int main()
 {
-    int fails = 0;
-    if ((unsigned int)sizeof(Elem50) != 0x50u) fails |= 1;
-    Elem50 src[3];
-    for (int k = 0; k < 3; ++k) for (int i = 0; i < 20; ++i) src[k].Words[i] = k * 100 + i;
-    Elem50* p = AllocateAndCopy(5, src, src + 3);
-    if (!p || gAllocs != 1 || gCopies != 3) fails |= 2;
-    else if (p[0].Words[0] != 0 || p[2].Words[20 - 1] != 200 + 20 - 1 || p[1].Words[3] != 103) fails |= 4;
-    std::free(p);
-    Elem50* q = AllocateAndCopy(0, src, src);
-    if (q || gAllocs != 1 || gCopies != 3) fails |= 8;
-    if (fails) { std::printf("0047204b_TEST FAIL %d\n", fails); return 1; }
-    std::printf("0047204b_TEST PASS\n");
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    if (g_copies != 4) { printf("FAIL copies %d\n", g_copies); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("0047204b_TEST PASS\n");
     return 0;
 }

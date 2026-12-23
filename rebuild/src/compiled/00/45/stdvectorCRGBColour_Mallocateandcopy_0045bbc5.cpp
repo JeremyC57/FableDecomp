@@ -1,54 +1,15 @@
-// std::vector<CRGBColour>::_M_allocate_and_copy(unsigned int n, const CRGBColour* first, const CRGBColour* last) -- STLport: malloc n colours (none for zero), copy-construct [first, last) into them through _Construct, return the new block
-// Leaf: _M_allocate_and_copy
+// std::vector<CRGBColour>::_M_allocate_and_copy(size_type n, const CRGBColour* first, const CRGBColour* last) -- STLport 4.6 _vector.h: allocate n elements (none for zero) and copy-construct [first, last) into them; returns the block
+// Leaf: ??$_M_allocate_and_copy@PBVCRGBColour@@@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEPAVCRGBColour@@IPBV2@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045BBC5, length 68 bytes, `ret 0Ch` (thiscall: n, first, last).
-// Callees: malloc @ 0x00BFEA0E, std::_Construct<CRGBColour, CRGBColour> @ 0x0045BB8F (`__fastcall`, this chunk).
-// Label: the catalog "Vector_AllocateAndCopyRGB" is behavioural; the single caller is vector<CRGBColour>::operator= @ 0x0045BAAA.
-// Model: STLport 4.x _M_allocate_and_copy = allocate(n) + __uninitialized_copy(first, last, result, __false_type) (CRGBColour
-// has a user copy ctor, so it is not a POD for the type traits), `_Construct(&*cur, *first)` per element, out of line.
-// Shape: `pop ecx` after malloc, no frame pointer = size TU (#pragma optimize("s", on)); free templates `__fastcall` (/Gr).
-#include "fable_compiler.h"
+// Identity (proven): its one caller is the operator= of the same vector, 0x0045BAAA, which binds this name.
+// Callees: malloc 0x00BFEA0E (not called for n == 0); std::_Construct<CRGBColour, CRGBColour> 0x0045BB8F, out of line.
+// Form: explicit instantiation of the protected member template of stlport/fable_containers.h on the element of engine/CRGBColour.h; it had a vector of its own.
 #pragma optimize("s", on)
-#include <stddef.h>
-
-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
-
-class CRGBColour { public:                                // D3DCOLOR byte order, 4 bytes
-    unsigned char B, G, R, A;
-    CRGBColour(const CRGBColour& other);
-};
-
-namespace std {
-struct __false_type { };
-
-template <class T1, class T2> void __fastcall _Construct(T1* p, const T2& value);   // 0x0045BB8F
-
-template <class InputIter, class ForwardIter>
-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
-{
-    ForwardIter cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
-}
-
-template <class T> struct allocator {
-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
-};
-
-template <class T, class A = allocator<T> > class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    struct : A { T* _M_data; } _M_end_of_storage;
-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last);
-};
-
-template <class T, class A> T* vector<T, A>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last)
-{
-    T* result = _M_end_of_storage.allocate(n);
-    __uninitialized_copy(first, last, result, __false_type());
-    return result;
-}
-
-template class vector<CRGBColour, allocator<CRGBColour> >;
-}
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/CRGBColour.h"
+template CRGBColour* std::vector<CRGBColour>::_M_allocate_and_copy<const CRGBColour*>(unsigned int, const CRGBColour*, const CRGBColour*);
