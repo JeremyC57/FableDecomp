@@ -19,3 +19,4 @@ open(OUT+'/LABELS.tsv','w').write('address\tname\tevidence\n'+''.join('%s\t%s::%
 open(OUT+'/DESCRIPTIVE.tsv','w').write('action\taddress\tsymbol\tbasis\tnote\n'+''.join('add\t%s\t%s\t%s\t%s; was the shared stand-in %s\n'%(a,LF[a],d,WHY.get(a,e+'; no PDB set lists this STLport instance'),OLD[a]) for a,m,n,e,d in T if d))
 HD={q[0]:q[1] for q in (l.split('\t') for l in show('rebuild/oracles/descriptive_names.tsv').split('\n') if l)}
 assert not [t for t in T if t[0] in HD],'a descriptive line exists at HEAD'
+import shutil; shutil.copy(K+'VT_GONE.tsv',OUT+'/VT_GONE.tsv')

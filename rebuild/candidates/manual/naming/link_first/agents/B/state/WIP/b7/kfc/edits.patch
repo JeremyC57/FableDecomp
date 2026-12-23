@@ -1,9 +1,46 @@
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp
+index 0076e4a704..4a44868ec7 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Load_006fa4e0.cpp
+@@ -7,6 +7,10 @@
+ #define FABLE_RETAIL_CSYMBOLMAP
+ #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+ #define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
+ #define FABLE_RETAIL_CSTRINGPARSER
+ #define FABLE_RETAIL_CSTRINGPARSER_PEEKNEXTITEM
+ #define FABLE_RETAIL_CPARSEDITEM
+@@ -34,13 +38,7 @@ namespace NBankFileManager { CWideString FABLE_FASTCALL GetHeaderDir(); }
+ #endif
+ bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
+ {
+-    typedef CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> > SymbolMap;
+-    const SymbolMap& map = SLONGMap;
+-    SymbolMap::const_iterator it = map.LowerBound(name);
+-    SymbolMap::const_iterator last = map.end();
+-    if (it != last && !name.FastCompare(it->first))
+-        last = it;
+-    it = last;
++    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
+     if (it != SLONGMap.end()) {
+         value = it->second.Val;
+         return true;
 diff --git a/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp b/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp
-index 93477520d0..3f3e99448e 100644
+index 93477520d0..f2cb35b566 100644
 --- a/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp
 +++ b/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp
-@@ -10,49 +10,19 @@
- // default result (`(it == last || key < it->first) ? last : it`); the caller re-reads end() from the member
+@@ -5,54 +5,24 @@
+ // CCharString&, long&) const) / SymbolExists (0x00B36B80, bool(const CCharString&) const); retail runs the same three bodies
+ // 0x009E5120 (ret 4, value or 0) / 0x009E5170 (ret 8, stores the value through the second argument, al = 1/0) / 0x009E51C0.
+ // Callees: CVectorMap::LowerBound @ 0x009E6910 (`__fastcall` on the map at +4, the iterator returned in eax),
+-// CCharString::operator< @ 0x009E6530 (`key < entry.first`, `__fastcall` on the key).
++// CCharString::FastCompare @ 0x009E6530 (`key.FastCompare(entry.first)`, `__fastcall` on the key).
+ // Shape: the inline map Find reads end() ONCE right after LowerBound (`mov esi,[esi+4]`) and keeps it as the
+-// default result (`(it == last || key < it->first) ? last : it`); the caller re-reads end() from the member
++// default result (`(it == last || key.FastCompare(it->first)) ? last : it`); the caller re-reads end() from the member
  // (`cmp esi,[ebx+8]`), then `mov eax,[esi+0Ch]` (pair.second.Val) or the shared `xor eax,eax` tail, `ret 4`.
  // Model: PDB CSymbolMap (+4 SLONGMap), CSymbolInfo {GroupName, EntryName, Val}, retail 12-byte vector.
 -class CCharStringData;
@@ -65,10 +102,15 @@ index 93477520d0..3f3e99448e 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp b/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp
-index 7168c47d12..ac8e6f0524 100644
+index 7168c47d12..41274a1e70 100644
 --- a/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp
 +++ b/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp
-@@ -8,45 +8,15 @@
+@@ -4,49 +4,19 @@
+ // Name: Ego_r.pdb runs GetSymbolSLONG (0x00B36AD0) / FindSymbol (0x00B36B20, bool(const CCharString&, long&) const) /
+ // SymbolExists (0x00B36B80, ?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z); retail runs 0x009E5120 (ret 4, value) /
+ // 0x009E5170 (ret 8, stores the value through the second argument) / 0x009E51C0 (ret 4, found flag): this is SymbolExists.
+-// Callees: CVectorMap::LowerBound @ 0x009E6910, CCharString::operator< @ 0x009E6530 (`key < entry.first`).
++// Callees: CVectorMap::LowerBound @ 0x009E6910, CCharString::FastCompare @ 0x009E6530 (`key.FastCompare(entry.first)`).
  // Shape: the same inline map Find as Lookup (0x009E5120: end() read once after LowerBound, kept as the default
  // result), then the member end() re-read into ecx and `xor eax,eax ; cmp esi,ecx ; setne al`: VC7.1 emits the xor for the
  // plain `return a != b;` bool return too (the `?:` and named-local forms drop it).
@@ -468,10 +510,10 @@ index ee1c069788..a4cb4222e2 100644
  
  namespace std {
 diff --git a/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp b/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp
-index 34a7e10a65..83abf73854 100644
+index 34a7e10a65..6526a36275 100644
 --- a/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp
 +++ b/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp
-@@ -3,7 +3,7 @@
+@@ -3,21 +3,21 @@
  // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F610, 115 bytes (+13 int3), /Gr `__fastcall` (first in ecx, last in
  //   edx; the 20-byte pivot and the 4-byte comparator by value on the stack, `ret 18h`).
@@ -480,7 +522,14 @@ index 34a7e10a65..83abf73854 100644
  //   std::swap<pair<CCharString,C3DHelperPoint> > 0x00A6E5E0 (same chunk, out of line), CCharString::~CCharString
  //   0x0099EAE0 (the by-value pivot).
  // Identity: the manifest's "QuickSort_Partition_Skeleton_Small" is descriptive. 20-byte pair<CCharString,
-@@ -17,7 +17,7 @@ public:
+ //   C3DHelperPoint> entries of CPhysicsMesh::HelperPoints ordered by CCompareString.
+ // Shape: STLport `for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last)) --last;
+ //   if (!(first < last)) return first; iter_swap(first, last); ++first; }` -- the comparator inlined to the
+-//   operator< call, iter_swap reaching the out-of-line swap(*a, *b); the callee destroys its by-value pivot.
++//   FastCompare call, iter_swap reaching the out-of-line swap(*a, *b); the callee destroys its by-value pivot.
+ class CCharString {
+ public:
+     void* PStringData;
      CCharString(const CCharString& other);              // 0x0099EC30
      ~CCharString();                                     // 0x0099EAE0
      const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
@@ -884,10 +933,10 @@ index 315f979b6e..9fbdc45511 100644
  };
  
 diff --git a/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp b/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
-index 6597894e98..926db6f2c3 100644
+index 6597894e98..a404e389d4 100644
 --- a/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
 +++ b/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
-@@ -2,8 +2,8 @@
+@@ -2,10 +2,10 @@
  // Leaf: FindScriptBinding
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB7D60, length 61 bytes.
  // Callees: CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..>>::LowerBound
@@ -896,8 +945,11 @@ index 6597894e98..926db6f2c3 100644
 +// @ 0x00CBA1F0 (on the map at +0x18, returns the element pointer in eax), CCharString::FastCompare
 +// @ 0x009E6530 (key.FastCompare(element name): the map's "less" -- true when the key sorts first).
  // Shape: the map's inline Find is `it = LowerBound(key); last = end(); return (it == last ||
- // key < *it) ? last : it;` -- `end()` read ONCE into a local right after the call (`mov esi,[esi+4]`,
+-// key < *it) ? last : it;` -- `end()` read ONCE into a local right after the call (`mov esi,[esi+4]`,
++// key.FastCompare(*it)) ? last : it;` -- `end()` read ONCE into a local right after the call (`mov esi,[esi+4]`,
  // reusing the map-address register; reading end() at each use compares against memory and forks the
+ // tails); the caller then compares with a fresh `end()` (`mov ecx,[ebx+1Ch]`). `xor eax,eax ; setne al`
+ // = a long result (`return find(name) != end();`).
 @@ -16,7 +16,7 @@ class CEntityScriptBindingBase;
  
  class CCharString { public:

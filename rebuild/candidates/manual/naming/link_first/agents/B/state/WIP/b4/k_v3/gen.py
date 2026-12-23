@@ -19,6 +19,12 @@ T={ # key: (type, defines, includes, clear, assign)
 'att':('std::pair<EAttackHistoryType, EDamageAttribute>',['#define FABLE_RETAIL_CATTACKHISTORYCOMBO'],R+F+['#include "engine/CAttackHistoryCombo.h"'],'004f962f',None)}
 CL=['#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE','#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL']
 AS=['VECTOR','VECTOR_C','VECTOR_ALLOCATE_COPY_DECL','VECTOR_CLEAR_DECL','UNINIT_COPY_FORCEINLINE','DESTROY_DISPATCH_FORCEINLINE','COPY_SIZE_FORCEINLINE']
+M={'CDegradableInfo':'VCDegradableInfo@@','CTextureReplacementDef::CEntry':'VCEntry@CTextureReplacementDef@@','CRGBColour':'VCRGBColour@@','CReverbEnvironmentEntry':'VCReverbEnvironmentEntry@@','COpinionDeedReactionDef':'VCOpinionDeedReactionDef@@','CSubtitleRenderer::CEmbeddedHighlight':'VCEmbeddedHighlight@CSubtitleRenderer@@','CExplosionRing':'VCExplosionRing@@','CEngineGraphic':'VCEngineGraphic@@',
+'std::pair<EReactionSpeechType, long>':'U?$pair@W4EReactionSpeechType@@J@std@@','std::pair<EHeroMorphType, CTextureMorphEntry>':'U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@','std::pair<unsigned long, CSkeletalMorphs::CEntry>':'U?$pair@KVCEntry@CSkeletalMorphs@@@std@@','std::pair<EHeroMorphType, CParticleMorphs::CEntry>':'U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@','std::pair<EAttackHistoryType, EDamageAttribute>':'U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@'}
+def LF(t,w):
+    m=M[t]; p=m.startswith('U?$pair'); v='?$vector@%sV?$allocator@%s@%s@std@@'%(m,m,'2@' if p else 'std@@')
+
+    return ('?_M_clear@'+v+'IAEXXZ') if w=='c' else ('??4'+v+'QAEAAV01@ABV01@@Z')
 def uniq(l):
     r=[]
     for x in l:
@@ -26,8 +32,10 @@ def uniq(l):
     return r
 for k,(t,d,i,c,a) in T.items():
     v='std::vector<%s%s>'%(t,' ' if t.endswith('>') else '')
-    if c: open(O+c+'.cpp','w').write('\n'.join(uniq(d+(CL if k in('opi','emb') else [])+i)+['#pragma optimize("s", on)','template void %s::_M_clear();'%v])+'\n')
+    if c: open(O+c+'.cpp','w').write('// Leaf: '+LF(t,'c')+'\n'+'\n'.join(uniq(d+(CL if k in('opi','emb') else [])+i)+['#pragma optimize("s", on)','template void %s::_M_clear();'%v])+'\n')
     if a:
         ds=['#define FABLE_RETAIL_STLP_'+x for x in AS]
-        if k=='opi': ds+=['#define FABLE_RETAIL_STLP_FALSE_TAG_POD','#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL']
-        open(O+a+'.cpp','w').write('\n'.join(uniq(['#pragma optimize("s", on)']+d+ds+i)+['template %s& %s::operator=(const %s&);'%(v,v,v)])+'\n')
+        if k=='rgb': ds+=['#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL','#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL']
+        elif k!='opi': ds+=['#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27']
+        if k=='opi': ds+=['#define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECLS','#define FABLE_RETAIL_STLP_FALSE_TAG_POD','#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL']
+        open(O+a+'.cpp','w').write('// Leaf: '+LF(t,'a')+'\n'+'\n'.join(uniq((['#pragma optimize("y", off)'] if k=='rgb' else [])+(['#pragma optimize("s", on)'] if k not in('tmo','pmo') else [])+d+ds+i)+(['#pragma optimize("s", on)'] if k in('tmo','pmo') else [])+['template %s& %s::operator=(const %s&);'%(v,v,v)])+'\n')

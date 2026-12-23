@@ -2,8 +2,8 @@
 # chain.sh [HEAD]: B_TREE_BOUNDS_1: merge FullDecomp into wt2, build with the stock builder, tracker, kitfin, tests, step 5 and 6b pre-checks; stops at the first problem
 source /opt/fable_lane/p9_b6/env2; cd $S/p9_b6 || exit 1; K=$S/p9_b6/k44; KN=B_TREE_BOUNDS_1; KIT=$FABLE_KITS_OUT/$KN; N=$(ls k44/thin/*.cpp | wc -l)
 bash tools/throw.sh || exit 1
-for f in k44/thin/*.cpp; do a=$(basename $f .cpp); git -C $W diff --name-only 65835683bf HEAD -- rebuild/src rebuild/tests | grep -- "$a" && { echo "STOP a landing changed $a since the trial"; exit 1; }; done
-export FABLE_RB_SAMENAME="0064dd9a 00787f29 008d19a0 008d1fd0 008d2bb0 008d2d90 008d2f80 00a26c60"
+for f in k44/thin/*.cpp; do a=$(basename $f .cpp); git -C $W diff --name-only fa48c665c6 HEAD -- rebuild/src rebuild/tests | grep -- "$a" && { echo "STOP a landing changed $a since the trial"; exit 1; }; done
+export FABLE_RB_SAMENAME="008d19a0 008d1fd0 008d2bb0 008d2d90 008d2f80 00a26c60"
 echo "base $(git -C $W log -1 --format=%h) $(date) rows $N"
 (cd $W; m=$(python3 $S/p9_b6/tools/censmiss.py $K); echo "census first: $m"; [ -z "$m" ] || echo $m >> $K/cens_rows.txt; [ -z "$m" ] || bash $S/p9_b6/tools/cens.sh $m > $K/cens.log 2>&1)
 python3 k44/apply.py || { echo STOP apply; exit 1; }

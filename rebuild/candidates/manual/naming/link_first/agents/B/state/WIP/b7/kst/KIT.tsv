@@ -13,7 +13,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0099eae0	B7	binder	binder	hand_port	??1CCharString@@QAE@XZ	00591f62	
 00593764	B7	self	self	hand_port	?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ	00593764	
 00591f62	B7	binder	binder	hand_port	??1?$pair@VCCharString@@V1@@std@@QAE@XZ	00593764	
-005f8197	B7	self	self	hand_port	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ	005f8197	
 00655a2e	B7	self	self	hand_port	?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	00655a2e	
 00429b02	B7	binder	binder	hand_port	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	00655a2e	
 0076d7b0	B7	self	self	hand_port	?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0076d7b0	

@@ -1,0 +1,24 @@
+--- a/rebuild/include/engine/CSymbolMap.h
++++ b/rebuild/include/engine/CSymbolMap.h
+@@ -133,4 +133,21 @@
+     bool CheckForDuplicateSymbols;
+ };
+ FABLE_STATIC_ASSERT_AT(72, sizeof(CSymbolMap)==0x24);
++#ifdef FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
++// Per-TU opt-in (rows 0x009E5170, its home, and 0x006FA4E0 NAnimationEvents::CManager::Load, which matches only when the compiler sees this
++// body): FindSymbol as an inline member that stays out of line, so that every object emits the same pick-any copy. Needs
++// FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL, _SLONGMAP and the comparator opt-ins of the row 0x009E6910 (LowerBound).
++#ifdef _MSC_VER
++__declspec(noinline)
++#endif
++inline bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
++{
++    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
++    if (it != SLONGMap.end()) {
++        value = it->second.Val;
++        return true;
++    }
++    return false;
++}
++#endif
+ #endif

@@ -2,7 +2,7 @@
 import re,os,subprocess,sys
 S='/opt/fable_lane/p9_b4/'; W=sys.argv[1]; rows=open(S+'k10/rows_d4.txt').read().split()
 ps=open(W+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); man={l.split('\t')[0]:l.split('\t') for l in open(W+'/rebuild/manifest/functions.tsv',encoding='utf-8')}
-EH='00ca48a0 00ca53c0 00ca53f0 00ca5510 00ca4f40 00ca71e0 00ca7310 00ca7340 00ca73d0 00caaf90 00cab750 00cabc60 00ca6170 00ca6180 00ca6190 00caa720 00caa730 00caa740 00caa770'.split()
+EH='00ca48a0 00ca48c0 00ca53c0 00ca53f0 00ca5510 00ca4f40 00ca71e0 00ca7310 00ca7340 00ca73d0 00caaf90 00cab750 00cabc60 00ca6170 00ca6180 00ca6190 00caa720 00caa730 00caa740 00caa770'.split()
 tab={}
 for l in open('/opt/fable_lane/sr/sheets/DSHOW_MODEL/tables.tsv'):
     q=l.split('\t'); tab.setdefault(q[3],(q[0],q[2])) if q[0]!='table' else 0

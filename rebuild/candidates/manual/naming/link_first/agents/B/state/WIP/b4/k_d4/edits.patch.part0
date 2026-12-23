@@ -6188,8 +6188,9 @@ index 5c4aa8f242..d6c876ef8b 100644
 +// Shape: as the landed 0x00CAA770: this TU defines the destructor 0x00CA9690, so the vftables, and with them the thunk COMDATs, are emitted (amfilter.cpp).
 +// TU: the destructor's unit is included below with no code of its own (Option S).
 +#include "../src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00ca9690.cpp"
-diff --git a/rebuild/src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp b/rebuild/src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp
-index 9f301d4da3..e1e9a31e5f 100644
---- a/rebuild/src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp
-+++ b/rebuild/src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp
-@@ -1,41 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ca/CDynamicOutputPin_StartUsingOutputPin_00ca98e0.cpp b/rebuild/src/compiled/00/ca/CDynamicOutputPin_StartUsingOutputPin_00ca98e0.cpp
+index 969f827f2a..159bacbc1a 100644
+--- a/rebuild/src/compiled/00/ca/CDynamicOutputPin_StartUsingOutputPin_00ca98e0.cpp
++++ b/rebuild/src/compiled/00/ca/CDynamicOutputPin_StartUsingOutputPin_00ca98e0.cpp
+@@ -1,57 +1,44 @@
+ // CDynamicOutputPin::StartUsingOutputPin() -- DirectShow BaseClasses amfilter.cpp: under m_BlockStateLock, while the pin is BLOCKED drop the lock and wait for the unblock or the stop event (VFW_E_STATE_CHANGED on stop, AmGetLastErrorToHResult on WAIT_FAILED, E_UNEXPECTED otherwise); then count one more output-pin user

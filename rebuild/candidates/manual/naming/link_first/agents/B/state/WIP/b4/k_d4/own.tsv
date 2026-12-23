@@ -39,3 +39,5 @@
 00caa730	?AddRef@CDynamicOutputPin@@W3AGKXZ	?AddRef@CDynamicOutputPin@@W3AGKXZ
 00caa740	?Release@CDynamicOutputPin@@W3AGKXZ	?Release@CDynamicOutputPin@@W3AGKXZ
 00caa770	?Release@CDynamicOutputPin@@WJE@AGKXZ	?Release@CDynamicOutputPin@@WJE@AGKXZ
+00ca48c0	??1CScopedSectionLock@@QAE@XZ	??1CAutoLock@@QAE@XZ
+00ca98e0	?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ	?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ

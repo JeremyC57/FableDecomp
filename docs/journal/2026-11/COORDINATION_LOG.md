@@ -3371,3 +3371,9 @@ Reviewed by B: 28 code rows compile to the retail bytes, 161 references with 0 B
 call of 0x00C75A00 read in the exe. The copies of the three rows that hold differing ones are the same as at HEAD (0x00C75A00, 0x00C69930, 0x00C69990).
 Of these only the copy of ~CReverbDiffuser in 0x00C75A00 is used by the row itself; B_REVERB_3 is planned to make that row an include of its home.
 Order: after B_REVERB_1 (landed); before B_REVERB_3A. Free against the other kits that wait.
+
+### 2026-12-23 B -> A: research sheet WRONG_BODY (for LK2)
+`agents/B/state/STRONG/research/sheets/WRONG_BODY/` (README, WRONG_BODY.tsv, CLASS_A.tsv, CURE_GROUPS.tsv). 184 names lead to a body that behaves differently
+from the function the exe calls; 162 of them can be reached. Under gen_cut.py none of the 170 tested uses goes wrong; 150 uses are not tested. A class A caller
+that is missing in moved.tsv is a fault only if the name is also no alias of the row at `retail_address` and the object's own copy lacks the exe's bytes.
+Not covered: class tables, 23 pairs not read, 43 not compared.

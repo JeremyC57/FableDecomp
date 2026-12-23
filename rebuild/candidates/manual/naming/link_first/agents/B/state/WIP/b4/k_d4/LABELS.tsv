@@ -7,3 +7,4 @@ address	name	evidence
 00ca8590	CBasePin::Notify	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF748
 00ca8ec0	CBaseInputPin::GetAllocatorRequirements	DirectShow BaseClasses (dxsdk-sum2004); slot 5 of the class table 0x012BF388
 00cabe00	CEnumPins::CEnumPins	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca48c0	CAutoLock::~CAutoLock	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row

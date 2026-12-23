@@ -44,3 +44,6 @@ for i,x in enumerate(_q,1): open(OUT+'/logs/edits_%d.patch'%i,'w',encoding='utf-
 print('patch parts',len(_q))
 for f in ('thunk_verify.txt','thunk_comdat.txt'): shutil.copy(K+f,OUT+'/logs/'+f)
 assert open(K+'thunk_verify.txt').read().count(' MATCH')==7 and open(K+'thunk_comdat.txt').read().count('\nIDENTICAL')==14
+import subprocess
+subprocess.run(['python3','/opt/fable_lane/p9_b4/k_d4/resid.py',OUT],check=True)
+shutil.copy(K+'lib_verify_00ca48c0.txt',OUT+'/logs/'); assert ' MATCH' in open(K+'lib_verify_00ca48c0.txt').read()

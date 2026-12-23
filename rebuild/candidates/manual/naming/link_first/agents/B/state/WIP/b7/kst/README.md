@@ -1,6 +1,6 @@
-# B_STLHOMES_1: eleven STLport members, ~pair, ~CHitLocation with its deleting destructor and one DeleteData take their real names
+# B_STLHOMES_1: ten STLport members, ~pair, ~CHitLocation with its deleting destructor and one DeleteData take their real names
 
-Account B link-first kit (B7), from sheets STLHOMES_1, LIST_EHEROABILITY_CLEAR, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, DESTROY_PAIR_1 and one row of CALL_TARGETS_1. Built with `respell_batch.py prep / build --headers` (hand row edits; `logs/B_STLHOMES_1.tsv`, `logs/HAND.tsv`, `logs/edits.patch`).
+Account B link-first kit (B7), from sheets STLHOMES_1, LIPSYNC_DELETEDATA, PAIR_CCHARSTRING_DTOR, DESTROY_PAIR_1 and one row of CALL_TARGETS_1. Built with `respell_batch.py prep / build --headers` (hand row edits; `logs/B_STLHOMES_1.tsv`, `logs/HAND.tsv`, `logs/edits.patch`).
 Built at __BASE__. Gated at __GATED__.
 
 **Problem.** These rows had stand-in names (`?OnKill@T@@QAEXXZ`, `?clear@CRetailList_CountedPointer@@QAEXXZ`, `?Clear@List@@QAEXXZ`), some of them shared by several rows. Their callers bind the real names, so a link does not find these functions.
@@ -10,7 +10,7 @@ Built at __BASE__. Gated at __GATED__.
 | Row | Name now |
 |---|---|
 | 0x0043027A | `_Rb_tree<CCharString, pair<const CCharString, long> >::clear` |
-| 0x005356A0, 0x007A3910, 0x005F8197, 0x00593764 | `_List_base<T>::clear` of CCountedPointer<NUISystem::CAction>, CCountedPointer<CTCWillLightning::CLightningBeam>, EHeroAbility, pair<CCharString, CCharString> |
+| 0x005356A0, 0x007A3910, 0x00593764 | `_List_base<T>::clear` of CCountedPointer<NUISystem::CAction>, CCountedPointer<CTCWillLightning::CLightningBeam>, pair<CCharString, CCharString> |
 | 0x00655A2E | `list<long>::pop_front` |
 | 0x0076D7B0 | `list<CIntelligentPointer<const CThing> >::remove` |
 | 0x004DBE8E, 0x004E1C5C | `__destroy_aux` over pair<CCharString, CTCBase::CRegisteredTCInfo>, pair<NHitLocations::CHitLocation, long> |
@@ -42,7 +42,7 @@ The last four rows match as before. At HEAD each emits a pick-any copy that diff
 
 **Header.** engine/CTCSkeletalMorph.h: add-only opt-in `FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT`, off by default: the nested element class with its three Ego_r.pdb members. Only 0x00787120 defines it.
 
-**Home changes, strong -> pick-any.** The instantiations and the two destructors. Homes: 0x0043027A, 0x004DA6C8, 0x004DBE8E, 0x004E1C5C, 0x005356A0, 0x00591F62, 0x00593764, 0x005F8197, 0x00655A2E, 0x00787120, 0x007A3910, 0x00991E10, 0x004DD7EA (13). __OUTSIDE__
+**Home changes, strong -> pick-any.** The instantiations and the two destructors. Homes: 0x0043027A, 0x004DA6C8, 0x004DBE8E, 0x004E1C5C, 0x005356A0, 0x00591F62, 0x00593764, 0x00655A2E, 0x00787120, 0x007A3910, 0x00991E10, 0x004DD7EA (12). __OUTSIDE__
 
 **Copies.** `logs/ALLCOPIES.txt`: the kit's objects gain 8 copies of landed homes, 7 of them IDENTICAL. The eighth is in `PK_DEBT.tsv`: `~CCountedPointer<NUISystem::CAction>` in 0x005356A0, unreferenced (retail expands it in this function), identical to the copy of the landed 0x00532D90.
 
@@ -54,5 +54,5 @@ The last four rows match as before. At HEAD each emits a pick-any copy that diff
 
 ## Landing
 
-- Queue subject: land: B_STLHOMES_1, eleven STLport members, three destructors and one DeleteData take their real names, 19 rows
-- Body: 19 rows, one add-only opt-in in engine/CTCSkeletalMorph.h, no order with other kits.
+- Queue subject: land: B_STLHOMES_1, ten STLport members, three destructors and one DeleteData take their real names, 18 rows
+- Body: 18 rows, one add-only opt-in in engine/CTCSkeletalMorph.h, no order with other kits.

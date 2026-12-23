@@ -1,0 +1,27 @@
+Step 6b: 0x00787F29 had a strong copy of CBasicString<char>::operator== ??8?$CBasicString@D@@QBE_NABV0@@Z; now it is a pick-any copy, identical to the home
+0x004A93C0 (34 bytes, position 30511 in catalog order). 19 landed rows outside the kit hold a copy that differs from the home. All are in those objects at HEAD
+already, no kit file is in their include closure, the kit changes none of them, and nothing in their own objects refers to them.
+
+address     bytes  position  home first
+0x004B0AA0  55     34430     yes
+0x004B0C80  55     34431     yes
+0x004B0FC0  55     34433     yes
+0x0081E960  55     29105     no
+0x0081E9F0  55     29106     no
+0x00893570  35     48128     yes
+0x00893690  35     48129     yes
+0x00893730  35     48130     yes
+0x008937D0  35     48131     yes
+0x009F83D0  35     51447     yes
+0x00A09F20  35     51449     yes
+0x00A37060  55     56876     yes
+0x00CB7AA0  55     29685     no
+0x00CB7B00  55     29686     no
+0x00CB7B60  55     29687     no
+0x00CD4FF0  55     43918     yes
+0x00CD5090  55     43919     yes
+0x00D6CDC0  35     38312     yes
+0x00E245E0  35     51587     yes
+
+Five stand before the home, but not before every right copy: the landed 0x008D0110 at position 230 emits an identical copy and comes before all 19, so a link in
+catalog order takes the right body, at HEAD as well as with this kit.

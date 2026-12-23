@@ -5,7 +5,7 @@
 // @ 0x00CBA1F0 (on the map at +0x18, returns the element pointer in eax), CCharString::FastCompare
 // @ 0x009E6530 (key.FastCompare(element name): the map's "less" -- true when the key sorts first).
 // Shape: the map's inline Find is `it = LowerBound(key); last = end(); return (it == last ||
-// key < *it) ? last : it;` -- `end()` read ONCE into a local right after the call (`mov esi,[esi+4]`,
+// key.FastCompare(*it)) ? last : it;` -- `end()` read ONCE into a local right after the call (`mov esi,[esi+4]`,
 // reusing the map-address register; reading end() at each use compares against memory and forks the
 // tails); the caller then compares with a fresh `end()` (`mov ecx,[ebx+1Ch]`). `xor eax,eax ; setne al`
 // = a long result (`return find(name) != end();`).

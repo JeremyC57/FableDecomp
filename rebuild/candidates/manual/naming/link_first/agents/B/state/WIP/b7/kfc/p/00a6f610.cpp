@@ -10,7 +10,7 @@
 //   C3DHelperPoint> entries of CPhysicsMesh::HelperPoints ordered by CCompareString.
 // Shape: STLport `for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last)) --last;
 //   if (!(first < last)) return first; iter_swap(first, last); ++first; }` -- the comparator inlined to the
-//   operator< call, iter_swap reaching the out-of-line swap(*a, *b); the callee destroys its by-value pivot.
+//   FastCompare call, iter_swap reaching the out-of-line swap(*a, *b); the callee destroys its by-value pivot.
 class CCharString {
 public:
     void* PStringData;

@@ -203,3 +203,9 @@
 - 00:31 k44 now 28 rows: +0064dd9a (thin, SAMENAME, tests/0064dd9a_test.cpp), DIFFCOPY_OK.txt, README ready; rerun FULL chain (k44/chain.sh) when k47 is through wt2. HDR_FOR_31B.md written (k53).
 - 00:45 k47 = 19 rows (00d408b0, 00689df0 in k47/later), chain rebuilding. k44 = 28 rows waits for wt2. k53 sources in try/lb2 + k53/thin (12 homes, 13 callers; 00729a00 004792cf 00456dc0 out).
 - LATER list (main): (1) subject 00cddb10: header switch for 00d408b0 00d3e2e0 00db5330 00dc4d70 + others with FABLE_RETAIL_CPREDICATEBASE_NOVTABLE emitting 30/39-byte ??_GCIsThingConscious (say which are reached by code/table). (2) pair 00456dc0 (~COpinionDeedEffectsDef) + 00456da4 (??_G) with header opt-in (implicit dtor). (3) lmap_label/: lmap.py goto labels patch + tests + README -> main.
+00:40 lmap_label done and accepted (main ships it; 00689df0 waits for A). k53 = 27 rows (005f8197, 00a17570 added), all kit files made; @DEF@ in k53/README.md from k53/DEFINERS.tsv (tools/definers.py running). Then chain after k47, k44.
+00:58 k47: vtacc stopped: slot 4 of 0x012A7DB0 wants 00bdf6d0 under the header's virtual RenderUpdate name, A holds 00bdf6d0. Proposal to main: 00bdf720 00bdfb50 00bfaa80 00bfac70 00bfbc50 out, 14 rows left (no rename, no header). WAIT for main's answer. k44 full chain started 00:57 in wt2.
+01:00 main: k47 goes with 14 rows (files ready: thin, KIT.tsv empty, no hdr, README, fix.py). Order: k44 (chain running), k47, k53, then B_LOCALDETAIL_DTOR (later_ldp/, NOTE.md; claims 00bdf6d0 ok, 00bdfd60 asked).
+01:05 k54 = B_LOCALDETAIL_DTOR: k54/thin 7 rows ALL match, NEQ 0, no header edit, no helper class: 00bdf720+00bdfd60 are thin rows of 00bdfb50, 00bfbc50 thin row of 00bfaa80 (needs OPTION_S.tsv thin/parent). tools/ldtry.sh = trial. Kit tables/README to do.
+wt3 holds k54's three ctor sources (originals in try/ldsave) until k54 is built
+01:15 k44 gate queued (after B7's B_FASTCOMPARE_1), k47 chain (14 rows) started in wt2

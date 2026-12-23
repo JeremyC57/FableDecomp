@@ -33,7 +33,7 @@ HOME_CHANGE.tsv holds these five rows for the funclet proof. The constructor 0x0
 
 **Class tables.** Eleven tables get the SDK's names. Every address was bound as a class table at HEAD under the old class name; the old spellings are gone (VT_GONE.tsv).
 
-**Copies.** `logs/ALLCOPIES.txt`.
+**Copies.** `logs/ALLCOPIES.txt`. At HEAD 0x00C75A00 emits its own destructor of 80 bytes, which differs from the home 0x00C6A340 (109 bytes) and is called in its object. As an include row of 0x00C75980 it now emits the 109-byte body of the home; the differing copy is gone.
 
 **Home changes, strong -> pick-any.** Sixteen homes, in three groups. The SDK (CODAApi.lib) defines each of the sixteen pick-any too, COMDAT selection 2 in the object named. Every copy is identical to its home (`logs/ALLCOPIES.txt`). The copies stand in the units named; the thin rows compile those units again. __OUTSIDE__
 

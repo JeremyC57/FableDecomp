@@ -1,0 +1,17 @@
+address	module	name	manifest_name_now	manifest_module_now
+00454467	std::vector<CDegradableInfo>	operator=	operator=	CDegradableInfoVector
+004545ca	std::vector<CDegradableInfo>	_M_clear	ReleaseFirstMember_004545ca	_unattributed
+00456389	std::vector<CTextureReplacementDef::CEntry>	_M_clear	ReleaseFirstMember_00456389	_unattributed
+0045bbb7	std::vector<CRGBColour>	_M_clear	FreeMember0_0045bbb7	_global
+0046117a	std::vector<CReverbEnvironmentEntry>	_M_clear	ReleaseFirstMember_0046117a	_unattributed
+0046324a	std::vector<std::pair<EReactionSpeechType, long> >	_M_clear	FreeMember0_0046324a	_global
+004940e3	std::vector<CSubtitleRenderer::CEmbeddedHighlight>	_M_clear	StdList_Dtor_004940e3	_global
+004e3088	std::vector<CExplosionRing>	_M_clear	ReleaseFirstMember_004e3088	_unattributed
+004e5f70	std::vector<CEngineGraphic>	operator=	operator=	CEngineGraphicVector
+004e60ca	std::vector<CEngineGraphic>	_M_clear	ReleaseFirstMember_004e60ca	_unattributed
+004e6f74	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >	operator=	operator=	CTextureMorphEntryVector
+004e70c1	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >	_M_clear	FreeMember0_004e70c1	_global
+004e711e	std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >	operator=	Assign	Vector<Record40_004e711e>
+004e72c8	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >	operator=	operator=	CSkeletalMorphEntryVector
+004e740f	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >	_M_clear	FreeMember0_004e740f	_global
+004f962f	std::vector<std::pair<EAttackHistoryType, EDamageAttribute> >	_M_clear	FreeMember0_004f962f	_global

@@ -1,0 +1,16 @@
+// Leaf: ?_M_fill_insert@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXPAVCFadeInFadeOutBase@@IABV3@@Z
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#pragma optimize("s", on)
+#include "engine/CFadeInFadeOutBase.h"
+#include "stlport/fable_containers.h"
+template void std::vector<CFadeInFadeOutBase >::_M_fill_insert(CFadeInFadeOutBase*, unsigned int, const CFadeInFadeOutBase&);
