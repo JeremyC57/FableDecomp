@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+009e5170.obj : error LNK2005: "public: bool __thiscall CSymbolMap::FindSymbol(class CCharString const &,long &)const " (?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z) already defined in 006fa4e0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_FINDSYMBOL_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

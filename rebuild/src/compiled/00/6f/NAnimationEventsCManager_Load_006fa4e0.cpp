@@ -7,6 +7,7 @@
 #define FABLE_RETAIL_CSYMBOLMAP
 #define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
 #define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
+#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
 #define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
@@ -31,23 +32,6 @@ class CStringParser;
 extern bool GUseCompiledAnimationEvents;
 extern bool GAllowDataGeneration;
 namespace NBankFileManager { CWideString FABLE_FASTCALL GetHeaderDir(); }
-
-// Inline-budget: the retail loader calls the separately emitted CSymbolMap::FindSymbol.
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
-bool CSymbolMap::FindSymbol(const CCharString& name, long& value) const
-{
-    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
-    if (it != SLONGMap.end()) {
-        value = it->second.Val;
-        return true;
-    }
-    return false;
-}
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 
 bool NAnimationEvents::CManager::Load(const CWideString& animation_events_save_path)
 {

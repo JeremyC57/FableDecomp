@@ -1,0 +1,2 @@
+SAME	0x006FA4E0 selection 1 -> 2 (pickany) v 0x009E5170 (pickany): ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z [comdat_cmp IDENTICAL]
+SAME	0x009E5170 selection 1 -> 2 (pickany) v 0x006FA4E0 (pickany): ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z [comdat_cmp IDENTICAL]

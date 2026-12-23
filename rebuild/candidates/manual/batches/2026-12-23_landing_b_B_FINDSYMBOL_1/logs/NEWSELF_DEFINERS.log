@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 26348 landed candidate objects
+orphan check: preprocessor cache 10672 hits, 16157 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26347 hits (481 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z: 15 landed objects define or reference it, 15 not cleared
+  ?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z: 1 landed objects define or reference it, 1 not cleared
