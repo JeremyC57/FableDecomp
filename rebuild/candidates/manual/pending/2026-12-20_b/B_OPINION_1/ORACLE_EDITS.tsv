@@ -1,0 +1,6 @@
+address	field	old	new
+00450855	name	_global::StdList_Clear_00450855	std::_List_base<COpinionTransientOffset>::clear
+00450d90	name	LinkedList_Initialize	std::_List_base<COpinionTransientOffset>::_List_base
+00471c79	name	_global::StdList_CreateNode_sz0x20_00471c79	std::list<COpinionTransientOffset>::_M_create_node
+00471c9a	name	CNearestBuildingWithProperty::CNearestBuildingWithProperty	COpinionTransientOffset::COpinionTransientOffset
+00479359	name	CBasicString<char>::CalcStringLength	std::list<COpinionTransientOffset>::size
