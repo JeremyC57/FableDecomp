@@ -4266,3 +4266,4 @@ date	account	item	kind	status	note
 2026-12-23	A	007f2dc0,008db030,008db0e0,008db190	naming	claimed	released by B: editor ED1 (E1_TYPED_1; the last three with 0073d860)
 2026-12-23	C	01221980,01221b20	naming	claimed	released by A (editor ED1, no edit begun): C_ATEXIT_1 and its thin rows
 2026-12-23	C	00560d00,006f9f90	naming	claimed	C_CAFILE_1: one line each (CAFILE_DTOR_DECL_ONLY goes); B's kits B_LHNET_2 and B_HOTNAMES_1 follow on C's landed text
+2026-12-23	C	rebuild/include/engine/CTCScriptedControl.h	naming	claimed	C_BASEDTOR_3: opt-in, off by default, that leaves out the declared destructor of CActionBase
