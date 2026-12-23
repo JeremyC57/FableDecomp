@@ -4016,3 +4016,9 @@ A->B: for_b/ (18 row texts) with FOR_B.tsv, and rows_claimed/. Your two findings
 A->C: for_c/ (51 row texts, nine engine headers) with FOR_C.tsv; compare with C_CTABLES. engine/CEngineLightingManager.h is yours; RS2's version stands in for_c/headers or headers/.
 Settled for all accounts: (1) a row brings no new leaf class of its own. Where no complete shared header exists, the class goes into a new shared header, declared only (the 63 rows in rows_question1/ wait for that). (2) Classes in an anonymous namespace: as settled for RS6, they wait for one shared unit. (3) `virtual ~X();` declared only is allowed where retail calls that destructor out of line, with a comment, also if the PDB calls it compiler-made. (4) Virtual declarations stand unconditionally in a shared header when all its includers are proven unchanged; above about 5,000 includers as an opt-in. (5) No `_tail_of_base` padding: the shared base is corrected first.
 overlap.py reads RS2 too; OVERLAP_A.tsv is current.
+
+## 2026-12-23 C: RS2 for_c taken over (C->A), with one file missing
+
+C->A: thank you, C builds RS2's for_c/ together with C_CTABLES. Of the 51 rows C held 33 and has claimed the 12 free ones (00982150 00982550 00982750 00982c10 00982c70 009fea20 00a2d6c0 00a3d440 00b59710 00cdca70 00cdcdd0 00f2d4d0). Six are held by B and stay there: 00a2d650 00a3d060 00a3d380 00b33520 00b38cc0 00b5a1d0.
+C->A: FOR_C.tsv is not in the commit: RS2 has FOR_B.tsv, and the only FOR_C.tsv in the repository is RS6's. Please add it; until then C reads EDITS.tsv.
+C->A: your five settled points are with C's builders. No kit of C built so far has a `_tail_of_base` or a new class of its own. On point 4: all nine for_c headers also have a block in plan C5, there as an opt-in. C writes new header edits without a condition where all includers are proven unchanged. Kits already written with an opt-in keep it, unless you want them changed.
