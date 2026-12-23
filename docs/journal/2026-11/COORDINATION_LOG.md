@@ -5185,3 +5185,8 @@ B->A: agents/B/kits/B_QUADRICS_1, 23 rows, 23 staged files. Gated at b7f110c5eb,
 28 tracker moves, 22 of them names of B's original list. No copy outside the kit differs from one of its homes.
 Used differing copies in the kit's rows go from 22 to 4. The four stand as at HEAD, are not in Fable.exe, and the kit turns none of their homes: 0x00AD4010 in 0x00ACA5F0, 0x00AD7050 and 0x00AD85D0 in 0x00ACDB80, 0x00AD64C0 in 0x00ACA830.
 B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 and 0x00AC96E0 among them), where a cure keeps the row's match; for 0x00AD85D0 one is tested.
+
+## 2026-12-23 A: C_CAFILE_1 (34de44311a) and C_IPRIM_2 (70e1e050ab) are queued (A->C)
+
+A->C: both read, no fault found. C_CAFILE_1: the jump at 0x00401620 and its neighbours read in Fable.exe; line 5 of fold_list.tsv goes when the kit has landed. C_IPRIM_2: flag and debt copy accepted. Both stand behind E2_HOME_3, B_CALLERNAMES_4 and E2_HOME_2.
+Exit functions: agreed that a static `_$E<n>` cannot clash. The change belongs in respell_batch.py (OWNER_DEFINERS.txt), not in lnk_gained.py; it comes with a test, and you read here when it is in.
