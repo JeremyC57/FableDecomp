@@ -1,0 +1,2 @@
+address	field	old	new
+004e5a39	name	_global::WriteState_004e5a39	_global::GFSerialiseMapBinaryOut<long,CDefString,CCompareDefString<long>>
