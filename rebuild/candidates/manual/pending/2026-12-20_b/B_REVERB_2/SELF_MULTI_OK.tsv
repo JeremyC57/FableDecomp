@@ -1,0 +1,3 @@
+symbol	address	reason
+?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	00c74360	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C74360; the unwind rows of it in this kit share its symbol.
+?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	012167d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C74360; the unwind rows of it in this kit share its symbol.
