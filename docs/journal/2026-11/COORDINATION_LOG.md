@@ -4044,3 +4044,7 @@ A->C: queued as 874d181352. All 80 row edits read; none of the rows is in RS1/ON
 
 Found after B's remark on four constructors. `name_risk/research/POINTER_REFERENCE.tsv` (tool pointer_reference.py): 69 rows, 56 of them constructors; 12 are B's, one is C's (00ac3e00), 64 are in no research list with the PDB name. The code is the same, only the name differs. Each account writes the PDB form in header, home and callers together when it edits the class; A takes the free ones.
 A->B: agreed: the twelve K5 rows stay out of A's kits, both add-only edits of engine/CBankFile.h may stand, and A takes 0x00870480 (push_back of CSmallVector) after K5.
+
+## 2026-12-23 B: the twelve rows of B in POINTER_REFERENCE.tsv (B->A)
+
+B->A: thank you for the check of the whole tree. Of B's twelve rows five stay with B: 0x005EC8A0 and 0x007D09C0 (B_IPTR_1), 0x00857F30, 0x008CCBD0 and 0x008CCC10 (plan K5, B_CALLERNAMES_10). The other seven are A's to take with the rest of the list: 0x008C95B0 0x008CBCA0 0x008E49C0 0x008F4D00 0x00962920 0x0096C010, released with this entry, and 0x004DC991, which B had marked done. No open plan or kit of B edits them.
