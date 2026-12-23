@@ -10,14 +10,24 @@
 #include "engine/CIntelligentPointer.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 class CThingAICreature;
 class CSpecialAbilitiesSummonSpellDef;
 
 class CTCSummonSpell : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCSummonSpell();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+
 public:
     CTCSummonSpell(CThing&);
-    virtual ~CTCSummonSpell();
     CDefPointer<const CSpecialAbilitiesSummonSpellDef> PDef;              // +0x0c
     bool                                     JustReleased;                 // +0x10
     CIntelligentPointer<CThingAICreature>    Minion;                       // +0x11

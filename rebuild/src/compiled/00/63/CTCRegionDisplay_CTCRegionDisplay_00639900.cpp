@@ -9,10 +9,18 @@
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 #include "fable_string.h"
+class CCharString; enum ETCInterfaceType;
 
 class CTCRegionDisplay : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
     virtual ~CTCRegionDisplay();
+    virtual void GlobalUpdate(bool);
+    virtual bool HasFrameUpdate() const;
+
+public:
     CWideString   CurrentAreaName;                       // +0x0c
     CWideString   CurrentAreaNameExtra;                  // +0x10
     long          FrameNameChanged;                      // +0x14

@@ -19,6 +19,7 @@ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 #include "engine/CClass.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 class CThing : public CClass { };
 
@@ -59,9 +60,18 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _V
 class CSpecialAbilitiesDrainLifeDef;
 
 class CTCDrainLife : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCDrainLife();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+
 public:
     CTCDrainLife(CThing& thing);
-    virtual ~CTCDrainLife();
     CDefPointer<const CSpecialAbilitiesDrainLifeDef>   PDef;              // +0x0c
     long                                               SpellLevel;        // +0x10
     CIntelligentPointer<CThing>                        PItemRemoved;      // +0x14

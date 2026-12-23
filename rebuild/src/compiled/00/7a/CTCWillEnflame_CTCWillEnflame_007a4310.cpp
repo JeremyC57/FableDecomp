@@ -10,13 +10,23 @@
 #include "engine/CIntelligentPointer.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 class CSpecialAbilitiesEnflameDef;
 
 class CTCWillEnflame : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCWillEnflame();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+
 public:
     CTCWillEnflame(CThing&);
-    virtual ~CTCWillEnflame();
     bool                                     EnflameActionInitialised;     // +0x0c
     bool                                     Released;                     // +0x0d
     CDefPointer<const CSpecialAbilitiesEnflameDef> PDef;                   // +0x10

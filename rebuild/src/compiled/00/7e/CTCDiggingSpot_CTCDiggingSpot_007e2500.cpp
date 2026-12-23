@@ -9,9 +9,17 @@
 // Shape: speed TU (`mov eax,[esp+4] ; push eax`); the two byte initialisers follow the vtable store in declaration order.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 
-class CTCDiggingSpot : public CTCBase { public:
+class CTCDiggingSpot : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+ public:
     bool m_canBeDug;                         // +0x0c
     bool m_dug;                              // +0x0d
     CTCDiggingSpot(CThing& parent);

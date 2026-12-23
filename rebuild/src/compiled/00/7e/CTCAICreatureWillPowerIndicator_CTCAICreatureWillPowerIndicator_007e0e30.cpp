@@ -25,9 +25,17 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 
-class CTCAICreatureWillPowerIndicator : public CTCBase { public:    // vtable 0x0126FF2C
+class CTCAICreatureWillPowerIndicator : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+ public:    // vtable 0x0126FF2C
     bool                PoweredUp;                          // +0x0c
     unsigned char       _pad_0x0d[3];
     long                Timer;                              // +0x10

@@ -17,11 +17,23 @@ class CThing;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 
 
 #pragma pack(push, 1)
 
-class CTCOwnedEntity : public CTCBase { public:
+class CTCOwnedEntity : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool IsComponentSerialisable() const;
+    virtual void InitialActivate();
+    virtual void OnInitialActivate();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+ public:
     bool                        SwitchableNavigationTCAdded;   // +0x0c
     CIntelligentPointer<CThing> POwner;             // +0x0d
     unsigned char               _pad15[3];

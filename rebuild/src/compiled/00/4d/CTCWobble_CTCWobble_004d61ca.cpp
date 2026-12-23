@@ -14,12 +14,21 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 // engine/CTCBase.h (PDB): ParentThing +0x04, ToBeRemoved +0x08, IsInGlobalUpdateTCs +0x09 -- all
 // written by the base constructor @ 0x00686800 (owner stored, both flags cleared), none here.
 
-class CTCWobble : public CTCBase { public:                   // vtable 0x0123DF34
+class CTCWobble : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+ public:                   // vtable 0x0123DF34
     unsigned char _pad[0x18];                  // +0x0c..+0x24 (ParentRHSet, not initialised here)
     long  FramesOfWobbleRemaining;             // +0x24
     float DirectionLastRotated;                // +0x28

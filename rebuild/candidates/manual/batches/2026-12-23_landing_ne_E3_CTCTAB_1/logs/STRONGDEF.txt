@@ -1,0 +1,2 @@
+HEAD	007b06c0 (pickany) v 0x007B0150 (strong): ??0CTCFishingSpot@@QAE@AAVCThing@@@Z
+HEAD	007e0db0 (pickany) v 0x007E0B50 (strong): ??0CTCEffectOnDie@@QAE@AAVCThing@@@Z

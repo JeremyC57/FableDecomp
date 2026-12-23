@@ -22,9 +22,20 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 
-class CTCAvoidRegionExit : public CTCBase { public:                 // vtable 0x0123EFAC
+class CTCAvoidRegionExit : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnSetInLimbo(bool);
+    virtual void OnRemove();
+    virtual void OnKill();
+ public:                 // vtable 0x0123EFAC
     CIntelligentPointer<CThing> EntranceMarker;                     // +0x0c
     CIntelligentPointer<CThing> ExitMarker;                         // +0x14
     unsigned long       NextFrameCheck;                     // +0x1c
