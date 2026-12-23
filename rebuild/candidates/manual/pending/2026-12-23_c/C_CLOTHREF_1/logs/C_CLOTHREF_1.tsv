@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ac3e00	CB2	self	self	hand_port	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00ac3e00	
+00a91640	CB2	self	self	hand_port	?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z	00a91640	
