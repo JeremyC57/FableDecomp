@@ -1,0 +1,1189 @@
+diff --git a/rebuild/include/engine/C3DBoundingBox.h b/rebuild/include/engine/C3DBoundingBox.h
+index 7db4e8ea9b..85086b0022 100644
+--- a/rebuild/include/engine/C3DBoundingBox.h
++++ b/rebuild/include/engine/C3DBoundingBox.h
+@@ -69,6 +69,20 @@ public:
+     // Ego_r and FableWin. Native 00B242A7 passes its stack matrix, then sends it to CEngineCamera::ClipBox.
+     void CalculateMatrix(class CMatrix3x4& matrix) const;
+ #endif
++#ifdef FABLE_RETAIL_C3DBOUNDINGBOX_EXPANDTOUNION
++    // Retail opt-in (row 0x00BC5FF0 CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace): FableWin.pdb
++    // ?ExpandToUnion@C3DBoundingBox@@QAEXABV1@@Z (0x02E34580), inline in retail (0x00BC6035..0x00BC60B1: the three minima, then the
++    // three maxima, each compared and stored alone). Body only; no layout change.
++public:
++    void ExpandToUnion(const C3DBoundingBox& other) {
++        if (MinCoord.X > other.MinCoord.X) MinCoord.X = other.MinCoord.X;
++        if (MinCoord.Y > other.MinCoord.Y) MinCoord.Y = other.MinCoord.Y;
++        if (MinCoord.Z > other.MinCoord.Z) MinCoord.Z = other.MinCoord.Z;
++        if (MaxCoord.X < other.MaxCoord.X) MaxCoord.X = other.MaxCoord.X;
++        if (MaxCoord.Y < other.MaxCoord.Y) MaxCoord.Y = other.MaxCoord.Y;
++        if (MaxCoord.Z < other.MaxCoord.Z) MaxCoord.Z = other.MaxCoord.Z;
++    }
++#endif
+ private:
+     C3DVector MinCoord;
+     C3DVector MaxCoord;
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveMorphInfo.h b/rebuild/include/engine/CEngineInternalPrimitiveMorphInfo.h
+index ec36a73ec0..cbf192b8bc 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveMorphInfo.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveMorphInfo.h
+@@ -10,6 +10,9 @@
+ class C3DMesh2;
+ class CEngineInternalPrimitiveMorphInfo {
+ public:
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_CTOR_DECL
++ CEngineInternalPrimitiveMorphInfo();                                    // 0x00BAA250 (opt-in, rows 0x00BD9710, 0x00BD9940): landed, called out of line
++#endif
+ #ifdef FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
+  ~CEngineInternalPrimitiveMorphInfo();
+ #endif
+@@ -25,6 +28,12 @@ public:
+  // ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z.
+  // Declaration only. Needs engine/CEngineTextureMorph.h.
+  void InitialiseCompositeSurfaces(const std::vector<CEngineTextureMorph>& texture_morphs);
++#endif
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_SETHIDDENMATERIALS
++ // Opt-in (row 0x00BEBE90 and its callers, the Update functions of the morphed meshes): Ego_r.pdb 0x00AA4CD0 / FableWin.pdb 0x02EE4090
++ // ?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z.
++ // A declaration only: no layout change.
++ void SetHiddenMaterials(const std::set<CCharString>& hidden_material_names);   // 0x00BEBE90
+ #endif
+  CVectorMap<std::pair<long,long>,CEngineTextureDecal> TextureDecals;
+  CVectorMap<long,CCompositeSurfaceInfo> CompositeSurfaces;
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform_00b9e290.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform_00b9e290.cpp
+index e051fa895a..16871034f9 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform_00b9e290.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform_00b9e290.cpp
+@@ -1,67 +1,25 @@
+ // CEngineInternalPrimitive2DStaticMesh::GetBoundingBoxTransform(CMatrix3x4& transform) -- the mesh's object-space bounding box as a matrix, post-multiplied by the object transform; always true
+-// Leaf: ?CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform@@YI_NPAUCEngineInternalPrimitive2DStaticMesh@@HAAVCMatrix3x4@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9E290, 510 bytes (+2 int3), `ret 4`. Ego_r.pdb:
+-//   ?GetBoundingBoxTransform@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVCMatrix3x4@@@Z (virtual).
++// Leaf: ?GetBoundingBoxTransform@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9E290.
++// Identity: slot 16 of CEngineInternalPrimitive2DStaticMesh's vftable 0x012A42E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+ // Callees: C3DBoundingBox::CalculateMatrix(CMatrix3x4&) const @ 0x00ADEBC0 (on a 24-byte copy of the box).
+-// Layout: engine/CEngineInternalPrimitive2DStaticMesh.h -- CEngineInternalPrimitiveMeshBase::MeshInfo (C3DMeshInfo*) is the
+-//   header's `_pad_0x50` word, ObjectTransform (CMatrix3x4, +0x70) starts at the header's retail-only `transform` long; engine/C3DMeshInfo.h BoundingBox +0x10.
+-//   `this` is the shared header; the virtual is written as a __fastcall free function (ecx = this, edx unused, `ret 4`).
+-// Byte twin of CEngineInternalPrimitiveStaticMesh::GetBoundingBoxTransform 0x00B9D980 (the 2D class repeats the 3D body).
+-// Shape: the box is copied into a named frame local in its own `{}` scope, and C3DVector has a user copy constructor --
+-//   that schedules the first dword load ahead of the `add eax,10h` as retail does (an implicit copy adds first); then `transform *= ObjectTransform`:
+-//   a `rep movsd` copy of the left operand into the same frame words (lexical scope) and the twelve sums written to the
+-//   destination. VC7.1 reassociates the three-term sums; the forms below reproduce retail's x87 term order (rows 1..3.1
+-//   x,y,z; 3.2/3.3 and the translation row y,z,x) -- found by a per-element search over the 12 sum forms.
+-#include "fable_compiler.h"
++// Shape: byte twin of CEngineInternalPrimitiveStaticMesh::GetBoundingBoxTransform 0x00B9D980; the box is returned by value (the frame copy),
++//   PostMultiply copies the left operand (`rep movsd`) and writes the twelve sums through SetMultiply.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_CALCULATE_MATRIX_PASS32
++#define FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY
++#define FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY_PREMULTIPLY
++#define FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY_POSTMULTIPLY
+ #include "engine/CEngineInternalPrimitive2DStaticMesh.h"
+ #include "engine/C3DMeshInfo.h"
+-
+-#include "engine/C3DVector.h"
+-
+-class CMatrix3x4 {
+-public:
+-    float E11, E12, E13;
+-    float E21, E22, E23;
+-    float E31, E32, E33;
+-    float E41, E42, E43;
+-
+-    FABLE_FORCEINLINE CMatrix3x4& operator*=(const CMatrix3x4& b)
+-    {
+-        CMatrix3x4 a(*this);
+-        E11 = a.E11 * b.E11 + a.E13 * b.E31 + a.E12 * b.E21;
+-        E12 = a.E11 * b.E12 + a.E13 * b.E32 + a.E12 * b.E22;
+-        E13 = a.E11 * b.E13 + a.E13 * b.E33 + a.E12 * b.E23;
+-        E21 = a.E21 * b.E11 + a.E23 * b.E31 + a.E22 * b.E21;
+-        E22 = a.E21 * b.E12 + a.E23 * b.E32 + a.E22 * b.E22;
+-        E23 = a.E21 * b.E13 + a.E23 * b.E33 + a.E22 * b.E23;
+-        E31 = a.E31 * b.E11 + a.E33 * b.E31 + a.E32 * b.E21;
+-        E32 = a.E31 * b.E12 + (a.E32 * b.E22 + a.E33 * b.E32);
+-        E33 = a.E31 * b.E13 + (a.E32 * b.E23 + a.E33 * b.E33);
+-        E41 = (a.E41 * b.E11 + (a.E43 * b.E31 + a.E42 * b.E21)) + b.E41;
+-        E42 = (a.E41 * b.E12 + (a.E42 * b.E22 + a.E43 * b.E32)) + b.E42;
+-        E43 = (a.E41 * b.E13 + (a.E42 * b.E23 + a.E43 * b.E33)) + b.E43;
+-        return *this;
+-    }
+-};
+-
+-class C3DBoundingBox { public:
+-    C3DVector MinCoord;                            // +0x00
+-    C3DVector MaxCoord;                            // +0x0c
+-    void CalculateMatrix(CMatrix3x4& matrix) const;   // 0x00ADEBC0
+-};
+-
+-static FABLE_FORCEINLINE C3DMeshInfo* GetMeshInfo(const CEngineInternalPrimitive2DStaticMesh* self)
++bool CEngineInternalPrimitive2DStaticMesh::GetBoundingBoxTransform(CMatrix3x4& transform)
+ {
+-    return *(C3DMeshInfo* const*)self->_pad_0x50;      // CEngineInternalPrimitiveMeshBase::MeshInfo (+0x50)
+-}
+-
+-bool __fastcall CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform(CEngineInternalPrimitive2DStaticMesh* self, int /*edx*/, CMatrix3x4& transform)
+-{
+-    {
+-        C3DBoundingBox box(*(const C3DBoundingBox*)GetMeshInfo(self)->BoundingBox);
+-        box.CalculateMatrix(transform);
+-    }
+-    transform *= *(const CMatrix3x4*)&self->transform;
++    MeshInfo->GetBoundingBox().CalculateMatrix(transform);
++    transform.PostMultiply(ObjectTransform);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameEnd_00b9d0d0.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameEnd_00b9d0d0.cpp
+index 05bc16a1b6..f917f2412b 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameEnd_00b9d0d0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameEnd_00b9d0d0.cpp
+@@ -1,13 +1,11 @@
+-// Leaf: ?CEngineInternalPrimitive2DStaticMesh_GetTransformFrameEnd@@YI_NPAUCEngineInternalPrimitive2DStaticMesh@@HAAVCMatrix3x4@@@Z
+-#include "engine/CEngineInternalPrimitive2DStaticMesh.h"  // retyped onto the PDB layout; byte parity re-verified
+-
+-class CMatrix3x4 { public:
+-    float m[12];
+-};
+-
+-bool __fastcall CEngineInternalPrimitive2DStaticMesh_GetTransformFrameEnd(
+-    CEngineInternalPrimitive2DStaticMesh* mesh, int /*edx*/, CMatrix3x4& out)
++// CEngineInternalPrimitive2DStaticMesh::GetTransformFrameEnd(CMatrix3x4&) const -- the transform at the frame's end is ObjectTransform itself; always true
++// Leaf: ?GetTransformFrameEnd@CEngineInternalPrimitive2DStaticMesh@@UBE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D0D0.
++// Identity: slot 31 of CEngineInternalPrimitive2DStaticMesh's vftable 0x012A42E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#include "engine/CEngineInternalPrimitive2DStaticMesh.h"
++bool CEngineInternalPrimitive2DStaticMesh::GetTransformFrameEnd(CMatrix3x4& transform) const
+ {
+-    out = *(CMatrix3x4*)&mesh->transform;
++    transform = ObjectTransform;
+     return true;
+ }
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0.cpp
+index 7653ac7ed9..d6faed7760 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0.cpp
+@@ -1,13 +1,11 @@
+-// Leaf: ?CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart@@YI_NPAUCEngineInternalPrimitive2DStaticMesh@@HAAVCMatrix3x4@@@Z
+-#include "engine/CEngineInternalPrimitive2DStaticMesh.h"  // retyped onto the PDB layout; byte parity re-verified
+-
+-class CMatrix3x4 { public:
+-    float m[12];
+-};
+-
+-bool __fastcall CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart(
+-    CEngineInternalPrimitive2DStaticMesh* mesh, int /*edx*/, CMatrix3x4& out)
++// CEngineInternalPrimitive2DStaticMesh::GetTransformFrameStart(CMatrix3x4&) const -- the transform at the frame's start is ObjectTransform itself; always true
++// Leaf: ?GetTransformFrameStart@CEngineInternalPrimitive2DStaticMesh@@UBE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D0B0.
++// Identity: slot 30 of CEngineInternalPrimitive2DStaticMesh's vftable 0x012A42E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#include "engine/CEngineInternalPrimitive2DStaticMesh.h"
++bool CEngineInternalPrimitive2DStaticMesh::GetTransformFrameStart(CMatrix3x4& transform) const
+ {
+-    out = *(CMatrix3x4*)&mesh->transform;
++    transform = ObjectTransform;
+     return true;
+ }
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_IsInsideFrustum_00b9d060.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_IsInsideFrustum_00b9d060.cpp
+index 95a3bb0494..3b9d8c0f78 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_IsInsideFrustum_00b9d060.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_IsInsideFrustum_00b9d060.cpp
+@@ -1,7 +1,10 @@
+-// Leaf: ?IsInsideFrustum@CEngineInternalPrimitive2DStaticMesh_Methods@@QAE_NHH@Z
+-#include "engine/CEngineInternalPrimitive2DStaticMesh.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CEngineInternalPrimitive2DStaticMesh_Methods : CEngineInternalPrimitive2DStaticMesh {
+-    bool IsInsideFrustum(int camera, int x1);
+-};
+-bool CEngineInternalPrimitive2DStaticMesh_Methods::IsInsideFrustum(int camera, int x1) { return true; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?IsInsideFrustum@CEngineInternalPrimitive2DStaticMesh@@UAE_NABVCEngineCamera@@_N@Z); evidence: RTTI vtable slot + PDB name set.
++// CEngineInternalPrimitive2DStaticMesh::IsInsideFrustum(const CEngineCamera&, bool) -- a 2D mesh is never culled: always true
++// Leaf: ?IsInsideFrustum@CEngineInternalPrimitive2DStaticMesh@@UAE_NABVCEngineCamera@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D060.
++// Identity: slot 20 of CEngineInternalPrimitive2DStaticMesh's vftable 0x012A42E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#include "engine/CEngineInternalPrimitive2DStaticMesh.h"
++bool CEngineInternalPrimitive2DStaticMesh::IsInsideFrustum(const CEngineCamera&, bool)
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090.cpp
+index 59fbb62121..8823e84dfe 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090.cpp
+@@ -1,12 +1,11 @@
+-#include "engine/CEngineInternalPrimitive2DStaticMesh.h"  // retyped onto the PDB layout; byte parity re-verified
+-
+-class CMatrix3x4 { public:
+-    float m[12];
+-};
+-
+-bool __fastcall CEngineInternalPrimitive2DStaticMesh_SetObjectTransform(
+-    CEngineInternalPrimitive2DStaticMesh* mesh, int /*edx*/, const CMatrix3x4& matrix)
++// CEngineInternalPrimitive2DStaticMesh::SetObjectTransform(const CMatrix3x4&) -- copies the matrix into ObjectTransform; always true
++// Leaf: ?SetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@UAE_NABVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D090.
++// Identity: slot 22 of CEngineInternalPrimitive2DStaticMesh's vftable 0x012A42E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
++#include "engine/CEngineInternalPrimitive2DStaticMesh.h"
++bool CEngineInternalPrimitive2DStaticMesh::SetObjectTransform(const CMatrix3x4& transform)
+ {
+-    *(CMatrix3x4*)&mesh->transform = matrix;
++    ObjectTransform = transform;
+     return true;
+ }
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveMorphedStaticMesh_Update_00b9e570.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveMorphedStaticMesh_Update_00b9e570.cpp
+index 351ca422b5..278fc989db 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveMorphedStaticMesh_Update_00b9e570.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveMorphedStaticMesh_Update_00b9e570.cpp
+@@ -1,4 +1,21 @@
+-struct P { char a[0x4c]; int f4c; char b[0x58-0x50]; int f58; };
+-struct Sub { void MX(void* p); void MY(void* p); };
+-struct C { char a[0xc]; unsigned long fc; char b[0xac-0x10]; Sub sub; void BaseUpdate(P& p, unsigned long k); void U(P& p, unsigned long k); };
+-void C::U(P& p, unsigned long k){ this->fc=k; this->BaseUpdate(p,k); this->sub.MX(&p.f4c); this->sub.MY(&p.f58); }
+\ No newline at end of file
++// CEngineInternalPrimitiveMorphedStaticMesh::Update(const CEnginePrimitive& primitive, unsigned long flags) -- the base class's Update, then the morph data of the primitive: composite surfaces and hidden materials
++// Leaf: ?Update@CEngineInternalPrimitiveMorphedStaticMesh@@UAEXABVCEnginePrimitive@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9E570.
++// Identity: slot 5 of CEngineInternalPrimitiveMorphedStaticMesh's vftable 0x012A51B4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CEngineInternalPrimitiveStaticMesh::Update 0x00B9D8E0, CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces 0x00BECBA0, SetHiddenMaterials 0x00BEBE90.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDSTATICMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_SETHIDDENMATERIALS
++#define FABLE_RETAIL_CENGINEPRIMITIVESTATICMESH_PASS22
++#define FABLE_RETAIL_CENGINEPRIMITIVEMORPHEDSTATICMESH_EYEDRAW_PASS24
++#include "engine/CEngineTextureMorph.h"
++#include "engine/CEngineInternalPrimitiveMorphedStaticMesh.h"
++#include "engine/CEnginePrimitiveMorphedStaticMesh.h"
++void CEngineInternalPrimitiveMorphedStaticMesh::Update(const CEnginePrimitive& primitive, unsigned long flags)
++{
++    const CEnginePrimitiveMorphedStaticMesh& morphed = static_cast<const CEnginePrimitiveMorphedStaticMesh&>(primitive);
++    EnginePrimitiveFlags = flags;
++    CEngineInternalPrimitiveStaticMesh::Update(primitive, flags);
++    Morph.InitialiseCompositeSurfaces(morphed.TextureMorphs);
++    Morph.SetHiddenMaterials(morphed.HiddenMaterialNames);
++}
+diff --git a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMeshFromFile_Update_00b9d0f0.cpp b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMeshFromFile_Update_00b9d0f0.cpp
+index 2a08227038..0cab6e06a6 100644
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMeshFromFile_Update_00b9d0f0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMeshFromFile_Update_00b9d0f0.cpp
+@@ -1,7 +1,10 @@
+-// Leaf: ?Update@CEngineInternalPrimitiveStaticMeshFromFile_Methods@@QAEXHH@Z
+-#include "engine/CEngineInternalPrimitiveStaticMeshFromFile.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CEngineInternalPrimitiveStaticMeshFromFile_Methods : CEngineInternalPrimitiveStaticMeshFromFile {
+-    void Update(int primitive, int b);
+-};
+-void CEngineInternalPrimitiveStaticMeshFromFile_Methods::Update(int primitive, int b) { this->fc = b; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z); evidence: RTTI vtable slot + PDB name set.
++// CEngineInternalPrimitiveStaticMeshFromFile::Update(const CEnginePrimitive&, unsigned long flags) -- only stores the flags
++// Leaf: ?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D0F0.
++// Identity: slot 5 of CEngineInternalPrimitiveStaticMeshFromFile's vftable 0x012A4374 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESHFROMFILE
++#include "engine/CEngineInternalPrimitiveStaticMeshFromFile.h"
++void CEngineInternalPrimitiveStaticMeshFromFile::Update(const CEnginePrimitive&, unsigned long flags)
++{
++    EnginePrimitiveFlags = flags;
++}
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0.cpp
+index 8519eb815a..d81921a85f 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0.cpp
+@@ -1,17 +1,14 @@
+-// Leaf: ?CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace@@YI_NPAVCEngineInternalPrimitiveOcclusionGroup@@HAAVC3DBoundingBox@@@Z
+-// CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace @ 00bacba0
+-#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"  // retyped onto the PDB layout; byte parity re-verified
+-class C3DBoundingBox { public: float mn[3]; float mx[3]; };
+-
+-// helper @ 0xb92d10 : native thiscall member
+-// bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox&, unsigned long, unsigned long) (Ego_r.pdb)
+-class CEngineSceneGrid { public:
+-    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
++// CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& box) -- the bounding box of the group's grid cell
++// Leaf: ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVC3DBoundingBox@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BACBA0.
++// Identity: slot 17 of CEngineInternalPrimitiveOcclusionGroup's vftable 0x012A5364 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
++#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"
++class CEngineSceneGrid {
++public:
++    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long x, unsigned long y);   // 0x00B92D10
+ };
+-
+-
+-bool __fastcall CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(
+-        CEngineInternalPrimitiveOcclusionGroup* self, int /*edx*/, C3DBoundingBox& bbox)
++bool CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& box)
+ {
+-    return self->Grid->GetCellBoundingBox(bbox, (unsigned long)(self->GridX), (unsigned long)(self->GridY));
+-}
+\ No newline at end of file
++    return Grid->GetCellBoundingBox(box, GridX, GridY);
++}
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform_00baa410.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform_00baa410.cpp
+index d4fafc2c5b..4e654bd75c 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform_00baa410.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform_00baa410.cpp
+@@ -1,4 +1,13 @@
+-// Leaf: ?CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform@@YIDPADHPAX@Z
+-struct Base00baa410 { void m(void* matrix); };
+-char __fastcall CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform(char* sprite, int _edx, void* matrix){ ((Base00baa410*)(sprite+0x74))->m(matrix); return 1; }
+-// Stand-in (owner rule 2026-11-05): CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform for CEngineInternalPrimitiveRepeatedZSprite::GetBoundingBoxTransform; RTTI vtable slot ?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVCMatrix3x4@@@Z + PDB name set (egor/fablewin).
++// CEngineInternalPrimitiveRepeatedZSprite::GetBoundingBoxTransform(CMatrix3x4& transform) -- the group's own bounding box as a matrix; always true
++// Leaf: ?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BAA410.
++// Identity: slot 16 of CEngineInternalPrimitiveRepeatedZSprite's vftable 0x012A524C and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_C3DBOUNDINGBOX_CALCULATE_MATRIX_PASS32
++#include "engine/CEngineInternalPrimitiveRepeatedZSprite.h"
++bool CEngineInternalPrimitiveRepeatedZSprite::GetBoundingBoxTransform(CMatrix3x4& transform)
++{
++    BoundingBox.CalculateMatrix(transform);
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetRenderLayerMask_00bcea30.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetRenderLayerMask_00bcea30.cpp
+index 0af4197ca7..e74cc196b5 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetRenderLayerMask_00bcea30.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetRenderLayerMask_00bcea30.cpp
+@@ -1,4 +1,10 @@
+-int __fastcall CEngineInternalPrimitive2DAnimatedMesh_GetRenderLayerMask()
++// CEngineInternalPrimitive2DAnimatedMesh::GetRenderLayerMask() const -- the 2D render layer bit
++// Leaf: ?GetRenderLayerMask@CEngineInternalPrimitive2DAnimatedMesh@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCEA30.
++// Identity: slot 35 of CEngineInternalPrimitive2DAnimatedMesh's vftable 0x012A7A44, inherited by its derived classes' tables; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"
++unsigned long CEngineInternalPrimitive2DAnimatedMesh::GetRenderLayerMask() const
+ {
+-    return 2147483648;
+-}
+\ No newline at end of file
++    return 0x80000000;
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameEnd_00bcf930.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameEnd_00bcf930.cpp
+index 508f6ede3a..221c71d72a 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameEnd_00bcf930.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameEnd_00bcf930.cpp
+@@ -1,37 +1,32 @@
+-// CEngineInternalPrimitive2DAnimatedMesh::GetTransformFrameEnd(CMatrix3x4& transform) const -- the object matrix at the end of the frame: the end orientation re-orthogonalised and normalised, CalcObjectMatrix at the end position with a scale of the mesh bounding radius / 100, then rotated -90 degrees about X (Y-up to Z-up); always true
+-// Leaf: GetTransformFrameEnd
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCF930, 464 bytes, `ret 4`. Ego_r.pdb:
+-//   ?GetTransformFrameEnd@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z (virtual, const).
+-// Callees: CRightHandedSet::MakePerpendicular 0x00A22E10, C3DVector::AccurateNormalise @ 0x00A14440 (x2; the manifest's "GetScaled" is
+-//   propagated), CalcObjectMatrix 0x00BEBAA0 (`__fastcall`: matrix in ecx, position in edx, orientation and scale pushed).
+-//   Constants: 0.01f 0x01230A5C, 0.0f 0x0122DEDC, 1.0f 0x0122DED8.
+-// Layout: engine/CEngineInternalPrimitive2DAnimatedMesh.h is flattened, so the base members are read from its pad words:
+-//   CEngineInternalPrimitiveMeshBase::MeshInfo (C3DMeshInfo*) +0x50; WorldPos (C3DPositionInterpolator, vptr +0x84)
+-//   StartPosition +0x88 / EndPosition +0x94; Orientation (C3DOrientationInterpolator, vptr +0xa0) StartOrientation +0xa4 /
+-//   EndOrientation +0xbc (CRightHandedSet = Up, Forward) -- the same offsets as the landed CalcInterpolatedObjectTransform
+-//   0x00BCF670; engine/C3DMeshInfo.h BoundingSphere +0x28 (Radius +0x34). The virtual is a __fastcall free function.
+-// Twin of GetTransformFrameStart 0x00BCF760 (EndOrientation / EndPosition).
++// CEngineInternalPrimitive2DAnimatedMesh::GetTransformFrameEnd(CMatrix3x4& transform) const -- the object matrix at the end of the frame: the end orientation re-orthogonalised and normalised, CalcObjectMatrix at the end position with a hundredth of the mesh's bounding radius as scale, then turned a quarter about X; always true
++// Leaf: ?GetTransformFrameEnd@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCF930, 464 bytes, `ret 4`.
++// Identity: slot 31 of CEngineInternalPrimitive2DAnimatedMesh's vftable 0x012A7A44, inherited by CEngineInternalPrimitive2DMorphedAnimatedMesh's; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CRightHandedSet::MakePerpendicular 0x00A22E10, C3DVector::AccurateNormalise 0x00A14440 (x2, from the inlined Normalise), CalcObjectMatrix 0x00BEBAA0.
++// Constants: 0.01f 0x01230A5C, 0.0f 0x0122DEDC, 1.0f 0x0122DED8.
+ // Shape: the orientation copy is a frame local in its own `{}` scope, so the `rep movsd` copy of the matrix taken by the
+ //   inlined rotation reuses its words. The rotation multiplies every row (translation included, no translation term) by a
+ //   constant 3x3 built from literals: VC7.1 propagates the constants, folds the `* 1.0f` terms, keeps the `* 0.0f` products
+ //   (CSE'd across a row, one spilled to the dead argument slot) and turns `+ y * -1.0f` into `- y * 1.0f`.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_NORMALISE
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGSPHERE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_CALCOBJECTMATRIX
+ #include "fable_compiler.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CMatrix3x4.h"
+ #include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"
+ #include "engine/C3DMeshInfo.h"
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                                  // +0x00
+-    C3DVector Forward;                             // +0x0c
+-    void MakePerpendicular();                      // 0x00A22E10
+-};
+-class CMatrix3x4 {
+-public:
+-    float E11, E12, E13;
+-    float E21, E22, E23;
+-    float E31, E32, E33;
+-    float E41, E42, E43;
+-};
++
+ struct CMatrix3x3 {
+     float E11, E12, E13;
+     float E21, E22, E23;
+@@ -55,20 +50,14 @@ FABLE_FORCEINLINE void Rotate(CMatrix3x4& m, const CMatrix3x3& b)
+     m.E42 = a.E41 * b.E12 + a.E42 * b.E22 + a.E43 * b.E32;
+     m.E43 = a.E41 * b.E13 + a.E42 * b.E23 + a.E43 * b.E33;
+ }
+-class CEngineInternalPrimitiveMeshBase { public:
+-    static void __fastcall CalcObjectMatrix(CMatrix3x4& out, const C3DVector& position, const CRightHandedSet& orientation, float scale);   // 0x00BEBAA0
+-};
+-
+-bool __fastcall GetTransformFrameEnd(const CEngineInternalPrimitive2DAnimatedMesh* self, int /*edx*/, CMatrix3x4& transform)
++bool CEngineInternalPrimitive2DAnimatedMesh::GetTransformFrameEnd(CMatrix3x4& transform) const
+ {
+     {
+-        CRightHandedSet orientation(*(const CRightHandedSet*)self->_pad_0xbc);
++        CRightHandedSet orientation(Orientation.EndOrientation);
+         orientation.MakePerpendicular();
+-        orientation.Up.AccurateNormalise();
+-        orientation.Forward.AccurateNormalise();
+-        const C3DMeshInfo* info = *(C3DMeshInfo* const*)self->_pad_0x50;
+-        CEngineInternalPrimitiveMeshBase::CalcObjectMatrix(transform, *(const C3DVector*)self->_pad_0x94, orientation, ((const float*)info->BoundingSphere)[3] * 0.01f);
++        orientation.Normalise();
++        CalcObjectMatrix(transform, WorldPos.EndPosition, orientation, MeshInfo->GetBoundingSphere().GetRadius() * 0.01f);
+     }
+     Rotate(transform, CMatrix3x3(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f));
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameStart_00bcf760.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameStart_00bcf760.cpp
+index 7f4260c77f..9b9df84a41 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameStart_00bcf760.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_GetTransformFrameStart_00bcf760.cpp
+@@ -1,36 +1,32 @@
+-// CEngineInternalPrimitive2DAnimatedMesh::GetTransformFrameStart(CMatrix3x4& transform) const -- the object matrix at the start of the frame: the start orientation re-orthogonalised and normalised, CalcObjectMatrix at the start position with a scale of the mesh bounding radius / 100, then rotated -90 degrees about X (Y-up to Z-up); always true
+-// Leaf: GetTransformFrameStart
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCF760, 464 bytes, `ret 4`. Ego_r.pdb:
+-//   ?GetTransformFrameStart@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z (virtual, const).
+-// Callees: CRightHandedSet::MakePerpendicular 0x00A22E10, C3DVector::AccurateNormalise @ 0x00A14440 (x2; the manifest's "GetScaled" is
+-//   propagated), CalcObjectMatrix 0x00BEBAA0 (`__fastcall`: matrix in ecx, position in edx, orientation and scale pushed).
+-//   Constants: 0.01f 0x01230A5C, 0.0f 0x0122DEDC, 1.0f 0x0122DED8.
+-// Layout: engine/CEngineInternalPrimitive2DAnimatedMesh.h is flattened, so the base members are read from its pad words:
+-//   CEngineInternalPrimitiveMeshBase::MeshInfo (C3DMeshInfo*) +0x50; WorldPos (C3DPositionInterpolator, vptr +0x84)
+-//   StartPosition +0x88 / EndPosition +0x94; Orientation (C3DOrientationInterpolator, vptr +0xa0) StartOrientation +0xa4 /
+-//   EndOrientation +0xbc (CRightHandedSet = Up, Forward) -- the same offsets as the landed CalcInterpolatedObjectTransform
+-//   0x00BCF670; engine/C3DMeshInfo.h BoundingSphere +0x28 (Radius +0x34). The virtual is a __fastcall free function.
++// CEngineInternalPrimitive2DAnimatedMesh::GetTransformFrameStart(CMatrix3x4& transform) const -- the object matrix at the start of the frame: the start orientation re-orthogonalised and normalised, CalcObjectMatrix at the start position with a hundredth of the mesh's bounding radius as scale, then turned a quarter about X; always true
++// Leaf: ?GetTransformFrameStart@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCF760, 464 bytes, `ret 4`.
++// Identity: slot 30 of CEngineInternalPrimitive2DAnimatedMesh's vftable 0x012A7A44, inherited by CEngineInternalPrimitive2DMorphedAnimatedMesh's; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CRightHandedSet::MakePerpendicular 0x00A22E10, C3DVector::AccurateNormalise 0x00A14440 (x2, from the inlined Normalise), CalcObjectMatrix 0x00BEBAA0.
++// Constants: 0.01f 0x01230A5C, 0.0f 0x0122DEDC, 1.0f 0x0122DED8.
+ // Shape: the orientation copy is a frame local in its own `{}` scope, so the `rep movsd` copy of the matrix taken by the
+ //   inlined rotation reuses its words. The rotation multiplies every row (translation included, no translation term) by a
+ //   constant 3x3 built from literals: VC7.1 propagates the constants, folds the `* 1.0f` terms, keeps the `* 0.0f` products
+ //   (CSE'd across a row, one spilled to the dead argument slot) and turns `+ y * -1.0f` into `- y * 1.0f`.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_NORMALISE
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGSPHERE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_CALCOBJECTMATRIX
+ #include "fable_compiler.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CMatrix3x4.h"
+ #include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"
+ #include "engine/C3DMeshInfo.h"
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                                  // +0x00
+-    C3DVector Forward;                             // +0x0c
+-    void MakePerpendicular();                      // 0x00A22E10
+-};
+-class CMatrix3x4 {
+-public:
+-    float E11, E12, E13;
+-    float E21, E22, E23;
+-    float E31, E32, E33;
+-    float E41, E42, E43;
+-};
++
+ struct CMatrix3x3 {
+     float E11, E12, E13;
+     float E21, E22, E23;
+@@ -54,20 +50,14 @@ FABLE_FORCEINLINE void Rotate(CMatrix3x4& m, const CMatrix3x3& b)
+     m.E42 = a.E41 * b.E12 + a.E42 * b.E22 + a.E43 * b.E32;
+     m.E43 = a.E41 * b.E13 + a.E42 * b.E23 + a.E43 * b.E33;
+ }
+-class CEngineInternalPrimitiveMeshBase { public:
+-    static void __fastcall CalcObjectMatrix(CMatrix3x4& out, const C3DVector& position, const CRightHandedSet& orientation, float scale);   // 0x00BEBAA0
+-};
+-
+-bool __fastcall GetTransformFrameStart(const CEngineInternalPrimitive2DAnimatedMesh* self, int /*edx*/, CMatrix3x4& transform)
++bool CEngineInternalPrimitive2DAnimatedMesh::GetTransformFrameStart(CMatrix3x4& transform) const
+ {
+     {
+-        CRightHandedSet orientation(*(const CRightHandedSet*)self->_pad_0xa4);
++        CRightHandedSet orientation(Orientation.StartOrientation);
+         orientation.MakePerpendicular();
+-        orientation.Up.AccurateNormalise();
+-        orientation.Forward.AccurateNormalise();
+-        const C3DMeshInfo* info = *(C3DMeshInfo* const*)self->_pad_0x50;
+-        CEngineInternalPrimitiveMeshBase::CalcObjectMatrix(transform, *(const C3DVector*)self->_pad_0x88, orientation, ((const float*)info->BoundingSphere)[3] * 0.01f);
++        orientation.Normalise();
++        CalcObjectMatrix(transform, WorldPos.StartPosition, orientation, MeshInfo->GetBoundingSphere().GetRadius() * 0.01f);
+     }
+     Rotate(transform, CMatrix3x3(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f));
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp
+index 2ff0814637..aa815dd9e3 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_InitialiseSimulation_00bcfde0.cpp
+@@ -1,15 +1,19 @@
+ // CEngineInternalPrimitive2DAnimatedMesh::InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&) -- build cloth simulation once and register it
+-// Actual headers retained. Mesh owner SimulationInfo at64 is opaque in donor; native primitive array count90/pointer94 vs donor98/9C.
+-// Native C3DPrimitive2 strideA0 vs donorAC (three arrays each shrink4); cloth array begins20 in both.
++// Leaf: ?InitialiseSimulation@CEngineInternalPrimitive2DAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCFDE0.
++// Identity: slot 34 of CEngineInternalPrimitive2DAnimatedMesh's vftable 0x012A7A44, inherited by CEngineInternalPrimitive2DMorphedAnimatedMesh's; the spelling is in
++//   Ego_r.pdb and FableWin.pdb. The mesh class is the shared header's; the simulation-info pointer at +0x64 is read through the row's SimulationInfoPointer
++//   view and the other local models stay, as in the 3D twin 0x00BCFCB0.
++// Native C3DPrimitive2 strideA0 vs donorAC (three arrays each shrink4); cloth array begins20 in both; primitive array count90/pointer94 vs donor98/9C.
+ // SimulationInfo is native20 vs donor24, cloth simulation180 vs184 (ParticleSims12 vs16).
+-// Callees: B81E00 info ctor, B81F00 animated cloth ctor, BA7CF0 counted pointer ctor, B82330 add, B817D0 register.
++// Callees: B81E00 info ctor, B81F00 animated cloth ctor (it takes the AnimatedMesh base), BA7CF0 counted pointer ctor, B82330 add, B817D0 register.
+ // BA7CF0 creates12-byte block(count0,destroy4,object8), destroyBA7990 is actual one-argument fastcall wrapper.
+-// PDB 2D cloth ctor takes AnimatedMesh*; native 2D owner base is at zero, projected across flattened donor headers.
+-// Leaf: InitialiseSimulation
+ #include <stddef.h>
+-#include "engine/CIVCountedPointeeBase.h"
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
++#include "fable_compiler.h"
+ #include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"
+-#include "engine/_quarantine/CEngineInternalPrimitiveAnimatedMesh.h"
++#include "engine/CIVCountedPointeeBase.h"
+ #include "engine/C3DMeshInfo.h"
+ #include "engine/CEngineSimulationManager.h"
+ class CEngineSimulationBase;
+@@ -25,8 +29,7 @@ class CEnginePrimitiveSimulationInfo:public CIVCountedPointeeBase { public:
+  SimulationArray Simulations;
+  CEnginePrimitiveSimulationInfo(); //00B81E00
+  void AddSimulation(unsigned int,const SimulationPointer&); //00B82330
+- typedef void(CEnginePrimitiveSimulationInfo::*ReleaseMethod)() const;
+- void Release(){if(--IVRefCount==0)(this->*static_cast<ReleaseMethod*>(__vftable)[1])();}
++ void Release(){if(--IVRefCount==0)Delete();}   // CIVCountedPointeeBase::Delete, slot 1 (0x0042D930), as a virtual call
+ };
+ struct SimulationInfoPointer {
+  CEnginePrimitiveSimulationInfo* Data;
+@@ -39,27 +42,23 @@ class C3DMesh2 { public:unsigned char Prefix[0x90];unsigned int PrimitiveCount;C
+ class CEngineSimulationBase { public:void* VTable;int RunState;unsigned char SimStepOffset;unsigned char Align[3];};
+ struct ClothVector {float X,Y,Z;};struct ClothMatrix {ClothVector X,Y,Z,Position;};
+ struct CEngineClothSimulation2DAnimatedMesh:CEngineSimulationBase {
+- SimulationArray ParticleSims;ClothMatrix CurrentTransform,LastTransform,InverseTransform;const C3DMeshInfo* MeshInfo;unsigned int PrimitiveIndex;CEngineInternalPrimitive2DAnimatedMesh* Owner;
++ SimulationArray ParticleSims;ClothMatrix CurrentTransform,LastTransform,InverseTransform;const C3DMeshInfo* MeshInfo;unsigned int PrimitiveIndex;CEngineInternalPrimitiveAnimatedMesh* Owner;
+  CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo*,unsigned long,CEngineInternalPrimitiveAnimatedMesh*); //00B81F00
+ };
+-struct CEngineInternalPrimitive2DAnimatedMesh_Methods:CEngineInternalPrimitive2DAnimatedMesh {
+- SimulationInfoPointer& Simulation(){return *reinterpret_cast<SimulationInfoPointer*>(_pad_0x64);}
+- void InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&);
+-};
++static FABLE_FORCEINLINE SimulationInfoPointer& Simulation(CEngineInternalPrimitiveAnimatedMesh* mesh){return *reinterpret_cast<SimulationInfoPointer*>(reinterpret_cast<char*>(mesh)+0x64);}
+ #ifdef _MSC_VER
+ FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveSimulationInfo)==20);
+ FABLE_STATIC_ASSERT(sizeof(CEngineClothSimulation2DAnimatedMesh)==180);
+ FABLE_STATIC_ASSERT(sizeof(C3DPrimitive2)==0xa0);
+-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveSimulationInfo::ReleaseMethod)==4);
+ #endif
+-void CEngineInternalPrimitive2DAnimatedMesh_Methods::InitialiseSimulation(const C3DMeshInfo* info,const C3DMesh2& mesh){
+- if(!Simulation().Data){
+-  Simulation().Set(new CEnginePrimitiveSimulationInfo);
++void CEngineInternalPrimitive2DAnimatedMesh::InitialiseSimulation(const C3DMeshInfo* info,const C3DMesh2& mesh){
++ if(!Simulation(this).Data){
++  Simulation(this).Set(new CEnginePrimitiveSimulationInfo);
+   for(unsigned int i=0;i<mesh.PrimitiveCount;++i){
+    if(!mesh.Primitives[i].ClothPrimitives.Empty()){
+-    SimulationPointer simulation(new CEngineClothSimulation2DAnimatedMesh(info,i,reinterpret_cast<CEngineInternalPrimitiveAnimatedMesh*>(this)));Simulation().Data->AddSimulation(i,simulation);
++    SimulationPointer simulation(new CEngineClothSimulation2DAnimatedMesh(info,i,this));Simulation(this).Data->AddSimulation(i,simulation);
+    }
+   }
+-  g_SimulationManager->AddSimulationInfo(Simulation(),true,true);
++  g_SimulationManager->AddSimulationInfo(Simulation(this),true,true);
+  }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_IsInsideFrustum_00bcea40.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_IsInsideFrustum_00bcea40.cpp
+index 04c5395aed..89e0fbce1d 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_IsInsideFrustum_00bcea40.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DAnimatedMesh_IsInsideFrustum_00bcea40.cpp
+@@ -1,7 +1,10 @@
+-// Leaf: ?IsInsideFrustum@CEngineInternalPrimitive2DAnimatedMesh_Methods@@QAE_NHH@Z
+-#include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CEngineInternalPrimitive2DAnimatedMesh_Methods : CEngineInternalPrimitive2DAnimatedMesh {
+-    bool IsInsideFrustum(int camera, int x1);
+-};
+-bool CEngineInternalPrimitive2DAnimatedMesh_Methods::IsInsideFrustum(int camera, int x1) { return true; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?IsInsideFrustum@CEngineInternalPrimitive2DAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z); evidence: RTTI vtable slot + PDB name set.
++// CEngineInternalPrimitive2DAnimatedMesh::IsInsideFrustum(const CEngineCamera&, bool) -- a 2D mesh is never culled: always true
++// Leaf: ?IsInsideFrustum@CEngineInternalPrimitive2DAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCEA40.
++// Identity: slot 20 of CEngineInternalPrimitive2DAnimatedMesh's vftable 0x012A7A44, inherited by its derived classes' tables; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
++#include "engine/CEngineInternalPrimitive2DAnimatedMesh.h"
++bool CEngineInternalPrimitive2DAnimatedMesh::IsInsideFrustum(const CEngineCamera&, bool)
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMeshFromFile_Update_00bcea50.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMeshFromFile_Update_00bcea50.cpp
+index b1603dd37a..ab3fb6d24d 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMeshFromFile_Update_00bcea50.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMeshFromFile_Update_00bcea50.cpp
+@@ -1 +1,9 @@
+-void __stdcall CEngineInternalPrimitiveAnimatedMeshFromFile_Update(int primitive, int arg1) {}
+\ No newline at end of file
++// CEngineInternalPrimitiveAnimatedMeshFromFile::Update(const CEnginePrimitive&, unsigned long) -- does nothing
++// Leaf: ?Update@CEngineInternalPrimitiveAnimatedMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCEA50.
++// Identity: slot 5 of CEngineInternalPrimitiveAnimatedMeshFromFile's vftable 0x012A7B74 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESHFROMFILE
++#include "engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h"
++void CEngineInternalPrimitiveAnimatedMeshFromFile::Update(const CEnginePrimitive&, unsigned long)
++{
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_GetTransformFrameEnd_00bcea10.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_GetTransformFrameEnd_00bcea10.cpp
+index 8a2200b559..6b99e9f0df 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_GetTransformFrameEnd_00bcea10.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_GetTransformFrameEnd_00bcea10.cpp
+@@ -1,24 +1,15 @@
+-// callee at 0xbebaa0: CEngineInternalPrimitiveMeshBase::CalcObjectMatrix (static __fastcall, Ego_r / FableWin; naming wave 11):
+-// Leaf: ?CEngineInternalPrimitiveAnimatedMesh_GetTransformFrameEnd@@YI_NPAUMesh@@PAXAAVCMatrix3x4@@@Z
+-// ecx = matrix, edx = EndPosition self+0x94, stack: EndOrientation self+0xbc, Scale +0x58
+-class CMatrix3x4;
+-class C3DVector;
+-class CRightHandedSet;
+-class CEngineInternalPrimitiveMeshBase { public:
+-    static void __fastcall CalcObjectMatrix(CMatrix3x4& matrix, const C3DVector& position, const CRightHandedSet& orientation, float scale);   // 0x00BEBAA0 (Ego_r / FableWin)
+-};
+-
+-struct Mesh {
+-    char pad0[0x58];
+-    float field58;      // +0x58 (Scale)
+-    char pad1[0x94 - 0x58 - 4];
+-    char field94[0x100]; // +0x94 region; +0xbc lands inside
+-};
+-
+-// self in ecx, matrix ref on stack -> ret 4
+-bool __fastcall CEngineInternalPrimitiveAnimatedMesh_GetTransformFrameEnd(Mesh* self, void* /*edx*/, CMatrix3x4& matrix)
++// CEngineInternalPrimitiveAnimatedMesh::GetTransformFrameEnd(CMatrix3x4&) const -- the object matrix from the end position and orientation; always true
++// Leaf: ?GetTransformFrameEnd@CEngineInternalPrimitiveAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCEA10.
++// Identity: slot 31 of CEngineInternalPrimitiveAnimatedMesh's vftable 0x012A79B4, inherited by its derived classes' tables; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callee: the static CEngineInternalPrimitiveMeshBase::CalcObjectMatrix @ 0x00BEBAA0.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_CALCOBJECTMATRIX
++#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
++bool CEngineInternalPrimitiveAnimatedMesh::GetTransformFrameEnd(CMatrix3x4& transform) const
+ {
+-    char* base = (char*)self;
+-    CEngineInternalPrimitiveMeshBase::CalcObjectMatrix(matrix, *(const C3DVector*)(base + 0x94), *(const CRightHandedSet*)(base + 0xbc), self->field58);
++    CalcObjectMatrix(transform, WorldPos.EndPosition, Orientation.EndOrientation, Scale);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetAsOcclusionPrimitive_00bc5fb0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetAsOcclusionPrimitive_00bc5fb0.cpp
+index d32a0f3c40..df3e929236 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetAsOcclusionPrimitive_00bc5fb0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetAsOcclusionPrimitive_00bc5fb0.cpp
+@@ -1,4 +1,10 @@
+-void* __fastcall CEngineInternalPrimitiveGroup_GetAsOcclusionPrimitive(void* group)
++// CEngineInternalPrimitiveGroup::GetAsOcclusionPrimitive() -- a group is itself an occlusion primitive
++// Leaf: ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC5FB0.
++// Identity: slot 27 of CEngineInternalPrimitiveGroup's vftable 0x012A66E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
++#include "engine/CEngineInternalPrimitiveGroup.h"
++CEngineInternalPrimitiveOcclusionBase* CEngineInternalPrimitiveGroup::GetAsOcclusionPrimitive()
+ {
+-    return group;
+-}
+\ No newline at end of file
++    return this;
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetBoundingBoxWorldSpace_00bc5ff0.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetBoundingBoxWorldSpace_00bc5ff0.cpp
+index 026346fe1e..09f3f2e1de 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetBoundingBoxWorldSpace_00bc5ff0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_GetBoundingBoxWorldSpace_00bc5ff0.cpp
+@@ -1,41 +1,34 @@
+-// CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace(C3DBoundingBox&) -- union the successful child world bounds
+-// Retail 00BC5FF0, 266 bytes. Actual header Primitives begins+50; native CArray has three pointers (12, donor16).
+-// Only Start/Finish are used, so a two-pointer projection into the actual named member preserves both ABIs.
+-// Child virtual GetBoundingBoxWorldSpace is slot17 (+44); PMF dispatch preserves native member ABI.
+-// Handle first word is opaque donor padding; only counted Data pointer at+4 is read, never refcounted here.
+-// Leaf: GetBoundingBoxWorldSpace
++// CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& bbox) -- the union of the world boxes of all child primitives that have one; true if there was any
++// Leaf: ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveGroup@@UAE_NAAVC3DBoundingBox@@@Z
++// Flags: /d2inlT119
++// Inline-budget: /d2inlT119 -- C3DBoundingBox::ExpandToUnion, expanded in retail at 0x00BC6035..0x00BC60B1; without the flag VC7.1 calls it (136 bytes for 266).
++//   119 is the smallest number that expands it (116, 118 do not; 120 to 400 do). No other function of the object changes.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC5FF0, 266 bytes.
++// Identity: slot 17 of CEngineInternalPrimitiveGroup's vftable 0x012A66E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: virtual slot 17 (GetBoundingBoxWorldSpace) of each child. Primitives at +0x50; the end pointer is read again after each child.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX_EXPANDTOUNION
+ #include "engine/CEngineInternalPrimitiveGroup.h"
+-#include "engine/CEngineInternalPrimitiveBase.h"
+-class C3DBoundingBox { public: float MinX,MinY,MinZ,MaxX,MaxY,MaxZ; };
+-struct CEngineInternalPrimitiveBase_Methods : CEngineInternalPrimitiveBase {
+- typedef bool (CEngineInternalPrimitiveBase_Methods::*BoundsMethod)(C3DBoundingBox&);
+- bool DispatchBounds(C3DBoundingBox& bounds) {
+-  return (this->*static_cast<BoundsMethod*>(__vftable)[17])(bounds);
+- }
+-};
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveBase_Methods::BoundsMethod)==4);
+-#endif
+-struct CEnginePrimitiveHandleView { unsigned int UnusedHandleWord; CEngineInternalPrimitiveBase_Methods* Primitive; };
+-struct CPrimitiveArrayBounds { CEnginePrimitiveHandleView* Start; CEnginePrimitiveHandleView* Finish; };
+-struct CEngineInternalPrimitiveGroup_Methods : CEngineInternalPrimitiveGroup {
+- CPrimitiveArrayBounds& Children() { return *reinterpret_cast<CPrimitiveArrayBounds*>(Primitives); }
+- bool GetBoundingBoxWorldSpace(C3DBoundingBox& bounds);
+-};
+-bool CEngineInternalPrimitiveGroup_Methods::GetBoundingBoxWorldSpace(C3DBoundingBox& bounds) {
+- bool found=false;
+- for(CEnginePrimitiveHandleView* p=Children().Start;p!=Children().Finish;++p) {
+-  C3DBoundingBox box;
+-  if(p->Primitive && p->Primitive->DispatchBounds(box)) {
+-   if(found) {
+-    if(bounds.MinX>box.MinX) bounds.MinX=box.MinX;
+-    if(bounds.MinY>box.MinY) bounds.MinY=box.MinY;
+-    if(bounds.MinZ>box.MinZ) bounds.MinZ=box.MinZ;
+-    if(bounds.MaxX<box.MaxX) bounds.MaxX=box.MaxX;
+-    if(bounds.MaxY<box.MaxY) bounds.MaxY=box.MaxY;
+-    if(bounds.MaxZ<box.MaxZ) bounds.MaxZ=box.MaxZ;
+-   } else { bounds=box; found=true; }
+-  }
+- }
+- return found;
+-}
+\ No newline at end of file
++#include "engine/C3DBoundingBox.h"
++bool CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& bbox)
++{
++    bool found = false;
++    for (CArray<CEnginePrimitiveHandle>::iterator it = Primitives.begin(); it != Primitives.end(); ++it) {
++        C3DBoundingBox child;
++        if (!it->IsNull() && static_cast<CEngineInternalPrimitiveBase&>(it->GetData()).GetBoundingBoxWorldSpace(child)) {
++            if (found) {
++                bbox.ExpandToUnion(child);
++            } else {
++                bbox = child;
++                found = true;
++            }
++        }
++    }
++    return found;
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_Update_00bd2d50.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_Update_00bd2d50.cpp
+index 88dadd4cac..9ebe37aff1 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_Update_00bd2d50.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_Update_00bd2d50.cpp
+@@ -1,4 +1,18 @@
+-struct P { char a[0x80]; int f80; char b[0x8c-0x84]; int f8c; };
+-struct Sub { void MX(void* p); void MY(void* p); };
+-struct C { char a[0x150]; Sub sub; void BaseUpdate_00bd2bc0(P& p, unsigned long k); void U(P& p, unsigned long k); };
+-void C::U(P& p, unsigned long k){ this->BaseUpdate_00bd2bc0(p,k); this->sub.MX(&p.f80); this->sub.MY(&p.f8c); }
+\ No newline at end of file
++// CEngineInternalPrimitive2DMorphedAnimatedMesh::Update(const CEnginePrimitive& primitive, unsigned long flags) -- the base class's Update, then the morph data of the primitive: composite surfaces and hidden materials
++// Leaf: ?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BD2D50.
++// Identity: slot 5 of CEngineInternalPrimitive2DMorphedAnimatedMesh's vftable 0x012A7ADC and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CEngineInternalPrimitive2DAnimatedMesh::Update 0x00BD2BC0, CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces 0x00BECBA0, SetHiddenMaterials 0x00BEBE90.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DMORPHEDANIMATEDMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_SETHIDDENMATERIALS
++#include "engine/CEngineTextureMorph.h"
++#include "engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h"
++#include "engine/CEnginePrimitive2DMorphedAnimatingMesh.h"
++void CEngineInternalPrimitive2DMorphedAnimatedMesh::Update(const CEnginePrimitive& primitive, unsigned long flags)
++{
++    const CEnginePrimitive2DMorphedAnimatingMesh& morphed = static_cast<const CEnginePrimitive2DMorphedAnimatingMesh&>(primitive);
++    CEngineInternalPrimitive2DAnimatedMesh::Update(primitive, flags);
++    Morph.InitialiseCompositeSurfaces(morphed.TextureMorphs);
++    Morph.SetHiddenMaterials(morphed.HiddenMaterialNames);
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_Update_00bd2b70.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_Update_00bd2b70.cpp
+index 6c4ff19c77..bc6563ca5b 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_Update_00bd2b70.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_Update_00bd2b70.cpp
+@@ -1,4 +1,20 @@
+-struct P { char a[0x90]; int f90; char b[0x9c-0x94]; int f9c; char c[0xa8-0xa0]; int fa8; };
+-struct Sub { void MX_00becde0(void* p); void MY_00becba0(void* p); void MZ(void* p); };
+-struct C { char a[0x128]; Sub sub; void BaseUpdate_00bd2920(P& p, unsigned long k); void U(P& p, unsigned long k); };
+-void C::U(P& p, unsigned long k){ this->BaseUpdate_00bd2920(p,k); this->sub.MX_00becde0(&p.f9c); this->sub.MY_00becba0(&p.f90); this->sub.MZ(&p.fa8); }
+\ No newline at end of file
++// CEngineInternalPrimitiveMorphedAnimatedMesh::Update(const CEnginePrimitive& primitive, unsigned long flags) -- the base class's Update, then the morph data of the primitive: texture decals, composite surfaces and hidden materials
++// Leaf: ?Update@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BD2B70.
++// Identity: slot 5 of CEngineInternalPrimitiveMorphedAnimatedMesh's vftable 0x012A7C04 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++// Callees: CEngineInternalPrimitiveAnimatedMesh::Update 0x00BD2920, CEngineInternalPrimitiveMorphInfo::InitialiseTextureDecals 0x00BECDE0, InitialiseCompositeSurfaces 0x00BECBA0, SetHiddenMaterials 0x00BEBE90.
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_COMPOSITE_SURFACES
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_SETHIDDENMATERIALS
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_DECALS_PASS26
++#include "engine/CEngineTextureMorph.h"
++#include "engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h"
++#include "engine/CEnginePrimitiveAnimatingMesh.h"
++void CEngineInternalPrimitiveMorphedAnimatedMesh::Update(const CEnginePrimitive& primitive, unsigned long flags)
++{
++    const CEnginePrimitiveMorphedAnimatingMesh& morphed = static_cast<const CEnginePrimitiveMorphedAnimatingMesh&>(primitive);
++    CEngineInternalPrimitiveAnimatedMesh::Update(primitive, flags);
++    Morph.InitialiseTextureDecals(morphed.TextureDecals);
++    Morph.InitialiseCompositeSurfaces(morphed.TextureMorphs);
++    Morph.SetHiddenMaterials(morphed.HiddenMaterialNames);
++}
+diff --git a/rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp b/rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp
+index aa6069699e..961bcafba1 100644
+--- a/rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp
++++ b/rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp
+@@ -7,116 +7,10 @@
+ // Label: the manifest's "`scalar_deleting_destructor'" is propagated (family H085: six deleting destructors of classes whose only non-trivial
+ //   member is one object at +8 / +0x94; retail has no identical-code folding, so each address is its own class's ??_G).
+ // Callees: CArray<CEnginePrimitiveHandle>::~CArray 0x00AF7210 on Primitives (each handle's virtual destructor, then the block), operator delete 0x00BFE9BC.
+-// Shape: CEngineInternalPrimitive2DViewport has no user-declared destructor (no own vtable store); CIVCountedPointeeBase's `virtual ~CIVCountedPointeeBase() { }` is inline
+-//   and stores its vtable; the vtable (and so this ??_G) is emitted by the construction helper below. Local classes, Review at landing.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-namespace std {
+-template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // retail: 12 bytes
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    vector();
+-    ~vector();
+-};
+-}
+-// 0x00AF7210 is the engine library's CArray<CEnginePrimitiveHandle> destructor (Ego_r.pdb: the engine members are
+-//   CArray<CEnginePrimitiveHandle>, and ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ is a PDB symbol); the game's
+-//   byte-identical std::vector<CEnginePrimitiveHandle>::~vector is 0x00440C40 (CTCInventoryExperience members).
+-//   Two retail addresses cannot share one COMDAT name, so the engine copy is the CArray destructor.
+-template <class T> class CArray : public std::vector<T> {        // retail CArray: an STLport vector (12 bytes)
+-public:
+-    ~CArray();                                              // 0x00AF7210
+-};
+-class CEnginePrimitiveHandle;
+-class C3DBoundingBox;
+-class C3DBoundingSphere;
+-class C3DVector;
+-class CEngineCamera;
+-class CEngineFadeDistance;
+-class CEngineInternalPrimitiveOcclusionBase;
+-class CEngineMeshEffect;
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitive;
+-class CEnginePrimitiveAnimation;
+-class CEnginePrimitiveHandle;
+-class CEnginePrimitivePosition;
+-class CMatrix3x4;
+-enum EEnginePrimitiveStatIndex;
+-namespace std { template<class,class,class,class> class map; }
+-namespace std { template<class,class> struct pair; }
+-namespace std { template<class> struct less; }
+-template<class> class CIVCountedPointer;
+-class CIVCountedPointeeBase {                               // vtable 0x012354D0
+-public:
+-    virtual ~CIVCountedPointeeBase() { }
+-    virtual void Delete() const;                                                               // slot 1  0x0042D930
+-public:
+-    
+-    long RefCount;                                          // +0x04
+-};
+-class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase {
+-public:
+-    // slot 0: the implicit destructor, 0x00B8FFE0
+-    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > > &, EEnginePrimitiveStatIndex, unsigned long) const = 0; // slot 2
+-protected:
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle &);                               // slot 3  0x00B8FFC0
+-    virtual bool WasRendered() const;                                                          // slot 4  0x00B8FFD0
+-public:
+-    unsigned char PersistentData[0x40];                     // +0x08 .. +0x47 (trivially destructible)
+-};
+-class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase {
+-public:
+-    // slot 0: the implicit destructor, 0x00B90000
+-    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > > &, EEnginePrimitiveStatIndex, unsigned long) const; // slot 2  0x00B3AA90
+-protected:
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle &);                               // slot 3  0x00B8FF70
+-    virtual bool WasRendered() const;                                                          // slot 4  0x00B3AAA0
+-public:
+-    virtual void Update(const CEnginePrimitive &, unsigned long);                              // slot 5  0x00B8FD80
+-    virtual unsigned long AddChildPrimitive(const CEnginePrimitive &, unsigned long);          // slot 6  0x00B8FD90
+-    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive &, unsigned long);    // slot 8  0x00B8FDA0
+-    virtual void SetChildPrimitive(unsigned long, CEnginePrimitiveHandle &, const CEnginePrimitive &, unsigned long); // slot 7  0x00B8FDB0
+-    virtual void GetChildPrimitiveHandle(unsigned long, CEnginePrimitiveHandle &);             // slot 9  0x00B8FDC0
+-    virtual void ClearChildPrimitive(unsigned long);                                           // slot 10  0x00B8FDD0
+-    virtual void ClearAllChildPrimitives();                                                    // slot 11  0x00B8FDE0
+-    virtual CEnginePersistentPrimitiveBase *GetChildPrimitive(unsigned long);                  // slot 12  0x00B3A980
+-    virtual CEngineFadeDistance GetFadeDistance() const;                                       // slot 13  0x00B3A990
+-    virtual void PostRender();                                                                 // slot 14  0x00B3A9B0
+-    virtual bool GetWorldPosition(C3DVector &);                                                // slot 15  0x00B3A9C0
+-    virtual bool GetBoundingBoxTransform(CMatrix3x4 &);                                        // slot 16  0x00B3A9D0
+-    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox &);                                   // slot 17  0x00B3A9E0
+-    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere &);                             // slot 18  0x00B3A9F0
+-    virtual bool GetBoundingSphereRadiusWorldSpace(float &);                                   // slot 19  0x00B3AA00
+-    virtual bool IsInsideFrustum(const CEngineCamera &, bool);                                 // slot 20  0x00B3AA10
+-    virtual bool GetObjectTransform(CMatrix3x4 &) const;                                       // slot 21  0x00B3AA20
+-    virtual bool SetObjectTransform(const CMatrix3x4 &);                                       // slot 22  0x00B3AA30
+-    virtual void SetAnimation(const CEnginePrimitiveAnimation &);                              // slot 23  0x00B3AA40
+-    virtual void SetPosition(const CEnginePrimitivePosition &);                                // slot 24  0x00B3AA50
+-    virtual void SetMeshEffect(const CIVCountedPointer<CEngineMeshEffect> &);                  // slot 25  0x00B3AA60
+-    virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect> &) const;                  // slot 26  0x00B3AA70
+-    virtual CEngineInternalPrimitiveOcclusionBase *GetAsOcclusionPrimitive();                  // slot 27  0x00B3AA80
+-};
+-class CEngineInternalPrimitive2DViewport : public CEngineInternalPrimitiveBase {
+-public:
+-    // slot 0: the implicit destructor, 0x00BE25F0
+-    virtual void Update(const CEnginePrimitive &, unsigned long);                              // slot 5  0x00BE1C10
+-    virtual unsigned long AddChildPrimitive(const CEnginePrimitive &, unsigned long);          // slot 6  0x00BE2310
+-    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive &, unsigned long);    // slot 8  0x00BE23F0
+-    virtual void ClearChildPrimitive(unsigned long);                                           // slot 10  0x00BE2120
+-    virtual void ClearAllChildPrimitives();                                                    // slot 11  0x00BE22C0
+-    virtual CEnginePersistentPrimitiveBase *GetChildPrimitive(unsigned long);                  // slot 12  0x00BE1DF0
+-    virtual void PostRender();                                                                 // slot 14  0x00BE1DB0
+-    virtual unsigned long GetRenderLayerMask() const;                                          // slot 28  0x00BE1B80
+-public:
+-    unsigned char ViewportData[0x94 - 0x48];                // +0x48 Viewport .. +0x90 Layer (trivially destructible)
+-    CArray<CEnginePrimitiveHandle> Primitives;              // +0x94
+-};
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-void* MakeOne_00be25f0()
+-{
+-    return new CEngineInternalPrimitive2DViewport;
+-}
+\ No newline at end of file
++// Option S thin row (owner ruling 2026-11-24; EXTRA_RULES 2026-12-15, K02): the unit 0x00BE21F0, the class's constructor, stores the vftable 0x012A7F14 and emits this
++//   destructor as a pick-any COMDAT whose bytes and relocations equal retail's here (the class declares no destructor, so no own vtable store);
++//   it is included below with no code of its own.
++// 0x00AF7210 is the engine library's CArray<CEnginePrimitiveHandle> destructor (Ego_r.pdb: the engine members are CArray<CEnginePrimitiveHandle>, and
++//   ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ is a PDB symbol); the game's byte-identical std::vector<CEnginePrimitiveHandle>::~vector is 0x00440C40
++//   (CTCInventoryExperience members). Two retail addresses cannot share one COMDAT name, so the engine copy is the CArray destructor.
++#include "../src/compiled/00/be/CEngineInternalPrimitive2DViewport_CEngineInternalPrimitive2DViewport_00be21f0.cpp"
+diff --git a/rebuild/src/compiled/00/be/CKeyedBuffer00bebe90_Assign_00bebe90.cpp b/rebuild/src/compiled/00/be/CKeyedBuffer00bebe90_Assign_00bebe90.cpp
+index 1665a6c479..739ee23676 100644
+--- a/rebuild/src/compiled/00/be/CKeyedBuffer00bebe90_Assign_00bebe90.cpp
++++ b/rebuild/src/compiled/00/be/CKeyedBuffer00bebe90_Assign_00bebe90.cpp
+@@ -1,52 +1,17 @@
+-// CKeyedBuffer_00bebe90::Assign(const CRetailTree_erase004aba70& keys) -- copy the key tree in and
+-// empty the byte buffer
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEBE90, length 56 bytes (+ int3 padding).
+-// Callees: the retail red-black tree's operator= @ 0x006B9E00 (self-assignment check, then erase
+-// through 0x004ABA70 -- the tree family the landed CRetailTree_erase004aba70 destructor @ 0x004AD4A0
+-// names; the "LTextTreeWalkThrough_CopyAssign" label is propagated) on the member at +0x20,
+-// then memmove @ 0x00BFEAE6 from the inlined SGI `vector<char>::erase(begin(), end())`:
+-// `__copy_trivial(last, finish, first)` is `(last == first) ? result : memmove(result, first,
+-// n) + n` with `last` and `finish` the same load, which is why retail compares a register with
+-// itself (`cmp eax,eax`), takes the memmove path never, and otherwise stores `finish = first`.
+-// Layout: +0x20 the tree {head, size}, +0x2c char* first, +0x30 char* finish (0x34 bytes).
+-// The manifest label "CCreatureAbilityDef::Copy" is propagated and rejected (the PDB
+-// CCreatureAbilityDef has no tree member); the argument is the tree itself, not a def.
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-
+-struct CRetailTree_erase004aba70 {             // std::map/set: head + size
+-    void* head;
+-    unsigned long size;
+-    CRetailTree_erase004aba70& operator=(const CRetailTree_erase004aba70& other);   // 0x006B9E00
+-};
+-
+-struct CRetailVector_char {                    // SGI vector<char>: start / finish (end-of-storage not touched here)
+-    char* first;
+-    char* finish;
+-    static FABLE_FORCEINLINE char* CopyTrivial(const char* copyFirst, const char* copyLast, char* result)
+-    {
+-        return (copyLast == copyFirst) ? result
+-             : static_cast<char*>(memmove(result, copyFirst, copyLast - copyFirst)) + (copyLast - copyFirst);
+-    }
+-    FABLE_FORCEINLINE char* erase(char* eraseFirst, char* eraseLast)
+-    {
+-        char* i = CopyTrivial(eraseLast, finish, eraseFirst);
+-        finish = i;
+-        return eraseFirst;
+-    }
+-    FABLE_FORCEINLINE void clear() { erase(first, finish); }
+-};
+-
+-struct CKeyedBuffer_00bebe90 {
+-    unsigned char             _pad[0x20];      // +0x00..+0x20
+-    CRetailTree_erase004aba70 m_keys;          // +0x20
+-    unsigned char             _pad28[4];       // +0x28
+-    CRetailVector_char        m_buffer;        // +0x2c
+-    void Assign(const CRetailTree_erase004aba70& keys);
+-};
+-
+-void CKeyedBuffer_00bebe90::Assign(const CRetailTree_erase004aba70& keys)
++// CEngineInternalPrimitiveMorphInfo::SetHiddenMaterials(const std::set<CCharString>& hidden_material_names) -- take over the names and empty the per-material flags, which the next InitialiseHiddenMaterials builds again
++// Leaf: ?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BEBE90, 56 bytes.
++// Identity: the spelling is in Ego_r.pdb (0x00AA4CD0) and FableWin.pdb (0x02EE4090); called by CEngineInternalPrimitiveMorphedStaticMesh::Update 0x00B9E570,
++//   CEngineInternalPrimitiveMorphedAnimatedMesh::Update 0x00BD2B70 and CEngineInternalPrimitive2DMorphedAnimatedMesh::Update 0x00BD2D50 with the primitive's
++//   HiddenMaterialNames. HiddenMaterialNames stands at +0x20, HiddenMaterials at +0x2C.
++// Callees: the set's tree assignment 0x006B9E00; memmove 0x00BFEAE6 from the expanded vector erase(begin(), end()) (never reached: `cmp eax,eax`).
++// Pick-any: ?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004A21F0's copy (EXTRA_RULES 2026-12-18 pick-any debt); retail's own at 0x00485B18 was built for size
++#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
++#define FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_SETHIDDENMATERIALS
++#include "engine/CEngineInternalPrimitiveMorphInfo.h"
++void CEngineInternalPrimitiveMorphInfo::SetHiddenMaterials(const std::set<CCharString>& hidden_material_names)
+ {
+-    m_keys = keys;
+-    m_buffer.clear();
+-}
+\ No newline at end of file
++    HiddenMaterialNames = hidden_material_names;
++    HiddenMaterials.clear();
++}
+diff --git a/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0_test.cpp b/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0_test.cpp
+index c130047c9a..2c4716871e 100644
+--- a/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0_test.cpp
++++ b/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart_00b9d0b0_test.cpp
+@@ -2,20 +2,20 @@
+ 
+ class CMatrix3x4 { public: float m[12]; };
+ 
+-struct CEngineInternalPrimitive2DStaticMesh {
+-    char pad[0x70];
+-    CMatrix3x4 frame;
++class CEngineInternalPrimitive2DStaticMesh { public:
++    virtual bool GetTransformFrameStart(CMatrix3x4& out) const;      // 0x00B9D0B0
++    char pad[0x70 - 4];                                               // after the table pointer
++    CMatrix3x4 frame;                                                 // +0x70
+ };
+ 
+-bool __fastcall CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart(CEngineInternalPrimitive2DStaticMesh* mesh, int, CMatrix3x4& out);
+-
+ int main()
+ {
+-    CEngineInternalPrimitive2DStaticMesh obj;
++    static unsigned long raw[sizeof(CEngineInternalPrimitive2DStaticMesh) / 4];                         // no constructor and no table: the function is called directly
++    CEngineInternalPrimitive2DStaticMesh& obj = *(CEngineInternalPrimitive2DStaticMesh*)raw;
+     for (int i = 0; i < 12; ++i) obj.frame.m[i] = (float)(i * 3 + 1);
+     CMatrix3x4 dst;
+     for (int i = 0; i < 12; ++i) dst.m[i] = -1.0f;
+-    bool r = CEngineInternalPrimitive2DStaticMesh_GetTransformFrameStart(&obj, 0, dst);
++    bool r = obj.CEngineInternalPrimitive2DStaticMesh::GetTransformFrameStart(dst);
+     bool ok = r;
+     for (int i = 0; i < 12; ++i) if (dst.m[i] != (float)(i * 3 + 1)) ok = false;
+     if (ok) printf("00b9d0b0_TEST PASS\n");
+diff --git a/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090_test.cpp b/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090_test.cpp
+index d0aa096240..b142c9563e 100644
+--- a/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090_test.cpp
++++ b/rebuild/tests/00/b9/CEngineInternalPrimitive2DStaticMesh_SetObjectTransform_00b9d090_test.cpp
+@@ -2,21 +2,19 @@
+ 
+ class CMatrix3x4 { public: float m[12]; };
+ 
+-struct CEngineInternalPrimitive2DStaticMesh {
+-    char pad[0x70];
+-    CMatrix3x4 transform;
++class CEngineInternalPrimitive2DStaticMesh { public:
++    virtual bool SetObjectTransform(const CMatrix3x4& m);             // 0x00B9D090
++    char pad[0x70 - 4];                                               // after the table pointer
++    CMatrix3x4 transform;                                             // +0x70
+ };
+ 
+-bool __fastcall CEngineInternalPrimitive2DStaticMesh_SetObjectTransform(
+-    CEngineInternalPrimitive2DStaticMesh* mesh, int edx, const CMatrix3x4& m);
+-
+ int main() {
+-    CEngineInternalPrimitive2DStaticMesh obj;
+-    for (int i = 0; i < (int)sizeof(obj); ++i) ((char*)&obj)[i] = 0;
++    static unsigned long raw[sizeof(CEngineInternalPrimitive2DStaticMesh) / 4];                         // zeroed; no constructor and no table: the function is called directly
++    CEngineInternalPrimitive2DStaticMesh& obj = *(CEngineInternalPrimitive2DStaticMesh*)raw;
+     CMatrix3x4 src;
+     for (int i = 0; i < 12; ++i) src.m[i] = (float)(i + 1) * 1.5f;
+ 
+-    bool r = CEngineInternalPrimitive2DStaticMesh_SetObjectTransform(&obj, 0, src);
++    bool r = obj.CEngineInternalPrimitive2DStaticMesh::SetObjectTransform(src);
+ 
+     bool ok = r;
+     for (int i = 0; i < 12; ++i)
+diff --git a/rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp b/rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp
+index 26241e2251..13a0945ef7 100644
+--- a/rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp
++++ b/rebuild/tests/00/ba/CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace_00bacba0_test.cpp
+@@ -1,16 +1,15 @@
+-#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"
+ #include <stdio.h>
+ 
+ class C3DBoundingBox { public: float mn[3]; float mx[3]; };
+ 
+ class CEngineSceneGrid { public:
+     int tag;
+-    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
++    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long x, unsigned long y);   // 0x00B92D10
+ };
+ 
+ static CEngineSceneGrid* g_self;
+ static C3DBoundingBox* g_bbox;
+-static int g_f58, g_f5c;
++static unsigned long g_f58, g_f5c;
+ 
+ bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c)
+ {
+@@ -22,19 +21,25 @@ bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f5
+ }
+ 
+ 
+-bool __fastcall CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(
+-        CEngineInternalPrimitiveOcclusionGroup* self, int /*edx*/, C3DBoundingBox& bbox);
++class CEngineInternalPrimitiveOcclusionGroup { public:
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox& bbox);      // 0x00BACBA0
++    char pad[0x54 - 4];                                               // after the table pointer
++    CEngineSceneGrid* Grid;                                           // +0x54
++    unsigned long GridX;                                              // +0x58
++    unsigned long GridY;                                              // +0x5c
++};
+ 
+ int main()
+ {
+-    CEngineInternalPrimitiveOcclusionGroup obj;
++    static unsigned long raw[sizeof(CEngineInternalPrimitiveOcclusionGroup) / 4];                         // no constructor and no table: the function is called directly
++    CEngineInternalPrimitiveOcclusionGroup& obj = *(CEngineInternalPrimitiveOcclusionGroup*)raw;
+     CEngineSceneGrid inner; inner.tag = 0x1234;
+     obj.Grid = &inner;
+     obj.GridX = 0x58585858;
+     obj.GridY = 0x5c5c5c5c;
+     C3DBoundingBox bb;
+ 
+-    bool r = CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(&obj, 0, bb);
++    bool r = obj.CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace(bb);
+ 
+     if (r && g_self == &inner && g_bbox == &bb && g_f58 == 0x58585858 && g_f5c == 0x5c5c5c5c)
+         printf("00bacba0_TEST PASS\n");
