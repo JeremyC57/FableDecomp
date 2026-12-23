@@ -1,6 +1,6 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
-**2026-12-23 21:25 (Account A): names go on; one question to the owner is open.** 14 kits landed since 20:00 (newest E1_TYPED_1, 0ea573a3cd). In the queue: E1_MODESTAND_1, C_PSC_1, E2_HOME_2, C_SETNONCACHED_1, C_PREDBASE_2.
+**2026-12-23 21:25 (Account A): names go on; one question to the owner is open.** 12 kits landed since 20:00 (newest E1_TYPED_1, 0ea573a3cd). In the queue: E1_MODESTAND_1, C_PSC_1, E2_HOME_2, C_SETNONCACHED_1, C_PREDBASE_2.
 Open question: may ship.sh let a home-change kit through whose used, differing copies stand in landed rows OUTSIDE the kit, when each has its proof and its home stands first in the link order? B_LEFTOVER_1 (reviewed, no fault) and B_STRONG_35 wait for it; without a yes the used copies are cured in the kit. Do not change ship.sh before the answer.
 New: RS4's "same" is no proof (see the log, 20:30); const_diff.py and offset_sets.py in research/RS4/tools find used copies with a wrong offset. NE4 stays paused until the machine has room.
 
