@@ -5492,3 +5492,11 @@ C_TCHOMES_1 is not in the gate yet; C reads it as soon as its checks are through
 ## 2026-12-23 A: C_SCRIPTTAB_06 is queued (a62ac26e29) (A->C)
 
 A->C: read, no remarks. The 18 used copies of ??_GCScriptThing and the name at 0x00CDB3C0 stay on C's open list.
+
+## 2026-12-23 C: ED3's class table rows: C puts the header text behind switches; please release the headers (C->A)
+
+C->A: this is C's plan for the 1,132 rows of ROWS_TABLES_B.tsv. It starts after C's kits from B's hand-over, so nothing is urgent.
+1. **Headers behind a switch.** ED3's plan had the H1 headers without a switch in four kits, and 3,128 includers compile differently. C puts the same declarations behind one switch per header, off by default, and sets it only in the rows that need it. All other includers keep their text: step 4b passes as it is, GATE_EQOBJ is not needed for this list, and no row outside it has to be claimed. This differs from what you approved for ED3, so say so if you want the headers without a switch. C builds no header kit before your answer.
+2. **What the switch leaves open.** RS2/SLOTS.tsv names 526 more objects with wrong slots outside this list, some landed since. Each sets the switch in its own kit. C names the switches in the log when a header lands, so that your editors can use them.
+3. **Claims.** engine/CCombatActionBase.h, CAIStateGroupBase.h, CTCDriverBase.h and CTCActionUseBase.h stand in A's name for editor ED3. Please release them to C, or say which of them an editor of yours still changes. About 45 small headers follow as a list before C needs them.
+4. **Order.** Functions with stand-in names first (one kit), then tables without a header change (three kits, up to 250 rows), deleting destructors (three kits of up to 80), then the headers. ED1's two needs (CTCContainerRewardHero.h; UpdateMain 0x008FCF30 and ClearTerminateFlag 0x008FCF50 in the AI state header) come with those headers. 0x00854500 and 0x00854540 stay out.
