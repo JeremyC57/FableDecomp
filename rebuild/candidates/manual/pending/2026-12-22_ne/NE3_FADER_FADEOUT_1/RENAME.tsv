@@ -1,0 +1,4 @@
+old	new	address	note
+?Update@CView_00c11860@@QAEXXZ	?FadeOut@CFader@@QAEXXZ	00c11860	the call / reference to 0x00C25EA0 (respell_batch)
+?Update@CView_00c11860@@QAEXXZ	?FadeOut@CFader@@QAEXXZ	00c25ea0	the self (respell_batch)
+?Update@CView_00c11860@@QAEXXZ	?FadeOut@CFader@@QAEXXZ	012115ba	the call / reference to 0x00C25EA0 (respell_batch)

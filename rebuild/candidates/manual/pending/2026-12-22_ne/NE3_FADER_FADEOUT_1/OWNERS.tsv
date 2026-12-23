@@ -1,0 +1,4 @@
+address	leaf
+00c11860	?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z
+00c25ea0	?FadeOut@CFader@@QAEXXZ
+012115ba	?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z

@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c25ea0	NE4	self	self	hand_port	?FadeOut@CFader@@QAEXXZ	00c25ea0	
+00c11860	NE4	self	self	hand_port	?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z	00c11860	
+012115ba	NE4	self	self	hand_port	?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z	012115ba	
