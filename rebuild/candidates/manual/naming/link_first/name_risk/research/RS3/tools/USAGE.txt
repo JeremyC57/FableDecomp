@@ -1,0 +1,27 @@
+RS3 tools (python3; read only on every git tree; all output in research/RS3)
+
+The generator: write the virtual functions of a class in retail's order
+  python3 tools/gen.py CThingMarker              by class name
+  python3 tools/gen.py 0x0123E98C                by table address in Fable.exe
+  python3 tools/gen.py '??_7CThingMarker@@6B@'   by table name
+      Prints the declarations (with slot and address), the forward declarations they need, the shared header and its opt-in macros if a header
+      already declares all of them, and the verdict: auto, or hand with what is missing.
+  python3 tools/gen.py --all OUTFILE             writes OUTFILE, one line per table (table, address, class, slots, verdict, header, reason)
+  python3 tools/gen.py --check                   the generator against all tables that are right already
+  Sources: the table in Fable.exe, the names of the landed rows (self.tsv), the virtual function records of Ego_r.pdb and FableWin.pdb.
+  A class without a PDB record gets its base's functions and the landed names (tools/synth.py).
+
+Rewrite and prove rows (works for every address range, also account C's)
+  python3 tools/rowfix.py                        plans every row with a wrong table (plan.pkl; about 40 s)
+  python3 tools/prove.py ROW [ROW...]            compiles the planned text and compares it (work/PROVEN_test.tsv)
+  python3 tools/prove.py -o FILE ROW...          the same with your own result file;  `prove.py C` = all rows of account C's range (for_c/PROVEN.tsv)
+      proven = own function equals retail (addresses masked), call targets are retail's by name, every edited table is right slot by slot.
+      "copy differs" = the object also emits a copy of another function whose bytes are not retail's.
+  work/opts.txt                                  switches per row (impl, fwd, dtorout, basesize, ptrsize, pragafter, mac:MACRO), written by work/mkopts.py from the reasons
+  work/handplan.pkl                              texts written by hand (work/handchunk.py) that replace the planned text
+  python3 tools/owners.py ; tools/nsplit.py ; tools/namerows.py   wrong row names: finds an object that emits the function already, writes names/<file>, compiles it
+  python3 tools/final.py ; tools/groups.py       write EDITS, GROUPS, OPEN, NAMES_ALL, FOR_B, diffs/, for_c/
+Checks of the tools: tools/case20.py [seed] (20 random edits read directly in Fable.exe), tools/retcheck.py (stack bytes of each function against its
+  declared arguments), tools/prove_mistake.py (texts with deliberate mistakes), tools/names_mistake.py (names at a wrong address).
+Before final.py: refresh work/changed_since.txt (git diff --name-only ef54e71a97 HEAD); rows in it go to `hand`.
+Paths: tools/common.py (S, W = snapshot tree, O = generator output), tools/cc.sh (one compile, wine prefix2, 30 s limit).

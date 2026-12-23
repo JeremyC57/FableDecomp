@@ -1,0 +1,1202 @@
+table	retail_address	class	slots	verdict	header	reason
+??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@	0129f644		2	hand		no PDB record of the class (?$CDynamicObjectHeap@$0JM@$0IDE@)
+??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThing@@)
+??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	01244344		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingBuilding@@)
+??_7?$CIntelligentPointer@VCThingObject@@@@6B@	0125a858		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingObject@@)
+??_7?$CParticleUpdateParamDesc@KK@@6B@	0125fee4		1	hand		no PDB record of the class (?$CParticleUpdateParamDesc@KK@NParticleEngine)
+??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	0125fee4		1	hand		no PDB record of the class (?$CParticleUpdateParamDesc@KK@NParticleEngine)
+??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@	01257164		4	hand		no PDB record of the class (?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@)
+??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@	01257178		4	hand		no PDB record of the class (?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@)
+??_7?$CPersistContext_TransferableVector@VCDefIndex@@@@6B@	01268af0		4	hand		no PDB record of the class (?$CPersistContext_TransferableVector@VCDefIndex@@)
+??_7?$CPersistContext_TransferableVector@W4ECategory@@@@6B@	012571a0		4	hand		no PDB record of the class (?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@)
+??_7?$CPersistContext_TransferableVector@_N@@6B@	012c2edc		4	hand		no PDB record of the class (no RTTI)
+??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@6B@	01275974		4	hand		no PDB record of the class (?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes)
+??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@6B@	01276aec		4	hand		no PDB record of the class (?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes)
+??_7?$PKCStaticQueue@USReadRequest@@@@6B@	012b8364		4	hand		no PDB record of the class (no RTTI)
+??_7?$PKCTRList@USRegionNode@@@@6B@	012b7df8		18	hand		no PDB record of the class (no RTTI)
+??_7C3DAnimFileBoneMaskChunk@@6B@	0129e980	C3DAnimFileBoneMaskChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DAnimFileBoneMaskChunk.h with FABLE_RETAIL_C3DANIMFILEBONEMASKCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DAnimFileHelpersChunk@@6B@	0129e7c0	C3DAnimFileHelpersChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DAnimFileHelpersChunk.h with FABLE_RETAIL_C3DANIMFILEHELPERSCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DAnimFileMovementVectorChunk@@6B@	0129e83c	C3DAnimFileMovementVectorChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DAnimFileMovementVectorChunk.h with FABLE_RETAIL_C3DANIMFILEMOVEMENTVECTORCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DAnimFileObjectChunk@@6B@	0129e904	C3DAnimFileObjectChunk	11	auto	engine/C3DAnimFileObjectChunk.h	
+??_7C3DAnimFileRootChunk@@6B@	0129dff0	C3DAnimFileRootChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DAnimFileRootChunk.h with FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DAnimFileSequenceChunk@@6B@	0129e8b8	C3DAnimFileSequenceChunk	11	auto	engine/C3DAnimFileSequenceChunk.h	
+??_7C3DAnimFileTimingEventChunk@@6B@	0129e7f0	C3DAnimFileTimingEventChunk	11	auto		header: no shared header
+??_7C3DAnimFileXAllocationSizeChunk@@6B@	0129e144	C3DAnimFileXAllocationSizeChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DAnimFileXAllocationSizeChunk.h with FABLE_RETAIL_C3DANIMFILEXALLOCATIONSIZECHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DAnimFileXSequenceChunk@@6B@	0129e194	C3DAnimFileXSequenceChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DAnimFileXSequenceChunk.h with FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DAnimation2@@6BC3DAnimationStats@@@	0129d548	C3DAnimation2	7	auto	engine/CBaseObject.h engine/C3DAnimation2.h with FABLE_RETAIL_C3DANIMATION2 FABLE_RETAIL_BASE_OBJECT	
+??_7C3DAnimation2@@6BCMovableResource@@@	0129d534		4	hand		no PDB record of the class (C3DAnimation2 at offset 44)
+??_7C3DAnimationStats@@6B@	0129d514	C3DAnimationStats	7	auto	engine/CBaseObject.h engine/C3DAnimationStats.h with FABLE_RETAIL_BASE_OBJECT	
+??_7C3DAnimationUtil@@6B@	012b5ab0		9	hand		no PDB record of the class (no RTTI)
+??_7C3DAnimationUtil@@6B@	012b5d40		11	hand		no PDB record of the class (no RTTI)
+??_7C3DAnimationUtil@@6B@	012b5de0		11	hand		no PDB record of the class (no RTTI)
+??_7C3DAnimationUtil@@6B@	012b8e20		10	hand		no PDB record of the class (no RTTI)
+??_7C3DMesh2@@6B@	0129def0	C3DMesh2	10	auto		header: C3DMeshStats: engine/C3DMeshStats.h lacks RelocateData
+??_7C3DMeshFileBoneChunk@@6B@	0129eb9c	C3DMeshFileBoneChunk	11	auto	engine/C3DMeshFileBoneChunk.h	
+??_7C3DMeshFileClothChunk@@6B@	0129f008	C3DMeshFileClothChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileClothChunk.h with FABLE_RETAIL_C3DMESHFILECLOTHCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileConvexVolumeChunk@@6B@	0129e634	C3DMeshFileConvexVolumeChunk	11	auto	engine/C3DMeshFileConvexVolumeChunk.h	
+??_7C3DMeshFileDummyObjectChunk@@6B@	0129e5f4	C3DMeshFileDummyObjectChunk	11	auto	engine/C3DMeshFileDummyObjectChunk.h with FABLE_RETAIL_C3DMESHFILEDUMMYOBJECTCHUNK	
+??_7C3DMeshFileEngineMaterialChunk@@6B@	0129efc8	C3DMeshFileEngineMaterialChunk	11	auto	engine/C3DMeshFileEngineMaterialChunk.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK	
+??_7C3DMeshFileGroupChunk@@6B@	0129ecb8	C3DMeshFileGroupChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileGroupChunk.h with FABLE_RETAIL_C3DMESHFILEGROUPCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileHelperPointChunk@@6B@	0129e5b4	C3DMeshFileHelperPointChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileHelperPointChunk.h with FABLE_RETAIL_C3DMESHFILEHELPERPOINTCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileHelpersChunk@@6B@	0129e538	C3DMeshFileHelpersChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileHelpersChunk.h with FABLE_RETAIL_C3DMESHFILEHELPERSCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileMaterialChunk@@6B@	0129eee0	C3DMeshFileMaterialChunk	11	auto	engine/C3DMeshFileMaterialChunk.h with FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK	
+??_7C3DMeshFileMaterialExtChunk@@6B@	0129ee90	C3DMeshFileMaterialExtChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DMeshFileMaterialExtChunk.h with FABLE_RETAIL_C3DMESHFILEMATERIALEXTCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileMaterialListChunk@@6B@	0129ede0	C3DMeshFileMaterialListChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileMaterialListChunk.h with FABLE_RETAIL_C3DMESHFILEMATERIALLISTCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFilePartitionChunkRetail@@6B@	0129ef4c	C3DMeshFilePartitionChunk	11	auto		header: no shared header
+??_7C3DMeshFilePrimitiveChunk@@6B@	0129ed74	C3DMeshFilePrimitiveChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFilePrimitiveChunk.h with FABLE_RETAIL_C3DMESHFILEPRIMITIVECHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileRootChunk@@6B@	0129e090	C3DMeshFileRootChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileRootChunk.h with FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileSmoothingGroupsChunk@@6B@	0129ec28	C3DMeshFileSmoothingGroupsChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DMeshFileSmoothingGroupsChunk.h with FABLE_RETAIL_C3DMESHFILESMOOTHINGGROUPSCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileSubMeshChunk@@6B@	0129eb18	C3DMeshFileSubMeshChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileSubMeshChunk.h with FABLE_RETAIL_C3DMESHFILESUBMESHCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileTransformationChunk@@6B@	0129eb54	C3DMeshFileTransformationChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h engine/C3DMeshFileTransformationChunk.h with FABLE_RETAIL_C3DMESHFILETRANSFORMATIONCHUNK FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileTrianglesChunk@@6B@	0129ed34	C3DMeshFileTrianglesChunk	11	auto		header: engine/C3DMeshFileTrianglesChunk.h lacks GetChunkInfo
+??_7C3DMeshFileUniqueVerticesChunk@@6B@	0129ec6c	C3DMeshFileUniqueVerticesChunk	11	auto	engine/C3DMeshFileUniqueVerticesChunk.h with FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK	
+??_7C3DMeshFileVerticesChunk@@6B@	0129ecf8	C3DMeshFileVerticesChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DMeshFileVerticesChunk.h with FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_CTOR FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileXTriangleStripChunk@@6B@	0129e380	C3DMeshFileXTriangleStripChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DMeshFileXTriangleStripChunk.h with FABLE_RETAIL_C3DMESHFILEXTRIANGLESTRIPCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileXUVTangentChunk@@6B@	0129e3c0	C3DMeshFileXUVTangentChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DMeshFileXUVTangentChunk.h with FABLE_RETAIL_C3DMESHFILEXUVTANGENTCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshFileXVertexDataChunk@@6B@	0129e33c	C3DMeshFileXVertexDataChunk	11	auto	engine/CChunkedFileChunk.h engine/C3DMeshFileXVertexDataChunk.h with FABLE_RETAIL_C3DMESHFILEXVERTEXDATACHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7C3DMeshLODInfo@@6B@	0129cda4	C3DMeshLODInfo	10	auto	engine/C3DMeshLODInfo.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_C3DMESHLODINFO FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33 FABLE_RETAIL_C3DMESHSTATS_GENERATORS FABLE_RETAIL_CMOVABLERESOURCE	
+??_7C3DMeshObject_00c16050@@6B@	012b2a74		13	hand		no PDB record of the class (no RTTI)
+??_7C3DMeshStats@@6B@	0129cf04	C3DMeshStats	10	auto		header: engine/C3DMeshStats.h lacks RelocateData
+??_7C3DOptimisedMeshBase@@6B@	0129f048	C3DOptimisedMeshBase	3	auto	engine/C3DOptimisedMeshBase.h	
+??_7C3DPrimitive2@@6B@	0129df94	C3DPrimitive2	4	auto	engine/CMovableResource.h engine/C3DPrimitive2.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_C3DPRIMITIVE2_HIERARCHY FABLE_RETAIL_CMOVABLERESOURCE	
+??_7CACompressor@@6B@	0129b424	CACompressor	5	auto	engine/CACompressor.h with FABLE_RETAIL_CACOMPRESSOR	
+??_7CACompressor_Retail@@6B@	0129b424	CACompressor	5	auto	engine/CACompressor.h with FABLE_RETAIL_CACOMPRESSOR	
+??_7CAIBrain@@6B@	012780c4	CAIBrain	5	auto	engine/CAIBrain.h with FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CAICreaturePointer@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7CAICreatureWillPowerIndicatorDef@@6B@	0123daa4	CAICreatureWillPowerIndicatorDef	25	auto	engine/CSubDefClassBase.h engine/CAICreatureWillPowerIndicatorDef.h with FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAIGameCameraBase@@6B@	0125c1f4	CAIGameCameraBase	25	auto	engine/CAIGameCameraBase.h with FABLE_RETAIL_CAIGAMECAMERABASE	
+??_7CAInputProcess@@6B@	0129ca10	CAInputProcess	9	auto	engine/CAInputProcess.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT FABLE_RETAIL_INPUTPROCESS_VTABLE	
+??_7CAInputProcessBase_00c16130@@6B@	012b2a40		13	hand		no PDB record of the class (no RTTI)
+??_7CAInputProcess_00c16130@@6B@	012b2a74		13	hand		no PDB record of the class (no RTTI)
+??_7CANavQuadTreeNode@@6B@	0129cbbc	CANavQuadTreeNode	23	auto		header: no shared header
+??_7CAProgressDisplay@@6B@	012387a0	CAProgressDisplay	7	auto	engine/CAProgressDisplay.h with FABLE_RETAIL_CAPROGRESSDISPLAY	
+??_7CASoundBank@@6B@	0129c9ac	CASoundBank	11	auto		header: engine/CASoundBank.h lacks Open, Close, SetBinaryLocation, GetSoundData, IsSoundDataLoaded, GetSoundDuration, SetAtmosVolume, SetAsAtmosBank, IsCriteriaRegistered, IsAtmosBank
+??_7CASoundEmitter@@6B@	0129e684	CASoundEmitter	25	hand	engine/CASoundEmitter.h	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24
+??_7CASoundReceiver@@6B@	0129e754	CASoundReceiver	5	hand		PDB has no function for slot 1,2,3,4
+??_7CASuspendableProcess@@6B@	0129d428	CASuspendableProcess	5	auto	engine/CASuspendableProcess.h with FABLE_RETAIL_SUSPENDABLE_PROCESS	
+??_7CAbilityButtonGuiDef@@6B@	0123610c	CAbilityButtonGuiDef	25	auto	engine/CAbilityButtonGuiDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAbilityDef@@6B@	012328e4	CAbilityDef	25	auto		header: no shared header
+??_7CAbilityTrackDef@@6B@	0123649c	CAbilityTrackDef	25	auto	engine/CAbilityTrackDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CABILITYTRACKDEF_MEMBERS	
+??_7CAbilityTrackLevelDef@@6B@	01236504	CAbilityTrackLevelDef	25	auto	engine/CAbilityTrackLevelDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS	
+??_7CActionBase_00c09380@@6B@	012b1a64		15	hand		no PDB record of the class (no RTTI)
+??_7CActionBase_00c5d790@@6B@	012b5868		1	hand		no PDB record of the class (no RTTI)
+??_7CActionDropGenericBox@@6B@	0128d7bc	NTCScriptedControl::CActionDropGenericBox	6	auto		header: CTCScriptedControl::CActionBase: no shared header
+??_7CActionFollowCreature@@6B@	0128d838	NTCScriptedControl::CActionFollowCreature	6	auto		header: CTCScriptedControl::CActionBase: no shared header
+??_7CActionParamBase_00c577b0@@6B@	012b5868		1	hand		no PDB record of the class (no RTTI)
+??_7CActionParamBase_00c5eef0@@6B@	012b5868		1	hand		no PDB record of the class (no RTTI)
+??_7CActionParamCountedPointer_00c577b0@@6B@	012b8ed4		10	hand		no PDB record of the class (no RTTI)
+??_7CActionParamCountedPointer_00c5eef0@@6B@	012b9174		10	hand		no PDB record of the class (no RTTI)
+??_7CActionParamString@@6B@	012b4e80		15	hand		no PDB record of the class (no RTTI)
+??_7CActionPlayCombatAnimation@@6B@	0128d728	NTCScriptedControl::CActionPlayCombatAnimation	6	auto		header: CTCScriptedControl::CActionBase: no shared header
+??_7CActionTalkedTo@@6B@	0126580c	NTCScriptedControl::CActionTalkedTo	6	auto		header: no shared header
+??_7CActionUseDef@@6B@	0123200c	CActionUseDef	25	auto	engine/CSubDefClassBase.h engine/CActionUseDef.h with FABLE_RETAIL_CACTIONUSEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAllocator@@6B@	0129d264	LHA::CAllocator	3	auto		header: no shared header
+??_7CAnimFilter@@6B@	0122ffcc	CAnimFilterBase	3	auto	engine/CAnimFilterBase.h	
+??_7CAnimFilterAnyGroup@@6B@	0127261c	CAnimFilterAnyGroup	3	auto	engine/CAnimFilterAnyGroup.h	
+??_7CAnimFilterBase@@6B@	0122ffcc	CAnimFilterBase	3	auto	engine/CAnimFilterBase.h	
+??_7CAnimFilterNoGroup@@6B@	0122ffdc	CAnimFilterNoGroup	3	auto	engine/CAnimFilterNoGroup.h with FABLE_RETAIL_CANIMFILTER	
+??_7CAnimFilterOf2Groups@@6B@	01267578	CAnimFilterOf2Groups	3	auto	engine/CAnimFilterOf2Groups.h	
+??_7CAnimFilterOfGroup@@6B@	01267568	CAnimFilterOfGroup	3	auto	engine/CAnimFilterOfGroup.h	
+??_7CAnimFilterSit@@6B@	0127261c	CAnimFilterAnyGroup	3	auto	engine/CAnimFilterAnyGroup.h	
+??_7CAnimatingObjectDef@@6B@	0124376c	CAnimatingObjectDef	25	auto	engine/CSubDefClassBase.h engine/CAnimatingObjectDef.h with FABLE_RETAIL_CANIMATINGOBJECTDEF_DEF_OVERRIDES FABLE_RETAIL_CANIMATINGOBJECTDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAnimationData@C3DAnimationInfo@@6B@	0129ce50	C3DAnimationInfo::CAnimationData	10	auto	engine/C3DAnimationInfo.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_C3DANIMATIONINFO FABLE_RETAIL_C3DANIMATIONINFO_BUILD	
+??_7CAppearanceDef@@6B@	012354dc	CAppearanceDef	25	auto	engine/CSubDefClassBase.h engine/CAppearanceDef.h with FABLE_RETAIL_CAPPEARANCEDEF_DEF_OVERRIDES FABLE_RETAIL_CAPPEARANCEDEF_COPY_DECLS FABLE_RETAIL_CAPPEARANCEDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAppearanceModifierDef@@6B@	012330dc	CAppearanceModifierDef	25	auto	engine/CSubDefClassBase.h engine/CAppearanceModifierDef.h with FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_DEF_OVERRIDES FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAppearanceModifierScalingDef@@6B@	01236434	CAppearanceModifierScalingDef	25	auto	engine/CAppearanceModifierScalingDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAreaOfEffectAttackDef@@6B@	0124318c	CAreaOfEffectAttackDef	25	auto		header: engine/CAreaOfEffectAttackDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CArenaWaveDef@@6B@	012fb2f0		25	hand		no PDB record of the class (no RTTI)
+??_7CArmourDef@@6B@	01234aec	CArmourDef	25	auto	engine/CArmourDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CARMOURDEF_DTOR FABLE_RETAIL_CARMOURDEF_DEF_OVERRIDES FABLE_RETAIL_CARMOURDEF_COPY_DECLS FABLE_RETAIL_CARMOURDEF_SELFROWS_HP_DEV2P1_1	
+??_7CAsyncLoadingMemoryPool@@6B@	0129ca6c	CAsyncLoadingMemoryPool	4	auto	engine/CHandleBasedMemoryPool.h engine/CAsyncLoadingMemoryPool.h with FABLE_RETAIL_CASYNCLOADINGMEMORYPOOL_CTOR FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG	
+??_7CAudioParamBlock@@6B@	012b1e84		9	hand		no PDB record of the class (no RTTI)
+??_7CAugmentationDef@@6B@	0123287c	CAugmentationDef	25	auto	engine/CSubDefClassBase.h engine/CAugmentationDef.h with FABLE_RETAIL_AUGMENTATION_PARTICLES FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CAutoPickupBar@NPlayerGui@@6B@	0125a768	NPlayerGui::CAutoPickupBar	3	auto	engine/NPlayerGui_CAutoPickupBar.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER	
+??_7CBBBSoundAllocator@@6B@	0129d294	CBBBSoundAllocator	3	auto		header: no shared header
+??_7CBBBSoundPhysicalAllocator@@6B@	0129d2a4	CBBBSoundPhysicalAllocator	3	auto		header: no shared header
+??_7CBalverineBattleDef@@6B@	01242f74	CBalverineBattleDef	25	auto		header: engine/CBalverineBattleDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CBankFile@@6B@	0129b54c	CBankFile	20	auto	engine/CBankFile.h with FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CBankFileAsync@@6B@	0129b8d4	CBankFileAsync	20	auto	engine/CBankFileAsync.h with FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CBankFileAsyncEntry@@6B@	0129b880	CBankFileAsyncEntry	1	auto	engine/CBankFileAsyncEntry.h with FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER	
+??_7CBase@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CBase@NHeroInformationScreens@@6B@	0123a3e0	NHeroInformationScreens::CBase	4	auto	engine/NHeroInformationScreens_CBase.h with FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22	
+??_7CBaseClass@@6B@	01231710	CBaseClass	1	auto	engine/CBaseClass.h with FABLE_TEST_ARENA_SCRIPT_BASE_PASS33	
+??_7CBaseObject@@6B@	0129a7d8	CBaseObject	2	auto	engine/CBaseObject.h with FABLE_RETAIL_BASE_OBJECT	
+??_7CBaseRenderer@@6BCUnknown@@@	012bf498		45	hand		no PDB record of the class (no RTTI)
+??_7CBaseRenderer@@6BIAMovieSetup@@@	012bf444		5	hand		no PDB record of the class (no RTTI)
+??_7CBaseRenderer@@6BIBaseFilter@@@	012bf458		15	hand		no PDB record of the class (no RTTI)
+??_7CBaseVideoRenderer@@6BCUnknown@@@	012bf5d8		49	hand		no PDB record of the class (no RTTI)
+??_7CBaseVideoRenderer@@6BIAMovieSetup@@@	012bf584		5	hand		no PDB record of the class (no RTTI)
+??_7CBaseVideoRenderer@@6BIBaseFilter@@@	012bf598		15	hand		no PDB record of the class (no RTTI)
+??_7CBaseVideoRenderer@@6BIQualProp@@@	012bf560		9	hand		no PDB record of the class (no RTTI)
+??_7CBaseVideoRenderer@@6BIQualityControl@@@	012bf54c		5	hand		no PDB record of the class (no RTTI)
+??_7CBase_012b1ab0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CBasicShape@NShape@@6B@	0126a31c	NShape::CBasicShape	6	auto	engine/NShape_CBasicShape.h	
+??_7CBatchRecord_0122f598@@6B@	0122f598	CEnginePrimitiveHandle	1	auto	engine/CEnginePrimitiveHandle.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBedDef@@6B@	0123e8bc	CBedDef	25	auto	engine/CSubDefClassBase.h engine/CBedDef.h with FABLE_RETAIL_CBEDDEF_DEF_OVERRIDES FABLE_RETAIL_CBEDDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBettingDef@@6B@	0123e3b4	CBettingDef	25	auto	engine/CSubDefClassBase.h engine/CBettingDef.h with FABLE_RETAIL_CBETTINGDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBoastingPodiumDef@@6B@	0123bf0c	CBoastingPodiumDef	25	auto	engine/CSubDefClassBase.h engine/CBoastingPodiumDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBonusItemDef@@6B@	012322e4	CBonusItemDef	25	auto	engine/CSubDefClassBase.h engine/CBonusItemDef.h with FABLE_RETAIL_CBONUSITEMDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBossDef@@6B@	0124185c	CBossDef	25	auto	engine/CSubDefClassBase.h engine/CBossDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBrainDef@@6B@	0123520c	CBrainDef	25	auto	engine/CBrainDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26 FABLE_RETAIL_CBRAINDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CBriarRoseDef@@6B@	012329b4	CBriarRoseDef	25	auto	engine/CSubDefClassBase.h engine/CBriarRoseDef.h with FABLE_RETAIL_BRIAR_ROSE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBufferedReader_00cab6d0@@6B@	012bf6e0		22	hand		no PDB record of the class (no RTTI)
+??_7CBuildingPointer@@6B@	01244344		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingBuilding@@)
+??_7CBuyHouseDef@@6B@	0123a61c	CBuyHouseDef	25	auto	engine/CSubDefClassBase.h engine/CBuyHouseDef.h with FABLE_RETAIL_CBUYHOUSEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CBuyableHouseDef@@6B@	0124131c	CBuyableHouseDef	25	auto	engine/CSubDefClassBase.h engine/CBuyableHouseDef.h with FABLE_RETAIL_CBUYABLEHOUSEDEF_DEF_OVERRIDES FABLE_RETAIL_CBUYABLEHOUSEDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCachedFile@@6B@	012724d4	CCachedFile	16	auto	engine/CCachedFile.h	
+??_7CCameraCollisionDef@@6B@	0123dfbc	CCameraCollisionDef	25	auto	engine/CSubDefClassBase.h engine/CCameraCollisionDef.h with FABLE_RETAIL_CCAMERACOLLISIONDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCameraManagerSetDef@@6B@	01233c4c	CCameraManagerSetDef	25	auto	engine/CCameraManagerSetDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCameraModeDef@@6B@	01233b7c	CCameraModeDef	25	auto	engine/CCameraModeDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER FABLE_RETAIL_CCAMERAMODEDEF_DEF_VIRTUALS	
+??_7CCardDef@@6B@	01243a44	CCardDef	25	auto	engine/CCardDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCardPositionsDef@@6B@	012439dc	CCardPositionsDef	25	auto	engine/CCardPositionsDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCARDPOSITIONSDEF_DTOR_NOVTABLE	
+??_7CCardPositionsDef@N004ebdf1@@6B@	012439dc	CCardPositionsDef	25	auto	engine/CCardPositionsDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCARDPOSITIONSDEF_DTOR_NOVTABLE	
+??_7CCarriedReadableDef@@6B@	0123db94	CCarriedReadableDef	25	auto	engine/CSubDefClassBase.h engine/CCarriedReadableDef.h with FABLE_RETAIL_CCARRIEDREADABLEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCarrySlotDef@@6B@	01231f04	CCarrySlotDef	25	auto	engine/CSubDefClassBase.h engine/CCarrySlotDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCARRYSLOTDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CCarryableDef@@6B@	0123e7ec	CCarryableDef	25	auto	engine/CSubDefClassBase.h engine/CCarryableDef.h with FABLE_RETAIL_CCARRYABLEDEF FABLE_RETAIL_CCARRYABLEDEF_DEF_VIRTUALS FABLE_RETAIL_CCARRYABLEDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CChainNode_00c26c10@@6B@	012b4010		2	hand		no PDB record of the class (no RTTI)
+??_7CChainNode_00c27070@@6B@	012b4024		2	hand		no PDB record of the class (no RTTI)
+??_7CChestDef@@6B@	0123acdc	CChestDef	25	auto	engine/CSubDefClassBase.h engine/CChestDef.h with FABLE_RETAIL_CCHESTDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CChunkedFileChunk@@6B@	0129e474	CChunkedFileChunk	11	auto	engine/CChunkedFileChunk.h with FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7CChunkedFileChunk_00c347b0@@6B@	012b4fac		4	hand		no PDB record of the class (no RTTI)
+??_7CChunkedFileChunk_Retail@@6B@	0129e474	CChunkedFileChunk	11	auto	engine/CChunkedFileChunk.h with FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7CChunkedFileRawDataChunk_Retail@@6B@	0129e4b8	CChunkedFileRawDataChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileRawDataChunk.h with FABLE_RETAIL_CCHUNKEDFILERAWDATACHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7CChunkedFileSuperChunk@@6B@	0129e4f0	CChunkedFileSuperChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h with FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7CChunkedFileSuperChunk_Retail@@6B@	0129e4f0	CChunkedFileSuperChunk	11	auto	engine/CChunkedFileChunk.h engine/CChunkedFileSuperChunk.h with FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7CClassFactory@@6B@	0129cf70	CClassFactory	4	auto	engine/CClassFactory.h with FABLE_RETAIL_CCLASSFACTORY	
+??_7CClockDef@@6B@	01242c34	CClockDef	25	auto		header: no shared header
+??_7CCoda3DSource@@6B@	012b5ab0		9	hand		no PDB record of the class (no RTTI)
+??_7CCoinGameObstacleDef@@6B@	0123d3e4	CCoinGameObstacleDef	25	auto	engine/CSubDefClassBase.h engine/CCoinGameObstacleDef.h with FABLE_RETAIL_CCOINGAMEOBSTACLEDEF_PASS26 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatAbilityAttackBase@@6B@	012324d4	CCombatAbilityAttackBase	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityAttackBase.h with FABLE_RETAIL_CCOMBATABILITYATTACKBASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatAbilityBlockCounterAttackDef@@6B@	0123253c	CCombatAbilityBlockCounterAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityAttackBase.h engine/CCombatAbilityBlockCounterAttackDef.h with FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_ALLOC FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER	
+??_7CCombatAbilityBlockDefBase@@6B@	01232e04	CCombatAbilityBlockDefBase	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityBlockDefBase.h with FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatAbilityBlockHeavyWeaponAttackDef@@6B@	01232f3c	CCombatAbilityBlockHeavyWeaponAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityBlockDefBase.h engine/CCombatAbilityBlockHeavyWeaponAttackDef.h with FABLE_RETAIL_CCOMBATABILITYBLOCKHEAVYWEAPONATTACKDEF_STATGETTYPENAME FABLE_RETAIL_CCOMBATABILITYBLOCKHEAVYWEAPONATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER	
+??_7CCombatAbilityBlockLightWeaponAttackDef@@6B@	01232ed4	CCombatAbilityBlockLightWeaponAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityBlockDefBase.h engine/CCombatAbilityBlockLightWeaponAttackDef.h with FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_STATGETTYPENAME FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER	
+??_7CCombatAbilityBlockProjectileWeaponAttackDef@@6B@	01232fa4	CCombatAbilityBlockProjectileWeaponAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityBlockDefBase.h engine/CCombatAbilityBlockProjectileWeaponAttackDef.h with FABLE_RETAIL_CCOMBATABILITYBLOCKPROJECTILEWEAPONATTACKDEF_STATGETTYPENAME FABLE_RETAIL_CCOMBATABILITYBLOCKPROJECTILEWEAPONATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER	
+??_7CCombatAbilityBlockUnarmedAttackDef@@6B@	01232e6c	CCombatAbilityBlockUnarmedAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityBlockDefBase.h engine/CCombatAbilityBlockUnarmedAttackDef.h with FABLE_RETAIL_CCOMBATABILITYBLOCKUNARMEDATTACKDEF_STATGETTYPENAME FABLE_RETAIL_CCOMBATABILITYBLOCKUNARMEDATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_TRANSFER	
+??_7CCombatAbilityFlourishCounterAttackDef@@6B@	012325a4	CCombatAbilityFlourishCounterAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityAttackBase.h engine/CCombatAbilityFlourishCounterAttackDef.h with FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF_ALLOC FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER	
+??_7CCombatAbilityGetHitCounterAttackDef@@6B@	0123260c	CCombatAbilityGetHitCounterAttackDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityAttackBase.h engine/CCombatAbilityGetHitCounterAttackDef.h with FABLE_RETAIL_CCOMBATABILITYGETHITCOUNTERATTACKDEF_ALLOC FABLE_RETAIL_CCOMBATABILITYGETHITCOUNTERATTACKDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER	
+??_7CCombatAbilityMeleeAttackData@@6B@	01232498	CCombatAbilityMeleeAttackData	4	auto	engine/CCombatAbilityData.h engine/CCombatAbilityMeleeAttackData.h with FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CCOMBATABILITYDATA	
+??_7CCombatAbilityStrafeDef@@6B@	01232674	CCombatAbilityStrafeDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityStrafeDef.h with FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_ALLOC FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_COPY_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatAbilityStrafeDef_00c0ece0@@6B@	012b25a8		7	hand		no PDB record of the class (no RTTI)
+??_7CCombatAbilityStrafeDef_00c0edf0@@6B@	012b25a8		7	hand		no PDB record of the class (no RTTI)
+??_7CCombatAbilityStrafeDef_Retail@@6B@	01232674	CCombatAbilityStrafeDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityStrafeDef.h with FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_ALLOC FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_COPY_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatAbilityUseProjectileWeaponDef@@6B@	012326dc	CCombatAbilityUseProjectileWeaponDef	25	auto	engine/CSubDefClassBase.h engine/CCombatAbilityUseProjectileWeaponDef.h with FABLE_RETAIL_CCOMBATABILITYUSEPROJECTILEWEAPONDEF_ALLOC FABLE_RETAIL_CCOMBATABILITYUSEPROJECTILEWEAPONDEF_DEF_OVERRIDES FABLE_RETAIL_CCOMBATABILITYUSEPROJECTILEWEAPONDEF_COPY_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatActionBase@@6B@	01259e44	CCombatActionBase	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatActionBase.h with FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_ControlledStrafeJump@@6B@	01276974	CCombatAction_ControlledStrafeJump	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_ControlledStrafeJump.h with FABLE_RETAIL_CCOMBATACTION_CONTROLLEDSTRAFEJUMP_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_FallStunned@@6B@	012880e4	CCombatAction_FallStunned	81	auto		header: no shared header
+??_7CCombatAction_GenericBreakOffDrain@@6B@	0125bf6c	CCombatAction_GenericBreakOffDrain	81	auto		header: no shared header
+??_7CCombatAction_GenericResponseToDecapitation@@6B@	0125ad94	CCombatAction_GenericResponseToDecapitation	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_GenericResponseToDecapitation.h with FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETODECAPITATION_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_GenericResponseToDrain@@6B@	0125b024	CCombatAction_GenericResponseToDrain	81	auto		header: engine/CCombatAction_GenericResponseToDrain.h lacks Initialise
+??_7CCombatAction_GenericResponseToExplosion@@6B@	0125aedc	CCombatAction_GenericResponseToExplosion	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_GenericResponseToExplosion.h with FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_FINISHACTION FABLE_RETAIL_EXPL_RESPONSE_PASS29 FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_GenericStrikeResponse@@6B@	012771fc	CCombatAction_GenericStrikeResponse	81	auto		header: CCombatAction_GenericStrikeResponseBase lacks FinishAction GetAnimationTransitionInTime Initialise IsOverrideableByActionOfSamePriority IsActionReadyForInterruption IsAlwaysPhysicsPushableBySelfAvoidance SetHitter SetHitDirection SetHitPosition IsToCauseRecoil FrameUpdate IsUsingAnimationMovement
+??_7CCombatAction_GenericStrikeResponseBase@@6B@	01264734	CCombatAction_GenericStrikeResponseBase	81	auto		header: engine/CCombatAction_GenericStrikeResponseBase.h lacks IsOverrideableByActionOfSamePriority, IsActionReadyForInterruption, SetHitter, SetHitDirection, SetHitPosition, FrameUpdate
+??_7CCombatAction_GenericStrikeResponseKnockdown@@6B@	01277344	CCombatAction_GenericStrikeResponseKnockdown	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_GenericStrikeResponseKnockdown.h with FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN_FINISHACTION FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_RTTI_DECLS FABLE_RETAIL_KNOCKDOWN_INITIALISE_PASS28 FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_KNOCKDOWN_VTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@	01271a64	CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	81	auto		header: no shared header
+??_7CCombatAction_KickThingOnGround@@6B@	01277d3c	CCombatAction_KickThingOnGround	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_KickThingOnGround.h with FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_RecoverFromDazed@@6B@	01285c94	CCombatAction_RecoverFromDazed	81	auto		header: no shared header
+??_7CCombatAction_StabThing@@6B@	01277e84	CCombatAction_StabThing	83	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_StabThing.h with FABLE_RETAIL_CCOMBATACTION_STABTHING_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatAction_StrikeResponseJackOfBladesIntoRush@@6B@	012808ec	CCombatAction_StrikeResponseJackOfBladesIntoRush	81	auto		header: engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h lacks Clone, IsToEvadeAllHits, IsToCauseRecoil, IsToUseRotationInAnimation
+??_7CCombatAction_WillEnflameInto@@6B@	01294764	CCombatAction_WillEnflameInto	81	auto	engine/CBaseObject.h engine/CCreatureActionBase.h engine/CCombatAction_WillEnflameInto.h with FABLE_RETAIL_CCOMBATACTION_WILLENFLAMEINTO_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LEADER_INITIALISE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_BASE_OBJECT	
+??_7CCombatDialogueDef@@6B@	01233ebc	CCombatDialogueDef	25	auto	engine/CCombatDialogueDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCombatSequenceGeneric@@6B@	01261d74	CCombatSequenceGeneric	20	auto	engine/CCombatSequenceBase.h engine/CCombatSequenceGeneric.h with FABLE_RETAIL_CCOMBATSEQUENCEGENERIC FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_VIRTUALS FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_MODULES FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_ONCREATESPECIAL FABLE_RETAIL_COMBAT_SEQUENCE_SELECTION_PASS27 FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS	
+??_7CCombatTypeDef@@6B@	01233744	CCombatTypeDef	25	auto	engine/CCombatTypeDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCOMBATTYPEDEF FABLE_RETAIL_CCOMBATTYPEDEF_TRANSFER FABLE_RETAIL_CCOMBATTYPEDEF_DEF_OVERRIDES FABLE_RETAIL_CCOMBATTYPEDEF_RTTI_DECLS	
+??_7CCompressedMemoryDataInputStream_Retail@@6B@	0129a758	CCompressedMemoryDataInputStream	11	auto	engine/CDataInputStream.h engine/CCompressedMemoryDataInputStream.h with FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM FABLE_RETAIL_CDATAINPUTSTREAM	
+??_7CCompressorZlib_Retail@@6B@	01245974	CCompressorZlib	8	auto	engine/CACompressor.h engine/CCompressorZlib.h with FABLE_RETAIL_CCOMPRESSORZLIB FABLE_RETAIL_CACOMPRESSOR	
+??_7CConfigOptionsDefaultsDef@@6B@	0123125c	CConfigOptionsDefaultsDef	25	auto		header: engine/CConfigOptionsDefaultsDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CConsoleCommandBase_Retail@@6B@	0122e638	CConsoleCommandBase	6	auto	engine/CConsoleCommandBase.h with FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29 FABLE_RETAIL_CCONSOLECOMMANDBASE_INLINE_DTOR	
+??_7CConsoleInputBase@@6B@	0122e5b0	CConsoleInputBase	5	auto	engine/CConsoleCommandBase.h with FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29	
+??_7CConstIntelligentPointer@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7CConstraintBase_00c38470@@6B@	012b53a0		4	hand		no PDB record of the class (no RTTI)
+??_7CConstraintRepeat_00c38470@@6B@	012b53b0		4	hand		no PDB record of the class (no RTTI)
+??_7CConstraintSlot_00c38470@@6B@	012b2828		3	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c0ece0@@6B@	012b2560		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c0edf0@@6B@	012b2560		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c10320@@6B@	012b1c40		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c2a8c0@@6B@	012b4460		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c2a9b0@@6B@	012b4460		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c2bd90@@6B@	012b45e8		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c2be10@@6B@	012b45e8		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c44f80@@6B@	012b7ca0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c47340@@6B@	012b7f88		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerA_00c473f0@@6B@	012b7f88		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c0ece0@@6B@	012b2350		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c0edf0@@6B@	012b2350		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c10320@@6B@	012b1b78		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c2a8c0@@6B@	012b4268		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c2a9b0@@6B@	012b4268		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c2bd90@@6B@	012b4510		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c2be10@@6B@	012b4510		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c44f80@@6B@	012b7ce8		17	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c47340@@6B@	012b7fd0		17	hand		no PDB record of the class (no RTTI)
+??_7CContainerB_00c473f0@@6B@	012b7fd0		17	hand		no PDB record of the class (no RTTI)
+??_7CContainerBase_00c2be10@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainerBase_00c30940@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainerBase_00c3ac40@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainerBase_00c3b1d0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainerC_00c0ece0@@6B@	012b23a0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerC_00c0edf0@@6B@	012b23a0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerC_00c2a8c0@@6B@	012b42b0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerC_00c2a9b0@@6B@	012b42b0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerD_00c0ece0@@6B@	012b23f0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerD_00c0edf0@@6B@	012b23f0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerD_00c2a8c0@@6B@	012b42f8		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerD_00c2a9b0@@6B@	012b42f8		18	hand		no PDB record of the class (no RTTI)
+??_7CContainerRewardHeroDef@@6B@	012428b4	CContainerRewardHeroDef	25	auto	engine/CSubDefClassBase.h engine/CContainerRewardHeroDef.h with FABLE_RETAIL_REWARD_PICKUP_PASS27 FABLE_RETAIL_CCONTAINERREWARDHERODEF_DEF_OVERRIDES FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CContainerRoot@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainerRoot_00c36590@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainerRoot_00c37da0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CContainer_00c09380@@6B@	012b1c98		17	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c304f0@@6B@	012b4b48		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c30550@@6B@	012b4b48		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c305e0@@6B@	012b4b90		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c30640@@6B@	012b4b90		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c306d0@@6B@	012b4bd8		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c30730@@6B@	012b4bd8		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c30940@@6B@	012b4cc0		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c364a0@@6B@	012b5180		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c36590@@6B@	012b5180		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c37130@@6B@	012b51f0		17	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c372c0@@6B@	012b51f0		17	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c37c90@@6B@	012b5328		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c37da0@@6B@	012b5328		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c3ac40@@6B@	012b5578		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c3b1d0@@6B@	012b5650		18	hand		no PDB record of the class (no RTTI)
+??_7CContainer_00c44eb0@@6B@	012b7ce8		17	hand		no PDB record of the class (no RTTI)
+??_7CContainmentVolume@@6B@	0129dc94	CContainmentVolume	4	auto		header: engine/CContainmentVolume.h lacks RelocateData
+??_7CContextSensitiveItemDef@@6B@	0123227c	CContextSensitiveItemDef	25	auto		header: engine/CContextSensitiveItemDef.h lacks Transfer, Copy
+??_7CCrateStackDef@@6B@	0123c86c	CCrateStackDef	25	auto	engine/CSubDefClassBase.h engine/CCrateStackDef.h with FABLE_RETAIL_CCRATESTACKDEF_VIRTUAL_MODEL FABLE_RETAIL_WAREHOUSE_MOVE_CRATES_PASS29 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCreatureAbilityDef@@6B@	01234f24	CCreatureAbilityDef	25	auto		header: no shared header
+??_7CCreatureDef@@6B@	0125b43c	CCreatureDef	25	auto	engine/CSubDefClassBase.h engine/CCreatureDef.h with FABLE_RETAIL_CCREATUREDEF_TRANSFER FABLE_RETAIL_CCREATUREDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCreatureNavigationDef@@6B@	0123e98c	CCreatureNavigationDef	25	auto	engine/CSubDefClassBase.h engine/CCreatureNavigationDef.h with FABLE_RETAIL_CCREATURENAVIGATIONDEF FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE FABLE_RETAIL_CCREATURENAVIGATIONDEF_DEF_VIRTUALS FABLE_RETAIL_CCREATURENAVIGATIONDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCreaturePointer@@6B@	0123e7d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingCreatureBase@@)
+??_7CCreaturePointer@@6B@	0125aaec		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThingCreatureBase@@)
+??_7CCreatureStatsDef@@6B@	012321ac	CCreatureStatsDef	25	auto	engine/CSubDefClassBase.h engine/CCreatureStatsDef.h with FABLE_RETAIL_CCREATUREDEF_TRANSFER FABLE_RETAIL_CCREATURESTATSDEF_DEF_VIRTUALS FABLE_RETAIL_CCREATURESTATSDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CCrimeStatBar@NPlayerGui@@6B@	0125a748	NPlayerGui::CCrimeStatBar	3	auto	engine/NPlayerGui_CCrimeStatBar.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER	
+??_7CCutsceneDef@@6B@	012fb6e0		25	hand		no PDB record of the class (no RTTI)
+??_7CData@CLipSyncDataBankEntry@@6B@	0129d3a4	CLipSyncDataBankEntry::CData	10	auto		header: no shared header
+??_7CDataBank@NGameText@@6BCBankFileAsync@@@	0129b4d4	NGameText::CDataBank	20	auto		header: engine/NGameText_CDataBank.h lacks Close, GetDataFormatVersion, NotifyBankSize, NotifyEntryAdded, GetLastModifiedTime, GetEnumerationType
+??_7CDataInputStream@@6B@	0129a6b0	CDataInputStream	11	auto	engine/CDataInputStream.h with FABLE_RETAIL_CDATAINPUTSTREAM	
+??_7CDataStream@@6B@	0129a69c	CDataStream	4	auto	engine/CDataStream.h	
+??_7CDecapitationDef@@6B@	0123d5e4	CDecapitationDef	25	auto	engine/CSubDefClassBase.h engine/CDecapitationDef.h with FABLE_RETAIL_CDECAPITATIONDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDefBase_00c0ece0@@6B@	012b221c		7	hand		no PDB record of the class (no RTTI)
+??_7CDefClassBase@@6B@	01230bcc	CDefClassBase	25	auto	engine/CDefClassBase.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDefPointeeBase@@6B@	01230ba0	CDefPointeeBase	10	auto	engine/CDefPointeeBase.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDefWithByteVector@@6B@	012ccc50		25	hand		no PDB record of the class (no RTTI)
+??_7CDefaultAllocator_00c166f0@@6B@	012b2ab8		3	hand		no PDB record of the class (no RTTI)
+??_7CDefinitionManager@@6B@	0129b28c	CDefinitionManager	3	auto		header: engine/CDefinitionManager.h lacks InitAndCompile
+??_7CDegradableDef@@6B@	01232d1c	CDegradableDef	25	auto	engine/CSubDefClassBase.h engine/CDegradableDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDialogueLayerDef@NSpeechGainManager@@6B@	0123543c	NSpeechGainManager::CDialogueLayerDef	25	auto		header: engine/NSpeechGainManager.h lacks Transfer, GetSizeofClass
+??_7CDiceQuadBase@@6B@	012b2828		3	hand		no PDB record of the class (no RTTI)
+??_7CDiceRuleHolderA@@6B@	012b29b0		17	hand		no PDB record of the class (no RTTI)
+??_7CDiceRuleHolderB@@6B@	012b28d8		18	hand		no PDB record of the class (no RTTI)
+??_7CDiceRuleHolderBase@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CDiskFileWin32@@6B@	0122d06c	CDiskFileWin32	16	auto	engine/CDiskFileWin32.h with FABLE_RETAIL_CDISKFILEWIN32 FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE	
+??_7CDisplayElement_00c1d880@@6B@	012b32a0		7	hand		no PDB record of the class (no RTTI)
+??_7CDisplayEngine@@6B@	01231574	CDisplayEngine	3	auto		header: engine/CDisplayEngine.h lacks UninitEngine
+??_7CDoorDef@@6B@	0123a714	CDoorDef	25	auto	engine/CSubDefClassBase.h engine/CDoorDef.h with FABLE_RETAIL_CDOORDEF FABLE_RETAIL_CDOORDEF_DEF_VIRTUALS FABLE_RETAIL_CDOORDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDragonActionHoverDef@@6B@	01232814	CDragonActionHoverDef	25	auto		header: no shared header
+??_7CDragonActionNapalmDef@@6B@	012327ac	CDragonActionNapalmDef	25	auto		header: no shared header
+??_7CDragonActionSwoopDef@@6B@	01232744	CDragonActionSwoopDef	25	auto	engine/CSubDefClassBase.h engine/CDragonActionSwoopDef.h with FABLE_RETAIL_CDRAGONACTIONSWOOPDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDrawAbilityButtons@NPlayerGui@@6B@	0125a6c8	NPlayerGui::CDrawAbilityButtons	9	auto	engine/NPlayerGui_CDrawAbilityButtons.h with FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@	0125a7d8	NPlayerGui::CDrawAbilityButtonsPC	10	auto	engine/NPlayerGui_CDrawAbilityButtons.h with FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23 FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONSPC FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDrawBettingHUD@NPlayerGui@@6B@	0125a658	NPlayerGui::CDrawBettingHUD	2	auto	engine/NPlayerGui_CDrawBettingHUD.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDRAWBETTINGHUD_PASS30	
+??_7CDrawCombatMultiplier@NPlayerGui@@6B@	0125a624	NPlayerGui::CDrawCombatMultiplier	2	auto	engine/NPlayerGui_CDrawCombatMultiplier.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_HUD_COMBAT_MULTIPLIER_PASS30	
+??_7CDrawExperience@NPlayerGui@@6B@	0125a664	NPlayerGui::CDrawExperience	2	auto	engine/NPlayerGui_CDrawExperience.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NPLAYERGUI_CDRAWEXPERIENCE_PASS23	
+??_7CDrawGuildSeal@NPlayerGui@@6B@	0125a6bc	NPlayerGui::CDrawGuildSeal	2	auto	engine/NPlayerGui_CDrawGuildSeal.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_PASS23	
+??_7CDrawLetterBoxBlackBars@NPlayerGui@@6B@	0125a64c	NPlayerGui::CDrawLetterBoxBlackBars	2	auto	engine/NPlayerGui_CDrawLetterBoxBlackBars.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_DRAW_LETTERBOX_PASS29	
+??_7CDrawMouseCursor@NPlayerGui@@6B@	0125a814	NPlayerGui::CDrawMouseCursor	2	auto		header: no shared header
+??_7CDrawPerceivers@NPlayerGui@@6B@	0125a670	NPlayerGui::CDrawPerceivers	2	auto	engine/NPlayerGui_CDrawPerceivers.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@	0125a600	NPlayerGui::CDrawProjectileTargetingCentre	2	auto	engine/NPlayerGui_CDrawProjectileTargetingCentre.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CDrawScreenFade@NPlayerGui@@6B@	0125a640	NPlayerGui::CDrawScreenFade	2	auto		header: no shared header
+??_7CDrawWorldTime@NPlayerGui@@6B@	0125a72c	NPlayerGui::CDrawWorldTime	2	auto		header: no shared header
+??_7CDriver@@6B@	012b33f0		5	hand		no PDB record of the class (no RTTI)
+??_7CDrunkennessDef@@6B@	0123cb3c	CDrunkennessDef	25	auto		header: engine/CDrunkennessDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CDynamicObjectHeapBase@@6B@	01301cd4	CDynamicObjectHeapBase	2	auto	engine/CDynamicObjectHeap.h	
+??_7CEmitterData@CParticleEmitterInfo@NParticleEngine@@6B@	0129f354	NParticleEngine::CParticleEmitterInfo::CEmitterData	10	auto		header: no shared header
+??_7CEnemyDef@@6B@	0123b3f4	CEnemyDef	25	auto	engine/CSubDefClassBase.h engine/CEnemyDef.h with FABLE_RETAIL_CENEMYDEF FABLE_RETAIL_CENEMYDEF_TRANSFER_DECL FABLE_RETAIL_CENEMYDEF_COPY_DECLS FABLE_RETAIL_CENEMYDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CEngineClothSimulation2DAnimatedMesh@@6B@	012a39ec	CEngineClothSimulation2DAnimatedMesh	10	auto		header: no shared header
+??_7CEngineClothSimulationAnimatedMesh@@6B@	012a39c0	CEngineClothSimulationAnimatedMesh	10	auto		header: no shared header
+??_7CEngineClothSimulationMeshBase@@6B@	012a3924	CEngineClothSimulationMeshBase	9	auto	engine/CEngineClothSimulationMeshBase.h	
+??_7CEngineClothSimulationStaticMesh@@6B@	012a3998	CEngineClothSimulationStaticMesh	9	auto		header: no shared header
+??_7CEngineDef@@6B@	0123118c	CEngineDef	25	auto		header: engine/CEngineDef.h lacks Transfer, Copy
+??_7CEngineDynamic3DResourceManager@@6B@	012a69dc		3	hand		no PDB record of the class (?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@)
+??_7CEngineEnvironment@@6B@	012a3c68	CEngineEnvironment	13	auto	engine/CEngineEnvironment.h with FABLE_RETAIL_CENGINEENVIRONMENT FABLE_RETAIL_ENVIRONMENT_FRAMESTART_PASS30 FABLE_RETAIL_CENGINEENVIRONMENT_WORLDFRAMEUPDATE_PASS26	
+??_7CEngineInternalPrimitive2DAnimatedMesh@@6B@	012a7a44	CEngineInternalPrimitive2DAnimatedMesh	36	auto		header: engine/CEngineInternalPrimitive2DAnimatedMesh.h lacks Update, IsInsideFrustum, GetTransformFrameStart, GetTransformFrameEnd, InitialiseSimulation, GetRenderLayerMask
+??_7CEngineInternalPrimitive2DClockSprite@@6B@	012a5534	CEngineInternalPrimitive2DClockSprite	29	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitive2DClockSprite.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE_VIRTUAL_MODEL FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE_SELFROWS_HP_DEV2P1_2 FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitive2DMorphedAnimatedMesh@@6B@	012a7adc	CEngineInternalPrimitive2DMorphedAnimatedMesh	36	auto		header: engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h lacks Update
+??_7CEngineInternalPrimitive2DParticleGroup@@6B@	012a7e3c	CEngineInternalPrimitive2DParticleGroup	30	auto		header: engine/CEngineInternalPrimitive2DParticleGroup.h lacks Update
+??_7CEngineInternalPrimitive2DSprite@@6B@	012a54bc	CEngineInternalPrimitive2DSprite	29	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitive2DSprite.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSPRITE FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSPRITE_VIRTUAL_MODEL FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitive2DStaticMesh@@6B@	012a42e4	CEngineInternalPrimitive2DStaticMesh	34	auto		header: CEngineInternalPrimitiveOcclusionBase: engine/CEngineInternalPrimitiveOcclusionBase.h lacks GetAsOcclusionPrimitive
+??_7CEngineInternalPrimitive2DText@@6B@	012a67e4	CEngineInternalPrimitive2DText	28	auto		header: engine/CEngineInternalPrimitiveText.h lacks Update
+??_7CEngineInternalPrimitive2DViewport@@6B@	012a7f14	CEngineInternalPrimitive2DViewport	29	auto		header: engine/CEngineInternalPrimitive2DViewport.h lacks AddChildPrimitive, SetChildPrimitive, ClearAllChildPrimitives, GetChildPrimitive, PostRender, GetRenderLayerMask
+??_7CEngineInternalPrimitiveAnimatedMesh@@6B@	012a79b4	CEngineInternalPrimitiveAnimatedMesh	35	auto		header: engine/CEngineInternalPrimitiveAnimatedMesh.h lacks Update, GetWorldPosition, GetBoundingBoxTransform, SetAnimation, PeekRenderInfoMeshBase, GetTransformFrameStart, GetTransformFrameEnd
+??_7CEngineInternalPrimitiveAnimatedMeshFromFile@@6B@	012a7b74	CEngineInternalPrimitiveAnimatedMeshFromFile	35	auto		header: no shared header
+??_7CEngineInternalPrimitiveBase@@6B@	012a3d7c	CEngineInternalPrimitiveBase	28	auto	engine/CEngineInternalPrimitiveBase.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveChanger@@6B@	012a662c	CEngineInternalPrimitiveChanger	28	auto		header: no shared header
+??_7CEngineInternalPrimitiveDecal@@6B@	012a5ae4	CEngineInternalPrimitiveDecal	29	auto		header: no shared header
+??_7CEngineInternalPrimitiveFlareSprite@@6B@	012a6ba4	CEngineInternalPrimitiveFlareSprite	28	auto		header: no shared header
+??_7CEngineInternalPrimitiveGroup@@6B@	012a66e4	CEngineInternalPrimitiveGroup	29	auto		header: engine/CEngineInternalPrimitiveGroup.h lacks Update, SetChildPrimitive, ClearAllChildPrimitives, GetChildPrimitive, PostRender, GetBoundingBoxTransform, GetBoundingBoxWorldSpace, ResetOcclusionInfo
+??_7CEngineInternalPrimitiveLight@@6B@	012a212c	CEngineInternalPrimitiveLight	29	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveLight.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVELIGHT_VIRTUAL_MODEL FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveLine@@6B@	012a68f4	CEngineInternalPrimitiveLine	28	auto		header: no shared header
+??_7CEngineInternalPrimitiveMeshBase@@6B@	012a41d4	CEngineInternalPrimitiveMeshBase	33	auto		header: engine/CEngineInternalPrimitiveMeshBase.h lacks CollectStats, GetFadeDistance, SetMeshEffect
+??_7CEngineInternalPrimitiveMorphedAnimatedMesh@@6B@	012a7c04	CEngineInternalPrimitiveMorphedAnimatedMesh	35	auto		header: engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h lacks Update
+??_7CEngineInternalPrimitiveMorphedStaticMesh@@6B@	012a51b4	CEngineInternalPrimitiveMorphedStaticMesh	33	auto		header: engine/CEngineInternalPrimitiveMorphedStaticMesh.h lacks Update
+??_7CEngineInternalPrimitiveOcclusionBase@@6B@	012a3ed4	CEngineInternalPrimitiveOcclusionBase	29	auto		header: engine/CEngineInternalPrimitiveOcclusionBase.h lacks GetAsOcclusionPrimitive
+??_7CEngineInternalPrimitiveOcclusionGroup@@6B@	012a5364	CEngineInternalPrimitiveOcclusionGroup	29	auto		header: engine/CEngineInternalPrimitiveOcclusionGroup.h lacks GetBoundingBoxTransform, GetBoundingBoxWorldSpace
+??_7CEngineInternalPrimitiveParticleDecal@@6B@	012a57c4	CEngineInternalPrimitiveParticleDecal	28	auto		header: engine/CEngineInternalPrimitiveParticleDecal.h lacks Update, GetWorldPosition
+??_7CEngineInternalPrimitiveParticleGroup@@6B@	012a59d4	CEngineInternalPrimitiveParticleGroup	30	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveParticleGroup.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_RTTI_DECLS FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_RTTI_SLOTS FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveParticleLine@@6B@	012a63fc	CEngineInternalPrimitiveParticleLine	28	auto		header: no shared header
+??_7CEngineInternalPrimitiveParticleLineGroup@@6B@	012a6474	CEngineInternalPrimitiveParticleLineGroup	30	auto		header: no shared header
+??_7CEngineInternalPrimitiveParticleMesh@@6B@	012a6184	CEngineInternalPrimitiveParticleMesh	29	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveParticleMesh.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEMESH_CLASS FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveParticleMeshGroup@@6B@	012a61fc	CEngineInternalPrimitiveParticleMeshGroup	30	auto		header: engine/CEngineInternalPrimitiveParticleMeshGroup.h lacks Update, PrimTypeMatchesGroup
+??_7CEngineInternalPrimitiveParticleSprite@@6B@	012a5ddc	CEngineInternalPrimitiveParticleSprite	28	auto		header: engine/CEngineInternalPrimitiveParticleSprite.h lacks Update, GetWorldPosition
+??_7CEngineInternalPrimitiveParticleSpriteGroup@@6B@	012a5e54	CEngineInternalPrimitiveParticleSpriteGroup	30	auto		header: engine/CEngineInternalPrimitiveParticleSpriteGroup.h lacks Update, PrimTypeMatchesGroup
+??_7CEngineInternalPrimitiveParticleSpriteTrailGroup@@6B@	012a5bfc	CEngineInternalPrimitiveParticleSpriteTrailGroup	30	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveParticleGroup.h engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP_VIRTUAL_MODEL FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_RTTI_DECLS FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_RTTI_SLOTS FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@	012a524c	CEngineInternalPrimitiveRepeatedZSprite	29	auto		header: engine/CEngineInternalPrimitiveRepeatedZSprite.h lacks GetBoundingBoxTransform
+??_7CEngineInternalPrimitiveShadowedSpotLight@@6B@	012a21a4	CEngineInternalPrimitiveShadowedSpotLight	29	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveShadowedSpotLight.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVESHADOWEDSPOTLIGHT_VIRTUAL_MODEL FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveSprite@@6B@	012a5444	CEngineInternalPrimitiveSprite	28	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveSprite.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveSpriteTrail@@6B@	012a6a4c	CEngineInternalPrimitiveSpriteTrail	28	auto	engine/CEngineInternalPrimitiveBase.h engine/CEngineInternalPrimitiveSpriteTrail.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER	
+??_7CEngineInternalPrimitiveStaticMesh@@6B@	012a425c	CEngineInternalPrimitiveStaticMesh	33	auto		header: CEngineInternalPrimitiveOcclusionBase: engine/CEngineInternalPrimitiveOcclusionBase.h lacks GetAsOcclusionPrimitive
+??_7CEngineInternalPrimitiveStaticMeshFromFile@@6B@	012a4374	CEngineInternalPrimitiveStaticMeshFromFile	33	auto		header: no shared header
+??_7CEngineInternalPrimitiveText@@6B@	012a676c	CEngineInternalPrimitiveText	28	auto		header: engine/CEngineInternalPrimitiveText.h lacks Update
+??_7CEngineInternalPrimitiveWeaponTrail@@6B@	012a6b24	CEngineInternalPrimitiveWeaponTrail	28	auto		header: no shared header
+??_7CEngineInternalPrimitiveWeatherMask@@6B@	012a570c	CEngineInternalPrimitiveWeatherMask	28	auto		header: no shared header
+??_7CEngineInternalRepeatedStaticMeshNative@@6B@	012a3f4c	CEngineInternalPrimitiveRepeatedStaticMesh	29	auto		header: engine/CEngineInternalPrimitiveRepeatedStaticMesh.h lacks CollectStats, GetFadeDistance, GetBoundingBoxTransform, IsInsideFrustum
+??_7CEngineInternalRepeatedZSpriteNative@@6B@	012a524c	CEngineInternalPrimitiveRepeatedZSprite	29	auto		header: engine/CEngineInternalPrimitiveRepeatedZSprite.h lacks GetBoundingBoxTransform
+??_7CEngineLandscapeMap@@6B@	012a7d6c	CEngineLandscapeMap	4	auto	engine/CMovableResource.h engine/CEngineLandscapeMap.h with FABLE_RETAIL_CMOVABLERESOURCE	
+??_7CEngineLandscapePatch@@6B@	012a8200	CEngineLandscapePatch	4	auto	engine/CMovableResource.h engine/CEngineLandscapeMap.h with FABLE_RETAIL_CMOVABLERESOURCE	
+??_7CEngineLocalDetailGenerator@@6B@	012a2588	CEngineLocalDetailGenerator	13	auto		header: engine/CEngineLocalDetailGenerator.h lacks FrameStart, LoadNewScene
+??_7CEngineLocalDetailLayerDef@@6B@	012362e4	CEngineLocalDetailLayerDef	25	auto	engine/CEngineLocalDetailLayerDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CEnginePersistentPrimitiveBase@@6B@	012a3d60	CEnginePersistentPrimitiveBase	5	auto	engine/CEnginePersistentPrimitiveBase.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE	
+??_7CEnginePrimitiveAttachmentManager@@6BCBaseClassNonCopyable@@@	012a1ab0	CEnginePrimitiveAttachmentManager	1	auto	engine/CEnginePrimitiveAttachmentManager.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER	
+??_7CEnginePrimitiveChangerManager@@6B@	012a65d4	CEnginePrimitiveChangerManager	13	auto		header: no shared header
+??_7CEnginePrimitiveGroupManager@@6B@	012a66ac	CEnginePrimitiveGroupManager	13	auto		header: no shared header
+??_7CEnginePrimitiveManager2DAnimatedMeshes@@6B@	012a7964	CEnginePrimitiveManager2DAnimatedMeshes	13	auto	engine/CEnginePrimitiveManagerMeshBase.h engine/CEnginePrimitiveManager2DAnimatedMeshes.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CEnginePrimitiveManager2DParticleGroup@@6B@	012a22d0	CEnginePrimitiveManager2DParticleGroup	13	auto		header: engine/CEnginePrimitiveManager2DParticleGroup.h lacks CreateInternalPrimitive, GetSupportedTypes, RenderSubPrimitive, RenderPrimitive, Render2DPrimitive
+??_7CEnginePrimitiveManager2DSprites@@6B@	012a5664	CEnginePrimitiveManager2DSprites	15	auto	engine/CEnginePrimitiveManager2DSprites.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DSPRITES_MANAGER FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DSPRITES_MEMBERS	
+??_7CEnginePrimitiveManager2DStaticMeshes@@6B@	012a5160	CEnginePrimitiveManager2DStaticMeshes	13	auto	engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CEnginePrimitiveManager2DStaticMeshes.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CEnginePrimitiveManager@@6B@	012a53e8	CEnginePrimitiveManager	13	auto	engine/CEnginePrimitiveManager.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CEnginePrimitiveManagerAnimatedMeshes@@6B@	012a7914	CEnginePrimitiveManagerAnimatedMeshes	13	auto		header: no shared header
+??_7CEnginePrimitiveManagerDecal@@6B@	012a5b6c	CEnginePrimitiveManagerDecal	13	auto		header: no shared header
+??_7CEnginePrimitiveManagerFlareSprites@@6B@	012a6c18	CEnginePrimitiveManagerFlareSprites	13	auto		header: CEnginePrimitiveManagerSprites: engine/CEnginePrimitiveManagerSprites.h lacks CreateInternalPrimitive, GetSupportedTypes, RenderSubPrimitive, RenderPrimitive
+??_7CEnginePrimitiveManagerLines@@6B@	012a6990	CEnginePrimitiveManagerLines	13	auto		header: no shared header
+??_7CEnginePrimitiveManagerMeshBase@@6B@	012a815c	CEnginePrimitiveManagerMeshBase	13	auto	engine/CEnginePrimitiveManagerMeshBase.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CEnginePrimitiveManagerParticleDecalGroup@@6B@	012a5998	CEnginePrimitiveManagerParticleDecalGroup	13	auto	engine/CEnginePrimitiveManagerParticleDecalGroup.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_OVERRIDES	
+??_7CEnginePrimitiveManagerParticleGroup@@6B@	012a5bb8	CEnginePrimitiveManagerParticleGroup	13	auto	engine/CEnginePrimitiveManagerParticleGroup.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_RENDER	
+??_7CEnginePrimitiveManagerParticleLineGroup@@6B@	012a6590	CEnginePrimitiveManagerParticleLineGroup	13	auto	engine/CEnginePrimitiveManagerParticleLineGroup.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_PASS22_PARTICLE_LINE_RENDER	
+??_7CEnginePrimitiveManagerParticleMeshGroup@@6B@	012a63b8	CEnginePrimitiveManagerParticleMeshGroup	13	auto		header: engine/CEnginePrimitiveManagerParticleMeshGroup.h lacks CreateInternalPrimitive, GetSupportedTypes, RenderSubPrimitive, RenderPrimitive
+??_7CEnginePrimitiveManagerParticleSpriteTrailGroup@@6B@	012a5d94	CEnginePrimitiveManagerParticleSpriteTrailGroup	13	auto		header: engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h lacks CreateInternalPrimitive, GetSupportedTypes, RenderSubPrimitive, RenderPrimitive
+??_7CEnginePrimitiveManagerRepeatedStaticMeshes@@6B@	012a3e9c	CEnginePrimitiveManagerRepeatedStaticMeshes	13	auto		header: engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h lacks CreateInternalPrimitive, GetSupportedTypes, FrameStart, RenderSubPrimitive, RenderPrimitive, PreloadPrimitive
+??_7CEnginePrimitiveManagerRepeatedZSprites@@6B@	012a5314	CEnginePrimitiveManagerRepeatedZSprites	13	auto		header: engine/CEnginePrimitiveManagerRepeatedZSprites.h lacks CreateInternalPrimitive, GetSupportedTypes, FrameEnd, RenderSubPrimitive, RenderPrimitive, RenderNonsortedPrimitives
+??_7CEnginePrimitiveManagerSprites@@6B@	012a55b4	CEnginePrimitiveManagerSprites	13	auto		header: engine/CEnginePrimitiveManagerSprites.h lacks CreateInternalPrimitive, GetSupportedTypes, RenderSubPrimitive, RenderPrimitive
+??_7CEnginePrimitiveManagerText@@6B@	012a68b0	CEnginePrimitiveManagerText	13	auto		header: engine/CEnginePrimitiveManagerText.h lacks CreateInternalPrimitive, GetSupportedTypes
+??_7CEnginePrimitiveManagerWeatherMask@@6B@	012a5780	CEnginePrimitiveManagerWeatherMask	13	auto		header: no shared header
+??_7CEnginePrimitiveOcclusionGroupManager@@6B@	012a1308	CEnginePrimitiveOcclusionGroupManager	13	auto	engine/CEnginePrimitiveManagerOcclusionBase.h engine/CEnginePrimitiveOcclusionGroupManager.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_RTTI_DECLS FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CEngineSceneEnumeratorResetVisibilityRatio@@6B@	012a12f4	CEngineSceneEnumeratorResetVisibilityRatio	2	auto		header: no shared header
+??_7CEngineSimulationBase@@6B@	012a38fc	CEngineSimulationBase	9	auto	engine/CEngineSimulationBase.h with FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33	
+??_7CEngineThemeDef@@6B@	01235194	CEngineThemeDef	25	auto	engine/CEngineThemeDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31 FABLE_RETAIL_CENGINETHEMEDEF_DEF_VIRTUALS	
+??_7CEngineThemeGroupDef@@6B@	0123512c	CEngineThemeGroupDef	25	auto		header: no shared header
+??_7CEngineVSConstantLayoutLights@@6B@	012a7d24	CEngineVSConstantLayoutLights	2	auto	engine/CVertexShaderConstantLayout.h engine/CEngineVSConstantLayoutBasic.h engine/CEngineVSConstantLayoutLights.h with FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT	
+??_7CEngineVSConstantLayoutLightsBones@@6B@	012a7d04	CEngineVSConstantLayoutLightsBones	2	auto	engine/CVertexShaderConstantLayout.h engine/CEngineVSConstantLayoutBasic.h engine/CEngineVSConstantLayoutLights.h engine/CEngineVSConstantLayoutLightsBones.h with FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTSBONES FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT	
+??_7CEngineVSConstantLayoutParticles@@6B@	012a7cc8	CEngineVSConstantLayoutParticles	2	auto	engine/CVertexShaderConstantLayout.h engine/CEngineVSConstantLayoutBasic.h engine/CEngineVSConstantLayoutLights.h engine/CEngineVSConstantLayoutParticles.h with FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTPARTICLES FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT	
+??_7CEngineVSConstantLayoutRepeatedMesh@@6B@	012a7ce4	CEngineVSConstantLayoutRepeatedMesh	2	auto	engine/CVertexShaderConstantLayout.h engine/CEngineVSConstantLayoutBasic.h engine/CEngineVSConstantLayoutRepeatedMesh.h with FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTREPEATEDMESH FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT	
+??_7CEngineWorldMap@@6B@	012a1f50	CEngineWorldMap	13	auto		header: engine/CEngineWorldMap.h lacks FrameStart
+??_7CEntitySoundDef@@6B@	01233a44	CEntitySoundDef	25	auto	engine/CSubDefClassBase.h engine/CEntitySoundDef.h with FABLE_RETAIL_CENTITYSOUNDDEF_DEF_OVERRIDES FABLE_RETAIL_CENTITYSOUNDDEF_COPY_DECLS FABLE_RETAIL_CENTITYSOUNDDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CEnvironment@@6B@	0125d53c	CEnvironment	6	auto		header: engine/CEnvironment.h lacks the base class
+??_7CEnvironmentThemeDef@@6B@	01236244	CEnvironmentThemeDef	25	auto	engine/CEnvironmentThemeDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CEventBase@NEntityEvents@@6B@	0124f2c4	NEntityEvents::CEventBase	5	auto	engine/NEntityEvents_CEventCreatureCharging.h with FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR	
+??_7CEventChildHurtGoToMother@NEntityEvents@@6B@	0128fa80	NEntityEvents::CEventChildHurtGoToMother	5	auto		header: no shared header
+??_7CEventContainer@@6B@	012b46b8		17	hand		no PDB record of the class (no RTTI)
+??_7CEventCutSceneAnimEvent@NEntityEvents@@6B@	0125c1cc	NEntityEvents::CEventCutSceneAnimEvent	5	auto		header: no shared header
+??_7CEventDied@NEntityEvents@@6B@	0125aaf4	NEntityEvents::CEventDied	5	auto		header: engine/NEntityEvents_CEventDied.h lacks GetType, OnAdd
+??_7CEventExpressionPerformedTo@NEntityEvents@@6B@	01274240	NEntityEvents::CEventExpressionPerformedTo	5	auto		header: engine/NEntityEvents_CEventExpressionPerformedTo.h lacks GetLifeTime
+??_7CEventFiredShot@NEntityEvents@@6B@	0127f2c0	NEntityEvents::CEventFiredShot	5	auto		header: engine/NEntityEvents_CEventFiredShot.h lacks GetType, GetLifeTime
+??_7CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@6B@	012781c8	NEntityEvents::CEventHeroHasBeenSpottedPickingLock	5	auto		header: no shared header
+??_7CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@6B@	012781b0	NEntityEvents::CEventHeroHasBeenSpottedPickpocketing	5	auto		header: no shared header
+??_7CEventHeroHasBeenSpottedStealing@NEntityEvents@@6B@	012781e0	NEntityEvents::CEventHeroHasBeenSpottedStealing	5	auto		header: CEventBase lacks GetType OnAdd GetLifeTime IsReadyToDie
+??_7CEventHitBase@NEntityEvents@@6B@	01272344	NEntityEvents::CEventHitBase	6	auto		header: engine/NEntityEvents_CEventHitBase.h lacks GetLifeTime
+??_7CEventHitBy@@6B@	01272fa8	NEntityEvents::CEventHitBy	6	auto		header: CEventHitBase lacks GetLifeTime IsFlourish; CEventBase lacks GetType OnAdd GetLifeTime IsReadyToDie
+??_7CEventHitBySpecialAbility@NEntityEvents@@6B@	012723f0	NEntityEvents::CEventHitBySpecialAbility	6	auto		header: engine/NEntityEvents_CEventHitBy.h lacks GetType, IsFlourish
+??_7CEventHitThing@NEntityEvents@@6B@	01272390	NEntityEvents::CEventHitThing	5	auto		header: CEventBase lacks GetType OnAdd GetLifeTime IsReadyToDie
+??_7CEventItemUsed@NEntityEvents@@6B@	0125c820	NEntityEvents::CEventItemUsed	5	auto		header: CEventBase lacks GetType OnAdd GetLifeTime IsReadyToDie
+??_7CEventOpenedChest@NEntityEvents@@6B@	01274258	NEntityEvents::CEventOpenedChest	5	auto	engine/NEntityEvents_CEventOpenedChest.h	
+??_7CEventReceivedMoney@NEntityEvents@@6B@	01274210	NEntityEvents::CEventReceivedMoney	5	auto	engine/NEntityEvents_CEventReceivedMoney.h	
+??_7CEventShownItem@@6B@	012723d8	NEntityEvents::CEventShownItem	5	auto		header: no shared header
+??_7CEventShownItem@NEntityEvents@@6B@	012723d8	NEntityEvents::CEventShownItem	5	auto		header: no shared header
+??_7CEventTalkedToAnyone@NEntityEvents@@6B@	01274270	NEntityEvents::CEventTalkedToAnyone	5	auto		header: no shared header
+??_7CEventVillagerInteraction@NEntityEvents@@6B@	012995a8	NEntityEvents::CEventVillagerInteraction	5	auto		header: CEventBase lacks GetType OnAdd GetLifeTime IsReadyToDie
+??_7CExperienceDef@@6B@	01242104	CExperienceDef	25	auto	engine/CSubDefClassBase.h engine/CExperienceDef.h with FABLE_RETAIL_CEXPERIENCEDEF_PASS22 FABLE_RETAIL_CEXPERIENCEDEF_DEF_OVERRIDES FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CExplodingObjectDef@@6B@	0123ad7c	CExplodingObjectDef	25	auto	engine/CSubDefClassBase.h engine/CExplodingObjectDef.h with FABLE_RETAIL_EXPLODING_OBJECT_DEF FABLE_RETAIL_CEXPLODINGOBJECTDEF_DEF_VIRTUALS FABLE_RETAIL_CEXPLODINGOBJECTDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CExplosiveTrailDef@@6B@	01232b54	CExplosiveTrailDef	25	auto	engine/CSubDefClassBase.h engine/CExplosiveTrailDef.h with FABLE_RETAIL_EXPLOSIVE_TRAIL_UPDATE_PASS28 FABLE_RETAIL_CEXPLOSIVETRAILDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CExpressionDef@@6B@	01233d1c	CExpressionDef	25	auto	engine/CExpressionDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_EXPRESSION_FRAME FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CExpressionSubDef@@6B@	0123c2e4	CExpressionSubDef	25	auto	engine/CSubDefClassBase.h engine/CExpressionSubDef.h with FABLE_RETAIL_CEXPRESSIONSUBDEF FABLE_RETAIL_CEXPRESSIONSUBDEF_TRANSFER_DECL FABLE_RETAIL_CEXPRESSIONSUBDEF_COPY_DECLS FABLE_RETAIL_CEXPRESSIONSUBDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CFailedAllocationHandler@@6B@	0129b874	CFailedAllocationHandler	2	auto	engine/CFailedAllocationHandler.h	
+??_7CFeatDef@@6B@	012fb778		25	hand		no PDB record of the class (no RTTI)
+??_7CFile@@6B@	0129f06c	LHA::CFile	5	auto		header: no shared header
+??_7CFile@LHA@@6B@	0129f06c	LHA::CFile	5	auto		header: no shared header
+??_7CFileDataInputStream@@6B@	0129a728	CFileDataInputStream	11	auto	engine/CDataInputStream.h engine/CFileDataInputStream.h with FABLE_RETAIL_CFILEDATAINPUTSTREAM FABLE_RETAIL_CDATAINPUTSTREAM	
+??_7CFileDataOutputStream@@6B@	0129a6f8	CFileDataOutputStream	5	auto	engine/CDataOutputStream.h engine/CFileDataOutputStream.h with FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM FABLE_RETAIL_CDATAOUTPUTSTREAM	
+??_7CFilenames@C3DMeshMaterial@@6B@	0129edb4	C3DMeshMaterial::CFilenames	2	auto		header: no shared header
+??_7CFireheartMinigameDef@@6B@	0123e584	CFireheartMinigameDef	25	auto	engine/CSubDefClassBase.h engine/CFireheartMinigameDef.h with FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CFirstPerson@NCameraModes@@6B@	012776ac	NCameraModes::CFirstPerson	24	auto	engine/NCameraModes_CFirstPerson.h with FABLE_RETAIL_CAMERA_FIRST_PERSON_PASS33 FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER FABLE_RETAIL_NCAMERAMODES_CBASE_VSLOTS	
+??_7CFishDef@@6B@	0123d7bc	CFishDef	25	auto	engine/CSubDefClassBase.h engine/CFishDef.h with FABLE_RETAIL_CFISHDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CFishingRodDef@@6B@	0123dca4	CFishingRodDef	25	auto		header: no shared header
+??_7CFlagOverride@@6B@	012b4630		3	hand		no PDB record of the class (no RTTI)
+??_7CFlagOverrideBase@@6B@	012b2828		3	hand		no PDB record of the class (no RTTI)
+??_7CFlammableDef@@6B@	01242984	CFlammableDef	25	auto	engine/CSubDefClassBase.h engine/CFlammableDef.h with FABLE_RETAIL_CFLAMMABLEDEF_DEF_OVERRIDES FABLE_RETAIL_CFLAMMABLEDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CFontBank@@6B@	0129ab38	CFontBank	6	auto	engine/CFontBank.h with FABLE_RETAIL_CFONTBANK FABLE_RETAIL_CFONTBANK_BASE FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR	
+??_7CFontDataBank@@6B@	0129da84	CFontDataBank	20	auto		header: engine/CFontDataBank.h lacks Close, GetDataFormatVersion, NotifyEntryAdded, NotifyEntryRemoved, PrepareDataForInclusion, IsDiskFile, GetLastModifiedTime, GetEnumerationType
+??_7CFrameData@CGraphicInfoFrame@@6B@	0129c89c	CGraphicInfoFrame::CFrameData	11	auto		header: no shared header
+??_7CFrameRateSmoother@@6B@	0122f168	CFrameRateSmoother	2	auto	engine/CInitBaseClass.h engine/CFrameRateSmoother.h with FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CGameCameraBase@@6B@	01264a8c	CGameCameraBase	25	auto	engine/CAIGameCameraBase.h engine/CGameCameraBase.h with FABLE_RETAIL_CGAMECAMERABASE_RENDER FABLE_RETAIL_CGAMECAMERABASE_CTOR FABLE_RETAIL_CGAMECAMERABASE_UPDATE FABLE_RETAIL_CGAMECAMERABASE_RTTI_DECLS FABLE_RETAIL_CAIGAMECAMERABASE	
+??_7CGameCameraManager@@6B@	0125c754	CGameCameraManager	29	auto	engine/CAIGameCameraBase.h engine/CGameCameraManager.h with FABLE_RETAIL_CGAMECAMERAMANAGER_FULL FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CAIGAMECAMERABASE	
+??_7CGenericVar@FableCons_009edfe0@@6B@	0129c3e4	CGenericVar	6	auto	engine/CGenericVar.h with FABLE_RETAIL_CGENERICVAR_PASS27 FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29	
+??_7CGiftDef@@6B@	0123b8b4	CGiftDef	25	auto	engine/CSubDefClassBase.h engine/CGiftDef.h with FABLE_RETAIL_CGIFTDEF_DEF_VIRTUALS FABLE_RETAIL_CGIFTDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CGoldDef@@6B@	0123d2ec	CGoldDef	25	auto	engine/CSubDefClassBase.h engine/CGoldDef.h with FABLE_RETAIL_CGOLDDEF FABLE_RETAIL_CGOLDDEF_TRANSFER_DECL FABLE_RETAIL_CGOLDDEF_COPY_DECLS FABLE_RETAIL_CGOLDDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CGroundNavigatorExternalInterface@@6B@	0125ec9c	CGroundNavigatorExternalInterface	25	auto	engine/CGroundNavigatorExternalInterface.h with FABLE_RETAIL_CGROUNDNAVIGATOREXTERNALINTERFACE_VIRTUAL_MODEL	
+??_7CGuardDef@@6B@	0123c75c	CGuardDef	25	auto	engine/CSubDefClassBase.h engine/CGuardDef.h with FABLE_RETAIL_CGUARDDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CGuildMasterDef@@6B@	01232a84	CGuildMasterDef	25	auto		header: no shared header
+??_7CHairCardDef@@6B@	0123241c	CHairCardDef	25	auto	engine/CSubDefClassBase.h engine/CHairCardDef.h with FABLE_RETAIL_CHAIRCARDDEF FABLE_RETAIL_CHAIRCARDDEF_RTTI_DECLS FABLE_RETAIL_CHAIRCARDDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHandleBasedMemoryPool@@6B@	0129c964	CHandleBasedMemoryPool	4	auto	engine/CHandleBasedMemoryPool.h with FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG	
+??_7CHasNameDef@@6B@	0123e67c	CHasNameDef	25	auto	engine/CSubDefClassBase.h engine/CHasNameDef.h with FABLE_RETAIL_CHASNAMEDEF FABLE_RETAIL_CHASNAMEDEF_RTTI_DECLS FABLE_RETAIL_CHASNAMEDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHashedItem@@6B@	012b3474		9	hand		no PDB record of the class (no RTTI)
+??_7CHeroAbilityDef@@6B@	01233974	CHeroAbilityDef	25	auto	engine/CHeroAbilityDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CHEROABILITYDEF_TRANSFER FABLE_RETAIL_CHEROABILITYDEF_DEF_OVERRIDES	
+??_7CHeroCentreDef@@6B@	0123be54	CHeroCentreDef	25	auto	engine/CSubDefClassBase.h engine/CHeroCentreDef.h with FABLE_RETAIL_CHEROCENTREDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHeroCombatDef@@6B@	01234cf4	CHeroCombatDef	25	auto	engine/CHeroCombatDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_FIRE_RANGED_WEAPON	
+??_7CHeroDef@@6B@	0123a904	CHeroDef	25	auto	engine/CSubDefClassBase.h engine/CHeroDef.h with FABLE_RETAIL_CHERODEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHeroExperienceDef@@6B@	0124390c	CHeroExperienceDef	25	auto	engine/CSubDefClassBase.h engine/CHeroExperienceDef.h with FABLE_RETAIL_CHEROEXPERIENCEDEF_TRANSFER FABLE_RETAIL_CHEROEXPERIENCEDEF_DEF_OVERRIDES FABLE_RETAIL_CHEROEXPERIENCEDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHeroMarriageDef@@6B@	01232074	CHeroMarriageDef	25	auto	engine/CSubDefClassBase.h engine/CHeroMarriageDef.h with FABLE_RETAIL_CTCWIFE_MARRY FABLE_RETAIL_CHEROMARRIAGEDEF_DEF_OVERRIDES FABLE_RETAIL_CHEROMARRIAGEDEF_COPY_DECLS FABLE_RETAIL_CHEROMARRIAGEDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHeroMorphDef@@6B@	01242bcc	CHeroMorphDef	25	auto	engine/CSubDefClassBase.h engine/CTCHeroMorph.h with FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CHeroPostcardGeneratorDef@@6B@	01233cb4	CHeroPostcardGeneratorDef	25	auto		header: no shared header
+??_7CHeroSpecialMovementDef@@6B@	0123d92c	CHeroSpecialMovementDef	25	auto	engine/CSubDefClassBase.h engine/CHeroSpecialMovementDef.h with FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF_DEF_VIRTUALS FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHeroStatsDef@@6B@	012339dc	CHeroStatsDef	25	auto	engine/CHeroStatsDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CHEROSTATSDEF_DEF_OVERRIDES	
+??_7CHeroSuitDef@@6B@	0124216c	CHeroSuitDef	25	auto	engine/CSubDefClassBase.h engine/CHeroSuitDef.h with FABLE_RETAIL_CHEROSUITDEF_DEF_OVERRIDES FABLE_RETAIL_CHEROSUITDEF_COPY FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHeroTitleDef@@6B@	0123234c	CHeroTitleDef	25	auto	engine/CSubDefClassBase.h engine/CHeroTitleDef.h with FABLE_RETAIL_CHEROTITLEDEF FABLE_RETAIL_CHEROTITLEDEF_DEF_VIRTUALS FABLE_RETAIL_CHEROTITLEDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CHighlightItemDef@@6B@	0123bd14	CHighlightItemDef	25	auto	engine/CSubDefClassBase.h engine/CHighlightItemDef.h with FABLE_RETAIL_CHIGHLIGHTITEMDEF FABLE_RETAIL_CHIGHLIGHTITEMDEF_RTTI_DECLS FABLE_RETAIL_CHIGHLIGHTITEMDEF_DEF_VIRTUALS FABLE_RETAIL_CHIGHLIGHTITEMDEF_SELFROWS_HP_HOLD2P1_1 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CIDrawEnvironment@@6B@	0125d4e4	CIDrawEnvironment	2	auto		header: engine/CIDrawEnvironment.h lacks the base class
+??_7CIDrawMap@@6B@	01272494	CIDrawMap	10	auto	engine/CIDrawMap.h with FABLE_RETAIL_CIDRAWMAP FABLE_RETAIL_CIDRAWMAP_DRAW	
+??_7CIDrawWorld@@6B@	01238b78	CIDrawWorld	4	auto	engine/CIDrawWorld.h	
+??_7CIDrawWorldMap@@6B@	01244284	CIDrawWorldMap	12	auto	engine/CIDrawWorldMap.h	
+??_7CIPhysicsFacesSegmentBase@@6B@	0129de70	CIPhysicsFacesSegmentBase	5	auto	engine/CIPhysicsFacesSegmentBase.h	
+??_7CIVCountedPointeeBase@@6B@	012354d0	CIVCountedPointeeBase	2	auto	engine/CIVCountedPointeeBase.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CIndexBuffer@@6B@	0129ef2c	CIndexBuffer	4	auto	engine/CIndexBuffer.h with FABLE_RETAIL_CINDEXBUFFER	
+??_7CInitBaseClass@@6B@	0129a7cc	CInitBaseClass	2	auto	engine/CInitBaseClass.h with FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CInnerContainer_00c0a6d0@@6B@	012b1b78		18	hand		no PDB record of the class (no RTTI)
+??_7CInputProcessBButtonExitMode@@6B@	01237928	CInputProcessBButtonExitMode	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessBButtonExitMode.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessBetting@@6B@	01237e50	CInputProcessBetting	9	auto	engine/CInputProcessBetting.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessBlock@@6B@	01237ab8	CInputProcessBlock	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessBlock.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessBoastUI@@6B@	01237db0	CInputProcessBoastUI	9	auto	engine/CInputProcessBoastUI.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCameraLookAround@@6B@	012379f0	CInputProcessCameraLookAround	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessCameraLookAround.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessClickPastText@@6B@	012378d8	CInputProcessClickPastText	9	auto	engine/CInputProcessClickPastText.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCombat@@6B@	012380b4	CInputProcessCombat	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessCombat.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessConsole@@6B@	01237f24	CInputProcessConsole	9	auto	engine/CInputProcessConsole.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessControlCreature@@6B@	012375b4	CInputProcessControlCreature	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessControlCreature.h with FABLE_RETAIL_CONTROL_CREATURE_INPUT_PASS27 FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessControlCreatureActivateZTarget@@6B@	012375dc	CInputProcessControlCreatureActivateZTarget	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessControlCreatureActivateZTarget.h with FABLE_RETAIL_INPUTPROCESS_ZTARGET FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessControlCreatureActivateZTargetOnPress@@6B@	01237604	CInputProcessControlCreatureActivateZTargetOnPress	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessControlCreatureActivateZTargetOnPress.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessControlCreatureRightStick@@6B@	01237a40	CInputProcessControlCreatureRightStick	9	auto	engine/CInputProcessControlCreatureRightStick.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessControlFreeCamera@@6B@	012379c8	CInputProcessControlFreeCamera	9	auto		header: engine/CInputProcessControlFreeCamera.h lacks IsInputEventToBeSentToThisInputProcess
+??_7CInputProcessControlSpirit@@6B@	0125d110	CInputProcessControlSpirit	9	auto	engine/CInputProcessControlSpirit.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCreatureMovement@@6B@	01237f4c	CInputProcessCreatureMovement	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessCreatureMovement.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS_CREATUREMOVEMENT_PROCESSINPUT FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCreatureMovementWatchForControlAngleChange@@6B@	01237f74	CInputProcessCreatureMovementWatchForControlAngleChange	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessCreatureMovementWatchForControlAngleChange.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCreditsUI@@6B@	01237e28	CInputProcessCreditsUI	9	auto	engine/CInputProcessCreditsUI.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCutScene@@6B@	01237d10	CInputProcessCutScene	9	auto	engine/CInputProcessCutScene.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessCycleSpecialCameraModes@@6B@	01237a68	CInputProcessCycleSpecialCameraModes	9	auto	engine/CInputProcessCycleSpecialCameraModes.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessDead@@6B@	0123762c	CInputProcessDead	9	auto	engine/CInputProcessDead.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessDebugControls@@6B@	01237f9c	CInputProcessDebugControls	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessDebugControls.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessDigging@@6B@	01237d60	CInputProcessDigging	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessDigging.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessFireheartMinigame@@6B@	01237ea0	CInputProcessFireheartMinigame	9	auto	engine/CInputProcessFireheartMinigame.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessFirstPerson@@6B@	01237978	CInputProcessFirstPerson	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessFirstPerson.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessFirstPersonLookAround@@6B@	01237a18	CInputProcessFirstPersonLookAround	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessFirstPersonLookAround.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessFirstPersonTargeting@@6B@	01237c98	CInputProcessFirstPersonTargeting	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessFirstPersonTargeting.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessFishing@@6B@	01237d38	CInputProcessFishing	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessFishing.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessFreezeControls@@6B@	012379a0	CInputProcessFreezeControls	9	auto	engine/CInputProcessFreezeControls.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessGameBase@@6B@	0125be98	CInputProcessGameBase	9	auto	engine/CInputProcessGameBase.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessHeroAbilitiesScreen@@6B@	0123777c	CInputProcessHeroAbilitiesScreen	10	auto	engine/CInputProcessHeroAbilitiesScreen.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessHeroInformationScreens@@6B@	012378b0	CInputProcessHeroInformationScreens	9	auto	engine/CInputProcessHeroInformationScreens.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CINPUTPROCESSHEROINFORMATIONSCREENS_PROCESSINPUT FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInGameMenu@@6B@	01237cc0	CInputProcessInGameMenu	9	auto	engine/CInputProcessInGameMenu.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventory@@6B@	012376f8	CInputProcessInventory	10	auto	engine/CInputProcessInventory.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryBase@@6B@	012376cc	CInputProcessInventoryBase	10	auto	engine/CInputProcessInventoryBase.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryClothing@@6B@	01237724	CInputProcessInventoryClothing	10	auto	engine/CInputProcessInventoryClothing.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryExperienceScreen@@6B@	012377d4	CInputProcessInventoryExperienceScreen	10	auto	engine/CInputProcessInventoryExperienceScreen.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryMagicScreen@@6B@	01237858	CInputProcessInventoryMagicScreen	10	auto	engine/CInputProcessInventoryMagicScreen.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryMapScreen@@6B@	012377a8	CInputProcessInventoryMapScreen	10	auto	engine/CInputProcessInventoryMapScreen.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryStatsScreen@@6B@	01237884	CInputProcessInventoryStatsScreen	10	auto	engine/CInputProcessInventoryStatsScreen.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryTradeScreen@@6B@	01237800	CInputProcessInventoryTradeScreen	10	auto	engine/CInputProcessInventoryTradeScreen.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessInventoryWeapons@@6B@	01237750	CInputProcessInventoryWeapons	10	auto	engine/CInputProcessInventoryWeapons.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessJumpingAndRolling@@6B@	01238050	CInputProcessJumpingAndRolling	9	auto	engine/CInputProcessJumpingAndRolling.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessLightning@@6B@	01237c48	CInputProcessLightning	9	auto	engine/CInputProcessLightning.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessMain@@6B@	0123758c	CInputProcessMain	9	auto	engine/CInputProcessMain.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessOracleMinigame@@6B@	01237e78	CInputProcessOracleMinigame	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessOracleMinigame.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessParalysed@@6B@	01237d88	CInputProcessParalysed	9	auto	engine/CInputProcessParalysed.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessPhotojournalCapture@@6B@	01237ec8	CInputProcessPhotojournalCapture	11	auto	engine/CInputProcessGameBase.h engine/CInputProcessPhotojournalCapture.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CINPUTPROCESSPHOTOJOURNALCAPTURE_PROCESSINPUT FABLE_RETAIL_CINPUTPROCESSPHOTOJOURNALCAPTURE_VSLOTS FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessProjectileTargetingAnalogueZoom@@6B@	01237bf8	CInputProcessProjectileTargetingAnalogueZoom	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessProjectileTargetingAnalogueZoom.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessQuickAccessItems@@6B@	01237ae0	CInputProcessQuickAccessItems	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessQuickAccessItems.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_PROCESS_PASS26 FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_UPDATE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessQuickAccessMenu@@6B@	01237dd8	CInputProcessQuickAccessMenu	9	auto	engine/CInputProcessQuickAccessMenu.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessRebootGame@@6B@	01237c70	CInputProcessRebootGame	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessRebootGame.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessSetRangedWeaponMode@@6B@	01237b30	CInputProcessSetRangedWeaponMode	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessSetRangedWeaponMode.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessSetRangedWeaponThirdPersonMode@@6B@	01237b58	CInputProcessSetRangedWeaponThirdPersonMode	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessSetRangedWeaponThirdPersonMode.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessSpecialAbilities@@6B@	01237c20	CInputProcessSpecialAbilities	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessSpecialAbilities.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessStrafe@@6B@	01237654	CInputProcessStrafe	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessStrafe.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessTargetLockCycleTargets@@6B@	0123767c	CInputProcessTargetLockCycleTargets	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessTargetLockCycleTargets.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessTargetLockRightStickTargetSelect@@6B@	012376a4	CInputProcessTargetLockRightStickTargetSelect	9	auto	engine/CInputProcessTargetLockRightStickTargetSelect.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CINPUTPROCESSTARGETLOCKRIGHTSTICKTARGETSELECT_ADDTOINTERFACE FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessTavernGame@@6B@	01237ce8	CInputProcessTavernGame	9	auto	engine/CInputProcessTavernGame.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessToggleViewHeroMode@@6B@	01237950	CInputProcessToggleViewHeroMode	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessToggleViewHeroMode.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessUseEnvironment@@6B@	01237a90	CInputProcessUseEnvironment	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessUseEnvironment.h with FABLE_RETAIL_CINPUTPROCESSUSEENVIRONMENT_PASS24 FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessUseRangedWeapon@@6B@	01237b08	CInputProcessUseRangedWeapon	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessUseRangedWeapon.h with FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessUseRangedWeaponZLock@@6B@	01237bd0	CInputProcessUseRangedWeaponZLock	9	auto	engine/CInputProcessUseRangedWeaponZLock.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessWatchForRangedWeaponThirdPersonModeTermination@@6B@	01237b80	CInputProcessWatchForRangedWeaponThirdPersonModeTermination	9	auto	engine/CInputProcessWatchForRangedWeaponThirdPersonModeTermination.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessWatchForWillChargeUpThirdPersonModeTermination@@6B@	01237ba8	CInputProcessWatchForWillChargeUpThirdPersonModeTermination	9	auto	engine/CInputProcessWatchForWillChargeUpThirdPersonModeTermination.h with FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CINPUTPROCESSWATCHFORWILLCHARGEUPTHIRDPERSONMODETERMINATION_ADDTOINTERFACE FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputProcessZTarget@@6B@	01238028	CInputProcessZTarget	9	auto	engine/CInputProcessGameBase.h engine/CInputProcessZTarget.h with FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE FABLE_RETAIL_INPUTPROCESS_VTABLE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_INPUTPROCESS FABLE_RETAIL_CAINPUTPROCESS_INIT	
+??_7CInputTypeBase@@6B@	01231784	CInputTypeBase	8	auto	engine/CInputTypeBase.h with FABLE_RETAIL_CONTROL_SCHEME_PASS32	
+??_7CIntelligentPointer@@6B@	01231c4c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingPlayerCreature@@)
+??_7CIntelligentPointer@@6B@	01237f14		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThingPlayerCreature@@)
+??_7CIntelligentPointer@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7CIntelligentPointer@@6B@	01238c6c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThing@@)
+??_7CIntelligentPointer@@6B@	0123e7d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingCreatureBase@@)
+??_7CIntelligentPointer@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7CIntelligentPointer@@6B@	0125a858		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingObject@@)
+??_7CIntelligentPointer@@6B@	0125aaec		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThingCreatureBase@@)
+??_7CIntelligentPointer@@6B@	0125c29c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThingGameObject@@)
+??_7CIntelligentPointer@@6B@	01264bac		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThingAICreature@@)
+??_7CIntelligentPointer@@6B@	0126552c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@)
+??_7CIntelligentPointer@@6B@	0127b4d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingGameObject@@)
+??_7CIntelligentPointerAICreature@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7CIntelligentPointerBuilding@@6B@	01244344		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingBuilding@@)
+??_7CIntelligentPointerConstThing@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7CIntelligentPointerConstThing@@6B@	0123e7d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingCreatureBase@@)
+??_7CIntelligentPointerCrate@@6B@	0128b0b0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCVillageTaskCarryCrate@@)
+??_7CIntelligentPointerCreature@@6B@	01238c6c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThing@@)
+??_7CIntelligentPointerCreature@@6B@	0123e7d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingCreatureBase@@)
+??_7CIntelligentPointerCreature@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7CIntelligentPointerEmitter@@6B@	0125a26c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@)
+??_7CIntelligentPointerGameObject@@6B@	0127b4d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingGameObject@@)
+??_7CIntelligentPointerGossip@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7CIntelligentPointerHero@@6B@	01231c4c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingPlayerCreature@@)
+??_7CIntelligentPointerObject@@6B@	0125a858		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingObject@@)
+??_7CIntelligentPointerPlayer@@6B@	01231c4c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingPlayerCreature@@)
+??_7CIntelligentPointerPlayerCreature@@6B@	01231c4c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingPlayerCreature@@)
+??_7CIntelligentPointerTask@@6B@	0125a8a4		1	hand		no PDB record of the class (?$CIntelligentPointer@VCVillageTaskBase@@)
+??_7CIntelligentPointerThing@@6B@	01231c4c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingPlayerCreature@@)
+??_7CIntelligentPointerThing@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7CIntelligentPointerThing@@6B@	01238c6c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThing@@)
+??_7CIntelligentPointerThing@@6B@	0123e7d8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingCreatureBase@@)
+??_7CIntelligentPointerThing@@6B@	0123e7e0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingAICreature@@)
+??_7CIntelligentPointerThing@@6B@	01244344		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingBuilding@@)
+??_7CIntelligentPointerThing@@6B@	0125a858		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingObject@@)
+??_7CIntelligentPointerThing@@6B@	0128b098		1	hand		no PDB record of the class (?$CIntelligentPointer@VCVillageTaskSecuritySweep@@)
+??_7CIntelligentPointerThing@@6B@	0128b0a0		1	hand		no PDB record of the class (?$CIntelligentPointer@VCVillageTaskPickCrops@@)
+??_7CIntelligentPointerThing@@6B@	0128b0a8		1	hand		no PDB record of the class (?$CIntelligentPointer@VCVillageTaskHorn@@)
+??_7CIntelligentPointerThingObject@@6B@	0125a858		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThingObject@@)
+??_7CIntelligentPointer_00c1fcc0@@6B@	012b3594		9	hand		no PDB record of the class (no RTTI)
+??_7CIntelligentPointer_00c1fd60@@6B@	012b35b8		9	hand		no PDB record of the class (no RTTI)
+??_7CIntelligentPointer_00c1fe00@@6B@	012b35dc		9	hand		no PDB record of the class (no RTTI)
+??_7CIntelligentPointer_01238c6c@@6B@	01238c6c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThing@@)
+??_7CIntelligentPointer_CThingConst@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7CInterestingToVillagersDef@@6B@	0123c6d4	CInterestingToVillagersDef	25	auto	engine/CSubDefClassBase.h engine/CInterestingToVillagersDef.h with FABLE_RETAIL_FIND_INTERESTING FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CInventoryCategoryDef@@6B@	0123346c	CInventoryCategoryDef	25	auto		header: no shared header
+??_7CInventoryDef@@6B@	01233404	CInventoryDef	25	auto	engine/CInventoryDef.h with FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22 FABLE_RETAIL_CINVENTORYDEF_FULL FABLE_RETAIL_CINVENTORYDEF_TRANSFER FABLE_RETAIL_CINVENTORYDEF_DEF_OVERRIDES FABLE_RETAIL_CINVENTORYDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CInventoryItemDef@@6B@	01231dbc	CInventoryItemDef	25	auto	engine/CSubDefClassBase.h engine/CInventoryItemDef.h with FABLE_RETAIL_CLOTHING_DEFS FABLE_RETAIL_CINVENTORYITEMDEF_DEF_OVERRIDES FABLE_RETAIL_CINVENTORYITEMDEF_COPY_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@	0128ffd4	NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon	2	auto		header: no shared header
+??_7CItem@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CItemList@@6B@	012b1b78		18	hand		no PDB record of the class (no RTTI)
+??_7CJackDragonDef@@6B@	0123294c	CJackDragonDef	25	auto	engine/CSubDefClassBase.h engine/CJackDragonDef.h with FABLE_RETAIL_CJACKDRAGONDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CJackOfBladesBattleDef@@6B@	01242e3c	CJackOfBladesBattleDef	25	auto	engine/CJackOfBladesBattleDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CJACKOFBLADESBATTLEDEF_DEF_VIRTUALS FABLE_RETAIL_CJACKOFBLADESBATTLEDEF_RTTI_DECLS	
+??_7CJoystick@@6B@	0129c0ec	CJoystick	19	auto	engine/CJoystick.h with FABLE_RETAIL_CJOYSTICK FABLE_RETAIL_CJOYSTICK_VIRTUALS	
+??_7CJoystickDX@@6B@	0129ea7c	CJoystickDX	19	auto		header: engine/CJoystickDX.h lacks Update
+??_7CKeyboardDX@@6B@	0129ea60	CKeyboardDX	6	auto		header: no shared header
+??_7CKeyedTreeBase@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CKickableDef@@6B@	0123a7ac	CKickableDef	25	auto	engine/CSubDefClassBase.h engine/CKickableDef.h with FABLE_RETAIL_CKICKABLEDEF FABLE_RETAIL_CKICKABLEDEF_SUBDEF_BASE FABLE_RETAIL_CKICKABLEDEF_DEF_VIRTUALS FABLE_RETAIL_CKICKABLEDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CKrakenTentacleDef@@6B@	0123da24	CKrakenTentacleDef	25	auto	engine/CSubDefClassBase.h engine/CKrakenTentacleDef.h with FABLE_RETAIL_CTCKRAKENTENTACLE_TRACK_PASS26 FABLE_RETAIL_CKRAKENTENTACLEDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CLHFile@@6B@	0129f094	CLHFile	5	auto		header: no shared header
+??_7CLHFileManager@@6B@	0129d2b4	CLHFileManager	2	auto		header: no shared header
+??_7CLandscapeBackgroundPatch@@6B@	012a803c	CLandscapeBackgroundPatch	9	auto	engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundPatch.h with FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_VIRTUALS FABLE_RETAIL_CLANDSCAPEBACKGROUNDPATCH_RTTI_DECLS FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8	
+??_7CLandscapeBackgroundSubNodeBase@@6B@	012a8014	CLandscapeBackgroundSubNodeBase	9	auto	engine/CLandscapeBackgroundSubNodeBase.h with FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8	
+??_7CLandscapeBackgroundSubNodeSplitBranch@@6B@	012a8258	CLandscapeBackgroundSubNodeSplitBranch	9	auto		header: engine/CLandscapeBackgroundSubNodeSplitBranch.h lacks RelocateData, IsPatch, UpdateTesselation, InvalidateEdge, OnPostRelocation, OnPostParentRelocation
+??_7CLandscapeBackgroundTreeNode@@6B@	012a8240	CLandscapeBackgroundTreeNode	5	auto		header: engine/CLandscapeBackgroundTreeNode.h lacks CanRelocateData
+??_7CLensFlareElementDef@@6B@	01236174	CLensFlareElementDef	25	auto	engine/CLensFlareElementDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CLevelLoader@@6B@	0125d9b0	CLevelLoader	5	auto	engine/CLevelLoader.h with FABLE_RETAIL_CLEVELLOADER FABLE_RETAIL_CLEVELLOADER_SUSPENDABLEPROCESS	
+??_7CLightDef@@6B@	0123a814	CLightDef	25	auto	engine/CSubDefClassBase.h engine/CLightDef.h with FABLE_RETAIL_CLIGHTDEF FABLE_RETAIL_CLIGHTDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CLightningDef@@6B@	01234c24	CLightningDef	25	auto	engine/CLightningDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CLIGHTNINGDEF_RTTI_DECLS	
+??_7CLightningOrbDef@@6B@	0123e5ec	CLightningOrbDef	25	auto	engine/CSubDefClassBase.h engine/CLightningOrbDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CLimitedMixBuffer@@6B@	012b5be0		11	hand		no PDB record of the class (no RTTI)
+??_7CLipSyncDataBank@@6B@	0129d3d4	CLipSyncDataBank	20	auto	engine/CBankFileAsync.h engine/CLipSyncDataBank.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CLIPSYNCDATABANK_CLASS FABLE_RETAIL_LIPSYNC_BANK_CLOSE FABLE_RETAIL_CLIPSYNCDATABANK_UPDATE FABLE_RETAIL_LIPSYNC_BANK_DTOR FABLE_RETAIL_CLIPSYNCDATABANK_RTTI_DECLS FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CListener_00c21ba0@@6B@	012b37dc		8	hand		no PDB record of the class (no RTTI)
+??_7CLocalDetailObjectCollectionType@@6B@	012a7d94	CLocalDetailObjectCollectionType	1	auto	engine/CLocalDetailPrimitiveMeshZSpriteBatch.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29	
+??_7CLocalDetailPrimitiveBase@@6B@	012a7db0	CLocalDetailPrimitiveBase	10	auto		header: engine/CLocalDetailPrimitiveMeshZSpriteBatch.h lacks RelocateData, CanRelocateData
+??_7CLocalDetailPrimitiveMesh@@6B@	012a7e04	CLocalDetailPrimitiveMesh	10	auto		header: no shared header
+??_7CLocalDetailPrimitiveMeshZSpriteBatch@@6B@	012a82d8	CLocalDetailPrimitiveMeshZSpriteBatch	10	auto		header: engine/CLocalDetailPrimitiveMeshZSpriteBatch.h lacks RelocateData, AddObjectsToPrimitiveRenderer, NeedsRenderUpdate, OnPostRelocation, Load, GetType
+??_7CLockedHandler_00c5d750@@6B@	012b8fcc		10	hand		no PDB record of the class (no RTTI)
+??_7CLookDef@@6B@	0123ae14	CLookDef	25	auto	engine/CSubDefClassBase.h engine/CLookDef.h with FABLE_RETAIL_CLOOKDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CManagedTextureData@@6B@	0129dc24	CManagedTextureData	10	auto	engine/CManagedTextureData.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CManagedTextureOwner@@6B@	0129c848	CManagedTextureOwner	11	auto	engine/CManagedTextureOwner.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CMap@@6BCIDrawMap@@@	0127252c	CMap	14	auto		header: engine/CMap.h lacks DrawGetHeightMapExtents, DrawGetSizeZAt, DrawBlockGetSizeZAt, DrawGetEngineThemeAt, DrawGetEngineBlendAt, DrawGetSeaLevel, ScriptedMapBrushAddThings, ScriptedMapBrushRemoveThings, ScriptedMapBrushMoveThings, Update
+??_7CMapFilenames@C3DMeshFileEngineMaterialChunk@@6B@	0129efbc	C3DMeshFileEngineMaterialChunk::CMapFilenames	2	auto	engine/C3DMeshFileEngineMaterialChunk.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK	
+??_7CMaterialDef@@6B@	012336dc	CMaterialDef	25	auto	engine/CMaterialDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CMATERIALDEF_DEF_OVERRIDES FABLE_RETAIL_CMATERIALDEF_RTTI_DECLS	
+??_7CMazeBattleDef@@6B@	01242c9c	CMazeBattleDef	25	auto		header: no shared header
+??_7CMeleeCombatAbilityDef@@6B@	01234d5c	CMeleeCombatAbilityDef	25	auto	engine/CMeleeCombatAbilityDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27 FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CMeleeCombatKnockdownEffects@@6B@	01234dc4	CMeleeCombatKnockdownEffects	25	auto		header: no shared header
+??_7CMemAllocator@@6BCUnknown@@@	012bf83c		6	hand		no PDB record of the class (no RTTI)
+??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@	012bf810		11	hand		no PDB record of the class (no RTTI)
+??_7CMemoryAllocatorBase@@6B@	0129dadc	CMemoryAllocatorBase	15	auto	engine/CMemoryAllocatorBase.h with FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE	
+??_7CMemoryAllocatorFixedSize@@6B@	0129db64	CMemoryAllocatorFixedSize	16	auto	engine/CMemoryAllocatorBase.h engine/CMemoryAllocatorFixedSize.h with FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE	
+??_7CMemoryAllocatorVariableSize@@6B@	0129db1c	CMemoryAllocatorVariableSize	16	auto	engine/CMemoryAllocatorBase.h engine/CMemoryAllocatorVariableSize.h with FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_CTOR FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE	
+??_7CMemoryBlock@@6B@	0129d568	CSimpleMemoryPool::CMemoryBlock	2	auto	engine/CSimpleMemoryPool.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSIMPLEMEMORYPOOL FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE	
+??_7CMemoryBlock@CSimpleMemoryPool@@6B@	0129d568	CSimpleMemoryPool::CMemoryBlock	2	auto	engine/CSimpleMemoryPool.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSIMPLEMEMORYPOOL FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE	
+??_7CMemoryDataInputStream@@6B@	0123675c	CMemoryDataInputStream	11	auto	engine/CDataInputStream.h engine/CMemoryDataInputStream.h with FABLE_RETAIL_CMEMORYDATAINPUTSTREAM FABLE_RETAIL_CDATAINPUTSTREAM	
+??_7CMemoryFile@@6B@	0122e0fc	CMemoryFile	16	auto	engine/CMemoryFile.h with FABLE_RETAIL_CMEMORYFILE FABLE_RETAIL_PROFILE_SAVE_PASS33	
+??_7CMeshData@@6B@	0129cdd0	C3DMeshInfo::CMeshData	2	auto		header: no shared header
+??_7CMeshData@CPhysicsMeshInfo@@6B@	0129cd78	CPhysicsMeshInfo::CMeshData	10	auto		header: no shared header
+??_7CMeshDataBank@@6B@	0129ce94	CMeshDataBank	22	auto		header: engine/CMeshDataBank.h lacks Close, GetDataFormatVersion, NotifyBankSize, NotifyEntryAdded, NotifyEntryUpdated, NotifyEntryRemoved, PrepareDataForInclusion, GetEnumerationType, Sizeof, InitialiseEntry
+??_7CMessageClearPrimitives@NTCMessages@@6B@	01239a8c	NTCMessages::CMessageClearPrimitives	2	auto		header: no shared header
+??_7CMessageEventDef@@6B@	012334d4	CMessageEventDef	25	auto	engine/CMessageEventDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CMESSAGEEVENTDEF_DEF_VIRTUALS FABLE_RETAIL_CMESSAGEEVENTDEF_RTTI_DECLS	
+??_7CMessageOnMeshReplaced@NTCMessages@@6B@	0126cb54	NTCMessages::CMessageOnMeshReplaced	2	auto		header: no shared header
+??_7CMirroredTextureHighlightsChunk@@6B@	0129e0e0	CMirroredTextureHighlightsChunk	11	auto	engine/CChunkedFileChunk.h engine/CMirroredTextureHighlightsChunk.h with FABLE_RETAIL_CMIRROREDTEXTUREHIGHLIGHTSCHUNK FABLE_RETAIL_CCHUNKEDFILECHUNK	
+??_7CMixBuffer@@6B@	012b8f38		11	hand		no PDB record of the class (no RTTI)
+??_7CModeArmsOffTable@NCreatureMode@@6B@	012681a8	NCreatureMode::CModeArmsOffTable	12	auto		header: no shared header
+??_7CModeAssassinRush@NCreatureMode@@6B@	01267fd4	NCreatureMode::CModeAssassinRush	12	auto		header: no shared header
+??_7CModeAttracted@NCreatureMode@@6B@	01267758	NCreatureMode::CModeAttracted	12	auto		header: no shared header
+??_7CModeBase@@6B@	012673cc	CTCCreatureModeManager::CModeBase	12	auto	engine/CTCCreatureModeManager.h with FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeBase@NCreatureMode@@6B@	012673cc	CTCCreatureModeManager::CModeBase	12	auto	engine/CTCCreatureModeManager.h with FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeBasic@NCreatureMode@@6B@	012675bc	NCreatureMode::CModeBasic	12	auto		header: no shared header
+??_7CModeBattleCharge@NCreatureMode@@6B@	01267f90	NCreatureMode::CModeBattleCharge	12	auto		header: no shared header
+??_7CModeBerserk@@6B@	01267f00	NCreatureMode::CModeBerserk	12	auto		header: engine/CModeStandBase.h lacks GetType, GetAnimFilter, OnDeactivate
+??_7CModeBriarRoseConcentrate@NCreatureMode@@6B@	01268548	NCreatureMode::CModeBriarRoseConcentrate	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeBriarRoseConcentrate.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeBriarRoseTeleportIntangible@NCreatureMode@@6B@	0128026c	NCreatureMode::CModeBriarRoseTeleportIntangible	12	auto		header: engine/NCreatureMode_CModeBriarRoseTeleportIntangible.h lacks GetAnimFilter, OnActivate
+??_7CModeBriarRoseTeleportInvulnerable@NCreatureMode@@6B@	01280228	NCreatureMode::CModeBriarRoseTeleportInvulnerable	12	auto		header: no shared header
+??_7CModeBully@NCreatureMode@@6B@	012678cc	NCreatureMode::CModeBully	12	auto		header: no shared header
+??_7CModeCaged@NCreatureMode@@6B@	012682b0	NCreatureMode::CModeCaged	12	auto		header: no shared header
+??_7CModeCarryingGenericBox@NCreatureMode@@6B@	01267a54	NCreatureMode::CModeCarryingGenericBox	12	auto		header: no shared header
+??_7CModeCarryingWeaponStand@@6B@	012856e4	NCreatureMode::CModeCarryingWeaponStand	13	auto		header: no shared header
+??_7CModeChargeForcePush@NCreatureMode@@6B@	01268328	NCreatureMode::CModeChargeForcePush	12	auto		header: no shared header
+??_7CModeCheering@NCreatureMode@@6B@	012677cc	NCreatureMode::CModeCheering	12	auto		header: no shared header
+??_7CModeConversation@NCreatureMode@@6B@	01285990	NCreatureMode::CModeConversation	12	auto		header: no shared header
+??_7CModeCook@NCreatureMode@@6B@	01267908	NCreatureMode::CModeCook	12	auto		header: no shared header
+??_7CModeCreatureIsProjectile@NCreatureMode@@6B@	01285728	NCreatureMode::CModeCreatureIsProjectile	12	auto		header: no shared header
+??_7CModeCreeping@NCreatureMode@@6B@	0126778c	NCreatureMode::CModeCreeping	12	auto		header: no shared header
+??_7CModeCrouch@NCreatureMode@@6B@	01267b34	NCreatureMode::CModeCrouch	12	auto		header: no shared header
+??_7CModeCurious@NCreatureMode@@6B@	01267890	NCreatureMode::CModeCurious	12	auto		header: no shared header
+??_7CModeDazed@NCreatureMode@@6B@	01267cc4	NCreatureMode::CModeDazed	16	auto		header: no shared header
+??_7CModeDragonBase@NCreatureMode@@6B@	012684e0	NCreatureMode::CModeDragonBase	12	auto	engine/CModeDragonBase.h with FABLE_RETAIL_CMODEDRAGONBASE_MODEBASE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDragonFireBeam@NCreatureMode@@6B@	01285900	NCreatureMode::CModeDragonFireBeam	12	auto		header: no shared header
+??_7CModeDragonFlying@NCreatureMode@@6B@	0126868c	NCreatureMode::CModeDragonFlying	12	auto	engine/NCreatureMode_CModeDragonFlying.h with FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDragonFlyingBase@NCreatureMode@@6B@	01268658	NCreatureMode::CModeDragonFlyingBase	12	auto	engine/NCreatureMode_CModeDragonFlyingBase.h with FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDragonGetHit@NCreatureMode@@6B@	012683e4	NCreatureMode::CModeDragonGetHit	12	auto		header: no shared header
+??_7CModeDragonHover@NCreatureMode@@6B@	0126845c	NCreatureMode::CModeDragonHover	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeDragonHover.h with FABLE_RETAIL_JACKDRAGON_HOVER_PASS27 FABLE_RETAIL_NCREATUREMODE_CMODEDRAGONHOVER_VIRTUALS FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDragonLanded@NCreatureMode@@6B@	012683a8	NCreatureMode::CModeDragonLanded	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeDragonLanded.h with FABLE_RETAIL_MODE_DRAGON_LANDED_PASS33 FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDragonRearUp@NCreatureMode@@6B@	01268420	NCreatureMode::CModeDragonRearUp	12	auto		header: no shared header
+??_7CModeDragonStrafe@NCreatureMode@@6B@	012686c8	NCreatureMode::CModeDragonStrafe	12	auto		header: no shared header
+??_7CModeDragonStrafeBurninate@NCreatureMode@@6B@	01268718	NCreatureMode::CModeDragonStrafeBurninate	12	auto	engine/NCreatureMode_CModeDragonStrafeBurninate.h with FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDrained@NCreatureMode@@6B@	01268234	NCreatureMode::CModeDrained	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeDrained.h with FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeDrinkingFromTankard@NCreatureMode@@6B@	01268018	NCreatureMode::CModeDrinkingFromTankard	12	auto		header: no shared header
+??_7CModeDrunk@NCreatureMode@@6B@	0126816c	NCreatureMode::CModeDrunk	12	auto		header: no shared header
+??_7CModeEatingAtTable@NCreatureMode@@6B@	01268064	NCreatureMode::CModeEatingAtTable	12	auto		header: no shared header
+??_7CModeFillJug@NCreatureMode@@6B@	0126812c	NCreatureMode::CModeFillJug	12	auto		header: no shared header
+??_7CModeForcePushed@NCreatureMode@@6B@	01267ebc	NCreatureMode::CModeForcePushed	12	auto		header: no shared header
+??_7CModeGuildmasterConcentrate@NCreatureMode@@6B@	01268368	NCreatureMode::CModeGuildmasterConcentrate	12	auto		header: no shared header
+??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@	012685bc	NCreatureMode::CModeGuildmasterPowerUpHeal	12	auto		header: engine/NCreatureMode_CModeGuildmasterPowerUpHeal.h lacks GetAnimFilter
+??_7CModeGuildmasterPowerUpSpeed@NCreatureMode@@6B@	01268624	NCreatureMode::CModeGuildmasterPowerUpSpeed	12	auto		header: engine/NCreatureMode_CModeGuildmasterPowerUpShield.h lacks GetAnimFilter
+??_7CModeHandsBound@NCreatureMode@@6B@	01267944	NCreatureMode::CModeHandsBound	12	auto		header: no shared header
+??_7CModeHeckling@NCreatureMode@@6B@	0126780c	NCreatureMode::CModeHeckling	12	auto		header: no shared header
+??_7CModeHeroImitation@NCreatureMode@@6B@	0126784c	NCreatureMode::CModeHeroImitation	12	auto		header: no shared header
+??_7CModeHoldJug@NCreatureMode@@6B@	012680a8	NCreatureMode::CModeHoldJug	12	auto		header: no shared header
+??_7CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@6B@	01268774	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	12	auto		header: engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h lacks AnimUpdate, GetAnimFilter, OnActivate, IsRemoveOnDeactivate
+??_7CModeIntangible@NCreatureMode@@6B@	01268514	NCreatureMode::CModeIntangible	12	auto	engine/CModeDragonBase.h engine/NCreatureMode_CModeIntangible.h with FABLE_RETAIL_CMODEDRAGONBASE_MODEBASE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeJackOfBladesDeath@NCreatureMode@@6B@	01267da8	NCreatureMode::CModeJackOfBladesDeath	12	auto		header: no shared header
+??_7CModeJackOfBladesFloat@NCreatureMode@@6B@	01267d10	NCreatureMode::CModeJackOfBladesFloat	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeJackOfBladesFloat.h with FABLE_RETAIL_MODE_JACK_OF_BLADES_FLOAT_PASS33 FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeJackOfBladesScream@NCreatureMode@@6B@	01267d5c	NCreatureMode::CModeJackOfBladesScream	12	auto		header: no shared header
+??_7CModeJackOfBladesVulnerable@NCreatureMode@@6B@	01267984	NCreatureMode::CModeJackOfBladesVulnerable	12	auto		header: no shared header
+??_7CModeKnockedDown@@6B@	01267e78	NCreatureMode::CModeKnockedDown	12	auto		header: engine/NCreatureMode_CModeKnockedDown.h lacks GetAnimFilter
+??_7CModeKnockedDown@NCreatureMode@@6B@	01267e78	NCreatureMode::CModeKnockedDown	12	auto		header: engine/NCreatureMode_CModeKnockedDown.h lacks GetAnimFilter
+??_7CModeOutOfActionBase@NCreatureMode@@6B@	0126743c	NCreatureMode::CModeOutOfActionBase	16	auto		header: no shared header
+??_7CModeOutraged@NCreatureMode@@6B@	012676e0	NCreatureMode::CModeOutraged	12	auto		header: no shared header
+??_7CModeRockTrollVulnerable@NCreatureMode@@6B@	01285774	NCreatureMode::CModeRockTrollVulnerable	12	auto		header: no shared header
+??_7CModeRollAround@NCreatureMode@@6B@	01268270	NCreatureMode::CModeRollAround	12	auto		header: no shared header
+??_7CModeSad@NCreatureMode@@6B@	01267720	NCreatureMode::CModeSad	12	auto		header: no shared header
+??_7CModeScared@NCreatureMode@@6B@	012676a4	NCreatureMode::CModeScared	12	auto		header: no shared header
+??_7CModeScorpionKingExhausted@NCreatureMode@@6B@	012858a0	NCreatureMode::CModeScorpionKingExhausted	12	auto		header: no shared header
+??_7CModeScorpionKingTailPlunge@NCreatureMode@@6B@	01285860	NCreatureMode::CModeScorpionKingTailPlunge	12	auto		header: no shared header
+??_7CModeScorpionKingVulnerable@NCreatureMode@@6B@	0128582c	NCreatureMode::CModeScorpionKingVulnerable	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeScorpionKingVulnerable.h with FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeScreamerAggressive@NCreatureMode@@6B@	012681ec	NCreatureMode::CModeScreamerAggressive	12	auto	engine/CModeStandBase.h engine/NCreatureMode_CModeScreamerAggressive.h with FABLE_RETAIL_NCREATUREMODE_CMODESCREAMERAGGRESSIVE_VTABLE FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeServeCustomer@NCreatureMode@@6B@	012680e8	NCreatureMode::CModeServeCustomer	12	auto		header: no shared header
+??_7CModeSitBase@NCreatureMode@@6B@	01285698	NCreatureMode::CModeSitBase	12	auto	engine/NCreatureMode_CModeSitFloor.h with FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ANIMUPDATE FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_FRAMEUPDATE FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ONACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeSitChair@NCreatureMode@@6B@	01267b74	NCreatureMode::CModeSitChair	12	auto		header: no shared header
+??_7CModeSitChairBored@NCreatureMode@@6B@	01292354	NCreatureMode::CModeSitChairBored	12	auto		header: no shared header
+??_7CModeSitChairSleeping@NCreatureMode@@6B@	01292398	NCreatureMode::CModeSitChairSleeping	12	auto		header: no shared header
+??_7CModeSitChairStudious@NCreatureMode@@6B@	0128f590	NCreatureMode::CModeSitChairStudious	12	auto		header: no shared header
+??_7CModeSitFloor@NCreatureMode@@6B@	01267bbc	NCreatureMode::CModeSitFloor	12	auto	engine/NCreatureMode_CModeSitFloor.h with FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ANIMUPDATE FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_FRAMEUPDATE FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ONACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeSitListen@@6B@	01267bbc	NCreatureMode::CModeSitFloor	12	auto	engine/NCreatureMode_CModeSitFloor.h with FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ANIMUPDATE FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_FRAMEUPDATE FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ONACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeSitTavernStool@NCreatureMode@@6B@	01292ff8	NCreatureMode::CModeSitTavernStool	12	auto		header: engine/NCreatureMode_CModeSitFloor.h lacks GetAnimFilter
+??_7CModeSleepBed@NCreatureMode@@6B@	01275760	NCreatureMode::CModeSleepBed	12	auto		header: no shared header
+??_7CModeStandBase@@6B@	01276d8c	CModeStandBase	12	auto	engine/CTCCreatureModeManager.h engine/CModeStandBase.h with FABLE_RETAIL_CMODESTANDBASE FABLE_RETAIL_CMODESTANDBASE_ANIMUPDATE FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE FABLE_RETAIL_CMODESTANDBASE_ACTIVATE FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26 FABLE_RETAIL_CMODEBASE_VIRTUALS	
+??_7CModeStandBored@NCreatureMode@@6B@	01267630	NCreatureMode::CModeStandBored	12	auto		header: no shared header
+??_7CModeStandFront@NCreatureMode@@6B@	012674ac	NCreatureMode::CModeStandFront	12	auto		header: no shared header
+??_7CModeStandHappy@NCreatureMode@@6B@	012675f0	NCreatureMode::CModeStandHappy	12	auto		header: no shared header
+??_7CModeStandLeft@NCreatureMode@@6B@	012674f4	NCreatureMode::CModeStandLeft	12	auto		header: no shared header
+??_7CModeStandRight@NCreatureMode@@6B@	01267534	NCreatureMode::CModeStandRight	12	auto		header: no shared header
+??_7CModeStrafe@NCreatureMode@@6B@	01268588	NCreatureMode::CModeStrafe	12	auto		header: engine/NCreatureMode_CModeStrafe.h lacks GetType, GetAnimFilter, OnDeactivate, GetMovementSpeed
+??_7CModeStunned@NCreatureMode@@6B@	01267c74	NCreatureMode::CModeStunned	16	auto		header: no shared header
+??_7CModeSummonerDie@NCreatureMode@@6B@	012682ec	NCreatureMode::CModeSummonerDie	12	auto		header: no shared header
+??_7CModeUnderground@NCreatureMode@@6B@	01267e38	NCreatureMode::CModeUnderground	12	auto		header: no shared header
+??_7CModeUnderwater@NCreatureMode@@6B@	01267a14	NCreatureMode::CModeUnderwater	12	auto		header: no shared header
+??_7CModeVulnerable@NCreatureMode@@6B@	012679d4	NCreatureMode::CModeVulnerable	12	auto		header: no shared header
+??_7CModeWading@NCreatureMode@@6B@	01267f48	NCreatureMode::CModeWading	12	auto		header: no shared header
+??_7CMorphableNode_00c185b0@@6B@	012b2dec		15	hand		no PDB record of the class (no RTTI)
+??_7CMouseDX@@6B@	0129ea14	CMouseDX	18	auto	engine/CMouse.h engine/CMouseDX.h with FABLE_RETAIL_CMOUSE	
+??_7CMovableResource@@6B@	0129b860	CMovableResource	4	auto	engine/CMovableResource.h with FABLE_RETAIL_CMOVABLERESOURCE	
+??_7CMoveOnCylinder@NCameraModes@@6B@	0125a064	NCameraModes::CMoveOnCylinder	24	auto	engine/NCameraModes_CMoveOnCylinder.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER FABLE_RETAIL_NCAMERAMODES_CBASE_VSLOTS	
+??_7CMultiStatBar@NPlayerGui@@6B@	0125a758	NPlayerGui::CMultiStatBar	3	auto	engine/NPlayerGui_CMultiStatBar.h with FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23 FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER	
+??_7CMultiStaticMeshDef@@6B@	0124265c	CMultiStaticMeshDef	25	auto		header: no shared header
+??_7CMultiStaticMeshEntryDef@@6B@	012438a4	CMultiStaticMeshEntryDef	25	auto	engine/CSubDefClassBase.h engine/CMultiStaticMeshEntryDef.h with FABLE_RETAIL_CMULTISTATICMESHENTRYDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CMyAtmosMap@CAtmosProcess@@6B@	0125d47c		2	hand		no PDB record of the class (CMyAtmosMap@CAtmosProcess)
+??_7CNamedItem@@6B@	012b3600		9	hand		no PDB record of the class (no RTTI)
+??_7CNavBlockedQuadTreeNode@@6B@	0129dd3c	CNavBlockedQuadTreeNode	23	auto		header: CANavQuadTreeNode lacks SetUpNeighboursWithLeaf SetUpNeighbours CalculateChildrenNeighbours RemoveNeighbours AddToIndexTable SaveToFile ConvertIndexesToPointers
+??_7CNavNavigableLeafNode@@6B@	0129dda4	CNavNavigableLeafNode	23	auto		header: CANavQuadTreeNode lacks SetUpNeighboursWithLeaf SetUpNeighbours CalculateChildrenNeighbours RemoveNeighbours AddToIndexTable SaveToFile ConvertIndexesToPointers
+??_7CNavSwitchableLeafNode@@6B@	0129de04	CNavSwitchableLeafNode	23	auto		header: engine/CNavSwitchableLeafNode.h lacks IsNeighbourOf, IsSwitchableOn
+??_7CNavigatorAStar@@6B@	0129cccc	CNavigatorAStar	20	auto		header: engine/CNavigatorAStar.h lacks MoveToPos, MoveToPosProximity, MoveToNavLineOfSightProximity, GetNearestNavigablePosTo, CanNavigateToPos, IsNavLineOfSightClear, IsNewDestinationGoingToCauseRestart, GetCurrentDestination, CalculateRouteFromTo, CreateLineList, Interrupt, CalculateNavigableWidthOfLine
+??_7CNavigatorBase@@6B@	0129d4a4	CNavigatorBase	20	auto	engine/CNavigatorBase.h with FABLE_RETAIL_CNAVIGATORBASE	
+??_7CNavigatorExternalInterface@@6B@	01241d74	CNavigatorExternalInterface	25	auto	engine/CNavigatorExternalInterface.h	
+??_7CNavigatorFlyer@@6B@	0129cb54	CNavigatorFlyer	20	auto	engine/CNavigatorBase.h engine/CNavigatorFlyer.h with FABLE_RETAIL_CNAVIGATORFLYER FABLE_RETAIL_CNAVIGATORBASE	
+??_7CNavigatorManager@@6B@	0129ca84	CNavigatorManager	4	auto		header: engine/CNavigatorManager.h lacks the base class
+??_7CNetworkClient@@6B@	0122edac	CNetworkClient	2	auto	engine/CInitBaseClass.h engine/CNetworkClient.h with FABLE_RETAIL_CNETWORKCLIENT_UPDATE FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CNetworkServer@@6B@	0122ed30	CNetworkServer	2	auto		header: no shared header
+??_7CNodeAllocator@@6B@	012b2f60		2	hand		no PDB record of the class (no RTTI)
+??_7CNodeVisitor_00c19d90@@6B@	012b2f90		2	hand		no PDB record of the class (no RTTI)
+??_7CNymphDef@@6B@	0123de3c	CNymphDef	25	auto	engine/CSubDefClassBase.h engine/CNymphDef.h with FABLE_RETAIL_NYMPH_ATTACK_PASS27 FABLE_RETAIL_CNYMPHDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CObjectAugmentationsDef@@6B@	01243974	CObjectAugmentationsDef	25	auto	engine/CSubDefClassBase.h engine/CObjectAugmentationsDef.h with FABLE_RETAIL_AUGMENTATION_PARTICLES FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CObjectCacheGroupCollection@CLocalDetailCacheMap@@6B@	012a7ddc	CLocalDetailCacheMap::CObjectCacheGroupCollection	4	auto		header: no shared header
+??_7CObjectTypeCollection@CLocalDetailCacheMap@@6B@	012a7d9c	CLocalDetailCacheMap::CObjectTypeCollection	4	auto		header: no shared header
+??_7CObstacleNavigatorExternalInterface@@6B@	01241d04	CObstacleNavigatorExternalInterface	25	auto	engine/CObstacleNavigatorExternalInterface.h	
+??_7COccupiableDef@@6B@	0123c514	COccupiableDef	25	auto	engine/CSubDefClassBase.h engine/COccupiableDef.h with FABLE_RETAIL_COCCUPIABLEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7COpinionDeedReactionDef@@6B@	012361dc	COpinionDeedReactionDef	25	auto	engine/COpinionDeedReactionDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7COpinionOfHeroDef@@6B@	0123b59c	COpinionOfHeroDef	25	auto	engine/CSubDefClassBase.h engine/COpinionOfHeroDef.h with FABLE_RETAIL_COPINIONOFHERODEF_DEF_OVERRIDES FABLE_RETAIL_COPINIONOFHERODEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7COpinionPersonalityDef@@6B@	01233f8c	COpinionPersonalityDef	25	auto	engine/COpinionPersonalityDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_COPINIONPERSONALITYDEF_DEF_OVERRIDES FABLE_RETAIL_COPINIONPERSONALITYDEF_COPY_DECLS	
+??_7COpinionSourceDef@@6B@	01233ff4	COpinionSourceDef	25	auto	engine/COpinionSourceDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7COracleMinigameDef@@6B@	0123e504	COracleMinigameDef	25	auto	engine/CSubDefClassBase.h engine/COracleMinigameDef.h with FABLE_RETAIL_CORACLEMINIGAMEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7COuterContainer_00c0a6d0@@6B@	012b1c40		18	hand		no PDB record of the class (no RTTI)
+??_7COverheadDisplayDef@@6B@	0123c8fc	COverheadDisplayDef	25	auto	engine/CSubDefClassBase.h engine/COverheadDisplayDef.h with FABLE_RETAIL_COVERHEADDISPLAYDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CPCMouseLook@NCameraModes@@6B@	01277784	NCameraModes::CPCMouseLook	24	auto		header: engine/NCameraModes_CPCMouseLook.h lacks Recentre
+??_7CPKList@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CPSCAttractor@NParticleEngine@@6B@	012a04ac	NParticleEngine::CPSCAttractor	32	auto		header: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header
+??_7CPSCBase@NParticleEngine@@6B@	0129f3f4	NParticleEngine::CPSCBase	32	auto		header: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header
+??_7CPSCEmitterGeneric@NParticleEngine@@6B@	012a002c	NParticleEngine::CPSCEmitterGeneric	32	auto		header: engine/CPSCEmitterGeneric.h lacks GetNumberOfParticles, GetNumberOfDecals, EnterTimelineEnd, GetApproximateSplineLength
+??_7CPSCLight@NParticleEngine@@6B@	012a0624	NParticleEngine::CPSCLight	33	auto		header: engine/CPSCLight.h lacks Update, PreparePrimitives, AddToBoundingSphere, EnterTimelineEnd, Kill
+??_7CPSCOrbit@NParticleEngine@@6B@	012a0374	NParticleEngine::CPSCOrbit	32	auto		header: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header
+??_7CPSCSingleSprite@NParticleEngine@@6B@	0129fb84	NParticleEngine::CPSCSingleSprite	32	auto		header: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header
+??_7CPSCSpline@NParticleEngine@@6B@	012a0934	NParticleEngine::CPSCSpline	32	auto		header: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header
+??_7CPSCSplineBase@NParticleEngine@@6B@	012a0b14	NParticleEngine::CPSCSplineBase	32	auto		header: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header
+??_7CPSCUpdateNormal@NParticleEngine@@6B@	0129fc1c	NParticleEngine::CPSCUpdateNormal	32	auto		header: engine/CPSCUpdateNormal.h lacks GetUpdateParam, CollectUpdateParameters, UpdateAddParticle, PreparePrimitives, DatabaseSerialise, GetParticleLifeSecs, GetParticleCount, GetDecalCount, Initialise
+??_7CPartVisitor_00c19d90@@6B@	012b2f88		2	hand		no PDB record of the class (no RTTI)
+??_7CParticleContext@@6B@	012a38e0	CParticleContext	6	auto	engine/CParticleContext.h	
+??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	0129f38c	NParticleEngine::CParticleDataBank	21	auto		header: no shared header
+??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	0129f38c	NParticleEngine::CParticleDataBank	21	auto		header: no shared header
+??_7CParticleEmitter@NParticleEngine@@6B@	0129f348	NParticleEngine::CParticleEmitter	2	auto	engine/CBaseObject.h engine/CParticleEmitter.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CPARTICLEEMITTER FABLE_RETAIL_BASE_OBJECT	
+??_7CParticleProgram@@6B@	0129f0d8	CParticleProgram	4	auto	engine/CParticleProgram.h with FABLE_RETAIL_CPARTICLEPROGRAM	
+??_7CParticleSimulation@@6B@	0129f0c4	CParticleSimulation	4	auto	engine/CParticleSimulation.h	
+??_7CParticleSimulationRenderData@@6B@	012a56b0	CParticleSimulationRenderData	2	auto	engine/CParticleSimulationRenderData.h with FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL	
+??_7CParticleUpdateParamCallback@@6B@	0129f3e4		2	hand		no PDB record of the class (?$CParticleUpdateParamCallback@KK@NParticleEngine)
+??_7CPerceivedThingDef@@6B@	0123aa9c	CPerceivedThingDef	25	auto	engine/CSubDefClassBase.h engine/CPerceivedThingDef.h with FABLE_RETAIL_HEARING FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CPersistContext_TransferableVectorGenericType@@6B@	0122dee8	CPersistContext_TransferableVectorGenericType	4	auto	engine/CPersistContext_TransferableVectorGenericType.h	
+??_7CPhysicalPrimitiveBase@@6B@	0125b97c	NHitLocations::CPhysicalPrimitiveBase	12	auto	engine/NHitLocations_CPhysicalPrimitiveBase.h	
+??_7CPhysicalPrimitiveCylinder@NHitLocations@@6B@	0125ba4c	NHitLocations::CPhysicalPrimitiveCylinder	12	auto		header: no shared header
+??_7CPhysicalPrimitiveMesh@NHitLocations@@6B@	0125b9b0	NHitLocations::CPhysicalPrimitiveMesh	12	auto		header: no shared header
+??_7CPhysicalPrimitiveSphere@NHitLocations@@6B@	0125b9fc	NHitLocations::CPhysicalPrimitiveSphere	12	auto	engine/NHitLocations_CPhysicalPrimitiveSphere.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTCBASE	
+??_7CPhysicsDef@@6B@	01231e34	CPhysicsDef	25	auto	engine/CSubDefClassBase.h engine/CPhysicsDef.h with FABLE_RETAIL_CPHYSICSDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CPhysicsFacesSegmentLeaf@@6B@	0129dea4	CPhysicsFacesSegmentLeaf	5	auto	engine/CPhysicsFacesSegmentLeaf.h with FABLE_RETAIL_CPHYSICSFACESSEGMENTLEAF_VIRTUAL_MODEL	
+??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	0129dea4	CPhysicsFacesSegmentLeaf	5	auto	engine/CPhysicsFacesSegmentLeaf.h with FABLE_RETAIL_CPHYSICSFACESSEGMENTLEAF_VIRTUAL_MODEL	
+??_7CPhysicsForceModelBase@@6B@	0127592c	NCameraModes::CPhysicsForceModelBase	8	auto	engine/NCameraModes_CPhysicsForceModelBase.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CPhysicsForceModelGotoOutsideSimple@NCameraModes@@6B@	01275950	NCameraModes::CPhysicsForceModelGotoOutsideSimple	8	auto		header: no shared header
+??_7CPhysicsForceModelRigid@NCameraModes@@6B@	01276ac8	NCameraModes::CPhysicsForceModelRigid	8	auto		header: no shared header
+??_7CPhysicsSnapshot@@6B@	0125c818	CTCParamsPhysicsBase	1	auto	engine/CTCParamsPhysicsBase.h	
+??_7CPixelShader@@6B@	0129a054	CPixelShader	3	auto	engine/CPixelShader.h	
+??_7CPixelShaderDataBase@@6B@	012b2db0		15	hand		no PDB record of the class (no RTTI)
+??_7CPixelShaderNativeView@@6B@	0129a054	CPixelShader	3	auto	engine/CPixelShader.h	
+??_7CPixelShader_Retail@@6B@	0129a054	CPixelShader	3	auto	engine/CPixelShader.h	
+??_7CPlayer@@6B@	01231cc4	CPlayer	2	auto	engine/CInitBaseClass.h engine/CPlayer.h with FABLE_RETAIL_PLAYER FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CPlayerDef@@6B@	01234ff4	CPlayerDef	25	auto	engine/CPlayerDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_PLAYER_DEF_COPY_PASS33	
+??_7CPlayerGuiDef@@6B@	012352dc	CPlayerGuiDef	25	auto	engine/CPlayerGuiDef.h with FABLE_RETAIL_CPLAYERGUIDEF_CLASS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CPlayerInventoryDef@@6B@	01235274	CPlayerInventoryDef	25	auto		header: no shared header
+??_7CPlayerMovementDef@@6B@	0123505c	CPlayerMovementDef	25	auto	engine/CPlayerMovementDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CPLAYERMOVEMENTDEF_DEF_VIRTUALS FABLE_RETAIL_CPLAYERMOVEMENTDEF_COPY_DECLS FABLE_RETAIL_CPLAYERMOVEMENTDEF_RTTI_DECLS	
+??_7CPointerBase_00c1fcc0@@6B@	012b3528		9	hand		no PDB record of the class (no RTTI)
+??_7CPointerBase_00c1fd60@@6B@	012b354c		9	hand		no PDB record of the class (no RTTI)
+??_7CPointerBase_00c1fe00@@6B@	012b3570		9	hand		no PDB record of the class (no RTTI)
+??_7CPooledResource@@6B@	012b3fdc		12	hand		no PDB record of the class (no RTTI)
+??_7CPosPassThru@@6B@	012bf940		21	hand		no PDB record of the class (no RTTI)
+??_7CPosPassThru@@6BCUnknown@@@	012bf8e4		4	hand		no PDB record of the class (no RTTI)
+??_7CPosPassThru@@6BIMediaPosition@@@	012bf8f8		18	hand		no PDB record of the class (no RTTI)
+??_7CPreallocTexturePool@@6B@	0129dc50	CPreallocTexturePool	2	auto	engine/CResourceList.h engine/CPreallocTexturePool.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CRESOURCELIST	
+??_7CPrizeScoreDef@@6B@	012437d4	CPrizeScoreDef	25	auto	engine/CSubDefClassBase.h engine/CPrizeScoreDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CProgressDisplay@@6B@	012388b4	CProgressDisplay	7	auto	engine/CProgressDisplay.h	
+??_7CProjectileWeapon@NCameraModes@@6B@	01277804	NCameraModes::CProjectileWeapon	24	auto		header: engine/NCameraModes_CProjectileWeapon.h lacks GetModeType, IsShortenOnOcclusion, IsRaiseUpOnHeroNearby, IsFinished, GetDefaultFOV, OnInit, OnDie
+??_7CQuadTreeElement@@6B@	012a7df0	CLocalDetailCacheMap::CQuadTreeElement	4	auto	engine/CMovableResource.h engine/CLocalDetailCacheMap.h with FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS FABLE_RETAIL_CMOVABLERESOURCE	
+??_7CQuickAccessItemButtonGuiDef@@6B@	012360a4	CQuickAccessItemButtonGuiDef	25	auto	engine/CQuickAccessItemButtonGuiDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CReactionFrequencyTraits_ControlledCount@@6B@	01264b94	CReactionFrequencyTraits_ControlledCount	5	auto	engine/CReactionFrequencyTraits_ControlledCount.h with FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24	
+??_7CReactionFrequencyTraits_LinearTime@@6B@	01264b64	CReactionFrequencyTraits_LinearTime	5	auto	engine/CReactionFrequencyTraits_LinearTime.h with FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24	
+??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@	01264b7c	CReactionFrequencyTraits_PeriodicFrequency	5	auto	engine/CReactionFrequencyTraits_PeriodicFrequency.h with FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24	
+??_7CReactionMatch@@6B@	0125b6d0	CReactionMatch	5	auto	engine/CReactionMatch.h with FABLE_RETAIL_CREACTIONMATCH_RETAIL_VIRTUALS	
+??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@	0125b700	CReactionMatch_SecondaryAxisCentredMRShifted	5	auto	engine/CReactionMatch_SecondaryAxisCentredMRShifted.h with FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS	
+??_7CReactionMatch_SecondaryAxisMRShifted@@6B@	0125b6e8	CReactionMatch_SecondaryAxisMRShifted	5	auto	engine/CReactionMatch_SecondaryAxisMRShifted.h with FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISMRSHIFTED_CLASS	
+??_7CReadableDef@@6B@	0123e9f4	CReadableDef	25	auto	engine/CSubDefClassBase.h engine/CReadableDef.h with FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24 FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CRendererPosPassThru@@6B@	012bf9f0		21	hand		no PDB record of the class (no RTTI)
+??_7CRendererPosPassThru@@6BCUnknown@@@	012bf994		4	hand		no PDB record of the class (no RTTI)
+??_7CRendererPosPassThru@@6BIMediaPosition@@@	012bf9a8		18	hand		no PDB record of the class (no RTTI)
+??_7CResource@@6B@	012354a4	CResource	10	auto	engine/CResource.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CResourceArray_00c32bf0@@6B@	012b4e80		15	hand		no PDB record of the class (no RTTI)
+??_7CResourceBase_00c32bf0@@6B@	012b2db0		15	hand		no PDB record of the class (no RTTI)
+??_7CResourceList@@6B@	0129c808	CResourceList	2	auto	engine/CResourceList.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CRESOURCELIST	
+??_7CResurrectionItemDef@@6B@	0123d9ac	CResurrectionItemDef	25	auto	engine/CSubDefClassBase.h engine/CResurrectionItemDef.h with FABLE_RETAIL_CRESURRECTIONITEMDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CRootA_00c0ece0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRootB_00c0ece0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRootC_00c0ece0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRootD_00c0ece0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c09380@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c0a6d0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c10320@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c2a8c0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c2a9b0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c2bd90@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c304f0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c30550@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c305e0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c30640@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c306d0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c30730@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c308f0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c37130@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c372c0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c3abf0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c3b180@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c44f80@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c47340@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRoot_00c473f0@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CRumbleDef@@6B@	0124273c	CRumbleDef	25	auto		header: engine/CRumbleDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CSACCombat@NCameraModes@@6B@	012775b4	NCameraModes::CSACCombat	32	auto		header: no shared header
+??_7CSBAgents@@6B@	0129debc	CSBAgents	5	auto	engine/CSBAgents.h with FABLE_RETAIL_CSB_TABLES	
+??_7CScorpionKingBattleDef@@6B@	01242ea4	CScorpionKingBattleDef	25	auto	engine/CScorpionKingBattleDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSCORPIONKINGBATTLEDEF_DEF_VIRTUALS FABLE_RETAIL_CSCORPIONKINGBATTLEDEF_RTTI_DECLS	
+??_7CShaderBase@@6B@	0129a030	CShaderBase	3	auto	engine/CShaderBase.h	
+??_7CShaderBaseNativeView@@6B@	0129a030	CShaderBase	3	auto	engine/CShaderBase.h	
+??_7CShaderBase_Retail@@6B@	0129a030	CShaderBase	3	auto	engine/CShaderBase.h	
+??_7CShaderDataBank@@6B@	0129d644	CShaderDataBank	20	auto		header: engine/CShaderDataBank.h lacks Close, AddEntryMultipleFiles, NotifyEntryAdded, NotifyEntryRemoved, PrepareDataForInclusion, GetEnumerationType
+??_7CShaderDirectionalLight@@6B@	012a221c	CShaderDirectionalLight	2	auto	engine/CShaderDirectionalLight.h	
+??_7CShaderLight@@6B@	012a2108	CShaderLight	2	auto	engine/CShaderLight.h	
+??_7CShaderPointLight@@6B@	012a2114	CShaderPointLight	2	auto		header: no shared header
+??_7CShape@NShape@@6B@	0126a208	NShape::CShape	6	auto	engine/NShape_CClosedShapeBase.h	
+??_7CShipDef@@6B@	0123c0a4	CShipDef	25	auto	engine/CSubDefClassBase.h engine/CShipDef.h with FABLE_RETAIL_CSHIPDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CShopDef@@6B@	01241f9c	CShopDef	25	auto	engine/CSubDefClassBase.h engine/CShopDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CShopItemDef@@6B@	0123b644	CShopItemDef	25	auto	engine/CSubDefClassBase.h engine/CShopItemDef.h with FABLE_RETAIL_CSHOPITEMDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CShoveHaPennyRegionDef@@6B@	0124383c	CShoveHaPennyRegionDef	25	auto		header: engine/CTavernGameShoveHaPennyDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CSimBuildingDef@@6B@	012350c4	CSimBuildingDef	25	auto	engine/CSimBuildingDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSIMBUILDINGDEF	
+??_7CSimVoice@@6B@	012337ac	CSimVoice	2	auto	engine/CInitBaseClass.h engine/CSimVoice.h with FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CSimplePointBase@NCameraModes@@6B@	01277644	NCameraModes::CSimplePointBase	24	auto	engine/NCameraModes_CSimplePointBase.h with FABLE_RETAIL_NCAMERAMODES_LOOKATFRONT_PASS27 FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER FABLE_RETAIL_NCAMERAMODES_CBASE_VSLOTS	
+??_7CSlotTable_00c39f10@@6B@	012b5494		4	hand		no PDB record of the class (no RTTI)
+??_7CSlotTable_00c3a110@@6B@	012b54a4		4	hand		no PDB record of the class (no RTTI)
+??_7CSlotTable_00c3a310@@6B@	012b54b4		4	hand		no PDB record of the class (no RTTI)
+??_7CSmashableDef@@6B@	01231f7c	CSmashableDef	25	auto	engine/CSubDefClassBase.h engine/CSmashableDef.h with FABLE_RETAIL_CSMASHABLEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CSmokeGeneratorDef@@6B@	0123e924	CSmokeGeneratorDef	25	auto		header: no shared header
+??_7CSnowTrollDef@@6B@	01232a1c	CSnowTrollDef	25	auto	engine/CSubDefClassBase.h engine/CSnowTrollDef.h with FABLE_RETAIL_CSNOWTROLLDEF FABLE_RETAIL_CSNOWTROLLDEF_DEF_VIRTUALS FABLE_RETAIL_CSNOWTROLLDEF_COPY_DECLS FABLE_RETAIL_CSNOWTROLLDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CSoundAtmospheresDef@@6B@	012427a4	CSoundAtmospheresDef	25	auto		header: no shared header
+??_7CSoundBankLH@@6B@	0129c9dc	CSoundBankLH	12	auto		header: engine/CSoundBankLH.h lacks Open, Close, SetBinaryLocation, GetSoundData, IsSoundDataLoaded, GetSoundDuration, SetAtmosVolume, SetAsAtmosBank, IsCriteriaRegistered, IsAtmosBank, vfunc_11
+??_7CSoundDef@@6B@	012349b4	CSoundDef	25	auto	engine/CSoundDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSOUNDDEF_DEF_OVERRIDES FABLE_RETAIL_CSOUNDDEF_COPY_DECLS FABLE_RETAIL_CSOUNDDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CSoundEmitterLH@@6B@	0129e6ec	CSoundEmitterLH	25	hand	engine/CSoundEmitterLH.h	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24
+??_7CSoundEventManager@@6B@	012b2748		37	hand		no PDB record of the class (no RTTI)
+??_7CSoundManagerLH@@6B@	0129d2c4	CSoundManagerLH	54	hand		PDB has no function for slot 1,2,4,5,7,8,9,10,11,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51
+??_7CSoundReceiverLH@@6B@	0129e76c	CSoundReceiverLH	5	hand		PDB has no function for slot 1,2,3,4
+??_7CSoundSystem@@6B@	012b1e24		15	hand		no PDB record of the class (no RTTI)
+??_7CSoundSystemBase@@6B@	012b1a64		15	hand		no PDB record of the class (no RTTI)
+??_7CSpawnedFuncPhase3@@6B@	012ca5e0		7	hand		no PDB record of the class (no RTTI)
+??_7CSpawnedFuncPhase3@@6B@	012e37bc		7	hand		no PDB record of the class (no RTTI)
+??_7CSpecialAbilitiesAssassinRushDef@@6B@	0123405c	CSpecialAbilitiesAssassinRushDef	25	auto	engine/CSpecialAbilitiesAssassinRushDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSPECIALABILITIESASSASSINRUSHDEF_DEF_OVERRIDES	
+??_7CSpecialAbilitiesBattleChargeDef@@6B@	012340c4	CSpecialAbilitiesBattleChargeDef	25	auto		header: no shared header
+??_7CSpecialAbilitiesBerserkDef@@6B@	012341fc	CSpecialAbilitiesBerserkDef	25	auto	engine/CSpecialAbilitiesBerserkDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSPECIALABILITIESBERSERKDEF_DEF_OVERRIDES FABLE_RETAIL_CSPECIALABILITIESBERSERKDEF_COPY_DECLS	
+??_7CSpecialAbilitiesBulletTimeDef@@6B@	01234264	CSpecialAbilitiesBulletTimeDef	25	auto	engine/CSpecialAbilitiesBulletTimeDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSPECIALABILITIESBULLETTIMEDEF_DEF_OVERRIDES FABLE_RETAIL_CSPECIALABILITIESBULLETTIMEDEF_COPY_DECLS FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CSpecialAbilitiesDivineWrathDef@@6B@	0123487c	CSpecialAbilitiesDivineWrathDef	25	auto	engine/CSpecialAbilitiesDivineWrathDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSPECIALABILITIESDIVINEWRATHDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CSpecialAbilitiesDrainLifeDataDef@@6B@	012320dc	CSpecialAbilitiesDrainLifeDataDef	25	auto	engine/CSubDefClassBase.h engine/CSpecialAbilitiesDrainLifeDataDef.h with FABLE_RETAIL_DRAIN_PULSE_PASS29 FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDATADEF_DEF_VIRTUALS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CSpecialAbilitiesDrainLifeDef@@6B@	01234404	CSpecialAbilitiesDrainLifeDef	25	auto	engine/CSpecialAbilitiesDrainLifeDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDRAINLIFEDEF_PASS22 FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_TRANSFER FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DEF_OVERRIDES	
+??_7CSpecialAbilitiesDrunkennessDef@@6B@	012347ac	CSpecialAbilitiesDrunkennessDef	25	auto		header: no shared header
+??_7CSpecialAbilitiesEnflameDef@@6B@	01234334	CSpecialAbilitiesEnflameDef	25	auto	engine/CSpecialAbilitiesEnflameDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_TRANSFER FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_COPY_DECLS FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES	
+??_7CSpecialAbilitiesForcePushDataDef@@6B@	01232144	CSpecialAbilitiesForcePushDataDef	25	auto		header: no shared header
+??_7CSpecialAbilitiesGhostSwordDef@@6B@	012344d4	CSpecialAbilitiesGhostSwordDef	25	auto		header: no shared header
+??_7CSpecialAbilitiesHealLifeDef@@6B@	0123446c	CSpecialAbilitiesHealLifeDef	25	auto	engine/CSpecialAbilitiesHealLifeDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CTCHEALLIFE_START_ORIGINAL FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_DEF_OVERRIDES FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_COPY_DECLS	
+??_7CSpecialAbilitiesMultiStrikeDef@@6B@	0123412c	CSpecialAbilitiesMultiStrikeDef	25	auto		header: engine/CSpecialAbilitiesMultiStrikeDef.h lacks Transfer, GetSizeofClass
+??_7CSpecialAbilitiesPhysicalShieldDef@@6B@	0123439c	CSpecialAbilitiesPhysicalShieldDef	25	auto	engine/CSpecialAbilitiesPhysicalShieldDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26 FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CSpecialAbilitiesThunderLightningStormDef@@6B@	01234814	CSpecialAbilitiesThunderLightningStormDef	25	auto	engine/CSpecialAbilitiesThunderLightningStormDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CSpecialAbilitiesUnholyPowerDef@@6B@	012348e4	CSpecialAbilitiesUnholyPowerDef	25	auto	engine/CSpecialAbilitiesUnholyPowerDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DEF_OVERRIDES FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_COPY_DECLS FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CSpotLightDef@@6B@	0123a88c	CSpotLightDef	25	auto	engine/CSubDefClassBase.h engine/CSpotLightDef.h with FABLE_RETAIL_CSPOTLIGHTDEF FABLE_RETAIL_CSPOTLIGHTDEF_DEF_VIRTUALS FABLE_RETAIL_CSPOTLIGHTDEF_SELFROWS_HP_HOLD2P1_1 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CStartupDefinitionManager@@6B@	0123117c	CStartupDefinitionManager	3	auto		header: engine/CStartupDefinitionManager.h lacks InitAndCompile
+??_7CStatBar@NPlayerGui@@6B@	0125a738	NPlayerGui::CStatBar	3	auto	engine/NPlayerGui_CStatBar.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER	
+??_7CStatBase@NPlayerGui@@6B@	0125a4e4	NPlayerGui::CStatBase	2	auto	engine/NPlayerGui_CStatBase.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER	
+??_7CStaticMapBankFile@@6B@	012a1ee4	CStaticMapBankFile	20	auto	engine/CBankFileAsync.h engine/CStaticMapBankFile.h with FABLE_RETAIL_CSTATICMAPBANKFILE_CLASS FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CStealthDef@@6B@	0123ab1c	CStealthDef	25	auto	engine/CSubDefClassBase.h engine/CStealthDef.h with FABLE_RETAIL_CSTEALTHDEF_SUBDEF FABLE_RETAIL_CSTEALTHDEF_DEF_VIRTUALS FABLE_RETAIL_CSTEALTHDEF_SELFROWS_PL_R1_1 FABLE_RETAIL_CSTEALTHDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CSteeringContainerBase@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CSteeringTree@@6B@	012b1c98		17	hand		no PDB record of the class (no RTTI)
+??_7CStockItemDef@@6B@	0123b74c	CStockItemDef	25	auto		header: engine/CStockItemDef.h lacks Transfer, Copy, GetSizeofClass
+??_7CStreamingFontDataBank@@6B@	0129d5cc	CStreamingFontDataBank	20	auto		header: engine/CStreamingFontDataBank.h lacks Close, GetDataFormatVersion, AdjustUpdateEntries, NotifyEntryAdded, NotifyEntryRemoved, PrepareDataForInclusion, IsDiskFile, GetLastModifiedTime, GetEnumerationType
+??_7CStringAndCage@NCameraModes@@6B@	0125c404	NCameraModes::CStringAndCage	32	auto		header: engine/NCameraModes_CStringAndCage.h lacks SetUpPhysics, SetSACPosition
+??_7CStringAndCageBase@@6B@	0125c37c	NCameraModes::CStringAndCageBase	32	auto		header: engine/NCameraModes_CStringAndCageBase.h lacks OnReset
+??_7CStringAndCageBase@NCameraModes@@6B@	0125c37c	NCameraModes::CStringAndCageBase	32	auto		header: engine/NCameraModes_CStringAndCageBase.h lacks OnReset
+??_7CSubPrimitiveList_00c3abf0@@6B@	012b5578		18	hand		no PDB record of the class (no RTTI)
+??_7CSubPrimitiveList_00c3b180@@6B@	012b5650		18	hand		no PDB record of the class (no RTTI)
+??_7CSummonDef@@6B@	0123deb4	CSummonDef	25	auto	engine/CSubDefClassBase.h engine/CSummonDef.h with FABLE_RETAIL_CSUMMONDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CSummonableCreatureDef@@6B@	0123c3a4	CSummonableCreatureDef	25	auto		header: no shared header
+??_7CSummonerDef@@6B@	01232aec	CSummonerDef	25	auto	engine/CSubDefClassBase.h engine/CSummonerDef.h with FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CSuspendableProcessMicrothread@@6B@	0129d440	CSuspendableProcessMicrothread	5	auto	engine/CSuspendableProcessMicrothread.h	
+??_7CSystemFont@@6B@	0129c998	CSystemFont	2	auto	engine/CInitBaseClass.h engine/CSystemFont.h with FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CSystemManager@@6B@	0129affc	CSystemManager	2	auto	engine/CInitBaseClass.h engine/CSystemManager.h with FABLE_RETAIL_CINITBASECLASS_VALIDATE	
+??_7CTargetingDef@@6B@	01232d84	CTargetingDef	25	auto	engine/CSubDefClassBase.h engine/CTargetingDef.h with FABLE_RETAIL_CTARGETINGDEF_DEF_OVERRIDES FABLE_RETAIL_CTARGETINGDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTaskPointer@@6B@	0128b088		1	hand		no PDB record of the class (?$CIntelligentPointer@VCVillageTaskTorch@@)
+??_7CTattooDef@@6B@	012323b4	CTattooDef	25	auto	engine/CSubDefClassBase.h engine/CTattooDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CTATTOODEF FABLE_RETAIL_CTATTOODEF_DEF_OVERRIDES FABLE_RETAIL_CTATTOODEF_COPY_DECLS FABLE_RETAIL_CTATTOODEF_RTTI_DECLS	
+??_7CTavernDef@@6B@	0123ca8c	CTavernDef	25	auto	engine/CSubDefClassBase.h engine/CTavernDef.h with FABLE_RETAIL_BED_USE_PASS28 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTavernGameCardBaseDef@@6B@	0124258c	CTavernGameCardBaseDef	25	auto	engine/CSubDefClassBase.h engine/CTavernGameCardBaseDef.h with FABLE_RETAIL_CTAVERNGAMECARDBASEDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTavernGameCoinBaseDef@@6B@	0123d44c	CTavernGameCoinBaseDef	25	auto	engine/CSubDefClassBase.h engine/CTavernGameCoinBaseDef.h with FABLE_RETAIL_COIN_UPDATE_PASS27 FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTavernGameCoinGolfDef@@6B@	0123d4d4	CTavernGameCoinGolfDef	25	auto	engine/CSubDefClassBase.h engine/CTavernGameCoinGolfDef.h with FABLE_RETAIL_CTAVERNGAMECOINGOLFDEF_SUBDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTavernGameDef@@6B@	012424bc	CTavernGameDef	25	auto	engine/CSubDefClassBase.h engine/CTavernGameDef.h with FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTavernGameSpotTheAdditionDef@@6B@	01241a4c	CTavernGameSpotTheAdditionDef	25	auto	engine/CSubDefClassBase.h engine/CTavernGameSpotTheAdditionDef.h with FABLE_RETAIL_CTAVERNGAMESPOTTHEADDITIONDEF_DEF_OVERRIDES FABLE_RETAIL_CTAVERNGAMESPOTTHEADDITIONDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTavernTableDef@@6B@	0123c964	CTavernTableDef	25	auto	engine/CSubDefClassBase.h engine/CTavernTableDef.h with FABLE_RETAIL_CTAVERNTABLEDEF FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTeleporterDef@@6B@	0123d834	CTeleporterDef	25	auto		header: no shared header
+??_7CTextEntry@NGameText@@6B@	0129b4a4	NGameText::CTextEntry	10	auto		header: engine/NGameText_CDataBank.h lacks UnloadResource
+??_7CThingAICreature@@6B@	0127293c	CThingAICreature	93	auto		header: engine/CThingAICreature.h lacks OnDie, OnKill, DrawGetEditDrawInfo, DrawGetThingDisplayInformation, OnNonKillingLevelUnload, OnLevelUnload, GetMaxWalkingSpeed, GetMaxJoggingSpeed, GetMaxRunningSpeed, GetMaxSprintingSpeed
+??_7CThingBuilding@@6B@	0124509c	CThingBuilding	71	auto		header: engine/CThingBuilding.h lacks WorldUpdate, IsEntitySerialisable, DrawGetEditDrawInfo, DrawGetThingDisplayInformation, DrawPreparePrimitivesForRendering
+??_7CThingBuildingDef@@6B@	01233144	CThingBuildingDef	25	auto	engine/CThingBaseDef.h engine/CThingBuildingDef.h with FABLE_RETAIL_CTHINGBUILDINGDEF FABLE_RETAIL_CTHINGBUILDINGDEF_DEF_OVERRIDES FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThingConstPointer@N0082c5e0@@6B@	01237f1c		1	hand		no PDB record of the class (?$CIntelligentPointer@$$CBVCThing@@)
+??_7CThingCreatureBase@@6B@	0125ac0c	CThingCreatureBase	90	auto		header: engine/CThingCreatureBase.h lacks PeekPMaterial, IsIndestructible
+??_7CThingCreatureDef@@6B@	0125b2dc	CThingCreatureDef	25	auto	engine/CThingBaseDef.h engine/CThingCreatureDef.h with FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGCREATUREDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGCREATUREDEF_RTTI_DECLS FABLE_RETAIL_CTHINGCREATUREDEF_VALIDATE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThingDeadCreature@@6B@	01272b04	CThingDeadCreature	71	auto		header: engine/CThingDeadCreature.h lacks OnCreate, WorldUpdate, WorldUpdateBulletTime, DrawPreparePrimitivesForRendering
+??_7CThingDrainLifeShotDef@@6B@	0123cca4	CThingDrainLifeShotDef	25	auto	engine/CSubDefClassBase.h engine/CThingDrainLifeShotDef.h with FABLE_RETAIL_CTHINGDRAINLIFESHOTDEF_CLASS FABLE_RETAIL_CTHINGDRAINLIFESHOTDEF_DEF_VIRTUALS FABLE_RETAIL_CTHINGDRAINLIFESHOTDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CThingGameObject@@6B@	01244f7c	CThingGameObject	71	auto	engine/CThingPhysical.h engine/CThingGameObject.h with FABLE_RETAIL_CTHINGGAMEOBJECT FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES FABLE_RETAIL_CTHINGGAMEOBJECT_VSLOTS2 FABLE_RETAIL_CTHINGGAMEOBJECT_ONCREATE FABLE_RETAIL_AI_RELATIONSHIPS_PASS29 FABLE_RETAIL_CTHINGGAMEOBJECT_WORLDUPDATE FABLE_RETAIL_CTHINGGAMEOBJECT_STANDINGON FABLE_RETAIL_CTHINGGAMEOBJECT_ONCOLLISION FABLE_RETAIL_CTHING_ORIGINAL_VTABLE FABLE_RETAIL_CTHINGGAMEOBJECT_VSLOTS FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CTHINGPHYSICAL FABLE_RETAIL_CTHINGPHYSICAL_SAVE_CALLED FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES FABLE_RETAIL_CTHINGPHYSICAL_SERIALISE FABLE_RETAIL_CTHINGPHYSICAL_LEVELSCRIPT FABLE_RETAIL_CTHINGPHYSICAL_VSLOTS2 FABLE_RETAIL_CTHINGPHYSICAL_SELFROWS_HP_G1PP2_2 FABLE_RETAIL_CTHINGPHYSICAL_DEBUGDRAW_PASS24 FABLE_RETAIL_CTHINGPHYSICAL_VSLOTS	
+??_7CThingGroupDef@@6B@	01234f8c	CThingGroupDef	25	auto		header: no shared header
+??_7CThingHolySite@@6B@	012452dc	CThingHolySite	71	auto		header: engine/CThingHolySite.h lacks DrawPreparePrimitivesForRendering
+??_7CThingHolySiteDef@@6B@	012331fc	CThingHolySiteDef	25	auto	engine/CThingBaseDef.h engine/CThingHolySiteDef.h with FABLE_RETAIL_CTHINGHOLYSITEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGHOLYSITEDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThingManager@@6B@	01245c44	CThingManager	4	auto	engine/CClassFactory.h engine/CThingManager.h with FABLE_RETAIL_CCLASSFACTORY	
+??_7CThingMarker@@6B@	01245524	CThingMarker	71	auto		header: engine/CThingMarker.h lacks DrawGetEditDrawInfo, ModifyHealth
+??_7CThingMarkerDef@@6B@	01233264	CThingMarkerDef	25	auto	engine/CThingBaseDef.h engine/CThingMarkerDef.h with FABLE_RETAIL_CTHINGMARKERDEF_DEF_OVERRIDES FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThingMultiArrowShotDef@@6B@	01232bbc	CThingMultiArrowShotDef	25	auto	engine/CSubDefClassBase.h engine/CThingMultiArrowShotDef.h with FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION FABLE_RETAIL_CTHINGMULTIARROWSHOTDEF_DEF_VIRTUALS FABLE_RETAIL_CTHINGMULTIARROWSHOTDEF_RTTI_DECLS FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CThingObjectDef@@6B@	01234e94	CThingObjectDef	25	auto	engine/CThingBaseDef.h engine/CThingObjectDef.h with FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThingPhysicalSwitch@@6B@	01245644	CThingPhysicalSwitch	71	auto		header: engine/CThingPhysicalSwitch.h lacks Save, DrawGetEditDrawInfo
+??_7CThingPhysicalSwitchDef@@6B@	0123339c	CThingPhysicalSwitchDef	25	auto	engine/CThingBaseDef.h engine/CThingPhysicalSwitchDef.h with FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_COPY_DECLS FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThingPlayerCreature@@6B@	012457fc	CThingPlayerCreature	93	auto		header: engine/CThingPlayerCreature.h lacks SerialiseGameState, ConstructFromLevelScript, CopyGameState, OnCreate, PreOnKill, WorldUpdate, WorldUpdateBulletTime, DrawGetEditDrawInfo, DrawUpdate, DrawIsDisplayingInformation, DrawGetThingDisplayInformation, DrawPreparePrimitivesForRendering, OnCollision, IsAffectedByDamage, OnHit, SetActionForMelee, IsControlled, IsPlayerCharacter, GetMaxPushingSpeed, GetMaxWalkingSpeed, GetMaxJoggingSpeed, GetMaxRunningSpeed, GetMaxSprintingSpeed, GetMaxFlyingSpeed, GetMaxHoverSpeedSlow, GetMaxHoverSpeedMedium, GetMaxHoverSpeedFast, GetMaxAcceleration, IsToUnsheatheItemsAfterCutscenes, GetCurrentGraphic, FeelsGravity, GetControlledMovementType
+??_7CThingPointer@@6B@	01238c6c		1	hand		no PDB record of the class (?$CIntelligentPointer@VCThing@@)
+??_7CThingSwitchDef@@6B@	012332cc	CThingSwitchDef	25	auto		header: no shared header
+??_7CThingVillageDef@@6B@	01233334	CThingVillageDef	25	auto	engine/CThingBaseDef.h engine/CThingVillageDef.h with FABLE_RETAIL_CTHINGVILLAGEDEF_DEF_OVERRIDES FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_CTHINGBASEDEF FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24 FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS	
+??_7CThunderBattleDef@@6B@	01242d04	CThunderBattleDef	25	auto	engine/CThunderBattleDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTimeAppearanceFadeDef@@6B@	0123b7cc	CTimeAppearanceFadeDef	25	auto	engine/CSubDefClassBase.h engine/CTimeAppearanceFadeDef.h with FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTrapDef@@6B@	01243054	CTrapDef	25	auto	engine/CSubDefClassBase.h engine/CTrapDef.h with FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTrollBattleDef@@6B@	01242f0c	CTrollBattleDef	25	auto	engine/CTrollBattleDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CTROLLBATTLEDEF_MEMBERS	
+??_7CTrophyDef@@6B@	0123ac1c	CTrophyDef	25	auto	engine/CSubDefClassBase.h engine/CTrophyDef.h with FABLE_RETAIL_CTROPHYDEF FABLE_RETAIL_CTROPHYDEF_DEF_OVERRIDES FABLE_RETAIL_CTROPHYDEF_RTTI_DECLS FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CTypedListBase@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CUIInterface@@6B@	01246044	NUISystem::CUIInterface	3	auto	engine/NUISystem_CComponent.h with FABLE_RETAIL_NUISYSTEM_CUIINTERFACE_INLINE_DTOR	
+??_7CUnprovenBase_00c39d30@@6B@	012b5484		4	hand		no PDB record of the class (no RTTI)
+??_7CUnprovenBase_00c3a520@@6B@	012b54c4		4	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantAmbient@@6B@	012b3f10		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantBase@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVSConstantBump@@6B@	012b38f0		17	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantColour@@6B@	012b38a8		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantDirectional@@6B@	012b3f58		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantFog@@6B@	012b3860		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantMain@@6B@	012b3ec8		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantPointA@@6B@	012b3ac8		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantPointB@@6B@	012b3b10		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantShadow@@6B@	012b3ba8		18	hand		no PDB record of the class (no RTTI)
+??_7CVSConstantSpot@@6B@	012b3b58		18	hand		no PDB record of the class (no RTTI)
+??_7CVertexBufferBase@@6B@	0129ba08	CVertexBufferBase	5	auto	engine/CVertexBufferBase.h	
+??_7CVertexBufferWin32@@6B@	0129ba20	CVertexBufferWin32	5	auto	engine/CVertexBufferWin32.h with FABLE_RETAIL_CVERTEXBUFFERWIN32	
+??_7CVertexShader@@6B@	0129b3d0	CVertexShader	3	auto	engine/CVertexShader.h with FABLE_RETAIL_CVERTEXSHADER	
+??_7CVertexShaderConstantLayout@@6B@	0129a06c	CVertexShaderConstantLayout	2	auto	engine/CVertexShaderConstantLayout.h with FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT	
+??_7CVertexShaderConstantLayoutEmpty@@6B@	0129b9b0	CVertexShaderConstantLayoutEmpty	2	auto	engine/CVertexShaderConstantLayout.h engine/CVertexShaderConstantLayoutEmpty.h with FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT	
+??_7CVertexShaderConstructorView@@6B@	0129b3d0	CVertexShader	3	auto	engine/CVertexShader.h with FABLE_RETAIL_CVERTEXSHADER	
+??_7CVertexShaderNativeView@@6B@	0129b3d0	CVertexShader	3	auto	engine/CVertexShader.h with FABLE_RETAIL_CVERTEXSHADER	
+??_7CVertexShader_Retail@@6B@	0129b3d0	CVertexShader	3	auto	engine/CVertexShader.h with FABLE_RETAIL_CVERTEXSHADER	
+??_7CView3DBase@NDisplayView@@6B@	0125c7e0	NDisplayView::CView3DBase	5	auto		header: no shared header
+??_7CView3DThirdPerson@NDisplayView@@6B@	0125c7f8	NDisplayView::CView3DThirdPerson	5	auto		header: no shared header
+??_7CVillageDef@@6B@	01241ddc	CVillageDef	25	auto	engine/CSubDefClassBase.h engine/CVillageDef.h with FABLE_RETAIL_CDEFSTRINGTABLE FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CVillageMemberDef@@6B@	0123e854	CVillageMemberDef	25	auto	engine/CSubDefClassBase.h engine/CVillageMemberDef.h with FABLE_RETAIL_CVILLAGEMEMBERDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CVillageTaskPatrol@@6B@	0125a900	CVillageTaskPatrol	9	auto	engine/CBaseObject.h engine/CVillageTaskPatrol.h with FABLE_RETAIL_CVILLAGETASKPATROL FABLE_RETAIL_CVILLAGETASKPATROL_ASSIGNMENT_PASS33 FABLE_RETAIL_BASE_OBJECT	
+??_7CVillageTaskPickCrops@@6B@	0125a928	CVillageTaskPickCrops	9	auto	engine/CBaseObject.h engine/CVillageTaskPickCrops.h with FABLE_RETAIL_CVILLAGETASKPICKCROPS FABLE_RETAIL_CVILLAGETASKPICKCROPS_ASSIGNMENT_PASS33 FABLE_RETAIL_BASE_OBJECT	
+??_7CVillageTaskTorch@@6B@	0125a8ac	CVillageTaskTorch	10	auto		header: engine/CVillageTaskTorch.h lacks IsAnyCreatureAssignedToTask
+??_7CVillagerInteractionsDef@@6B@	01233f24	CVillagerInteractionsDef	25	auto	engine/CVillagerInteractionsDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CVILLAGERINTERACTIONSDEF_DEF_OVERRIDES FABLE_RETAIL_CDEFSTRINGTABLE	
+??_7CVisitorBase_00c19d90@@6B@	012b260c		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b1aa8@@6B@	012b1aa8		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b1b40@@6B@	012b1b40		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b1c40@@6B@	012b1c40		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b1c40_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b1c90@@6B@	012b1c90		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b1c98@@6B@	012b1c98		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b1c98_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b2238@@6B@	012b2238		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b2350@@6B@	012b2350		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b2350_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b23a0@@6B@	012b23a0		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b23a0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b23f0@@6B@	012b23f0		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b23f0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b2560@@6B@	012b2560		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b2560_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b2828@@6B@	012b2828		3	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b2834@@6B@	012b2834		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b28d8@@6B@	012b28d8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b28d8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b29b0@@6B@	012b29b0		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b29b0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b2db0@@6B@	012b2db0		15	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b2f98@@6B@	012b2f98		8	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3224@@6B@	012b3224		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b32a0@@6B@	012b32a0		7	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3420@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3498@@6B@	012b3498		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3498_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b34bc@@6B@	012b34bc		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b34bc_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b34e0@@6B@	012b34e0		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b34e0_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3504@@6B@	012b3504		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3504_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3528@@6B@	012b3528		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3528_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b354c@@6B@	012b354c		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b354c_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3570@@6B@	012b3570		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3570_Base@@6B@	012b3420		9	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3804@@6B@	012b3804		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b380c@@6B@	012b380c		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3860@@6B@	012b3860		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3860_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b38a8@@6B@	012b38a8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b38a8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b38f0@@6B@	012b38f0		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b38f0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3ac8@@6B@	012b3ac8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3ac8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3b10@@6B@	012b3b10		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3b10_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3b58@@6B@	012b3b58		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3b58_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3ba8@@6B@	012b3ba8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3ba8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3ec8@@6B@	012b3ec8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3ec8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3f10@@6B@	012b3f10		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3f10_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b3f58@@6B@	012b3f58		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b3f58_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4148@@6B@	012b4148		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4150@@6B@	012b4150		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4158@@6B@	012b4158		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4268@@6B@	012b4268		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4268_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b42b0@@6B@	012b42b0		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b42b0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b42f8@@6B@	012b42f8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b42f8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4460@@6B@	012b4460		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4460_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b44a8@@6B@	012b44a8		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b44b8@@6B@	012b44a8		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b44b8@@6B@	012b44b8		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b44c0@@6B@	012b44a8		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b44c0@@6B@	012b44c0		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4510@@6B@	012b4510		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4510_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b45e8@@6B@	012b45e8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b45e8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b463c@@6B@	012b463c		8	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b465c@@6B@	012b465c		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b46b8@@6B@	012b46b8		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b46b8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4964@@6B@	012b4964		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b496c@@6B@	012b496c		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4974@@6B@	012b4974		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4b48@@6B@	012b4b48		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4b48_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4b90@@6B@	012b4b90		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4b90_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4bd8@@6B@	012b4bd8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4bd8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4c20@@6B@	012b4c20		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4cc0@@6B@	012b4cc0		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4cc0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b4e00@@6B@	012b4e00		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4f38@@6B@	012b4f38		5	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4f4c@@6B@	012b4f4c		5	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4f60@@6B@	012b4f60		5	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4f74@@6B@	012b4f74		4	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b4f9c@@6B@	012b4f9c		4	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b50c4@@6B@	012b50c4		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b50e4@@6B@	012b50c4		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b50e4@@6B@	012b50e4		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b5180@@6B@	012b5180		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b5180_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b51d0@@6B@	012b4160		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b51d0@@6B@	012b51d0		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b51f0@@6B@	012b51f0		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b51f0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b527c@@6B@	012b527c		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b528c@@6B@	012b528c		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b5328@@6B@	012b5328		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b5328_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b5578@@6B@	012b5578		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b5578_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b5650@@6B@	012b5650		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b5650_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b5860@@6B@	012b5860		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7bac@@6B@	012b7bac		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7ca0@@6B@	012b7ca0		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7ca0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b7ce8@@6B@	012b7ce8		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7ce8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b7df8@@6B@	012b7df8		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7df8_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b7e40@@6B@	012b7e40		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7e48@@6B@	012b7e48		2	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7f88@@6B@	012b7f88		18	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7f88_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b7fd0@@6B@	012b7fd0		17	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b7fd0_Base@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7CVtable_012b8e20@@6B@	012b8e20		10	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b8ed4@@6B@	012b8ed4		10	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012b9174@@6B@	012b9174		10	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012bf014@@6B@	012bf014		6	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012bf1dc@@6B@	012bf1dc		6	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012bf6bc@@6B@	012bf6bc		8	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012c3224@@6B@	012c3224		7	hand		no PDB record of the class (no RTTI)
+??_7CVtable_012fb778@@6B@	012fb778		25	hand		no PDB record of the class (no RTTI)
+??_7CWADBank@@6B@	012442dc	CWADBank	20	auto	engine/CBankFileAsync.h engine/CWADBank.h with FABLE_RETAIL_WAD_ADD_FILE_PASS24 FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33 FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS	
+??_7CWADFile@@6B@	0129cf8c	CWADFile	16	auto	engine/CWADFile.h with FABLE_RETAIL_CWADFILE	
+??_7CWADFile_00c347b0@@6B@	012b4f9c		4	hand		no PDB record of the class (no RTTI)
+??_7CWallMountEffectsDef@@6B@	0123d74c	CWallMountEffectsDef	25	auto		header: no shared header
+??_7CWaspQueenBattleDef@@6B@	01242dd4	CWaspQueenBattleDef	25	auto	engine/CWaspQueenBattleDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CWeaponDef@@6B@	0124291c	CWeaponDef	25	auto	engine/CSubDefClassBase.h engine/CWeaponDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CWhisperBattleDef@@6B@	01242d6c	CWhisperBattleDef	25	auto	engine/CWhisperBattleDef.h with FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CWHISPERBATTLEDEF_DEF_VIRTUALS	
+??_7CWifeDef@@6B@	0123a69c	CWifeDef	25	auto	engine/CSubDefClassBase.h engine/CWifeDef.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CWillResponseDef@@6B@	0123e324	CWillResponseDef	25	auto	engine/CSubDefClassBase.h engine/CWillResponseDef.h with FABLE_RETAIL_CWILLRESPONSEDEF_VIRTUAL_MODEL FABLE_RETAIL_DEF_CLASS_BASE	
+??_7CWorld@@6BCBaseClassNonCopyable@@@	012390f0	CWorld	14	auto	engine/CWorld.h with FABLE_RETAIL_CWORLD	
+??_7CWorld@@6BCIDrawWorld@@@	012390dc		4	hand		no PDB record of the class (CWorld at offset 4)
+??_7CWorldMap@@6BCBaseClassNonCopyable@@@	01244aec	CWorldMap	31	auto	engine/CWorldMap.h with FABLE_RETAIL_CWORLDMAP	
+??_7CWorldMap@@6BCIDrawWorldMap@@@	01244ab4		12	hand		no PDB record of the class (CWorldMap at offset 4)
+??_7CXMVPlayer@@6B@	0129b3bc	CXMVPlayer	3	auto		header: no shared header
+??_7CZTargetNew@NCameraModes@@6B@	0127754c	NCameraModes::CZTargetNew	25	auto		header: engine/NCameraModes_CZTargetNew.h lacks Update, GetModeType, IsUseRightStickLookAround, IsShortenOnOcclusion, IsAvoidLandscape, IsFinished, GetDefaultFOV, GetDefaultRollAngle, GetDefaultObservedPositionZOffset, OnInit, OnDie, UpdateCoordSystem
+??_7PKCDefaultFileManager@@6B@	012b30e4		2	hand		no PDB record of the class (no RTTI)
+??_7PKCDeferredBank@@6B@	012b29f8		18	hand		no PDB record of the class (no RTTI)
+??_7PKCFileManager@@6B@	012b2fb8		2	hand		no PDB record of the class (no RTTI)
+??_7PKCTRAllocator_00c18b20@@6B@	012b2f60		2	hand		no PDB record of the class (no RTTI)
+??_7PKCTRRedblackTree_00c18b20@@6B@	012b2f0c		15	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012354d0	CIVCountedPointeeBase	2	auto	engine/CIVCountedPointeeBase.h with FABLE_RETAIL_DEF_CLASS_BASE	
+??_7T@@6B@	0129d264	LHA::CAllocator	3	auto		header: no shared header
+??_7T@@6B@	012b1aa0		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b1ab0	CTypedListBase	5	auto		header: no shared header
+??_7T@@6B@	012b2238		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b260c		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b2834		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b2db0		15	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b2fb8		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b4150		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b4160		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b44a8		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b465c		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b4964		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b496c		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b4974		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b4e00		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b4f38		5	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b50c4		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012b527c		2	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	012beffc		6	hand		no PDB record of the class (no RTTI)
+??_7T@@6B@	01301cd4	CDynamicObjectHeapBase	2	auto	engine/CDynamicObjectHeap.h	

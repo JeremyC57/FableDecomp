@@ -1,0 +1,474 @@
+group	method	file_or_row	old	new	retail_address	evidence	closes
+C	auto_text	rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionSpeakAISpeechToTarget_009812c0.cpp			0x009812C0	compiled: proven, copy differs, with respell own function: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z ; 0x00980BD0: ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ3@Z -> ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ3@Z	2
+C	auto_text	rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_CEventVillagerInteraction_00982320.cpp			0x00982320	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp			0x009825C0	compiled: proven, with respell own function: ??1CEvent_009825c0@@QAE@XZ -> ??1CEvent_009825c0@@UAE@XZ	1
+C	auto_text	rebuild/src/compiled/00/98/CCreatureActionMagicBlast_CCreatureActionMagicBlast_009826d0.cpp			0x009826D0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_HeroTitleAtHeroUpdate_009857d0.cpp			0x009857D0	compiled: proven, copy differs, with respell 0x009812C0: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	2
+C	auto_text	rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_HeroTitleToSelfUpdate_009859a0.cpp			0x009859A0	compiled: proven, copy differs, with respell 0x009812C0: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	2
+C	auto_text	rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp			0x00987D10	compiled: proven, with respell own function: ??_GCShaderBase@@UAEPAXI@Z -> ??_GCShaderBase@@MAEPAXI@Z (PDB)	1
+C	auto_text	rebuild/src/compiled/00/98/CPixelShader_CPixelShader_00987e20.cpp			0x00987E20	compiled: proven, with respell own function: ??1CPixelShader@@QAE@XZ -> ??1CPixelShader@@UAE@XZ	2
+C	auto_text	rebuild/src/compiled/00/98/CShaderRenderManager_CreatePixelShader_0098a9a0.cpp			0x0098A9A0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp			0x0098ABF0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/98/CPixelShader_scalardeletingdestructor_0098c3d0.cpp			0x0098C3D0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/98/CVertexShaderConstantLayout_CVertexShaderConstantLayout_0098d490.cpp			0x0098D490	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994400.cpp			0x00994400	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp			0x00994430	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994700.cpp			0x00994700	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp			0x00994780	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00994930.cpp			0x00994930	several bases of CMemoryDataInputStream	0
+C	hand	rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995ee0.cpp			0x00995EE0	local base CMemoryDataInputStreamBase of CMemoryDataInputStream is not a base in retail (CDataInputStream CDataStream CBaseClassNonCopyable CBaseClass)	0
+C	hand	rebuild/src/compiled/00/99/CMemoryDataInputStream_CMemoryDataInputStream_00995f50.cpp			0x00995F50	several bases of CMemoryDataInputStream	0
+C	auto_text	rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00996990.cpp			0x00996990	compiled: proven, copy differs, with respell own function: ??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z -> ??0CCompressedMemoryDataInputStream@@QAE@PBXJJ@Z	2
+C	auto_text	rebuild/src/compiled/00/99/CNamedDataStream_CNamedDataStream_00996d80.cpp			0x00996D80	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CFileDataOutputStream_scalardeletingdestructor_00996f30.cpp			0x00996F30	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/99/CFileDataInputStream_scalardeletingdestructor_009971a0.cpp			0x009971A0	compile: (46) : error C2259: 'CFileDataInputStream' : cannot instantiate abstract class	0
+C	auto_text	rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a310.cpp			0x0099A310	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a380.cpp			0x0099A380	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp			0x0099A390	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a430.cpp			0x0099A430	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a490.cpp			0x0099A490	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp			0x0099A4D0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/99/CDiskFileWin32_CDiskFileWin32_0099ad80.cpp			0x0099AD80	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/99/CDiskFileWin32_CDiskFileWin32_0099adc0.cpp			0x0099ADC0	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/99/CDiskFileWin32_Clone_0099ae00.cpp			0x0099AE00	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9a/CFontBank_scalardeletingdestructor_009a0b30.cpp			0x009A0B30	the row makes the abstract class CFontBank with new	0
+C	auto_text	rebuild/src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp			0x009A1090	compiled: proven, with respell 0x013BDA50: ?streamingFontBankList@?A0xfbd564e7@@3PAPAVCStreamingFontBank@@A -> ?streamingFontBankList@?A0x04c593df@@3PAPAVCStreamingFontBank@@A	1
+C	auto_text	rebuild/src/compiled/00/9a/CFontBank_CFontBank_009a4140.cpp			0x009A4140	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp			0x009A5800	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp			0x009A7440	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9a/CBankFileManager_CreateRetailBank_009a7720.cpp			0x009A7720	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/9a/CDefinitionManager_CreateSymbolsFromPathList_009aef60.cpp			0x009AEF60	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9a/CDefinitionManager_DoCompilePathList_009af480.cpp			0x009AF480	needs base CAFile	0
+C	B	rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp			0x009B02E0	in a plan of B	0
+C	auto_text	rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp			0x009B0470	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/9b/CXMVPlayer_CXMVPlayer_009bdb00.cpp			0x009BDB00	needs base CThreadedFileCallback	0
+C	auto_text	rebuild/src/compiled/00/9b/CVertexShader_CVertexShader_009be1e0.cpp			0x009BE1E0	compiled: proven, with respell own function: ??1CVertexShader@@QAE@XZ -> ??1CVertexShader@@UAE@XZ	2
+C	auto_text	rebuild/src/compiled/00/9c/CVertexShader_scalardeletingdestructor_009c1ae0.cpp			0x009C1AE0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/9c/CRenderManager2D_CRenderManager2D_009c2fd0.cpp			0x009C2FD0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp			0x009C6F40	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/9c/CCompressorZlib_CCompressorZlib_009c7060.cpp			0x009C7060	the class CACompressor is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp			0x009C8250	the row uses CResource::SetResourceSize, which the header names otherwise	0
+C	hand	rebuild/src/compiled/00/9c/NGameTextCDataBank_CDataBank_009c85a0.cpp			0x009C85A0	several bases of CDataBank	0
+C	hand	rebuild/src/compiled/00/9c/NGameTextCDataBank_CDataBank_009c87c0.cpp			0x009C87C0	several bases of CDataBank	0
+C	hand	rebuild/src/compiled/00/9c/NGameTextCDataBank_vectordeletingdestructor_009cb730.cpp			0x009CB730	several bases of CDataBank	0
+C	hand	rebuild/src/compiled/00/9c/CBankFile_GetLastModifiedTime_009cbc50.cpp			0x009CBC50	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp			0x009CC9F0	needs base CAFile	0
+C	auto_text	rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp			0x009CD480	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/9c/CBankFile_WriteRecoveryFile_009cdf50.cpp			0x009CDF50	bytes differ from retail	0
+C	auto_text	rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp			0x009CE180	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/9c/CBankFile_BeginUpdateEntries_009ce8d0.cpp			0x009CE8D0	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9d/CBankFile_OpenFileReadOnly_009d1090.cpp			0x009D1090	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9d/CBankFile_OpenFileReadWrite_009d1160.cpp			0x009D1160	needs base CAFile	0
+C	auto_text	rebuild/src/compiled/00/9d/CDefStringTable_SaveTable_009d4ce0.cpp			0x009D4CE0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9d/CMovableResource_ScalarDeletingDestructor_009d5110.cpp			0x009D5110	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9d/CFailedAllocationHandler_ScalarDeletingDestructor_009d5140.cpp			0x009D5140	compiled: proven 	1
+C	B	rebuild/src/compiled/00/9d/CBankFileAsync_GetAsyncEntry_009d58d0.cpp			0x009D58D0	local base CBase of CBankFileAsyncEntry is not a base in retail (CBaseClassNonCopyable CBaseClass)	0
+C	auto_text	rebuild/src/compiled/00/9d/CBankFileAsync_CBankFileAsync_009d5f80.cpp			0x009D5F80	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9d/CBankFileAsync_CBankFileAsync_009d6490.cpp			0x009D6490	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9e/CVertexShaderConstantLayoutEmpty_CVertexShaderConstantLayoutEmpty_009e1690.cpp			0x009E1690	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/9e/CVertexBufferBase_CVertexBufferBase_009e27e0.cpp			0x009E27E0	compiled: proven, copy differs 	1
+C	B	rebuild/src/compiled/00/9e/CFontManager_CFontManager_009e2e30.cpp			0x009E2E30	local base CBaseObject of CVertexBufferBase is not a base in retail (CBaseClassNonCopyable CBaseClass)	0
+C	auto_text	rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp			0x009E43B0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp			0x009E4420	compiled: proven, with respell own function: ??1CJoystick@@QAE@XZ -> ??1CJoystick@@UAE@XZ	1
+C	auto_text	rebuild/src/compiled/00/9e/CMemoryFile_DumpToFile_009e9330.cpp			0x009E9330	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/9e/CMemoryFile_Open_009e94a0.cpp			0x009E94A0	needs base CAFile	0
+C	auto_text	rebuild/src/compiled/00/9e/CMemoryFile_CMemoryFile_009e97b0.cpp			0x009E97B0	compiled: proven 	1
+C	B	rebuild/src/compiled/00/9e/CMemoryFile_CMemoryFile_009e99c0.cpp			0x009E99C0	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9e/CConsole_RunScript_009ec890.cpp			0x009EC890	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9e/CConsole_Initialise_009ed190.cpp			0x009ED190	compile: (294) : error C2259: 'CConsoleCommand<T>' : cannot instantiate abstract class | (296) : error C2259: 'CConsoleCommand<T>' : cannot instantiate abstract class | (298) : error C2259: 'CConsoleCommand<T>' : cannot instantiate abstract class | (	0
+C	hand	rebuild/src/compiled/00/9e/global_Consval_009edfe0.cpp			0x009EDFE0	CGenericVar is in the wrong scope (FableCons_009edfe0)	0
+C	hand	rebuild/src/compiled/00/9f/CInputManager_CInputManager_009f5c80.cpp			0x009F5C80	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/9f/CInputManager_StreamInputsFromFile_009f5e10.cpp			0x009F5E10	needs base CAFile	0
+C	auto_text	rebuild/src/compiled/00/9f/CResource_CResource_009fbec0.cpp			0x009FBEC0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc570.cpp			0x009FC570	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc5c0.cpp			0x009FC5C0	compiled: proven, copy differs, with respell own function: ??1CResourceList@@QAE@XZ -> ??1CResourceList@@UAE@XZ	4
+C	auto_text	rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc5f0.cpp			0x009FC5F0	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/9f/CResourceList_scalardeletingdestructor_009fc700.cpp			0x009FC700	compiled: proven 	4
+C	hand	rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0.cpp			0x009FE6C0	the class CFrameData is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/9f/CManagedTextureOwner_CManagedTextureOwner_009ffb50.cpp			0x009FFB50	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_CHandleBasedMemoryPool_00a02d20.cpp			0x00A02D20	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_CHandleBasedMemoryPool_00a02db0.cpp			0x00A02DB0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_scalardeletingdestructor_00a03aa0.cpp			0x00A03AA0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a0/CSystemFont_CSystemFont_00a0a8f0.cpp			0x00A0A8F0	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/a0/CSystemFont_scalardeletingdestructor_00a0a920.cpp			0x00A0A920	the class CInitBaseClass is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/a0/CRenderManagerCore_CRenderManagerCore_00a0afe0.cpp			0x00A0AFE0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a0/CRenderManagerCore_scalardeletingdestructor_00a0b590.cpp			0x00A0B590	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp			0x00A0B9A0	compile: (70) : error C3861: 'Unload_00a0b6c0': identifier not found, even with argument-dependent lookup | (72) : error C2039: 'Unload_00a0b6c0' : is not a member of 'CSoundBankLH' | (73) : error C2365: 'Unload_00a0b6c0' : redefinition; previous def	0
+C	B	rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp			0x00A0BAC0	CBaseClass is in the wrong scope (N_0099a2f0)	0
+C	auto_text	rebuild/src/compiled/00/a0/CASoundBank_CASoundBank_00a0bd00.cpp			0x00A0BD00	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp			0x00A0BD80	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp			0x00A0BDF0	??_7CSoundBankLH@@6B@: slot 4 ?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z, retail 0x00A0BA20 ?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z	0
+C	hand	rebuild/src/compiled/00/a0/CAInputProcess_CAInputProcess_00a0d290.cpp			0x00A0D290	local base CInputProcessOwner of CAInputProcess is not a base in retail (CBaseClassNonCopyable CBaseClass)	0
+C	auto_text	rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp			0x00A14B40	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/a1/CNavigatorManager_CNavigatorManager_00a15670.cpp			0x00A15670	target at +0x6: ??0CClassFactory@@QAE@J@Z, retail 0x00A373B0 (landed: ??0CNavigatorBase_00a373b0@@QAE@J@Z)	0
+C	auto_text	rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp			0x00A175A0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a1/CNavigatorFlyer_Create_00a18f70.cpp			0x00A18F70	bytes differ from retail	0
+C	auto_text	rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp			0x00A19C00	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp			0x00A1CA70	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp			0x00A1CB40	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp			0x00A24430	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470.cpp			0x00A24470	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp			0x00A24A80	outer class C3DMeshInfo is already in the row	0
+C	hand	rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoading_00a256f0.cpp			0x00A256F0	outer class C3DMeshInfo is already in the row	0
+C	auto_text	rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp			0x00A26860	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp			0x00A27030	CBankFile is in the wrong scope (N_009d5f80)	0
+C	auto_text	rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27350.cpp			0x00A27350	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a2/CPhysicsMeshInfoCMeshData_CMeshData_00a2aa80.cpp			0x00A2AA80	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp			0x00A2B690	needs base CIVCountedPointeeBase CResource	0
+C	auto_text	rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a2d5f0.cpp			0x00A2D5F0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp			0x00A2F190	compiled: proven, with respell own function: ??1C3DMeshStats@@QAE@XZ -> ??1C3DMeshStats@@UAE@XZ	2
+C	hand	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f210.cpp			0x00A2F210	needs base CMovableResource	0
+C	hand	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f270.cpp			0x00A2F270	needs base CMovableResource	0
+C	B	rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp			0x00A37360	in a plan of B	0
+C	auto_text	rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp			0x00A38080	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a3/CCRCSymbolMap_SaveBinary_00a382e0.cpp			0x00A382E0	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/a3/CCRCSymbolMap_LoadFromFile_00a39010.cpp			0x00A39010	needs base CAFile	0
+C	auto_text	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp			0x00A39B40	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b70.cpp			0x00A39B70	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a3/CWADFile_Clone_00a39c80.cpp			0x00A39C80	compile: (54) : error C2511: 'CWADFile *CWADFile::Open(void)' : overloaded member function not found in 'CWADFile'	0
+C	auto_text	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp			0x00A39D80	compiled: proven, with respell 0x00A39CC0: ?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z -> ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	1
+C	auto_text	rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3ae70.cpp			0x00A3AE70	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp			0x00A3AEA0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp			0x00A3BE70	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp			0x00A3C260	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cb90.cpp			0x00A3CB90	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp			0x00A3CBE0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/STL_uninitializedcopy_00a3cc30.cpp			0x00A3CC30	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a3d060.cpp			0x00A3D060	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a3d190.cpp			0x00A3D190	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d330.cpp			0x00A3D330	compiled: proven, copy differs 	1
+C	B	rebuild/src/compiled/00/a3/STLvector_pushback_00a3d380.cpp			0x00A3D380	in a plan of B	0
+C	auto_text	rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d460.cpp			0x00A3D460	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp			0x00A3D570	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp			0x00A3E290	compiled: proven, with respell own function: ??_GCAllocator@@UAEPAXI@Z -> ??_GCAllocator@LHA@@UAEPAXI@Z (PDB)	1
+C	hand	rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp			0x00A3EDE0	PDB has no function for slot 1,2,4,5,7,8,9,10,11,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51	0
+C	auto_text	rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ef00.cpp			0x00A3EF00	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp			0x00A3F9C0	compiled: proven, with respell own function: ??_GCAllocator@@UAEPAXI@Z -> ??_GCAllocator@LHA@@UAEPAXI@Z	1
+C	auto_text	rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp			0x00A3F9E0	compiled: proven, with respell own function: ??_GCAllocator@@UAEPAXI@Z -> ??_GCAllocator@LHA@@UAEPAXI@Z	1
+C	hand	rebuild/src/compiled/00/a4/CSoundManagerLH_scalardeletingdestructor_00a41a50.cpp			0x00A41A50	needs base CASoundManager	0
+C	hand	rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp			0x00A42B80	CBankFile is in the wrong scope (N_009d5f80)	0
+C	auto_text	rebuild/src/compiled/00/a4/CLipSyncDataBankEntryCData_CData_00a43580.cpp			0x00A43580	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp			0x00A445D0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44620.cpp			0x00A44620	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp			0x00A44740	local base CBase of CASuspendableProcess is not a base in retail (CASuspendableProcess CBaseClassNonCopyable CBaseClass)	0
+C	hand	rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_scalardeletingdestructor_00a44a40.cpp			0x00A44A40	needs base CASuspendableProcess	0
+C	hand	rebuild/src/compiled/00/a4/CNavigatorBase_CNavigatorBase_00a47110.cpp			0x00A47110	compile: (67) : error C2661: 'CClass::CClass' : no overloaded function takes 3 arguments	0
+C	auto_text	rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb00.cpp			0x00A4EB00	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb50.cpp			0x00A4EB50	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a5/C3DAnimationStats_scalardeletingdestructor_00a555a0.cpp			0x00A555A0	needs base CBaseObject	0
+C	hand	rebuild/src/compiled/00/a5/CCachedFile_Open_00a5b260.cpp			0x00A5B260	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/a5/CCachedFile_CCachedFile_00a5b590.cpp			0x00A5B590	needs base CAFile	0
+C	hand	rebuild/src/compiled/00/a5/CCachedFile_Clone_00a5b710.cpp			0x00A5B710	compile: (102) : error C2511: 'CAFile *CCachedFile::Open(void) const' : overloaded member function not found in 'CCachedFile'	0
+C	auto_text	rebuild/src/compiled/00/a5/CCachedFile_CCachedFile_00a5b760.cpp			0x00A5B760	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp			0x00A5C670	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp			0x00A5C6E0	compiled: proven, with respell own function: ??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ -> ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ	2
+C	auto_text	rebuild/src/compiled/00/a5/CSimpleMemoryPool_SetMemoryPool_00a5c7e0.cpp			0x00A5C7E0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp			0x00A5C890	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp			0x00A5C9B0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/a5/CShaderResource_GetVertexShader_00a5d510.cpp			0x00A5D510	compiled: proven, copy differs 	2
+C	B	rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d620.cpp			0x00A5D620	in a plan of B	0
+C	auto_text	rebuild/src/compiled/00/a5/CPixelShader_CPixelShader_00a5ecb0.cpp			0x00A5ECB0	compiled: proven, copy differs 	2
+C	hand	rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f290.cpp			0x00A5F290	CBankFile is in the wrong scope (N_009d5f80)	0
+C	auto_text	rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f3a0.cpp			0x00A5F3A0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a5/CStreamingFontDataBank_scalardeletingdestructor_00a5fa30.cpp			0x00A5FA30	needs base CBankFile CBankFileAsync	0
+C	auto_text	rebuild/src/compiled/00/a6/CChecksumCacheFile_Save_00a60aa0.cpp			0x00A60AA0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CShaderDataBank_CShaderDataBank_00a62020.cpp			0x00A62020	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/a6/CShaderDataBank_CShaderDataBank_00a620d0.cpp			0x00A620D0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CShaderDataBank_scalardeletingdestructor_00a62860.cpp			0x00A62860	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a62fb0.cpp			0x00A62FB0	needs base CShaderBase	0
+C	auto_text	rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp			0x00A63020	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a6/CFontDataBank_CFontDataBank_00a63630.cpp			0x00A63630	compile: (27) : error C2143: syntax error : missing ',' before '<' | (32) : error C2143: syntax error : missing ',' before '<' | (34) : error C2143: syntax error : missing ',' before '<' | (35) : error C2143: syntax error : missing ',' before '<' | (	0
+C	auto_text	rebuild/src/compiled/00/a6/CFontDataBank_CFontDataBank_00a63680.cpp			0x00A63680	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CFontDataBank_scalardeletingdestructor_00a63b30.cpp			0x00A63B30	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp			0x00A65690	needs base CMemoryAllocatorBase	0
+C	auto_text	rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp			0x00A65930	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/a6/CMemoryAllocatorBase_CMemoryAllocatorBase_00a65ad0.cpp			0x00A65AD0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp			0x00A66600	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CManagedTextureData_CManagedTextureData_00a69980.cpp			0x00A69980	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CPreallocTexturePool_CPreallocTexturePool_00a6a330.cpp			0x00A6A330	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a6/CTextureManager_CTextureManager_00a6a360.cpp			0x00A6A360	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/a6/CPreallocTexturePool_Initialise_00a6a540.cpp			0x00A6A540	bytes differ from retail	0
+C	auto_text	rebuild/src/compiled/00/a6/CManagedTextureData_CManagedTextureData_00a6b5b0.cpp			0x00A6B5B0	compiled: proven 	1
+C	B	rebuild/src/compiled/00/a6/CPreallocTexturePool_scalardeletingdestructor_00a6bfc0.cpp			0x00A6BFC0	in a plan of B	0
+C	auto_text	rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp			0x00A6D550	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752d0.cpp			0x00A752D0	needs base CMovableResource	0
+C	auto_text	rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp			0x00A752F0	compiled: proven, with respell own function: ??1CContainmentVolume@@QAE@XZ -> ??1CContainmentVolume@@UAE@XZ	2
+C	auto_text	rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a75c20.cpp			0x00A75C20	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a7/CANavQuadTreeNode_CANavQuadTreeNode_00a76370.cpp			0x00A76370	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp			0x00A76580	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a768c0.cpp			0x00A768C0	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp			0x00A76900	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a76a80.cpp			0x00A76A80	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/a7/CNavNavigableLeafNode_CNavNavigableLeafNode_00a772d0.cpp			0x00A772D0	compile: (48) : error C2143: syntax error : missing ';' before '<' | (48) : error C2433: 'CANavQuadTreeNode::CSmallVector' : 'virtual' not permitted on data declarations | (48) : error C2238: unexpected token(s) preceding ';' | (49) : error C2143: sy	0
+C	hand	rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930.cpp			0x00A79930	the class CANavQuadTreeNode is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp			0x00A79A30	the class CNavSwitchableLeafNode is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/a8/CNavNavigableLeafNode_scalardeletingdestructor_00a80340.cpp			0x00A80340	needs base CANavQuadTreeNode	0
+C	hand	rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp			0x00A84EE0	needs base CANavQuadTreeNode CNavNavigableLeafNode	0
+C	auto_text	rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00.cpp			0x00A84F00	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_ScalarDeletingDestructor_00a85f90.cpp			0x00A85F90	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_Create_00a86cd0.cpp			0x00A86CD0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/a8/CPhysicsFacesSegmentLeaf_CPhysicsFacesSegmentLeaf_00a87140.cpp			0x00A87140	compiled: proven, copy differs, with respell own function: ??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ -> ??1CPhysicsFacesSegmentLeaf@@MAE@XZ	2
+C	hand	rebuild/src/compiled/00/a8/CSBAgents_CSBAgents_00a873c0.cpp			0x00A873C0	needs base CSB	0
+C	hand	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp			0x00A89190	needs base header C3DMeshStats: engine/C3DMeshStats.h lacks RelocateData	0
+C	auto_text	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp			0x00A895F0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp			0x00A8D700	needs base CMovableResource	0
+C	hand	rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp			0x00A90700	needs base CMovableResource	0
+C	auto_text	rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp			0x00A90790	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp			0x00A97850	compiled: proven, with respell own function: ??1CCountedBufferPair_00a97850@@QAE@XZ -> ??1CCountedBufferPair_00a97850@@UAE@XZ	1
+C	auto_text	rebuild/src/compiled/00/a9/C3DAnimationManager_AddLipSyncAnimation_00a9f0d0.cpp			0x00A9F0D0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/aa/CASoundEmitter_CASoundEmitter_00aab980.cpp			0x00AAB980	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24	0
+C	hand	rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac4f0.cpp			0x00AAC4F0	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24	0
+C	hand	rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp			0x00AAC530	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24	0
+C	hand	rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp			0x00AAC580	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24	0
+C	hand	rebuild/src/compiled/00/aa/CSoundEmitterLH_scalardeletingdestructor_00aacea0.cpp			0x00AACEA0	PDB has no function for slot 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24	0
+C	hand	rebuild/src/compiled/00/aa/CASoundReceiver_CASoundReceiver_00aacf40.cpp			0x00AACF40	PDB has no function for slot 1,2,3,4	0
+C	hand	rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp			0x00AAD020	PDB has no function for slot 1,2,3,4	0
+C	auto_text	rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5320.cpp			0x00AB5320	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp			0x00AB5D00	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ab/CMouseDX_scalardeletingdestructor_00ab5fa0.cpp			0x00AB5FA0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab5fc0.cpp			0x00AB5FC0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp			0x00AB64E0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ab/CKeyboardDX_scalardeletingdestructor_00ab6a50.cpp			0x00AB6A50	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/ab/CJoystickDX_CJoystickDX_00ab6a90.cpp			0x00AB6A90	the class CJoystickDX is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/ab/CJoystickDX_CJoystickDX_00ab7850.cpp			0x00AB7850	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/ab/CJoystickDX_scalardeletingdestructor_00ab7950.cpp			0x00AB7950	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/ab/CStaticFontBank_CStaticFontBank_00ab7a70.cpp			0x00AB7A70	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_CFilenames_00abef60.cpp			0x00ABEF60	local base CCountedBase of CFilenames is not a base in retail (CIVCountedPointeeBase)	0
+C	hand	rebuild/src/compiled/00/ab/C3DMeshMaterialCFilenames_scalardeletingdestructor_00abf0c0.cpp			0x00ABF0C0	own function gone: ??_GCNamedPointee_00abf0c0@@QAEPAXI@Z	0
+C	auto_text	rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp			0x00ABF100	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/ac/CIndexBuffer_CIndexBuffer_00ac1ec0.cpp			0x00AC1EC0	needs base CMovableResource	0
+C	hand	rebuild/src/compiled/00/ac/CIndexBuffer_CIndexBuffer_00ac2010.cpp			0x00AC2010	needs base CMovableResource	0
+C	auto_text	rebuild/src/compiled/00/ac/CIndexBuffer_scalardeletingdestructor_00ac2070.cpp			0x00AC2070	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0.cpp			0x00AC6AE0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ac/C3DOptimisedMeshBase_C3DOptimisedMeshBase_00aced20.cpp			0x00ACED20	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp			0x00AD88C0	compile: (26) : error C2259: 'C3DOptimisedMeshBase' : cannot instantiate abstract class	0
+C	auto_text	rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp			0x00ADD0E0	compiled: proven, with respell own function: ??_GCFile@@UAEPAXI@Z -> ??_GCFile@LHA@@UAEPAXI@Z (PDB)	1
+C	auto_text	rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp			0x00ADD1F0	compiled: proven, with respell own function: ??1CLHFile@@QAE@XZ -> ??1CLHFile@@UAE@XZ	2
+C	auto_text	rebuild/src/compiled/00/ad/CLHFile_scalardeletingdestructor_00add5f0.cpp			0x00ADD5F0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp			0x00AE0600	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp			0x00AE0630	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp			0x00AE3550	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp			0x00AE3670	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp			0x00AE6070	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_GenerateHeaderFile_00ae8680.cpp			0x00AE8680	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterManager_DumpInfo_00aeac90.cpp			0x00AEAC90	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp			0x00AF0380	preprocessor lines inside the class CParticleEmitter	0
+C	hand	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp			0x00AF1480	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp			0x00AF1600	CBankFile is in the wrong scope (N_009d6490)	0
+C	hand	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1670.cpp			0x00AF1670	CBankFile is in the wrong scope (N_009d5f80)	0
+C	auto_text	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp			0x00AF19A0	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp			0x00AF2160	CBankFile is in the wrong scope (N_009d6490)	0
+C	hand	rebuild/src/compiled/00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330.cpp			0x00AF2330	no PDB class for the table at 0129f3e4	0
+C	hand	rebuild/src/compiled/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620.cpp			0x00AF2620	needs base NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>	0
+C	hand	rebuild/src/compiled/00/af/CDynamicObjectHeap1562100_CDynamicObjectHeap_00af87c0.cpp			0x00AF87C0	no PDB class for the table at 0129f644	0
+C	hand	rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_CPSCSingleSprite_00b09360.cpp			0x00B09360	needs base header NParticleEngine::CPSCSplineBase: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header	0
+C	hand	rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp			0x00B0A060	local base CParticleUpdateParamCallback of CPSCBase is not a base in retail (CParticleUpdateParamCallback<unsigned long,unsigned long> CBaseClassNonCopyable CBaseClass)	0
+C	auto_text	rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp			0x00B0C9C0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0ca90.cpp			0x00B0CA90	the class CPSCUpdateNormal is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_scalardeletingdestructor_00b0f990.cpp			0x00B0F990	the class CPSCUpdateNormal is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp			0x00B103F0	the class CPSCEmitterGeneric is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_CPSCOrbit_00b16eb0.cpp			0x00B16EB0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp			0x00B18020	local base CBase of CPSCBase is not a base in retail (CPSCBase CParticleUpdateParamCallback<unsigned long,unsigned long> CBaseClassNonCopyable CBaseClass)	0
+C	hand	rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp			0x00B1A640	needs base header NParticleEngine::CPSCBase: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header	0
+C	hand	rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp			0x00B1B350	needs base header NParticleEngine::CPSCSplineBase: NParticleEngine::CParticleUpdateParamCallback<unsigned long,unsigned long>: no shared header	0
+C	hand	rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b21530.cpp			0x00B21530	local base CBase of CPSCBase is not a base in retail (CPSCBase CParticleUpdateParamCallback<unsigned long,unsigned long> CBaseClassNonCopyable CBaseClass)	0
+C	hand	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CopyIntermediateBank_00b2c8e0.cpp			0x00B2C8E0	needs base CAFile	0
+C	auto_text	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp			0x00B2D1B0	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp			0x00B2D9F0	the class CManagedTextureOwner is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp			0x00B2F5D0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetVisibilityRatios_00b320a0.cpp			0x00B320A0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/b3/CEngineSceneEnumeratorResetVisibilityRatio_CEngineSceneEnumeratorResetVisibilityRatio_00b36c00.cpp			0x00B36C00	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp			0x00B38590	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp			0x00B39F30	several bases of CEnginePrimitiveAttachmentManager	0
+C	auto_text	rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_CEngineInternalAttachedPrimitive_00b3acf0.cpp			0x00B3ACF0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp			0x00B3ECC0	local base CBankFile_Retail of CStaticMapBankFile is not a base in retail (CBankFileAsync CBankFile CBaseClassNonCopyable CBaseClass)	0
+C	auto_text	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp			0x00B423F0	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b42e70.cpp			0x00B42E70	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b4/CEngineLightingManager_CreateInternalPrimitive_00b44eb0.cpp			0x00B44EB0	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition	0
+C	auto_text	rebuild/src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp			0x00B492C0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp			0x00B49320	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/b4/CShaderDirectionalLight_CShaderDirectionalLight_00b49950.cpp			0x00B49950	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_CEnginePrimitiveRenderer2D_00b4ac10.cpp			0x00B4AC10	the class CEnginePrimitiveManager2DParticleGroup is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b513b0.cpp			0x00B513B0	bytes differ from retail	0
+C	auto_text	rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp			0x00B52250	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/b5/CIndexBuffer_CIndexBuffer_00b564e0.cpp			0x00B564E0	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59b60.cpp			0x00B59B60	local base CEngineBaseGenerator of CEngineLocalDetailGenerator is not a base in retail (CEngineComponent)	0
+C	auto_text	rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_CEngineLocalDetailGenerator_00b59be0.cpp			0x00B59BE0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp			0x00B5A090	needs base CEngineComponent	0
+C	auto_text	rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp			0x00B5A0D0	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/b5/CEngineScreenEffectRadialBlurRenderer_CEngineScreenEffectRadialBlurRenderer_00b5c050.cpp			0x00B5C050	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/b5/CEngineScreenEffectGlowRenderer_CEngineScreenEffectGlowRenderer_00b5ee80.cpp			0x00B5EE80	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp			0x00B621A0	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6b700.cpp			0x00B6B700	needs base CShaderBase	0
+C	hand	rebuild/src/compiled/00/b6/global_UninitCopyCVertexShader00b6bab0_00b6bab0.cpp			0x00B6BAB0	needs base CShaderBase	0
+C	hand	rebuild/src/compiled/00/b6/STL_uninitializedfilln_00b6bb10.cpp			0x00B6BB10	needs base CShaderBase	0
+C	auto_text	rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp			0x00B6C120	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/b6/stdvector_Mfillinsert_00b6c5d0.cpp			0x00B6C5D0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp			0x00B6CBD0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp			0x00B80660	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp			0x00B80900	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp			0x00B81AD0	compiled: proven, copy differs 	2
+C	B	rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60.cpp			0x00B81E60	needs base CEngineSimulationBase	0
+C	hand	rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp			0x00B81EA0	compile: (20) : error C2555: 'CEngineClothSimulationStaticMesh::CalcAndSetRunState': overriding virtual function return type differs and is not covariant from 'CEngineSimulationBase::CalcAndSetRunState'	0
+C	hand	rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp			0x00B81ED0	compile: (28) : error C2555: 'CEngineClothSimulationAnimatedMesh::CalcAndSetRunState': overriding virtual function return type differs and is not covariant from 'CEngineSimulationBase::CalcAndSetRunState'	0
+C	hand	rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b81f00.cpp			0x00B81F00	compile: (30) : error C2555: 'CEngineClothSimulationAnimatedMesh::CalcAndSetRunState': overriding virtual function return type differs and is not covariant from 'CEngineSimulationBase::CalcAndSetRunState'	0
+C	B	rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030.cpp			0x00B84030	needs base CEngineSimulationBase	0
+C	auto_text	rebuild/src/compiled/00/b8/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00b84070.cpp			0x00B84070	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_scalardeletingdestructor_00b84120.cpp			0x00B84120	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_scalardeletingdestructor_00b84190.cpp			0x00B84190	bytes differ from retail	0
+C	auto_text	rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp			0x00B870A0	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b898d0.cpp			0x00B898D0	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp			0x00B8B630	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp			0x00B8C790	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp			0x00B8C7C0	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/b8/CEngineEnvironment_CEngineEnvironment_00b8cee0.cpp			0x00B8CEE0	local base CEnvironmentBase of CEngineEnvironment is not a base in retail (CEngineComponent)	0
+C	auto_text	rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp			0x00B8D780	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8da80.cpp			0x00B8DA80	compiled: proven 	6
+C	hand	rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_CEngineInternalPrimitiveBase_00b8ff00.cpp			0x00B8FF00	needs base CIVCountedPointeeBase	0
+C	auto_text	rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b90270.cpp			0x00B90270	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b999f0.cpp			0x00B999F0	compiled: proven 	4
+C	hand	rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp			0x00B99D90	local base CEnginePrimitiveGroupManager of CEnginePrimitiveManagerRepeatedStaticMeshes is not a base in retail (CEnginePrimitiveManagerMeshBase CEnginePrimitiveManagerOcclusionBase CEnginePrimitiveManager CEnginePrimitiveRenderUtil CBaseClassNonCopya	0
+C	hand	rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CreatePrimitive_00b9ab30.cpp			0x00B9AB30	local base CEngineInternalPrimitiveOcclusionNative of CEngineInternalPrimitiveRepeatedStaticMesh is not a base in retail (CEngineInternalPrimitiveOcclusionBase CEngineInternalPrimitiveBase CEnginePersistentPrimitiveBase CIVCountedPointeeBase)	0
+C	hand	rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0.cpp			0x00B9C6D0	needs base CEnginePrimitiveManager CEnginePrimitiveManagerOcclusionBase	0
+C	hand	rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_CreateInternalPrimitive_00b9e8c0.cpp			0x00B9E8C0	local base CEngineInternalPrimitiveStaticMeshBase of CEngineInternalPrimitive2DStaticMesh is not a base in retail (CEngineInternalPrimitiveStaticMesh CEngineInternalPrimitiveMeshBase CEngineInternalPrimitiveOcclusionBase CEngineInternalPrimitiveBase 	0
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp			0x00BA0FC0	the class CEngineInternalPrimitiveOcclusionBase is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DStaticMeshes_CEnginePrimitiveManager2DStaticMeshes_00ba1ac0.cpp			0x00BA1AC0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CreateInternalPrimitive_00ba7820.cpp			0x00BA7820	local base CEngineInternalPrimitiveStaticMeshBase of CEngineInternalPrimitiveStaticMesh is not a base in retail (CEngineInternalPrimitiveMeshBase CEngineInternalPrimitiveOcclusionBase CEngineInternalPrimitiveBase CEnginePersistentPrimitiveBase CIVCou	0
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_CEnginePrimitiveManagerStaticMeshesBase_00ba8c70.cpp			0x00BA8C70	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreateInternalPrimitive_00baa820.cpp			0x00BAA820	needs base CEngineInternalPrimitiveOcclusionBase	0
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp			0x00BABA70	the class CEngineInternalPrimitiveRepeatedZSprite is not in the row (shared header or template)	0
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp			0x00BABB50	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babe60.cpp			0x00BABE60	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_scalardeletingdestructor_00bac970.cpp			0x00BAC970	needs base CEnginePrimitiveManager CEnginePrimitiveManagerOcclusionBase	0
+C	hand	rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_CEngineInternalPrimitiveOcclusionGroup_00bacc00.cpp			0x00BACC00	compile: (20) : error C2990: 'CIVCountedPointer' : non-template class has already been defined as a template class | (31) : error C2955: 'CIVCountedPointer' : use of class template requires template argument list | (31) : error C2079: 'CEngineInterna	0
+C	hand	rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp			0x00BACD50	needs base CEngineInternalPrimitiveBase CIVCountedPointeeBase	0
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManager_CEnginePrimitiveManager_00bacdb0.cpp			0x00BACDB0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp			0x00BACF70	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CreateInternalPrimitive_00bacf90.cpp			0x00BACF90	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition	0
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CreateInternalPrimitive_00bacfd0.cpp			0x00BACFD0	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/ba/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bad040.cpp			0x00BAD040	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManager2DSprites_CEnginePrimitiveManager2DSprites_00bb1900.cpp			0x00BB1900	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/bb/CParticleSimulationRenderData_CParticleSimulationRenderData_00bb1db0.cpp			0x00BB1DB0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_CEngineParticleSimulationRenderData_00bb63a0.cpp			0x00BB63A0	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp			0x00BB6520	bytes differ from retail	0
+C	auto_text	rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb6730.cpp			0x00BB6730	compiled: proven 	4
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerWeatherMask_CreateInternalPrimitive_00bb6a50.cpp			0x00BB6A50	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb6e00.cpp			0x00BB6E00	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CreateInternalPrimitive_00bb8690.cpp			0x00BB8690	compile: (50) : error C2653: 'std' : is not a class or namespace name | (50) : error C2061: syntax error : identifier 'map' | (60) : error C2653: 'std' : is not a class or namespace name | (60) : error C2061: syntax error : identifier 'map'	0
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CEnginePrimitiveManagerParticleDecalGroup_00bb99a0.cpp			0x00BB99A0	compiled: proven 	6
+C	auto_text	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleGroup_CEngineInternalPrimitiveParticleGroup_00bba140.cpp			0x00BBA140	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CreateInternalPrimitive_00bba440.cpp			0x00BBA440	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bba480.cpp			0x00BBA480	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_CEnginePrimitiveManagerDecal_00bbbbc0.cpp			0x00BBBBC0	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CEnginePrimitiveManagerParticleGroup_00bbbf40.cpp			0x00BBBF40	the class CEnginePrimitiveManagerParticleGroup is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_CreateInternalPrimitive_00bbceb0.cpp			0x00BBCEB0	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition	0
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CreateInternalPrimitive_00bbea70.cpp			0x00BBEA70	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp			0x00BBEAF0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbf1c0.cpp			0x00BBF1C0	the class CShaderBase is not in the row (shared header or template)	0
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CreateInternalPrimitive_00bc1420.cpp			0x00BC1420	compile: (50) : error C2653: 'std' : is not a class or namespace name | (50) : error C2061: syntax error : identifier 'map' | (60) : error C2653: 'std' : is not a class or namespace name | (60) : error C2061: syntax error : identifier 'map'	0
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_CEnginePrimitiveManagerParticleSpriteGroup_00bc2280.cpp			0x00BC2280	compiled: proven 	6
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CreateInternalPrimitive_00bc3410.cpp			0x00BC3410	compiled: proven, copy differs 	3
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc34d0.cpp			0x00BC34D0	local base CEnginePrimitiveGroupManager of CEnginePrimitiveManagerParticleMeshGroup is not a base in retail (CEnginePrimitiveManagerMeshBase CEnginePrimitiveManagerOcclusionBase CEnginePrimitiveManager CEnginePrimitiveRenderUtil CBaseClassNonCopyable	0
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_scalardeletingdestructor_00bc3c00.cpp			0x00BC3C00	needs base CEnginePrimitiveManager CEnginePrimitiveManagerOcclusionBase	0
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_CEnginePrimitiveManagerParticleMeshGroup_00bc3c20.cpp			0x00BC3C20	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CreateInternalPrimitive_00bc4cd0.cpp			0x00BC4CD0	compile: (50) : error C2653: 'std' : is not a class or namespace name | (50) : error C2061: syntax error : identifier 'map' | (60) : error C2653: 'std' : is not a class or namespace name | (60) : error C2061: syntax error : identifier 'map'	0
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc4d90.cpp			0x00BC4D90	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleLineGroup_CEnginePrimitiveManagerParticleLineGroup_00bc5420.cpp			0x00BC5420	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CreateInternalPrimitive_00bc5b70.cpp			0x00BC5B70	compile: (64) : error C2248: 'CEngineInternalPrimitiveBase::PostRenderEnable' : cannot access private member declared in class 'CEngineInternalPrimitiveBase'	0
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveGroupManager_CreateInternalPrimitive_00bc64f0.cpp			0x00BC64F0	compile: (55) : error C2248: 'CEngineInternalPrimitiveBase::PostRenderEnable' : cannot access private member declared in class 'CEngineInternalPrimitiveBase'	0
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CreateInternalPrimitive_00bc68b0.cpp			0x00BC68B0	compiled: proven, copy differs 	2
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CEnginePrimitiveManagerText_00bc6b50.cpp			0x00BC6B50	compile: (46) : error C2061: syntax error : identifier 'ERenderPassType' | (48) : error C2146: syntax error : missing ';' before identifier 'RenderPrimitive' | (48) : error C2433: 'CEnginePrimitiveManager::ERendered' : 'virtual' not permitted on data	0
+C	auto_text	rebuild/src/compiled/00/bc/CEngineInternalPrimitive2DText_CEngineInternalPrimitive2DText_00bc7a00.cpp			0x00BC7A00	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bc/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00bc7ab0.cpp			0x00BC7AB0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CreateInternalPrimitive_00bc7e50.cpp			0x00BC7E50	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerLines_CEnginePrimitiveManagerLines_00bc9a00.cpp			0x00BC9A00	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp			0x00BCA770	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CreateInternalPrimitive_00bca8b0.cpp			0x00BCA8B0	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition	0
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcbea0_CEnginePrimitiveManagerTrailsBase00bcbea0_00bcbea0.cpp			0x00BCBEA0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CEnginePrimitiveManagerSpriteTrails_00bcc5f0.cpp			0x00BCC5F0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CreateInternalPrimitive_00bcd600.cpp			0x00BCD600	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerTrailsBase00bcd7c0_CEnginePrimitiveManagerTrailsBase00bcd7c0_00bcd7c0.cpp			0x00BCD7C0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_CEngineInternalPrimitiveWeaponTrail_00bcde40.cpp			0x00BCDE40	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CreateInternalPrimitive_00bcdf50.cpp			0x00BCDF50	needs base CEngineInternalPrimitiveSprite	0
+C	hand	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerLines_00bce070.cpp			0x00BCE070	local base CEnginePrimitiveGroupManager of CEnginePrimitiveManagerFlareSprites is not a base in retail (CEnginePrimitiveManagerSprites CEnginePrimitiveManager CEnginePrimitiveRenderUtil CBaseClassNonCopyable CBaseClass)	0
+C	auto_text	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerFlareSprites_CEnginePrimitiveManagerFlareSprites_00bce160.cpp			0x00BCE160	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshes_CEnginePrimitiveManagerAnimatedMeshes_00bd1ef0.cpp			0x00BD1EF0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CEnginePrimitiveManager2DAnimatedMeshes_00bd1f30.cpp			0x00BD1F30	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_CreateInternalPrimitive_00bd6b90.cpp			0x00BD6B90	needs base CEngineInternalPrimitiveOcclusionBase	0
+C	hand	rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CreateInternalPrimitive_00bd6df0.cpp			0x00BD6DF0	needs base CEngineInternalPrimitiveOcclusionBase	0
+C	auto_text	rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp			0x00BD7EF0	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd9250.cpp			0x00BD9250	needs base header CEngineInternalPrimitiveMeshBase: engine/CEngineInternalPrimitiveMeshBase.h lacks CollectStats, GetFadeDistance, SetMeshEffect	0
+C	hand	rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp			0x00BD92E0	needs base CEngineInternalPrimitiveOcclusionBase	0
+C	hand	rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DAnimatedMesh_CEngineInternalPrimitive2DAnimatedMesh_00bd94e0.cpp			0x00BD94E0	needs base CEngineInternalPrimitiveOcclusionBase	0
+C	hand	rebuild/src/compiled/00/bd/CEngineInternalPrimitive2DMorphedAnimatedMesh_CEngineInternalPrimitive2DMorphedAnimatedMesh_00bd9710.cpp			0x00BD9710	the row uses CEngineInternalPrimitiveBase::_body, which the header names otherwise	0
+C	hand	rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMeshFromFile_CEngineInternalPrimitiveAnimatedMeshFromFile_00bd9830.cpp			0x00BD9830	needs base CEngineInternalPrimitiveOcclusionBase	0
+C	hand	rebuild/src/compiled/00/bd/CEngineInternalPrimitiveMorphedAnimatedMesh_CEngineInternalPrimitiveMorphedAnimatedMesh_00bd9940.cpp			0x00BD9940	the row uses CEngineInternalPrimitiveBase::_body, which the header names otherwise	0
+C	auto_text	rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_CEngineLandscapeMemoryManager_00bd9ed0.cpp			0x00BD9ED0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp			0x00BDAFF0	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/bd/CEngineVSConstantLayoutRepeatedMesh_CEngineVSConstantLayoutRepeatedMesh_00bdb080.cpp			0x00BDB080	CVertexShaderConstantLayout is in the wrong scope (N_00bdbb70)	0
+C	auto_text	rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLightsBones_CEngineVSConstantLayoutLightsBones_00bdb260.cpp			0x00BDB260	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp			0x00BDB400	CVertexShaderConstantLayout is in the wrong scope (N_00bdbb70)	0
+C	auto_text	rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp			0x00BDD210	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp			0x00BDD2F0	needs base CMovableResource	0
+C	hand	rebuild/src/compiled/00/bd/CEngineLandscapePatch_vectordeletingdestructor_00bdd3e0.cpp			0x00BDD3E0	needs base CMovableResource	0
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp			0x00BDDDA0	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_CObjectCacheGroupCollection_00bdde80.cpp			0x00BDDE80	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CQuadTreeElement_00bddfb0.cpp			0x00BDDFB0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp			0x00BDE860	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp			0x00BDF720	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp			0x00BDF9B0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_scalardeletingdestructor_00bdf9e0.cpp			0x00BDF9E0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/bd/CLocalDetailPrimitiveMesh_CLocalDetailPrimitiveMesh_00bdfb50.cpp			0x00BDFB50	compiled: proven 	3
+C	hand	rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_CreateInternalPrimitive_00be1a00.cpp			0x00BE1A00	compile: (93) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition	0
+C	hand	rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_CEngineInternalPrimitive2DViewport_00be21f0.cpp			0x00BE21F0	compile: (83) : error C2248: 'CEngineInternalPrimitiveBase::PostRenderEnable' : cannot access private member declared in class 'CEngineInternalPrimitiveBase'	0
+C	auto_text	rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp			0x00BE25F0	compiled: proven 	4
+C	auto_text	rebuild/src/compiled/00/be/CLocalDetailObjectCollectionType_CLocalDetailObjectCollectionType_00be26c0.cpp			0x00BE26C0	compiled: proven, copy differs 	1
+C	hand	rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_CLandscapeBackgroundPatch_00be5e70.cpp			0x00BE5E70	needs base CMovableResource	0
+C	auto_text	rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_CLandscapeBackgroundPatch_00be5fa0.cpp			0x00BE5FA0	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_scalardeletingdestructor_00be8e60.cpp			0x00BE8E60	compile: (51) : error C2061: syntax error : identifier 'LANDSCAPE_EDGE_STRIP_SIDE' | (106) : error C2061: syntax error : identifier 'LANDSCAPE_EDGE_STRIP_SIDE'	0
+C	auto_text	rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp			0x00BEBC30	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp			0x00BEBC50	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60.cpp			0x00BEDB60	no PDB class for the table at 012b3420	0
+C	hand	rebuild/src/compiled/00/be/std_sortheap_00bee990.cpp			0x00BEE990	no PDB class for the table at 012b3420	0
+C	auto_text	rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp			0x00BF3250	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a10.cpp			0x00BF3A10	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp			0x00BF3A40	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp			0x00BF5D30	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf6e20.cpp			0x00BF6E20	local base CLandscapeBackgroundNodeBase of CLandscapeBackgroundTreeNode is not a base in retail (CEngineLandscapeFreeableResource CMovableResource)	0
+C	auto_text	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf73a0.cpp			0x00BF73A0	compiled: proven, copy differs, with respell own function: ??1CLandscapeBackgroundTreeNode@@QAE@XZ -> ??1CLandscapeBackgroundTreeNode@@UAE@XZ	2
+C	auto_text	rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp			0x00BF8C80	compiled: proven, copy differs 	2
+C	auto_text	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp			0x00BF8CE0	compiled: proven 	2
+C	hand	rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_scalardeletingdestructor_00bf8d10.cpp			0x00BF8D10	own function gone: ??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z	0
+C	auto_text	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_CLocalDetailPrimitiveRepeatedMesh_00bfaa80.cpp			0x00BFAA80	compiled: proven 	2
+C	auto_text	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp			0x00BFAC70	compiled: proven 	3
+C	auto_text	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveRepeatedMesh_scalardeletingdestructor_00bfbc50.cpp			0x00BFBC50	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_scalardeletingdestructor_00bfbd80.cpp			0x00BFBD80	compile: (51) : error C2061: syntax error : identifier 'LANDSCAPE_EDGE_STRIP_SIDE'	0
+C	hand	rebuild/src/compiled/00/cd/CPersistContext_TransferVectorbool_00cdcf80.cpp			0x00CDCF80	no PDB class for the table at 012c2edc	0
+C	hand	rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_Init_00d167c0.cpp			0x00D167C0	no PDB class for the table at 012ca5e0	0
+C	hand	rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Init_00d16bb0.cpp			0x00D16BB0	no PDB class for the table at 012ca5e0	0
+C	hand	rebuild/src/compiled/00/d3/global_ConstructDefWithByteVector00d34ec0_00d34ec0.cpp			0x00D34EC0	no PDB class for the table at 012ccc50	0
+C	hand	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Main_00d7f460.cpp			0x00D7F460	bytes differ from retail	0
+C	hand	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_CSP_UndeadTrigger_00def6a0.cpp			0x00DEF6A0	no PDB class for the table at 012c3224	0
+C	hand	rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_Init_00e38f80.cpp			0x00E38F80	no PDB class for the table at 012e37bc	0
+C	hand	rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistSheriffGuard_CMurderTwistSheriffGuard_00eb2000.cpp			0x00EB2000	no PDB class for the table at 012c3224	0
+C	auto_text	rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Guard_Main_00f051d0.cpp			0x00F051D0	compiled: proven, copy differs 	1
+C	auto_text	rebuild/src/compiled/00/f2/CUnprovenDef00f25cb0_scalardeletingdestructor_00f25cb0.cpp			0x00F25CB0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/f2/CArenaWaveDef_Copy_00f25f50.cpp			0x00F25F50	no PDB class for the table at 012fb2f0	0
+C	auto_text	rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_resize_00f280a0.cpp			0x00F280A0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Resize_00f28550.cpp			0x00F28550	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f2/stdvectorCHeroSoulsWaveDef_resize_00f28810.cpp			0x00F28810	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Resize_00f28d90.cpp			0x00F28D90	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/f2/CRegionScriptDef_CRegionScriptDef_00f29c10.cpp			0x00F29C10	compile: (50) : error C2143: syntax error : missing ';' before '<' | (50) : error C2433: 'CDefClassBase::CVectorMap' : 'virtual' not permitted on data declarations | (50) : error C2501: 'CDefClassBase::CVectorMap' : missing storage-class or type spec	0
+C	hand	rebuild/src/compiled/00/f2/CRegionScriptDef_GetSizeofClass_00f29c50.cpp			0x00F29C50	compile: (44) : error C2143: syntax error : missing ';' before '<' | (44) : error C2433: 'CDefClassBase::CVectorMap' : 'virtual' not permitted on data declarations | (44) : error C2501: 'CDefClassBase::CVectorMap' : missing storage-class or type spec	0
+C	hand	rebuild/src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29d00.cpp			0x00F29D00	no PDB class for the table at 012fb6e0	0
+C	hand	rebuild/src/compiled/00/f2/CCutsceneDef_scalardeletingdestructor_00f29da0.cpp			0x00F29DA0	no PDB class for the table at 012fb6e0	0
+C	hand	rebuild/src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29dc0.cpp			0x00F29DC0	no PDB class for the table at 012fb6e0	0
+C	hand	rebuild/src/compiled/00/f2/CFeatDef_CFeatDef_00f2d270.cpp			0x00F2D270	no PDB class for the table at 012fb778	0
+C	auto_text	rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp			0x00F342B0	compiled: proven 	1
+C	hand	rebuild/src/compiled/00/f3/CVtable012fb778_CVtable012fb778_00f344c0.cpp			0x00F344C0	no PDB class for the table at 012fb778	0
+C	auto_text	rebuild/src/compiled/00/f3/stdvectorCArenaRoundDef_resize_00f34bf0.cpp			0x00F34BF0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Resize_00f35170.cpp			0x00F35170	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f3/stdvectorCHeroSoulsRoundDef_resize_00f353f0.cpp			0x00F353F0	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Resize_00f35970.cpp			0x00F35970	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp			0x00F36C60	compiled: proven 	1
+C	auto_text	rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp			0x00F36C90	compiled: proven, with respell own function: ??1T@@QAE@XZ -> ??1CDynamicObjectHeapBase@@UAE@XZ	1

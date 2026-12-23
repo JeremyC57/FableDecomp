@@ -1,0 +1,2560 @@
+--- a/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044c29c.cpp
++++ b/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044c29c.cpp
+@@ -2,17 +2,19 @@
+ // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CHeroMarriageDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase_0044c0c0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C29C, length 70 bytes.
+ // Shape: `this` in esi, the vtable store between the base call and the first string, `mov eax,esi`.
+-class CSubDefClassBase { public:                        // the def base (its constructor @ 0x0044C0C0 is labelled "CShoveHaPennyRegionDef", propagated)
+-    virtual void v00();
+-    CSubDefClassBase();
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
+ class CCharString { public:
+     void* m_pStringData;
+     CCharString();                                 // 0x0099E4B0
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x0044F7FE for size
+ class CHeroMarriageDef : public CSubDefClassBase { public:      // vtable 0x01232074
+-    unsigned char _pad04[0x78];
++    unsigned char _pad04[0x57];
+     CCharString   m_string7c;                      // +0x7c
+     unsigned char _pad80[0x24];
+     CCharString   m_stringa4;                      // +0xa4
+@@ -21,9 +23,16 @@
+     CCharString   m_stringb8;                      // +0xb8
+     unsigned char _padbc[8];
+     CCharString   m_stringc4;                      // +0xc4
+-    virtual void v00();
++public:
++    virtual ~CHeroMarriageDef();                                                               // slot 0  0x0044F7FE
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452398
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045390C
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C2E2
++public:
++    
+     CHeroMarriageDef();
+ };
++#pragma optimize("",on)
+ 
+ CHeroMarriageDef::CHeroMarriageDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/44/CTattooDef_CTattooDef_0044c3aa.cpp
++++ b/rebuild/src/compiled/00/44/CTattooDef_CTattooDef_0044c3aa.cpp
+@@ -12,15 +12,20 @@
+     void* PStringData;
+ };
+ enum ECompositeBlendType { };                           // enumerators not needed here
+-class CSubDefClassBase {                                            // retail 0x28 bytes (members not touched here)
+-public:
+-    CSubDefClassBase();                                             // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _body[0x28 - 4];
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
+ class CTattooDef : public CSubDefClassBase {
+ public:
++    // slot 0: the implicit destructor, 0x0044FA51
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004529AE
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00453D41
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C3D4
++public:
+     CTattooDef();
++    unsigned char _pad_0x25[0x3];   // the base ends at 0x25
+     CCharString                               TattooName;                          // +0x28
+     long                                      TextureLayer;                        // +0x2C
+     long                                      ReplacingTextureIndex;               // +0x30
+--- a/rebuild/src/compiled/00/44/CCombatAbilityAttackBase_CCombatAbilityAttackBase_0044c503.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityAttackBase_CCombatAbilityAttackBase_0044c503.cpp
+@@ -15,12 +15,10 @@
+ // at +0x28 -- the same model as the landed scalar deleting destructor 0x0044FCD7.
+ // Shape: size-optimised module (`push dword ptr [esp+8]` pass-through): `#pragma optimize("s", on)`. Base call,
+ // the argument push, the member's `lea`, the vtable store, then the member constructor.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
+ #pragma optimize("s", on)
+-class CSubDefClassBase { public:                // the def-class base subobject (0x28 bytes: CResource .. CDefClassBase)
+-    virtual void v00();
+-    unsigned char _body[0x24];                 // +0x04 .. +0x28
+-    CSubDefClassBase();                  // 0x0044C0C0
+-};
++class CPersistContext;
+ 
+ class CCombatAbilityData { public:                    // vtable 0x01232484, 0x18 bytes
+     virtual void v00();
+@@ -40,8 +38,13 @@
+ 
+ enum ECombatAbilityInterfaceType;
+ class CCombatAbilityAttackBase : public CSubDefClassBase { public:   // vtable 0x012324D4
++    unsigned char _pad_0x25[0x3];   // the base ends at 0x25
+     CCombatAbilityMeleeAttackData CombatAbility;              // +0x28
+-    virtual void v00();
++public:
++    virtual ~CCombatAbilityAttackBase() { }                                                       // slot 0  0x0044FCD7
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452B14
++public:
++    
+     CCombatAbilityAttackBase(ECombatAbilityInterfaceType interfaceType);
+ };
+ 
+--- a/rebuild/src/compiled/00/44/CCombatAbilityBlockCounterAttackDef_scalardeletingdestructor_0044fd16.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityBlockCounterAttackDef_scalardeletingdestructor_0044fd16.cpp
+@@ -12,23 +12,46 @@
+ #pragma optimize("s", on)
+ #include <new>
+ class CResourceList;
+-class CResource {
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CCombatAbilityData;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CMemoryDataInputStream;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++enum ECombatAbilityDataType;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {
+ public:
+     virtual ~CDefPointeeBase() {}
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo; 
++public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+ public:
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+@@ -40,6 +63,11 @@
+ class CCombatAbilityData {
+ public:
+     virtual ~CCombatAbilityData() {}
++    virtual void TransferBinaryIn(CMemoryDataInputStream &, CCombatAbilityData &);             // slot 1  0x0044FADC
++    virtual void TransferBinaryOut(CDataOutputStream &, const CCombatAbilityData &) const;     // slot 2  0x0044C41E
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C45B
++public:
++    
+     long  PercentageChance;                              // +0x04
+     float SecondsDuration;                               // +0x08
+     float SecondsToWaitBeforeRepeat;                     // +0x0c
+@@ -48,13 +76,23 @@
+ };
+ class CCombatAbilityMeleeAttackData : public CCombatAbilityData {
+ public:
++    // slot 0: the implicit destructor, 0x0044FC80
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C4A0
++public:
+     unsigned char _rest[0x8];                        // +0x18
+ };
+ class CCombatAbilityAttackBase : public CDefClassBase {
+ public:
++    // slot 0: the implicit destructor, 0x0044FCD7
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452B14
++public:
+     CCombatAbilityMeleeAttackData CombatAbility;          // +0x28
+ };
+ class CCombatAbilityBlockCounterAttackDef : public CCombatAbilityAttackBase {
++public:
++    // slot 0: the implicit destructor, 0x0044FD16
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00454AB2
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C549
+ };
+ void ConstructCCombatAbilityBlockCounterAttackDef(void* p)          // emission helper, not a retail function: the vtable (and its ??_G) is emitted
+ {
+--- a/rebuild/src/compiled/00/44/CCombatAbilityFlourishCounterAttackDef_scalardeletingdestructor_0044fd55.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityFlourishCounterAttackDef_scalardeletingdestructor_0044fd55.cpp
+@@ -12,23 +12,46 @@
+ #pragma optimize("s", on)
+ #include <new>
+ class CResourceList;
+-class CResource {
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CCombatAbilityData;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CMemoryDataInputStream;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++enum ECombatAbilityDataType;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {
+ public:
+     virtual ~CDefPointeeBase() {}
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo; 
++public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+ public:
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+@@ -40,6 +63,11 @@
+ class CCombatAbilityData {
+ public:
+     virtual ~CCombatAbilityData() {}
++    virtual void TransferBinaryIn(CMemoryDataInputStream &, CCombatAbilityData &);             // slot 1  0x0044FADC
++    virtual void TransferBinaryOut(CDataOutputStream &, const CCombatAbilityData &) const;     // slot 2  0x0044C41E
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C45B
++public:
++    
+     long  PercentageChance;                              // +0x04
+     float SecondsDuration;                               // +0x08
+     float SecondsToWaitBeforeRepeat;                     // +0x0c
+@@ -48,13 +76,23 @@
+ };
+ class CCombatAbilityMeleeAttackData : public CCombatAbilityData {
+ public:
++    // slot 0: the implicit destructor, 0x0044FC80
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C4A0
++public:
+     unsigned char _rest[0x8];                        // +0x18
+ };
+ class CCombatAbilityAttackBase : public CDefClassBase {
+ public:
++    // slot 0: the implicit destructor, 0x0044FCD7
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452B14
++public:
+     CCombatAbilityMeleeAttackData CombatAbility;          // +0x28
+ };
+ class CCombatAbilityFlourishCounterAttackDef : public CCombatAbilityAttackBase {
++public:
++    // slot 0: the implicit destructor, 0x0044FD55
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00453ED2
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C561
+ };
+ void ConstructCCombatAbilityFlourishCounterAttackDef(void* p)          // emission helper, not a retail function: the vtable (and its ??_G) is emitted
+ {
+--- a/rebuild/src/compiled/00/44/CCombatAbilityGetHitCounterAttackDef_scalardeletingdestructor_0044fd94.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityGetHitCounterAttackDef_scalardeletingdestructor_0044fd94.cpp
+@@ -12,23 +12,46 @@
+ #pragma optimize("s", on)
+ #include <new>
+ class CResourceList;
+-class CResource {
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CCombatAbilityData;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CMemoryDataInputStream;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++enum ECombatAbilityDataType;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {
+ public:
+     virtual ~CDefPointeeBase() {}
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo; 
++public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+ public:
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+@@ -40,6 +63,11 @@
+ class CCombatAbilityData {
+ public:
+     virtual ~CCombatAbilityData() {}
++    virtual void TransferBinaryIn(CMemoryDataInputStream &, CCombatAbilityData &);             // slot 1  0x0044FADC
++    virtual void TransferBinaryOut(CDataOutputStream &, const CCombatAbilityData &) const;     // slot 2  0x0044C41E
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C45B
++public:
++    
+     long  PercentageChance;                              // +0x04
+     float SecondsDuration;                               // +0x08
+     float SecondsToWaitBeforeRepeat;                     // +0x0c
+@@ -48,13 +76,23 @@
+ };
+ class CCombatAbilityMeleeAttackData : public CCombatAbilityData {
+ public:
++    // slot 0: the implicit destructor, 0x0044FC80
++    virtual ECombatAbilityDataType GetCombatAbilityDataType() const;                           // slot 3  0x0044C4A0
++public:
+     unsigned char _rest[0x8];                        // +0x18
+ };
+ class CCombatAbilityAttackBase : public CDefClassBase {
+ public:
++    // slot 0: the implicit destructor, 0x0044FCD7
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452B14
++public:
+     CCombatAbilityMeleeAttackData CombatAbility;          // +0x28
+ };
+ class CCombatAbilityGetHitCounterAttackDef : public CCombatAbilityAttackBase {
++public:
++    // slot 0: the implicit destructor, 0x0044FD94
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00453F3F
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C579
+ };
+ void ConstructCCombatAbilityGetHitCounterAttackDef(void* p)          // emission helper, not a retail function: the vtable (and its ??_G) is emitted
+ {
+--- a/rebuild/src/compiled/00/44/CCombatAbilityUseProjectileWeaponDef_scalardeletingdestructor_0044fe12.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityUseProjectileWeaponDef_scalardeletingdestructor_0044fe12.cpp
+@@ -12,23 +12,43 @@
+ #pragma optimize("s", on)
+ #include <new>
+ class CResourceList;
+-class CResource {
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {
+ public:
+     virtual ~CDefPointeeBase() {}
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo; 
++public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+ public:
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+@@ -52,6 +72,11 @@
+ };
+ class CCombatAbilityUseProjectileWeaponDef : public CDefClassBase {
+ public:
++    // slot 0: the implicit destructor, 0x0044FE12
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00452BB4
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00453F8E
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0044C5B9
++public:
+     CCombatAbilityProjectileAttackData CombatAbility;          // +0x28
+ };
+ void ConstructCCombatAbilityUseProjectileWeaponDef(void* p)          // emission helper, not a retail function: the vtable (and its ??_G) is emitted
+--- a/rebuild/src/compiled/00/45/CDegradableDef_CDegradableDef_00453867.cpp
++++ b/rebuild/src/compiled/00/45/CDegradableDef_CDegradableDef_00453867.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 27 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x30
+@@ -23,12 +23,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004545EE for size
+ class CDegradableDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x2c];
++    unsigned char _pad[0xb];
+     SZeroed m_data;                        // +0x30
+-    virtual void v00();
++public:
++    virtual ~CDegradableDef();                                                                 // slot 0  0x004545EE
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0067E290
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045442F
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00453884
++public:
++    
+     CDegradableDef();
+ };
++#pragma optimize("",on)
+ 
+ CDegradableDef::CDegradableDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/45/CTargetingDef_CTargetingDef_004538cb.cpp
++++ b/rebuild/src/compiled/00/45/CTargetingDef_CTargetingDef_004538cb.cpp
+@@ -9,21 +9,29 @@
+ // through rtti-vtables.tsv), then the member object at +0x74 is constructed out of line
+ // @ 0x00453429. Base and member class names come from unique manifest labels, else from the
+ // callee address. One of 16 bodies of this shape.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct CMember_00453429 {
+     CMember_00453429();                              // 0x00453429
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x0045470E for size
+ class CTargetingDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x70];
++    unsigned char _pad[0x4f];
+     CMember_00453429 m_member;                       // +0x74
+-    virtual void v00();
++public:
++    virtual ~CTargetingDef();                                                                  // slot 0  0x0045470E
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0045D923
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045D724
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004538E5
++public:
++    
+     CTargetingDef();
+ };
++#pragma optimize("",on)
+ 
+ CTargetingDef::CTargetingDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/45/CAppearanceModifierDef_CAppearanceModifierDef_004546af.cpp
++++ b/rebuild/src/compiled/00/45/CAppearanceModifierDef_CAppearanceModifierDef_004546af.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 9 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x28
+@@ -26,12 +26,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0), m_03(0), m_04(0), m_05(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004563FE for size
+ class CAppearanceModifierDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     SZeroed m_data;                        // +0x28
+-    virtual void v00();
++public:
++    virtual ~CAppearanceModifierDef();                                                         // slot 0  0x004563FE
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0046FC51
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045CBFF
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004546D5
++public:
++    
+     CAppearanceModifierDef();
+ };
++#pragma optimize("",on)
+ 
+ CAppearanceModifierDef::CAppearanceModifierDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/45/CThingBuildingDef_CThingBuildingDef_00454b5f.cpp
++++ b/rebuild/src/compiled/00/45/CThingBuildingDef_CThingBuildingDef_00454b5f.cpp
+@@ -10,11 +10,16 @@
+ // of the record, the long and both flag bytes share the `xor ecx,ecx` zero.
+ #pragma optimize("s", on)
+ 
+-class CThingBaseDef { public:                          // vtable 0x0125B664
+-    virtual void v00();
+-    unsigned char _body[0x6c];                  // +0x04..+0x6f
+-    CThingBaseDef();                            // 0x006772D0
+-};
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
++#define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
++#include "engine/CThingBaseDef.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SBuildingRecord {                        // +0x78 in CThingBuildingDef
+     long  m_value;                              // +0x00
+@@ -28,7 +33,13 @@
+ class CThingBuildingDef : public CThingBaseDef { public:      // vtable 0x01233144
+     unsigned char   _pad70[0x8];                // +0x70..+0x77 (not initialised here)
+     SBuildingRecord m_record;                   // +0x78
+-    virtual void v00();
++public:
++    virtual ~CThingBuildingDef() { }                                                              // slot 0  0x00459321
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00454B8E
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004643CA
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00454B88
++public:
++    
+     CThingBuildingDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CThingHolySiteDef_CThingHolySiteDef_00454d9e.cpp
++++ b/rebuild/src/compiled/00/45/CThingHolySiteDef_CThingHolySiteDef_00454d9e.cpp
+@@ -34,7 +34,14 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_PDCB_TYPED_MEMBERS
+ #include "engine/CParentDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
++public:
++    virtual ~CThingBaseDef();                                                                  // slot 0  0x00677360
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00676BE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00677390
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00677350
+ public:
+     CThingBaseDef();                                     // 0x006772D0
+     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+@@ -75,6 +82,11 @@
+ 
+ class CThingHolySiteDef : public CThingBaseDef {                     // vtable 0x012331FC
+ public:
++    virtual ~CThingHolySiteDef() { }                                                              // slot 0  0x0045943C
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00454DCB
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00464498
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00454DC5
++public:
+     CThingHolySiteDef();
+     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+     bool           PlayerStart;                         // +0x7E (Ego_r +0x82)
+--- a/rebuild/src/compiled/00/45/CThingMarkerDef_CThingMarkerDef_00454df4.cpp
++++ b/rebuild/src/compiled/00/45/CThingMarkerDef_CThingMarkerDef_00454df4.cpp
+@@ -34,7 +34,14 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_PDCB_TYPED_MEMBERS
+ #include "engine/CParentDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
++public:
++    virtual ~CThingBaseDef();                                                                  // slot 0  0x00677360
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00676BE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00677390
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00677350
+ public:
+     CThingBaseDef();                                     // 0x006772D0
+     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+@@ -75,6 +82,11 @@
+ enum ESwitchTriggerType { };                      // Ego_r.pdb (enumerators not needed)
+ class CThingMarkerDef : public CThingBaseDef {                     // vtable 0x01233264
+ public:
++    virtual ~CThingMarkerDef() { }                                                                // slot 0  0x00459471
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00454E21
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004644C0
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00454E1B
++public:
+     CThingMarkerDef();
+     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+     ESwitchTriggerType TriggerType;                         // +0x80 (Ego_r +0x84)
+--- a/rebuild/src/compiled/00/45/CThingSwitchDef_CThingSwitchDef_00454eff.cpp
++++ b/rebuild/src/compiled/00/45/CThingSwitchDef_CThingSwitchDef_00454eff.cpp
+@@ -8,15 +8,28 @@
+ // constructor @ 0x006772D0 runs, then the compiler stores this class's vtable (0x012332CC
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CThingBaseDef { public:
+-    virtual void v00();
+-    CThingBaseDef();                           // 0x006772D0
+-};
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
++#define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
++#include "engine/CThingBaseDef.h"
++class CDefClassBase;
++class CPersistContext;
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004594B1 for size
+ class CThingSwitchDef : public CThingBaseDef { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CThingSwitchDef() { }                                                                // slot 0  0x004594B1
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00454F15
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004644FA
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00454F11
++public:
++    
+     CThingSwitchDef();
+ };
++#pragma optimize("",on)
+ 
+ CThingSwitchDef::CThingSwitchDef()
+     : CThingBaseDef()
+--- a/rebuild/src/compiled/00/45/CThingVillageDef_CThingVillageDef_00454f32.cpp
++++ b/rebuild/src/compiled/00/45/CThingVillageDef_CThingVillageDef_00454f32.cpp
+@@ -34,7 +34,14 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_PDCB_TYPED_MEMBERS
+ #include "engine/CParentDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
++public:
++    virtual ~CThingBaseDef();                                                                  // slot 0  0x00677360
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00676BE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00677390
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00677350
+ public:
+     CThingBaseDef();                                     // 0x006772D0
+     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+@@ -75,6 +82,11 @@
+ 
+ class CThingVillageDef : public CThingBaseDef {                     // vtable 0x01233334
+ public:
++    virtual ~CThingVillageDef() { }                                                               // slot 0  0x004594E6
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00454F5F
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00464513
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00454F59
++public:
+     CThingVillageDef();
+     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+ };
+--- a/rebuild/src/compiled/00/45/CThingPhysicalSwitchDef_CThingPhysicalSwitchDef_00454f7c.cpp
++++ b/rebuild/src/compiled/00/45/CThingPhysicalSwitchDef_CThingPhysicalSwitchDef_00454f7c.cpp
+@@ -14,11 +14,16 @@
+ #pragma optimize("s", on)
+ class CPersistContext;
+ 
+-class CThingBaseDef { public:
+-    CThingBaseDef();                                    // 0x006772D0
+-    virtual void Transfer(CPersistContext& context);
+-    unsigned char _body[0x70 - 4];
+-};
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
++#define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
++#include "engine/CThingBaseDef.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ #pragma pack(push, 2)
+ class CEngineGraphic { public:
+@@ -37,7 +42,13 @@
+     CEngineGraphic UntriggeredGraphic;                  // +0x74
+     CEngineGraphic TriggeredGraphic;                    // +0x82
+     long           TriggerSound;                        // +0x90
+-    virtual void Transfer(CPersistContext& context);    // 0x00454FC3
++public:
++    virtual ~CThingPhysicalSwitchDef() { }                                                        // slot 0  0x0045951B
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00454FC3
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00464531
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00454FBD
++public:
++    
+     CThingPhysicalSwitchDef();
+ };
+ #pragma pack(pop)
+--- a/rebuild/src/compiled/00/45/CInventoryCategoryDef_CInventoryCategoryDef_00455572.cpp
++++ b/rebuild/src/compiled/00/45/CInventoryCategoryDef_CInventoryCategoryDef_00455572.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CInventoryCategoryDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CInventoryCategoryDef() { }                                                          // slot 0  0x0045569C
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00455588
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045BD3D
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00455584
++public:
++    
+     CInventoryCategoryDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CMessageEventDef_CMessageEventDef_004556b8.cpp
++++ b/rebuild/src/compiled/00/45/CMessageEventDef_CMessageEventDef_004556b8.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CMessageEventDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CMessageEventDef() { }                                                               // slot 0  0x0045585A
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004556CE
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045BDB1
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004556CA
++public:
++    
+     CMessageEventDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CEntitySoundDef_CEntitySoundDef_0045647d.cpp
++++ b/rebuild/src/compiled/00/45/CEntitySoundDef_CEntitySoundDef_0045647d.cpp
+@@ -32,11 +32,11 @@
+ template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+ }
+ #pragma pack(push, 1)
+-class CSubDefClassBase { public:                         // packed 0x25 bytes in retail (CDefClassBase ends in a bit-field byte)
+-    CSubDefClassBase();                                  // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _pad04[0x21];                          // CResource / CDefClassBase members, packed to 0x25
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
+ #pragma pack(pop)
+ class CCharString { public:
+     CCharString();                                       // 0x0099E4B0
+@@ -57,7 +57,13 @@
+     CVectorMap<unsigned long, CSoundPair, CKeyPairCompareLess<unsigned long, CSoundPair> > SoundMap;       // +0x00
+     CVectorMap<unsigned long, CDefString, CKeyPairCompareLess<unsigned long, CDefString> > CriteriaMap;    // +0x10
+ };
+-class CEntitySoundDef : public CSubDefClassBase { public:
++class CEntitySoundDef : public CSubDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x0045CE06
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004702C8
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00463B9D
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004564B1
++private: public:
+     CEntitySoundDef();
+     CSoundMap   SoundMap;                                // +0x28
+     CCharString SoundIdentifier;                         // +0x48
+--- a/rebuild/src/compiled/00/45/CCameraModeDef_CCameraModeDef_0045654c.cpp
++++ b/rebuild/src/compiled/00/45/CCameraModeDef_CCameraModeDef_0045654c.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CCameraModeDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CCameraModeDef() { }                                                                 // slot 0  0x00456779
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00456564
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045D33F
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0045655E
++public:
++    
+     CCameraModeDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CCameraManagerSetDef_CCameraManagerSetDef_00456802.cpp
++++ b/rebuild/src/compiled/00/45/CCameraManagerSetDef_CCameraManagerSetDef_00456802.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CCameraManagerSetDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CCameraManagerSetDef() { }                                                           // slot 0  0x00456851
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00456818
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045D578
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00456814
++public:
++    
+     CCameraManagerSetDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CHeroPostcardGeneratorDef_CHeroPostcardGeneratorDef_0045686d.cpp
++++ b/rebuild/src/compiled/00/45/CHeroPostcardGeneratorDef_CHeroPostcardGeneratorDef_0045686d.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CHeroPostcardGeneratorDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CHeroPostcardGeneratorDef() { }                                                      // slot 0  0x00456948
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00456883
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045D5CE
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0045687F
++public:
++    
+     CHeroPostcardGeneratorDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CExpressionDef_CExpressionDef_00456964.cpp
++++ b/rebuild/src/compiled/00/45/CExpressionDef_CExpressionDef_00456964.cpp
+@@ -14,6 +14,8 @@
+ struct CIndex_00456964 { long m_value; CIndex_00456964() : m_value(-1) { } };   // an index defaulting to "none"
+ struct CLink_00456964  { void* m_p;     CLink_00456964()  : m_p(0) { } };       // a cleared link
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CExpressionDef : public CParentDefClassBase { public:      // vtable 0x01233D1C
+     CIndex_00456964 m_3c, m_40, m_44, m_48, m_4c, m_50, m_54, m_58;   // +0x3c .. +0x5c
+     long _pad5c, _pad60;                           // +0x5c, +0x60 (not initialised)
+@@ -21,7 +23,13 @@
+     CLink_00456964  m_70;                          // +0x70
+     long _pad74;                                   // +0x74 (not initialised)
+     CIndex_00456964 m_78;                          // +0x78
+-    virtual void v00();
++public:
++    virtual ~CExpressionDef() { }                                                                 // slot 0  0x00456CC5
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004569A7
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045D637
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004569A1
++public:
++    
+     CExpressionDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CCombatDialogueDef_CCombatDialogueDef_00456de3.cpp
++++ b/rebuild/src/compiled/00/45/CCombatDialogueDef_CCombatDialogueDef_00456de3.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CCombatDialogueDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CCombatDialogueDef() { }                                                             // slot 0  0x00456EED
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00456DFB
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045E555
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00456DF5
++public:
++    
+     CCombatDialogueDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp
++++ b/rebuild/src/compiled/00/45/CVillagerInteractionsDef_CVillagerInteractionsDef_00456f09.cpp
+@@ -19,7 +19,14 @@
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ class CVillagerInteractionsDef : public CParentDefClassBase {
++public:
++    virtual ~CVillagerInteractionsDef() { }                                                       // slot 0  0x00456F55
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00456F27
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0045E620
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00456F23
+ public:
+     CVillagerInteractionsDef();
+     CDefString Animation1;                              // +0x3C
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesGhostSwordDef_CSpecialAbilitiesGhostSwordDef_004579f7.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesGhostSwordDef_CSpecialAbilitiesGhostSwordDef_004579f7.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CSpecialAbilitiesGhostSwordDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CSpecialAbilitiesGhostSwordDef() { }                                                 // slot 0  0x00457A67
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00457A0D
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00460180
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00457A09
++public:
++    
+     CSpecialAbilitiesGhostSwordDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesDrunkennessDef_CSpecialAbilitiesDrunkennessDef_00457efd.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesDrunkennessDef_CSpecialAbilitiesDrunkennessDef_00457efd.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CSpecialAbilitiesDrunkennessDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CSpecialAbilitiesDrunkennessDef() { }                                                // slot 0  0x00457F57
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00457F13
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00460584
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00457F0F
++public:
++    
+     CSpecialAbilitiesDrunkennessDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
+@@ -19,7 +19,14 @@
+ //   operator= 0x00431ED0).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ class CSpecialAbilitiesThunderLightningStormDef : public CParentDefClassBase {
++public:
++    virtual ~CSpecialAbilitiesThunderLightningStormDef() { }                                      // slot 0  0x00458017
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00457F91
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004605E0
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00457F8D
+ public:
+     CSpecialAbilitiesThunderLightningStormDef();
+     long       NumBeams;                                // +0x3C
+--- a/rebuild/src/compiled/00/45/CLightningDef_CLightningDef_004588fb.cpp
++++ b/rebuild/src/compiled/00/45/CLightningDef_CLightningDef_004588fb.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CLightningDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CLightningDef() { }                                                                  // slot 0  0x0045896B
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00458911
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00461ED3
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0045890D
++public:
++    
+     CLightningDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CMeleeCombatKnockdownEffects_CMeleeCombatKnockdownEffects_00458c87.cpp
++++ b/rebuild/src/compiled/00/45/CMeleeCombatKnockdownEffects_CMeleeCombatKnockdownEffects_00458c87.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CMeleeCombatKnockdownEffects : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CMeleeCombatKnockdownEffects() { }                                                   // slot 0  0x00458D23
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00458C9D
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004625F8
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00458C99
++public:
++    
+     CMeleeCombatKnockdownEffects();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CThingObjectDef_CThingObjectDef_00459102.cpp
++++ b/rebuild/src/compiled/00/45/CThingObjectDef_CThingObjectDef_00459102.cpp
+@@ -34,7 +34,16 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_PDCB_TYPED_MEMBERS
+ #include "engine/CParentDefClassBase.h"
++class CCharString;
++class CDefClassBase;
++class CPersistContext;
++class CValidateDefinitionInitBase;
+ class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
++public:
++    virtual ~CThingBaseDef();                                                                  // slot 0  0x00677360
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00676BE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00677390
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00677350
+ public:
+     CThingBaseDef();                                     // 0x006772D0
+     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+@@ -75,6 +84,12 @@
+ 
+ class CThingObjectDef : public CThingBaseDef {                     // vtable 0x01234E94
+ public:
++    virtual ~CThingObjectDef() { }                                                                // slot 0  0x004592EC
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0045912F
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004642F5
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459129
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x00680050
++public:
+     CThingObjectDef();
+     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+     float          RotationTime;                        // +0x80 (Ego_r +0x84)
+--- a/rebuild/src/compiled/00/45/CCreatureAbilityDef_CCreatureAbilityDef_0045933d.cpp
++++ b/rebuild/src/compiled/00/45/CCreatureAbilityDef_CCreatureAbilityDef_0045933d.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CCreatureAbilityDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CCreatureAbilityDef() { }                                                            // slot 0  0x00459407
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00459353
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0046280E
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0045934F
++public:
++    
+     CCreatureAbilityDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CThingGroupDef_CThingGroupDef_00459537.cpp
++++ b/rebuild/src/compiled/00/45/CThingGroupDef_CThingGroupDef_00459537.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CThingGroupDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CThingGroupDef() { }                                                                 // slot 0  0x00459550
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0045954D
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0046284B
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459549
++public:
++    
+     CThingGroupDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CPlayerDef_CPlayerDef_0045956c.cpp
++++ b/rebuild/src/compiled/00/45/CPlayerDef_CPlayerDef_0045956c.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CPlayerDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CPlayerDef() { }                                                                     // slot 0  0x004595E3
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00459582
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00462888
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0045957E
++public:
++    
+     CPlayerDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CPlayerMovementDef_CPlayerMovementDef_004595ff.cpp
++++ b/rebuild/src/compiled/00/45/CPlayerMovementDef_CPlayerMovementDef_004595ff.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CPlayerMovementDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CPlayerMovementDef() { }                                                             // slot 0  0x004596D2
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00459615
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004628CB
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459611
++public:
++    
+     CPlayerMovementDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CSimBuildingDef_CSimBuildingDef_004596ee.cpp
++++ b/rebuild/src/compiled/00/45/CSimBuildingDef_CSimBuildingDef_004596ee.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CSimBuildingDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CSimBuildingDef() { }                                                                // slot 0  0x00459732
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00459704
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00462969
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459700
++public:
++    
+     CSimBuildingDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CEngineThemeGroupDef_CEngineThemeGroupDef_0045974e.cpp
++++ b/rebuild/src/compiled/00/45/CEngineThemeGroupDef_CEngineThemeGroupDef_0045974e.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CEngineThemeGroupDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CEngineThemeGroupDef() { }                                                           // slot 0  0x00459767
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00459764
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004629B9
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459760
++public:
++    
+     CEngineThemeGroupDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CEngineThemeDef_CEngineThemeDef_00459783.cpp
++++ b/rebuild/src/compiled/00/45/CEngineThemeDef_CEngineThemeDef_00459783.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CEngineThemeDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CEngineThemeDef() { }                                                                // slot 0  0x00459A53
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0045979B
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004629F6
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459795
++public:
++    
+     CEngineThemeDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp
++++ b/rebuild/src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp
+@@ -48,16 +48,20 @@
+ #pragma auto_inline(on)
+ }
+ 
+-class CParentDefClassBase {                        // 0x3C bytes in retail
+-public:
+-    virtual void v000();
+-    unsigned long _body[0x0E];
+-    CParentDefClassBase();                         // 0x00430370
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CParentDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ class CPlayerInventoryDef : public CParentDefClassBase {   // vtable 0x01235274
+ public:
+-    virtual void v000();
++    virtual ~CPlayerInventoryDef();                                                            // slot 0  0x00459B57
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00467553
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00462E28
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00459B53
++public:
++    
++    unsigned char _pad_0x39[0x3];   // the base ends at 0x39
+     std::vector<long> Slot;                        // +0x3C
+     std::vector<long> MaxInSlot;                   // +0x48
+     std::vector<long> InitialAmount;               // +0x54
+--- a/rebuild/src/compiled/00/46/CDefClassBase_CDefClassBase_0046644c.cpp
++++ b/rebuild/src/compiled/00/46/CDefClassBase_CDefClassBase_0046644c.cpp
+@@ -8,14 +8,39 @@
+ // flag byte (the first through memory, the next two through al/cl).
+ class CDefinitionManager;
+ 
+-class CResource { public:
+-    virtual void v00();
+-    unsigned char _body[0x18];                     // +0x04 .. +0x1c: list links, size, last-used frame
+-    CResource(const CResource& other);             // 0x0046649A
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
+ 
+-class CDefClassBase : public CResource { public:                 // vtable 0x01230BCC
+-    virtual void v00();
++class CDefClassBase : public CResource { public: class CSubDefInfo;  public:                 // vtable 0x01230BCC
++public:
++    virtual ~CDefClassBase() { }                                                                  // slot 0  0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
++public:
++    
+     CDefinitionManager* PDefManager;               // +0x1c
+     unsigned long       GlobalIndex;               // +0x20
+     unsigned char       Setup : 1;                 // +0x24 bit 0
+--- a/rebuild/src/compiled/00/46/CQuickAccessItemButtonGuiDef_CQuickAccessItemButtonGuiDef_0046ee2d.cpp
++++ b/rebuild/src/compiled/00/46/CQuickAccessItemButtonGuiDef_CQuickAccessItemButtonGuiDef_0046ee2d.cpp
+@@ -18,11 +18,19 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CQuickAccessItemButtonGuiDef : public CParentDefClassBase { public:   // vtable 0x012360A4, retail sizeof 0x50
+     long      ButtonGraphic;                    // +0x3c
+     C2DVector Position;                         // +0x40
+     C2DVector Offset;                           // +0x48
+-    virtual void v00();
++public:
++    virtual ~CQuickAccessItemButtonGuiDef() { }                                                   // slot 0  0x0046EF6B
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0046EE6A
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0046EF87
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0046EE66
++public:
++    
+     CQuickAccessItemButtonGuiDef(const CQuickAccessItemButtonGuiDef& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/46/CAbilityButtonGuiDef_CAbilityButtonGuiDef_0046f1b4.cpp
++++ b/rebuild/src/compiled/00/46/CAbilityButtonGuiDef_CAbilityButtonGuiDef_0046f1b4.cpp
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CAbilityButtonGuiDef : public CParentDefClassBase { public:              // vtable 0x0123610C
+     long m_buttonX;                                              // +0x3c
+     long m_buttonY;                                              // +0x40
+@@ -24,7 +26,13 @@
+     long m_iconY;                                                // +0x50
+     long m_iconWidth;                                            // +0x54
+     long m_iconHeight;                                           // +0x58
+-    virtual void v00();
++public:
++    virtual ~CAbilityButtonGuiDef() { }                                                           // slot 0  0x0046F483
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0046F203
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0046F49F
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0046F1FF
++public:
++    
+     CAbilityButtonGuiDef(const CAbilityButtonGuiDef& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/46/CLensFlareElementDef_CLensFlareElementDef_0046f6dc.cpp
++++ b/rebuild/src/compiled/00/46/CLensFlareElementDef_CLensFlareElementDef_0046f6dc.cpp
+@@ -22,7 +22,15 @@
+     FABLE_FORCEINLINE void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+     FABLE_FORCEINLINE CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+ };
+-class CLensFlareElementDef : public CParentDefClassBase { public:
++class CDefClassBase;
++class CPersistContext;
++class CLensFlareElementDef : public CParentDefClassBase {
++public:
++    virtual ~CLensFlareElementDef() { }                                                           // slot 0  0x0046F760
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x0046F727
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0046F77C
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x0046F723
++private: public:
+     CLensFlareElementDef(const CLensFlareElementDef& other);
+     float      Radius;                                   // +0x3C
+     CRGBColour Colour;                                   // +0x40
+--- a/rebuild/src/compiled/00/47/CEnvironmentThemeDef_CEnvironmentThemeDef_0047318d.cpp
++++ b/rebuild/src/compiled/00/47/CEnvironmentThemeDef_CEnvironmentThemeDef_0047318d.cpp
+@@ -16,6 +16,8 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CEnvironmentThemeDef : public CParentDefClassBase { public:                       // vtable 0x01236244, retail sizeof 0xC4
+     float  TimeOfDay;                       // +0x3c
+     bool   MoonLit;                         // +0x40
+@@ -51,7 +53,13 @@
+     float  WaterSwellFactor;                // +0xb8
+     float  WaterShoreSwellFactor;           // +0xbc
+     float  WaterReflectionOffset;           // +0xc0
+-    virtual void v00();
++public:
++    virtual ~CEnvironmentThemeDef() { }                                                           // slot 0  0x00473496
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004732E0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004734B2
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004732DA
++public:
++    
+     CEnvironmentThemeDef(const CEnvironmentThemeDef& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/47/CAppearanceModifierScalingDef_CAppearanceModifierScalingDef_004784b3.cpp
++++ b/rebuild/src/compiled/00/47/CAppearanceModifierScalingDef_CAppearanceModifierScalingDef_004784b3.cpp
+@@ -12,11 +12,19 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CAppearanceModifierScalingDef : public CParentDefClassBase { public:     // vtable 0x01236434
+     long m_scaleX;                                               // +0x3c
+     long m_scaleY;                                               // +0x40
+     long m_scaleZ;                                               // +0x44
+-    virtual void v00();
++public:
++    virtual ~CAppearanceModifierScalingDef() { }                                                  // slot 0  0x00478512
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004784E4
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x0047852E
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004784E0
++public:
++    
+     CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/47/CAbilityTrackLevelDef_CAbilityTrackLevelDef_004787f6.cpp
++++ b/rebuild/src/compiled/00/47/CAbilityTrackLevelDef_CAbilityTrackLevelDef_004787f6.cpp
+@@ -11,11 +11,19 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CAbilityTrackLevelDef : public CParentDefClassBase { public:             // vtable 0x01236504
+     long m_level;                                                // +0x3c
+     long m_experienceCost;                                       // +0x40
+     long m_value;                                                // +0x44
+-    virtual void v00();
++public:
++    virtual ~CAbilityTrackLevelDef() { }                                                          // slot 0  0x00478855
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00478827
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00478871
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x00478823
++public:
++    
+     CAbilityTrackLevelDef(const CAbilityTrackLevelDef& other);
+ };
+ 
+--- a/rebuild/src/compiled/00/4d/CChestDef_CChestDef_004d3826.cpp
++++ b/rebuild/src/compiled/00/4d/CChestDef_CChestDef_004d3826.cpp
+@@ -9,21 +9,29 @@
+ // through rtti-vtables.tsv), then the member object at +0x30 is constructed out of line
+ // @ 0x0099E4B0. Base and member class names come from unique manifest labels, else from the
+ // callee address. One of 16 bodies of this shape.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ // Name fix (NF199, 2026-11-20, q4456): the CMember_0099e4b0 stand-in for the CCharString member is replaced by the shared fable_string.h
+ //   CCharString, so the constructor call binds ??0CCharString@@QAE@XZ (Ego_r.pdb; 0x0099E4B0).
+ #include "fable_string.h"
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004D8072 for size
+ class CChestDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x2c];
++    unsigned char _pad[0xb];
+     CCharString m_member;                            // +0x30
+-    virtual void v00();
++public:
++    virtual ~CChestDef();                                                                      // slot 0  0x004D8072
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004DE204
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E0564
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004D3840
++public:
++    
+     CChestDef();
+ };
++#pragma optimize("",on)
+ 
+ CChestDef::CChestDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d6638.cpp
++++ b/rebuild/src/compiled/00/4d/CFireheartMinigameDef_CFireheartMinigameDef_004d6638.cpp
+@@ -7,16 +7,22 @@
+     void* m_pData;
+     CCharString();                                 // 0x0099E4B0
+ };
+-class CSubDefClassBase { public:               // the def base whose constructor is 0x0044C0C0 (the manifest label names a sibling class)
+-    virtual void v00();
+-    unsigned char _pad[0x24];                      // +0x04 .. +0x28
+-    CSubDefClassBase();                 // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ class CFireheartMinigameDef : public CSubDefClassBase { public:
++    unsigned char _pad_0x25[0x3];   // the base ends at 0x25
+     CCharString            m_name;                        // +0x28
+     CCharString            m_text;                        // +0x2c
+-    virtual void v00();
++public:
++    virtual ~CFireheartMinigameDef();                                                          // slot 0  0x004D9845
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004DF6F4
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E19DD
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004D665A
++public:
++    
+     CFireheartMinigameDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4d/CBuyableHouseDef_CBuyableHouseDef_004ddb2c.cpp
++++ b/rebuild/src/compiled/00/4d/CBuyableHouseDef_CBuyableHouseDef_004ddb2c.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 9 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x28
+@@ -26,12 +26,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0), m_03(0), m_04(0), m_05(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E015E for size
+ class CBuyableHouseDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     SZeroed m_data;                        // +0x28
+-    virtual void v00();
++public:
++    virtual ~CBuyableHouseDef();                                                               // slot 0  0x004E015E
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E7D97
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E238C
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004DDB52
++public:
++    
+     CBuyableHouseDef();
+ };
++#pragma optimize("",on)
+ 
+ CBuyableHouseDef::CBuyableHouseDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4d/CBossDef_CBossDef_004de8c2.cpp
++++ b/rebuild/src/compiled/00/4d/CBossDef_CBossDef_004de8c2.cpp
+@@ -8,7 +8,6 @@
+ //   store, then each STLport vector's inline default constructor (three zero stores).
+ // Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
+ //   (Ego_r.pdb: none).
+-#pragma optimize("s", on)
+ namespace std {
+ template <class _Tp> class allocator { public: allocator() { } };
+ template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+@@ -28,13 +27,18 @@
+     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+ };
+ }
+-class CSubDefClassBase {
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++#pragma optimize("s", on)
++class CDefClassBase;
++class CPersistContext;
++
++class CBossDef : public CSubDefClassBase {
+ public:
+-    CSubDefClassBase();                                              // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _base[0x25 - 4];
+-};
+-class CBossDef : public CSubDefClassBase {
++    // slot 0: the implicit destructor, 0x004E0D62
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E7EE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E2C03
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004DE8F1
+ public:
+     CBossDef();
+     std::vector<long> PhaseHealthPercent;        // +0x28
+--- a/rebuild/src/compiled/00/4d/CTavernGameSpotTheAdditionDef_CTavernGameSpotTheAdditionDef_004ded22.cpp
++++ b/rebuild/src/compiled/00/4d/CTavernGameSpotTheAdditionDef_CTavernGameSpotTheAdditionDef_004ded22.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 9 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x38
+@@ -26,12 +26,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0), m_03(0), m_04(0), m_05(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E11DC for size
+ class CTavernGameSpotTheAdditionDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x34];
++    unsigned char _pad[0x13];
+     SZeroed m_data;                        // +0x38
+-    virtual void v00();
++public:
++    virtual ~CTavernGameSpotTheAdditionDef();                                                  // slot 0  0x004E11DC
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E7FD8
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E2E08
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004DED48
++public:
++    
+     CTavernGameSpotTheAdditionDef();
+ };
++#pragma optimize("",on)
+ 
+ CTavernGameSpotTheAdditionDef::CTavernGameSpotTheAdditionDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4d/CVillageDef_CVillageDef_004dff04.cpp
++++ b/rebuild/src/compiled/00/4d/CVillageDef_CVillageDef_004dff04.cpp
+@@ -29,12 +29,15 @@
+     T* _M_end_of_storage;
+     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+ };
+-class CSubDefClassBase { public:                         // the parent def base (0x28 bytes)
+-    virtual void v00();
+-    unsigned char _body[0x24];
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CCharString;
++class CDefClassBase;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++
+ class CVillageDef : public CSubDefClassBase { public:           // vtable 0x01241DDC
++    unsigned char _pad_0x25[0x3];   // the base ends at 0x25
+     CRetailVector<long> Tasks;                     // +0x28 vector<EVillageTaskType>
+     CDefString          PatrolTrackName;           // +0x34
+     long                DefaultStanceToHero;       // +0x38
+@@ -78,7 +81,14 @@
+     long                FramesBetweenGuardSnoopNightShops;   // +0x100
+     long                FramesBeforeGuardSnoop;    // +0x104
+     long                FramesBeforeGuardSnoopNightShops;    // +0x108
+-    virtual void v00();
++public:
++    virtual ~CVillageDef();                                                                    // slot 0  0x004E2154
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E82C7
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E1E01
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004DFF9F
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x007FE670
++public:
++    
+     CVillageDef();
+ };
+ CVillageDef::CVillageDef()
+--- a/rebuild/src/compiled/00/4e/CExperienceDef_CExperienceDef_004e0860.cpp
++++ b/rebuild/src/compiled/00/4e/CExperienceDef_CExperienceDef_004e0860.cpp
+@@ -19,13 +19,17 @@
+     _Compare _M_key_compare;
+ };
+ }
+-class CSubDefClassBase {                                            // retail 0x28 bytes (members not touched here)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
++class CExperienceDef : public CSubDefClassBase {
+ public:
+-    CSubDefClassBase();                                             // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _body[0x28 - 4];
+-};
+-class CExperienceDef : public CSubDefClassBase {
++    // slot 0: the implicit destructor, 0x004E27C4
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E5011
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E4D83
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E088A
+ public:
+     CExperienceDef();
+     long                                      OrbCombiningParticleEffect;          // +0x28
+--- a/rebuild/src/compiled/00/4e/CHeroSuitDef_CHeroSuitDef_004e0900.cpp
++++ b/rebuild/src/compiled/00/4e/CHeroSuitDef_CHeroSuitDef_004e0900.cpp
+@@ -9,21 +9,29 @@
+ // through rtti-vtables.tsv), then the member object at +0x28 is constructed out of line
+ // @ 0x004DF7FF. Base and member class names come from unique manifest labels, else from the
+ // callee address. One of 16 bodies of this shape.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct CMember_004df7ff {
+     CMember_004df7ff();                              // 0x004DF7FF
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E281F for size
+ class CHeroSuitDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     CMember_004df7ff m_member;                       // +0x28
+-    virtual void v00();
++public:
++    virtual ~CHeroSuitDef();                                                                   // slot 0  0x004E281F
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E55F1
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E54AD
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E091A
++public:
++    
+     CHeroSuitDef();
+ };
++#pragma optimize("",on)
+ 
+ CHeroSuitDef::CHeroSuitDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
+@@ -31,15 +31,21 @@
+ };
+ }
+ #pragma pack(push, 1)
+-class CSubDefClassBase { public:                         // packed 0x25 bytes in retail (CDefClassBase ends in a bit-field byte)
+-    CSubDefClassBase();                                  // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _pad04[0x21];                          // CResource / CDefClassBase members, packed to 0x25
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
+ #pragma pack(pop)
+ class CCardPositionsDef;
+ class CCardDef;
+-class CTavernGameCardBaseDef : public CSubDefClassBase { public:
++class CTavernGameCardBaseDef : public CSubDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x004E2DCB
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004F9A90
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004EBC11
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E11BD
++private: public:
+     CTavernGameCardBaseDef();
+     unsigned char                     _pad25[0x47];     // ControlType .. PackOffset (+0x28 .. +0x6B)
+     std::vector<CCardPositionsDef>    CardOrders;       // +0x6C
+--- a/rebuild/src/compiled/00/4e/CMultiStaticMeshDef_CMultiStaticMeshDef_004e1516.cpp
++++ b/rebuild/src/compiled/00/4e/CMultiStaticMeshDef_CMultiStaticMeshDef_004e1516.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 27 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x28
+@@ -23,12 +23,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E3210 for size
+ class CMultiStaticMeshDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     SZeroed m_data;                        // +0x28
+-    virtual void v00();
++public:
++    virtual ~CMultiStaticMeshDef();                                                            // slot 0  0x004E3210
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004EDE1B
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004EB6C8
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E1533
++public:
++    
+     CMultiStaticMeshDef();
+ };
++#pragma optimize("",on)
+ 
+ CMultiStaticMeshDef::CMultiStaticMeshDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp
++++ b/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp
+@@ -5,16 +5,22 @@
+ #pragma optimize("s", on)
+ struct CDefMember_004dfac5 { unsigned char _body[12]; CDefMember_004dfac5(); };   // 0x004DFAC5
+ struct CDefMember_004dfae3 { unsigned char _body[4];  CDefMember_004dfae3(); };   // 0x004DFAE3
+-class CSubDefClassBase { public:               // the def base whose constructor is 0x0044C0C0 (the manifest label names a sibling class)
+-    virtual void v00();
+-    unsigned char _pad[0x24];                      // +0x04 .. +0x28
+-    CSubDefClassBase();                 // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ class CRumbleDef : public CSubDefClassBase { public:
++    unsigned char _pad_0x25[0x3];   // the base ends at 0x25
+     CDefMember_004dfac5    m_28;                 // +0x28 (12 bytes; constructor 0x004DFAC5)
+     CDefMember_004dfae3    m_34;                 // +0x34 (constructor 0x004DFAE3)
+-    virtual void v00();
++public:
++    virtual ~CRumbleDef();                                                                     // slot 0  0x004E32A6
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E676A
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E64EE
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E1744
++public:
++    
+     CRumbleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CSoundAtmospheresDef_CSoundAtmospheresDef_004e1748.cpp
++++ b/rebuild/src/compiled/00/4e/CSoundAtmospheresDef_CSoundAtmospheresDef_004e1748.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 27 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x28
+@@ -23,12 +23,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E32F9 for size
+ class CSoundAtmospheresDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     SZeroed m_data;                        // +0x28
+-    virtual void v00();
++public:
++    virtual ~CSoundAtmospheresDef();                                                           // slot 0  0x004E32F9
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004EC153
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E3FD0
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E1765
++public:
++    
+     CSoundAtmospheresDef();
+ };
++#pragma optimize("",on)
+ 
+ CSoundAtmospheresDef::CSoundAtmospheresDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_CContainerRewardHeroDef_004e247a.cpp
++++ b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_CContainerRewardHeroDef_004e247a.cpp
+@@ -11,10 +11,10 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 27 bodies.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+     long m_00;                          // +0x28
+@@ -23,12 +23,20 @@
+     SZeroed() : m_00(0), m_01(0), m_02(0) { }           // inlined into every constructor that embeds it
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E3C97 for size
+ class CContainerRewardHeroDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     SZeroed m_data;                        // +0x28
+-    virtual void v00();
++public:
++    virtual ~CContainerRewardHeroDef();                                                        // slot 0  0x004E3C97
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E8987
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E249B
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E2497
++public:
++    
+     CContainerRewardHeroDef();
+ };
++#pragma optimize("",on)
+ 
+ CContainerRewardHeroDef::CContainerRewardHeroDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CWeaponDef_CWeaponDef_004e2612.cpp
++++ b/rebuild/src/compiled/00/4e/CWeaponDef_CWeaponDef_004e2612.cpp
+@@ -27,11 +27,10 @@
+     CCharString();                    // 0x0099E4B0
+ };
+ 
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    unsigned char _base[0x24];        // +0x04 sub-def base members (0x28 bytes in all)
+-    CSubDefClassBase();               // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ #include "engine/CArray.h"
+ 
+@@ -68,7 +67,12 @@
+ };
+ 
+ class CWeaponDef : public CSubDefClassBase { public:
+-    virtual void v00();
++    virtual ~CWeaponDef();                                                                     // slot 0  0x004E3D2E
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E8CE9
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E4939
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E26B6
++public:
++    
+     long Type;
+     long Class;
+     unsigned long Property;
+--- a/rebuild/src/compiled/00/4e/CFlammableDef_CFlammableDef_004e284b.cpp
++++ b/rebuild/src/compiled/00/4e/CFlammableDef_CFlammableDef_004e284b.cpp
+@@ -18,21 +18,28 @@
+ #define FABLE_RETAIL_CFIREEFFECTCREATIONSET_CTOR_DECL
+ #define FABLE_RETAIL_CFIREEFFECTCREATIONSET_DTOR_DECL
+ #include "engine/CFireEffectCreationSet.h"
+-struct CBase_0044c0c0 {
+-    virtual void v00();
+-    CBase_0044c0c0();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+-
+-class CFlammableDef : public CBase_0044c0c0 { public:
+-    unsigned char _pad[0x34];
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E2869 for size
++class CFlammableDef : public CSubDefClassBase { public:
++    unsigned char _pad[0x13];
+     CFireEffectCreationSet EffectCreationSet;        // +0x38 (Ego_r.pdb)
+-    virtual void v00();
++public:
++    virtual ~CFlammableDef();                                                                  // slot 0  0x004E2869
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E599D
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E5834
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E2865
++public:
++    
+     CFlammableDef();
+ };
++#pragma optimize("",on)
+ 
+ CFlammableDef::CFlammableDef()
+-    : CBase_0044c0c0()
++    : CSubDefClassBase()
+     , EffectCreationSet()
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e2de7.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e2de7.cpp
+@@ -35,23 +35,43 @@
+ };
+ }
+ class CResourceList;
+-class CResource {                                        // vtable 0x012354A4
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+ public:
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {           // 0x25 bytes
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo;            // 0x25 bytes
++public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+ public:
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+@@ -59,7 +79,10 @@
+     unsigned char       Template : 1;
+     unsigned char       DefaultValsApplied : 1;
+ };
+-class CSubDefClassBase : public CDefClassBase { };
++class CSubDefClassBase : public CDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x0044F620
++private: };
+ #pragma pack(pop)
+ enum ETavernGameControlType { TAVERN_GAME_CONTROL_NONE = 0 };
+ class CRGBColour { public: unsigned long Colour; };
+@@ -67,6 +90,11 @@
+ class CCardPositionsDef;
+ class CCardDef;
+ class CTavernGameCardBaseDef : public CSubDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x004E2DCB
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004F9A90
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004EBC11
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E11BD
+ public:
+     ETavernGameControlType ControlType;                  // +0x28
+     float  CardWidth;                                    // +0x2c
+--- a/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e32c2.cpp
++++ b/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e32c2.cpp
+@@ -35,23 +35,43 @@
+ };
+ }
+ class CResourceList;
+-class CResource {                                        // vtable 0x012354A4
+-public:
+-    unsigned long  IVRefCount;                           // +0x04
+-    CResourceList* ResourceList;                         // +0x08
+-    CResource*     PrevResource;                         // +0x0c
+-    CResource*     NextResource;                         // +0x10
+-    unsigned long  ResourceSize;                         // +0x14
+-    unsigned long  LastUsedFrame;                        // +0x18
+-    virtual ~CResource();                                // 0x009FC550
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CDefClassBase;
++class CDefString;
++class CPersistContext;
++class CValidateDefinitionInitBase;
++template<class,class,class> class CVectorMap;
++template<class,class> class CKeyPairCompareLess;
++
+ class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+ public:
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
+ #pragma pack(push, 1)
+-class CDefClassBase : public CDefPointeeBase {           // 0x25 bytes
++class CDefClassBase : public CDefPointeeBase { public: class CSubDefInfo;            // 0x25 bytes
++public:
++    // slot 0: the implicit destructor, 0x0042DAB0
++    virtual bool UnloadResource();                                                             // slot 2  0x009ACE90
++    virtual CDefString GetInstantiationName() const;                                           // slot 10  0x0042DA10
++    virtual void SetInstantiationName(CDefString);                                             // slot 11  0x0042DA20
++    virtual void AddSubDef(const CCharString &, long, long);                                   // slot 12  0x0042DA30
++    virtual void RemoveSubDef(const CCharString &);                                            // slot 13  0x0042DA40
++    virtual CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &);                   // slot 15  0x0042DA50
++    virtual const CDefClassBase::CSubDefInfo *GetPSubDefInfo(const CCharString &) const;       // slot 14  0x0042DA60
++    virtual bool IsParentDef() const;                                                          // slot 16  0x0042DA70
++    virtual void PostTransfer();                                                               // slot 17  0x0042DA80
++    virtual void Transfer(CPersistContext &) = 0;                                              // slot 18
++    virtual void Copy(const CDefClassBase *) = 0;                                              // slot 19
++    virtual unsigned long GetSizeofClass() = 0;                                                // slot 20
++    virtual void InternalSaveBinary(CDataOutputStream &);                                      // slot 21  0x009ACAB0
++    virtual void InternalLoadBinary(CDataInputStream &);                                       // slot 22  0x009ACB20
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x0042DA90
++    virtual CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > *GetPSubDefInfoMap(); // slot 24  0x0042DAA0
+ public:
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+@@ -59,11 +79,19 @@
+     unsigned char       Template : 1;
+     unsigned char       DefaultValsApplied : 1;
+ };
+-class CSubDefClassBase : public CDefClassBase { };
++class CSubDefClassBase : public CDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x0044F620
++private: };
+ #pragma pack(pop)
+ enum EQuakeStrength { QUAKE_STRENGTH_NONE = 0 };
+ enum EQuakeLength { QUAKE_LENGTH_NONE = 0 };
+ class CRumbleDef : public CSubDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x004E32A6
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E676A
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E64EE
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E1744
+ public:
+     std::map<EQuakeStrength, float> QuakeIntensities;   // +0x28 (~map 0x004DD5AD)
+     std::map<EQuakeLength, float> QuakeDurations;       // +0x34 (~map 0x004DD5EE)
+--- a/rebuild/src/compiled/00/4e/CHeroMorphDef_CHeroMorphDef_004e373b.cpp
++++ b/rebuild/src/compiled/00/4e/CHeroMorphDef_CHeroMorphDef_004e373b.cpp
+@@ -2,10 +2,11 @@
+ // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CHeroMorphDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase_0044c0c0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E373B, length 68 bytes.
+ // Shape: one `xor eax,eax` feeding every store after the vtable, `mov eax,esi`.
+-class CSubDefClassBase { public:                        // the def base (its constructor @ 0x0044C0C0 is labelled "CShoveHaPennyRegionDef", propagated)
+-    virtual void v00();
+-    CSubDefClassBase();
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
+ struct SMorphRecord_004e373b {                     // 16 bytes
+     long          m_a;                             // +0x00
+     long          m_b;                             // +0x04
+@@ -15,15 +16,23 @@
+     unsigned char _pade[2];
+     SMorphRecord_004e373b() : m_a(0), m_b(0), m_c(0), m_flag(false) { }
+ };
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E422F for size
+ class CHeroMorphDef : public CSubDefClassBase { public:         // vtable 0x01242BCC
+-    unsigned char          _pad04[0x24];
++    unsigned char          _pad04[0x3];
+     SMorphRecord_004e373b  m_morph28;              // +0x28
+     SMorphRecord_004e373b  m_morph38;              // +0x38
+     SMorphRecord_004e373b  m_morph48;              // +0x48
+     SMorphRecord_004e373b  m_morph58;              // +0x58
+-    virtual void v00();
++public:
++    virtual ~CHeroMorphDef();                                                                  // slot 0  0x004E422F
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E77E9
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E6F06
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E377F
++public:
++    
+     CHeroMorphDef();
+ };
++#pragma optimize("",on)
+ 
+ CHeroMorphDef::CHeroMorphDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CClockDef_CClockDef_004e380e.cpp
++++ b/rebuild/src/compiled/00/4e/CClockDef_CClockDef_004e380e.cpp
+@@ -9,21 +9,29 @@
+ // through rtti-vtables.tsv), then the member object at +0x28 is constructed out of line
+ // @ 0x00430345. Base and member class names come from unique manifest labels, else from the
+ // callee address. One of 16 bodies of this shape.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct CMember_00430345 {
+     CMember_00430345();                              // 0x00430345
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004E4552 for size
+ class CClockDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     CMember_00430345 m_member;                       // +0x28
+-    virtual void v00();
++public:
++    virtual ~CClockDef();                                                                      // slot 0  0x004E4552
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E448D
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E444B
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E3828
++public:
++    
+     CClockDef();
+ };
++#pragma optimize("",on)
+ 
+ CClockDef::CClockDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CMazeBattleDef_CMazeBattleDef_004e382c.cpp
++++ b/rebuild/src/compiled/00/4e/CMazeBattleDef_CMazeBattleDef_004e382c.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CMazeBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CMazeBattleDef() { }                                                                 // slot 0  0x004E38B2
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E3842
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E457E
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E383E
++public:
++    
+     CMazeBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CThunderBattleDef_CThunderBattleDef_004e38ce.cpp
++++ b/rebuild/src/compiled/00/4e/CThunderBattleDef_CThunderBattleDef_004e38ce.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CThunderBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CThunderBattleDef() { }                                                              // slot 0  0x004E391D
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E38E4
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E45F2
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E38E0
++public:
++    
+     CThunderBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CWhisperBattleDef_CWhisperBattleDef_004e3939.cpp
++++ b/rebuild/src/compiled/00/4e/CWhisperBattleDef_CWhisperBattleDef_004e3939.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CWhisperBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CWhisperBattleDef() { }                                                              // slot 0  0x004E3970
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E394F
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E4648
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E394B
++public:
++    
+     CWhisperBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CWaspQueenBattleDef_CWaspQueenBattleDef_004e398c.cpp
++++ b/rebuild/src/compiled/00/4e/CWaspQueenBattleDef_CWaspQueenBattleDef_004e398c.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CWaspQueenBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CWaspQueenBattleDef() { }                                                            // slot 0  0x004E39B2
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E39A2
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E468B
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E399E
++public:
++    
+     CWaspQueenBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CJackOfBladesBattleDef_CJackOfBladesBattleDef_004e39ce.cpp
++++ b/rebuild/src/compiled/00/4e/CJackOfBladesBattleDef_CJackOfBladesBattleDef_004e39ce.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CJackOfBladesBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CJackOfBladesBattleDef() { }                                                         // slot 0  0x004E3AAE
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E39E6
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E46C8
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E39E0
++public:
++    
+     CJackOfBladesBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CScorpionKingBattleDef_CScorpionKingBattleDef_004e3aca.cpp
++++ b/rebuild/src/compiled/00/4e/CScorpionKingBattleDef_CScorpionKingBattleDef_004e3aca.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CScorpionKingBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CScorpionKingBattleDef() { }                                                         // slot 0  0x004E3B50
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E3AE0
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E476F
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E3ADC
++public:
++    
+     CScorpionKingBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CTrollBattleDef_CTrollBattleDef_004e3b6c.cpp
++++ b/rebuild/src/compiled/00/4e/CTrollBattleDef_CTrollBattleDef_004e3b6c.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CTrollBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CTrollBattleDef() { }                                                                // slot 0  0x004E3BF2
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E3B82
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E47E3
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E3B7E
++public:
++    
+     CTrollBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CBalverineBattleDef_CBalverineBattleDef_004e3c0e.cpp
++++ b/rebuild/src/compiled/00/4e/CBalverineBattleDef_CBalverineBattleDef_004e3c0e.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CBalverineBattleDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CBalverineBattleDef() { }                                                            // slot 0  0x004E3C52
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E3C24
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E4857
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E3C20
++public:
++    
+     CBalverineBattleDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CAreaOfEffectAttackDef_CAreaOfEffectAttackDef_004e3f65.cpp
++++ b/rebuild/src/compiled/00/4e/CAreaOfEffectAttackDef_CAreaOfEffectAttackDef_004e3f65.cpp
+@@ -15,8 +15,15 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
++class CDefClassBase;
++class CPersistContext;
+ class CAreaOfEffectAttackDef : public CParentDefClassBase { public:
+-    virtual void v00();                    // this class has its own vtable
++    virtual ~CAreaOfEffectAttackDef() { }                                                         // slot 0  0x004E3FB4
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004E3F7B
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004E6CC1
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004E3F77
++public:
++    
+     CAreaOfEffectAttackDef();
+ };
+ 
+--- a/rebuild/src/compiled/00/4e/CAnimatingObjectDef_CAnimatingObjectDef_004ea1f0.cpp
++++ b/rebuild/src/compiled/00/4e/CAnimatingObjectDef_CAnimatingObjectDef_004ea1f0.cpp
+@@ -9,21 +9,29 @@
+ // through rtti-vtables.tsv), then the member object at +0x28 is constructed out of line
+ // @ 0x005DD2E0. Base and member class names come from unique manifest labels, else from the
+ // callee address. One of 16 bodies of this shape.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ struct CMember_005dd2e0 {
+     CMember_005dd2e0();                              // 0x005DD2E0
+ };
+ 
++#pragma optimize("s",on)   // retail compiled the deleting destructor 0x004EBA84 for size
+ class CAnimatingObjectDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x24];
++    unsigned char _pad[0x3];
+     CMember_005dd2e0 m_member;                       // +0x28
+-    virtual void v00();
++public:
++    virtual ~CAnimatingObjectDef();                                                            // slot 0  0x004EBA84
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004ED459
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004EBBF2
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004EA20A
++public:
++    
+     CAnimatingObjectDef();
+ };
++#pragma optimize("",on)
+ 
+ CAnimatingObjectDef::CAnimatingObjectDef()
+     : CSubDefClassBase()
+--- a/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp
++++ b/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3.cpp
+@@ -42,11 +42,11 @@
+ };
+ }
+ #pragma pack(push, 1)
+-class CSubDefClassBase { public:                         // packed 0x25 bytes in retail (CDefClassBase ends in a bit-field byte)
+-    CSubDefClassBase();                                  // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _pad04[0x21];                          // CResource / CDefClassBase members, packed to 0x25
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSubDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
++
+ #pragma pack(pop)
+ class CCharString { public:
+     CCharString();                                       // 0x0099E4B0
+@@ -56,7 +56,13 @@
+ enum EObjectAugmentationType { };
+ class CObjectAugmentationParticleSet;
+ class CDefString { public: long TablePos; };
+-class CObjectAugmentationsDef : public CSubDefClassBase { public:
++class CObjectAugmentationsDef : public CSubDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x004ECAE1
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x004EC53F
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004EC16F
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004EBBEC
++private: public:
+     CObjectAugmentationsDef();
+     long                                                               NumberOfSlots;                          // +0x28
+     long                                                               MaximumNumberOfSlots;                   // +0x2C
+--- a/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentStrikeResponseAnim_Alloc_005df930.cpp
+@@ -10,7 +10,11 @@
+ class CPersistContext; class CCharString; class CDataInputStream; class CDataOutputStream;
+ 
+ class CIVCountedPointeeBase { public:                  // root: vptr + intrusive ref count
+-    virtual void v0();
++public:
++    virtual ~CIVCountedPointeeBase() { }                                                          // slot 0  0x004664E0
++    virtual void Delete() const;                                                               // slot 1  0x0042D930
++public:
++    
+     long m_refCount;                            // +0x04
+     CIVCountedPointeeBase() : m_refCount(1) { }
+ };
+--- a/rebuild/src/compiled/00/67/CThingCreatureDef_CThingCreatureDef_00670f70.cpp
++++ b/rebuild/src/compiled/00/67/CThingCreatureDef_CThingCreatureDef_00670f70.cpp
+@@ -13,11 +13,18 @@
+ //   neighbours) are simply not initialised. UnsheatheWeaponsAutomatically (bit 5) keeps its value: `and 20h`.
+ class CPersistContext;
+ 
+-class CThingBaseDef { public:
+-    CThingBaseDef();                                    // 0x006772D0
+-    virtual void Transfer(CPersistContext& context);
+-    unsigned char _body[0x70 - 4];
+-};
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
++#define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
++#include "engine/CThingBaseDef.h"
++class CCharString;
++class CDefClassBase;
++class CPersistContext;
++class CValidateDefinitionInitBase;
+ 
+ #pragma pack(push, 2)
+ class CEngineGraphic { public:
+@@ -96,7 +103,12 @@
+     bool   IsInvulnerableDuringGenericResponse : 1;     // +0x149 bit 0
+     bool   IsPushedByExplosions : 1;                    // +0x149 bit 1
+     CThingCreatureDef();
+-    virtual void Transfer(CPersistContext& context);
++public:
++    virtual ~CThingCreatureDef();                                                              // slot 0  0x006710E0
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x00671600
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x00671150
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x006710D0
++    virtual void Validate(const CValidateDefinitionInitBase &, const CCharString &) const;     // slot 23  0x00670D50
+ };
+ 
+ CThingCreatureDef::CThingCreatureDef()
+--- a/rebuild/src/compiled/00/7d/STL_uninitializedfilln_007d2370.cpp
++++ b/rebuild/src/compiled/00/7d/STL_uninitializedfilln_007d2370.cpp
+@@ -15,17 +15,17 @@
+ 
+ class CDefinitionManager;
+ 
+-class CDefClassBase {
+-public:
+-    virtual ~CDefClassBase();                   // +0x00 vptr
+-    unsigned char       BaseData[0x18];         // +0x04 (base-class subobject)
+-    CDefinitionManager* PDefManager;            // +0x1C
+-    unsigned long       GlobalIndex;            // +0x20
+-    unsigned char       DefaultValsApplied : 1; // +0x24
+-    CDefClassBase(const CDefClassBase& other);  // 0x0046644C
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefClassBase.h"
++class CDefClassBase;
++class CPersistContext;
+ 
+ class CShoveHaPennyRegionDef : public CDefClassBase {
++public:
++    // slot 0: the implicit destructor, 0x004EAFA7
++    virtual void Transfer(CPersistContext &);                                                  // slot 18  0x007D0070
++    virtual void Copy(const CDefClassBase *);                                                  // slot 19  0x004EAFC9
++    virtual unsigned long GetSizeofClass();                                                    // slot 20  0x004EAFA3
+ public:
+     float Start;                                // +0x28
+     float Score;                                // +0x2C

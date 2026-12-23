@@ -1,0 +1,411 @@
+row	own_function_name	compiled	leaf	tabs	copies	verdict	why	respell	sha
+009812c0	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ@Z	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		own function: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z ; 0x00980BD0: ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ3@Z -> ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ3@Z	526ef3607e6c
+00982320	??0CEventVillagerInteraction@NEntityEvents@@QAE@PAXABUCIVCountedPointer@@J@Z	yes	equal	right (1)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	proven, copy differs			88dbc10a8c9f
+009825c0	??1CEvent_009825c0@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CEvent_009825c0@@QAE@XZ -> ??1CEvent_009825c0@@UAE@XZ	e0332eab87cc
+009826d0	??0CCreatureAction_MagicBlast@@QAE@ABV0@@Z	yes	equal	right (1)		proven			dfb1ea0ac3cf
+009857d0	?HeroTitleAtHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x009812C0: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	c1604a297517
+009859a0	?HeroTitleToSelfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	yes	equal	right (2)	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	proven, copy differs, with respell		0x009812C0: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	2c88182eada5
+00987d10	??_GCShaderBase@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCShaderBase@@UAEPAXI@Z -> ??_GCShaderBase@@MAEPAXI@Z (PDB)	9ec8c14d7e1a
+00987e20	??1CPixelShader@@QAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CPixelShader@@QAE@XZ -> ??1CPixelShader@@UAE@XZ	bcabfab97d52
+0098a9a0	?CreatePixelShader@CShaderRenderManager@@AAE?AVCPixelShader@@ABV?$CArray@K@@ABV?$CArray@VCCharString@@@@ABVCCharString@@@Z	yes	equal	right (2)		proven			c9683938529e
+0098abf0	??1CShaderRenderManager@@UAE@XZ	yes	equal	right (2)		proven			11c411c2dfd9
+0098c3d0	??_GCPixelShader@@UAEPAXI@Z	yes	equal	right (2)		proven			8c9df5a2cd82
+0098d490	??0CVertexShaderConstantLayout@@QAE@XZ	yes	equal	right (1)		proven			27a2d28f70f7
+00994400	??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z	yes	equal	right (1)		proven			87c08c7fcec8
+00994430	??1CFileDataOutputStream@@UAE@XZ	yes	equal	right (2)		proven			34d760a9684a
+00994700	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	yes	equal	right (1)		proven			0eef1646057d
+00994780	??1CFileDataInputStream@@UAE@XZ	yes	equal	right (2)		proven			974c7503e582
+00996990	??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z	yes	equal	right (2)	??_GCDataInputStream@@UAEPAXI@Z ??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z -> ??0CCompressedMemoryDataInputStream@@QAE@PBXJJ@Z	0838769df248
+00996d80	??1CNamedDataStream@@UAE@XZ	yes	equal	right (1)		proven			2a323f4aafca
+00996f30	??_GCFileDataOutputStream@@UAEPAXI@Z	yes	equal	right (2)		proven			55c941e306a5
+009971a0	??_GCFileDataInputStream@@UAEPAXI@Z	no				hand	compile: (46) : error C2259: 'CFileDataInputStream' : cannot instantiate abstract class		8a4f4a3f88c6
+0099a310	??0CInitBaseClass@@QAE@XZ	yes	equal	right (2)	??_GCInitBaseClass@@UAEPAXI@Z	proven, copy differs			1ca49fcb2848
+0099a380	??0CBaseObject@@IAE@XZ	yes	equal	right (1)		proven			43d8a390f04c
+0099a390	??0CBaseObject@@IAE@ABV0@@Z	yes	equal	right (1)		proven			b11f7ae6e68d
+0099a430	??1CBaseObject@@MAE@XZ	yes	equal	right (1)		proven			af6babe9b79c
+0099a490	??_GCInitBaseClass@@UAEPAXI@Z	yes	equal	right (1)		proven			311a15c9c0de
+0099a4d0	??_GCBaseObject@@MAEPAXI@Z	yes	equal	right (1)		proven			8fcd5afac0b5
+009a1090	??1CStreamingFontBank@@UAE@XZ	yes	equal	right (1)		proven, with respell		0x013BDA50: ?streamingFontBankList@?A0xfbd564e7@@3PAPAVCStreamingFontBank@@A -> ?streamingFontBankList@?A0x04c593df@@3PAPAVCStreamingFontBank@@A	297a92229a4a
+009a4140	??0CFontBank@@QAE@XZ	yes	equal	right (1)	??_GCFontBank@@UAEPAXI@Z	proven, copy differs			fc3fd26b1657
+009a5800	??1CSystemManager@@UAE@XZ	yes	equal	right (1)		proven			b0839ea92ab8
+009a7440	??0CSystemManager@@QAE@XZ	yes	equal	right (1)		proven			6fb7529d7a11
+009a7720	?CreateRetailBank@CBankFileManager@@AAEXABVCWideString@@@Z	yes	equal	right (1)		proven			860fc30e08d9
+009b02e0	??1CDefinitionManager@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CDefinitionManager@@QAE@XZ -> ??1CDefinitionManager@@UAE@XZ ; 0x009FC5C0: ??1CResourceList@@QAE@XZ -> ??1CResourceList@@UAE@XZ	d17def9b485c
+009b0470	??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	yes	equal	right (1)		proven			901acbd0a373
+009be1e0	??1CVertexShader@@QAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CVertexShader@@QAE@XZ -> ??1CVertexShader@@UAE@XZ	5dba890c5b57
+009c1ae0	??_GCVertexShader@@UAEPAXI@Z	yes	equal	right (2)		proven			3db35ac2778e
+009c2fd0	??1CRenderManager2D@@UAE@XZ	yes	equal	right (2)		proven			44601b55d527
+009c6f40	??_GCACompressor@@UAEPAXI@Z	yes	equal	right (1)		proven			315cbec72810
+009cd480	??0CBankFile@@QAE@XZ	yes	equal	right (1)		proven			e15b2ec66109
+009cdf50	?WriteRecoveryFile@CBankFile@@AAEXKKK@Z	yes	bytes differ from retail	right (1)	??_GCAFile@@UAEPAXI@Z ??_GCDiskFileWin32@@UAEPAXI@Z ??1CDiskFileWin32@@UAE@XZ	hand	bytes differ from retail		3f096736877b
+009ce180	??1CBankFile@@UAE@XZ	yes	equal	right (1)		proven			81eb47e878cb
+009d4ce0	?SaveTable@CDefStringTable@@QAEX_N@Z	yes	equal	right (1)		proven			cf37db3213e3
+009d5110	??_GCMovableResource@@UAEPAXI@Z	yes	equal	right (1)		proven			f7cca6102fa4
+009d5140	??_GCFailedAllocationHandler@@UAEPAXI@Z	yes	equal	right (1)		proven			f52c674568c1
+009d5f80	??0CBankFileAsync@@QAE@XZ	yes	equal	right (1)		proven			22b318574123
+009d6490	??1CBankFileAsync@@UAE@XZ	yes	equal	right (1)		proven			b178af909ac4
+009e1690	??0CVertexShaderConstantLayoutEmpty@@QAE@XZ	yes	equal	right (1)	??_GCVertexShaderConstantLayoutEmpty@@UAEPAXI@Z	proven, copy differs			a825333d5e55
+009e27e0	??0CVertexBufferBase@@QAE@XZ	yes	equal	right (1)	??_GCVertexBufferBase@@UAEPAXI@Z	proven, copy differs			9217bf686c5c
+009e43b0	??0CJoystick@@QAE@AAVCInputManager@@_N@Z	yes	equal	right (1)		proven			102e43c60aa9
+009e4420	??1CJoystick@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CJoystick@@QAE@XZ -> ??1CJoystick@@UAE@XZ	33c31a9edaa9
+009e9330	?DumpToFile@CMemoryFile@@QAEXXZ	yes	equal	right (1)		proven			284478849b3f
+009e97b0	??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	yes	equal	right (1)		proven			366ecde84d88
+009ed190	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	no				hand	compile: (294) : error C2259: 'CConsoleCommand<T>' : cannot instantiate abstract class | (296) : error C2259: 'CConsoleCommand<T>' : cannot instantiate abstract class | (298) : error C2259: 'CConsoleCommand<T>' : cannot instantiate abstract class | (300) : error C2259: 'CConsoleCommand<T>' : cannot instantia		b8a5cb82a186
+009fbec0	??0CResource@@QAE@XZ	yes	equal	right (2)		proven			ac2c594cd023
+009fc570	??0CResourceList@@QAE@XZ	yes	equal	right (3)		proven			f48085eda3e2
+009fc5c0	??1CResourceList@@QAE@XZ	yes	equal	right (4)	??_GCResource@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??1CResourceList@@QAE@XZ -> ??1CResourceList@@UAE@XZ	77617f350ad9
+009fc5f0	??0CResourceBank@@QAE@XZ	yes	equal	right (3)		proven			cff101164118
+009fc700	??_GCResourceList@@UAEPAXI@Z	yes	equal	right (4)		proven			10cc3346c16a
+009ffb50	??0CManagedTextureOwner@@QAE@XZ	yes	equal	right (1)	??_GCManagedTextureOwner@@UAEPAXI@Z	proven, copy differs			7bf86b1b8d50
+00a02d20	??0CHandleBasedMemoryPool@@QAE@XZ	yes	equal	right (1)		proven			3d879e59c14e
+00a02db0	??1CHandleBasedMemoryPool@@UAE@XZ	yes	equal	right (1)		proven			3e59d69c88d3
+00a03aa0	??_GCHandleBasedMemoryPool@@UAEPAXI@Z	yes	equal	right (1)		proven			c7dc24b2c866
+00a0a8f0	??0CSystemFont@@QAE@XZ	yes	equal	right (1)	??1CInitBaseClass@@UAE@XZ ??_GCInitBaseClass@@UAEPAXI@Z ??_GCSystemFont@@UAEPAXI@Z	proven, copy differs			a9f7e30355e6
+00a0afe0	??0CRenderManagerCore@@QAE@AAVCDisplayManager@@K@Z	yes	equal	right (1)		proven			568ea2cd59a7
+00a0b590	??_GCRenderManagerCore@@UAEPAXI@Z	yes	equal	right (2)		proven			8ee4fd968fd0
+00a0b9a0	??1CSoundBankLH@@UAE@XZ	no				hand	compile: (70) : error C3861: 'Unload_00a0b6c0': identifier not found, even with argument-dependent lookup | (72) : error C2039: 'Unload_00a0b6c0' : is not a member of 'CSoundBankLH' | (73) : error C2365: 'Unload_00a0b6c0' : redefinition; previous definition was a 'formerly unknown identifier' | (74) : error 		438324ccf4a4
+00a0bd00	??0CASoundBank@@QAE@XZ	yes	equal	right (1)		proven			9d5b01854615
+00a0bd80	??_GCASoundBank@@UAEPAXI@Z	yes	equal	right (1)		proven			eff5c089e527
+00a0bdf0	??_GCSoundBankLH@@UAEPAXI@Z	yes	equal	??_7CSoundBankLH@@6B@: slot 4 ?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z, retail 0x00A0BA20 ?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z		hand	??_7CSoundBankLH@@6B@: slot 4 ?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z, retail 0x00A0BA20 ?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z		ab0b3c5dbafc
+00a14b40	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	yes	equal	right (1)	??0CHandleBasedMemoryPool@@QAE@XZ ??_GCHandleBasedMemoryPool@@UAEPAXI@Z	proven, copy differs			8b4bd5af1dc2
+00a15670	??0CNavigatorManager@@QAE@PAX0PAUIProvider_00a15670@@@Z	yes	target at +0x6: ??0CClassFactory@@QAE@J@Z, retail 0x00A373B0 (landed: ??0CNavigatorBase_00a373b0@@QAE@J@Z)	right (1)	??_GCNavigatorManager@@UAEPAXI@Z	hand	target at +0x6: ??0CClassFactory@@QAE@J@Z, retail 0x00A373B0 (landed: ??0CNavigatorBase_00a373b0@@QAE@J@Z)		6bba9a0c60ec
+00a175a0	??_GCNavigatorManager@@UAEPAXI@Z	yes	equal	right (1)		proven			72669f19182d
+00a18f70	?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	yes	bytes differ from retail	right (1)	??_GCNavigatorFlyer@@UAEPAXI@Z	hand	bytes differ from retail		9dda08b4b3d0
+00a19c00	??_GCANavQuadTreeNode@@UAEPAXI@Z	yes	equal	right (1)		proven			80d54f048fab
+00a1ca70	??0CNavigatorAStar@@AAE@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	yes	equal	right (1)		proven			549c3d0b9503
+00a1cb40	??1CNavigatorAStar@@UAE@XZ	yes	equal	right (2)		proven			678d6d684b37
+00a24430	??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	yes	equal	right (1)		proven			bc22ac153135
+00a24470	??1C3DMeshLODInfo@@UAE@XZ	yes	equal	right (1)		proven			0b43f1c490ce
+00a26860	??1CAnimationData@C3DAnimationInfo@@UAE@XZ	yes	equal	right (1)		proven			f8acb87f9514
+00a27350	??1CMeshDataBank@@UAE@XZ	yes	equal	right (1)		proven			db998c3a5e0c
+00a2aa80	??0CMeshData@CPhysicsMeshInfo@@QAE@K@Z	yes	equal	right (1)		proven			129c6e5291da
+00a2d5f0	??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z	yes	equal	right (1)		proven			27a1a3486b6c
+00a2f190	??1C3DMeshStats@@QAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1C3DMeshStats@@QAE@XZ -> ??1C3DMeshStats@@UAE@XZ	a23a3ba3d210
+00a37360	??1CClassFactory@@UAE@XZ	yes	equal	right (1)	??_GCClassFactory@@MAEPAXI@Z	proven, copy differs, with respell		own function: ??1CClassFactory@@UAE@XZ -> ??1CClassFactory@@MAE@XZ	447218c6e971
+00a38080	??_GCClassFactory@@MAEPAXI@Z	yes	equal	right (1)		proven			a4fe3b4c595e
+00a39b40	??0CWADFile@@QAE@PAVCBankFileAsync@@@Z	yes	equal	right (1)		proven			808092c30b9b
+00a39b70	??0CWADFile@@QAE@ABV0@@Z	yes	equal	right (1)		proven			22da0d958449
+00a39c80	?Clone@CWADFile@@UAEPAV1@XZ	no				hand	compile: (54) : error C2511: 'CWADFile *CWADFile::Open(void)' : overloaded member function not found in 'CWADFile'		50bba1125ec1
+00a39d80	??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z	yes	equal	right (1)		proven, with respell		0x00A39CC0: ?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z -> ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	dbd39320e43e
+00a3ae70	??0CACompressor@@QAE@PAXK@Z	yes	equal	right (1)		proven			9c17248213fe
+00a3aea0	??0CACompressor@@QAE@J@Z	yes	equal	right (1)		proven			a24cf351e7c6
+00a3be70	??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	yes	equal	right (1)	??_GC3DAnimationTransitionState@@UAEPAXI@Z	proven, copy differs			aecb6f76ed7d
+00a3c260	?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z	yes	equal	right (1)		proven			956f5b05ed1a
+00a3cb90	??$__uninitialized_copy@PAVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABU__false_type@0@@Z	yes	equal	right (1)		proven			78b080c0f177
+00a3cbe0	??$__uninitialized_fill_n@PAVC3DAnimationStateAlpha@@IV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@IABV1@ABU__false_type@0@@Z	yes	equal	right (1)		proven			c90a138a3362
+00a3cc30	??$__uninitialized_copy@PBVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PBV1@0PAV1@ABU__false_type@0@@Z	yes	equal	right (1)		proven			ab8e9c6edac3
+00a3d060	?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z	yes	equal	right (1)		proven			7ab7517ca1ce
+00a3d190	?_M_fill_insert@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@IABV3@@Z	yes	equal	right (1)		proven			f92b0b990705
+00a3d330	??0CSharedData@C3DAnimationBlendState@@QAE@ABV01@@Z	yes	equal	right (1)	??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z	proven, copy differs			7a27a0ee5f2e
+00a3d380	?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	yes	equal	right (1)		proven			320acd18be77
+00a3d460	??1CSharedData@C3DAnimationBlendState@@UAE@XZ	yes	equal	right (1)		proven			3806ecb14fb0
+00a3d570	?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z	yes	equal	right (1)		proven			73b7a749b8c8
+00a3e290	??_GCAllocator@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCAllocator@@UAEPAXI@Z -> ??_GCAllocator@LHA@@UAEPAXI@Z (PDB)	cf6d690b8367
+00a3ef00	??0CSoundManagerLH@@QAE@ABUCSoundManagerInit@@_N@Z	yes	equal	right (3)		proven			3526d72f0d8e
+00a3f9c0	??_GCAllocator@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCAllocator@@UAEPAXI@Z -> ??_GCAllocator@LHA@@UAEPAXI@Z	654c21ce9a17
+00a3f9e0	??_GCAllocator@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCAllocator@@UAEPAXI@Z -> ??_GCAllocator@LHA@@UAEPAXI@Z	8b9d8cc9a387
+00a43580	??0CData@CLipSyncDataBankEntry@@QAE@PAXK@Z	yes	equal	right (1)	??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z	proven, copy differs			39fad6606885
+00a445d0	??0CASuspendableProcess@@QAE@_NJJ@Z	yes	equal	right (1)		proven			3f886a2ccea7
+00a44620	??1CSuspendableProcessMicrothread@@MAE@XZ	yes	equal	right (1)		proven			55d9174a9511
+00a47110	??0CNavigatorBase@@QAE@AAVCNavigatorManager@@KABVCNavigatorExternalInterface@@@Z	no				hand	compile: (67) : error C2661: 'CClass::CClass' : no overloaded function takes 3 arguments		3e4e38887a28
+00a4eb00	??0C3DAnimationStats@@QAE@XZ	yes	equal	right (1)		proven			7642b4832bf5
+00a4eb50	??1C3DAnimationStats@@UAE@XZ	yes	equal	right (1)		proven			336fde87abcd
+00a4ee10	??0C3DAnimation2@@QAE@XZ	yes	equal	right (1)		proven			cbd216c9bddf
+00a5b710	?Clone@CCachedFile@@UBEPAVCAFile@@XZ	no				hand	compile: (102) : error C2511: 'CAFile *CCachedFile::Open(void) const' : overloaded member function not found in 'CCachedFile'		9f4c10053918
+00a5b760	??0CCachedFile@@QAE@ABV0@@Z	yes	equal	right (1)		proven			8c40eb8fef4a
+00a5c670	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z	yes	equal	right (2)	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	proven, copy differs			38ab97b6e9dd
+00a5c6e0	??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ -> ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ	1921cbd7fef3
+00a5c7e0	?SetMemoryPool@CSimpleMemoryPool@@QAEXPAXK@Z	yes	equal	right (1)		proven			50f60be3f688
+00a5c890	?CreateNewMemoryBlock@CSimpleMemoryPool@@AAEXK@Z	yes	equal	right (1)		proven			99f0541c2bea
+00a5c9b0	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	yes	equal	right (2)		proven			48dc0f92eeff
+00a5d510	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@K@Z	yes	equal	right (2)	??_GCShaderBase@@MAEPAXI@Z	proven, copy differs			9cd2b6436bb4
+00a5d620	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@K@Z	yes	equal	right (2)		proven			780cf83d1f81
+00a5ecb0	??0CPixelShader@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z	yes	equal	right (2)	??_GCPixelShader@@UAEPAXI@Z	proven, copy differs			0d96aa9295fc
+00a5f3a0	??1CStreamingFontDataBank@@UAE@XZ	yes	equal	right (1)		proven			cdf88a687589
+00a60aa0	?Save@CChecksumCacheFile@@AAEXXZ	yes	equal	right (1)		proven			2bddef506b7d
+00a62020	??0CShaderDataBank@@QAE@XZ	yes	equal	right (1)	??_GCShaderDataBank@@UAEPAXI@Z	proven, copy differs			58dfd00bbb22
+00a620d0	??1CShaderDataBank@@UAE@XZ	yes	equal	right (1)		proven			7043b293eb57
+00a62860	??_GCShaderDataBank@@UAEPAXI@Z	yes	equal	right (2)		proven			3dddc750ab5d
+00a63020	??0CVertexShaderConstructorView@@QAE@PBUCShaderBytecodeArray@@PBUD3DVertexElement@@PBX2@Z	yes	equal	right (1)		proven			30c16cec7198
+00a63630	??0CFontDataBank@@QAE@XZ	no				hand	compile: (27) : error C2143: syntax error : missing ',' before '<' | (32) : error C2143: syntax error : missing ',' before '<' | (34) : error C2143: syntax error : missing ',' before '<' | (35) : error C2143: syntax error : missing ',' before '<' | (38) : error C2143: syntax error : missing ',' before '<'		aed52b31d419
+00a63680	??1CFontDataBank@@UAE@XZ	yes	equal	right (1)		proven			a87615142a93
+00a63b30	??_GCFontDataBank@@UAEPAXI@Z	yes	equal	right (1)		proven			b384160fa003
+00a65930	??0CMemoryAllocatorVariableSize@@QAE@PAXJ0JKKK@Z	yes	equal	right (1)	??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z	proven, copy differs			b02898f17f6f
+00a65ad0	??0CMemoryAllocatorBase@@QAE@K@Z	yes	equal	right (1)		proven			c679a410da73
+00a66600	??_GCMemoryAllocatorFixedSize@@UAEPAXI@Z	yes	equal	right (1)		proven			d523c0e8094d
+00a69980	??0CManagedTextureData@@QAE@XZ	yes	equal	right (1)		proven			b473a56998f1
+00a6a330	??0CPreallocTexturePool@@QAE@XZ	yes	equal	right (1)		proven			df625f13acff
+00a6a360	??0CTextureManager@@QAE@XZ	yes	equal	right (1)	??_GCPreallocTexturePool@@UAEPAXI@Z	proven, copy differs			38848e6c76fb
+00a6a540	?Initialise@CPreallocTexturePool@@QAEXKKK@Z	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		af73ded4d659
+00a6b5b0	??1CManagedTextureData@@UAE@XZ	yes	equal	right (1)		proven			f34ccff7a1f9
+00a6bfc0	??_GCPreallocTexturePool@@UAEPAXI@Z	yes	equal	right (1)		proven			8b6acd2fe8b7
+00a6d550	??1CPhysicsMesh@@UAE@XZ	yes	equal	right (1)		proven			102530b0523f
+00a752f0	??1CContainmentVolume@@QAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CContainmentVolume@@QAE@XZ -> ??1CContainmentVolume@@UAE@XZ	8e8b52f6a02a
+00a75c20	??1CNavQuadTreeNode@@UAE@XZ	yes	equal	right (1)		proven			101c2a753ce9
+00a76370	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z	yes	equal	right (1)		proven			5a62aee66ffa
+00a76580	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z	yes	equal	right (1)		proven			1a1567b144df
+00a768c0	??0CNavBlockedQuadTreeNode@@QAE@EE@Z	yes	equal	right (2)	??_GCANavQuadTreeNode@@UAEPAXI@Z ??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z	proven, copy differs			bc34ca2c4234
+00a76900	??0CNavBlockedQuadTreeNode@@QAE@ABV0@@Z	yes	equal	right (2)		proven			7c6232c37de3
+00a76a80	??1CNavNavigableLeafNode@@UAE@XZ	yes	equal	right (2)		proven			c43f1a641d12
+00a772d0	??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z	no				hand	compile: (48) : error C2143: syntax error : missing ';' before '<' | (48) : error C2433: 'CANavQuadTreeNode::CSmallVector' : 'virtual' not permitted on data declarations | (48) : error C2238: unexpected token(s) preceding ';' | (49) : error C2143: syntax error : missing ';' before '<' | (49) : error C2433: '		24f5685723d8
+00a84f00	??1CNavSwitchableLeafNode@@UAE@XZ	yes	equal	right (1)		proven			bf1e1b59b03b
+00a85f90	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	yes	equal	right (1)		proven			729e3cbfee99
+00a86cd0	?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z	yes	equal	right (2)		proven			71af5940dc81
+00a87140	??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ	yes	equal	right (2)	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	proven, copy differs, with respell		own function: ??1CPhysicsFacesSegmentLeaf_Retail@@UAE@XZ -> ??1CPhysicsFacesSegmentLeaf@@MAE@XZ	52e3942375df
+00a895f0	??1C3DMesh2@@UAE@XZ	yes	equal	right (1)		proven			34e1f054f3aa
+00a90790	??1C3DPrimitive2@@UAE@XZ	yes	equal	right (2)		proven			3e6cc6ce6d90
+00a97850	??1CCountedBufferPair_00a97850@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1CCountedBufferPair_00a97850@@QAE@XZ -> ??1CCountedBufferPair_00a97850@@UAE@XZ	61649d94c115
+00a98ab0	?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			af1c533e2825
+00a999b0	??0C3DAnimFileLoader@@QAE@XZ	yes	equal	right (1)		proven			ab825e0e029e
+00a9a7c0	??1C3DAnimFileBoneMaskChunk@@UAE@XZ	yes	equal	right (1)		proven			c34011abe288
+00a9a8c0	?CreateNewInstance@C3DMeshFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			adc1c738f052
+00a9d330	??1CMirroredTextureHighlightsChunk@@UAE@XZ	yes	equal	right (1)		proven			7f38cc57d4c1
+00a9d360	??_GCMirroredTextureHighlightsChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			6c95085abf26
+00a9f0d0	?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	yes	equal	right (1)		proven			2c2d9c688c0c
+00aa4530	?CreateNewInstance@C3DAnimFileXAllocationSizeChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			97841b3f0408
+00aa46b0	?CreateNewInstance@C3DAnimFileXSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			19c84097e11b
+00aa4710	??0C3DAnimFileXLoader@@QAE@XZ	yes	equal	right (2)		proven			bc805845ffc6
+00aa49f0	??_GC3DAnimFileXSequenceChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			8345cc35a8b4
+00aa59c0	?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	proven, copy differs			501ea4bf8756
+00aa5a60	?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			c3835b005851
+00aa5b30	?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z	proven, copy differs			766c0413cd44
+00aa7250	??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			ff78b43d4f4b
+00aa72a0	??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			d62b6a10899f
+00aa7590	??0CChunkedFileChunk_Retail@@QAE@PBD@Z	yes	equal	right (1)	??_GCChunkedFileChunk@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CChunkedFileChunk_Retail@@QAE@PBD@Z -> ??0CChunkedFileChunk@@IAE@PBD@Z	381d179e167c
+00aa76d0	??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z	yes	equal	right (2)	??_GCChunkedFileChunk@@UAEPAXI@Z ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z -> ??0CChunkedFileRawDataChunk@@QAE@PBD@Z	624544845d41
+00aa7850	?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ	yes	equal	right (2)	??_GCChunkedFileChunk@@UAEPAXI@Z ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	proven, copy differs, with respell		own function: ?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ -> ?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ (PDB)	69021e9de600
+00aa8360	??0CChunkedFileSuperChunk@@IAE@PBD@Z	yes	equal	right (2)		proven			41094f2b119a
+00aa83b0	??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z	yes	equal	right (2)	??_GCChunkedFileChunk@@UAEPAXI@Z ??1CChunkedFileChunk@@UAE@XZ	proven, copy differs, with respell		own function: ??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z -> ??0CChunkedFileSuperChunk@@QAE@ABUSChunkInfo@@@Z	4389d988caf9
+00aa8490	??1CChunkedFileSuperChunk_Retail@@UAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CChunkedFileSuperChunk_Retail@@UAE@XZ -> ??1CChunkedFileSuperChunk@@UAE@XZ	b4046997d1b7
+00aa8d50	??_GCChunkedFileChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			7c3f4c11a11b
+00aa8d80	??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			e3992b983d52
+00aa9650	??0C3DMeshFileHelpersChunk@@QAE@XZ	yes	equal	right (1)		proven			02e9c00ec7cc
+00aa9670	?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			182abfa6aa4d
+00aa9b20	??0C3DMeshFileHelperPointChunk@@QAE@XZ	yes	equal	right (1)		proven			68b7e8f26eaf
+00aa9da0	?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			74f95c42b149
+00aa9e10	??0C3DMeshFileDummyObjectChunk@@QAE@XZ	yes	equal	right (2)		proven			b9839872c8c0
+00aaaa10	??0C3DMeshFileConvexVolumeChunk@@QAE@XZ	yes	equal	right (1)		proven			2d80d6e566b4
+00aae090	??0C3DAnimFileHelpersChunk@@QAE@XZ	yes	equal	right (1)		proven			17a751471fbc
+00aae0b0	?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			799626a08b8e
+00aae170	??0C3DAnimFileTimingEventChunk@@QAE@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z	proven, copy differs			ccc891e4c97b
+00aae250	?CreateNewInstance@C3DAnimFileTimingEventChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z	proven, copy differs			9e3183b657b5
+00aae2a0	??0C3DAnimFileMovementVectorChunk@@QAE@XZ	yes	equal	right (1)		proven			4a21cb842252
+00aae400	?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			eebb14b1e663
+00aaf730	??0C3DAnimFileSequenceChunk@@QAE@XZ	yes	equal	right (1)		proven			6a628e8646f3
+00aaf7a0	?CreateNewInstance@C3DAnimFileSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			8ec323369c6e
+00ab0020	??0C3DAnimFileObjectChunk@@QAE@XZ	yes	equal	right (1)	??_GC3DAnimFileObjectChunk@@UAEPAXI@Z	proven, copy differs			0955a0974257
+00ab00c0	?CreateNewInstance@C3DAnimFileObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??_GC3DAnimFileObjectChunk@@UAEPAXI@Z	proven, copy differs			52e75c0bcce1
+00ab0700	??0C3DAnimFileBoneMaskChunk@@QAE@XZ	yes	equal	right (1)		proven			c5abf967fa53
+00ab0730	?CreateNewInstance@C3DAnimFileBoneMaskChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			8722d04a4702
+00ab0b50	??_GC3DAnimFileBoneMaskChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			5bd0a947a059
+00ab5320	??1CMouseDX@@UAE@XZ	yes	equal	right (1)		proven			16c5351b3383
+00ab5d00	??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z	yes	equal	right (1)		proven			3df7c283a486
+00ab5fa0	??_GCMouseDX@@UAEPAXI@Z	yes	equal	right (1)		proven			133ce06b4a00
+00ab5fc0	??1CKeyboardDX@@UAE@XZ	yes	equal	right (1)		proven			b29bc98ba4c7
+00ab64e0	??0CKeyboardDX@@QAE@AAVCInputManagerDX@@_N@Z	yes	equal	right (1)		proven			9b6cfeaea60c
+00ab6a50	??_GCKeyboardDX@@UAEPAXI@Z	yes	equal	right (1)		proven			603f1cbb7154
+00ab7850	??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z	yes	equal	right (1)	??_GCJoystickDX@@UAEPAXI@Z	proven, copy differs			11809f9f77cf
+00ab7950	??_GCJoystickDX@@UAEPAXI@Z	yes	equal	right (2)		proven			46caf48d5526
+00ab7a70	??1CStaticFontBank@@UAE@XZ	yes	equal	right (1)		proven			d4f1ed781f14
+00ab9a70	??0C3DMeshFileSubMeshChunk@@QAE@XZ	yes	equal	right (1)		proven			e1178cf6a4d5
+00ab9bb0	??0C3DMeshFileTransformationChunk@@QAE@ABVCMatrix3x4@@@Z	yes	equal	right (1)		proven			6c6284595754
+00ab9be0	??0C3DMeshFileTransformationChunk@@QAE@XZ	yes	equal	right (1)		proven			456d86a4384f
+00ab9d50	??0C3DMeshFileBoneChunk@@QAE@JABVCMatrix3x4@@@Z	yes	equal	right (1)		proven			ae421c690261
+00ab9da0	??0C3DMeshFileBoneChunk@@QAE@XZ	yes	equal	right (1)		proven			07a39b6104a1
+00abc470	??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ	yes	equal	right (1)		proven			88a56889b9af
+00abc4a0	??1C3DMeshFileSmoothingGroupsChunk@@UAE@XZ	yes	equal	right (1)		proven			b5dd26eb4e9f
+00abc500	?CreateNewInstance@C3DMeshFileSmoothingGroupsChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			205886d04de9
+00abc560	??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ	yes	equal	right (1)		proven			3eb80ffba794
+00abc590	??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ	yes	equal	right (1)		proven			672b8db38cea
+00abc5f0	?CreateNewInstance@C3DMeshFileUniqueVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			b9fade4422a3
+00abc650	??0C3DMeshFileGroupChunk@@QAE@XZ	yes	equal	right (1)		proven			67e57bfdced5
+00abc680	??1C3DMeshFileGroupChunk@@UAE@XZ	yes	equal	right (1)		proven			4ac4a36a985b
+00abc780	??0C3DMeshFileVerticesChunk@@QAE@XZ	yes	equal	right (1)		proven			968e24d357a8
+00abc7b0	??1C3DMeshFileVerticesChunk@@UAE@XZ	yes	equal	right (1)		proven			5f0fb9327f2a
+00abc800	?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			dbd81ddad875
+00abc860	??0C3DMeshFileTrianglesChunk@@QAE@XZ	yes	equal	right (1)		proven			baa9c1209931
+00abc890	??1C3DMeshFileTrianglesChunk@@UAE@XZ	yes	equal	right (1)		proven			ab628411c26a
+00abc8e0	?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			14041cca9ca5
+00abd080	??0C3DMeshFilePrimitiveChunk@@QAE@XZ	yes	equal	right (1)		proven			389430285333
+00abd0d0	?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			f78495c128d7
+00abecb0	??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			08369d3d6b98
+00abecf0	??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z	yes	equal	right (2)		proven			114596626f9f
+00abedd0	??_GC3DMeshFileGroupChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			6f71c3875856
+00abee10	??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			a8d3c8da1f81
+00abee50	??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z	yes	equal	right (1)		proven			9789520bb997
+00abf0c0	??_GCNamedPointee_00abf0c0@@QAEPAXI@Z	yes	own function gone: ??_GCNamedPointee_00abf0c0@@QAEPAXI@Z	??_7CIVCountedPointeeBase@@6B@ is not in the object		hand	own function gone: ??_GCNamedPointee_00abf0c0@@QAEPAXI@Z		e5425d757c11
+00abf100	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	yes	equal	right (2)		proven			49673eb7d115
+00abfb90	??0C3DMeshFileMaterialListChunk@@QAE@XZ	yes	equal	right (1)		proven			4001b4cff413
+00abfbb0	?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			15e805685f25
+00ac02b0	??0C3DMeshFileMaterialExtChunk@@QAE@XZ	yes	equal	right (1)	??1CChunkedFileChunk@@UAE@XZ ??_GCChunkedFileChunk@@UAEPAXI@Z ??_GC3DMeshFileMaterialExtChunk@@UAEPAXI@Z	proven, copy differs			94051200bdfc
+00ac03b0	?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			0dcaff977e4e
+00ac0ab0	??0C3DMeshFileMaterialChunk@@QAE@XZ	yes	equal	right (1)		proven			e8b062406932
+00ac2070	??_GCIndexBuffer@@UAEPAXI@Z	yes	equal	right (2)		proven			af5fb8bc6b27
+00ac29c0	?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven, with respell		own function: ?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ -> ?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ (PDB)	b394ad9a6dde
+00ac4fe0	?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)	??1CBaseClassNonCopyable@@MAE@XZ ??_GCBaseClassNonCopyable@@MAEPAXI@Z	proven, copy differs			dcde1cf0fb11
+00ac5190	??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ	yes	equal	right (1)		proven			1fe3bb8ed98f
+00ac56f0	??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	yes	equal	right (1)		proven			3bf5c3726f7f
+00ac66a0	??0C3DMeshFileClothChunk@@QAE@XZ	yes	equal	right (1)		proven			d57ec6413283
+00ac66e0	?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	yes	equal	right (1)		proven			46195dabce94
+00ac6ae0	??_GC3DOptimisedMeshBase@@UAEPAXI@Z	yes	equal	right (1)		proven			54ff9fb55e5a
+00aced20	??0C3DOptimisedMeshBase@@QAE@XZ	yes	equal	right (1)		proven			fc34d84aa2bc
+00ad88c0	??_GCLoadedMesh_00ad88c0@@QAEPAXI@Z	no				hand	compile: (26) : error C2259: 'C3DOptimisedMeshBase' : cannot instantiate abstract class		b0cf9311f13c
+00add0e0	??_GCFile@@UAEPAXI@Z	yes	equal	right (1)		proven, with respell		own function: ??_GCFile@@UAEPAXI@Z -> ??_GCFile@LHA@@UAEPAXI@Z (PDB)	2cb53ba0d590
+00add1f0	??1CLHFile@@QAE@XZ	yes	equal	right (2)		proven, with respell		own function: ??1CLHFile@@QAE@XZ -> ??1CLHFile@@UAE@XZ	9ae0f8a8dd92
+00add5f0	??_GCLHFile@@UAEPAXI@Z	yes	equal	right (2)		proven			6ab3223d03cd
+00ae0600	??0CParticleSimulation@@QAE@XZ	yes	equal	right (2)		proven			2b89b95a493e
+00ae0630	??1CParticleSimulation@@UAE@XZ	yes	equal	right (2)		proven			5b902f51f7bd
+00ae3550	??0CParticleProgram@@QAE@XZ	yes	equal	right (3)		proven			91fb01df936f
+00ae3670	??1CParticleProgram@@UAE@XZ	yes	equal	right (3)		proven			75a0dda16fc9
+00ae6070	??_GCParticleSimulation@@UAEPAXI@Z	yes	equal	right (2)		proven			2573c5427e41
+00ae8680	?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ	yes	equal	right (1)		proven			660491584b5c
+00aeac90	?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z	yes	equal	right (1)		proven			06f8b191051e
+00af1480	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	yes	bytes differ from retail	right (1)	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z	hand	bytes differ from retail		a954b2fb8fdb
+00af19a0	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@K@Z	yes	equal	right (1)	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z	proven, copy differs			95f351f174c6
+00b0c9c0	??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ	yes	equal	right (1)		proven			8902ab8d63f3
+00b16eb0	??0CPSCOrbit@NParticleEngine@@QAE@XZ	yes	equal	right (1)		proven			9a9153b7dc5a
+00b2d1b0	??1CEngineSurfaceCompositionManager@@UAE@XZ	yes	equal	right (2)		proven			3e20b3f4f4e8
+00b2f5d0	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z	yes	equal	right (2)		proven			a4fb7395e768
+00b320a0	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ	yes	equal	right (1)		proven			18d7a0d4e1f4
+00b36c00	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@PAX@Z	yes	equal	right (1)	??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z	proven, copy differs			68fd085418f4
+00b38590	??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ	yes	equal	right (2)		proven			60bb316cc8ec
+00b3acf0	??1CEngineInternalAttachedPrimitive@@UAE@XZ	yes	equal	right (1)		proven			c37ba59cf522
+00b423f0	??0CEngineWorldMap@@QAE@ABUCEngineWorldMapSettings@@@Z	yes	equal	right (1)	??_GCEngineComponent@@UAEPAXI@Z	proven, copy differs			01d3e4b6c3d7
+00b42e70	??1CEngineWorldMap@@UAE@XZ	yes	equal	right (1)		proven			ae54c9829dd6
+00b44eb0	?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition		17f647bc2b3c
+00b492c0	??0CShaderLight@@QAE@XZ	yes	equal	right (1)		proven			b7591b4524be
+00b49320	??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z	yes	equal	right (1)		proven			b6d882903549
+00b49950	??0CShaderDirectionalLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@1@Z	yes	equal	right (1)		proven			cf12e370de1c
+00b513b0	??1CEngineWeatherRenderer@@UAE@XZ	yes	bytes differ from retail	right (6)	??_GCVertexBufferBase@@UAEPAXI@Z ??1CVertexBufferWin32@@UAE@XZ ??_GCVertexBufferWin32@@UAEPAXI@Z	hand	bytes differ from retail		bef43e0cbdaf
+00b52250	??0CEngineWeatherRenderer@@QAE@XZ	yes	equal	right (2)		proven			93931e594fb0
+00b564e0	??1CIndexBuffer@@UAE@XZ	yes	equal	right (2)		proven			734c6cf9d0ea
+00b59be0	??1CEngineLocalDetailGenerator@@UAE@XZ	yes	equal	right (1)		proven			e778ad3be5ff
+00b5a0d0	??1CEngineScreenEffectColourFilter@@UAE@XZ	yes	equal	right (3)		proven			f4453525c94f
+00b5c050	??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ	yes	equal	right (3)		proven			18345425f568
+00b5ee80	??1CEngineScreenEffectGlowRenderer@@UAE@XZ	yes	equal	right (3)		proven			330805baf7c4
+00b621a0	??1CEngineSkyRenderer@@UAE@XZ	yes	bytes differ from retail	right (6)	??_GCVertexBufferBase@@UAEPAXI@Z ??1CVertexBufferWin32@@UAE@XZ ??_GCVertexBufferWin32@@UAEPAXI@Z	hand	bytes differ from retail		47ae0461af73
+00b6c120	?_M_insert_overflow@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@ABV3@ABU__false_type@2@I_N@Z	yes	equal	right (2)	??_GCShaderBase@@MAEPAXI@Z	proven, copy differs			65e3c3ecfe43
+00b6c5d0	?_M_fill_insert@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXPAVCVertexShader@@IABV3@@Z	yes	equal	right (2)		proven			32c65d9c4b57
+00b6cbd0	?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z	yes	equal	right (2)		proven			bff578ecc4a9
+00b80660	??0CParticleContext@@QAE@XZ	yes	equal	right (1)		proven			eeab39db0f84
+00b80900	??0CEngineSimulationBase@@QAE@XZ	yes	equal	right (1)		proven			f6ace848fc99
+00b81ad0	??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z	yes	equal	right (2)	??_GCEngineSimulationBase@@UAEPAXI@Z ??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z	proven, copy differs			a82a857d9de5
+00b81ea0	??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z	no				hand	compile: (20) : error C2555: 'CEngineClothSimulationStaticMesh::CalcAndSetRunState': overriding virtual function return type differs and is not covariant from 'CEngineSimulationBase::CalcAndSetRunState'		519a341c034d
+00b81ed0	??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	no				hand	compile: (28) : error C2555: 'CEngineClothSimulationAnimatedMesh::CalcAndSetRunState': overriding virtual function return type differs and is not covariant from 'CEngineSimulationBase::CalcAndSetRunState'		11d34007cc59
+00b81f00	??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	no				hand	compile: (30) : error C2555: 'CEngineClothSimulationAnimatedMesh::CalcAndSetRunState': overriding virtual function return type differs and is not covariant from 'CEngineSimulationBase::CalcAndSetRunState'		f9012788e719
+00b84070	??_GCIVCountedPointeeBase_Derived_00b84070@@UAEPAXI@Z	yes	equal	right (1)		proven			41f0bf5916cf
+00b84120	??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z	yes	bytes differ from retail	right (1)	??_GCParticleContext@@UAEPAXI@Z	hand	bytes differ from retail		2e868ff5528d
+00b84190	??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z	yes	bytes differ from retail	right (2)	??_GCParticleContext@@UAEPAXI@Z ??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z	hand	bytes differ from retail		8333cc7a6f52
+00b870a0	??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ	yes	equal	right (3)		proven			cd9087666a97
+00b898d0	??1CEngineScreenEffectOutlineGlow@@UAE@XZ	yes	equal	right (3)		proven			b6640366ebfa
+00b8b630	??0CEngineBillboardGenerator@@QAE@XZ	yes	equal	right (3)		proven			2eba62b25cf1
+00b8c790	??_ECEngineBillboardGenerator@@W3AEPAXI@Z	yes	equal	right (3)		proven			40ad82730579
+00b8c7c0	??1CEngineBillboardGenerator@@UAE@XZ	yes	equal	right (3)		proven			392978c854ce
+00b8d780	??0CEngineOcclusionManager@@QAE@XZ	yes	equal	right (2)		proven			2364ded73a7e
+00b8da80	??1CEngineOcclusionManager@@UAE@XZ	yes	equal	right (6)		proven			59eba235be58
+00b90270	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			f28ecd4e082e
+00b999f0	??1CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE@XZ	yes	equal	right (4)		proven			9d5a1f5f239c
+00ba1ac0	??0CEnginePrimitiveManager2DStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			5cef6bcaecc4
+00ba8c70	??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ	yes	equal	right (3)		proven			e8849c71d1d7
+00babb50	??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (2)		proven			4ff12b2d3494
+00babe60	??1CEnginePrimitiveManagerRepeatedZSprites@@UAE@XZ	yes	bytes differ from retail	right (5)	??_GCVertexBufferBase@@UAEPAXI@Z ??1CVertexBufferWin32@@UAE@XZ ??_GCVertexBufferWin32@@UAEPAXI@Z	hand	bytes differ from retail		c2aa2c4ebe39
+00bacc00	??0CEngineInternalPrimitiveOcclusionGroup@@QAE@PAVCEngineSceneGridCell@@PAVCEngineSceneGrid@@KK@Z	no				hand	compile: (20) : error C2990: 'CIVCountedPointer' : non-template class has already been defined as a template class | (31) : error C2955: 'CIVCountedPointer' : use of class template requires template argument list | (31) : error C2079: 'CEngineInternalPrimitiveOcclusionBase::OcclusionInfo' uses undefined clas		d484a05dc6ac
+00bacdb0	??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			459a50b03a7a
+00bacf70	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)	??_GCEnginePrimitiveManager@@UAEPAXI@Z ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z	proven, copy differs			6d5eada6cd4f
+00bacf90	?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition		6f8393a7b96a
+00bacfd0	?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	yes	equal	right (2)	??_GCEngineInternalPrimitive2DSprite@@UAEPAXI@Z ??_GCEngineInternalPrimitive2DClockSprite@@UAEPAXI@Z	proven, copy differs			e7f978d89594
+00bad040	??0CEnginePrimitiveManager2DSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			ce34dd1140a8
+00bb1900	??1CEnginePrimitiveManager2DSprites@@UAE@XZ	yes	equal	right (3)		proven			e61410fd959b
+00bb1db0	??0CParticleSimulationRenderData@@QAE@XZ	yes	equal	right (1)		proven			3cd26a52467e
+00bb63a0	??0CEngineParticleSimulationRenderData@@QAE@XZ	yes	equal	right (2)		proven			ff38bb53dffe
+00bb6520	??_GCEngineParticleSimulationRenderData@@UAEPAXI@Z	yes	bytes differ from retail	right (3)	??_GCVertexBufferBase@@UAEPAXI@Z ??_GCParticleSimulationRenderData@@UAEPAXI@Z	hand	bytes differ from retail		57177df3b3a5
+00bb6730	??1CEngineClothRenderer@@UAE@XZ	yes	equal	right (4)		proven			de8d636c4a04
+00bb6a30	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)	??_GCEnginePrimitiveManager@@UAEPAXI@Z ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z	proven, copy differs			d179c0fc3a13
+00bb6a50	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	yes	equal	right (1)	??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z	proven, copy differs			81d5f4720f97
+00bb6e00	??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (3)		proven			92f65c287d81
+00bb8690	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (50) : error C2653: 'std' : is not a class or namespace name | (50) : error C2061: syntax error : identifier 'map' | (60) : error C2653: 'std' : is not a class or namespace name | (60) : error C2061: syntax error : identifier 'map'		0d652378fa6d
+00bb99a0	??1CEnginePrimitiveManagerParticleDecalGroup@@UAE@XZ	yes	equal	right (6)		proven			cc9cbce7ff18
+00bba140	??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ	yes	equal	right (1)		proven			707803fceac4
+00bba440	?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	yes	equal	right (1)	??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z	proven, copy differs			5677cf5ec33b
+00bba480	??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (3)		proven			73ed90eafaef
+00bbbbc0	??1CEnginePrimitiveManagerDecal@@UAE@XZ	yes	bytes differ from retail	right (7)	??_GCVertexBufferBase@@UAEPAXI@Z ??1CVertexBufferWin32@@UAE@XZ ??_GCVertexBufferWin32@@UAEPAXI@Z ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	hand	bytes differ from retail		2e4278969dc6
+00bbceb0	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition		7d98caeb95fa
+00bbea70	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	yes	equal	right (2)	??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z ??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z	proven, copy differs			8ded0621f16e
+00bbeaf0	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	yes	equal	right (1)		proven			f8dadb2db12f
+00bc1420	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (50) : error C2653: 'std' : is not a class or namespace name | (50) : error C2061: syntax error : identifier 'map' | (60) : error C2653: 'std' : is not a class or namespace name | (60) : error C2061: syntax error : identifier 'map'		2f34f5be866c
+00bc2280	??1CEnginePrimitiveManagerParticleSpriteGroup@@UAE@XZ	yes	equal	right (6)		proven			63902ade30b1
+00bc3410	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	yes	equal	right (3)	??_GCEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z ??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z ??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z	proven, copy differs			077688ea9220
+00bc3c20	??1CEnginePrimitiveManagerParticleMeshGroup@@UAE@XZ	yes	bytes differ from retail	right (4)	??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z	hand	bytes differ from retail		9356fecdd88d
+00bc4cd0	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleLineGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (50) : error C2653: 'std' : is not a class or namespace name | (50) : error C2061: syntax error : identifier 'map' | (60) : error C2653: 'std' : is not a class or namespace name | (60) : error C2061: syntax error : identifier 'map'		90a04878c99b
+00bc4d90	??0CEnginePrimitiveManagerParticleLineGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (3)		proven			b80102e908dc
+00bc5420	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	yes	equal	right (3)		proven			f0dc78b2381f
+00bc5570	??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	no				hand	compile: (40) : error C2061: syntax error : identifier 'ERenderPassType' | (42) : error C2146: syntax error : missing ';' before identifier 'RenderPrimitive' | (42) : error C2433: 'CEnginePrimitiveManager::ERendered' : 'virtual' not permitted on data declarations | (42) : error C2501: 'CEnginePrimitiveManage		5905bc62b590
+00bc5b70	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (64) : error C2248: 'CEngineInternalPrimitiveBase::PostRenderEnable' : cannot access private member declared in class 'CEngineInternalPrimitiveBase'		38dfca4126dd
+00bc61f0	??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)	??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z	proven, copy differs			8b6b9beb0b0d
+00bc64f0	?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (55) : error C2248: 'CEngineInternalPrimitiveBase::PostRenderEnable' : cannot access private member declared in class 'CEngineInternalPrimitiveBase'		c51826298e09
+00bc68b0	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	yes	equal	right (2)	??_GCEngineInternalPrimitiveText@@UAEPAXI@Z	proven, copy differs			3a95c11a61a5
+00bc6b50	??0CEnginePrimitiveManagerText@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	no				hand	compile: (46) : error C2061: syntax error : identifier 'ERenderPassType' | (48) : error C2146: syntax error : missing ';' before identifier 'RenderPrimitive' | (48) : error C2433: 'CEnginePrimitiveManager::ERendered' : 'virtual' not permitted on data declarations | (48) : error C2501: 'CEnginePrimitiveManage		988b633b0fec
+00bc7a00	??1CEngineInternalPrimitive2DText@@UAE@XZ	yes	equal	right (1)		proven			63c1c86f367f
+00bc7ab0	??_GCIVCountedPointeeBase_Derived_00bc7ab0@@UAEPAXI@Z	yes	equal	right (1)		proven			d8a2b4583235
+00bc7e50	?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	yes	equal	right (1)	??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z	proven, copy differs			2078abfac8d0
+00bc7e90	??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			d379c8b763ce
+00bc9a00	??1CEnginePrimitiveManagerLines@@UAE@XZ	yes	equal	right (2)		proven			112532b4eead
+00bca770	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			c28e0cdcf7ea
+00bca8b0	?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (4) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition		4d1bf937f026
+00bcbea0	??1CEnginePrimitiveManagerTrailsBase_00bcbea0@@UAE@XZ	yes	equal	right (2)		proven			c02c5553c116
+00bcc5f0	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			37dc2fabc90a
+00bcd600	?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	yes	equal	right (1)		proven			9518625e6bdf
+00bcd7c0	??1CEnginePrimitiveManagerTrailsBase_00bcd7c0@@UAE@XZ	yes	equal	right (2)		proven			d0656ddf046e
+00bcde40	??1CEngineInternalPrimitiveWeaponTrail@@UAE@XZ	yes	equal	right (1)		proven			9914a60a2005
+00bce160	??1CEnginePrimitiveManagerFlareSprites@@UAE@XZ	yes	equal	right (2)		proven			6975137b532b
+00bd1ef0	??0CEnginePrimitiveManagerAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			883d61c88609
+00bd1f30	??0CEnginePrimitiveManager2DAnimatedMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)		proven			d3bc2a03126f
+00bd7ef0	??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ	yes	equal	right (2)		proven			7969957c4dcc
+00bd9ed0	??1CEngineLandscapeMemoryManager@@UAE@XZ	yes	equal	right (1)		proven			e5216d5e29d9
+00bdaff0	??0CEngineVSConstantLayoutParticles@@QAE@XZ	yes	equal	right (1)	??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z ??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z	proven, copy differs			048cd6aea367
+00bdb260	??0CEngineVSConstantLayoutLightsBones@@QAE@XZ	yes	equal	right (1)	??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z ??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z	proven, copy differs			a70695bd686d
+00bdd210	??1CEngineLandscapeMap@@UAE@XZ	yes	equal	right (2)		proven			9d5cb01ca941
+00bddda0	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	yes	equal	right (2)		proven			641aa6c955c6
+00bdde80	??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ	yes	equal	right (2)		proven			f4eebf972882
+00bddfb0	??1CQuadTreeElement@@UAE@XZ	yes	equal	right (1)		proven			3f58fefa5928
+00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	yes	equal	right (2)	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z	proven, copy differs			803c7fca693e
+00bdf720	??_GCMovableResource@@UAEPAXI@Z	yes	equal	right (1)		proven			8654c2b525b2
+00bdf9b0	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z	yes	equal	right (1)		proven			752738e1f80a
+00bdf9e0	??_GCObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEPAXI@Z	yes	equal	right (1)		proven			90d3cc700392
+00bdfb50	??0CLocalDetailPrimitiveMesh@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z	yes	equal	right (3)		proven			a0cfe72296cd
+00be1a00	?CreateInternalPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	no				hand	compile: (93) : error C2011: 'EEnginePrimitiveType' : 'enum' type redefinition		5bbf49dc61d2
+00be21f0	??0CEngineInternalPrimitive2DViewport@@QAE@XZ	no				hand	compile: (83) : error C2248: 'CEngineInternalPrimitiveBase::PostRenderEnable' : cannot access private member declared in class 'CEngineInternalPrimitiveBase'		ef50275a3bc2
+00be25f0	??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z	yes	equal	right (4)		proven			3fe2b6cf6a81
+00be26c0	??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z	yes	equal	right (1)	??_GCLocalDetailObjectCollectionType@@UAEPAXI@Z	proven, copy differs			d94a3d7cc575
+00be5fa0	??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@@Z	yes	equal	right (2)		proven			166ec6b52f8e
+00be8e60	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z	no				hand	compile: (51) : error C2061: syntax error : identifier 'LANDSCAPE_EDGE_STRIP_SIDE' | (106) : error C2061: syntax error : identifier 'LANDSCAPE_EDGE_STRIP_SIDE'		b082cb59dd3a
+00bebc30	??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	yes	equal	right (1)	??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z	proven, copy differs			0592bca2474c
+00bebc50	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ	yes	equal	right (1)		proven			ad6cdbb62001
+00bf3250	??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ	yes	equal	right (2)	??_GCVertexBufferBase@@UAEPAXI@Z	proven, copy differs			7aeacad6d9e9
+00bf3a10	??0CEngineLandscapePatch@@QAE@XZ	yes	equal	right (2)		proven			c4fbb36931bc
+00bf3a40	??1CEngineLandscapePatch@@UAE@XZ	yes	equal	right (2)		proven			2e31b0541f78
+00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	yes	equal	right (2)		proven			0877a11c237c
+00bf73a0	??1CLandscapeBackgroundTreeNode@@QAE@XZ	yes	equal	right (2)	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z	proven, copy differs, with respell		own function: ??1CLandscapeBackgroundTreeNode@@QAE@XZ -> ??1CLandscapeBackgroundTreeNode@@UAE@XZ	f97afed78d1b
+00bf8c80	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	yes	equal	right (2)	??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z	proven, copy differs			6a42970874c6
+00bf8ce0	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z	yes	equal	right (2)		proven			7880b98b0d79
+00bf8d10	??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z	yes	own function gone: ??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z	??_7CMovableResource@@6B@ is not in the object		hand	own function gone: ??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z		9bb38c516b7b
+00bfaa80	??0CLocalDetailPrimitiveRepeatedMesh@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z	yes	equal	right (2)		proven			9b3587b7113d
+00bfac70	??0CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@PBVCLocalDetailObjectCollectionType@@PAVCLocalDetailCacheMap@@@Z	yes	equal	right (3)		proven			f51574ed2d79
+00bfbc50	??_GCLocalDetailPrimitiveRepeatedMesh@@UAEPAXI@Z	yes	equal	right (1)		proven			a3d19832f64c
+00bfbd80	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z	no				hand	compile: (51) : error C2061: syntax error : identifier 'LANDSCAPE_EDGE_STRIP_SIDE'		849ea67e18aa
+00d7f460	?Main@CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	yes	bytes differ from retail	right (1)		hand	bytes differ from retail		863f0e99e857
+00f051d0	?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ	yes	equal	right (1)	??_GCScriptThing@@UAEPAXI@Z	proven, copy differs			ca60bcad7f42
+00f25cb0	??_GCUnprovenDef_00f25cb0@@UAEPAXI@Z	yes	equal	right (1)		proven			10774e59ee3c
+00f280a0	?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXI@Z	yes	equal	right (1)		proven			78dd58644f3b
+00f28550	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ@Z	yes	equal	right (1)		proven			2e02157a8c81
+00f28810	?resize@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAEXI@Z	yes	equal	right (1)		proven			67fd614a3bb1
+00f28d90	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ@Z	yes	equal	right (1)		proven			f25e17b18eff
+00f29c10	??0CRegionScriptDef@@QAE@XZ	no				hand	compile: (50) : error C2143: syntax error : missing ';' before '<' | (50) : error C2433: 'CDefClassBase::CVectorMap' : 'virtual' not permitted on data declarations | (50) : error C2501: 'CDefClassBase::CVectorMap' : missing storage-class or type specifiers | (50) : error C2238: unexpected token(s) preceding 		f2599b45047d
+00f29c50	?GetSizeofClass@CRegionScriptDef@@UAEKXZ	no				hand	compile: (44) : error C2143: syntax error : missing ';' before '<' | (44) : error C2433: 'CDefClassBase::CVectorMap' : 'virtual' not permitted on data declarations | (44) : error C2501: 'CDefClassBase::CVectorMap' : missing storage-class or type specifiers | (44) : error C2238: unexpected token(s) preceding 		2c0d352ce42f
+00f342b0	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ@Z	yes	equal	right (1)		proven			51d65f1e6cf8
+00f34bf0	?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXI@Z	yes	equal	right (1)		proven			d6305fd343ab
+00f35170	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z	yes	equal	right (1)		proven			ba1db4c12db1
+00f353f0	?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z	yes	equal	right (1)		proven			1745f2ea8d55
+00f35970	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z	yes	equal	right (1)		proven			b7316c3a331b
+00f36c60	??0CDynamicObjectHeapBase@@QAE@XZ	yes	equal	right (1)		proven			969fe539d6dd
+00f36c90	??1T@@QAE@XZ	yes	equal	right (1)		proven, with respell		own function: ??1T@@QAE@XZ -> ??1CDynamicObjectHeapBase@@UAE@XZ	ae06b336330c

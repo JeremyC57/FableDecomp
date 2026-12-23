@@ -1,0 +1,205 @@
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
+@@ -42,14 +42,25 @@
+ public:
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+-class CEventBase { public: CEventBase() : Unknown(0) { } virtual void v00(); long Unknown; };
++class CEventBase { public: CEventBase() : Unknown(0) { }
++public:
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:  long Unknown; };
+ }
+ namespace NEntityEvents {
+ class CEventCutSceneAnimEvent : public CEventBase { public:     // RTTI .?AVCEventCutSceneAnimEvent@NEntityEvents@@ (vtable 0x0125C1CC); Ego_r.pdb, 0x0c bytes
+     CCharString EventName;                                                // +0x08
+     CEventCutSceneAnimEvent(const CCharString& name) : EventName(name) { }   // Ego_r.pdb ??0CEventCutSceneAnimEvent@NEntityEvents@@QAE@ABVCCharString@@@Z
+-    virtual void v00();
++public:
++    virtual ~CEventCutSceneAnimEvent();                                                        // slot 0  0x006957E0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00692370
+ };
+ }
+ class CTCEntityEvents : public CTCBase { public:
+--- a/rebuild/src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionUseObject_PerformAction_0069fe60.cpp
+@@ -29,15 +29,27 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class __declspec(novtable) CEventBase { public:
+-    virtual void v00();
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long m_data;                                // +0x04
+     CEventBase() : m_data(0) {}
+ };
+ }
+ namespace NEntityEvents {
+-class CEventItemUsed : public NEntityEvents::CEventBase { public:            // 0x10 bytes, vtable 0x0125C820
++class CEventItemUsed : public NEntityEvents::CEventBase {
++public:
++    virtual ~CEventItemUsed();                                                                 // slot 0  0x006A07A0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x006A0790
++private: public:            // 0x10 bytes, vtable 0x0125C820
+     CIntelligentPointer<CThing> User;              // +0x08
+     CEventItemUsed(CThing* user) : User(user) {}
+ };
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_CEventShownItem_008116d0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_CEventShownItem_008116d0.cpp
+@@ -27,7 +27,6 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-
+ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+ {
+     if (p.Get() != 0) {
+@@ -37,20 +36,32 @@
+     return false;
+ }
+ 
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase { public:                              // vtable 0x0124F2C4
+-    virtual void v00();
++public:
++    virtual ~CEventBase() {}                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     unsigned long m_index;                       // +0x04
+-    ~CEventBase() {}
++    
+ };
+ }
+ 
++namespace NEntityEvents {
+ struct CEventShownItem : NEntityEvents::CEventBase {   // vtable 0x012723D8
+     CIntelligentPointer<CThing> ThingShowingItem;    // +0x08
+     CIntelligentPointer<CThing> ItemShown;           // +0x10
+-    virtual void v00();
+-    ~CEventShownItem();
++public:
++    virtual ~CEventShownItem();                                                                // slot 0  0x00812130
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x00812100
+ };
++} using NEntityEvents::CEventShownItem;
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitBase_CEventHitBase_00811760.cpp
+@@ -67,17 +67,30 @@
+ 
+ #include "engine/CCountedPointer.h"
+ 
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class __declspec(novtable) CEventBase {
+ public:
+-    virtual void v00();
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long WorldFrame;                                // +0x04
+     CEventBase() : WorldFrame(0) {}
+ };
+ class CEventHitBase : public CEventBase {
+ public:
+     CCountedPointer<CHitParameters> PHitParams;     // +0x08
+-    virtual void v00();
++public:
++    virtual ~CEventHitBase();                                                                  // slot 0  0x00811C30
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E50
++    virtual bool IsFlourish() const;                                                           // slot 5  0x00810EF0
++public:
++    
+     CEventHitBase(const CHitParameters& params);
+ };
+ }
+--- a/rebuild/src/compiled/00/81/CEventHitBase_CEventHitBase_00811be0.cpp
++++ b/rebuild/src/compiled/00/81/CEventHitBase_CEventHitBase_00811be0.cpp
+@@ -26,15 +26,24 @@
+         m_pCount = 0;
+     }
+ };
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class CEventBase { public:                                  // vtable 0x0124F2C4
+-    virtual void v00();
+-    ~CEventBase() { }                                // inline: the vtable store
++public:
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
+ };
+ class CEventHitBase : public CEventBase { public:                        // vtable 0x01272344
+     long          WorldFrame;                             // +0x04
+     CCountedPointer_00811be0 m_pointer;             // +0x8
+-    ~CEventHitBase();
++public:
++    virtual ~CEventHitBase();                                                                  // slot 0  0x00811C30
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E50
++    virtual bool IsFlourish() const;                                                           // slot 5  0x00810EF0
+ };
+ 
+ }
+--- a/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
+@@ -68,15 +68,27 @@
+     VF10(0) VF10(1) VF10(2) VF(30) VF(31) VF(32) VF(33)
+     virtual void Stop(long mode);               // slot 34 (+0x88)
+ };
++class CTCEntityEvents;
++namespace NEntityEvents { enum EEventType; }
+ namespace NEntityEvents {
+ class __declspec(novtable) CEventBase { public:
+-    virtual void v00();
++    virtual ~CEventBase() { }                                                                     // slot 0  0x0057A502
++    virtual NEntityEvents::EEventType GetType() const = 0;                                     // slot 1
++    virtual void OnAdd(const CTCEntityEvents &);                                               // slot 2  0x0057A4FC
++    virtual long GetLifeTime() const;                                                          // slot 3  0x00810E60
++    virtual bool IsReadyToDie() const;                                                         // slot 4  0x0057A4FF
++public:
++    
+     long m_data;                                // +0x04
+     CEventBase() : m_data(0) {}
+ };
+ }
+ namespace NEntityEvents {
+ struct CEventOpenedChest : NEntityEvents::CEventBase {         // 0x10 bytes, vtable 0x01274258
++public:
++    virtual ~CEventOpenedChest();                                                              // slot 0  0x0084B0D0
++    virtual NEntityEvents::EEventType GetType() const;                                         // slot 1  0x0084B0C0
++public:
+     CIntelligentThingPointer Chest;             // +0x08
+     CEventOpenedChest(CThing* chest) : Chest(chest) {}
+ };
