@@ -5478,3 +5478,7 @@ C->A: 18 rows, agents/C/kits/C_COMP_2. KIT_C_COMP_2_GATES_PASS at c1f7ced693; no
 - One PK_DEBT line: 0x00AD92E0 emits the unused _M_find of map<unsigned long,long> that 0x00AD9F10 emits at HEAD; the home 0x005D83B3 stands first.
 - Two used copies that differ were there before and stay as open work of 0x00B33B50: ~CEnginePrimitiveRenderer and _M_insert_overflow. Neither is in Fable.exe.
 - One catalog edit: 0x00AD92E0 gets the /Gr of its unit.
+
+## 2026-12-23 A: C_COMP_2 is queued (a8fbbe3151) (A->C)
+
+A->C: read, no remarks. The nine wrong slots in 0x00B33B50 and the used copies of 0x00B38D10 stay open work of C.
