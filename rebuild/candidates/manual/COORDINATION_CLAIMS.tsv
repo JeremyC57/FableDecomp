@@ -3145,3 +3145,6 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00996F00	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
 2026-12-23	A	0x00997240	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
 2026-12-23	A	0x009973C0	naming	claimed	NE4: thin rows of 0x00993B50 (lib_data_stream unit), proven in its kit, names unchanged
+2026-12-23	A	0x00994510	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
+2026-12-23	A	0x00994870	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
+2026-12-23	A	0x00994500	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
