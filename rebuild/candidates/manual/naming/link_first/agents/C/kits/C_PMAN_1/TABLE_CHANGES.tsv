@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+delete	??_7CPixelShaderNativeView@@6B@	0129a054	00bbf1c0	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bbf1c0)
+delete	??_7CShaderBaseNativeView@@6B@	0129a030	00bbf1c0	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bbf1c0)
+delete	??_7CVertexShaderNativeView@@6B@	0129b3d0	00bbf1c0	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bbf1c0)
+delete	?CEngineLightingManager_dtor@@YIXPAVCEngineLightingManager@@@Z	00b47b50	00b4a4a0	respell_batch C_PMAN_1: every binder of this spelling is respelt (00b4a4a0)
+delete	?CEnginePrimitiveManagerParticleLineGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleLineGroup@@@Z	00bc5420	00bc5400	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bc5400)
+delete	?CEnginePrimitiveManagerParticleSpriteTrailGroup_dtor@@YIXPAVCEnginePrimitiveManagerParticleSpriteTrailGroup@@@Z	00bbf1c0	00bbf1a0	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bbf1a0)
+delete	?CEnginePrimitiveManagerSprites_dtor@@YIXPAVCEnginePrimitiveManagerSprites@@@Z	0099a300	00bb18b0	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bb18b0)
+delete	?Dtor@CEnginePrimitiveManagerMeshBase@@QAEXXZ	00b38590	00beda90	respell_batch C_PMAN_1: every binder of this spelling is respelt (00beda90)
+delete	?Erase@CVertexBufferMap@@QAEXPAUSVertexBufferTreeNode@@@Z	00bce4b0	00bce160	respell_batch C_PMAN_1: every binder of this spelling is respelt (00bce160)
+delete	?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ	00b4a4a0	00b4a480	respell_batch C_PMAN_1: every binder of this spelling is respelt (00b4a480)
+add	??4CPixelShader@@QAEXABV0@@Z	00987e50	00987e50	respell_batch C_PMAN_1: the PDB spelling, bound by 00987e50
+add	??1CEngineLightingManager@@UAE@XZ	00b47b50	00b47b50	respell_batch C_PMAN_1: the PDB spelling, bound by 00b47b50
+add	??_ECEngineLightingManager@@WM@AEPAXI@Z	00b4a480	00b4a480	respell_batch C_PMAN_1: the PDB spelling, bound by 00b4a480
+add	??_ECEngineLightingManager@@UAEPAXI@Z	00b4a4a0	00b4a480	respell_batch C_PMAN_1: the PDB spelling, bound by 00b4a480
+add	??_GCEngineLightingManager@@UAEPAXI@Z	00b4a4a0	00b4a4a0	respell_batch C_PMAN_1: the PDB spelling, bound by 00b4a4a0
+add	?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00baa4d0	00baa4d0	respell_batch C_PMAN_1: the PDB spelling, bound by 00baa4d0
+add	??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z	00bb18b0	00bb18b0	respell_batch C_PMAN_1: the PDB spelling, bound by 00bb18b0
+add	?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bbddc0	00bbddc0	respell_batch C_PMAN_1: the PDB spelling, bound by 00bbddc0
+add	??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z	00bbf1a0	00bbf1a0	respell_batch C_PMAN_1: the PDB spelling, bound by 00bbf1a0
+add	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ	00bbf1c0	00bbf1a0	respell_batch C_PMAN_1: the PDB spelling, bound by 00bbf1a0
+add	??_GCEnginePrimitiveManagerParticleMeshGroup@@UAEPAXI@Z	00bc3c00	00bc3c00	respell_batch C_PMAN_1: the PDB spelling, bound by 00bc3c00
+add	??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z	00bc5400	00bc5400	respell_batch C_PMAN_1: the PDB spelling, bound by 00bc5400
+add	??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ	00bc5420	00bc5400	respell_batch C_PMAN_1: the PDB spelling, bound by 00bc5400
+add	??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z	00beda90	00beda90	respell_batch C_PMAN_1: the PDB spelling, bound by 00beda90
