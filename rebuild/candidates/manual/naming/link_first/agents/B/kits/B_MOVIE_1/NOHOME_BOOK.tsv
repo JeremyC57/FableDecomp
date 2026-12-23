@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCMovie@NUISystem@@UAEPAXI@Z	addr:00548550	B_MOVIE_1	slot 0 of the class table 0x0124881C, reached by the leaf that stores the table; the row 0x00548550 is landed under a private name and takes this one in a later kit

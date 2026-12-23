@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+005482d0	??_7CMovie@NUISystem@@6BCComponentInterface@1@@	005482d0	??_7CMovie@NUISystem@@6BCUIInterface@1@@
+005482d0	??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	005482d0	??_7CMovie@NUISystem@@6BCObserver@1@@
+005482d0	??_7CMovie@NUISystem@@6BCDraggableInterface@1@@	005482d0	??_7CMovie@NUISystem@@6BCActionParam@1@@
