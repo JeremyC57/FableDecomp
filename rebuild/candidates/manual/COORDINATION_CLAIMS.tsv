@@ -4081,3 +4081,4 @@ date	account	item	kind	status	note
 2026-12-23	A	00471f60,004c9b80,005359a0	naming	released	free for B: B_FILLN_1, B_TARGETSORT_1, B_STLHOMES_1
 2026-12-23	B	00471f60,004c9b80,005359a0	naming	claimed	B_FILLN_1, B_TARGETSORT_1, B_STLHOMES_1 (booked by A on request of B)
 2026-12-23	B	00aa7710	naming	claimed	B_CHUNKEDFILE_1 (plan K3_12): thin row of 0x00AA8830, second strong ~CChunkedFileChunk
+2026-12-23	B	00f0c140	naming	claimed	B_FILLN_1 (plan K3_7B): row with a copy of ~vector<TeleportData>
