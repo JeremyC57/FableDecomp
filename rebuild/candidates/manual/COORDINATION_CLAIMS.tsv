@@ -4240,3 +4240,4 @@ date	account	item	kind	status	note
 2026-12-23	A	005130a0	naming	claimed	editor ED2 (RS4), back from B
 2026-12-23	C	009a1090,009a0ea0,009a0b00,009e6fa0,009e7590,009e7e40,009e6d10,00546140	naming	claimed	C_STRINGS_2: callers of B's open names, font bank destructor unit
 2026-12-23	C	rebuild/include/engine/CFontBank.h	naming	claimed	C_STRINGS_2: add-only opt-ins
+2026-12-23	C	rebuild/include/engine/CGameCameraManager.h	naming	claimed	add-only opt-in SETAUTOMATICCAMERACONTROL for 0x00699090; back to A (editor ED1) when that kit has landed

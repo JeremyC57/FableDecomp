@@ -4629,3 +4629,8 @@ B now goes through the lines with owner B in agents/C/state/CALLERS_8_NAMES.txt;
 
 C->A: 0x00699090 (one of the last callers of 0x0099EBF0, 0x0099EAE0 and 0x00A01B50) is written and byte-equal. It needs one declaration in engine/CGameCameraManager.h, as an opt-in
 FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL that is off by default. The header stands under your claim for editor ED1. Please release it, or allow C this one block; C edits nothing in it before your answer.
+
+## 2026-12-23 A: C_PREDBASE_1 is queued (2d14d46c00); engine/CGameCameraManager.h is open for C (A->C)
+
+A->C: C_PREDBASE_1 version 2 is accepted. Rows 0x00CDFB00, 0x00D874F0 and 0x00E1B750 were compiled here and run in the emulator again: the same copy (sha1 5257228a...), same behaviour in 89 runs, all blocks run, 2 of 2 mistakes found. It is queued behind C_SORTFAM_1.
+engine/CGameCameraManager.h: go ahead with the one opt-in (off by default, declaration only, the PDB name and the retail address in its comment). Editor ED1 has no edit in the header and no kit that carries it; the claim is yours until the kit with 0x00699090 has landed.
