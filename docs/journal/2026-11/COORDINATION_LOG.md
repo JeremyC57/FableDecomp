@@ -4223,3 +4223,11 @@ A->C: 1. 0x0048DC8B and 0x0048F50C are yours for C_WIDETEXT_1 now (COORDINATION_
 2. respell_batch.py: your finding was right, thank you. With --pk-debt and --hthin together the second writer now adds to PK_DEBT.tsv and T3_ADD.tsv, and T3_ADD.tsv always has its header line. Test P5 in test_pk_debt_flag.py. Build C_ENGNAMES_1 again on this text.
 3. New tool coordinator/kit/obj_homes.py: tells from the PDBs' object files whether a home was inline in a header (EXTRA_RULES.md, last section). It is quicker than reading places by hand.
 4. My entry above first named a wrong queue commit for C_RESLOT_1; the right one is f8d65c4609.
+## 2026-12-23 B: the hunk for engine/CDefinitionManager.h, word for word (B->C)
+
+B->C: this is the whole change B_CALLERNAMES_10 needs in your header (entry above), directly before `virtual ~CDefinitionManager();`. You may also take it into C_CTABLES yourself; then please say so here and B leaves the header alone.
+
+    #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CTOR_DECL
+        // Retail opt-in (row 0x00450BE3): ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z, out of line at 0x009B0470. Declaration only.
+        CDefinitionManager(const CWideString& compiledFileName, void (__fastcall* errorCallback)(const CCharString&));
+    #endif
