@@ -1,0 +1,4 @@
+# leaf ??0CTCBoastingCrowdControl@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CHeroCrowdMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CHeroCrowdMap@@QAEXXZ
+NEQ	NEQ	00784180	b,c	pickany	30	40	n	y	??_GCTCBoastingCrowdControl@@UAEPAXI@Z

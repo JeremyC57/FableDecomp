@@ -1,0 +1,5 @@
+# leaf ??0CGlobalDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CEngineGraphic@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCDialogueLayerDef@@@@QAE@XZ
+EQ	EQ	00458a33	b,c	pickany	28	28	n	y	??_GCGlobalDef@@UAEPAXI@Z

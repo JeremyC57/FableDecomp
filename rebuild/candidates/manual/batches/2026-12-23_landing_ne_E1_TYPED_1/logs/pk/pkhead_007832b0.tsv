@@ -1,0 +1,11 @@
+# leaf ?Shutdown@CTCBoastingCrowdControl@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CHeroCrowdMap@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CHeroCrowdMap@@QBEAAU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CHeroCrowdMap@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??Eiterator@CHeroCrowdMap@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CHeroCrowdMap@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CHeroCrowdMap@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CHeroCrowdMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

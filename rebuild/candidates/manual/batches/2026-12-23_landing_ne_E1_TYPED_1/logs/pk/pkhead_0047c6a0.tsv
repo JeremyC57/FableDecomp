@@ -1,0 +1,13 @@
+# leaf ?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@PAU_Rb_tree_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@PAU_Rb_tree_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CHeroLogBookEntry@CHeroLogBook@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??_GCHeroLogBookEntry@CHeroLogBook@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@VCHeroLogBookEntry@CHeroLogBook@@@std@@YAXPAVCHeroLogBookEntry@CHeroLogBook@@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$__destroy_aux@PAVCHeroLogBookEntry@CHeroLogBook@@@std@@YAXPAVCHeroLogBookEntry@CHeroLogBook@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$_Destroy@PAVCHeroLogBookEntry@CHeroLogBook@@@std@@YAXPAVCHeroLogBookEntry@CHeroLogBook@@0@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??1?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAE@XZ
+NEQ	NEQ	0047c350	c	pickany	62	57	n	n	??_G?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$_Destroy@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@YAXPAU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@0@@Z

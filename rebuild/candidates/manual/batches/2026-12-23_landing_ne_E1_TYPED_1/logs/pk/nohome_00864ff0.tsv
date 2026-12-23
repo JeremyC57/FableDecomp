@@ -1,0 +1,13 @@
+??1?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@U12@V?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+??1CEnginePrimitiveWeaponTrail@@QAE@XZ
+??D?$CDefPointer@$$CBVCGlobalDef@@@@QBEABVCGlobalDef@@XZ
+?Get@?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetParentThing@CTCBase@@QBEABVCThing@@XZ
+?GetUniqueID@CThing@@QBE_KXZ
+?PeekGlobalDef@CGameDefinitionManager@@QBEABVCGlobalDef@@XZ
+?begin@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QBEPBVCFlash@NCreatureHitNotification@@XZ
+?deallocate@?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXPAU?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@I@Z
+?end@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QBEPBVCFlash@NCreatureHitNotification@@XZ

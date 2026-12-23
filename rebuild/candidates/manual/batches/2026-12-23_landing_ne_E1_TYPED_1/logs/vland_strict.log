@@ -1,0 +1,167 @@
+addr       parity           behav  name
+004384f0   RELOCATION_MATCH PASS   PeekGlobalDef
+004473a0   RELOCATION_MATCH PASS   CGamePlayerInterface
+00458a2d   MATCH            PASS   GetSizeofClass
+00461ac8   MATCH            PASS   Copy
+00487de0   RELOCATION_MATCH PASS   SetUpControlsBasedOnAggressiveMode
+0048d6e0   RELOCATION_MATCH PASS   ~_Rb_tree
+004ac030   WARN STANDIN_LEAF ??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z (catalog DList_InitEmpty; names another function)
+004ac030   RELOCATION_MATCH PASS   DList_InitEmpty
+004c79a0   WARN STANDIN_LEAF ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ (catalog CAnimateThing::GetMeshBank; names another function)
+004c79a0   RELOCATION_MATCH PASS   GetMeshBank
+004d2620   RELOCATION_MATCH PASS   Sort
+004d26b0   RELOCATION_MATCH PASS   Update
+0056de50   RELOCATION_MATCH PASS   _M_erase
+005e2980   RELOCATION_MATCH PASS   ~_Rb_tree
+005edea3   RELOCATION_MATCH PASS   GetAbilityMaximumLevel
+00681420   RELOCATION_MATCH PASS   Sort
+006d8980   RELOCATION_MATCH PASS   UpgradeTrainableStat
+006e4cb0   RELOCATION_MATCH PASS   _M_create_node
+0071ad20   RELOCATION_MATCH PASS   DrawEmoteTypeIcon
+0076c380   RELOCATION_MATCH PASS   Sort
+0076efa0   RELOCATION_MATCH PASS   UpdateWeaponTrails
+00783ff0   RELOCATION_MATCH PASS   ~map
+007c99f0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@0ABU__false_type@0@@Z -> 007ca090 labelled '_global::Destroy_007ca090'
+007c99f0   RELOCATION_MATCH PASS   FrameUpdate
+00821a80   RELOCATION_MATCH PASS   LoadFromFile
+00837050   WARN RELOC_NAME: ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ -> 004c79a0 labelled 'CAnimateThing::GetMeshBank'
+00837050   RELOCATION_MATCH PASS   DrawGetMesh
+00846710   RELOCATION_MATCH PASS   Initialise
+
+WINS: 24
+  004384f0 RELOCATION_MATCH CPlayerGui::?PeekGlobalDef@CPlayerGui@@QBEABVCGlobalDef@@XZ
+  004473a0 RELOCATION_MATCH CGamePlayerInterface::??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+  00458a2d MATCH CGlobalDef::?GetSizeofClass@CGlobalDef@@UAEKXZ
+  00461ac8 MATCH CHitLocationDef::?Copy@CHitLocationDef@@UAEXPBVCDefClassBase@@@Z
+  00487de0 RELOCATION_MATCH CPlayer::?SetUpControlsBasedOnAggressiveMode@CPlayer@@AAEXXZ
+  0048d6e0 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@XZ
+  004ac030 RELOCATION_MATCH _global::??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+  004c79a0 RELOCATION_MATCH CAnimateThing::?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ
+  004d2620 RELOCATION_MATCH CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >::?Sort@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ
+  004d26b0 RELOCATION_MATCH CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString> >::?Update@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXXZ
+  0056de50 RELOCATION_MATCH std::_Rb_tree::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@Z
+  005e2980 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@3@@std@@QAE@XZ
+  005edea3 RELOCATION_MATCH CTCInventoryAbilities::?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+  00681420 RELOCATION_MATCH CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long > >::?Sort@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ
+  006d8980 RELOCATION_MATCH CTCHeroExperience::?UpgradeTrainableStat@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@@Z
+  006e4cb0 RELOCATION_MATCH std::list<NSpeechGainManager::CActiveDialogueInfo>::?_M_create_node@?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@IAEPAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@2@ABVCActiveDialogueInfo@NSpeechGainManager@@@Z
+  0071ad20 RELOCATION_MATCH CTCEmoteIcon::?DrawEmoteTypeIcon@CTCEmoteIcon@@AAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0076c380 RELOCATION_MATCH CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::?Sort@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXXZ
+  0076efa0 RELOCATION_MATCH CTCWeaponTrail::?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ
+  00783ff0 RELOCATION_MATCH std::map::??1?$map@_KV?$CIntelligentPointer@VCThing@@@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@3@@std@@QAE@XZ
+  007c99f0 RELOCATION_MATCH CTCCreatureGeneratorCreator::?FrameUpdate@CTCCreatureGeneratorCreator@@UAEXXZ
+  00821a80 RELOCATION_MATCH CMap::?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
+  00837050 RELOCATION_MATCH CThingTrackNode::?DrawGetMesh@CThingTrackNode@@QBEKXZ
+  00846710 RELOCATION_MATCH CCreatureAction_PerformExpression::?Initialise@CCreatureAction_PerformExpression@@UAEXXZ
+addr       parity           behav  name
+0043feb0   RELOCATION_MATCH PASS   GetDef<CGlobalDef>
+00449420   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00458a33   WARN STANDIN_LEAF ??_GCGlobalDef@@UAEPAXI@Z (catalog CGlobalDef::`scalar_deleting_destructor'; names another function)
+00458a33   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00461f5e   RELOCATION_MATCH PASS   Alloc
+00487e90   RELOCATION_MATCH PASS   ToggleAggressiveMode
+0048d770   RELOCATION_MATCH PASS   ~map
+004ac4e0   RELOCATION_MATCH PASS   ~_Rb_tree
+004ce550   RELOCATION_MATCH PASS   CSubtitledMessage
+004d2640   WARN STANDIN_LEAF ?Sort@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ (catalog CGuiVarTransferBool::TransferToGui; names another function)
+004d2640   RELOCATION_MATCH PASS   TransferToGui
+004d26d0   WARN STANDIN_LEAF ?Update@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ (catalog CTCVillage::OnInitialActivate; names another function)
+004d26d0   RELOCATION_MATCH PASS   OnInitialActivate
+0056e450   RELOCATION_MATCH PASS   ~_Rb_tree
+005e30c0   RELOCATION_MATCH PASS   ~map
+005eeee6   RELOCATION_MATCH PASS   UpgradeAbility
+006a9590   WARN RELOC_NAME: ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ -> 004c79a0 labelled 'CAnimateThing::GetMeshBank'
+006a9590   RELOCATION_MATCH PASS   OnDie
+006e31e0   RELOCATION_MATCH PASS   OnDialogueStart
+006f4df0   RELOCATION_MATCH PASS   ~_Rb_tree
+0071b0c0   MATCH            PASS   HasFrameUpdate
+0076e6a0   RELOCATION_MATCH PASS   DrawAddWeaponTrails
+00782fe0   RELOCATION_MATCH PASS   _M_erase
+007891ef   MATCH            PASS   HasFrameUpdate
+007ca090   MATCH            PASS   Destroy_007ca090
+00825830   RELOCATION_MATCH PASS   ~_Rb_tree
+00837060   WARN RELOC_NAME: ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ -> 004c79a0 labelled 'CAnimateThing::GetMeshBank'
+00837060   RELOCATION_MATCH PASS   DrawGetDrawSizeX
+00864ff0   RELOCATION_MATCH PASS   DrawHitNotification
+
+WINS: 24
+  0043feb0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCGlobalDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
+  00449420 RELOCATION_MATCH CGamePlayerInterface::??_GCGamePlayerInterface@@UAEPAXI@Z
+  00458a33 RELOCATION_MATCH CGlobalDef::??_GCGlobalDef@@UAEPAXI@Z
+  00461f5e RELOCATION_MATCH CGlobalDef::?Alloc@CGlobalDef@@SIPAVCDefClassBase@@XZ
+  00487e90 RELOCATION_MATCH CPlayer::?ToggleAggressiveMode@CPlayer@@QAEXXZ
+  0048d770 RELOCATION_MATCH std::map::??1?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE@XZ
+  004ac4e0 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QAE@XZ
+  004ce550 RELOCATION_MATCH CSubtitledMessage::??0CSubtitledMessage@@QAE@ABVCTextEntry@NGameText@@@Z
+  004d2640 RELOCATION_MATCH CGuiVarTransferBool::?Sort@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ
+  004d26d0 RELOCATION_MATCH CTCVillage::?Update@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXXZ
+  0056e450 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE@XZ
+  005e30c0 RELOCATION_MATCH std::map::??1?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@QAE@XZ
+  005eeee6 RELOCATION_MATCH CTCInventoryAbilities::?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
+  006a9590 RELOCATION_MATCH CThingPlayerCreature::?OnDie@CThingPlayerCreature@@MAEXXZ
+  006e31e0 RELOCATION_MATCH NSpeechGainManager::?OnDialogueStart@NSpeechGainManager@@YI_NABVCWorld@@AAVCThing@@KW4EDialogueLayer@1@@Z
+  006f4df0 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAE@XZ
+  0071b0c0 MATCH CTCEmoteIcon::?HasFrameUpdate@CTCEmoteIcon@@UBE_NXZ
+  0076e6a0 RELOCATION_MATCH CTCWeaponTrail::?DrawAddWeaponTrails@CTCWeaponTrail@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+  00782fe0 RELOCATION_MATCH std::_Rb_tree::?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@Z
+  007891ef MATCH CTCTrapBase::?HasFrameUpdate@CTCTrapBase@@UBE_NXZ
+  007ca090 MATCH _global::??$__destroy_aux@PAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@0ABU__false_type@0@@Z
+  00825830 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@QAE@XZ
+  00837060 RELOCATION_MATCH CThingTrackNode::?DrawGetDrawSizeX@CThingTrackNode@@QBEXMPAM@Z
+  00864ff0 RELOCATION_MATCH CTCCreatureHitNotification::?DrawHitNotification@CTCCreatureHitNotification@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+addr       parity           behav  name
+00446ef0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z -> 00448860 labelled 'std::_Destroy_range<std::allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_>_>'
+00446ef0   WARN RELOC_NAME: ??$sort@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@0V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z -> 004495d0 labelled 'std::sort<struct_std::pair<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>_*,_class_CKeyPairCompareLess<enum_EGameAction,_class_CCountedPointer<class_CInputTypeBase_const>>>'
+00446ef0   RELOCATION_MATCH PASS   SetControlScheme
+00454dc5   MATCH            PASS   GetSizeofClass
+00458a4f   RELOCATION_MATCH PASS   ~CGlobalDef
+00465eae   MATCH            PASS   Copy
+00487eb0   RELOCATION_MATCH PASS   SetAggressiveMode
+004a3740   WARN RELOC_NAME: ?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z -> 0049c9b0 labelled 'CTCCoopSpirit::ApplyMovementVector'
+004a3740   RELOCATION_MATCH PASS   UpdateRegionLoad
+004ad1d0   RELOCATION_MATCH PASS   ~map
+004d2600   RELOCATION_MATCH PASS   Sort
+004d2690   RELOCATION_MATCH PASS   Update
+00507070   RELOCATION_MATCH PASS   BuildStaticMapGenerationVisibilityInfo
+0056e4e0   RELOCATION_MATCH PASS   ~map
+005e3cb0   RELOCATION_MATCH PASS   Sort
+005eef84   RELOCATION_MATCH PASS   ForceAbilityLevelTo
+006aca30   WARN RELOC_NAME: ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ -> 004c79a0 labelled 'CAnimateThing::GetMeshBank'
+006aca30   RELOCATION_MATCH PASS   OnCollisionWithObject
+006e3580   RELOCATION_MATCH PASS   PlaySpeech
+006f5040   RELOCATION_MATCH PASS   ~map
+0076c180   RELOCATION_MATCH PASS   Sort
+0076eb00   RELOCATION_MATCH PASS   InitialiseTrails
+00783e60   RELOCATION_MATCH PASS   ~_Rb_tree
+007bfa90   RELOCATION_MATCH PASS   GetWeaponTrailGraphic
+007f2dc0   RELOCATION_MATCH PASS   FrameUpdate
+00825f20   RELOCATION_MATCH PASS   ~set
+00837b30   WARN RELOC_NAME: ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ -> 004c79a0 labelled 'CAnimateThing::GetMeshBank'
+00837b30   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+008a9020   RELOCATION_MATCH PASS   CreatureGeneratorSetFamily
+
+WINS: 24
+  00446ef0 RELOCATION_MATCH CGamePlayerInterface::?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z
+  00454dc5 MATCH CThingHolySiteDef::?GetSizeofClass@CThingHolySiteDef@@UAEKXZ
+  00458a4f RELOCATION_MATCH ::??1CGlobalDef@@UAE@XZ
+  00465eae MATCH CGlobalDef::?Copy@CGlobalDef@@UAEXPBVCDefClassBase@@@Z
+  00487eb0 RELOCATION_MATCH CPlayer::?SetAggressiveMode@CPlayer@@QAEX_N@Z
+  004a3740 RELOCATION_MATCH CWorld::?UpdateRegionLoad@CWorld@@IAEXXZ
+  004ad1d0 RELOCATION_MATCH std::map::??1?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QAE@XZ
+  004d2600 RELOCATION_MATCH CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude > >::?Sort@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ
+  004d2690 RELOCATION_MATCH CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<float, EConversationAttitude> >::?Update@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ
+  00507070 RELOCATION_MATCH CWorldMap::?BuildStaticMapGenerationVisibilityInfo@CWorldMap@@QAEXAAVCStaticMapGenerationVisibiilityInfo@@@Z
+  0056e4e0 RELOCATION_MATCH std::map::??1?$map@JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE@XZ
+  005e3cb0 RELOCATION_MATCH CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase >, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase > > >::?Sort@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXXZ
+  005eef84 RELOCATION_MATCH CTCInventoryAbilities::?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
+  006aca30 RELOCATION_MATCH CThingPlayerCreature::?OnCollisionWithObject@CThingPlayerCreature@@QAEXPAVCThing@@@Z
+  006e3580 RELOCATION_MATCH CTCTalk::?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@AAVCASoundBank@@J_NABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@11@Z
+  006f5040 RELOCATION_MATCH std::map::??1?$map@_KUCCombatantInfo@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@3@@std@@QAE@XZ
+  0076c180 RELOCATION_MATCH CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >::?Sort@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEXXZ
+  0076eb00 RELOCATION_MATCH CTCWeaponTrail::?InitialiseTrails@CTCWeaponTrail@@AAEXXZ
+  00783e60 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+  007bfa90 RELOCATION_MATCH NThingShot::CTCShotDefinitionBase::?GetWeaponTrailGraphic@CTCShotDefinitionBase@NThingShot@@UBEJXZ
+  007f2dc0 RELOCATION_MATCH CTCLightningNode::?FrameUpdate@CTCLightningNode@@UAEXXZ
+  00825f20 RELOCATION_MATCH std::set::??1?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@XZ
+  00837b30 RELOCATION_MATCH CThingTrackNode::?DrawPreparePrimitivesForRendering@CThingTrackNode@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  008a9020 RELOCATION_MATCH CGameScriptInterface::?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z

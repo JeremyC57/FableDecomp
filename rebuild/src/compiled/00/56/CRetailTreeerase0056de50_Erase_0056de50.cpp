@@ -1,52 +1,14 @@
-// CRetailTree_erase0056de50::Erase(node* root) -- STLport _Rb_tree::_M_erase: frees a subtree without rebalancing (recurse right, destroy the value, free the node, continue left)
-// Leaf: ?Erase@CRetailTree_erase0056de50@@QAEXPAUnode@1@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0056DE50, 67 bytes, `__fastcall`, `ret 4`, self-recursive.
-// Identity: the manifest label LTextTreeWalkThrough::BuildTreeArray is propagated across every byte-similar tree erase. The
-// landed tree destructors that call this address bind it as CRetailTree_erase0056de50::Erase(node*) (the catalog convention for
-// these instantiations, named by the erase address), so the row keeps that symbol.
-// Callees: free @ 0x00BFEA14 (the node and the buffer).
-// Layout: STLport node -- colour +0, parent +4, left +8, right +0x0C, value +0x10: pair<const long, vector<T> >-like: a dword key and a malloc-allocated buffer.
-// Shape: `while (x) { Erase(x->right); y = x->left; destroy(value); free(x); x = y; }` rotated into a guarded do-while;
-// the value's member destructors are inline (out-of-line string destructors called on their addresses).
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+// std::_Rb_tree::_M_erase(node) -- STLport 4.6: erase a subtree without rebalancing: recurse right, destroy the value, free the node, continue left
+// Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0056DE50, 67 bytes, recursive.
+// Type: CTCBoastUI::Activate 0x0056AD40 has a local map<long, vector<CMenuEntry*> >: its constructor is the landed 0x0056E4A0, its destructor
+//   0x0056E4E0 calls this address. FableWin.pdb has that destructor in tc_boast_ui.obj. _Rb_tree instances are in no PDB name set:
+//   descriptive_names.tsv.
+// Was the stand-in ?Erase@CRetailTree_erase0056de50@@QAEXPAUnode@1@@Z.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+namespace NUISystem { class CMenuEntry; }
 
-struct CRetailBuffer {                             // STLport vector body (start, finish, end of storage), malloc storage
-    void* _M_start;
-    void* _M_finish;
-    void* _M_end_of_storage;
-    ~CRetailBuffer()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-};
-
-struct SNodeValue_0056de50 {
-    unsigned long  key;                        // +0x10
-    CRetailBuffer  second;                     // +0x14 (vector-like: start freed)
-};
-
-struct CRetailTree_erase0056de50 {
-    struct node {
-        unsigned char colour;
-        unsigned char _pad[3];
-        node*         parent;                      // +0x04
-        node*         left;                        // +0x08
-        node*         right;                       // +0x0C
-        SNodeValue_0056de50 value;                // +0x10
-    };
-    node*         head;
-    unsigned long size;
-    void Erase(node* root);
-};
-
-void CRetailTree_erase0056de50::Erase(node* x)
-{
-    while (x != 0) {
-        Erase(x->right);
-        node* y = x->left;
-        x->value.~SNodeValue_0056de50();
-        free(x);
-        x = y;
-    }
-}
+template void std::_Rb_tree<long, std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry* > > >, std::_Select1st<std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry* > > > >, std::less<long >, std::allocator<std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry* > > > > >::_M_erase(std::_Rb_tree_node<std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry* > > > >*);

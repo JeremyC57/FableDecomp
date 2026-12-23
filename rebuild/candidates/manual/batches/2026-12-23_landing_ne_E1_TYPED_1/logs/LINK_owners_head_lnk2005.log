@@ -1,0 +1,26 @@
+00449420.obj : error LNK2005: "public: __thiscall CGamePlayerInterface::CGamePlayerInterface(class CMainGameComponent const &,class CPlayerManager const &)" (??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z) already defined in 004473a0.obj
+0047cae0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+0048d770.obj : error LNK2005: "public: __thiscall CRetailTree_erase0047c6a0::~CRetailTree_erase0047c6a0(void)" (??1CRetailTree_erase0047c6a0@@QAE@XZ) already defined in 0048d6e0.obj
+004ad1d0.obj : error LNK2005: "public: __thiscall CRetailTree_erase004aa650::~CRetailTree_erase004aa650(void)" (??1CRetailTree_erase004aa650@@QAE@XZ) already defined in 004ac4e0.obj
+0056dfe0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+0056e4e0.obj : error LNK2005: "public: __thiscall CRetailTree_erase0056de50::~CRetailTree_erase0056de50(void)" (??1CRetailTree_erase0056de50@@QAE@XZ) already defined in 0056e450.obj
+005e30c0.obj : error LNK2005: "public: __thiscall CRetailTree_erase005e1f30::~CRetailTree_erase005e1f30(void)" (??1CRetailTree_erase005e1f30@@QAE@XZ) already defined in 005e2980.obj
+005e3cb0.obj : error LNK2005: "void __fastcall TransferToGui(class CGuiVarTransferBool *)" (?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 004d2600.obj
+005eeee6.obj : error LNK2005: "public: long __thiscall CTCInventoryAbilities::GetAbilityMaximumLevel(enum EHeroAbility)const " (?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z) already defined in 005edea3.obj
+005eeee6.obj : error LNK2005: "public: void __thiscall CTCInventoryAbilities::ForceAbilityLevelTo(enum EHeroAbility,long)" (?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z) already defined in 005edea3.obj
+005eeee6.obj : error LNK2005: "public: void __thiscall CTCInventoryAbilities::UpgradeAbility(enum EHeroAbility)" (?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z) already defined in 005edea3.obj
+005eef84.obj : error LNK2005: "public: long __thiscall CTCInventoryAbilities::GetAbilityMaximumLevel(enum EHeroAbility)const " (?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z) already defined in 005edea3.obj
+005eef84.obj : error LNK2005: "public: void __thiscall CTCInventoryAbilities::ForceAbilityLevelTo(enum EHeroAbility,long)" (?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z) already defined in 005edea3.obj
+005eef84.obj : error LNK2005: "public: void __thiscall CTCInventoryAbilities::UpgradeAbility(enum EHeroAbility)" (?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z) already defined in 005edea3.obj
+00681420.obj : error LNK2005: "void __fastcall TransferToGui(class CGuiVarTransferBool *)" (?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 004d2600.obj
+006daec0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+006f5040.obj : error LNK2005: "public: __thiscall CRetailTree_erase006f4c20::~CRetailTree_erase006f4c20(void)" (??1CRetailTree_erase006f4c20@@QAE@XZ) already defined in 006f4df0.obj
+0076c380.obj : error LNK2005: "void __fastcall CGuiVarTransferBool_TransferToGui(class CGuiVarTransferBool *)" (?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 0076c180.obj
+0076c6b0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 0076c360.obj
+00783d90.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+00783e20.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+00783ff0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00782fe0::~CRetailTree_erase00782fe0(void)" (??1CRetailTree_erase00782fe0@@QAE@XZ) already defined in 00783e60.obj
+00801570.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+008015b0.obj : error LNK2005: "void __fastcall CTCCarryable_OnKill(class CTCCarryable *)" (?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z) already defined in 0047c880.obj
+00825f20.obj : error LNK2005: "public: __thiscall CRetailTree_erase00824830::~CRetailTree_erase00824830(void)" (??1CRetailTree_erase00824830@@QAE@XZ) already defined in 00825830.obj
+0086e090.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 0076c360.obj
