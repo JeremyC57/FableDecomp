@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14298 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 1301 landed candidate objects
+orphan check: preprocessor cache 1301 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1301 hits, 0 compiled ($S/orphan_cache)
+  ?AddObserver@CObservable@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddObserver_00c25e50@CObservable@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddObserver_00c25e80@CObservable@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Apply@CEntry@@QAEXPAUCEntryOwner_00c12000@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyEntries@CEntryOwner_00c12000@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CallWith_00c1c220@CClass_00c1c220@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CCheckedArray@@QAEPAUCEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Handle@CRequestHandler@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasElapsed@CRequestTimer@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HeroWorksInBrothel@CV_BordelloScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Method@CClass_00c1c220@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Rebuild@CSoundEventManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CRequestTimer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetMaxRate@CFader@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CRequestTimer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateChildren@CV_BordelloScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _ForwardCall_00c27540: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c271e0: 0 landed objects define or reference it, 0 not cleared

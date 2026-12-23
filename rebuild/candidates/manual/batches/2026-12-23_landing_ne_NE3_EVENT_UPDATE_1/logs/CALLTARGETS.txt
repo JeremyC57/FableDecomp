@@ -1,0 +1,8 @@
+stand-in 00c08b80 -> 00c14e40 ??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LH | home self ??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z
+stand-in 00c08c50 -> 00c16050 ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@ | home self ??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00
+stand-in 00c0b380 -> 00c15b90 ?Update@CSprite@@QAEXXZ | home self ?Update@CTCGraphicAppearanceSprite_00c15b90@@QAEXXZ
+stand-in 00c11d00 -> 00c222d0 ??0CSoundEventSet@@QAE@MMM@Z | home self ??0CSoundEventSet@@QAE@JJJ@Z
+stand-in 00c12880 -> 00c13620 ?Get@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z | home self ?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z
+stand-in 00c12880 -> 00c20840 ?IsActive@CSoundEvent@@QAEJXZ | home self ?IsActive@CSoundEvent@@QBEJXZ
+stand-in 00c44dc0 -> 00c44ab0 ?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ | home self ?Initialize@CAmbientEmitter@@QAEXXZ
+CALLTARGETS NE3_EVENT_UPDATE_1: 328 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 31 funclet rows left out

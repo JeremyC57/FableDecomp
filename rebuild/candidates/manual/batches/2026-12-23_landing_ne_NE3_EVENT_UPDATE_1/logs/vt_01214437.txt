@@ -1,0 +1,5 @@
+01214437.obj ??_7CParam_012b50d4@@6B@ retail 012b50d4 slots 1 BAD notes 0
+  BOUND 012b50d4 from the landed bindings; stored by the instruction at 00c36356, 00c366c2
+  0 BAD 00c36230 ?v00@CParam_012b50d4@@UAEXXZ want ?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z
+  RETAIL_LONGER next dword 00c366e0 is a manifest function start
+GATE2 BAD

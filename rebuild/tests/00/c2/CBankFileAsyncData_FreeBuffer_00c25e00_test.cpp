@@ -1,43 +1,16 @@
-
-#include <stdio.h>
-
-class CBankFileAsyncData { public:
-    char pad[0x4c];
-    int state;
-};
-
-static void FreeBuffer_model(CBankFileAsyncData* self)
-{
-    int s = self->state;
-    if (s != 3 && s != 1) {
-        self->state = 1;
-    }
-}
-
+// FadeIn: from fading out (0) and silent (2) to fading in (1); fading in and full (3) stay; the level is not touched.
+#include "../src/compiled/00/c2/CBankFileAsyncData_FreeBuffer_00c25e00.cpp"
+#include <cstdio>
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("00c25e00_TEST FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CBankFileAsyncData d;
-    int fails = 0;
-
-    d.state = 3; FreeBuffer_model(&d);
-    if (d.state != 3) fails++;
-
-    d.state = 1; FreeBuffer_model(&d);
-    if (d.state != 1) fails++;
-
-    d.state = 0; FreeBuffer_model(&d);
-    if (d.state != 1) fails++;
-
-    d.state = 2; FreeBuffer_model(&d);
-    if (d.state != 1) fails++;
-
-    d.state = 99; FreeBuffer_model(&d);
-    if (d.state != 1) fails++;
-
-    if (fails == 0) {
-        printf("OK_00c25e00\n");
-        return 0;
-    }
-    printf("FAIL %d\n", fails);
-    return 1;
+    CFader f; std::memset(&f, 0, sizeof(f)); f.m_level = 0.5f;
+    f.m_state = 0; f.FadeIn(); CHECK(f.m_state == 1);
+    f.m_state = 2; f.FadeIn(); CHECK(f.m_state == 1);
+    f.FadeIn(); CHECK(f.m_state == 1);
+    f.m_state = 3; f.FadeIn(); CHECK(f.m_state == 3);
+    CHECK(f.m_level == 0.5f);
+    std::printf("OK_00c25e00\n");
+    return 0;
 }

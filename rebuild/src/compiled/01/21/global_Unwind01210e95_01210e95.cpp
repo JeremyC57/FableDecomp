@@ -8,4 +8,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210E95, oracle length 8 bytes.
 // Grade: byte-exact (the parent's object, funclet block offset 0x0) and the parent's behaviour test PASS under the Linux
 //        lane (Wine + cl 13.10.3077). Lands after its parent 0x00C0AF90 (the include is the parent's landed file).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c0/CAudioParamBlock_GetGainTarget_00c0af90.cpp"

@@ -1,0 +1,222 @@
+addr       parity           behav  name
+00c089f0   MATCH            PASS   SetBankParsingBufferSize
+00c08c50   WARN RELOC_NAME: ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z -> 00c16050 labelled 'C3DMeshObject::C3DMeshObject::InitializeWithPhysics'
+00c08c50   WARN STANDIN_LEAF ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z (catalog CList::AddActionOnInactive; names another function)
+00c08c50   RELOCATION_MATCH PASS   AddActionOnInactive
+00c09270   RELOCATION_MATCH PASS   Refresh_00c09270
+00c0a560   MATCH            PASS   GetCustomDrivers
+00c0a590   MATCH            PASS   GetEngine
+00c0af90   RELOCATION_MATCH PASS   GetGainTarget
+00c0b570   RELOCATION_MATCH PASS   SetTarget
+00c11710   WARN RELOC_NAME: ?SetTailWaitTime@CFader@@QAEXM@Z -> 00c25e80 labelled 'CFader::SetMaxRate'
+00c11710   RELOCATION_MATCH PASS   SetReverbTailWaitTimeMS
+00c118e0   RELOCATION_MATCH PASS   SetReverbLevel
+00c14a80   RELOCATION_MATCH PASS   ApplyTo
+00c1c220   WARN RELOC_NAME: ?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z -> 00c1c210 labelled '_global::Nop_ret4_00c1c210'
+00c1c220   RELOCATION_MATCH PASS   CallWith_00c1c220
+00c27540   RELOCATION_MATCH PASS   TailJmp__Cons_val_std__allocator_std__pair_EHero_00c27540
+00c2c670   RELOCATION_MATCH PASS   ApplyTo
+00c36230   RELOCATION_MATCH PASS   sub_00c36230
+00c36430   WARN RELOC_NAME: ?UpdateEmitters@CAmbientZone@@QAEXXZ -> 00c36340 labelled '_unattributed::OnActivate_00c36340'
+00c36430   WARN STANDIN_LEAF ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z (catalog CActionSummonerLightningAttackTarget::InitParticleMorphs; names another function)
+00c36430   RELOCATION_MATCH PASS   InitParticleMorphs
+00c36cb0   WARN RELOC_NAME: ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z -> 00c36430 labelled 'CActionSummonerLightningAttackTarget::InitParticleMorphs'
+00c36cb0   RELOCATION_MATCH PASS   ForwardMember_00c36cb0
+00c38400   MATCH            PASS   sub_00c38400
+00c38600   WARN STANDIN_LEAF ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z (catalog CGuiControlTree::SelectNextEntryByName; address-only name)
+00c38600   RELOCATION_MATCH PASS   SelectNextEntryByName
+00c44bc0   RELOCATION_MATCH PASS   Visit
+00c44dc0   WARN RELOC_NAME: ?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ -> 00c44ab0 labelled 'CMouseCursor::Initialize'
+00c44dc0   RELOCATION_MATCH PASS   UpdateVolume
+00c61ca0   WARN RELOC_NAME: ?GetProbability@CSoundPlayParameters@@QBEMXZ -> 00c1bb00 labelled 'CSoundPlayParameters::GetFrequencyScale'
+00c61ca0   WARN STANDIN_LEAF ?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z (catalog CThingPlayerCreature::ResolveMovementBandType; names another function)
+00c61ca0   RELOCATION_MATCH PASS   ResolveMovementBandType
+00c61d10   RELOCATION_MATCH PASS   Trigger
+01210a62   RELOCATION_MATCH PASS   Unwind@01210a62
+01210b1c   RELOCATION_MATCH PASS   Unwind@01210b1c
+01210b5a   RELOCATION_MATCH PASS   Unwind@01210b5a
+01210f03   RELOCATION_MATCH PASS   Unwind@01210f03
+012115a8   RELOCATION_MATCH PASS   Unwind@012115a8
+01211639   RELOCATION_MATCH PASS   Unwind@01211639
+0121165d   RELOCATION_MATCH PASS   Unwind@0121165d
+01211815   RELOCATION_MATCH PASS   Unwind@01211815
+01214449   RELOCATION_MATCH PASS   Unwind@01214449
+01214787   RELOCATION_MATCH PASS   Unwind@01214787
+
+WINS: 32
+  00c089f0 MATCH CSoundSystem::?SetBankParsingBufferSize@CSoundSystem@@UAEXI@Z
+  00c08c50 RELOCATION_MATCH _unattributed::?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+  00c09270 RELOCATION_MATCH _unattributed::?Process@CSoundSystem@@UAEXXZ
+  00c0a560 MATCH CSoundSystem::?GetCustomDrivers@CSoundSystem@@UAEPAVCCustomDrivers@LHA@@XZ
+  00c0a590 MATCH CSoundSystem::?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ
+  00c0af90 RELOCATION_MATCH CAudioParamBlock::?GetGainTarget@CAudioParamBlock@@UAEMK@Z
+  00c0b570 RELOCATION_MATCH CRampedParam::?SetTarget@CRampedParam@@QAEXMMM@Z
+  00c11710 RELOCATION_MATCH CSoundEventManager::?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z
+  00c118e0 RELOCATION_MATCH CSoundEventManager::?SetReverbLevel@CSoundEventManager@@UAEXMM@Z
+  00c14a80 RELOCATION_MATCH PKCDeferredBank::?ApplyTo@PKCDeferredBank@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c1c220 RELOCATION_MATCH _unattributed::?Init@CAudioResources@@QAEXXZ
+  00c27540 RELOCATION_MATCH _global::?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+  00c2c670 RELOCATION_MATCH PKCFlagPatch::?ApplyTo@PKCFlagPatch@@QBEAAUCPKVoiceParams@@AAU2@@Z
+  00c36230 RELOCATION_MATCH _unattributed::?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z
+  00c36430 RELOCATION_MATCH CActionSummonerLightningAttackTarget::?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z
+  00c36cb0 RELOCATION_MATCH _unattributed::?Visit@CGridFractionVisitor@@UAEXPAX@Z
+  00c38400 MATCH _gapscan::?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ
+  00c38600 RELOCATION_MATCH CGuiControlTree::?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z
+  00c44bc0 RELOCATION_MATCH CAmbientVolumeVisitor::?Visit@CAmbientVolumeVisitor@@UAEXPAVCUnprovenListItem_012b4190@@@Z
+  00c44dc0 RELOCATION_MATCH _unattributed::?UpdateVolume@CAmbientEmitter@@QAEXXZ
+  00c61ca0 RELOCATION_MATCH CThingPlayerCreature::?Reschedule@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z
+  00c61d10 RELOCATION_MATCH CAmbientEvent::?Trigger@CAmbientEvent@@QAEXPAVCAmbientEmitter@@@Z
+  01210a62 RELOCATION_MATCH _global::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  01210b1c RELOCATION_MATCH _global::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  01210b5a RELOCATION_MATCH _global::?Process@CSoundSystem@@UAEXXZ
+  01210f03 RELOCATION_MATCH _global::Unwind@01210f03
+  012115a8 RELOCATION_MATCH _global::Unwind@012115a8
+  01211639 RELOCATION_MATCH _global::Unwind@01211639
+  0121165d RELOCATION_MATCH _global::Unwind@0121165d
+  01211815 RELOCATION_MATCH _global::Unwind@01211815
+  01214449 RELOCATION_MATCH _global::Unwind@01214449
+  01214787 RELOCATION_MATCH _global::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+addr       parity           behav  name
+00c08b70   MATCH            PASS   DeleteMe
+00c09110   WARN STANDIN_LEAF ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z (catalog _global::Setup_ProcessInventory; names another function)
+00c09110   RELOCATION_MATCH PASS   Setup_ProcessInventory
+00c09860   WARN STANDIN_LEAF ??_GCRequest_00c09110@@UAEPAXI@Z (catalog CVtable_012b1aa0::ScalarDeletingDestructor; address-only name)
+00c09860   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c0a570   MATCH            PASS   GetMusicSystem
+00c0a5a0   MATCH            PASS   GetDebugSystem
+00c0b060   RELOCATION_MATCH PASS   GetGainValue
+00c0b7b0   RELOCATION_MATCH PASS   Update
+00c11780   RELOCATION_MATCH PASS   SetReverbFadeUpTimeMS
+00c12000   WARN RELOC_NAME: ?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z -> 00c27540 labelled '_global::TailJmp__Cons_val_std__allocator_std__pair_EHero_00c27540'
+00c12000   WARN STANDIN_LEAF ?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ (catalog CEntryOwner_00c12000::ApplyEntries; names another function)
+00c12000   RELOCATION_MATCH PASS   ApplyEntries
+00c1bd20   MATCH            PASS   CFloatPair
+00c25e90   MATCH            PASS   ~CFader
+00c27c10   RELOCATION_MATCH PASS   Load
+00c2c7b0   RELOCATION_MATCH PASS   ApplyTo
+00c36340   RELOCATION_MATCH PASS   OnActivate_00c36340
+00c36480   WARN RELOC_NAME: ?ClearEmitterCells@CAmbientZone@@QAEXXZ -> 00c36390 labelled '_unattributed::OnActivate_00c36390'
+00c36480   WARN STANDIN_LEAF ?Restart@CAmbientZone@@QAEXXZ (catalog NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate; names another function)
+00c36480   RELOCATION_MATCH PASS   OnActivate
+00c377b0   MATCH            PASS   Accumulate
+00c38410   WARN STANDIN_LEAF ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ (catalog _unattributed::Register_00c38410; address-only name)
+00c38410   RELOCATION_MATCH PASS   Register_00c38410
+00c3a7d0   RELOCATION_MATCH PASS   ApplyGainToFrame
+00c44c40   RELOCATION_MATCH PASS   ForwardMember_00c44c40
+00c45940   RELOCATION_MATCH PASS   GetLevel
+00c61ce0   MATCH            PASS   GetContext
+00c61f60   RELOCATION_MATCH PASS   UpdateScaledParameter
+01210a77   RELOCATION_MATCH PASS   Unwind@01210a77
+01210b24   RELOCATION_MATCH PASS   Unwind@01210b24
+01210e95   RELOCATION_MATCH PASS   Unwind@01210e95
+01211584   RELOCATION_MATCH PASS   Unwind@01211584
+012115cc   RELOCATION_MATCH PASS   Unwind@012115cc
+01211647   RELOCATION_MATCH PASS   Unwind@01211647
+01211668   RELOCATION_MATCH PASS   Unwind@01211668
+01211823   RELOCATION_MATCH PASS   Unwind@01211823
+01214750   RELOCATION_MATCH PASS   Unwind@01214750
+0121479c   RELOCATION_MATCH PASS   Unwind@0121479c
+
+WINS: 32
+  00c08b70 MATCH CSoundSystem::?DeleteMe@CSoundSystem@@UAEXXZ
+  00c09110 RELOCATION_MATCH _unattributed::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  00c09860 RELOCATION_MATCH CVtable_012b1aa0::??_GCRequest_00c09110@@UAEPAXI@Z
+  00c0a570 MATCH CSoundSystem::?GetMusicSystem@CSoundSystem@@UAEPAVCMusicSystem@LHA@@XZ
+  00c0a5a0 MATCH CSoundSystem::?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ
+  00c0b060 RELOCATION_MATCH CAudioParamBlock::?GetGainValue@CAudioParamBlock@@UAEMK@Z
+  00c0b7b0 RELOCATION_MATCH CRampedParam::?Update@CRampedParam@@QAEXM@Z
+  00c11780 RELOCATION_MATCH CSoundEventManager::?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z
+  00c12000 RELOCATION_MATCH CEntryOwner_00c12000::?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ
+  00c1bd20 MATCH CFloatPair::??0CFloatPair@@QAE@MM@Z
+  00c25e90 MATCH CFader::??1CFader@@QAE@XZ
+  00c27c10 RELOCATION_MATCH CPKVoiceParams::?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z
+  00c2c7b0 RELOCATION_MATCH CAmbientBankLayer::?ApplyTo@CAmbientBankLayer@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c36340 RELOCATION_MATCH _unattributed::?UpdateEmitters@CAmbientZone@@QAEXXZ
+  00c36480 RELOCATION_MATCH CActionSummonerLightningAttackTarget::?Restart@CAmbientZone@@QAEXXZ
+  00c377b0 MATCH CUnprovenListItem_012b4190::?Accumulate@CUnprovenListItem_012b4190@@QAEXM@Z
+  00c38410 RELOCATION_MATCH _unattributed::?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  00c3a7d0 RELOCATION_MATCH CRampedParam::?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z
+  00c44c40 RELOCATION_MATCH _unattributed::?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z
+  00c45940 RELOCATION_MATCH CAmbientCube::?GetLevel@CAmbientCube@@QBEMXZ
+  00c61ce0 MATCH CPKVoiceHandle::?GetContext@CPKVoiceHandle@@QAEPAUCGridListenerLink@@PAVCAmbientEmitter@@@Z
+  00c61f60 RELOCATION_MATCH CPKVoiceHandle::?UpdateScaledParameter@CPKVoiceHandle@@QAEXPAVCAmbientEmitter@@@Z
+  01210a77 RELOCATION_MATCH _global::?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+  01210b24 RELOCATION_MATCH _global::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  01210e95 RELOCATION_MATCH _global::Unwind@01210e95
+  01211584 RELOCATION_MATCH _global::Unwind@01211584
+  012115cc RELOCATION_MATCH _global::Unwind@012115cc
+  01211647 RELOCATION_MATCH _global::Unwind@01211647
+  01211668 RELOCATION_MATCH _global::Unwind@01211668
+  01211823 RELOCATION_MATCH _global::Unwind@01211823
+  01214750 RELOCATION_MATCH _global::?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  0121479c RELOCATION_MATCH _global::?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z
+addr       parity           behav  name
+00c08b80   WARN STANDIN_LEAF ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z (catalog _global::CTCDiceGame_HandleInitialize; names another function)
+00c08b80   RELOCATION_MATCH PASS   CTCDiceGame_HandleInitialize
+00c091a0   RELOCATION_MATCH PASS   OnActivate_00c091a0
+00c0a550   MATCH            PASS   GetEventTriggers
+00c0a580   MATCH            PASS   GetAtmosSystem
+00c0a5b0   MATCH            PASS   GetMixer
+00c0b130   RELOCATION_MATCH PASS   GetPitch
+00c11700   RELOCATION_MATCH PASS   GetFaderOutput
+00c117f0   RELOCATION_MATCH PASS   SetReverbFadeDownTimeMS
+00c13470   WARN RELOC_NAME: ??1CSoundEventSet@@QAE@XZ -> 00c22520 labelled 'CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet'
+00c13470   RELOCATION_MATCH PASS   ~CSoundEventManager
+00c1c210   MATCH            PASS   Nop_ret4_00c1c210
+00c271e0   RELOCATION_MATCH PASS   UpdateManagerTime
+00c2a390   RELOCATION_MATCH PASS   GetTrackHeight
+00c34410   RELOCATION_MATCH PASS   GetPitch
+00c36390   RELOCATION_MATCH PASS   OnActivate_00c36390
+00c36c80   WARN RELOC_NAME: ?Restart@CAmbientZone@@QAEXXZ -> 00c36480 labelled 'NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate'
+00c36c80   RELOCATION_MATCH PASS   sub_00c36c80
+00c383d0   RELOCATION_MATCH PASS   ApplyTo
+00c38570   RELOCATION_MATCH PASS   CConstraintRepeat_00c38470
+00c3a950   RELOCATION_MATCH PASS   SetTarget
+00c44d80   RELOCATION_MATCH PASS   CAmbientVolumeVisitor
+00c461e0   RELOCATION_MATCH PASS   InterpolateLevel
+00c61cf0   RELOCATION_MATCH PASS   GetEventManager
+01210a5a   RELOCATION_MATCH PASS   Unwind@01210a5a
+01210a7f   RELOCATION_MATCH PASS   Unwind@01210a7f
+01210b36   RELOCATION_MATCH PASS   Unwind@01210b36
+01210ea7   RELOCATION_MATCH PASS   Unwind@01210ea7
+01211596   RELOCATION_MATCH PASS   Unwind@01211596
+0121162e   RELOCATION_MATCH PASS   Unwind@0121162e
+01211652   RELOCATION_MATCH PASS   Unwind@01211652
+0121180a   RELOCATION_MATCH PASS   Unwind@0121180a
+01214437   RELOCATION_MATCH PASS   Unwind@01214437
+0121477f   RELOCATION_MATCH PASS   Unwind@0121477f
+01215345   RELOCATION_MATCH PASS   Unwind@01215345
+
+WINS: 32
+  00c08b80 RELOCATION_MATCH _unattributed::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  00c091a0 RELOCATION_MATCH _unattributed::?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+  00c0a550 MATCH CSoundSystem::?GetEventTriggers@CSoundSystem@@UAEPAVCEventTriggers@LHA@@XZ
+  00c0a580 MATCH CSoundSystem::?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ
+  00c0a5b0 MATCH CSoundSystem::?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ
+  00c0b130 RELOCATION_MATCH CAudioParamBlock::?GetPitch@CAudioParamBlock@@QBEMMG@Z
+  00c11700 RELOCATION_MATCH CSoundEventManager::?GetFaderOutput@CSoundEventManager@@QBEMXZ
+  00c117f0 RELOCATION_MATCH CSoundEventManager::?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z
+  00c13470 RELOCATION_MATCH CSoundEventManager::??1CSoundEventManager@@QAE@XZ
+  00c1c210 MATCH _global::?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z
+  00c271e0 RELOCATION_MATCH CPhysicalPlayer::?UpdateManagerTime@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z
+  00c2a390 RELOCATION_MATCH CGridCursorWorld::?GetTrackHeight@CGridCursorWorld@@QAEMABUCGridCellKey@@@Z
+  00c34410 RELOCATION_MATCH CQuadHolder::?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+  00c36390 RELOCATION_MATCH _unattributed::?ClearEmitterCells@CAmbientZone@@QAEXXZ
+  00c36c80 RELOCATION_MATCH _unattributed::?Visit@CGridRestartVisitor@@UAEXPAX@Z
+  00c383d0 RELOCATION_MATCH CAmbientDef::?ApplyTo@CAmbientDef@@QAEAAUCPKVoiceParams@@AAU2@_N1@Z
+  00c38570 RELOCATION_MATCH CConstraintRepeat_00c38470::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  00c3a950 RELOCATION_MATCH CInterpolatedFloat::?SetTarget@CInterpolatedFloat@@QAEXMM@Z
+  00c44d80 RELOCATION_MATCH CAmbientVolumeVisitor::??0CAmbientVolumeVisitor@@QAE@M@Z
+  00c461e0 RELOCATION_MATCH CAmbientCube::?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z
+  00c61cf0 RELOCATION_MATCH CPKVoiceHandle::?GetEventManager@CPKVoiceHandle@@QAEPAUCSoundEventManager@@PAVCAmbientEmitter@@@Z
+  01210a5a RELOCATION_MATCH _global::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  01210a7f RELOCATION_MATCH _global::?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+  01210b36 RELOCATION_MATCH _global::?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+  01210ea7 RELOCATION_MATCH _global::Unwind@01210ea7
+  01211596 RELOCATION_MATCH _global::Unwind@01211596
+  0121162e RELOCATION_MATCH _global::Unwind@0121162e
+  01211652 RELOCATION_MATCH _global::Unwind@01211652
+  0121180a RELOCATION_MATCH _global::Unwind@0121180a
+  01214437 RELOCATION_MATCH _global::Unwind@01214437
+  0121477f RELOCATION_MATCH _global::??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z
+  01215345 RELOCATION_MATCH _global::?UpdateVolume@CAmbientEmitter@@QAEXXZ

@@ -27,6 +27,9 @@ struct CPhysicalPlayer : CEventPlayer {
 struct CPhysicalPlayer {
 #endif
     void Play(CSoundEventManager*,SPlayDesc*,CSoundEvent*,SSamplePlaybackPosition*,float,float);
+#ifdef FABLE_RETAIL_CPHYSICALPLAYER_UPDATEMANAGERTIME
+    void UpdateManagerTime(CSoundEventManager* manager);   // 0x00C271E0 (opt-in, row 0x00C27540; declaration only)
+#endif
 };
 #endif
 struct CSoundChannel;

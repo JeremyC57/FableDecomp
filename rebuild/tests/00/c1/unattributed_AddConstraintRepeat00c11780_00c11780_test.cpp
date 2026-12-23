@@ -1,12 +1,22 @@
+// SetReverbFadeUpTimeMS: under the module lock, the fader at +0x7D8 gets the time through SetFadeInTime.
+#include "../src/compiled/00/c1/unattributed_AddConstraintRepeat00c11780_00c11780.cpp"
 #include <cstdio>
-static int g_l = 0, g_a = 0; struct G {}; static G g_g;
-struct L { G* t; long s; L(G* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } }; struct O { long a; void A(void*) { ++g_a; } };
-struct X { unsigned char p[2008]; O o; void F(void* v) { L l(&g_g); o.A(v); } };
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("00c11780_TEST FAIL: %s\n", #x); return 1; }
+PKCCriticalSection::PKCCriticalSection() { }
+PKCCriticalSection::~PKCCriticalSection() { }
+PKCCriticalSection g_lock_0143bb14;
+static int held, calls, wrong; static float time; static CFader* fader;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
+PKCProtectionInstance::~PKCProtectionInstance() { --held; }
+void CFader::SetFadeInTime(float t) { ++calls; time = t; fader = this; if (held != 1) ++wrong; }
 int main()
 {
-    X* x = new X; x->F(0); if (g_a != 1 || g_l != 0) { std::printf("00c11780_TEST FAIL\n"); return 1; }
-    delete x;
-
+    static double room[sizeof(CSoundEventManager) / 8 + 1];
+    CSoundEventManager* m = reinterpret_cast<CSoundEventManager*>(room);
+    m->CSoundEventManager::SetReverbFadeUpTimeMS(125.0f);
+    CHECK(calls == 1 && time == 125.0f && held == 0 && wrong == 0);
+    CHECK(reinterpret_cast<char*>(fader) == reinterpret_cast<char*>(room) + 0x7d8);
     std::printf("00c11780_TEST PASS\n");
     return 0;
 }

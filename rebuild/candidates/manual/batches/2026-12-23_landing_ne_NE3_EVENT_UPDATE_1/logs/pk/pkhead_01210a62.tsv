@@ -1,0 +1,4 @@
+# leaf ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2383
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2384
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z

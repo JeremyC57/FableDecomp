@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 191 landed candidate objects
+orphan check: preprocessor cache 102 hits, 89 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 191 hits, 0 compiled ($S/orphan_cache)
+  ?FadeIn@CFader@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CAudioResources@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsTailOver@CFader@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTailWaitTime@CFader@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateReverb@CSoundEventManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared

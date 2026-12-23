@@ -54,6 +54,9 @@ struct CCodaPlayback {                          // vtable 0x012B4034 (landed row
     void Update();                                                         // 0x00C276B0
     void Detach(struct CSoundEventManager* manager);                       // 0x00C27A60
 #endif
+#ifdef FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
+    void UpdateReverbLevel(struct CSoundEventManager* manager);            // 0x00C27540 (EVENT_UPDATE_1; descriptive, declaration only)
+#endif
 #ifdef FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS
     class CString GetStatus();                                             // 0x00C27760, the CODA state of the source as text
 #endif

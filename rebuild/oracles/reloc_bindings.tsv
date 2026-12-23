@@ -4058,18 +4058,9 @@ __imp__memmove	01440144	00c0d970
 ?Find@CObservable@@QAEPAUCObserver@@PAX@Z	00c21e20	00c113b0
 ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z	00c21e20	00c114b0
 ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z	00c21e20	00c11650
-?AddObserver_00c25e80@CObservable@@QAEXPAX@Z	00c25e80	00c11710
 ?Update@CView_00c11860@@QAEXXZ	00c25ea0	00c11860
 ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z	00c21e20	00c11c00
-?Apply@CEntry@@QAEXPAUCEntryOwner_00c12000@@@Z	00c27540	00c12000
-?Get@CCheckedArray@@QAEPAUCEntry@@K@Z	00c13700	00c12000
-?Handle@CRequestHandler@@QAEXPAX@Z	00c1c210	00c12040
-?HasElapsed@CRequestTimer@@QAE_NXZ	00c25de0	00c12040
-?Reset@CRequestTimer@@QAEXXZ	00c25e00	00c12040
-?Update@CRequestTimer@@QAEXXZ	00c25f40	00c12040
-?UpdateChildren@CV_BordelloScript@@QAEXXZ	00c12000	00c12040
 ?IsWaiting@CSoundEvent@@QAEJXZ	00c20ef0	00c125e0
-?Rebuild@CSoundEventManager@@QAEXXZ	00c12040	00c12880
 ?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z	00c196a0	00c133d0
 ??1CSoundEventSet@@QAE@XZ	00c22520	00c13470
 ?Shutdown@CSoundEventManager@@QAEXXZ	00c123b0	00c13470
@@ -4150,7 +4141,6 @@ _Flush_00c336a0	00c336a0	00c1c110
 ?NoOp@@YGXK@Z	00c333e0	00c1c1a0
 ?PrepareDescriptor@@YGXPAUCTimerDescriptor@@@Z	00c33470	00c1c1a0
 ?RegisterDescriptor@@YGPAXKPAUCTimerDescriptor@@@Z	00c334d0	00c1c1a0
-?Method@CClass_00c1c220@@QAEXJ@Z	00c1c210	00c1c220
 ?ReleaseC_00c334f0@@YGXPAX@Z	00c334f0	00c1c230
 ?Atan2@@YGMMM@Z	00c1cab0	00c1cc10
 ?RotateA@CMatrix3x4@@QAEXM@Z	00c1c990	00c1cc10
@@ -7998,7 +7988,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?Allocate@PKCHandleBasedMemoryPool@@QAEJPAJJ@Z	00c28c20	00c22100
 ?SetFadeInTime@CFader@@QAEXM@Z	00c25e20	00c26010
 ?SetFadeOutTime@CFader@@QAEXM@Z	00c25e50	00c26010
-?SetMaxRate@CFader@@QAEXM@Z	00c25e80	00c26010
 ?SetValue@CFader@@QAEXMM@Z	00c25ff0	00c26010
 ?AddRef@CSoundSample@@QAEXXZ	00c1ea30	00c262e0
 ?Wait@PKCSemaphore@@QAEXXZ	00c2a090	00c26b20
@@ -40311,8 +40300,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@6B@	012f6a70	00efaa60
 ??_7IAudioStream@@6B@	012beffc	00c885c0
 ?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ	0069a8b0	0069b610
-?AddObserver@CObservable@@QAEXPAX@Z	00c25e20	00c11780
-?AddObserver_00c25e50@CObservable@@QAEXPAX@Z	00c25e50	00c117f0
 ?AddOwnedEntityTC@CTCMeshAutomaticEntityCreator@@QAEXPAVCThing@@@Z	0072dd60	0072df50
 ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60	00715710
 ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	0064b6da	00438010
@@ -41694,7 +41681,6 @@ _ForwardTarget_00b202c0	00b202c0	00b1af40
 _ForwardTarget_00c0ba40	00c0ba40	00c2eba0
 _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
-_ForwardTarget_00c271e0	00c271e0	00c27540
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c3f030	00c3f030	00c3f680
 _ForwardTarget_00cb1890	00cb1890	00cb0ca0
@@ -44675,7 +44661,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ReturnConstant_00c1bec0@T@@QAEHH@Z	00c1bec0	00c1bec0
 ?StoreMembersReturnThis_00c1ee00@T@@QAEPAU1@HH@Z	00c1ee00	00c1ee00
 ?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ	00c21e90	00c21e90
-_ForwardCall_00c27540	00c27540	00c27540
 ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z	00c2d0c0	00c2d0c0
 ?GetIntMember_00c2d0f0@T@@QAEHXZ	00c2d0f0	00c2d0f0
 ?GetIntMember_00c2d900@@YIHPBE@Z	00c2d900	00c2d900
@@ -47543,3 +47528,12 @@ __ehhandler$??0CFloatLongReverb@@QAE@XZ	0121682e	00c75980
 ??_GCIconText@NUISystem@@UAEPAXI@Z	00543c70	00543c70
 ??_GCViewport@NUISystem@@UAEPAXI@Z	0054ec70	0054ec70
 ?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ	005ed940	005ed940
+?SetTailWaitTime@CFader@@QAEXM@Z	00c25e80	00c11710
+?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z	00c27540	00c12000
+?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ	00c12000	00c12000
+?Update@CFader@@QAEXXZ	00c25f40	00c12040
+?IsTailOver@CFader@@QAE_NXZ	00c25de0	00c12040
+?FadeIn@CFader@@QAEXXZ	00c25e00	00c12040
+?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z	00c1c210	00c12040
+?UpdateReverb@CSoundEventManager@@QAEXXZ	00c12040	00c12040
+_DefaultReverbParameters	012b3238	00c1c220

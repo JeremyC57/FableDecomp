@@ -1,18 +1,21 @@
-// CClass_00c1c220::CallWith_00c1c220() -- calls the member method @ 0x00C1C210 with the constant 19608120
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1C220, oracle length 11 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  push 0x12b3238 ; call 0xc1c210 ; ret 
-// Tiny-body shape `CallWith` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CClass_00c1c220 {
-    void Method(long value);               // 0x00C1C210
-    void CallWith_00c1c220();
-};
+// CAudioResources::Init() -- sets the default reverb parameters
+// Leaf: ?Init@CAudioResources@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1C220, 11 bytes: push 0x012B3238 ; call 0x00C1C210 ; ret
+// Name: the one libpk/CAudioResources.h declares and the constructor 0x00C1C700 calls (descriptive, libpk has no PDB or RTTI).
+// 0x012B3238: 84 bytes in .rdata in front of the class table 0x012B3290, one LHA::CReverbParameters (float Parameters[21] in FableWin and Ego_r). HEAD had
+//   the address as a plain number.
+#define FABLE_RETAIL_LHA_CENGINE_INTERFACE
+#define FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
+#include "engine/LHA_CEngine.h"
+#include "libpk/CAudioResources.h"
 
-void CClass_00c1c220::CallWith_00c1c220()
+static const LHA::CReverbParameters DefaultReverbParameters = { {        // 0x012B3238
+    -10000.0f, -10000.0f, -10000.0f, 0.1f, 0.1f, 0.1f, -10000.0f,
+    0.0f, -10000.0f, 0.0f, 0.1f, 0.0f, 0.0f, 0.075f,
+    0.0f, 0.04f, 0.0f, 100.0f, 20.0f, 0.0f, 0.0f,
+} };
+
+void CAudioResources::Init()
 {
-    Method(19608120);
+    SetReverbParameters(DefaultReverbParameters);
 }

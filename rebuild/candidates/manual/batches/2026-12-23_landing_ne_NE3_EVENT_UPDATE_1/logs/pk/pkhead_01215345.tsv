@@ -1,0 +1,6 @@
+# leaf ?UpdateVolume@CAmbientEmitter@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b4150@@UAE@XZ
+EQ	EQ	00c2ab70	c	pickany	31	31	n	y	??_GCVtable_012b4150@@UAEPAXI@Z
+EQ	EQ	00c45070	a	pickany	7	7	y	y	??1CAmbientVolumeVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2729
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateVolume@CAmbientEmitter@@QAEXXZ

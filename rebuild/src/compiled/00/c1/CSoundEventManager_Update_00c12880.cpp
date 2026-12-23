@@ -42,7 +42,7 @@ struct CSoundEventManager {
     unsigned char _pad3[8];
     unsigned long m_flags;                 // +0x7c8
     void AssignPendingItems();             // 0x00C10CD0
-    void Rebuild();                        // 0x00C12040
+    void UpdateReverb();                   // 0x00C12040
     void Update();
 };
 
@@ -56,6 +56,6 @@ void CSoundEventManager::Update()
     }
     m_flags = 0;
     AssignPendingItems();
-    Rebuild();
+    UpdateReverb();
     Resources->Update();
 }

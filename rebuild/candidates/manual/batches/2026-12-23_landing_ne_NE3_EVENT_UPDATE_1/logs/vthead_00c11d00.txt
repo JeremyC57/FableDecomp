@@ -1,0 +1,4 @@
+00c11d00.obj ??_7CSoundEventManager@@6B@ retail 012b2748 slots 1 BAD notes 0
+  BOUND 012b2748 from the landed bindings; stored by the instruction at 00c11d28, 00c13491
+  RETAIL_LONGER next dword 00c10b00 is a manifest function start
+GATE2 BAD

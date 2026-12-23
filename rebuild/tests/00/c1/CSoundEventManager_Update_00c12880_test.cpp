@@ -1,13 +1,29 @@
+// Update: under the module lock, every active event with the flags, then the flags are cleared, pending items, reverb and audio resources, in this order.
+#include "../src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp"
 #include <cstdio>
-#include <new>
-static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
-struct X; static int g_ap = 0, g_rf = 0, g_rb = 0, g_fin = 0; static unsigned long g_fl = 0; struct En { long bound; long IsBound() { return bound; } void Apply(X* i, unsigned long f) { ++g_ap; g_fl = f; } }; static En g_e[3]; struct Ar { long a; unsigned long c; En* Get(unsigned long i) { return &g_e[i]; } unsigned long GetCount() const { return c; } }; struct Ow { void Finish() { ++g_fin; } };
-struct X { unsigned char p[0x5c]; Ar ar; unsigned char q[0x758]; Ow* o; unsigned char r[8]; unsigned long fl; void Refresh() { ++g_rf; } void Rebuild() { ++g_rb; } void Reset() { L l(&g_g); for (unsigned long i = 0; i < ar.GetCount(); ++i) { En* e = ar.Get(i); if (e->IsBound()) e->Apply(this, fl); } fl = 0; Refresh(); Rebuild(); o->Finish(); } };
-static bool Check() { g_e[0].bound = 1; g_e[1].bound = 0; g_e[2].bound = 1; Ow o; X* x = new X; x->o = &o; x->ar.c = 3; x->fl = 9; x->Reset(); bool ok = g_ap == 2 && g_fl == 9 && x->fl == 0 && g_rf == 1 && g_rb == 1 && g_fin == 1 && g_l == 0; delete x; return ok; }
-
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("00c12880_TEST FAIL: %s\n", #x); return 1; }
+PKCCriticalSection::PKCCriticalSection() { }
+PKCCriticalSection::~PKCCriticalSection() { }
+PKCCriticalSection g_lock_0143bb14;
+static CSoundEventManager* manager; static CSoundEvent* events; static CAudioResources* resources;
+static char steps[16]; static int n, held, wrong; static unsigned long flags;
+static void Step(char c) { steps[n++] = c; steps[n] = 0; if (held != 1) ++wrong; }
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* s) { ++held; if (s != &g_lock_0143bb14) ++wrong; }
+PKCProtectionInstance::~PKCProtectionInstance() { --held; }
+CSoundEvent* CSoundEventPool::Get(unsigned long i) { if (this != &manager->m_events) ++wrong; return events + i; }
+long CSoundEvent::IsActive() { return this != events + 1; }
+void CSoundEvent::Update(CSoundEventManager* m, unsigned long f) { if (m != manager) ++wrong; flags = f; Step(static_cast<char>('0' + (this - events))); }
+void CSoundEventManager::AssignPendingItems() { if (m_flags != 0) ++wrong; Step('a'); }
+void CSoundEventManager::UpdateReverb() { if (this != manager) ++wrong; Step('r'); }
+void CAudioResources::Update() { if (this != resources) ++wrong; Step('s'); }
 int main()
 {
-    if (!Check()) { std::printf("00c12880_TEST FAIL\n"); return 1; }
+    static double room[sizeof(CSoundEventManager) / 8 + 1], three[3], other[4];
+    manager = reinterpret_cast<CSoundEventManager*>(room); events = reinterpret_cast<CSoundEvent*>(three); resources = reinterpret_cast<CAudioResources*>(other);
+    manager->Resources = resources; manager->m_events.m_count = 3; manager->m_flags = 6;
+    manager->Update();
+    CHECK(std::strcmp(steps, "02ars") == 0 && flags == 6 && manager->m_flags == 0 && held == 0 && wrong == 0);
     std::printf("00c12880_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,5 @@
+# leaf ?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z  source_a=yes  
+EQ	EQ	00c1bd20	c	pickany	18	18	n	n	??0CFloatPair@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?Interpolate@CFloatPair@@QBEMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CFloatQuad@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?Interpolate@CFloatQuad@@QBEMMM@Z

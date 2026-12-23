@@ -23,6 +23,11 @@ class CSoundSample;
 // RTTI). This branch names no other libpk class: the event set and the fader are storage, and a row that needs them casts to its own
 // view. The members are the ones the slot bodies read or write, at the offsets of the R-NFB20-2 (b) layout below.
 // Rows that construct or destroy the manager do not define this macro.
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+#define FABLE_RETAIL_LHA_CENGINE_INTERFACE
+#define FABLE_RETAIL_CFADER_STEPS
+#include "libpk/CFader.h"
+#endif
 #include "engine/LHA_CEngine.h"
 #include "engine/LHA_CEventPlayOptions.h"
 #include "engine/LHA_CBank.h"
@@ -78,9 +83,18 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  unsigned long Member7c8;                                // +0x7C8 (SetRolloffCurve sets bits 1 and 2)
  LHA::CEventParamsCallback* EventParamsCallback;         // +0x7CC (SetEventParamsCallback)
  float Width, Height;                                    // +0x7D0
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+ // Opt-in (EVENT_UPDATE_1, 2026-12-23): the reverb members with their types, and the reverb step of Update 0x00C12880. Descriptive names.
+ CFader m_fader;                                         // +0x7D8
+ bool ReverbParametersChanged;                           // +0x828 (SetReverbParameters)
+ LHA::CReverbParameters ReverbParameters;                // +0x82C
+ void UpdateReverb();                                    // 0x00C12040
+ void UpdatePlaybackReverbLevels();                      // 0x00C12000
+#else
  unsigned char FaderStorage[0x50];                       // +0x7D8 the fader (libpk/CFader.h)
  bool ReverbParametersChanged;                           // +0x828 (SetReverbParameters)
  long ReverbParameters[21];                              // +0x82C (SetReverbParameters copies 84 bytes)
+#endif
  long Member880;                                         // +0x880
  bool InterruptBehaviourIncorporatesPriority;            // +0x884
  bool HemisphereMirroringEnabled;                        // +0x885
@@ -89,7 +103,11 @@ struct CSoundEventManager {                              // vtable 0x012B2748
 };
 FABLE_STATIC_ASSERT_AT(66, offsetof(CSoundEventManager,EventSetStorage)==0x2c);
 FABLE_STATIC_ASSERT_AT(67, offsetof(CSoundEventManager,Resources)==0x7bc);
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+FABLE_STATIC_ASSERT_AT(68, offsetof(CSoundEventManager,m_fader)==0x7d8);
+#else
 FABLE_STATIC_ASSERT_AT(68, offsetof(CSoundEventManager,FaderStorage)==0x7d8);
+#endif
 FABLE_STATIC_ASSERT_AT(69, offsetof(CSoundEventManager,ReverbParameters)==0x82c);
 FABLE_STATIC_ASSERT_AT(70, offsetof(CSoundEventManager,CodaMonitorAllowedPostStopTailDurationMS)==0x888);
 FABLE_STATIC_ASSERT_AT(71, sizeof(CSoundEventManager)==0x890);
@@ -345,6 +363,9 @@ struct CSoundEventManager {
  // no PDB). Declarations only.
  void UpdatePlaybacks();                                              // 0x00C11F50
  void AssignPendingItems();                                           // 0x00C10CD0
+#endif
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+ void UpdatePlaybackReverbLevels();                                   // 0x00C12000 (EVENT_UPDATE_1; descriptive, declaration only)
 #endif
 };
 #else

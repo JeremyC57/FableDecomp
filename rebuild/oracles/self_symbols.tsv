@@ -22241,8 +22241,8 @@ address	symbol	status	leaf_given
 00c11180	?SetFlagBit1@CLockedFlagOwner_00c11180@@QAEXXZ	RELOCATION_MATCH	SetFlagBit1
 00c111c0	?SetFlagBit0@CLockedFlagOwner_00c111c0@@QAEXXZ	RELOCATION_MATCH	SetFlagBit0
 00c11950	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z	RELOCATION_MATCH	?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z
-00c12000	?ApplyEntries@CEntryOwner_00c12000@@QAEXXZ	RELOCATION_MATCH	ApplyEntries
-00c12040	?HeroWorksInBrothel@CV_BordelloScript@@QAEXXZ	RELOCATION_MATCH	HeroWorksInBrothel
+00c12000	?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ	RELOCATION_MATCH	?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ
+00c12040	?UpdateReverb@CSoundEventManager@@QAEXXZ	RELOCATION_MATCH	?UpdateReverb@CSoundEventManager@@QAEXXZ
 00c12270	?OnEntityCreatedByScript@CTCHero_00c12270@@QAEXPAX@Z	RELOCATION_MATCH	CTCHero_OnEntityCreatedByScript
 00c12300	?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z	RELOCATION_MATCH	GetItemStatistics
 00c12d50	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z	RELOCATION_MATCH	?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z
@@ -22425,7 +22425,7 @@ address	symbol	status	leaf_given
 00c1c0b0	?GetDefaultRateRatio@CAudioDevice@@QAEMXZ	RELOCATION_MATCH	GetDefaultRateRatio
 00c1c110	?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ	RELOCATION_MATCH	??1CAIStateGroup_JackOfBladesBase@
 00c1c1a0	?StartTimer@@YIPAXPAXK@Z	RELOCATION_MATCH	StartTimer
-00c1c220	?CallWith_00c1c220@CClass_00c1c220@@QAEXXZ	RELOCATION_MATCH	CallWith_00c1c220
+00c1c220	?Init@CAudioResources@@QAEXXZ	RELOCATION_MATCH	?Init@CAudioResources@@QAEXXZ
 00c1c230	??1CAudioResources@@QAE@XZ	RELOCATION_MATCH	??1CAudioResources@@QAE@XZ
 00c1c280	?Update@CAudioListener@@QAEXABVC3DVector@@00@Z	RELOCATION_MATCH	Update
 00c1c620	?SetHeadphones@CAudioResources@@QAEX_N@Z	RELOCATION_MATCH	?SetHeadphones@CAudioResources@@QAEX_N@Z
@@ -22663,9 +22663,9 @@ address	symbol	status	leaf_given
 00c25c20	??1CTimerHost@@QAE@XZ	RELOCATION_MATCH	??1CTimerHost@@QAE@XZ
 00c25ce0	?CompareEvents@SEventKey@@SI_NABU1@0@Z	RELOCATION_MATCH	CompareEvents
 00c25d50	?LessThanComparator@SEventKey@@SI_NABU1@0@Z	RELOCATION_MATCH	LessThanComparator
-00c25e00	?FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z	MATCH	FreeBuffer
-00c25e20	?SetFadeInTime@CFader@@QAEXM@Z	MATCH	SetFadeInTime
-00c25e50	?SetFadeOutTime@CFader@@QAEXM@Z	MATCH	SetFadeOutTime
+00c25e00	?FadeIn@CFader@@QAEXXZ	MATCH	?FadeIn@CFader@@QAEXXZ
+00c25e20	?SetFadeInTime@CFader@@QAEXM@Z	MATCH	?SetFadeInTime@CFader@@QAEXM@Z
+00c25e50	?SetFadeOutTime@CFader@@QAEXM@Z	MATCH	?SetFadeOutTime@CFader@@QAEXM@Z
 00c25ea0	?Update@CView_00c11860@@QAEXXZ	RELOCATION_MATCH	Update
 00c25f00	?GetOutput@CFader@@QBEMXZ	RELOCATION_MATCH	GetOutput
 00c25f40	?Update@CFader@@QAEXXZ	RELOCATION_MATCH	Update@CFader
@@ -22694,7 +22694,7 @@ address	symbol	status	leaf_given
 00c26f80	?ProcessNextRequest@PKCStreamWorkerThread@@UAEJXZ	RELOCATION_MATCH	?ProcessNextRequest@
 00c27020	?erase@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCStreamRequest@@@2@V32@@Z	RELOCATION_MATCH	?erase@?$vector@
 00c27130	?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z	RELOCATION_MATCH	?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z
-00c27540	_ForwardCall_00c27540	RELOCATION_MATCH	_ForwardCall_00c27540
+00c27540	?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
 00c27550	?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z	RELOCATION_MATCH	?SetPosition@CCodaPlayback@@
 00c27620	?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z	RELOCATION_MATCH	?SetVolume@CCodaPlayback@@
 00c276b0	?Update@CCodaPlayback@@QAEXXZ	RELOCATION_MATCH	?Update@CCodaPlayback@@
@@ -33372,3 +33372,6 @@ address	symbol	status	leaf_given
 00550c20	??_ECMesh@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECMesh@NUISystem@@WBI@AEPAXI@Z
 005bb37d	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z	RELOCATION_MATCH	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z
 007464a0	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z	RELOCATION_MATCH	?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z
+00c1c210	?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z	RELOCATION_MATCH	?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z
+00c25de0	?IsTailOver@CFader@@QAE_NXZ	RELOCATION_MATCH	?IsTailOver@CFader@@QAE_NXZ
+00c25e80	?SetTailWaitTime@CFader@@QAEXM@Z	RELOCATION_MATCH	?SetTailWaitTime@CFader@@QAEXM@Z

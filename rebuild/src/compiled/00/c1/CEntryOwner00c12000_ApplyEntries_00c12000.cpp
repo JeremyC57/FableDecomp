@@ -1,35 +1,23 @@
-// CEntryOwner_00c12000::ApplyEntries() -- for every entry of the checked array at +0x224 (count at +0x228): if the entry's +4 pointer is set, apply the entry to this
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C12000, length 61 bytes.
-// Callees: CCheckedArray::Get(unsigned long) @ 0x00C13700 (bounds-checked element access, EH-framed);
-// CEntry::Apply(owner) @ 0x00C27540 (an incremental-link jump thunk to 0x00C271E0).
-// The manifest label (C3DMesh2::CalculateTextureChangeFlags) is propagated and does not fit
-// (C3DMesh2 is 0xf4 bytes); the callee labels are propagated too. The array object's address
-// is formed once outside the loop (`lea ebx,[edi+0x224]`) and its count re-read each pass.
-struct CEntryOwner_00c12000;
+// CSoundEventManager::UpdatePlaybackReverbLevels() -- calls UpdateReverbLevel for every playback of the pool that has an event
+// Leaf: ?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C12000, 61 bytes. One caller, CSoundEventManager::UpdateReverb 0x00C12040.
+// Evidence: +0x224 is the CCodaPlayback pool of the manager's event set (count +0x228, accessor 0x00C13700, element +4 the event), the one
+//   CSoundEventManager::UpdatePlaybacks 0x00C11F50 goes over; the call for each playback, 0x00C27540, reads the reverb fader's output.
+// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
+// Shape: the pool's address is formed once outside the loop and its count is read again in each pass.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CCodaPlayback.h"
 
-struct CEntry {
-    void* m_vptr;
-    void* m_pTarget;                       // +4
-    void Apply(CEntryOwner_00c12000* owner);   // 0x00C27540
-};
-
-struct CCheckedArray {
-    CEntry* m_pData;                       // +0
-    unsigned long m_count;                 // +4
-    CEntry* Get(unsigned long index);      // 0x00C13700
-};
-
-struct CEntryOwner_00c12000 {
-    unsigned char _pad[0x224];
-    CCheckedArray m_entries;               // +0x224
-    void ApplyEntries();
-};
-
-void CEntryOwner_00c12000::ApplyEntries()
+void CSoundEventManager::UpdatePlaybackReverbLevels()
 {
-    for (unsigned long i = 0; i < m_entries.m_count; ++i) {
-        CEntry* entry = m_entries.Get(i);
-        if (entry->m_pTarget)
-            entry->Apply(this);
+    for (unsigned long i = 0; i < m_events.Playbacks.m_count; ++i) {
+        CCodaPlayback* playback = m_events.Playbacks.Get(i);
+        if (playback->PEvent)
+            playback->UpdateReverbLevel(this);
     }
 }

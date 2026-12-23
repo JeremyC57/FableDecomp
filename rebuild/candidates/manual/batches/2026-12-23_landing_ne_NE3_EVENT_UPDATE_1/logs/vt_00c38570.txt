@@ -1,0 +1,9 @@
+00c38570.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38570.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 4 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 BAD 00c38680 ??_ECConstraintRepeat_00c38470@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 BAD

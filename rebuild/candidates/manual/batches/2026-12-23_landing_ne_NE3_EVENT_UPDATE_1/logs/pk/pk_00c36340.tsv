@@ -1,0 +1,5 @@
+# leaf ?UpdateEmitters@CAmbientZone@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CParam_012b50d4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CParam_012b50d4@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2543
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ

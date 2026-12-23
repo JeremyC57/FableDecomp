@@ -1,0 +1,3 @@
+# leaf ?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L817
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z

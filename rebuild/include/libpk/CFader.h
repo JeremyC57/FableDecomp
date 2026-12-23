@@ -1,7 +1,7 @@
 #ifndef FABLE_LIBPK_CFADER_H
 #define FABLE_LIBPK_CFADER_H
 // CFader -- libpk's 0x50-byte fader: a ramped parameter plus a fade level and fade-in / fade-out state (landed rows 0x00C25E20..
-//   0x00C26010: CFader::CFader 0x00C26010, SetFadeInTime 0x00C25E20, SetFadeOutTime 0x00C25E50, SetMaxRate 0x00C25E80,
+//   0x00C26010: CFader::CFader 0x00C26010, SetFadeInTime 0x00C25E20, SetFadeOutTime 0x00C25E50, SetTailWaitTime 0x00C25E80,
 //   GetOutput 0x00C25F00, Update 0x00C25F40, SetValue 0x00C25FF0). Descriptive member names (libpk has no PDB or RTTI); the
 //   layout is the one those rows model. CSoundEventManager holds one at +0x7D8 (constructed by 0x00C11D00, destroyed by 0x00C13470).
 #include "rebuild_abi.h"
@@ -68,11 +68,21 @@ struct CFader {
     float        m_level;                       // +0x04 fade level 0..1
     CRampedParam m_param;                       // +0x08
     float        m_silentTime;                  // +0x3C time spent at a zero output
-    float        m_maxRate;                     // +0x40
+    float        m_tailWaitTime;                // +0x40 how long the output has to stay silent before the tail is over (SetReverbTailWaitTimeMS)
     float        m_fadeInStep;                  // +0x44 level gained per update while fading in
     float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
     long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
     float GetOutput() const;                    // 0x00C25F00
+#ifdef FABLE_RETAIL_CFADER_STEPS
+    // Opt-in (EVENT_UPDATE_1, 2026-12-23): the steps of the sound-event manager's reverb fader. Descriptive names (libpk has no PDB or RTTI; this is
+    // not the script class CFader of the PDBs), after the LHA::CEngine slots that set the times. Declarations only.
+    void SetFadeInTime(float time);             // 0x00C25E20
+    void SetFadeOutTime(float time);            // 0x00C25E50
+    void SetTailWaitTime(float time);           // 0x00C25E80
+    void Update();                              // 0x00C25F40
+    bool IsTailOver();                          // 0x00C25DE0
+    void FadeIn();                              // 0x00C25E00
+#endif
 #ifdef FABLE_RETAIL_CFADER_CTOR_DTOR
     // R-NFB20-2 (b) opt-in (run sndown, rows 0x00C11D00 / 0x00C13470 / 0x00C25E90): the landed ctor ??0CFader@@QAE@M@Z 0x00C26010 that
     // CSoundEventManager's ctor 0x00C11D00 runs on its +0x7D8 fader, and the out-of-line empty destructor 0x00C25E90 (a lone `ret`) that

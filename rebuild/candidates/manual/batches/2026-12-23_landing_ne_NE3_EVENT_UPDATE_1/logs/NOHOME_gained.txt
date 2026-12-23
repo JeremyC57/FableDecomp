@@ -1,0 +1,3 @@
+00c25e20	??0CRampedParam@@QAE@XZ	listed: unbooked, unreached
+00c25e50	??0CRampedParam@@QAE@XZ	listed: unbooked, unreached
+00c25e80	??0CRampedParam@@QAE@XZ	listed: unbooked, unreached

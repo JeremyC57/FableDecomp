@@ -1,0 +1,4 @@
+# leaf ?Update@CSoundEventManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCount@CSoundEventPool@@QBEKXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L405
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Update@CSoundEventManager@@QAEXXZ

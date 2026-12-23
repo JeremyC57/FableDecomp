@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L694 in HEAD, $L817 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?AddObserver_00c25e80@CObservable@@QAEXPAX@Z -> ?SetTailWaitTime@CFader@@QAEXM@Z
+LEAFEQ_EH map line used: ?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z -> ?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z
+LEAFEQ_EH map line used: __ehhandler$?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z -> __ehhandler$?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 100 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

@@ -1,0 +1,5 @@
+# leaf ?SetTailWaitTime@CFader@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??0CRampedParam@@QAE@XZ
+EQ	EQ	00c25e20	a2,b,c	strong	35	35	n	n	?SetFadeInTime@CFader@@QAEXM@Z
+EQ	EQ	00c25e50	a2,b,c	strong	35	35	n	n	?SetFadeOutTime@CFader@@QAEXM@Z
+EQ	EQ	00c26010	b	strong	72	72	n	n	??0CFader@@QAE@M@Z

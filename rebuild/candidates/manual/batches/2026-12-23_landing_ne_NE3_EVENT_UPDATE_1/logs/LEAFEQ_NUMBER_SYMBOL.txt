@@ -1,0 +1,1 @@
+leaf equality 00c1c220: LEAFEQ_NUMBER_SYMBOL 00c1c220 +0x1: 0x012b3238 -> _DefaultReverbParameters, a constant of the object: 84 bytes, equal in Fable.exe ; step-4 grade RELOCATION_MATCH, HEAD RELOCATION_MATCH

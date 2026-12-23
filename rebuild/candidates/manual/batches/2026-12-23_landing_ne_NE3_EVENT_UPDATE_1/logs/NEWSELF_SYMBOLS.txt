@@ -1,0 +1,8 @@
+?FadeIn@CFader@@QAEXXZ
+?Init@CAudioResources@@QAEXXZ
+?IsTailOver@CFader@@QAE_NXZ
+?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z
+?SetTailWaitTime@CFader@@QAEXM@Z
+?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ
+?UpdateReverb@CSoundEventManager@@QAEXXZ
+?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z

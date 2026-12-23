@@ -1,42 +1,24 @@
-// CV_BordelloScript::HeroWorksInBrothel() -- per-update step: tick the embedded timer (+0x7d8), update the child list, and when a request is pending (+0x828) and the timer has elapsed, hand the request record (+0x82c) to the handler at +0x7bc, clear the request and reset the timer
-// Retail: Fable.exe @ 0x00C12040, 82 bytes (+ int3 padding). Called once (0x00C12901).
-// Callees: the embedded timer's update @ 0x00C25F40, elapsed test @ 0x00C25DE0 (bool) and reset @ 0x00C25E00 (the last
-// statement, a tail jump); this class's child update @ 0x00C12000 (walks the list at +0x224); the handler's
-// request call @ 0x00C1C210.
-// Label note: "CV_BordelloScript::HeroWorksInBrothel" and the callee labels are propagated (the body lives in an
-// engine module at 0x00C1xxxx); the members are modelled descriptively.
-// Shape: `&m_timer` is held in edi for all three timer calls, `this` in esi; `if (a && b)` gives two `je` to the
-// shared plain return; the byte clear is scheduled between the `pop edi` and the tail jump.
-struct CRequestTimer {
-    void Update();                                       // 0x00C25F40
-    bool HasElapsed();                                   // 0x00C25DE0
-    void Reset();                                        // 0x00C25E00
-};
+// CSoundEventManager::UpdateReverb() -- ticks the reverb fader and passes its level to the playbacks; new parameters go to the audio resources only once
+//   the old reverb's tail is over, and then the fader fades in again
+// Leaf: ?UpdateReverb@CSoundEventManager@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C12040, 82 bytes. One caller, CSoundEventManager::Update 0x00C12880 (0x00C12901).
+// Evidence: `this` is the manager of 0x00C12880; +0x7D8 is its fader, and SetReverbParameters 0x00C11860 (LHA::CEngine slot 35) fills +0x82C, sets +0x828
+//   and starts the fade out. The former name CV_BordelloScript::HeroWorksInBrothel was a propagated label.
+// Descriptive name (libpk has no PDB or RTTI; three PDBs searched, type records included); basis in rebuild/oracles/descriptive_names.tsv.
+// Shape: `&m_fader` is held in edi for all three fader calls, `this` in esi; the last statement is a tail jump.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+#define FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CAudioResources.h"
 
-struct CRequestHandler {
-    void Handle(void* request);                          // 0x00C1C210
-};
-
-struct CV_BordelloScript {
-    unsigned char _pad000[0x7bc];
-    CRequestHandler* m_pHandler;                         // +0x7bc
-    unsigned char _pad7c0[0x7d8 - 0x7c0];
-    CRequestTimer m_timer;                               // +0x7d8
-    unsigned char _pad7d9[0x828 - 0x7d9];
-    bool m_requestPending;                               // +0x828
-    unsigned char _pad829[3];
-    unsigned char m_request[4];                          // +0x82c
-    void UpdateChildren();                               // 0x00C12000
-    void HeroWorksInBrothel();
-};
-
-void CV_BordelloScript::HeroWorksInBrothel()
+void CSoundEventManager::UpdateReverb()
 {
-    m_timer.Update();
-    UpdateChildren();
-    if (m_requestPending && m_timer.HasElapsed()) {
-        m_pHandler->Handle(m_request);
-        m_requestPending = false;
-        m_timer.Reset();
+    m_fader.Update();
+    UpdatePlaybackReverbLevels();
+    if (ReverbParametersChanged && m_fader.IsTailOver()) {
+        Resources->SetReverbParameters(ReverbParameters);
+        ReverbParametersChanged = false;
+        m_fader.FadeIn();
     }
 }

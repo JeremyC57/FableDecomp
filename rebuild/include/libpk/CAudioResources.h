@@ -2,6 +2,9 @@
 #define FABLE_LIBPK_CAUDIORESOURCES_H
 #include "rebuild_abi.h"
 struct CSoundEventManager;
+#ifdef FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
+namespace LHA { class CReverbParameters; }
+#endif
 
 // CSoundEventManager constructs this 0x1c-byte object at 00C11E7A and stores
 // it at +0x7BC. Timer dispatch uses the single slot at 012B3290.
@@ -25,6 +28,9 @@ struct CAudioResources {
     // vtable 0x012B3290 and releases +10 / +0C / +08; ~CSoundEventManager 0x00C13470 calls it directly before operator delete, and
     // the unreferenced ??_GCAudioResources@@QAEPAXI@Z 0x00C135B0 is the pick-any copy that delete emits. Declaration only.
     ~CAudioResources();                                     // 00C1C230
+#endif
+#ifdef FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
+    void SetReverbParameters(const LHA::CReverbParameters& parameters);   // 00C1C210
 #endif
 #ifdef FABLE_RETAIL_CAUDIORESOURCES_SETHEADROOMBITS
     // R-NFB20-2 (b) opt-in (run ares, rows 0x00C1BED0 / 0x00C10B30; F-NFB20-1): the headroom forwarder that

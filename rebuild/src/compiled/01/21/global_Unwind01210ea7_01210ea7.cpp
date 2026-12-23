@@ -8,4 +8,5 @@
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
 // The include path is the parent's landed file name (the catalog relabel does not rename files).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060.cpp"

@@ -1,54 +1,26 @@
-// Behaviour test for the update step at 0x00C12040 (catalog: CV_BordelloScript::HeroWorksInBrothel).
+// UpdateReverb: fader and playbacks every time; new parameters only when they changed and the tail is over, then the flag is cleared and the fader fades in.
+#include "../src/compiled/00/c1/CVBordelloScript_HeroWorksInBrothel_00c12040.cpp"
 #include <cstdio>
-
-static int g_log[8];
-static int g_n = 0;
-
-struct CRequestTimer {
-    bool m_elapsed;
-    void Update() { g_log[g_n++] = 1; }
-    bool HasElapsed() { g_log[g_n++] = 2; return m_elapsed; }
-    void Reset() { g_log[g_n++] = 3; m_elapsed = false; }
-};
-
-struct CRequestHandler {
-    void* m_last;
-    void Handle(void* request) { g_log[g_n++] = 4; m_last = request; }
-};
-
-struct CV_BordelloScript {
-    CRequestHandler* m_pHandler;
-    CRequestTimer m_timer;
-    bool m_requestPending;
-    unsigned char m_request[4];
-    void UpdateChildren() { g_log[g_n++] = 5; }
-    void HeroWorksInBrothel();
-};
-
-void CV_BordelloScript::HeroWorksInBrothel()
-{
-    m_timer.Update();
-    UpdateChildren();
-    if (m_requestPending && m_timer.HasElapsed()) {
-        m_pHandler->Handle(m_request);
-        m_requestPending = false;
-        m_timer.Reset();
-    }
-}
-
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("00c12040_TEST FAIL: %s\n", #x); return 1; }
+static double room[sizeof(CSoundEventManager) / 8 + 1]; static CSoundEventManager* const manager = reinterpret_cast<CSoundEventManager*>(room);
+static char steps[16]; static int n; static bool over; static const void* given; static void* target; static int wrong;
+static void Step(char c) { steps[n++] = c; steps[n] = 0; }
+static void Fader(CFader* f, char c) { if (f != &manager->m_fader) ++wrong; Step(c); }
+void CFader::Update() { Fader(this, 'u'); }
+bool CFader::IsTailOver() { Fader(this, 't'); return over; }
+void CFader::FadeIn() { Fader(this, 'f'); if (manager->ReverbParametersChanged) ++wrong; }
+void CSoundEventManager::UpdatePlaybackReverbLevels() { if (this != manager) ++wrong; Step('p'); }
+void CAudioResources::SetReverbParameters(const LHA::CReverbParameters& p) { target = this; given = &p; Step('s'); if (!manager->ReverbParametersChanged) ++wrong; }
+static bool Run(const char* expected) { n = 0; steps[0] = 0; manager->UpdateReverb(); return std::strcmp(steps, expected) == 0; }
 int main()
 {
-    CRequestHandler h; h.m_last = 0;
-    CV_BordelloScript s; s.m_pHandler = &h; s.m_timer.m_elapsed = false; s.m_requestPending = false;
-    s.HeroWorksInBrothel();
-    if (g_n != 2 || g_log[0] != 1 || g_log[1] != 5) { std::printf("00c12040_TEST FAIL\n"); return 1; }
-    g_n = 0; s.m_requestPending = true; s.HeroWorksInBrothel();
-    if (g_n != 3 || g_log[2] != 2 || !s.m_requestPending) { std::printf("00c12040_TEST FAIL\n"); return 1; }
-    g_n = 0; s.m_timer.m_elapsed = true; s.HeroWorksInBrothel();
-    if (g_n != 5 || g_log[3] != 4 || g_log[4] != 3 || s.m_requestPending || h.m_last != s.m_request || s.m_timer.m_elapsed) {
-        std::printf("00c12040_TEST FAIL\n");
-        return 1;
-    }
+    static double other[4]; manager->Resources = reinterpret_cast<CAudioResources*>(other);
+    over = true; CHECK(Run("up"));
+    manager->ReverbParametersChanged = true; over = false; CHECK(Run("upt") && manager->ReverbParametersChanged);
+    over = true; CHECK(Run("uptsf") && !manager->ReverbParametersChanged);
+    CHECK(target == other && given == reinterpret_cast<char*>(room) + 0x82c && wrong == 0);
+    CHECK(Run("up"));
     std::printf("00c12040_TEST PASS\n");
     return 0;
 }

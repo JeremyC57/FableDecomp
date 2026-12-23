@@ -1,0 +1,10 @@
+??_7?$PKCTRItemVisitor@VCUnprovenListItem_012b4190@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c44d80.obj ??_7CAmbientVolumeVisitor@@6B@ retail 012b7bb4 slots 2 BAD notes 0
+  BOUND 012b7bb4 from the landed bindings; stored by the instruction at 00c44d86
+  1 BAD 00c45080 ??_ECAmbientVolumeVisitor@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b7bbc starts here, stored by the instruction at 00c44da6
+00c44d80.obj ??_7CVtable_012b4150@@6B@ retail 012b4150 slots 2 OK notes 0
+  BOUND 012b4150 from the landed bindings; stored by the instruction at 00c2aad2, 00c2ab00, 00c2ab40
+  1 OK 00c2ab70 ??_ECVtable_012b4150@@UAEPAXI@Z ??_G by name
+  END next table 012b4158 starts here, stored by the instruction at 00c2aae2
+GATE2 BAD

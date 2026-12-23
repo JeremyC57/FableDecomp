@@ -1,0 +1,3 @@
+LEAFEQ_NUMBER_SYMBOL 00c1c220 +0x1: 0x012b3238 -> _DefaultReverbParameters, a constant of the object: 84 bytes, equal in Fable.exe
+LEAFEQ_NUMBER_SYMBOL lines used: 1 of 1
+LEAFEQ PASS (11 bytes, 2 relocations, map 2 lines)
