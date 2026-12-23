@@ -1,0 +1,15 @@
+address	module	name	manifest_name_now	manifest_module_now
+00655c13	std::list<CIntelligentPointer<CThing const> >	_M_create_node	StdList_CreateNode_sz0x10_00655c13	_global
+00655f8b	std::list<CIntelligentPointer<CThing const> >	insert	StdList_Insert_00655f8b	_global
+0065617d	std::list<CIntelligentPointer<CThing const> >	push_back	Lua_CreateCClosure	_global
+006fd170	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >	resize	SetAsAttachingWithMode	CThingPropertyDialog
+0071f5e0	std	__unguarded_linear_insert<std::pair<long, CTCHeroMorph::CTextureLayer>*>	__unguarded_linear_insert	_global
+00720cb0	std	__linear_insert<std::pair<long, CTCHeroMorph::CTextureLayer>*>	__linear_insert	_global
+00738720	std	remove_copy<CDefPointer<CMeleeCombatAbilityDef const>*>	remove_copy	_global
+00738810	std	__find<CDefPointer<CMeleeCombatAbilityDef const>*>	Find_00738810	_global
+00738c20	std	__destroy_aux<CDefPointer<CMeleeCombatAbilityDef const>*>	Destroy_00738c20	_global
+00744d00	CTCPerceiveThing	ReactToAlerts	FindAlertEvent	CTCPerceiveAlert
+0076d6f0	std	find<std::list<CIntelligentPointer<CThing const> >::iterator, CThing const*>	FindThingInList	_global
+0086d5a0	std	__copy_backward<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>*>	__copy_backward	std
+0086e4b0	std::vector<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> >	_M_fill_insert	FillInsert_0086e4b0	STL::VectorElement16
+008f4aa0	`anonymous namespace'	GetPActionAnimSet	GetSingleActionAnimSet	_global

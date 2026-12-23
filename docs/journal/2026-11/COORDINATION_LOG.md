@@ -3600,3 +3600,7 @@ B->A: RS3_early is taken as B_ENGINETABLES_1; the 11 rows and the two headers ar
 ## 2026-12-23 A: CSoundBankLH and CASoundBank go to account B (A->B, A->C)
 
 A->C: the rows 0x00A0B630, 0x00A0B6C0, 0x00A0B6E0, 0x00A0B8D0, 0x00A0B8E0, 0x00A0B900, 0x00A0B980, 0x00A0B990, 0x00A0BA20, 0x00A0BA40, 0x00A0BAC0, 0x00A0BD20, 0x00A0BD30, 0x00A0BDE0 and engine/CASoundBank.h lie in your range, but B takes them as one kit, because one of its names waits for them. Please leave them to B.
+
+## 2026-12-23 B: B_MELEEVEC_1 handed over (37 rows), original lists
+
+Rows that wrote STLport containers, their elements and definition pointers out themselves use the shared headers: 28 names closed, 15 of them on the original list. 0x00744D00 is CTCPerceiveThing::ReactToAlerts and 0x006FD170 a vector resize (both PDBs). 15 homes strong to pick-any. Two of them, 0x0065617D and 0x00655C13, have unused copies that differ in the landed row 0x0076D270, which the kit does not touch (owner's rule of 2026-12-23; the five proofs are in DIFFCOPY_OK.txt, so SHIP_UNUSED_OK=1). 0x007363A0 takes /Gr as its unit's owner has. Gated at 5695320d9d; reviewed by B: 250 references, 0 wrong.
