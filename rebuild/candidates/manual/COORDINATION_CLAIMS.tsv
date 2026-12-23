@@ -4164,3 +4164,4 @@ date	account	item	kind	status	note
 2026-12-23	A	00743990,008e1580	naming	claimed	editor ED2: E2_MODES_1, constructors of CModeDragonStrafeBurninate (008e1580 from ED1, with all its list entries)
 2026-12-23	B	00c37990,00c2bab0,00a83d70	naming	claimed	plans K_LIBPK (CSoundEmitter::CreateEntry and its caller) and K_REST_1 (caller of 00a82ac0)
 2026-12-23	C	00a3e4b0,00a3e800,0099cc80	naming	released	free for B (plan O2_WIDE); no kit of C edits them
+2026-12-23	C	00b5a0d0,00b5bb00	naming	released	free for B (plan K3_10, one kit with 00b5a1d0); C text in agents/C/state/colourfilter_00b5a0d0_00b5bb00_for_B.patch
