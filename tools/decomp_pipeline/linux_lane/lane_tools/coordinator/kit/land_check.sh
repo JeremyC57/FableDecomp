@@ -18,6 +18,7 @@
 #      (the n13 hole); a new local class with no shared header, or a member added to a headered local model, is a note (HDR_GATE.txt)
 #   2. new rows: tools/apply_new_rows.py NEW_ROWS.tsv (catalog CRLF, CompilerFlags, manifest line for new starts, oracle), BOUNDS.tsv
 #      (c32book bounds), MANIFEST_RELABEL.tsv (relabel_tab), GAPS.tsv (manifest-gaps.tsv), c32book flags / manifest checks
+#   2b rows that step 4 would refuse with HEADER_POLICY or LEAF_MISMATCH stop here already, also in a pre-check (kit/hdr_gate.py listed)
 #   3. tables: TABLE_CHANGES.tsv adds (a pair the tree already has is skipped and counted, so kits land in any order), SELF_SYMBOLS.tsv
 #      (an address already listed is skipped), DESCRIPTIVE.tsv (add; an address with a line already must carry the same symbol),
 #      LABELS.tsv -> ghidra_out/labels_advisor_work_<kit>_<day>.tsv
@@ -185,6 +186,11 @@ open(p, 'w', encoding='utf-8', newline='').write((t if t.endswith('\n') else t +
 PY
 python3 $C32/c32book.py flags $NR || stop flags
 python3 $C32/c32book.py manifest $NR || stop manifest
+step 2b
+# 2b. (GEN_OPEN_1, 2026-12-23) the header policy of step 4's strict regrade, without a compile, so that a pre-check sees it too: a kit row or a
+#     landed row that includes one keeps a local model of a class with a shared header and HDR_AS_HEAD.txt does not list it, or an
+#     owner's // Leaf: line is not its whole symbol (kit/hdr_gate.py listed)
+python3 $KT/hdr_gate.py listed $NR $L/rows.txt || stop "step 4 would refuse a row (HEADER_POLICY / LEAF_MISMATCH)"
 step 3
 # 3. tables
 python3 - $NR/TABLE_CHANGES.tsv $L/table_changes.tsv <<'PY' || stop table_filter

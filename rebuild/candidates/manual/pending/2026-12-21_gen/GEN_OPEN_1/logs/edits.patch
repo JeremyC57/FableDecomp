@@ -1,62 +1,5 @@
-diff --git b/rebuild/include/libpk/PKRASlaveCallback.h b/rebuild/include/libpk/PKRASlaveCallback.h
-new file mode 100644
-index 0000000..139a7f6
---- /dev/null
-+++ b/rebuild/include/libpk/PKRASlaveCallback.h
-@@ -0,0 +1,13 @@
-+#ifndef FABLE_LIBPK_PKRASLAVECALLBACK_H
-+#define FABLE_LIBPK_PKRASLAVECALLBACK_H
-+// PKRASlaveCallback (libpk, PKRASlaveObject.cpp): the read callback of the RA slave objects, 4 bytes, no data members.
-+//   Class table 0x012B93DC, one slot (no type descriptor); the constructor 0x00C62F50 stores it.
-+//   Its slot has the form of the landed interface IUserCallback (0x00C32060, table 0x012B32CC). The exe shows no base class: the constructor
-+//   stores one table only. Names: libpk has no PDB; class and object are descriptive, ReplyToUser is the slot's name in IUserCallback.
-+class PKRASlaveCallback {
-+public:
-+    virtual void ReplyToUser(bool success, void* message);   // slot 0, 0x00C62E60: `message` is the slave object the read was started for
-+};
-+extern PKRASlaveCallback g_RASlaveCallback;                  // 0x0139CA38, defined by the row 0x00C62E60
-+
-+#endif
-diff --git b/rebuild/include/libpk/PKRASlaveObject.h b/rebuild/include/libpk/PKRASlaveObject.h
-new file mode 100644
-index 0000000..5ef83be
---- /dev/null
-+++ b/rebuild/include/libpk/PKRASlaveObject.h
-@@ -0,0 +1,32 @@
-+#ifndef FABLE_LIBPK_PKRASLAVEOBJECT_H
-+#define FABLE_LIBPK_PKRASLAVEOBJECT_H
-+// The two kinds of pending read of libpk's RA master object. When a read ends, the callback PKRASlaveCallback calls OnComplete, which
-+//   reports to the owner and deletes the slave.
-+//   PKRASlaveObject, 8 bytes: class table 0x012B93D4, two slots (no type descriptor); the constructor 0x00C62E20 and the destructor
-+//   0x00C62E10 store it. The next word, 0x012B93DC, is the table of PKRASlaveCallback.
-+//   PKRASlaveObject_Local, 0x1C bytes: class table 0x012B938C, two slots, then text. It reads into a buffer of its own and copies the part
-+//   that was asked for to its destination.
-+//   Names: libpk has no PDB; the classes are named after their file strings ".\PKRASlaveObject.cpp" (0x00C62E60) and
-+//   ".\PKRASlaveObject_Local.cpp" (0x00C62C70), the members are descriptive.
-+class PKRACMasterObject;                                     // ".\PKRACMasterObject.cpp"
-+class PKRASlaveObject {
-+public:
-+    PKRASlaveObject(void* owner);                            // 0x00C62E20
-+    virtual ~PKRASlaveObject();                              // 0x00C62E10; slot 0 is the deleting destructor 0x00C62F30
-+    virtual void OnComplete(bool success, long flags);       // slot 1, 0x00C62E40
-+    PKRACMasterObject* m_pOwner;                             // +0x04
-+};
-+class PKRASlaveObject_Local : public PKRASlaveObject {
-+public:
-+    PKRASlaveObject_Local(void* owner, unsigned long count, unsigned long size, unsigned long offset, void* dest);   // 0x00C62C70
-+    virtual ~PKRASlaveObject_Local();                        // 0x00C62BB0; slot 0 is the deleting destructor 0x00C62DF0
-+    virtual void OnComplete(bool success, long flags);       // slot 1, 0x00C62C30
-+    void* GetBuffer();                                       // 0x00C62C20
-+    unsigned long  m_count;                                  // +0x08 bytes to read, the size of the buffer
-+    unsigned long  m_size;                                   // +0x0C bytes to copy
-+    unsigned long  m_offset;                                 // +0x10 first of them in the buffer
-+    unsigned char* m_pBuffer;                                // +0x14
-+    void*          m_pDest;                                  // +0x18
-+};
-+
-+#endif
 diff --git a/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp b/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
-index 0c775de..2990719 100644
+index 0c775de7b9..299071994c 100644
 --- a/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
 +++ b/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
 @@ -26,6 +26,11 @@
@@ -96,12 +39,40 @@ index 0c775de..2990719 100644
  int __cdecl CompareTriangleAverageDepth(const void* left, const void* right);    // 0x009D8CB0
  
 diff --git a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
-index 5e22205..00c7e8d 100644
+index 5e22205f46..3b47e15d0a 100644
 --- a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
 +++ b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
-@@ -25,18 +25,13 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
- };
+@@ -1,5 +1,5 @@
+ // CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, void* d) -- EH-framed under the master object's profiling lock: warn when already finalised (PKRACMasterObject.cpp line 124), new an 8-byte slave object over this (EMEM warning, line 129, when it fails), let the reader load count*stride bytes into it; on failure delete the slave and reset the object, else commit it
+-// Leaf: ?LoadSlave@CMasterObject_00c4c8b0@@
++// Leaf: ?LoadSlave@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXK1@Z
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Vendor naming wave V1 (one address, one name): 0x00C62E20 ??0PKRASlaveObject@@QAE@PAX@Z (was ??0CSlaveObject_00c62c70@@QAE@PAX@Z)
+ // Flags: /EHsc
+@@ -8,35 +8,22 @@
+ // Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0, the trace stream 0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40, CDebugBreak
+ //   0x00C16750, operator new, the slave ctor 0x00C62E20, reader slots 1 (Load) / 2 (GetCount), Reset 0x00C4C330, Commit 0x00C4C6C0.
+ // Shape: Load's six arguments are pushed in two halves around the GetCount() call.
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
+ #include "libpk/PKCProtectionInstance.h"
+-extern char* _afxPchNil;            // 0x0139C900
+ typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
+ extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
  
+-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+-    char* m_pchData;
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                       // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
+-};
+-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+-    CDebugBreak();                         // 0x00C16750
+-};
+-
  struct CMasterObject_00c4c8b0;
 -struct CSlaveClass_00c4c8b0 { void* m_vtable; };   // the global slave class object at 0x0139CA38
 -extern CSlaveClass_00c4c8b0 g_slaveClass_0139ca38;
@@ -121,7 +92,7 @@ index 5e22205..00c7e8d 100644
      virtual unsigned long GetCount();
  };
  
-@@ -71,9 +66,8 @@ void CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a,
+@@ -71,9 +58,8 @@ void CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a,
          }
          CDebugBreak();
      }
@@ -134,12 +105,36 @@ index 5e22205..00c7e8d 100644
      } else {
          Commit();
 diff --git a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
-index 70dc3b8..eee44e0 100644
+index 70dc3b8179..edb48ae62c 100644
 --- a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
 +++ b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
-@@ -20,19 +20,13 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
- };
+@@ -1,38 +1,25 @@
+ // CMasterObject_00c4c8b0::LoadScriptInfo(reader, a, stride, b, c, d) -- EH-framed loader of a master object's script-slave buffer (the manifest's "PKRACMasterObject_LoadScriptInfo"): under the profiling lock on +0x10 (state 0) a finalised object (+0x28) raises "Dependancy already finalised - this could be a dead object!" (.\PKRACMasterObject.cpp line 98: an MFC-style string in a nested block handed to the log sink at 0x0143BB2C, then the empty trace temporary @ 0x00C16750); the reader's count (vtable +8) times the stride sizes a `new` CSBAgents (0x1c bytes, built @ 0x00C62C70 over this; the raw block in the dead reader-argument slot, state 2), a failed allocation raising "EMEM" (line 105, the string in the same dead slot, state 3); the reader's load (vtable +4: a, stride, b + d, the agents' buffer @ 0x00C62C20, the agents, the global slave class object at 0x0139CA38) on failure deletes the agents (vtable +0, flag 1) and resets the object (@ 0x00C4C330), on success commits it (@ 0x00C4C6C0)
++// Leaf: ?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z
+ // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4C8B0, oracle length 499 bytes. Built under /EHsc.
+ // Retail bytes: 6a ff 68 e6 5f 21 01 64 a1 00 00 00 00 50 64 89 25 00 00 00 00 83 ec 10 53 55 56 8b e9 57 8d 45 10 50 8d 4c 24 1c e8 ... (`mov al,[ebp+28h] ; xor ebx,ebx ; cmp al,bl` guard, `push 1Ch ; call operator new`, `imul esi,[esp+38h]`, `push 139CA38h ; push esi ; call 0xC62C20` then `call [ebx+4]` and `test al,al`) ...
+ // The class is named by address.
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
+ #include "libpk/PKCProtectionInstance.h"
+-extern char* _afxPchNil;            // 0x0139C900
+ typedef void (__fastcall* PFNLOGSINK_00c4c8b0)(const char* text);
+ extern PFNLOGSINK_00c4c8b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
  
+-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+-    char* m_pchData;
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                       // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
+-};
+-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+-    CDebugBreak();                         // 0x00C16750
+-};
+-
  struct CMasterObject_00c4c8b0;
 -struct CSlaveClass_00c4c8b0 { void* m_vtable; };   // the global slave class object at 0x0139CA38
 -extern CSlaveClass_00c4c8b0 g_slaveClass_0139ca38;
@@ -160,7 +155,7 @@ index 70dc3b8..eee44e0 100644
      virtual unsigned long GetCount();
  };
  
-@@ -58,8 +52,8 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
+@@ -58,8 +45,8 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
          CDebugBreak();
      }
      unsigned long count = reader->GetCount();
@@ -171,7 +166,7 @@ index 70dc3b8..eee44e0 100644
          {
              CString line;
              line << ".\\PKRACMasterObject.cpp" << "(" << 105L << ") : " << "EMEM" << "\n";
-@@ -68,9 +62,8 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
+@@ -68,9 +55,8 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
          }
          CDebugBreak();
      }
@@ -184,7 +179,7 @@ index 70dc3b8..eee44e0 100644
      } else {
          Commit();
 diff --git a/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp b/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp
-index 0193c2d..1c913a8 100644
+index 0193c2d991..1c913a8ba5 100644
 --- a/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp
 +++ b/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp
 @@ -1,9 +1,12 @@
@@ -211,7 +206,7 @@ index 0193c2d..1c913a8 100644
 +}
 +#pragma auto_inline(on)
 diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp
-index 925cdd2..ba7ccf0 100644
+index 925cdd2e95..ba7ccf05d3 100644
 --- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp
 +++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp
 @@ -1,15 +1,7 @@
@@ -239,7 +234,7 @@ index 925cdd2..ba7ccf0 100644
 +// Option S thin row: VC7.1 emits the class table, and with it this function, in the unit of the constructor 0x00C62C70; no code of its own here.
 +#include "../src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp"
 diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp
-index 0d5c646..cbc9bab 100644
+index 0d5c6469e8..cbc9bab9da 100644
 --- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp
 +++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp
 @@ -1,9 +1,6 @@
@@ -260,10 +255,10 @@ index 0d5c646..cbc9bab 100644
 +// Option S thin row: VC7.1 emits the class table, and with it this function, in the unit of the constructor 0x00C62E20; no code of its own here.
 +#include "../src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp"
 diff --git a/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp b/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp
-index 57f59ee..fc5cd90 100644
+index 57f59ee48b..dba717f2f2 100644
 --- a/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp
 +++ b/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp
-@@ -1,8 +1,10 @@
+@@ -1,42 +1,22 @@
 -// CSBAgents_00c62c70::CSBAgents(owner, count, a, b, c) -- EH-framed constructor of a local slave-object buffer (vtable 0x012B938C over the base built from the owner @ 0x00C62E20, whose inline empty destructor stores 0x012B93D4 (0x00C62E10 on unwind; state 0)): the count at +8, the two qualifiers at +0xc / +0x10, the buffer pointer at +0x14 cleared and the fifth argument at +0x18; a zero count raises "Expecting to be reading some data!" (PKRASlaveObject_Local.cpp line 15) and a failed `operator new` of the count bytes "EMEM" (line 17), each an MFC-style string in a nested block handed to the log sink at 0x0143BB2C then the empty trace temporary @ 0x00C16750, both homed in the dead owner-argument slot (states 1 and 2)
 +// PKRASlaveObject_Local::PKRASlaveObject_Local(owner, count, size, offset, dest) -- EH-framed constructor of a slave object with a buffer (class table 0x012B938C over the base built from the owner @ 0x00C62E20; the base destructor 0x00C62E10 runs on unwind, state 0): the count at +8, size and offset at +0xc / +0x10, the buffer pointer at +0x14 cleared and the fifth argument at +0x18; a zero count raises "Expecting to be reading some data!" (PKRASlaveObject_Local.cpp line 15) and a failed `operator new` of the count bytes "EMEM" (line 17), each an MFC-style string in a nested block handed to the log sink at 0x0143BB2C then the empty trace temporary @ 0x00C16750, both homed in the dead owner-argument slot (states 1 and 2)
  // Vendor naming wave V1 (one address, one name): 0x00C62E20 ??0PKRASlaveObject@@QAE@PAX@Z (was ??0CSlaveObject_00c62c70@@QAE@PAX@Z)
@@ -273,12 +268,26 @@ index 57f59ee..fc5cd90 100644
  // Retail bytes:  ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
 -// The classes are named by address.
 +// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
  void* __cdecl operator new(unsigned int size);
- extern char* _afxPchNil;            // 0x0139C900
+-extern char* _afxPchNil;            // 0x0139C900
  typedef void (__fastcall* PFNLOGSINK_00c62c70)(const char* text);
-@@ -19,24 +21,10 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
-     CDebugBreak();                         // 0x00C16750
- };
+ extern PFNLOGSINK_00c62c70 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+ 
+-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+-    char* m_pchData;
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                       // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
+-};
+-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
+-    CDebugBreak();                         // 0x00C16750
+-};
++#include "libpk/PKRASlaveObject.h"
  
 -struct PKRASlaveObject {             // vtable 0x012B93D4: the base, 8 bytes
 -    virtual ~PKRASlaveObject() { }
@@ -295,8 +304,7 @@ index 57f59ee..fc5cd90 100644
 -    CSBAgents_00c62c70(void* owner, unsigned long count, void* a, void* b, void* c);
 -    virtual ~CSBAgents_00c62c70();
 -};
-+#include "libpk/PKRASlaveObject.h"
- 
+-
 -CSBAgents_00c62c70::CSBAgents_00c62c70(void* owner, unsigned long count, void* a, void* b, void* c)
 -    : PKRASlaveObject(owner), m_count(count), m_c(a), m_10(b), m_pBuffer(0), m_18(c)
 +PKRASlaveObject_Local::PKRASlaveObject_Local(void* owner, unsigned long count, unsigned long size, unsigned long offset, void* dest)
@@ -305,7 +313,7 @@ index 57f59ee..fc5cd90 100644
      if (!(count > 0)) {
          {
 diff --git a/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp b/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
-index 4526c6c..3aaec86 100644
+index 4526c6c736..3aaec864e0 100644
 --- a/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
 +++ b/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
 @@ -1,12 +1,11 @@
@@ -354,7 +362,7 @@ index 4526c6c..3aaec86 100644
      if (success)
          memcpy(m_pDest, m_pBuffer + m_offset, m_size);
 diff --git a/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp b/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp
-index 9c38f6c..4349bcc 100644
+index 9c38f6c999..4349bcc7d9 100644
 --- a/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp
 +++ b/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp
 @@ -1,3 +1,10 @@
@@ -373,7 +381,7 @@ index 9c38f6c..4349bcc 100644
 +    return m_pBuffer;
 +}
 diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
-index 64041d9..e3a08c1 100644
+index 64041d9abe..e3a08c10fc 100644
 --- a/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
 +++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
 @@ -4,21 +4,14 @@
@@ -402,7 +410,7 @@ index 64041d9..e3a08c1 100644
  void PKRASlaveObject::OnComplete(bool success, long flags)
  {
 diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp
-index 7d9a17b..b7f5414 100644
+index 7d9a17ba60..b7f5414713 100644
 --- a/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp
 +++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp
 @@ -3,21 +3,14 @@
@@ -433,10 +441,10 @@ index 7d9a17b..b7f5414 100644
  {
  }
 diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
-index e5913d1..3d3082d 100644
+index e5913d1d77..1c78bded1b 100644
 --- a/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
 +++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
-@@ -1,14 +1,20 @@
+@@ -1,52 +1,44 @@
 -// PKRASlaveObject::PassToSlave(void* data, PKRASlaveObject* slave) -- hand the data to another slave object's completion slot, reporting a null slave
 -// Leaf: ?PassToSlave@PKRASlaveObject@@
 +// PKRASlaveCallback::ReplyToUser(bool success, void* message) -- the read callback of the libpk RA slave objects: `message` is the slave the read was started for; hand it the result, reporting a null slave
@@ -458,14 +466,39 @@ index e5913d1..3d3082d 100644
 +//   names are descriptive; ReplyToUser is the slot's name in the landed interface IUserCallback (0x00C32060, vtable 0x012B32CC).
  // Shape: chunk 436's PK_REPORT_ERROR macro (stream in the push-ecx slot, the CDebugBreak temporary homed in the dead
 -//   `slave` argument slot); execution continues into the virtual call after the report.
+-class CString { public:                        // 4 bytes: the message text (the library CString over the shared nil buffer)
+-    char* m_pBuffer;
+-    CString(char* buffer) : m_pBuffer(buffer) { }
+-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);         // 0x00C0DF00
+-    ~CString();                        // 0x00C0BA40
+-};
 +//   `message` argument slot); execution continues into the virtual call after the report.
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"              // CString over the nil characters 0x0139C900, its stream builders; CDebugBreak 0x00C16750
 +#include "libpk/PKRASlaveCallback.h"
 +#include "libpk/PKRASlaveObject.h"
-+
- class CString { public:                        // 4 bytes: the message text (the library CString over the shared nil buffer)
-     char* m_pBuffer;
-     CString(char* buffer) : m_pBuffer(buffer) { }
-@@ -36,17 +42,12 @@ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+ 
+-struct CDebugBreak {                        // empty class whose constructor breaks into the debugger
+-    CDebugBreak();                          // 0x00C16750
+-};
+-
+-extern char* _afxPchNil;                // 0x0139C900 (the nil string's buffer)
+ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+ 
+ // libpk's error report: "<file>(<line>) : <text>\n" to the installed report hook, then a debugger break.
+ #define PK_REPORT_ERROR(line, text)                                                         \
+     {                                                                                       \
+         {                                                                                   \
+-            CString s(_afxPchNil);                                                 \
++            CString s;                                                             \
+             s << ".\\PKRASlaveObject.cpp" << "(" << (long)(line) << ") : " << text << "\n"; \
+             if (g_pfnErrorReport)                                                           \
+-                g_pfnErrorReport(s.m_pBuffer);                                              \
++                g_pfnErrorReport(s.m_pchData);                                              \
+         }                                                                                   \
          CDebugBreak();                                                                      \
      }
  
@@ -490,7 +523,7 @@ index e5913d1..3d3082d 100644
 +    slave->OnComplete(success, 0);
 +}
 diff --git a/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp b/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp
-index 66942df..9c913da 100644
+index 66942df757..9c913da4f1 100644
 --- a/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp
 +++ b/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp
 @@ -1,23 +1,17 @@
@@ -530,7 +563,7 @@ index 66942df..9c913da 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp b/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp
-index 45920b2..4fc0afd 100644
+index 45920b27f8..4fc0afd369 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp
 @@ -1,4 +1,4 @@
@@ -540,7 +573,7 @@ index 45920b2..4fc0afd 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp b/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp
-index a8712f4..9c6c2fb 100644
+index a8712f4a81..9c6c2fbbeb 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp
 @@ -1,4 +1,4 @@
@@ -550,7 +583,7 @@ index a8712f4..9c6c2fb 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp b/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp
-index 3740a4d..c6c4609 100644
+index 3740a4d6dd..c6c46099f1 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp
 @@ -1,4 +1,4 @@
@@ -560,7 +593,7 @@ index 3740a4d..c6c4609 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp b/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp
-index 59a327f..599fb94 100644
+index 59a327f8f4..599fb94db5 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp
 @@ -1,4 +1,4 @@
@@ -570,7 +603,7 @@ index 59a327f..599fb94 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x10 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
-index 212ff2d..5e51cf7 100644
+index 212ff2d4c9..5e51cf782f 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
 @@ -1,4 +1,4 @@
@@ -580,7 +613,7 @@ index 212ff2d..5e51cf7 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
-index 5c96e3b..2728a83 100644
+index 5c96e3bf46..2728a8369d 100644
 --- a/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
 +++ b/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
 @@ -1,16 +1,9 @@
@@ -611,7 +644,7 @@ index 5c96e3b..2728a83 100644
 +//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
 +#include "../src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
-index 05e1255..5daef1b 100644
+index 05e1255daf..5daef1bfda 100644
 --- a/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
 +++ b/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
 @@ -1,16 +1,9 @@
@@ -642,7 +675,7 @@ index 05e1255..5daef1b 100644
 +//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
 +#include "../src/compiled/01/21/CTCFireheartMinigame_EBlockNames_0121f2d0.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
-index cd1b107..f2653b6 100644
+index cd1b107436..f2653b65db 100644
 --- a/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
 +++ b/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
 @@ -1,16 +1,9 @@
@@ -673,7 +706,7 @@ index cd1b107..f2653b6 100644
 +//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
 +#include "../src/compiled/01/22/CAIStateGroupOpinionReactionRoot_dynamicinitializerforBehavioursobjectsymbolE1ofi_01221d20.cpp"
 diff --git a/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp b/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
-index f7fc89a..dce96ad 100644
+index f7fc89a4cb..e947cc1c14 100644
 --- a/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
 +++ b/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
 @@ -1,30 +1,50 @@
@@ -699,8 +732,8 @@ index f7fc89a..dce96ad 100644
  {
 -    std::sprintf(g_report, "%s(%ld) : %s\n", file, line, text);
 -    ++g_reports;
-+    if (m_pBuffer == _afxPchNil) { g_text[0] = 0; m_pBuffer = g_text; }
-+    strcat(m_pBuffer, text);
++    if (m_pchData == _afxPchNil) { g_text[0] = 0; m_pchData = g_text; }
++    strcat(m_pchData, text);
 +    return *this;
  }
 -struct PKRASlaveObject {
@@ -711,7 +744,7 @@ index f7fc89a..dce96ad 100644
 -        if (!slave) { Report(".\\PKRASlaveObject.cpp", 0x1c, "Null slave object"); return; }   // retail then breaks
 -        slave->OnComplete(data, 0);
 -    }
-+CString& __fastcall CString::operator<<(long value) { sprintf(m_pBuffer + strlen(m_pBuffer), "%ld", value); return *this; }
++CString& __fastcall CString::operator<<(long value) { sprintf(m_pchData + strlen(m_pchData), "%ld", value); return *this; }
 +CString::~CString() { ++g_released; }
 +struct NullSlave {};
 +CDebugBreak::CDebugBreak() { ++g_breaks; throw NullSlave(); }        // retail stops here; the test leaves before the call through the null slave
@@ -754,7 +787,7 @@ index f7fc89a..dce96ad 100644
 +    return ok ? 0 : 1;
 +}
 diff --git a/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp b/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
-index b720bc7..30558ce 100644
+index b720bc73e3..30558ce2cc 100644
 --- a/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
 +++ b/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
 @@ -1,30 +1,11 @@
@@ -798,7 +831,7 @@ index b720bc7..30558ce 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp b/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
-index b69d7fe..1927cb7 100644
+index b69d7fe215..1927cb7ee5 100644
 --- a/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
 +++ b/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
 @@ -1,29 +1,34 @@
@@ -863,7 +896,7 @@ index b69d7fe..1927cb7 100644
 +    return 0;
 +}
 diff --git a/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp b/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
-index b11229f..b37a686 100644
+index b11229f868..b37a6862af 100644
 --- a/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
 +++ b/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
 @@ -1,29 +1,34 @@
@@ -928,7 +961,7 @@ index b11229f..b37a686 100644
 +    return 0;
 +}
 diff --git a/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp b/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
-index 64adf82..08e1c48 100644
+index 64adf82488..08e1c4857d 100644
 --- a/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
 +++ b/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
 @@ -1,29 +1,120 @@
@@ -1078,3 +1111,60 @@ index 64adf82..08e1c48 100644
 +    g_mainPassed = true;
 +    return 0;
 +}
+diff --git b/rebuild/include/libpk/PKRASlaveCallback.h b/rebuild/include/libpk/PKRASlaveCallback.h
+new file mode 100644
+index 0000000..139a7f6
+--- /dev/null
++++ b/rebuild/include/libpk/PKRASlaveCallback.h
+@@ -0,0 +1,13 @@
++#ifndef FABLE_LIBPK_PKRASLAVECALLBACK_H
++#define FABLE_LIBPK_PKRASLAVECALLBACK_H
++// PKRASlaveCallback (libpk, PKRASlaveObject.cpp): the read callback of the RA slave objects, 4 bytes, no data members.
++//   Class table 0x012B93DC, one slot (no type descriptor); the constructor 0x00C62F50 stores it.
++//   Its slot has the form of the landed interface IUserCallback (0x00C32060, table 0x012B32CC). The exe shows no base class: the constructor
++//   stores one table only. Names: libpk has no PDB; class and object are descriptive, ReplyToUser is the slot's name in IUserCallback.
++class PKRASlaveCallback {
++public:
++    virtual void ReplyToUser(bool success, void* message);   // slot 0, 0x00C62E60: `message` is the slave object the read was started for
++};
++extern PKRASlaveCallback g_RASlaveCallback;                  // 0x0139CA38, defined by the row 0x00C62E60
++
++#endif
+diff --git b/rebuild/include/libpk/PKRASlaveObject.h b/rebuild/include/libpk/PKRASlaveObject.h
+new file mode 100644
+index 0000000..5ef83be
+--- /dev/null
++++ b/rebuild/include/libpk/PKRASlaveObject.h
+@@ -0,0 +1,32 @@
++#ifndef FABLE_LIBPK_PKRASLAVEOBJECT_H
++#define FABLE_LIBPK_PKRASLAVEOBJECT_H
++// The two kinds of pending read of libpk's RA master object. When a read ends, the callback PKRASlaveCallback calls OnComplete, which
++//   reports to the owner and deletes the slave.
++//   PKRASlaveObject, 8 bytes: class table 0x012B93D4, two slots (no type descriptor); the constructor 0x00C62E20 and the destructor
++//   0x00C62E10 store it. The next word, 0x012B93DC, is the table of PKRASlaveCallback.
++//   PKRASlaveObject_Local, 0x1C bytes: class table 0x012B938C, two slots, then text. It reads into a buffer of its own and copies the part
++//   that was asked for to its destination.
++//   Names: libpk has no PDB; the classes are named after their file strings ".\PKRASlaveObject.cpp" (0x00C62E60) and
++//   ".\PKRASlaveObject_Local.cpp" (0x00C62C70), the members are descriptive.
++class PKRACMasterObject;                                     // ".\PKRACMasterObject.cpp"
++class PKRASlaveObject {
++public:
++    PKRASlaveObject(void* owner);                            // 0x00C62E20
++    virtual ~PKRASlaveObject();                              // 0x00C62E10; slot 0 is the deleting destructor 0x00C62F30
++    virtual void OnComplete(bool success, long flags);       // slot 1, 0x00C62E40
++    PKRACMasterObject* m_pOwner;                             // +0x04
++};
++class PKRASlaveObject_Local : public PKRASlaveObject {
++public:
++    PKRASlaveObject_Local(void* owner, unsigned long count, unsigned long size, unsigned long offset, void* dest);   // 0x00C62C70
++    virtual ~PKRASlaveObject_Local();                        // 0x00C62BB0; slot 0 is the deleting destructor 0x00C62DF0
++    virtual void OnComplete(bool success, long flags);       // slot 1, 0x00C62C30
++    void* GetBuffer();                                       // 0x00C62C20
++    unsigned long  m_count;                                  // +0x08 bytes to read, the size of the buffer
++    unsigned long  m_size;                                   // +0x0C bytes to copy
++    unsigned long  m_offset;                                 // +0x10 first of them in the buffer
++    unsigned char* m_pBuffer;                                // +0x14
++    void*          m_pDest;                                  // +0x18
++};
++
++#endif
