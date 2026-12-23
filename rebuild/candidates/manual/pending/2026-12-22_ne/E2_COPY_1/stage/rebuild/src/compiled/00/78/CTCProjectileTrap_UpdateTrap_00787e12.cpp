@@ -1,0 +1,126 @@
+// CTCProjectileTrap::UpdateTrap() -- per-frame trap logic: target the hero when the current target is gone, turn the trap's look component toward the target, then count the idle/shot timers down and fire (or go idle after a full round)
+// Leaf: ?UpdateTrap@CTCProjectileTrap@@MAEXXZ
+// Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
+//   of line (_NOINLINE), where the row had strong same-file stand-ins for 0x0040DCE0 and 0x004CC340.
+//   CThing, its component lookup and CIntelligentPointer come from the shared headers.
+// Pick-any: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (engine/CThing.h, home 0x004118C0), a frame-pointer copy that nothing in this TU calls;
+//   it is identical to the copy landed 0x005840A6 emits. The home comes first in link order.
+// Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+// Naming wave 18: the interface-presence stand-in CComponentBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00787E12, 279 bytes (plain `ret`). CTCProjectileTrap vtable 0x0126B90C slot 29. The trap
+//   TU is size-optimised with a frame pointer: `optimize("y", off)` + `("s", on)` (`push ebp ; mov ebp,esp`, `and [esi+68h],0`,
+//   `leave`), as the landed TriggerTrap (0x00787CA5) and CTCMeleeTrap::UpdateAnimation (0x00788555).
+// Callees: IS_THING_ALIVE<CIntelligentPointer> @ 0x004CC340 (`__fastcall`, twice), CTCBase::GetPlayerManager @ 0x00686D40,
+//   CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetPControlledCreature @ 0x00487DC0, IS_THING_ALIVE<CThing*> @ 0x0040DCE0
+//   (`__fastcall`, by const reference), CIntelligentPointer(CThing*) @ 0x004A96F0, CIntelligentPointer::operator= @ 0x004A9760,
+//   ~CBaseIntelligentPointer @ 0x00A01C10, std::bitset::test @ 0x00410DE0, CVectorMap::LowerBound @ 0x0040F020 (interface
+//   0x43 = CTCLook), CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThing::GetPos @ 0x004C73D0, CTCLook::LookAtPos(const
+//   C3DVector&, long) @ 0x00753E90, __ftol2 @ 0x00BFEA70, virtual TriggerTrap (slot 30, +0x78). CMainGameComponent::GetConstantFPS() @ 0x01375550.
+// Layout: Ego_r.pdb CTCTrapBase with 12-byte retail vectors (PTrapDef +0x54, Active +0x58, Triggered +0x59), CTCProjectileTrap
+//   ShotTimer +0x60, IdleTimer +0x64, NumShotsThisRound +0x68, PTarget +0x6C (PDB -0xC); CTrapDef NumShotsToFireBeforeIdle +0x58,
+//   SecondsIdle +0x5C (def bodies sit 4 bytes low).
+// Shape: the hero is a named local passed by const reference (frame word [ebp-4]); the assignment goes through the implicit
+//   conversion temporary; the look component is HasTC + the end/hit ternary lookup.
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#include "engine/CVectorMap.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#include "engine/CThing.h"
+class CThingPlayerCreature : public CThing { };
+class CTCLook { public:
+    void LookAtPos(const C3DVector& position, long priority);   // 0x00753E90
+};
+class CPlayer { public:
+    CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
+};
+// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+//   GetMainPlayerNumber 0x00449700).
+#include "engine/CPlayerManager.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_ITEM_NE
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/ThingAlive.h"
+class CMainGameComponent {
+protected:
+    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+public:
+    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+};
+class CTrapDef { public:
+    unsigned char _pad00[0x58];
+    long  NumShotsToFireBeforeIdle;                     // +0x58 (PDB +0x5c)
+    float SecondsIdle;                                  // +0x5c (PDB +0x60)
+};
+class CTCBase
+{
+public:
+    virtual void v00();
+protected:
+    CPlayerManager& GetPlayerManager();   // 0x00686D40
+};
+
+class CTCTrapBase : public CTCBase { public:
+    CThing*       ParentThing;                          // +0x04 (CTCBase)
+    unsigned char _pad08[0x54 - 0x08];
+    const CTrapDef* PTrapDef;                           // +0x54
+    bool          Active;                               // +0x58
+    bool          Triggered;                            // +0x59
+    bool          LastTriggerOnProximity;               // +0x5a
+    long          TrapType;                             // +0x5c ETrapType
+};
+struct CTCProjectileTrap : CTCTrapBase {
+    long ShotTimer;                                     // +0x60
+    long IdleTimer;                                     // +0x64
+    long NumShotsThisRound;                             // +0x68
+    CIntelligentPointer<CThing> PTarget;                 // +0x6c
+    protected: virtual void UpdateTrap(); public:
+    void TriggerTrap();
+};
+struct CTCProjectileTrapV {                             // vtable view: slot 30 TriggerTrap
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void UpdateTrap();
+    virtual void TriggerTrap();
+};
+
+void CTCProjectileTrap::UpdateTrap()
+{
+    if (!Triggered || !Active)
+        return;
+    if (!IS_THING_ALIVE(PTarget)) {
+        CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+        if (IS_THING_ALIVE(hero))
+            PTarget = hero;
+    }
+    if (!IS_THING_ALIVE(PTarget))
+        return;
+    CTCLook* look;
+    if (ParentThing->GetTC(TCI_LOOK, &look))
+        look->LookAtPos(PTarget.Get()->GetPos(), 0x17);
+    if (IdleTimer > 0) {
+        --IdleTimer;
+    } else {
+        if (ShotTimer > 0)
+            --ShotTimer;
+        if (ShotTimer == 0) {
+            if (NumShotsThisRound >= PTrapDef->NumShotsToFireBeforeIdle) {
+                IdleTimer = (long)(CMainGameComponent::GetConstantFPS() * PTrapDef->SecondsIdle);
+                NumShotsThisRound = 0;
+            } else {
+                ((CTCProjectileTrapV*)this)->TriggerTrap();
+            }
+        }
+    }
+}

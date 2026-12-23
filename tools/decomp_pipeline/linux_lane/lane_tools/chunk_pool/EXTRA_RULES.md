@@ -1761,6 +1761,9 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - A new shared-header declaration-only opt-in needs the same evidence; it is not a way round the check.
 - Amendment (coordinator, 2026-12-23, asked by ED2): if declaring the holder changes the row's own function or another COMDAT, the member may be declared on a chain read in Fable.exe: call in the own function -> the holder's landed row -> the same
   offset in the holder's home and in the copy -> the member's landed home. The holder's copy is IDENTICAL to its home apart from that reference, or behaves the same; the object loses only the differing copy. One table line per row in the README; a tool may accept it only by proving the line itself.
+- Second amendment (same day): when nothing in the object refers to the holder's copy either, and declaring the holder fails, the member may be declared if the holder's landed row names the member's landed home at the same offset in Fable.exe and the object loses exactly that one copy.
+  First rows: 005424b0 00550010 00550020 00697c60 008320c0 (CCountedPointer<T>::DeleteData under an unused Reset).
+  If holder and copy are the same source text under other flags, the offsets may differ (Reset<CFontBank>: +29 in 0x0041947A, +50 in the copy) when each body names the member exactly once and the instructions round it do the same; both are printed in the README.
 - Held rows stay claimed (LF1.txt or a held list that owned.py reads), so GEN batches never generate a name for a row whose T is fixed.
 - A sandwich whose T contradicts itself is no evidence: the T already has that member at another address. Those rows go back to GEN as Q/iii, with the contradiction in the note.
 
