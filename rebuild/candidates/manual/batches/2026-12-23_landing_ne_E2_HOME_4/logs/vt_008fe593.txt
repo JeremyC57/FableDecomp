@@ -1,0 +1,3 @@
+008fe593.obj ??_7CAIStateGroup_Freeze@@6B@ retail 0128a95c slots 14 OK notes 0
+  0 OK 0090194e ??_ECAIStateGroup_Freeze@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

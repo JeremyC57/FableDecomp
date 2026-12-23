@@ -1,0 +1,3 @@
+008fde40.obj ??_7CAIStateGroup_BalverineWander@@6B@ retail 01289dd8 slots 14 OK notes 0
+  0 OK 009004c4 ??_ECAIStateGroup_BalverineWander@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

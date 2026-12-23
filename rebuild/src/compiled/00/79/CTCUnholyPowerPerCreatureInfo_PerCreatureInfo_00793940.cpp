@@ -8,4 +8,11 @@ class CThing; class CThingCreatureBase;
 #include "engine/CIntelligentPointer.h"
 class CEnginePrimitiveThemeChannelDesc { public: unsigned char ChannelIndex0,ChannelIndex1,ChannelBlendFactor,Pad; CEnginePrimitiveThemeChannelDesc():ChannelIndex0(0),ChannelIndex1(0),ChannelBlendFactor(0) {} };
 class CTCUnholyPower { public: struct PerCreatureInfo { CIntelligentPointer<CThingCreatureBase> ActualCreature; long FramesToGetHit; CIntelligentPointer<CThing> Effect; CEnginePrimitiveThemeChannelDesc DefaultChannel; PerCreatureInfo(); }; };
-CTCUnholyPower::PerCreatureInfo::PerCreatureInfo() {}
+inline CTCUnholyPower::PerCreatureInfo::PerCreatureInfo() {}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CTCUnholyPower::PerCreatureInfo(); }
+#pragma inline_depth()
+}

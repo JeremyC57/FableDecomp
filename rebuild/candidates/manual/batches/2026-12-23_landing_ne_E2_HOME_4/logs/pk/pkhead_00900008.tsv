@@ -1,0 +1,7 @@
+# leaf ??0CAIStateGroup_LightHomeCandle@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	y	??_GCAIStateGroup_LightHomeCandle@@UAEPAXI@Z

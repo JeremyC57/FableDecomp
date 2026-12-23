@@ -1,0 +1,3 @@
+008fd757.obj ??_7CAIStateGroup_WanderAroundInitialPos@@6B@ retail 01289460 slots 14 OK notes 0
+  0 OK 008ff704 ??_ECAIStateGroup_WanderAroundInitialPos@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

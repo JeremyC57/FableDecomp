@@ -1,0 +1,3 @@
+008fe72b.obj ??_7CAIStateGroup_WifeGiveYouGift@@6B@ retail 0128ac48 slots 14 OK notes 0
+  0 OK 00901bf7 ??_ECAIStateGroup_WifeGiveYouGift@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

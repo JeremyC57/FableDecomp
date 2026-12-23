@@ -36,7 +36,14 @@ public:
     CGroupMemberData(const CGroupMemberData& other);
 };
 
-CGroupMemberData::CGroupMemberData(const CGroupMemberData& other)
+inline CGroupMemberData::CGroupMemberData(const CGroupMemberData& other)
     : PMember(other.PMember), IsActive(other.IsActive), JoinedFrame(other.JoinedFrame), DeactivatedFrame(other.DeactivatedFrame)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CGroupMemberData const & a0) { return new CGroupMemberData(a0); }
+#pragma inline_depth()
 }

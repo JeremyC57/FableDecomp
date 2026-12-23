@@ -1,0 +1,10 @@
+selection	2	2	same
+size	36	36	same
+value	0	0	same
+bytes	14322e947b7d1cc825bc06c12b2692c410d5a90e	14322e947b7d1cc825bc06c12b2692c410d5a90e	same
+relocs	4	4	same
+  reloc	+5	type 20	??0CAIStateGroup_UsesSeat@@IAE@XZ
+  reloc	+10	type 6	??_7CAIStateGroup_MinionSitOnSeatBase@@6B@
+  reloc	+15	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+1b	type 6	??_7?$CIntelligentPointer@VCThing@@@@6B@
+IDENTICAL

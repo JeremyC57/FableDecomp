@@ -1,0 +1,3 @@
+008fd98c.obj ??_7CAIStateGroup_KidWanderNearKids@@6B@ retail 01289798 slots 14 OK notes 0
+  0 OK 008ffb88 ??_ECAIStateGroup_KidWanderNearKids@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

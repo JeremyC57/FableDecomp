@@ -1,0 +1,3 @@
+008fe706.obj ??_7CAIStateGroup_KrakenTentacleAttack@@6B@ retail 0128abf4 slots 14 OK notes 0
+  0 OK 00901bb7 ??_ECAIStateGroup_KrakenTentacleAttack@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

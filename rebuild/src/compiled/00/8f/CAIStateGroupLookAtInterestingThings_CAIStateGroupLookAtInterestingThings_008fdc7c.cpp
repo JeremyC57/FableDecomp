@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_LOOKATINTERESTINGTHINGS_CTOR
 #include "engine/CAIStateGroup_LookAtInterestingThings.h"
 
-CAIStateGroup_LookAtInterestingThings::CAIStateGroup_LookAtInterestingThings()
+inline CAIStateGroup_LookAtInterestingThings::CAIStateGroup_LookAtInterestingThings()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_LookAtInterestingThings(); }
+#pragma inline_depth()
 }

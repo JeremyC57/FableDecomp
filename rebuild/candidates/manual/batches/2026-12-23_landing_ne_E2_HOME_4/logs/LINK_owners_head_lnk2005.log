@@ -1,0 +1,1 @@
+009021c8.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionSitOnSeat::CAIStateGroup_MinionSitOnSeat(void)" (??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ) already defined in 00902122.obj

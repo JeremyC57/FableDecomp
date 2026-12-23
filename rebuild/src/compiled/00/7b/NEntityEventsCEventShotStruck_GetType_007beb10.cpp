@@ -8,8 +8,15 @@ class CEventShotStruck {
 public:
     virtual NEntityEvents::EEventType GetType() const;
 };
-NEntityEvents::EEventType CEventShotStruck::GetType() const
+inline NEntityEvents::EEventType CEventShotStruck::GetType() const
 {
     return (EEventType)0x27;
 }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceFunction(const NEntityEvents::CEventShotStruck& object) { object.NEntityEvents::CEventShotStruck::GetType(); }
+#pragma inline_depth()
 }

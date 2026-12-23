@@ -17,7 +17,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
 #include "engine/CAnimSet.h"
 
-CAnimSet::CAnimSet(const CAnimSet& other)
+inline CAnimSet::CAnimSet(const CAnimSet& other)
     : UpdateMode(other.UpdateMode), Anims(other.Anims), InternalAlphas(other.InternalAlphas),
       CurrentPercentageComplete(other.CurrentPercentageComplete), LastPercentageComplete(other.LastPercentageComplete),
       Speed(other.Speed), FrameInternalAlphasUpdated(other.FrameInternalAlphasUpdated), CurrentAlpha(other.CurrentAlpha),
@@ -30,4 +30,11 @@ CAnimSet::CAnimSet(const CAnimSet& other)
     Forwards = other.Forwards;
     HadUpdate = other.HadUpdate;
     OwnedByMainAnim = other.OwnedByMainAnim;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CAnimSet const & a0) { return new CAnimSet(a0); }
+#pragma inline_depth()
 }

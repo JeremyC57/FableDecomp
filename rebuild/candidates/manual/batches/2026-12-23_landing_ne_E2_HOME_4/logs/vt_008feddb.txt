@@ -1,0 +1,3 @@
+008feddb.obj ??_7CAIStateGroup_MinionCuriosity@@6B@ retail 0128b2a8 slots 14 OK notes 0
+  0 OK 008feded ??_ECAIStateGroup_MinionCuriosity@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,3 @@
+008fe29b.obj ??_7CAIStateGroup_TestTestTest@@6B@ retail 0128a4dc slots 14 OK notes 0
+  0 OK 00900ed0 ??_ECAIStateGroup_TestTestTest@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_KIDHURTSELFRUNTOMOTHER_CTOR
 #include "engine/CAIStateGroup_KidHurtSelfRunToMother.h"
 
-CAIStateGroup_KidHurtSelfRunToMother::CAIStateGroup_KidHurtSelfRunToMother()
+inline CAIStateGroup_KidHurtSelfRunToMother::CAIStateGroup_KidHurtSelfRunToMother()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_KidHurtSelfRunToMother(); }
+#pragma inline_depth()
 }

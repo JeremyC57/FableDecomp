@@ -1,0 +1,5 @@
+008fd3f8.obj ??_7CAIStateGroup_BanditGossip@@6B@ retail 01288e94 slots 1 BAD notes 0
+  0 BAD 008fee6d ?v00@CAIStateGroup_BanditGossip@@UAEXXZ want ??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z
+  RETAIL_LONGER next dword 008fcec0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 16, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,4 @@
+# leaf ??0CAIStateGroup_WanderAroundInitialPos@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	008ff704	c	pickany	28	28	n	y	??_GCAIStateGroup_WanderAroundInitialPos@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?ReferenceConstructor@?A0xb7a653d9@@YAPAXXZ

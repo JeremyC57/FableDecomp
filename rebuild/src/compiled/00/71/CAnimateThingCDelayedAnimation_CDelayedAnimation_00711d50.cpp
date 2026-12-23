@@ -1,5 +1,5 @@
 // CAnimateThing::CDelayedAnimation::CDelayedAnimation() -- default constructor: an empty STLport list<CAnimSet> of combination anims (a fresh self-linked 0x5C-byte sentinel node)
-// Leaf: ??0CDelayedAnimation@CAnimateThing@@
+// Leaf: ??0CDelayedAnimation@CAnimateThing@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00711D50, length 30 bytes (+ int3 padding). __fastcall, plain `ret`.
 //         FableWin.pdb names `??0CDelayedAnimation@CAnimateThing@@QAE@XZ`; Ego_r.pdb: CAnimateThing::CDelayedAnimation
 //         = { list<CAnimSet> CombinationAnims } (retail 4 bytes: the sentinel pointer).
@@ -64,6 +64,13 @@ public:
     };
 };
 
-CAnimateThing::CDelayedAnimation::CDelayedAnimation()
+inline CAnimateThing::CDelayedAnimation::CDelayedAnimation()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAnimateThing::CDelayedAnimation(); }
+#pragma inline_depth()
 }

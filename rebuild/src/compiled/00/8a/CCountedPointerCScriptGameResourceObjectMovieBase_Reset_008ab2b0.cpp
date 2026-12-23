@@ -17,7 +17,7 @@
 class CScriptGameResourceObjectMovieBase;
 
 template <>
-void CCountedPointer<CScriptGameResourceObjectMovieBase>::Reset(CScriptGameResourceObjectMovieBase* data)
+inline void CCountedPointer<CScriptGameResourceObjectMovieBase>::Reset(CScriptGameResourceObjectMovieBase* data)
 {
     if (Info) {
         --Info->RefCount;
@@ -30,4 +30,10 @@ void CCountedPointer<CScriptGameResourceObjectMovieBase>::Reset(CScriptGameResou
     Data = data;
     if (data)
         Info = new CCPPointerInfo(1, DeleteData, (void*)Data);   // re-read through `this` (retail loads [esi] for the block), not the argument
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CCountedPointer<class CScriptGameResourceObjectMovieBase>::*FunctionPtr)(class CScriptGameResourceObjectMovieBase *);
+FunctionPtr AddressOfFunction() { return &CCountedPointer<class CScriptGameResourceObjectMovieBase>::Reset; }
 }

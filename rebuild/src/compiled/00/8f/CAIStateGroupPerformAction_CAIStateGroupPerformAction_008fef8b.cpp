@@ -16,6 +16,13 @@
 #define FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION
 #include "engine/CAIStateGroup_PerformAction.h"
 
-CAIStateGroup_PerformAction::CAIStateGroup_PerformAction()
+inline CAIStateGroup_PerformAction::CAIStateGroup_PerformAction()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_PerformAction(); }
+#pragma inline_depth()
 }

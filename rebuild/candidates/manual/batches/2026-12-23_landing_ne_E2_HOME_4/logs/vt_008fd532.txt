@@ -1,0 +1,3 @@
+008fd532.obj ??_7CAIStateGroup_MinionHasInformation@@6B@ retail 012890c8 slots 14 OK notes 0
+  0 OK 008ff1dc ??_ECAIStateGroup_MinionHasInformation@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

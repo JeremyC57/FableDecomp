@@ -1,0 +1,3 @@
+008fdde3.obj ??_7CAIStateGroup_SeekPerceivedThing@@6B@ retail 01289d24 slots 14 OK notes 0
+  0 OK 009003f6 ??_ECAIStateGroup_SeekPerceivedThing@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

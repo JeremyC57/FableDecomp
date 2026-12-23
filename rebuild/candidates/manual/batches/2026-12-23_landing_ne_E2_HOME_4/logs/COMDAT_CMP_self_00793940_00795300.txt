@@ -1,0 +1,10 @@
+selection	2	2	same
+size	47	47	same
+value	0	0	same
+bytes	d6b28caa541e7c79a9f56dfce16eaa925e0c578a	d6b28caa541e7c79a9f56dfce16eaa925e0c578a	same
+relocs	4	4	same
+  reloc	+5	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+10	type 6	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+  reloc	+15	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+1d	type 6	??_7?$CIntelligentPointer@VCThing@@@@6B@
+IDENTICAL

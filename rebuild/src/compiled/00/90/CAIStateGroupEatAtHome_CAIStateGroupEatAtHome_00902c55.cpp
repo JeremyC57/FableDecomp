@@ -20,6 +20,13 @@ public:
     CAIStateGroup_EatAtHome();
 };
 
-CAIStateGroup_EatAtHome::CAIStateGroup_EatAtHome()
+inline CAIStateGroup_EatAtHome::CAIStateGroup_EatAtHome()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_EatAtHome(); }
+#pragma inline_depth()
 }

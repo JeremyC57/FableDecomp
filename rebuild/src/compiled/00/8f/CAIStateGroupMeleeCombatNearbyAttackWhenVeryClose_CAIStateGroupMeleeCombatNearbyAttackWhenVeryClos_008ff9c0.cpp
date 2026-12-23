@@ -20,6 +20,13 @@ public:
     CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose();
 };
 
-CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose()
+inline CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose(); }
+#pragma inline_depth()
 }

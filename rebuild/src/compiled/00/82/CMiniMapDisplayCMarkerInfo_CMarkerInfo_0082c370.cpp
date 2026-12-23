@@ -37,7 +37,14 @@ public:
     };
 };
 
-CMiniMapDisplay::CMarkerInfo::CMarkerInfo(const CMarkerInfo& other)
+inline CMiniMapDisplay::CMarkerInfo::CMarkerInfo(const CMarkerInfo& other)
     : PThing(other.PThing), GraphicIndex(other.GraphicIndex), AutoMarker(other.AutoMarker)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CMiniMapDisplay::CMarkerInfo const & a0) { return new CMiniMapDisplay::CMarkerInfo(a0); }
+#pragma inline_depth()
 }

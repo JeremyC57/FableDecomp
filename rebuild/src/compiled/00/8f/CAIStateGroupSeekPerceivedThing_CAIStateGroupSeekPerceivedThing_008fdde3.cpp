@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_SEEKPERCEIVEDTHING_CTOR
 #include "engine/CAIStateGroup_SeekPerceivedThing.h"
 
-CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing()
+inline CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_SeekPerceivedThing(); }
+#pragma inline_depth()
 }

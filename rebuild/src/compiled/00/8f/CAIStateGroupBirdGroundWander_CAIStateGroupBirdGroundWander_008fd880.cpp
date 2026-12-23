@@ -18,7 +18,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_BIRDGROUNDWANDER_CTOR
 #include "engine/CAIStateGroup_BirdGroundWander.h"
 
-CAIStateGroup_BirdGroundWander::CAIStateGroup_BirdGroundWander()
+inline CAIStateGroup_BirdGroundWander::CAIStateGroup_BirdGroundWander()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_BirdGroundWander(); }
+#pragma inline_depth()
 }

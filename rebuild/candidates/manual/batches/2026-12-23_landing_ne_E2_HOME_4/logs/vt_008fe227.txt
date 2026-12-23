@@ -1,0 +1,3 @@
+008fe227.obj ??_7CAIStateGroup_MinionMotherConsoleChild@@6B@ retail 0128a3dc slots 14 OK notes 0
+  0 OK 00900e02 ??_ECAIStateGroup_MinionMotherConsoleChild@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
