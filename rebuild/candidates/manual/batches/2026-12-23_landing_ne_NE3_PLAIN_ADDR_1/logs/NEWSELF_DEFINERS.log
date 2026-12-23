@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 3016 landed candidate objects
+orphan check: preprocessor cache 3016 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3016 hits, 0 compiled ($S/orphan_cache)
+  ?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ: 0 landed objects define or reference it, 0 not cleared

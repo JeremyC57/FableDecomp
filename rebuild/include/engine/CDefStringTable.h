@@ -10,6 +10,11 @@
 #include "fable_string.h"
 class CDefStringTable {
 public:
+#ifdef FABLE_RETAIL_CDEFSTRINGTABLE_CTOR_DTOR
+    // opt-in (row 0x012240A0, the initializer of GDefStringTable): Ego_r.pdb ??0CDefStringTable@@QAE@XZ and ??1CDefStringTable@@QAE@XZ. Declarations only.
+    CDefStringTable();                                     // 0x009D4DB0
+    ~CDefStringTable();                                    // 0x009D4E90
+#endif
     void SetTableFilename(const CWideString& filename);   // 0x009D4A40
 #ifdef FABLE_RETAIL_CDEFSTRINGTABLE_LOADTABLE
     // b24c4 opt-in (row 0x00402510 GFMain): Ego_r.pdb ?LoadTable@CDefStringTable@@QAEX_N@Z, out of line at 0x009D4C30.

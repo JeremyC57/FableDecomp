@@ -13163,8 +13163,8 @@ address	symbol	status	leaf_given
 0088fc10	?GetTradingPriceMult@CGameScriptInterface@@UAEMXZ	RELOCATION_MATCH	?GetTradingPriceMult@CGameScriptInterface@@UAEMXZ
 0088fc20	?SetBoastingEnabled@CGameScriptInterface@@UAEX_N@Z	RELOCATION_MATCH	?SetBoastingEnabled@CGameScriptInterface@@UAEX_N@Z
 0088fc30	?GetBoastingEnabled@CGameScriptInterface@@UAE_NXZ	RELOCATION_MATCH	?GetBoastingEnabled@CGameScriptInterface@@UAE_NXZ
-0088fc40	?CGameScriptInterface_GetActiveGossipCategories@@YIHXZ	MATCH	GetActiveGossipCategories
-0088fc50	?CGameScriptInterface_GetIsGossipForPlayer@@YIHXZ	MATCH	GetIsGossipForPlayer
+0088fc40	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	RELOCATION_MATCH	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
+0088fc50	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	RELOCATION_MATCH	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
 0088fc60	?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z	RELOCATION_MATCH	?GiveHeroExpression@CGameScriptInterface@@UBEXABVCCharString@@J_N@Z
 0088fc90	?HeroHasExpression@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	HeroHasExpression
 0088fcc0	?GiveHeroAbility@CGameScriptInterface@@UBEXW4EHeroAbility@@_N@Z	RELOCATION_MATCH	GiveHeroAbility

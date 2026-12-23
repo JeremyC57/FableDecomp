@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0088fc40	rtti_identified	->	agree_pdb	1	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
+MOVE	0088fc50	rtti_identified	->	agree_pdb	1	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

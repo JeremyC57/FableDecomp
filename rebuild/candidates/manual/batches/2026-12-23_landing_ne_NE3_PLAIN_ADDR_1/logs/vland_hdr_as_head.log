@@ -1,0 +1,6 @@
+addr       parity           behav  name
+012240a0   WARN RELOC_NAME: _$E2 -> 0122a780 labelled '_global::Static_LTextTreeWalkThrough_Destructor_on_013ca828_0122a780'
+012240a0   RELOCATION_MATCH PASS   _$E1 = dynamic initializer for 'GDefStringTable'
+
+WINS: 1
+  012240a0 RELOCATION_MATCH _static_init::_$E1

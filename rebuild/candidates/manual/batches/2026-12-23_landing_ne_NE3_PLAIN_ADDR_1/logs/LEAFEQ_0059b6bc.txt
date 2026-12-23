@@ -1,0 +1,3 @@
+LEAFEQ_NUMBER_SYMBOL 0059b6bc +0x1: 0x013b8b88 -> ?SELL_ITEM_ICON_STRING@?A0x@@3VCCharString@@A
+LEAFEQ_NUMBER_SYMBOL lines used: 1 of 1
+LEAFEQ PASS (6 bytes, 1 relocations, map 1 lines)

@@ -4,8 +4,7 @@
 // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
 //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
 //   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
-// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of SELL_ITEM_ICON_STRING), which this row cannot name,
-//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
+// Data: SELL_ITEM_ICON_STRING 0x013B8B88, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121AA57.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -23,7 +22,11 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCInventoryTrade.h"
 
+namespace {
+extern CCharString SELL_ITEM_ICON_STRING;    // 0x013B8B88
+}
+
 const CCharString& __fastcall CTCInventoryTrade::GetSellItemIconString()
 {
-    return *reinterpret_cast<const CCharString*>(0x013B8B88);
+    return SELL_ITEM_ICON_STRING;
 }

@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0058199B
 // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
 //   Was the stand-in `AddChildPrimitive`.
-// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
+// Data: ITEM_ICON_STRING 0x013B8B58, an anonymous-namespace CCharString of the same original file; its initializer is the landed row 0x0121A918.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -16,7 +16,11 @@
 #define FABLE_RETAIL_STLP_MAP
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCInventory.h"
+namespace {
+extern CCharString ITEM_ICON_STRING;    // 0x013B8B58
+}
+
 const CCharString& __fastcall CTCInventory::GetItemIconString()
 {
-    return *reinterpret_cast<const CCharString*>(0x013B8B58);
+    return ITEM_ICON_STRING;
 }

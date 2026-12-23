@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2DE1
 // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter (GetWeaponDescriptionString / GetWeaponTitleString); Ego_r places the two 6 bytes apart in retail order 0x005C2DE1..0x005C2DE7.
 //   Was the stand-in `AddChildPrimitive`.
-// Fidelity: the string object is an anonymous-namespace global of the weapons TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
+// Data: WEAPON_DESCRIPTION_STRING 0x013B8BAC, an anonymous-namespace const CCharString of the same original file; its initializer is the landed row 0x0121AB5A.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
@@ -14,7 +14,11 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
 #include "engine/CTCInventoryWeapons.h"
+namespace {
+extern const CCharString WEAPON_DESCRIPTION_STRING;    // 0x013B8BAC
+}
+
 const CCharString& __fastcall CTCInventoryWeapons::GetWeaponDescriptionString()
 {
-    return *reinterpret_cast<const CCharString*>(0x013B8BAC);
+    return WEAPON_DESCRIPTION_STRING;
 }
