@@ -1,0 +1,21 @@
+address	field	old	new
+0042ae0e	name	BinarySearchTree_FindByIntKey	std::_Rb_tree::_M_lower_bound
+0047536c	name	std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::erase	std::_Rb_tree::erase
+004753b1	name	_global::Distance_004753b1	std::distance
+0047547d	name	std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_lower_bound	std::_Rb_tree::_M_lower_bound
+004754c6	name	std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_upper_bound	std::_Rb_tree::_M_upper_bound
+00475d07	name	std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::less<CCharString>>::_M_lower_bound	std::_Rb_tree::_M_lower_bound
+00475d50	name	std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::less<CCharString>>::_M_upper_bound	std::_Rb_tree::_M_upper_bound
+00513420	name	CRetailTree_ulongkey::find	std::_Rb_tree::find
+00593375	name	BinarySearchTree_FindNode	std::_Rb_tree::_M_lower_bound
+00819fd0	name	CVectorMap<unsigned_long::UpperBound	CVectorMap<unsigned long, CSkeletalMorphs::CEntry>::UpperBound
+0086a8d0	name	CVectorMap<unsigned_long::UpperBound	CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>::UpperBound
+008839e0	name	CRetailTree_ulongkey::find	std::_Rb_tree::find
+009b2190	name	CVectorMap<unsigned_long::UpperBound	CVectorMap<unsigned long, CDefClassBase::CSubDefInfo>::UpperBound
+009d2ba0	name	std::_Tree<std::_Tmap_traits<CCharString,float,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,float>_>,1>_>::_Lbound	std::_Rb_tree::_M_lower_bound
+00a2ac30	name	std::_Tree<std::_Tmap_traits<CCharString,float,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,float>_>,1>_>::_Lbound	std::_Rb_tree::_M_lower_bound
+00a2adc0	name	CRetailTree_ulongkey::find	std::_Rb_tree::find
+00cba190	name	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase> >::LowerBound
+00cba1f0	name	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase> >::LowerBound
+00cd367c	name	std::map<CCharString,unsigned long,std::less<CCharString> >::insert	std::map::insert
+00cd39b1	name	std::map::operator[]	std::map::operator[]

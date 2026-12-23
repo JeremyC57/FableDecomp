@@ -1,6 +1,0 @@
-owner	old	new	target
-00c400d0	?LookupAzimuthElevation@@YAJMM@Z	_filter3dGetIndex	00c3ff90
-00c6be60	?GetFrequencyTableEntry@@YAKMM@Z	?macroFXGetITD@@YAIMM@Z	00c6bdc0
-00c6d150	?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	_filter3dGetFilterPair	00c400d0
-00c708a0	?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	_filter3dGetFilterPair	00c400d0
-00c71270	?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	_filter3dGetFilterPair	00c400d0

@@ -16,7 +16,7 @@ The SDK's order in the object is retail's order. So 0x00C74360 now holds the who
 - Four rows of the unit, on engine/CReverbDspProcessor.h and engine/CReverbFnsSSE.h with existing opt-ins.
 - Twenty-four rows of the parts and of the engine drop their local model of the base class and include engine/CReverbDspProcessor.h. Their own names stay; GameCODA's names for the parts and for the engine come in B_REVERB_3.
 - One of the twenty-four is the deleting destructor 0x00C75A00. It stays a row of its own, pick-any as at HEAD, with the bytes and the callees of HEAD: in the exe it calls 0x00C6A340, the destructor the source binds, and slot 0 of the class table 0x012BF080 is its address. Without it the kit would leave a binder of the old names of the constructor and the destructor.
-- Nine unwind funclets of these rows. Their source is one include of the parent; only the first comment line changes, which named a wrong parent. Their self lines become the parent's name (five named another function of the parent's file or its old name).
+- Nine unwind funclets of these rows. Their source is one include of the parent; only the first comment line changes, which named a wrong parent. Their self lines become the parent's name (five named another function of the parent's file or its old name); SELF_MULTI_OK.tsv allows the shared symbol, as in B_LOGICERROR_1.
 
 **Names.** One source, the SDK (`one-source:gamecoda-sdk` in DESCRIPTIVE.tsv).
 

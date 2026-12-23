@@ -20,3 +20,8 @@ HD={q[0]:q[1] for q in (l.split('\t') for l in show('rebuild/oracles/descriptive
 open(OUT+'/DESCRIPTIVE.tsv','w').write('action\taddress\tsymbol\tbasis\tnote\n'+''.join('%s\t%s\t%s\t%s\t%s; no PDB name; %s\n'%('replace' if a in HD else 'add',a,LF[a],d,WHY.get(a,e),('was:'+HD[a]) if a in HD else 'was '+OLD[a]) for a,m,n,e,d in T if d))
 s=open(OUT+'/CATALOG_EDITS.tsv').read()+''.join('%s\tCompilerFlags\t-\t%s\n'%tuple(l.split('\t')) for l in open(K+'flags.tsv').read().split('\n') if l); open(OUT+'/CATALOG_EDITS.tsv','w').write(s)
 shutil.copy(K+'VT_GONE.tsv',OUT+'/VT_GONE.tsv')
+# funclet rows: the self line is the parent's name (read from the comment `(parent @ 0x...)`)
+import glob
+_N={q[0]:q[2] for q in (l.split('\t') for l in open(K+'HAND.tsv').read().splitlines()[1:]) if q[0]==q[3]}; _N['00c6afc0']='??0CSoundOutput00c6afc0@@QAE@XZ'
+_P={os.path.basename(p)[:8]:re.search(r'\(parent @ 0x(\w{8})\)',open(p).read())[1].lower() for p in glob.glob(K+'p/012*.cpp')}
+import sys; sys.path.insert(0,'/opt/fable_lane/p9_b7/tools2'); import funcself; funcself.main(K,OUT,{f:(p,_N[p]) for f,p in _P.items()})

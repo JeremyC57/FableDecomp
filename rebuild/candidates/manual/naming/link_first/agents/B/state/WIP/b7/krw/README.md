@@ -65,7 +65,7 @@ Six more deleting destructors were pick-any `??_G` homes at HEAD already, under 
 | 0x00C6A9F0 | ??_GCReverbProcessor | ??_GCFloatReverbDspEngine | 0x00C6A780 ~CFloatReverbDspEngine | 0x012B9594 | 0x00C6A650 |
 | 0x00C75A00 | ??_GCReverbDiffuser | ??_GCFloatLongReverb | 0x00C6A340 ~CFloatLongReverb | 0x012BF080 | 0x00C75980 |
 
-**Funclets.** Their parents join a unit, so the whole objects cannot be equal to HEAD's. They are proven with `leafeq.py --eh` (LEAFEQ.tsv).
+**Funclets.** Their parents join a unit, so the whole objects cannot be equal to HEAD's. They are proven with `leafeq.py --eh` (LEAFEQ.tsv). Their self lines become the parent's new name; SELF_MULTI_OK.tsv allows the shared symbol, as in B_LOGICERROR_1.
 
 **Left.**
 - 0x00C6AFC0 gets the shared header for the engine and the constants member only. Its class name (CFloatReverbEngine), the translator 0x00C77770 and the rest of the row come with the next kit, and so do 0x00C6AE90 and 0x00C54170.

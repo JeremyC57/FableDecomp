@@ -1,8 +1,0 @@
-address	head_leaf	new_leaf	map_old	map_new
-00c6bdc0	?GetFrequencyTableEntry@@YAKMM@Z	?macroFXGetITD@@YAIMM@Z	?g_frequencyTable@@3PAY0BP@EA	_itdTable
-00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	?g_directionGainsA@@3QAY0FA@$$CBMA	_macroFXNearGain
-00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	?g_directionGainsB@@3QAY0FA@$$CBMA	_macroFXFarGain
-00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	?GetFrequencyTableEntry@@YAKMM@Z	?macroFXGetITD@@YAIMM@Z
-00c33770	?InitTimerGlobals@@YAXXZ	?InitTimerGlobals@@YAXXZ	?g_anchor_01443000@@3UCAnchor_01443000@@A	_filter44
-00c33770	?InitTimerGlobals@@YAXXZ	?InitTimerGlobals@@YAXXZ	?g_record_0143bc18@@3UCStaticRecord_0143bc18@@A	_g_HRTFMode
-00c400d0	?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	_filter3dGetFilterPair	?LookupAzimuthElevation@@YAJMM@Z	_filter3dGetIndex

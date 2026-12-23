@@ -1,8 +1,0 @@
-address	source	move	note
-012b5e10	tracker	standin->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES
-012b9d78	tracker	agree_unverified->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES
-012bc578	tracker	agree_unverified->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES
-0143bc18	tracker	split_unknown->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES
-0143bc1c	tracker	-->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES
-0143bc20	tracker	-->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES
-01443000	tracker	standin->agree_descriptive	measured by the build tracker check (the kit renames it with its GameCODA name and a descriptive line); listed in EXPECTED_MOVES

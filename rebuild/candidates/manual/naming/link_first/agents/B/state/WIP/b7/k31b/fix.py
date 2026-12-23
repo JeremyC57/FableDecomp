@@ -26,7 +26,7 @@ D=[l.replace('; was the shared stand-in ','; was ') if l.split('\t')[1:2]==['00c
 open(OUT+'/DESCRIPTIVE.tsv','w').write('\n'.join(l for l in D if l)+'\n'+''.join('replace\t%s\t%s\tstyle:libpk event set\t%s; was:%s\n'%(a,LF[a],NOTE[a],HD[a]) for a in ('00c131c0','00c13310')))
 # funclet rows: their self line is the parent's name (as in NE3_EVENT_SET_1)
 PAR={'012117d4':'00c131c0','012117e6':'00c13310','012117f8':'00c133d0'}
-open(OUT+'/SELF_SYMBOLS.tsv','a').write(''.join('%s\t%s\tRELOCATION_MATCH\tUnwind@%s\n'%(f,LF[p],f) for f,p in PAR.items()))
+import sys; sys.path.insert(0,'/opt/fable_lane/p9_b7/tools2'); import funcself; funcself.main(K,OUT,{f:(p,LF[p]) for f,p in PAR.items()})
 import shutil
 for f in ('PA.txt','PARENTS.txt'): shutil.copy('/opt/fable_lane/p9_b7/k31b/'+f,OUT+'/logs/'+f)
 s=open(OUT+'/CATALOG_EDITS.tsv').read()+''.join('%s\tCompilerFlags\t-\t%s\n'%tuple(l.split('\t')) for l in open(K+'flags.tsv').read().split('\n') if l); open(OUT+'/CATALOG_EDITS.tsv','w').write(s)
