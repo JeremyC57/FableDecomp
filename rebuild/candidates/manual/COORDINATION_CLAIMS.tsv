@@ -4273,3 +4273,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00a45d20	naming	claimed	C_BASEDTOR_2: ~CCountedPointer<C3DSkeletalMorphParameter::CShared> gets its PDB name with its caller 0x00A46420
 2026-12-23	C	00ad9f10	naming	released	to B for B_BANKTREES_1 (two defines); back to C after its landing (InsertBlock unit with 0x00AD92E0)
 2026-12-23	C	00aca830	naming	released	to B for B_QUADRICS_1 (one extern template line, with the name of 0x00AD6740)
+2026-12-23	C	rebuild/include/fable_string.h	naming	claimed	C_STRINGS_2: opt-ins for the fill constructors and SetString, off by default
