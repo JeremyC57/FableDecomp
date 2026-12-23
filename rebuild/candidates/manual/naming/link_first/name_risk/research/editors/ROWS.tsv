@@ -2207,7 +2207,7 @@ row	editor	lists	claim	changed
 007509d0	calls	RS3 RS5		
 00750a60	tables	RS2 RS3		
 00750cd0	tables	RS2		
-00750e20	tables	RS2		
+00750e20	tables	RS2	B	
 007512a0	tables	RS2 RS3 RS6:G020		
 007517b0	copies	RS4equal		
 00751bc0	calls	RS6:G003		
