@@ -4196,3 +4196,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00bee4e0,00beea00	naming	claimed	plan K6_DECAL (closes 00bee420)
 2026-12-23	C	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	C_RES_1 (then C_BANK_1; B's K3_HOT / B_HOTNAMES_1 uses it later): new header, released by B
 2026-12-23	B	00414e30	naming	claimed	released by A (editor ED2): home turns pick-any, small kit with 00431020 and 00403c60
+2026-12-23	C	00b88ed0	naming	released	to account B: return type of CDisplayManager::CopyBackBufferToTexture (0x009BF5E0); landed with C_COMP_1, no further plan of C

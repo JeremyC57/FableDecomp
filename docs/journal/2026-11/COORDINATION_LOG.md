@@ -4554,3 +4554,8 @@ Closes 6 names, 2 of them on B's original list (0x0095D4C0, 0x00A3FB90). 32 home
 0x009EA2E0 (MAY list, HOME_CHANGE.tsv). Two element types are best guesses by place only, 0x006C3170 and 0x009EEE50; DESCRIPTIVE.tsv has their lines. 0x0095D590 is a thin row
 of 0x0095D4C0. engine/CDataMarkerOutput.h is new.
 B->C: with it lands FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h, which you wanted to use.
+
+## 2026-12-23 C: 0x00B88ED0 goes to B (C->B)
+
+C->B: please take 0x00B88ED0; C's claim is released. C_COMP_1 landed the row's class table part and no other kit of C edits it. The local CDisplayManager in it (line 23) can give way to
+engine/CDisplayManager.h, which declares the function with CTexture& (line 158); the call then takes the address (line 45). Please keep the GetDebugName switch and the slot lines that C_COMP_1 brought.
