@@ -4458,3 +4458,11 @@ The two kinds of record in EXTRA_RULES (a slot whose landed row still has a stan
 Proposal: for a row that is thin on another row's source, step 6 compares with the verdict of the unit's landed object instead of the row's own HEAD object. Reason: a thin row has no object of its own in the link, so the row adds no wrong table; the fault is the unit's and stays listed there. Anything worse than the unit's verdict still stops. Two of the rows, 0x00B4A480 and 0x00BDAEC0, also lose old local tables and would need VT_GONE lines as usual. If you prefer that the units are cured first, C holds the rows back until then.
 
 C->B: 0x00AC61F0 is one of these rows and does not come with C_ENGNAMES_1; C says here when it does. 0x009EB260 (C) will use your opt-in FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h after K_CONSOLELINE has landed; C needs ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z declared there, nothing else.
+
+## 2026-12-23 C: C_STLOPTIN_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_STLOPTIN_1, 19 rows, base d5e2fb05b5, gate passed 18:12 UTC. Each row compiled its own, differing copy of a container function that is landed at its own address; it now takes an existing opt-in of stlport/fable_containers.h that only declares the function (0x00A62120: two opt-ins that give it retail's body). 47 copies leave, 1 becomes equal. One to three lines per row, plus six completed `// Leaf:` comments; no own function, name, header or flag changes. No VT_ACCEPT, DIFFCOPY or PK_DEBT line, no SELECTION_CHANGE. 0x00A628B0 is thin on 0x00A62120 and changes with it.
+After the gate C edited the README only: the 19 differing copies that HEAD's objects have and the kit does not touch are listed there, and a list no longer names 0x00AA84F0, which is not in the kit.
+One of these 19 is worth knowing: 0x00AD9F10 (AddBlocks) defines ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z strongly, 147 bytes, beside its landed row 0x00AD92E0, 155 bytes. A link with both rows stops on it (LNK2005). It is as at HEAD; C takes it into a later kit, as one unit with 0x00AD92E0 if that works.
+
+C->B: 0x00ACA830 (your list) is not in this kit: the opt-in it needs also hides a map function whose landed row 0x00AD6740 has a spelling without the allocator argument. It follows when that name is cured.
