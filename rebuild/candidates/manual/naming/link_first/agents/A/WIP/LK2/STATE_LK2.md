@@ -33,3 +33,18 @@
 - Plumbing set: lp0 / out0 in the lane folder (419 objects, throwaway). chain.sh ran through on it; 5 check_link errors there come from 248 self names removed by hand (to be confirmed at the snapshot).
 - Snapshot recipe: when the five logs say DONE: LP=$L/lp1, FABLE_ROOT=wt_lk (still 7b8a205111, equal to wt_census in rebuild/), build_objs.py 3 under nice -n 10, tables.sh, chain.sh, chain.sh tests.
 - Next: open_report.py (kit column), check_copies.py (four lists, two deliberate mistakes), find_addresses.py.
+- Patch 3 is pushed to FullDecomp by main (its four points accepted).
+- Rules for the snapshot (main): the 5 check_link errors on the finished objects count as open until the full snapshot shows 0; read them one by one there, do not assume the cause; any that is left comes
+  before the open list. Pin the snapshot to the FullDecomp tip at the moment the census is full (expected 02:10 to 02:40) and say which commit; check that it equals wt_census in rebuild/. nice 15 until then.
+- CORRECTION: check_link on the small set said "rows without their function 31", not 5 (the script prints only the first five; read wrongly in the patch 3 report). The 248 names removed from the small
+  self.tsv cannot be the cause: rows_there() skips rows without a self name. Cause not known. The full snapshot must show 0; read ALL of them there.
+- check_copies.py written (copy in the keep folder), runs on the small set; its test is not written yet.
+- The 31 rows of the small set are explained and measured: all 31 self names come from shortened Leaf lines (no census entry), none is a symbol of the original object, and original and finished object have the same symbols. No function was lost. Full snapshot must still show 0.
+- check_copies.py + test_copies.py work on the small set (6 of 6 mistakes noticed, 0 other lines; the 234 faults there are the same uses check_link calls wrong). Not in chain.sh yet, no patch yet.
+- Patch LK2_4_copies (check_copies, test_copies, open_report, test_open_report, chain.sh, README) cut, applies to origin/FullDecomp, copy equals the worktree. known_open_names.tsv = the announcements of GEN6 for --known.
+- Next: find_addresses.py + test, then Job G tools on the small set, until the census is full; then the snapshot first.
+- Patch LK2_5_addresses (find_addresses, test_addresses, chain, README) cut on top of 4; both apply to origin/FullDecomp. Next: Job G tools on the small set.
+- ORDERS from main: (a) NE4 question: is a data name that differs only in the ?A0x hash bound to the defining object's variable? Code says yes (gen_data.py binds by address; exactly one EXTERNAL variable there), file-private
+  (_WEAPON_DESCRIPTION_STRING, 0121ab5a) goes through gen_vars (__lkvar_). Real test with NE4's 14 new objects: lanes/LK2/lp2, out2; then add a small test and tell main before the kit lands.
+  (b) owner's question on the 3,470 differing copies: report for the snapshot exactly: private names reached in the finished objects, from where (code, table, exception data), whether each reached body equals the exe;
+  any reached and different one FIRST in the report. check_copies.py list 1 gets a `from` column and follows copies through equal copies.
