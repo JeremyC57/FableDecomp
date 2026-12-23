@@ -1,15 +1,4 @@
-new-self definers (N4_TOOLS3): 212 landed objects outside the kit define 80 of the 80 new selves (orphan cache census)
-strong-definition pre-check: 80 row objects, 74 self hits compiled, 11 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
-selection-change check (tools02g): 80 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
-new-self check (S2_CST-2): 80 new selves (0 homes define no copy, 0 anonymous-namespace), 7047 candidate objects read (727 landed compiled, 0 not compilable), 243 define the self: 199 identical pick-any copies, 0 T3 pick-any debt, 44 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
-0x00431102 selection 1 -> 2 (pickany) v 0x00675E20 (strong): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z [tools02g: a landed object defines the symbol strongly]
-0x0043314A selection 1 -> 2 (pickany) v 0x00675E20 (strong): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z [tools02g: a landed object defines the symbol strongly]
-0x00434870 selection 1 -> 2 (pickany) v 0x0048E78E (pickany): ?Update@CFadeInFadeOutBase@@QAEXM@Z [comdat_cmp DIFFERENT and referenced in 0x0048E78E (.text section 98): fix it now, an Option S thin row of the caller unit or a shared header body]
-0x00485400 selection 1 -> 2 (pickany) v 0x0047F58B (pickany): ??0CMemoryDataInputStream@@QAE@XZ [comdat_cmp DIFFERENT and referenced in 0x0047F58B (.text section 175): fix it now, an Option S thin row of the caller unit or a shared header body]
-0x00485400 selection 1 -> 2 (pickany) v 0x00597228 (pickany): ??0CMemoryDataInputStream@@QAE@XZ [comdat_cmp DIFFERENT and referenced in 0x00597228 (.text section 175): fix it now, an Option S thin row of the caller unit or a shared header body]
-0x00579C35 selection 1 -> 2 (pickany) v 0x00579CDE (pickany): ??0SExpSpendUndo@@QAE@ABU0@@Z [comdat_cmp DIFFERENT and referenced in 0x00579CDE (.text section 71): fix it now, an Option S thin row of the caller unit or a shared header body]
-0x00579C35 selection 1 -> 2 (pickany) v 0x00579E1B (pickany): ??0SExpSpendUndo@@QAE@ABU0@@Z [comdat_cmp DIFFERENT and referenced in 0x00579E1B (.text section 71): fix it now, an Option S thin row of the caller unit or a shared header body]
-0x00579C35 selection 1 -> 2 (pickany) v 0x00579E4E (pickany): ??0SExpSpendUndo@@QAE@ABU0@@Z [comdat_cmp DIFFERENT and referenced in 0x00579E4E (.text section 71): fix it now, an Option S thin row of the caller unit or a shared header body]
-0x00579C35 selection 1 -> 2 (pickany) v 0x00579FD8 (pickany): ??0SExpSpendUndo@@QAE@ABU0@@Z [comdat_cmp DIFFERENT and referenced from code in 0x00579FD8 (.text section 72): fix it now]
-0x00579C35 selection 1 -> 2 (pickany) v 0x0057A060 (pickany): ??0SExpSpendUndo@@QAE@ABU0@@Z [comdat_cmp DIFFERENT and referenced from code in 0x0057A060 (.text section 72): fix it now]
-0x006E6B60 selection 1 -> 2 (pickany) v 0x006E61A0 (pickany): ??0CScriptConversation@@QAE@ABV0@@Z [comdat_cmp DIFFERENT and referenced in 0x006E61A0 (.text section 13): fix it now, an Option S thin row of the caller unit or a shared header body]
+new-self definers (N4_TOOLS3): 187 landed objects outside the kit define 74 of the 74 new selves (orphan cache census)
+strong-definition pre-check: 74 row objects, 68 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 74 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 74 new selves (0 homes define no copy, 0 anonymous-namespace), 5858 candidate objects read (456 landed compiled, 0 not compilable), 223 define the self: 185 identical pick-any copies, 0 T3 pick-any debt, 38 pre-existing outside copies listed (OUTSIDE_COPIES.txt)

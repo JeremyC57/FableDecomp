@@ -5,14 +5,11 @@ address	leaf
 0041c800	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
 0042f7c1	??1CEngineInit@@QAE@XZ
 00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z
-00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
 00431493	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
 00431be0	??0CUIIconsDef@NUISystem@@QAE@XZ
-0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
 00433f90	??0CEngineDef@@QAE@XZ
 004340d0	??0CEngineVideoOptionsDef@@QAE@XZ
 00434240	??0CConfigOptionsDefaultsDef@@QAE@XZ
-00434870	?Update@CFadeInFadeOutBase@@QAEXM@Z
 00436d30	??0CEngineManager@@QAE@XZ
 0043e3d0	??1CSetTextInfo@CSubtitleRenderer@@QAE@XZ
 00441380	??1CManager@NHeroInformationScreens@@QAE@XZ
@@ -62,7 +59,6 @@ address	leaf
 0047318d	??0CEnvironmentThemeDef@@QAE@ABV0@@Z
 004784b3	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z
 0047bde0	??0CQuestDesc@CHeroLogBook@@QAE@ABV01@@Z
-00485400	??0CMemoryDataInputStream@@QAE@XZ
 00487520	?IsMainPlayer@CPlayer@@QBE_NXZ
 004935f8	??0CEmbeddedGraphic@CSubtitleRenderer@@QAE@ABV01@@Z
 004b73a0	??0CBoast@CQuestManager@@QAE@ABV01@@Z
@@ -71,8 +67,6 @@ address	leaf
 004d3291	??0CWifeDef@@QAE@XZ
 0050b420	??0CWADBank@@QAE@XZ
 0052ada0	??0CCompressorZlib@@QAE@XZ
-00579c35	??0SExpSpendUndo@@QAE@ABU0@@Z
-006e6b60	??0CScriptConversation@@QAE@ABV0@@Z
 006f46d0	??0CDefendingCombatantInfo@@QAE@ABV0@@Z
 006f4990	??0CCombatantInfo@@QAE@ABU0@@Z
 006f5610	??0CCreatureAction_ScreamerAdvance@@QAE@XZ

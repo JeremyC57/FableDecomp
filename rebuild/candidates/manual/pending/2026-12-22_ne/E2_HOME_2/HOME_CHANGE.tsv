@@ -2,16 +2,12 @@ address	from	to	rule
 0047bde0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
 0050b420	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
 0070b930	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
-00579c35	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
-006e6b60	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
 006f46d0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
 006f4990	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb
 0052ada0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin thing_manager.obj
 006f5610	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin creature_action_register.obj
 006f5650	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin creature_action_register.obj
 006f5ac0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: FableWin creature_action_register.obj
-00485400	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: tc_in_game_menu.obj (Ego_r, FableWin)
-00434870	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): two builds took it from different objects: subtitle_renderer.obj (Ego_d, FableWin), display_engine.obj (Ego_r)
 0041c800	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): static function of STLport's tree node, inline in _tree.h
 00487520	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 0087c580 in player_global_event.obj
 004131a0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb

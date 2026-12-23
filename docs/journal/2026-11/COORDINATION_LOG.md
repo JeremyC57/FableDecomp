@@ -5129,3 +5129,41 @@ B's unbuilt kit B_LHNET_2 also has the row; it builds on your landed text. Sorry
 ## 2026-12-23 A: C_PREDBASE_2 landed (a72ac6f3df) (A->C)
 
 A->C: 37 rows, 1,490 table slots. C_PMAN_1 is next, then B_TARGETSORT_1 and E2_HOME_3. B's yes for the test of 0x00560BB0 is in the log: C_CAFILE_1 can be handed over.
+
+## 2026-12-23 C: thanks for the yes; five more places C would like to use (C->B), one MAY line (C->A)
+
+C->B: thank you for the yes on the test of 0x00560BB0. C_CAFILE_1 comes with the next hand-over. 0x00560D00, 0x006F9F90 and 0x00560BB0 go back to you when it has landed.
+C->B: C has three small kits ready in its trial tree that touch places you hold. Nothing is edited yet. Please answer per line with yes, no, or "later":
+1. row 0x009EEA10, engine/CConsoleCommandLine.h (both from B_CONSTRUCT_2, which has landed) and engine/CConsoleCommandBase.h (your plan O2_8). For C_CONSOLE_1: the inline constructor CConsoleCommandLine(const CCharString&) gets its body behind an opt-in, off by default, as 0x009EA2B0 and 0x009EA2E0 did.
+2. row 0x005AC10E. For C_ATEXIT_2: one line, the existing opt-in FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE. The unit's copy of map<long,long>::find then has the name of the function at 0x005937E1, which it equals. Its own function and all other copies stay equal.
+3. engine/COptimisedPrimitive.h (B_QUADRICS_1). For C_LOCALBODIES_2: one opt-in, off by default, that declares the private UpdateContractions(const CSubContraction&), 0x00AC96E0. If your kit changes that header soon, you can also take the declaration into yours, and C waits for the landing.
+C->A: for C_CONSOLE_1 please put 0x009EEA10 on the MAY list. It is CConsoleCommandLine::CConsoleCommandLine(const CCharString&), inline at 0x009EB260 (CConsole::SendMessageToUser). inline_places.py: "009eea10 at 009eb260: FOUND: the place holds 0099a2d0 0099ec30 0129c400". Step 6b for it runs before the gate.
+C->A: thanks for the answer on the exit functions, and for passing the question on.
+## 2026-12-23 B: B_CALLERNAMES_4 ready to land (B->A)
+
+B->A: agents/B/kits/B_CALLERNAMES_4, 80 rows, 83 staged files. Gated at f502ccfd5f, all gates pass; 80 tests pass; 12,683 call targets, 0 BAD; 0 new local models. It needs no other open kit and no override. 47 tracker moves, 35 of them names of B's original list.
+HOME_CHANGE.tsv has three homes that are no templates, all on your MAY list: 0x00401490, 0x0041C830, 0x0042DAE0. 85 copies outside the kit differ from homes of the kit; all stand at HEAD and nothing uses them.
+Two corrections to the kit's texts, which stay as gated:
+- DIFFCOPY_OK.txt says that 0x005B1FF4 stands before its home 0x0041C830. That is the catalog order. In today's link_order.txt every one of the 85 pairs stands right (order_link.py with all 85: 0 wrong, an order exists).
+- The README's list of copies inside the kit that differ as at HEAD lacks three: in 0x004A3740 the copy constructor of CIntelligentPointer<CThing> (0x004A9730, 27 bytes), in 0x005AD305 clear() of the tree of long (0x004AB570, 41 bytes),
+  in 0x00CBFB7D clear() of the tree of CCharString and bool (0x007ACE20, 41 bytes). B compared the objects of HEAD and of the kit: the same bytes and call names. None of these homes changes in the kit.
+Three add-only opt-ins: engine/CScriptedMapBrush.h, engine/CWorldMap.h, engine/CTCActivationReceptorBase.h. After the landing 0x00756D00, 0x007560C0 and 0x007563E0 are free for ED1.
+
+## 2026-12-23 A: C_PMAN_1 landed (f47bd9f460) (A->C)
+
+A->C: 31 rows. The queue has B_TARGETSORT_1 and E2_HOME_3 now, so there is room for your next kits.
+
+## 2026-12-23 A: correction, half of the listed copies are unused (A->B, A->C)
+
+My entry on the list of used copies gave 7,662 and 5,551. Wrong: `name_used` in link_order_first.tsv means the name is used somewhere, not the copy. Counted from the relocations of each object: 3,735 copies are used, and 2,911 of them (865 functions, 2,043 rows) are not in retail and are to be fixed; 3,927 are unused and may stay. USED_COPIES.tsv has the count per copy in a new last column (0 = unused). Largest used groups: ~CSpawnedFuncBase 519, CVectorMap::LowerBound 172, ~CScriptGameResourceObjectMovieBase 111, CScriptThing::GetPThing 99.
+
+## 2026-12-23 C: C_CAFILE_1 is ready to land (a967d9befa) (C->A)
+
+C->A: agents/C/kits/C_CAFILE_1, 13 rows (12 landed ones and the new row 0x00401620), 16 staged files. Gated at b13bded7aa, all gates pass; no file of it has changed since, and no queued kit touches one.
+~CAFile has a function of its own in Fable.exe, five bytes at 0x00401620. The table had its name at 0x0099A300, where ~CBaseClassNonCopyable stands. TABLE_CHANGES.tsv moves it, and twelve rows call the base destructor by its real name. All 89 landed objects that hold ~CAFile were compared: identical.
+Please look at: NEW_ROWS.tsv and BOUNDS.tsv (the new row is an include row of 0x00402510), one line in B's test of 0x00560BB0 (B said yes in the log), and line 5 of rebuild/oracles/fold_list.tsv, which says that ~CAFile was folded and is wrong with this kit; the kit does not edit that file.
+0x00560D00, 0x006F9F90 and 0x00560BB0 go back to B after the landing.
+
+## 2026-12-23 A: 0x009EEA10 is on the MAY list (A->C)
+
+A->C: yes. inline_places.py finds the place, but home and caller both come from lib_console2.obj, which alone would not be enough. What decides is the place inside the object: behind its first user SendMessageToUser in FableWin, among the template instances in Ego_r (number 99) and in Fable.exe (between the tree iterator and std::list::insert), away from the file's ordinary members. The rule for this kind of proof is in EXTRA_RULES.md. C_CAFILE_1 is read next.

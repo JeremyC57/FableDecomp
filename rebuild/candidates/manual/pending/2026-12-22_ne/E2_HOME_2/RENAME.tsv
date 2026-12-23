@@ -1,6 +1,4 @@
 old	new	address	note
-??0CBase_00993b20@@QAE@XZ	??0CDataInputStream@@QAE@XZ	00485400	the call / reference to 0x00993B20 (respell_batch)
-??0CLongList@@QAE@ABU0@@Z	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579c35	the call / reference to 0x00579A1C (respell_batch)
 ??0CAttackerMap@@QAE@ABU0@@Z	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z	006f46d0	the call / reference to 0x006F33A0 (respell_batch)
 ??0CCombatRingVector@@QAE@ABU0@@Z	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f46d0	the call / reference to 0x006F43C0 (respell_batch)
 ??0CCountedPointerSequenceVector@@QAE@ABU0@@Z	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z	006f4990	the call / reference to 0x006F19F0 (respell_batch)

@@ -1,0 +1,25 @@
+address	field	old	new
+0053c7ef	Module	std::vector<unsigned char>	std::vector<bool>
+00443540	Module	_global	CCountedPointer<NPlayerGui::CDrawCombatMultiplier>
+00614a10	Module	std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> >	std::_Rb_tree<long, long, std::_Identity<long>>
+005157f0	Module	std::_Rb_tree<T_node0x14_005157f0>	std::set<long>
+0047cb50	Module	std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry> >	std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry>>
+0051bf90	Module	std::map<CThingBuilding*, list<CThingAICreature*> >	std::map<CThingBuilding*, std::list<CThingAICreature*>>
+0052b8b0	Module	std::map<unsigned __int64, pair<CCharString, CWideString> >	std::map<unsigned __int64, std::pair<CCharString, CWideString>>
+005812df	Module	std::map<CCharString, MirroredCriminalStatus>	std::map<CCharString, CTCHeroStats::MirroredCriminalStatus>
+00517130	Module	list<CIntelligentPointer<CThingAICreature> >	std::list<CIntelligentPointer<CThingAICreature>>
+00517590	Module	pair<CThingBuilding* const, list<CThingAICreature*> >	std::pair<CThingBuilding* const, std::list<CThingAICreature*>>
+0050f850	Module	CRetailTreeIterator	std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>
+0050e0b0	Module	CRetailTreeIterator	std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>
+0047c500	Module	std::_Rb_tree<ECategory, pair<const ECategory, vector<CHeroLogBookEntry> >, _Select1st, less<ECategory> >	std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>
+00619950	Module	CLongToVectorMap	std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>
+00516f10	Module	_global	std::pair<CThingBuilding* const, std::list<CThingAICreature*>>
+0051a2f0	Module	std::_Rb_tree	std::map<CThingBuilding*, std::list<CThingAICreature*>>
+00519560	Module	_unattributed	std::_Rb_tree<CThingBuilding*, std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>
+005003e0	Module	_global	global
+0047c800	Module	_global	std
+0047ccd0	Module	std::vector	std::vector<CHeroLogBook::CQuestDesc>
+00401490	Module	CEngineMap	_global
+0041c830	Module	_Tree_const_iterator<std::_Tree_val<std::_Tmap_traits<CCharString	std::_Rb_tree_base_iterator
+00519230	Module	std::map	std::map<CCharString, long>
+007f7810	Module	CPointerListOwner_007f7810	CTCActivationReceptorBase

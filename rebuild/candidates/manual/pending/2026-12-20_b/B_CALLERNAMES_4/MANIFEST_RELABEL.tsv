@@ -1,0 +1,35 @@
+address	module	name	manifest_name_now	manifest_module_now
+004a9da0	CThingSearchTools	GetPBestThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InRegion>, CThingCompare_Nearest, CThing>	GetPBestThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_In2DRange >, CThingCompare_Nearest, CThing>	CThingSearchTools
+004a9e50	CThingSearchTools	GetPBestThing<CFilter_Bind3<CThingFilter_HasTC, CThingFilter_InRegion, CThingFilter_IsRegionEntranceActive>, CThingCompare_Nearest, CThing>	GetPBestThing<CFilter_Bind3<CThingFilter_HasTC, CThingFilter_InRegion, CThingFilter_IsRegionEntranceActive >, CThingCompare_Nearest, CThing>	CThingSearchTools
+004acd70	CThingSearchTools	GetAllThings<CThing, std::list<CThing*>, CThingFilter_HasTC>	GetAllThings	CThingSearchTools
+004acf90	CThingSearchTools	GetAllThings<CThingAICreature, std::list<CThingAICreature*>, CThingFilter_HasTC>	GetAllThings	CThingSearchTools
+00516830	CThingSearchTools	GetAllLeafThings<CThingAICreature, std::list<CThingPhysical const*>, CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest, CThingFilter_OverlappingArea>>	GetAllLeafThings	CThingSearchTools
+006156e0	CThingSearchTools	GetPFirstLeafThing<CThingFilter_HasTC, CThingMarker>	GetPFirstLeafThing<CThingFilter_HasTC,CThingMarker>	CThingSearchTools
+00615750	CThingSearchTools	GetPFirstThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>, CThing>	GetPFirstThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap >, CThing>	CThingSearchTools
+00617b20	CThingSearchTools	GetAllThings<CThingCreatureBase, std::list<CThingCreatureBase const*>, std::const_mem_fun_ref_t<bool, CThingCreatureBase>>	GetAllThings	CThingSearchTools
+008ac5d0	CThingSearchTools	GetAllThings<CThingDeadCreature, std::list<CThing*>, CThingFilter_None>	GetAllThings	CThingSearchTools
+0053c7ef	std::vector<bool>	erase	erase	std::vector<unsigned char>
+00443540	CCountedPointer<NPlayerGui::CDrawCombatMultiplier>	DeleteData	Catch@0047e8cc	_global
+00614a10	std::_Rb_tree<long, long, std::_Identity<long>>	_M_find<long>	_M_find	std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> >
+005157f0	std::set<long>	set	_Rb_tree	std::_Rb_tree<T_node0x14_005157f0>
+0047cb50	std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry>>	operator[]	operator[]	std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, std::vector<CHeroLogBook::CHeroLogBookEntry> >
+0051bf90	std::map<CThingBuilding*, std::list<CThingAICreature*>>	operator[]	operator[]	std::map<CThingBuilding*, list<CThingAICreature*> >
+0052b8b0	std::map<unsigned __int64, std::pair<CCharString, CWideString>>	operator[]	operator[]	std::map<unsigned __int64, pair<CCharString, CWideString> >
+005812df	std::map<CCharString, CTCHeroStats::MirroredCriminalStatus>	operator[]	operator[]	std::map<CCharString, MirroredCriminalStatus>
+00517130	std::list<CIntelligentPointer<CThingAICreature>>	_M_insert_dispatch<std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Const_traits<CIntelligentPointer<CThingAICreature>>>>	_M_insert_dispatch	list<CIntelligentPointer<CThingAICreature> >
+00517590	std::pair<CThingBuilding* const, std::list<CThingAICreature*>>	pair	pair	pair<CThingBuilding* const, list<CThingAICreature*> >
+0050f850	std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>	operator++	Increment	CRetailTreeIterator
+0050e0b0	std::_Rb_tree_iterator<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>, std::_Nonconst_traits<std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>>	operator--	Decrement	CRetailTreeIterator
+00619950	std::_Rb_tree<CHeroLogBook::CHeroLogBookEntry::ECategory, std::pair<CHeroLogBook::CHeroLogBookEntry::ECategory const, std::vector<CHeroLogBook::CHeroLogBookEntry>>>	_M_clone_node	_M_clone_node	CLongToVectorMap
+00a37800	std::list<CClass*>	_M_insert_dispatch<std::_List_iterator<CClass*, std::_Const_traits<CClass*>>>	_M_insert_dispatch	std::list<CClass*>
+00516f10	std::pair<CThingBuilding* const, std::list<CThingAICreature*>>	`scalar deleting destructor'	ScalarDeletingDtor_00516f10	_global
+0051a2f0	std::map<CThingBuilding*, std::list<CThingAICreature*>>	erase	erase	std::_Rb_tree<CThingBuilding *, std::pair<CThingBuilding const *, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>>, std::_Select1st<std::pair<CThingBuilding const *, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>>>, std::less<CThingBuilding *>, std::allocator<std::pair<CThingBuilding const *, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>>>>
+00519560	std::_Rb_tree<CThingBuilding*, std::pair<CThingBuilding* const, std::list<CThingAICreature*>>>	erase	Erase_CRetailTree_00519560	_unattributed
+005003e0	global	AddToWorkBuildingList	AddToWorkBuildingList	_global
+0047c800	std	__destroy_aux<CHeroLogBook::CQuestDesc*>	DestroyAux_SNamedListRecord18_0047c800	_global
+0047ccd0	std::vector<CHeroLogBook::CQuestDesc>	_M_insert_overflow	_M_insert_overflow	std::vector
+00401490	_global	GFStringsAreEqual	PeekWaterHasType	CEngineMap
+0041c830	std::_Rb_tree_base_iterator	operator!=	operator!=	std::_Tree_const_iterator<std::_Tree_val<std::_Tmap_traits<CCharString,long,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,long>_>,0>_>_>
+00519230	std::map<CCharString, long>	operator[]	operator[]	std::map
+007f7810	CTCActivationReceptorBase	AddTrigger	AddRecordItem	CPointerListOwner_007f7810
+0082e250	CScriptedMapBrush	GetName	GetBrushName	CScriptedMapBrush

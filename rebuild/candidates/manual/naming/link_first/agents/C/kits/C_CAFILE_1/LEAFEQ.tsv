@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	?CDiskFileWin32_vftable@@3PBXB	??_7CDiskFileWin32@@6B@
+004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	?Member599270@@YIXPAX@Z	?Close@CDiskFileWin32@@UAEXXZ
+004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	?BaseDtor_0099a300@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00402510	?GFMain@@YIJPAUHINSTANCE__@@PADH@Z	?GFMain@@YIJPAUHINSTANCE__@@PADH@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00409730	?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z	?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+0049dd50	?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z	?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+004fbde0	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00506d40	?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00560d00	?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z	?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
+006f92a0	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+006f9f90	?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+009b08c0	?Compile@CDefinitionManager@@QAEXXZ	?Compile@CDefinitionManager@@QAEXXZ	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00a3a410	?AddFile@CWADBank@@QAEXABVCWideString@@@Z	?AddFile@CWADBank@@QAEXABVCWideString@@@Z	??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ

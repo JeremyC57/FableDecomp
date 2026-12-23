@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?BaseDtor_0099a300@@YIXPAX@Z	0099a300	004016b0	respell_batch C_CAFILE_1: every binder of this spelling is respelt (004016b0)
+delete	?CDiskFileWin32_vftable@@3PBXB	0122d06c	004016b0	respell_batch C_CAFILE_1: every binder of this spelling is respelt (004016b0)
+delete	?Member599270@@YIXPAX@Z	0099a920	004016b0	respell_batch C_CAFILE_1: every binder of this spelling is respelt (004016b0)
+delete	??1CAFile@@UAE@XZ	0099a300	0049dd50	C_CAFILE_1: retail keeps ~CAFile as a function of its own at 0x00401620 (new row); at 0x0099A300 stands ~CBaseClassNonCopyable alone
+add	??1CAFile@@UAE@XZ	00401620	00401620	C_CAFILE_1: the address of ~CAFile, by the new row

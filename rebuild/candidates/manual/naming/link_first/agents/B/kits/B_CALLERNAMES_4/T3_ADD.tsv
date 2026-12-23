@@ -1,0 +1,2 @@
+source	address	unit	reason
+B_CALLERNAMES_4	0x004AC8A0	pick-any debt (copy)	unreferenced pick-any NEQ copy ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ gained by row 0x0065B400 (only its own .debug$F / associative sections refer to it), emitted by 1 row(s): 0065b400, comdat_cmp IDENTICAL to landed 0x0065B598's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

@@ -1,0 +1,109 @@
+# C_CAFILE_1: every changed line against de94b660f9: 12 source files, 141 lines. X is the class the row declares.
+# lines	files	pattern
+10	3	- (empty line)
+9	3	- };
+8	8	- #define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+3	3	+ #define FABLE_RETAIL_CAFILE
+3	3	+ #define FABLE_RETAIL_CDISKFILEWIN32
+3	3	+ #include "engine/CDiskFileWin32.h"
+2	2	+ #define FABLE_RETAIL_CCHARSTRING
+2	2	+ #define FABLE_RETAIL_CWIDESTRING
+2	2	+ #include "fable_string.h"
+2	2	- class CWideStringData;
+2	2	- virtual void Close(); // ...
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_CAFILE_COPYFILE
+1	1	- #define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY // ...
+1	1	- class CASuspendableProcess;
+1	1	- class CCharStringData;
+1	1	- public:
+
+# lines that fit no pattern, in full: 88
+004016b0	- // CDiskFileWin32::`vector deleting destructor'(unsigned int flags) -- destroy the node and free it when bit 0 of `flags` is set
+004016b0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004016B0, 51 bytes. Callees: Member599270, Member18Dtor, BaseDtor, operator delete.
+004016b0	- //
+004016b0	- // The compiler-generated deleting destructor that sits in the vtable at 0x0122D06C. It re-points the
+004016b0	- // vtable at this class, runs the same teardown as the plain destructor at 0x00401630 (helper over the
+004016b0	- // object, destroy the member at +0x18, base destructor) and then, when the caller passed the "delete"
+004016b0	- // bit, returns the storage to the engine heap. `delete p` on a base pointer is what reaches this with
+004016b0	- // flags = 1; destroying an array element reaches it with flags = 0. Returns `this` so the array form can
+004016b0	- // step to the next element.
+004016b0	- //
+004016b0	- // Matching: `flags` is tested with `test [esp+..],1` after the base destructor; `edx` is the unused
+004016b0	- // __fastcall second register so `flags` lands on the stack; the free is a plain `__cdecl` call.
+004016b0	- class CDiskFileWin32 { public:
+004016b0	-     void* vptr;                 // vtable pointer, reset to this class's table on entry
+004016b0	-     char pad[0x18 - 4];         // base-class state (untouched here)
+004016b0	-     int member18;               // owned sub-object destroyed by Member18Dtor
+004016b0	- // This class's vtable (0x0122D06C).
+004016b0	- extern const void* CDiskFileWin32_vftable;
+004016b0	- // Helper run over the whole object before members are destroyed.
+004016b0	- extern void __fastcall Member599270(void* win32);
+004016b0	- // Destructor of the member sub-object at +0x18.
+004016b0	- class CWideString { public:
+004016b0	-     ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+004016b0	- // Base-class destructor.
+004016b0	- extern void __fastcall BaseDtor_0099a300(void* win32);
+004016b0	- // Engine heap release used by every deleting destructor.
+004016b0	+ // Leaf: ?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
+004016b0	+ // CDiskFileWin32::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+004016b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004016B0, 51 bytes, slot 0 of the class table 0x0122D06C. Callees: CDiskFileWin32::Close 0x0099A920, ~CWideString 0x0099B510,
+004016b0	+ //   ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
+004016b0	+ // Shape: the inline ~CDiskFileWin32 of engine/CDiskFileWin32.h is expanded here: store the class table, Close(), destroy Pathname (+0x18), run the base destructor
+004016b0	+ //   (~CAFile is implicit and expanded; its own function is 0x00401620). `flags` is tested after it. `edx` is the unused second register of __fastcall, so `flags` stands on the stack.
+004016b0	+ // Name: retail's is ??_GCDiskFileWin32@@UAEPAXI@Z; the row keeps its name until every copy of that function in the landed objects is equal.
+004016b0	-     // Virtual calls during teardown must land on this class, not a derived one.
+004016b0	-     win32->vptr = (void*)&CDiskFileWin32_vftable;
+004016b0	-     Member599270(win32);
+004016b0	-     ((CWideString*)((char*)win32 + 0x18))->~CWideString();
+004016b0	-     BaseDtor_0099a300(win32);
+004016b0	+     win32->CDiskFileWin32::~CDiskFileWin32();
+00402510	- //        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile and ~list<CStringParserCommentBoundaries> declaration-only,
+00402510	+ //        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile too, 0x00401620; ~list<CStringParserCommentBoundaries> declaration-only,
+0049dd50	+ // Leaf: ?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z
+0049dd50	- // any destructor), ~CWideString 0x0099B510 on Pathname, ~CAFile 0x0099A300 (manifest label "CBase").
+0049dd50	+ // any destructor), ~CWideString 0x0099B510 on Pathname, then ~CBaseClassNonCopyable 0x0099A300 (~CAFile is implicit and expanded).
+0049dd50	- #include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
+0049dd50	- class CWideString { public:
+0049dd50	-     CWideStringData* PStringData;
+0049dd50	-     ~CWideString();                              // 0x0099B510
+0049dd50	- enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+0049dd50	- class CAFile { public:
+0049dd50	-     static void __fastcall CopyFileW(CAFile& source, CAFile& destination);   // 0x00998E70 Ego_r.pdb / FableWin.pdb ?CopyFileW@CAFile@@SIXAAV1@0@Z (CopyFile under <windows.h>)
+0049dd50	- class CDiskFileWin32 : public CAFile { public:                 // vtable 0x0122D06C
+0049dd50	-     FileAccessType AccessType;                   // +0x04
+0049dd50	-     long           Position;                     // +0x08
+0049dd50	-     long           Length;                       // +0x0C
+0049dd50	-     void*          WinFileHandle;                // +0x10
+0049dd50	-     bool           Opened;                       // +0x14
+0049dd50	-     CWideString    Pathname;                     // +0x18
+0049dd50	-     CDiskFileWin32(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x0099AD80
+0049dd50	-     virtual ~CDiskFileWin32() { Close(); }
+0049dd50	-     CDiskFileWin32 destinationFile(destination, FILE_ACCESS_WRITE, 2);
+0049dd50	+     CDiskFileWin32 destinationFile(destination, FILE_ACCESS_CREATE, 2);
+00506d40	+ // Leaf: ?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z
+00506d40	- // and the inlined virtual ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920, ~CAFile 0x0099A300).
+00506d40	+ // and the inlined virtual ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300; ~CAFile is implicit and expanded).
+00506d40	- #include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
+00506d40	- class CWideString { public:
+00506d40	-     CWideStringData* PStringData;
+00506d40	-     ~CWideString();                                          // 0x0099B510
+00506d40	- CWideString __fastcall operator+(const CWideString& left, const CWideString& right);   // 0x0099BE70
+00506d40	- enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+00506d40	- class CAFile {
+00506d40	-     static bool __fastcall PathExists(CWideString const&a0);   // 0x00999230 (Ego_r.pdb ?PathExists@CAFile@@SI_NABVCWideString@@@Z)
+00506d40	- private: public:
+00506d40	- class CDiskFileWin32 : public CAFile { public:                             // vtable 0x0122D06C
+00506d40	-     FileAccessType AccessType;                               // +0x04
+00506d40	-     long           Position;                                 // +0x08
+00506d40	-     long           Length;                                   // +0x0C
+00506d40	-     void*          WinFileHandle;                            // +0x10
+00506d40	-     bool           Opened;                                   // +0x14
+00506d40	-     CWideString    Pathname;                                 // +0x18
+00506d40	-     CDiskFileWin32(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x0099AD80
+00506d40	-     virtual ~CDiskFileWin32() { Close(); }
+00506d40	- class CCharString { public:
+00506d40	-     CCharStringData* PStringData;
+00506d40	-     CCharString();                                           // 0x0099E4B0
+00506d40	-     ~CCharString();                                          // 0x0099EAE0
+00506d40	-     void LoadFromFile(CAFile& file, CASuspendableProcess* process, long length);   // 0x0099F2E0
