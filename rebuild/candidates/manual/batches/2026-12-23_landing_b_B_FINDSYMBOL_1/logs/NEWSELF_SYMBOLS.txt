@@ -1,0 +1,2 @@
+?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
+?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z

@@ -1,0 +1,5 @@
+stand-in 006fa4e0 -> 006fbc50 ??$__copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@ | home self ?Copy_PairULongEventVector_006fbc50@@YIPAUSAnimEventPair@@PAU1@00USRan
+stand-in 006fa4e0 -> 006fb8a0 ??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@ | home self ?__destroy_aux@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents
+stand-in 006fa4e0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 006fa4e0 -> 006fd0b0 ?DeallocateUnusedMemory@?$CArray@U?$pair@KV?$CSmallVector@VCEvent@NAni | home self ?DeallocateUnusedMemory@?$CArray@USEventListPair@@@@QAEXXZ
+CALLTARGETS B_FINDSYMBOL_1: 236 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

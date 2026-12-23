@@ -1,0 +1,5 @@
+??R?$CCompareString@VCSymbolInfo@CSymbolMap@@@@QBE_NABVCCharString@@0@Z
+?Find@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+?begin@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ
+?end@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ
+?size@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ

@@ -1,0 +1,8 @@
+# leaf ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@VCSymbolInfo@CSymbolMap@@@@QBE_NABVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ
+EQ	EQ	009e6910	a,b,c	pickany	77	77	y	y	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?Find@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?EmitFindSymbol@?A0xbd58ad26@@YAP8CSymbolMap@@BE_NABVCCharString@@AAJ@ZXZ

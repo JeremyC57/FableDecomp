@@ -33432,3 +33432,4 @@ address	symbol	status	leaf_given
 00c35190	??_GCSingleItemTable@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSingleItemTable@@UAEPAXI@Z
 005bf482	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	RELOCATION_MATCH	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
 00c19680	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	RELOCATION_MATCH	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
+00490be0	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z	RELOCATION_MATCH	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z

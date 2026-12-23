@@ -1,0 +1,1 @@
+009e5170.obj : error LNK2005: "public: bool __thiscall CSymbolMap::FindSymbol(class CCharString const &,long &)const " (?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z) already defined in 006fa4e0.obj

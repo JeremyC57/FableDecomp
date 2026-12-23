@@ -1,0 +1,8 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	922ad7bdcc15f636a3cb4b0328c9f7717f04a64d	922ad7bdcc15f636a3cb4b0328c9f7717f04a64d	same
+relocs	2	2	same
+  reloc	+11	type 20	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+  reloc	+22	type 20	?FastCompare@CCharString@@QBE_NABV1@@Z
+IDENTICAL

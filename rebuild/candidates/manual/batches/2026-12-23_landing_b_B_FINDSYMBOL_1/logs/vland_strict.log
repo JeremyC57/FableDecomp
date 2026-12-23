@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00490be0   RELOCATION_MATCH PASS   GetGraphicFromEmbeddedTag
+
+WINS: 1
+  00490be0 RELOCATION_MATCH CSubtitleRenderer::?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z
+addr       parity           behav  name
+006fa4e0   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  006fa4e0 RELOCATION_MATCH NAnimationEvents::CManager::?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z
+addr       parity           behav  name
+009e5170   RELOCATION_MATCH PASS   FindSymbol
+
+WINS: 1
+  009e5170 RELOCATION_MATCH CSymbolMap::?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
