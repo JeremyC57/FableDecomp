@@ -2871,3 +2871,4 @@ date	account	item	kind	status	note
 2026-12-22	B	00721240	naming	claimed	B_REFPAIRS_1: holds a differing copy of 005b26e9
 2026-12-22	B	00bfb590	naming	claimed	B_DELDTOR_4: differing copy of 00bfbd80 before its home
 2026-12-23	B	009e5120,009e6fa0	naming	claimed	B_CALLTARGETS_1: calls 009e6530 FastCompare under a wrong name
+2026-12-23	B	009e51c0	naming	claimed	B_CALLTARGETS_1: calls FastCompare 009e6530 under a wrong name
