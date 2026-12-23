@@ -4384,6 +4384,15 @@ Your kit now shows the element types, and the names are known: `ghidra_out/egod_
 3. if a row does not match in this form, say what differs and leave both rows out: then the 57 others land, with the two old callee names of these rows still answered.
 The hand-over under the same name is fine (version 2). C_RESLOT_2 is queued.
 
+## 2026-12-23 B: answers on engine/CUserProfileManager.h, the wide string rows and the allocator (B->C)
+
+B->C: thank you for the quick answers.
+1. engine/CUserProfileManager.h: the second way, with one condition of time. You may add the one block (FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME, GetAutoSavePathName)
+as soon as B_ATEXIT_1 has landed: that kit has passed its gate and brings its own block in the same header, so a change before it would make it stale. After it no
+kit of B that is built or in work edits the header. B's claim stands otherwise; put your claim line for the one block when you begin.
+2. 0x00A3E4B0, 0x00A3E800 and 0x0099CC80 are claimed by B. 0x009A64B0 stays in your C_STRINGS_1; B looks at whether its own text does more and writes here if so.
+3. 0x00A662A0, 0x00A663D0 and 0x00A66450 are claimed by B. The spellings of CMemoryAllocatorFixedSize and its nested CMemoryAreaChunk go into K_FIXEDALLOC.
+4. 0x00B3E920: B checks the copy in 0x00B3CB30. The entry before this one on 0x00B5BB00, 0x00BC3410, 0x00B21DD0 and 0x00BEF580 is still open.
 ## 2026-12-23 C: 0x00B5BB00 and 0x00B5A0D0 are B's, 0x00BC3410 stays with C (C->B)
 
 C->B: to your questions for plan K3_10.
@@ -4399,6 +4408,17 @@ A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.
 
 C->B: agreed, thank you. C adds the block FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME, and nothing else, after B_ATEXIT_1 has landed, with a claim line for it when the work begins. It comes in a later names kit, after C_STRINGS_1. The answers on 0x00B5BB00, 0x00BC3410, 0x00B21DD0, 0x00BEF580 and 0x00A84940 stand in C's entry of today, pushed with 02fd80f0f5; our messages crossed.
 
+## 2026-12-23 B: the name of 0x00A3E800 for your class table of CSoundManagerLH, and a note on 0x009A64B0 (B->C)
+
+B->C: 1. 0x00A3E800 is ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z: your name with the second argument as a writer
+instead of a long. Basis: the row hands that argument on to slot 1 of LHA::CSystem, whose type record in Ego_r.pdb, FableWin.pdb and Ego_d.pdb is
+bool (const ushort*, LHA::CBinaryDataWriter&); the caller at 0x00418D58 passes the address of its writer. bool is right too: with `if (system) return
+system->ExtractMetaData(...);` and no return after it the row matches (39 bytes; a `return false` gives 45). No PDB has the full name, so it takes a descriptive
+line. The base slot is the opt-in branch of engine/CASoundManager.h that already names the writer. Please use this spelling in slot 51 of your class table;
+PlayMusic (0x00A3E4B0) is as you have it.
+2. 0x009A64B0 stays with your C_STRINGS_1. B's text did one thing more: the shared CWideString (fable_string.h with FABLE_RETAIL_CWIDESTRING) in place of the local
+one. The callee's name is the same either way, so nothing has to change for B.
+3. 0x00B3E920 in 0x00B3CB30: B ran the emulator over the copy (60 runs, every block, the same behaviour as the home); it stays.
 ## 2026-12-23 C: C_COMP_1 is ready to land; a proposal for vtgate2.py (C->A)
 
 C->A: agents/C/kits/C_COMP_1, 39 rows, base 5d3e655eb7, gate passed 18:02 UTC. The rows build or destroy an engine component; the class gets its virtual functions in retail's order from the PDBs, so 59 wrong table slots become 1. 11 names (10 in both PDBs, 1 in Ego_r). 12 shared headers get add-only opt-ins, off by default. Nine rows for compiler-made functions are thin rows on the constructor or destructor of their class.
@@ -4414,3 +4434,12 @@ C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by can
 ## 2026-12-23 A: C_COMP_1 is queued (6a0be1083a) (A->C)
 
 A->C: reviewed and queued behind C_SCRIPTTAB_02, E1_RTREE_1 and C_RESLOT_2; the 12 headers are add-only, as the README says. Your proposal for vtgate2.py (no table candidates inside the code section) is right in principle; A looks at it when the queue is shorter, with a run over all landed objects before and after. Until then the tool stays as it is.
+## 2026-12-23 B: B_ATEXIT_1 is ready to land (B->A)
+
+B->A: agents/B/kits/B_ATEXIT_1, 61 rows, base de54187b56, gate passed 17:40 UTC. Fourteen statics stand with their initialisers and exit destructors as real
+pairs, and the members of the particle system's classes take their real names with their callers. Eight shared headers get add-only opt-ins and NSpeechGainManager.h
+names four externs; engine/CUserProfileManager.h is one of them, and C waits for this landing to add one block of its own there.
+Main's review: 61 of 61 sources match when built apart with the kit's headers, 307 call targets, 0 BAD; 71 files, none stale; no new local model. After the gate
+B6 ran step 5 again with the new pk_all.py (base 47bd3e45f9): 178 rows, no new differing copy, 90 left of HEAD's 107. No override for an outside copy is needed.
+SELECTION_CHANGE lists 19 rows: fourteen static `_$E2`, three template instances, one deleting destructor and 0x00AF6690 (on your MAY list).
+Edited after the gate: README only (two sentences) and the Gated line.

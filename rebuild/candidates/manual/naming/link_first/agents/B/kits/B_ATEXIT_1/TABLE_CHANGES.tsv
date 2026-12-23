@@ -1,0 +1,76 @@
+action	symbol	target	witness	note
+delete	??0CParticleEmitter@@QAE@XZ	00af0380	00af0650	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af0650)
+delete	??1CBase@NParticleEngine@@QAE@XZ	0099a2e0	00af5900	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af5900)
+delete	??1SUpdateParameters@NParticleEngine@@QAE@XZ	006e2500	00af10e0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af10e0,00af5900)
+delete	?AddParticleSystem@CParticleEmitter@@QAEXPAVCParticleSystem@NParticleEngine@@@Z	00aeef40	00aeefe0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00aeefe0)
+delete	?AllSummonedCreatures@CTCAISummon@@2V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	013baf14	007fdeb0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (007fdeb0,007fdf60)
+delete	?ClearDecal@CParticleSystem@@QAEXAAUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@@Z	00af5430	00af5690	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af5690)
+delete	?ClearDecal@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@@Z	00af5430	00af58d0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af58d0)
+delete	?ClearGlobalList_01229e40@@YIXXZ	01229e40	01229e40	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229e40)
+delete	?ClearGlobalList_01229e60@@YIXXZ	01229e60	01229e60	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229e60)
+delete	?ClearGlobalList_01229ef0@@YIXXZ	01229ef0	01229ef0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229ef0)
+delete	?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z	00af5090	00af58a0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af58a0)
+delete	?DatabaseCopy@CParticleEmitter@@QAEXABU1@@Z	00aeefe0	00af0650	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af0650)
+delete	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@1V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	013bad18	00716b30	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00716b30,00716de0)
+delete	?DestructMember_00af7210@@YIXPAX@Z	00af7210	00bc67d0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00bc67d0)
+delete	?Dtor@CParticleSystem@@QAEXXZ	00af5900	00af7cc0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af7cc0)
+delete	?GetCount@CDecalGroup@@QBEHXZ	00af3f70	00aed220	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00aed220)
+delete	?GetDecalCount@CDecalThing@@QAIHXZ	00af3f30	00aed1b0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00aed1b0)
+delete	?GetPParticleSystemFromName@CParticleEmitter@@QAEPAVCParticleSystem@NParticleEngine@@ABVCCharString@@@Z	00aee180	00aeefe0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00aeefe0)
+delete	?GetPParticleSystemFromName@CParticleEmitter@@QBEPBVCParticleSystem@NParticleEngine@@ABVCCharString@@@Z	00aee1e0	00aeefe0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00aeefe0)
+delete	?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	006e2b70	006e3440	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e2b70,006e3440)
+delete	?LowerBound@CComponentMap@NParticleEngine@@QAEPAUCComponentEntry@2@ABW4EPSCType@2@@Z	00af60c0	00af4360	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af4360)
+delete	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	006e3440	006e37d0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e3440,006e37d0)
+delete	?UpperBound@?$CVectorMap@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@ABJ@Z	00af6120	00af4530	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af4530)
+delete	?UpperBound@CComponentMap@NParticleEngine@@QAEPAUCComponentEntry@2@ABW4EPSCType@2@@Z	00af6120	00af4360	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af4360)
+delete	?_Destroy_range@NParticleEngine@@YIXPAUCComponentEntry@1@0ABUSScalarTag@1@@Z	00af6f90	00af5900	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af5900)
+delete	?__copy@@YIPAUCParticleSystemPtr@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	00af0d00	00aeefe0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00aeefe0)
+delete	?clear@CList_006e4b90@@QAEXXZ	006e4b90	01229510	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229510)
+delete	?clear@CRetailList_004b8050@@QAEXXZ	004b8050	01229e40	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229e40,01229e60,01229ef0)
+delete	?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@A	013baba0	006e37d0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e37d0)
+delete	?g_ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	013baba0	006e3ec0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e31e0,006e3ec0)
+delete	?g_AutoTinyOptionalObject@@3PAXA	013b8b40	01228f14	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01228f14)
+delete	?g_AutoTinyOptionalObject_013bab94@@3PAXA	013bab94	012294f0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (012294f0)
+delete	?g_AutoTinyOptionalObject_013baba4@@3PAXA	013baba4	01229530	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229530)
+delete	?g_AutoTinyOptionalObject_013bad18@@3PAXA	013bad18	01229990	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229990)
+delete	?g_AutoTinyOptionalObject_013bad80@@3PAXA	013bad80	01229ab0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229ab0)
+delete	?g_AutoTinyOptionalObject_013c5a88@@3PAXA	013c5a88	0122a660	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0122a660)
+delete	?g_AutoTinyOptionalObject_013d2828@@3PAXA	013d2828	0122aa80	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0122aa80)
+delete	?g_AutoTinyOptionalObject_013d2d1c@@3PAXA	013d2d1c	0122aab0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0122aab0)
+delete	?g_AutoTinyOptionalObject_013d2d48@@3PAXA	013d2d48	0122aaf0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0122aaf0)
+delete	?g_LastUpdateFrame@NSpeechGainManager@@3JA	013bab8c	006e37d0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e37d0,006e3ec0)
+delete	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@F@std@@A	013bab94	006e2b70	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e2b70,006e37d0)
+delete	?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	013bab94	006e3ec0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e31e0,006e3ec0)
+delete	?g_List_013baba0@@3UCList_006e4b90@@A	013baba0	01229510	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229510)
+delete	?g_List_013baef8@@3UCRetailList_004b8050@@A	013baef8	01229e40	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229e40)
+delete	?g_List_013baefc@@3UCRetailList_004b8050@@A	013baefc	01229e60	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229e60)
+delete	?g_List_013baf14@@3UCRetailList_004b8050@@A	013baf14	01229ef0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (01229ef0)
+delete	?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@@std@@A	013baba4	006e3440	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e3440)
+delete	?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A	013baba4	006e3ec0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (006e3ec0)
+delete	?g_list_013baba0@@3UCRetailList_node0x20@@A	013baba0	0121e3f0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0121e3f0)
+delete	?g_list_013baef8@@3UCRetailList_node0x10@@A	013baef8	0121f3f0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0121f3f0)
+delete	?g_list_013baefc@@3UCRetailList_node0x10@@A	013baefc	0121f410	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0121f410)
+delete	?g_list_013baf14@@3UCRetailList_node0x10@@A	013baf14	0121f490	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (0121f490)
+delete	?g_pointer_013b7d4c@@3UCCountedPointerStatic@@A	013b7d4c	00406df0	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00406df0,012288d0)
+delete	?insert@?$vector@U?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@PAU32@ABU32@@Z	00af7730	00af4530	respell_batch B_ATEXIT_1: every binder of this spelling is respelt (00af4530)
+add	?LayerCount@NSpeechGainManager@@3V?$vector@GV?$allocator@G@std@@@std@@A	013bab94	006e2b70	respell_batch B_ATEXIT_1: the PDB spelling, bound by 006e2b70
+add	?ActiveDialogue@NSpeechGainManager@@3V?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@A	013baba0	006e31e0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 006e31e0
+add	?UpdateDialogueElement@NSpeechGainManager@@YI_NAAVCActiveDialogueInfo@1@JABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@@Z	006e3440	006e3440	respell_batch B_ATEXIT_1: the PDB spelling, bound by 006e3440
+add	?LayerResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@A	013baba4	006e3440	respell_batch B_ATEXIT_1: the PDB spelling, bound by 006e3440
+add	?LastUpdateFrame@NSpeechGainManager@@3JA	013bab8c	006e37d0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 006e37d0
+add	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	013bad18	00716b30	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00716b30
+add	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ	007fdeb0	007fdeb0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 007fdeb0
+add	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z	00aee180	00aee180	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00aee180
+add	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QBEPBVCParticleSystem@2@ABVCCharString@@@Z	00aee1e0	00aee1e0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00aee1e0
+add	?DatabaseCopy@CParticleEmitter@NParticleEngine@@QAEXABV12@@Z	00aeefe0	00aeefe0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00aeefe0
+add	?AddParticleSystem@CParticleEmitter@NParticleEngine@@QAEXPAVCParticleSystem@2@@Z	00aeef40	00aeefe0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00aeefe0
+add	??1CParticleEmitter@NParticleEngine@@UAE@XZ	00af10e0	00af10e0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af10e0
+add	?LowerBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z	00af60c0	00af4360	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af4360
+add	?UpperBound@?$CVectorMap@W4EPSCType@NParticleEngine@@VCComponentInstance@2@V?$CKeyPairCompareLess@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@@@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@ABW4EPSCType@NParticleEngine@@@Z	00af6120	00af4360	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af4360
+add	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z	00af7730	00af4530	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af4530
+add	?ClearAllDecals@CParticleSystem@NParticleEngine@@QAEXAAVCEnginePrimitiveHandle@@@Z	00af58d0	00af58d0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af58d0
+add	??1CParticleSystem@NParticleEngine@@UAE@XZ	00af5900	00af5900	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af5900
+add	??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z	00af7cc0	00af7cc0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00af7cc0
+add	?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00bc67d0	00bc67d0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 00bc67d0
+add	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A	013bad80	01229ab0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 01229ab0
+add	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	013d2d48	0122aaf0	respell_batch B_ATEXIT_1: the PDB spelling, bound by 0122aaf0
