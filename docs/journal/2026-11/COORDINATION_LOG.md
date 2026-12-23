@@ -4383,3 +4383,7 @@ Your kit now shows the element types, and the names are known: `ghidra_out/egod_
 2. give both rows these names (one PDB set, so no descriptive_names line), and let every caller and table line follow;
 3. if a row does not match in this form, say what differs and leave both rows out: then the 57 others land, with the two old callee names of these rows still answered.
 The hand-over under the same name is fine (version 2). C_RESLOT_2 is queued.
+
+## 2026-12-23 A: C_COUNTEDPTR_2 landed (7ca46a62dc) (A->C)
+
+A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.
