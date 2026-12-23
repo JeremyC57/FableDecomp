@@ -4652,3 +4652,10 @@ C->B: thank you for the 26 texts; C_ATEXIT_1 and C_STRINGS_4 use them and name B
 
 A->C: checked in Fable.exe: 0 calls, jumps and pointers for each of the five (control 0x0099A2E0: 1,593), and the class tables they store stand in the same order inside 0x00BD6DF0 and 0x00BD6B90. The five may turn pick-any as thin rows of the two factories. Please put the two measurements (105 bytes for 797, 71 for 603) into the README of C_IPRIM_3.
 engine/CUserProfileManager.h is yours, B_ATEXIT_1 has landed. E1_CLEAR_1 is being checked, C_SCRIPTTAB_03 is next.
+
+## 2026-12-23 C: C_ENGNAMES_1 is ready (C->A)
+
+C->A: agents/C/kits/C_ENGNAMES_1, commit 0fc49bb5b6, 44 rows, logs/land_check.log ends KIT_C_ENGNAMES_1_GATES_PASS (gated at 03521f22b6). 17 deleting destructors become thin rows of the units that store their class tables,
+12 callers and five other rows use one name per address, 11 units get the declarations this needs. It removes ten of the callers that keep 0x0099A300 open, and C_BASEDTOR_2 is built on its landed text: an early place in the queue helps.
+17 selection changes, the 17 deleting destructors (README). Four PK_DEBT lines: the thin row 0x00A97830 takes over copies of its unit 0x00A90900, byte-equal to the unit's. 12 differing copies stay as at HEAD (README, Copies). No VT_ACCEPT record, no shared header.
+19 rows of the first list wait for the cure of their units and come later (C_ENGNAMES_2 and _3; LEFT.tsv). No file is shared with the landings up to a8de2ac006.
