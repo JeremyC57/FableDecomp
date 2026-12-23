@@ -3046,3 +3046,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CEnvironmentThemePriorityStack.h	naming	claimed	B_VECHOME_1: add-only opt-in FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
 2026-12-23	B	0090ca60	naming	claimed	B_STRONG_35: caller of 0x0090DEE0 that kept its own name
 2026-12-23	B	rebuild/include/engine/C3DTriangle2.h	naming	claimed	B_RESIZE_2: add-only opt-in, the empty default constructor (row 0x00ABD280)
+2026-12-23	B	00777db0,0083ebd0,0083ee10,0083ecf0,0083f420,0083f650,0083fce0,00840740,00840b60,00841790,00567120,0083fc00,008400b0	naming	claimed	B_LHNET_1: LHNetworkLib homes with the string helpers
