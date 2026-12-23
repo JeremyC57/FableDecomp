@@ -9547,7 +9547,7 @@ address	symbol	status	leaf_given
 0073d720	?__unguarded_insertion_sort_aux@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@00V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	MATCH	__unguarded_insertion_sort_aux
 0073d7a0	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z	RELOCATION_MATCH	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z
 0073d7c0	?_Adjust_heap@FableHeap_0073d7c0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
-0073d860	??1CModeStandBase@@QAE@XZ	RELOCATION_MATCH	??1CModeStandBase
+0073d860	??1CModeStandBase@@UAE@XZ	RELOCATION_MATCH	??1CModeStandBase@@UAE@XZ
 0073d9a0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	MATCH	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ
 0073da30	?CModeOutOfActionBase_scalar_deleting_destructor@@YIPAXPAUCModeOutOfActionBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073da50	?Count@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEJABK@Z	RELOCATION_MATCH	?Count@
