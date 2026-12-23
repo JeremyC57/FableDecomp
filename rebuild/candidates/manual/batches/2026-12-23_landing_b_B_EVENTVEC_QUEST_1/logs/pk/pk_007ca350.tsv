@@ -1,0 +1,7 @@
+# leaf ?push_back@?$CArray@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@@QAEXABV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?push_back@?$vector@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z

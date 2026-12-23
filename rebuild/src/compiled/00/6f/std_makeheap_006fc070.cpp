@@ -1,5 +1,5 @@
 // std::__make_heap(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess comp, SKeyedEvents*, long*) -- SGI/STLport make_heap
-// Leaf: __make_heap
+// Leaf: ?__make_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0UCKeyPairCompareLess@@0PAJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FC070, 114 bytes, `ret 0xc` (/Gr).
 // Label correction: catalog "std_heapify_BuildHeap" -> std::__make_heap (SGI form).
 // Callees: CSmallVector::Copy 0x006FB5C0, __adjust_heap 0x006FBD60.
@@ -12,7 +12,9 @@ namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
 template<class T, int N> class CSmallVector { public:
     T* Start;                                   // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     CSmallVector& operator=(const CSmallVector& other)
     {

@@ -1,5 +1,5 @@
 // std::_Sort_heap(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess pred) -- Dinkumware _Sort_heap over (unsigned long key, CSmallVector<NAnimationEvents::CEvent,32>) pairs: pop the root to the back until one element remains
-// Leaf: _Sort_heap
+// Leaf: ?_Sort_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0UCKeyPairCompareLess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006FCB90, length 238 bytes (+ int3 padding), `ret 4`.
 // Identity: catalog `_Sort_heap<pair<unsigned long,CSmallVector<NAnimationEvents::CEvent,32>>*,CKeyPairCompareLess<...>>`,
 // consistent with the bytes: the callees are the landed `_Adjust_heap` @ 0x006FBD60 and CSmallVector<CEvent,32>::Copy
@@ -20,7 +20,9 @@ namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
 template<class T, int N> class CSmallVector { public:
     T* Start;                                   // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     CSmallVector& operator=(const CSmallVector& other)
     {

@@ -1,4 +1,5 @@
 // CTCFollowed::RemoveAllFollowers() -- empty the follower and AI-follower lists and refresh the player GUI
+// Leaf: ?RemoveAllFollowers@CTCFollowed@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -11,12 +12,13 @@
 // (PDB 12 bytes), so AIFollowers sits at +0x10.
 // Shape: two out-of-line clears on member addresses (`lea ecx,[esi+0Ch]`, `lea ecx,[esi+10h]`), then the global loaded
 // into ecx BEFORE the `push 0` (the call cannot be a tail jump: it pops an argument this function does not have).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "engine/CTCBase.h"
-
-struct CFollowerList {                           // retail std::list<CIntelligentPointer<CThing>>: one sentinel pointer
-    void* head;
-    void clear();                                // 0x004B8050
-};
+class CThing;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 
 struct CAIFollowerList {                         // retail std::list<CIntelligentPointer<CThingAICreature>>
     void* head;
@@ -34,7 +36,7 @@ class CPlayerGui { public:
 };
 
 class CTCFollowed : public CTCBase { public:
-    CFollowerList   Followers;                   // +0x0c
+    std::list<CIntelligentPointer<CThing> > Followers;                   // +0x0c
     CAIFollowerList AIFollowers;                 // +0x10
     void RemoveAllFollowers();
 };

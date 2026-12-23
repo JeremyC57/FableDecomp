@@ -1,0 +1,34 @@
+orphan check: 29 symbols to census (--symbols)
+orphan check: operator ??RCThingFilter_HasInstantiationName@@QBE_NABVCThing@@@Z: 3 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 35787 landed candidate objects
+orphan check: preprocessor cache 36509 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35786 hits (722 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$__copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$__copy@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@V?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@@0@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__copy_backward@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU__false_type@0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$__destroy_aux@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find@PAPBVCRegion@@PBV1@@std@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_fill_n@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@IU12@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@IABU10@ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CObservable@NUISystem@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??RCThingFilter_HasInstantiationName@@QBE_NABVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Allocate@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXKABVCEvent@NAnimationEvents@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?DeallocateMemory@?$CArray@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateUnusedMemory@?$CArray@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?DebugGetAllProngVectors@CCombatRing@CDefendingCombatantInfo@@QBEXAAV?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetVisibleEmitterNames@CParticleEmitterManager@NParticleEngine@@QBEJAAV?$CArray@VCCharString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXABKABV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@ABU32@ABU__false_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@_N@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ: 41 landed objects define or reference it, 41 not cleared
+  ?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?push_back@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXABU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@@Z: 0 landed objects define or reference it, 0 not cleared

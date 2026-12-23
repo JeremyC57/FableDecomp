@@ -1,5 +1,5 @@
 // std::__partial_sort(SKeyedEvents* first, SKeyedEvents* middle, SKeyedEvents* last, SKeyedEvents*, CKeyPairCompareLess comp)
-// Leaf: __partial_sort
+// Leaf: ?__partial_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@000UCKeyPairCompareLess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FCEA0, 111 bytes, `ret 0xc` (/Gr).
 // Label correction: catalog "AnimEventMap_MakeHeapSort" -> std::__partial_sort (SGI form) of the keyed event vector.
 // Callees: __make_heap 0x006FC070, CSmallVector::Copy 0x006FB5C0, __pop_heap 0x006FBFD0, sort_heap 0x006FCB90.
@@ -12,7 +12,9 @@ namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
 template<class T, int N> class CSmallVector { public:
     T* Start;                                   // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     CSmallVector& operator=(const CSmallVector& other)
     {

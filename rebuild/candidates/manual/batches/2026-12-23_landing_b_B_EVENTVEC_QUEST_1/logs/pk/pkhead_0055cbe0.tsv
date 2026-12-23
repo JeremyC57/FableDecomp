@@ -1,0 +1,26 @@
+# leaf ?SetOwnedEvent@CObservable@NUISystem@@UAEXPAVCObserver@2@W4EEvent@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_iterator@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0_List_iterator@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_List_iterator@std@@QBEAAPAVCObserver@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E_List_iterator@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_List_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_const_iterator@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@list@std@@QAE?AU_List_iterator@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@list@std@@QAE?AU_List_iterator@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@list@std@@QBE?AU_List_const_iterator@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@list@std@@QBE?AU_List_const_iterator@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@U_List_node@std@@@std@@QAE@ABU?$allocator@U_List_node@std@@@1@PAU_List_node@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U_List_node@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U_List_node@std@@@std@@QAEPAU_List_node@2@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U_List_node@std@@@std@@QAEXPAU_List_node@2@I@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0_List_base@std@@QAE@ABU?$allocator@U_List_node@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@_List_base@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@list@std@@QBE?AU?$allocator@U_List_node@std@@@2@XZ
+NEQ	NEQ	0055ce90	a	pickany	69	66	y	y	?_M_insert_dispatch@list@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?insert@list@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1_List_base@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0list@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1list@std@@QAE@XZ

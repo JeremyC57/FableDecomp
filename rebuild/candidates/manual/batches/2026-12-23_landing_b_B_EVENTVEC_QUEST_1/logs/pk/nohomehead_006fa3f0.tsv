@@ -1,0 +1,9 @@
+??0EventPair@NAnimationEvents@@QAE@KABUEventVector@1@@Z
+??0EventVector@NAnimationEvents@@QAE@ABU01@@Z
+??0EventVector@NAnimationEvents@@QAE@KABVCEvent@1@@Z
+??1EventPair@NAnimationEvents@@QAE@XZ
+??1EventVector@NAnimationEvents@@QAE@XZ
+?Find@EventMap@NAnimationEvents@@QAEPAUEventPair@2@ABK@Z
+?Insert@EventMap@NAnimationEvents@@QAEXKABUEventVector@2@@Z
+?Sort@EventMap@NAnimationEvents@@QAEXXZ
+?push_back@EventVector@NAnimationEvents@@QAEXABVCEvent@2@@Z

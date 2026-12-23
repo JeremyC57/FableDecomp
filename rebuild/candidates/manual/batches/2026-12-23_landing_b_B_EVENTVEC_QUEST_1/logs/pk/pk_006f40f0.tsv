@@ -1,0 +1,12 @@
+# leaf ??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCProng@CDefendingCombatantInfo@@V12@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CCombatRing@CDefendingCombatantInfo@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$_Construct@VCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@ABV12@@Z

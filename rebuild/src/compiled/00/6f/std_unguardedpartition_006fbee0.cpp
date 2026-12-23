@@ -1,5 +1,5 @@
 // std::__unguarded_partition(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents pivot, CKeyPairCompareLess comp)
-// Leaf: __unguarded_partition
+// Leaf: ?__unguarded_partition@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@PAU1@0U1@UCKeyPairCompareLess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FBEE0, 190 bytes, `ret 0x10` (/Gr: first, last in ecx/edx; pivot by value).
 // Label correction: catalog "std_quicksort_Partition" -> std::__unguarded_partition of the keyed event vector.
 // Callees: CSmallVector::Copy 0x006FB5C0 (assignments), operator delete[] 0x00BFEB1C (temporaries' destructors).
@@ -13,7 +13,9 @@ namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
 template<class T, int N> class CSmallVector { public:
     T* Start;                                   // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     CSmallVector& operator=(const CSmallVector& other)
     {

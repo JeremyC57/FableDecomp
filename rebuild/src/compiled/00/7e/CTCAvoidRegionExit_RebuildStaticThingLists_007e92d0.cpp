@@ -15,11 +15,13 @@
 // +0xc; the second call's leaf-type filter reuses the +0 slot). VC evaluates the InMap arguments right to left, so the
 // current-map chain (kept in edi) is fetched before the plain world-map fetch, and the search-tools fetch comes last.
 class CThing;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
 
-struct CThingList {                         // std::list<CIntelligentPointer<CThing>> (STLport: one node pointer)
-    void* m_node;
-    void clear();                           // 0x004B8050
-};
+struct CThingList : std::list<CIntelligentPointer<CThing> > { };   // STLport: one node pointer; clear 0x004B8050
 
 class CWorldMap { public:
     long GetLoadedRegion() const;             // 0x004FB150 (`mov eax,[ecx+9Ch]`)

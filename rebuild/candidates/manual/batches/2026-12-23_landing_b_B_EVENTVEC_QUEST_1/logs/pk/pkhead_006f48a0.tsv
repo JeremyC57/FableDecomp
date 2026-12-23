@@ -1,0 +1,8 @@
+# leaf ??1CDefendingCombatantInfo@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SNonscalarPtrIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CCombatRingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CAttackerTree@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CCombatWheel@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	006ef460	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCAttackPatternDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyDefendingCombatantInfo@@YAXPAVCDefendingCombatantInfo@@@Z

@@ -20,7 +20,7 @@ template <class T, long N> class CSmallVector {
 public:
     CSmallVector() : Start(0), Size(0) { }
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
-#ifdef FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+#if defined(FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE) || defined(FABLE_RETAIL_CSMALLVECTOR_PUSH_BACK)
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
 #else
     CSmallVector(const CSmallVector&);
@@ -30,6 +30,17 @@ public:
 protected:
     void Copy(const CSmallVector& other);
 #endif
+public:
+#endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_PUSH_BACK
+    // Opt-in (row 0x006FA3F0 NAnimationEvents::CManager::AddEventToAnim; with FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29): the
+    // (n, value) constructor and push_back, expanded there around the out-of-line Allocate 0x006FAFE0 and resize 0x006FADE0.
+    // FableWin.pdb ?push_back@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXABVCEvent@NAnimationEvents@@@Z (home 0x006FAEC0).
+    CSmallVector(unsigned long n, const T& value) : Start(0), Size(0) { Allocate(n, value); }
+    void resize(long n, const T& fill);
+    void push_back(const T& value) { resize(Size + 1, T()); Start[Size - 1] = value; }
+protected:
+    void Allocate(unsigned long n, const T& value);
 public:
 #endif
     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }

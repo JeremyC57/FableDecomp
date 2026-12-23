@@ -18,69 +18,14 @@
 //   pushed before x): VC7.1 does that only when _M_insert_overflow has a same-TU noinline body that reads x and leaves
 //   the tag unnamed (the 0x007B4F20 recipe).
 // Leaf: ?push_back@?$CArray@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@@QAEXABV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class CDefPointeeBase {                                     // counted def object: vptr, reference count at +4
-public:
-    virtual void v00();
-    virtual void Destroy();                                 // slot 1
-    long RefCount;                                          // +0x04
-};
-
-class CDefClassBase : public CDefPointeeBase { };
-class CCreatureGenerationFamilyDef : public CDefClassBase { };
-
-template <class T> class CDefPointer {
-public:
-    CDefPointeeBase* Object;
-    CDefPointer(const CDefPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->RefCount;
-    }
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-};
-
-template <class T, class _Alloc = allocator<T> > class vector {
-public:
-    typedef T value_type;
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    __declspec(noinline) void _M_insert_overflow(T* __position, const T& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x007CA250
-};
-
-// Same-TU stand-in for the out-of-line growth path (only the target row is graded): it reads the value through
-// its reference and never touches the empty tag.
-template <class T, class _Alloc>
-void vector<T, _Alloc>::_M_insert_overflow(T* __position, const T& __x, const __false_type&, unsigned int __fill_len, bool __atend)
-{
-    if (__x.Object == 0 && __atend)
-        this->_M_finish = __position + __fill_len;
-}
-}
-
-template <class T> class CArray : public std::vector<T> {
-public:
-    void push_back(const T& __x);
-};
-
-template <class T> void CArray<T>::push_back(const T& __x)
-{
-    if (this->_M_finish != this->_M_end_of_storage) {
-        std::_Construct(this->_M_finish, __x);
-        ++this->_M_finish;
-    }
-    else
-        this->_M_insert_overflow(this->_M_finish, __x, std::__false_type(), 1UL, true);
-}
-
+// Model (2026-12-23): the local stand-ins replaced by stlport/fable_containers.h, engine/CDefPointer.h and engine/CArray.h.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+#include "engine/CArray.h"
+class CCreatureGenerationFamilyDef;
 template void CArray<CDefPointer<const CCreatureGenerationFamilyDef> >::push_back(const CDefPointer<const CCreatureGenerationFamilyDef>&);

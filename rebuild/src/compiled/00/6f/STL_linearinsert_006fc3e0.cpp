@@ -1,5 +1,5 @@
 // std::__linear_insert(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents val, CKeyPairCompareLess comp) -- STLport insertion step over the keyed animation-event vector: shift [first, last) up one and put val first when it sorts before *first, else the unguarded insert from last
-// Leaf: ??$__linear_insert@
+// Leaf: ??$__linear_insert@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0U10@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
 // Grade: RELOCATION_MATCH (agent902, 4th grade of this pass) -- the real STLport 4.6 template (namespace std, `if (comp(val, *first)) { copy_backward(first, last, last + 1); *first = val; } else __unguarded_linear_insert(last, val, comp);`, pair with its user ctors, copy_backward -> __copy_backward_ptrs forceinline) plus a same-TU noinline CSmallVector::Copy body (chunk-422 recipe: Copy receives &val.second, and a visible body that never keeps it leaves val uncaptured, so val.first stays in ebx across the __copy_backward call).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FC3E0, 137 bytes, `ret 0x10` (/Gr: first, last in ecx/edx; val by value; comp).
 // Label correction: catalog "Vector_Erase_WithMove" -> std::__linear_insert of the keyed event vector (called from
@@ -12,13 +12,15 @@
 void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22
 void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C
 
-namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }   // 8 bytes (Ego_r.pdb: Index bits + Time)
+namespace NAnimationEvents { class CEvent { public: unsigned long Index : 30; unsigned long ExternallyImported : 1; unsigned long StopEvent : 1; float Time; CEvent() { } }; }   // 8 bytes (Ego_r.pdb: Index bits + Time)
 
 template <class T, int N> class CSmallVector {
 public:
     T*  Start;                                  // +0x00
     int Size;                                   // +0x04
+protected:
     void Copy(const CSmallVector& other);       // 0x006FB5C0
+public:
     CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
     CSmallVector& operator=(const CSmallVector& other)
     {
@@ -32,6 +34,12 @@ public:
         Start = 0;
         Size = 0;
     }
+    void Allocate(unsigned long n)
+    {
+        Clear();
+        Start = new T[n];
+        Size = n;
+    }
     ~CSmallVector() { Clear(); }
 };
 #pragma auto_inline(off)
@@ -39,10 +47,8 @@ public:
 // caller passes by reference stays uncaptured (chunk-422 recipe).
 template <class T, int N> __declspec(noinline) void CSmallVector<T, N>::Copy(const CSmallVector& other)
 {
-    Clear();
-    Start = new T[other.Size];
-    Size = other.Size;
-    for (unsigned long i = 0; i < (unsigned long)other.Size; ++i)
+    Allocate(other.Size);
+    for (unsigned long i = 0; i < other.Size; ++i)
         Start[i] = other.Start[i];
 }
 #pragma auto_inline(on)

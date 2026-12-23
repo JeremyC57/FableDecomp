@@ -15,6 +15,8 @@
 // null tests share the zero register with the later clears; the targeted lookup is the unchecked `T* tc; GetInterface(&tc, 9);`
 // (the absent path reads the never-written local, as the landed 0x00898410).
 // Name fix (agentNF6 2026-11-10): CTCBoss::GetBossPhase 0x007AED10 is ?GetBossPhase@CTCBoss@@QBEJXZ (Ego_r.pdb / FableWin.pdb), was GetCurrentPhase / non-const.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "fable_compiler.h"
 class CTCBase;
 
@@ -96,9 +98,11 @@ class CTCBoss { public:
 
 struct SListNode { SListNode* next; SListNode* prev; };
 
-struct CThingPointerList {                               // VC6-style std::list<CIntelligentPointer<CThing> >: the head node only
-    SListNode* m_head;
-    void clear();                                        // 0x004B8050
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+struct CThingPointerList : std::list<CIntelligentPointer<CThing> > {                               // VC6-style std::list<CIntelligentPointer<CThing> >: the head node only
+    SListNode* Head() const { return (SListNode*)_M_node._M_data; }
 };
 
 typedef long EKrakenBossPhase;
@@ -135,7 +139,7 @@ void CTCKraken::OnInitialActivate()
     }
     GetCentreMarker();
     ExplosionList.clear();
-    AttackingTentacleIterator = Tentacles.m_head;
+    AttackingTentacleIterator = Tentacles.Head();
     KillBeamCounter = 0;
     TentacleReadyToStrike = false;
     ReturnHeadToWater = false;

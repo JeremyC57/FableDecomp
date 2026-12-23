@@ -1,0 +1,16 @@
+address	name	evidence
+006fb830	std::__copy_backward<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >*>	called by __pop_heap 0x006FBFD0, __linear_insert 0x006FC3E0 and _M_fill_insert 0x006FC7A0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+006fbc50	std::__copy<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >*>	called by erase and _M_range_insert of the same vector (STLport 4.6 name; both PDBs are Dinkumware builds)
+006fc6a0	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >::_M_insert_overflow	the growth of the same vector (STLport 4.6 name; both PDBs are Dinkumware builds)
+006fc2d0	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >::reserve	Ego_r.pdb / FableWin.pdb
+006fc620	CArray<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >::DeallocateMemory	Ego_r.pdb / FableWin.pdb
+006fcd90	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >::push_back	calls _M_insert_overflow 0x006FC6A0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+006fcf40	CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >::Insert	FableWin.pdb; calls push_back 0x006FCD90
+006f44e0	std::__destroy_aux<CDefendingCombatantInfo::CCombatRing*>	called by ~CDefendingCombatantInfo 0x006F48A0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+006eb8a0	CDefendingCombatantInfo::CCombatRing::DebugGetAllProngVectors	Ego_r.pdb / FableWin.pdb
+004b74e0	std::__find<CRegion const* const*>	called by CQuestManager::CActiveQuest::ContainsRegion 0x004AFD80 (STLport 4.6 name; both PDBs are Dinkumware builds)
+004b7550	std::__find<CRegion const**>	called by CQuestManager::CActiveQuest::AddPRegion 0x004B3860 (STLport 4.6 name; both PDBs are Dinkumware builds)
+004b8050	std::_List_base<CIntelligentPointer<CThing> >::clear	called by the thing lists' destructors (STLport 4.6 name; both PDBs are Dinkumware builds)
+0042ac25	std::_List_base<NUISystem::CObserver*>::~_List_base	called by ~CObservable 0x0042BEC0 and SetEvent 0x0055CB10 (STLport 4.6 name; both PDBs are Dinkumware builds)
+0042bec0	NUISystem::CObservable::~CObservable	Ego_r.pdb / FableWin.pdb, compiler-generated; tail target of ~CManager 0x0041E641
+0042a1e3	std::_List_base<NUISystem::CObserver*>::clear	called by ~_List_base 0x0042AC25 (STLport 4.6 name; both PDBs are Dinkumware builds)

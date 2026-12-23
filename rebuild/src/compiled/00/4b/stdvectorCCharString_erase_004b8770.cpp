@@ -1,5 +1,6 @@
 // std::vector<CCharString>::erase(CCharString* position) -- STLport: shift [position+1, finish) down one slot by assignment, destroy the old last element, return position
-// Leaf: erase
+// Leaf: ?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z
+// Name: with the allocator argument, as its landed callers 0x004B3810 0x004B3A20 0x00E245E0 bind it. The shared header's member was tried: 57 v 72 bytes (its copy stays out of line).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B8770, length 72 bytes, `ret 4` (thiscall: position).
 // Callees: CCharString::operator= @ 0x0099EFB0, CCharString destructor @ 0x0099EAE0.
 // Label: the catalog "vector_pop_back_shift" is behavioural; the body is STLport 4.x vector::erase(iterator):
@@ -32,7 +33,8 @@ FABLE_FORCEINLINE T* __copy_ptrs(const T* first, const T* last, T* result, const
     return result;
 }
 
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;
@@ -41,7 +43,7 @@ public:
     T* erase(T* position);
 };
 
-template <class T> T* vector<T>::erase(T* position)
+template <class T, class A> T* vector<T, A>::erase(T* position)
 {
     if (position + 1 != end())
         __copy_ptrs(position + 1, _M_finish, position, __false_type());

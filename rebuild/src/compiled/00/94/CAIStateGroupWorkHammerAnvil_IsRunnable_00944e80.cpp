@@ -24,9 +24,14 @@
 //          C3DVector's operator-/GetLengthSquared are __forceinline (VC out-lines them in this body otherwise); the
 //          LowerBound, list copy ctor and clear get same-TU noinline stand-ins so VC knows neither the key nor the list
 //          escapes (shared key/bestDistance frame word, sentinel kept in ebp across clear() for the free).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_NOINLINE
+#define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
 #include "fable_compiler.h"
 class CTCBase;
-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
 // Naming (NF437, 2026-11-25): the LowerBound split -- the row-local map stand-in CInterfaceMap (?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z) replaced by the shared
 //   CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > typedef of engine/CVectorMap.h that the landed AI rows use (0x00929F10): CThing::Components at +0x44 (0x10 bytes),
 //   so the call binds the established ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...@@QBE spelling at 0x004365B0.
@@ -67,61 +72,9 @@ class CThing { public:
         return false;
     }
 };
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-struct CThingList {                             // retail std::list<CIntelligentPointer<CThing>>: one sentinel pointer
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CIntelligentPointer<CThing> m_value; };
-    SNode* m_pHead;
-    struct _List_iterator_base {
-        SNode* _M_node;
-        _List_iterator_base(SNode* x) : _M_node(x) {}
-        void _M_incr() { _M_node = _M_node->m_pNext; }
-        bool operator==(const _List_iterator_base& y) const { return _M_node == y._M_node; }
-        bool operator!=(const _List_iterator_base& y) const { return _M_node != y._M_node; }
-    };
-    struct iterator : _List_iterator_base {
-        iterator(SNode* x) : _List_iterator_base(x) {}
-        CIntelligentPointer<CThing>& operator*() const { return _M_node->m_value; }
-        iterator& operator++() { _M_incr(); return *this; }
-    };
-    iterator begin() { return iterator(m_pHead->m_pNext); }
-    iterator end() { return iterator(m_pHead); }
-    CThingList(const CThingList& other);        // 0x00618DA0
-    void clear();                               // 0x004B8050
-    ~CThingList() { clear(); free(m_pHead); }
-};
-void* ListCopySink_618DA0(const void* head);
-#pragma auto_inline(off)
-CThingList::CThingList(const CThingList& other)
-{
-    m_pHead = (SNode*)ListCopySink_618DA0(other.m_pHead);
-}
-void CThingList::clear()
-{
-    SNode* node = m_pHead->m_pNext;
-    while (node != m_pHead) {
-        SNode* next = node->m_pNext;
-        free(node);
-        node = next;
-    }
-    m_pHead->m_pNext = m_pHead;
-    m_pHead->m_pPrev = m_pHead;
-}
-#pragma auto_inline(on)
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+typedef std::list<CIntelligentPointer<CThing> > CThingList;   // both PDBs: the element of the CTCThingOwner / village lists
 class CTCThingOwner { public:                          // interface 0x21
     unsigned char _pad[0x0c];
     CThingList ObjectList;                      // +0x0c
@@ -163,14 +116,14 @@ struct CAIStateGroup_WorkHammerAnvil : CAIStateGroup_WorkBase<CAIStateGroupBase>
 bool CAIStateGroup_WorkHammerAnvil::IsRunnable()
 {
     if (IsInWorkHours() && NextFrameHammer <= CWorld::GetFrame()) {
-        CThing* workplace = GetCreature()->PWorkplace.GetPItem();
+        CThing* workplace = (CThing*)GetCreature()->PWorkplace.GetPItem();
         CTCThingOwner* owner;
         if (workplace && workplace->GetInterface(&owner, 0x21)) {
             CThing* best = 0;
             float bestDistance = 0.0f;
             CThingList objects(owner->ObjectList);
             for (CThingList::iterator it = objects.begin(); it != objects.end(); ++it) {
-                CThing* anvil = (*it).GetPItem();
+                CThing* anvil = (CThing*)(*it).GetPItem();
                 CTCUserActionPointBase* point;
                 if (anvil && !(anvil->m_flags91 & 1) && anvil->ThingClass == 5
                     && (unsigned char)(anvil->GetProperties() >> 6) & 1 && anvil->GetInterface(&point, 0x2d)
@@ -184,7 +137,7 @@ bool CAIStateGroup_WorkHammerAnvil::IsRunnable()
                 }
             }
             if (best) {
-                PAnvil.SetPItem(best);
+                PAnvil.SetPItem((CBaseObject*)best);
                 return true;
             }
         }

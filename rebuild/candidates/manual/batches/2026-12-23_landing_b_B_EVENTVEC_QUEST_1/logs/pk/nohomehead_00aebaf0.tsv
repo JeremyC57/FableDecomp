@@ -1,0 +1,9 @@
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+??0SRandomAccessIteratorTag@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJK@Z
+??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@K@Z
+?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEKXZ

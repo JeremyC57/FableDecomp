@@ -66,7 +66,9 @@ private:typedef _Rb_tree<K,K,_Identity<K>,C,A>_Rep_type;_Rep_type _M_t;
 #define CObserver CObserverFields
 #include "engine/CObserver.h"
 #undef CObserver
+extern "C" void*__cdecl malloc(unsigned int);
 namespace std{
+struct __false_type{__false_type(){}};
 struct _List_node_base{_List_node_base*_M_next,*_M_prev;};
 template<class T>struct _List_node:public _List_node_base{T _M_data;};
 struct _List_iterator_base{typedef ptrdiff_t difference_type;typedef bidirectional_iterator_tag iterator_category;_List_node_base*_M_node;_List_iterator_base(_List_node_base*n):_M_node(n){}_List_iterator_base(){}void _M_incr(){_M_node=_M_node->_M_next;}void _M_decr(){_M_node=_M_node->_M_prev;}bool operator==(const _List_iterator_base&x)const{return _M_node==x._M_node;}bool operator!=(const _List_iterator_base&x)const{return _M_node!=x._M_node;}};
@@ -79,26 +81,40 @@ public:typedef typename _Alloc_traits<T,A>::allocator_type allocator_type;alloca
 };
 template<class T,class A=allocator<T> >class list:public _List_base<T,A>{typedef _List_base<T,A>_Base;
 public:typedef T value_type;typedef T*pointer;typedef const T*const_pointer;typedef T&reference;typedef const T&const_reference;typedef _List_node<T>_Node;typedef size_t size_type;typedef ptrdiff_t difference_type;typedef typename _Base::allocator_type allocator_type;typedef _List_iterator<T,_Nonconst_traits<T> >iterator;typedef _List_iterator<T,_Const_traits<T> >const_iterator;
+ _Node*_M_create_node(const T&x){_Node*p=static_cast<_Node*>(malloc(sizeof(_Node)));new(&p->_M_data)T(x);return p;}
+ iterator insert(iterator position,const T&x){_Node*tmp=_M_create_node(x);_List_node_base*n=position._M_node;_List_node_base*prev=n->_M_prev;tmp->_M_next=n;tmp->_M_prev=prev;prev->_M_next=tmp;n->_M_prev=tmp;return iterator(tmp);}
+ template<class I>void insert(iterator pos,I first,I last){_M_insert_dispatch(pos,first,last,__false_type());}
+ template<class I>void _M_insert_dispatch(iterator pos,I first,I last,const __false_type&);
  explicit list(const allocator_type&a=allocator_type());list(const list&);~list();
  iterator begin(){return iterator(static_cast<_Node*>(this->_M_node._M_data->_M_next));}const_iterator begin()const{return const_iterator(static_cast<_Node*>(this->_M_node._M_data->_M_next));}iterator end(){return iterator(this->_M_node._M_data);}const_iterator end()const{return const_iterator(this->_M_node._M_data);}bool empty()const{return this->_M_node._M_data->_M_next==this->_M_node._M_data;}
 };
 }
-extern "C" void*__cdecl malloc(unsigned int);
+namespace NUISystem{class CObserver;}
 namespace std{
 template<class T,class A>_List_base<T,A>::_List_base(const allocator_type&a):_M_node(_Node_allocator_type(a),(_Node*)0){
  _Node*n=static_cast<_Node*>(malloc(sizeof(_Node)));n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;
 }
-template<class T,class A>__declspec(noinline)list<T,A>::list(const list<T,A>&other):_Base(other.get_allocator()){
- for(const_iterator i=other.begin();i!=other.end();++i){
-  _Node*n=static_cast<_Node*>(malloc(sizeof(_Node)));new(&n->_M_data)T(*i);
-  _List_node_base*last=this->_M_node._M_data;n->_M_next=last;n->_M_prev=last->_M_prev;last->_M_prev->_M_next=n;last->_M_prev=n;
- }
+// the bodies of the homes 0x0055CF50 (copy constructor) and 0x0055CE90 (_M_insert_dispatch)
+template<class T,class A>template<class I>__declspec(noinline)void list<T,A>::_M_insert_dispatch(iterator pos,I first,I last,const __false_type&){ // 0x0055CE90
+ for(;first!=last;++first)insert(pos,*first);
+}
+template<class T,class A>__declspec(noinline)list<T,A>::list(const list<T,A>&other):_Base(other.get_allocator()){ // 0x0055CF50
+ insert(begin(),other.begin(),other.end());
 }
 }
 extern "C" void __cdecl free(void*);
 namespace std{
-template<class T,class A>_List_base<T,A>::~_List_base(){_List_node_base*sentinel=this->_M_node._M_data;_List_node_base*p=sentinel->_M_next;while(p!=sentinel){_List_node_base*next=p->_M_next;free(p);p=next;}free(sentinel);}
-template<class T,class A>__declspec(noinline)list<T,A>::~list(){}
+// ~_List_base: the body and mode of the home 0x0042AC25 (size mode, clear out of line), so that the copies of this speed-mode object are equal to them;
+// both bodies are visible: the compiler then knows that the local list does not escape
+#pragma optimize("s",on)
+template<>__declspec(noinline)inline void _List_base<NUISystem::CObserver*,allocator<NUISystem::CObserver*> >::clear(){ // 0x0042A1E3
+ _Node*cur=(_Node*)_M_node._M_data->_M_next;
+ while(cur!=_M_node._M_data){_Node*tmp=cur;cur=(_Node*)cur->_M_next;free(tmp);}
+ _M_node._M_data->_M_next=_M_node._M_data;_M_node._M_data->_M_prev=_M_node._M_data;
+}
+template<>__declspec(noinline)inline _List_base<NUISystem::CObserver*,allocator<NUISystem::CObserver*> >::~_List_base(){clear();if(_M_node._M_data)free(_M_node._M_data);}
+#pragma optimize("",on)
+template<class T,class A>inline list<T,A>::~list(){}
 }
 namespace NUISystem{
 enum EEvent{};

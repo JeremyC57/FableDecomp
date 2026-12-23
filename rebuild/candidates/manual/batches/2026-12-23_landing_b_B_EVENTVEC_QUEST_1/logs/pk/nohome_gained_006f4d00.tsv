@@ -1,0 +1,12 @@
+??$_Destroy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@@std@@YAXPAV?$CCountedPointer@VCCombatSequenceBase@@@@0@Z
+??$_Destroy@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@0@Z
+??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCCombatSequenceBase@@@@00@Z
+??$__destroy@PAVCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@00@Z
+??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z
+??1?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@XZ
+??1?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1CAttackingCombatantInfo@@QAE@XZ
+??1CCombatWheel@CDefendingCombatantInfo@@QAE@XZ
+??1CCombatantInfo@@QAE@XZ

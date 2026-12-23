@@ -1,0 +1,9 @@
+??0__true_type@@QAE@XZ
+??0random_access_iterator_tag@@QAE@XZ
+?CopyTrivial@@YAPAXPBX0PAX@Z
+?begin@CRegionVector@@QAEPAPBVCRegion@@XZ
+?clear@CRegionVector@@QAEXXZ
+?end@CRegionVector@@QAEPAPBVCRegion@@XZ
+?erase@CRegionVector@@QAEPAPBVCRegion@@PAPBV2@0@Z
+?find@@YAPAPBVCRegion@@PAPBV1@0ABQBV1@@Z
+?push_back@CRegionVector@@QAEXABQBVCRegion@@@Z

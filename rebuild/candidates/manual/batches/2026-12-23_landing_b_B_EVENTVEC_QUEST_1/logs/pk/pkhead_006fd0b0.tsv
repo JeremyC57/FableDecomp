@@ -1,0 +1,10 @@
+# leaf ?DeallocateUnusedMemory@?$CArray@USEventListPair@@@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@USEventListPair@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$CArray@USEventListPair@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?capacity@?$CArray@USEventListPair@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CArray@USEventListPair@@@@QAEPAUSEventListPair@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CArray@USEventListPair@@@@QAEPAUSEventListPair@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?insert@?$CArray@USEventListPair@@@@QAEXPAUSEventListPair@@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$Exchange@PAUSEventListPair@@@@YAPAUSEventListPair@@AAPAU0@PAU0@@Z
