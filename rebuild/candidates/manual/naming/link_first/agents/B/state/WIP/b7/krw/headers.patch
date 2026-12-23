@@ -1,0 +1,178 @@
+--- a/rebuild/include/engine/CFloatEcho.h
++++ b/rebuild/include/engine/CFloatEcho.h
+@@ -6,7 +6,13 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CFloatEcho : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C69720 and the destructor 0x00C69740, inline as in the SDK 2.10 header.
++ CFloatEcho() {}
++ virtual ~CFloatEcho() {}
++#else
+  virtual ~CFloatEcho();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATECHO_CLEAR
+  // Retail opt-in (NF105, family of q11545): SDK 2.10 CodeView public inline ?Clear@CFloatEcho@@QAEXXZ (CODAApi.lib COMDAT: clears
+  // its cyclic buffer), expanded by the release CFloatReverbDspEngine::Clear 0x00C69B60.
+--- a/rebuild/include/engine/CFloatFilter.h
++++ b/rebuild/include/engine/CFloatFilter.h
+@@ -5,9 +5,17 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CFloatFilter : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C69660 and the destructor 0x00C69680, inline as in the SDK 2.10 header.
++ CFloatFilter() {}
++ virtual ~CFloatFilter() {}
++#else
+  virtual ~CFloatFilter();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
+  CFloatFilter();
++#endif
+  void Create();
+  void Clear();
+  float* GetFilterHistory(){return m_fHistoryData;}
+--- a/rebuild/include/engine/CFloatLongReverb.h
++++ b/rebuild/include/engine/CFloatLongReverb.h
+@@ -14,7 +14,12 @@
+  int m_iMyFaderTokenMin; // +0x94
+  int m_iMyFaderTokenMax; // +0x98
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C75980, out of line in FloatLongReverb.obj; no destructor is declared (retail 0x00C6A340, virtual through the base class).
++ CFloatLongReverb();
++#else
+  virtual ~CFloatLongReverb();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATLONGREVERB_CLEAR
+  // Retail opt-in (NF105, q11544): SDK 2.10 CodeView public ?Clear@CFloatLongReverb@@QAEXXZ (native 0x00C75670; the release
+  // CFloatReverbDspEngine::Clear 0x00C69B60 calls it at REL32 +0xe0).
+--- a/rebuild/include/engine/CFloatLongReverbModule.h
++++ b/rebuild/include/engine/CFloatLongReverbModule.h
+@@ -11,7 +11,9 @@
+  CFloatFilter m_Filter; // +0x10
+  int m_iMyFaderToken; // +0x24
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C75530 and the destructor 0x00C69990 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatLongReverbModule();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATLONGREVERBMODULE_TOKEN
+  // Retail opt-in (NF109, q11604): SDK 2.10 CodeView public inline ?Token@CFloatLongReverbModule@@QBEHXZ (the CODAApiDbg.lib fading
+  // CFloatLongReverb::Process calls it out of line; the release 0x00C75AB0 expands the m_iMyFaderToken load).
+--- a/rebuild/include/engine/CFloatPitch.h
++++ b/rebuild/include/engine/CFloatPitch.h
+@@ -6,7 +6,13 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CFloatPitch : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C697A0 and the destructor 0x00C697C0, inline as in the SDK 2.10 header.
++ CFloatPitch() {}
++ virtual ~CFloatPitch() {}
++#else
+  virtual ~CFloatPitch();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATPITCH_CLEAR
+  // Retail opt-in (NF105, family of q11545): SDK 2.10 CodeView public inline ?Clear@CFloatPitch@@QAEXXZ (CODAApi.lib COMDAT: clears
+  // its cyclic buffer), expanded by the release CFloatReverbDspEngine::Clear 0x00C69B60.
+--- a/rebuild/include/engine/CFloatReflection.h
++++ b/rebuild/include/engine/CFloatReflection.h
+@@ -9,7 +9,9 @@
+  CFloatCyclicBuffer m_Buffer; // +0x4
+  int m_iMyFaderToken; // +0x10
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C69880 and the destructor 0x00C698A0 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatReflection();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATREFLECTION_PROCESS
+  // Retail opt-in (NF102, q11550): SDK 2.10 CodeView public
+  // ?Process@CFloatReflection@@QAEXPBUCFloatReflectionParams@@PAVCFloatCyclicBuffer@@PAM2I@Z (native 0x00C75FF0).
+--- a/rebuild/include/engine/CFloatReverbConstants.h
++++ b/rebuild/include/engine/CFloatReverbConstants.h
+@@ -7,7 +7,12 @@
+ class CFloatReverbConstants : public CReverbConstants {
+ public:
+  CFloatShortReverbConstants m_ShortRvbConstants[4]; // +0x1c
++#ifdef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS
++ // Retail opt-in: the constructor 0x00C69840; the destructor 0x00C69870 is compiler-generated (SDK 2.10 type record).
++ CFloatReverbConstants() {}
++#else
+  virtual ~CFloatReverbConstants();
++#endif
+ };
+ #if defined(_MSC_VER) && defined(_M_IX86)
+ typedef char CFloatReverbConstantsSizePass22[(sizeof(CFloatReverbConstants)==44)?1:-1];
+--- a/rebuild/include/engine/CFloatReverbDspEngine.h
++++ b/rebuild/include/engine/CFloatReverbDspEngine.h
+@@ -14,6 +14,11 @@
+ #include "engine/CReverbDspEngine.h"
+ class CFloatReverbDspEngine : public CReverbDspEngine {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
++ // Retail opt-in: SDK 2.10 members of FloatReverbDspEngine.obj, constructor 0x00C6A650 and Destroy 0x00C6A3D0.
++ CFloatReverbDspEngine();
++ void Destroy();
++#endif
+  virtual ~CFloatReverbDspEngine();
+  bool Create(CFloatReverbConstants *);
+  virtual void Clear();
+--- a/rebuild/include/engine/CFloatShortReverb.h
++++ b/rebuild/include/engine/CFloatShortReverb.h
+@@ -11,7 +11,9 @@
+  int m_iMyFaderTokenMin; // +0xa8
+  int m_iMyFaderTokenMax; // +0xac
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C6A280 and the destructor 0x00C6A2E0 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatShortReverb();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATSHORTREVERB_PROCESS
+  // Retail opt-in (NF99, q11492): SDK 2.10 CodeView public
+  // ?Process@CFloatShortReverb@@QAEXPAUCFloatShortReverbParams@@PBVCFloatCyclicBuffer@@PAMPAPAMI@Z (native 0x00C75CE0).
+--- a/rebuild/include/engine/CFloatShortReverbModule.h
++++ b/rebuild/include/engine/CFloatShortReverbModule.h
+@@ -11,7 +11,9 @@
+  CFloatCyclicBuffer m_Buffer; // +0x18
+  int m_iMyFaderToken; // +0x24
+ public:
++#ifndef FABLE_RETAIL_CFLOATREVERB_INLINE_MEMBERS   // Retail opt-in: the constructor 0x00C698D0 and the destructor 0x00C69930 are compiler-generated (SDK 2.10 type record)
+  virtual ~CFloatShortReverbModule();
++#endif
+ #ifdef FABLE_RETAIL_CFLOATSHORTREVERBMODULE_PROCESSINPUT
+  // Retail opt-in (NF99, q11492): SDK 2.10 CodeView public members the release CFloatShortReverb::Process 0x00C75CE0 uses (CODAApi.lib
+  // FloatShortReverb.obj REL32: +0x5e GetFeedbackData 0x00C89B40, +0xe5 MixInputs 0x00C89B60, +0x14d ProcessInput 0x00C89750,
+--- a/rebuild/include/engine/CReverbDspEngine.h
++++ b/rebuild/include/engine/CReverbDspEngine.h
+@@ -5,11 +5,20 @@
+ #include "engine/CReverbDspProcessor.h"
+ class CReverbDspEngine : public CReverbDspProcessor {
+ public:
++#ifdef FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++ // Retail opt-in: SDK 2.10 members of ReverbDspEngine.obj, constructor 0x00C77440, CreateParameterBuffers 0x00C775E0,
++ // DestroyParameterBuffers 0x00C77470, StartFading 0x00C77410, StopFading 0x00C77430.
++ CReverbDspEngine();
++#endif
+  virtual ~CReverbDspEngine();
+  virtual void Commit(void *,bool);
+  virtual bool Process(void *,bool,void * *,unsigned int);
+  virtual void Clear();
+ protected:
++#ifdef FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++ bool CreateParameterBuffers();
++ void DestroyParameterBuffers();
++#endif
+  virtual bool ProcessReverb(void *,bool,void * *,unsigned int) = 0;
+  void * m_pvParams; // +0x4
+  void * m_pvParamsNew; // +0x8
+@@ -20,6 +29,10 @@
+  int m_iSamplesToFade; // +0x1c
+  unsigned int m_uiNumComponents; // +0x20
+ private:
++#ifdef FABLE_RETAIL_CREVERBDSPENGINE_PARAMETERBUFFERS
++ void StartFading();
++ void StopFading();
++#endif
+  bool m_bIncomingParameters; // +0x24
+ };
+ #if defined(_MSC_VER) && defined(_M_IX86)

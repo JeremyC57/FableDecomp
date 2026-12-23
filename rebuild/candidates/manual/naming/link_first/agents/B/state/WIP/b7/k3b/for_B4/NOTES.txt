@@ -1,0 +1,20 @@
+Notes on the engine rows for B4 (from B7, 2026-12-22). Build on a HEAD that has B_REVERB_3A. Nothing here is built as a kit or gated.
+
+Names (SDK FloatReverbEngine.obj, type records of CODAApiDbg.lib; one source, basis gamecoda-sdk):
+  00c6afc0  ??0CFloatReverbEngine@@QAE@XZ            now ??0CSoundOutput00c6afc0@@QAE@XZ              constructor "user" in the type record
+  00c6ae90  ??1CFloatReverbEngine@@QAE@XZ            now ??1CVsyncCallbackTimer_00c6ae90@@QAE@XZ      destructor "user", not virtual (the class has no table)
+  00c6af50  ?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z   now ?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z: has a descriptive_names line (style), so DESCRIPTIVE.tsv `replace`
+  00c77770  ??0CFloatReverbParameterTranslator@@QAE@XZ        now ?M@C_00c77770@@QAEPAU1@XZ          constructor "user"
+  00c6aef0 Commit and 00c6b050 Create have their SDK names already.
+Funclets 012166e0 and 012166ee (of 00c6ae90), 01216710 (of 00c6afc0): their self lines are the parent's name, so they follow it. With the funclet_eh patch
+  they are proven by the parent's own LEAFEQ.tsv line, or by OPTION_S.tsv when the parents become part of one unit.
+Which bytes were compared: sizes and bytes of the SDK functions stand in FloatReverbEngine_obj_functions.txt (address behind the size = equal retail bytes).
+  00c6afc0 and 00c6ae90 have no equal SDK function: the SDK sizes are 99 and 37, retail 143 and 90 (retail has the EH frame, so the unit is /EHsc in Fable.exe).
+  For them the name rests on the members and on the SDK's call order, not on equal bytes.
+Drafts: 00c6afc0.members_draft.cpp, 00c6ae90.members_draft.cpp: the real members from the shared headers, class name still the old one; both RELOCATION_MATCH in
+  a trial, both landed tests pass. They need the header opt-ins of 3A (the *.draft_3A.patch files, off by default).
+  3A changes in 00c6afc0 only the name of the engine constructor it calls; 00c6ae90 is not in 3A.
+Header engine/CFloatReverbEngine.h: at HEAD it has the full layout (0x52c bytes) with Create and Commit. Constructor, destructor, Process and Close are still
+  to be declared, as an opt-in off by default; I have no draft of that. Close is inline in the destructor (SDK size 11).
+No draft for 00c6af50 and 00c77770. In 00c77770 the return of `this` is what the constructor form gives by itself.
+CSalSwReverb: 00c54170.cpp and SalSwReverb_obj_functions.txt; slots 4 and 7 of the table not checked.

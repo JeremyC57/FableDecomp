@@ -1,0 +1,16 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c6ac50	CSalBaseReverb	~CSalBaseReverb	SetMemberConst_00c6ac50	_global
+00c6ac10	CSalReverb	IsSoftware	sub_00c6ac10	_global
+00c540e0	CSalReverb	AddSwInput	sub_00c540e0	_global
+00c71710	CSalOpenALReverb	CSalOpenALReverb	CAudioContextEAX	CAudioContextEAX
+00c71730	CSalOpenALReverb	Create	SetFlagReturnZero_00c71730	_unattributed
+00c71740	CSalOpenALReverb	Process	sub_00c71740	_global
+00c71750	CSalOpenALReverb	GetFrame	WriteOutput	CAudioContextEAX
+00c71820	CSalOpenALReverb	Release	DisableReverb	CAudioContextEAX
+00c71cd0	CSalOpenALReverb	`scalar deleting destructor'	vfunc_0	CVtable_012bedf4
+00c71cf0	CSalOpenALReverb	~CSalOpenALReverb	~CAudioContextEAX	CAudioContextEAX
+00c6ad70	CSalBaseReverb	CSalBaseReverb	CAudioContextBase	CAudioContextBase
+00c6ad90	CSalBaseReverb	`scalar deleting destructor'	vfunc_0	CVtable_012b95c4
+00c6abf0	CSalReverb	Create	SetFlagReturnZero_00c6abf0	_unattributed
+00c6ac00	CSalReverb	Release	sub_00c6ac00	_global
+00c540f0	CSalBaseReverb	GetFrame	sub_00c540f0	_global

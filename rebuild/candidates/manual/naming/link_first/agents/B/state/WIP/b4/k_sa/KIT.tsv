@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c540e0	B4SA	self	self	hand_port	?AddSwInput@CSalReverb@@UAEXPBH@Z	00c540e0	
+00c540f0	B4SA	self	self	hand_port	?GetFrame@CSalBaseReverb@@UAEXPAF@Z	00c540f0	
+00c6abf0	B4SA	self	self	hand_port	?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z	00c6abf0	
+00c6ac00	B4SA	self	self	hand_port	?Release@CSalReverb@@UAEXXZ	00c6ac00	
+00c6ac10	B4SA	self	self	hand_port	?IsSoftware@CSalReverb@@UBE_NXZ	00c6ac10	
+00c6ac50	B4SA	self	self	hand_port	??1CSalBaseReverb@@UAE@XZ	00c6ac50	
+00c6ad70	B4SA	self	self	hand_port	??0CSalBaseReverb@@QAE@XZ	00c6ad70	
+00c6ad90	B4SA	self	self	hand_port	??_GCSalBaseReverb@@UAEPAXI@Z	00c6ad90	
+00c71710	B4SA	self	self	hand_port	??0CSalOpenALReverb@@QAE@XZ	00c71710	
+00c71730	B4SA	self	self	hand_port	?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z	00c71730	
+00c71740	B4SA	self	self	hand_port	?Process@CSalOpenALReverb@@UAEXXZ	00c71740	
+00c71750	B4SA	self	self	hand_port	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z	00c71750	
+00c71820	B4SA	self	self	hand_port	?Release@CSalOpenALReverb@@UAEXXZ	00c71820	
+00c71cd0	B4SA	self	self	hand_port	??_GCSalOpenALReverb@@UAEPAXI@Z	00c71cd0	
+00c71cf0	B4SA	self	self	hand_port	??1CSalOpenALReverb@@UAE@XZ	00c71cf0	
+00c6ac50	B4SA	binder	binder	hand_port	??1CSalBaseReverb@@UAE@XZ	00c71cf0,00c6ad90	
+00c6ad70	B4SA	binder	binder	hand_port	??0CSalBaseReverb@@QAE@XZ	00c71710,00c54090	
+00c71710	B4SA	binder	binder	hand_port	??0CSalOpenALReverb@@QAE@XZ	00c55f00	
+00c71cf0	B4SA	binder	binder	hand_port	??1CSalOpenALReverb@@UAE@XZ	00c71cd0	

@@ -1,0 +1,17 @@
+00c540e0	?DoNothing_00c540e0@T@@QAEXH@Z	?AddSwInput@CSalReverb@@UAEXPBH@Z
+00c55f00	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ	?CreateReverb@CSalOpenAL@@UAEPAVCSalBaseReverb@@XZ
+00c6ac10	?ReturnFalse_00c6ac10@T@@QAE_NXZ	?IsSoftware@CSalReverb@@UBE_NXZ
+00c6ac50	??1T@@QAE@XZ	??1CSalBaseReverb@@UAE@XZ
+00c71710	??0CAudioContextEAX@@QAE@XZ	??0CSalOpenALReverb@@QAE@XZ
+00c71730	?SetFlagReturnZero_00c71730@CClass_00c71730@@QAEJJ@Z	?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z
+00c71740	?DoNothing_00c71740@T@@QAEXXZ	?Process@CSalOpenALReverb@@UAEXXZ
+00c71750	?WriteOutput@CAudioContextEAX@@QAEXPAF@Z	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z
+00c71820	?DisableReverb@CAudioContextEAX@@UAEXXZ	?Release@CSalOpenALReverb@@UAEXXZ
+00c71cd0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalOpenALReverb@@UAEPAXI@Z
+00c71cf0	??1CAudioContextEAX@@QAE@XZ	??1CSalOpenALReverb@@UAE@XZ
+00c6ad70	?SetCapacity@@YIPAVCSimpleMemoryPool@@PAV1@@Z	??0CSalBaseReverb@@QAE@XZ
+00c6ad90	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalBaseReverb@@UAEPAXI@Z
+00c6abf0	?SetFlagReturnZero_00c6abf0@CClass_00c6abf0@@QAEJJ@Z	?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z
+00c6ac00	?DoNothing_00c6ac00@T@@QAEXXZ	?Release@CSalReverb@@UAEXXZ
+00c540f0	?DoNothing_00c540f0@T@@QAEXH@Z	?GetFrame@CSalBaseReverb@@UAEXPAF@Z
+00c54090	??0CAIStateGroupBase_00c54090@@QAE@XZ	??0CAIStateGroupBase_00c54090@@QAE@XZ

@@ -1,0 +1,43 @@
+"""fixcommon.py: exec'd by a kit's fix.py (OUT set). oracle(O), catalog(C), descriptive(delete=[...], put={addr:(sym,basis,note)}), moves(M) [unpredicted split_unknown->split_fixable], findings(ok_addrs), logs(files)"""
+import os,shutil
+W2='/opt/fable_lane/p9_b6/wt2/rebuild/oracles/'
+def rd(f): return open(OUT+'/'+f,encoding='utf-8').read()
+def wr(f,t): open(OUT+'/'+f,'w',encoding='utf-8').write(t)
+def tab(f): return {l.split('\t')[0]:l.rstrip('\n').split('\t')[1] for l in open(W2+f,encoding='utf-8') if '\t' in l}
+def one(f):
+    if os.path.exists(OUT+'/'+f): assert len(rd(f).splitlines())<=1,rd(f)
+def oracle(O):
+    old=tab('auto-re-candidates.tsv'); one('ORACLE_EDITS.tsv'); wr('ORACLE_EDITS.tsv','address\tfield\told\tnew\n'+''.join(f'{a}\tname\t{old[a]}\t{n}\n' for a,n in O))
+def catalog(C):
+    one('CATALOG_EDITS.tsv'); wr('CATALOG_EDITS.tsv','address\tfield\told\tnew\tevidence\n'+''.join(f'{a}\tModule\t{o}\t{n}\t{e}\n' for a,o,n,e in C))
+def descriptive(delete=(),put={}):
+    ds=tab('descriptive_names.tsv'); D=rd('DESCRIPTIVE.tsv').splitlines() if os.path.exists(OUT+'/DESCRIPTIVE.tsv') else ['action\taddress\tsymbol\tbasis\tnote']
+    D=[l for l in D if l.split('\t')[1:2]==['address'] or l.split('\t')[1:2]!=[] and l.split('\t')[1] not in set(delete)|set(put)]
+    for a in delete: D.append(f'delete\t{a}\t{ds[a]}\tretired\twas:{ds[a]}')
+    for a,(s,b,n) in sorted(put.items()): D.append(f'replace\t{a}\t{s}\t{b}\t{n} was:{ds[a]}' if a in ds else f'add\t{a}\t{s}\t{b}\t{n}')
+    wr('DESCRIPTIVE.tsv','\n'.join(D)+'\n')
+def findings(ok,M={}):
+    F=rd('FINDINGS.tsv').splitlines()
+    for l in F[1:]:
+        if l[:8] in M: assert 'split_unknown->split_fixable\tpredicted no move' in l, l
+        else: assert 'catalog_standin' in l and l[:8] in ok, l
+    wr('FINDINGS.tsv',F[0]+'\n'+''.join(f'{a}\ttracker\tsplit_unknown->split_fixable\tmeasured by the build tracker check ({w}); listed in EXPECTED_MOVES\n' for a,w in sorted(M.items())))
+    X=rd('EXPECTED_MOVES.tsv').splitlines(); assert not [l for l in X if l[:8] in M]
+    wr('EXPECTED_MOVES.tsv','\n'.join([X[0]]+sorted(X[1:]+[f'{a}\tsplit_unknown\tsplit_fixable' for a in M]))+'\n')
+def findings2(ok,M,drop={}):
+    """M: addr -> (from,to,why) moves the builder did not predict; drop: addr -> why, builder findings the kit's DESCRIPTIVE lines cancel. trkcheck.py measures both."""
+    F=rd('FINDINGS.tsv').splitlines()
+    for l in F[1:]: assert l[:8] in M or l[:8] in drop or ('catalog_standin' in l and l[:8] in ok), l
+    wr('FINDINGS.tsv',F[0]+'\n'+''.join(f'{a}\ttracker\t{f}->{t}\tmeasured by the build tracker check ({w}); listed in EXPECTED_MOVES\n' for a,(f,t,w) in sorted(M.items())))
+    X=rd('EXPECTED_MOVES.tsv').splitlines(); X=[X[0]]+[l for l in X[1:] if l[:8] not in M]
+    wr('EXPECTED_MOVES.tsv','\n'.join([X[0]]+sorted(X[1:]+[f'{a}\t{f}\t{t}' for a,(f,t,w) in M.items()]))+'\n')
+def logs(*fs):
+    for f in fs:
+        if os.path.exists(f) and not os.environ.get('FABLE_TRK_DRY'): shutil.copy(f,OUT+'/logs/'+os.path.basename(f))
+def diffcopy(k):
+    if os.path.exists(k+'/DIFFCOPY_OK.txt'): shutil.copy(k+'/DIFFCOPY_OK.txt',OUT+'/DIFFCOPY_OK.txt')
+def selfleaf(rows):
+    """rows whose `// Leaf:` line was short, cut or missing and is the full symbol now: self_symbols.tsv takes it as leaf too (gate step 4 grades strictly)"""
+    q={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(W2+'self_symbols.tsv',encoding='utf-8')}; t=rd('SELF_SYMBOLS.tsv') if os.path.exists(OUT+'/SELF_SYMBOLS.tsv') else ''
+    have={l.split('\t')[0] for l in t.splitlines()}
+    wr('SELF_SYMBOLS.tsv',(t.rstrip('\n')+'\n' if t.strip() else '')+''.join(f'{a}\t{q[a][1]}\t{q[a][2]}\t{q[a][1]}\n' for a in rows if a not in have))

@@ -1,0 +1,7 @@
+005482d0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 2 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD retail slot 3f000000 is not a code address in .text (our vftable longer than retail?)
+??_7CMovie@NUISystem@@6BCComponentInterface@1@@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CMovie@NUISystem@@6BCDraggableInterface@1@@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CMovie@NUISystem@@6BCDrawableInterface@1@@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

@@ -1,0 +1,12 @@
+address	field	old	new
+00440bd0	Module	_global	std
+004d799a	Module	_global	CCountedPointer<CTCLightningNode::CLightningBranch>
+0053cc6a	Module	_global	std
+0053cda0	Module	_global	std::vector<std::map<unsigned long,NUISystem::CUIState> >
+005b26e9	Module	_global	std
+005bc0a3	Module	_global	std::vector<std::vector<std::pair<long,long> > >
+00c540e0	Module	_gapscan	CSalReverb
+00c540f0	Module	_gapscan	CSalBaseReverb
+00c6ac00	Module	_gapscan	CSalReverb
+00c6ac10	Module	_gapscan	CSalReverb
+00c71740	Module	_gapscan	CSalOpenALReverb

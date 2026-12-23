@@ -1,0 +1,8 @@
+B_REVERB_3B (not started). Change 2026-12-22 23:1x (main): CSalSwReverb is B4's (B_SALREVERB_1): 00c54090 00c54110 00c54780 00c547a0 00c54170 00c54100 00c54190 00c546e0 00c540e0,
+funclets 01216100 01216120, engine/CSalSwReverb.h are NOT mine. 3B = CFloatReverbEngine only, plus later the calls into it from those rows.
+Rows: 00c6ae90 00c6afc0 00c6af50 00c77770; funclets 012166e0 012166ee 01216710. Build on a HEAD that has B_SALREVERB_1.
+00c54170 is out of 3A (draft in krw/out_rows and k3b/for_B4); it calls 00c6a3d0, which 3A renames to ?Destroy@CFloatReverbDspEngine@@QAEXXZ: main told, B4's row must follow.
+B_REVERB_4 (last, after everything else): tests only; 13 rows 00c744e0 00c74ce0 00c74d30 00c75670 00c75a20 00c75c30 00c75ca0 00c75e90 00c76b60 00c89110 00c891a0 00c896c0 00c89b60
+and the 29 tests of our reverb rows; source texts in pending/2026-12-22_ne/NE2_CLASS_3A; checks kept or stronger; test compiles the row's source where possible; claim first.
+LATER 2026-12-22 23:2x (main): 3B is OFF my list. B4 builds it with B_SALREVERB_1 after B_REVERB_3A landed. In 3A: 00c6ae90 at most its call (leave it out: it uses private names), 00c6afc0 only the
+engine constructor's name (??0CReverbProcessor goes away as the self of 00c6a650, so it must follow). Put my drafts of 00c6afc0 00c6ae90 00c6af50 00c77770, funclets, CFloatReverbEngine.h into k3b/for_B4 after the patch hand-over.

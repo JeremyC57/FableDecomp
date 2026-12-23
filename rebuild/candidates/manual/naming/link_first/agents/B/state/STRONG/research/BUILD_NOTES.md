@@ -290,3 +290,6 @@ All of these, else the row stays as at HEAD:
 - A table the object no longer emits: a line in the kit's VT_GONE.tsv (address, head_table, emitter, emitter_table). The emitter must emit it OK at the same retail address.
 - Try before the gate: W=<checkout> FABLE_EXE=<exe> python3 -B /opt/fable_lane/sr/vtfix/vtgate2.py OBJ; vtbetter.py ADDR HEAD.txt NOW.txt VT_GONE.tsv DIR.
 - No VT_ACCEPT line in a B kit.
+- 23rd 13:10, from A: DIFFCOPY_OK.txt must account for EVERY outside copy that gate step 6b counts ('N pre-existing outside' in the new-self check line), per home: address, bytes, called or not, home first in catalog order. review_kit.sh compares the two numbers.
+- Correction, 23rd 13:30: gate step 6b prints an outside copy once per emitting kit row (B_THINGALIVE_1: 37 lines = 15 copies, all named). Name every DISTINCT copy.
+- 23rd: precheck_7b.py PF_FOLDER [KIT_FOLDER] in /opt/fable_lane/sr (by B4) finds LNK2005 clashes among a kit's own rows before the gate.

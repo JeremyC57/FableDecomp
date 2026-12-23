@@ -1,0 +1,6 @@
+delete	?LookupAzimuthElevation@@YAJMM@Z	00c3ff90	00c400d0	B_LINKREPAIR_1: its only binder 00c400d0 is respelt (DATA_ADDEND row)
+delete	?g_anchor_01443000@@3UCAnchor_01443000@@A	01443000	00c33770	B_LINKREPAIR_1: its only binder 00c33770 is respelt (DATA_ADDEND row)
+delete	?g_record_0143bc18@@3UCStaticRecord_0143bc18@@A	0143bc18	00c33770	B_LINKREPAIR_1: both binders 00c33770 00c400d0 are respelt (DATA_ADDEND rows); the address keeps _g_HRTFMode
+add	_filter44	01443000	00c33770	B_LINKREPAIR_1: GameCODA SDK ApiHrtfFullHQ.obj, bound by 00c33770
+add	_g_pFilterLib	0143bc1c	00c33770	B_LINKREPAIR_1: GameCODA SDK Filter3d.obj, bound by 00c33770 and 00c400d0
+add	_g_pFilterLibHeadphones	0143bc20	00c33770	B_LINKREPAIR_1: GameCODA SDK Filter3d.obj, bound by 00c33770 and 00c400d0

@@ -1,0 +1,80 @@
+== SalSwReverb.obj
+  short ?GetMixer@CSalPlatform@@QBEPAVCSalMixer@@XZ 4
+  ??0CHLRvbParams@@QAE@XZ                                       175   
+  ?SetLevel@CHLRvbParams@@QAEXH@Z                                13   
+  ?SetLevelLF@CHLRvbParams@@QAEXH@Z                              13   
+  ?SetLevelHF@CHLRvbParams@@QAEXH@Z                              16   
+  ?SetDecayTime@CHLRvbParams@@QAEXM@Z                            95   
+  ?SetDecayLFRatio@CHLRvbParams@@QAEXM@Z                         95   
+  ?SetDecayHFRatio@CHLRvbParams@@QAEXM@Z                         95   
+  ?SetReflectionsGain@CHLRvbParams@@QAEXM@Z                      95   
+  ?SetReflectionsDelay@CHLRvbParams@@QAEXM@Z                     95   
+  ?SetReflectionsPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z        34   
+  ?SetReverbGain@CHLRvbParams@@QAEXM@Z                           95   
+  ?SetReverbDelay@CHLRvbParams@@QAEXM@Z                          95   
+  ?SetReverbPan@CHLRvbParams@@QAEXABU_RVB_VECTOR@@@Z             34   
+  ?SetLFReference@CHLRvbParams@@QAEXM@Z                          89   
+  ?SetHFReference@CHLRvbParams@@QAEXM@Z                          89   
+  ?SetEchoTime@CHLRvbParams@@QAEXM@Z                             95   
+  ?SetEchoDepth@CHLRvbParams@@QAEXM@Z                            95   
+  ?SetModulationTime@CHLRvbParams@@QAEXM@Z                       95   
+  ?SetModulationDepth@CHLRvbParams@@QAEXM@Z                      95   
+  ?SetDensity@CHLRvbParams@@QAEXM@Z                              89   
+  ?SetDiffusion@CHLRvbParams@@QAEXM@Z                            89   
+  ?SetSize@CHLRvbParams@@QAEXM@Z                                 89   
+  ??0CReverbConstants@@QAE@XZ                                    37   
+  short ??1CReverbConstants@@UAE@XZ 7
+  ??_GCReverbConstants@@UAEPAXI@Z                                31  00c73e70[??_GIAudioStream@@UAEPAXI@Z] 
+  ?Close@CFloatReverbEngine@@QAEXXZ                              11   
+  ??0CCodaVector@@QAE@ABU_CVECTOR@@@Z                            25   
+  ??9CCodaVector@@QBE_NABV0@@Z                                   60   
+  short ?GetParams@CCodaEnvironment@@QBEABU_CENVIRONMENT@@XZ 4
+  ?SetLevel@CSalSwReverb@@AAEXH@Z                                34   
+  ?SetLevelHF@CSalSwReverb@@AAEXH@Z                              37   
+  ?SetLevelLF@CSalSwReverb@@AAEXH@Z                              34   
+  ?SetDecayTime@CSalSwReverb@@AAEXM@Z                            43   
+  ?SetDecayHFRatio@CSalSwReverb@@AAEXM@Z                         43   
+  ?SetDecayLFRatio@CSalSwReverb@@AAEXM@Z                         43   
+  ?SetReflectionsLevel@CSalSwReverb@@AAEXH@Z                     41   
+  ?SetReflectionsDelay@CSalSwReverb@@AAEXM@Z                     43   
+  ?SetReflectionsPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z          144   
+  ?SetReverbLevel@CSalSwReverb@@AAEXH@Z                          41   
+  ?SetReverbDelay@CSalSwReverb@@AAEXM@Z                          43   
+  ?SetReverbPan@CSalSwReverb@@AAEXPBU_CVECTOR@@@Z               144   
+  ?SetSize@CSalSwReverb@@AAEXM@Z                                 43   
+  ?SetDiffusion@CSalSwReverb@@AAEXM@Z                            43   
+  ?SetDensity@CSalSwReverb@@AAEXM@Z                              43   
+  ?SetEchoTime@CSalSwReverb@@AAEXM@Z                             43   
+  ?SetEchoDepth@CSalSwReverb@@AAEXM@Z                            43   
+  ?SetModulationTime@CSalSwReverb@@AAEXM@Z                       43   
+  ?SetModulationDepth@CSalSwReverb@@AAEXM@Z                      43   
+  ?SetHFReference@CSalSwReverb@@AAEXI@Z                          36   
+  ?SetLFReference@CSalSwReverb@@AAEXI@Z                          54   
+  short ??0M64@@QAE@XZ 3
+  short ??0I16vec4@@QAE@XZ 3
+  ??0Is16vec4@@QAE@FFFF@Z                                        40   
+  ??0CSalSwReverb@@QAE@XZ                                        52   
+  short ?IsBuffer@CCodaObject@@UBE_NXZ 3
+  short ?IsContext@CCodaObject@@UBE_NXZ 3
+  short ?IsCreated@CCodaObject@@UBE_NXZ 3
+  short ?IsEnvironment@CCodaObject@@UBE_NXZ 3
+  short ?IsEAX@CCodaObject@@UBE_NXZ 3
+  short ?IsListener@CCodaObject@@UBE_NXZ 3
+  short ?IsSource@CCodaObject@@UBE_NXZ 3
+  short ?IsVoice@CCodaObject@@UBE_NXZ 3
+  short ?IsReverb@CSalReverb@@UBE_NXZ 3
+  short ?AddSwInput@CSalReverb@@UAEXPBH@Z 3
+  short ?GetFrame@CSalBaseReverb@@UAEXPAF@Z 3
+  short ?IsSoftware@CSalSwReverb@@UBE_NXZ 3
+  ?MixFrameClear@CSalSwReverb@@UAEXXZ                            27   
+  ??1CSalSwReverb@@UAE@XZ                                        28   
+  ?Release@CSalSwReverb@@UAEXXZ                                  20   
+  ?Update@CSalSwReverb@@UAEXPBVCCodaEnvironment@@@Z             889   
+  ?Initialize@CSalSwReverb@@AAE_NXZ                             410   
+  ?Process@CSalSwReverb@@UAEXXZ                                 158   
+  ?MixSourceMono@CSalSwReverb@@UAEXPBFG@Z                        41   
+  ?MixSourceMonoFade@CSalSwReverb@@UAEXPBFGF@Z                   40   
+  ?MixSourceDiscreteMultichannel@CSalSwReverb@@UAEXPBFIG@Z       84   
+  ?MixSourceDiscreteMultichannelFade@CSalSwReverb@@UAEXPBFIGF@   89   
+  ??_GCSalSwReverb@@UAEPAXI@Z                                    49   
+  ?Create@CSalSwReverb@@UAEHPAVCSalPlatform@@@Z                  35   

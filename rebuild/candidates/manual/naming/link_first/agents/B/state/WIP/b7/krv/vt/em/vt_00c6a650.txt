@@ -1,0 +1,25 @@
+00c6a650.obj ??_7CDspGain@@6B@ retail 012b9578 slots 1 OK notes 0
+  BOUND 012b9578 from the landed bindings; stored by the instruction at 00c69668, 00c69680, 00c6990f
+  0 OK 00c696a0 ??_ECDspGain@@UAEPAXI@Z ??_G by name
+  END next table 012b957c starts here, stored by the instruction at 00c69728
+00c6a650.obj ??_7CReverbDelay@@6B@ retail 012b957c slots 1 OK notes 0
+  BOUND 012b957c from the landed bindings; stored by the instruction at 00c69728, 00c69740, 00c6a737
+  0 OK 00c69780 ??_ECReverbDelay@@UAEPAXI@Z ??_G by name
+  END next table 012b9580 starts here, stored by the instruction at 00c697a8
+00c6a650.obj ??_7CReverbPreDelay@@6B@ retail 012b9580 slots 1 OK notes 0
+  BOUND 012b9580 from the landed bindings; stored by the instruction at 00c697a8, 00c697c0, 00c6a700
+  0 OK 00c69800 ??_ECReverbPreDelay@@UAEPAXI@Z ??_G by name
+  END next table 012b9584 starts here, stored by the instruction at 00c6985e
+00c6a650.obj ??_7CReverbProcessor@@6B@ retail 012b9594 slots 1 BAD notes 0
+  BOUND 012b9594 from the landed bindings; stored by the instruction at 00c6a674, 00c6a79e
+  0 OK 00c6a9f0 ??_ECReverbProcessor@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00c774a0 is a manifest function start
+00c6a650.obj ??_7CSoundFormatBase@@6B@ retail 012b89c4 slots 1 BAD notes 0
+  BOUND 012b89c4 from the landed bindings; stored by the instruction at 00c53aa4, 00c53ad0, 00c53ae8
+  0 BAD 00c53ae0 ??_ECSoundFormatBase@@UAEPAXI@Z want ??_GCReverbConstants@@UAEPAXI@Z
+  END next table 012b89c8 starts here, stored by the instruction at 00c540c0
+00c6a650.obj ??_7CVtable_012b9584@@6B@ retail 012b9584 slots 1 OK notes 0
+  BOUND 012b9584 from the landed bindings; stored by the instruction at 00c6985e, 00c6a69a, 00c6b00c
+  0 OK 00c698b0 ??_ECVtable_012b9584@@UAEPAXI@Z ??_G by name
+  END next table 012b9588 starts here, stored by the instruction at 00c69888
+GATE2 BAD

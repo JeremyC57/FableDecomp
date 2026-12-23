@@ -1,0 +1,2 @@
+old	new	address	note
+?LookupDirectionFilterPair@@YAXJMMPAPBUSDirectionFilter@@0@Z	_filter3dGetFilterPair	00c71270	the call / reference to 0x00C400D0 (respell_batch)

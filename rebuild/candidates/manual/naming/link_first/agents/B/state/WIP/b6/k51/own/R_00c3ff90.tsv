@@ -1,0 +1,3 @@
+old	new	address	note
+?LookupAzimuthElevation@@YAJMM@Z	_filter3dGetIndex	00c3ff90	the self (respell_batch)
+?g_DirectionFilterTable_012b5e10@@3QBGB	_filterIndexTable	00c3ff90	the call / reference to 0x012B5E10 (respell_batch)

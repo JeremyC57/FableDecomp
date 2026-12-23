@@ -1,0 +1,21 @@
+Strong functions of each owner object (selection 1), at HEAD and in the kit, with the landed row of that spelling
+== 005bf77d HEAD
+   strong ?GetAllItems@CTCInventoryBase@NInventory@@QAEXAAUCItemVector@@@Z -> row - 
+   strong ?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ -> row 005bf77d (self)
+== 005bf77d KIT
+   strong ?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z -> row 005bf03c (unit)
+   strong ?GetAllItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z -> row 005bf2c6 (unit)
+   strong ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z -> row 005bf482 (unit)
+   strong ?GetResurrectionItemInInventory@CTCInventoryBase@NInventory@@QAEPAVCThing@@XZ -> row 005bf77d (self)
+== 00c196a0 HEAD
+   strong ?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z -> row - 
+   strong ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z -> row 00c196a0 (self)
+== 00c196a0 KIT
+   strong ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z -> row 00c19680 (unit)
+   strong ?Find@CObjectMap@@QAEPAVCNamedEntry@@PBUSObjectKey@@@Z -> row 00c196a0 (self)
+== 00c2e8d0 HEAD
+   strong ?IsSubEventName@@YI_NABVCString@@@Z -> row - 
+   strong ?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z -> row 00c2e8d0 (self)
+== 00c2e8d0 KIT
+   strong ?IsSubEventName@@YI_NABVCString@@@Z -> row 00c2ecd0 (unit)
+   strong ?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z -> row 00c2e8d0 (self)

@@ -154,3 +154,39 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 11:40 (23rd): B_LINKREPAIR_2 = 16 rows (10 allocator, 5 range compressor, 0090d030), sheet LINKREPAIR_ENGINE READY, 3 headers claimed; fable_containers.h before B_STRONG_31B's edit: one after the other. TotalDecompressTime/Data in 3 PDBs -> same kit (00f39ed0).
 - 11:55 (23rd): A agrees to CMemoryAllocator.h replace (tests of 009a0ae0 009f1f90 0122a9a0 run; no g_AllocatorInfo left). NE3_EVENT_SET_1 queued 22:35.
 - 12:05 (23rd): OWNER ANSWER: "Allow all five" (compgen form for 00c69870 00c69880 00c698d0 00c6a280 00c75530 with SDK debug type records). These five rows only. A writes it into EXTRA_RULES.
+- 12:20 (23rd): B7 writes tool patch leafeq --eh (krw/toolpatch) for funclet rows of unit parents (B_REVERB_3A, _2); I check, then A. Gate order: THINGALIVE_1, VECCLEAR_1, REVERB_1, PRIMHANDLE_2; LINKREPAIR_1 to the front when built.
+- 12:50 (23rd): B_THINGALIVE_1 shipped (c04692b9ee). ERASEKEY_GUARD in gate. LINKREPAIR_1/_2 match, use DATA_ADDEND.
+- 13:10 (23rd): B_THINGALIVE_1 accepted by A, queued. Free small kit B_THINGALIVE_2 (14 called copies: 0047d21c 0047d78b 0062cf90 0064b668 0064d6a8 0064d92a 00659164 0065ac0e 0065b0b4 0065c781 00689df0 00690480 00896a30 007bdd77; same opt-ins), not urgent, unclaimed.
+- 13:30 (23rd): 00b38780 claimed into B_PRIMHANDLE_2 (23 rows). B4 order: SALREVERB_1, VECCLEAR_1 (rebuilt after LNK2005 in 7b), DSHOW_2 (54). B6: LINKREPAIR_1 first in gate queue, then ERASEKEY_GUARD, LINKREPAIR_2. B_THINGALIVE_2: list is from A (homes 0043dbd0 + 007bdd77), check the calls first.
+- 13:45 (23rd): NE3_EVENT_SET_1 landed (205808a6e2). Follow-up rows 00c133d0 00c131c0 00c13310 claimed; B7 may join them to B_STRONG_31B.
+- 14:20 (23rd): B_REVERB_1 shipped (cc6ca98891); it does NOT supply 00c88e60 (library row, link must take it from ReverbFns_SSE.obj). B_LINKREPAIR_1: 00c33770 keeps self InitTimerGlobals; self goes to GEN_SDK_3. 31B = 23 rows with event follow-up, builds after LINKREPAIR_2. B_THINGALIVE_2 = 13 rows (without 007bdd77).
+- 14:35 (23rd): NE2_CLASS_3A withdrawn by A; after REVERB_2/3A/3B no CVtable_012bf050 / CVtable_012BF050 / CDspObject may be left; rest = last small kit. LINKREPAIR_1 keeps old self (Way 1) although A would accept the backward move: step 3b refuses it.
+- 14:45 (23rd): B_REVERB_4 = test-only (13 + 29 tests with CReverbDspProcessor stand-ins), very last for B7, unclaimed.
+- 15:00 (23rd): B_REVERB_1 accepted, queued. A agrees: HOME_CHANGE.tsv (address from to rule) for leafeq --eh, only the five reverb rows. After B_LINKREPAIR_1 lands: release 00c33770 to A (GEN_SDK_3).
+- 15:10 (23rd): B_SALREVERB_1 + 00c6ad70 00c6ad90 00c6abf0 00c540f0 (claimed; 00c540f0 out of 3B) + 00c54090 (one call); 00c6ac00 asked from A (GEN5).
+- 15:40 (23rd): tool patch funclet_eh with A (asks to widen rule 2: parent = kit row with own LEAFEQ line; hits DSHOW_2 13 rows, SALREVERB_1 1). SALREVERB_1 = 19 rows (+01216100).
+- 23:05 UTC: B_THINGALIVE_1 landed (ec5b268c0f), B_REVERB_1 in A gate. A accepts wider rule 2 for leafeq --eh; B7 makes ONE complete patch + list of the 339 rows. After it: replace agents/B/tools/funclet_eh.
+- 23:10 UTC: asked A for LEAFEQ_SITE.tsv (B_DSHOW_2 row 01216c00: old name for two functions 00cb1890 / 00ca7a10). Follow-up DSHOW: 00ca48c0 landed as CScopedSectionLock (also bound as CAutoLock_00ca98e0), vendor proof says ??1CAutoLock.
+- 23:06 UTC: B_REVERB_1 landed (3c6d650f40). A queue empty -> B_LINKREPAIR_1 next, goes straight in.
+- 23:08 UTC: LEAFEQ_SITE.tsv agreed by A (separate part of funclet_eh). B_DSHOW_2 waits for that merge; B_SALREVERB_1 before it.
+- 23:12 UTC: B_ERASEKEY_GUARD shipped to A.
+- 23:08 UTC: B_ERASEKEY_GUARD accepted, A lands it now + GOTCHAS line. B_LINKREPAIR_1 goes in front of everything at A.
+- 23:15 UTC: B_SALREVERB_1 takes class CSalSwReverb from 3B (00c54090 00c54110 00c54780 00c547a0 00c54170 00c54100 00c54190 00c546e0 00c540e0 + 01216100 01216120 + engine/CSalSwReverb.h); 00c6ad70 00c6ad90 stay as at HEAD (table 012b95c4 bound as data only). 3B = CFloatReverbEngine only. If it needs the real CFloatReverbEngine: behind 3A.
+- 23:20 UTC: 3A = 43 rows (renames 00c6a3d0 to Destroy@CFloatReverbDspEngine), 3B = 00c6ae90? 00c6afc0 00c6af50 00c77770 + 3 funclets + call in 00c54170 (private name @FableSub_c54170@4 until then).
+- 23:25 UTC: DECIDED: B_SALREVERB_1 = joint kit by B4 after B_REVERB_3A landed: 15 SALREVERB rows + CSalSwReverb (9 + 2 funclets + header) + former 3B (00c6afc0 00c6ae90 00c6af50 00c77770 + 012166e0 012166ee 01216710). B7 has no 3B any more. B4 next: VECCLEAR_1 gate, REFPAIRS_1, DSHOW_2 after tool merge. Notes /opt/fable_lane/p9_b4/k_sa/NOTE.txt, /opt/fable_lane/p9_b7/k3b/for_B4/
+- 23:30 UTC: 00c6ac10 00c540e0 00c71740 00c6ac00 00c540f0 (link-breaking plain slots) go early in B_REFPAIRS_1; 00c71730 00c71750 00c71820 00c6abf0 stay for the joint kit.
+- 23:20 UTC: B_LINKREPAIR_1 rebuilt, waits at gate.lock behind B_VECCLEAR_1 (6b); README, tables and four data relocations already checked in the exe by main.
+- 23:30 UTC: B_VECCLEAR_1 shipped (974f685540). Complete funclet_eh patch with A. B_LINKREPAIR_1 2nd gate run (Leaf line fixed). 3A: 00c6ae90 left out completely; 00c6afc0 only the callee name of 00c6a650 changes there, rest B4. B_REFPAIRS_1 = 14 rows, gate after VECCLEAR lands.
+- 23:35 UTC: B_STRONG_31B 23 rows (+012117f8). 3A: 00c6afc0 takes engine/CFloatReverbDspEngine.h with engine and constants member; class name, self, record member 00c77770 stay for B4.
+- 23:40 UTC: B_LINKREPAIR_1 shipped. After landing: release 00c33770 to A (GEN_SDK_3).
+- 23:45 UTC: B_DELDTOR_4 = 20 rows (7 + 13 of B_THINGALIVE_2), claimed; order B6: LINKREPAIR_2, TREE_BOUNDS_1, DELDTOR_4.
+- 23:48 UTC: sheet GETDEF_CTHINGBASEDEF (00659164, home 005b4eba, 00512fe0; five opt-ins, row draft not compiled) must start from the 00659164 of B_DELDTOR_4 -> build after that lands.
+- 23:30 UTC: leafeq --eh merged (8ae2f0d2a2). B_VECCLEAR_1 in A gate, B_LINKREPAIR_1 next. A wants: LINKREPAIR_2, DSHOW_2, reverb kits.
+- 23:38 UTC: B_VECCLEAR_1 (310f74eaf3) and B_LINKREPAIR_1 (59feb0a775) landed. A queue empty after GEN_SDK_5.
+- 23:42 UTC: B_LINKREPAIR_2 built (16 rows), waits at gate.lock behind B_PRIMHANDLE_2; README, headers, tables already checked by main. Follow-up idea: 00a66750 has four names (operator_delete self, ReleaseAllocator, ReleaseAllocator_00a66750, FreeSelf@CMemoryAllocatorVariableSize).
+- 23:55 UTC: B_DSHOW_2 = 55 rows (+00ca7210); 7 thunks (00ca6170 00ca6180 00ca6190 00caa720 00caa730 00caa740 00caa770) become include rows; owner answer 2026-11-08 "Keep, label as library" (EXTRA_RULES 132-134): row, label, readable class text (shared header) must stay; tell A. B_REFPAIRS_1 = 15 rows (+00721240).
+- 00:05 UTC (24th): B_PRIMHANDLE_2 shipped. 00bfb590 -> B_DELDTOR_4 (21 rows). B_REVERB_2 built, pre-checks; B_REVERB_3A text done, builds after _2 landed, 16 homes strong->pick-any (ask A), 00c69840 left out (builder has no new-row path).
+- 00:15 UTC (24th): B_DELDTOR_4 21 rows incl. 00bfb590 (wrong operator delete, FreeVirtual 00bd9b90). Lead for B_CALLTARGETS_2: 009e6530 = CCharString::FastCompare (home right); callers 009e5120 (binds operator<) and 009e6fa0 (binds SymbolString::operator<) to respell. B_TREE_BOUNDS_1 built, 27 rows, 12 moves, pre-checks.
+- 00:20 UTC (24th): B_PRIMHANDLE_2 queued at A (96835ffdec). 3A 16 homes agreed in 3 groups (??_G only where HEAD has a stand-in name, no gthin). 00c69840 evidence -> k3b/NEW_00c69840.md, then to A (GEN lane).
+- 00:30 UTC (24th): A agrees: six pick-any ??_G rows become include rows (3A five, 00c75a00 in REVERB_2 = 34 rows). 00c69840 to A after 3A landed. B_PRIMHANDLE_2 in A gate.
+- 23rd 00:05 UTC: B_LINKREPAIR_2 shipped. When landed: B7 may build B_STRONG_31B (fable_containers.h). B_TREE_BOUNDS_1 last pre-checks.

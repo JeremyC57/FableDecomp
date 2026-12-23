@@ -1,0 +1,10 @@
+#!/bin/bash
+# rb.sh KDIR KITNAME [extra build args] : clean out/, prep on a clean tree (edits saved and restored), then build --headers (+HAND.tsv if present)
+source /opt/fable_lane/p9_b6/env2; K=$1; N=$2; shift 2; cd $W || exit 1
+git -C $W add -A rebuild && git -C $W diff --cached > $K/edits.patch && git -C $W reset -q; git -C $W checkout -q -- rebuild; git -C $W clean -fdq -- rebuild/src rebuild/tests rebuild/include
+rm -rf $K/out; python3 $RB prep $K/KIT.tsv $K/out --cache $FABLE_CENSUS_CACHE 2>&1 | tail -1
+git -C $W apply $K/edits.patch || { echo REAPPLY_FAILED; exit 2; }
+H=""; [ -f $K/HAND.tsv ] && H="--hand $K/HAND.tsv"
+nice -n 10 flock /opt/fable_lane/orphan2.lock python3 $RB build $K/KIT.tsv $K/out --cache $FABLE_CENSUS_CACHE --kit-id $N --headers $H "$@" > $K/build.log 2>&1
+tail -1 $K/build.log; cut -c1-260 $K/out/LEFT.tsv | tail -n +2
+git -C $W add -A rebuild && git -C $W diff --cached > $K/edits_after.patch && git -C $W reset -q; cmp -s $K/edits.patch $K/edits_after.patch || echo "NOTE: build reverted something (edits_after.patch differs)"

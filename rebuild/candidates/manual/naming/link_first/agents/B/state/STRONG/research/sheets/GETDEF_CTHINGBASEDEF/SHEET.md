@@ -36,3 +36,5 @@ What each draft emits for GetDef is one pick-any copy from the shared header. Th
 - Inferred: that the leaves stay equal.
 
 STATUS: READY TO TRY (compile the 8 drafts, then comdat_cmp)
+
+Note 2026-12-22 (main): 00659164 changes in B_DELDTOR_4 (IS_THING_ALIVE). Start from that version, after it has landed.

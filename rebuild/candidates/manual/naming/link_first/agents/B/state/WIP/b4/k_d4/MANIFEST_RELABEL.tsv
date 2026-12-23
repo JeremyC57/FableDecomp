@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a3bdc0	CTextureRenderer	`scalar deleting destructor'	`scalar_deleting_destructor'	CTextureRenderer
+00ca53c0	CBaseInputPin	QueryInterface	QueryInterface	CBasePin
+00ca53f0	CBaseInputPin	AddRef	AddRef	CBasePin
+00ca5510	CBaseInputPin	Release	func_00ca5510	_global
+00ca7a20	CEnumPins	~CEnumPins	~CTCGraphicAppearanceAnimatedMesh_00ca7a20	_unattributed
+00ca8590	CBasePin	Notify	sub_00ca8590	_global
+00ca8ec0	CBaseInputPin	GetAllocatorRequirements	sub_00ca8ec0	_global
+00cabe00	CEnumPins	CEnumPins	CVsyncCallbackTimer	CVsyncCallbackTimer::CVsyncCallbackTimer

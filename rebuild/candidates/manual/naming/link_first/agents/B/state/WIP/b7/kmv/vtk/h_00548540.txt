@@ -1,0 +1,21 @@
+00548540.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (81; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00548540.obj ??_7CMovie@NUISystem@@6BCActionParam@1@@ retail 012487ec slots 1 OK notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548540 ??_ECMovie@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00548540.obj ??_7CMovie@NUISystem@@6BCObserver@1@@ retail 012487f4 slots 8 OK notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548530 ??_ECMovie@NUISystem@@W3AEPAXI@Z ??_G by name
+00548540.obj ??_7CMovie@NUISystem@@6BCUIInterface@1@@ retail 0124881c slots 144 BAD notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548550 ??_ECMovie@NUISystem@@UAEPAXI@Z ??_G by name
+  1 BAD 00547e40 ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z want ?Update@CMovie@NUISystem@@UAEXM@Z;Update
+  2 BAD 00547f60 ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z want ?Draw@CMovie@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  23 BAD 00547be0 ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ want ?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ
+  43 BAD 00547bd0 ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CMovie@NUISystem@@UAEXXZ
+  48 BAD 00547c90 ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z want ?ChangeState@CMovie@NUISystem@@UAEXK@Z
+  111 BAD 005484f0 ?GetDynamicSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ want ?GetDynamicSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ
+GATE2 BAD
