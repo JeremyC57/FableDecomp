@@ -95,3 +95,4 @@ owner	old	new	target
 00c59960	?g_pCodaSystem@@3PAVCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A	0143bc2c
 00c599c0	?GetOutputMode@CCodaSystem@@QAEJXZ	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ	00c3ea60
 00c599c0	?g_pCodaSystem@@3PAVCCodaSystem@@A	?g_pSal@@3PAVCSalPlatform@@A	0143bc2c
+012160a0	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	012160a0

@@ -42,3 +42,10 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
 - Main (about 02:10 UTC): 00460ea7 and 00461009 went to account B (_M_clear of vector<CMusicEntry> / vector<CMusicSetEntry>): not mine any more. B released all six CODA rows: they may be edited.
 - 01:42 UTC: CODA kit: every source is written and equals the exe outside its relocations (tools ed3-ed6.py for the headers, rows3a-e.py for the rows, in keep; patch GEN_SDK_3/worktree.patch). B's draft of 00c599c0 had the wrong literal (57.29578f instead of 57.295776f), corrected. New claims wanted: 00c3d310 00c3d3e0 00c3d610 00c3d660 00c40410 00c3ce50. Next: tests (rt.sh over coda_changed.txt), then the kit inputs.
 - Main 01:48: the six extra rows are granted; CreateCodaContext is fine; README of the CODA kit says whether a part can land alone; census full about 02:10.
+- Main 01:56: 00c42dd0 granted; one CODA kit, reason for not splitting goes into its README; only the pre-check, no full gate; six kits of B land first.
+
+## 02:06 UTC
+- GEN_OPEN_1: inputs complete (KIT, HAND, HANDOWN.in, DATA_ADDEND, DESCRIPTIVE.in, TABLE_ADD, SELF_MULTI_OK.in, VT_ACCEPT.in, README.md, edits.patch). Build: `mk6.sh GEN_OPEN_1 <keep>/GEN_OPEN_1` when the census is full.
+- GEN_SDK_3 (the CODA kit): inputs complete except README. It waits for the commit main names (leafeq --eh --data-addend, tool_patches/, ruling (a) of main) because funclet row 0x01215020 follows 0x00C3DCD0.
+- Main's check 1 is done: 0x01224BA0 defines CODA in .bss with 0xA8 bytes; retail 0x0143BB58 + 0xA8 = 0x0143BC00, the next object; the range lies behind the raw data of .data, so all first values are 0 in both.
+- mk6.sh resets rebuild/ of the worktree to HEAD first; the edits stand in the two edits.patch files (checked: together they are the whole diff, 94 files).

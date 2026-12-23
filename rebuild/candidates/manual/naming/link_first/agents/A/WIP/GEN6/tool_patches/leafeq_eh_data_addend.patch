@@ -1,0 +1,118 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh	2026-12-23 02:01:10.518224918 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh	2026-12-23 02:01:11.345891303 +0000
+@@ -594,10 +594,10 @@
+     # (the parent's section and the sections tied to it, where the funclet stands; exact alignment, no accepts; the parent's map lines count too); any other funclet row in LEAFEQ.tsv is a stop. One rule: funclet_row.py
+     git show "HEAD:rebuild/src/compiled/$src" > $L/own_leq/src_$a.txt 2>/dev/null || stop "leafeq $a: no source at HEAD ($src)"
+     EH=$(python3 $KT/funclet_row.py $a $L/own_leq/src_$a.txt rebuild/src/compiled/$src $NR $L/self_symbols_head.tsv "$hl" 2>&1) || stop "leafeq $a: $EH"
+-    LEQ="--retail-addr $a $DA"; [ -z "$EH" ] || LEQ=$EH
++    LEQ="--retail-addr $a $DA"; [ -z "$EH" ] || LEQ="$EH $DA"
+     # LEAFEQ_SITE.tsv (address, section, offset, head_name, new_name): one relocation of a row's own funclet whose old name stands for two retail functions; only with --eh (kit/leafeq_site.py)
+     if [ -n "$EH" ] && [ -f $NR/LEAFEQ_SITE.tsv ]; then git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/own_leq/bind_head.tsv || stop "reloc_bindings at HEAD"
+-      LEQ="$EH --site $a $FABLE_EXE $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv"; fi
++      LEQ="$EH --site $a $FABLE_EXE $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv $DA"; fi
+     python3 $KT/leafeq.py $LEQ $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
+     if grep -q '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt; then
+       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq_eh.py	2026-12-23 02:01:10.519029061 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq_eh.py	2026-12-23 02:02:57.504228897 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""leafeq.py --eh --funclet HEX [--parent KIT ADDRESS] [--site ROW EXE HEAD_BINDINGS NEW_BINDINGS] <head.obj> <new.obj> <head_leaf> <new_leaf> [RENAME.tsv] : the proof of an EH funclet row whose parent function moves into
++"""leafeq.py --eh --funclet HEX [--parent KIT ADDRESS] [--site ROW EXE HEAD_BINDINGS NEW_BINDINGS] [--data-addend PAIRS BINDINGS] <head.obj> <new.obj> <head_leaf> <new_leaf> [RENAME.tsv] : the proof of an EH funclet row whose parent function moves into
+ a unit with other functions, so that the whole-object comparison does not apply (land_check step 7d; funclet_row.py says which rows may use it).
+ The leaf is the parent function. The funclet's bytes stand in a .text$x section tied to it, which the plain leafeq does not read. Compared, HEAD
+ against new, under the map (whole names, applied at once, ?A0x hashes normalised as in objeq_rename):
+@@ -15,7 +15,10 @@
+ parent's address. Two different new names for one old name are a FAIL, and so is a renamed name that neither gives; it is named in the output.
+ `__ehhandler$<leaf>` follows the leaf's rename. Every map line used is printed, and the number of other functions in both objects: this proof says
+ nothing about those. --site (after --parent): one relocation in the parent's funclets may differ from the map where the kit's LEAFEQ_SITE.tsv says so
+-(leafeq_site.py); ROW is the funclet row, the two tables are reloc_bindings.tsv at HEAD and after the kit. No option of the plain leafeq goes with --eh. PASS / FAIL on the last line, no bytes printed."""
++(leafeq_site.py); ROW is the funclet row, the two tables are reloc_bindings.tsv at HEAD and after the kit. --data-addend (after --parent and --site): a parent whose
++data relocations change name and addend together is compared by the plain leafeq --data-addend (its own LEAFEQ.tsv line, R-B2-1). Its section is compared here
++again, so the same accept holds here, by the same rule, for the parent's own section and only when LEAFEQ.tsv has the parent's line; never in a funclet or a
++table. The parent's own step 7d run has to pass in the same gate (a parent that fails stops the gate). Each accept prints a `LEAFEQ_DATA_ADDEND` line, so the gate asks for the unchanged step-4 grade. No other option of the plain leafeq goes with --eh. PASS / FAIL on the last line, no bytes printed."""
+ import os, struct, sys
+ import home_change as HC
+ from objeq_rename import coff, N
+@@ -40,6 +43,25 @@
+         o, w = N(q[0]), N(q[1])
+         if m.setdefault(o, w) != w: bad.append('two new names for %s: %s and %s' % (o, m[o], w))
+     m.setdefault('__ehhandler$' + hl, '__ehhandler$' + nl); return m, bad
++def data_addend(kit, files, x, y):
++    """accept the changed data addends of the parent's own section x (HEAD, names mapped) against y (new): (raw of HEAD, raw of new, relocations of HEAD,
++    printed lines), or None. The rule is leafeq.py's: the pair stands in PAIRS.tsv, DIR32 / DIR32NB at one offset, one retail address for each name and one
++    retail byte for name + addend, and nothing else differs."""
++    f = os.path.join(kit[0], 'LEAFEQ.tsv')
++    if not os.path.exists(f) or kit[1] not in [l.split('\t')[0] for l in open(f, encoding='utf-8').read().splitlines()[1:]]: return None
++    pairs = {(N(q[0]), N(q[1])) for q in (l.split('\t') for l in open(files[0], encoding='utf-8').read().splitlines()) if len(q) > 1 and q[0] != 'old' and not q[0].startswith('#')}
++    tgt = {}
++    for q in (l.split('\t') for l in open(files[1], encoding='utf-8', errors='replace').read().splitlines()[1:]):
++        if len(q) > 1 and q[0] != 'symbol': tgt.setdefault(N(q[0]), set()).add(int(q[1], 16))
++    if len(x[4]) != len(y[4]) or x[:3] != y[:3]: return None
++    a, b, rel, out = bytearray(x[3]), bytearray(y[3]), [], []
++    for (o, t, p), (o2, t2, q) in zip(x[4], y[4]):
++        if (o, t, p) == (o2, t2, q): rel.append((o, t, p)); continue
++        if o != o2 or t != t2 or t not in (6, 7) or (p, q) not in pairs or len(tgt.get(p, ())) != 1 or len(tgt.get(q, ())) != 1: return None
++        ra, rb = min(tgt[p]), min(tgt[q]); u, v = (int.from_bytes(z[o:o + 4], 'little', signed=True) for z in (a, b))
++        if ra + u != rb + v: return None
++        out.append('LEAFEQ_DATA_ADDEND +0x%x %s 0x%08X+%d == %s 0x%08X+%d = 0x%08X' % (o, p, ra, u, q, rb, v, ra + u)); a[o:o + 4] = b[o:o + 4] = bytes(4); rel.append((o, t, q))
++    return (bytes(a), bytes(b), rel, out) if out and a == b else None
+ class Side:
+     def __init__(self, path, leaf, m, used):
+         self.bad = []; self.m = m; self.used = used; secs, syms = coff(path); self.secs, self.syms = secs, syms; df = defs(path)
+@@ -77,6 +99,8 @@
+     if kit: argv = argv[:3] + argv[6:]
+     site = argv[4:8] if kit and argv[3:4] == ['--site'] else None
+     if site: argv = argv[:3] + argv[8:]
++    adds = argv[4:6] if kit and argv[3:4] == ['--data-addend'] else None
++    if adds: argv = argv[:3] + argv[6:]
+     if len(argv) not in (7, 8) or argv[0] != '--eh' or argv[1] != '--funclet' or any(x.startswith('--') for x in argv[3:]): print(__doc__); return 2
+     off = int(argv[2], 16); h, n, hl, nl = argv[3], argv[4], N(argv[5]), N(argv[6]); used = set()
+     m, bad = rename_map(argv[7] if len(argv) == 8 else '', kit, hl, nl); a, b = Side(h, hl, m, used), Side(n, nl, {}, set()); bad += ['HEAD: ' + x for x in a.bad] + ['new: ' + x for x in b.bad]
+@@ -91,6 +115,10 @@
+             ok, out, w = sites(kit[0], *site, a, b, off, m); bad += w
+             for x in out: print(x)
+             for k, o in ok: a.body[k][4][:] = [(o_, t, ok[k, o] if o_ == o else p) for o_, t, p in a.body[k][4]]
++        r = data_addend(kit, adds, a.body[0], b.body[0]) if adds else None
++        if r:   # the parent's own section only
++            a.body[0], b.body[0] = a.body[0][:3] + (r[0], r[2]), b.body[0][:3] + (r[1], b.body[0][4])
++            for x in r[3]: print(x)
+         if len(a.tied) != len(b.tied): bad.append('tied sections: %d v %d' % (len(a.tied), len(b.tied)))
+         elif len(a.ks) != len(b.ks): bad.append('sections a label names outside the group: %d v %d' % (len(a.ks) - len(a.tied) - 1, len(b.ks) - len(b.tied) - 1))
+         for i, (x, y) in enumerate(zip(a.body, b.body)):
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_leafeq_eh.py	2026-12-23 02:01:10.529062374 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_leafeq_eh.py	2026-12-23 02:01:11.346068390 +0000
+@@ -6,6 +6,7 @@
+      unit, a wrong parent, a wrong leaf)
+   H  HOME_CHANGE.tsv (kit/home_change.py): the stated selection change of a parent, in leafeq.py --eh and in land_check's own check
+   S  LEAFEQ_SITE.tsv (kit/leafeq_site.py): one relocation in the funclets of the row's parent whose old name stands for two retail functions
++  A  --data-addend: a parent whose data relocation changes name and addend together (R-B2-1), in the parent's own section only
+   P  respell_batch.funclet_plan and the text of step 3; land_check.sh step 7d hands every row to funclet_row.py
+ No compiler. Run: python3 test_leafeq_eh.py [-v]"""
+ import atexit, contextlib, copy, io, os, shutil, struct, subprocess, sys, tempfile, unittest
+@@ -127,6 +128,25 @@
+     def test_a_real_constant_line_is_no_rename(self): r = self.eh([self.B, self.M], self.pl('__real@3f800000', '__real@40000000', '1c'), self.pl('__real@3f800000', '__real@40400000', '20')); self.assertEqual(r[0], 0, r[1])
+     def test_a_mapped_name_that_still_differs(self):
+         n = unit(); n[0][4]['rel'][1] = (12, '??1Other@@UAE@XZ', 20); r = self.eh([self.B, self.M], new=n); self.assertEqual(r[0], 1); self.assertNotIn('no map line', r[1]); self.assertIn('relocations differ', r[1])
++class DataAddend(unittest.TestCase):
++    X, Y = '?g_pfnReport@@3P6GXJ@ZA', '?CODA@@3VCCodaContext@@A'
++    def obj(self, o, name, add, sec=0, at=8):
++        s, y = o; k = sec + (3 if len(s) > 5 else 0); s[k]['raw'] = s[k]['raw'][:at] + struct.pack('<I', add) + s[k]['raw'][at + 4:]
++        s[k]['rel'] = [(q, name, 6) if q == at else (q, x, t) for q, x, t in s[k]['rel']]; y.append((name, 0, 0, 2, 0)); return s, y
++    def eh(self, new=None, head=None, pair=None, bind=None, lines=1, opt=1):
++        d = tempfile.mkdtemp(dir=TMP); open(d + '/LEAFEQ.tsv', 'w').write('address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n' + ('00c3dcd0\t%s\t%s\t%s\t%s\n' % (OLD[0], NEW[0], OLD[1], NEW[1]) if lines else ''))
++        p = mapfile('pairs', [pair or (self.X, self.Y)]); b = os.path.join(TMP, 'bind'); open(b, 'w').write('symbol\ttarget\twitness\n' + ''.join('%s\t%s\tw\n' % q for q in bind or [(self.X, '0143bbd4'), (self.Y, '0143bb58'), (self.Y, '0143bb58')]))
++        return run(new or self.obj(unit(), self.Y, 0x7c), head=head or self.obj(parent(*OLD), self.X, 0), opts=['--eh', '--funclet', '0x8', '--parent', d, '00c3dcd0'] + (['--data-addend', p, b] if opt else []))
++    def test_accepted(self):
++        r = self.eh(); self.assertEqual(r[0], 0, r[1]); self.assertIn('LEAFEQ_DATA_ADDEND +0x8 %s 0x0143BBD4+0 == %s 0x0143BB58+124 = 0x0143BBD4' % (self.X, self.Y), r[1])
++    def test_not_used_when_nothing_changes(self): r = self.eh(new=unit(), head=parent(*OLD)); self.assertEqual(r[0], 0, r[1]); self.assertNotIn('LEAFEQ_DATA_ADDEND', r[1])
++    def test_refused(self):
++        w = {'without the option': dict(opt=0), 'the parent has no line': dict(lines=0), 'another byte': dict(new=self.obj(unit(), self.Y, 0x78)), 'the pair is not listed': dict(pair=(self.X, '?Other@@3HA')),
++             'two addresses': dict(bind=[(self.X, '0143bbd4'), (self.X, '0143bbd8'), (self.Y, '0143bb58')]), 'no address': dict(bind=[(self.Y, '0143bb58')])}
++        for k, a in w.items():
++            r = self.eh(**a); self.assertEqual(r[0], 1, k + r[1]); self.assertNotIn('LEAFEQ_DATA_ADDEND', r[1]); self.assertIn('section 0 (.text)', r[1])
++    def test_another_byte_of_the_parent(self): n = self.obj(unit(), self.Y, 0x7c); n[0][3]['raw'] = b'\x6b' + n[0][3]['raw'][1:]; r = self.eh(new=n); self.assertEqual(r[0], 1, r[1]); self.assertIn('section 0 (.text): bytes differ', r[1])
++    def test_never_in_a_funclet(self): r = self.eh(new=self.obj(unit(), self.Y, 0x7c, 1, 4), head=self.obj(parent(*OLD), self.X, 0, 1, 4)); self.assertEqual(r[0], 1, r[1]); self.assertIn('section 1 (.text$x)', r[1]); self.assertNotIn('LEAFEQ_DATA_ADDEND', r[1])
+ R1, R2, RULE = '00c698d0', '00c6a280', 'EXTRA_RULES 2026-12-22, five reverb rows'
+ class HomeChange(unittest.TestCase):
+     def kit(self, *lines, rows=(R1, R2), head='address\tfrom\tto\trule'):

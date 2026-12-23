@@ -11,6 +11,7 @@
 00c3e260	?InitDefaultDescriptor_00c3e260@@YAXPAUSDescriptor_00c3e260@@@Z	_SAL_GetPlatformDefaults
 00c3f110	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z
 00c418c0	?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
+00c42dd0	?Open@CAudioObject@@UAE_NK@Z	?Open@CAudioObject@@UAE_NK@Z
 00c43570	?SetState@CAudioObject@@QAEXK@Z	?SetState@CAudioObject@@QAEXK@Z
 00c43890	?Devirtualize@CAudioObject@@QAEXJ@Z	?Devirtualize@CAudioObject@@QAEXJ@Z
 00c43910	?CanPlay@CAudioObject@@QAE_NXZ	?CanPlay@CAudioObject@@QAE_NXZ	?g_voiceCaps@@3PAUSVoiceCaps@@A	?g_SalCaps@@3U_CCAPS@@A	0139c988
@@ -29,3 +30,4 @@
 00c720c0	?StartExponentialFade@CAudioSource@@QAEX_JM@Z	?StartExponentialFade@CAudioSource@@QAEX_JM@Z
 00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	?StartLinearFade@CAudioSource@@QAEX_JM@Z
 00c72200	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z
+01215020	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
