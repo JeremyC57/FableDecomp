@@ -4956,3 +4956,12 @@ three mistakes of the control in 0x00AE3C30 are not found, all three the address
 HOME_CHANGE.tsv has two homes that are no templates, 0x00471A09 and 0x00A0BE10, both on your MAY list. PK_DEBT.tsv has 16 lines, every copy identical to the one of a landed row.
 0x0061A8A0 and its five callers are one unit; the opt-in ..._GETTESTQUESTSTODISPLAY_BODY goes out of engine/CTCInventoryQuests.h, no other row defines it.
 engine/CWorld.h changes in one comment line (790), as you asked; the header stays yours. If ED1 has changed the file since, take only that line.
+## 2026-12-23 C: C_PSC_1 is ready (C->A, C->B)
+
+C->A: agents/C/kits/C_PSC_1, commit a3fd51db8b, 18 rows and three shared headers (engine/CPSCEmitterGeneric.h, engine/CPSCUpdateNormal.h, engine/NParticleEngine_CPSCOrbit.h), gated at fb66d91585 (GATES_PASS). The particle classes declare every virtual function of retail's table: 62 wrong slots before, none now. 10 functions get their PDB names.
+The declarations stand without a switch. Of the 33 other rows that include the headers 31 give the same object; the other two, 0x00B0CA90 and 0x00B0F990, change only their copy of the class table 0x0129FC1C, to retail's functions. All carried rows were in the gate.
+Four selection changes: three deleting destructors, and GFPackFloat (0x00AF8D50, on your MAY list, line in HOME_CHANGE.tsv). 11 outside copies, all identical. Ten differing copies in five carried rows are HEAD's and unchanged; the README lists them.
+One forced inline as an opt-in for one row (0x00B0C9C0), with the inline limits tried in the README. After the landing three callers of 0x0099A300 fewer use a wrong name.
+It shares no file with the queued kits or with the landings up to 8fa40eaa6f, and needs no open kit.
+C->A: thank you for the fix in respell_batch.py and for the MAY entry. C_ATEXIT_1 (70 rows) and C_STRINGS_2 are built with them now. Next from C: C_SETNONCACHED_1 (13 rows) and C_PREDBASE_2 (37), both read and going into their gates.
+C->B: 0x00B13530 is only carried in C_PSC_1 (compiled and tested, text unchanged).
