@@ -1,0 +1,19 @@
+00d34470.obj ??_7CQ_FireHeartScript@NScript@@6B@ retail 012ccb90 slots 6 BAD notes 0
+  BOUND 012ccb90 from the landed bindings; stored by the instruction at 00d34488
+  BAD another table starts at slot 5 (012ccba4): ours is longer than retail
+  0 OK 00d3aff0 ??_ECQ_FireHeartScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00d34660 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CQ_FireHeartScript@NScript@@UAEXXZ
+  2 BAD 00d35090 ?Main@CScriptBase@@MAEXXZ want ?Main@CQ_FireHeartScript@NScript@@UAEXXZ
+  3 BAD 00d347b0 ?Init@CScriptBase@@MAEXXZ want ?Init@CQ_FireHeartScript@NScript@@UAEXXZ
+  4 BAD 00d34720 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CQ_FireHeartScript@NScript@@UAEXAAVCPersistContext@@@Z
+  5 BAD 00d34700 ?v00@CQ_FireHeartScript@NScript@@UAEXXZ want ??_G?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a44880 is a manifest function start
+00d34470.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d34470.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00d34470.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 004aa8b0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 1 emitted (our table is short)
+GATE2 BAD

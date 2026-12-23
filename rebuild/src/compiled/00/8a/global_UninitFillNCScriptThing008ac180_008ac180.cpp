@@ -1,5 +1,5 @@
 // _global::UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&) -- STLport __uninitialized_fill_n<CScriptThing*>: copy-construct n script-thing handles (share the implementation, add a reference), return first + n
-// Leaf: UninitFillN_CScriptThing_008ac180
+// Leaf: ?UninitFillN_CScriptThing_008ac180@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AC180, length 54 bytes, `ret 8`.
 // Callers: one site, 0x008AD69A in the vector<CScriptThing> insert-range helper 0x008AD5F0.
 // Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
@@ -35,10 +35,15 @@ struct CCountedPointer_CScriptThing {           // CCountedPointer<CScriptThing>
     }
 };
 
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBase { public:                   // vtable 0x01238C8C, 12 bytes
     CCountedPointer_CScriptThing PImp;          // +0x04 (PImp_Data +4, PImp_Info +8)
     CScriptThing(const CScriptThing& other) : PImp(other.PImp) { }
     virtual ~CScriptThing();
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 
 CScriptThing* __fastcall UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&)

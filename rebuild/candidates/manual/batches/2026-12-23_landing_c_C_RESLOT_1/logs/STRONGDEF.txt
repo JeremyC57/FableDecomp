@@ -1,0 +1,6 @@
+HEAD	00e04bd0 (pickany) v 0x0099A2D0 (strong): ??0CBaseClass@@QAE@XZ
+HEAD	00e5f2b0 (pickany) v 0x00CD4490 (strong): ??0CCounter@@QAE@XZ
+HEAD	00e83a20 (pickany) v 0x0099A2D0 (strong): ??0CBaseClass@@QAE@XZ
+HEAD	00ef5b80 (pickany) v 0x00EF5C00 (strong): ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+HEAD	00ef6ec0 (pickany) v 0x00EF5C00 (strong): ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+HEAD	00f08e90 (pickany) v 0x0099A2D0 (strong): ??0CBaseClass@@QAE@XZ

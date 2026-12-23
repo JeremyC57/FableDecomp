@@ -19,6 +19,8 @@ namespace NScript {
 template <class L, class R> class CPredicate_And : public CPredicateBase {
 public:
     CPredicate_And(const L& left, const R& right) : Left(left), Right(right) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CPredicate_And() { }
     L Left;                                             // +0x04
     R Right;

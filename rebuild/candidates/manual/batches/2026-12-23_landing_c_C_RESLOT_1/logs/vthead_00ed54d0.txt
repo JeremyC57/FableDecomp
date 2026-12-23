@@ -1,0 +1,31 @@
+00ed54d0.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 OK notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c32fc starts here, stored by the instruction at 00cdf1c4
+00ed54d0.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 3 OK notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  2 OK 00cddb40 ??_ECPredicateBase@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c3000 starts here, stored by the instruction at 00cddbd6
+00ed54d0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 21 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 004aa8b0 ?v01@CScriptThing@@UAEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?v02@CScriptThing@@UAEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?v03@CScriptThing@@UAEXXZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?v04@CScriptThing@@UAEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?v05@CScriptThing@@UAEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  6 BAD 004aa980 ?v06@CScriptThing@@UAEXXZ want ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+  7 BAD 004aa9a0 ?v07@CScriptThing@@UAEXXZ want ?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ
+  8 BAD 004aa9e0 ?v08@CScriptThing@@UAEXXZ want ?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  9 BAD 004aaa10 ?v09@CScriptThing@@UAEXXZ want ?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  10 BAD 004aaa40 ?v10@CScriptThing@@UAEXXZ want ?GetAngleXY@CScriptThing@@UBEMXZ
+  11 BAD 004aaa60 ?v11@CScriptThing@@UAEXXZ want ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+  12 BAD 004aaa70 ?v12@CScriptThing@@UAEXXZ want ?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+  13 BAD 004aaa90 ?v13@CScriptThing@@UAEXXZ want ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+  14 BAD 004aaaa0 ?v14@CScriptThing@@UAEXXZ want ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+  15 BAD 004aaab0 ?v15@CScriptThing@@UAEXXZ want ?IsSneaking@CScriptThing@@UBE_NXZ
+  17 BAD 004aaad0 ?v17@CScriptThing@@UAEXXZ want ?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  18 BAD 004aaaf0 ?v18@CScriptThing@@UAEXXZ want ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  19 BAD 004abe60 ?v19@CScriptThing@@UAEXXZ want ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+  RETAIL_LONGER next dword 004aab30 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 21 emitted (our table is short)
+GATE2 BAD

@@ -1,3 +1,4 @@
+// Leaf: ?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThing@@ABVCCharString@@@Z
 // CV_DemonDoorsScript::FadeOutFaceAndOpenDoor(const CScriptThing& face, const CCharString& doorName) -- fade the demon-door face out over three seconds, open the named door and make it persistent, then remove the face
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E6F040, length 169 bytes (`ret 8`; 176 with padding).
 // Callees: FadeOutAndKillEntity @ 0x00CBE716 (`__fastcall`: thing in ecx, the first bool in dl, the float and the
@@ -21,6 +22,7 @@ struct SScriptThingInfo {                                   // the counted block
     void* m_pObject;                                        // +8
 };
 
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
     void*             PImp_Data;                            // +0x04
     SScriptThingInfo* PImp_Info;                            // +0x08
@@ -37,6 +39,10 @@ class CScriptThing : public CBaseClass { public:                               /
         PImp_Data = 0;
         PImp_Info = 0;
     }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 void __fastcall FadeOutAndKillEntity(const CScriptThing& thing, float seconds, bool kill, bool fadeIn);   // 0x00CBE716
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

@@ -1,0 +1,4 @@
+# leaf ?RespawnFishermen@CBountyHuntActivationChecker@@QAEXXZ  source_a=yes  
+EQ	EQ	004aa930	b,c	pickany	15	15	n	y	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+NEQ	NEQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+NEQ	NEQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z

@@ -1,0 +1,33 @@
+??_7CBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+004abf00.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 29 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 004aa8b0 ?VirtualSlot01@CScriptThing@@UAEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?VirtualSlot02@CScriptThing@@UAEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?VirtualSlot03@CScriptThing@@UAEXXZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?VirtualSlot04@CScriptThing@@UAEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?VirtualSlot05@CScriptThing@@UAEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  6 BAD 004aa980 ?VirtualSlot06@CScriptThing@@UAEXXZ want ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+  7 BAD 004aa9a0 ?VirtualSlot07@CScriptThing@@UAEXXZ want ?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ
+  8 BAD 004aa9e0 ?VirtualSlot08@CScriptThing@@UAEXXZ want ?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  9 BAD 004aaa10 ?VirtualSlot09@CScriptThing@@UAEXXZ want ?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  10 BAD 004aaa40 ?VirtualSlot10@CScriptThing@@UAEXXZ want ?GetAngleXY@CScriptThing@@UBEMXZ
+  11 BAD 004aaa60 ?VirtualSlot11@CScriptThing@@UAEXXZ want ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+  12 BAD 004aaa70 ?VirtualSlot12@CScriptThing@@UAEXXZ want ?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+  13 BAD 004aaa90 ?VirtualSlot13@CScriptThing@@UAEXXZ want ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+  14 BAD 004aaaa0 ?VirtualSlot14@CScriptThing@@UAEXXZ want ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+  15 BAD 004aaab0 ?VirtualSlot15@CScriptThing@@UAEXXZ want ?IsSneaking@CScriptThing@@UBE_NXZ
+  16 BAD 004aaac0 ?VirtualSlot16@CScriptThing@@UAEXXZ want ?IsAwareOfHero@CScriptThing@@UBE_NXZ
+  17 BAD 004aaad0 ?VirtualSlot17@CScriptThing@@UAEXXZ want ?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  18 BAD 004aaaf0 ?VirtualSlot18@CScriptThing@@UAEXXZ want ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  19 BAD 004abe60 ?VirtualSlot19@CScriptThing@@UAEXXZ want ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+  20 BAD 004aab10 ?VirtualSlot20@CScriptThing@@UAEXXZ want ?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  21 BAD 004aab30 ?VirtualSlot21@CScriptThing@@UAEXXZ want ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  22 BAD 004aab50 ?VirtualSlot22@CScriptThing@@UAEXXZ want ?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z
+  23 BAD 004aab70 ?VirtualSlot23@CScriptThing@@UAEXXZ want ?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z
+  24 BAD 004aab90 ?VirtualSlot24@CScriptThing@@UAEXXZ want ?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z
+  25 BAD 004aabb0 ?VirtualSlot25@CScriptThing@@UAEXXZ want ?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z
+  26 BAD 004abec0 ?VirtualSlot26@CScriptThing@@UAEXXZ want ?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ
+  27 BAD 004aabd0 ?VirtualSlot27@CScriptThing@@UAEXXZ want ?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  RETAIL_LONGER next dword 004aabf0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 29 emitted (our table is short)
+GATE2 BAD

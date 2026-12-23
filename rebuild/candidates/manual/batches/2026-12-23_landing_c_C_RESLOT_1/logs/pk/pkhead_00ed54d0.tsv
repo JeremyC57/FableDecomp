@@ -1,0 +1,14 @@
+# leaf ?Main@CSwordOfStrength@CV_SwordInTheStoneScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer_CScriptThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4CCountedPointer_CScriptThing@@QAEAAU0@ABU0@@Z
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9CScriptThing@@QBE_NABV0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?IsAlive@CScriptThing@@QBE_NXZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@J@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

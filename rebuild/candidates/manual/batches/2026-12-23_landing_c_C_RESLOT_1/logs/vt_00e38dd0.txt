@@ -1,0 +1,5 @@
+00e38dd0.obj ??_7?$CPersistContext_TransferableComponent@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@6B@ retail 012e37b4 slots 2 OK notes 0
+  BOUND 012e37b4 from the landed bindings; stored by the instruction at 00e38e44, 00e38e7c
+  END next table 012e37bc starts here, stored by the instruction at 00e3907b
+00e38dd0.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

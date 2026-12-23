@@ -3040,3 +3040,35 @@ B_VECCLEAR_1	0x0041C7C0	pick-any debt (copy)	unreferenced pick-any NEQ copy ??9_
 B_CAMERA_ANIMENTRY_1	0x00485033	pick-any debt (copy)	unreferenced pick-any NEQ copy ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ gained by row 0x007B7140 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x0087F3A0's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
 B_CAMERA_ANIMENTRY_1	0x0048550C	pick-any debt (copy)	unreferenced pick-any NEQ copy ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ gained by row 0x007B7140 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x0087F3A0's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
 B_UIQUEST_1	0x0045BB8F	pick-any debt (copy)	unreferenced pick-any NEQ copy ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z gained by row 0x0061AD60 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x0082C690's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt
+C_RESLOT_1	0x004ABE90	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x004ABE90, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x004ABEC0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x004ABEC0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x004ABF00	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x004ABF00, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x004ABF40	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x004ABF40, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x004ABF80	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x004ABF80, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00704730	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00704730, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00891610	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00891610, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x008AC180	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x008AC180, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00D34470	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00D34470, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00DC8030	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00DC8030, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00DC8890	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00DC8890, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00DCC140	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00DCC140, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00DDE940	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00DDE940, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00DEF3B0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00DEF3B0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00DF0200	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00DF0200, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E04BD0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E04BD0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E399D0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E399D0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E566F0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E566F0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E5F2B0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E5F2B0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E5F6B0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E5F6B0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E6F040	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E6F040, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E7F7F0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E7F7F0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E82010	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E82010, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E83A20	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E83A20, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00E9D800	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00E9D800, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00EAE910	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00EAE910, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00EB75F0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00EB75F0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00ED41D0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00ED41D0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00ED45A0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00ED45A0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00ED54D0	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00ED54D0, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00F05F30	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00F05F30, at HEAD already: slot of ??_7CScriptThing@@6B@
+C_RESLOT_1	0x00F08E90	pick-any debt (copy)	??_GCScriptThing@@UAEPAXI@Z: NEQ pick-any copy (retail 004ab170) in the TU of 0x00F08E90, at HEAD already: slot of ??_7CScriptThing@@6B@

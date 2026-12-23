@@ -1,3 +1,4 @@
+// Leaf: ?DoQuest@CQ_AmbushTradersScript@NScript@@QAEXXZ
 // CQ_AmbushTradersScript::DoQuest() -- the quest body: wait for the bandit contact intro, point the quest card at Bowerstone Jail, wait until the hero enters Bowerstone Jail by the entrance from Bowerstone Posh, activate phase 1, spawn the WatchForRegionLeaving / WatchForBanditsDeath / IntroPart2Checker threads, collect the bandit allies, play the intro, set the next objective, show the quest start screen, run phases one and two and, when the quest finished without the contact being killed, wait for Bowerstone Posh to load
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
@@ -67,13 +68,17 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
 struct CScriptThingImpl;
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
     CScriptThing() {}
     FABLE_FORCEINLINE ~CScriptThing() {}                    // out-of-line copy 0x004AA840
     CScriptThing& operator=(const CScriptThing& other); // 0x008AB980
 public:
-    virtual CCharString GetDataString() const;   // 0x004AA900
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+
 };
 namespace std {
 template <class T> class allocator;

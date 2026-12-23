@@ -36,10 +36,15 @@ struct CCountedPointer_CScriptThing {
     }
 };
 
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBase { public:
     CCountedPointer_CScriptThing PImp;       // +0x04
     CScriptThing(const CScriptThing& other);
     virtual ~CScriptThing();
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 
 inline CScriptThing::CScriptThing(const CScriptThing& other)

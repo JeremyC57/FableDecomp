@@ -38,11 +38,12 @@ class CCPPointerInfo { public:
     void* Data;                                         // +8
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:
-    virtual void s001() const; virtual void s002() const;
-    virtual CCharString GetDataString() const;                          // slot 3 (+0xc)
-    virtual void s004() const; virtual void s005() const;
-    virtual const C3DVector& GetPos() const;                            // slot 6 (+0x18)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     void*           PImp_Data;                          // +0x04
     CCPPointerInfo* PImp_Info;                          // +0x08
     CScriptThing() : PImp_Data(0), PImp_Info(0) {}

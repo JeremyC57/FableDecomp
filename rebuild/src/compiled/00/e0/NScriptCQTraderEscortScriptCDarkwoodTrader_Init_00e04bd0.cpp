@@ -63,9 +63,12 @@ class CBaseClass { public:                              // vtable 0x01231710
     virtual ~CBaseClass();                              // 0x0099A2E0
     FABLE_FORCEINLINE CBaseClass() { }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:        // vtable 0x01238C8C, 12 bytes
-    virtual void t001(); virtual void t002();
-    virtual CCharString GetDataString() const;          // slot 3 (+0x0c) 0x004AA900
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CCountedPointer<CScriptThing> PImp;                 // +0x04
     struct InlineCopy { };                              // tag: the inline copy retail expands at by-value call sites
     CScriptThing(const CScriptThing& other);            // 0x004ABE90 (the out-of-line copy)

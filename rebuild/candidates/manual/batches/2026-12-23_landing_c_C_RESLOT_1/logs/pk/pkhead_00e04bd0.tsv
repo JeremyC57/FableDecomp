@@ -1,0 +1,12 @@
+# leaf ?Init@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	0099a2d0	b,c	pickany	9	9	n	n	??0CBaseClass@@QAE@XZ
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NEQ	NEQ	004115a0	b	pickany	20	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+EQ	EQ	00704430	b,c	pickany	25	25	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??0?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_TraderEscortScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CScriptThing@@QAE@ABV0@UInlineCopy@0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	00e052d0	c	pickany	40	40	n	y	??_G?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEPAXI@Z

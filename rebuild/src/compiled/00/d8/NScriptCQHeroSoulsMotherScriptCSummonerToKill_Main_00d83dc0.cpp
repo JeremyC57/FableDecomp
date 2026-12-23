@@ -19,8 +19,10 @@
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 namespace NScript {
+class CPredicateBase;
 class CIsThingAlive { public:                              // vtable 0x012C32F0: a filter holding a script thing
-    virtual void v00();
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     CScriptThing m_thing;                          // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
     virtual ~CIsThingAlive() { }

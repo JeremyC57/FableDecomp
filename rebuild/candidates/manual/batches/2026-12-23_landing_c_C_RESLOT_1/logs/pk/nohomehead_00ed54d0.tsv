@@ -1,0 +1,9 @@
+??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??0CCountedPointer_CScriptThing@@QAE@XZ
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??4CCountedPointer_CScriptThing@@QAEAAU0@ABU0@@Z
+??9CScriptThing@@QBE_NABV0@@Z
+??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@J@Z
+?IsAlive@CScriptThing@@QBE_NXZ

@@ -29,15 +29,22 @@ class CCharString { public:
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"
 struct CScriptThingImpl;
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                          // vtable 0x01238C8C, 12 bytes
     CCountedPointer<CScriptThingImpl> PImp;
     CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
     ~CScriptThing() { }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 struct CScriptThingParam : CBaseClass {                     // the spawned function's by-value parameter: same object, out-of-line dtor
     CCountedPointer<CScriptThingImpl> PImp;
     CScriptThingParam(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-    ~CScriptThingParam();                                   // 0x004AA840
+    ~CScriptThingParam();
+    
+                                   // 0x004AA840
 };
 struct CScriptThingStored : CBaseClass {
     CCountedPointer<CScriptThingImpl> PImp;

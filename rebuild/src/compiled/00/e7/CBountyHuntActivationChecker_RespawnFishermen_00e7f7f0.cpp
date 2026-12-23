@@ -1,5 +1,5 @@
 // CBountyHuntActivationChecker::RespawnFishermen() -- recreate the fishing-competition organiser at MK_FC_ORG and, unless the competitors were attacked, the two competitors at MK_FI_COMP1 / MK_FI_COMP2 (data strings "1" / "2", appearance morph seeds 9 / 36)
-// Leaf: RespawnFishermen
+// Leaf: ?RespawnFishermen@CBountyHuntActivationChecker@@QAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E7F7F0, 908 bytes (912 with padding); called from Main 0x00E7F410.
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC
@@ -25,12 +25,17 @@ struct CScriptThingImpl {                               // the game-side thing b
     virtual void SetDataString(const CCharString& text);   // slot 4 (+0x10)
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
-    virtual void t001(); virtual void t002(); virtual void t003();
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 3
+#include "engine/CScriptThingSlots.h"
     // NF326 one-definition respell: the body in the shape of the self row 0x004AA930 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
     virtual void SetDataString(const CCharString& text) { CScriptThingImpl* imp = PImp_Data; if (imp) imp->SetDataString(text); }   // slot 4 (+0x10)
-    virtual void t005();
-    virtual const C3DVector& GetPos() const;   // slot 6 (+0x18)
+#define FABLE_SLOT_FIRST 5
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CScriptThingImpl* PImp_Data;                        // +0x04
     CCPPointerInfo* PImp_Info;                          // +0x08
     CScriptThing(const CScriptThing& other);            // 0x004ABE90

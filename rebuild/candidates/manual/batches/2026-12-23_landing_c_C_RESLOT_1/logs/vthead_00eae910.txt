@@ -1,0 +1,19 @@
+00eae910.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eae910.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00eae910.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 004aa8b0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 1 emitted (our table is short)
+00eae910.obj ??_7CV_MurderTwistFinalScript@NScript@@6B@ retail 012ef978 slots 6 BAD notes 0
+  BOUND 012ef978 from the landed bindings; stored by the instruction at 00eae92d
+  BAD another table starts at slot 5 (012ef98c): ours is longer than retail
+  0 OK 00eb6a90 ??_ECV_MurderTwistFinalScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00eae980 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CV_MurderTwistFinalScript@NScript@@UAEXXZ
+  2 BAD 00eaea20 ?Main@CScriptBase@@MAEXXZ want ?Main@CV_MurderTwistFinalScript@NScript@@UAEXXZ
+  3 BAD 00eb6a00 ?Init@CScriptBase@@MAEXXZ want ?Init@CV_MurderTwistFinalScript@NScript@@UAEXXZ
+  4 BAD 00eb6520 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CV_MurderTwistFinalScript@NScript@@UAEXAAVCPersistContext@@@Z
+  5 BAD 00eb64d0 ?v00@CV_MurderTwistFinalScript@NScript@@UAEXXZ want ??_G?$CSpawnedFunc@VCV_MurderTwistFinalScript@NScript@@@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a44880 is a manifest function start
+GATE2 BAD

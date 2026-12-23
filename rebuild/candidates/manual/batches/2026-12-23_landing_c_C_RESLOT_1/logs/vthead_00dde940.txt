@@ -1,0 +1,22 @@
+00dde940.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 21 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (87; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 004aa8b0 ?s001@CScriptThing@@UBEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?s002@CScriptThing@@UBEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?s003@CScriptThing@@UBEXXZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?s004@CScriptThing@@UBEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?s005@CScriptThing@@UBEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  7 BAD 004aa9a0 ?s007@CScriptThing@@UBEXXZ want ?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ
+  8 BAD 004aa9e0 ?s008@CScriptThing@@UBEXXZ want ?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  9 BAD 004aaa10 ?s009@CScriptThing@@UBEXXZ want ?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  11 BAD 004aaa60 ?s011@CScriptThing@@UBEXXZ want ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+  12 BAD 004aaa70 ?s012@CScriptThing@@UBEXXZ want ?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+  13 BAD 004aaa90 ?s013@CScriptThing@@UBEXXZ want ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+  14 BAD 004aaaa0 ?s014@CScriptThing@@UBEXXZ want ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+  15 BAD 004aaab0 ?s015@CScriptThing@@UBEXXZ want ?IsSneaking@CScriptThing@@UBE_NXZ
+  16 BAD 004aaac0 ?s016@CScriptThing@@UBEXXZ want ?IsAwareOfHero@CScriptThing@@UBE_NXZ
+  17 BAD 004aaad0 ?s017@CScriptThing@@UBEXXZ want ?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  18 BAD 004aaaf0 ?s018@CScriptThing@@UBEXXZ want ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  19 BAD 004abe60 ?s019@CScriptThing@@UBEXXZ want ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+  RETAIL_LONGER next dword 004aab30 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 21 emitted (our table is short)
+GATE2 BAD

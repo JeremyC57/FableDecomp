@@ -1,5 +1,5 @@
 // CQ_OrchardFarmRaidScript::Init() -- register the farm as a quest region of whichever side's quest is active, reset the master-data flags, the crate count, timers and mission state, pair the two crate teams as enemies with no carriers, set the fail reasons, then pick the hero's team, text prefix, objective and the minimap routes for the evil or the good quest
-// Leaf: Init
+// Leaf: ?Init@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DCC140, 1298 bytes (int3 padded to 1312).
@@ -33,6 +33,7 @@ struct SScriptThingInfo {
     void (__fastcall* m_pfnDestroy)(void*);
     void* m_pObject;
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
     void* PImp_Data;
     SScriptThingInfo* PImp_Info;
@@ -68,6 +69,10 @@ class CScriptThing : public CBaseClass { public:                           // vt
         }
         return *this;
     }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

@@ -1,0 +1,11 @@
+# leaf ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	004aa980	b,c	pickany	18	18	n	y	?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CScriptThingVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCScriptThingImp@@@@QAEXXZ
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@UCScriptThingImp@@@@QAEXPAUCScriptThingImp@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@UCScriptThingImp@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	008ab980	b,c	pickany	74	74	n	n	??4CScriptThing@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,31 @@
+00ef87d0.obj ??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@ retail 012f6628 slots 2 BAD notes 0
+  BOUND 012f6628 from the landed bindings; stored by the instruction at 00ef5920, 00ef5b86, 00ef5bcb
+  0 BAD 00ef5b20 ??_E?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z want ??R?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBE_NXZ
+  1 BAD 00ef5c40 ?IsTrue@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBE_NXZ want ?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ
+  RETAIL_LONGER next dword 00ef5b80 is a manifest function start
+00ef87d0.obj ??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@ retail 012e1b70 slots 2 BAD notes 0
+  BOUND 012e1b70 from the landed bindings; stored by the instruction at 00e20679, 00e245a6, 00e2476a
+  0 BAD 00e23f00 ??_E?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z want ??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ
+  1 BAD 00e247a0 ?IsTrue@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ want ?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ
+  RETAIL_LONGER next dword 00e245a0 is a manifest function start
+00ef87d0.obj ??_7?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@6B@ retail 012f6888 slots 7 OK notes 0
+  BOUND 012f6888 from the landed bindings; stored by the instruction at 00ef8a60
+  0 OK 00ef8d00 ??_E?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z ??_G by name
+00ef87d0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00ef87d0.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 2 BAD notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  0 BAD 00cdf120 ??_ECIsThingAlive@NScript@@UAEPAXI@Z want ??RCIsThingAlive@NScript@@UBE_NXZ
+  1 BAD 00cdf130 ?IsTrue@CIsThingAlive@NScript@@UBE_NXZ want ?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+  RETAIL_LONGER next dword 00cdf160 is a manifest function start
+00ef87d0.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 2 BAD notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  0 BAD 00bfea08 ??_ECPredicateBase@NScript@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00cddb40 is a manifest function start
+00ef87d0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00ef87d0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00ef87d0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

@@ -1,0 +1,9 @@
+# leaf ??_G?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPredicateBase@NScript@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CIsThingConscious@NScript@@QAE@ABV01@@Z
+NEQ	NEQ	00cddb10	b	pickany	30	45	n	n	??_GCIsThingConscious@NScript@@UAEPAXI@Z
+EQ	EQ	00ef8740	b	pickany	61	61	n	n	??0?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@QAE@ABVCIsThingConscious@1@0@Z

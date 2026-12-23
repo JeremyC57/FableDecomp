@@ -27,37 +27,41 @@ struct CCountedPointer_CScriptThing {
             ++Info->m_references;
     }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBase {
 public:
     CCountedPointer_CScriptThing PImp;                    // +0x04
     CScriptThing(const CScriptThing& other) : PImp(other.PImp) { }   // 0x004ABE90 (inlined)
     virtual ~CScriptThing();                              // slot 0
-    virtual void VirtualSlot01();                          // GetName
-    virtual void VirtualSlot02();                          // GetDefName
-    virtual void VirtualSlot03();                          // GetDataString
-    virtual void VirtualSlot04();                          // SetDataString
-    virtual void VirtualSlot05();                          // GetFocalPos
-    virtual void VirtualSlot06();                          // GetPos
-    virtual void VirtualSlot07();                          // GetHomePos
-    virtual void VirtualSlot08();                          // GetCurrentMapName
-    virtual void VirtualSlot09();                          // GetHomeMapName
-    virtual void VirtualSlot10();                          // GetAngleXY
-    virtual void VirtualSlot11();                          // GetPThing
-    virtual void VirtualSlot12();                          // GetPThingUniqueID
-    virtual void VirtualSlot13();                          // GetCurrentStateGroupType
-    virtual void VirtualSlot14();                          // GetCurrentScriptPriority
-    virtual void VirtualSlot15();                          // IsSneaking
-    virtual void VirtualSlot16();                          // IsAwareOfHero
-    virtual void VirtualSlot17();                          // MsgIsTriggeredBy
-    virtual void VirtualSlot18();                          // MsgIsKilledBy
-    virtual void VirtualSlot19();                          // MsgWhoKilledMe
-    virtual void VirtualSlot20();                          // MsgIsUsedBy
-    virtual void VirtualSlot21();                          // MsgIsHitBy
-    virtual void VirtualSlot22();                          // MsgIsHitByWithFlourish
-    virtual void VirtualSlot23();                          // MsgIsHitByWithDecapitate
-    virtual void VirtualSlot24();                          // MsgIsHitByWithWeapon
-    virtual void VirtualSlot25();                          // MsgIsHitByWithProjectileWeapon
-    virtual CScriptThing MsgWhoHitMe() const;               // slot 26 (+0x68)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+                          // GetName
+                              // GetDefName
+                              // GetDataString
+                              // SetDataString
+                              // GetFocalPos
+                              // GetPos
+                              // GetHomePos
+                              // GetCurrentMapName
+                              // GetHomeMapName
+                              // GetAngleXY
+                              // GetPThing
+                              // GetPThingUniqueID
+                              // GetCurrentStateGroupType
+                              // GetCurrentScriptPriority
+                              // IsSneaking
+                              // IsAwareOfHero
+                              // MsgIsTriggeredBy
+                              // MsgIsKilledBy
+                              // MsgWhoKilledMe
+                              // MsgIsUsedBy
+                              // MsgIsHitBy
+                              // MsgIsHitByWithFlourish
+                              // MsgIsHitByWithDecapitate
+                              // MsgIsHitByWithWeapon
+                              // MsgIsHitByWithProjectileWeapon
 };
 CScriptThing CScriptThing::MsgWhoHitMe() const
 {

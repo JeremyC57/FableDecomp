@@ -1,0 +1,2 @@
+  STOP STILL_WRONG ??_7CScriptThing@@6B@, not word for word HEAD's: ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+VTBETTER 00e83a20 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 0, gone 0, stopping 1

@@ -1,0 +1,15 @@
+NOTE	rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d34470.cpp: 4 declarations added to the local model of CQ_FireHeartScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCSummonerToKill_Main_00d7dd80.cpp: 1 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCSummonerToKill_Main_00d83dc0.cpp: 1 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Main_00d88540.cpp: 1 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/e2/NScriptCPredicateAndCIsThingAliveCIsThingAlive_scalardeletingdestructor_00e245a0.cpp: 2 declarations added to the local model of CPredicate_And, which has a shared header
+NOTE	rebuild/src/compiled/00/ea/NScriptCVMurderTwistScriptCMurderTwistBuriedGem_Main_00ead800.cpp: 1 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp: 3 declarations added to the local model of CV_MurderTwistFinalScript, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCPredicateAndCIsThingAliveCIsThingAliveCIsThingAlive_scalardeletingdestructor_00ef5b80.cpp: 2 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCPredicateAndCIsThingAliveCIsThingAliveCIsThingAlive_scalardeletingdestructor_00ef5b80.cpp: 2 declarations added to the local model of CIsThingConscious, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCPredicateAndCIsThingAliveCIsThingAliveCIsThingAlive_scalardeletingdestructor_00ef5b80.cpp: 2 declarations added to the local model of CPredicate_And, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCPredicateAndCPredicateAndCPredicateAndCPredicateAndCIsThing_scalardeletingdestructor_00ef6ec0.cpp: 2 declarations added to the local model of CIsThingAlive, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCPredicateAndCPredicateAndCPredicateAndCPredicateAndCIsThing_scalardeletingdestructor_00ef6ec0.cpp: 2 declarations added to the local model of CIsThingConscious, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCPredicateAndCPredicateAndCPredicateAndCPredicateAndCIsThing_scalardeletingdestructor_00ef6ec0.cpp: 2 declarations added to the local model of CPredicate_And, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCIsThingConsciousCIsThingAlive_scalardeletingdestructor_00ef7b10.cpp: 2 declarations added to the local model of CPredicate_And, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPredicateAndCIsThingConsciousCIsThingConscious_scalardeletingdestructor_00ef8700.cpp: 2 declarations added to the local model of CPredicate_And, which has a shared header

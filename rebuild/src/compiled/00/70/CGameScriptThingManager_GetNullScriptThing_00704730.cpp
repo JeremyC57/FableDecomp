@@ -11,7 +11,7 @@
 // 0x004BB600), so NullThing sits at +4: vptr +4, PImp.Data +8, PImp.Info +0xc. CScriptThing = CBase (vptr,
 // out-of-line virtual destructor 0x0099A2E0) + CCountedPointer<CScriptThing> {Data, Info}; the vtable store
 // precedes the copied words because they belong to the member's inline copy constructor.
-// Leaf: GetNullScriptThing
+// Leaf: ?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ
 
 class CCPPointerInfo { public:
     long m_references;                       // +0 reference count
@@ -34,10 +34,15 @@ struct CCountedPointer_CScriptThing {
     }
 };
 
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBase { public:                // vtable 0x01238C8C
     CCountedPointer_CScriptThing PImp;       // +0x04
     CScriptThing(const CScriptThing& other) : PImp(other.PImp) {}   // 0x004ABE90 (inlined)
     virtual ~CScriptThing();
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 
 struct CScriptThingInfoList {                // std::list<CGameScriptThingManager::CScriptThingInfo> (retail: head pointer only)

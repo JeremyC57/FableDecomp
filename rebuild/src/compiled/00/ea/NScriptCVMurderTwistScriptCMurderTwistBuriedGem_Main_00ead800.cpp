@@ -34,8 +34,10 @@ struct CScriptThing_Calls {
 };
 
 namespace NScript {
+class CPredicateBase;
 class CIsThingAlive { public:                                      // vtable 0x012C32F0
-    virtual void v00();
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     CScriptThing_Calls Thing;                               // +4
     CIsThingAlive(const CScriptThing_Calls& thing) : Thing(thing) { }
     virtual ~CIsThingAlive();                                       // 0x00E241B0

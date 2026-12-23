@@ -1,0 +1,23 @@
+stand-in 00891610 -> 0084b1c0 ?AssignCreatureToTask@CVillageTaskCarryCrate@@QAEXPAVCThing@@@Z | home self ?AssignTarget_0084b1c0@CClass_0084b1c0@@QAEXPAVCBaseObject@@@Z
+stand-in 00891610 -> 0099a2d0 ??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ | home self ??0CBaseClass@@QAE@XZ
+stand-in 00d7dd80 -> 00f35b10 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXA | home self ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+stand-in 00d83dc0 -> 00f35b10 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEX | home self ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+stand-in 00d88540 -> 00f35b10 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@QAEX | home self ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+stand-in 00dc8c80 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00dc8c80 -> 006e7b80 ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ | home self ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+stand-in 00dc8c80 -> 007e74d0 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ | home self ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+stand-in 00def3b0 -> 00cbed00 ?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z | home self ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator
+stand-in 00def3b0 -> 00cbed00 ?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z | home self ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator
+stand-in 00def3b0 -> 008ac970 ??1CScriptThingVector@@QAE@XZ | home self ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE
+stand-in 00e1cfd0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e1cfd0 -> 006e7b80 ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ | home self ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+stand-in 00e1cfd0 -> 007e74d0 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ | home self ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+stand-in 00e1df60 -> 00e1e040 ?TransferBinaryIn@?$CPersistTraits@W4EscortTraderQuestStage@CQR_Escort | home self ?TransferBinaryIn_00e1e040@@YGXPAVCMemoryDataInputStream@@PAJ@Z
+stand-in 00e38dd0 -> 00e38eb0 ?TransferBinaryIn@?$CPersistTraits@W4AA_LocationIdentifier@CV_Assassin | home self ?TransferBinaryIn_00e38eb0@@YGXPAVCMemoryDataInputStream@@PAJ@Z
+stand-in 00ea8130 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00ead800 -> 004abe90 ??0CScriptThing_Calls@@QAE@ABU0@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+stand-in 00ed41d0 -> 00ed43d0 ?GetStatueAngle@CV_StatueMasterScript@NScript@@QAEMXZ | home self ?GetTimeOfDayFraction@CV_StatueMasterScript@NScript@@QAEMXZ
+stand-in 00f081e0 -> 00f07b80 ?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScr | home self ?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScr
+stand-in 00f081e0 -> 004abe90 ??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+stand-in 00f081e0 -> 004aa840 ??1CScriptThingParam@@UAE@XZ | home self ??1CScriptThing@@UAE@XZ
+CALLTARGETS C_RESLOT_1: 1794 references, 0 BAD, 0 BAD VALUE, 22 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

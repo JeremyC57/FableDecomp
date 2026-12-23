@@ -1,3 +1,4 @@
+// Leaf: ?WatchForWeaponUnsheathed@CV_TempleOfLightScript@NScript@@QAEXXZ
 // CV_TempleOfLightScript::WatchForWeaponUnsheathed() -- track the hero drawing a weapon inside the Temple; the first time (after the intro) the sound altar warns him with a one-line conversation
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EDC010, 447 bytes (448 with padding), plain `ret`.
 // Twin of the Chapel's 0x00E6A340 (catalog labels the two classes swapped).
@@ -23,12 +24,16 @@ class CCharString { public:
 void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
 struct CScriptThingImpl;
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                          // vtable 0x01238C8C, 12 bytes
     CCountedPointer<CScriptThingImpl> PImp;                 // +0x04 Data, +0x08 Info
     CScriptThing(const CScriptThing& other);                // 0x004ABE90
     ~CScriptThing() {}                                      // out of line 0x004AA840
 public:
-    virtual bool IsAlive() const;   // 0x004AB130
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

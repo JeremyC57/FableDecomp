@@ -48,12 +48,17 @@ CCharString __fastcall operator+(const CCharString& left, const CCharString& rig
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CScriptThingImp;
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass {                // 12 bytes, vtable 0x01238C8C
 public:
     CCountedPointer<CScriptThingImp> PImp;              // +0x04
     CScriptThing(const CScriptThing& other);            // 0x004ABE90
     FABLE_FORCEINLINE CScriptThing(CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }   // inline copy of a non-const thing
     virtual ~CScriptThing() { }                         // out-of-line copy 0x004AA840
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 class CBaseObjectPointer;
 #define FABLE_RETAIL_BASE_OBJECT

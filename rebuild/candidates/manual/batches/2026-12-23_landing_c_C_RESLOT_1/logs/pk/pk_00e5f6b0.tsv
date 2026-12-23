@@ -1,0 +1,7 @@
+# leaf ?Main@CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@EAEXXZ  source_a=yes  
+NEQ	NEQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+EQ	EQ	00cd1fb1	b,c	pickany	15	15	n	n	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	247	-	n	n	?WalkHenchmen@CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAEXXZ

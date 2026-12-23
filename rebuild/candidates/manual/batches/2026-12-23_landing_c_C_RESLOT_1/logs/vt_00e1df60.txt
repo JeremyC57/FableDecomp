@@ -1,0 +1,4 @@
+00e1df60.obj ??_7?$CPersistContext_TransferableComponent@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@6B@ retail 012e149c slots 2 OK notes 0
+  BOUND 012e149c from the landed bindings; stored by the instruction at 00e1dfd4, 00e1e00c
+00e1df60.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

@@ -1,3 +1,4 @@
+// Leaf: ?WatchForBeardyBaldyDeath@CV_BeardyBaldyScript@NScript@@QAEXXZ
 // CV_BeardyBaldyScript::WatchForBeardyBaldyDeath() -- look up BB_BeardyBaldyMan, wait until he has been killed (by anyone), then (unless the thread is terminating) record BeardyBaldyKilled
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E503D0, length 232 bytes (240 with padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0, CBaseClass::~CBaseClass
@@ -30,7 +31,12 @@ struct CScriptThingImpl {                                   // the game-side thi
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual bool MsgIsKilledBy(const CCharString& killer);  // slot 18 (+0x48)
 };
-class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
+#include "engine/fable_slot_types.h"
+class CScriptThing : public CBaseClass { public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+                               // vtable 0x01238C8C, 12 bytes
     CCountedPointer<CScriptThingImpl> PImp;                 // +0x04 Data, +0x08 Info
     CScriptThing(const CScriptThing& other);
     ~CScriptThing() {}                                      // out of line 0x004AA840

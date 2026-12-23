@@ -1,6 +1,6 @@
 // NScript::CQ_AmbushTradersScript::WatchForBanditSpeechMarkers(CScriptThing) -- whenever bandit speech is enabled, find the bandit's nearest speech marker; if he is close, have him say the next scripted line (the first five in order, then random ones; "back" lines once the spy made contact), and re-arm the speech timer
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
-// Leaf: WatchForBanditSpeechMarkers
+// Leaf: ?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Grade: RELOCATION_MATCH -- the outer loop is `for (;;) { if (IsActiveThreadTerminating()) break; ... }` (the `while
@@ -30,9 +30,14 @@ void operator delete(void* p);                         // 0x00BFE9BC
 class CBaseClass { public:
     virtual ~CBaseClass();                             // 0x0099A2E0
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                     // vtable 0x01238C8C, 12 bytes
     CCountedPointer<CScriptThing> PImp;
     FABLE_FORCEINLINE ~CScriptThing() { }                  // out-of-line copy 0x004AA840
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
 class CGameScriptInterfaceBase { public:                      // retail vtable 0x01260F0C (ghidra_out/cgsi_slots_aligned.tsv)

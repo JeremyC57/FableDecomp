@@ -1,5 +1,5 @@
 // CQ_SecretPassageScript::BossBlockingPrisonPassage() -- each time the hero reaches the passage entrance with the exterior loaded: start the door switcher once, make the entrance unusable, spawn an undead lieutenant at every boss spawn point (each targeting the hero), block the doors until all of them are dead, then unblock and make the entrance usable again
-// Leaf: BossBlockingPrisonPassage
+// Leaf: ?BossBlockingPrisonPassage@CQ_SecretPassageScript@NScript@@QAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
 //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
@@ -56,9 +56,12 @@ template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
 };
 
 #include "engine/C3DVector.h"
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
-    virtual void t001(); virtual void t002(); virtual void t003(); virtual void t004(); virtual void t005();
-    virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     void* PImpData;
     void* PImpInfo;
     CScriptThing() : PImpData(0), PImpInfo(0) {}

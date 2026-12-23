@@ -31,6 +31,7 @@ struct CScriptThingImp {
 };
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                  // vtable 0x01238C8C
 protected:
     static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
@@ -39,11 +40,15 @@ public:
     CScriptThing() { }
     ~CScriptThing();                                // 0x004AA840
     CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-    virtual void v1(); virtual void v2();
-    virtual CCharString GetDataString() const;      // slot 3 (+0x0c)
-    virtual void v4(); virtual void v5();
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 5
+#include "engine/CScriptThingSlots.h"
     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
     virtual const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPosition(); }   // slot 6
+#define FABLE_SLOT_FIRST 7
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 struct CScriptThingVector {                         // STLport vector<CScriptThing>, 12 bytes
     CScriptThing* _M_start;

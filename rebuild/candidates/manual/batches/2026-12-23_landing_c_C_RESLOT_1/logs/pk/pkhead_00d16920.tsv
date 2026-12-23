@@ -1,0 +1,23 @@
+# leaf ?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot1@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot2@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot3@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot4@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot5@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot6@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot7@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot8@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot9@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot10@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot11@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot12@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot13@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot14@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot15@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot16@CScriptThing@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnknownSlot17@CScriptThing@@UAEXXZ
+EQ	EQ	004aaaf0	b,c	pickany	17	17	n	y	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z

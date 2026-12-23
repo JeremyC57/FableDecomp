@@ -1,0 +1,6 @@
+00ea8130.obj ??_7?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@6B@ retail 012ee458 slots 7 OK notes 0
+  BOUND 012ee458 from the landed bindings; stored by the instruction at 00ea77a1, 00ea8406
+  0 OK 00ea8050 ??_E?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z ??_G by name
+00ea8130.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

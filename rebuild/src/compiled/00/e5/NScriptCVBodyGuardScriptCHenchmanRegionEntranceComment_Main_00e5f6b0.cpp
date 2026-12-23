@@ -25,9 +25,12 @@ class CCharString { public:
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 class CCPPointerInfo;
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                 // vtable 0x01238C8C, 12 bytes
-    virtual void v001(); virtual void v002();
-    virtual CCharString GetDataString() const;     // slot 3 (+0x0c)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CScriptThing*   PImp_Data;                     // +0x04
     CCPPointerInfo* PImp_Info;                     // +0x08
     CScriptThing() : PImp_Data(0), PImp_Info(0) { }

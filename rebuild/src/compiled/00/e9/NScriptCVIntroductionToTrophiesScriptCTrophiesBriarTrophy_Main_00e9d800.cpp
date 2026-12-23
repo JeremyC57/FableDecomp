@@ -43,7 +43,12 @@ struct CScriptThingImpl {                                   // the game-side thi
     virtual bool IsAlive();                                 // slot 75 (+0x12c)
 };
 
-class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
+#include "engine/fable_slot_types.h"
+class CScriptThing : public CBaseClass { public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+                               // vtable 0x01238C8C, 12 bytes
     CScriptThingImpl* PImp_Data;                            // +0x04
     SScriptThingInfo* PImp_Info;                            // +0x08
     CScriptThing(const CScriptThing& other);

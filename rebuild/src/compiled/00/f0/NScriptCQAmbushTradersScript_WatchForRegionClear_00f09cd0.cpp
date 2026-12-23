@@ -1,3 +1,4 @@
+// Leaf: ?WatchForRegionClear@CQ_AmbushTradersScript@NScript@@QAEXXZ
 // CQ_AmbushTradersScript::WatchForRegionClear() -- collect the bandit allies, convoy members and phase 1 / phase 3 guards and archers, then wait until the convoy spy is dead and every one of them is dead, setting RegionClear
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F09CD0, length 1947 bytes.
@@ -40,9 +41,16 @@ struct CScriptThingImpl {                               // the game-side object 
     virtual bool IsAlive() const;                       // slot 75 (+0x12c)
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-    virtual void t001(); SLOTS_2_74
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 74
+#include "engine/CScriptThingSlots.h"
     virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
+#define FABLE_SLOT_FIRST 76
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+
     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
     CScriptThing() {}
     FABLE_FORCEINLINE ~CScriptThing() {}                    // out-of-line copy 0x004AA840

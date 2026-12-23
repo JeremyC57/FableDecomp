@@ -41,8 +41,8 @@ template <class T> class CPersistTraits { public:
 
 class CPersistContext_TransferableComponentGenericType { public:
 private:
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser) = 0;
     virtual void TransferOut(CPersistContext& context, CCharString& text) = 0;
+    virtual void TransferIn(CPersistContext& context, CStringParser& parser) = 0;
 };
 template <class T> class CPersistContext_TransferableComponent : public CPersistContext_TransferableComponentGenericType {   // vtable 0x012E37B4
 public:

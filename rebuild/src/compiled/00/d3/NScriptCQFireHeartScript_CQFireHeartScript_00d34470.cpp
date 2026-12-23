@@ -38,10 +38,15 @@ struct CCountedPointer_CScriptThing {                // CScriptThing::PImp
     CCPPointerInfo* Info;                            // +4
     CCountedPointer_CScriptThing() : Data(0), Info(0) { }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                        // vtable 0x01238C8C
     CCountedPointer_CScriptThing PImp;               // +0x04
     CScriptThing() { }
     virtual ~CScriptThing();
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 class CCharString { public:
     void* PStringData;
@@ -98,6 +103,7 @@ class CFireHeartPatternDef;
 namespace NScript {
 class CQ_FireHeartScript : public CScriptObject {
 public:          // vtable 0x012CCB90, 0x1A4 bytes
+    virtual ~CQ_FireHeartScript();
     bool  QuestStartScreenShown;                     // +0x48
     bool  MissionSucceeded;                          // +0x49
     bool  MissionFailed;                             // +0x4a
@@ -153,8 +159,13 @@ public:          // vtable 0x012CCB90, 0x1A4 bytes
     bool  HasScytheCutscenePlayed;                   // +0x1a1
     bool  KilledAllPrisoners;                        // +0x1a2
     bool  FreedAllPrisoners;                         // +0x1a3
-    virtual void v00();
+    
     CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CQ_FireHeartScript;

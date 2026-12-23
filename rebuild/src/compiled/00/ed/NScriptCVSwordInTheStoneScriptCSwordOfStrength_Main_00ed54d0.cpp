@@ -55,12 +55,12 @@ struct CCountedPointer_CScriptThing {
  }
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C {vptr, PImp_Data, PImp_Info}
- virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
- virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
- virtual bool IsAwareOfHero() const;              // slot 16 (+0x40) 0x004AAAC0
- virtual void v17(); virtual void v18(); virtual void v19();
- virtual bool MsgIsUsedBy(const CCharString& name) const;  // slot 20 (+0x50) 0x004AAB10
+ 
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
  CCountedPointer_CScriptThing PImp;
  CScriptThing() { }
  CScriptThing(const CScriptThing& other);   // 0x004ABE90
@@ -68,7 +68,6 @@ class CScriptThing : public CBaseClass { public:                      // 12 byte
  CScriptThing& operator=(const CScriptThing& other);   // 0x008AB980
  bool operator==(const CScriptThing& other) const;     // 0x008AAE20
  bool operator!=(const CScriptThing& other) const { return !(*this == other); }
- bool IsAlive() const;                      // slot 75, inlined below
 };
 struct CScriptThingImpl {
  virtual void s00();
@@ -148,7 +147,7 @@ struct CScriptThingImpl {
  virtual void s74();
  virtual bool IsAlive() const;                     // slot 75 (+0x12c)
 };
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+inline bool CScriptThing::IsAlive() const { const CScriptThingImpl* imp = PImp.Data; return imp != 0 && imp->IsAlive(); }
 #include "engine/CGameScriptInterface.h"
 namespace NScript {
 class CPredicateBase { public:virtual bool operator()()const=0;virtual CPredicateBase* Clone()const=0;virtual ~CPredicateBase(){}};
@@ -188,7 +187,7 @@ typedef long ECrime;
 typedef long ECutsceneBehaviour;
 typedef long EDoorTriggerType;
 typedef long EGameAction;
-typedef long EHeroAbility;
+enum EHeroAbility;
 typedef long EHeroTitle;
 typedef long EHeroTrainableStatType;
 typedef long EMiniGameType;
@@ -199,12 +198,12 @@ typedef long EOpinionAttitudeType;
 typedef long EOpinionDeedType;
 typedef long EOpinionPostDeedType;
 typedef long EOpinionReactionType;
-typedef long EScriptAIPriority;
+enum EScriptAIPriority;
 typedef long EScriptVillageAttitude;
 typedef long EScriptingStateGroups;
 typedef long ESex;
 typedef long ETargetingType;
-typedef long ETextGroupSelectionMethod;
+enum ETextGroupSelectionMethod;
 typedef long ETutorialCategory;
 namespace NEntityEvents {typedef long EEventType;}
 struct GameCalls {virtual ~GameCalls();

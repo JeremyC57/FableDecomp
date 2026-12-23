@@ -1,3 +1,4 @@
+// Leaf: ?GetMostRecentValidUsedTarget@CGameScriptInterface@@UBE?AVCScriptThing@@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
 class CBaseObject;
@@ -21,6 +22,7 @@ struct CCountedPointerWords
     CCountedPointerWords() : Data(0), Info(0) { }
 };
 
+#include "engine/fable_slot_types.h"
 class CScriptThing : public NHeroInformationScreens::CBase
 {
 public:
@@ -29,6 +31,11 @@ public:
 
 private:
     CCountedPointerWords PImp;
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+private:
 };
 
 class CBaseObject

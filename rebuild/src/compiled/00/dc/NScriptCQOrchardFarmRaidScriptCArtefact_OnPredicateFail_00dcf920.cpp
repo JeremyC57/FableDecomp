@@ -52,11 +52,16 @@ struct CScriptThingPImp {                          // CCountedPointer<CScriptThi
         Info = 0;
     }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
     CScriptThingPImp PImp;
     FABLE_FORCEINLINE CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
     FABLE_FORCEINLINE ~CScriptThing() {}
     bool IsThing(void* thing) const { return PImp.Data->IsThing(thing); }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 #include "stlport/fable_containers.h"
 typedef std::vector<CScriptThing> CScriptThingVector;                                // 12 bytes

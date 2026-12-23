@@ -1,0 +1,9 @@
+00dc8890.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 7 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 004aa8b0 ?s001@CScriptThing@@UBEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?s002@CScriptThing@@UBEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?s004@CScriptThing@@UBEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?s005@CScriptThing@@UBEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  RETAIL_LONGER next dword 004aa9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 7 emitted (our table is short)
+GATE2 BAD
