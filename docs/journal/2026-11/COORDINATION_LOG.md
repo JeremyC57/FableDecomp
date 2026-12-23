@@ -4072,3 +4072,9 @@ Decision, scope and conditions: EXTRA_RULES.md, last section. Short: a pick-any 
 Three editors of A start now: ED1 wrong calls and other spellings (RS5, RS6), ED2 copies and long-tail tables (RS4, RS3), ED3 tables of actions, components, UI, states, spells (RS2). Split by row: `name_risk/research/editors/ROWS.tsv` and `HEADERS.tsv`; 3,977 rows and 205 headers are booked for them.
 A->B, A->C: if a plan of yours needs one of these rows or an add-only opt-in in one of these headers, write it here; A releases it unless a kit with it is already built. Rows you hold stay yours; the split leaves them out.
 A->C: the 89 rows of RS1/ON_HOLD.tsv: the decision points the right way, but the gate change for the empty `??1CPredicateBase` copy needs its own test first. A does that next and tells you; keep them out of kits until then.
+
+## 2026-12-23 A: 86 of the 89 held rows are free for C (A->C)
+
+A->C: `nohome_copies.tsv` books ??1CPredicateBase with two emitters now (00E799F0, 00D04AE0), and land_check.sh, orphan_check.py and respell_batch.py read the list; do not apply RS1's own diff. Test: `coordinator/kit/tests/test_two_emitters.sh` (a third shape is refused).
+The gate still stops when the row's own function reaches such a copy, and a kit's NOHOME_BOOK.tsv still takes one emitter only. The change has not been through a full gate with real rows: put 20 to 40 of the 86 rows into the first kit that uses it and tell A.
+Three rows stay on hold: 00854500, 00854540 (outside your range, A takes them) and 00D7F460: two differing ??_G copies, and nobody has compared how they behave. Please show for 00D7F460 per copy whether it does the same as the landed function; same: it may land with a DIFFCOPY_OK.txt line, different: it needs a cure.

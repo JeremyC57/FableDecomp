@@ -1,90 +1,90 @@
-row	group	reason	file
-00854500	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp
-00854540	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_scalardeletingdestructor_00854540.cpp
-00cdfb00	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_Main_00cdfb00.cpp
-00ce0600	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ce/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_Main_00ce0600.cpp
-00cfc990	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_Main_00cfc990.cpp
-00cfd6c0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0.cpp
-00d02b80	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp
-00d08790	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage2_Main_00d08790.cpp
-00d15510	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_Main_00d15510.cpp
-00d15a40	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_Main_00d15a40.cpp
-00d1f610	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_Main_00d1f610.cpp
-00d25d80	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScriptCDBMinion_Main_00d25d80.cpp
-00d25f50	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScriptCDBSummoner_Main_00d25f50.cpp
-00d69f50	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScriptCHTEPrisoner_Main_00d69f50.cpp
-00d6a0d0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScriptCHTEExecutioner_Main_00d6a0d0.cpp
-00d71b30	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Main_00d71b30.cpp
-00d73f40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_Main_00d73f40.cpp
-00d79d50	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScriptCEndScythe_Main_00d79d50.cpp
-00d7a360	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScriptCEndBriarRose_Main_00d7a360.cpp
-00d7f460	G01_RESLOT_02	two differing ??_G copies	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Main_00d7f460.cpp
-00d81820	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScriptCBRIARROSEIMPOSTER_Main_00d81820.cpp
-00d81c50	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScriptCHSBMagicBarrier_Main_00d81c50.cpp
-00d83fa0	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp
-00d86150	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCMuteGuardOutsideWoods_Main_00d86150.cpp
-00d86680	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCWaitingGuardInWoods_Main_00d86680.cpp
-00d86c30	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCSoulInfoAcolyte_Main_00d86c30.cpp
-00d874f0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCGuardOutsideWoods_Main_00d874f0.cpp
-00da47a0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionEscortEnd_Main_00da47a0.cpp
-00da4e30	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrier_Main_00da4e30.cpp
-00da5490	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrierGraveyard_Main_00da5490.cpp
-00da5f40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCRockTroll_Main_00da5f40.cpp
-00da68e0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCGuardNotThisWay_Main_00da68e0.cpp
-00da6d50	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
-00da7830	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp
-00da9c70	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionWarningGuard_Main_00da9c70.cpp
-00daa260	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionFieldGenerator_Main_00daa260.cpp
-00daa700	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionTrollSummoner_Main_00daa700.cpp
-00dc3fc0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCGraveyardDemon_Main_00dc3fc0.cpp
-00dcdc50	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCArtefact_Main_00dcdc50.cpp
-00dd44c0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisonGuard_Main_00dd44c0.cpp
-00de21d0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCRandomAttacker_Main_00de21d0.cpp
-00de3830	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCRansomRevenge_Main_00de3830.cpp
-00ded540	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPAmbushGuard_Main_00ded540.cpp
-00ded810	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPSecretPassageGuard_Main_00ded810.cpp
-00dedb80	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPInvestigatingGuard_Main_00dedb80.cpp
-00dedf30	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPDeskGuard_Main_00dedf30.cpp
-00df80b0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp
-00df8970	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFighter_Main_00df8970.cpp
-00df9180	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCVillager_Main_00df9180.cpp
-00dfb320	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictGoodScriptCTCBanditGuard_Main_00dfb320.cpp
-00e05360	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Main_00e05360.cpp
-00e0ad40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCRockTrollTrigger_Main_00e0ad40.cpp
-00e0f4e0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_Main_00e0f4e0.cpp
-00e11450	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWaspBossScriptCWaspAttacker_Main_00e11450.cpp
-00e1af30	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCChasingScreamer_Main_00e1af30.cpp
-00e1b1f0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCVillagerScreamer_Main_00e1b1f0.cpp
-00e1b750	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCScreamerPoint_Main_00e1b750.cpp
-00e2a320	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_Main_00e2a320.cpp
-00e383a0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_Main_00e383a0.cpp
-00e49980	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCBlockingBandit_Main_00e49980.cpp
-00e4a280	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCSafeTrader_Main_00e4a280.cpp
-00e6af20	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/CVChapelOfEvilScript_WatchForAcolyteHit_00e6af20.cpp
-00e6ea30	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScriptCDFShineLight_Main_00e6ea30.cpp
-00e6f1c0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScriptCDFThunderHelmet_Main_00e6f1c0.cpp
-00e6f710	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScriptCDFCombatMult_Main_00e6f710.cpp
-00e71450	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFEatPies_Main_00e71450.cpp
-00e71980	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFGiveGift_Main_00e71980.cpp
-00e73410	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFMarryLadyGrey_Main_00e73410.cpp
-00e73930	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFSexMad_Main_00e73930.cpp
-00e82950	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsClubRing_Main_00e82950.cpp
-00e998f0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCSpectator_Main_00e998f0.cpp
-00e9a5c0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_Main_00e9a5c0.cpp
-00ec1ef0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScriptCRandomPopulationCreature_Main_00ec1ef0.cpp
-00ec42f0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_Main_00ec42f0.cpp
-00ec5010	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_WatchForRockTrollKilled_00ec5010.cpp
-00ed7320	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_WatchForDeathDuringSwordPull_00ed7320.cpp
-00ed9790	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_WatchForAttack_00ed9790.cpp
-00edcb80	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_WatchForAcolyteHit_00edcb80.cpp
-00edf3a0	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderBoy_Main_00edf3a0.cpp
-00edfa00	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
-00ee1500	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_Main_00ee1500.cpp
-00ee1e40	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Main_00ee1e40.cpp
-00ee3b20	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildMaze_Main_00ee3b20.cpp
-00ee3ee0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildRose_Main_00ee3ee0.cpp
-00ee7a20	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCDemonDoorFace_Main_00ee7a20.cpp
-00ef2150	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCKillMan_Main_00ef2150.cpp
-00ef2ba0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCScrumpyCrate_Main_00ef2ba0.cpp
-00ef34a0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadDude_Main_00ef34a0.cpp
-00ef3aa0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCWalker_Main_00ef3aa0.cpp
+row	group	reason	file	state
+00854500	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp	on hold: behaviour of the copies not compared
+00854540	G07_ENGINE_FILL	two differing ??_G copies	rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_scalardeletingdestructor_00854540.cpp	on hold: behaviour of the copies not compared
+00cdfb00	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCBSGateGuard_Main_00cdfb00.cpp	free since 2026-12-23 (gate reads two emitters)
+00ce0600	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ce/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_Main_00ce0600.cpp	free since 2026-12-23 (gate reads two emitters)
+00cfc990	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_Main_00cfc990.cpp	free since 2026-12-23 (gate reads two emitters)
+00cfd6c0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0.cpp	free since 2026-12-23 (gate reads two emitters)
+00d02b80	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp	free since 2026-12-23 (gate reads two emitters)
+00d08790	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage2_Main_00d08790.cpp	free since 2026-12-23 (gate reads two emitters)
+00d15510	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_Main_00d15510.cpp	free since 2026-12-23 (gate reads two emitters)
+00d15a40	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_Main_00d15a40.cpp	free since 2026-12-23 (gate reads two emitters)
+00d1f610	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_Main_00d1f610.cpp	free since 2026-12-23 (gate reads two emitters)
+00d25d80	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScriptCDBMinion_Main_00d25d80.cpp	free since 2026-12-23 (gate reads two emitters)
+00d25f50	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScriptCDBSummoner_Main_00d25f50.cpp	free since 2026-12-23 (gate reads two emitters)
+00d69f50	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScriptCHTEPrisoner_Main_00d69f50.cpp	free since 2026-12-23 (gate reads two emitters)
+00d6a0d0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScriptCHTEExecutioner_Main_00d6a0d0.cpp	free since 2026-12-23 (gate reads two emitters)
+00d71b30	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGPrisoner_Main_00d71b30.cpp	free since 2026-12-23 (gate reads two emitters)
+00d73f40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_Main_00d73f40.cpp	free since 2026-12-23 (gate reads two emitters)
+00d79d50	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScriptCEndScythe_Main_00d79d50.cpp	free since 2026-12-23 (gate reads two emitters)
+00d7a360	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScriptCEndBriarRose_Main_00d7a360.cpp	free since 2026-12-23 (gate reads two emitters)
+00d7f460	G01_RESLOT_02	two differing ??_G copies	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Main_00d7f460.cpp	on hold: behaviour of the copies not compared
+00d81820	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScriptCBRIARROSEIMPOSTER_Main_00d81820.cpp	free since 2026-12-23 (gate reads two emitters)
+00d81c50	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScriptCHSBMagicBarrier_Main_00d81c50.cpp	free since 2026-12-23 (gate reads two emitters)
+00d83fa0	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp	free since 2026-12-23 (gate reads two emitters)
+00d86150	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCMuteGuardOutsideWoods_Main_00d86150.cpp	free since 2026-12-23 (gate reads two emitters)
+00d86680	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCWaitingGuardInWoods_Main_00d86680.cpp	free since 2026-12-23 (gate reads two emitters)
+00d86c30	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCSoulInfoAcolyte_Main_00d86c30.cpp	free since 2026-12-23 (gate reads two emitters)
+00d874f0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScriptCGuardOutsideWoods_Main_00d874f0.cpp	free since 2026-12-23 (gate reads two emitters)
+00da47a0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionEscortEnd_Main_00da47a0.cpp	free since 2026-12-23 (gate reads two emitters)
+00da4e30	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrier_Main_00da4e30.cpp	free since 2026-12-23 (gate reads two emitters)
+00da5490	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMagicBarrierGraveyard_Main_00da5490.cpp	free since 2026-12-23 (gate reads two emitters)
+00da5f40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCRockTroll_Main_00da5f40.cpp	free since 2026-12-23 (gate reads two emitters)
+00da68e0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCGuardNotThisWay_Main_00da68e0.cpp	free since 2026-12-23 (gate reads two emitters)
+00da6d50	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp	free since 2026-12-23 (gate reads two emitters)
+00da7830	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp	free since 2026-12-23 (gate reads two emitters)
+00da9c70	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionWarningGuard_Main_00da9c70.cpp	free since 2026-12-23 (gate reads two emitters)
+00daa260	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionFieldGenerator_Main_00daa260.cpp	free since 2026-12-23 (gate reads two emitters)
+00daa700	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMinionTrollSummoner_Main_00daa700.cpp	free since 2026-12-23 (gate reads two emitters)
+00dc3fc0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCGraveyardDemon_Main_00dc3fc0.cpp	free since 2026-12-23 (gate reads two emitters)
+00dcdc50	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCArtefact_Main_00dcdc50.cpp	free since 2026-12-23 (gate reads two emitters)
+00dd44c0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisonGuard_Main_00dd44c0.cpp	free since 2026-12-23 (gate reads two emitters)
+00de21d0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCRandomAttacker_Main_00de21d0.cpp	free since 2026-12-23 (gate reads two emitters)
+00de3830	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQRansomVictimScriptCRansomRevenge_Main_00de3830.cpp	free since 2026-12-23 (gate reads two emitters)
+00ded540	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPAmbushGuard_Main_00ded540.cpp	free since 2026-12-23 (gate reads two emitters)
+00ded810	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPSecretPassageGuard_Main_00ded810.cpp	free since 2026-12-23 (gate reads two emitters)
+00dedb80	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPInvestigatingGuard_Main_00dedb80.cpp	free since 2026-12-23 (gate reads two emitters)
+00dedf30	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPDeskGuard_Main_00dedf30.cpp	free since 2026-12-23 (gate reads two emitters)
+00df80b0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp	free since 2026-12-23 (gate reads two emitters)
+00df8970	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFighter_Main_00df8970.cpp	free since 2026-12-23 (gate reads two emitters)
+00df9180	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCVillager_Main_00df9180.cpp	free since 2026-12-23 (gate reads two emitters)
+00dfb320	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/df/NScriptCQTraderConflictGoodScriptCTCBanditGuard_Main_00dfb320.cpp	free since 2026-12-23 (gate reads two emitters)
+00e05360	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCTraderComment_Main_00e05360.cpp	free since 2026-12-23 (gate reads two emitters)
+00e0ad40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCRockTrollTrigger_Main_00e0ad40.cpp	free since 2026-12-23 (gate reads two emitters)
+00e0f4e0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_Main_00e0f4e0.cpp	free since 2026-12-23 (gate reads two emitters)
+00e11450	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWaspBossScriptCWaspAttacker_Main_00e11450.cpp	free since 2026-12-23 (gate reads two emitters)
+00e1af30	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCChasingScreamer_Main_00e1af30.cpp	free since 2026-12-23 (gate reads two emitters)
+00e1b1f0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCVillagerScreamer_Main_00e1b1f0.cpp	free since 2026-12-23 (gate reads two emitters)
+00e1b750	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCScreamerPoint_Main_00e1b750.cpp	free since 2026-12-23 (gate reads two emitters)
+00e2a320	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_Main_00e2a320.cpp	free since 2026-12-23 (gate reads two emitters)
+00e383a0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_Main_00e383a0.cpp	free since 2026-12-23 (gate reads two emitters)
+00e49980	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCBlockingBandit_Main_00e49980.cpp	free since 2026-12-23 (gate reads two emitters)
+00e4a280	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCSafeTrader_Main_00e4a280.cpp	free since 2026-12-23 (gate reads two emitters)
+00e6af20	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/CVChapelOfEvilScript_WatchForAcolyteHit_00e6af20.cpp	free since 2026-12-23 (gate reads two emitters)
+00e6ea30	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScriptCDFShineLight_Main_00e6ea30.cpp	free since 2026-12-23 (gate reads two emitters)
+00e6f1c0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScriptCDFThunderHelmet_Main_00e6f1c0.cpp	free since 2026-12-23 (gate reads two emitters)
+00e6f710	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScriptCDFCombatMult_Main_00e6f710.cpp	free since 2026-12-23 (gate reads two emitters)
+00e71450	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFEatPies_Main_00e71450.cpp	free since 2026-12-23 (gate reads two emitters)
+00e71980	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFGiveGift_Main_00e71980.cpp	free since 2026-12-23 (gate reads two emitters)
+00e73410	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFMarryLadyGrey_Main_00e73410.cpp	free since 2026-12-23 (gate reads two emitters)
+00e73930	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFSexMad_Main_00e73930.cpp	free since 2026-12-23 (gate reads two emitters)
+00e82950	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsClubRing_Main_00e82950.cpp	free since 2026-12-23 (gate reads two emitters)
+00e998f0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCSpectator_Main_00e998f0.cpp	free since 2026-12-23 (gate reads two emitters)
+00e9a5c0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_Main_00e9a5c0.cpp	free since 2026-12-23 (gate reads two emitters)
+00ec1ef0	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScriptCRandomPopulationCreature_Main_00ec1ef0.cpp	free since 2026-12-23 (gate reads two emitters)
+00ec42f0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_Main_00ec42f0.cpp	free since 2026-12-23 (gate reads two emitters)
+00ec5010	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_WatchForRockTrollKilled_00ec5010.cpp	free since 2026-12-23 (gate reads two emitters)
+00ed7320	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_WatchForDeathDuringSwordPull_00ed7320.cpp	free since 2026-12-23 (gate reads two emitters)
+00ed9790	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_WatchForAttack_00ed9790.cpp	free since 2026-12-23 (gate reads two emitters)
+00edcb80	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_WatchForAcolyteHit_00edcb80.cpp	free since 2026-12-23 (gate reads two emitters)
+00edf3a0	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderBoy_Main_00edf3a0.cpp	free since 2026-12-23 (gate reads two emitters)
+00edfa00	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp	free since 2026-12-23 (gate reads two emitters)
+00ee1500	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_Main_00ee1500.cpp	free since 2026-12-23 (gate reads two emitters)
+00ee1e40	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Main_00ee1e40.cpp	free since 2026-12-23 (gate reads two emitters)
+00ee3b20	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildMaze_Main_00ee3b20.cpp	free since 2026-12-23 (gate reads two emitters)
+00ee3ee0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildRose_Main_00ee3ee0.cpp	free since 2026-12-23 (gate reads two emitters)
+00ee7a20	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCDemonDoorFace_Main_00ee7a20.cpp	free since 2026-12-23 (gate reads two emitters)
+00ef2150	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCKillMan_Main_00ef2150.cpp	free since 2026-12-23 (gate reads two emitters)
+00ef2ba0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCScrumpyCrate_Main_00ef2ba0.cpp	free since 2026-12-23 (gate reads two emitters)
+00ef34a0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCUndeadDude_Main_00ef34a0.cpp	free since 2026-12-23 (gate reads two emitters)
+00ef3aa0	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCWalker_Main_00ef3aa0.cpp	free since 2026-12-23 (gate reads two emitters)
