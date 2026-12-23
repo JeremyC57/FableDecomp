@@ -1,0 +1,13 @@
+comdat_cmp.py on the deleting destructor of the include row and every other copy that a unit of the kit emits
+
+== ??_GPKRASlaveObject@@UAEPAXI@Z, include row 0x00C62F30
+0x00C62E10: IDENTICAL
+0x00C62E20: IDENTICAL
+
+== ??_GPKRASlaveObject_Local@@UAEPAXI@Z, include row 0x00C62DF0
+0x00C62BB0: IDENTICAL
+0x00C62C70: IDENTICAL
+0x01216480: IDENTICAL
+0x01216492: IDENTICAL
+0x0121649A: IDENTICAL
+0x012164A2: IDENTICAL

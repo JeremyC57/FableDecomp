@@ -12,12 +12,21 @@
 
 **Changed addends.** 24 rows refer to CODA or g_SalCaps with an offset where they named the place itself before. They are staged by `agent_tools/CX1/handown.py`; DATA_ADDEND.tsv has the pairs. Evidence for each pair is the SDK's symbol and the landed binding of the containing object (EXTRA_RULES, DATA_ADDEND evidence amendment). 0x01215020 is the unwind row of one of them, 0x00C3DCD0, and needs `leafeq --eh --data-addend`.
 
+**Compiler flags.** 0x00C3FD20 (CSalPlatform::Create) is built with /EHsc now (CATALOG_EDITS.tsv), as the landed rows of the same SDK object are (0x00C3E3E0, 0x00C3E4F0). Its own code is the same with and without the flag. With it, every copy of a function with a home that the unit emits equals the exe; without it the deleting destructors of CSalOutputConfig and CSalOutputConfigDs do not.
+
+**Unwind rows.** 16 rows include the source of 0x00C1C110, 0x00C271F0, 0x00C27A60, 0x00C49650 or 0x00C49820 and nothing else. Their objects carry the new callee names of the parent. Only the `// Leaf:` line of 0x012133C0 changes: it names the parent's function now, as in the other unwind rows. 0x01215020 and 0x012160A0 follow parents that are renamed.
+
 **Header edits.** All are switches that are off by default: CSalPlatform.h, CSalMixer.h, CodaPlatformDesc.h, CCodaContext.h, CodaProcessingTypes.h, CodaPositionApi.h, CCodaListener.h and CSalBuffer.h.
 
 **Tests.** Four tests bound old names and were rewritten (0x00C1C700, 0x00C33770, 0x00C49650, 0x00C49820), as was the one of 0x00C1C1A0.
 
 **Left.**
 - 0x0143BC2C, `?g_pSal@@3PAVCSalPlatform@@A`, keeps other names in rows outside this kit (g_pAudioMaster, g_pCodaSystem, g_pSoundCaps and others). They are no part of CODA.
+- Three names stay in the tables because rows outside this kit still use them: `?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z` at 0x00C33400 (0x00C1C030, 0x00C1C0B0), `?g_AudioContext@@3UCAudioContext@@A` at 0x0143BDB0 (0x00C57460) and `?g_lastError_0143bb48@@3JA` (0x00C3D090).
 - 0x00C599C0 keeps the literal 57.295776f. The exe has it; a draft of this row had 57.29578f.
 
 **Debt.** None.
+
+## Landing
+- Queue subject: `land: queue GEN_CODA_1, the sound library uses CODA and g_SalCaps as whole objects`
+- Body: `Rows of the sound library named places inside two global objects as if each were an object of its own, and nothing defines such names. They read the members of CODA and g_SalCaps now, and 29 functions carry their GameCODA names.`

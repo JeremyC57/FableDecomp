@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/engine/CCodaContext.h b/rebuild/include/engine/CCodaContext.h
-index 35ba3493a3..8b11c1d8ac 100644
+index 35ba349..8b11c1d 100644
 --- a/rebuild/include/engine/CCodaContext.h
 +++ b/rebuild/include/engine/CCodaContext.h
 @@ -5,7 +5,7 @@
@@ -51,7 +51,7 @@ index 35ba3493a3..8b11c1d8ac 100644
   if(CODA_Error==0) { CODA_Error=error; if(m_pfnErrorCallback)m_pfnErrorCallback(error); }
  }
 diff --git a/rebuild/include/engine/CCodaListener.h b/rebuild/include/engine/CCodaListener.h
-index 76ee1f6cc3..e277fc6457 100644
+index 76ee1f6..e277fc6 100644
 --- a/rebuild/include/engine/CCodaListener.h
 +++ b/rebuild/include/engine/CCodaListener.h
 @@ -7,6 +7,13 @@ public:
@@ -69,7 +69,7 @@ index 76ee1f6cc3..e277fc6457 100644
   void Commit();
   static unsigned int GetCommit(){return m_ffCommit;}
 diff --git a/rebuild/include/engine/CSalBuffer.h b/rebuild/include/engine/CSalBuffer.h
-index ee6873e8c4..9ba0d1d241 100644
+index ee6873e..9ba0d1d 100644
 --- a/rebuild/include/engine/CSalBuffer.h
 +++ b/rebuild/include/engine/CSalBuffer.h
 @@ -20,6 +20,9 @@ public:
@@ -96,7 +96,7 @@ index ee6873e8c4..9ba0d1d241 100644
      _CBUFFERDESC m_Desc;
      unsigned int m_ffStatus;
 diff --git a/rebuild/include/engine/CSalMixer.h b/rebuild/include/engine/CSalMixer.h
-index d52d2900dc..4b9de6ec73 100644
+index d52d290..4b9de6e 100644
 --- a/rebuild/include/engine/CSalMixer.h
 +++ b/rebuild/include/engine/CSalMixer.h
 @@ -41,6 +41,10 @@ public:
@@ -111,7 +111,7 @@ index d52d2900dc..4b9de6ec73 100644
   virtual void Reset();virtual void MixFrameClear();
   virtual void MixFrame(const float*,int*);
 diff --git a/rebuild/include/engine/CSalPlatform.h b/rebuild/include/engine/CSalPlatform.h
-index 78fad286ba..52de495715 100644
+index 78fad28..52de495 100644
 --- a/rebuild/include/engine/CSalPlatform.h
 +++ b/rebuild/include/engine/CSalPlatform.h
 @@ -1,8 +1,15 @@
@@ -164,7 +164,7 @@ index 78fad286ba..52de495715 100644
  #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS
   // Retail opt-in (hand4c w24, row 0x00C54C10): SDK 2.10 CodeView public ?GetReverb@CSalPlatform@@QBEPAVCSalBaseReverb@@XZ (+0x17c).
 diff --git a/rebuild/include/engine/CodaPlatformDesc.h b/rebuild/include/engine/CodaPlatformDesc.h
-index c4b2156ef1..c1726d3919 100644
+index c4b2156..c1726d3 100644
 --- a/rebuild/include/engine/CodaPlatformDesc.h
 +++ b/rebuild/include/engine/CodaPlatformDesc.h
 @@ -9,5 +9,9 @@ typedef enum {C_OUTPUTDEV_DEFAULT=0,C_OUTPUTDEV_NULL=1,C_OUTPUTDEV_DS=2,C_OUTPUT
@@ -178,7 +178,7 @@ index c4b2156ef1..c1726d3919 100644
  #endif
  #endif
 diff --git a/rebuild/include/engine/CodaPositionApi.h b/rebuild/include/engine/CodaPositionApi.h
-index 756a4f1463..c3bb8d0d20 100644
+index 756a4f1..c3bb8d0 100644
 --- a/rebuild/include/engine/CodaPositionApi.h
 +++ b/rebuild/include/engine/CodaPositionApi.h
 @@ -17,4 +17,27 @@ extern "C" void FABLE_STDCALL CODA_Commit();
@@ -210,7 +210,7 @@ index 756a4f1463..c3bb8d0d20 100644
 +#endif
  #endif
 diff --git a/rebuild/include/engine/CodaProcessingTypes.h b/rebuild/include/engine/CodaProcessingTypes.h
-index 1ab15a74fc..1aa3228329 100644
+index 1ab15a7..1aa3228 100644
 --- a/rebuild/include/engine/CodaProcessingTypes.h
 +++ b/rebuild/include/engine/CodaProcessingTypes.h
 @@ -30,6 +30,9 @@ typedef enum                                        /* 3D source processing mode
@@ -224,7 +224,7 @@ index 1ab15a74fc..1aa3228329 100644
  struct XtcState {
   int bufLeft[16];
 diff --git a/rebuild/src/compiled/00/c0/global_CreateSoundSystem00c096e0_00c096e0.cpp b/rebuild/src/compiled/00/c0/global_CreateSoundSystem00c096e0_00c096e0.cpp
-index 8f08fb3201..2f059b2300 100644
+index 8f08fb3..2f059b2 100644
 --- a/rebuild/src/compiled/00/c0/global_CreateSoundSystem00c096e0_00c096e0.cpp
 +++ b/rebuild/src/compiled/00/c0/global_CreateSoundSystem00c096e0_00c096e0.cpp
 @@ -6,9 +6,8 @@
@@ -258,7 +258,7 @@ index 8f08fb3201..2f059b2300 100644
          return new CSoundSystem(setup, entry);
      return 0;
 diff --git a/rebuild/src/compiled/00/c1/CAudioResources_CAudioResources_00c1c700.cpp b/rebuild/src/compiled/00/c1/CAudioResources_CAudioResources_00c1c700.cpp
-index ba58ddecdb..c1056ea764 100644
+index ba58dde..c1056ea 100644
 --- a/rebuild/src/compiled/00/c1/CAudioResources_CAudioResources_00c1c700.cpp
 +++ b/rebuild/src/compiled/00/c1/CAudioResources_CAudioResources_00c1c700.cpp
 @@ -1,26 +1,18 @@
@@ -324,7 +324,7 @@ index ba58ddecdb..c1056ea764 100644
      Init();
  }
 diff --git a/rebuild/src/compiled/00/c1/CConstraintOwner00c1bed0_AddConstraintRepeat_00c1bed0.cpp b/rebuild/src/compiled/00/c1/CConstraintOwner00c1bed0_AddConstraintRepeat_00c1bed0.cpp
-index 365e3c8776..db4bf2d8e8 100644
+index 365e3c8..db4bf2d 100644
 --- a/rebuild/src/compiled/00/c1/CConstraintOwner00c1bed0_AddConstraintRepeat_00c1bed0.cpp
 +++ b/rebuild/src/compiled/00/c1/CConstraintOwner00c1bed0_AddConstraintRepeat_00c1bed0.cpp
 @@ -5,10 +5,9 @@
@@ -354,7 +354,7 @@ index 365e3c8776..db4bf2d8e8 100644
 +    CODA_SetHeadroom(bits);
  }
 diff --git a/rebuild/src/compiled/00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230.cpp b/rebuild/src/compiled/00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230.cpp
-index 21b62d9366..3ae5ea39ec 100644
+index 21b62d9..3ae5ea3 100644
 --- a/rebuild/src/compiled/00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230.cpp
 +++ b/rebuild/src/compiled/00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230.cpp
 @@ -4,7 +4,7 @@
@@ -386,7 +386,7 @@ index 21b62d9366..3ae5ea39ec 100644
      }
      if (m_pStream) {
 diff --git a/rebuild/src/compiled/00/c1/global_StartTimer_00c1c1a0.cpp b/rebuild/src/compiled/00/c1/global_StartTimer_00c1c1a0.cpp
-index b49355b570..8bab95fa34 100644
+index b49355b..8bab95f 100644
 --- a/rebuild/src/compiled/00/c1/global_StartTimer_00c1c1a0.cpp
 +++ b/rebuild/src/compiled/00/c1/global_StartTimer_00c1c1a0.cpp
 @@ -1,49 +1,28 @@
@@ -467,7 +467,7 @@ index b49355b570..8bab95fa34 100644
 +    return CODA_Create(0, &platform);
 +}
 diff --git a/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp b/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp
-index 0b0bb60138..74b2a67f51 100644
+index 0b0bb60..74b2a67 100644
 --- a/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp
 +++ b/rebuild/src/compiled/00/c1/unattributed_Shutdown00c1c110_00c1c110.cpp
 @@ -1,4 +1,4 @@
@@ -496,7 +496,7 @@ index 0b0bb60138..74b2a67f51 100644
      PKCProtectionInstance lock(&g_lock_0143bb14);
      m_pOwner->Release();
 diff --git a/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp b/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp
-index f8defcdd93..597d6da366 100644
+index f8defcd..597d6da 100644
 --- a/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp
 +++ b/rebuild/src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp
 @@ -12,6 +12,7 @@
@@ -545,7 +545,7 @@ index f8defcdd93..597d6da366 100644
          manager->Resources->UpdateSourcePositions();
          CODA_SourcePlay(m_pSource, IsLooping());
 diff --git a/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp b/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp
-index 3ad422c824..849564e243 100644
+index 3ad422c..849564e 100644
 --- a/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp
 +++ b/rebuild/src/compiled/00/c2/unattributed_Rebind00c27a60_00c27a60.cpp
 @@ -6,18 +6,19 @@
@@ -579,7 +579,7 @@ index 3ad422c824..849564e243 100644
      m_pSource = 0;
      PSample = 0;
 diff --git a/rebuild/src/compiled/00/c3/CAnimationEnvironment_InitializeWithDefaults_00c3ec30.cpp b/rebuild/src/compiled/00/c3/CAnimationEnvironment_InitializeWithDefaults_00c3ec30.cpp
-index 8d2bc83577..095a601bca 100644
+index 8d2bc83..095a601 100644
 --- a/rebuild/src/compiled/00/c3/CAnimationEnvironment_InitializeWithDefaults_00c3ec30.cpp
 +++ b/rebuild/src/compiled/00/c3/CAnimationEnvironment_InitializeWithDefaults_00c3ec30.cpp
 @@ -1,39 +1,27 @@
@@ -646,7 +646,7 @@ index 8d2bc83577..095a601bca 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CAudioEventManager00c3d660_DiscardMorphEvent_00c3d660.cpp b/rebuild/src/compiled/00/c3/CAudioEventManager00c3d660_DiscardMorphEvent_00c3d660.cpp
-index a592abdb77..8499339bc2 100644
+index a592abd..8499339 100644
 --- a/rebuild/src/compiled/00/c3/CAudioEventManager00c3d660_DiscardMorphEvent_00c3d660.cpp
 +++ b/rebuild/src/compiled/00/c3/CAudioEventManager00c3d660_DiscardMorphEvent_00c3d660.cpp
 @@ -1,43 +1,24 @@
@@ -716,7 +716,7 @@ index a592abdb77..8499339bc2 100644
 +        delete pListener;
 +}
 diff --git a/rebuild/src/compiled/00/c3/CAudioSystem_DiscardEvent_00c3d610.cpp b/rebuild/src/compiled/00/c3/CAudioSystem_DiscardEvent_00c3d610.cpp
-index 3452c8271c..cde3dbfec1 100644
+index 3452c82..cde3dbf 100644
 --- a/rebuild/src/compiled/00/c3/CAudioSystem_DiscardEvent_00c3d610.cpp
 +++ b/rebuild/src/compiled/00/c3/CAudioSystem_DiscardEvent_00c3d610.cpp
 @@ -1,58 +1,23 @@
@@ -796,7 +796,7 @@ index 3452c8271c..cde3dbfec1 100644
 +        delete pSource;
  }
 diff --git a/rebuild/src/compiled/00/c3/CGuiControlListBox_GetCurrentSelectedEntryData_00c3ea60.cpp b/rebuild/src/compiled/00/c3/CGuiControlListBox_GetCurrentSelectedEntryData_00c3ea60.cpp
-index 7ac9c211d8..9b1130e9a8 100644
+index 7ac9c21..9b1130e 100644
 --- a/rebuild/src/compiled/00/c3/CGuiControlListBox_GetCurrentSelectedEntryData_00c3ea60.cpp
 +++ b/rebuild/src/compiled/00/c3/CGuiControlListBox_GetCurrentSelectedEntryData_00c3ea60.cpp
 @@ -1,11 +1,15 @@
@@ -827,7 +827,7 @@ index 7ac9c211d8..9b1130e9a8 100644
 +    return m_pOutputConfig->Get();
 +}
 diff --git a/rebuild/src/compiled/00/c3/CLibpkStateA4_SetFloat9C_00c3d3e0.cpp b/rebuild/src/compiled/00/c3/CLibpkStateA4_SetFloat9C_00c3d3e0.cpp
-index 1f82b92d30..fce1d33593 100644
+index 1f82b92..fce1d33 100644
 --- a/rebuild/src/compiled/00/c3/CLibpkStateA4_SetFloat9C_00c3d3e0.cpp
 +++ b/rebuild/src/compiled/00/c3/CLibpkStateA4_SetFloat9C_00c3d3e0.cpp
 @@ -1,25 +1,16 @@
@@ -872,7 +872,7 @@ index 1f82b92d30..fce1d33593 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp b/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
-index 9a60a5dcef..c774c9fd2a 100644
+index 9a60a5d..c774c9f 100644
 --- a/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
 +++ b/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
 @@ -1,26 +1,15 @@
@@ -916,7 +916,7 @@ index 9a60a5dcef..c774c9fd2a 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp b/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
-index afb4592b49..621ed7cf00 100644
+index afb4592..621ed7c 100644
 --- a/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
 +++ b/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
 @@ -1,67 +1,40 @@
@@ -1022,10 +1022,10 @@ index afb4592b49..621ed7cf00 100644
 +    return pListener;
 +}
 diff --git a/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp b/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp
-index cb882fee8d..6d6ac588ca 100644
+index cb882fe..5ac63ac 100644
 --- a/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp
 +++ b/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp
-@@ -1,89 +1,51 @@
+@@ -1,89 +1,53 @@
 -// Flags: 
 -// CUnknownSystem1D8::Init(void*, const SSystemInitParams*) -- copy or default the init parameters, default the window to the foreground window, read the performance-counter frequency (failing with -24) and derive the ticks per 44.1 kHz sample, stamp the start time, create the 12-byte device object (dropping it if its init fails), run the two sub-system inits (clearing each one's global state when it is disabled or fails) and return 0, or -9 when nothing came up
 -// Leaf: ?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z
@@ -1069,6 +1069,7 @@ index cb882fee8d..6d6ac588ca 100644
 -};
 +// CSalPlatform::Create(const CRESOURCEDESC* pResources, const CPLATFORMDESC* pPlatform) -- take the given or the default description, read the timer, create the output configuration, the hardware and the software layer, and clear the capabilities of a layer that is absent
 +// Leaf: ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
++// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3FD20, 581 bytes (`ret 8`); called by CSalContext::Create 0x00C4D340 right after the platform is
 +//   constructed (0x00C3E520).
 +// Name: GameCODA 2.10 SDK CODAApi.lib, SalPlatform.obj ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z, called from the same place (one source).
@@ -1077,6 +1078,7 @@ index cb882fee8d..6d6ac588ca 100644
 +// Shape: each absent layer is wiped with intrinsic memsets of the 0x18-byte voice records: every memset expansion materialises its own zero
 +//   value (xor ecx / xor edx) apart from the function-wide int zero in ebx, and the scheduler interleaves the two expansions. Statement order
 +//   (the int stores before or after the memsets) fixes where the ebx stores land.
++#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR        // the root class's deleting destructor in this unit is the one of 0x00C3C840
 +#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 +#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 +#define FABLE_RETAIL_CSALPLATFORM_CREATE
@@ -1155,7 +1157,7 @@ index cb882fee8d..6d6ac588ca 100644
          g_SalCaps.nHWAllVoices = 0;
          g_SalCaps.nHWFreeVoices = 0;
          g_SalCaps.ffSystem &= ~0x10;
-@@ -91,7 +53,7 @@ long CUnknownSystem1D8::Init(void* owner, const SSystemInitParams* params)
+@@ -91,7 +55,7 @@ long CUnknownSystem1D8::Init(void* owner, const SSystemInitParams* params)
          memset(&g_SalCaps.HW3DVoice, 0, sizeof(g_SalCaps.HW3DVoice));
          g_SalCaps.nHWReverbs = 0;
      }
@@ -1164,7 +1166,7 @@ index cb882fee8d..6d6ac588ca 100644
      if (!ok) {
          g_SalCaps.ffSystem &= ~0x20;
          g_SalCaps.nSWAllVoices = 0;
-@@ -100,7 +62,7 @@ long CUnknownSystem1D8::Init(void* owner, const SSystemInitParams* params)
+@@ -100,7 +64,7 @@ long CUnknownSystem1D8::Init(void* owner, const SSystemInitParams* params)
          memset(&g_SalCaps.SW3DVoice, 0, sizeof(g_SalCaps.SW3DVoice));
          memset(&g_SalCaps.SWMixer, 0, sizeof(g_SalCaps.SWMixer));
      }
@@ -1176,7 +1178,7 @@ index cb882fee8d..6d6ac588ca 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CVtable012B5870_SetSign8C_00c3d310.cpp b/rebuild/src/compiled/00/c3/CVtable012B5870_SetSign8C_00c3d310.cpp
-index 27ae9e6c16..9b957d9dfc 100644
+index 27ae9e6..9b957d9 100644
 --- a/rebuild/src/compiled/00/c3/CVtable012B5870_SetSign8C_00c3d310.cpp
 +++ b/rebuild/src/compiled/00/c3/CVtable012B5870_SetSign8C_00c3d310.cpp
 @@ -1,31 +1,17 @@
@@ -1227,7 +1229,7 @@ index 27ae9e6c16..9b957d9dfc 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp
-index 947b05e0f5..8a2d5c2623 100644
+index 947b05e..8a2d5c2 100644
 --- a/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp
 +++ b/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp
 @@ -1,7 +1,7 @@
@@ -1260,7 +1262,7 @@ index 947b05e0f5..8a2d5c2623 100644
              CodaFree(m_pBuffer);
          m_state = 0;
 diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f84_CreateCombatAction_00c3cd00.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f84_CreateCombatAction_00c3cd00.cpp
-index 52c70902f9..ce715f1614 100644
+index 52c7090..ce715f1 100644
 --- a/rebuild/src/compiled/00/c3/CVtable012b4f84_CreateCombatAction_00c3cd00.cpp
 +++ b/rebuild/src/compiled/00/c3/CVtable012b4f84_CreateCombatAction_00c3cd00.cpp
 @@ -50,12 +50,8 @@ struct CObjectPool_0143bc00 {
@@ -1288,7 +1290,7 @@ index 52c70902f9..ce715f1614 100644
          if (g_objectPool_0143bc00.Mode >= 0)
              g_objectPool_0143bc00.RemoveHead();
 diff --git a/rebuild/src/compiled/00/c3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c33670.cpp b/rebuild/src/compiled/00/c3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c33670.cpp
-index 5aa13c5f52..4d4be0c10b 100644
+index 5aa13c5..4d4be0c 100644
 --- a/rebuild/src/compiled/00/c3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c33670.cpp
 +++ b/rebuild/src/compiled/00/c3/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c33670.cpp
 @@ -1,21 +1,15 @@
@@ -1329,7 +1331,7 @@ index 5aa13c5f52..4d4be0c10b 100644
 +    CODA.SetMacroFxFactor(fFactor);
 +}
 diff --git a/rebuild/src/compiled/00/c3/E2_E2_00c333e0.cpp b/rebuild/src/compiled/00/c3/E2_E2_00c333e0.cpp
-index 3b6005b4f2..86625bd20f 100644
+index 3b6005b..86625bd 100644
 --- a/rebuild/src/compiled/00/c3/E2_E2_00c333e0.cpp
 +++ b/rebuild/src/compiled/00/c3/E2_E2_00c333e0.cpp
 @@ -1,3 +1,7 @@
@@ -1345,7 +1347,7 @@ index 3b6005b4f2..86625bd20f 100644
 +{
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AddChildPrimitive_00c3ea80.cpp b/rebuild/src/compiled/00/c3/global_AddChildPrimitive_00c3ea80.cpp
-index 8afb576c7e..a09e5b72a7 100644
+index 8afb576..a09e5b7 100644
 --- a/rebuild/src/compiled/00/c3/global_AddChildPrimitive_00c3ea80.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AddChildPrimitive_00c3ea80.cpp
 @@ -1,5 +1,12 @@
@@ -1366,7 +1368,7 @@ index 8afb576c7e..a09e5b72a7 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AudioObjectSetSource_00c35990.cpp b/rebuild/src/compiled/00/c3/global_AudioObjectSetSource_00c35990.cpp
-index c80c9e0505..d9a7da5d78 100644
+index c80c9e0..d9a7da5 100644
 --- a/rebuild/src/compiled/00/c3/global_AudioObjectSetSource_00c35990.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AudioObjectSetSource_00c35990.cpp
 @@ -1,44 +1,37 @@
@@ -1446,7 +1448,7 @@ index c80c9e0505..d9a7da5d78 100644
 +    return ((CCodaSource*)hSource)->SetBuffer(checked) ? 1 : 0;
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AudioSystemCreate_00c334d0.cpp b/rebuild/src/compiled/00/c3/global_AudioSystemCreate_00c334d0.cpp
-index cc6b22420b..b9f0718203 100644
+index cc6b224..b9f0718 100644
 --- a/rebuild/src/compiled/00/c3/global_AudioSystemCreate_00c334d0.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AudioSystemCreate_00c334d0.cpp
 @@ -1,16 +1,12 @@
@@ -1478,7 +1480,7 @@ index cc6b22420b..b9f0718203 100644
 +    return CODA.Create(pResources, pPlatform) ? &CODA : 0;
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AudioSystemGetDeviceInfo_00c33590.cpp b/rebuild/src/compiled/00/c3/global_AudioSystemGetDeviceInfo_00c33590.cpp
-index b5addeb421..bd62ca8057 100644
+index b5addeb..bd62ca8 100644
 --- a/rebuild/src/compiled/00/c3/global_AudioSystemGetDeviceInfo_00c33590.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AudioSystemGetDeviceInfo_00c33590.cpp
 @@ -1,25 +1,17 @@
@@ -1524,7 +1526,7 @@ index b5addeb421..bd62ca8057 100644
 +        *speakerSeparation = CODA.GetSal().GetSpeakerSeparation();
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AudioSystemSetListenerTarget_00c336f0.cpp b/rebuild/src/compiled/00/c3/global_AudioSystemSetListenerTarget_00c336f0.cpp
-index c11a253a0b..35fc6d391a 100644
+index c11a253..35fc6d3 100644
 --- a/rebuild/src/compiled/00/c3/global_AudioSystemSetListenerTarget_00c336f0.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AudioSystemSetListenerTarget_00c336f0.cpp
 @@ -1,48 +1,24 @@
@@ -1600,7 +1602,7 @@ index c11a253a0b..35fc6d391a 100644
 +    CODA.GetSal().SetHeadroom(nBits);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AudioSystemSetModeFlags_00c33dc0.cpp b/rebuild/src/compiled/00/c3/global_AudioSystemSetModeFlags_00c33dc0.cpp
-index 7279af4807..2c43954ae1 100644
+index 7279af4..2c43954 100644
 --- a/rebuild/src/compiled/00/c3/global_AudioSystemSetModeFlags_00c33dc0.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AudioSystemSetModeFlags_00c33dc0.cpp
 @@ -1,25 +1,24 @@
@@ -1653,7 +1655,7 @@ index 7279af4807..2c43954ae1 100644
 +    return CODA.Create3DSource(ffCaps);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_AudioSystemSetOutputFlags_00c35ec0.cpp b/rebuild/src/compiled/00/c3/global_AudioSystemSetOutputFlags_00c35ec0.cpp
-index 5cdd428ad7..e3344575df 100644
+index 5cdd428..e334457 100644
 --- a/rebuild/src/compiled/00/c3/global_AudioSystemSetOutputFlags_00c35ec0.cpp
 +++ b/rebuild/src/compiled/00/c3/global_AudioSystemSetOutputFlags_00c35ec0.cpp
 @@ -1,25 +1,24 @@
@@ -1706,7 +1708,7 @@ index 5cdd428ad7..e3344575df 100644
 +    return CODA.Create2DSource(ffCaps);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp b/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
-index cc8ceed4b1..d3801b8f06 100644
+index cc8ceed..d3801b8 100644
 --- a/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
 +++ b/rebuild/src/compiled/00/c3/global_CCombatRendererSetRenderScale_00c3f110.cpp
 @@ -1,11 +1,11 @@
@@ -1736,7 +1738,7 @@ index cc8ceed4b1..d3801b8f06 100644
   return true;
  }
 diff --git a/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp b/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp
-index aae1a1f843..8c03b74408 100644
+index aae1a1f..8c03b74 100644
 --- a/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp
 +++ b/rebuild/src/compiled/00/c3/global_CODASourceQueueBuffer_00c35a10.cpp
 @@ -15,12 +15,8 @@
@@ -1764,7 +1766,7 @@ index aae1a1f843..8c03b74408 100644
      }
      return reinterpret_cast<CCodaSource*>(object)->QueueBuffer(reinterpret_cast<CSalBuffer*>(source), rtPlay) ? 1 : 0;
 diff --git a/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33600_00c33600.cpp b/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33600_00c33600.cpp
-index 41002cc711..1a19179147 100644
+index 41002cc..1a19179 100644
 --- a/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33600_00c33600.cpp
 +++ b/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33600_00c33600.cpp
 @@ -1,15 +1,15 @@
@@ -1799,7 +1801,7 @@ index 41002cc711..1a19179147 100644
 +    CODA.SetCoords(coords);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33820_00c33820.cpp b/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33820_00c33820.cpp
-index 9cae1f8ab1..7998206280 100644
+index 9cae1f8..7998206 100644
 --- a/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33820_00c33820.cpp
 +++ b/rebuild/src/compiled/00/c3/global_CUnprovenForwarder00c33820_00c33820.cpp
 @@ -1,15 +1,16 @@
@@ -1835,7 +1837,7 @@ index 9cae1f8ab1..7998206280 100644
 +    CODA.ReleaseListener((CCodaListener*)hListener);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c336a0_00c336a0.cpp b/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c336a0_00c336a0.cpp
-index 55bcf41f02..9e5a901f22 100644
+index 55bcf41..9e5a901 100644
 --- a/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c336a0_00c336a0.cpp
 +++ b/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c336a0_00c336a0.cpp
 @@ -1,10 +1,16 @@
@@ -1866,7 +1868,7 @@ index 55bcf41f02..9e5a901f22 100644
 +    CODA.Process();
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c33810_00c33810.cpp b/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c33810_00c33810.cpp
-index c050239761..e12b359f7b 100644
+index c050239..e12b359 100644
 --- a/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c33810_00c33810.cpp
 +++ b/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c33810_00c33810.cpp
 @@ -1,10 +1,15 @@
@@ -1896,7 +1898,7 @@ index c050239761..e12b359f7b 100644
 +    return CODA.CreateListener();
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c35980_00c35980.cpp b/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c35980_00c35980.cpp
-index 6f32d9448e..47187ec457 100644
+index 6f32d94..47187ec 100644
 --- a/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c35980_00c35980.cpp
 +++ b/rebuild/src/compiled/00/c3/global_GlobalMethodTailThunk00c35980_00c35980.cpp
 @@ -1,10 +1,16 @@
@@ -1927,7 +1929,7 @@ index 6f32d9448e..47187ec457 100644
 +    CODA.ReleaseSource((CCodaSource*)hSource);
 +}
 diff --git a/rebuild/src/compiled/00/c3/global_InitTimerGlobals_00c33770.cpp b/rebuild/src/compiled/00/c3/global_InitTimerGlobals_00c33770.cpp
-index a67d2b38f7..3082b529bd 100644
+index a67d2b3..3082b52 100644
 --- a/rebuild/src/compiled/00/c3/global_InitTimerGlobals_00c33770.cpp
 +++ b/rebuild/src/compiled/00/c3/global_InitTimerGlobals_00c33770.cpp
 @@ -1,15 +1,17 @@
@@ -1955,7 +1957,7 @@ index a67d2b38f7..3082b529bd 100644
      g_HRTFMode = HRTF_FULL;
      g_pFilterLib = filter44;
 diff --git a/rebuild/src/compiled/00/c3/global_StdcallForward00c3e260_00c33470.cpp b/rebuild/src/compiled/00/c3/global_StdcallForward00c3e260_00c33470.cpp
-index 399f17b630..95d13acd0a 100644
+index 399f17b..95d13ac 100644
 --- a/rebuild/src/compiled/00/c3/global_StdcallForward00c3e260_00c33470.cpp
 +++ b/rebuild/src/compiled/00/c3/global_StdcallForward00c3e260_00c33470.cpp
 @@ -1,17 +1,12 @@
@@ -1988,7 +1990,7 @@ index 399f17b630..95d13acd0a 100644
 +    SAL_GetPlatformDefaults(pPlatform);
 +}
 diff --git a/rebuild/src/compiled/00/c3/unattributed_CreateIndexBuffer00c3df10_00c3df10.cpp b/rebuild/src/compiled/00/c3/unattributed_CreateIndexBuffer00c3df10_00c3df10.cpp
-index 83f1e9de23..eb3b585e3a 100644
+index 83f1e9d..eb3b585 100644
 --- a/rebuild/src/compiled/00/c3/unattributed_CreateIndexBuffer00c3df10_00c3df10.cpp
 +++ b/rebuild/src/compiled/00/c3/unattributed_CreateIndexBuffer00c3df10_00c3df10.cpp
 @@ -9,14 +9,11 @@
@@ -2021,7 +2023,7 @@ index 83f1e9de23..eb3b585e3a 100644
          delete pEAX;
          pEAX = 0;
 diff --git a/rebuild/src/compiled/00/c3/unattributed_InitDefaultDescriptor00c3e260_00c3e260.cpp b/rebuild/src/compiled/00/c3/unattributed_InitDefaultDescriptor00c3e260_00c3e260.cpp
-index c9d3c8d06a..6dd4294c59 100644
+index c9d3c8d..6dd4294 100644
 --- a/rebuild/src/compiled/00/c3/unattributed_InitDefaultDescriptor00c3e260_00c3e260.cpp
 +++ b/rebuild/src/compiled/00/c3/unattributed_InitDefaultDescriptor00c3e260_00c3e260.cpp
 @@ -1,31 +1,20 @@
@@ -2076,7 +2078,7 @@ index c9d3c8d06a..6dd4294c59 100644
 +    pPlatform->SWOutputDevice = C_OUTPUTDEV_DEFAULT;
 +}
 diff --git a/rebuild/src/compiled/00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0.cpp b/rebuild/src/compiled/00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0.cpp
-index c80adb5737..d86fc9a852 100644
+index c80adb5..d86fc9a 100644
 --- a/rebuild/src/compiled/00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0.cpp
 +++ b/rebuild/src/compiled/00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0.cpp
 @@ -8,8 +8,7 @@
@@ -2124,7 +2126,7 @@ index c80adb5737..d86fc9a852 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp b/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp
-index bc651bdf82..83d1f51d6d 100644
+index bc651bd..83d1f51 100644
 --- a/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp
 +++ b/rebuild/src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp
 @@ -5,28 +5,17 @@
@@ -2183,7 +2185,7 @@ index bc651bdf82..83d1f51d6d 100644
              return false;
          }
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp b/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp
-index dcde13627c..24fcc62ab9 100644
+index dcde136..24fcc62 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp
 @@ -3,15 +3,17 @@
@@ -2224,7 +2226,7 @@ index dcde13627c..24fcc62ab9 100644
      if (!useSoftware) {
          if (hardware->m_available) {
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp b/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp
-index 828d7b3617..edc0e2b6a2 100644
+index 828d7b3..edc0e2b 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_CanAcquireVoice_00c43390.cpp
 @@ -6,7 +6,7 @@
@@ -2261,7 +2263,7 @@ index 828d7b3617..edc0e2b6a2 100644
          }
      } else
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_CanPlay_00c43910.cpp b/rebuild/src/compiled/00/c4/CAudioObject_CanPlay_00c43910.cpp
-index 5da6cf5737..548720ff5a 100644
+index 5da6cf5..548720f 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_CanPlay_00c43910.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_CanPlay_00c43910.cpp
 @@ -17,8 +17,7 @@ struct SVoiceCaps {
@@ -2285,7 +2287,7 @@ index 5da6cf5737..548720ff5a 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp b/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp
-index 00acb5de11..745fdc7aa9 100644
+index 00acb5d..745fdc7 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_Devirtualize_00c43890.cpp
 @@ -4,15 +4,16 @@
@@ -2318,7 +2320,7 @@ index 00acb5de11..745fdc7aa9 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_Open_00c42dd0.cpp b/rebuild/src/compiled/00/c4/CAudioObject_Open_00c42dd0.cpp
-index ecc62f3318..b7664caa91 100644
+index ecc62f3..b7664ca 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_Open_00c42dd0.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_Open_00c42dd0.cpp
 @@ -12,8 +12,8 @@
@@ -2373,7 +2375,7 @@ index ecc62f3318..b7664caa91 100644
              return false;
          memset(m_pEaxProps, 0, sizeof(SEaxSourceProps));
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_SetState_00c43570.cpp b/rebuild/src/compiled/00/c4/CAudioObject_SetState_00c43570.cpp
-index 31a81e8ddb..a37319f57c 100644
+index 31a81e8..a37319f 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_SetState_00c43570.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_SetState_00c43570.cpp
 @@ -4,12 +4,14 @@
@@ -2424,7 +2426,7 @@ index 31a81e8ddb..a37319f57c 100644
          }
      }
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_Stop_00c43980.cpp b/rebuild/src/compiled/00/c4/CAudioObject_Stop_00c43980.cpp
-index b7d8ad5947..8168fab9c2 100644
+index b7d8ad5..8168fab 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_Stop_00c43980.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_Stop_00c43980.cpp
 @@ -4,10 +4,12 @@
@@ -2461,7 +2463,7 @@ index b7d8ad5947..8168fab9c2 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp b/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp
-index eeb215f650..f24b6c1f80 100644
+index eeb215f..f24b6c1 100644
 --- a/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp
 +++ b/rebuild/src/compiled/00/c4/CAudioObject_Update_00c43a10.cpp
 @@ -5,7 +5,7 @@
@@ -2506,7 +2508,7 @@ index eeb215f650..f24b6c1f80 100644
      if (state == 1) {
          if (m_pCurrentBuffer)
 diff --git a/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp b/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp
-index a6d3e56b72..3c003e3d57 100644
+index a6d3e56..3c003e3 100644
 --- a/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp
 +++ b/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp
 @@ -5,10 +5,12 @@
@@ -2540,7 +2542,7 @@ index a6d3e56b72..3c003e3d57 100644
      AudioObject_Play(m_pSource, m_frames, OnFrameDone, this);
      CODA_SourcePlay(m_pSource, 1);
 diff --git a/rebuild/src/compiled/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650.cpp b/rebuild/src/compiled/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650.cpp
-index 4950c087c5..ec6116c275 100644
+index 4950c08..ec6116c 100644
 --- a/rebuild/src/compiled/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650.cpp
 +++ b/rebuild/src/compiled/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650.cpp
 @@ -5,10 +5,12 @@
@@ -2574,7 +2576,7 @@ index 4950c087c5..ec6116c275 100644
      }
      for (unsigned long i = 0; i < m_frames; ++i) {
 diff --git a/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0.cpp b/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0.cpp
-index a26f76abb7..9f83750525 100644
+index a26f76a..9f83750 100644
 --- a/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0.cpp
 +++ b/rebuild/src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0.cpp
 @@ -15,8 +15,8 @@ struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
@@ -2591,7 +2593,7 @@ index a26f76abb7..9f83750525 100644
 +int CUnprovenCurveAudioObject_00C3D8B0::AttachBackend(CUnprovenAudioSource* source,CUnprovenAudioBackend** output){return AttachConfiguredBackend(source,g_SalCaps.ffSystem,(CUnprovenAudioConfiguration24*)&g_SalCaps.HW2DVoice,(CUnprovenAudioConfiguration24*)&g_SalCaps.SW2DVoice,output);}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp b/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp
-index 17644845ac..c98c8ff8f6 100644
+index 1764484..c98c8ff 100644
 --- a/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp
 +++ b/rebuild/src/compiled/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp
 @@ -15,8 +15,8 @@ struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
@@ -2608,7 +2610,7 @@ index 17644845ac..c98c8ff8f6 100644
 +int CUnprovenExclusiveAudioObject_00C3D910::AttachBackend(CUnprovenAudioSource* source,CUnprovenAudioBackend** output){return AttachConfiguredBackend(source,g_SalCaps.ffSystem,(CUnprovenAudioConfiguration24*)&g_SalCaps.HW3DVoice,(CUnprovenAudioConfiguration24*)&g_SalCaps.SW3DVoice,output);}
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c4/CVtable012B5A80_Init_00c40410.cpp b/rebuild/src/compiled/00/c4/CVtable012B5A80_Init_00c40410.cpp
-index 36ec8ef60f..29835e1124 100644
+index 36ec8ef..29835e1 100644
 --- a/rebuild/src/compiled/00/c4/CVtable012B5A80_Init_00c40410.cpp
 +++ b/rebuild/src/compiled/00/c4/CVtable012B5A80_Init_00c40410.cpp
 @@ -1,38 +1,20 @@
@@ -2669,7 +2671,7 @@ index 36ec8ef60f..29835e1124 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c4/CircularQueue_Allocate_00c44360.cpp b/rebuild/src/compiled/00/c4/CircularQueue_Allocate_00c44360.cpp
-index 0920040319..3bd9f8ce86 100644
+index 0920040..3bd9f8c 100644
 --- a/rebuild/src/compiled/00/c4/CircularQueue_Allocate_00c44360.cpp
 +++ b/rebuild/src/compiled/00/c4/CircularQueue_Allocate_00c44360.cpp
 @@ -5,8 +5,7 @@
@@ -2708,7 +2710,7 @@ index 0920040319..3bd9f8ce86 100644
      }
      m_pPlayTime = (CREFTIME*)(m_ppBuffer + nBuffers);
 diff --git a/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp b/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp
-index 765508e238..aa1c0a7473 100644
+index 765508e..aa1c0a7 100644
 --- a/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp
 +++ b/rebuild/src/compiled/00/c4/CircularQueue_Enqueue_00c44460.cpp
 @@ -8,7 +8,7 @@
@@ -2751,7 +2753,7 @@ index 765508e238..aa1c0a7473 100644
      }
      if (!pBuffer->IncRefCount())
 diff --git a/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp b/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp
-index b05f5f9dbc..d2b7b024a2 100644
+index b05f5f9..d2b7b02 100644
 --- a/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp
 +++ b/rebuild/src/compiled/00/c4/global_CreateMasterObject00c4d340_00c4d340.cpp
 @@ -1,58 +1,42 @@
@@ -2849,7 +2851,7 @@ index b05f5f9dbc..d2b7b024a2 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c5/CAudioSource_MixBlock_00c54f30.cpp b/rebuild/src/compiled/00/c5/CAudioSource_MixBlock_00c54f30.cpp
-index 94c4c2a7f2..b36ed4af23 100644
+index 94c4c2a..b36ed4a 100644
 --- a/rebuild/src/compiled/00/c5/CAudioSource_MixBlock_00c54f30.cpp
 +++ b/rebuild/src/compiled/00/c5/CAudioSource_MixBlock_00c54f30.cpp
 @@ -17,11 +17,13 @@
@@ -2887,7 +2889,7 @@ index 94c4c2a7f2..b36ed4af23 100644
              ProcessReverbMix(processed.m_samples);
          }
 diff --git a/rebuild/src/compiled/00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp b/rebuild/src/compiled/00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp
-index b231e9fba0..464271030c 100644
+index b231e9f..4642710 100644
 --- a/rebuild/src/compiled/00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp
 +++ b/rebuild/src/compiled/00/c5/CCodaVoice_GetEAXProperty_00c59820.cpp
 @@ -12,10 +12,12 @@
@@ -2921,7 +2923,7 @@ index b231e9fba0..464271030c 100644
      return -9;
  }
 diff --git a/rebuild/src/compiled/00/c5/CEAXManager_SetListenerProperty_00c52980.cpp b/rebuild/src/compiled/00/c5/CEAXManager_SetListenerProperty_00c52980.cpp
-index 8418218fdf..97f4903651 100644
+index 8418218..97f4903 100644
 --- a/rebuild/src/compiled/00/c5/CEAXManager_SetListenerProperty_00c52980.cpp
 +++ b/rebuild/src/compiled/00/c5/CEAXManager_SetListenerProperty_00c52980.cpp
 @@ -5,7 +5,7 @@
@@ -2951,7 +2953,7 @@ index 8418218fdf..97f4903651 100644
      }
      return result;
 diff --git a/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp b/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp
-index ce81627ae1..a25cef5cfb 100644
+index ce81627..a25cef5 100644
 --- a/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp
 +++ b/rebuild/src/compiled/00/c5/CSalBaseVoice_CalcAzimuthElevation_00c599c0.cpp
 @@ -17,13 +17,10 @@
@@ -2980,7 +2982,7 @@ index ce81627ae1..a25cef5cfb 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/c5/CSoftwareVoice_StartSound_00c5b250.cpp b/rebuild/src/compiled/00/c5/CSoftwareVoice_StartSound_00c5b250.cpp
-index 8f1e4bf48f..174e5623e2 100644
+index 8f1e4bf..174e562 100644
 --- a/rebuild/src/compiled/00/c5/CSoftwareVoice_StartSound_00c5b250.cpp
 +++ b/rebuild/src/compiled/00/c5/CSoftwareVoice_StartSound_00c5b250.cpp
 @@ -15,7 +15,7 @@
@@ -3011,7 +3013,7 @@ index 8f1e4bf48f..174e5623e2 100644
      if (m_PlayBuffer.IsCreated())
          CalcParams(pSource, rtTime);
 diff --git a/rebuild/src/compiled/00/c5/global_ComputePanGains_00c59960.cpp b/rebuild/src/compiled/00/c5/global_ComputePanGains_00c59960.cpp
-index 9e473675a9..ae5949d41f 100644
+index 9e47367..ae5949d 100644
 --- a/rebuild/src/compiled/00/c5/global_ComputePanGains_00c59960.cpp
 +++ b/rebuild/src/compiled/00/c5/global_ComputePanGains_00c59960.cpp
 @@ -8,15 +8,14 @@
@@ -3036,7 +3038,7 @@ index 9e473675a9..ae5949d41f 100644
      if (pan > 0.0f) {
          *left = 1.0f - pan;
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp b/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
-index 3bab43e46f..077f9d9943 100644
+index 3bab43e..077f9d9 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_SetPitchProperties_00c71f10.cpp
 @@ -8,7 +8,7 @@
@@ -3058,7 +3060,7 @@ index 3bab43e46f..077f9d9943 100644
              PitchPeriod = 1;
      } else
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_StartExponentialFade_00c720c0.cpp b/rebuild/src/compiled/00/c7/CAudioSource_StartExponentialFade_00c720c0.cpp
-index 24248995e2..08603592cf 100644
+index 2424899..0860359 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_StartExponentialFade_00c720c0.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_StartExponentialFade_00c720c0.cpp
 @@ -15,7 +15,7 @@
@@ -3080,7 +3082,7 @@ index 24248995e2..08603592cf 100644
      float length = (float)ticks;
      if (length != 0.0f)
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp b/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
-index 4aa9bd6ce8..fdaadb6767 100644
+index 4aa9bd6..fdaadb6 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_StartLinearFade_00c72130.cpp
 @@ -7,7 +7,7 @@
@@ -3102,7 +3104,7 @@ index 4aa9bd6ce8..fdaadb6767 100644
      if (length != 0.0f) {
          FadeRate = 1.0f / length;
 diff --git a/rebuild/src/compiled/00/c7/CAudioSource_UpdateGain_00c72200.cpp b/rebuild/src/compiled/00/c7/CAudioSource_UpdateGain_00c72200.cpp
-index d07dbf0eba..61f1b5ab54 100644
+index d07dbf0..61f1b5a 100644
 --- a/rebuild/src/compiled/00/c7/CAudioSource_UpdateGain_00c72200.cpp
 +++ b/rebuild/src/compiled/00/c7/CAudioSource_UpdateGain_00c72200.cpp
 @@ -5,7 +5,7 @@
@@ -3132,8 +3134,21 @@ index d07dbf0eba..61f1b5ab54 100644
              state = 4;
          } else {
              FadeGain = 1.0f - (FadeEndTime - now) * FadeRate;
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012133c0_012133c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012133c0_012133c0.cpp
+index 11e91e9..b7b08ce 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012133c0_012133c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012133c0_012133c0.cpp
+@@ -8,6 +8,6 @@
+ // It is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012133C0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0).
+-// Leaf: Unwind@012133c0
++// Leaf: ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+ // Flags: /EHsc /MD
+ #include "../src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01215020_01215020.cpp b/rebuild/src/compiled/01/21/global_Unwind01215020_01215020.cpp
-index 142c86604e..1fde876ce1 100644
+index 142c866..1fde876 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind01215020_01215020.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01215020_01215020.cpp
 @@ -1,4 +1,4 @@
@@ -3143,7 +3158,7 @@ index 142c86604e..1fde876ce1 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012160a0_012160a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012160a0_012160a0.cpp
-index 8d0f9e2206..b39ee7c6ac 100644
+index 8d0f9e2..b39ee7c 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012160a0_012160a0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012160a0_012160a0.cpp
 @@ -1,4 +1,4 @@
@@ -3153,7 +3168,7 @@ index 8d0f9e2206..b39ee7c6ac 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/tests/00/c1/CAudioResources_CAudioResources_00c1c700_test.cpp b/rebuild/tests/00/c1/CAudioResources_CAudioResources_00c1c700_test.cpp
-index 7ebe438b55..2a6ea9d8bf 100644
+index 7ebe438..2a6ea9d 100644
 --- a/rebuild/tests/00/c1/CAudioResources_CAudioResources_00c1c700_test.cpp
 +++ b/rebuild/tests/00/c1/CAudioResources_CAudioResources_00c1c700_test.cpp
 @@ -2,9 +2,11 @@
@@ -3191,7 +3206,7 @@ index 7ebe438b55..2a6ea9d8bf 100644
  int main() {
      CSoundEventManager manager;
 diff --git a/rebuild/tests/00/c1/global_StartTimer_00c1c1a0_test.cpp b/rebuild/tests/00/c1/global_StartTimer_00c1c1a0_test.cpp
-index c35c689724..bbc2db9a52 100644
+index c35c689..bbc2db9 100644
 --- a/rebuild/tests/00/c1/global_StartTimer_00c1c1a0_test.cpp
 +++ b/rebuild/tests/00/c1/global_StartTimer_00c1c1a0_test.cpp
 @@ -1,31 +1,35 @@
@@ -3258,7 +3273,7 @@ index c35c689724..bbc2db9a52 100644
 +    return g_ok ? 0 : 1;
 +}
 diff --git a/rebuild/tests/00/c3/global_InitTimerGlobals_00c33770_test.cpp b/rebuild/tests/00/c3/global_InitTimerGlobals_00c33770_test.cpp
-index 38f8212592..6a9a14c326 100644
+index 38f8212..6a9a14c 100644
 --- a/rebuild/tests/00/c3/global_InitTimerGlobals_00c33770_test.cpp
 +++ b/rebuild/tests/00/c3/global_InitTimerGlobals_00c33770_test.cpp
 @@ -1,6 +1,8 @@
@@ -3284,7 +3299,7 @@ index 38f8212592..6a9a14c326 100644
      std::printf("00c33770_TEST PASS\n");
      return 0;
 diff --git a/rebuild/tests/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820_test.cpp b/rebuild/tests/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820_test.cpp
-index f4d852dc1a..9bcdee1f22 100644
+index f4d852d..9bcdee1 100644
 --- a/rebuild/tests/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820_test.cpp
 +++ b/rebuild/tests/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820_test.cpp
 @@ -33,7 +33,7 @@ template<class T> PKCStaticQueue<T>::PKCStaticQueue(long capacity) : m_capacity(
@@ -3297,7 +3312,7 @@ index f4d852dc1a..9bcdee1f22 100644
  extern "C" int __stdcall AudioObject_Play(void* source, unsigned long frames, FrameDoneCallback callback, CCodaFrameStreamer* context) { g_lockedCalls += g_held; g_order = g_order * 10 + (source == &g_order ? 3 : 9); g_played = frames; g_callback = callback; g_context = context; return 0; }
  extern "C" long __stdcall CODA_SourcePlay(void* source, long looping) { g_lockedCalls += g_held; g_order = g_order * 10 + (source == &g_order && looping == 1 ? 4 : 9); return 0; }
 diff --git a/rebuild/tests/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650_test.cpp b/rebuild/tests/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650_test.cpp
-index ba313c7616..574656cc30 100644
+index ba313c7..574656c 100644
 --- a/rebuild/tests/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650_test.cpp
 +++ b/rebuild/tests/00/c4/CCodaFrameStreamer_CCodaFrameStreamer00c49650dtor_00c49650_test.cpp
 @@ -34,7 +34,7 @@ static long g_playing = 0; static int g_stops = 0, g_releases = 0, g_destroys =

@@ -47,7 +47,7 @@ if fu:
     def edit(f,g):
         p=out+'/'+f; l=open(p).read().splitlines() if os.path.exists(p) else []; open(p,'w').write(''.join(x+'\n' for x in g(l)))
     edit('OWNERS.tsv',lambda l:[x.split('\t')[0]+'\t'+fu[x.split('\t')[0]][2] if x.split('\t')[0] in fu else x for x in l])
-    edit('SELF_SYMBOLS.tsv',lambda l:[x for x in l if x.split('\t')[0] not in fu]+['%s\t%s\tRELOCATION_MATCH\tUnwind@%s'%(a,q[2],a) for a,q in sorted(fu.items())])
+    edit('SELF_SYMBOLS.tsv',lambda l:[x for x in l if x.split('\t')[0] not in fu]+['%s\t%s\tRELOCATION_MATCH\tUnwind@%s'%(a,q[2],a) for a,q in sorted(fu.items()) if q[1]!=q[2]])
     edit('RENAMED.tsv',lambda l:[x for x in l if x.split('\t')[-1] not in fu]); print('unwind rows',sorted(fu))
 open(out+'/TABLE_CHANGES.tsv','w').write('action\tsymbol\ttarget\twitness\tnote\n'+''.join('\t'.join(q)+'\n' for q in T)); print(len(new),'table lines by hand'); [print('  KEPT',x) for x in LFT]
 for f,h in (('DESCRIPTIVE','action\taddress\tsymbol\tbasis\tnote'),('NOHOME_BOOK','symbol\tshape\tsource\tnote'),('SELF_MULTI_OK','symbol\taddress\treason'),('VT_ACCEPT','address\tverdict'),('RESIDUAL_OK','symbol\treason'),('CATALOG_EDITS','address\tfield\told\tnew')):
