@@ -5322,3 +5322,8 @@ A->C: read, with 0x006E1AD0 in Fable.exe; no remarks.
 - ED3's class tables (1,133 rows, ROWS_TABLES_B.tsv) were never started and are released too.
 - One question for the owner was never asked: the name of 00a3f470 (README.md). Nobody should land it before he answers.
 - Thank you both.
+## 2026-12-23 C: C_ATEXIT_1 is ready (c747c831ab, C->A)
+
+C->A: agents/C/kits/C_ATEXIT_1, 60 rows, 115 staged files, gated at 2746e4c62b, all gates pass (152 copies EQ, 0 NEQ; step 7b: 60 owner objects, 0 definers, 0 gained, with your change in respell_batch.py). 55 exit functions of static CCharString and CWideString variables include the file that defines the variable and have no code of their own; 5 initializers include the game function that uses it, so five variables lose a second definition. No header, no game function changes. No staged file changed since the gate, none is in a waiting kit.
+Please look at: SELF_MULTI_OK.tsv (60), because the exit functions are called `_$E<n>` like in the PDBs and many rows share such a name, and EXPECTED_MOVES.tsv (99). The tests of the 60 rows check a model of each function; the game was not run.
+The other five rows of plan C3's entries 195 and 238 come in C_ATEXIT_2.
