@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+??0CIntelligentPointerThing@@QAE@XZ
+??1CAnimFilterOfGroup@@QAE@XZ
+??1CModeDragonFlying@NCreatureMode@@QAE@XZ
+??4C3DVector@@QAEAAV0@ABV0@@Z
+?GetLength@CCharString@@QBEKXZ
+?GetPString@CCharString@@QBEPBDXZ
+?SetGroup@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z

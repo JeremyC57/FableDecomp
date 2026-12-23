@@ -1,0 +1,102 @@
+addr       parity           behav  name
+0073a5d0   WARN STANDIN_LEAF ??1CModeDragonBase@NCreatureMode@@UAE@XZ (catalog CModeWithTwoFilters_0073a5d0::~CModeWithTwoFilters_0073a5d0; names another function)
+0073a5d0   RELOCATION_MATCH PASS   ~CModeWithTwoFilters_0073a5d0
+0073fdb0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOf2Groups (engine/CAnimFilterOf2Groups.h)
+0073fdb0   RELOCATION_MATCH PASS   CModeCrouch
+00741fe0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741fe0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741fe0   RELOCATION_MATCH PASS   CModeStrafe
+00743780   WARN STANDIN_LEAF ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeDragonFlyingBase::`scalar_deleting_destructor'; names another function)
+00743780   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00743990   RELOCATION_MATCH PASS   CModeDragonStrafeBurninate
+008d70a0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d70a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d70a0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d70a0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+008d70a0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d70a0   RELOCATION_MATCH PASS   AnimUpdate
+008d7de0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d7de0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d7de0   RELOCATION_MATCH PASS   CModeRockTrollVulnerable
+008ddfb0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008ddfb0   RELOCATION_MATCH PASS   CModeDragonStrafe
+008e72d0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008e72d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008e72d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008e72d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008e72d0   WARN SHARED_HEADER_AVAILABLE CModeDragonBase (engine/CModeDragonBase.h)
+008e72d0   RELOCATION_MATCH PASS   CModeIntangible
+
+WINS: 9
+  0073a5d0 RELOCATION_MATCH CModeWithTwoFilters_0073a5d0::??1CModeDragonBase@NCreatureMode@@UAE@XZ
+  0073fdb0 RELOCATION_MATCH NCreatureMode::CModeCrouch::??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z
+  00741fe0 RELOCATION_MATCH NCreatureMode::CModeStrafe::??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z
+  00743780 RELOCATION_MATCH NCreatureMode::CModeDragonFlyingBase::??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z
+  00743990 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z
+  008d70a0 RELOCATION_MATCH CModeDragonFlyingBase::?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+  008d7de0 RELOCATION_MATCH NCreatureMode::CModeRockTrollVulnerable::??0CModeRockTrollVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+  008ddfb0 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z
+  008e72d0 RELOCATION_MATCH NCreatureMode::CModeIntangible::??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@MPAVCCreatureActionBase@@@Z
+addr       parity           behav  name
+0073ea00   WARN STANDIN_LEAF ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z (catalog CAnimFilterOf2Groups::Accepts; names another function)
+0073ea00   RELOCATION_MATCH PASS   Accepts
+00740820   RELOCATION_MATCH PASS   CModeKnockedDown
+00742fd0   RELOCATION_MATCH PASS   ~CModeDragonFlyingBase
+007437c0   RELOCATION_MATCH PASS   CModeDragonFlying
+00861e00   RELOCATION_MATCH PASS   CModeStandBase
+008d7ca0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d7ca0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008d7ca0   RELOCATION_MATCH PASS   CModeSitBase
+008d9220   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d9220   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d9220   RELOCATION_MATCH PASS   CModeConversation
+008e1150   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+008e1150   RELOCATION_MATCH PASS   CModeDragonFlying
+
+WINS: 8
+  0073ea00 RELOCATION_MATCH CAnimFilterOf2Groups::??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z
+  00740820 RELOCATION_MATCH NCreatureMode::CModeKnockedDown::??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z
+  00742fd0 RELOCATION_MATCH NCreatureMode::CModeDragonFlyingBase::??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ
+  007437c0 RELOCATION_MATCH NCreatureMode::CModeDragonFlying::??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z
+  00861e00 RELOCATION_MATCH CModeStandBase::??0CModeStandBase@@QAE@AAVCThing@@@Z
+  008d7ca0 RELOCATION_MATCH NCreatureMode::CModeSitBase::??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z
+  008d9220 RELOCATION_MATCH NCreatureMode::CModeConversation::??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@@Z
+  008e1150 RELOCATION_MATCH NCreatureMode::CModeDragonFlying::??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+addr       parity           behav  name
+0073eac0   RELOCATION_MATCH PASS   CModeBase
+00741db0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CModeDragonBase (engine/CModeDragonBase.h)
+00741db0   RELOCATION_MATCH PASS   CModeIntangible
+00743000   RELOCATION_MATCH PASS   ~CModeDragonFlying
+007438a0   RELOCATION_MATCH PASS   CModeDragonStrafe
+00867010   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CTCDecapitation (engine/CTCDecapitation.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CAnimComponentFollowingOnAnimFilter (engine/CAnimComponentFollowingOnAnimFilter.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00867010   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericResponseToDecapitation (engine/CCombatAction_GenericResponseToDecapitation.h)
+00867010   RELOCATION_MATCH PASS   Initialise
+008d7cd0   RELOCATION_MATCH PASS   CModeSleepBed
+008d92c0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d92c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d92c0   RELOCATION_MATCH PASS   CModeConversation
+008e1580   RELOCATION_MATCH PASS   CModeDragonStrafeBurninate
+
+WINS: 8
+  0073eac0 RELOCATION_MATCH CModeBase::??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z
+  00741db0 RELOCATION_MATCH NCreatureMode::CModeIntangible::??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z
+  00743000 RELOCATION_MATCH NCreatureMode::CModeDragonFlying::??1CModeDragonFlying@NCreatureMode@@UAE@XZ
+  007438a0 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@@Z
+  00867010 RELOCATION_MATCH CCombatAction_GenericResponseToDecapitation::?Initialise@CCombatAction_GenericResponseToDecapitation@@UAEXXZ
+  008d7cd0 RELOCATION_MATCH NCreatureMode::CModeSleepBed::??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@@Z
+  008d92c0 RELOCATION_MATCH NCreatureMode::CModeConversation::??0CModeConversation@NCreatureMode@@QAE@AAVCThing@@W4EConversationAttitude@@@Z
+  008e1580 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z

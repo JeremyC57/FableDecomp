@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00742a40   RELOCATION_MATCH PASS   Alloc
+00743d10   RELOCATION_MATCH PASS   Alloc
+008de080   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 3
+  00742a40 RELOCATION_MATCH NCreatureMode::CModeKnockedDown::?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00743d10 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::?Alloc@CModeDragonStrafeBurninate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  008de080 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::?FrameUpdate@CModeDragonStrafeBurninate@NCreatureMode@@UAEXXZ
+addr       parity           behav  name
+00743cc0   RELOCATION_MATCH PASS   Alloc
+008d7bb0   RELOCATION_MATCH PASS   KillBeamEffect
+00950cf0   RELOCATION_MATCH PASS   UpdateStrafe
+
+WINS: 3
+  00743cc0 RELOCATION_MATCH NCreatureMode::CModeDragonFlying::?Alloc@CModeDragonFlying@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  008d7bb0 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::?KillBeamEffect@CModeDragonStrafeBurninate@NCreatureMode@@AAEXXZ
+  00950cf0 RELOCATION_MATCH CAIStateGroup_JackDragon::?UpdateStrafe@CAIStateGroup_JackDragon@@AAEXXZ
+addr       parity           behav  name
+00743cf0   RELOCATION_MATCH PASS   Alloc
+008dcb00   RELOCATION_MATCH PASS   OnDeactivate
+
+WINS: 2
+  00743cf0 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::?Alloc@CModeDragonStrafe@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  008dcb00 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::?OnDeactivate@CModeDragonStrafeBurninate@NCreatureMode@@UAEXXZ

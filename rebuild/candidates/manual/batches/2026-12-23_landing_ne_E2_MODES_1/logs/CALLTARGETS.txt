@@ -1,0 +1,3 @@
+stand-in 008d9220 -> 006e3180 ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ | home self ?GetAttitude@CTCTalk@@QAEJXZ
+stand-in 008d92c0 -> 006e3180 ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ | home self ?GetAttitude@CTCTalk@@QAEJXZ
+CALLTARGETS E2_MODES_1: 383 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

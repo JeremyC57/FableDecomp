@@ -1,0 +1,20 @@
+# leaf ?Initialise@CCombatAction_GenericResponseToDecapitation@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00415d70	b,c	pickany	52	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMaxHealth@CThingPhysical@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCDecapitation@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+NEQ	NEQ	0073e8f0	b,c	pickany	74	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+EQ	EQ	00739db0	b,c	pickany	19	19	n	y	??1CAnimFilterOfGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	91	-	n	n	??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ
+EQ	EQ	00718a00	b,c	pickany	78	78	n	n	??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetTC@VCTCDecapitation@@@CThing@@QAE_NPAPAVCTCDecapitation@@@Z
+NEQ	NEQ	005cc447	c	pickany	70	75	n	n	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+EQ	EQ	0073e970	c	pickany	39	39	n	y	??_GCAnimFilterOfGroup@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	007408c0	nohome	pickany	40	40	n	y	??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z

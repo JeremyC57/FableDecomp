@@ -1,0 +1,14 @@
+SAME	0x0073A5D0 new self (pickany) v 0x00741DB0 (pickany): ??1CModeDragonBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0073A5D0 new self (pickany) v 0x008E72D0 (pickany): ??1CModeDragonBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00742FD0 new self (pickany) v 0x00743000 (pickany): ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00742FD0 new self (pickany) v 0x00743780 (pickany): ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00742FD0 new self (pickany) v 0x007437C0 (pickany): ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00742FD0 new self (pickany) v 0x007438A0 (pickany): ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00742FD0 new self (pickany) v 0x008DDFB0 (pickany): ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00742FD0 new self (pickany) v 0x008E1150 (pickany): ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00743780 new self (pickany) v 0x007437C0 (pickany): ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00743780 new self (pickany) v 0x007438A0 (pickany): ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00743780 new self (pickany) v 0x008DDFB0 (pickany): ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00743780 new self (pickany) v 0x008E1150 (pickany): ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	0073fdb0 (pickany) v 0x0073E9D0 (strong): ??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+HEAD	00950cf0 (pickany) v 0x0094FDF0 (strong): ?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ

@@ -1,0 +1,7 @@
+# leaf ??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ

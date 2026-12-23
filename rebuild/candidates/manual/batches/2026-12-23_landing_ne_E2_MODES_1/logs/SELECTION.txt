@@ -1,0 +1,4 @@
+SELECTION_CHANGE 0073a5d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CModeDragonBase@NCreatureMode@@UAE@XZ
+SELECTION_CHANGE 00742fd0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ
+SELECTION_CHANGE 00743000 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CModeDragonFlying@NCreatureMode@@UAE@XZ
+SELECTION_CHANGE summary: 33 rows measured, 30 unchanged, 3 changed, 0 not measured

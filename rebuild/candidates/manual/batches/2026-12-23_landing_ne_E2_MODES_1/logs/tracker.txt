@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	0073a5d0	split_unknown	->	split_fixable	2	??1CModeDragonBase@NCreatureMode@@UAE@XZ
+MOVE	0073ea00	agree_descriptive	->	agree_pdb	1	??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z
+MOVE	0073eac0	split_fixable	->	agree_pdb	1	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z
+MOVE	00740820	agree_unverified	->	agree_pdb	1	??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	00742a40	split_fixable	->	agree_pdb	1	?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+MOVE	00742fd0	split_unknown	->	split_fixable	2	??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ
+MOVE	00743000	split_unknown	->	split_fixable	3	??1CModeDragonFlying@NCreatureMode@@UAE@XZ
+MOVE	00743780	agree_std	->	agree_pdb	1	??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z
+MOVE	008d70a0	agree_unverified	->	agree_pdb	1	?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+MOVE	008ddfb0	split_unknown	->	split_fixable	2	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z
+MOVE	008e1150	split_unknown	->	split_fixable	3	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+MOVE	01267e78	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

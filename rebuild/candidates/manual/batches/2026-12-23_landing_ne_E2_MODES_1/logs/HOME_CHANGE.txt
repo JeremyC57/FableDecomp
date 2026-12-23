@@ -1,0 +1,3 @@
+HOME_CHANGE 00742fd0 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19))
+HOME_CHANGE 00743000 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19))
+HOME_CHANGE 0073a5d0 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19))

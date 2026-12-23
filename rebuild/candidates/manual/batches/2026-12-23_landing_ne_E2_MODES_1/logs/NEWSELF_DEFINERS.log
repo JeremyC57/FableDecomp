@@ -1,0 +1,17 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: operator ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z: 17 class-token rows, 4 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 1010 landed candidate objects
+orphan check: preprocessor cache 1100 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1010 hits (77 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z: 11 landed objects define or reference it, 11 not cleared
+  ??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeDragonBase@NCreatureMode@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeDragonFlying@NCreatureMode@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCModeDragonFlyingBase@NCreatureMode@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CModeKnockedDown@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z: 0 landed objects define or reference it, 0 not cleared

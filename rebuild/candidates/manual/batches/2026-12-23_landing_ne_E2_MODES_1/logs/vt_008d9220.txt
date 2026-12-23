@@ -1,0 +1,3 @@
+008d9220.obj ??_7CModeConversation@NCreatureMode@@6B@ retail 01285990 slots 12 OK notes 0
+  0 OK 008e39d0 ??_ECModeConversation@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

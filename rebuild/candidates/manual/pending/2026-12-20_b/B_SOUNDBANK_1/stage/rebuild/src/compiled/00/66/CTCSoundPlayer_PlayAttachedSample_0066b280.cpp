@@ -1,0 +1,103 @@
+// CTCSoundPlayer::PlayAttachedSample(const CSoundPair& sound, const CSoundInit& init, bool flag, bool loop, bool attached) -- play a random sample index from the pair's [first, last] range from the owner's sample bank through the attached emitter
+// Leaf: ?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0066B280, 116 bytes (+ int3 padding to 128), thiscall `ret 14h`.
+//   Name: Ego_r.pdb `?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z` (the bank-less overload;
+//   the landed 0x0066B300 is the CASoundBank& one). 23+ callers (CTCDoor::PlaySoundW 0x00730A00, CTCShop::SetAlarm, ...).
+// Extra callees: CTCBase::PeekComponent() const @ 0x00686D60 (Ego_r.pdb; the main game component, random seed at +0x16140), GFROR13 @ 0x00497890,
+//   InternalPlayAttachedSample @ 0x0066B080.
+// Label correction: the catalog "CAnimateThing_PlayRandomSound" is descriptive.
+// Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
+//   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
+//   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
+//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
+//   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
+// Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
+//   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
+//   CSoundPair {FirstSound, LastSound}; CTCBase ParentThing +4; CThing PhysicsTC +0x60, Position +0x0c.
+// Shape: the landed 0x0066B300 random pick (generator reference first, `n ? r % n : 0` inline, FirstSound re-read after
+//   the divide), then the bank as a named reference (the getter runs before the pushes; in the argument
+//   list it is called after them).
+// No pragma.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#include "engine/CThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CASoundBank.h"
+class CSoundInit {
+public:
+    float         Volume;                       // +0x00
+    float         Pitch;                        // +0x04
+    float         Pan;                          // +0x08
+    long          NoPlays;                      // +0x0c
+    long          PlaybackType;                 // +0x10
+    unsigned long GainFaderBits;                // +0x14
+    unsigned long PitchFaderBits;               // +0x18
+    long          OverrideID;                   // +0x1c
+    CSoundInit() : Volume(1.0f), Pitch(1.0f), Pan(0.0f), NoPlays(1), PitchFaderBits(0), OverrideID(-1)
+    {
+        PlaybackType = 1;
+        GainFaderBits = 0;
+    }
+};
+class CSoundPair {
+public:
+    long FirstSound;                            // +0x00
+    long LastSound;                             // +0x04
+};
+class CThing;
+class CThingSoundEmitter {
+public:
+    static CThingSoundEmitter* __fastcall Create(const C3DVector& position, const CThing* parent, bool flag);   // 0x008369F0
+    unsigned long PlaySample(CASoundBank& bank, long sample, bool loop, const CSoundInit& init, bool attached);      // 0x00836810
+    unsigned long PlaySoundEvent(CASoundBank& bank, const CCharString& name, bool loop, CSoundInit& init, bool attached);   // 0x00836840
+};
+class CTCPhysicsBase {
+public:
+    unsigned char _pad00[0x0c];
+    C3DVector     Position;                     // +0x0c
+};
+
+extern void*         g_pGameState;              // 0x013B8394 (no sound while null)
+extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
+long __fastcall GFROR13(unsigned long);   // 0x00497890
+class CRandomGenerator {                        // the landed 0x0066B300 model
+public:
+    unsigned long Seed;
+    FABLE_FORCEINLINE unsigned long Next() { Seed = Seed * 0x24a1 + 0x24df; Seed = GFROR13(Seed); return Seed; }
+    FABLE_FORCEINLINE unsigned long Random(unsigned long n) { unsigned long r = Next(); return n ? r % n : 0; }
+};
+class CMainGameComponent {
+public:
+    unsigned char    _pad00[0x16140];
+    CRandomGenerator Random;                    // +0x16140
+};
+class CTCBase {
+public:
+    virtual void v00();
+    CThing* ParentThing;                        // +0x04
+protected:
+    const CMainGameComponent& PeekComponent() const;   // 0x00686D60 Ego_r.pdb ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
+public:
+};
+class CTCSoundPlayer : public CTCBase {
+public:
+    unsigned char _pad08[0x24 - 0x08];          // PAttachedEmitter +0x0c, VoiceName +0x14, ExtraTag +0x18, ...
+    CThingSoundEmitter* CreatePAttachedEmitter(bool flag);   // 0x0066AEF0
+    unsigned long InternalPlaySoundEventAtPos(CASoundBank& bank, const C3DVector& pos, const CCharString& name, bool loop, bool attached);
+    unsigned long PlayUnattachedSample(long sample, const CSoundInit& init, bool loop, bool attached);
+    unsigned long InternalPlaySoundEvent(CASoundBank& bank, const CCharString& name, bool flag, bool loop, bool attached, long overrideID);
+    unsigned long PlayAttachedSample(const CSoundPair& sound, const CSoundInit& init, bool flag, bool loop, bool attached);
+private:
+    unsigned long InternalPlayAttachedSample(CASoundBank&, long, const CSoundInit&, bool, bool, bool);   // 0x0066B080
+};
+
+unsigned long CTCSoundPlayer::PlayAttachedSample(const CSoundPair& sound, const CSoundInit& init, bool flag, bool loop, bool attached)
+{
+    CRandomGenerator& rng = const_cast<CMainGameComponent&>(PeekComponent()).Random;
+    long sample = sound.FirstSound + rng.Random(sound.LastSound - sound.FirstSound + 1);
+    CASoundBank& bank = ParentThing->GetSampleBank();
+    return InternalPlayAttachedSample(bank, sample, init, flag, loop, attached);
+}

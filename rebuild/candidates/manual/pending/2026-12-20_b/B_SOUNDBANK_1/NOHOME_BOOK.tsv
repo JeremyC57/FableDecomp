@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCSoundBankLH@@UAEPAXI@Z	addr:00a0bdf0	B_SOUNDBANK_1	slot 0 of the class table 0x0129C9DC, reached by the leaf of 0x00A0BAC0 that stores the table; the landed row 0x00A0BDF0 has this name in its Leaf line and no self_symbols line

@@ -78,7 +78,6 @@ row	editor	lists	claim	changed
 00419747	copies	RS3		
 0041977d	calls	RS6:G017		
 0041a810	copies	RS4equal		
-0041bdb0	copies	RS4equal		
 0041c030	copies	RS4		
 0041c090	copies	RS4equal	B	
 0041c0e0	copies	RS4equal		
@@ -494,9 +493,6 @@ row	editor	lists	claim	changed
 004be490	copies	RS4equal		
 004bf9a0	copies	RS4equal		
 004c0000	calls	RS6:G002		
-004c20d0	copies	RS4equal		
-004c2110	copies	RS4equal		
-004c2dd0	copies	RS4equal		
 004c3090	copies	RS4		
 004c3120	copies	RS4		
 004c3200	copies	RS4equal		
@@ -3777,3 +3773,12 @@ row	editor	lists	claim	changed
 0122add0	calls	RS6:G006		
 0122ade0	calls	RS6:G006		
 005130a0	copies	RS4		
+007837c0	calls	ED1		
+00784180	calls	ED1		
+0076c750	calls	ED1		
+00767da0	calls	ED1		
+004ad960	calls	ED1		
+007f2dc0	calls	ED1		
+008db030	calls	ED1		
+008db0e0	calls	ED1		
+008db190	calls	ED1		

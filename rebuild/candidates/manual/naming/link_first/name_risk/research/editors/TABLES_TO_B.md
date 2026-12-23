@@ -1,6 +1,6 @@
 # Class tables: editor ED3's list goes to account B (owner, 2026-12-23)
 
-1,133 rows, `ROWS_TABLES_B.tsv` (columns as `ROWS.tsv`), all claimed for B. Editor ED3 landed one kit of the list (E3_CTCTAB_1, 31 rows, 9d67ad3633) and stopped with a clean tree; no unshipped edit exists.
+1,132 rows (0x007837C0 went back to editor ED1), `ROWS_TABLES_B.tsv` (columns as `ROWS.tsv`), all claimed for B. Editor ED3 landed one kit of the list (E3_CTCTAB_1, 31 rows, 9d67ad3633) and stopped with a clean tree; no unshipped edit exists.
 B's original link-breaking list comes first. Start on this list when that list has no work left that B can do alone.
 
 ## Where things are

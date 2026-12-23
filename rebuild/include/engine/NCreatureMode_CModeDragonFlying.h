@@ -21,7 +21,11 @@ public:
     virtual void OnActivate();
     virtual void FrameUpdate();
     virtual void OnDeactivate();
+#ifndef FABLE_RETAIL_CMODEDRAGONFLYING_IMPLICIT_DTOR
+    // Retail opt-in (editor ED2, 2026-12-23, row 0x00743000): both PDBs flag this destructor as compiler-generated (tpi_flags.py: COMPGEN in Ego_r and
+    // FableWin), and retail's 0x00743000 stores no table of its own class. Defined, the class declares none. No layout change.
     virtual ~CModeDragonFlying();
+#endif
 private:
 #ifdef FABLE_RETAIL_DRAGON_FLYING_PROTECTED_PASS30
     // Ego_d field list 0x2b564 declares these inherited flight fields protected.

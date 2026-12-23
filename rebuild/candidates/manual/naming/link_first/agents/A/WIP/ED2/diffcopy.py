@@ -6,7 +6,7 @@ import homes as H
 S=os.environ['S'];k=sys.argv[1];K=os.environ['KITS']+'/'+k;SD=open(os.environ['L']+'/ho_%s/STRONGDEF.txt'%k).read()
 R=open(K+'/rows.txt').read().split();cl=re.findall(r'CLASH\t0x(\w{8}) .*? v 0x(\w{8}) \(\w+\): (\S+) \[(.*?)\]',SD);kn={}
 ok=['Differing copies of the homes of this kit that stay, all "same behaviour" (owner, 2026-12-23: harmless copies may stay). Each copy is in its object at HEAD under this name; the kit does not change that object.',
- 'Shown by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).']
+ 'Shown by the text of each line; where it names no source, by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).']
 bad=0
 SH={}   # own evidence: KEEP/HOME_2/SHOWN.tsv (home row shown), used where RS4 has no complete proof
 for l in open(os.environ['KEEP']+'/HOME_2/SHOWN.tsv'):
@@ -17,6 +17,11 @@ for h in R:
         if t not in 'ac' and (h,a) not in SH: bad+=1;print('NOT SHOWN',h,a,t)
         w=SH[h,a] if t not in 'ac' and (h,a) in SH else 'same source text, other flags or pragmas' if t=='c' else 'every block ran, %s runs, blocks %s'%(v['runs'],v['blocks_run_home_copy'])
         kn[h,a]=(r['function'],w); ok.append('- home 0x%s %s: 0x%s, %s; %s'%(h.upper(),r['function'],a.upper(),'used '+r['used_in_the_object'] if r['used_in_the_object']!='no' else 'not used in its object',w))
+for m in re.finditer(r'^\w+\t0x(\w{8}) .*? v 0x(\w{8}) \(\w+\): (\S+) \[(.*DIFFERENT.*)\]',SD,re.M):      # copies step 6b sees and RS4 does not list
+    h,a=m[1].lower(),m[2].lower()
+    if (h,a) in kn or h not in R: continue
+    if (h,a) not in SH: bad+=1; print('NOT SHOWN, not in RS4',h,a,m[3]); continue
+    kn[h,a]=(m[3],SH[h,a]); ok.append('- home 0x%s %s: 0x%s, %s; %s'%(m[1],m[3],m[2],'not used in its object' if 'unreferenced' in m[4] else 'used in its object',SH[h,a]))
 f=['home\trow\tsymbol\treason']
 for h,a,s,why in cl:
     h=h.lower();a=a.lower()

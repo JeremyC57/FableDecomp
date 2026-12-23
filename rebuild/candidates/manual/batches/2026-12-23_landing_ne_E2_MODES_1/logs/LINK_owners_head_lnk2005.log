@@ -1,0 +1,7 @@
+00743000.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlyingBase::~CModeDragonFlyingBase(void)" (??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ) already defined in 00742fd0.obj
+00743780.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlyingBase::~CModeDragonFlyingBase(void)" (??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ) already defined in 00742fd0.obj
+007437c0.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlyingBase::~CModeDragonFlyingBase(void)" (??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ) already defined in 00742fd0.obj
+007438a0.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlyingBase::~CModeDragonFlyingBase(void)" (??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ) already defined in 00742fd0.obj
+00743990.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlying::~CModeDragonFlying(void)" (??1CModeDragonFlying@NCreatureMode@@QAE@XZ) already defined in 00743000.obj
+008ddfb0.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlyingBase::~CModeDragonFlyingBase(void)" (??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ) already defined in 00742fd0.obj
+008e1580.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeDragonFlying::~CModeDragonFlying(void)" (??1CModeDragonFlying@NCreatureMode@@QAE@XZ) already defined in 00743000.obj

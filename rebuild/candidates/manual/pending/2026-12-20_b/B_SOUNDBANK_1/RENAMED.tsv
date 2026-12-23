@@ -1,0 +1,16 @@
+old_symbol	target
+?Load@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b630
+?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	00a0b6c0
+?SetName@CNamedOwner_00a0b6e0@@QAEXABUCCharString@N_0099af10@@@Z	00a0b6e0
+?Get@T@@QAE_NHH@Z	00a0b8d0
+?vfunc_11@CSoundBankLH@@UAEJXZ	00a0b8e0
+?GetSampleLength@CSoundBankLH@@UAEMJ@Z	00a0b900
+?Hook@T@@QAEXH@Z	00a0b980
+?vfunc_8@CSoundBankLH@@UAEXXZ	00a0b990
+?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z	00a0ba20
+?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z	00a0ba40
+??0CSoundBankLH@@QAE@J@Z	00a0bac0
+?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	00a0bd20
+?IsAtmos@CASoundBank@@UAEEXZ	00a0bd30
+?IsAtmos@CSoundBankLH@@UAEEXZ	00a0bde0
+?CreateSoundBank@CSoundManagerLH@@UAEPAUCSoundBankLH@@ABVCWideString@@@Z	00a3e430

@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a0b630	SOUNDBANK	self	self	hand_port	?Open@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b630	
+00a0b6c0	SOUNDBANK	self	self	hand_port	?Close@CSoundBankLH@@UAEXXZ	00a0b6c0	
+00a0b6e0	SOUNDBANK	self	self	hand_port	?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b6e0	
+00a0b8d0	SOUNDBANK	self	self	hand_port	?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z	00a0b8d0	
+00a0b8e0	SOUNDBANK	self	self	hand_port	?GetAudioDriverCount@CSoundBankLH@@UBEIXZ	00a0b8e0	
+00a0b900	SOUNDBANK	self	self	hand_port	?GetSoundDuration@CSoundBankLH@@UBEMJ@Z	00a0b900	
+00a0b980	SOUNDBANK	self	self	hand_port	?SetAtmosVolume@CSoundBankLH@@UAEXM@Z	00a0b980	
+00a0b990	SOUNDBANK	self	self	hand_port	?SetAsAtmosBank@CSoundBankLH@@UAEXXZ	00a0b990	
+00a0ba20	SOUNDBANK	self	self	hand_port	?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z	00a0ba20	
+00a0ba40	SOUNDBANK	self	self	hand_port	?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z	00a0ba40	
+00a0bac0	SOUNDBANK	self	self	hand_port	??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	00a0bac0	
+00a0bd20	SOUNDBANK	self	self	hand_port	?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z	00a0bd20	
+00a0bd30	SOUNDBANK	self	self	hand_port	?IsAtmosBank@CASoundBank@@UBE_NXZ	00a0bd30	
+00a0bde0	SOUNDBANK	self	self	hand_port	?IsAtmosBank@CSoundBankLH@@UBE_NXZ	00a0bde0	
+00a3e430	SOUNDBANK	self	self	hand_port	?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z	00a3e430	
+0099a2f0	SOUNDBANK	binder	binder	hand_port	??0CBaseClassNonCopyable@@IAE@XZ	00a0bac0	
+0099af10	SOUNDBANK	binder	binder	hand_port	?GetAsCharArray@CWideString@@QBEPBGXZ	00a0b6e0	
+00a0bac0	SOUNDBANK	binder	binder	hand_port	??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	00a3e430	
+0129aaf4	SOUNDBANK	binder	binder	hand_port	?NullChar@CCharString@@1DB	00a0ba40	

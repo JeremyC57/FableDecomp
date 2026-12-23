@@ -1,3 +1,4 @@
+// Leaf: ??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@@Z
 // NCreatureMode::CModeKnockedDown::CModeKnockedDown(CThing*) -- base CModeBase(thing), own vtable, CAnimFilterOfGroup member at +0x1c built from CCharString(KNOCKED_DOWN, -1): string assigned, CRC of the name stored
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00740820, oracle length 116 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -12,61 +13,45 @@
 // (Calc @ 0x004014A0, `__fastcall(seed, data, length)`, run over the empty literal when the
 // string has no data block). The temporary is destroyed (@ 0x0099EAE0) before returning
 // `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
-class CThing;
+// Shared headers (editor ED2, 2026-12-23): CModeBase, CCharString and CAnimFilterOfGroup from engine/, with the slots of the vtables; were local classes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+typedef CTCCreatureModeManager::CModeBase CModeBase;
 
-class CCharStringData { public:
-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
-    unsigned long m_length;                // +4  (StringLength)
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
-    ~CCharString();                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-class CCRC {
-public:
-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
-};   // 0x004014A0: CRC
-
-class CAnimFilterOfGroup { public:
-    virtual void v00();
-    CCharString m_string;                  // +4
-    unsigned long m_hash;                  // +8
-    CAnimFilterOfGroup(const CCharString& name)
-        : m_string()
-    {
-        m_string = name;
-        const char* data;
-        unsigned long length;
-        if (name.m_pData == 0) {
-            length = 0;
-            data = "";
-        }
-        else {
-            length = name.m_pData->m_length;
-            data = name.m_pData->m_pData;
-        }
-        m_hash = CCRC::Calc(0, data, length);
-    }
-};
-
-struct CModeBase {
-    virtual void v00();
-    unsigned char _body[0x18];
-    CModeBase(CThing* thing);              // 0x0073EAC0
-};
-
+namespace NCreatureMode {
 struct CModeKnockedDown : CModeBase {
     CAnimFilterOfGroup m_name;                         // +0x1c
-    virtual void v00();
-    CModeKnockedDown(CThing* thing);
-};
+public:
+    // slot 0: the implicit destructor, 0x007408C0
+    virtual unsigned long GetType() const;                                                     // slot 1  0x007408A0
+    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x007408B0
+    virtual void OnActivate();                                                                 // slot 5  0x008D9480
+    virtual void OnDeactivate();                                                               // slot 6  0x008D6740
+public:
 
-CModeKnockedDown::CModeKnockedDown(CThing* thing)
+    CModeKnockedDown(CThing& thing);
+};
+} using NCreatureMode::CModeKnockedDown;
+
+CModeKnockedDown::CModeKnockedDown(CThing& thing)
     : CModeBase(thing)
     , m_name("KNOCKED_DOWN")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
 {

@@ -1,0 +1,15 @@
+??0?$CAllocProxy@VC3DVector@@@@QAE@ABU?$CAllocator@VC3DVector@@@@PAVC3DVector@@@Z
+??0?$CAllocator@VC3DVector@@@@QAE@XZ
+??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+??0?$CVectorBase@VC3DVector@@@@QAE@ABU?$CAllocator@VC3DVector@@@@@Z
+??0C3DVector@@QAE@XZ
+??0C3DVectorVector@@QAE@XZ
+??0CCardinalSpline@@QAE@XZ
+??0CModeDragonFlyingBase@NCreatureMode@@QAE@AAVCThing@@@Z
+??1CAnimFilterOfGroup@@QAE@XZ
+??4?$CCountedPointer@VCCreatureActionBase@@@@QAEAAV0@ABV0@@Z
+??AC3DVectorVector@@QAEAAVC3DVector@@K@Z
+?GetLength@CCharString@@QBEKXZ
+?GetPString@CCharString@@QBEPBDXZ
+?begin@C3DVectorVector@@QAEPAVC3DVector@@XZ
+?size@C3DVectorVector@@QBEKXZ

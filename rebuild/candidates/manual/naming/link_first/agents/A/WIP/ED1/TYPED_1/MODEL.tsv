@@ -1,0 +1,4 @@
+row	why
+0076c750	local map class: the function with the Update body is named Update
+00767da0	local map class: Sort clears the flag, Update calls Sort
+007f2dc0	header switch: std::sort is __fastcall in the Update copies

@@ -1,0 +1,5 @@
+# leaf ??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1CModeBase@CTCCreatureModeManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	57	-	n	n	?DeleteDragonFlyingMode@@YAXPAUCModeDragonFlyingBase@NCreatureMode@@@Z

@@ -1,0 +1,6 @@
+# leaf ??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00739e20	c	pickany	7	26	n	n	??1CModeBase@CTCCreatureModeManager@@UAE@XZ
+NEQ	NEQ	00739ee0	c	pickany	31	46	n	y	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	y	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	008e3570	nohome	pickany	39	30	n	y	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z

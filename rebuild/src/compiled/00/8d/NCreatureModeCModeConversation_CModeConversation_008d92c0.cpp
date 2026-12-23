@@ -30,20 +30,26 @@ class CTCTalk { public:
     EConversationAttitude GetAttitude() const;     // 0x006E3180
 };
 
-class CAnimFilterOfGroup { public:                  // vtable 0x01267568
-    virtual void v00();
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // its deleting destructor as 0x0041CCE4
+#include "engine/CAnimFilterBase.h"
+class CAnimFilterOfGroup : public CAnimFilterBase { public:                  // vtable 0x01267568
+    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
+    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
+    virtual ~CAnimFilterOfGroup();                                                             // slot 2  0x0073E970, calls 0x00739DB0
     void* Group;                             // +4 CCharString
     unsigned long GroupCRC;                  // +8
     CAnimFilterOfGroup(const CCharString& group);   // 0x0073E8F0
     void SetCurrentGroupName(const CCharString& group);        // 0x0073DFF0
 };
 
-struct CModeBase {
-    virtual void v00();
-    CThing* ParentThing;                     // +4
-    unsigned char _body[0x14];               // WeaponBasedFilter, FramesBeforeRemovingSelf, Active
-    CModeBase(CThing* thing);                // 0x0073EAC0
-};
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#include "engine/CTCCreatureModeManager.h"
+typedef CTCCreatureModeManager::CModeBase CModeBase;
 
 namespace NCreatureMode {
 
@@ -52,19 +58,27 @@ struct CModeConversation : CModeBase {
     EConversationAttitude InitialAttitude;   // +0x20
     CAnimFilterOfGroup Filter;               // +0x24
     bool ResetIdleAnim;                      // +0x30
-    virtual void v00();
+public:
+    // slot 0: the implicit destructor, 0x008E39D0
+    virtual unsigned long GetType() const;                                                     // slot 1  0x008E39B0
+    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D6DA0
+    virtual void FrameUpdate();                                                                // slot 3  0x008D9350
+    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x008E39C0
+    virtual void OnDeactivate();                                                               // slot 6  0x008D93C0
+public:
+
     CModeConversation(CThing& thing, EConversationAttitude attitude);
 };
 
 CModeConversation::CModeConversation(CThing& thing, EConversationAttitude attitude)
-    : CModeBase(&thing)
+    : CModeBase(thing)
     , CurrentAttitude(attitude)
     , InitialAttitude(attitude)
     , Filter(CConversationAttitude::GetAnimGroupName(attitude))
     , ResetIdleAnim(true)
 {
     const CTCTalk* talk;
-    if (ParentThing->PeekTC(TCI_TALK, &talk)) {
+    if (ParentThing.PeekTC(TCI_TALK, &talk)) {
         EConversationAttitude current = talk->GetAttitude();
         CurrentAttitude = current;
         if (InitialAttitude != current)

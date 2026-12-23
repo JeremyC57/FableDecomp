@@ -2,7 +2,7 @@
 # run_kit.sh KIT KEEPFOLDER "ship subject" : prep, edit, build, author files, finish.sh. KEEPFOLDER holds KIT.tsv, HAND.tsv, edits.patch, README_draft.md and, when used, NUMBER_SYMBOL.tsv, DESCRIPTIVE.tsv, EXPECTED_MOVES.tsv
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; cd $W; T=tools/decomp_pipeline/linux_lane/lane_tools; k=$1; E=$KEEP/$2; D=$L/kit_$k
 export FABLE_RUN=1; exec 9>$L/run_kit.lock; flock -n 9 || { echo "## END another run_kit.sh is still running"; exit 1; }
-CC=(); PD=(); [ -f $E/PKD.tsv ] && PD=(--pk-debt $E/PKD.tsv); [ -d $E/harmless ] && PD+=(--harmless $E/harmless); [ -f $E/CENSUS_OWN ] && CC=(--cache $L/censusroot/census/cache); bash $KEEP/restore.sh; [ -z "$(git status --porcelain -- rebuild)" ] || { echo "## END not clean"; exit 1; }; echo "base $(git log --oneline -1 | cut -c1-90)"
+CC=(); PD=(); [ -f $E/PKD.tsv ] && PD=(--pk-debt $E/PKD.tsv); [ -d $E/harmless ] && PD+=(--harmless $E/harmless); [ -f $E/MODEL.tsv ] && PD+=(--model $E/MODEL.tsv); [ -f $E/CENSUS_OWN ] && CC=(--cache $L/censusroot/census/cache); bash $KEEP/restore.sh; [ -z "$(git status --porcelain -- rebuild)" ] || { echo "## END not clean"; exit 1; }; echo "base $(git log --oneline -1 | cut -c1-90)"
 rm -rf "$L/older_$k"; [ ! -d $KITS/$k ] || mv $KITS/$k $L/older_$k; mkdir -p $D; for f in $k.tsv HAND.tsv NUMBER_SYMBOL.tsv CATALOG_EDITS.tsv HOME_CHANGE.tsv LEAFEQ_SITE.tsv; do [ -f $E/$f ] && cp $E/$f $D/; done
 nice -n 10 python3 $T/naming_batch/respell_batch.py prep $D/$k.tsv $KITS/$k "${CC[@]}" 2>&1 | tail -1 | cut -c1-300
 git apply $E/edits.patch || { echo "## END apply"; exit 1; }

@@ -1,8 +1,11 @@
 // CModeDragonFlyingBase::AnimUpdate(CAnimateThing&) -- keep the dragon's FLY_LOOP main anim and FLYING_LEG_POSE combination anim playing
-// Leaf: ?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
+// Leaf: ?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 // Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
 //   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
 //   ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z (non-const).
+// Respell (editor ED2, 2026-12-23): the member is virtual and its class stands in NCreatureMode: Ego_r 0x00818410 and FableWin 0x02866D20
+//   ?AnimUpdate@CModeDragonFlyingBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z; slot 2 of the vtables 0x01268658, 0x0126868C, 0x012686C8.
+//   Was ?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z. Same bytes.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D70A0, 289 bytes, `ret 4`.
 // Shape: the blend-in thing is a named re-read of ParentThing taken right after the FLY_LOOP lookup (retail loads it into
 //   the dead `this` register ebx before the CAnimInit build); the combination anim found after AddCombinationAnim is a
@@ -58,21 +61,22 @@ class CAnimateThing { public:
     CAnimSet* GetFirstCombinationAnimFromType(long type);  // 0x0070C4E0; NF299: PDB name, was FindCombinationAnim
     void AddCombinationAnim(const CAnimInit& init, long a, long b, bool c, bool d);   // 0x0070D780
 };
-struct CModeBase {                             // CTCCreatureModeManager::CModeBase
-    virtual void v00();
-    CThingCreatureBase* ParentThing;           // +0x04
-};
-struct CModeDragonFlyingBase : CModeBase {
-    void AnimUpdate(CAnimateThing& animate);
-};
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODEDRAGONFLYINGBASE_IMPLICIT_DTOR
+#include "engine/ETCInterfaceType.h"
+#include "engine/NCreatureMode_CModeDragonFlyingBase.h"
 
-void CModeDragonFlyingBase::AnimUpdate(CAnimateThing& animate)
+void NCreatureMode::CModeDragonFlyingBase::AnimUpdate(CAnimateThing& animate)
 {
-    CThingCreatureBase* creature = ParentThing;
+    CThingCreatureBase* creature = (CThingCreatureBase*)&ParentThing;
     if (animate.m_queueBegin == animate.m_queueEnd || (animate.CurrentAnimFlags & 2) || animate.CurrentAnimType != 9) {
         CCharString flyLoop("FLY_LOOP");
         CAnimationEntry* entry = const_cast<CAnimationEntry*>(reinterpret_cast<const CAnimationEntry*>(&creature->GetAnimFromName(flyLoop, 0)));
-        CThingCreatureBase* parent = ParentThing;
+        CThingCreatureBase* parent = (CThingCreatureBase*)&ParentThing;
         animate.SetMainAnim(CAnimInit(9, 0, entry->Index, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*parent), 0);
     }
     CCharString legPose("FLYING_LEG_POSE");

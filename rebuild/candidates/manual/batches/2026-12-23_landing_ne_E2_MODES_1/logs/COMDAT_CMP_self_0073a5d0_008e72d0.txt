@@ -1,0 +1,12 @@
+selection	2	2	same
+size	49	49	same
+value	0	0	same
+bytes	20653ac452587f6576e3752a72ddd93e3028d7a1	20653ac452587f6576e3752a72ddd93e3028d7a1	same
+relocs	6	6	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CCharString@@QAE@XZ
+  reloc	+16	type 6	??_7CAnimFilterBase@@6B@
+  reloc	+1f	type 6	??_7CModeBase@CTCCreatureModeManager@@6B@
+  reloc	+24	type 20	??1CCharString@@QAE@XZ
+  reloc	+2b	type 6	??_7CAnimFilterBase@@6B@
+IDENTICAL

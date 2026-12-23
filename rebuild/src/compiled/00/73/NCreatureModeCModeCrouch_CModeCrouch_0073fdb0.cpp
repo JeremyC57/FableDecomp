@@ -11,27 +11,33 @@
 // arguments are implicit conversion temporaries built right to left: the second (literal 0x0122D70E)
 // in the frame word reserved by `push ecx`, the first (literal 0x01267B28) in the dead `thing`
 // argument slot; destroyed first-argument first (0x0099EAE0).
-class CThing;
+// Shared headers (editor ED2, 2026-12-23): CModeBase and CCharString from engine/, with the slots of the vtables; were local classes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+typedef CTCCreatureModeManager::CModeBase CModeBase;
+#include "engine/CAnimFilterBase.h"
 
-class CCharString { public:
-    void* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                        // 0x0099EAE0
-};
-
-struct CModeBase {
-    virtual void v00();
-    unsigned char _body[0x18];             // ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
-    CModeBase(CThing* thing);              // 0x0073EAC0
-};
-
-class CAnimFilterBase { public:
-    virtual void v00();
-    CAnimFilterBase() { }
-};
-
-struct CAnimFilterOf2Groups : CAnimFilterBase {    // vtable 0x01267578
+class CAnimFilterOf2Groups : public CAnimFilterBase { public:    // vtable 0x01267578
+public:
+    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073EA00
+    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073EA70
+    // slot 2: the implicit destructor, 0x0073EA40
+public:
     CCharString m_groupA;                  // +0x4
     CCharString m_groupB;                  // +0x8
     CAnimFilterOf2Groups(const CCharString& groupA, const CCharString& groupB)
@@ -45,15 +51,24 @@ struct CAnimFilterOf2Groups : CAnimFilterBase {    // vtable 0x01267578
 
 namespace NCreatureMode {
 
-struct CModeCrouch : CModeBase {
+class CModeCrouch : public CModeBase { public:
     CCharString m_animName;                // +0x1c
     CAnimFilterOf2Groups m_filter;         // +0x20
-    virtual void v00();
+public:
+    // slot 0: the implicit destructor, 0x0073FE70
+    virtual unsigned long GetType() const;                                                     // slot 1  0x0073FE40
+    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x008D8B00
+    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x0073FE50
+    virtual void OnActivate();                                                                 // slot 5  0x008D89C0
+    virtual void OnDeactivate();                                                               // slot 6  0x008D8AB0
+    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x0073FE60
+public:
+
     CModeCrouch(CThing& thing);
 };
 
 CModeCrouch::CModeCrouch(CThing& thing)
-    : CModeBase(&thing)
+    : CModeBase(thing)
     , m_animName("ST_SNEAK")                 // literal @ 0x01258F14 (masked)
     , m_filter("CROUCH", "")         // literals @ 0x01267B28 / 0x0122D70E (masked)
 {

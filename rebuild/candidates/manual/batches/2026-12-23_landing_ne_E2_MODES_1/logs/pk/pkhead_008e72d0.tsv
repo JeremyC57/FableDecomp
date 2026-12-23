@@ -1,0 +1,25 @@
+# leaf ??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@MPAVCCreatureActionBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NEQ	NEQ	00739db0	b,c	pickany	19	19	n	n	??1CAnimFilterOfGroup@@UAE@XZ
+NEQ	NEQ	0041cce4	c	pickany	30	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	0073a5d0	b,c	pickany	39	49	n	y	??1CModeDragonBase@NCreatureMode@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	y	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	0048afb0	b	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+NEQ	NEQ	00668610	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NEQ	NEQ	0073e970	c	pickany	40	39	n	y	??_GCAnimFilterOfGroup@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CModeDragonBase@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+NEQ	NEQ	00741d60	c	pickany	60	69	n	y	??_GCModeDragonBase@NCreatureMode@@UAEPAXI@Z
+EQ	EQ	00668d90	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+NOHOME_EQ	NOHOME_EQ	00741eb0	nohome	pickany	40	40	n	y	??_GCModeIntangible@NCreatureMode@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+??$GetTC@VCTCDecapitation@@@CThing@@QAE_NPAPAVCTCDecapitation@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CModeKnockedDown@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+??1?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@XZ
+??1CAnimFilterOfGroup@@QAE@XZ
+??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ
+?GetMaxHealth@CThingPhysical@@QBEMXZ
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ
+?StatGetInterfaceType@CTCDecapitation@@SI?AW4ETCInterfaceType@@XZ

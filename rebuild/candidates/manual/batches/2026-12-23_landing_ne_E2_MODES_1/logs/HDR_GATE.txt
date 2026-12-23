@@ -1,0 +1,10 @@
+NOTE	rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_CModeCrouch_0073fdb0.cpp: 2 declarations added to the local model of CAnimFilterOf2Groups, which has a shared header
+NOTE	rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp: 1 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp: 2 declarations added to the local model of CModeDragonBase, which has a shared header
+NOTE	rebuild/src/compiled/00/74/NCreatureModeCModeStrafe_CModeStrafe_00741fe0.cpp: 1 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/86/CCombatActionGenericResponseToDecapitation_Initialise_00867010.cpp: 1 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_CModeRockTrollVulnerable_008d7de0.cpp: 1 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d9220.cpp: 2 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d92c0.cpp: 2 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp: 2 declarations added to the local model of CAnimFilterOfGroup, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp: 3 declarations added to the local model of CModeDragonBase, which has a shared header

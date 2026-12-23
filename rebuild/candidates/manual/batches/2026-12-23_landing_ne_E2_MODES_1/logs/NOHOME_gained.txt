@@ -1,0 +1,113 @@
+0073a5d0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+0073a5d0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+0073ea00	?GetCRC@CDefString@@QBEKXZ	listed: unbooked, unreached
+0073eac0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+0073eac0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+0073eac0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+0073eac0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+0073fdb0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+0073fdb0	??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z	booked addr EQ (0073fe70, reached)
+00740820	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+00740820	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00740820	??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z	booked addr EQ (007408c0, reached)
+00740820	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+00740820	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00741db0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+00741db0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00741db0	??0CModeDragonBase@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	listed: unbooked, unreached
+00741db0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+00741db0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00741db0	??_GCModeIntangible@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00741eb0, reached)
+00741fe0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+00741fe0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00741fe0	??_GCModeStrafe@NCreatureMode@@UAEPAXI@Z	booked addr EQ (007420c0, reached)
+00742fd0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00743000	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00743780	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	listed: unbooked, unreached
+00743780	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	listed: unbooked, unreached
+00743780	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	listed: unbooked, unreached
+00743780	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00743780	??0?$CArray@VC3DVector@@@@QAE@XZ	listed: unbooked, unreached
+00743780	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	listed: unbooked, unreached
+00743780	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+00743780	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00743780	??0?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+00743780	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+00743780	??0CCardinalSpline@@QAE@XZ	listed: unbooked, unreached
+00743780	??0CConcreteMode@?A0xcf152e58@@QAE@AAVCThing@@@Z	listed: unbooked, unreached
+00743780	??0CModeDragonFlyingBase@NCreatureMode@@QAE@AAVCThing@@@Z	listed: unbooked, unreached
+00743780	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00743780	??1?$CArray@VC3DVector@@@@QAE@XZ	listed: unbooked, unreached
+00743780	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00743780	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00743780	??1?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+00743780	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00743780	??1CCardinalSpline@@QAE@XZ	listed: unbooked, unreached
+00743780	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	listed: unbooked, unreached
+007437c0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+007437c0	??0CModeDragonFlyingBase@NCreatureMode@@QAE@AAVCThing@@@Z	listed: unbooked, unreached
+007437c0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+007437c0	??_GCModeDragonFlying@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00743880, reached)
+007437c0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+007437c0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+007438a0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+007438a0	??0CModeDragonFlyingBase@NCreatureMode@@QAE@AAVCThing@@@Z	listed: unbooked, unreached
+007438a0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+007438a0	??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00743960, reached)
+007438a0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+007438a0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00743990	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00743990	??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00743a40, reached)
+00743990	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+00743990	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00861e00	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ	listed: unbooked, unreached
+00861e00	??1?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ	listed: unbooked, unreached
+00867010	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+00867010	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00867010	??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z	booked addr EQ (007408c0, reached)
+008d7ca0	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z	booked addr EQ (008e3570, reached)
+008d7cd0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+008d7cd0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+008d7cd0	??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z	booked addr EQ (0084b820, reached)
+008d7cd0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008d7cd0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008d7de0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+008d7de0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+008d7de0	??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z	booked addr EQ (008e36b0, reached)
+008d9220	??_GCModeConversation@NCreatureMode@@UAEPAXI@Z	booked addr EQ (008e39d0, reached)
+008d92c0	??_GCModeConversation@NCreatureMode@@UAEPAXI@Z	booked addr EQ (008e39d0, reached)
+008ddfb0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+008ddfb0	??0CModeDragonFlyingBase@NCreatureMode@@QAE@AAVCThing@@@Z	listed: unbooked, unreached
+008ddfb0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+008ddfb0	??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00743960, reached)
+008ddfb0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008ddfb0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008e1150	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	listed: unbooked, unreached
+008e1150	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	listed: unbooked, unreached
+008e1150	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	listed: unbooked, unreached
+008e1150	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+008e1150	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	listed: unbooked, unreached
+008e1150	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+008e1150	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+008e1150	??0?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+008e1150	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	listed: unbooked, unreached
+008e1150	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+008e1150	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+008e1150	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+008e1150	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+008e1150	??1?$allocator@VC3DVector@@@std@@QAE@XZ	listed: unbooked, unreached
+008e1150	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+008e1150	??1CCardinalSpline@@QAE@XZ	listed: unbooked, unreached
+008e1150	??A?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@I@Z	listed: unbooked, unreached
+008e1150	??_GCModeDragonFlying@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00743880, reached)
+008e1150	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008e1150	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008e1150	?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ	listed: unbooked, unreached
+008e1150	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	listed: unbooked, unreached
+008e1150	?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+008e1580	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+008e1580	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+008e1580	??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00743a40, reached)
+008e1580	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008e1580	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008e72d0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
