@@ -1,0 +1,69 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index e1310c4669..82c6b6dfe2 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -1007,7 +1007,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+     # table: per (X, T) respelt
+     done = collections.defaultdict(set)
+     for x, p, o, t, s in renames:
+-        if x == p: continue   # (P2_VIL_4) an identity HAND line (old == new) respells nothing: no table delete for its binding
++        if NUM.N(x) == NUM.N(p): continue   # (P2_VIL_4) an identity HAND line (old == new) respells nothing: no table delete for its binding; nor does a new ?A0x hash (below)
+         if re.fullmatch(r'[0-9a-f]{8}', t or ''): done[(x, t)].add(o)
+     tch, moves_pred = [], {}
+     tabset = {(q[0], q[1]) for q in tab if len(q) > 1}
+@@ -1016,9 +1016,12 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+         if (x, t) in tabset:
+             if not rem: tch.append(('delete', x, t, wit[(x, t)], 'respell_batch %s: every binder of this spelling is respelt (%s)' % (kid, ','.join(sorted(os_)))))
+             elif wit[(x, t)] in os_: tch.append(('rewitness', x, t, rem[0], 'respell_batch %s: the witness is respelt; %d binders remain' % (kid, len(rem))))
++    # (account B, 2026-12-23; first case B_CALLERNAMES_2) anonymous-namespace names count as one name without their ?A0x hash, which every file has anew:
++    # apply_table.py refuses the second line of such a name as a duplicate, be the first at HEAD or in this kit
++    hasn = {(NUM.N(x), t) for x, t in tabset}
+     for x, p, o, t, s in renames:
+         if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
+-        if (p, t) not in tabset and not per_file(p) and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
++        if (NUM.N(p), t) not in hasn and not per_file(p) and not any(c[0] == 'add' and NUM.N(c[1]) == NUM.N(p) and c[2] == t for c in tch):
+             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
+     tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
+     tch, rok = residual_ok(tch, ent, files, P_, left, L, rd_)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_anon_name.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_anon_name.py
+new file mode 100644
+index 0000000000..85ee3a49a3
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_anon_name.py
+@@ -0,0 +1,36 @@
++#!/usr/bin/env python3
++"""respell_batch: one reloc_bindings line for an anonymous-namespace name, whatever its ?A0x hash (first case B_CALLERNAMES_2: 0x006F2C00 and 0x006F2DE0 keep
++their names, the table holds them with the hash of another file, and apply_table.py refused the add lines as duplicates).
++  A1  the new name stands in the table with another hash: no add line
++  A2  two rows of the kit bind one new name, each with its own hash: one add line
++  A3  a row whose name changes in the hash only: neither a delete nor an add line
++  A4  a name that is new for its address keeps its add line, and every other old spelling loses its line
++Landed rows of the tree stand in for the kit's rows; no compiler. Run: python3 test_anon_name.py [-v]"""
++import collections, shutil, sys, tempfile, unittest, argparse, json, os
++from unittest import mock
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
++import test_per_file_name as T0   # noqa: E402  (sets the working directory)
++RB, A, B, C = T0.RB, T0.A, T0.B, T0.C
++n = lambda name, h: '?%s@?A0x%s@@YAXXZ' % (name, h)
++TAB = [[n('Known', '11111111'), A, B], ['?OldKnown@@YAXXZ', A, C], ['?OldTwo@@YAXXZ', B, A], [n('Same', '22222222'), C, A], ['?OldTwoB@@YAXXZ', B, C]]
++REN = [('?OldKnown@@YAXXZ', n('Known', '33333333'), C, A, False), ('?OldTwo@@YAXXZ', n('Two', '44444444'), A, B, False), ('?OldTwoB@@YAXXZ', n('Two', '55555555'), C, B, False),
++       (n('Same', '22222222'), n('Same', '66666666'), A, C, False)]
++
++def table(d):
++    ent = {a: dict(Source='00/41/%s' % next(f for f in os.listdir('rebuild/src/compiled/00/41') if f.endswith('_%s.cpp' % a))) for a in (A, B, C)}
++    os.makedirs(d + '/_work'); got = []
++    with open(d + '/_work/head_pairs.json', 'w') as f: json.dump(dict(pairs={a + '#self': s for a, s in T0.OLD.items()}), f)
++    def residual(tch, *_): got.extend(tuple(c[:3]) for c in tch); return tch, []
++    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_ANON', _vac=[], _retc=[], _pkdebt=[], _hdrs=[])
++    with mock.patch.object(RB, 'residual_ok', residual), mock.patch.object(RB, 'definer_check', lambda tch, *_: tch):
++        try: RB.assemble(a, ent, [], [A, B, C], list(REN), [], {}, collections.defaultdict(set), TAB, {(x, t): w for x, t, w in TAB}, T0.Base(), [])
++        except T0.Stop: pass
++    return got
++
++class T(unittest.TestCase):
++    def setUp(self): d = tempfile.mkdtemp(prefix='anon_name_test_'); self.addCleanup(shutil.rmtree, d, True); self.got = table(d)
++    def test_A1_known_name(self): self.assertFalse([c for c in self.got if c[0] == 'add' and c[2] == A])
++    def test_A2_one_line_per_name(self): self.assertEqual([c for c in self.got if c[0] == 'add' and c[2] == B], [('add', n('Two', '44444444'), B)])
++    def test_A3_hash_only(self): self.assertFalse([c for c in self.got if c[2] == C])
++    def test_A4_the_rest(self): self.assertEqual(sorted(c[1] for c in self.got if c[0] == 'delete'), ['?OldKnown@@YAXXZ', '?OldTwo@@YAXXZ', '?OldTwoB@@YAXXZ'])
++if __name__ == '__main__': unittest.main()
