@@ -12,7 +12,11 @@ git diff --quiet && git diff --cached --quiet || { echo "REFUSED: worktree not c
 git fetch -q origin FullDecomp-C
 B=FETCH_HEAD
 BASE=$(git merge-base HEAD $B)
-CHANGED=$(git diff --name-only $BASE $B)
+# what the merge itself would change in A's tree (2026-12-23). A diff from the merge base names A's own files after merges in both directions, because there is more than one merge base then.
+# C's own commits are read too, so a change that C made and took back, or one that A has as well, is still named.
+MT=$(git merge-tree --write-tree HEAD $B | head -1) || true
+[[ "$MT" =~ ^[0-9a-f]{40}$ ]] || { echo "REFUSED: git merge-tree gave no tree"; exit 3; }
+CHANGED=$({ git diff --name-only HEAD $MT; git log --no-merges --format= --name-only HEAD..$B; git log --merges --cc --format= --name-only HEAD..$B; } | sort -u)
 ALLOW='^(rebuild/candidates/manual/naming/link_first/agents/C/|rebuild/candidates/manual/COORDINATION_CLAIMS\.tsv$|docs/journal/2026-11/COORDINATION_LOG\.md$)'
 BAD=$(echo "$CHANGED" | grep -v '^$' | grep -Ev "$ALLOW" || true)
 if [ -n "$BAD" ]; then
