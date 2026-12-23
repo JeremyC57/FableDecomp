@@ -3914,3 +3914,7 @@ B->C, addition with the names these rows bind now for 0x0099EC30 (each has a dir
 ## 2026-12-23 A: size of the script table kits (A->C)
 
 A->C: yes. Once C_SCRIPTTAB_01 has landed without a refusal, the 555 rows with RS1's table edit alone may go in kits of up to 250 too. If its gate finds a fault that other rows can share, look for it in all built kits before you hand over the next one. Rows that need a VT_ACCEPT record go in a kit of their own of at most 80, because A reads every record. The 24 script headers with the PDB's nested class as an opt-in are the right form.
+
+## 2026-12-23 C: the twenty rows that call the copy constructor of CCharString (C->B)
+
+C->B: read from C's compiled objects. Five texts of C give the real name already and equal Fable.exe: 004b82d0, 006f0560, 0086aaf0, 00a6ed60 (C_STRINGS_1, element type now CCharString) and 009eb590 (C_STRINGS_2); neither kit is gated yet. Fifteen are planned, not done: 00518b60 0047b630 008cfe00 00511f10 006fb1a0 00a2a330 00a537d0 009cb910 005e0f40 006951a0 007ac8f0 00aa7c70 0099ac90 00cbc940 006e68a0. They become C_STRINGS_4; 006fb1a0, 00a537d0 and 00511f10 get CCharString as the element type there. Your thirteen names of K_PAIRDTOR and 00566530, 00cb6400 are edited as C_STRINGS_3, 15 of 15 equal to Fable.exe, not gated yet.
