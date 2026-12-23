@@ -1,5 +1,5 @@
 // CFontDataBankEntry::CFontDataBankEntry(long a, long b, long c) -- the CBase base constructor, this class's vtable, the counted font pointer at +4 cleared, then c, b, a stored at +0xc, +0x10, +0x14
-// Leaf: ??0CFontDataBankEntry@
+// Leaf: ??0CFontDataBankEntry@@QAE@JJJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A63440, length 64 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x0129DA70 = CFontDataBankEntry (rtti-vtables.tsv). Shape: b and c loaded before the vtable store, a after the
 // counted pointer's two zero words; `this` is returned, `ret 0Ch`.
@@ -21,6 +21,8 @@ class CFontDataBankEntry : public CBaseClassNonCopyable { public:               
     long m_b;                                      // +0x10
     long m_a;                                      // +0x14
     CFontDataBankEntry(long a, long b, long c);
+public:
+    virtual ~CFontDataBankEntry();   // 0x00A63480, called by the deleting destructor 0x00A63970 in slot 0
 };
 
 CFontDataBankEntry::CFontDataBankEntry(long a, long b, long c)

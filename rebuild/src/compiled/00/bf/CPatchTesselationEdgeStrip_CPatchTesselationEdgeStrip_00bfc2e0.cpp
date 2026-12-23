@@ -1,6 +1,6 @@
 // CPatchTesselationEdgeStrip::CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource) -- CBase, vtable, four empty vertex arrays, record the start/size, size every array for size+1 vertices, then set Vertical and clear Tesselated
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BFC2E0, length 137 bytes (+ int3 padding).
-// Leaf: ??0CPatchTesselationEdgeStrip
+// Leaf: ??0CPatchTesselationEdgeStrip@@QAE@GJ_NPAVCMovableResource@@@Z
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0; CEdgeStipVertexArray<T>::Resize(long, CMovableResource*) for CVertex @ 0x00BFBE40,
 // CWaterVertex @ 0x00BFC040, CFanBaseVertex @ 0x00BFBF40, CWaterFanBaseVertex @ 0x00BFC140 (bool results ignored).
 // Layout: Ego_r.pdb CPatchTesselationEdgeStrip (0x2c bytes, vtable 0x012A8318; same model as the landed Reset 0x00BFC3B0).
@@ -37,6 +37,8 @@ class CPatchTesselationEdgeStrip : public CBaseClassNonCopyable { public:       
     bool Tesselated;                                                    // +0x28
     bool Vertical;                                                      // +0x29
     CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource);
+public:
+    virtual ~CPatchTesselationEdgeStrip();   // 0x00BFC410, called by the deleting destructor 0x00BFC860 in slot 0
 };
 
 CPatchTesselationEdgeStrip::CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource)

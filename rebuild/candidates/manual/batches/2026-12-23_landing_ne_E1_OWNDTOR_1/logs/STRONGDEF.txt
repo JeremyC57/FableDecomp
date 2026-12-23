@@ -1,0 +1,2 @@
+HEAD	00a5b710 (pickany) v 0x00415C10 (strong): ??0CAFile@@QAE@XZ
+HEAD	00a5b710 (pickany) v 0x00A5B760 (strong): ??0CCachedFile@@QAE@ABV0@@Z

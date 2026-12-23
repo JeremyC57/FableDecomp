@@ -1,0 +1,5 @@
+008b8a10.obj ??_7CCreatureAction_ProjectileCrouch@@6B@ retail 0127ac94 slots 1 BAD notes 0
+  0 OK 008b87c0 ??_ECCreatureAction_ProjectileCrouch@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 56, 1 emitted (our table is short)
+GATE2 BAD

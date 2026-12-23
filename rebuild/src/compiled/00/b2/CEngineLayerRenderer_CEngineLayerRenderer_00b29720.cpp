@@ -1,5 +1,5 @@
 // CEngineLayerRenderer::CEngineLayerRenderer(void* scene, void* layer, void* target) -- CBase, the scene at +4, own vtable, layer and target, three cleared words
-// Leaf: ??0CEngineLayerRenderer@
+// Leaf: ??0CEngineLayerRenderer@@QAE@PAX00@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B29720, length 64 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x012A0F04 = CEngineLayerRenderer (rtti-vtables.tsv); the chunk
 // label "CVertexShaderData::CVertexShaderData" is propagated over this constructor-shell shape.
@@ -30,6 +30,8 @@ class CEngineLayerRenderer : public CEngineLayerRendererBase { public:      // v
     void*             m_pTarget;              // +0x0c
     CRenderItemVector m_items;                // +0x10
     CEngineLayerRenderer(void* scene, void* layer, void* target);
+public:
+    virtual ~CEngineLayerRenderer();   // 0x00B29780, called by the deleting destructor 0x00B29760 in slot 0
 };
 
 CEngineLayerRenderer::CEngineLayerRenderer(void* scene, void* layer, void* target)

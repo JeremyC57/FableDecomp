@@ -1,0 +1,5 @@
+0082e600.obj ??_7CScriptedMapBrush@@6B@ retail 01272518 slots 3 BAD notes 0
+  0 OK 008270c0 ??_ECScriptedMapBrush@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD retail slot 01346efc is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00827880 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,7 @@
+# leaf ??0CDeviceIndependent@N3DPrimitive@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VC3DVertex2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@UCTriangleListRef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@UCGroupRef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VC3DVector@@@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00a98450	nohome	pickany	30	30	n	y	??_GCDeviceIndependent@N3DPrimitive@@UAEPAXI@Z

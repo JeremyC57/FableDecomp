@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_DragonFireBeamOutOf@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	008e4da0	nohome	pickany	30	30	n	y	??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z

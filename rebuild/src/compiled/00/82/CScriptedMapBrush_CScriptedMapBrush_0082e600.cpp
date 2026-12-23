@@ -197,6 +197,8 @@ public:
     CScriptedMapBrush();
     CScriptedMapBrush(const CScriptedMapBrushInit& init);
     void RemoveThing(unsigned __int64 uid);
+public:
+    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
 };
 
 CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrushInit& init)

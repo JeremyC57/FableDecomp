@@ -1,0 +1,3 @@
+0045767e.obj ??_7CSpecialAbilitiesForcePushDef@@6B@ retail 012342cc slots 25 OK notes 0
+  0 OK 004576bf ??_ECSpecialAbilitiesForcePushDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

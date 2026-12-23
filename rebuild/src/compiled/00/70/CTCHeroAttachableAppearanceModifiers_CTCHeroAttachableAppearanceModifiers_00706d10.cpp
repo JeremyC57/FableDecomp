@@ -121,6 +121,8 @@ class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppe
     CModifierListVector                          AppearanceModifiers;      // +0x30
     CRetailVector<CModifierGraphic>              Graphics;                 // +0x3c
     CTCHeroAttachableAppearanceModifiers(CThing& owner);
+public:
+    virtual ~CTCHeroAttachableAppearanceModifiers();   // 0x00706E00, called by the deleting destructor 0x00709970 in slot 0
 };
 
 CTCHeroAttachableAppearanceModifiers::CTCHeroAttachableAppearanceModifiers(CThing& owner)

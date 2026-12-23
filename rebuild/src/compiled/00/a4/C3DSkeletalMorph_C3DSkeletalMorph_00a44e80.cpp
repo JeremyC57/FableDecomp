@@ -33,6 +33,8 @@ class C3DSkeletalMorph : public CBaseClassNonCopyable { public:
     CArray          MorphParameters;       // +0x4
     CCountedPointer CombinedMorph;         // +0x10
     C3DSkeletalMorph();
+public:
+    virtual ~C3DSkeletalMorph();   // 0x00A44EB0, called by the deleting destructor 0x00A47020 in slot 0
 };
 
 C3DSkeletalMorph::C3DSkeletalMorph()

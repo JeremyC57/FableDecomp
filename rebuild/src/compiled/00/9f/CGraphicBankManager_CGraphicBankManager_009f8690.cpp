@@ -1,5 +1,5 @@
 // CGraphicBankManager::CGraphicBankManager() -- CBase(), own vtable, the GraphicDataBanks list (list<CGraphicDataBankInfo>, 0x40-byte nodes) default-constructed
-// Leaf: ??0CGraphicBankManager
+// Leaf: ??0CGraphicBankManager@@QAE@XZ
 // Retail: Fable.exe @ 0x009F8690, 43 bytes (+ int3 padding).
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0, malloc @ 0x00BFEA0E (the STLport node allocator).
 // Label: the manifest's "CTextContainer::CTextContainer" is propagated -- the vtable stored, 0x0129C7E4, is
@@ -32,6 +32,8 @@ struct CGraphicDataBankInfo { unsigned char _body[0x38]; };   // CGraphicBankMan
 class CGraphicBankManager : public CBaseClassNonCopyable { public:               // vtable 0x0129C7E4
     CRetailList<CGraphicDataBankInfo> GraphicDataBanks;   // +0x04
     CGraphicBankManager();
+public:
+    virtual ~CGraphicBankManager();   // 0x009F86C0, called by the deleting destructor 0x009F8AF0 in slot 0
 };
 
 CGraphicBankManager::CGraphicBankManager()

@@ -1,6 +1,6 @@
 // NParticleEngine::CPSCAttractor::CPSCAttractor() -- CPSCBase base, enabled / not param-positioned, linear fall-off 0, unit radius and force, empty user-point array
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B18020, length 53 bytes.
-// Leaf: ??0CPSCAttractor
+// Leaf: ??0CPSCAttractor@NParticleEngine@@QAE@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Callees: NParticleEngine::CPSCBase::CPSCBase @ 0x00AF2620. Vtable 0x012A04AC = NParticleEngine::CPSCAttractor.
 // Layout (Ego_r.pdb): AttractorEnabled / AttractorUseParamPosition bits at +0xc, AttractorInfluenceFallOff
@@ -44,6 +44,8 @@ class CPSCAttractor : public CPSCBase { public:           // vtable 0x012A04AC
     float          AttractorInfluenceForce;         // +0x20
     C3DVectorArray AttractorUserPointsArray;        // +0x24
     CPSCAttractor();
+public:
+    virtual ~CPSCAttractor();   // 0x00B18780, called by the deleting destructor 0x00B18760 in slot 0
 };
 
 CPSCAttractor::CPSCAttractor()

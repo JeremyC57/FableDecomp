@@ -1,0 +1,5 @@
+00b18020.obj ??_7CPSCAttractor@NParticleEngine@@6B@ retail 012a04ac slots 1 BAD notes 0
+  0 OK 00b18760 ??_ECPSCAttractor@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00af2380 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

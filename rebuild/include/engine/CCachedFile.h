@@ -16,8 +16,18 @@
 #include "engine/CCountedPointer.h"
 class CCachedFile : public CAFile {
 public:
+#ifdef FABLE_RETAIL_CCACHEDFILE_COPY_CTOR_INLINE
+    // Opt-in (E1_OWNDTOR_1, row 0x00A5B710): the copy constructor, inline: Clone expands it, 0x00A5B760 is its out-of-line copy.
+    // Needs FABLE_RETAIL_CCACHEDFILE_COPY. Position to BufferValid are left to Copy, as in retail.
+    CCachedFile(const CCachedFile& other) : CAFile() { Copy(other); }
+#endif
     CCachedFile(long bufferSize);                                                                     // 0x00A5B590
+#ifdef FABLE_RETAIL_CCACHEDFILE_DTOR_DECL_ONLY
+    // Opt-in (E1_OWNDTOR_1, row 0x00A5B710): declaration only, the deleting destructor in slot 0 calls the landed 0x00826380.
+    virtual ~CCachedFile();
+#else
     virtual ~CCachedFile() { Close(); }                                                               // slot 0 (out-of-line copy 0x00826380)
+#endif
     void OpenFromFile(CAFile& file, CASuspendableProcess* psuspendable);                               // 0x00A5B210
     virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);       // 0x00A5B260
     virtual void Close();                                                                             // 0x00A5AFA0

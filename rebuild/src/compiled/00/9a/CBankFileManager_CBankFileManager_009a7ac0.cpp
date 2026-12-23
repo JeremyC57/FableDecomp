@@ -148,6 +148,8 @@ public:
     std::set<CWideString>                                      CreatedRetailBanks;  // +0x28
     unsigned long                                               FileVersion;         // +0x34
     CBankFileManager();
+public:
+    virtual ~CBankFileManager();   // 0x009A7B70, called by the deleting destructor 0x009AC870 in slot 0
 };
 
 CBankFileManager::CBankFileManager()

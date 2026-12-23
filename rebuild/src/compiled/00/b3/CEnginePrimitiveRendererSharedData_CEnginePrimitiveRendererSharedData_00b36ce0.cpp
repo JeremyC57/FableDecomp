@@ -1,5 +1,5 @@
 // CEnginePrimitiveRendererSharedData::CEnginePrimitiveRendererSharedData() -- construct the shared renderer data: the CBase root, this class's vtable, the current interpolation info and the forty CPixelShader members
-// Leaf: ??0CEnginePrimitiveRendererSharedData
+// Leaf: ??0CEnginePrimitiveRendererSharedData@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B36CE0, length 480 bytes (body 0x1db + int3 padding), plain `ret`.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CEngineInterpolationInfo::CEngineInterpolationInfo @ 0x0042FA30, CPixelShader::CPixelShader
 // @ 0x00A5EC00 (catalogued CBaseIntelligentPointer, propagated: called on each 8-byte pixel-shader member). The only caller is
@@ -99,6 +99,8 @@ struct CEnginePrimitiveRendererSharedData : CBaseClassNonCopyable {
     CPixelShader PixelShaderOutlineSmoothFillDP3Alpha;                      // +0x214
     CPixelShader* PixelShaderShadowBufferRender;                            // +0x21c
     unsigned char _rest[0x268 - 0x220];         // +0x220 the remaining shader pointers and debug flags
+public:
+    virtual ~CEnginePrimitiveRendererSharedData();   // 0x00B36EC0, called by the deleting destructor 0x00B37410 in slot 0
 };
 
 CEnginePrimitiveRendererSharedData::CEnginePrimitiveRendererSharedData()

@@ -1,0 +1,5 @@
+symbol	reason
+??1CComponentListObject@@QAE@XZ	respell_batch: the text census greps `CComponentListObject::~CComponentListObject`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C3550
+?Erase@CRetailTree_erase004c2950@@QAEXPAUnode@1@@Z	respell_batch: the text census greps `CRetailTree_erase004c2950::Erase`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C2950
+?Erase@CRetailTree_erase004c4490@@QAEXPAUnode@1@@Z	respell_batch: the text census greps `CRetailTree_erase004c4490::Erase`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C4490
+?clear@CPrimitiveListObject@@QAEXXZ	respell_batch: the text census greps `CPrimitiveListObject::clear`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C5690

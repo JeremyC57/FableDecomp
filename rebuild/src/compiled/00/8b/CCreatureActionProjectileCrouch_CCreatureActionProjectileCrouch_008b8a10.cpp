@@ -18,6 +18,8 @@ class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 
 public:
     CCombatActionBase(const CCombatActionBase& other);   // 0x0062F3B0
     unsigned char _body[0x114 - 4];
+public:
+    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructor 0x008B87C0 in slot 0
 };
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
