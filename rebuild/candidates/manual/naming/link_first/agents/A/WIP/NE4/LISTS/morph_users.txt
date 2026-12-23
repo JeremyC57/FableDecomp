@@ -1,0 +1,49 @@
+== 00c185b0 (no leaf line) unattributed_CMorphableNode00c185b0ctor_00c185b0.cpp
+    call 00c0a5c0 (no leaf line) CVtable012b1c40_CVtable012b1c40_00c0a5c0.cpp
+    call 00c0a610 ??0CItemList@@QAE@J@Z
+    call 00c0a6d0 ??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ
+    call 00c0edf0 (no leaf line) CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp
+    call 00c0fdf0 (no leaf line) CVtable012b2560_CVtable012b2560_00c0fdf0.cpp
+    call 00c0fe90 (no leaf line) CVtable012b2350_CVtable012b2350_00c0fe90.cpp
+    call 00c0fee0 (no leaf line) CVtable012b23a0_CVtable012b23a0_00c0fee0.cpp
+    call 00c10400 ?RunAllItems@CItemDispatcher@@QAEXXZ
+    call 00c104f0 ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+    call 00c30400 (no leaf line) CVtable012b4b48_CVtable012b4b48_00c30400.cpp
+    call 00c30450 (no leaf line) CVtable012b4b90_CVtable012b4b90_00c30450.cpp
+    call 00c304a0 (no leaf line) CVtable012b4bd8_CVtable012b4bd8_00c304a0.cpp
+    call 00c304f0 (no leaf line) unattributed_CTypedContainer00c304f0_00c304f0.cpp
+    call 00c305e0 (no leaf line) unattributed_CTypedContainer00c305e0_00c305e0.cpp
+    call 00c306d0 (no leaf line) unattributed_CTypedContainer00c306d0_00c306d0.cpp
+== 00c17b10 (no leaf line) CPixelShaderData_CPixelShaderData_00c17b10.cpp
+    call 00c09b70 ??1CItemList@@QAE@XZ
+    call 00c09f30 (no leaf line) CVtable012b1c40_CVtable012b1c40_00c09f30.cpp
+    call 00c0ece0 ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+    call 00c0f580 (no leaf line) CVtable012b2350_CVtable012b2350_00c0f580.cpp
+    call 00c0f780 (no leaf line) CVtable012b23a0_CVtable012b23a0_00c0f780.cpp
+    call 00c0fe40 (no leaf line) CVtable012b2560_CVtable012b2560_00c0fe40.cpp
+    call 00c10320 (no leaf line) CNavButton_CNavButton00c10320dtor_00c10320.cpp
+    call 00c10400 ?RunAllItems@CItemDispatcher@@QAEXXZ
+    call 00c104f0 ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+    call 00c18a20 ?ScalarDeletingDestructor@CPixelShaderData@@QAEPAXI@Z
+    call 00c302b0 (no leaf line) CVtable012b4b48_CVtable012b4b48_00c302b0.cpp
+    call 00c30300 (no leaf line) CVtable012b4b90_CVtable012b4b90_00c30300.cpp
+    call 00c30350 (no leaf line) CVtable012b4bd8_CVtable012b4bd8_00c30350.cpp
+    call 00c30550 (no leaf line) unattributed_CTypedContainer00c30550_00c30550.cpp
+    call 00c30640 (no leaf line) unattributed_CTypedContainer00c30640_00c30640.cpp
+    call 00c30730 (no leaf line) unattributed_CTypedContainer00c30730_00c30730.cpp
+== 012b2dec
+    word 00c17b10 (no leaf line) CPixelShaderData_CPixelShaderData_00c17b10.cpp
+    word 00c185b0 (no leaf line) unattributed_CMorphableNode00c185b0ctor_00c185b0.cpp
+== 012b2db0
+    word 00c17ad0 ??1T@@QAE@XZ
+    word 00c17af0 ??_GCVtable_012b2db0@@UAEPAXI@Z
+    word 00c17b10 (no leaf line) CPixelShaderData_CPixelShaderData_00c17b10.cpp
+    word 00c19250 ??1PKCTRRedblackTree@@UAE@XZ
+    word 00c32bf0 (no leaf line) unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp
+== 00c17ad0 ??1T@@QAE@XZ
+    jmp 01211f10 (no leaf line) global_Unwind01211f10_01211f10.cpp
+    jmp 01211ffb (no leaf line) global_Unwind01211ffb_01211ffb.cpp
+    jmp 012120ac (no leaf line) global_Unwind012120ac_012120ac.cpp
+    jmp 012120d8 (no leaf line) global_Unwind012120d8_012120d8.cpp
+    jmp 01214276 (no leaf line) global_Unwind01214276_01214276.cpp
+    jmp 01214288 (no leaf line) global_Unwind01214288_01214288.cpp

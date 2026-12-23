@@ -1,0 +1,92 @@
+00c0a4f0 ?ScalarDeletingDestructor_00c0a4f0@T@@QAEPAX | 568bf1e8c8f3fffff644240801740956e8b744ffff83c404
+   stores [] calls ['00c098c0=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b1da8 slot 25 of 012b1d44 ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@']
+00c0a4b0 ?ScalarDeletingDestructor_00c0a4b0@T@@QAEPAX | 568bf1e8a8f6fffff644240801740956e8f744ffff83c404
+   stores [] calls ['00c09b60=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b1d60 slot 7 of 012b1d44 ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@']
+00c0a530 ?ScalarDeletingDestructor_00c0a530@T@@QAEPAX | 568bf1e878f8fffff644240801740956e87744ffff83c404
+   stores [] calls ['00c09db0=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b1df0 slot 43 of 012b1d44 ??_7?$PKCTRItemAdapter@VCScriptHost@@@@6B@']
+00c09ae0 ?ScalarDeletingDestructor_00c09ae0@T@@QAEPAX | 568bf1e8e8fffffff644240801740956e8c74effff83c404
+   stores ['012b1b70 ??_7CPurgeOwnersVisitor@@6B@'] calls ['00c09ad0=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b1b44 slot 1 of 012b1b40 ??_7CVtable_012b1b40@@6B@']
+00c0fd50 ?ScalarDeletingDestructor_00c0fd50@T@@QAEPAX | 568bf1e8e8f2fffff644240801740956e857ecfeff83c404
+   stores [] calls ['00c0f040=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2498 slot 24 of 012b2438 ??_7?$PKCTRItemAdapter@UCDriverGroup@@@@6B@']
+00c0fd90 ?ScalarDeletingDestructor_00c0fd90@T@@QAEPAX | 568bf1e8b8f2fffff644240801740956e817ecfeff83c404
+   stores [] calls ['00c0f050=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b24e0 slot 42 of 012b2438 ??_7?$PKCTRItemAdapter@UCDriverGroup@@@@6B@']
+00c0fd10 ?ScalarDeletingDestructor_00c0fd10@T@@QAEPAX | 568bf1e8b8f7fffff644240801740956e897ecfeff83c404
+   stores [] calls ['00c0f4d0=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2450 slot 6 of 012b2438 ??_7?$PKCTRItemAdapter@UCDriverGroup@@@@6B@']
+00c15110 ?ScalarDeletingDestructor_00c15110@T@@QAEPAX | 568bf1e8e8fffffff644240801740956e89798feff83c404
+   stores [] calls ['00c15100=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2840 slot 1 of 012b283c ??_7CParam_012b283c@@6B@']
+00c158a0 ?ScalarDeletingDestructor_00c158a0@T@@QAEPAX | 568bf1e898fbfffff644240801740956e80791feff83c404
+   stores [] calls ['00c15440=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2930 slot 22 of 012b28d8 ??_7CDiceRuleHolderB@@6B@/??_7CVtable_012b28d8@@6B@']
+00c16730 ?ScalarDeletingDestructor_00c16730@T@@QAEPAX | 568bf1e8e8fefffff644240801740956e87782feff83c404
+   stores [] calls ['00c16620=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2ab8 slot 0 of 012b2ab8 ??_7CDefaultAllocator_00c166f0@@6B@']
+00c19f20 ?ScalarDeletingDestructor_00c19f20@T@@QAEPAX | 568bf1e8d8fffffff644240801740956e8874afeff83c404
+   stores [] calls ['00c19f00=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2f8c slot 1 of 012b2f88 ??_7CPartVisitor_00c19d90@@6B@']
+00c19f40 ?ScalarDeletingDestructor_00c19f40@T@@QAEPAX | 568bf1e8c8fffffff644240801740956e8674afeff83c404
+   stores [] calls ['00c19f10=??1T@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete']
+   used by [] 0
+   cells ['012b2f94 slot 1 of 012b2f90 ??_7CNodeVisitor_00c19d90@@6B@']
+00c09b70 ??1CItemList@@QAE@XZ | 6aff68880c210164a100000000506489250000000051568b
+   stores ['012b1b78 ??_7CContainerB_00c10320@@6B@/??_7CInnerContainer_00c0a6d0@@6B@/??_7CItemList@@6', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c17b10=-']
+   used by ['call 00c09dc0=?VecDel@T@@QAEPAXI@Z', 'jmp 01211365=-', 'jmp 01211392=-', 'jmp 012113bc=-'] 4
+   cells []
+00c09f30 - | 6aff68a80c210164a100000000506489250000000051568b
+   stores ['012b1c40 ??_7CContainerA_00c10320@@6B@/??_7COuterContainer_00c0a6d0@@6B@/??_7CVtable_012b', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c17b10=-']
+   used by ['call 00c0a450=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX', 'jmp 01210dc8=-', 'jmp 0121135d=-', 'jmp 012113dc=-'] 4
+   cells []
+00c0a160 - | 6aff68e80c210164a100000000506489250000000051568b
+   stores ['012b1c98 ??_7CContainer_00c09380@@6B@/??_7CSteeringTree@@6B@/??_7CVtable_012b1c98@@6B@', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c19250=??1PKCTRRedblackTree@@UAE@XZ']
+   used by ['call 00c0a470=?VecDel@T@@QAEPAXI@Z', 'jmp 01210b86=-', 'jmp 01210bbe=-'] 3
+   cells []
+00c09380 ??1CSoundSystem@@UAE@XZ | 6aff68a40b210164a100000000506489250000000083ec08
+   stores ['012b1e24 ??_7CSoundSystem@@6B@'] calls ['00c08a80=-', '00c08ae0=WaitForSprite', '00c16580=??1PKCCustomDrivers@@QAE@XZ', '00bfe9bc=MSVCR71.DLL::operator_delete', '00c08a00=-', '00c088d0=-', '00bfe9bc=MSVCR71.DLL::operator_delete', '00c13470=??1CSoundEventManager@@QAE@XZ']
+   used by ['call 00c0a6b0=??_GCSoundSystem@@UAEPAXI@Z'] 1
+   cells []
+00c0f580 - | 6aff68a811210164a100000000506489250000000051568b
+   stores ['012b2350 ??_7CContainerB_00c0ece0@@6B@/??_7CContainerB_00c0edf0@@6B@/??_7CVtable_012b2350', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c17b10=-']
+   used by ['call 00c0fb80=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX', 'jmp 012110ba=-', 'jmp 0121113e=-'] 3
+   cells []
+00c0f780 - | 6aff68e811210164a100000000506489250000000051568b
+   stores ['012b23a0 ??_7CContainerC_00c0ece0@@6B@/??_7CContainerC_00c0edf0@@6B@/??_7CVtable_012b23a0', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c17b10=-']
+   used by ['call 00c0fba0=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX', 'jmp 012110c5=-', 'jmp 01211151=-'] 3
+   cells []
+00c0fe40 - | 6aff688812210164a100000000506489250000000051568b
+   stores ['012b2560 ??_7CContainerA_00c0ece0@@6B@/??_7CContainerA_00c0edf0@@6B@/??_7CVtable_012b2560', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c17b10=-']
+   used by ['call 00c0ff80=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX', 'jmp 012110af=-', 'jmp 0121112b=-'] 3
+   cells []
+00c14700 ??1CVtable_012b401c@@QAE@XZ | 83c10ce928ffffffcccccccccccccccc
+   stores [] calls ['00c14630=??1PKCWorkerQueue_00c14630@']
+   used by ['call 00c14720=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX'] 1
+   cells []
+00c154f0 - | 6aff68181b210164a100000000506489250000000051568b
+   stores ['012b28d8 ??_7CDiceRuleHolderB@@6B@/??_7CVtable_012b28d8@@6B@', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c19250=??1PKCTRRedblackTree@@UAE@XZ']
+   used by ['call 00c15660=?VecDel@T@@QAEPAXI@Z', 'jmp 01211a1a=-', 'jmp 01211a7f=-'] 3
+   cells []
+00c15950 - | 6aff68981b210164a100000000506489250000000051568b
+   stores ['012b29b0 ??_7CDiceRuleHolderA@@6B@/??_7CVtable_012b29b0@@6B@', '012b1ab0 ??_7CBase_012b1ab0@@6B@/??_7CContainerBase_00c2be10@@6B@/??_7CContainerBase_00c3'] calls ['00c19250=??1PKCTRRedblackTree@@UAE@XZ']
+   used by ['call 00c159f0=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX', 'jmp 01211a07=-', 'jmp 01211a74=-'] 3
+   cells []
+00c1d8b0 ??1CVtable_012b32a0@@UAE@XZ | c701a0322b01e955120000cccccccccc
+   stores ['012b32a0 ??_7CDisplayElement_00c1d880@@6B@/??_7CVtable_012b32a0@@6B@'] calls ['00c1eb10=??1CSample@@UAE@XZ']
+   used by ['call 00c1dd30=?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAX'] 1
+   cells []

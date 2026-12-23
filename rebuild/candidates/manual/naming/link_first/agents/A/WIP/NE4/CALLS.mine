@@ -1,0 +1,35 @@
+where	name_used	name_of_the_retail_row	retail_address	why	rows
+code of the row	??_7T@@6B@	??_7CVtable_012b7fd0_Base@@6B@	012b1ab0	table of several addresses	00c098c0 00c098d0 00c09b60 00c09db0 00c0ef90 00c0f040 00c0f050 00c0f060 00c0f4d0 00c15150 00c15170 00c15440 00c227b0 00c227c0 00c227d0 00c227e0 00c227f0 00c22e80 00c22e90 00c22ea0 00c22eb0 00c22ec0 00c22ed0 00c22ee0 00c24310 00c243c0 00c24470 00c2aca0 00c2acb0 00c2acd0 00c2ace0 00c2acf0 00c2b170 00c2bfa0 00c2c0c0 00c2f970 00c2fbc0 00c2fe10 00c30bd0 00c368b0 00c37460 00c38060 00c3ade0 00c3b370 00c45210 00c452c0 00c469c0 00c46ae0 00c47820 00c478d0
+code of the row	??_7T@@6B@	??_7CVisitorBase_00c19d90@@6B@	012b260c	table of several addresses	00c107a0 00c107d0 00c19f00 00c19f10
+code of the row	_build_tree	__lkfn_00c052c0	00c052c0	row at the use's own address	00c054c0 00c057d0
+code of the row	_compress_block	__lkfn_00c04b70	00c04b70	row at the use's own address	00c057d0
+code of the row	_swd_accept	__lkfn_00c071b0	00c071b0	row at the use's own address	00c07610
+code of the row	_swd_findbest	__lkfn_00c07420	00c07420	row at the use's own address	00c07610
+code of the row	??_7T@@6B@	??_7CRequest_00c09110@@6B@	012b1aa0	table of several addresses	00c09ad0
+code of the row	??_7CTorrentVisitor_00c0ea70@@6B@	__lkvft_012b2240	012b2240	table of several addresses	00c0ea70
+code of the row	??_7T@@6B@	??_7CVtable_012b2238@@6B@	012b2238	table of several addresses	00c0f000
+code of the row	??_7CClickVisitor_00c102b0@@6B@	__lkvft_012b262c	012b262c	table of several addresses	00c102b0
+code of the row	??_7CReleaseVisitor_00c102b0@@6B@	__lkvft_012b2634	012b2634	table of several addresses	00c102b0
+code of the row	??_7CParam_012b283c@@6B@	__lkvft_012b283c	012b283c	table of several addresses	00c14d80
+code of the row	??_7T@@6B@	??_7CVtable_012b2834@@6B@	012b2834	table of several addresses	00c15100
+code of the row	??_7T@@6B@	??_7CAllocator@@6B@	0129d264	table of several addresses	00c16620
+code of the row	?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z	__lkfn_00c16d90	00c16d90	row at the use's own address	00c174a0
+code of the row	??_7T@@6B@	??_7CVtable_012b2db0@@6B@	012b2db0	table of several addresses	00c17ad0
+code of the row	??_7CPixelShaderData@@6B@	??_7CMorphableNode_00c185b0@@6B@	012b2dec	table of several addresses	00c17b10
+code of the row	??_7T@@6B@	??_7PKCFileManager@@6B@	012b2fb8	table of several addresses	00c1b990
+code of a helper copy	__alloca_probe	__chkstk	00bfea30	row at the use's own address	00c0d1b0 00c8bf90 00c8dd30 00c8dd90 00c8de50 00c8f960 00c8fa60 00c92660 00c92ca0 00c93080 00c931d0 00c965c0 00c9c620 00c9e280 00ca4160
+code of a helper copy	_build_tree	__lkfn_00c052c0	00c052c0	row at the use's own address	00c04340 00c055d0 00c057d0
+code of a helper copy	_compress_block	__lkfn_00c04b70	00c04b70	row at the use's own address	00c04340 00c055d0
+code of a helper copy	??1CRoot_00c0a6d0@@QAE@XZ	__lkfn_00c098c0	00c098c0	row at the use's own address	00c0a6d0
+code of a helper copy	??_7CTorrentVisitor_00c0ea70@@6B@	??_7CVtable_012b2238@@6B@	012b2238	table of several addresses	00c0ea70
+code of a helper copy	??_7CClickVisitor_00c102b0@@6B@	??_7CVisitorBase_00c19d90@@6B@	012b260c	table of several addresses	00c102b0
+code of a helper copy	??_7CReleaseVisitor_00c102b0@@6B@	??_7CVisitorBase_00c19d90@@6B@	012b260c	table of several addresses	00c102b0
+code of a helper copy	??1CRoot_00c10320@@QAE@XZ	__lkfn_00c09b60	00c09b60	row at the use's own address	00c10320
+code of a helper copy	??1CTypedListBase@@QAE@XZ	__lkfn_00c09b60	00c09b60	row at the use's own address	00c104f0
+code of a helper copy	??_7CParam_012b283c@@6B@	??_7CVtable_012b2834@@6B@	012b2834	table of several addresses	00c14d80
+code of a helper copy	??1CDiceRuleHolderBase@@UAE@XZ	__lkfn_00c15170	00c15170	row at the use's own address	00c14e40
+code of a helper copy	??1CDiceRuleHolderBase@@UAE@XZ	__lkfn_00c15440	00c15440	row at the use's own address	00c14f90
+code of a helper copy	??1CAutoDeletePointer@@QAE@XZ	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ	00c17910	row at the use's own address	00c174a0
+code of a helper copy	?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z	__lkfn_00c16ce0	00c16ce0	row at the use's own address	00c174a0
+code of a helper copy	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	__lkfn_00c17400	00c17400	row at the use's own address	00c17640
+code of a helper copy	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	__lkfn_00c16f00	00c16f00	row at the use's own address	00c17640

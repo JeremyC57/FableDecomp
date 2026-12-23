@@ -1,0 +1,36 @@
+# headers.py ROOT : the header part of NE3_MORPHABLE_1 (called by edit.py; also used alone in the trial tree)
+import sys,os
+def sub(p,a,b,n=1):
+    t=open(p,newline='').read(); assert t.count(a)==n,(p,t.count(a),a[:70]); open(p,'w',newline='').write(t.replace(a,b))
+def run(R):
+    I=R+'/rebuild/include/libpk/'
+    t=open(I+'PKCTRList.h',newline='').read(); i=t.index('class PKCContainer_00c17b70 {'); j=t.index('class CTypedListBase {'); body=t[i:j].rstrip('\n')+'\n'; assert '\r' not in t
+    # the class moves as it stands; two marks on the slots, empty unless the opt-in below is set
+    old=body; k=body.index('#ifdef FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE'); s=body[:k]; assert s.count(');')==14
+    s=s.replace(');',') FABLE_LIBPK_PURE;'); q=body[k:].replace('#ifdef FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE','#if defined(FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE) || defined(FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT)')
+    head='''// PKCContainer_00c17b70 -- libpk's container interface: what a PKCTRList<T> forwards to. PKCTRMorphable (table 0x012B2DEC), PKCTRRedblackTree (0x012B2F0C) and PKCTRArray (0x012B4E80) implement it.
+// Identity (descriptive; libpk has no PDB or RTTI): the landed spelling of MoveAllItems 0x00C17B70. Its own table 0x012B2DB0 has 15 slots: _purecall in 0 to 13, the deleting destructor 0x00C17AF0 in 14.
+#ifndef FABLE_LIBPK_PKCCONTAINER_H
+#define FABLE_LIBPK_PKCCONTAINER_H
+
+// Opt-in for the units that emit the interface's own table (its implementations' constructors and destructors): the 14 slots are pure and the empty destructor is inline, as the table 0x012B2DB0 shows.
+// Without it the slots are only declared, as before, and a unit that emits the table would refer to 14 functions that do not exist.
+#ifdef FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
+#define FABLE_LIBPK_PURE = 0
+#else
+#define FABLE_LIBPK_PURE
+#endif
+
+'''
+    open(I+'PKCContainer.h','w',newline='').write(head+s+q+'\n#endif\n')
+    open(I+'PKCTRList.h','w',newline='').write(t[:i]+'#include "libpk/PKCContainer.h"               // PKCContainer_00c17b70, the container interface\n\n'+t[j:])
+    M=I+'PKCTRMorphable.h'
+    sub(M,'#include "libpk/PKCTRList.h"\n','#include "libpk/PKCContainer.h"\n')
+    X=I+'PKCTRArray.h'
+    sub(X,'class PKCTRArray : public PKCContainer_00c17b70 {\npublic:\n','''class PKCTRArray : public PKCContainer_00c17b70 {
+public:
+#ifdef FABLE_RETAIL_PKCTRARRAY_CTOR
+    PKCTRArray(unsigned int capacity);                          // 0x00C32BA0
+#endif
+''')
+if __name__=='__main__': run(sys.argv[1])

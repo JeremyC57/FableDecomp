@@ -1,0 +1,2 @@
+address	from	to	rule
+00c17ad0	NODUPLICATES	ANY	inline-dtor header opt-in (EXTRA_RULES, confirmed form); coordinator 2026-12-23, dcca8461b7
