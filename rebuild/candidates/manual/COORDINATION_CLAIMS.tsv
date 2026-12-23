@@ -3334,3 +3334,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CASoundBank.h	naming	claimed	plan B_SOUNDBANK_1: virtual functions take their PDB names (offered by A, 11:21)
 2026-12-23	B	00a0b6e0,00a0b8d0,00a0b980,00a0b630,00a0b6c0,00a0ba20,00a0b900,00a0b990,00a0ba40,00a0bde0,00a0bd20,00a0bd30,00a0b8e0	naming	claimed	plan B_SOUNDBANK_1: class CSoundBankLH, offered by A
 2026-12-23	B	004ff150,0059b79a,00519cd0,005150e0,00799790	naming	claimed	plans K1_13 and K1_17 of the original lists
+2026-12-23	B	0x00C18A80,0x00C18AD0	naming	released	released to A for NE3_CONTAINERS_1 (one unit with 0x00C18B20 and 0x00C18C00); no B kit touches them
