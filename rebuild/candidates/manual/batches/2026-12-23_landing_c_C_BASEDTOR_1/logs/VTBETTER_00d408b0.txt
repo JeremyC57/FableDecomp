@@ -1,0 +1,3 @@
+  NEW_OK ??_7CScriptGameResourceObjectBase@@6B@ 0126008c
+  NEW_OK ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00d408b0 tables compared: HEAD 4 of 4, now 6 of 6; cured or new 2, gone 0, stopping 0

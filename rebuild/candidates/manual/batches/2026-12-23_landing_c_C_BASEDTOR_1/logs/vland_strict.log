@@ -1,0 +1,45 @@
+addr       parity           behav  name
+004c7000   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z (catalog NTCMessages::CMessageBase::`scalar_deleting_destructor'; names another function)
+004c7000   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006953c0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z (catalog NCreatureAction::CActionEventBase::`scalar_deleting_destructor'; names another function)
+006953c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006955b0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z (catalog NCreatureAction::CActionEventShot::`scalar_deleting_destructor'; names another function)
+006955b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a006e0   WARN STANDIN_LEAF ??1CSharedOwner_00a006e0@@UAE@XZ (catalog _unattributed::~CSharedOwner_00a006e0; address-only name)
+00a006e0   RELOCATION_MATCH PASS   ~CSharedOwner_00a006e0
+
+WINS: 4
+  004c7000 RELOCATION_MATCH NTCMessages::CMessageBase::?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z
+  006953c0 RELOCATION_MATCH NCreatureAction::CActionEventBase::?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z
+  006955b0 RELOCATION_MATCH NCreatureAction::CActionEventShot::?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z
+  00a006e0 RELOCATION_MATCH _unattributed::??1CSharedOwner_00a006e0@@UAE@XZ
+addr       parity           behav  name
+004cb780   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z (catalog NTCMessages::CMessageClearPrimitives::`scalar_deleting_destructor'; names another function)
+004cb780   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006954d0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z (catalog NCreatureAction::CActionEventCameraShake::`scalar_deleting_destructor'; names another function)
+006954d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006e1ad0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z (catalog NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::`scalar_deleting_destructor'; names another function)
+006e1ad0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aacf70   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CASoundReceiver@@QAEPAXI@Z (catalog CASoundReceiver::`scalar_deleting_destructor'; names another function)
+00aacf70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  004cb780 RELOCATION_MATCH NTCMessages::CMessageClearPrimitives::?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z
+  006954d0 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z
+  006e1ad0 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z
+  00aacf70 RELOCATION_MATCH CASoundReceiver::?ScalarDeletingDestructor@CASoundReceiver@@QAEPAXI@Z
+addr       parity           behav  name
+005d9f50   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z (catalog NTCMessages::CMessageOnPickup::`scalar_deleting_destructor'; names another function)
+005d9f50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00695540   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z (catalog NCreatureAction::CActionEventSound::`scalar_deleting_destructor'; names another function)
+00695540   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007a6be0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z (catalog NTCMessages::CMessageOnMeshReplaced::`scalar_deleting_destructor'; names another function)
+007a6be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aad0d0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CSoundReceiverLH@@QAEPAXI@Z (catalog CSoundReceiverLH::`scalar_deleting_destructor'; names another function)
+00aad0d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  005d9f50 RELOCATION_MATCH NTCMessages::CMessageOnPickup::?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z
+  00695540 RELOCATION_MATCH NCreatureAction::CActionEventSound::?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z
+  007a6be0 RELOCATION_MATCH NTCMessages::CMessageOnMeshReplaced::?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z
+  00aad0d0 RELOCATION_MATCH CSoundReceiverLH::?ScalarDeletingDestructor@CSoundReceiverLH@@QAEPAXI@Z

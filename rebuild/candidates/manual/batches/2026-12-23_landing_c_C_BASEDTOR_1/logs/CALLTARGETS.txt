@@ -1,0 +1,5 @@
+stand-in 00d408b0 -> 004abe90 ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+stand-in 00d408b0 -> 004aa840 ??1ScriptThingCopy@@QAE@XZ | home self ??1CScriptThing@@UAE@XZ
+stand-in 00e4a060 -> 004abe90 ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+stand-in 00ec46b0 -> 004abe90 ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+CALLTARGETS C_BASEDTOR_1: 86 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

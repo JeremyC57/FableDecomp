@@ -18149,7 +18149,7 @@ address	symbol	status	leaf_given
 00a004d0	??$__uninitialized_fill_n@PAVCGraphicInfoFrame@@IV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCGraphicInfoFrame@@IV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@IABV1@ABU__false_type@0@@Z
 00a00600	??0CManagedTexture@@QAE@XZ	RELOCATION_MATCH	??0CManagedTexture@@QAE@XZ
 00a00620	??_GCManagedTexture@@UAEPAXI@Z	RELOCATION_MATCH	??_GCManagedTexture@@UAEPAXI@Z
-00a006e0	??1CSharedOwner_00a006e0@@QAE@XZ	RELOCATION_MATCH	??1CSharedOwner_00a006e0@
+00a006e0	??1CSharedOwner_00a006e0@@UAE@XZ	RELOCATION_MATCH	??1CSharedOwner_00a006e0@@UAE@XZ
 00a00750	??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z
 00a00840	??$__copy_backward@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicBankStateBlock@@UAEPAXI@Z
@@ -21346,7 +21346,7 @@ address	symbol	status	leaf_given
 00ba7820	?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00ba7be0	?ScalarDeletingDestructor@CEngineSubPrimitiveStaticMesh@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00ba7cf0	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z
-00ba7f40	??1CBase_0099a2e0_Derived_00ba7f40@@QAE@XZ	RELOCATION_MATCH	??1CBase_0099a2e0_Derived_00ba7f40@
+00ba7f40	??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ	RELOCATION_MATCH	??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ
 00ba7fc0	?GetTransformFrameStart@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z	MATCH	?GetTransformFrameStart@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z
 00ba7fd0	?GetTransformFrameEnd@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z	MATCH	?GetTransformFrameEnd@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z
 00ba7fe0	?GetMorphInfo@CEngineInternalPrimitiveMeshBase@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ	MATCH	?GetMorphInfo@CEngineInternalPrimitiveMeshBase@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ

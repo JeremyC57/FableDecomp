@@ -3161,7 +3161,6 @@ _atexit	004012bc	009f0240
 ?Notify@Sub@@QAEXPAX@Z	00a01820	009ff8b0
 ??_7CManagedTextureOwner@@6B@	0129c848	009ffb50
 ??_7CManagedTexture@@6B@	0129c880	00a00600
-??1CBase_0099a2e0@@QAE@XZ	0099a2e0	00a006e0
 __imp__TryEnterCriticalSection@4	0143fd30	00a02140
 ??_7CHandleBasedMemoryPool@@6B@	0129c964	00a02d20
 ?InsertGrow@CHandleArray_Retail@@QAEXPAPAUCHandleInfo_Retail@@ABQAU2@ABUSScalarTag@@K_N@Z	00a03900	00a03040
@@ -38784,7 +38783,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1FirstPart@@QAE@XZ	00aa8490	00a9c960
 ??1HeadStr@@QAE@XZ	00686830	004e74f8
 ??1MidObj@@QAE@XZ	004e34ec	004e74f8
-??1ScriptResource@@QAE@XZ	007e74d0	00d408b0
 ??4CBalverineBattleDef@@QAEAAV0@ABV0@@Z	004e485c	004e4857
 ??4CDoorDef@@QAEAAV0@ABV0@@Z	004e01de	004e01d9
 ??4CFaction@@QAEAAV0@ABV0@@Z	006ba0d0	006babd0
@@ -39815,12 +39813,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@C3DMeshStats@@QAEXXZ	00a2f190	00a353f0
 ?Dtor@CAIStateGroup_BuyFromSeller@@QAEXXZ	008fda24	0091a570
 ?Dtor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEXXZ	00927be0	00927da0
-?Dtor@CASoundEmitter@@QAEXXZ	0099a2e0	00aab9a0
-?Dtor@CASoundReceiver@@QAEXXZ	0099a2e0	00aacf70
-?Dtor@CActionEventBase@@QAEXXZ	0099a2e0	006953c0
-?Dtor@CActionEventCameraShake@@QAEXXZ	0099a2e0	006954d0
-?Dtor@CActionEventShot@@QAEXXZ	0099a2e0	006955b0
-?Dtor@CActionEventSound@@QAEXXZ	0099a2e0	00695540
 ?Dtor@CActionUseDef@@QAEXXZ	009fc550	0044f7c3
 ?Dtor@CAnimationData@@QAEXXZ	00a26860	00a2db10
 ?Dtor@CBankFileManager@@QAEXXZ	009a7b70	009ac870
@@ -39871,10 +39863,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CMap@@QAEXXZ	00820e20	008278b0
 ?Dtor@CMesh@@QAEXXZ	00550230	00550c30
 ?Dtor@CMeshBankManager@@QAEXXZ	00a0a150	00a0a8a0
-?Dtor@CMessageBase@@QAEXXZ	0099a2e0	004c7000
-?Dtor@CMessageClearPrimitives@@QAEXXZ	0099a2e0	004cb780
-?Dtor@CMessageOnMeshReplaced@@QAEXXZ	0099a2e0	007a6be0
-?Dtor@CMessageOnPickup@@QAEXXZ	0099a2e0	005d9f50
 ?Dtor@CMiniMapDisplay@@QAEXXZ	00442610	004426e0
 ?Dtor@CModeBasic@@QAEXXZ	00739e20	0073ebc0
 ?Dtor@CModeCarryingStandBase@@QAEXXZ	0073d860	0073e5f0
@@ -39889,7 +39877,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CPSCRenderMesh@@QAEXXZ	00b017f0	00b05ad0
 ?Dtor@CParticleSimulationRenderData@@QAEXXZ	0099a300	00bb1df0
 ?Dtor@CParticleUpdateParamCallback@@QAEXXZ	0099a300	00af2360
-?Dtor@CParticleUpdateParamDesc@@QAEXXZ	0099a2e0	006e1ad0
 ?Dtor@CRegion@@QAEXXZ	0051a110	0051adc0
 ?Dtor@CScreenEffectPriorityStack@@QAEXXZ	008814c0	00884be0
 ?Dtor@CScriptModuleDollyThing@@QAEXXZ	005ed120	008aaf30
@@ -39897,7 +39884,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CScrollableList@@QAEXXZ	00555390	005562f0
 ?Dtor@CShaderRenderManager@@QAEXXZ	0098abf0	0098de90
 ?Dtor@CSmashableDef@@QAEXXZ	009fc550	0044f78b
-?Dtor@CSoundReceiverLH@@QAEXXZ	0099a2e0	00aad0d0
 ?Dtor@CSprite@@QAEXXZ	0041ab40	0041c760
 ?Dtor@CStaticMapBankFile@@QAEXXZ	009d6490	00b43320
 ?Dtor@CSurfaceCompositor@@QAEXXZ	00b2e6c0	00f39d10
@@ -40118,7 +40104,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Helper_00c42fe0@C@@QAEXPAX@Z	00c42fe0	00c35b10
 ?Helper_00c43000@C@@QAEXPAX@Z	00c43000	00c35b30
 ?Helper_00cd2d61@map_T_00cd365e@std@@QAEXPAD0@Z	00cd2d61	00cd365e
-?InitializeCBaseObject@ScriptResource@@QAEXXZ	0099a380	00d408b0
 ?InnerActivate_005e3cd0@@YIXPAUCInner@@PAXE@Z	005e3cd0	005e3d70
 ?InnerActivate_006bf6a0@@YIXPAUCInner@@PAXE@Z	006bf6a0	006bf720
 ?InnerActivate_00721fe0@@YIXPAUCInner@@PAXE@Z	00721fe0	007220c0
@@ -40219,7 +40204,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z	00413520	00687fd0
 ?Resize@?$CArray@H@@QAEXKABH@Z	004428f0	00abcf10
 ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	00c28290	00c28580
-?ResourceVTable@@3QBEB	0127094c	00d408b0
 ?ResumeForCutscene@CTCSummonSpell@@QAEXXZ	0079a6a0	0072bec0
 ?RunEntityThreads@CScriptBase@@IAEXXZ	00cb8170	00cb8220
 ?RunSpawnedFunctions@CScriptBase@@IAEXXZ	00cb7c40	00cb8220
@@ -47436,3 +47420,5 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?IsAtmosBank@CASoundBank@@UBE_NXZ	00a0bd30	00a0bd30
 ?IsAtmosBank@CSoundBankLH@@UBE_NXZ	00a0bde0	00a0bde0
 ?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z	00a3e430	00a3e430
+??1CSharedOwner_00a006e0@@UAE@XZ	00a006e0	00a006e0
+??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ	00ba7f40	00ba7f40

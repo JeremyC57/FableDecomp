@@ -1,0 +1,23 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14029 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 3496 landed candidate objects
+orphan check: preprocessor cache 3611 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3490 hits (121 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ??1CBase_0099a2e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBase_0099a2e0_Derived_00ba7f40@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSharedOwner_00a006e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1ScriptResource@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CASoundEmitter@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CASoundReceiver@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CActionEventBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CActionEventCameraShake@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CActionEventShot@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CActionEventSound@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CMessageBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CMessageClearPrimitives@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CMessageOnMeshReplaced@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CMessageOnPickup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CParticleUpdateParamDesc@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CSoundReceiverLH@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitializeCBaseObject@ScriptResource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResourceVTable@@3QBEB: 0 landed objects define or reference it, 0 not cleared

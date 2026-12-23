@@ -1,0 +1,16 @@
+00d408b0	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00d408b0	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00d408b0	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00d408b0	?StartScriptingEntity@GameCalls@@QAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@H@Z	listed: unbooked, unreached
+00e11bb0	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e11bb0	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e11bb0	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00e11bb0	?StartScriptingEntity@GameCalls@@QAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@H@Z	listed: unbooked, unreached
+00e4a060	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e4a060	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e4a060	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00e4a060	?StartScriptingEntity@GameCalls@@QAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@H@Z	listed: unbooked, unreached
+00ec46b0	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00ec46b0	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00ec46b0	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00ec46b0	?StartScriptingEntity@GameCalls@@QAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@H@Z	listed: unbooked, unreached

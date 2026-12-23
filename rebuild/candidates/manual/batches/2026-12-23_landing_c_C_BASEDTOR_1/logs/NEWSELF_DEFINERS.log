@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSharedOwner_00a006e0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
