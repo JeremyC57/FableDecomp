@@ -3574,3 +3574,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C0FC00	naming	claimed	NE4: the four lists of the sound bank (NE3_BANK_LISTS_1)
 2026-12-23	A	0x01211220	naming	claimed	NE4: the four lists of the sound bank (NE3_BANK_LISTS_1)
 2026-12-23	A	0x012112E0	naming	claimed	NE4: the four lists of the sound bank (NE3_BANK_LISTS_1)
+2026-12-23	B	006b8310,006b8350,00970370,00970420,0096ff10	naming	claimed	plan K5 of the original lists
