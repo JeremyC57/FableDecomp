@@ -82,6 +82,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '006a06e0',   # two builds took it from different objects: Ego_d: tcd_particle_emitter.obj; Ego_r: creature_action.obj; FableWin: tcd_particle_emitter.obj
        '007beb10',   # two builds took it from different objects: Ego_r: tc_creature_mode_manager.obj,tc_light.obj,tc_shot_definition_base.obj; FableWin: tc_shot_definition_base.obj
        '00bbbdb0',   # CEngineSubPrimitiveParticleGroup's constructor: expanded at 00be0d0f, in another object (engine_primitive_manager_2d_particle_group.obj), and at 00bbbfa0 (account B)
+       '00bd92e0', '00bd9940', '00bd9830', '00bd94e0', '00bd9710',   # constructors of the internal animated mesh primitives: nothing in Fable.exe refers to them, both factories (00bd6df0, 00bd6b90) have them expanded; as plain functions they need an inline flag that spoils 31 other copies of the objects (table in the log, 2026-12-23; account C, C_IPRIM_3)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
