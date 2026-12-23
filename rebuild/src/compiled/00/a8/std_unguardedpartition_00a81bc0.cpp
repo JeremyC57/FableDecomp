@@ -6,7 +6,7 @@
 // Label: the manifest's "Partition_Heap_12ByteElements" is invented (family J052: five byte-identical bodies, one per element type; retail has no identical-code folding).
 // Callees: std::iter_swap<pair*, pair*>(a, b) 0x00A7FE70 (__fastcall, out of line), the pivot's count-block DeleteFunc and operator delete 0x00BFE9BC (~pivot).
 // Body: `for (;;) { while (__comp(*__first, __pivot)) ++__first; --__last; while (__comp(__pivot, *__last)) --__last;
-//   if (!(__first < __last)) return __first; iter_swap(__first, __last); ++__first; }`, the signed key compare only, then ~pivot.
+//   if (!(__first < __last)) return __first; swap(*__first, *__last); ++__first; }`, the signed key compare only, then ~pivot.
 // Layout: pair<K, CCountedPointer<V> > is 12 bytes {first +0, second.Data +4, second.Info +8}; CCPPointerInfo {RefCount +0, DeleteFunc +4, Data +8}.
 // Model: J050 (agent950's landed CCountedPointer, key-only CKeyPairCompareLess).
 void __cdecl operator delete(void* p);                      // 0x00BFE9BC
@@ -24,8 +24,8 @@ public:
     bool operator()(const std::pair<K, V>& a, const K& key) const { return a.first < key; }
 };
 namespace std {
-template <class _ForwardIter1, class _ForwardIter2>
-void __fastcall iter_swap(_ForwardIter1 __i1, _ForwardIter2 __i2);   // 0x00A7FE70
+template <class _Tp>
+void __fastcall swap(_Tp& __a, _Tp& __b);   // 0x00A7FE70
 template <class _RandomAccessIter, class _Tp, class _Compare>
 _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
 {
@@ -37,7 +37,7 @@ _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _R
             --__last;
         if (!(__first < __last))
             return __first;
-        iter_swap(__first, __last);
+        swap(*__first, *__last);
         ++__first;
     }
 }

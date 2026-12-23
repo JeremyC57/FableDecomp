@@ -1,23 +1,20 @@
-// CVectorMap<T_00a73790>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_00a73790@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/a7/CGuiVarTransferBool_TransferToGui_00a73790.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `None`; the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_00a73790::Sort  @ 00a73790
-struct GuiTarget;
-
-// callee 0xa73600: ecx=GuiTarget*, edx=int, stack=bool
-void __fastcall GuiTarget_Set_00a73600(GuiTarget* self, int edx, bool value);
-
-struct CVectorMap_T_00a73790 {
-    GuiTarget* target;   // +0
-    int        edxArg;   // +4
-    char       pad8[4];  // +8
-    bool       value;    // +0xc
-    bool       dirty;    // +0xd
-
-    void Sort();
-};
-
-void CVectorMap_T_00a73790::Sort() {
-    GuiTarget_Set_00a73600(this->target, this->edxArg, this->value);
-    this->dirty = false;
-}
+// CVectorMap<CCharString, C3DDummyObject, CCompareString<C3DDummyObject> >::Sort() -- sort the map's pairs by name and clear the Dirty flag
+// Leaf: ?Sort@?$CVectorMap@VCCharString@@VC3DDummyObject@@V?$CCompareString@VC3DDummyObject@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A73790, 25 bytes, thiscall, no arguments.
+// Identity: the symbol is in FableWin.pdb (lib_physics_mesh_2.obj), and Ego_d.pdb has the function. The element type is that of the
+//   callee, std::sort over pair<CCharString, C3DDummyObject> (56 bytes) 0x00A73600. The catalog's CGuiVarTransferBool::TransferToGui was
+//   propagated across byte-identical CVectorMap::Sort bodies.
+// Layout: Ego_r.pdb CVectorMap, the STLport vector at +0x0, the empty Compare at +0xC, Dirty at +0xD (engine/CVectorMap.h).
+// Form: explicit instantiation of the shared header's inline body, as 0x004CD650.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/C3DDummyObject.h"
+template void CVectorMap<CCharString, C3DDummyObject, CCompareString<C3DDummyObject> >::Sort();

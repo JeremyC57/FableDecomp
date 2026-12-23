@@ -1,0 +1,5 @@
+# leaf ??$__partial_sort@PAU?$pair@KUC3DDummyObject@std@@@std@@U12@UCKeyPairCompareLess@2@@std@@YIXPAU?$pair@KUC3DDummyObject@std@@@0@000UCKeyPairCompareLess@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??RCKeyPairCompareLess@std@@QBE_NABU?$pair@KUC3DDummyObject@std@@@1@0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@KUC3DDummyObject@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$make_heap@PAU?$pair@KUC3DDummyObject@std@@@std@@UCKeyPairCompareLess@2@@std@@YAXPAU?$pair@KUC3DDummyObject@std@@@0@0UCKeyPairCompareLess@0@@Z
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	??$__pop_heap@PAU?$pair@KUC3DDummyObject@std@@@std@@U12@UCKeyPairCompareLess@2@H@std@@YAXPAU?$pair@KUC3DDummyObject@std@@@0@00U10@UCKeyPairCompareLess@0@PAH@Z

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	122	122	same
+value	0	0	same
+bytes	c514fad77f71cd2de84531004abae25ffc256228	c514fad77f71cd2de84531004abae25ffc256228	same
+relocs	1	1	same
+  reloc	+6f	type 20	??$__push_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z
+IDENTICAL

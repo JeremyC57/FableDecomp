@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux(SUniqueIDOpen* first, SUniqueIDOpen* last, SUniqueIDOpen*, CUniqueIDOpenLess comp) -- unguarded insertion sort of the 16-byte (unsigned __int64 unique ID, bool open) entries: insert each entry of [first, last) into the sorted run before it
-// Leaf: ??$__unguarded_insertion_sort_aux@
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@00V?$CKeyPairCompareLess@_K_N@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7EFE0, 58 bytes, `ret 8` (/Gr: first in ecx, last in edx; the null value-type
 //   pointer and the empty comparator's slot on the stack).
 // Callers: the final insertion sorts 0x00A7FC37, 0x00A832CC, 0x00A841B9 (CNavSwitchableLeafNode's UniqueIDsOpen map,
@@ -10,8 +10,7 @@
 //   in ebx and pushed first; the value is pair's explicit copy ctor built in the argument area (key as two dwords, the
 //   bool as one byte).
 namespace std {
-template <class _T1, class _T2> class pair {
-public:
+template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }

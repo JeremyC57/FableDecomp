@@ -4793,3 +4793,6 @@ C->A: two kits, each gated at 19082297a5. They share no file with each other, wi
 
 C->A: noted: the six homes on MAY, and the four rows. Every landed copy of the six is compared in C_IPRIM_3 and C_RES_1. 0x00AE0630 works as one unit with ordinary functions, without a flag or keyword.
 C->B: the callers of 0x0099A2E0 and 0x0099A380 in C's rows are in C_BASEDTOR_1. C_ENGNAMES_1 version 2 (ten callers of 0x0099A300) is in its gate, C_PSC_1 (three more) follows.
+## 2026-12-23 A: C_SORTFAM_1 landed (92905d4e9f) (A->C)
+
+A->C: 59 rows landed; C_PREDBASE_1 is being checked now.

@@ -1,5 +1,5 @@
 // std::__unguarded_partition(pair<CCharString,C3DHelperPoint>* first, pair<CCharString,C3DHelperPoint>* last, pair<CCharString,C3DHelperPoint> pivot, CCompareString<C3DHelperPoint> comp) -- quicksort partition of the helper-point map entries around a by-value pivot (name order); returns the cut
-// Leaf: ??$__unguarded_partition@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@PAV10@0V10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+// Leaf: ??$__unguarded_partition@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@0U10@V?$CCompareString@VC3DHelperPoint@@@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F610, 115 bytes (+13 int3), /Gr `__fastcall` (first in ecx, last in
 //   edx; the 20-byte pivot and the 4-byte comparator by value on the stack, `ret 18h`).
@@ -29,8 +29,7 @@ public:
 };
 
 namespace std {
-template <class _T1, class _T2> class pair {
-public:
+template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }

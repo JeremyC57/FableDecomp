@@ -1,0 +1,7 @@
+# leaf ??$sort_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DHelperPoint@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$pair@KVC3DHelperPoint@@@std@@QAE@ABU01@@Z
+EQ	EQ	00a32b50	b,c	pickany	112	112	n	n	??$__pop_heap@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@H@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@00U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$__pop_heap_aux@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YAXPAU?$pair@KVC3DHelperPoint@@@0@00V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$pop_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YAXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
