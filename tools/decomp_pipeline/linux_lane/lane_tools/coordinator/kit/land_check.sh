@@ -279,6 +279,9 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'), delimiter='\t', quo
 open(p, 'w', encoding='utf-8', newline='').write((t if t.endswith('\n') else t + '\n') + ''.join(l + '\n' for l in add)); print('no-home bookings added', len(add), '(already present', same, ')')
 PY
 fi
+# (B_PRIMHANDLE_4, 2026-12-23) names bound to more than one address: the count c32/fin.sh compares at booking, read here before the compiles, also in a pre-check
+git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/multi_head_rb.tsv; mh=$(python3 $LC/bindings_multi_check.py $L/multi_head_rb.tsv > $L/multi_head.txt; head -1 $L/multi_head.txt); mn=$(python3 $LC/bindings_multi_check.py rebuild/oracles/reloc_bindings.tsv > $L/multi_new.txt; head -1 $L/multi_new.txt)
+echo "names with several addresses: $mn (HEAD $mh)"; [ -n "$mh" ] && [ -n "$mn" ] && [ "$mn" -le "$mh" ] || stop "booking would refuse the kit: names with several addresses $mh -> $mn (a per-file name such as _\$E1 belongs into self_symbols.tsv only)"
 if [ "${LAND_PRE:-0}" != 1 ]; then   # 3d: compiles the units that name a removed symbol (not in a builder's pre-check)
 step 3d
 # 3d. (N1_TOOLS3) orphaned spellings (kit/orphan_check.py): every symbol whose last address the kit removes (an old self, a reloc_bindings
