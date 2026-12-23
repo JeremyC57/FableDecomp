@@ -2903,3 +2903,9 @@ date	account	item	kind	status	note
 2026-12-23	B	00da30b0,00e5d0b0,00e9fb40	naming	claimed	B_CTIMER_1: class tables of three level scripts, right base destructor
 2026-12-23	B	00daab70,00e57bb0,00e9c360	naming	claimed	B_CTIMER_1: further units with copies of the three deleting destructors
 2026-12-23	B	004dce88,007f50b0	naming	claimed	B_CALLTARGETS_1: class table slots of CTCSoundAtmosphereVillage
+2026-12-23	B	00744fb0	naming	claimed	B_OWN_3: calls a differing inline copy of 006a81f0
+2026-12-23	B	rebuild/include/engine/CThingNoiseFilters.h	naming	claimed	B_OWN_3: add-only opt-in FABLE_RETAIL_CTHINGFILTER_NOISECAMEFROMTHING_DECL
+2026-12-23	B	0041c150,0041c700,rebuild/include/engine/CGraphicFrame.h,rebuild/include/engine/CTCCreatureOpinionOfHero.h	naming	released	not needed for B_OWN_3
+2026-12-23	B	00cab770,00cac300	naming	claimed	B_DSHOW_2: refer to QueryPinInfo under its old name
+2026-12-23	B	01216fa0,01216fa8,012170c0,012170c8	naming	claimed	B_DSHOW_2: unwind funclets of the two CDynamicOutputPin constructors
+2026-12-23	B	0041c150,0041c700	naming	claimed	B_OWN_3: thin rows of 0041b550
