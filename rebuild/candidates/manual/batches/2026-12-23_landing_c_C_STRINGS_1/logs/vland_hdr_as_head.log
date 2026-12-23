@@ -1,0 +1,60 @@
+addr       parity           behav  name
+00406f70   RELOCATION_MATCH PASS   GetAutoSavePathName
+004b7630   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+004b7630   RELOCATION_MATCH PASS   ScalarDeletingDtor_004b7630
+008fe880   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+008fe880   WARN STANDIN_LEAF @FableDestVal_008fe880@4 (catalog CAIStateGroup_ApprenticeHero::~CAIStateGroup_ApprenticeHero; address-only name)
+008fe880   RELOCATION_MATCH PASS   ~CAIStateGroup_ApprenticeHero
+00a9c980   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a9c980   WARN STANDIN_LEAF @FableDestVal_00a9c980@4 (catalog C3DMeshFileDummyObjectChunk::~C3DMeshFileDummyObjectChunk; address-only name)
+00a9c980   RELOCATION_MATCH PASS   ~C3DMeshFileDummyObjectChunk
+00cd27b4   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00cd27b4   WARN STANDIN_LEAF @FableDestVal_00cd27b4@4 (catalog _global::Dtor_CCharStringBase_00cd27b4; address-only name)
+00cd27b4   RELOCATION_MATCH PASS   Dtor_CCharStringBase_00cd27b4
+
+WINS: 5
+  00406f70 RELOCATION_MATCH CUserProfileManager::?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ
+  004b7630 RELOCATION_MATCH _global::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  008fe880 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::@FableDestVal_008fe880@4
+  00a9c980 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::@FableDestVal_00a9c980@4
+  00cd27b4 RELOCATION_MATCH _global::@FableDestVal_00cd27b4@4
+addr       parity           behav  name
+00455c1d   WARN SHARED_HEADER_AVAILABLE CEnvironmentDef (engine/CEnvironmentDef.h)
+00455c1d   WARN RELOC_NAME: ??1CEnvironmentDef@@QAE@XZ -> 00430300 labelled 'CParentDefClassBase::~CParentDefClassBase'
+00455c1d   WARN STANDIN_LEAF ?scalar_deleting_destructor@CEnvironmentDef@@QAEPAXI@Z (catalog CEnvironmentDef::`scalar_deleting_destructor'; names another function)
+00455c1d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005e0de0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005e0de0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009a64b0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a64b0   WARN RELOC_NAME: ?SystemManagerWndProc@@YGJPAXIIJ@Z -> 009a5b60 labelled 'CSystemManager::WinProcedure'
+009a64b0   RELOCATION_MATCH PASS   InitWindow
+00a9c9a0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a9c9a0   WARN STANDIN_LEAF @FableDestVal_00a9c9a0@4 (catalog _global::Dtor_CChunkedFileSuperChunkBase_00a9c9a0; address-only name)
+00a9c9a0   RELOCATION_MATCH PASS   Dtor_CChunkedFileSuperChunkBase_00a9c9a0
+
+WINS: 4
+  00455c1d RELOCATION_MATCH CEnvironmentDef::?scalar_deleting_destructor@CEnvironmentDef@@QAEPAXI@Z
+  005e0de0 RELOCATION_MATCH CCountedDataOwner005e0de0::??_GCCountedDataOwner005e0de0@@QAEPAXI@Z
+  009a64b0 RELOCATION_MATCH CSystemManager::?InitWindow@CSystemManager@@AAE_NJJ@Z
+  00a9c9a0 RELOCATION_MATCH _global::@FableDestVal_00a9c9a0@4
+addr       parity           behav  name
+0045ce22   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+0045ce22   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueen (engine/CAIStateGroup_HoverHornetQueen.h)
+0045ce22   RELOCATION_MATCH PASS   ~CAIStateGroup_HoverHornetQueen
+00714f60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00714f60   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+00714f60   RELOCATION_MATCH PASS   DisplayText
+00a9c910   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a9c910   WARN STANDIN_LEAF @FableDestVal_00a9c910@4 (catalog _global::Dtor_CChunkedFileSuperChunkBase_00a9c910; address-only name)
+00a9c910   RELOCATION_MATCH PASS   Dtor_CChunkedFileSuperChunkBase_00a9c910
+00b59760   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+00b59760   RELOCATION_MATCH PASS   GetControlAngleXY
+
+WINS: 4
+  0045ce22 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z
+  00714f60 RELOCATION_MATCH NTCScriptedControl::CActionOverheadTalkToThing::?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ
+  00a9c910 RELOCATION_MATCH _global::@FableDestVal_00a9c910@4
+  00b59760 RELOCATION_MATCH CAIGameCameraBase::?GetControlAngleXY@CAIGameCameraBase@@QAEXXZ

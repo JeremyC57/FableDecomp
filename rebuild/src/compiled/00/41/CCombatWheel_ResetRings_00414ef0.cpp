@@ -1,14 +1,15 @@
-struct Ring { int dummy; };
-extern void __fastcall Ring_dtor(Ring* r);
+// Leaf: ?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct RingVec { Ring* first; Ring* last; };
+struct RingVec { CCharString* first; CCharString* last; };
 
 void __fastcall CCombatWheel_ResetRings(RingVec* self)
 {
-    Ring* p = self->first;
-    Ring* e = self->last;
+    CCharString* p = self->first;
+    CCharString* e = self->last;
     while (p != e) {
-        Ring_dtor(p);
+        p->~CCharString();
         p++;
     }
     if (self->first)

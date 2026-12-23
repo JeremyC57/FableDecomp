@@ -6,10 +6,12 @@
 //   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): Ego_r.pdb object order (pos match, size equal: False) puts ??0CTCHeroRememberCrimes@@QAE@AAVCThing@@@Z at this position, tc_hero_remember_crimes.obj[007555e0..00755a30 gap4].
 //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00755830(unsigned flags); };
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+struct T { CCharString m_string; void* ScalarDeletingDestructor_00755830(unsigned flags); };
 void __cdecl operator delete(void* p);
 void* T::ScalarDeletingDestructor_00755830(unsigned flags) {
-    this->Dtor_0099eae0();
+    m_string.~CCharString();
     if (flags & 1) ::operator delete(this);
     return this;
 }

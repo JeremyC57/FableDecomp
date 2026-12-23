@@ -13,17 +13,21 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct SymPair;
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+struct SymPair {
+    char pad[0xc];
+    CCharString m_0c;   // +0xc
+};
 
 // engine dtor called on the member at +0x14  (retail 0x00a01c10)
-// engine dtor called on the member at +0xc   (retail 0x0099eae0)
-void __fastcall memb0c_dtor(void* self);
+// ~CCharString on the member at +0xc         (retail 0x0099eae0)
 // engine dtor called on the whole pair        (retail 0x0099a2e0)
 
 void __fastcall _Dest_val(SymPair* p, void* al)
 {
     char* base = (char*)p;
     ((CBaseIntelligentPointer*)(base + 0x14))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    memb0c_dtor(base + 0xc);
+    p->m_0c.~CCharString();
     ((CBaseClass*)(p))->CBaseClass::~CBaseClass();
 }

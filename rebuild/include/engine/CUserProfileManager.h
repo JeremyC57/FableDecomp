@@ -182,6 +182,10 @@ public:
     bool IsDebugProfile() const;                                         // 0x00407030 (ICF-folded `return false` body)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME
+    // Retail opt-in (row 0x00406F70): Ego_r.pdb / FableWin.pdb ?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ.
+    CWideString GetAutoSavePathName() const;                             // 0x00406F70
+#endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETSAVESLOT
     // Ego_r / FableWin original public thiscall signature; native SaveGame 0x0047E2CA calls 0x0040BC50.
     void SetSaveSlotFileName(long slot, const CWideString& name);

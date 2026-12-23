@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+004404b0.obj : error LNK2005: "void __fastcall Dest_val(struct Host *)" (?Dest_val@@YIXPAUHost@@@Z) already defined in 00403510.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_STRINGS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

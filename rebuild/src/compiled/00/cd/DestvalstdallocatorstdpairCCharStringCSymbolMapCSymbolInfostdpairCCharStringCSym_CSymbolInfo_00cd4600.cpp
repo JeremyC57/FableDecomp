@@ -6,14 +6,8 @@
 // by CCharString::~CCharString (retail 0x0099eae0, a this-in-ecx call). The
 // final dtor call is a tail-call (mov ecx,esi; pop esi; jmp).
 
-class CCharString { public:
-    char* p;
-};
-
-// CCharString::~CCharString (retail 0x0099eae0). Modeled as a this-in-ecx call
-// via __fastcall (ecx=self, edx unused) so no scalar-deleting-destructor helper
-// is generated into this translation unit.
-void __fastcall CCharStringDtor(CCharString* self);
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 
 // pair<CCharString, CSymbolMap::CSymbolInfo> layout, from the teardown order:
 // destructible sub-objects at +0, +4, +8.
@@ -33,7 +27,7 @@ struct AllocDestVal_pair_CCharString_CSymbolInfo {
 void AllocDestVal_pair_CCharString_CSymbolInfo::_Dest_val()
 {
     PairCharStringSymbolInfo* self = reinterpret_cast<PairCharStringSymbolInfo*>(this);
-    CCharStringDtor(&self->m2);
-    CCharStringDtor(&self->m1);
-    CCharStringDtor(&self->m0);
+    self->m2.~CCharString();
+    self->m1.~CCharString();
+    self->m0.~CCharString();
 }

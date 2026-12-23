@@ -6,7 +6,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00714F60, 195 bytes (plain `ret`, +13 int3 padding); vtable 0x012659FC slot 6.
 // FableWin.pdb: ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ (slot 6 = DisplayText, as the landed
 //          CActionTalkToThing::DisplayText @ 0x007132C0).
-// Callees: CWideString(const CWideStringText&) @ 0x0099B720, CWideString::GetLength @ 0x0099B220, ~CWideString @ 0x0099B510,
+// Callees: CWideString(const CWideString&) @ 0x0099B720, CWideString::GetLength @ 0x0099B220, ~CWideString @ 0x0099B510,
 //          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, interface 0x45 = CTCEmoteIcon: bit 5 of the bitset
 //          byte +0x28), CTCEmoteIcon::SetEmoteText @ 0x0071AC70 (style 7, fade 0.3f); data: the frame rate @ 0x01375550.
 // Layout: retail CActionTalkBase Messages (CArray data) +0x30, CurrentMessageIndex +0x3C, GameTurnDuration +0x48 (as the
@@ -17,14 +17,10 @@
 //          duration is `(float)GameTurnDuration / CMainGameComponent::GetConstantFPS()` (`fild ; fidiv`).
 #include "fable_compiler.h"
 class CTCBase;
-class CWideStringText {                            // the message text as stored (converted by 0x0099B720)
-public:
-    void* PStringData;
-};
 class CWideString {
 public:
     void* PStringData;
-    CWideString(const CWideStringText& other);     // 0x0099B720
+    CWideString(const CWideString& other);         // 0x0099B720
     ~CWideString();                                // 0x0099B510
     long GetLength() const;                        // 0x0099B220
 };
@@ -65,7 +61,7 @@ public:
 };
 class CSubtitledMessage { public:                         // retail 0x44
     unsigned char   _pad00[0x0c];
-    CWideStringText Text;                          // +0x0C
+    CWideString     Text;                          // +0x0C
     unsigned char   _pad10[0x44 - 0x10];
 };
 

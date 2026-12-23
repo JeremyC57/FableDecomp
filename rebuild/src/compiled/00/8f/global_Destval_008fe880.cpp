@@ -1,4 +1,6 @@
 #include "rebuild_abi.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 // Leaf: @FableDestVal_008fe880@4
 
 // _Dest_val<std::allocator<...>,...> @ 0x008fe880
@@ -10,13 +12,14 @@ class CAIStateGroupBase {
 public:
     virtual ~CAIStateGroupBase();   // 0x008FD288
 };
-struct FableDestMember_008fe880;
-struct FableDestHost_008fe880;
+struct FableDestHost_008fe880 {
+    char pad[0x24];
+    CCharString m_24;   // +0x24
+};
 
-extern "C" void FABLE_FASTCALL FableMemberDtor_008fe880(FableDestMember_008fe880* m);
 
 extern "C" void FABLE_FASTCALL FableDestVal_008fe880(FableDestHost_008fe880* self)
 {
-    FableMemberDtor_008fe880((FableDestMember_008fe880*)((char*)self + 0x24));
+    self->m_24.~CCharString();
     ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
 }

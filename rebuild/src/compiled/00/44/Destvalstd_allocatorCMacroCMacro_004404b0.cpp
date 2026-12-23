@@ -9,43 +9,37 @@
 //
 // The leading function is the unrolled destroy of four adjacent, identically
 // typed sub-objects of a host aggregate, each destroyed by the SAME single
-// element destructor at 0x0055b060 (this in ecx => __fastcall). MSVC (VC7.1)
+// element destructor at 0x0099b510 (this in ecx => __fastcall). MSVC (VC7.1)
 // destroys aggregate members in REVERSE declaration order, so the four calls
 // come out on +0xc, +0x8, +0x4, +0x0. The host pointer is parked in a
 // callee-saved register (esi) across the first three calls, and the final
 // destroy on the first member (offset 0) is emitted as a tail-call
-// (mov ecx,esi; pop esi; jmp 0x0055b060), because it is the last statement
+// (mov ecx,esi; pop esi; jmp 0x0099b510), because it is the last statement
 // and its argument is exactly `self`.
 //
 // Spelling that reproduces the retail bytes:
 //   push esi; mov esi,ecx
-//   lea ecx,[esi+0xc]; call 0x55b060
-//   lea ecx,[esi+0x8]; call 0x55b060
-//   lea ecx,[esi+0x4]; call 0x55b060
-//   mov ecx,esi; pop esi; jmp 0x55b060
-// A struct with four CMacro members whose destructor is 0x0055b060, invoked
-// via a compiler-generated aggregate destructor, yields exactly this. To keep
-// all four calls resolving to the SAME rel32 target we route every element
-// destroy through one extern __fastcall(this) shim (call/jmp rel32 are
-// relocation-masked in parity).
+//   lea ecx,[esi+0xc]; call 0x99b510
+//   lea ecx,[esi+0x8]; call 0x99b510
+//   lea ecx,[esi+0x4]; call 0x99b510
+//   mov ecx,esi; pop esi; jmp 0x99b510
+// Four CWideString members: the element destructor retail calls is ~CWideString 0x0099B510.
 
-class CMacro { public: char pad[4]; };   // 4-byte element (stride matches +0x4 spacing)
-
-// Single element destructor at 0x0055b060, __fastcall (this in ecx).
-extern "C" void __fastcall CMacro_dtor(CMacro* self);
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
 
 struct Host {
-    CMacro m_0;   // +0x00  (destroyed last, as tail-call)
-    CMacro m_4;   // +0x04
-    CMacro m_8;   // +0x08
-    CMacro m_c;   // +0x0c  (destroyed first)
+    CWideString m_0;   // +0x00  (destroyed last, as tail-call)
+    CWideString m_4;   // +0x04
+    CWideString m_8;   // +0x08
+    CWideString m_c;   // +0x0c  (destroyed first)
 };
 
 // _Dest_val destroys the four sub-objects in reverse: +0xc, +0x8, +0x4, +0x0.
 void __fastcall Dest_val(Host* self)
 {
-    CMacro_dtor(&self->m_c);
-    CMacro_dtor(&self->m_8);
-    CMacro_dtor(&self->m_4);
-    CMacro_dtor(&self->m_0);
+    self->m_c.~CWideString();
+    self->m_8.~CWideString();
+    self->m_4.~CWideString();
+    self->m_0.~CWideString();
 }

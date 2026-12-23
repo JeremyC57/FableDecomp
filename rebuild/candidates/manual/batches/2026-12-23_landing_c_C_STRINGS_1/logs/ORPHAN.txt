@@ -1,0 +1,46 @@
+orphan check: 39 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14031 live self addresses added)
+orphan check: 39 symbols lose their last address
+orphan check: operator ??BCWideString@N_0099af00@@QBEPBGXZ: 2 class-token rows, 0 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 34406 landed candidate objects
+orphan check: 24 names no text rule can read, candidates from the symbol cache only: @CMacro_dtor@4 @CreateSaveGame@24 @FableBaseDtor_0098cec0@4 @FableBaseDtor_009e63f0@4 @FableBaseDtor_00a3fd40@4
+orphan check: preprocessor cache 34828 hits, 218 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34334 hits (638 of them thin rows read from their unit), 72 compiled ($S/orphan_cache)
+  ??0CCharString@N_0099aed0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharStringMember@N_0099aed0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CWideString@@QAE@ABVCWideStringText@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CInstanceCountedBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSubObj@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1StrA@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1StrRefB@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??BCWideString@N_0099af00@@QBEPBGXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCharStringDtor@@YIXPAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_0099b510@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_0099eae0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Ring_dtor@@YIXPAURing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WConcat@@YI?AVCWideString@@PBGABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?memb0c_dtor@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  @CMacro_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @CreateSaveGame@24: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_0098cec0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_009e63f0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00a3fd40@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00cb6400@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00cd27b4@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00cd44e0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00cd45c0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableBaseDtor_00cd4fd0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableConsume_b59760@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_008fe880@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_0098cec0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_009e63f0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00a3fd40@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00a9c910@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00a9c980@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00a9c9a0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00cb6400@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00cd44e0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00cd45c0@4: 0 landed objects define or reference it, 0 not cleared
+  @FableMemberDtor_00cd4fd0@4: 0 landed objects define or reference it, 0 not cleared
+  @MemberA48_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @dtorB@4: 0 landed objects define or reference it, 0 not cleared

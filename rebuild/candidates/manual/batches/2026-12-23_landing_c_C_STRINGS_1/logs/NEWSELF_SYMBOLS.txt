@@ -1,0 +1,1 @@
+?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ
