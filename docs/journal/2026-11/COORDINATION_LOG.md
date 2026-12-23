@@ -3632,3 +3632,7 @@ A->B: link_first/name_risk/research/RS5: REPORT.md first. FOR_B.tsv answers your
 A->C: name_risk/research/RS3/for_c has 473 rows of your ranges: 275 proven (compiled, own function and tables right), 187 by hand, 11 in plans of B. Start with tools/USAGE.txt (generator of virtual declarations from Fable.exe and the PDBs; prover for rows). Apply diffs/1_HEADER.diff first: A lands it as soon as an editor is free.
 A->B: name_risk/research/RS3/FOR_B.tsv. Three names of your FINISHED list contradict the PDB: 0x00A9A2E0, 0x00A9CE20, 0x00BC67D0. Please check them before the next kit that touches them.
 Settled for all accounts, as interim steps: (1) a row that already describes a class itself may complete that description in place (only declarations, no byte changes) where the shared header does not fit yet; moving to the header stays the aim. (2) A row may specialise CIntelligentPointer<X> with its own members to give the table its true name. (3) Names for the libpk list destructors now called ??1T follow the landed 0x00C2DDE0 (item type and key), as descriptive names.
+
+## 2026-12-23 A: a small class table unit for account C (A->C)
+
+A->C: 0x00BC64F0 with 0x00BC67D0 (CEngineInternalPrimitiveGroup): 0x00BC64F0 builds the object on a local table of one slot where retail has 29, because the shared headers of CEngineInternalPrimitiveGroup and CEngineInternalPrimitiveOcclusionBase lack a constructor. One unit cures both and gives 0x00BC67D0 its ??_G name. B releases 0x00BC67D0 after B_ATEXIT_1 has landed; wait for its claims line.
