@@ -1,0 +1,11 @@
+# leaf ?_M_fill_insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CTextTag@NGameText@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CTextTag@NGameText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4CTextTag@NGameText@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@VCTextTag@NGameText@@V12@@std@@YAXPAVCTextTag@NGameText@@ABV12@@Z
+EQ	EQ	009c9dd0	a,b	pickany	64	64	y	y	??$__copy_backward@PAVCTextTag@NGameText@@PAV12@H@std@@YIPAVCTextTag@NGameText@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	009ca190	a,b	pickany	54	54	y	y	??$__uninitialized_copy@PAVCTextTag@NGameText@@PAV12@@std@@YIPAVCTextTag@NGameText@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@PAVCTextTag@NGameText@@PAV12@@std@@YAPAVCTextTag@NGameText@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	009ca1f0	a,b	pickany	46	46	y	y	??$fill@PAVCTextTag@NGameText@@V12@@std@@YIXPAVCTextTag@NGameText@@0ABV12@@Z

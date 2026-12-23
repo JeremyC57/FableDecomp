@@ -1,0 +1,12 @@
+# leaf ?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QAE@XZ
+EQ	EQ	00a6eae0	c	pickany	72	72	n	n	??4?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QBEPBVC3DMeshFilePrimitiveChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@QBEPBVC3DMeshFileVerticesChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$?0VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QAE@ABV?$CCountedPointer@VCChunkedFileChunk@@@@UCastTag@0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0$$CBVC3DMeshFilePrimitiveChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@@Z
+NEQ	NEQ	00aba980	a,b	strong	102	132	y	y	?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ
+NEQ	NEQ	00abaa10	a,b	strong	179	209	y	y	?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z

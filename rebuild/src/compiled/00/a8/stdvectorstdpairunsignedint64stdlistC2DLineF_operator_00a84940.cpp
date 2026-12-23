@@ -44,11 +44,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
     return __result;
 }
 template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{   // stand-in for 0x00A83420
-    for (; __first != __last; ++__first)
-        __first->second._M_node = 0;
-}
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00A83420
 template <class _RandomAccessIter, class _OutputIter, class _Distance>
 __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
                                                    const random_access_iterator_tag&, _Distance*)

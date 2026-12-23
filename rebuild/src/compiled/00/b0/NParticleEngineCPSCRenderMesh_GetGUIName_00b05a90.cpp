@@ -9,11 +9,7 @@ class CCharString { public:
     CCharString(const char* s, long len);
 };
 
-// ctor @0x99ebf0
-__declspec(noinline) CCharString::CCharString(const char* s, long len) {
-    m_data = (char*)s;
-    if (len) m_data = (char*)s + 1;
-}
+// CCharString::CCharString: landed row 0x0099EBF0; not defined here.
 
 namespace NParticleEngine {
 class CPSCRenderMesh { public:

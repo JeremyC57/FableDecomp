@@ -1,5 +1,5 @@
 // std::vector::_M_range_insert(pair* pos, const pair* first, const pair* last, const forward_iterator_tag&) -- (vector<pair<unsigned long, unsigned long> >) STLport vector insert(pos, first, last) of 8-byte pairs: shift the tail in place when capacity allows, else reallocate to size + max(size, n) and copy prefix, range and suffix
-// Leaf: ??$_M_range_insert@
+// Leaf: ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009B54E0, 400 bytes, thiscall `ret 10h` (pos, first, last, the tag reference).
 //   Callers: the inline insert(pos, first, last) wrapper 0x009B6828 (jmp), 0x009B72E4 and 0x009B7B63. The catalog label
 //   "Vector_InsertRange_8byte_Pair" is descriptive.
@@ -73,15 +73,7 @@ __declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_ptrs(_Bidire
 }
 
 template <class _InputIter, class _OutputIter>
-__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
-{                                                                                 // 0x009B3A10
-    for (int __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
-}
+_OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result);   // landed row 0x009B3A10
 #pragma auto_inline(on)
 
 template <class _ForwardIterator>

@@ -116,11 +116,7 @@ __declspec(noinline) _BidirectionalIter2 __fastcall __copy_backward_ptrs(_Bidire
     return __result;
 }
 template <class _ForwardIter, class _Tp>
-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
-{   // stand-in for 0x00A82620
-    for (; __first != __last; ++__first)
-        __first->_M_node._M_data = __val._M_node._M_data;
-}
+void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val);   // landed row 0x00A82620
 #pragma auto_inline(on)
 
 template <class _Tp, class _Alloc> class _Vector_base {

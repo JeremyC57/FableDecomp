@@ -1,0 +1,9 @@
+??$?0$$CBVC3DMeshFilePrimitiveChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@@Z
+??$?0VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QAE@ABV?$CCountedPointer@VCChunkedFileChunk@@@@UCastTag@0@@Z
+??$?0VCChunkedFileChunk@@@?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@QAE@ABV?$CCountedPointer@VCChunkedFileChunk@@@@UCastTag@0@@Z
+??1?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+??C?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QBEPBVC3DMeshFilePrimitiveChunk@@XZ
+??C?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@QBEPBVC3DMeshFileVerticesChunk@@XZ
+?size@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QBEIXZ

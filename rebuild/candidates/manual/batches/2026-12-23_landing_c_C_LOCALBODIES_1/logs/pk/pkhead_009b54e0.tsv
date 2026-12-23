@@ -1,0 +1,18 @@
+# leaf ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$pair@KK@std@@@std@@QAEPAU?$pair@KK@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@KK@std@@@std@@QAEXPAU?$pair@KK@2@I@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$distance@PBU?$pair@KK@std@@I@std@@YAXABQBU?$pair@KK@0@0AAI@Z
+NEQ	NEQ	009b2830	a,b	pickany	49	43	y	y	??$__copy_backward_ptrs@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z
+NEQ	NEQ	009b3a10	a,b	pickany	39	38	y	y	??$copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$advance@PBU?$pair@KK@std@@I@std@@YAXAAPBU?$pair@KK@0@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@KK@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KK@std@@@std@@YAXPAU?$pair@KK@0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@U?$pair@KK@std@@U12@@std@@YAXPAU?$pair@KK@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KK@std@@@std@@YAXPAU?$pair@KK@0@0ABU__false_type@0@@Z
+EQ	EQ	009b2620	a,b,c	pickany	44	44	y	y	??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z
+EQ	EQ	009b2620	a,b	pickany	44	44	y	y	??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KK@std@@@std@@YAXPAU?$pair@KK@0@0@Z

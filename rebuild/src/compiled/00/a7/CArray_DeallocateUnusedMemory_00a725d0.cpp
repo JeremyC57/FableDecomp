@@ -107,19 +107,7 @@ public:
 };
 
 #pragma auto_inline(off)
-// CArray::DeallocateMemory -- out of line in retail; same-TU noinline body (empty the array and free its block).
-template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
-{
-    if (this->capacity() > 0) {
-        this->_M_finish = this->_M_start;
-        T* p = this->_M_start;
-        this->_M_start = 0;
-        this->_M_finish = 0;
-        this->_M_end_of_storage._M_data = 0;
-        if (p)
-            free(p);
-    }
-}
+// CArray::DeallocateMemory: landed row 0x00A71F40; not defined here.
 #pragma auto_inline(on)
 
 template <class T> void CArray<T>::DeallocateUnusedMemory()

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	a0f0addf491e2965acf20c82378b53b6ceadb33c	a0f0addf491e2965acf20c82378b53b6ceadb33c	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+38	type 6	??_7?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@6B@
+IDENTICAL

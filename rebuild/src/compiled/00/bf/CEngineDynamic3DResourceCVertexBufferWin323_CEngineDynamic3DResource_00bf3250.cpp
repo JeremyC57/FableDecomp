@@ -30,7 +30,7 @@ public:
 
 class CVertexBufferBase : public CBaseClassNonCopyable {
 public:
-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+    CVertexBufferBase() : CBaseClassNonCopyable(), PVertexBuffer(0), Length(0), Type(0), Stride(0), CompressionParams() { }   // as the landed row 0x009E27E0
     IDirect3DVertexBuffer9*  PVertexBuffer;          // +0x04
     unsigned long            Length;                 // +0x08
     long                     Type;                   // +0x0C (EVertexType)

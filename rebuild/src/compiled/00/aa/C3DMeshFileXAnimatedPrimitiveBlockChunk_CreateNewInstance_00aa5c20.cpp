@@ -58,21 +58,7 @@ class CDataInputStream { public:
 // creates its sibling and registers it through slot 10; both models give the same bytes.)
 // ------------------------------------------------------------------------------------------------
 
-class CVertexGroupBlock { public:               // 0x1c bytes: a CArray and an STL map, built out of line
-    unsigned char _body[0x1c];
-    CVertexGroupBlock();                 // 0x00AD9030
-};
-class C3DIndexedBoneWeight { public: long BoneIndex; float Weight; };
-class C3DMeshFileXAnimatedPrimitiveBlockChunk : public CChunkedFileSuperChunk { public:
-    CVertexGroupBlock             GroupBlock;    // +0x2c (PDB +0x34)
-    CArray<unsigned long>         VertexList;    // +0x48 (PDB +0x58)
-    CArray<C3DIndexedBoneWeight>  BoneWeights;   // +0x54 (PDB +0x68)   sizeof == 0x60
-    C3DMeshFileXAnimatedPrimitiveBlockChunk() : CChunkedFileSuperChunk("XAPB") {}
-    virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00AA73B0
-    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7 0x00AA6C70
-    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8 0x00AA5720
-    virtual CChunkedFileChunk* CreateNewInstance() const;                                          // slot 9 0x00AA5C20
-};
+#include "engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h"
 
 CChunkedFileChunk* C3DMeshFileXAnimatedPrimitiveBlockChunk::CreateNewInstance() const
 {

@@ -1,5 +1,5 @@
 // CEngineParticleSimulationRenderData::CEngineParticleSimulationRenderData() -- the CBase shell, two default (empty) Win32 vertex buffers and CurrentVB = 0
-// Leaf: ??0CEngineParticleSimulationRenderData
+// Leaf: ??0CEngineParticleSimulationRenderData@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB63A0, length 128 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (for the object and for each buffer). Vtables (rtti-vtables.tsv): 0x012A56BC =
 // CEngineParticleSimulationRenderData, 0x0129BA20 = CVertexBufferWin32.
@@ -33,7 +33,7 @@ struct CVertexBufferBase : CBaseClassNonCopyable {              // 0x34 bytes, P
     long                     Type;              // +0x0c (EVertexType)
     unsigned char            Stride;            // +0x10
     CVertexCompressionParams CompressionParams; // +0x14
-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+    CVertexBufferBase() : CBaseClassNonCopyable(), PVertexBuffer(0), Length(0), Type(0), Stride(0), CompressionParams() { }   // as the landed row 0x009E27E0
 };
 
 class CVertexBufferWin32 : public CVertexBufferBase { public: // vtable 0x0129BA20
