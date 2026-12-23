@@ -1,0 +1,15 @@
+?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z

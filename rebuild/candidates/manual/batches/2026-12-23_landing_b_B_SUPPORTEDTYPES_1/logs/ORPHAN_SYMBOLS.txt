@@ -1,0 +1,2 @@
+?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00440990
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJABJABU__true_type@2@I_N@Z	00440990

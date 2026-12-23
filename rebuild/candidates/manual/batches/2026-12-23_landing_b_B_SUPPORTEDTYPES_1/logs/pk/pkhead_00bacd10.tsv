@@ -1,0 +1,4 @@
+# leaf ?CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CRetailVector_dword@@QAEXABJ@Z

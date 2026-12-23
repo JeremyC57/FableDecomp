@@ -33289,7 +33289,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?clear@list_T_0042ac25@std@@QAEXXZ	0042a1e3	0042ac25
 ??0CFadeInFadeOutBase@NHeroInformationScreens@@QAE@XZ	00436560	0066eab7
 ??1CThingPointerVector@@QAE@XZ	004406d0	00902f71
-?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00440990	00ba6ef0
 ?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00446000	00687c80
 ?Detach_004507fb@CTCCarryable@@QAEXI@Z	004507fb	0067b160
 ?Xfer_0046c2a4@CPersistContext@@QAEXPAX@Z	0046c2a4	0046c294
@@ -40796,7 +40795,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_M_insert@_Rb_tree@std@@AAE?AU_Rb_tree_iterator@2@PAU_Rb_tree_node@2@0ABQAV?$CBasicString@D@@0@Z	004316cf	00431606
 ?_M_insert_dispatch@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU_List_iterator@2@U_List_const_iterator@2@1ABU__false_type@2@@Z	005152c0	005199e0
 ?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXPAPAVCThingMarker@@ABQAV2@ABU__true_type@@K_N@Z	00436ac0	00799fb0
-?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJABJABU__true_type@2@I_N@Z	00440990	006dc2e0
 ?_M_insert_overflow@?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@IAEXPAPAVCThingVillage@@ABQAV3@ABU__true_type@2@I_N@Z	006d4320	006d4600
 ?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@ABU32@ABU__false_type@2@I_N@Z	00bef830	00becde0
 ?_M_insert_overflow@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@IAEXPAU?$pair@VC2DVector@@E@2@ABU32@ABU__false_type@2@I_N@Z	00800da0	008008b0
@@ -47409,3 +47407,18 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCSalRenderPanDelayMMX@@UAEPAXI@Z	00c55550	00c55550
 ??_GCSalRenderPanMMX@@UAEPAXI@Z	00c55580	00c55580
 ??_GCSalRenderDisableMMX@@UAEPAXI@Z	00c555b0	00c555b0
+?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00ba7770	00ba7770
+?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00babf30	00babf30
+?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bacd10	00bacd10
+?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bb1600	00bb1600
+?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bb6be0	00bb6be0
+?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bbac20	00bbac20
+?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bbcf30	00bbcf30
+?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bbea30	00bbea30
+?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bc5bc0	00bc5bc0
+?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bc6540	00bc6540
+?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bc97c0	00bc97c0
+?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bca910	00bca910
+?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bcc7c0	00bcc7c0
+?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00bce030	00bce030
+?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z	00be2280	00be2280

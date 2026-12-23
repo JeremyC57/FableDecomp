@@ -1,0 +1,1 @@
+00bd27f0.obj : error LNK2005: "public: void __thiscall CRetailVector_dword::InsertGrow(long *,long const &,struct SScalarTag const &,unsigned long,bool)" (?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z) already defined in 00ba6ef0.obj

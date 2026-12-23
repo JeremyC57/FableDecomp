@@ -40,6 +40,10 @@ class CEnginePrimitiveManager2DParticleGroup : public CEnginePrimitiveManagerPar
 public:
     CEnginePrimitiveManager2DParticleGroup(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerParticleGroup(scenes) { }
     virtual ~CEnginePrimitiveManager2DParticleGroup();
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_GETSUPPORTEDTYPES_DECL
+    // Per-TU opt-in (row 0x00BE1A80): Ego_r.pdb / FableWin.pdb, vtable 0x012A22D0 slot 2; overrides the base's virtual (no new slot). Declaration only.
+    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // 0x00BE1A80
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_RENDERPRIMITIVE_DECL
     // Opt-in (NF323, 2026-11-24, NF320 Q3): declaration only, no layout change: FableWin.pdb
     // ?RenderPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z,

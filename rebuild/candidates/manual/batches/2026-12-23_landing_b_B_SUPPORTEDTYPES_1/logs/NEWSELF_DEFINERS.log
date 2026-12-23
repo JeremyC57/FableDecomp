@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 287 landed candidate objects
+orphan check: preprocessor cache 297 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 287 hits (10 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z: 2 landed objects define or reference it, 2 not cleared
