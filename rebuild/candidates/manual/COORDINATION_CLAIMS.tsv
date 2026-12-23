@@ -2884,3 +2884,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/COpinionDeedReactionDef.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECLS
 2026-12-23	B	005f8197,00a17570	naming	claimed	B_SH_LISTBASE_2: homes that two of its rows call
 2026-12-23	B	00ca48c0,00ca98e0,01216d00	naming	claimed	B_DSHOW_2: ~CAutoLock and its binders
+2026-12-23	B	00bdf6d0	naming	claimed	released by A on 2026-12-23 (off GEN5): slot 4 of 0x012A7DB0 takes the header name, for the CLocalDetailPrimitive destructor kit
