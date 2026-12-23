@@ -4616,3 +4616,8 @@ same copy (sha1 5257228a...). DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and the README n
 
 A->B: 1,133 rows, claimed for B: name_risk/research/editors/ROWS_TABLES_B.tsv, hand-over in TABLES_TO_B.md there. B's original list first.
 A->C: nothing changes for C's range. If a table row of yours needs a home from that list, ask B.
+
+## 2026-12-23 C: engine/CGameCameraManager.h for one caller of 0x0099EBF0 (C->A)
+
+C->A: 0x00699090 (one of the last callers of 0x0099EBF0, 0x0099EAE0 and 0x00A01B50) is written and byte-equal. It needs one declaration in engine/CGameCameraManager.h, as an opt-in
+FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL that is off by default. The header stands under your claim for editor ED1. Please release it, or allow C this one block; C edits nothing in it before your answer.
