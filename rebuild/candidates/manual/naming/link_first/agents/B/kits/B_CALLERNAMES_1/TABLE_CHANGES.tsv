@@ -1,0 +1,44 @@
+action	symbol	target	witness	note
+delete	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z	004cf810	00ad7400	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ad7400)
+delete	?Erase@?$CRbTree@U?$CPair@$$CBKM@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@U?$CPair@$$CBKM@QuadricOptimiserInternals@@@2@@Z	00ad14e0	00ad7400	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ad7400)
+delete	?Erase@?$CRbTree@U?$CPair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@U?$CPair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@@2@@Z	00ad5240	00ad7400	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ad7400)
+delete	?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	00ae7150	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ae7150)
+delete	?FableUmove_construct_0059387c@@YGXPAUFableUmoveElem_0059387c@@PAD@Z	00592fd5	0059387c	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0059387c)
+delete	?FindCategory@@YIPAVCCategory@NInventory@@PAV12@0J@Z	005c08d3	005bf414	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (005bf414,005bf654)
+delete	?FindString@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessTag@@@Z	004b8ff0	006e2cf0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (006e2cf0)
+delete	?GetAllTextEntriesForNarrator@CTextDataBank@@QAEXABVCCharString@@AAUCStringSet@@J@Z	009c8990	008a0cb0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (008a0cb0)
+delete	?GetBankHandle@CTCText@@QBE?AVCCharString@@XZ	004faee0	008a0cb0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (008a0cb0)
+delete	?Helper@CForwarder_0057f97d@@QAEPAXPAXABUSScalarTag@@J@Z	0057f338	0057f97d	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0057f97d)
+delete	?Helper@CForwarder_00592e2b@@QAEPAXPAXABUSScalarTag@@J@Z	005927ab	00592e2b	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00592e2b)
+delete	?Helper@CForwarder_005939c7@@QAEPAXPAXABUSScalarTag@@J@Z	005930c4	005939c7	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (005939c7)
+delete	?Helper@CForwarder_00593ebb@@QAEPAXPAXABUSScalarTag@@J@Z	005930c4	00593ebb	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00593ebb)
+delete	?LowerBound@CFilenameMap@@QAEPAUCFilenameNode@@ABVCCharString@@@Z	0042ad34	009ccdf0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (009ccdf0)
+delete	?UpperBound@CFilenameMap@@QAEPAUCFilenameNode@@ABVCCharString@@@Z	009d2b50	009ccdf0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (009ccdf0)
+delete	?_M_erase@?$CRbTree@$01@@QAEXPAUCRbTreeNode@@@Z	0042fe07	006301a0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (006301a0)
+delete	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	004cf810	00ad71b0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ad71b0)
+delete	?_M_erase@?$_Rb_tree@KV?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@V?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@V?$less@K@2@V?$allocator@V?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@V?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@Z	00ad5240	00ad71b0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ad71b0)
+delete	?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z	004cf810	008a0cb0	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (008a0cb0)
+delete	?_M_insert_overflow@?$CCountedVector@VCChangingStateComponent@NUISystem@@@@QAEXPAV?$CCountedPointer@VCChangingStateComponent@NUISystem@@@@ABV2@ABU__false_type@@K_N@Z	005359d0	00545e60	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00545e60)
+delete	?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@ABVCCharString@@@Z	009d2b50	009d2b50	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (009d2b50)
+delete	?clear@CGlobalList@@QAEXXZ	004855a3	0047d78b	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0047d78b)
+delete	?clear@CMessageList@@QAEXXZ	004a9cf0	004a0220	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (004a0220)
+rewitness	?clear@CNodeList@@QAEXXZ	004855a3	00625ed0	respell_batch: 0x00625ED0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?clear@CPolymorphicList_004ad650@@QAEXXZ	004a9cf0	004ad650	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (004ad650)
+delete	?construct_0057f2d1@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	0057f2d1	0057f992	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0057f992)
+delete	?erase@CRetailThingPointerList@@QAE?AUiterator@1@U21@@Z	006550e2	0064a1ae	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0064a1ae)
+delete	?find@COpinionDeedMap@@QAE?AUCDeedMapIterator@@ABJ@Z	006c77e0	006c5f80	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (006c5f80)
+delete	?find@COpinionDeedMap@@QAE?AUCOpinionDeedIterator@@ABJ@Z	006c77e0	006c5a50	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (006c5a50)
+delete	?g_UIList@@3UCGlobalList@@A	013b8a98	0047d78b	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0047d78b)
+delete	?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	0047e07f	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (0047e07f)
+delete	?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z	00514c10	00ad3940	respell_batch B_CALLERNAMES_1: every binder of this spelling is respelt (00ad3940)
+add	??_GCMessageEventManager@@QAEPAXI@Z	004ad650	004ad650	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 004ad650
+add	??$__copy_backward_ptrs@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z	0057f97d	0057f97d	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 0057f97d
+add	??$uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@@Z	0057f992	0057f992	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 0057f992
+add	??$__copy_backward_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z	00592e2b	00592e2b	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 00592e2b
+add	??$uninitialized_fill_n@PAVCFadeInFadeOutBase@@IV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@IABV1@@Z	0059387c	0059387c	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 0059387c
+add	?ForwardCopyBackward_005939c7@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z	005939c7	005939c7	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 005939c7
+add	?ForwardCopyBackward_00593ebb@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@00H@Z	00593ebb	00593ebb	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 00593ebb
+add	?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@UBEXAAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@Z	008a0cb0	008a0cb0	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 008a0cb0
+add	?GetAllTextEntriesForNarrator@CDataBank@NGameText@@QBEXABVCCharString@@AAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@K@Z	009c8990	008a0cb0	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 008a0cb0
+add	?AddIndex@CIndexList@QuadricOptimiserInternals@@QAEXK@Z	00ad3940	00ad3940	respell_batch B_CALLERNAMES_1: the PDB spelling, bound by 00ad3940
+delete	??$destroy@U__false_type@X_0052bff0@@@X_0052bff0@@YIXPAUCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@0@0ABU__false_type@0@@Z	0052bd70	00bfee7a	no landed object defines or uses this made-up spelling; the home keeps its own self
