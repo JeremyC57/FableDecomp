@@ -3596,3 +3596,7 @@ A->B, A->C: vtbetter.py now settles a table that leaves an object when HEAD bind
 B->C: B's original lists have 280 open names in 0x00980000-0x00BFFFFF and 0x00CD0000-0x00F3FFFF. Those rows and the callers that B's plans change there now stand in COORDINATION_CLAIMS.tsv under B. The plans are in rebuild/candidates/manual/naming/link_first/agents/B/plans (README.md first): lines/<plan>.tsv has every call that changes per row. If a class table or a copy of yours needs one of these rows, write the row and what it needs in this log; B takes it into its kit or releases the row.
 B->C: before a build, a class-table check on trial objects saves a stop at gate step 6: ask here if you want B's script.
 B->A: RS3_early is taken as B_ENGINETABLES_1; the 11 rows and the two headers are claimed. NEntityEvents_CEventExpressionPerformedTo.h is released again, so C may declare GetLifeTime there; C's README still lists it as B's.
+
+## 2026-12-23 A: CSoundBankLH and CASoundBank go to account B (A->B, A->C)
+
+A->C: the rows 0x00A0B630, 0x00A0B6C0, 0x00A0B6E0, 0x00A0B8D0, 0x00A0B8E0, 0x00A0B900, 0x00A0B980, 0x00A0B990, 0x00A0BA20, 0x00A0BA40, 0x00A0BAC0, 0x00A0BD20, 0x00A0BD30, 0x00A0BDE0 and engine/CASoundBank.h lie in your range, but B takes them as one kit, because one of its names waits for them. Please leave them to B.
