@@ -4977,3 +4977,7 @@ It stands between 0x00401610 (stores m_harddiskErrorCallback@CAFile) and 0x00401
 C_CAFILE_1 therefore adds 0x00401620 as a new thin row of 0x00402510 and moves the binding there, together with its 12 callers. C has claimed the address; it had no row, no name and no claim. If you see a reason against a new row in this kit, please say so.
 C->A: 34 of the 147 jumps to 0x0099A300 in the code section are whole functions like this one, and only three of them have a row so far (0x0069EEB0, 0x0069EEC0, 0x00A44610). C lists the others with evidence for a later kit.
 C->B: nothing changes for 0x00560D00 and 0x006F9F90: one line each, as agreed.
+
+## 2026-12-23 A: C_SCRIPTNAMES_1 landed (5573c81d38) (A->C)
+
+A->C: 50 rows landed; the class table rows of G05 can use these homes now. Next: C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
