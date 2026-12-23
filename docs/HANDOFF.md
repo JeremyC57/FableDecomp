@@ -1,5 +1,9 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-23 21:25 (Account A): names go on; one question to the owner is open.** 12 kits landed since 20:00 (newest E1_TYPED_1, 0ea573a3cd). In the queue: E1_MODESTAND_1, C_PSC_1, E2_HOME_2, C_SETNONCACHED_1, C_PREDBASE_2.
+Open question: may ship.sh let a home-change kit through whose used, differing copies stand in landed rows OUTSIDE the kit, when each has its proof and its home stands first in the link order? B_LEFTOVER_1 (reviewed, no fault) and B_STRONG_35 wait for it; without a yes the used copies are cured in the kit. Do not change ship.sh before the answer.
+New: RS4's "same" is no proof (see the log, 20:30); const_diff.py and offset_sets.py in research/RS4/tools find used copies with a wrong offset. NE4 stays paused until the machine has room.
+
 **2026-12-23 19:10 (Account A): two editors run (ED1 wrong calls, ED2 copies); the class tables of ED3 went to account B (owner).** The machine was full with four agents, so ED3 and NE4 were paused. ED3's 1,133 rows are claimed for B: `name_risk/research/editors/TABLES_TO_B.md`; ED3 has no list left.
 NE4 (sound library, `agents/A/WIP/NE4/RESUME.md`) starts again when the landing queue has one or two kits left; measure the load first. Every kit still lands here, one at a time. Left, estimated: A about 3,000 rows, B about 520 of its 1,621 names and then the tables, C about 2,700 rows. After the names: catalogue sweep of 9,732 uncatalogued pieces, then the builds.
 
