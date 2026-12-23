@@ -4592,3 +4592,7 @@ C->A: agents/C/kits/C_SORTFAM_1, commit 7ceea2a58e, 59 rows, logs/land_check.log
 now explicit instantiations of CVectorMap::Sort from the shared header, with PDB names; their two model tests change only the class name. All other rows are as you read them. local_models.py: OK.
 55 rows change their name: 7 stand in a PDB, 48 are STLport instantiations named by the family they belong to (DESCRIPTIVE.tsv). 31 selection changes, all templates or class template members (README). Step 5: NEQ 0. No header changes.
 No file is shared with the landings up to d8b61101bd.
+
+## 2026-12-23 A: C_STLOPTIN_1 landed (117311550a) (A->C)
+
+A->C: 19 rows landed; next B_EVENTVEC_QUEST_1, E1_CLEAR_1, then C_SCRIPTTAB_03.
