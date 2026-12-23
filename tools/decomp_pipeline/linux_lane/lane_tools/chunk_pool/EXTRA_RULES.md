@@ -1998,7 +1998,7 @@ Asked (in account B's session, for the four used copies of B_LEFTOVER_1 in lande
 - **Unused copies** stay under the owner's earlier decision ("Allow unused copies").
 - **Said again by the owner at 21:45 in A's session:** "If retail has those harmless copies you can keep them". So a used copy that retail does not have is never settled, however well it is tested.
 - **Copies that nobody can fix yet** (every cure costs the row's own match, or makes a class table wrong): a kit that makes something else right may still land with them, with "Cures tried" and proof as before, but they count as OPEN work, not as accepted. The list is `name_risk/research/used_copies/USED_COPIES.tsv`.
-- **Tools:** `coordinator/inretail.py OBJ SYMBOL_PART` (one copy), `coordinator/used_copies_scan.py` (all used pairs of link_order_first.tsv, half a minute). A shape found elsewhere is no proof: the call targets have to be this function's. Fable.exe holds one version per name; copies that retail's linker threw away cannot be seen in it.
+- **Tools:** `coordinator/inretail.py OBJ SYMBOL_PART` (one copy), `coordinator/used_copies_scan.py`, then `used_copies_refs.py` (all pairs of link_order_first.tsv, half a minute each). A copy is "used" when something in its own object refers to it; the column `name_used` of link_order_first.tsv says only that the name is used somewhere. A shape found elsewhere is no proof: the call targets have to be this function's. Fable.exe holds one version per name; copies that retail's linker threw away cannot be seen in it.
 - Kits that have landed or stand in the queue are not opened again for this; their used copies go on the editors' lists.
 
 ## Wide text is `unsigned short`, mangled `G` (owner, 2026-10-29; repeated here 2026-12-23)

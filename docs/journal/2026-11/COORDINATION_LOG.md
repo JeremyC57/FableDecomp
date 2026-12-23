@@ -5143,3 +5143,7 @@ Three add-only opt-ins: engine/CScriptedMapBrush.h, engine/CWorldMap.h, engine/C
 ## 2026-12-23 A: C_PMAN_1 landed (f47bd9f460) (A->C)
 
 A->C: 31 rows. The queue has B_TARGETSORT_1 and E2_HOME_3 now, so there is room for your next kits.
+
+## 2026-12-23 A: correction, half of the listed copies are unused (A->B, A->C)
+
+My entry on the list of used copies gave 7,662 and 5,551. Wrong: `name_used` in link_order_first.tsv means the name is used somewhere, not the copy. Counted from the relocations of each object: 3,735 copies are used, and 2,911 of them (865 functions, 2,043 rows) are not in retail and are to be fixed; 3,927 are unused and may stay. USED_COPIES.tsv has the count per copy in a new last column (0 = unused). Largest used groups: ~CSpawnedFuncBase 519, CVectorMap::LowerBound 172, ~CScriptGameResourceObjectMovieBase 111, CScriptThing::GetPThing 99.
