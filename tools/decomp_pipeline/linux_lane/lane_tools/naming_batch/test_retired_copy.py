@@ -4,9 +4,11 @@
   R1  every condition holds: the copy is skipped, and the rows that have to prove are returned
   R2  one other row, a table witness or the target's own self still gives the name that address: refused
   R3  code, data, a label in the copy, an alias, a second name or a linker directive leads to the copy: refused; so is a copy that is not pick-any
-  R4  the row does not respell the name, respells it at another address, or has a map-only line for it: refused
+  R4  the row keeps the name, respells it at another address, or has a map-only line for it: refused
   R5  retired_open: a giver that did not prove, or a table line without a delete, stops the build
   R6  the wiring in build() and assemble() (static checks)
+  R7  a row without any line for the name (first case ~map<CDefString, long> in 0x004E0A1F): skipped when the givers respell it; refused when a giver
+      is outside the kit, has no line, or is the row itself, when nobody gives the name that address, or when the row's code or data uses the copy
 Synthetic COFF objects; no compiler. Run: python3 test_retired_copy.py [-v]"""
 import atexit, collections, os, shutil, struct, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); LT = os.path.dirname(HERE)
@@ -81,6 +83,24 @@ class RetiredCopy(unittest.TestCase):
         self.assertIn(why, ask(mp=[(OLD, OLD, dict(ln, P=OLD))])[1])
         self.assertIn(why, ask(mp=[(OLD, NEW, dict(ln, target='004cc220'))])[1])
         self.assertIn(why, ask(mp=[(OLD, NEW, dict(ln, target='', maponly='y'))])[1])
+    def test_R7_row_without_a_line(self):
+        gone = 'a row that this kit does not respell'; both = (ROW, HOME, OTHER); B = {(OLD, HOME): {OTHER}}; w = {(OLD, HOME): OTHER}; h = {OTHER: [(OLD, NEW, HOME)]}
+        free = lambda **k: ask(**dict(dict(mp=[], B=B, wit=w, rows=both, hand=h), **k))
+        self.assertEqual(free(), ({OTHER}, ''))                                                # the other row gave the name and respells it
+        other = [('?callee@@YAXXZ', '?Callee@@YAXXZ', dict(owner=ROW, target=OTHER, X='?callee@@YAXXZ', P='?Callee@@YAXXZ', self='n'))]
+        self.assertEqual(free(mp=other), ({OTHER}, ''))                                        # a line for another name of the row changes nothing
+        self.assertIn(gone, free(hand={ROW: []})[1])                                           # (a) the giver is in the kit without a line
+        self.assertIn(gone, free(hand={OTHER: [(OLD, NEW, '004cc220')]})[1])                   # (a) the giver respells the name at another address
+        self.assertIn(gone, free(hand={OTHER: [(OLD, OLD, HOME)]})[1])                         # (a) an identity line keeps the name
+        self.assertIn(gone, free(B={(OLD, HOME): {ROW, OTHER}})[1])                            # (a) the row gives the name itself, without a line
+        self.assertIn('this row does not respell', free(B={(OLD, HOME): {ROW, OTHER}}, hand=dict(h, **{ROW: [(OLD, NEW, HOME)]}))[1])   # (a) its line was not applied
+        self.assertIn('section 1', free(o=tu('w_code.obj', leaf_rel=(NEW, OLD)))[1])           # (b) the row's code calls the copy
+        self.assertIn('.rdata', free(o=tu('w_data.obj', more=[dict(name='.rdata', raw=b'\0' * 8, rel=[OLD])]))[1])   # (b) a table points to it
+        self.assertIn(gone, free(rows=(ROW, HOME))[1])                                         # (c) the giver is a landed row outside the kit
+        self.assertIn(gone, free(B={(OLD, HOME): {OTHER, '006ff000'}})[1])                     # (c) a second one is
+        self.assertIn(gone, free(B={(OLD, HOME): set()}, wit={(OLD, HOME): '006ff000'})[1])    # (c) only the table names it
+        self.assertIn(gone, free(P_={HOME + '#self': OLD})[1])                                 # (c) the function there keeps the name as its own
+        self.assertIn(gone, free(B={(OLD, HOME): set()}, wit={(OLD, HOME): ''})[1])            # nobody gives it: nothing is taken away
     def test_R5_open(self):
         c = [(ROW, OLD, HOME, {ROW, OTHER})]; tab = {(OLD, HOME)}; dele = [('delete', OLD, HOME, ROW, '')]
         self.assertEqual(RB.retired_open(c, [ROW, OTHER]), []); self.assertIn(OTHER, RB.retired_open(c, [ROW])[0])

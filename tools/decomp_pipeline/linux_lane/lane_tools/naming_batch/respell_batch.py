@@ -74,9 +74,9 @@ Per edited row (build):
      decorated name of a file static is the external one's (static_self; the landing's own reading, reloc_identity.second_target). A callee
      pair keeps the refusal: there P is an external reference;
   5. pk_all --leaf: a pick-any copy that differs from its home and is new in the row reverts it. One case is no debt (account B, 2026-12-23): pk_all
-     reads the copy at an address that its name has only from lines this kit takes away. The copy is skipped when the row respells the name there,
-     every row that gives the name that address respells it in this kit, and nothing refers to the copy but its own .debug$F (retired_copy). The
-     build stops when one of those rows does not prove or the table keeps the line (retired_open), and lists the copies in README.md;
+     reads the copy at an address that its name has only from lines this kit takes away. The copy is skipped when the row respells the name there
+     or has no line for the name, every row that gives the name that address respells it in this kit, and nothing refers to the copy but its own
+     .debug$F (retired_copy). The build stops when one of those rows does not prove or the table keeps the line (retired_open), and lists the copies in README.md;
 A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
 
 Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
@@ -1282,11 +1282,15 @@ def self_contained(obj, sym):
 def retired_copy(o, sym, t, mp, obj, B, wit, P_, rows, L, hand):
     """(account B, 2026-12-23; first case ~list<CThingMarker *> in 0x005FBD90) The pick-any copy SYM of row o differs from the function at T, the address
     pk_all reads for its name. (the rows that have to prove, '') when the name loses T in this kit and nothing uses the copy: (1) the row respells
-    SYM at T; (2) every row that gives (SYM, T) at HEAD, by census, by table witness or as T's own self, respells it in this kit (handed_over);
-    (3) nothing refers to the copy (self_contained). Else (None, the reason). retired_open checks the table lines after the proofs."""
-    if not any(x == sym and p != sym and ln.get('target') == t and not ln.get('maponly') for x, p, ln in mp): return None, 'this row does not respell the name at that address'
+    SYM at T, or it has no line for SYM at all (first case ~map<CDefString, long> in 0x004E0A1F: the row expands the function and never bound it; a row
+    that gives (SYM, T) itself is a giver under (2) and needs its line there); (2) every row that gives (SYM, T) at HEAD, by census, by table witness or
+    as T's own self, respells it in this kit (handed_over), so that no landed row outside the kit binds SYM at T; (3) nothing refers to the copy
+    (self_contained). Else (None, the reason). retired_open checks the table lines after the proofs."""
+    own = [(p, ln) for x, p, ln in mp if x == sym]
+    if own and not any(p != sym and ln.get('target') == t and not ln.get('maponly') for p, ln in own): return None, 'this row does not respell the name at that address'
     need = handed_over(sym, {t}, B, wit, P_, rows, L, hand).get(t)
     if not need: return None, 'a row that this kit does not respell gives the name that address too'
+    if o in need and not own: return None, 'this row does not respell the name at that address'
     why = self_contained(obj, sym)
     return (None, why) if why else (need, '')
 
