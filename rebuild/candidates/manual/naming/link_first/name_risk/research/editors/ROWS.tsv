@@ -1071,7 +1071,6 @@ row	editor	lists	claim	changed
 005110b0	copies	RS4		
 00512410	copies	RS4equal		
 00512890	calls	RS5 RS6:G018		
-005130a0	copies	RS4		
 00513bf0	copies	RS4equal	B	
 005142e0	calls	RS5 RS6:G018		
 00515250	calls	RS6:G018	B	
@@ -4563,7 +4562,6 @@ row	editor	lists	claim	changed
 00c469c0	calls	RS3 RS5		
 00c46ac0	calls	RS5		
 00c46ae0	calls	RS3 RS5		
-00c46c40	calls	RS6:G007		
 00c46c60	calls	RS6:G016		
 00c46ce0	copies	RS3		
 00c46d80	calls	RS5 RS6:G023		
