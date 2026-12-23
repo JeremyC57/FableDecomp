@@ -419,7 +419,7 @@ def build(a):
                 inc = NS.includers_of(ent[c]['Source'], lr)
                 if inc: decl_inc[c] = {str(x) for x in inc}
         nh = 'rebuild/oracles/nohome_copies.tsv'
-        if os.path.exists(nh): decl_emit = set(re.findall(r'emitter:([0-9a-f]{8})', open(nh).read()))
+        if os.path.exists(nh): decl_emit = {e for l in re.findall(r'emitter:([0-9a-f,]+)', open(nh).read()) for e in l.split(',')}
         sk = a.decl + '.skipped'
         if os.path.exists(sk):   # pl_decledit.py's skipped lines
             for l in open(sk).read().splitlines():
@@ -467,7 +467,7 @@ def build(a):
                        and not (str(x).lower() in hth and hth[str(x).lower()][0]['parent'].lower() == c)]
                 if inc: hinc[c] = sorted(inc)
         nh = 'rebuild/oracles/nohome_copies.tsv'
-        if os.path.exists(nh): hemit = set(re.findall(r'emitter:([0-9a-f]{8})', open(nh).read()))
+        if os.path.exists(nh): hemit = {e for l in re.findall(r'emitter:([0-9a-f,]+)', open(nh).read()) for e in l.split(',')}
         a._hpar = {h: rs[0]['parent'].lower() for h, rs in hth.items()}
     if gth:
         import glob as _glob

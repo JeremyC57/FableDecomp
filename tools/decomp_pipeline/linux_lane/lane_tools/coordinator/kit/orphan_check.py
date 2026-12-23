@@ -217,9 +217,10 @@ def grade(obj, sym, shape):
             if len(want) == 1 and P.target_of(ty, t, o, r, body) not in want: return False
         return True
     if shape.startswith('emitter:'):
-        e = shape[8:].lower(); eo = os.path.join(out, 'orphan', f'emitter_{e}.obj')
-        if not os.path.exists(eo) and not compile_row(e, eo): return False
-        return subprocess.run([sys.executable, os.path.join(KD, 'comdat_cmp.py'), sym, obj, eo], capture_output=True).returncode == 0
+        for e in shape[8:].lower().split(','):   # a list: IDENTICAL to one of them (land_check.sh nohome_emitter)
+            eo = os.path.join(out, 'orphan', f'emitter_{e}.obj')
+            if not os.path.exists(eo) and not compile_row(e, eo): continue
+            if subprocess.run([sys.executable, os.path.join(KD, 'comdat_cmp.py'), sym, obj, eo], capture_output=True).returncode == 0: return True
     return False
 import threading
 SERIAL = threading.Lock()

@@ -406,7 +406,10 @@ pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while I
 # `addr:` booking that grades EQ; an unreached copy clears by an `emitter:` booking that is comdat_cmp IDENTICAL, or is listed (a note,
 # counted in the step line) when unbooked. A booked shape that differs stops the run.
 NQ='$1=="NEQ" || $1=="NEQ_AMBIG"'; NH=rebuild/oracles/nohome_copies.tsv; [ -f $NH ] || stop "no $NH"; : > $L/NOHOME_gained.txt
-nohome_emitter() { local e=$1 sym=$2 obj=$3 pa src fl; mkdir -p $L/nohome; if [ ! -f $L/nohome/$e.obj ]; then echo $e > $L/nohome/$e.txt; plan $L/nohome/$e.txt > $L/nohome/$e.plan
+# emitter:<hex>,<hex> (2026-12-23, owner "harmless copies may stay"): a function retail never emits alone, with two landed shapes that behave the same; IDENTICAL to one of them clears.
+# Only the coordinator writes a list, by hand in nohome_copies.tsv: a kit's NOHOME_BOOK.tsv takes one emitter (step 3n). A reached copy still stops.
+nohome_emitter() { local x; for x in ${1//,/ }; do nohome_emitter1 $x "$2" $3 && return 0; done; return 1; }
+nohome_emitter1() { local e=$1 sym=$2 obj=$3 pa src fl; mkdir -p $L/nohome; if [ ! -f $L/nohome/$e.obj ]; then echo $e > $L/nohome/$e.txt; plan $L/nohome/$e.txt > $L/nohome/$e.plan
     IFS=$'\t' read pa src fl < $L/nohome/$e.plan; python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/nohome/$e.obj $fl > $L/nohome/$e.log 2>&1 || return 1; fi
   python3 $KT/comdat_cmp.py "$sym" $obj $L/nohome/$e.obj > $L/nohome/CMP_${e}_$(echo "$sym" | sha1sum | cut -c1-8).txt 2>&1; }
 neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk
