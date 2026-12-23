@@ -10,31 +10,7 @@
 // Shape: no user destructor (no vptr store); the second base's destructor runs on `this ? this+0x0C : 0` (retail's null-
 //   tested adjust); bases are destroyed in reverse order. The vtable (and this ??_G) is emitted by the class's real
 //   constructor, the byte-exact 0x00B8FAA0 body.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass {
-protected:
-    CBaseClassNonCopyable();                         // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                         // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
-};
-class CEngineComponent {
-public:
-    CEngineComponent();                              // 0x00B59710
-    virtual ~CEngineComponent();                     // 0x00B59730
-    void** GlobalPointerAddress;                     // +0x04
-    bool RenderEnabled;                              // +0x08
-    bool KeepAlive;                                  // +0x09
-};
-void __cdecl operator delete(void* p);                       // 0x00BFE9BC
-class CEnginePrimitiveManager;
-
-class CEnginePrimitiveTypeInfo : public CEngineComponent, public CBaseClassNonCopyable {
-public:
-    CEnginePrimitiveTypeInfo();
-    CEnginePrimitiveManager* PrimitiveManagers[47];  // +0x10
-};
-
-CEnginePrimitiveTypeInfo::CEnginePrimitiveTypeInfo()
-{
-    for (long i = 0; i < 47; ++i)
-        PrimitiveManagers[i] = 0;
-}
+// Option S thin row: the row of the constructor 0x00B8FAA0, ??0CEnginePrimitiveTypeInfo@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
+//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
+//   only to make the compiler write the tables.
+#include "../src/compiled/00/b8/CEnginePrimitiveTypeInfo_CEnginePrimitiveTypeInfo_00b8faa0.cpp"

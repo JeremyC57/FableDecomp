@@ -1,0 +1,12 @@
+# leaf ??0CGameScriptThingManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetWorld@CMainGameComponent@@QBEPAVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SCountBlock@@QAE@PAVCGameScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??0CCountedPointer@@QAE@PAVCGameScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointerWords@@QAE@XZ
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004aa840	b,c	pickany	5	66	n	n	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CScriptThingInfoList@@QAE@XZ
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z

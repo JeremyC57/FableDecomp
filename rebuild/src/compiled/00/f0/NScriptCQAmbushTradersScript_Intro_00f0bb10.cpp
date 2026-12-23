@@ -1,3 +1,4 @@
+// Leaf: ?Intro@CQ_AmbushTradersScript@NScript@@QAEXXZ
 // CQ_AmbushTradersScript::Intro() -- the Gibbet Hill ambush intro: take the four bandit allies and the hero under scripted control, cast them as BAN1..BAN4 and HERO and play CS_GIBBETHILL_AMBUSH_INTRO (with the quest's cut-scene flag map) in a paused movie sequence with the camera fixed, release all five and set BanditIntroDone
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F0BB10, length 1579 bytes.
@@ -49,6 +50,7 @@ template <class T> struct vector {                      // STLport vector (retai
 class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
     virtual ~CScriptGameResourceObjectBase() {}
 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
     CCountedPointer<CScriptThingImp> PImp;
     // implicit destructor; out of line: 0x007E74D0
@@ -60,6 +62,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
     }
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 struct CMovieImpPointer {
     void* Data;

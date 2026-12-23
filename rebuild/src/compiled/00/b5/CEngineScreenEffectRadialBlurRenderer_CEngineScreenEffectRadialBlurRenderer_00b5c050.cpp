@@ -19,6 +19,10 @@
 // Shader models as the landed 0x00BABB50 / 0x00BAD040 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 : CShaderBase
 // 0x0129A030, 8 bytes each; Ego_r has no ??1 for any of the three, so their user dtors are inline). The shader data objects are
 // intrusively counted (ReferenceCount +0x10 / +0x08) with a virtual deleting dtor.
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentRenderParams;
+class CEngineVideoOptionsDef;
 struct CVertexShaderData {
     virtual ~CVertexShaderData();                  // slot 0
     void*         VertexDeclaration;               // +0x04
@@ -35,21 +39,36 @@ struct CPixelShaderData {
 };
 class CShaderBase { public:                        // vtable 0x0129A030
     virtual ~CShaderBase() { }
+protected:
+    virtual CCharString GetDebugName() const;
+private:
+    virtual unsigned long CountReferences() = 0;
+public:
+
 };
 class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
     CVertexShader();                               // 0x00A62FB0
     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+private:
+    virtual unsigned long CountReferences();
+public:
+
     CVertexShaderData* Data;                       // +0x04
 };
 class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
     CPixelShader();                                // 0x00A5EC00
     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+private:
+    virtual unsigned long CountReferences();
+public:
+
     CPixelShaderData* Data;                        // +0x04
 };
 // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
 // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
 // (engine/CEngineResourceManager.h GetGPUScratchBufferTextureManager(), engine/CGPUScratchBufferTextureManager.h, Ego_r.pdb member
 // spellings); were the address-named CEngineGlobal_01436e98 / g_pEngine_01436e98 and local scratch-manager stand-ins.
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_FREEMEMORYPAGE
 #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDTEXTUREUSE
@@ -64,6 +83,12 @@ class CEngineScreenEffectRadialBlurRenderer : public CEngineComponent {
 public:
     CEngineScreenEffectRadialBlurRenderer(const CEngineInit&);
     virtual ~CEngineScreenEffectRadialBlurRenderer();
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);
+
     CTexture*     BlurTexture256_1;                // +0x0c
     CTexture*     BlurTexture256_2;                // +0x10
     long          BlurTextureHandle256_1;          // +0x14

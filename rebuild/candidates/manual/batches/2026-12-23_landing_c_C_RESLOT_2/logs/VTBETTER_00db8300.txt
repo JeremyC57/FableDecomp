@@ -1,0 +1,2 @@
+  STOP STILL_WRONG ??_7CScriptGameResourceObjectScriptedThingBase@@6B@, not word for word HEAD's: ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 BAD notes 1
+VTBETTER 00db8300 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 0, gone 0, stopping 1

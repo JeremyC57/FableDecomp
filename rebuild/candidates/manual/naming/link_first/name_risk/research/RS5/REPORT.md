@@ -30,3 +30,4 @@ Not done / not checked
 - 48 entries are file statics or anonymous types with the right name on both sides: only a common unit would close them (OPEN Q1).
 - 9 addresses that the lists could not read are answered through the name, not the call.
 - The rows in USES were not compiled with the new names.
+- Corrected 2026-12-23 (ED1, E1_CLEAR_1): the `clear()` names of this list are not to be used. In a pair the lower address is `_Rb_tree::clear`, the higher `map::clear` / `set::clear`; five pairs here are reversed (0x0047C880, 0x00528340, 0x0052DE50, 0x00783D90, 0x007ACE20), and 0x00674790 is `map::clear`, 0x00638E50 `set::clear`.

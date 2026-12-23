@@ -1,0 +1,24 @@
+# leaf ?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?SpawnFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@PBD@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@X@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	008ac970	a,b	pickany	50	50	y	y	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00cdd4c0	b	pickany	76	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_WizardBattleScript@NScript@@P823@AEXAAVCScriptThing@@@Z2@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	y	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_G?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@UAEPAXI@Z

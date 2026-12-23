@@ -52,6 +52,8 @@ template <class T> class CCountedPointer { public:
                 delete Info;
             }
         }
+        Data = 0;
+        Info = 0;
     }
     CCountedPointer& operator=(const CCountedPointer& other)
     {
@@ -79,6 +81,7 @@ class CBaseObjectPointer;
 class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
     virtual ~CScriptGameResourceObjectBase() {}
 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
     FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
@@ -88,6 +91,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
         return *this;
     }
     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4
     CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;   // +0x08

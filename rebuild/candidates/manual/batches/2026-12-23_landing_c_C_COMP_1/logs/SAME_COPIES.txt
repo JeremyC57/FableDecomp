@@ -1,0 +1,8 @@
+SAME	0x00B3AAD0 new self (pickany) v 0x00B39F30 (pickany): ??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B3ADC0 new self (pickany) v 0x00B39F30 (pickany): ??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B5EB00 new self (pickany) v 0x00B5C460 (pickany): ??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83D20 new self (pickany) v 0x00B81BC0 (pickany): ??_ECEngineSimulationManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83D20 new self (pickany) v 0x00B81CF0 (pickany): ??_ECEngineSimulationManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83D20 new self (pickany) v 0x00B83FA0 (pickany): ??_ECEngineSimulationManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83FA0 new self (pickany) v 0x00B81BC0 (pickany): ??_GCEngineSimulationManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83FA0 new self (pickany) v 0x00B83D20 (pickany): ??_GCEngineSimulationManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]

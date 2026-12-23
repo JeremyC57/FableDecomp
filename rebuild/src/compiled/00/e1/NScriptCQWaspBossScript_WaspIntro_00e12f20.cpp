@@ -1,5 +1,5 @@
 // CQ_WaspBossScript::WaspIntro() -- starts the chase, casts the hero and the wasp victim (HERO, VICTIM) in CS_WASPBOSS_INTRO inside a paused movie sequence, then shows the active quest's start screen once
-// Leaf: WaspIntro
+// Leaf: ?WaspIntro@CQ_WaspBossScript@NScript@@QAEXXZ
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
@@ -30,6 +30,7 @@ inline CScriptThing::~CScriptThing() {}
 class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
     virtual ~CScriptGameResourceObjectBase() {}
 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
     CCountedPointer<CScriptThingImp> PImp;
     // implicit destructor; out of line: 0x007E74D0
@@ -39,6 +40,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
         PImp = other.PImp;
         return *this;
     }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 struct CMovieImpPointer {
     void* Data;

@@ -25,7 +25,11 @@ void __cdecl operator delete(void* block);                  // 0x00BFE9BC
 
 #include "engine/CArray.h"
 
-
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CLocalDetailCacheMap { public:
     ~CLocalDetailCacheMap();                                // 0x00BDED60
 };
@@ -44,7 +48,20 @@ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }         
 
 class CEngineComponent {                                    // engine/CEngineComponent.h offsets, 0x0C bytes
 public:
-    virtual ~CEngineComponent();                            // 0x00B59730
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void**        GlobalPointerAddress;                     // +0x04
     bool          RenderEnabled;                            // +0x08
     unsigned char KeepAlive;                                // +0x09
@@ -54,6 +71,10 @@ class CLocalDetailObjectCollectionType;
 class CEngineLocalDetailGenerator : public CEngineComponent {   // vtable 0x012A2588
 public:
     virtual ~CEngineLocalDetailGenerator();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual unsigned long PeekSceneFilterFlags() const;
+
     CArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;   // +0x0C
 };
 

@@ -37,7 +37,10 @@ class CBaseObjectPointer;
 class CBaseObject : public CBaseClass {                 // vtable 0x0129A7D8 (RTTI .?AVCBaseObject@@)
 protected:
     CBaseObject();                                      // 0x0099A380
-    virtual ~CBaseObject();                             // 0x0099A430
+    virtual ~CBaseObject();
+    public: virtual void Validate() const;
+protected:
+                             // 0x0099A430
     CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
 public:
     CBaseObjectPointer* IntelligentPointer;             // +0x04
@@ -46,7 +49,10 @@ class CScriptGameResourceObjectBase : public CBaseObject {   // vtable 0x0126008
 public:
     CScriptGameResourceObjectBase() { }
     virtual ~CScriptGameResourceObjectBase() { }
+    
+
 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase {   // vtable 0x0127094C, 0x10 bytes
 public:
     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
@@ -56,10 +62,16 @@ public:
         PImp = other.PImp;
         return *this;
     }
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase {   // vtable 0x01260EF4, 0x10 bytes
 public:
     CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;   // +0x08
+
+    
 };
 template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0 (out of line in retail)
 

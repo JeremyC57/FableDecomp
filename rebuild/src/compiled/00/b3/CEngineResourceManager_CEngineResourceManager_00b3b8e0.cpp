@@ -8,6 +8,11 @@ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
 #include "engine/CBaseClassNonCopyable.h"              // ~CBaseClass 0x0099A2E0; ~CBaseClassNonCopyable 0x0099A300 (protected virtual, PDB MAE; naming wave 23)
 #include "engine/CCountedPointer.h"
 #include "engine/CArray.h"
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CTexture { public:                                // 8 bytes
     void*         Texture;
     unsigned long Flags;
@@ -64,15 +69,32 @@ class CShaderConstantRange : public CBaseClass { public:
     unsigned long Start;
     unsigned long Count;
 };
-class CVertexShaderConstantLayout { public:
+#include "engine/CBaseClass.h"
+class CVertexShaderConstantLayout : public CBaseClass {
+public:
+    virtual CCharString PeekName() const;
+private:
+ public:
     unsigned char _pad04[0x148];
     virtual ~CVertexShaderConstantLayout();             // 0x0098D710
 };
 class CEngineVSConstantLayoutBasic : public CVertexShaderConstantLayout { public: };
-class CEngineVSConstantLayoutLights : public CVertexShaderConstantLayout { public: };
-class CEngineVSConstantLayoutLightsBones : public CVertexShaderConstantLayout { public: };
-class CEngineVSConstantLayoutParticles : public CVertexShaderConstantLayout { public: };
-class CEngineVSConstantLayoutRepeatedMesh : public CVertexShaderConstantLayout { public:
+class CEngineVSConstantLayoutLights : public CEngineVSConstantLayoutBasic { public: };
+class CEngineVSConstantLayoutLightsBones : public CEngineVSConstantLayoutLights {
+public:
+    virtual CCharString PeekName() const;
+private:
+ public: };
+class CEngineVSConstantLayoutParticles : public CEngineVSConstantLayoutLights {
+public:
+    virtual CCharString PeekName() const;
+private:
+ public: };
+class CEngineVSConstantLayoutRepeatedMesh : public CEngineVSConstantLayoutBasic {
+public:
+    virtual CCharString PeekName() const;
+private:
+ public:
     CShaderConstantRange LightingResults;               // +0x14c
     CShaderConstantRange MainLightLightingResults;      // +0x158
     CShaderConstantRange ObjectMatricies;               // +0x164
@@ -115,10 +137,24 @@ class CEngineComponent { public:
     void**        GlobalPointerAddress;                 // +0x04
     bool          RenderEnabled;                        // +0x08
     unsigned char KeepAlive;                            // +0x09
-    virtual ~CEngineComponent();                        // 0x00B59730
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
 };
 class CAsyncLoadingProcessCallback { public:
     virtual void ProcessLoading() = 0;
+
 };
 class CAsyncLoadingMemoryPool { public:
     static void __fastcall RemoveLoadingCallback(CAsyncLoadingProcessCallback* callback);   // 0x00A14930
@@ -168,8 +204,15 @@ public:
     CEngineVSConstantLayoutParticles                VSConstantLayoutParticles;      // +0x3044
     CGPUScratchBufferTextureManager                 GPUScratchBufferTextureManager; // +0x3190
     CExternalTextureMap                             ExternalTexturesAllocatedFromEnginePools; // +0x31d4
-
     virtual ~CEngineResourceManager();
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual unsigned long PeekSceneFilterFlags() const;
+private:
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+public:
     virtual void ProcessLoading();
 private:
     void UninitialiseShaders();                         // 0x00B3B0C0 (private in FableWin.pdb: AAE)

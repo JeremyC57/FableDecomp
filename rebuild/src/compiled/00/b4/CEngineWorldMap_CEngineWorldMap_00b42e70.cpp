@@ -22,6 +22,11 @@ class CIDrawWorldMap;
 class CEngineMap;
 class CWideStringData;
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CWideString {
 public:
     ~CWideString();                                         // 0x0099B510
@@ -115,7 +120,20 @@ template <class T> class CArray : public std::vector<T, std::allocator<T> > { };
 
 class CEngineComponent {
 public:
-    virtual ~CEngineComponent();                            // 0x00B59730
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void** GlobalPointerAddress;                            // +0x04
     bool RenderEnabled;                                     // +0x08
     unsigned char KeepAlive;                                // +0x09
@@ -136,6 +154,9 @@ enum STATIC_MAP_BUILD_STATUS { STATIC_MAP_BUILD_NONE = 0 };
 class CEngineWorldMap : public CEngineComponent {          // vtable 0x012A1F50
 public:
     virtual ~CEngineWorldMap();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual unsigned long PeekSceneFilterFlags() const;
+
     void CloseStaticMapFile();                              // 0x00B40000
 private:
     void DeleteMap();                                       // 0x00B42C70

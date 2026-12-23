@@ -1,0 +1,16 @@
+00dbf2d0.obj ??_7?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@6B@ retail 012d9ec0 slots 1 BAD notes 0
+  BOUND 012d9ec0 from the landed bindings; stored by the instruction at 00dbf625, 00dbf68d
+  RETAIL_LONGER next dword 00dc0170 is a manifest function start
+00dbf2d0.obj ??_7?$CSpawnedFunc@VCQ_OakValeBanditRaidScript@NScript@@@@6B@ retail 012d9e2c slots 7 OK notes 0
+  BOUND 012d9e2c from the landed bindings; stored by the instruction at 00dbf251, 00dbf7b9, 00dbf830
+  0 OK 00dbf2b0 ??_E?$CSpawnedFunc@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z ??_G by name
+00dbf2d0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00dbf2d0.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00dbf2d0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 2 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  RETAIL_LONGER next dword 007e72d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 2 emitted (our table is short)
+GATE2 BAD

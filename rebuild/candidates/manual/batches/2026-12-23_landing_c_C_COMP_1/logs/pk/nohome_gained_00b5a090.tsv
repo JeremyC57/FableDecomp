@@ -1,0 +1,14 @@
+??$_Destroy@PAPAVCLocalDetailObjectCollectionType@@@std@@YAXPAPAVCLocalDetailObjectCollectionType@@0@Z
+??$__destroy@PAPAVCLocalDetailObjectCollectionType@@PAV1@@std@@YAXPAPAVCLocalDetailObjectCollectionType@@00@Z
+??$__destroy_aux@PAPAVCLocalDetailObjectCollectionType@@@std@@YAXPAPAVCLocalDetailObjectCollectionType@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@PAVCLocalDetailObjectCollectionType@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCLocalDetailObjectCollectionType@@PAV1@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@QAE@XZ
+??1?$vector@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@QAE@XZ
+??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@J@Z
+?GetMapCount@CEngineWorldMap@@QBEJXZ
+?deallocate@?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@QAEXPAPAVCLocalDetailObjectCollectionType@@I@Z
+?size@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QBEIXZ

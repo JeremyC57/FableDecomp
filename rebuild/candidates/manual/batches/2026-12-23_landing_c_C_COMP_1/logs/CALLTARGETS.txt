@@ -1,0 +1,27 @@
+stand-in 00b2faf0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b39f70 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b3aad0 -> 00b3adc0 ??_ECEnginePrimitiveAttachmentManager@@UAEPAXI@Z | home self ??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z
+stand-in 00b3adc0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b3b8e0 -> 00b3b0c0 ?UninitialiseShaders@CEngineResourceManager@@AAEXXZ | home self ?UninitialiseShaders@CEngineResourceManagerNative@@QAEXXZ
+stand-in 00b3b8e0 -> 0098b280 ?UnregisterVertexShaderConstantLayouts@CShaderRenderManager@@QAEXXZ | home self ?UnregisterVertexShaderConstantLayouts@@YIXPAUSelf@@@Z
+stand-in 00b3b8e0 -> 00b3e6e0 ?_M_erase@CExternalTextureMap@@QAEXPAUSExternalTextureNode@@@Z | home self ?_M_erase@?$_Rb_tree@PAVCTexture@@U?$pair@QAVCTexture@@UCExternalTextu
+stand-in 00b3b8e0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b42e70 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b4aaa0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b513b0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b59be0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b5c050 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b5ee80 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b81cf0 -> 00b836e0 ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationI | home self ?Clear@CRetailList_00b836e0@@QAEXXZ
+stand-in 00b81cf0 -> 00b836e0 ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationI | home self ?Clear@CRetailList_00b836e0@@QAEXXZ
+stand-in 00b81cf0 -> 00b836e0 ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationI | home self ?Clear@CRetailList_00b836e0@@QAEXXZ
+stand-in 00b81cf0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b83d20 -> 00b83fa0 ??_ECEngineSimulationManager@@UAEPAXI@Z | home self ??_GCEngineSimulationManager@@UAEPAXI@Z
+stand-in 00b870a0 -> 00a05840 ?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z | home self ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+stand-in 00b870a0 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b88bc0 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b88ed0 -> 009bf5e0 ?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ | home self ?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ
+stand-in 00b8da80 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+stand-in 00b8fb50 -> 00b8fb60 ??_ECEnginePrimitiveTypeInfo@@UAEPAXI@Z | home self ??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z
+stand-in 00b8fb60 -> 00b59730 ??1CEngineComponent@@UAE@XZ | home self ??1CEngineComponent@@QAE@XZ
+CALLTARGETS C_COMP_1: 545 references, 0 BAD, 0 BAD VALUE, 26 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

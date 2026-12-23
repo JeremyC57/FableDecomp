@@ -1,0 +1,7 @@
+00905330.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 3 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  2 BAD 007e72d0 ?v00@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  RETAIL_LONGER next dword 007e72e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 3 emitted (our table is short)
+GATE2 BAD

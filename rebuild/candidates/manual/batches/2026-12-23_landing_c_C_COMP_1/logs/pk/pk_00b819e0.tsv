@@ -1,0 +1,20 @@
+# leaf ?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QBEAAV?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@YAXPAV?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?erase@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@U32@@Z
+NOADDR	NOADDR	-	-	static	83	-	n	n	?RemoveUnused@@YAXAAV?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@@Z

@@ -1,10 +1,12 @@
+// Leaf: ?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z
 // CEngineSimulationManager::WorldFrameUpdate -- refresh wind and advance simulation counters.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail00b80790,172bytes. Slots1 of provider198 and environment yield wind14/strength20.
-// Shared PDB header retained for identity; native STLport list size4 vs donor12 shifts wind/counters -0x1c.
-#ifdef _MSC_VER
+// A member of the shared retail class since 2026-12-23 (slot 7 of vftable 0x012A394C; Ego_r.pdb and FableWin.pdb); `this` is the CEngineComponent
+// subobject (+4). Was a local class SimulationManagerNative.
+#define FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
+#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
 #include "engine/CEngineSimulationManager.h"
-#endif
 #include "engine/C3DVector.h"
 
 // NF46 (round 7): the 0x01436E8C global is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
@@ -20,16 +22,7 @@
 #include "engine/CIDrawEnvironment.h"
 namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
 
-struct SimulationManagerNative {
-    unsigned char _pad[0x104c];                     // vptr at +0x00
-    C3DVector     WindVector;                      // +0x1050
-    unsigned char _pad105c[0xc];
-    unsigned long FullUpdateOnlyStepsPending;
-    unsigned long AlwaysUpdateStepsPending;              // +0x1070
-    virtual void WorldFrameUpdate(bool full);
-};
-
-void SimulationManagerNative::WorldFrameUpdate(bool full)
+void CEngineSimulationManager::WorldFrameUpdate(bool full)
 {
     C3DVector direction = NEngineInternal::GPEngineWorldMap->PeekGameWorld()->DrawGetEnvironment()->PeekInterpolatedParams().ThemeWindDirection;
     WindVector = direction * NEngineInternal::GPEngineWorldMap->PeekGameWorld()->DrawGetEnvironment()->PeekInterpolatedParams().ThemeWindSpeed;

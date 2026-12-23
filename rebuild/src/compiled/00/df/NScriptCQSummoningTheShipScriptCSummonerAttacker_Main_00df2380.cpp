@@ -47,13 +47,12 @@ namespace NScript {
 using NScript::CIsThingAlive;
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
-    virtual void h001() const;
-    virtual void SummonerLightningOrbAttackTarget(const CScriptThing& target);   // slot 2 (+0x8)
-    virtual void h003() const; virtual void h004() const; virtual void h005() const; virtual void h006() const; virtual void h007() const; virtual void h008() const; virtual void h009() const; virtual void h010() const;
-    virtual void h011() const; virtual void h012() const; virtual void h013() const; virtual void h014() const; virtual void h015() const; virtual void h016() const; virtual void h017() const; virtual void h018() const;
-    virtual void h019() const; virtual void h020() const; virtual void h021() const; virtual void h022() const; virtual void h023() const; virtual void h024() const; virtual void h025() const;
-    virtual bool IsPerformingScriptTask() const;   // slot 26 (+0x68)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
     void* PImpData;                                     // +0x08
     void* PImpInfo;                                     // +0x0c
     FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase() : PImpData(0), PImpInfo(0) { }

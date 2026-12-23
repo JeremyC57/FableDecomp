@@ -21,6 +21,10 @@
 //   (InitFlags +0x60). InitialiseTextures 0x00B5BF10 now binds the private PDB spelling, and the last call 0x00B5BBC0 is Ego_r.pdb
 //   0x00A0DD80 / FableWin.pdb 0x02D1C070 ?SetDefaultParams@CEngineScreenEffectRadialBlurRenderer@@QAEXXZ (its body stores the
 //   CurrentParameters defaults; was the unproven ResetParameters).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+#define FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+#endif
 #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING

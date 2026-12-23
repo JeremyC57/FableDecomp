@@ -66,7 +66,7 @@ typedef long ECrime;
 typedef long ECutsceneBehaviour;
 typedef long EDoorTriggerType;
 typedef long EGameAction;
-typedef long EHeroAbility;
+enum EHeroAbility;
 typedef long EHeroTitle;
 typedef long EHeroTrainableStatType;
 typedef long EMiniGameType;
@@ -77,12 +77,12 @@ typedef long EOpinionAttitudeType;
 typedef long EOpinionDeedType;
 typedef long EOpinionPostDeedType;
 typedef long EOpinionReactionType;
-typedef long EScriptAIPriority;
+enum EScriptAIPriority;
 typedef long EScriptVillageAttitude;
 typedef long EScriptingStateGroups;
 typedef long ESex;
 typedef long ETargetingType;
-typedef long ETextGroupSelectionMethod;
+enum ETextGroupSelectionMethod;
 typedef long ETutorialCategory;
 namespace NEntityEvents {typedef long EEventType;}
 struct GameCalls {virtual ~GameCalls();
@@ -939,16 +939,18 @@ class CCharString { public:
 struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+#include "engine/fable_slot_types.h"
+class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+   // vtable 0x0127094C
  CCountedPointerWords PImp;
  CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
  virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
  bool IsValid() const;                                // 0x00CD23B9
  void Release();                                    // 0x00CD2770
- void PlayAnimation(const CCharString& anim, bool waitForFinish, bool stayOnLastFrame, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 18, 0x007E73D0
- void PlayLoopingAnimation(const CCharString& anim, long loops, bool waitForFinish, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 20, 0x007E73F0
  void MoveToPosition(const C3DVector& pos, float speed, long moveType, bool a, bool b);   // 0x007E72F0
- bool IsPerformingScriptTask() const;               // 0x007E7450
 };
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
@@ -996,7 +998,7 @@ void NScript::CQ_TraderConflictGoodScript::CTC_BanditHostageKeeper::Main()
  CScriptGameResourceObjectScriptedThingBase handle;
  if (handle.IsValid())
   handle.Release();
- while (!Game->StartScriptingEntity(Me, handle, 2)) {
+ while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)2)) {
   Game->NewScriptFrame();
   if (IsActiveThreadTerminating()) return;
  }

@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINERESOURCEMANAGER
+#define FABLE_RETAIL_CENGINERESOURCEMANAGER
+#endif
+#endif
 #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_EXTERNALTEXTURES
 class CXboxBufferMemoryPool;
 #endif
@@ -65,7 +74,21 @@ enum EMeshBankNo;                                            // MS forward enum 
 #endif
 class CEngineInit;
 class CEngineMemoryInit;
+#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
+#endif
 class CEngineResourceManager : public CEngineComponent, public CAsyncLoadingProcessCallback {
+#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+public:
+    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2
+    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4
+    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7
+private:
+    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11
+    virtual bool OnRestoreDefaultPoolResources();                                                                            // slot 12
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
     void ChangeScene();
@@ -249,7 +272,9 @@ private:
     // NF172 opt-in (row 0x00B3AFF0, vtable 0x012A1B3C slot 12): Ego_r.pdb 0x009D9640 / FableWin.pdb 0x02DD2A20
     // ?OnRestoreDefaultPoolResources@CEngineResourceManager@@EAE_NXZ (private override of CEngineComponent::OnRestoreDefaultPoolResources),
     // `add ecx,3190h ; jmp 0x00F36D30` = the scratch manager's EndShutdown. Declaration only.
+#ifndef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
     virtual bool OnRestoreDefaultPoolResources();                        // 0x00B3AFF0
+#endif
 #endif
     void BuildAlphaStippleTexture(long,CArray<unsigned char>&);
 #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_STIPPLE

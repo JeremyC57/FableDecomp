@@ -1,0 +1,23 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14085 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 7 landed candidate objects
+orphan check: preprocessor cache 4 hits, 3 preprocessed, 4 hits repeated in full, 0 differ
+orphan check: symbol cache 7 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?ApplyDisplacement@CEngineScreenEffectDisplacementRenderer_Render@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineSimulationManager_dtor@@YIXPAVCEngineSimulationManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineSimulationManager_scalar_deleting_destructor@@YIPAXPAVCEngineSimulationManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeTextureColourDepth@CFrontendGameComponent_00495610@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameEnd@SimulationListsNative@@QAEXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameStart@CEngineOcclusionManager_FrameStart@@QAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameStart@CEnginePrimitiveOcclusionManager_Methods@@QAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitGraphics_00b3b870@CFrontendGameComponent_00495610@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CEngineScreenEffectDisplacementRenderer_Render@@QAEXABVCEngineComponentRenderParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSunFlare@CEngineSkyRenderer_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Render@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WorldFrameUpdate@SimulationManagerNative@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CHandleMapVector@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@COccluderVector@@QAEXKABUSOccluderBehaviour@@@Z: 0 landed objects define or reference it, 0 not cleared

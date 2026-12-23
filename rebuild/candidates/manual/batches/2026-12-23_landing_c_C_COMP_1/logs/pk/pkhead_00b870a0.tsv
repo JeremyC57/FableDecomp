@@ -1,0 +1,12 @@
+# leaf ??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetGPUScratchBufferTextureManager@CEngineResourceManager@@QAEAAVCGPUScratchBufferTextureManager@@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	??1CSurface@@UAE@XZ
+EQ	EQ	0041c9c0	c	pickany	36	36	n	y	??_GCSurface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	35	-	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	c	pickany	55	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+EQ	EQ	004979a0	c	pickany	39	39	n	n	??1CRenderTarget@@UAE@XZ
+EQ	EQ	00b89050	c	pickany	30	30	n	y	??_GCEngineScreenEffectDisplacementRenderer@@UAEPAXI@Z

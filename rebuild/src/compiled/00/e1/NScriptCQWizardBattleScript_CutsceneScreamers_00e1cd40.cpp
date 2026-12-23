@@ -1,5 +1,5 @@
 // CQ_WizardBattleScript::CutsceneScreamers() -- takes the hero under scripted control, casts him as "Hero" and plays CS_HOOK_COAST_SCREAMERS inside a paused movie sequence; the first time through it also kicks off the Q_WizardBattle quest start screen
-// Leaf: CutsceneScreamers
+// Leaf: ?CutsceneScreamers@CQ_WizardBattleScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E1CD40, 653 bytes, plain `ret`.
 // Callees: CBaseObject ctor / operator= / dtor 0x0099A380 / 0x0099A3B0 / 0x0099A430, CCharString 0x0099EBF0 / 0x0099EAE0,
 //   CRT malloc 0x00BFEA0E / free 0x00BFEA14, operator delete 0x00BFE9BC, the cast map's operator[] 0x00CD3D2E, _M_erase
@@ -38,10 +38,15 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 
 };
 
 struct CScriptThingImp;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
     CCountedPointer<CScriptThingImp> PImp;              // +0x08
     CScriptGameResourceObjectScriptedThingBase() {}
     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 
 struct CMovieImpPointer {

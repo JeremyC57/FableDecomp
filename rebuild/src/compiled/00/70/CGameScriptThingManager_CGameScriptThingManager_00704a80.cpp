@@ -1,5 +1,5 @@
 // CGameScriptThingManager::CGameScriptThingManager() -- an empty script-thing list and the shared null script thing, whose implementation is a fresh empty CGameScriptThing of the current world
-// Leaf: ??0CGameScriptThingManager
+// Leaf: ??0CGameScriptThingManager@@QAE@XZ
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00704A80, 175 bytes.
@@ -77,10 +77,15 @@ struct CCountedPointerWords {                      // {Data, Info}
     void* Info;
     CCountedPointerWords() : Data(0), Info(0) { }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                 // vtable 0x01238C8C, 12 bytes
     CCountedPointerWords PImp;                     // +0x04
     CScriptThing() : CBaseClass(), PImp() { }
     void SetImp(CCountedPointer imp);              // 0x007046D0
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 
 struct SScriptThingInfoNode {                      // list<CGameScriptThingManager::CScriptThingInfo> node: 0x18 bytes

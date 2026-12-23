@@ -1,0 +1,9 @@
+00b3aad0.obj ??_7CEnginePrimitiveAttachmentManager@@6BCBaseClassNonCopyable@@@ retail 012a1ab0 slots 1 OK notes 0
+  BOUND 012a1ab0 from the landed bindings; stored by the instruction at 00b39f43, 00b39f7d, 00b3adcd
+  BASE CBaseClassNonCopyable@@ at offset 0 by the type descriptor
+  0 OK 00b3adc0 ??_ECEnginePrimitiveAttachmentManager@@UAEPAXI@Z ??_G by name
+00b3aad0.obj ??_7CEnginePrimitiveAttachmentManager@@6BCEngineComponent@@@ retail 012a1a78 slots 13 OK notes 0
+  BOUND 012a1a78 from the landed bindings; stored by the instruction at 00b39f49, 00b39f83, 00b3add3
+  BASE CEngineComponent@@ at offset 4 by the type descriptor
+  0 OK 00b3aad0 ??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,5 +1,5 @@
 // CEngineSimulationManager::~CEngineSimulationManager() -- store both vtables, clear and free the three simulation-info lists in reverse order, then the CEngineComponent base destructor and the CBase destructor (tail jump)
-// Leaf: ??1CEngineSimulationManager
+// Leaf: ??1CEngineSimulationManager@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B81CF0, length 112 bytes.
 // Label correction: catalogued as CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip (propagated); the only caller
 // is the scalar deleting destructor @ 0x00B83FA0, slot 0 of CEngineSimulationManager's vtable 0x012A3984 (stored at +0;
@@ -14,15 +14,33 @@
 // first base's as the tail jump.
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
 };
 class CEngineComponent { public:                          // 0x0c bytes
-    virtual void v01();
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void* m_pOwner;
     long  m_8;
-    virtual ~CEngineComponent();                           // 0x00B59730
+    
 };
 
 class CEnginePrimitiveSimulationInfo;
@@ -44,8 +62,13 @@ class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineCom
     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > FullUpdateOnlySimulationInfoList;   // +0x10
     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > AlwaysUpdateSimulationInfoList;     // +0x14
     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > PausedSimulationInfoList;           // +0x18
-    virtual void v01();
-    ~CEngineSimulationManager();
+    virtual ~CEngineSimulationManager();
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual unsigned long PeekSceneFilterFlags() const;
+    
 };
 
 CEngineSimulationManager::~CEngineSimulationManager()

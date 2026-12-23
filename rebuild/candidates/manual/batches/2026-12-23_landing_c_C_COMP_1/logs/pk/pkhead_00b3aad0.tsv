@@ -1,0 +1,5 @@
+# leaf ??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@USAttachedPrimitiveNode@@@std@@QAEXPAUSAttachedPrimitiveNode@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CAttachedPrimitiveList@@QAE@XZ
+EQ	EQ	00b39f70	b,c	strong	62	62	n	n	??1CEnginePrimitiveAttachmentManager@@UAE@XZ
+EQ	EQ	00b3adc0	b,c	pickany	83	83	n	y	??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z

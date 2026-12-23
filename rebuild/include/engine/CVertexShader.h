@@ -54,7 +54,9 @@ public:
         if (Data)
             Data->Release();
     }
+#ifndef FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE   // retail's slot 1 is CShaderBase's 0x00987CF0; the override exists in the debug PDB only
     virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ
+#endif
     IDirect3DVertexShader9* GetD3DVertexShader() const;                  // ?GetD3DVertexShader@CVertexShader@@QBEPAUIDirect3DVertexShader9@@XZ
 private:
     virtual unsigned long CountReferences();                             // slot 2  0x009BE210 ?CountReferences@CVertexShader@@EAEKXZ

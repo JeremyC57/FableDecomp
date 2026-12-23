@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
+#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONMANAGER_H
 #define FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONMANAGER_H
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
@@ -14,7 +23,16 @@
 #include "engine/C3DVector.h"
 #endif
 class CEngineInit;
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
+class CEngineComponentParams;
+#endif
 class CEnginePrimitiveOcclusionManager : public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
+public:
+    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B2F7C0
+    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 0x00B2F730
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
     void StartNewScene();
@@ -49,7 +67,9 @@ private:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x00B2F730: ?FrameEnd@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
     virtual void FrameEnd(const class CEngineComponentParams&);
+#endif
 private:
 #endif
 };

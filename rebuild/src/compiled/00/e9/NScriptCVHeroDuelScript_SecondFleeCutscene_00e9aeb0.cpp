@@ -48,6 +48,7 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 
 };
 
 struct CScriptThingImp;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
     CCountedPointer<CScriptThingImp> PImp;              // +0x08
     CScriptGameResourceObjectScriptedThingBase() {}
@@ -55,6 +56,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 
 struct CMovieImpPointer {

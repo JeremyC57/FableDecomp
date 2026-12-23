@@ -81,10 +81,15 @@ struct CCountedPointer_CScriptThing {              // CScriptThing::PImp
     CCPPointerInfo*  Info;                         // +4
     CCountedPointer_CScriptThing() : Data(0), Info(0) { }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
     CCountedPointer_CScriptThing PImp;             // +0x04
     CScriptThing() { }
     virtual ~CScriptThing();
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 namespace NScript {
 class CV_MazeResearchScript : public CQuestScriptObject {
@@ -93,8 +98,13 @@ public:   // vtable 0x012EE444
     bool BookRead;                                 // +0x49
     CScriptThing Sword;                            // +0x4c
     CRetailMap<0x18> cs_flags;                     // +0x58
-    virtual void v00();
+    
     CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_MazeResearchScript;

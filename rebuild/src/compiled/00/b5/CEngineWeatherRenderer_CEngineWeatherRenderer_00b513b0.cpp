@@ -1,5 +1,5 @@
 // CEngineWeatherRenderer::~CEngineWeatherRenderer() -- weather renderer destructor (empty user body): destroys the weather settings, the eight rain / snow / mist shaders, the mist and rain index buffers and the three vertex buffers in reverse declaration order, then ~CEngineComponent
-// Leaf: ??1CEngineWeatherRenderer
+// Leaf: ??1CEngineWeatherRenderer@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B513B0, 443 bytes, thiscall, tail jump to CEngineComponent::~CEngineComponent 0x00B59730.
 // Identity (proven): stores vtable 0x012A2434 first (RTTI .?AVCEngineWeatherRenderer@@ : CEngineComponent); its sole caller
 //   0x00B56693 is the scalar deleting destructor 0x00B56690 (slot 0 of that vtable); Ego_r.pdb ??1CEngineWeatherRenderer@@UAE@XZ.
@@ -16,11 +16,17 @@
 //   restated over CEngineComponent (Ego_r.pdb 0xc: GlobalPointerAddress, RenderEnabled, KeepAlive) with the real member classes;
 //   engine/CEngineComponent.h is the flattened form too (Header debt in NOTES.md). CEngineWeatherSettings (0x558, Ego_r.pdb) and
 //   the trailing settings members after MistVolumeTexture take no part in the destructor and stay opaque.
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #include <stddef.h>
 #include "engine/CBaseClassNonCopyable.h"            // CBaseClass() 0x0099A2D0 / ~CBaseClass 0x0099A2E0, ~CBaseClassNonCopyable 0x0099A300
 // Layout: engine/CVertexShader.h, engine/CIndexBuffer.h, engine/CVertexBufferWin32.h and engine/CMovableResource.h flatten the base
 //   chains (no CShaderBase / CMovableResource / CVertexBufferBase bases, no inline destructors), so the shader and buffer members are
 //   restated here with their RTTI chains and the inline destructors retail expands (the landed 0x00BBA480 / 0x00B52250 models).
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CVertexShaderData { public:                          // Ego_r.pdb, 0x14: ReferenceCount +0x10
     virtual ~CVertexShaderData();                          // slot 0 (private in Ego_r: ??1CVertexShaderData@@EAE@XZ)
     void*       VertexDeclaration;                         // IDirect3DVertexDeclaration9*
@@ -39,15 +45,29 @@ class CPixelShaderData { public:                           // Ego_r.pdb, 0x14: R
 };
 class CShaderBase { public:                                // vtable 0x0129A030
     virtual ~CShaderBase() { }
+protected:
+    virtual CCharString GetDebugName() const;
+private:
+    virtual unsigned long CountReferences() = 0;
+public:
+
 };
 class CVertexShader : public CShaderBase { public:         // vtable 0x0129B3D0, 8 bytes
     CVertexShader();                                       // 0x00A62FB0
     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+private:
+    virtual unsigned long CountReferences();
+public:
+
     CVertexShaderData* Data;                               // +0x04
 };
 class CPixelShader : public CShaderBase { public:          // vtable 0x0129A054, 8 bytes
     CPixelShader();                                        // 0x00A5EC00
     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+private:
+    virtual unsigned long CountReferences();
+public:
+
     CPixelShaderData* Data;                                // +0x04
 };
 struct IDirect3DVertexBuffer9;
@@ -56,7 +76,12 @@ class CVertexCompressionParams { public:
     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
 };
-class CVertexBufferBase : public CBaseClassNonCopyable { public:   // 0x34 bytes, implicit destructor (no vtable store)
+class CVertexBufferBase : public CBaseClassNonCopyable {
+    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long) = 0;
+    virtual void DoUnlock() = 0;
+    virtual bool DoIsBusy() const = 0;
+    virtual unsigned long DoSizeof() const = 0;
+ public:   // 0x34 bytes, implicit destructor (no vtable store)
     IDirect3DVertexBuffer9*  PVertexBuffer;                // +0x04
     unsigned long            Length;                       // +0x08
     long                     Type;                         // +0x0c EVertexType
@@ -66,14 +91,27 @@ class CVertexBufferBase : public CBaseClassNonCopyable { public:   // 0x34 bytes
 class CVertexBufferWin32 : public CVertexBufferBase { public:      // vtable 0x0129BA20
     CVertexBufferWin32();
     virtual ~CVertexBufferWin32() { Uninitialise(); }
+private:
+    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
+    virtual void DoUnlock();
+    virtual bool DoIsBusy() const;
+    virtual unsigned long DoSizeof() const;
+public:
+
     void Uninitialise();                                   // 0x00A63200 (?Uninitialise@CVertexBufferWin32@@QAEXXZ)
 };
 class CMovableResource { public:                           // vtable 0x0129B860 (only FableWin has an out-of-line ??1)
     virtual ~CMovableResource() { }
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+
 };
 class CIndexBuffer : public CMovableResource { public:     // vtable 0x0129EF2C, 0x14 bytes
     CIndexBuffer();                                        // 0x00AC1EC0
     virtual ~CIndexBuffer() { Uninitialise(); }
+    virtual void RelocateData(long, void*, void*, long);
+
     void Uninitialise();                                   // 0x00AC1EE0 (?Uninitialise@CIndexBuffer@@QAEXXZ)
     IDirect3DIndexBuffer9* PD3DIndexBuffer;                // +0x04
     unsigned long          ByteLength;                     // +0x08
@@ -83,7 +121,20 @@ class CIndexBuffer : public CMovableResource { public:     // vtable 0x0129EF2C,
 class CEngineComponentParams;
 class CEngineComponent { public:                           // Ego_r.pdb 0xc; no RTTI base
     CEngineComponent();                                    // 0x00B59710
-    virtual ~CEngineComponent();                           // slot 0, 0x00B59730 (??1CEngineComponent@@UAE@XZ)
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void** GlobalPointerAddress;                           // +0x04
     bool   RenderEnabled;                                  // +0x08
     unsigned char KeepAlive;                               // +0x09
@@ -97,7 +148,12 @@ class CVolumeTexture;
 class CEngineWeatherRenderer : public CEngineComponent { public:   // vtable 0x012A2434, 0x1328 bytes
     CEngineWeatherRenderer();                              // 0x00B52250 (landed)
     virtual ~CEngineWeatherRenderer();
-    virtual void FrameStart(const CEngineComponentParams&);          // slot 1 0x00B53F60
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const;
+    
     CVertexBufferWin32     RainVertexBuffer;                         // +0x0c
     CIndexBuffer           RainIndexBuffer;                          // +0x40
     CVertexBufferWin32     SnowVertexBuffer;                         // +0x54

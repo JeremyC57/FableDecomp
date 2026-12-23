@@ -1,0 +1,15 @@
+??0C2DVector@@QAE@XZ
+??0C3DVector@@QAE@XZ
+??1CPixelShader@@UAE@XZ
+??1CShaderBase@@UAE@XZ
+??1CVertexShader@@UAE@XZ
+??4CVertexShader@@QAEABV0@ABV0@@Z
+?AddReference@CPixelShaderData@@AAEXXZ
+?AddReference@CVertexShaderData@@AAEXXZ
+?CountReferences@CPixelShaderData@@ABEKXZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+?GetPShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@XZ
+?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+?Release@CPixelShaderData@@AAEXXZ
+?Release@CVertexShaderData@@AAEXXZ

@@ -36,12 +36,17 @@ struct SCountedImp {
     SCountedImp() : Data(0), Info(0) { }
 };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_HIGHEST = 4 };
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
     SCountedImp PImp;                              // +0x08
     CScriptGameResourceObjectScriptedThingBase() { }
     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
     bool IsValid() const;                            // 0x00CD23B9
     void Release();                                // 0x00CD2770
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

@@ -1,0 +1,17 @@
+00d9e930.obj ??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@ retail 012d6d0c slots 1 BAD notes 0
+  BOUND 012d6d0c from the landed bindings; stored by the instruction at 00d9e95a
+  0 BAD 00d9feb0 ?v00@CBriarRose@CQ_MinionCampScript@NScript@@UAEXXZ want ??_GCBriarRose@CQ_MinionCampScript@NScript@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00da0ef0 is a manifest function start
+00d9e930.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 1 BAD notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 BAD 00cdebf0 ?v00@CEntityScriptBase@@UAEXXZ want ??_GCEntityScriptBase@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00d9e930.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 3 BAD notes 1
+  0 BAD 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (81; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  2 BAD 007e72d0 ?v00@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ want ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  RETAIL_LONGER next dword 007e72e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 3 emitted (our table is short)
+00d9e930.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

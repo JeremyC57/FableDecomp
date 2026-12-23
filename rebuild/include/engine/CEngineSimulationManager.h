@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINESIMULATIONMANAGER
+#define FABLE_RETAIL_CENGINESIMULATIONMANAGER
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINESIMULATIONMANAGER_H
 #define FABLE_ENGINE_CENGINESIMULATIONMANAGER_H
 #ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER
@@ -19,7 +28,19 @@ class CEngineInit;
 #include "engine/CEnginePrimitiveSimulationInfo.h"
 class CEngineComponentParams;
 #endif
+#ifdef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
+class CEngineComponentParams;
+#endif
 class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
+public:
+    virtual ~CEngineSimulationManager();                                                                                     // slot 0
+    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7 of the CEngineComponent table 0x00B80790
+    virtual void PausedWorldFrameUpdate();                                                                                   // slot 8 of the CEngineComponent table 0x00B80840
+    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 of the CEngineComponent table 0x00B81820
+    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 of the CEngineComponent table 0x00B819E0
+private:
+#endif
 public:
     CEngineSimulationManager();                // 0x00B81BC0 ??0CEngineSimulationManager@@QAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;
@@ -28,7 +49,9 @@ public:
     // the three lists are retail STLport lists, one head-node pointer each; CPerlinNoise kept opaque) and the FrameStart override
     // ?FrameStart@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z (Ego_r / FableWin; a CEngineComponent virtual, so `this`
     // is the +4 subobject: retail reads the lists at [ecx+0Ch] = object +0x10). No layout change (sizeof stays 0x1078).
+#ifndef FABLE_RETAIL_VT_CENGINESIMULATIONMANAGER
     virtual void FrameStart(const CEngineComponentParams& params);
+#endif
 private:
     std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > FullUpdateOnlySimulationInfoList;   // +0x10
     std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > AlwaysUpdateSimulationInfoList;     // +0x14

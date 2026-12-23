@@ -1,3 +1,15 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
+#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
+#endif
+#ifndef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_MEMBERS
+#define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_MEMBERS
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINESCREENEFFECTGLOWRENDERER_H
 #define FABLE_ENGINE_CENGINESCREENEFFECTGLOWRENDERER_H
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
@@ -25,14 +37,30 @@ class CEngineInit;
 #include "engine/CPixelShader.h"
 #include "engine/CTVertexColTex1.h"
 class CTexture;
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+class CCharString;
+class CEngineComponentRenderParams;
+class CEngineVideoOptionsDef;
+#endif
 class CEngineScreenEffectGlowRenderer : public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+public:
+    virtual ~CEngineScreenEffectGlowRenderer();                                                                              // slot 0 0x00B61A20
+    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B619B0
+    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B619F0
+    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 0x00B5EC60
+    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);                                                            // slot 13 0x00B5EE00
+private:
+#endif
 public:
     CEngineScreenEffectGlowRenderer(const CEngineInit&); // 0x00B5F090 ??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z
     virtual unsigned long PeekSceneFilterFlags() const;
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETEFFECTQUALITY
     // NF57 opt-in (q10422, row 0x00B5EE00): Ego_r.pdb 0x00A118D0 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectGlowRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
     // retail vtable 0x012A27CC slot 13, the first slot after CEngineComponent's thirteen (0x00B5EE00). No layout change.
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
     virtual bool SetEffectQuality(const class CEngineVideoOptionsDef& options);
+#endif
 #endif
 private:
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_APPLYGLOW
@@ -83,7 +111,9 @@ private:
     // its base CEngineComponent chain declares at the same slot (no new slot).
     // 0x00B5EC60 vtable 0x012A27CC slot 11: ?OnReleaseDefaultPoolResources@CEngineScreenEffectGlowRenderer@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
     virtual void OnReleaseDefaultPoolResources();                     // 0x00B5EC60
+#endif
 private:
 #endif
 };

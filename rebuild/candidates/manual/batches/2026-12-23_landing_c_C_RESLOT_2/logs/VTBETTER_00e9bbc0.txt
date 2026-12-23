@@ -1,0 +1,4 @@
+  CURED ??_7CScriptGameResourceObjectBase@@6B@ 0126008c
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+  STOP STILL_WRONG ??_7CScriptGameResourceObjectMovieBase@@6B@, not word for word HEAD's: ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+VTBETTER 00e9bbc0 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 2, gone 0, stopping 1

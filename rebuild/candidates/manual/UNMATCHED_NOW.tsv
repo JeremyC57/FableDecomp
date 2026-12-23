@@ -82,7 +82,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00ae2e20	CParticleProgram::OptimiseSpringOrder	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1389v1293)	original	1296			
 00b1bc80	NParticleEngine::CPSCDecalRenderer::GetComponentCost	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	288			
 00b22f30	NParticleEngine::GFInterpolateArray	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	400			
-00b2f760	CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	96			
 00b84b20	RadixSort_CountingPass_b84b20	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	480			
 00bd2360	CEnginePrimitiveManagerAnimatedMeshesBase::CEnginePrimitiveManagerAnimatedMeshesBase::PreloadPrimitive	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 1159 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: emitted copy differs; reserved (CODEX30): Codex hold EXACT_PRIMARY__PICKANY_HOLD)	original	1168			
 00be37e0	CLandscapeTesselatorBase::TesselateEdgeGeneric	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	304			callee-saved / scratch register choice: a use-weight tie (esi > edi > ebx > ebp preference); moves one use between expre

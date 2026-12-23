@@ -1,5 +1,5 @@
 // CQ_OrchardFarmRaidScript::DoMultiplierCutscene() -- takes the hero into a paused movie sequence and plays the Whisper intro cut-scene that fits where he is (Greatwood Lake, the GWL marker or the lake path) and which side he took, then shows the combat-multiplier tutorial once
-// Leaf: DoMultiplierCutscene
+// Leaf: ?DoMultiplierCutscene@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DD1AF0, 959 bytes, plain `ret`.
 // Callees: as CutsceneScreamers 0x00E1CD40 (handle / cast map / movie / RunCutsceneMacro 0x00CBFB7D) plus
 //   IsDistanceBetweenThingsUnder 0x00CBE2FF (__fastcall), ~CScriptThing 0x004AA840, the movie handle's implicit destructor
@@ -39,10 +39,15 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 
 };
 
 struct CScriptThingImp;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
     CCountedPointer<CScriptThingImp> PImp;              // +0x08
     CScriptGameResourceObjectScriptedThingBase() {}
     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 
 struct CMovieImpPointer {

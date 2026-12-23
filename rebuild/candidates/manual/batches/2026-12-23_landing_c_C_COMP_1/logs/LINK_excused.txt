@@ -1,0 +1,3 @@
+moved (first pick-any copy; its unit defined the symbol at HEAD) ??1CPixelShader@@UAE@XZ	+00b5c050
+moved (first pick-any copy; its unit defined the symbol at HEAD) ??1CShaderBase@@UAE@XZ	+00b5c050
+moved (first pick-any copy; its unit defined the symbol at HEAD) ??1CVertexShader@@UAE@XZ	+00b5c050

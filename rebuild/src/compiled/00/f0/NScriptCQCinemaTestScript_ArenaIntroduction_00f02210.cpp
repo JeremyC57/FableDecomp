@@ -1,3 +1,4 @@
+// Leaf: ?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ
 // CQ_CinemaTestScript::ArenaIntroduction() -- take the hero under scripted control (priority 4), cast him as "Hero" and play the ARENA_HOH_INTRO cut-scene in a movie sequence
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Layout: only Game (+0x40, right after the 0x40-byte retail CScriptBase) is touched; no rebuild/include/engine header exists for the class.
@@ -30,9 +31,14 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0
     virtual ~CScriptGameResourceObjectBase() {}
 };
 struct CScriptThingImp;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
     CCountedPointer<CScriptThingImp> PImp;
     void Release();                                    // 0x00CD2770
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 struct CMovieImpPointer {
     void* Data;

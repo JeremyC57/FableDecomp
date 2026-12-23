@@ -1,3 +1,15 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER
+#define FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER
+#endif
+#ifndef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_MEMBERS
+#define FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_MEMBERS
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINESCREENEFFECTRADIALBLURRENDERER_H
 #define FABLE_ENGINE_CENGINESCREENEFFECTRADIALBLURRENDERER_H
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER
@@ -28,7 +40,21 @@ class CEngineInit;
 #include "engine/C2DVector.h"
 #include "engine/C3DVector.h"
 class CTexture;
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+class CCharString;
+class CEngineComponentRenderParams;
+class CEngineVideoOptionsDef;
+#endif
 class CEngineScreenEffectRadialBlurRenderer : public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
+public:
+    virtual ~CEngineScreenEffectRadialBlurRenderer();                                                                        // slot 0 0x00B5EB00
+    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B5EA30
+    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B5EAD0
+    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 0x00B5BD00
+    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);                                                            // slot 13 0x00B5BFD0
+private:
+#endif
 public:
     class CParameters {                                      // 0x28 bytes (Ego_r.pdb)
     public:
@@ -53,13 +79,17 @@ public:
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_SETEFFECTQUALITY
     // NF57 opt-in (row 0x00B5BFD0): Ego_r.pdb 0x00A0E040 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectRadialBlurRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
     // retail vtable 0x012A2658 slot 13, the first slot after CEngineComponent's thirteen. No layout change.
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
     virtual bool SetEffectQuality(const class CEngineVideoOptionsDef& options);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_RENDER
     // NF172 opt-in (row 0x00B5EA30): Ego_r.pdb / FableWin.pdb ?Render@CEngineScreenEffectRadialBlurRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
     // (the CEngineComponent::Render override) and the private helpers it calls, ?CaptureEnvironmentParameters@...@@AAEXXZ (0x00B5BD70) and
     // ?UpdateWorldPositionTracking@...@@AAE_NXZ (0x00B5C120). Declarations only.
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
     virtual void Render(const class CEngineComponentRenderParams& params);   // 0x00B5EA30
+#endif
 private:
     void CaptureEnvironmentParameters();                     // 0x00B5BD70
     bool UpdateWorldPositionTracking();                      // 0x00B5C120
@@ -107,7 +137,9 @@ private:
     // its base CEngineComponent chain declares at the same slot (no new slot).
     // 0x00B5BD00 vtable 0x012A2658 slot 11: ?OnReleaseDefaultPoolResources@CEngineScreenEffectRadialBlurRenderer@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
     virtual void OnReleaseDefaultPoolResources();                     // 0x00B5BD00
+#endif
 private:
 #endif
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTRADIALBLURRENDERER_GETCONSOLEENABLEFUNCTIONNAME_DECL
@@ -115,7 +147,9 @@ private:
     // ?GetConsoleEnableFunctionName@CEngineScreenEffectRadialBlurRenderer@@UAE?AVCCharString@@XZ, the CEngineComponent override the retail
     // RTTI vftable placement names at 0x00B5EAD0. Declaration only.
 public:
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTRADIALBLURRENDERER
     virtual CCharString GetConsoleEnableFunctionName();               // 0x00B5EAD0
+#endif
 private:
 #endif
 };

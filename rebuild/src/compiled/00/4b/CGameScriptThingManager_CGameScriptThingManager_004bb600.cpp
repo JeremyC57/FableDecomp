@@ -1,3 +1,4 @@
+// Leaf: ??1CGameScriptThingManager@@QAE@XZ
 // CGameScriptThingManager::~CGameScriptThingManager() -- destroy the CScriptThing member at +4 inline (its vtable, the counted block at +0xc released: destroy and delete at zero, both words cleared, CBaseClass::~CBaseClass), then the base: clear the manager (0x004BA810) and free the buffer at +0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004BB600, length 94 bytes.
 // Callees: the count block's destroy (slot +4 with the object at +8 in ecx), operator delete @ 0x00BFE9BC, CBaseClass::~CBaseClass @ 0x0099A2E0, the clear @ 0x004BA810 (on `this`;
@@ -36,9 +37,14 @@ struct CCountedPointer_004bb600 {                  // the thing and its count bl
         m_pCount = 0;
     }
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C
     CCountedPointer_004bb600 m_thing;              // +0x04
     virtual ~CScriptThing() {}
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 
 namespace std {

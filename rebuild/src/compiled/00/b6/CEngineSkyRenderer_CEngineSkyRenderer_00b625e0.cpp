@@ -25,6 +25,10 @@
 //   there at 0x00B2637B); L"Data\\Misc\\star_chart.tga" 0x012A29A4, L"Data\\Misc\\stars.dat" 0x012A297C.
 // Layout: shared headers only -- engine/CEngineInit.h (retail has no DebugString, InitFlags +0x60) and engine/CEnvironmentDef.h
 //   (FABLE_RETAIL_CENVIRONMENTDEF_PARENT: CloudSpeedMultiplier +0x118 .. CloudHeightOffset +0x128).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+#define FABLE_RETAIL_VT_CENGINESKYRENDERER
+#endif
 #define FABLE_RETAIL_CENGINESKYRENDERER
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CCHARSTRING

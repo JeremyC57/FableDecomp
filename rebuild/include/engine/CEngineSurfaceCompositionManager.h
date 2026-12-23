@@ -1,3 +1,15 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+#ifndef FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST
+#endif
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINESURFACECOMPOSITIONMANAGER_H
 #define FABLE_ENGINE_CENGINESURFACECOMPOSITIONMANAGER_H
 #ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
@@ -49,7 +61,18 @@ template <class T> class CArray;
 #include "engine/CGraphicDataBank.h"
 #endif
 class CEngineInit;
+#ifdef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+#endif
 class CEngineSurfaceCompositionManager : public CResourceBank, public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+public:
+    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 of the CEngineComponent table 0x00B2B820
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);                                                    // slot 3 of the CEngineComponent table 0x00B2AEE0
+    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 of the CEngineComponent table 0x00B2AD60
+private:
+#endif
 public:
     CEngineSurfaceCompositionManager();        // 0x00B2CB40 ??0CEngineSurfaceCompositionManager@@QAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;
@@ -136,7 +159,9 @@ private:
     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
     // row 0x00B2AD60: ?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
 public:
+#ifndef FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
     virtual void OnReleaseDefaultPoolResources();
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(114, sizeof(CEngineSurfaceCompositionManager) == 0x10dc);

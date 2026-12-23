@@ -1,5 +1,5 @@
 // CScriptGameResourceObjectScriptedThingBase::CScriptGameResourceObjectScriptedThingBase(const CScriptGameResourceObjectScriptedThingBase& other) -- copy constructor: CBaseObject copy, own vtable, add-ref copy of the PImp counted pointer
-// Leaf: ??0CScriptGameResourceObjectScriptedThingBase
+// Leaf: ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00905330, length 45 bytes.
 // Callees: CBaseObject::CBaseObject(const CBaseObject&) @ 0x0099A390 (stores the CBaseObject vtable
 // 0x0129A7D8 and clears the intelligent-pointer link at +4: a copied object starts unlinked).
@@ -32,9 +32,14 @@ struct CCountedPointer_ScriptedThingBase {            // CCountedPointer<CScript
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
     CCountedPointer_ScriptedThingBase PImp;           // +0x08 PImp_Data / +0x0c PImp_Info
-    virtual void v00();
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+
     CScriptGameResourceObjectScriptedThingBase(const CScriptGameResourceObjectScriptedThingBase& other);
 };
 

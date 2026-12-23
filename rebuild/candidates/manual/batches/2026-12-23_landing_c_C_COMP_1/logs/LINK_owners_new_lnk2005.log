@@ -1,0 +1,4 @@
+00b83d20.obj : error LNK2005: "public: virtual __thiscall CEngineSimulationManager::~CEngineSimulationManager(void)" (??1CEngineSimulationManager@@UAE@XZ) already defined in 00b81cf0.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CShaderBase::~CShaderBase(void)" (??1CShaderBase@@UAE@XZ) already defined in 00b5c050.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CVertexShader::~CVertexShader(void)" (??1CVertexShader@@UAE@XZ) already defined in 00b5c050.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CPixelShader::~CPixelShader(void)" (??1CPixelShader@@UAE@XZ) already defined in 00b5c050.obj

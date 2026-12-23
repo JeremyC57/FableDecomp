@@ -1,5 +1,5 @@
 // CEngineOcclusionManager::~CEngineOcclusionManager() -- release the flare-test vertex shader's data, then destroy the members in reverse: the occlusion-box pixel/vertex shaders, the unit-box index and vertex buffers, the flare-test shader, the flare vertex-buffer map (range destroy + free), the four handle/flare arrays (free only), then the CEngineComponent base
-// Leaf: ??1CEngineOcclusionManager
+// Leaf: ??1CEngineOcclusionManager@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B8DA80, length 352 bytes (with int3 padding; body 0x158).
@@ -16,9 +16,15 @@
 // Shape: the user destructor body is an inline shader Release() (null-tested release, then `Data = 0`); member destructors
 //   follow inline in reverse order; the map's destroy takes an empty allocator temporary in the top byte of the `push ecx`
 //   slot; POD arrays only free their storage; the base destructor is called (the frame word blocks the tail jump).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CBaseClassNonCopyable {
 public:
     protected:
@@ -39,9 +45,16 @@ struct CVertexShaderData {
 
 class CShaderBase { public:                               // vtable 0x0129A030
     virtual ~CShaderBase() { }
+protected:
+    virtual CCharString GetDebugName() const;
+private:
+    virtual unsigned long CountReferences() = 0;
+public:
+
 };
 class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
     CPixelShaderData* Data;                        // +0x04
+    
     FABLE_FORCEINLINE virtual ~CPixelShader()
     {
         CPixelShaderData* data = Data;
@@ -50,6 +63,10 @@ class CPixelShader : public CShaderBase { public:                // vtable 0x012
                 delete data;
         }
     }
+private:
+    virtual unsigned long CountReferences();
+public:
+
 };
 class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
     CVertexShaderData* Data;                       // +0x04
@@ -62,6 +79,7 @@ class CVertexShader : public CShaderBase { public:               // vtable 0x012
         }
         Data = 0;
     }
+    
     FABLE_FORCEINLINE virtual ~CVertexShader()
     {
         CVertexShaderData* data = Data;
@@ -70,17 +88,30 @@ class CVertexShader : public CShaderBase { public:               // vtable 0x012
                 delete data;
         }
     }
+private:
+    virtual unsigned long CountReferences();
+public:
+
 };
 
 class CVertexBufferWin32 : public CBaseClassNonCopyable { public:   // vtable 0x0129BA20, 0x34 bytes
     unsigned char _body[0x30];
     void Uninitialise();                           // 0x00A63200
     FABLE_FORCEINLINE virtual ~CVertexBufferWin32() { Uninitialise(); }
+private:
+    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
+    virtual void DoUnlock();
+    virtual bool DoIsBusy() const;
+    virtual unsigned long DoSizeof() const;
+public:
 };
 
 class CMovableResource { public:                          // vtable 0x0129B860
-    virtual void v00();
-    ~CMovableResource() { }                        // inline: the vtable store
+    virtual ~CMovableResource() { }
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+    
 };
 struct IDirect3DIndexBuffer9;
 class CIndexBuffer : public CMovableResource { public:           // vtable 0x0129EF2C, 0x14 bytes
@@ -89,7 +120,10 @@ class CIndexBuffer : public CMovableResource { public:           // vtable 0x012
     long                   PrimitiveType;          // +0x0c
     void*                  PAllocatedBuffer;       // +0x10
     void Uninitialise();                           // 0x00AC1EE0
+    
     FABLE_FORCEINLINE virtual ~CIndexBuffer() { Uninitialise(); }
+    virtual void RelocateData(long, void*, void*, long);
+
 };
 
 template <class T> struct CPODArray {              // CArray<T> / vector<T> of a trivial T, 12 bytes
@@ -117,9 +151,22 @@ template <class T> class CArray { public:                 // vector<T> of a non-
 #include "engine/CCountedPointer.h"
 
 class CEngineComponent { public:
-    virtual void v00();
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void** m_ppOwnerLink;                          // +0x04
-    virtual ~CEngineComponent();                           // 0x00B59730
+    
 };
 
 struct COccluderFlareEntry { unsigned long Handle; unsigned long Result; };
@@ -136,8 +183,11 @@ class CEngineOcclusionManager : public CEngineComponent { public:   // vtable 0x
     CIndexBuffer                     UnitBoxIB;                   // +0x2409c
     CVertexShader                    OcclusionBoxVShader;         // +0x240b0
     CPixelShader                     OcclusionBoxPixelShader;     // +0x240b8
-    virtual void v00();
-    ~CEngineOcclusionManager();
+    virtual ~CEngineOcclusionManager();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual unsigned long PeekSceneFilterFlags() const;
+    
 };
 
 CEngineOcclusionManager::~CEngineOcclusionManager()

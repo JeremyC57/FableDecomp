@@ -1,0 +1,9 @@
+# leaf ??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXPAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@U12@V?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00b3a760	a2,b	pickany	58	58	n	y	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+EQ	EQ	00b39f70	b,c	strong	62	62	n	n	??1CEnginePrimitiveAttachmentManager@@UAE@XZ
+EQ	EQ	00b3adc0	b,c	pickany	83	83	n	y	??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z
