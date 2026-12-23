@@ -27,6 +27,11 @@ public:
     CBankFileAsync();
 #endif
     virtual void Close();
+#ifdef FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
+    // Opt-in (kit C_SETNONCACHED_1): Ego_r.pdb 0x00B292A0 / FableWin.pdb 0x02FF6990 ?SetNonCached@CBankFileAsync@@QAEX_N@Z, retail 0x009D5230.
+    // The retail body is empty (`ret 4`): it ignores the flag. Declaration only.
+    void SetNonCached(bool non_cached);                                  // 0x009D5230
+#endif
 #ifdef FABLE_RETAIL_CBANKFILEASYNC_SETENABLEFAILUREHANDLING
     // b24c4 opt-in (row 0x00402510 GFMain): Ego_r.pdb ?SetEnableFailureHandling@CBankFileAsync@@SIX_N@Z, out of line
     // in retail (0x009D5240, `mov cl,[..] ; call`). Declaration only.

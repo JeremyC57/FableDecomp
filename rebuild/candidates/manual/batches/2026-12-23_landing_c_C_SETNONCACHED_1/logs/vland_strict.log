@@ -1,0 +1,19 @@
+addr       parity           behav  name
+009d5230   MATCH            PASS   SetNonCached
+00a42940   RELOCATION_MATCH PASS   PrepareDataForInclusion
+
+WINS: 2
+  009d5230 MATCH CBankFileAsync::?SetNonCached@CBankFileAsync@@QAEX_N@Z
+  00a42940 RELOCATION_MATCH CLipSyncDataBank::?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+addr       parity           behav  name
+00a24410   RELOCATION_MATCH PASS   PrepareDataForInclusion
+00b2cb40   RELOCATION_MATCH PASS   CEngineSurfaceCompositionManager
+
+WINS: 2
+  00a24410 RELOCATION_MATCH CMeshDataBank::?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+  00b2cb40 RELOCATION_MATCH CEngineSurfaceCompositionManager::??0CEngineSurfaceCompositionManager@@QAE@XZ
+addr       parity           behav  name
+00a42790   MATCH            PASS   GetDataFormatVersion
+
+WINS: 1
+  00a42790 MATCH CLipSyncDataBank::?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ

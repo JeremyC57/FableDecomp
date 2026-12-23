@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27030.cpp: 10 declarations added to the local model of CMeshDataBank, which has a shared header
+NOTE	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp: 12 declarations added to the local model of CEngineComponent, which has a shared header
+NOTE	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp: 2 declarations added to the local model of CEngineWorldMap, which has a shared header

@@ -1,10 +1,10 @@
 // CGraphicDataBank::Initialise(const CGraphicDataBankInit& init) -- set the bank's memory/frame-delay policy, derive the eleven per-texture-type pixel formats from the init block and create a 32x32 blank texture (full mip chain, cleared level 0) for every valid format
-// Leaf: Initialise
+// Leaf: ?Initialise@CGraphicDataBank@@QAEXABVCGraphicDataBankInit@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD4E0, length 341 bytes (`ret 4`).
 // Callees: CTexture::Initialise(const C2DExtentsI*, long, const CPixelFormat*, ulong, ESurfacePool, bool, bool) @ 0x009FA280,
 //   CTexture::GetSurfaceLevel(long) const @ 0x009F9E00 (CSurface by hidden pointer; labelled GetNoLevels), CSurface::Clear @ 0x009F40A0,
-//   CSurface::Uninitialise @ 0x009F2E20 (the temporary's inline destructor after its vtable store, 0x0122F84C), and an empty
-//   bank notification taking a bool @ 0x009D5230 (manifest "$E2"; descriptive name).
+//   CSurface::Uninitialise @ 0x009F2E20 (the temporary's inline destructor after its vtable store, 0x0122F84C), and
+//   CBankFileAsync::SetNonCached(bool) @ 0x009D5230 (its base class CBankFileAsync; the retail body is empty).
 // Layout: Ego_r.pdb names (CGraphicDataBankInit; CGraphicDataBank TextureSizeWarningMaxWidth .. BlankTextures) at the retail
 //   offsets, which sit 0x7C below the PDB (12-byte retail vectors in the bases): TextureSizeWarningMaxWidth +0x260,
 //   UnloadFrameDelay +0x268, FreezeGraphics +0x27C, PixelFormats +0x288, BlankTextures +0x2B4, Initialised +0x1F8; the
@@ -12,6 +12,9 @@
 // Name fix (NF98, round 8, q11274): 0x009F9E00 is CTexture::GetSurfaceLevel(long) const (Ego_r.pdb / FableWin.pdb
 //   ?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z; engine/CTexture.h), was a made-up non-const GetSurface: in-place respell of the
 //   local CTexture declaration and its call sites, as the landed self row 0x009F9E00 (NF93).
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
+#include "engine/CBankFileAsync.h"               // the bank's first base, 0x164 bytes in retail
 struct IDirect3DTexture9;
 struct IDirect3DSurface9;
 // Naming (NF160, 2026-11-20, q4297): CTexture::Initialise 0x009FA280 respelled in place on the row's existing CTexture declaration to
@@ -24,8 +27,7 @@ class CSurface { public:                               // vtable 0x0122F84C
     IDirect3DSurface9* PD3DSurface;             // +0x04
     unsigned long      AllocationSource;        // +0x08
     void*              PAllocatedMemory;        // +0x0c
-    virtual void v00();
-    ~CSurface() { Uninitialise(); }
+    virtual ~CSurface() { Uninitialise(); }     // slot 0
     void Uninitialise();                        // 0x009F2E20
     void Clear();                               // 0x009F40A0
 };
@@ -47,8 +49,8 @@ class CGraphicDataBankInit { public:
     unsigned long MaxGraphicWidth;              // +0x20
     unsigned long MaxGraphicHeight;             // +0x24
 };
-class CGraphicDataBank { public:
-    unsigned char _pad000[0x19c];
+class CGraphicDataBank : public CBankFileAsync { public:
+    unsigned char _pad164[0x38];
     unsigned long ResourceFrameDelay;           // +0x19C (resource bank base)
     unsigned char _pad1a0[0x58];
     bool          Initialised;                  // +0x1F8
@@ -64,7 +66,6 @@ class CGraphicDataBank { public:
     unsigned char _pad27d[0xb];
     CPixelFormat  PixelFormats[11];             // +0x288
     CTexture      BlankTextures[11];            // +0x2B4
-    void NotifyInitialised(bool initialised);   // 0x009D5230
     void Initialise(const CGraphicDataBankInit& init);
 };
 
@@ -100,6 +101,6 @@ void CGraphicDataBank::Initialise(const CGraphicDataBankInit& init)
         }
     }
     AvailableMemory = 0;
-    NotifyInitialised(true);
+    SetNonCached(true);
     Initialised = true;
 }

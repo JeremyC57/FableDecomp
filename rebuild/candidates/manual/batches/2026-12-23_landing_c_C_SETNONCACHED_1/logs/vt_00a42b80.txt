@@ -1,0 +1,3 @@
+00a42b80.obj ??_7CLipSyncDataBank@@6B@ retail 0129d3d4 slots 20 OK notes 0
+  0 OK 00a43fd0 ??_ECLipSyncDataBank@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

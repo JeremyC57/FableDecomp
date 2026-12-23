@@ -1,0 +1,9 @@
+00b423f0.obj ??_7CEngineWorldMap@@6B@ retail 012a1f50 slots 1 BAD notes 0
+  0 BAD 00b44440 ?v00@CEngineWorldMap@@UAEXXZ want ??_GCEngineWorldMap@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00b424d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 10, 1 emitted (our table is short)
+00b423f0.obj ??_7CStaticMapBankFile@@6B@ retail 012a1ee4 slots 1 BAD notes 0
+  0 BAD 00b43320 ?v00@CStaticMapBankFile@@UAEXXZ want ??_GCStaticMapBankFile@@UAEPAXI@Z
+  RETAIL_LONGER next dword 009d56c0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+GATE2 BAD

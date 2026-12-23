@@ -1,0 +1,4 @@
+includer	00b3ecc0	rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp	../src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp	carried
+includer	00b44440	rebuild/src/compiled/00/b4/CEngineWorldMap_scalardeletingdestructor_00b44440.cpp	../src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp	carried
+includer	00b43320	rebuild/src/compiled/00/b4/CStaticMapBankFile_scalardeletingdestructor_00b43320.cpp	../src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp	rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp	carried
+include_gate: 16 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 32 file(s)

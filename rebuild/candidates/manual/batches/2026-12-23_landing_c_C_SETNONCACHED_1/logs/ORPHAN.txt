@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14034 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 1312 landed candidate objects
+orphan check: preprocessor cache 903 hits, 456 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1312 hits (47 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBankFile_Retail@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineWorldMap@@QAE@ABUCEngineWorldMapSettings@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLipSyncDataBank_GetDataFormatVersion@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLipSyncDataBank_PrepareDataForInclusion@@YIXPAVCLipSyncDataBank@@HPAVCWorldMap@@JPAVCDataOutputStream@@HPAUCBankStateBlockRef@@HH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineWorldMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CStaticMapBankFile@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameEnd@CSurfaceCompositionFrameEnd@@QAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyInitialised@CGraphicDataBank@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareDataForInclusion@CMeshDataBank_Methods@@QAEXPAVCWorldMap@@JPAUCArrayStr@@JUCCountedPtr@@PAVCDataOutputStream@@3@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineWorldMap@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CStaticMapBankFile@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetIsStaticMap@CBankFile@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetIsStaticMap@CBankFile@N_009d5f80@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetIsStaticMap@CBankFileAsync@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetIsStaticMap@CBankFile_Retail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
