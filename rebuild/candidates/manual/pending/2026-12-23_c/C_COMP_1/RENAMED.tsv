@@ -1,0 +1,12 @@
+old_symbol	target
+?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ	00987cf0
+?LoadNewScene@CEngineSurfaceCompositionManager_Methods@@QAEDH@Z	00b2aee0
+?FrameStart@CEnginePrimitiveOcclusionManager_Methods@@QAEXABVCEngineComponentParams@@@Z	00b2f7c0
+?ChangeTextureColourDepth@CFrontendGameComponent_00495610@@QAEXJ@Z	00b3ec90
+?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z	00b662f0
+?WorldFrameUpdate@SimulationManagerNative@@UAEX_N@Z	00b80790
+?FrameEnd@SimulationListsNative@@QAEXPBX@Z	00b819e0
+?CEngineSimulationManager_scalar_deleting_destructor@@YIPAXPAVCEngineSimulationManager@@HI@Z	00b83fa0
+?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Methods@@QAEXXZ	00b88bc0
+?Render@CEngineScreenEffectDisplacementRenderer_Render@@QAEXABVCEngineComponentRenderParams@@@Z	00b88ed0
+?FrameStart@CEngineOcclusionManager_FrameStart@@QAEXABVCEngineComponentParams@@@Z	00b8dbe0

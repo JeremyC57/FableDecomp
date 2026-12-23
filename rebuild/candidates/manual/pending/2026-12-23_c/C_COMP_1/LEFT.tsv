@@ -1,0 +1,9 @@
+owner	target	X	P	reason
+00b5a0d0	-	-	-	released to account B, one kit with the constructor row 0x00B5A1D0 (see 0x00B5BB00)
+00b5bb00	-	-	-	released to account B, one kit with 0x00B5A1D0. thin row on 0x00B5A0D0. The constructor row 0x00B5A1D0 (account B) holds a pick-any copy of ~CEngineScreenEffectColourFilter, which 0x00B5A0D0 defines strongly (both PDBs: compgen=0): 0x00B5A1D0 has to declare it first. The object also gains a copy of ~CRenderTarget, strong in 0x004979A0 (account A)
+00b621a0	-	-	-	the row holds ~CIndexBuffer expanded and a pick-any copy of it, strong in its home 0x00B564E0. The home turns pick-any in C_COMP_2 (MAY list), this row comes with it
+00b66e70	-	-	-	thin row on 0x00B621A0, comes with it in C_COMP_2
+00b8b630	-	-	-	gains copies of CPixelShader::operator= (strong in 0x00987E50) and of the constructor of CEnginePrimitiveRenderUtil (strong in 0x00B8B5E0); the deleting destructor 0x00B8B600 is landed under another spelling. One unit of engine_billboard_generator.obj in C_BILLBOARD_1
+00b8c790	-	-	-	the same object as 0x00B8B630, C_BILLBOARD_1
+00b8c7a0	-	-	-	the same object as 0x00B8B630, C_BILLBOARD_1
+00b8c7c0	-	-	-	the same object as 0x00B8B630, C_BILLBOARD_1
