@@ -1,3 +1,4 @@
+// Leaf: ??0CChestDef@@QAE@XZ
 // CChestDef::CChestDef() -- base CSubDefClassBase(), this vtable, then the embedded CMember_0099e4b0 member at +0x30
 // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CChestDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3826, oracle length 26 bytes.
@@ -25,8 +26,15 @@ class CChestDef : public CSubDefClassBase { public:
     CChestDef();
 };
 
-CChestDef::CChestDef()
+inline CChestDef::CChestDef()
     : CSubDefClassBase()
     , m_member()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CChestDef(); }
+#pragma inline_depth()
 }

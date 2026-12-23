@@ -1,0 +1,7 @@
+006a5d90.obj ??_7?$CIntelligentPointer@VCThingPhysical@@@@6B@ retail 01244dcc slots 1 OK notes 0
+  0 OK 00526050 ??_E?$CIntelligentPointer@VCThingPhysical@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006a5d90.obj ??_7CTCParamsBase@@6B@ retail 0125c810 slots 1 OK notes 0
+  0 OK 0069eed0 ??_ECTCParamsBase@@UAEPAXI@Z ??_G bytes EQ (30)
+006a5d90.obj ??_7CTCParamsPhysicsBase@@6B@ retail 0125c818 slots 1 OK notes 0
+  0 OK 006a0730 ??_ECTCParamsPhysicsBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

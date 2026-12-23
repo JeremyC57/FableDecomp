@@ -1,0 +1,10 @@
+selection	2	2	same
+size	103	103	same
+value	0	0	same
+bytes	f29c362246ac901158203e1d9fcd7669c8f47585	f29c362246ac901158203e1d9fcd7669c8f47585	same
+relocs	4	4	same
+  reloc	+13	type 20	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
+  reloc	+29	type 20	_free
+  reloc	+3e	type 20	?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCCharString@@@2@@Z
+  reloc	+5c	type 20	_free
+IDENTICAL

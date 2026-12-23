@@ -1,0 +1,8 @@
+004e382c.obj ??_7CMazeBattleDef@@6B@ retail 01242c9c slots 26 BAD notes 1
+  0 BAD 004e38b2 ??_ECMazeBattleDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004e3842 __purecall want ?Transfer@CMazeBattleDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004e457e __purecall want ?Copy@CMazeBattleDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004e383e __purecall want ?GetSizeofClass@CMazeBattleDef@@UAEKXZ
+  25 BAD retail slot 01338c4c is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004e391d is a manifest function start
+GATE2 BAD

@@ -1,0 +1,11 @@
+selection	2	2	same
+size	77	77	same
+value	0	0	same
+bytes	fb25022fab3dd559914f47220fa686eaa22d7dca	fb25022fab3dd559914f47220fa686eaa22d7dca	same
+relocs	5	5	same
+  reloc	+d	type 20	_free
+  reloc	+1d	type 20	_free
+  reloc	+28	type 20	??1?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAE@XZ
+  reloc	+37	type 20	??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@0ABU__false_type@0@@Z
+  reloc	+43	type 20	_free
+IDENTICAL

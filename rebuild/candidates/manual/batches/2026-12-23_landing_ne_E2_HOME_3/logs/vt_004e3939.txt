@@ -1,0 +1,8 @@
+004e3939.obj ??_7CWhisperBattleDef@@6B@ retail 01242d6c slots 26 BAD notes 1
+  0 BAD 004e3970 ??_ECWhisperBattleDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004e394f __purecall want ?Transfer@CWhisperBattleDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004e4648 __purecall want ?CWhisperBattleDef_Copy@@YIXPAVCCardDef@@HPBVCDefClassBase@@@Z
+  20 BAD 004e394b __purecall want ?GetSizeofClass@CWhisperBattleDef@@UAEKXZ
+  25 BAD retail slot 01338cfc is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004e39b2 is a manifest function start
+GATE2 BAD

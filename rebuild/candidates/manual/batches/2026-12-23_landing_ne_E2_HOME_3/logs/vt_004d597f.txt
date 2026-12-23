@@ -1,0 +1,5 @@
+004d597f.obj ??_7CTavernGameCoinBaseDef@@6B@ retail 0123d44c slots 1 BAD notes 0
+  0 BAD 004d8f75 ?v00@CTavernGameCoinBaseDef@@UAEXXZ want ??_GCTavernGameCoinBaseDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

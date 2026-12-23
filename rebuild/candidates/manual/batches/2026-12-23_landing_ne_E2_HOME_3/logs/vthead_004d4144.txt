@@ -1,0 +1,5 @@
+004d4144.obj ??_7CTimeAppearanceFadeDef@@6B@ retail 0123b7cc slots 1 BAD notes 0
+  0 BAD 004d84ec ?v00@CTimeAppearanceFadeDef@@UAEXXZ want ??_GCTimeAppearanceFadeDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

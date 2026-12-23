@@ -22,8 +22,14 @@ class CWeaponTrailGraphicSet { public:
 };
 #include "engine/CPersistTraits.h"
 
-template<> void CPersistTraits<CWeaponTrailGraphicSet>::TransferBinaryIn(CMemoryDataInputStream& is, CWeaponTrailGraphicSet& value)
+template<> inline void CPersistTraits<CWeaponTrailGraphicSet>::TransferBinaryIn(CMemoryDataInputStream& is, CWeaponTrailGraphicSet& value)
 {
     value.Attack = is.ReadSLONG();
     value.Knockdown = is.ReadSLONG();
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistTraits<class CWeaponTrailGraphicSet>::*FunctionPtr)(class CMemoryDataInputStream &, class CWeaponTrailGraphicSet &);
+FunctionPtr AddressOfFunction() { return &CPersistTraits<class CWeaponTrailGraphicSet>::TransferBinaryIn; }
 }

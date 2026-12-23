@@ -42,9 +42,16 @@ public:
     CActiveDialogueInfo(const CActiveDialogueInfo& other);
 };
 
-CActiveDialogueInfo::CActiveDialogueInfo(const CActiveDialogueInfo& other)
+inline CActiveDialogueInfo::CActiveDialogueInfo(const CActiveDialogueInfo& other)
     : ThingSpeaking(other.ThingSpeaking), SoundID(other.SoundID), Layer(other.Layer), IsLayerHead(other.IsLayerHead),
       OutputGain(other.OutputGain)
 {
 }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class NSpeechGainManager::CActiveDialogueInfo const & a0) { return new NSpeechGainManager::CActiveDialogueInfo(a0); }
+#pragma inline_depth()
 }

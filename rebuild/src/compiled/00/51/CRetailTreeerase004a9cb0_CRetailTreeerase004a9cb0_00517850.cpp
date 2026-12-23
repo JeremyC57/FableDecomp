@@ -71,6 +71,13 @@ public:
         ~CMapDesc();
     };
 };
-CStaticMapGenerationVisibiilityInfo::CMapDesc::~CMapDesc()
+inline CStaticMapGenerationVisibiilityInfo::CMapDesc::~CMapDesc()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CStaticMapGenerationVisibiilityInfo::CMapDesc& object) { object.CStaticMapGenerationVisibiilityInfo::CMapDesc::~CMapDesc(); }
+#pragma inline_depth()
 }

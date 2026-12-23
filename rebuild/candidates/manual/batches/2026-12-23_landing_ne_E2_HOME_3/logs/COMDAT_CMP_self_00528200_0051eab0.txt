@@ -1,0 +1,7 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	5eccb67e7d03e2435e2aa97044f183bb1b05a091	5eccb67e7d03e2435e2aa97044f183bb1b05a091	same
+relocs	1	1	same
+  reloc	+28	type 20	??0CCamera@@QAE@ABV0@@Z
+IDENTICAL

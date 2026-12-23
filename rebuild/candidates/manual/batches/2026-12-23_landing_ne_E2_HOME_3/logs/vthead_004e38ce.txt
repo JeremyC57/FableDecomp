@@ -1,0 +1,8 @@
+004e38ce.obj ??_7CThunderBattleDef@@6B@ retail 01242d04 slots 26 BAD notes 1
+  0 BAD 004e391d ??_ECThunderBattleDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004e38e4 __purecall want ?CThunderBattleDef_Transfer@@YIXPAVCCameraManagerSetDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 004e45f2 __purecall want ?Copy@CThunderBattleDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004e38e0 __purecall want ?GetSizeofClass@CThunderBattleDef@@UAEKXZ
+  25 BAD retail slot 01338ca4 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004e3970 is a manifest function start
+GATE2 BAD

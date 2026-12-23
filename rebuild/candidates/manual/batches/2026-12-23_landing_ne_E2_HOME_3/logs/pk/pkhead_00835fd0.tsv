@@ -1,0 +1,22 @@
+# leaf ?OnCreate@CThingDeadCreature@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?SetMainGraphic@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEngineGraphic@@@Z
+EQ	EQ	0069ee90	c	pickany	18	18	n	n	??0CTCParamsBase@@QAE@XZ
+EQ	EQ	0069eeb0	c	pickany	5	5	n	n	??1CTCParamsBase@@UAE@XZ
+EQ	EQ	0069eec0	c	pickany	5	5	n	n	??1CTCParamsPhysicsBase@@UAE@XZ
+EQ	EQ	0069eed0	c	pickany	30	30	n	n	??_GCTCParamsBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetTargetable@CTCTargeted@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCDiscovery@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	00668c30	c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QAE@PBVCThingCreatureBase@@@Z
+EQ	EQ	00668c70	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00668c50	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	00668850	b,c	pickany	30	30	n	n	??_GCThingBodyReorienter@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	006a06e0	a,b,c	strong	80	80	y	y	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z
+EQ	EQ	006a0730	c	pickany	30	30	n	y	??_GCTCParamsPhysicsBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?reset@?$scoped_ptr@VCThingBodyReorienter@@@boost@@QAEXPAVCThingBodyReorienter@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$GetTC@VCTCDiscovery@@@CThing@@QAE_NPAPAVCTCDiscovery@@@Z

@@ -1,0 +1,1 @@
+00550020.obj : error LNK2005: "public: virtual __thiscall NUISystem::CText::~CText(void)" (??1CText@NUISystem@@UAE@XZ) already defined in 00550010.obj

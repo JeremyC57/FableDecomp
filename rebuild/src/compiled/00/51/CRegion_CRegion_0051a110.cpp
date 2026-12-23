@@ -33,6 +33,13 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
 #include "engine/CRegion.h"
 
-CRegion::~CRegion()
+inline CRegion::~CRegion()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CRegion& object) { object.CRegion::~CRegion(); }
+#pragma inline_depth()
 }

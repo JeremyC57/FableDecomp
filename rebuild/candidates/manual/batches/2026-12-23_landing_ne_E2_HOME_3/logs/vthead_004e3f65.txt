@@ -1,0 +1,8 @@
+004e3f65.obj ??_7CAreaOfEffectAttackDef@@6B@ retail 0124318c slots 26 BAD notes 1
+  0 BAD 004e3fb4 ??_ECAreaOfEffectAttackDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004e3f7b __purecall want ?CAreaOfEffectAttackDef_Transfer@@YIXPAVCCameraManagerSetDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 004e6cc1 __purecall want ?Copy@CAreaOfEffectAttackDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004e3f77 __purecall want ?GetSizeofClass@CAreaOfEffectAttackDef@@UAEKXZ
+  25 BAD retail slot 01339094 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004e48da is a manifest function start
+GATE2 BAD

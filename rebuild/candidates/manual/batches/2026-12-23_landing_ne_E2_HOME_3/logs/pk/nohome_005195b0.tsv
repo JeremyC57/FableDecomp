@@ -1,0 +1,15 @@
+??$_Destroy@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0@Z
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+??$_Destroy@VCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@@Z
+??$__destroy@PAVCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@00@Z
+??$__destroy_aux@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCLevelFiles@CObject@CLevelLoader@@V123@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ
+??1?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@QAE@XZ
+??1?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCCharString@@@2@I@Z
+?deallocate@?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@QAEXPAVCLevelFiles@CObject@CLevelLoader@@I@Z

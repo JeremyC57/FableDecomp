@@ -1,0 +1,23 @@
+# leaf ??1CObject@CLevelLoader@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCLevelFiles@CObject@CLevelLoader@@V123@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCCharString@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@QAEXPAVCLevelFiles@CObject@CLevelLoader@@I@Z
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ	EQ	00512030	b,c	pickany	30	30	n	n	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+EQ	EQ	004aba70	a,a2,b,c	pickany	59	59	y	y	?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCCharString@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0ABU__false_type@0@@Z
+EQ	EQ	004ac190	b,c	pickany	51	51	n	n	?clear@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@00@Z
+EQ	EQ	004ac8f0	b,c	pickany	66	66	n	n	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0@Z
+EQ	EQ	004ad4a0	b,c	pickany	66	66	n	n	??1?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?ReferenceDestructor@?A0xe033fa44@@YAXAAVCObject@CLevelLoader@@@Z

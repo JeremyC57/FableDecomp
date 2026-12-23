@@ -20,7 +20,14 @@ class CTrollBattleDef : public CParentDefClassBase { public:
     CTrollBattleDef();
 };
 
-CTrollBattleDef::CTrollBattleDef()
+inline CTrollBattleDef::CTrollBattleDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CTrollBattleDef* object) { object->CTrollBattleDef::CTrollBattleDef(); }
+#pragma inline_depth()
 }

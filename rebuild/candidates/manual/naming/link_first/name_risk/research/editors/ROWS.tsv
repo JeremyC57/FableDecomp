@@ -3218,8 +3218,6 @@ row	editor	lists	claim	changed
 00c2dca0	calls	RS5 RS6:G023	NE4	
 00c2e030	copies	RS4equal	NE4	
 00c2e0c0	calls	RS6:G015	NE4	
-00c2ed90	calls	RS6:G024	NE4	
-00c2edf0	calls	RS6:G024	NE4	
 00c2ee80	calls	RS6:G023	NE4	
 00c2ef90	calls	RS6:G015	NE4	
 00c2efc0	calls	RS6:G015	NE4	
@@ -3337,7 +3335,6 @@ row	editor	lists	claim	changed
 00c3b620	calls	RS6:G015	NE4	
 00c3b670	calls	RS6:G016	NE4	
 00c3b710	calls	RS6:G016	NE4	
-00c3b7a0	calls	RS6:G024	NE4	
 00c3c600	calls	RS5 RS6:G023	NE4	
 00c3c6b0	calls	RS6:G005	NE4	
 00c3c720	calls	RS6:G006	NE4	

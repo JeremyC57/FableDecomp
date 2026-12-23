@@ -23,6 +23,13 @@
 #include "stlport/fable_map.h"
 #include "engine/CRandomAppearanceMorph.h"
 
-CRandomAppearanceMorph::~CRandomAppearanceMorph()
+inline CRandomAppearanceMorph::~CRandomAppearanceMorph()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CRandomAppearanceMorph& object) { object.CRandomAppearanceMorph::~CRandomAppearanceMorph(); }
+#pragma inline_depth()
 }

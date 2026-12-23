@@ -20,7 +20,14 @@ class CScorpionKingBattleDef : public CParentDefClassBase { public:
     CScorpionKingBattleDef();
 };
 
-CScorpionKingBattleDef::CScorpionKingBattleDef()
+inline CScorpionKingBattleDef::CScorpionKingBattleDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CScorpionKingBattleDef* object) { object->CScorpionKingBattleDef::CScorpionKingBattleDef(); }
+#pragma inline_depth()
 }

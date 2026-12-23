@@ -1,0 +1,5 @@
+004d5dfe.obj ??_7CAICreatureWillPowerIndicatorDef@@6B@ retail 0123daa4 slots 1 BAD notes 0
+  0 BAD 004d928e ?v00@CAICreatureWillPowerIndicatorDef@@UAEXXZ want ??_GCAICreatureWillPowerIndicatorDef@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

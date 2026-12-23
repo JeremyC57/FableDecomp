@@ -1,0 +1,8 @@
+004e3c0e.obj ??_7CBalverineBattleDef@@6B@ retail 01242f74 slots 26 BAD notes 1
+  0 BAD 004e3c52 ??_ECBalverineBattleDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 004e3c24 __purecall want ?CBalverineBattleDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
+  19 BAD 004e4857 __purecall want ?Copy@CBalverineBattleDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004e3c20 __purecall want ?GetSizeofClass@CBalverineBattleDef@@UAEKXZ
+  25 BAD retail slot 01338eac is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004e4913 is a manifest function start
+GATE2 BAD

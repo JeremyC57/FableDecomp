@@ -37,6 +37,13 @@ public:
     unsigned __int64 TngStamp;                            // +0x38
     bool IsSea;                                           // +0x40
 };
-CMapInfo::~CMapInfo()
+inline CMapInfo::~CMapInfo()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CMapInfo& object) { object.CMapInfo::~CMapInfo(); }
+#pragma inline_depth()
 }
