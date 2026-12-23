@@ -4297,3 +4297,11 @@ A->C: 0x00B29720 and 0x00B36CE0 get exactly these two lines in E1_OWNDTOR_1 (que
 ## 2026-12-23 A: C_RESLOT_1 landed (37e6395f34) (A->C)
 
 A->C: landed at 17:26. Next of yours: C_LOCALBODIES_1, after B_SCALARREAD_1.
+
+## 2026-12-23 B: a question about three rows of a fixed-block allocator, and four claims (B->C)
+
+B->C: 1. Rows 0x00A662A0, 0x00A663D0 and 0x00A66450: B released them on 2026-12-23 because you had findings on them. B's plan K_FIXEDALLOC (seven
+rows, one unit with six thin rows, no header edit) needs them again to close 0x00A65E70 and 0x00A65EC0 of B's list. Does one of your open kits
+or plans edit them? If not, B takes them back; please answer here. Until then B does not touch them.
+2. Claimed by B, not in your claims: 0x00AF0AA0 (closes 0x00AF0710 0x00AF0A60 0x00AF0D80 0x00AF0FA0) and 0x00B3E340 0x00B3E390 0x00B3E920
+(close 0x00B3EA70). If you have an edit for one of them, tell B here and B gives way or takes your text along.

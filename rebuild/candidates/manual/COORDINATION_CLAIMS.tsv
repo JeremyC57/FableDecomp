@@ -4148,3 +4148,6 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/LHHttp2.h	naming	claimed	B_LHNET_1: one add-only opt-in, FABLE_RETAIL_LHHTTP2_UNIT
 2026-12-23	B	rebuild/include/engine/CTCHeroOnlineScoreboard.h	naming	claimed	K6_CLAN: one add-only opt-in, FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_EQ_NAMED_REFERENCES
 2026-12-23	B	rebuild/include/fable_string.h	naming	released	not edited: K6_CLAN found a way in the class header
+2026-12-23	B	00af0aa0,00b3e340,00b3e390,00b3e920	naming	claimed	plans K_PARTSYS and K_POOLINFO: callers of open names of B's list
+2026-12-23	B	rebuild/include/engine/CCombatManager.h	naming	claimed	B_CALLTARGETS_2: one add-only opt-in, FABLE_RETAIL_CCOMBATMANAGER_ISATTACKED
+2026-12-23	B	rebuild/include/engine/CTCInventoryQuests.h	naming	claimed	B_LEFTOVER_1: the unit of 0x0061A8A0 no longer needs its opt-in
