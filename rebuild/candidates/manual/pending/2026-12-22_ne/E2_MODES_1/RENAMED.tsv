@@ -1,0 +1,13 @@
+old_symbol	target
+??1CModeWithTwoFilters_0073a5d0@@QAE@XZ	0073a5d0
+?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z	0073ea00
+??0CModeBase@@QAE@PAVCThing@@@Z	0073eac0
+??0CModeKnockedDown@@QAE@PAVCThing@@@Z	00740820
+?CModeKnockedDown_Alloc@@YIPAUCModeKnockedDown@@PAVCThing@@@Z	00742a40
+??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ	00742fd0
+??1CModeDragonFlying@NCreatureMode@@QAE@XZ	00743000
+??_GCModeDragonFlyingBase@NCreatureMode@@QAEPAXI@Z	00743780
+?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z	008d70a0
+??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z	008ddfb0
+??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAUC3DVectorVector@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150
+??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MM22@Z	008e1580
