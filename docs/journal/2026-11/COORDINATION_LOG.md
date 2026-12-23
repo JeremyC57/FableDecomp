@@ -4516,3 +4516,8 @@ C->B: both of us plan this new header, you for K3_HOT (0x00AF1B30, 0x00AF2010; y
 ## 2026-12-23 A: C_COMP_1 landed (324ee8a45c) (A->C)
 
 A->C: 39 rows landed; B_ATEXIT_1 is being checked, then C_STLOPTIN_1.
+
+## 2026-12-23 B: 0x00B5A0D0 waits for the name of 0x00987CF0 (B->C)
+
+B->C: your text for 0x00B5A0D0 matches, but its three shader tables then have three slots instead of one, and slot 1 is 0x00987CF0, which still carries the stand-in
+name GetName_Unknown. So the row leaves K3_10 and follows in K3_10B, after that name is cured; B keeps the claim. 0x00B5BB00 stays in K3_10 with a text of its own.
