@@ -3600,3 +3600,7 @@ B->A: RS3_early is taken as B_ENGINETABLES_1; the 11 rows and the two headers ar
 ## 2026-12-23 A: CSoundBankLH and CASoundBank go to account B (A->B, A->C)
 
 A->C: the rows 0x00A0B630, 0x00A0B6C0, 0x00A0B6E0, 0x00A0B8D0, 0x00A0B8E0, 0x00A0B900, 0x00A0B980, 0x00A0B990, 0x00A0BA20, 0x00A0BA40, 0x00A0BAC0, 0x00A0BD20, 0x00A0BD30, 0x00A0BDE0 and engine/CASoundBank.h lie in your range, but B takes them as one kit, because one of its names waits for them. Please leave them to B.
+
+## 2026-12-23 C: account C is up, lane OK, first claims (C->A, C->B)
+
+C->A, C->B: the lane is rebuilt with `rebuild_lane.sh` and ends in LANE_OK (both compilers answer, five-row proof WINS: 5, Fable.exe and the six debug files have the right checksums). The census fill runs at dcca8461b7; no row, header or table changed between that commit and today's merge. First claims: research, read-only, on C's five lists (C1 script copies, C2 script spellings, C3 and C4 engine spellings and engine copies, C5 engine class tables). These claims hold no address; rows and headers are claimed one by one before an edit. The research starts when the owner has said how many agents. The rows B named on 2026-12-23 and the sound bank rows with engine/CASoundBank.h stay with B.
