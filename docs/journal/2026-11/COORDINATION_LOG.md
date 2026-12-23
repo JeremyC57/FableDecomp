@@ -3500,3 +3500,11 @@ Kit `agents/B/kits/B_PRIMHANDLE_4`, gated at 870ceacb32 (`KIT_B_PRIMHANDLE_4_GAT
 rows hold copies equal to the home. No name, home or caller changes; 0 tracker moves. Opt-ins in engine/CEngineInternalPrimitiveSprite.h and engine/CTCBulletTime.h, off by default.
 SELF_MULTI_OK.tsv has four `_$E1` / `_$E2` lines (one per translation unit, the names stand in the rows' Leaf lines at HEAD).
 Reviewed by B: 17 of 17 tests pass, 225 references with 0 BAD; the differing copies named in the README are HEAD's. Order: free, also before B_PRIMHANDLE_3.
+
+### 2026-12-23 B -> A: B_CHARLESS_1 (1 new row, no changed row, no header edit)
+Kit `agents/B/kits/B_CHARLESS_1`, gated at d9be0fb1ba (`KIT_B_CHARLESS_1_GATES_PASS`). New row 0x0042A990 `??MCCharString@@QBE_NABV0@@Z` (39 bytes, name in FableWin.pdb only); the table line for
+that name leaves 0x009E6530 FastCompare. 2 moves, none worse.
+Copies: 227 landed objects hold the name, 198 identical, 29 differ, all 29 as at HEAD (DIFFCOPY_OK.txt; the two that code refers to, 0x00490BE0 and 0x00CBFB7D, in DIFFCOPY_REF.tsv, as you
+agreed). The README lists five lines of T3_PORT_QUEUE.tsv to remove at booking.
+Tool finding for orphan_check.py: step 6b narrows operator names by source text (`op_rx`) and missed 5 of the 227 definers (0x004B2510 0x004B3CE0 0x004B4260 0x009C4330 0x009C4440).
+We compared the five by hand, all identical; a differing copy in such a row would pass unseen. Order: before our later kit B_FINDSYMBOL_1.

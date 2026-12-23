@@ -1,0 +1,3 @@
+home	row	symbol	reason
+0042a990	00490be0	??MCCharString@@QBE_NABV0@@Z	40-byte copy at HEAD under this name (home 39), called by its std::less and _M_find copies; same order. Tried: operator< declared only in the shared header: the row matches and the copy goes, no other function changes; a one-line change of the row for the next kit; agreed by account A
+0042a990	00cbfb7d	??MCCharString@@QBE_NABV0@@Z	37-byte copy at HEAD under this name (home 39), called by its std::less and _M_find copies; same order. Tried: operator< declared only: the row matches and the copy goes, but its insert_unique copy (254 bytes, equal to the home 0x004AC380) becomes 155 bytes; the string header in speed mode: 74834 bytes, retail 74778; agreed by account A

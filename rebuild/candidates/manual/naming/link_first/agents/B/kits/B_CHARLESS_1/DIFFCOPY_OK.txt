@@ -1,0 +1,7 @@
+Step 6b: 222 landed objects outside the kit define ??MCCharString@@QBE_NABV0@@Z, the name of the new home 0x0042A990. 193 copies are identical to the home. 29 differ. Each of the 29 is in its object at HEAD already, under exactly this name; the kit edits no header and no row, so it changes none. All order by text: only the frame, the exits and the inlined compare differ.
+The new row stands last in the catalog. The first definer in catalog order is 0x0042D131 (position 418), whose copy is identical to the home, so a link in catalog order takes retail's body.
+- 40 bytes (14): 0x0042BD4A 0x0042C940 0x0042CC98 0x0042CF69 0x00490BE0 0x004DFC42 0x005807FA 0x00580B59 0x005812DF 0x00CD2F60 0x00CD3282 0x00CD38FC 0x00CD3AB6 0x00CD3D2E. The code of 0x00490BE0 refers to it (DIFFCOPY_REF.tsv).
+- 37 bytes (9): 0x0042AAB3 0x0042D45D 0x004DD80B 0x004DD875 0x004DFCEA 0x004DFDBB 0x004E1C8A 0x004E6E9E 0x00CBFB7D. The code of 0x00CBFB7D refers to it (DIFFCOPY_REF.tsv).
+- 39 bytes (4): 0x007203A0 0x009AB2F0 0x009D40B0 0x00A2DC90. Nothing in these objects refers to it.
+- 48 bytes (1): 0x004316CF. Nothing in these objects refers to it.
+- 52 bytes (1): 0x004636CF. Nothing in these objects refers to it.

@@ -1,0 +1,2 @@
+symbol	reason
+??MCCharString@@QBE_NABV0@@Z	the name stays, only its address changes: the hits are comments and calls of the inline member CCharString::operator<, whose home is 0x0042A990 now; no table line is left at 0x009E6530
