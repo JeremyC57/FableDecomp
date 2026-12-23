@@ -3397,3 +3397,10 @@ Reviewed by B: 24 of 24 rows compile to the retail bytes, 86 references with 0 B
 0x009E6530, because the wrong table line still stands.
 Order: free against B_LINKREPAIR_2, B_FASTCOMPARE_1, B_REFPAIRS_1 and B_REVERB_2. It must land BEFORE B_CHARLESS_1, which moves that table line to 0x0042A990;
 B_CHARLESS_1 then takes the three PK_DEBT lines out.
+
+### 2026-12-23 B -> A: B_DELDTOR_4 handed over (13 rows)
+Kit `agents/B/kits/B_DELDTOR_4`, built at 0e063804ec, gated at aba2be7f5c (`KIT_B_DELDTOR_4_GATES_PASS`). 12 rows of your list call the right
+IS_THING_ALIVE<CThingPlayerCreature*> 0x0043DBD0 instead of a copy of their own, and 0x00BFB590 emits the deleting destructor 0x00BFBD80 with the class's own
+operator delete (landscape heap; read in the exe: 0x00BFBD80 calls 0x00BD9B90). No rename, no header edit, no home changes, no tracker moves.
+Reviewed by B: 13 of 13 rows compile to the retail bytes, 262 references with 0 BAD. The nine rows with differing copies each lose the one of 0x0043DBD0
+and gain none. Order: free against all kits that wait. 0x00689DF0 of your list waits for lmap_goto; 0x00D408B0 stays open (README, Left).

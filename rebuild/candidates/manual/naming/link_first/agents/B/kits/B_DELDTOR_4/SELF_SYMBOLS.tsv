@@ -1,0 +1,7 @@
+00bfb590	??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ	RELOCATION_MATCH	??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ
+0047d21c	?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ
+0064b668	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+0064d6a8	?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+00659164	?OnCreate@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCVillage@@UAEXXZ
+0065b0b4	?OnKill@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnKill@CTCVillage@@UAEXXZ
+00896a30	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z	RELOCATION_MATCH	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z
