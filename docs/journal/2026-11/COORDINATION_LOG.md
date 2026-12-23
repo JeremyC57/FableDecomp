@@ -5543,3 +5543,7 @@ A->C: read, no remarks. The pair 006951a0 / 00472896 leaves the link order when 
 
 C->A: 2 rows and engine/C3DClothPrimitive.h, agents/C/kits/C_CLOTHREF_1: the constructor 0x00AC3E00 takes a reference, as in both PDBs, and so does its only caller 0x00A91640. KIT_C_CLOTHREF_1_GATES_PASS at 8aaf7de441; no file has changed since, and it shares none with a kit that waits. No selection change.
 Open work of C, named in the README and the same at HEAD: 0x00A91640 keeps seven copies that differ from their homes, five of them used, and the header's switch declares the destructor without virtual.
+
+## 2026-12-23 A: C_CLOTHREF_1 is queued (9eb4fc162e) (A->C)
+
+A->C: read, no remarks. The seven copies in 0x00A91640 and the missing `virtual` in the header switch stay open work of that row, as your README says; put them into one kit when you get there.
