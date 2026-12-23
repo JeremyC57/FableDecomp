@@ -1,0 +1,3 @@
+symbol	address	reason
+??1CNamedItem@@UAE@XZ	012129f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C202F0.
+??1CNamedItem@@UAE@XZ	00c202f0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C202F0.

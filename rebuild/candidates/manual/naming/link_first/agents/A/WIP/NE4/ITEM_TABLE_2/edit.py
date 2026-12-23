@@ -126,7 +126,7 @@ row('00c34cd0','CTableRow::`scalar deleting destructor\'(unsigned int flags) -- 
 # the array of rows
 A='CPtrArray<CTableRow*>'
 row('00c34d00',A+'::~CPtrArray() -- free the pointer block','??1?$CPtrArray@PAVCTableRow@@@@QAE@XZ','26 bytes. Used by the unwind funclet 0x01214388 of ~CRowTable.',O,'template CPtrArray<CTableRow*>::~CPtrArray();\n')
-row('00c34d40',A+'::Grow(unsigned long extra) -- a block with extra more slots, the old pointers copied over','?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z','%s. Callers: 0x00C34F30 and 0x00C35050.\n// Shape: the same body as the other two Grow instances; the whole old block is copied, not only the used part.'%'SIZE',O,'''#include <string.h>
+row('00c34d40',A+'::Grow(unsigned long extra) -- a block with extra more slots, the old pointers copied over','?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z','90 bytes, `ret 4`. Callers: 0x00C34F30 and 0x00C35050.\n// Shape: the same body as the other two Grow instances; the whole old block is copied, not only the used part.',O,'''#include <string.h>
 void* __cdecl operator new[](unsigned int size);
 
 template <class T>
@@ -159,8 +159,8 @@ slot('00c34a90','CSingleRowTable','16 bytes, `ret 8`',8,'Remove(unsigned long ro
 slot('00c34c40','CEntryList','59 bytes, `ret 8`',3,'Insert(unsigned long row, CTableEntry* entry) -- an existing row refuses (-1), else the entry is appended (0)','Insert JKPAUCTableEntry@@@Z'.split(),'long','Insert(unsigned long row, CTableEntry* entry)','    if (row < m_entries.m_count)\n        return -1;\n    m_entries.Add(reinterpret_cast<CBlendEntry*>(entry));\n    return 0;\n','\n// Callee: CPtrArray<CBlendEntry*>::Grow 0x00C1E640.')
 slot('00c34b20','CEntryList','8 bytes, `ret 4`',4,'GetColumnCount(unsigned long row) -- 1: each row has one entry',('GetColumnCount','KK@Z'),U,'GetColumnCount(unsigned long)','    return 1;\n')
 slot('00c34b50','CEntryList','4 bytes',5,'GetRowCount() -- the number of entries',('GetRowCount','KXZ'),U,'GetRowCount()','    return m_entries.m_count;\n')
-slot('00c34b60','CEntryList','SIZE, `ret 8`',6,'GetAt(unsigned long row, unsigned long column) -- the entry of the row; the column is not read',('GetAt','PAUCTableEntry@@KK@Z'),P,'GetAt(unsigned long row, unsigned long)','    return reinterpret_cast<CTableEntry*>(m_entries.m_data[row]);\n')
-slot('00c34b70','CEntryList','SIZE, `ret 4`',7,'GetByIndex(unsigned long index) -- the entry of the row',('GetByIndex','PAUCTableEntry@@K@Z'),P,'GetByIndex(unsigned long index)','    return reinterpret_cast<CTableEntry*>(m_entries.m_data[index]);\n')
+slot('00c34b60','CEntryList','13 bytes, `ret 8`',6,'GetAt(unsigned long row, unsigned long column) -- the entry of the row; the column is not read',('GetAt','PAUCTableEntry@@KK@Z'),P,'GetAt(unsigned long row, unsigned long)','    return reinterpret_cast<CTableEntry*>(m_entries.m_data[row]);\n')
+slot('00c34b70','CEntryList','13 bytes, `ret 4`',7,'GetByIndex(unsigned long index) -- the entry of the row',('GetByIndex','PAUCTableEntry@@K@Z'),P,'GetByIndex(unsigned long index)','    return reinterpret_cast<CTableEntry*>(m_entries.m_data[index]);\n')
 slot('00c34c80','CEntryList','22 bytes, `ret 8`',8,'Remove(unsigned long row, unsigned long column) -- removes the entry of the row, by value; the column is not read',('Remove','XKK@Z'),'void','Remove(unsigned long row, unsigned long)','    m_entries.Remove(m_entries.m_data[row]);\n','\n// Callee: CPtrArray<CBlendEntry*>::Remove 0x00C1E900.')
 slot('00c34f30','CRowTable','180 bytes, `ret 8`',3,'Insert(unsigned long row, CTableEntry* entry) -- appends to an existing row, or appends a new row that holds the entry; 0','Insert JKPAUCTableEntry@@@Z'.split(),'long','Insert(unsigned long row, CTableEntry* entry)','''    unsigned long count = m_rows.m_count;
     if (row < count) {

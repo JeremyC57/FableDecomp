@@ -1,0 +1,46 @@
+00c34870 EQ   114 next cc ?CopyFrom@CItemTable@@QAEAAV1@AAV1@@Z 
+00c348f0 EQ   61 next cc ?Validate@CItemTable@@UAEXXZ 
+00c34930 EQ   124 next cc ?Find@CItemTable@@UAEJJPAK0@Z 
+00c349c0 EQ   73 next cc ??1CSingleRowTable@@UAE@XZ __ehhandler$??1CSingleRowTable@@UAE@XZ=01214338 __except_list=00000000 __except_list=00000000 ??_7CSingleRowTable@@6B@=012b4fbc ??1CTableRow@@QAE@XZ=00c42ad0 ??_7CItemTable@@6B@=012b3444 __except_list=00000000
+00c34a10 EQ   34 next cc ?Insert@CSingleRowTable@@UAEJKPAUCTableEntry@@@Z ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z=00c42b50
+00c34a40 EQ   11 next cc ?GetColumnCount@CSingleRowTable@@UAEKK@Z ?GetCount@CTableRow@@QAEKXZ=00c42ac0
+00c34a50 EQ   17 next cc ?GetRowCount@CSingleRowTable@@UAEKXZ ?GetCount@CTableRow@@QAEKXZ=00c42ac0
+00c34a70 EQ   16 next 83 ?GetAt@CSingleRowTable@@UAEPAUCTableEntry@@KK@Z ?GetAt@CTableRow@@QAEPAUCTableEntry@@K@Z=00c42ab0
+00c34a80 EQ   11 next cc ?GetByIndex@CSingleRowTable@@UAEPAUCTableEntry@@K@Z ?PickNext@CTableRow@@QAEPAUCTableEntry@@=00c42a70
+00c34a90 EQ   16 next 6a ?Remove@CSingleRowTable@@UAEXKK@Z ?RemoveAt@CTableRow@@QAEXK@Z=00c42b80
+00c34aa0 EQ   69 next cc ??0CSingleRowTable@@QAE@XZ __ehhandler$??0CSingleRowTable@@QAE@XZ=0121434a __except_list=00000000 __except_list=00000000 ??_7CSingleRowTable@@6B@=012b4fbc ??0CTableRow@@QAE@XZ=00c42a60 __except_list=00000000
+00c34af0 EQ   6 next cc ?GetType@CSingleRowTable@@UAEKXZ 
+00c34b00 EQ   30 next cc ??_GCSingleRowTable@@UAEPAXI@Z ??1CSingleRowTable@@UAE@XZ=00c349c0 ??3@YAXPAX@Z=00bfe9bc
+00c34b20 EQ   8 next cc ?GetColumnCount@CEntryList@@UAEKK@Z 
+00c34b30 EQ   20 next cc ??0CEntryList@@QAE@XZ ??_7CEntryList@@6B@=012b4fec
+00c34b50 EQ   4 next cc ?GetRowCount@CEntryList@@UAEKXZ 
+00c34b60 EQ   13 next cc ?GetAt@CEntryList@@UAEPAUCTableEntry@@KK@Z 
+00c34b70 EQ   13 next cc ?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z 
+00c34b80 EQ   177 next cc ??1CEntryList@@UAE@XZ __ehhandler$??1CEntryList@@UAE@XZ=01214368 __except_list=00000000 __except_list=00000000 ??_7CEntryList@@6B@=012b4fec ??_V@YAXPAX@Z=00bfeb1c ??_7CItemTable@@6B@=012b3444 __except_list=00000000
+00c34c40 EQ   59 next cc ?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEX=00c1e640
+00c34c80 EQ   22 next cc ?Remove@CEntryList@@UAEXKK@Z ?Remove@?$CPtrArray@PAUCBlendEntry@@@@QA=00c1e900
+00c34ca0 EQ   6 next cc ?GetType@CEntryList@@UAEKXZ 
+00c34cb0 EQ   30 next cc ??_GCEntryList@@UAEPAXI@Z ??1CEntryList@@UAE@XZ=00c34b80 ??3@YAXPAX@Z=00bfe9bc
+00c34cd0 EQ   30 next cc ??_GCTableRow@@QAEPAXI@Z ??1CTableRow@@QAE@XZ=00c42ad0 ??3@YAXPAX@Z=00bfe9bc
+00c34d00 EQ   26 next cc ??1?$CPtrArray@PAVCTableRow@@@@QAE@XZ ??_V@YAXPAX@Z=00bfeb1c
+00c34d40 EQ   90 next cc ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z ??_U@YAPAXI@Z=00bfeb22 ??_V@YAXPAX@Z=00bfeb1c
+00c34dd0 EQ   20 next cc ??0CRowTable@@QAE@XZ ??_7CRowTable@@6B@=012b501c
+00c34df0 EQ   18 next cc ?GetColumnCount@CRowTable@@UAEKK@Z ?GetCount@CTableRow@@QAEKXZ=00c42ac0
+00c34e10 EQ   4 next cc ?GetRowCount@CRowTable@@UAEKXZ 
+00c34e20 EQ   23 next cc ?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z ?GetAt@CTableRow@@QAEPAUCTableEntry@@K@Z=00c42ab0
+00c34e40 EQ   18 next cc ?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z ?PickNext@CTableRow@@QAEPAUCTableEntry@@=00c42a70
+00c34e60 EQ   203 next cc ??1CRowTable@@UAE@XZ __ehhandler$??1CRowTable@@UAE@XZ=01214393 __except_list=00000000 __except_list=00000000 ??_7CRowTable@@6B@=012b501c ??1CTableRow@@QAE@XZ=00c42ad0 ??3@YAXPAX@Z=00bfe9bc ??_V@YAXPAX@Z=00bfeb1c ??_7CItemTable@@6B@=012b3444 __except_list=00000000
+00c34f30 EQ   180 next cc ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z __except_list=00000000 __ehhandler$?Insert@CRowTable@@UAEJKPAUC=012143a8 __except_list=00000000 ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z=00c42b50 __except_list=00000000 ??2@YAPAXI@Z=00bfea1a ??0CTableRow@@QAE@XZ=00c42a60 ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z=00c42b50 ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@=00c34d40 __except_list=00000000
+00c34ff0 EQ   71 next cc ?Remove@CRowTable@@UAEXKK@Z ?RemoveAt@CTableRow@@QAEXK@Z=00c42b80 ?GetCount@CTableRow@@QAEKXZ=00c42ac0 ?Remove@?$CPtrArray@PAVCTableRow@@@@QAEX=00c35080 ??1CTableRow@@QAE@XZ=00c42ad0 ??3@YAXPAX@Z=00bfe9bc
+00c35040 EQ   6 next cc ?GetType@CRowTable@@UAEKXZ 
+00c35050 EQ   39 next cc ?Add@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@=00c34d40
+00c35080 EQ   75 next cc ?Remove@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z 
+00c350d0 EQ   30 next cc ??_GCRowTable@@UAEPAXI@Z ??1CRowTable@@UAE@XZ=00c34e60 ??3@YAXPAX@Z=00bfe9bc
+00c42a60 EQ   13 next cc ??0CTableRow@@QAE@XZ 
+00c42a70 EQ   49 next cc ?PickNext@CTableRow@@QAEPAUCTableEntry@@XZ ?RandomBelow_00c42a70@@YIKK@Z=00c42a20
+00c42ab0 EQ   12 next cc ?GetAt@CTableRow@@QAEPAUCTableEntry@@K@Z 
+00c42ac0 EQ   4 next cc ?GetCount@CTableRow@@QAEKXZ 
+00c42ad0 EQ   122 next cc ??1CTableRow@@QAE@XZ ??_V@YAXPAX@Z=00bfeb1c
+00c42b50 EQ   39 next cc ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEX=00c1e640
+00c42b80 EQ   18 next cc ?RemoveAt@CTableRow@@QAEXK@Z ?Remove@?$CPtrArray@PAUCBlendEntry@@@@QA=00c1e900
+0 bad

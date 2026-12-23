@@ -1,0 +1,180 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index ea6f885249..e1310c4669 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -436,6 +436,7 @@ def build(a):
+     rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_, x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies; EH funclet rows last, after their parents
+     nol = leafless(rows, P_, self_lines(), ent)
+     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))
++    ssl_ = self_lines(); pl_ = planned(rows, L, hand, P_, ssl_, ent, fun_); stop_stale(rows, pl_[0], pl_[1], ent)
+     nd = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, NUM.FILE))), ''); nlines, err = NUM.read(nd) if nd else ([], [])
+     num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
+     if err or set(num) - set(rows): sys.exit(err[0] if err else '%s names rows this build does not change: %s' % (NUM.FILE, ' '.join(sorted(set(num) - set(rows)))))
+@@ -752,13 +753,14 @@ def build(a):
+             else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+             if not P_.get(o + '#self') and new == _lf: ln['fs'] = 'y'   # the parent's own name in a funclet row: the self of the leafeq proof only, no self line
+             mp.append((old, new, ln)); seen.add((old, new))
++        if o in fun_: mp = unwind_self(o, P_.get(o + '#self') or ssl_.get(o), selfs, ent, hs, ns, mp)
+         if not mp and o not in eqd and o not in num: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+         bad = ''
+         for x, p, ln in mp:
+             xt = {t for s, t in P_.get(o, []) if s == x}
+             if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (x[:60], len(xt)); break
+-            if ln.get('maponly'): continue
++            if ln.get('maponly') or ln.get('unit'): continue
+             far = tgt_of.get(p, set()) - {ln['target']}
+             if far and not PER_TU.match(p) and not standin(p):   # (account B, B_SH_PLACEMENT_2) a name that changes owner inside this build
+                 vac = handed_over(p, far, B, wit, P_, rows, L, hand); far -= set(vac); a._vac += [(o, p, t_, need) for t_, need in sorted(vac.items())]
+@@ -913,6 +915,52 @@ def leafless(rows, P_, sself, ent):
+     A self respell starts from the census self, so a row without one gets no leaf during the proofs either."""
+     return sorted(o for o in rows if not owner_leaf(o, P_, sself, ent))
+ 
++def unit_of(o, ent):
++    """the source file that is compiled for the row: its own, or the end of its chain of `#include "../src/compiled/..."` lines (Option S and EH funclet rows)"""
++    s = ent[o]['Source'] if o in ent else ''; seen = set()
++    while s and s not in seen:
++        seen.add(s); f = os.path.join('rebuild', 'src', 'compiled', s)
++        m = re.search(r'^[ \t]*#[ \t]*include[ \t]*"\.\./src/compiled/([^"]+)"', open(f, encoding='utf-8', errors='replace').read(), re.M) if os.path.isfile(f) else None
++        if not m: break
++        s = m.group(1)
++    return s
++def unit_rename(o, x, selfs, ent):
++    """(q, new name) when x, the name of row o, is the old self of another row q of the same unit that selfs {row: (old, new)} respells; else None"""
++    n = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s or '')
++    return next(((q, p) for q, (y, p) in sorted(selfs.items()) if x and q != o and n(x) == n(y) != n(p) and unit_of(q, ent) == unit_of(o, ent) != ''), None)
++def unwind_self(o, x, selfs, ent, hs, ns, mp):
++    """(NE3_ITEM_TABLE_1, 2026-12-23) an EH funclet row is graded inside its parent's object and carries the parent's name: when the parent's self is respelt,
++    the row takes the same respell without a line of its own in KIT.tsv or HAND.tsv. mp with that self line. It names no target: the name's address
++    is the parent's, and a reloc_bindings line for the unwind row would give it a second one."""
++    u = unit_rename(o, x, selfs, ent)
++    if not u or x not in hs or u[1] not in ns: return mp
++    return [(a, b, l) for a, b, l in mp if (a, b) != (x, u[1])] + [(x, u[1], dict(owner=o, target='', X=x, P=u[1], self='y', unit=u[0]))]
++STALE = 'a row keeps the name that a row of the same unit gives up in this kit, and its object no longer defines it (gate step 5, "pk leaf line"); an unwind row needs its self_symbols line or a new // Leaf: line, another row its own self line in KIT.tsv or HAND.tsv: '
++def stop_stale(rows, leaf, selfs, ent):
++    """stops the build when a row of the kit would keep such a name in OWNERS.tsv. leaf: {row: the name OWNERS.tsv gives it}"""
++    bad = [(o, leaf.get(o)) + u for o in sorted(rows) for u in [unit_rename(o, leaf.get(o), selfs, ent)] if u]
++    if bad: sys.exit(STALE + '; '.join('%s has %s, 0x%s is now %s' % (o, x[:90], q.upper(), p[:90]) for o, x, q, p in bad[:10]) + (' (%d rows)' % len(bad) if len(bad) > 10 else ''))
++def planned(rows, L, hand, P_, sself, ent, fun):
++    """({row: leaf}, {row: (old, new)}) as KIT.tsv and HAND.tsv ask for, before any proof has run; an unwind row with a self line follows its parent"""
++    d = {l['owner']: (l['X'], l['P']) for l in L if l.get('self') == 'y' and l['X'] != '-'}
++    for o in rows:
++        for old, new, _ in hand.get(o, []):
++            if old == P_.get(o + '#self'): d[o] = (old, new)
++    own = {o: d[o][1] if o in d else owner_leaf(o, P_, sself, ent) for o in rows}
++    for o in fun:
++        u = unit_rename(o, P_.get(o + '#self') or sself.get(o), d, ent) if o not in d else None
++        if u: own[o] = u[1]
++    return own, d
++MULTI = 'PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x%s.'
++def self_multi_ok(selfs, fun, ent, have=()):
++    """the SELF_MULTI_OK.tsv lines (gate step 3c) for the unwind rows whose self is respelt: one for the row and one for its parent; the author's lines come first"""
++    out = [tuple(x) for x in have]; got = {x[:2] for x in out}
++    for o in sorted(set(fun) & set(selfs)):
++        p = selfs[o][1]; par = next((q for q in sorted(selfs) if q not in fun and selfs[q][1] == p and unit_of(q, ent) == unit_of(o, ent)), '')
++        for q in (o, par) if par else ():
++            if (p, q) not in got: got.add((p, q)); out.append((p, q, MULTI % par.upper()))
++    return out
++
+ def real_renames(renames, selfs):
+     """(account B, 2026-12-23; first case B_PRIMHANDLE_3) (the RENAME.tsv entries, the RENAMED.tsv lines) without identity lines. A HAND line old == new names a
+     row that is edited and keeps its name: its proof runs and LEAFEQ.tsv, OWNERS.tsv and SELF_SYMBOLS.tsv take it, but it renames nothing. In the
+@@ -943,13 +991,18 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+     leaf_ = {o: selfs[o][1] if o in selfs else owner_leaf(o, P_, sself, ent, out) for o in ok}
+     nol = sorted(o for o in ok if not leaf_[o])
+     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))   # build() asks the same before the proofs (leafless)
++    stop_stale(ok, leaf_, selfs, ent)   # build() asks the same with the planned names
++    fun = {o for o in ok if FR.is_funclet(FR.row_text(o))}; smf = 'SELF_MULTI_OK.tsv'
++    sma = next((os.path.join(x, smf) for x in (out, os.path.dirname(os.path.abspath(a.kit))) if os.path.exists(os.path.join(x, smf))), '')
++    sml = self_multi_ok(selfs, fun, ent, [l.split('\t') for l in open(sma, encoding='utf-8').read().splitlines()[1:] if l.strip()] if sma else [])
++    if sml: W(smf, 'symbol\taddress\treason\n', sml)
+     W('OWNERS.tsv', 'address\tleaf\n', [(o, leaf_[o]) for o in ok])
+     rn_, rd_ = real_renames(renames, selfs)
+     W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in rn_])
+     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
+     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
+     hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 2 and q[2] in ('MATCH', 'RELOCATION_MATCH')}
+-    W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH' if o in getattr(a, '_num', {}) else hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
++    W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH' if o in getattr(a, '_num', {}) else hgrade.get(o, 'RELOCATION_MATCH'), 'Unwind@' + o if o in fun else p) for o, (x, p) in selfs.items()])
+     W('RENAMED.tsv', 'old_symbol\ttarget\n', rd_)
+     # table: per (X, T) respelt
+     done = collections.defaultdict(set)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_unwind_self.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_unwind_self.py
+new file mode 100644
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_unwind_self.py
+@@ -0,0 +1,74 @@
++#!/usr/bin/env python3
++"""test_unwind_self.py: an EH funclet row follows the self respell of its parent row (respell_batch.unwind_self, self_multi_ok), and the build stops when a row
++would keep a name that its unit no longer defines (stop_stale). First case: NE3_ITEM_TABLE_1, 0x012129F0 in the unit of 0x00C202F0 (2026-12-23), which gate
++step 5 stopped at `pk leaf line`."""
++import os, shutil, subprocess, sys, tempfile, unittest
++sys.dont_write_bytecode = True
++HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
++import respell_batch as R
++CHECK = os.path.join(HERE, '..', 'coordinator', 'kit', 'self_multi_check.py')
++PAR, FUN, THIN, TFUN, OTHER, DEEP = '00c202f0', '012129f0', '00c20400', '01212a00', '00c20500', '01212a10'
++OLD, NEW = '??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ', '??1CNamedItem@@UAE@XZ'
++EH = '// EH unwind funclet @ 0x%s of f (parent @ 0x%s): text\n#include "../src/compiled/%s"\n'
++
++class Unwind(unittest.TestCase):
++    def setUp(self):
++        self.d = tempfile.mkdtemp(); self.back = os.getcwd(); os.chdir(self.d); self.ent = {}
++        for a, t in ((PAR, '// Leaf: x\nint f;\n'), (OTHER, 'int g;\n'), (FUN, EH % (FUN, PAR, 'p_%s.cpp' % PAR)), (THIN, '// Leaf: y\n#include "../src/compiled/p_%s.cpp"\n' % PAR),
++                     (TFUN, EH % (TFUN, THIN, 'p_%s.cpp' % PAR)), (DEEP, EH % (DEEP, THIN, 'p_%s.cpp' % THIN))):
++            os.makedirs('rebuild/src/compiled', exist_ok=True); open('rebuild/src/compiled/p_%s.cpp' % a, 'w').write(t); self.ent[a] = dict(Source='p_%s.cpp' % a)
++    def tearDown(self): os.chdir(self.back); shutil.rmtree(self.d, True)
++    def go(self, o=FUN, x=OLD, selfs=None, hs=(OLD,), ns=(NEW,), mp=()):
++        return R.unwind_self(o, x, {PAR: (OLD, NEW)} if selfs is None else selfs, self.ent, set(hs), set(ns), list(mp))
++    def stops(self, rows, leaf, selfs):
++        with self.assertRaises(SystemExit) as e: R.stop_stale(rows, leaf, selfs, self.ent)
++        return str(e.exception)
++
++    def test_the_row_takes_the_respell_of_its_parent(self):
++        self.assertEqual(self.go(), [(OLD, NEW, dict(owner=FUN, target='', X=OLD, P=NEW, self='y', unit=PAR))])
++    def test_other_lines_of_the_row_stay(self):
++        c = ('??1A@@UAE@XZ', '??1B@@UAE@XZ', dict(owner=FUN, target='00c1fea0')); self.assertEqual([m[:2] for m in self.go(mp=[c])], [c[:2], (OLD, NEW)])
++    def test_a_line_for_the_same_pair_becomes_the_self_line_once(self):
++        m = self.go(mp=[(OLD, NEW, dict(owner=FUN, target='00c202f0', self='n', fs='y'))]); self.assertEqual(len(m), 1); self.assertEqual((m[0][2]['self'], m[0][2]['target'], 'fs' in m[0][2]), ('y', '', False))
++    def test_a_funclet_of_a_thin_row_follows_that_row_not_the_unit_row(self):
++        s = {PAR: (OLD, NEW), THIN: ('?a@@YAXXZ', '?b@@YAXXZ')}
++        for o in (TFUN, DEEP): self.assertEqual([m[:2] for m in self.go(o, '?a@@YAXXZ', s, ('?a@@YAXXZ',), ('?b@@YAXXZ',))], [('?a@@YAXXZ', '?b@@YAXXZ')])
++    def test_anonymous_namespace_hashes_are_no_difference(self):
++        self.assertEqual(self.go(x='?f@?A0x11111111@@YAXXZ', selfs={PAR: ('?f@?A0x22222222@@YAXXZ', NEW)}, hs=('?f@?A0x11111111@@YAXXZ',))[0][1], NEW)
++    def test_no_line_without_a_reason(self):
++        self.assertEqual(self.go(selfs={}), []); self.assertEqual(self.go(selfs={PAR: (OLD, OLD)}), []); self.assertEqual(self.go(x=''), []); self.assertEqual(self.go(x=None), [])
++        self.assertEqual(self.go(selfs={OTHER: (OLD, NEW)}), [])   # the same old name in another unit
++        self.assertEqual(self.go(selfs={FUN: (OLD, NEW)}), [])     # its own line only
++        self.assertEqual(self.go(ns=()), []); self.assertEqual(self.go(hs=()), [])   # the objects do not hold the names
++
++    def test_the_build_stops_when_a_row_keeps_the_old_name(self):
++        m = self.stops([PAR, FUN], {PAR: NEW, FUN: OLD}, {PAR: (OLD, NEW)}); self.assertIn('%s has %s, 0x00C202F0 is now %s' % (FUN, OLD, NEW), m)
++    def test_a_thin_row_that_keeps_it_stops_too(self): self.stops([PAR, THIN], {PAR: NEW, THIN: OLD}, {PAR: (OLD, NEW)})
++    def test_names_of_their_own_pass(self):
++        R.stop_stale([PAR, FUN, THIN, OTHER], {PAR: NEW, FUN: NEW, THIN: '?own@@YAXXZ', OTHER: OLD}, {PAR: (OLD, NEW)}, self.ent); R.stop_stale([PAR, FUN], {PAR: OLD, FUN: OLD}, {PAR: (OLD, OLD)}, self.ent)
++    def test_planned_names(self):
++        L = [dict(owner=PAR, X=OLD, P=NEW, self='y'), dict(owner=OTHER, X='-', P='?z@@YAXXZ', self='y')]; ss = {PAR: OLD, FUN: OLD, OTHER: '?o@@YAXXZ', THIN: '?t@@YAXXZ'}; rows = [PAR, FUN, THIN, OTHER]
++        own, d = R.planned(rows, L, {THIN: [('?t@@YAXXZ', '?u@@YAXXZ', THIN)]}, {THIN + '#self': '?t@@YAXXZ'}, ss, self.ent, {FUN})
++        self.assertEqual((own, d), ({PAR: NEW, FUN: NEW, THIN: '?u@@YAXXZ', OTHER: '?o@@YAXXZ'}, {PAR: (OLD, NEW), THIN: ('?t@@YAXXZ', '?u@@YAXXZ')})); R.stop_stale(rows, own, d, self.ent)
++        own, d = R.planned(rows, L, {}, {}, ss, self.ent, set()); self.stops(rows, own, d)   # negative control: without the rule for unwind rows
++    def test_an_unwind_row_without_a_self_line_stops_before_the_proofs(self):
++        open('rebuild/src/compiled/p_%s.cpp' % FUN, 'a').write('// Leaf: %s\n' % OLD); own, d = R.planned([PAR, FUN], [dict(owner=PAR, X=OLD, P=NEW, self='y')], {}, {}, {PAR: OLD}, self.ent, {FUN}); self.stops([PAR, FUN], own, d)
++
++    def table(self, p, rows): open(p, 'w').write('address\tsymbol\tgrade\tnote\n' + ''.join('%s\t%s\tMATCH\t-\n' % r for r in rows))
++    def gate(self, lines):
++        self.table('h', [(PAR, OLD), (FUN, OLD)]); self.table('n', [(PAR, NEW), (FUN, NEW)]); self.table('ds', [])
++        open('ok', 'w').write('symbol\taddress\treason\n' + ''.join('\t'.join(l) + '\n' for l in lines)); return subprocess.run([sys.executable, CHECK, 'h', 'n', 'ds', 'ok'], capture_output=True, text=True).returncode
++    def test_the_gate_takes_the_two_lines(self):
++        l = R.self_multi_ok({PAR: (OLD, NEW), FUN: (OLD, NEW)}, {FUN}, self.ent); self.assertEqual([x[:2] for x in l], [(NEW, FUN), (NEW, PAR)]); self.assertIn('Parent 0x00C202F0', l[0][2])
++        self.assertEqual(self.gate(l), 0); self.assertEqual(self.gate([]), 1); self.assertEqual(self.gate(l[:1]), 1); self.assertEqual(self.gate(l[1:]), 1)
++    def test_the_authors_lines_stay_and_are_not_repeated(self):
++        h = [(NEW, FUN, 'mine'), ('?q@@YAXXZ', OTHER, 'mine')]; self.assertEqual([x[:2] for x in R.self_multi_ok({PAR: (OLD, NEW), FUN: (OLD, NEW)}, {FUN}, self.ent, h)], [h[0][:2], h[1][:2], (NEW, PAR)])
++    def test_no_lines_for_ordinary_rows(self):
++        self.assertEqual(R.self_multi_ok({PAR: (OLD, NEW), OTHER: ('?a@@YAXXZ', '?b@@YAXXZ')}, set(), self.ent), []); self.assertEqual(R.self_multi_ok({FUN: (OLD, NEW), OTHER: ('?a@@YAXXZ', NEW)}, {FUN}, self.ent), [])   # the name at an unrelated address is not excused
++
++    def test_the_builder_asks(self):
++        t = open(os.path.join(HERE, 'respell_batch.py'), encoding='utf-8').read(); b = t[t.index('\ndef build(a):'):]; a = t[t.index('\ndef assemble('):t.index('\ndef build(a):')] if t.index('\ndef assemble(') < t.index('\ndef build(a):') else t[t.index('\ndef assemble('):]
++        self.assertLess(b.index('stop_stale(rows, pl_[0], pl_[1], ent)'), b.index('\n    for o in rows:')); self.assertLess(b.index('mp = unwind_self('), b.index("if not mp and o not in eqd")); self.assertLess(a.index('stop_stale(ok, leaf_, selfs, ent)'), a.index("W('OWNERS.tsv'"))
++        self.assertLess(b.index("sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_"), b.index('mp = unwind_self('))   # unwind rows come after their parents
++        self.assertIn("'Unwind@' + o if o in fun else p", a); self.assertIn("if ln.get('maponly') or ln.get('unit'): continue", b)
++if __name__ == '__main__': unittest.main(warnings='ignore')
