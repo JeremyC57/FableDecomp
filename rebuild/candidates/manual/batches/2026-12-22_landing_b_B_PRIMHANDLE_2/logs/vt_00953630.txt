@@ -1,0 +1,9 @@
+00953630.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00953630.obj ??_7CCreatureAction_DragonFireBlastBase@@6B@ retail 01293f9c slots 1 BAD notes 0
+  0 BAD 009539e0 ?v00@CCreatureAction_DragonFireBlastBase@@UAEXXZ want ?CCreatureAction_DragonFireBlastBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBlastBase@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 50, 1 emitted (our table is short)
+00953630.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 BAD

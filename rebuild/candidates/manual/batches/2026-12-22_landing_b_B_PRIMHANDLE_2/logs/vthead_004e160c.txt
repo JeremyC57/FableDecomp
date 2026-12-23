@@ -1,0 +1,11 @@
+004e160c.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 2 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (108; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD retail slot 3f000000 is not a code address in .text (our vftable longer than retail?)
+004e160c.obj ??_7CTCBase@@6B@ retail 0125be0c slots 1 BAD notes 1
+  0 BAD 00687050 ??_ECTCBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+004e160c.obj ??_7CTCDPhysicalObstruction@@6B@ retail 01241c0c slots 1 BAD notes 0
+  0 OK 004e15f0 ??_ECTCDPhysicalObstruction@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD

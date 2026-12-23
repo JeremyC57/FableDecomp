@@ -1,0 +1,115 @@
+addr       parity           behav  name
+0041b800   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0041b800   RELOCATION_MATCH PASS   CSprite
+004df14b   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+004df14b   WARN SHARED_HEADER_AVAILABLE CTCDPhysicalObstruction (engine/CTCDPhysicalObstruction.h)
+004df14b   RELOCATION_MATCH PASS   CTCDPhysicalObstruction
+0054f5c0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0054f5c0   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+0054f5c0   WARN RELOC_NAME: ?GetDataFromDef@CText@NUISystem@@QAEXXZ -> 0054ed90 labelled 'NUISystem::CDefString::GetString'
+0054f5c0   RELOCATION_MATCH PASS   CText
+0076e620   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0076e620   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+0076e620   RELOCATION_MATCH PASS   CTCWeaponTrail
+00953630   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00953630   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00953630   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonFireBlastBase (engine/CCreatureAction_DragonFireBlastBase.h)
+00953630   RELOCATION_MATCH PASS   CCreatureAction_DragonFireBlastBase
+00b38780   MATCH            PASS   SetData
+00b3aae0   RELOCATION_MATCH PASS   CEngineInternalAttachedPrimitiveInfo
+
+WINS: 7
+  0041b800 RELOCATION_MATCH NUISystem::CSprite::??0CSprite@NUISystem@@QAE@J@Z
+  004df14b RELOCATION_MATCH CTCDPhysicalObstruction::??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z
+  0054f5c0 RELOCATION_MATCH NUISystem::CText::??0CText@NUISystem@@QAE@J@Z
+  0076e620 RELOCATION_MATCH CTCWeaponTrail::??0CTCWeaponTrail@@QAE@PAVCThing@@@Z
+  00953630 RELOCATION_MATCH CCreatureAction_DragonFireBlastBase::??0CCreatureAction_DragonFireBlastBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00b38780 MATCH CEnginePrimitiveHandle::?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+  00b3aae0 RELOCATION_MATCH CEngineInternalAttachedPrimitiveInfo::??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ
+addr       parity           behav  name
+004c0050   RELOCATION_MATCH PASS   AddPersistentPrimitive
+004e160c   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e160c   WARN SHARED_HEADER_AVAILABLE CTCDPhysicalObstruction (engine/CTCDPhysicalObstruction.h)
+004e160c   WARN RELOC_NAME: ??1CThingPointerVector@@QAE@XZ -> 004406d0 labelled 'std::vector<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~vector'
+004e160c   RELOCATION_MATCH PASS   ~CTCDPhysicalObstruction
+00651a7e   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+00651a7e   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00651a7e   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00651a7e   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+00651a7e   RELOCATION_MATCH PASS   CDrawAbilityButtons
+0079d110   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesBulletTimeDef (engine/CSpecialAbilitiesBulletTimeDef.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCBulletTime (engine/CTCBulletTime.h)
+0079d110   RELOCATION_MATCH PASS   ~CTCBulletTime
+00af0380   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00af0380   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00af0380   RELOCATION_MATCH PASS   CParticleEmitter
+00b3a180   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveAttachmentManager (engine/CEnginePrimitiveAttachmentManager.h)
+00b3a180   RELOCATION_MATCH PASS   SetAttachedPrimitive
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00bbcf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbcf70   RELOCATION_MATCH PASS   SetChildPrimitive
+
+WINS: 7
+  004c0050 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z
+  004e160c RELOCATION_MATCH CTCDPhysicalObstruction::??1CTCDPhysicalObstruction@@UAE@XZ
+  00651a7e RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+  0079d110 RELOCATION_MATCH CTCBulletTime::??1CTCBulletTime@@UAE@XZ
+  00af0380 RELOCATION_MATCH NParticleEngine::CParticleEmitter::??0CParticleEmitter@NParticleEngine@@QAE@XZ
+  00b3a180 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::?SetAttachedPrimitive@CEnginePrimitiveAttachmentManager@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABV2@JK@Z
+  00bbcf70 RELOCATION_MATCH CEngineInternalPrimitiveParticleGroup::?SetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXKABVCEnginePrimitive@@K@Z
+addr       parity           behav  name
+004dc991   WARN SHARED_HEADER_AVAILABLE CTCShotDefinitionProjectile (engine/CTCShotDefinitionProjectile.h)
+004dc991   RELOCATION_MATCH PASS   CTCShotDefinitionProjectile
+00548350   WARN SHARED_HEADER_AVAILABLE CMovie (engine/CMovie.h)
+00548350   RELOCATION_MATCH PASS   CMovie
+0071afe0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0071afe0   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+0071afe0   RELOCATION_MATCH PASS   CTCEmoteIcon
+007ca830   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007ca830   WARN SHARED_HEADER_AVAILABLE CItemList (libpk/CItemList.h)
+007ca830   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+007ca830   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007ca830   WARN SHARED_HEADER_AVAILABLE CTCHeroReceiveItems (engine/CTCHeroReceiveItems.h)
+007ca830   RELOCATION_MATCH PASS   CTCHeroReceiveItems
+00b1a640   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00b1a640   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b1a640   WARN SHARED_HEADER_AVAILABLE CPSCLight (engine/CPSCLight.h)
+00b1a640   RELOCATION_MATCH PASS   CPSCLight
+00b3a910   RELOCATION_MATCH PASS   CEngineInternalAttachedPrimitive
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeBase (engine/CLandscapeBackgroundSubNodeBase.h)
+00bfbd80   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bfbd80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  004dc991 RELOCATION_MATCH NThingShot::CTCShotDefinitionProjectile::??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z
+  00548350 RELOCATION_MATCH NUISystem::CMovie::??0CMovie@NUISystem@@QAE@ABV01@@Z
+  0071afe0 RELOCATION_MATCH CTCEmoteIcon::??0CTCEmoteIcon@@QAE@PAVCThing@@@Z
+  007ca830 RELOCATION_MATCH CTCHeroReceiveItems::??0CTCHeroReceiveItems@@QAE@AAVCThing@@@Z
+  00b1a640 RELOCATION_MATCH NParticleEngine::CPSCLight::??0CPSCLight@NParticleEngine@@QAE@XZ
+  00b3a910 RELOCATION_MATCH CEngineInternalAttachedPrimitive::??0CEngineInternalAttachedPrimitive@@QAE@XZ
+  00bfbd80 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z

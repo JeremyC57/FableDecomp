@@ -13,18 +13,13 @@
 //         (Info), Handle +0x168, HandleDropShadowBottomRight +0x170, Window (C2DBoxF) +0x178, ScaleText +0x188,
 //         Unavailable +0x189, NoRenderNextFrame +0x18A (PDB +0x18C/+0x190/+0x198/+0x1A0/+0x1A8/+0x1B8/+0x1B9/+0x1BA).
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePersistentPrimitiveBase;
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CIVCountedPointer() : Object(0) { }
-};
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
-    CEnginePrimitiveHandle() { }
-};
+// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 class CWideString { public:
     void* PStringData;
     CWideString();                                 // 0x0099AED0

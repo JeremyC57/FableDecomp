@@ -5632,7 +5632,6 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 ??_7CTCCreatureOpinionOfHero@@6B@	0125bc3c	00684420
 ??0CEngineInterpolationInfo@@QAE@XZ	0042fa30	00b36ce0
 ??_7CEnginePrimitiveRendererSharedData@@6B@	012a1300	00b36ce0
-??0CEngineInternalPrimitiveAttached@@QAE@XZ	00b3a910	00b3a180
 ??1CEngineInternalAttachedPrimitiveInfo@@UAE@XZ	00b3ab10	00b3a180
 ?CopyIcePatchEntries@@YIPAUSIcePatchEntry@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00b7ac20	00b71fb0
 ?ProcessSeaLoading@CEngineWaterRenderer@@AAE_NXZ	00b6dc40	00b71fb0
@@ -47516,3 +47515,12 @@ _g_pFilterLibHeadphones	0143bc20	00c33770
 ?SetProgressDisplay@NProgressDisplay@@YIXAAV?$CCountedPointer@VCAProgressDisplay@@@@@Z	009e9fd0	00413120
 ?GetProgressDisplay@NProgressDisplay@@YI?AV?$CCountedPointer@VCAProgressDisplay@@@@XZ	009ea060	0049e7c0
 ?GOldAutoSaveProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013b89e0	0049e7c0
+??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z	004dc991	004dc991
+??0CMovie@NUISystem@@QAE@ABV01@@Z	00548350	00548350
+??0CTCWeaponTrail@@QAE@PAVCThing@@@Z	0076e620	0076e620
+??1CTCBulletTime@@UAE@XZ	0079d110	0079d110
+?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	00b38780	00b38780
+??0CEngineInternalAttachedPrimitive@@QAE@XZ	00b3a910	00b3a180
+??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ	00b3aae0	00b3aae0
+?SetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXKABVCEnginePrimitive@@K@Z	00bbcf70	00bbcf70
+??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z	00bfbd80	00bfbd80

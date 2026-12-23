@@ -1,5 +1,5 @@
 // CTCHeroReceiveItems::CTCHeroReceiveItems(CThing& thing) -- CTCBase(thing), an empty item list and picked-up vector, cleared pointers and flags, a full-size timer of 1, null primitive handles; then joins the global update list
-// Leaf: ??0CTCHeroReceiveItems
+// Leaf: ??0CTCHeroReceiveItems@@QAE@AAVCThing@@@Z
 // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CTCHeroReceiveItems@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCHeroReceiveItems@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -70,18 +70,13 @@ struct CItemList {                                      // STLport list (retail:
 class C2DBoxF { public: float X0, Y0, X1, Y1; C2DBoxF() { } };
 class CRightHandedSet { public: float M[6]; CRightHandedSet() { } };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePersistentPrimitiveBase;
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CIVCountedPointer() : Object(0) { }
-};
-class CEnginePrimitiveHandle : public CBaseClass {      // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                             // +0x04
-    virtual void v001();
-    CEnginePrimitiveHandle() { }
-};
+// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 class CTCHeroReceiveItems : public CTCBase { public:
     CItemList Items;                                    // +0x0c
     CRetailVector<long> PickedUpItems;                  // +0x10

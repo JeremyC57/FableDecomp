@@ -1,0 +1,12 @@
+??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??0CRetailEmitterVector@NPlayerGui@@QAE@XZ
+??0CRetailHandleVector@NPlayerGui@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+?size@CRetailEffectDefVector@@QBEJXZ

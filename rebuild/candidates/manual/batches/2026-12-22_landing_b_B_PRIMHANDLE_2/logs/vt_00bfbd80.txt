@@ -1,0 +1,20 @@
+00bfbd80.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00bfbd80.obj ??_7CLocalDetailPrimitiveBase@@6B@ retail 012a7db0 slots 3 BAD notes 0
+  0 OK 00bdf720 ??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00bdf700 ?Verify@CMovableResource@@UBEKXZ want ?RelocateData@CLocalDetailPrimitiveBase@@UAEXJPAX0J@Z
+  2 BAD 00bf9a80 ?CanRelocateData@CMovableResource@@UBE_NJ@Z want ?CanRelocateData@CLocalDetailPrimitiveBase@@UBE_NJ@Z
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 3 emitted (our table is short)
+00bfbd80.obj ??_7CLocalDetailPrimitiveMeshZSpriteBatch@@6B@ retail 012a82d8 slots 3 BAD notes 0
+  0 OK 00bfbd80 ??_ECLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z ??_G bytes EQ (38)
+  1 BAD 00bfa8a0 ?Verify@CMovableResource@@UBEKXZ want ?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z
+  2 BAD 00bf9a80 ?CanRelocateData@CMovableResource@@UBE_NJ@Z want ?CanRelocateData@CLocalDetailPrimitiveBase@@UBE_NJ@Z
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 3 emitted (our table is short)
+00bfbd80.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 3 BAD notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00bfea08 ?Verify@CMovableResource@@UBEKXZ want ;__purecall
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 3 emitted (our table is short)
+GATE2 BAD

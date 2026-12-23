@@ -1,0 +1,10 @@
+0079d110.obj ??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@ retail 0125a26c slots 1 OK notes 1
+  0 OK 006548a5 ??_E?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0079d110.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 2 BAD notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+  1 BAD retail slot 3f000000 is not a code address in .text (our vftable longer than retail?)
+0079d110.obj ??_7CTCBulletTime@@6B@ retail 0126c49c slots 1 BAD notes 0
+  0 OK 0079dc90 ??_ECTCBulletTime@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD

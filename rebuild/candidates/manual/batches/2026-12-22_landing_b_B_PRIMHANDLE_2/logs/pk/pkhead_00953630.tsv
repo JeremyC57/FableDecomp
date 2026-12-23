@@ -1,0 +1,8 @@
+# leaf ??0CCreatureAction_DragonFireBlastBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	0041c500	c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

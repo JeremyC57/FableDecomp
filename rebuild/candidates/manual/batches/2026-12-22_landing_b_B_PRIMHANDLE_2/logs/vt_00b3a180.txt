@@ -1,0 +1,7 @@
+00b3a180.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00b3a180.obj ??_7CEngineInternalAttachedPrimitiveInfo@@6B@ retail 012a1ab8 slots 1 OK notes 0
+  0 OK 00b3ab80 ??_ECEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+00b3a180.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK

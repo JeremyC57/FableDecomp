@@ -1,0 +1,5 @@
+SAME	0x00B38780 selection 1 -> 2 (pickany) v 0x00B396E0 (pickany): ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B38780 selection 1 -> 2 (pickany) v 0x00B3A180 (pickany): ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B38780 selection 1 -> 2 (pickany) v 0x00B92300 (pickany): ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B38780 selection 1 -> 2 (pickany) v 0x00BA0FC0 (pickany): ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B38780 selection 1 -> 2 (pickany) v 0x00BBCF70 (pickany): ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z [comdat_cmp IDENTICAL]

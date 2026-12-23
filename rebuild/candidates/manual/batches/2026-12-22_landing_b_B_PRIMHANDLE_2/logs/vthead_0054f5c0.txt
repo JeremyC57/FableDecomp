@@ -1,0 +1,19 @@
+0054f5c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 2 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD retail slot 3f000000 is not a code address in .text (our vftable longer than retail?)
+0054f5c0.obj ??_7CText@NUISystem@@6BCComponentInterface@1@@ retail 01249ccc slots 1 BAD notes 0
+  BOUND 01249ccc from the landed bindings; stored by the instruction at 0054f5d5, 0054f666, 0054f6ee
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00550030 ?v000@CText@NUISystem@@UAEXXZ want ??_ECText@NUISystem@@UAEPAXI@Z;?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0054eca0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 150, 1 emitted (our table is short)
+0054f5c0.obj ??_7CText@NUISystem@@6BCDraggableInterface@1@@ retail 01249c9c slots 1 BAD notes 0
+  BOUND 01249c9c from the landed bindings; stored by the instruction at 0054f5e2, 0054f673, 0054f6fb
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00550020 ?v000@CText@NUISystem@@WBI@AEXXZ want ??_ECText@NUISystem@@WBI@AEPAXI@Z
+0054f5c0.obj ??_7CText@NUISystem@@6BCDrawableInterface@1@@ retail 01249ca4 slots 1 BAD notes 0
+  BOUND 01249ca4 from the landed bindings; stored by the instruction at 0054f5db, 0054f66c, 0054f6f4
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00550010 ?v000@CText@NUISystem@@W3AEXXZ want ??_ECText@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+GATE2 BAD

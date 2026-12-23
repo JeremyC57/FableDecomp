@@ -31,15 +31,13 @@ class CWideString { public:
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 
-class CEnginePersistentPrimitiveBase;
-struct CIVCountedPointer {                                  // CIVCountedPointer<CEnginePersistentPrimitiveBase>
-    CEnginePersistentPrimitiveBase* Object;
-    CIVCountedPointer() : Object(0) { }
-};
-class CEnginePrimitiveHandle : public CBaseClass { public:                // vtable 0x0122F598
-    CIVCountedPointer Data;                                 // +0x04
-    CEnginePrimitiveHandle() { }
-};
+// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 
 class CTCEmoteIcon : public CTCBase { public:                             // vtable 0x01265ABC
     long ActiveTimer;                                       // +0x0c

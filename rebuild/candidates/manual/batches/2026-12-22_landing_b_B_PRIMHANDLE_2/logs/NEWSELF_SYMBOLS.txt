@@ -1,0 +1,6 @@
+??0CMovie@NUISystem@@QAE@ABV01@@Z
+??0CSprite@NUISystem@@QAE@J@Z
+??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z
+??0CText@NUISystem@@QAE@J@Z
+??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z
+?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z

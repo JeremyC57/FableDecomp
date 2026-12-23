@@ -1,0 +1,7 @@
+00651a7e.obj ??_7CDrawAbilityButtons@NPlayerGui@@6B@ retail 0125a6c8 slots 1 BAD notes 0
+  0 BAD 00644ffc ?v00@CDrawAbilityButtons@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawAbilityButtons@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+00651a7e.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 BAD

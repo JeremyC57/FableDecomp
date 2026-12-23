@@ -1,0 +1,15 @@
+00af0380.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00af0380.obj ??_7C3DPositionInterpolator@@6B@ retail 0123981c slots 1 OK notes 0
+  0 OK 004c20f0 ??_EC3DPositionInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00af0380.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00af0380.obj ??_7CParticleEmitter@NParticleEngine@@6B@ retail 0129f348 slots 3 BAD notes 0
+  0 OK 00af10c0 ??_ECParticleEmitter@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD retail slot 0135a2bc is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00af1bd0 is a manifest function start
+00af0380.obj ??_7CParticleUpdateParameters@NParticleEngine@@6B@ retail 0125ffdc slots 1 BAD notes 0
+  BOUND 0125ffdc from the landed bindings; stored by the instruction at 006e24da, 006e2610, 006e2699
+  BAD the type descriptor in front of 0125ffdc names ?$CParticleUpdateParameters@KK@NParticleEngine@@
+  0 BAD 006e2550 ??_ECParticleUpdateParameters@NParticleEngine@@UAEPAXI@Z want ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z
+GATE2 BAD

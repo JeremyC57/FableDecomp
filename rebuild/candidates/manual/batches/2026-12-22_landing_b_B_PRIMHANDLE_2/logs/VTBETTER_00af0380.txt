@@ -1,0 +1,2 @@
+  CURED ??_7CEnginePrimitiveHandle@@6B@ 0122f598
+VTBETTER 00af0380 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 1, gone 0, stopping 0

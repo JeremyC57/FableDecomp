@@ -1,8 +1,8 @@
 // CEnginePrimitiveAttachmentManager::SetAttachedPrimitive(CEnginePrimitiveHandle&, const CEnginePrimitive&, const CEnginePrimitiveAttachmentInfo&, const CEnginePrimitiveHandle&, long, unsigned long) -- unless the handle already holds an attached primitive (type 0x2e), create one, point the handle at it and record it in the manager's list; then attach it, releasing the handle when that fails
-// Leaf: SetAttachedPrimitive
+// Leaf: ?SetAttachedPrimitive@CEnginePrimitiveAttachmentManager@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABV2@JK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3A180, length 407 bytes, `ret 0x18`.
-// Callees: CBase ctor 0x0099A2D0, operator new 0x00BFEA1A, CEngineInternalPrimitiveAttached ctor 0x00B3A910, malloc
-//   0x00BFEA0E (list node), ~CEngineInternalAttachedPrimitiveInfo 0x00B3AB10, CEngineInternalPrimitiveAttached::Attach
+// Callees: CBase ctor 0x0099A2D0, operator new 0x00BFEA1A, CEngineInternalAttachedPrimitive ctor 0x00B3A910, malloc
+//   0x00BFEA0E (list node), ~CEngineInternalAttachedPrimitiveInfo 0x00B3AB10, CEngineInternalAttachedPrimitive::Attach
 //   0x00B396E0; the persistent primitive's virtual slots 1 (destroy) and 3 (last handle released).
 // Layout: CEnginePrimitiveHandle / CIVCountedPointer as the landed SetChildPrimitive 0x00BBC310 (vptr 0x0122F598,
 //   counted object: RefCount +4, primitive type +8); CEngineInternalAttachedPrimitiveInfo as the landed ctor 0x00B3AAE0
@@ -15,99 +15,23 @@
 extern "C" void* __cdecl malloc(unsigned int size); // 0x00BFEA0E
 inline void* __cdecl operator new(unsigned int, void* where) { return where; }
 
-class CEnginePrimitiveHandle;
-
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                          // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
-    long RefCount;                                                   // +0x04
-    long Type;                                                       // +0x08
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CIVCountedPointer() : Object(0) {}
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->RefCount;
-    }
-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        CEnginePersistentPrimitiveBase* old = Object;
-        if (old != other.Object) {
-            if (old) {
-                old->Release();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CEnginePrimitiveHandle : public CBaseClass { // vptr 0x0122F598
-public:
-    virtual void Release();
-    CIVCountedPointer Data;                        // +0x04
-    CEnginePrimitiveHandle() {}
-    FABLE_FORCEINLINE void Clear()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-        Data = 0;
-    }
-    FABLE_FORCEINLINE void Set(CEnginePersistentPrimitiveBase* object)
-    {
-        Clear();
-        Data.Object = object;
-    }
-    FABLE_FORCEINLINE CEnginePrimitiveHandle& operator=(const CEnginePrimitiveHandle& other)
-    {
-        Clear();
-        Data = other.Data;
-        return *this;
-    }
-};
+// The shared handle in place of a local model: that model left a copy of the deleting destructor 0x0041C500 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
+#include "engine/CEngineInternalAttachedPrimitive.h"
 
 class CEngineInternalAttachedPrimitiveInfo : public CBaseClass { public:   // vptr 0x012A1AB8
-    virtual void Release();
     CEnginePrimitiveHandle Handle;                 // +0x04
     CEngineInternalAttachedPrimitiveInfo() {}
     ~CEngineInternalAttachedPrimitiveInfo();       // 0x00B3AB10
-};
-
-class CEnginePrimitive;
-class CEnginePrimitiveAttachmentInfo;
-
-class CEngineInternalPrimitiveAttached : public CEnginePersistentPrimitiveBase {
-public:
-    unsigned char _body[0xdc - 0xc];
-    CEngineInternalPrimitiveAttached();            // 0x00B3A910
 };
 
 template <class T> struct CRetailList {            // STLport list: header node pointer
@@ -153,20 +77,19 @@ public:
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x00B396E0 ?Update@CEngineInternalAttachedPrimitive@@QAE_NABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABVCEnginePrimitiveHandle@@JK@Z (was ?Attach@CEngineInternalPrimitiveAttached@@QAE_NABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABVCEnginePrimitiveHandle@@JK@Z)
-class CEngineInternalAttachedPrimitive { public: bool Update(CEnginePrimitive const&, CEnginePrimitiveAttachmentInfo const&, CEnginePrimitiveHandle const&, long, unsigned long); };
+//   0x00B396E0 ?Update@CEngineInternalAttachedPrimitive@@QAE_NABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABVCEnginePrimitiveHandle@@JK@Z (was ?Attach@CEngineInternalAttachedPrimitive@@QAE_NABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABVCEnginePrimitiveHandle@@JK@Z)
 void CEnginePrimitiveAttachmentManager::SetAttachedPrimitive(CEnginePrimitiveHandle& handle, const CEnginePrimitive& primitive,
                                                              const CEnginePrimitiveAttachmentInfo& info,
                                                              const CEnginePrimitiveHandle& parent, long boneIndex,
                                                              unsigned long flags)
 {
-    if (!handle.Data.Object || handle.Data->Type != 0x2e) {
+    if (handle.IsNull() || handle.GetType() != 0x2e) {
         CEngineInternalAttachedPrimitiveInfo attached;
-        attached.Handle.Set(new CEngineInternalPrimitiveAttached());
+        attached.Handle.SetData(new CEngineInternalAttachedPrimitive());
         handle = attached.Handle;
         AttachedPrimitives.push_back(attached);
     }
-    CEngineInternalPrimitiveAttached* attachedPrimitive = static_cast<CEngineInternalPrimitiveAttached*>(handle.Data.Object);
-    if (!reinterpret_cast<CEngineInternalAttachedPrimitive*>(attachedPrimitive)->Update(primitive, info, parent, boneIndex, flags))
+    CEngineInternalAttachedPrimitive* attachedPrimitive = static_cast<CEngineInternalAttachedPrimitive*>(&handle.GetData());
+    if (!attachedPrimitive->Update(primitive, info, parent, boneIndex, flags))
         handle.Clear();
 }

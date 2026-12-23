@@ -1,0 +1,2 @@
+  GONE_OK ??_7CEnginePrimitiveHandle@@6B@ -> ??_7CEnginePrimitiveHandle@@6B@ 0122f598 in 0041c500
+VTBETTER 0064e978 tables compared: HEAD 10 of 10, now 9 of 9; cured or new 0, gone 1, stopping 0

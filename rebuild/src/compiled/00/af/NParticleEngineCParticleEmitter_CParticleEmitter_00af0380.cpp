@@ -1,5 +1,5 @@
 // NParticleEngine::CParticleEmitter::CParticleEmitter() -- default emitter: empty particle-system list and update parameters, null primitive handle, identity transforms, default orientation and zero position interpolation, the default spawn/draw distances and fades, and its flags (ReadZBuffer, DieIfOffscreen, EnableDithering, ClearedParticles, ClearedDecals set; the rest clear, layer 74)
-// Leaf: CParticleEmitter
+// Leaf: ??0CParticleEmitter@NParticleEngine@@QAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF0380, 656 bytes, plain `ret` (returns this).
 // Callees: CBaseObject() 0x0099A380, CBaseClass() 0x0099A2D0, CCharString() 0x0099E4B0, CRightHandedSet::SetDefault 0x00AF07A0,
@@ -59,11 +59,13 @@ struct CParticleUpdateParameters : CBaseClass {             // vtable 0x0125FFDC
     CVectorMap<unsigned long, CParticleUpdateParamDesc> UpdateParams;   // +0x14
 };
 }
-class CEnginePersistentPrimitiveBase;
-class CEnginePrimitiveHandle : public CBaseClass { public:                // vtable 0x0122F598
-    CEnginePersistentPrimitiveBase* Data;              // +0x04 CIVCountedPointer
-    CEnginePrimitiveHandle() : Data(0) {}
-};
+// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 class C3DOrientationInterpolator : public CBaseClass { public:            // vtable 0x01239824
     CRightHandedSet StartOrientation;                  // +0x04
     CRightHandedSet EndOrientation;                    // +0x1c
@@ -125,6 +127,7 @@ public:
     float                      FadeInStart;                    // +0x164
     float                      FadeInEnd;                      // +0x168
     CParticleEmitter();
+    virtual ~CParticleEmitter();                               // 0x00AF10E0, its home
     virtual void e001();
 };
 

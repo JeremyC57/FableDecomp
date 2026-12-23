@@ -1,0 +1,17 @@
+# leaf ??1CTCDPhysicalObstruction@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CIVCountedPointer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?IsUnique@CIVCountedPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?ReleaseRef@CIVCountedPointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CIVCountedPointer@@QAEAAV0@H@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CIVCountedPointer@@QAE@XZ
+NEQ	NEQ	0041be70	b,c	pickany	58	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	108	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTCBase@@QAE@XZ
+NEQ	NEQ	0041be50	c	pickany	18	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NEQ	NEQ	00687050	c	pickany	28	36	n	n	??_GCTCBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyPhysicalObstruction@@YAXPAVCTCDPhysicalObstruction@@@Z
+NOADDR	NOADDR	-	-	strong	58	-	n	n	??0CTCDPhysicalObstruction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCTCDPhysicalObstruction@@UAEPAXI@Z

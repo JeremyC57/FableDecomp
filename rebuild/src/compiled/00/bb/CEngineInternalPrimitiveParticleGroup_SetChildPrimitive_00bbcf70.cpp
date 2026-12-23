@@ -25,89 +25,19 @@ extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 class CEnginePrimitive { public:
     long Type;                                         // +0x00
 };
-class CEnginePrimitiveHandle;
-
-class CEngineInternalPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                          // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
-    virtual void v004();
-    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);   // slot 5 (+0x14)
-    long          RefCount;                            // +0x04
-    long          Type;                                // +0x08
-    unsigned char _pad0c[0x34 - 0xc];
-    unsigned char Enable : 1;                          // +0x34 bit 0
-    unsigned char NonPersistent : 1;
-    unsigned char OverrideFadeDistance : 1;
-    unsigned char PostRenderEnable : 1;
-    void DecRef() { --RefCount; }
-    long GetRefCount() const { return RefCount; }
-    void Release()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CIVCountedPointer {
-public:
-    CEngineInternalPrimitiveBase* Object;
-    CIVCountedPointer() : Object(0) { }
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->RefCount;
-    }
-    ~CIVCountedPointer()
-    {
-        if (Object)
-            Object->Release();
-        Object = 0;
-    }
-    CEngineInternalPrimitiveBase* operator->() const { return Object; }
-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(CEngineInternalPrimitiveBase* p)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = p;
-        return *this;
-    }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
-    CEnginePrimitiveHandle() { }
-    ~CEnginePrimitiveHandle()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-    }
-    FABLE_FORCEINLINE void Clear()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-        Data = 0;
-    }
-};
+// The shared handle in place of a local model: that model left a copy of the deleting destructor 0x0041C500 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_FORCEINLINE_CLEAR
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CEngineInternalPrimitiveBase.h"
 
 struct SHandleListNode {                           // STLport list node of list<CEnginePrimitiveHandle>
     SHandleListNode*       m_pNext;
@@ -169,16 +99,15 @@ void CEngineInternalPrimitiveParticleGroup::SetChildPrimitive(unsigned long id, 
     }
     CEnginePrimitiveHandle& handle = PrimitiveIDToIterator[id].Iterator->m_value;
     CEngineInternalPrimitiveBase* child = 0;
-    if (handle.Data.Object) {
-        child = handle.Data.Object;
-        if (child->Type != primitive.Type)
+    if (!handle.IsNull()) {
+        child = static_cast<CEngineInternalPrimitiveBase*>(&handle.GetData());
+        if (child->GetType() != primitive.Type)
             handle.Clear();
     }
-    if (!handle.Data.Object) {
+    if (handle.IsNull()) {
         child = NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(primitive.Type)->CreateInternalPrimitive((EEnginePrimitiveType)primitive.Type);
-        handle.Clear();
-        handle.Data = child;
+        handle.SetData(child);
     }
     child->Update(primitive, flags);
-    child->Enable = ~(flags >> 5);
+    child->SetEnable((flags & 0x20) == 0);
 }

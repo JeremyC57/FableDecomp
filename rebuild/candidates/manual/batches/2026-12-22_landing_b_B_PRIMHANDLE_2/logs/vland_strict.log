@@ -1,0 +1,12 @@
+addr       parity           behav  name
+0064e978   RELOCATION_MATCH PASS   Draw
+
+WINS: 1
+  0064e978 RELOCATION_MATCH NPlayerGui::CDrawReceivedItems::?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+addr       parity           behav  name
+00839940   WARN RELOC_NAME: ??0CInitRumble@CJoystick@@QAE@MMMM_N@Z -> 006a92b0 labelled 'CRecord_006a92b0::CRecord_006a92b0'
+00839940   WARN RELOC_NAME: ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ -> 0083af60 labelled 'CThing::GetPBaseDef'
+00839940   RELOCATION_MATCH PASS   OnHit
+
+WINS: 1
+  00839940 RELOCATION_MATCH CThingGameObject::?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z

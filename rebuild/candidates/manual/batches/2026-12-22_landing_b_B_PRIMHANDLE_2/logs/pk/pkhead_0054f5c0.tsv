@@ -1,0 +1,9 @@
+# leaf ??0CText@NUISystem@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer@@QAE@XZ
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NEQ	NEQ	0041c500	c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?v000@CText@NUISystem@@W3AEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?v000@CText@NUISystem@@WBI@AEXXZ

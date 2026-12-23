@@ -91,3 +91,4 @@ symbol	shape	source	note
 ??1CVtable_012b38a8@@UAE@XZ	addr:00c23120	NE3_EVENT_SET_1	the destructor that the deleting destructor 0x00C234F0 (slot 4 of 0x012B38A8) calls, landed row 0x00C23120; that row spells it QAE; grades EQ there
 ??_GCVtable_012b38f0@@UAEPAXI@Z	addr:00c23510	NE3_EVENT_SET_1	slot 4 of the class table 0x012B38F0, which the event set's constructor 0x00C222D0 and destructor 0x00C22520 store; the deleting destructor of the list class, landed row 0x00C23510; GEN5's list kits give the class its name; grades EQ there
 ??1CVtable_012b38f0@@UAE@XZ	addr:00c23280	NE3_EVENT_SET_1	the destructor that the deleting destructor 0x00C23510 (slot 4 of 0x012B38F0) calls, landed row 0x00C23280; that row spells it QAE; grades EQ there
+??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z	addr:00b3ab80	B_PRIMHANDLE_2	slot 0 of the class table 0x012A1AB8, which 0x00B3AAE0 stores; the landed row there has a stand-in name

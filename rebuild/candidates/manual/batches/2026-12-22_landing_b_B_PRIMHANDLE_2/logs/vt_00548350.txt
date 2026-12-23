@@ -1,0 +1,18 @@
+00548350.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00548350.obj ??_7CMovie@NUISystem@@6BCComponentInterface@1@@ retail 0124881c slots 1 BAD notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00548550 ?v000@CMovie@NUISystem@@UAEXXZ want ??_ECMovie@NUISystem@@UAEPAXI@Z;?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z
+  RETAIL_LONGER next dword 00547e40 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 143, 1 emitted (our table is short)
+00548350.obj ??_7CMovie@NUISystem@@6BCDraggableInterface@1@@ retail 012487ec slots 1 BAD notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00548540 ?v000@CMovie@NUISystem@@WBI@AEXXZ want ??_ECMovie@NUISystem@@WBI@AEPAXI@Z
+00548350.obj ??_7CMovie@NUISystem@@6BCDrawableInterface@1@@ retail 012487f4 slots 1 BAD notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00548530 ?v000@CMovie@NUISystem@@W3AEXXZ want ??_ECMovie@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+GATE2 BAD

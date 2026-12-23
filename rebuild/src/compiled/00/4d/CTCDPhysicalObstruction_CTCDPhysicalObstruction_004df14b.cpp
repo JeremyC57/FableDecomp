@@ -15,10 +15,25 @@
 // constructor (three zero stores through ebp), then each handle's inline default constructor: the
 // CBaseClass call, the handle vtable (kept in ebx across the three) and the null CIVCountedPointer.
 #include "fable_compiler.h"
+// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
+#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#include "engine/CEnginePrimitiveHandle.h"
 #pragma optimize("s", on)
 class CThing;
 struct CThingConst;
-class CEnginePersistentPrimitiveBase;
 
 struct CTCDriverBase {
     virtual void v00();
@@ -47,16 +62,6 @@ struct CIntelligentPointerThing {                           // CIntelligentPoint
 };
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-struct CIVCountedPointer {                                  // CIVCountedPointer<CEnginePersistentPrimitiveBase>
-    CEnginePersistentPrimitiveBase* Object;
-    FABLE_FORCEINLINE CIVCountedPointer() : Object(0) { }
-};
-
-class CEnginePrimitiveHandle : public CBaseClass { public:                // vtable 0x0122F598
-    CIVCountedPointer Data;                                 // +4
-    FABLE_FORCEINLINE CEnginePrimitiveHandle() { }             // inline under /Os only when forced
-};
 
 class CTCDPhysicalObstruction : public CTCDriverBase { public:
     C3DVector                               StartPos;                   // +0x0c

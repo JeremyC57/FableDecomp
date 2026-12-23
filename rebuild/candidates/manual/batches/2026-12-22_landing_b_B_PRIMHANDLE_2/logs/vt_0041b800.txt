@@ -1,0 +1,19 @@
+0041b800.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041b800.obj ??_7CSprite@NUISystem@@6BCComponentInterface@1@@ retail 0122f5d4 slots 1 BAD notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0041c760 ?v000@CSprite@NUISystem@@UAEXXZ want ??_ECSprite@NUISystem@@UAEPAXI@Z;?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 148, 1 emitted (our table is short)
+0041b800.obj ??_7CSprite@NUISystem@@6BCDraggableInterface@1@@ retail 0122f5a4 slots 1 BAD notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0041c6f0 ?v000@CSprite@NUISystem@@WBI@AEXXZ want ??_ECSprite@NUISystem@@WBI@AEPAXI@Z
+0041b800.obj ??_7CSprite@NUISystem@@6BCDrawableInterface@1@@ retail 0122f5ac slots 1 BAD notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0041c6e0 ?v000@CSprite@NUISystem@@W3AEXXZ want ??_ECSprite@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+GATE2 BAD

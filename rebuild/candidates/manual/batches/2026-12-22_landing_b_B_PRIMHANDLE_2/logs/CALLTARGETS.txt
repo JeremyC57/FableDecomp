@@ -1,0 +1,11 @@
+stand-in 004e160c -> 004406d0 ??1CThingPointerVector@@QAE@XZ | home self ??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelli
+stand-in 00651a7e -> 0064cc65 ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z | home self ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@N
+stand-in 00651a7e -> 00657037 ?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z | home self ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEng
+stand-in 00839940 -> 0078bec0 ?IncreaseBerserkDamageToMeMultiplier@CTCBerserk@@QAEXXZ | home self ?IncreaseBerserkDamageToEnemyMultiplier@CTCBerserk_Retail@@QAEXXZ
+stand-in 00839940 -> 005da680 ?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z | home self ?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z
+stand-in 00839940 -> 007332d0 ?OnHit@CTCCombat@@QAEXABVCThing@@@Z | home self ?fn_007332d0@@YIXPAUOH@@HH@Z
+stand-in 00839940 -> 0083b120 ??$find@W4EDamageAttribute@@@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$ | home self ?find@?$_Rb_tree@UCUnprovenKey_0083b120@@UCUnprovenValue_0083b120@@UCU
+stand-in 00839940 -> 0083af30 ??0CEventHitBy@NEntityEvents@@QAE@ABVCHitParameters@@@Z | home self ??0CEventHitBy@@QAE@PAVCHitParameters@@@Z
+stand-in 00839940 -> 006a92b0 ??0CInitRumble@CJoystick@@QAE@MMMM_N@Z | home self ??0CRecord_006a92b0@@QAE@JJJJE@Z
+stand-in 00839940 -> 0083af60 ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterial | home self ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@UCDefPointee@@@@XZ
+CALLTARGETS B_PRIMHANDLE_2: 383 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

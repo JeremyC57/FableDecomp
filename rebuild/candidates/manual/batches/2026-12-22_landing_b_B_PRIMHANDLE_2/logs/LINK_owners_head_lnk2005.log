@@ -1,0 +1,1 @@
+00b3aae0.obj : error LNK2005: "public: __thiscall CEngineInternalAttachedPrimitiveInfo::CEngineInternalAttachedPrimitiveInfo(void)" (??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ) already defined in 00b3a180.obj

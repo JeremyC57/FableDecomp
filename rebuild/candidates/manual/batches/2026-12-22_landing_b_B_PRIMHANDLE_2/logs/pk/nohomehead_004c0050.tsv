@@ -1,0 +1,12 @@
+??$_Construct@VCPrimitive@NGraphicAppearance@@V12@@std@@YAXPAVCPrimitive@NGraphicAppearance@@ABV12@@Z
+??0?$_List_iterator@VCPrimitive@NGraphicAppearance@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0CIVCountedPointer@@QAE@ABV0@@Z
+??0CPrimitive@NGraphicAppearance@@QAE@ABV01@@Z
+??1CEnginePrimitiveHandle@@UAE@XZ
+?_M_create_node@?$list@VCPrimitive@NGraphicAppearance@@@std@@QAEPAU?$_List_node@VCPrimitive@NGraphicAppearance@@@2@ABVCPrimitive@NGraphicAppearance@@@Z
+?allocate@?$allocator@U?$_List_node@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEPAU?$_List_node@VCPrimitive@NGraphicAppearance@@@2@I@Z
+?back@?$list@VCPrimitive@NGraphicAppearance@@@std@@QAEAAVCPrimitive@NGraphicAppearance@@XZ
+?end@?$list@VCPrimitive@NGraphicAppearance@@@std@@QAE?AU?$_List_iterator@VCPrimitive@NGraphicAppearance@@@2@XZ
+?insert@?$list@VCPrimitive@NGraphicAppearance@@@std@@QAE?AU?$_List_iterator@VCPrimitive@NGraphicAppearance@@@2@U32@ABVCPrimitive@NGraphicAppearance@@@Z
+?push_back@?$list@VCPrimitive@NGraphicAppearance@@@std@@QAEXABVCPrimitive@NGraphicAppearance@@@Z

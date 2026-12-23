@@ -1,0 +1,7 @@
+0076e620.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0076e620.obj ??_7CTCWeaponTrail@@6B@ retail 0126a5b4 slots 1 BAD notes 0
+  0 BAD 00770aa0 ?v00@CTCWeaponTrail@@UAEXXZ want ?CTCWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCTCWeaponTrail@@HI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD

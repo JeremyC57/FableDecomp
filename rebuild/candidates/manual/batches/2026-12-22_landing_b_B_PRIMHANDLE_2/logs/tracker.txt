@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00b3a910	split_fixable	->	agree_pdb	1	??0CEngineInternalAttachedPrimitive@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	38	30	DIFF
+value	0	0	same
+bytes	93ac4d6731fde7ee6a5acb5399ebe2a599ec3d24	6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012	DIFF
+relocs	3	2	DIFF
+  reloc	+4	type 20	??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ
+  reloc	+10	type 6	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A
+  reloc	+1c	type 20	?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z
+DIFFERENT

@@ -1,5 +1,5 @@
 // NGraphicAppearance::CTCGraphicAppearance::AddPersistentPrimitive(const NGraphicAppearance::CPrimitive& primitive) -- push a copy of the primitive record onto the Primitives list and return the stored copy
-// Leaf: AddPersistentPrimitive
+// Leaf: ?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C0050, length 85 bytes, `ret 4` (thiscall: primitive).
 // Callees: malloc @ 0x00BFEA0E (STLport list node, 0x18 bytes); CEnginePrimitiveHandle vtable 0x0122F598.
 // Label: the catalog "CArray_InsertAppearanceNode" is behavioural. Ego_r.pdb names
@@ -16,29 +16,13 @@
 extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
 inline void* operator new(unsigned int, void* where) { return where; }
 
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    long RefCount;                                // +0x04
-};
-
-class CIVCountedPointer {                         // CIVCountedPointer<CEnginePersistentPrimitiveBase>
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    FABLE_FORCEINLINE CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->RefCount;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CEnginePrimitiveHandle : public CBaseClass {   // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                       // +0x04
-    virtual void v001();
-};
+// The shared handle in place of a local model: that model left a copy of the deleting destructor 0x0041C500 here that released nothing.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#include "engine/CEnginePrimitiveHandle.h"
 
 namespace NGraphicAppearance {
 class CPrimitive {                                // PDB 16 bytes

@@ -1,0 +1,17 @@
+??0CBaseClass@@QAE@ABV0@@Z
+??0CEngineInternalAttachedPrimitiveInfo@@QAE@ABV0@@Z
+??0CIVCountedPointer@@QAE@ABV0@@Z
+??0CIVCountedPointer@@QAE@XZ
+??0iterator@?$CRetailList@VCEngineInternalAttachedPrimitiveInfo@@@@QAE@PAUSNode@1@@Z
+??1CEnginePrimitiveHandle@@UAE@XZ
+??4CIVCountedPointer@@QAEAAV0@ABV0@@Z
+??4CIVCountedPointer@@QAEAAV0@H@Z
+??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z
+?IsUnique@CIVCountedPointer@@QBE_NXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+?Set@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+?create_node@?$CRetailList@VCEngineInternalAttachedPrimitiveInfo@@@@QAEPAUSNode@1@ABVCEngineInternalAttachedPrimitiveInfo@@@Z
+?end@?$CRetailList@VCEngineInternalAttachedPrimitiveInfo@@@@QAE?AUiterator@1@XZ
+?insert@?$CRetailList@VCEngineInternalAttachedPrimitiveInfo@@@@QAE?AUiterator@1@U21@ABVCEngineInternalAttachedPrimitiveInfo@@@Z
+?push_back@?$CRetailList@VCEngineInternalAttachedPrimitiveInfo@@@@QAEXABVCEngineInternalAttachedPrimitiveInfo@@@Z

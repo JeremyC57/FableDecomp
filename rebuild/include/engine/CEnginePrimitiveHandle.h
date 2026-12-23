@@ -59,6 +59,12 @@ public:
     }
 #endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
+    // Nested opt-in (rows 0x00B3A180 CEnginePrimitiveAttachmentManager::SetAttachedPrimitive and 0x00BBCF70 CEngineInternalPrimitiveParticleGroup::
+    // SetChildPrimitive): the same text, forced. Retail expands it in place in both (0x00B3A1E4..0x00B3A221, 0x00BBD0DE..0x00BBD11D); the plain inline is
+    // called out of line there.
+    FABLE_FORCEINLINE
+#endif
     void SetData(CEnginePersistentPrimitiveBase* data){Clear();Data.Reset(data);}
     bool IsNull()const{return Data.IsNull();}
     long GetType()const{return Data->GetType();}

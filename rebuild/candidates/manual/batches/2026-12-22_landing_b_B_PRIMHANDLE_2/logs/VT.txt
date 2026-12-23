@@ -1,0 +1,22 @@
+0041b800 GATE2 OK (owner: better than HEAD, VTBETTER_0041b800.txt)
+004c0050 GATE2 OK
+004dc991 GATE2 OK (owner: better than HEAD, VTBETTER_004dc991.txt)
+004df14b GATE2 OK (owner: better than HEAD, VTBETTER_004df14b.txt)
+004e160c GATE2 OK (owner: better than HEAD, VTBETTER_004e160c.txt)
+00548350 GATE2 OK (owner: better than HEAD, VTBETTER_00548350.txt)
+0054f5c0 GATE2 OK (owner: better than HEAD, VTBETTER_0054f5c0.txt)
+0064e978 GATE2 OK (owner: better than HEAD, VTBETTER_0064e978.txt)
+00651a7e GATE2 OK (owner: better than HEAD, VTBETTER_00651a7e.txt)
+0071afe0 GATE2 OK (owner: better than HEAD, VTBETTER_0071afe0.txt)
+0076e620 GATE2 OK (owner: better than HEAD, VTBETTER_0076e620.txt)
+0079d110 GATE2 OK (owner: better than HEAD, VTBETTER_0079d110.txt)
+007ca830 GATE2 OK (owner: better than HEAD, VTBETTER_007ca830.txt)
+00839940 GATE2 OK
+00953630 GATE2 OK (owner: better than HEAD, VTBETTER_00953630.txt)
+00af0380 GATE2 OK (owner: better than HEAD, VTBETTER_00af0380.txt)
+00b1a640 GATE2 OK (owner: better than HEAD, VTBETTER_00b1a640.txt)
+00b3a180 GATE2 OK
+00b3a910 GATE2 OK
+00b3aae0 GATE2 OK
+00bbcf70 GATE2 OK
+00bfbd80 GATE2 OK (owner: better than HEAD, VTBETTER_00bfbd80.txt)

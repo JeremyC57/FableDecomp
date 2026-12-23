@@ -1,0 +1,7 @@
+0071afe0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0071afe0.obj ??_7CTCEmoteIcon@@6B@ retail 01265abc slots 1 BAD notes 0
+  0 BAD 0071b100 ?v00@CTCEmoteIcon@@UAEXXZ want ?CTCEmoteIcon_scalar_deleting_destructor@@YIPAXPAVCTCEmoteIcon@@HI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 27, 1 emitted (our table is short)
+GATE2 BAD

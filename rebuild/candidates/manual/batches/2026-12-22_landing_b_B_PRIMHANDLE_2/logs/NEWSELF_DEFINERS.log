@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 22203 landed candidate objects
+orphan check: preprocessor cache 21297 hits, 906 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 22168 hits, 35 compiled ($S/orphan_cache)
+  ??0CMovie@NUISystem@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSprite@NUISystem@@QAE@J@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CText@NUISystem@@QAE@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetData@CEnginePrimitiveHandle@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z: 3 landed objects define or reference it, 3 not cleared

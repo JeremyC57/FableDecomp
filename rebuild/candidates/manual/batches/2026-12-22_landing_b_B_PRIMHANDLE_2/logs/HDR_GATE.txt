@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp: 1 declarations added to the local model of CParticleEmitter, which has a shared header

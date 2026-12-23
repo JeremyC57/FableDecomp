@@ -1,0 +1,21 @@
+0064e978.obj ??_7C3DAnimationBlendState@@6B@ retail 01239838 slots 1 OK notes 0
+  0 OK 004c3cd0 ??_EC3DAnimationBlendState@@UAEPAXI@Z ??_G bytes EQ (56)
+0064e978.obj ??_7C3DAnimationInterpolator@@6B@ retail 01239840 slots 1 OK notes 0
+  0 OK 004c3d10 ??_EC3DAnimationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+0064e978.obj ??_7C3DAnimationState@@6B@ retail 01249f50 slots 6 OK notes 0
+  0 OK 005508b0 ??_EC3DAnimationState@@UAEPAXI@Z ??_G bytes EQ (31)
+0064e978.obj ??_7C3DAnimationStateBase@@6B@ retail 01249f34 slots 6 OK notes 0
+  0 OK 00550820 ??_EC3DAnimationStateBase@@UAEPAXI@Z ??_G bytes EQ (31)
+0064e978.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+0064e978.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0064e978.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 3 BAD notes 1
+  2 BAD 00429a45 ??_ECAnimFilterNoGroup@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0064e978.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+0064e978.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (81; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0064e978.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

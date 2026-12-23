@@ -1,0 +1,6 @@
+# leaf ??0CEngineInternalAttachedPrimitive@@QAE@XZ  source_a=yes  
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CEnginePrimitiveAttachmentInfo@@QAE@XZ
+NEQ	NEQ	0041c500	c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NEQ	NEQ	00b3acd0	c	pickany	54	30	n	y	??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
