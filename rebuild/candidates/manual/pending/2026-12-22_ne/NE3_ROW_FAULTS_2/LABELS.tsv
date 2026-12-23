@@ -1,0 +1,2 @@
+address	name	evidence
+004fac70	CGenericException::CGenericException	Ego_r.pdb 0x004CE660 / FableWin.pdb 0x01C7D290; both callers throw with throw info 0x013692F8 (CGenericException)

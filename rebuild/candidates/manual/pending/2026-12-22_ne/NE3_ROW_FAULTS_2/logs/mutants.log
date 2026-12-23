@@ -1,0 +1,88 @@
+005da680 unchanged row: PASSED
+009e90c0 unchanged row: PASSED
+00a5b020 unchanged row: PASSED
+00a5b370 unchanged row: PASSED
+00a44740 unchanged row: PASSED
+00a447d0 unchanged row: PASSED
+00c0e0f0 unchanged row: PASSED
+00c48860 unchanged row: PASSED
+00c064d0 unchanged row: PASSED
+ok  005da680 'thing == 0' -> 'thing != 0 && false' | fails:     Host version: 6.18.44-fc-v5705
+ok  005da680 'if (thing->IsDead()) return;' -> '' | fails: 005da680 FAIL: weaponBytes[7] == 2
+ok  005da680 'if (thing->IsDead())' -> 'if (!thing->IsDead())' | fails: 005da680 FAIL: weaponBytes[7] == 1
+ok  005da680 '0x8' -> '0x4' | fails: 005da680 FAIL: weaponBytes[7] == 1
+ok  005da680 '0x8' -> '0xff' | fails: 005da680 FAIL: weaponBytes[7] == 2
+ok  005da680 '    if (!(thing->GetTypeFlags() & 0x8)) return;\n' -> '' | fails: 005da680 FAIL: weaponBytes[7] == 2
+ok  005da680 '++NumThingsKilled' -> '--NumThingsKilled' | fails: 005da680 FAIL: weaponBytes[7] == 1
+ok  005da680 '++NumThingsKilled' -> '++TimeWielded' | fails: 005da680 FAIL: weaponBytes[7] == 1
+ok  005da680 '++NumThingsKilled' -> 'NumThingsKilled = 1' | fails: 005da680 FAIL: weaponBytes[7] == 2
+ok  009e90c0 'position > Length' -> 'position >= Length' | fails: 009e90c0 FAIL: Thrown(file, 100) == 0 && file.Position == 100 && g_said[0] == 0
+ok  009e90c0 'position > Length' -> 'position > Position' | fails: 009e90c0 FAIL: Thrown(file, 40) == 0 && file.Position == 40
+ok  009e90c0 'BAD_SEEK' -> 'BAD_PATH' | fails: 009e90c0 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  009e90c0 'throw CBBBFileException(message, CBBBFileException::BAD_SEEK)' -> 'throw 11' | fails: 009e90c0 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  009e90c0 '        throw CBBBFileException(message, CBBBFileException::BAD_SEEK) -> '' | fails: 009e90c0 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  009e90c0 '"Cannot seek past end of file"' -> '"Cannot seek"' | fails: 009e90c0 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  009e90c0 '"", -1' -> '"", 0' | fails: 009e90c0 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  009e90c0 'Position = position' -> 'Length = position' | fails: 009e90c0 FAIL: Thrown(file, 40) == 0 && file.Position == 40
+ok  00a5b020 'position > PDiskFile' -> 'position >= PDiskFile' | fails: 00a5b020 FAIL: Thrown(file, 100) == 0 && file.Position == 100 && g_said[0] == 0
+ok  00a5b020 'BAD_SEEK' -> 'BAD_PATH' | fails: 00a5b020 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  00a5b020 'throw CBBBFileException(message, CBBBFileException::BAD_SEEK)' -> 'throw 11' | fails: 00a5b020 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  00a5b020 '        throw CBBBFileException(message, CBBBFileException::BAD_SEEK) -> '' | fails: 00a5b020 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  00a5b020 '"Cannot seek past end of file"' -> '"Cannot seek"' | fails: 00a5b020 FAIL: Thrown(file, 101) == 11 && file.Position == 100 && std::strcmp(g_said, "Cannot seek past end of
+ok  00a5b020 '    Position = position' -> '    BufferStartPosition = position' | fails: 00a5b020 FAIL: Thrown(file, 40) == 0 && file.Position == 40 && g_asked == 1
+ok  00a5b370 'destination == 0' -> 'false' | fails: 00a5b370 FAIL: Read(0, 3) == 1 && std::strcmp(g_said, "Null dst parameter") == 0 && Read(0, 3, true) == 100
+ok  00a5b370 'BAD_PARAMETERS' -> 'GENERIC' | fails: 00a5b370 FAIL: Read(0, 3) == 1 && std::strcmp(g_said, "Null dst parameter") == 0 && Read(0, 3, true) == 100
+ok  00a5b370 'END_OF_FILE' -> 'BAD_SEEK' | fails: 00a5b370 FAIL: Read(out, 24) == 3 && std::strcmp(g_said, "Cannot read past end of file") == 0 && Read(out, 24,
+ok  00a5b370 '"Null dst parameter"' -> '"Null"' | fails: 00a5b370 FAIL: Read(0, 3) == 1 && std::strcmp(g_said, "Null dst parameter") == 0 && Read(0, 3, true) == 100
+ok  00a5b370 '"Cannot read past end of file"' -> '"Cannot read"' | fails: 00a5b370 FAIL: Read(out, 24) == 3 && std::strcmp(g_said, "Cannot read past end of file") == 0 && Read(out, 24,
+ok  00a5b370 'throw CBBBFileException(message, CBBBFileException::BAD_PARAMETERS)' -> 'throw 1' | fails: 00a5b370 FAIL: Read(0, 3) == 1 && std::strcmp(g_said, "Null dst parameter") == 0 && Read(0, 3, true) == 100
+ok  00a5b370 'throw CBBBFileException(message, CBBBFileException::END_OF_FILE)' -> 'throw 3' | fails: 00a5b370 FAIL: Read(out, 24) == 3 && std::strcmp(g_said, "Cannot read past end of file") == 0 && Read(out, 24,
+ok  00a5b370 'Position + size > ' -> 'Position + size >= ' | fails: 00a5b370 FAIL: Read(out + 7, 16) == 0 && std::memcmp(out, g_bytes, 23) == 0 && out[23] == 0 && g_file[1] == 23
+ok  00a5b370 'Position + size > ' -> 'size > ' | fails: 00a5b370 FAIL: Read(out, 1) == 3 && g_file[1] == 23 && g_others == 0
+ok  00a5b370 'if (size == 0)\n        return;' -> '' | fails: 00a5b370 FAIL: Read(out, 0) == 0 && g_reads == 0 && g_file[1] == 0
+ok  00a5b370 'BufferValid = true' -> 'BufferValid = false' | fails: 00a5b370 FAIL: Read(out + 7, 16) == 0 && std::memcmp(out, g_bytes, 23) == 0 && out[23] == 0 && g_file[1] == 23
+ok  00a5b370 '++Position' -> 'Position += 2' | fails: 00a5b370 FAIL: Read(out, 7) == 0 && std::memcmp(out, g_bytes, 7) == 0 && out[7] == 0 && g_file[1] == 7 && g_re
+ok  00a5b370 '-PDiskFile->GetPosition() + PDiskFile->GetLength()' -> 'PDiskFile->GetLength()' | fails: 00a5b370 FAIL: Read(out, 2) == 0 && out[0] == g_bytes[20] && out[1] == g_bytes[21] && g_file[2] == 20 && g_rea
+ok  00a5b370 'PDiskFile->GetLength() - PDiskFile->GetPosition()' -> 'PDiskFile->GetLength()' | fails: 00a5b370 FAIL: Read(out + 7, 16) == 0 && std::memcmp(out, g_bytes, 23) == 0 && out[23] == 0 && g_file[1] == 23
+ok  00a5b370 'a < b ? a : b' -> 'a < b ? b : a' | fails: 00a5b370 FAIL: Read(out + 7, 16) == 0 && std::memcmp(out, g_bytes, 23) == 0 && out[23] == 0 && g_file[1] == 23
+ok  00a5b370 '*out++' -> '*out' | fails: 00a5b370 FAIL: Read(out, 7) == 0 && std::memcmp(out, g_bytes, 7) == 0 && out[7] == 0 && g_file[1] == 7 && g_re
+ok  00a44740 'unused, timesliceLength)\n{' -> 'timesliceLength, unused)\n{' | fails: 00a44740 FAIL: g_flag && g_unused == 7 && g_slice == 9 && g_said[0] == 0
+ok  00a44740 'CreateMicroThread(MicrothreadEntry, this)' -> 'CreateMicroThread(MicrothreadEntry, 0)' | fails: 00a44740 FAIL: process.PMicrothread == g_answer && g_made == 1 && g_entry == MicrothreadEntry && g_param == &p
+ok  00a44740 'CreateMicroThread(MicrothreadEntry, this)' -> 'CreateMicroThread(0, this)' | fails: 00a44740 FAIL: process.PMicrothread == g_answer && g_made == 1 && g_entry == MicrothreadEntry && g_param == &p
+ok  00a44740 'PMicrothread == 0' -> 'false' | fails: 00a44740 FAIL: Make(false) == 1 && g_NumMicrothreads == 5 && std::strcmp(g_said, "Failed to create fibre") == 
+ok  00a44740 'throw CGenericException("Failed to create fibre")' -> 'throw 1' | fails: 00a44740 FAIL: Make(false) == 1 && g_NumMicrothreads == 5 && std::strcmp(g_said, "Failed to create fibre") == 
+ok  00a44740 '"Failed to create fibre"' -> '"Failed"' | fails: 00a44740 FAIL: Make(false) == 1 && g_NumMicrothreads == 5 && std::strcmp(g_said, "Failed to create fibre") == 
+ok  00a44740 'g_NumMicrothreads + 1' -> 'g_NumMicrothreads + 2' | fails: 00a44740 FAIL: process.PMicrothread == g_answer && g_made == 1 && g_entry == MicrothreadEntry && g_param == &p
+ok  00a447d0 '    if (PMicrothread)\n' -> '' | fails: 00a447d0 FAIL: Again(process, false) == 0 && g_deleted == 0 && g_made == 1 && g_entry == MicrothreadEntry && g
+ok  00a447d0 '        DeleteMicroThread(PMicrothread);\n' -> '        ;\n' | fails: 00a447d0 FAIL: Again(process, false) == 0 && g_deleted == 1 && g_gone == reinterpret_cast<MicroThreadInfo*>(0x
+ok  00a447d0 'CreateMicroThread(MicrothreadEntry, this)' -> 'CreateMicroThread(MicrothreadEntry, 0)' | fails: 00a447d0 FAIL: Again(process, false) == 0 && g_deleted == 0 && g_made == 1 && g_entry == MicrothreadEntry && g
+ok  00a447d0 'StopRunning = false' -> 'Running = false' | fails: 00a447d0 FAIL: Again(process, false) == 0 && g_deleted == 0 && g_made == 1 && g_entry == MicrothreadEntry && g
+ok  00a447d0 'PMicrothread == 0' -> 'false' | fails: 00a447d0 FAIL: Again(process, false) == 1 && !process.StopRunning && process.PMicrothread == 0 && std::strcmp(
+ok  00a447d0 'throw CGenericException("Failed to create Microthread")' -> 'throw 1' | fails: 00a447d0 FAIL: Again(process, false) == 1 && !process.StopRunning && process.PMicrothread == 0 && std::strcmp(
+ok  00a447d0 '"Failed to create Microthread"' -> '"Failed"' | fails: 00a447d0 FAIL: Again(process, false) == 1 && !process.StopRunning && process.PMicrothread == 0 && std::strcmp(
+ok  00c0e0f0 '"m_pchData != NULL\\n"' -> '"Null object pointer"' | fails: 00c0e0f0 FAIL: g_breaks == 1 && g_reported != 0 && std::strcmp(g_reported, "m_pchData != NULL\n") == 0 && std:
+ok  00c0e0f0 '"m_pchData != NULL\\n"' -> '"m_pchData != NULL"' | fails: 00c0e0f0 FAIL: g_breaks == 1 && g_reported != 0 && std::strcmp(g_reported, "m_pchData != NULL\n") == 0 && std:
+ok  00c0e0f0 '            if (g_pfnAssertHook)\n' -> '' | fails:     Host version: 6.18.44-fc-v5705
+ok  00c0e0f0 '            CDebugBreak();\n' -> '' | fails:     Host version: 6.18.44-fc-v5705
+ok  00c0e0f0 'nCount < 0' -> 'nCount < -5' | fails:     Host version: 6.18.44-fc-v5705
+ok  00c0e0f0 'nCount = 0;' -> 'nCount = 1;' | fails: 00c0e0f0 FAIL: text.Right(-3).m_pchData[0] == 0 && g_breaks == 0 && g_reported == 0
+ok  00c0e0f0 'nCount >= GetData()' -> 'nCount > GetData()' | fails: 00c0e0f0 FAIL: text.Right(6).m_pchData == text.m_pchData && text.Right(9).m_pchData == text.m_pchData
+ok  00c0e0f0 'GetData()->nDataLength - nCount' -> '0' | fails: 00c0e0f0 FAIL: std::strcmp(text.Right(2).m_pchData, "ef") == 0
+ok  00c0e0f0 'nDataLength - nCount, 0)' -> 'nDataLength - nCount, 1)' | fails:     Host version: 6.18.44-fc-v5705
+ok  00c48860 '"the queue is out of step with the mailbox handler"' -> '"MESSAGE TEXT"' | fails: 00c48860 FAIL: std::strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h(63) : the queue is ou
+ok  00c48860 '63L' -> '64L' | fails: 00c48860 FAIL: std::strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h(63) : the queue is ou
+ok  00c48860 '    m_semaphore.Wait();\n' -> '' | fails: 00c48860 FAIL: std::strcmp(g_steps, "w(cp)") == 0 && g_section == box && g_sinks == 0 && g_breaks == 0
+ok  00c48860 'Count() > 0' -> 'Count() > 1' | fails: 00c48860 FAIL: std::strcmp(g_steps, "w(cp)") == 0 && g_section == box && g_sinks == 0 && g_breaks == 0
+ok  00c48860 'Count() > 0' -> 'Count() < 1' | fails: 00c48860 FAIL: std::strcmp(g_steps, "w(cp)") == 0 && g_section == box && g_sinks == 0 && g_breaks == 0
+ok  00c48860 '        CDebugBreak();\n' -> '' | fails: 00c48860 FAIL: std::strcmp(g_steps, "w(csdbp)") == 0 && g_sinks == 1 && g_breaks == 1
+ok  00c48860 '            if (g_pfnLogSink_0143bb2c)\n' -> '' | fails:     Host version: 6.18.44-fc-v5705
+ok  00c48860 '<< "\\n"' -> '' | fails: 00c48860 FAIL: std::strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h(63) : the queue is ou
+ok  00c48860 '(PKCCriticalSection*)this' -> '0' | fails: 00c48860 FAIL: std::strcmp(g_steps, "w(cp)") == 0 && g_section == box && g_sinks == 0 && g_breaks == 0
+ok  00c48860 'm_pQueue->Pop()' -> '(m_pQueue->Slot4(), m_pQueue->Pop())' | fails: 00c48860 FAIL: std::strcmp(g_steps, "w(cp)") == 0 && g_section == box && g_sinks == 0 && g_breaks == 0
+ok  00c064d0 '76, 66' -> '201, 196' | fails: 00c064d0_TEST FAIL (len 286)
+ok  00c064d0 '76, 66' -> '66, 76' | fails: 00c064d0_TEST FAIL (len 286)
+ok  00c064d0 '16, 76' -> '17, 76' | fails: 00c064d0_TEST FAIL (len 285)
+ok  00c064d0 '258, 0, 0' -> '257, 0, 0' | fails: 00c064d0_TEST FAIL (len 285)
+ok  00c064d0 '258, 0, 0' -> '258, 1, 0' | fails: 00c064d0_TEST FAIL (len 286)
+ok  00c064d0 '8193, 12289, 16385, 24577' -> '8193, 12289, 16385, 24576' | fails: 00c064d0_TEST FAIL (dist 29)
+78 wrong bodies; 0 not caught

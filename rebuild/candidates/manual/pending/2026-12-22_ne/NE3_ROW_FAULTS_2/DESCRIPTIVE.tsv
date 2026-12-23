@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	01369548	__TI1?AUCChunkedFileException@@	style	was:__TI1?AUCChunkedFileException@@ the throw record is that of class CChunkedFileException : CExceptionBase; both type names stand in Fable.exe, the class in FableWin.pdb
