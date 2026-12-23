@@ -102,6 +102,10 @@ LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True),
        'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
        'S': ('public', True), 'T': ('public', True)}   # (access, static); U..Z / E / M (virtual) are not letters-only edits here
 PER_TU = re.compile(r'^(_\$E\d+|\?\$S\d+@|.*\?A0x[0-9a-f]{8}@)')
+def per_file(p):
+    """(account B, 2026-12-23; first case B_PRIMHANDLE_4) True for `_$E<n>`, the name VC7.1 numbers anew in each file: many functions have it, so an add line
+    would give one name several addresses in reloc_bindings.tsv and the booking refuses the kit. The row's line in self_symbols.tsv is its record."""
+    return re.fullmatch(r'_\$E\d+', p) is not None
 
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def git(*a): return sh(['git'] + list(a)).stdout
@@ -280,7 +284,7 @@ def number_adds(num, ok, tabset, tch):
     have = {(NUM.N(x), t) for x, t in tabset} | {(NUM.N(c[1]), c[2]) for c in tch if c[0] == 'add'}; out = []
     for o in sorted(set(num) & set(ok)):
         for _, off, v, x in num[o]:
-            if (x, v) not in have: have.add((x, v)); out.append(('add', x, v, o, 'respell_batch: the address row %s held as a number at +0x%x' % (o, off)))
+            if (x, v) not in have and not per_file(x): have.add((x, v)); out.append(('add', x, v, o, 'respell_batch: the address row %s held as a number at +0x%x' % (o, off)))
     return out
 def site_options(d, o, pairs):
     """the --site options of a funclet row when LEAFEQ_SITE.tsv of the kit names it (kit/leafeq_site.py). pairs: (new name, address) of this build so far;
@@ -951,7 +955,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
             elif wit[(x, t)] in os_: tch.append(('rewitness', x, t, rem[0], 'respell_batch %s: the witness is respelt; %d binders remain' % (kid, len(rem))))
     for x, p, o, t, s in renames:
         if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
-        if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
+        if (p, t) not in tabset and not per_file(p) and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
     tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
     tch, rok = residual_ok(tch, ent, files, P_, left, L, rd_)
@@ -1153,7 +1157,7 @@ def definer_check(tch, ok, out, B=None, tabset=()):
                 new.append(c)
                 for q in far:
                     for x2, t2 in sorted(tg[q[0].lower()]):
-                        if (x2, t2) not in tabset and not any(n[0] == 'add' and n[1:3] == (x2, t2) for n in new + tch):
+                        if (x2, t2) not in tabset and not per_file(x2) and not any(n[0] == 'add' and n[1:3] == (x2, t2) for n in new + tch):
                             new.append(('add', x2, t2, q[0], 'respell_batch: 0x%s references this spelling for 0x%s, not for 0x%s, whose line goes' % (q[0].upper(), t2.upper(), T_.upper())))
                 continue
             w = [q for q in rs if q not in far][0][0]

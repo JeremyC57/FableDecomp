@@ -1193,6 +1193,12 @@ the gate, the landed copies are compared with the home, and a function that does
 (iii) classify each landed home's shape from its stage diff; homes 5-6 are explicit instantiations and are not evidence;
 (iv) link home, copy and caller objects without /FORCE:MULTIPLE (zero LNK2005, callers bound to the home).
 **Scope limit, binding even after confirmation:** a home change may retire only copies that comdat_cmp reads IDENTICAL to the home (selection, bytes, relocation names), as every pilot copy was. A copy that differs from the retail target is the owner's "different classes, differing -> each class's own version" case: find its own address and name, never collapse it into the home.
+**Unused copies (owner, 2026-12-23).** Asked "Do you want to allow B's opinion list kit to land with those three unused copies left in `0x00684610`?", with the limit "copies that nothing uses, that the
+kit doesn't change, and that do the same thing", the owner answered "Allow unused copies". So a rule 3 home change may leave a differing copy in a landed object when all of this holds: (a) nothing in that
+object refers to it, by the gate's own reading (step 6b lists it as a pre-existing outside copy); (b) it stands there at HEAD under exactly the home's new name and the kit leaves it unchanged; if the row includes a
+header the kit edits, the whole object is compared before and after; (c) it runs the same body as the home, shown per copy; (d) the home comes first in link order; (e) removing it was tried and breaks the row. The kit lists
+the copies in DIFFCOPY_OK.txt, main reads them and ships with SHIP_UNUSED_OK=1. A differing copy that code uses is not covered: it needs its own question.
+(B_REFPAIRS_1, landed 2026-12-23 as 6f23dbd018, left eleven differing copies that code does use beside homes that became pick-any. Main accepted them without asking the owner, who has been told. They go into the check of the differing copies.)
 Owner: "What if we consider it a 19 pilot instead of 20 and try it now", then "If you believe the 9 are enough to prove it, then approve".
 Evidence: 10 of the 19 pilot homes landed (1 0x004AB000, 3 0x00660848, 4 0x00658301, 5 0x00F06370, 6 0x00D9D8F0, 8 0x0056A860,
 9 0x0056A880, 10 0x00639B70, 11 0x0048DA30, 19 0x004AA8B0), every one through the full gate. No later fix or revert touched any of them.
