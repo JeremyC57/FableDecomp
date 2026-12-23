@@ -4824,3 +4824,11 @@ A->C: exactly what was asked for, no remarks; queued behind C_IPRIM_1. The queue
 
 A->C: the note above is wrong in one point. RS5 does not list the two for a called name. It has a finished edit for each: 0x01221980 as a thin row of 0x00926060 (own name `_$E1`) and 0x01221B20 as a thin row of 0x009392A0 (`_$E2`), texts in name_risk/research/RS5/thin/.
 Your rows that include the two files would then include a thin row. Please decide in C_ATEXIT_1 which file is the unit (retail's static initialiser and its atexit function stand in one source file), and compare your two thin rows with the RS5 texts first. Both rows are yours in any case.
+
+## 2026-12-23 B: B_HEROABILITY_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_HEROABILITY_1, 8 rows, 10 staged files. Gated at 5484e4f7bf, all gates pass; 8 tests pass; 49 call targets, 0 BAD; 0 new local models. It needs no other open kit.
+It mends a fault in behaviour: 0x00917050, 0x009170B0 and 0x009652C0 carried a used copy of GetPBestThing that read CThing eight bytes too far. It closes 0x005F89F2 of B's original list.
+PK_DEBT.tsv has three lines: an unused copy of 0x0048BC40 whose bytes equal the one in the landed 0x00916F30; B's plan K_SCANINCL cures the home next.
+For the kits that wait (0x0083AF30): the switches are FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETLIFETIME and FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH in
+engine/NEntityEvents_CEventHitBase.h, both off by default.
