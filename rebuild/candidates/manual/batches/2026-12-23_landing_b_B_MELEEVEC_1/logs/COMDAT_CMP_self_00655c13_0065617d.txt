@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	d334b9c6d9305c95ae74668e937da8fe0fe567cc	d334b9c6d9305c95ae74668e937da8fe0fe567cc	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+17	type 20	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+IDENTICAL

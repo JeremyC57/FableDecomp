@@ -1,0 +1,10 @@
+??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+??0__false_type@@QAE@XZ
+??0random_access_iterator_tag@@QAE@XZ
+??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+?_Destroy@@YAXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0@Z
+?begin@CAbilityVector@@QAEPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ
+?copy@@YAPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00@Z
+?end@CAbilityVector@@QAEPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ
+?erase@CAbilityVector@@QAEPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV2@0@Z
+?remove@@YAPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@@Z

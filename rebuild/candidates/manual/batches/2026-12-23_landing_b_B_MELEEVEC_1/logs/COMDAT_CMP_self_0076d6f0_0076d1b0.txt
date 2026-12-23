@@ -1,0 +1,7 @@
+selection	2	2	same
+size	39	39	same
+value	0	0	same
+bytes	3b69552f18bd3ad2fd627639bb41e706ace9e464	3b69552f18bd3ad2fd627639bb41e706ace9e464	same
+relocs	1	1	same
+  reloc	+1d	type 20	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z
+IDENTICAL

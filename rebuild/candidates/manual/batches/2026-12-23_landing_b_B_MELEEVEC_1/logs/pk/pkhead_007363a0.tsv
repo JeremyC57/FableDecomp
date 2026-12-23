@@ -1,0 +1,22 @@
+# leaf ?OnCreate@CTCCombat@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CLongVector@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CLongVector@@QBEPBJXZ
+NEQ	NEQ	00737f80	a,b,c	strong	25	108	y	y	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+NEQ	NEQ	00737ff0	a,b,c	strong	25	104	y	y	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+NEQ	NEQ	00669640	a,b,c	strong	25	108	y	y	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentCreature@CTCCombat@@QBEABVCThingCreatureBase@@XZ
+NEQ	NEQ	007355f0	a,b	strong	27	2525	y	y	?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCombatTypeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCCombatTypeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCombatTypeDef@@@@QBEPBVCCombatTypeDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+EQ	EQ	0048c5a0	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+NEQ	NEQ	00739bc0	a	pickany	18	245	y	y	?_M_insert_overflow@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV2@ABU__false_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetPHeroCombatDef@CTCCombat@@ABE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?push_back@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z

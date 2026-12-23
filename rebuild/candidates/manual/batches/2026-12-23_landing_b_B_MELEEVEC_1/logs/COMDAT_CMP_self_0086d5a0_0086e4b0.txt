@@ -1,0 +1,7 @@
+selection	2	2	same
+size	61	61	same
+value	0	0	same
+bytes	6b60dee317b250e611995d80585172e93e3e066e	6b60dee317b250e611995d80585172e93e3e066e	same
+relocs	1	1	same
+  reloc	+20	type 20	??4?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

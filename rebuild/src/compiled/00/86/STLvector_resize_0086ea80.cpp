@@ -15,102 +15,34 @@
 //   zero register. Retail destroys nothing afterwards although the temporary's vector has a freeing destructor: the
 //   retail TU holds the bodies of erase / _M_fill_insert, so VC7.1 sees that the calls never write the temporary and
 //   folds its `if (_M_start) free(_M_start)` away. Declaration-only callees make VC7.1 re-test the start word after
-//   the call (+13 bytes); the same-TU noinline stand-ins below (never graded, they only read the value) restore it.
+//   the call (+13 bytes); the bodies come from stlport/fable_containers.h (out of line), down to the inner vector copy.
 // Label correction: catalogued as `vector<std::pair<CCharString...>::resize` (propagated); the element is
 //   CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<...> >.
-extern "C" void __cdecl free(void* block);                         // 0x00BFEA14 (_Vector_base destructor)
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#include "stlport/fable_containers.h"
+#include "engine/CRandomAppearanceMorph.h"
+
+// Retail expands the pair copy in the inner vector's copy constructor (0x00673E10) and calls it for the maps (0x0086D530): the
+// specialization has the text of the general form (like FABLE_RETAIL_STLP_STRING_PAIR_OUTOFLINE).
+typedef std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> CTextureMorphEntry;
 namespace std {
-template <class _T1, class _T2> struct pair {                       // STLport pair
-    _T1 first;
-    _T2 second;
-    pair() : first(_T1()), second(_T2()) { }
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-};
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    allocator(const allocator&) { }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
-    ~_Vector_base() { if (_M_start) free(_M_start); }
-    _Tp* _M_start;                                                  // +0x00
-    _Tp* _M_finish;                                                 // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;         // +0x08
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : protected _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* iterator;
-    typedef unsigned int size_type;
-    typedef _Alloc allocator_type;
-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-    iterator erase(iterator __first, iterator __last);
-    void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);
-    void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
-    void resize(size_type __new_size, const _Tp& __x)
-    {
-        if (__new_size < size())
-            erase(begin() + __new_size, end());
-        else
-            insert(end(), __new_size - size(), __x);
-    }
-    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
-};
+template<> FABLE_FORCEINLINE CTextureMorphEntry* __fastcall __uninitialized_copy(const CTextureMorphEntry* first, const CTextureMorphEntry* last, CTextureMorphEntry* result, const __false_type&) {
+    CTextureMorphEntry* cur = result; for (; first != last; ++first, ++cur) _Construct(&*cur, *first); return cur;
 }
-
-template <class K, class V> class CKeyPairCompareLess {             // empty
-public:
-    CKeyPairCompareLess() { }
-};
-
-template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
-public:
-    C    Compare;                                                   // +0x0C
-    bool Dirty;                                                     // +0x0D
-    CVectorMap() : Dirty(false) { }
-};
-
-class CRandomAppearanceMorph {
-public:
-    class CTextureMorph {                                           // Ego_r.pdb, POD
-    public:
-        unsigned long NewTexture;
-        unsigned long GroupID;
-    };
-};
-
-typedef CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph,
-                   CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> > CTextureMorphMap;
-
-// 0x0086E0B0 erase, 0x0086E4B0 _M_fill_insert (out of line in retail): same-TU noinline stand-ins that, like the
-// retail bodies, never write through the value reference (not graded; the landed 0x0086E4B0 is the real fill insert)
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) _Tp* std::vector<_Tp, _Alloc>::erase(_Tp* __first, _Tp* __last)
-{
-    this->_M_finish = __first + (this->_M_finish - __last);
-    return __first;
 }
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_fill_insert(_Tp* __pos, unsigned int __n, const _Tp& __x)
-{
-    for (; __n != 0; --__n, ++__pos)
-        __pos->Dirty = __x.Dirty;
-}
-#pragma auto_inline(on)
+typedef CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> CTextureMorphMap;
 template void std::vector<CTextureMorphMap>::resize(unsigned int);

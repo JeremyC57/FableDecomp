@@ -1,0 +1,3 @@
+007366c0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+00737f80 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00737ff0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ

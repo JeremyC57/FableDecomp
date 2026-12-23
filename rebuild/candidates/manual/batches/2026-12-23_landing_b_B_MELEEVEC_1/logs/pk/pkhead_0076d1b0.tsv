@@ -1,0 +1,17 @@
+# leaf ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingListIterator@@QAE@PAUSThingListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CThingListIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8CThingListIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QBE?AUCThingListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QBE?AUCThingListIterator@@XZ
+NOHOME_EQ	NOHOME_EQ	0048a4f0	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NEQ	NEQ	0076d5d0	a	strong	49	54	y	y	?__find@std@@YI?AUCThingListIterator@@U2@0ABQAVCThing@@ABUinput_iterator_tag@1@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?find@std@@YA?AUCThingListIterator@@U2@0ABQAVCThing@@@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GetInterface@CThing@@QAE_NJPAPAVCTCBase@@@Z

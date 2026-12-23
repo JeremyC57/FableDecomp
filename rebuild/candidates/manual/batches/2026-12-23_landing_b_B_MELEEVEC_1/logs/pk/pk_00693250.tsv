@@ -1,0 +1,18 @@
+# leaf ?GetPActionAnimSet@?A0xb2fdcd5b@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCAnimSet@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCAnimSet@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEPAPAVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCAnimSet@@@std@@QAEXPAPAVCAnimSet@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCAnimSet@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEAAPAVCAnimSet@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@PAPAVCAnimSet@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCAnimSet@@PAV1@@std@@YAXPAPAVCAnimSet@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ

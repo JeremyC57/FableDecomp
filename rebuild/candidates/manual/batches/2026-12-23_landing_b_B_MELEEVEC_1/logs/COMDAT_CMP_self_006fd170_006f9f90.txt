@@ -1,0 +1,8 @@
+selection	2	2	same
+size	54	54	same
+value	0	0	same
+bytes	d14f1ffe3671bacf5e48e2a5829a054ae4f7b9a0	d14f1ffe3671bacf5e48e2a5829a054ae4f7b9a0	same
+relocs	2	2	same
+  reloc	+25	type 20	?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXIABU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@@Z
+  reloc	+2c	type 20	??_V@YAXPAX@Z
+IDENTICAL

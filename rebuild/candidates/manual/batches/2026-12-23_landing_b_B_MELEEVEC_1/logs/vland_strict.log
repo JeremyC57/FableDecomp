@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00655c13   RELOCATION_MATCH PASS   _M_create_node
+00693250   RELOCATION_MATCH PASS   GetPActionAnimSet
+00734320   RELOCATION_MATCH PASS   ResetBlockPercentageChance
+00738c20   MATCH            PASS   __destroy_aux<CDefPointer<CMeleeCombatAbilityDef const>*>
+0086e4b0   WARN RELOC_NAME: ??$__copy_backward@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@H@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0086d5a0 labelled 'std::__copy_backward<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>*>'
+0086e4b0   RELOCATION_MATCH PASS   _M_fill_insert
+00739030   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockUnarmedAttackDef>
+00739360   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockProjectileWeaponAttackDef>
+
+WINS: 7
+  00655c13 RELOCATION_MATCH std::list<CIntelligentPointer<CThing const> >::?_M_create_node@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+  00693250 RELOCATION_MATCH `anonymous namespace::?GetPActionAnimSet@?A0xc5a046db@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z
+  00734320 RELOCATION_MATCH CTCCombat::?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+  00738c20 MATCH std::??$__destroy_aux@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@0@@Z
+  0086e4b0 RELOCATION_MATCH std::vector<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> >::?_M_fill_insert@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@IABV3@@Z
+  00739030 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ
+  00739360 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ
+addr       parity           behav  name
+00655f8b   RELOCATION_MATCH PASS   insert
+006fd170   RELOCATION_MATCH PASS   resize
+007355f0   RELOCATION_MATCH PASS   SetCombatType
+0076d6f0   RELOCATION_MATCH PASS   iterator, CThing const*>
+008f4aa0   RELOCATION_MATCH PASS   GetPActionAnimSet
+00739140   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockLightWeaponAttackDef>
+
+WINS: 6
+  00655f8b RELOCATION_MATCH std::list<CIntelligentPointer<CThing const> >::?insert@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@U32@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+  006fd170 RELOCATION_MATCH std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > >::?resize@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEXI@Z
+  007355f0 RELOCATION_MATCH CTCCombat::?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+  0076d6f0 RELOCATION_MATCH std::??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+  008f4aa0 RELOCATION_MATCH `anonymous namespace::?GetPActionAnimSet@?A0x577dc751@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z
+  00739140 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ
+addr       parity           behav  name
+0065617d   RELOCATION_MATCH PASS   push_back
+00720cb0   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z -> 0071f5e0 labelled 'std::__unguarded_linear_insert<std::pair<long, CTCHeroMorph::CTextureLayer>*>'
+00720cb0   RELOCATION_MATCH PASS   CTextureLayer>*>
+00738810   MATCH            PASS   __find<CDefPointer<CMeleeCombatAbilityDef const>*>
+0086d5a0   RELOCATION_MATCH PASS   CTextureMorph>*>
+007363a0   RELOCATION_MATCH PASS   OnCreate
+00739250   RELOCATION_MATCH PASS   ResetBlockPercentageChance<CCombatAbilityBlockHeavyWeaponAttackDef>
+
+WINS: 6
+  0065617d RELOCATION_MATCH std::list<CIntelligentPointer<CThing const> >::?push_back@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+  00720cb0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  00738810 MATCH std::??$__find@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+  0086d5a0 RELOCATION_MATCH std::??$__copy_backward@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@H@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  007363a0 RELOCATION_MATCH CTCCombat::?OnCreate@CTCCombat@@EAEXXZ
+  00739250 RELOCATION_MATCH CTCCombat::??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ

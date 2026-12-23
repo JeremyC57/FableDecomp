@@ -1,0 +1,42 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14196 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 31946 landed candidate objects
+orphan check: preprocessor cache 32423 hits, 24 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31922 hits (501 of them thin rows read from their unit), 24 compiled ($S/orphan_cache)
+  ??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0Inner_0086e4b0@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0value_type_00654d58@CRetailList_node0x10@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_00655f8b@@YGPAUInsertNode_00655f8b@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buynode@CRetailList_node0x10@@QAEPAUnode@1@ABUvalue_type_00654d58@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill@@YIXPAUElement_0086e4b0@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FillInsert@?$Vector_0086e4b0@UElement_0086e4b0@@@@QAEXPAUElement_0086e4b0@@IABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABU?$CFilter_Bind2T@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsForThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindThingInListImpl@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_00738810@@YIPAJPAJ0ABJUCIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionAnimSetList@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionAnimSetList_008f4990@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_00737f80@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_00737ff0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSingleActionAnimSet@@YIPAVCAnimSet@@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Grow@?$Vector_0086e4b0@UElement_0086e4b0@@@@QAEXPAUElement_0086e4b0@@ABU2@ABUTag_0086e4b0@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_0065617d@@QAEXPAKUListIterator_0065617d@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_0065617d@ListWrapper_0065617d@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CThingPropertyDialog@@QAEXKABUSElement@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsAttachingWithMode@CThingPropertyDialog@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveAlert@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFill@@YIPAUElement_0086e4b0@@PAU1@IABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CDefPointerVector@$$CBVCMeleeCombatAbilityDef@@@@QAEXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@ABV2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@@YIPAUSVectorMap@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@@YIXPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__find@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__find@std@@YI?AUCThingListIterator@@U2@0ABQAVCThing@@ABUinput_iterator_tag@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@U1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@EventPairVector@NAnimationEvents@@QAEXKABUEventPair@2@@Z: 0 landed objects define or reference it, 0 not cleared
