@@ -1,0 +1,4 @@
+symbol	address	reason
+?ValidateAllItems@CItemDispatcher@@QAEXXZ	01211343	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C102B0.
+?ValidateAllItems@CItemDispatcher@@QAEXXZ	00c102b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C102B0.
+?ValidateAllItems@CItemDispatcher@@QAEXXZ	0121134b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C102B0.

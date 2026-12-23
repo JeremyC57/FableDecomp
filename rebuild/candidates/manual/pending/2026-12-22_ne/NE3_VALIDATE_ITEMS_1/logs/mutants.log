@@ -1,0 +1,22 @@
+00c102b0 unchanged row: PASSED
+00c10790 unchanged row: PASSED
+00c107c0 unchanged row: PASSED
+ok  00c102b0 '    ForEach(&keyed);\n' -> '' | fails: 00c102b0 FAIL: g_calls == 2 && g_others == 0
+ok  00c102b0 '    m_names.ForEach(&hashed);\n' -> '' | fails: 00c102b0 FAIL: g_calls == 2 && g_others == 0
+ok  00c102b0 '    ForEach(&keyed);' -> '    m_names.ForEach(&keyed);' | fails: 00c102b0 FAIL: g_list[0] == &lists[0] && g_list[1] == &lists[1]
+ok  00c102b0 'm_names.ForEach(&hashed)' -> 'ForEach(&hashed)' | fails: 00c102b0 FAIL: g_list[0] == &lists[0] && g_list[1] == &lists[1]
+ok  00c102b0 'CValidateKeyedItems keyed;' -> 'CValidateHashedItems keyed;' | fails: 00c102b0 FAIL: g_seen[0] == 1 && g_seen[1] == 101 && g_table[0] != g_table[1]
+ok  00c102b0 'CValidateHashedItems hashed;' -> 'CValidateKeyedItems hashed;' | fails: 00c102b0 FAIL: g_seen[0] == 1 && g_seen[1] == 101 && g_table[0] != g_table[1]
+ok  00c102b0 '    m_names.ForEach(&hashed);' -> '    m_names.ForEach(&keyed);' | fails: 00c102b0 FAIL: g_seen[0] == 1 && g_seen[1] == 101 && g_table[0] != g_table[1]
+ok  00c102b0 'm_names.ForEach(&hashed)' -> 'm_names.Remove(reinterpret_cast<CItem*>(&hashed))' | fails: 00c102b0 FAIL: g_calls == 2 && g_others == 0
+ok  00c10790 '->Validate();' -> '->GetKeyType();' | fails: 00c10790 FAIL: g_validated == 1 && g_self == &first
+ok  00c10790 '->Validate();' -> '->GetTable();' | fails: 00c10790 FAIL: g_validated == 1 && g_self == &first
+ok  00c10790 '    reinterpret_cast<CItem*>(item)->Validate();\n' -> '' | fails: 00c10790 FAIL: g_validated == 1 && g_self == &first
+ok  00c10790 '->Validate();' -> '->Validate(); reinterpret_cast<CItem*>(item)->Validate();' | fails: 00c10790 FAIL: g_validated == 1 && g_self == &first
+ok  00c10790 'reinterpret_cast<CItem*>(item)' -> 'reinterpret_cast<CItem*>(this)' | fails: 00c10790 FAIL: g_validated == 1 && g_self == &first
+ok  00c107c0 '->Validate();' -> '->GetKeyType();' | fails: 00c107c0 FAIL: g_validated == 1 && g_self == &first
+ok  00c107c0 '->Validate();' -> '->GetTable();' | fails: 00c107c0 FAIL: g_validated == 1 && g_self == &first
+ok  00c107c0 '    reinterpret_cast<CItem*>(item)->Validate();\n' -> '' | fails: 00c107c0 FAIL: g_validated == 1 && g_self == &first
+ok  00c107c0 '->Validate();' -> '->Validate(); reinterpret_cast<CItem*>(item)->Validate();' | fails: 00c107c0 FAIL: g_validated == 1 && g_self == &first
+ok  00c107c0 'reinterpret_cast<CItem*>(item)' -> 'reinterpret_cast<CItem*>(this)' | fails: 00c107c0 FAIL: g_validated == 1 && g_self == &first
+18 wrong bodies; 0 not caught

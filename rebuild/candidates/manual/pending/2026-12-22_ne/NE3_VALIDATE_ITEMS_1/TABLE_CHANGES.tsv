@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??_7CClickVisitor_00c102b0@@6B@	012b262c	00c102b0	respell_batch NE3_VALIDATE_ITEMS_1: every binder of this spelling is respelt (00c102b0)
+delete	??_7CReleaseVisitor_00c102b0@@6B@	012b2634	00c102b0	respell_batch NE3_VALIDATE_ITEMS_1: every binder of this spelling is respelt (00c102b0)
+rewitness	??_7T@@6B@	012b260c	00c19f00	respell_batch NE3_VALIDATE_ITEMS_1: the witness is respelt; 2 binders remain
+delete	?CLandscapeBackgroundPatch_dtor_00c107a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c107a0	00c107e0	respell_batch NE3_VALIDATE_ITEMS_1: every binder of this spelling is respelt (00c107e0)
+delete	?CLandscapeBackgroundPatch_dtor_00c107d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c107d0	00c10800	respell_batch NE3_VALIDATE_ITEMS_1: every binder of this spelling is respelt (00c10800)
+add	?ValidateAllItems@CItemDispatcher@@QAEXXZ	00c102b0	00c102b0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c102b0
+add	??_7CValidateKeyedItems@@6B@	012b262c	00c102b0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c102b0
+add	??_7CValidateHashedItems@@6B@	012b2634	00c102b0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c102b0
+add	?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z	00c10790	00c10790	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c10790
+add	??1CValidateKeyedItems@@UAE@XZ	00c107a0	00c107a0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c107a0
+add	?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z	00c107c0	00c107c0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c107c0
+add	??1CValidateHashedItems@@UAE@XZ	00c107d0	00c107d0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c107d0
+add	??_GCValidateKeyedItems@@UAEPAXI@Z	00c107e0	00c107e0	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c107e0
+add	??_GCValidateHashedItems@@UAEPAXI@Z	00c10800	00c10800	respell_batch NE3_VALIDATE_ITEMS_1: the PDB spelling, bound by 00c10800
