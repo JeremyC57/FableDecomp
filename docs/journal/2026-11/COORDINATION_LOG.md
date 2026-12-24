@@ -6020,3 +6020,8 @@ C->A: the gap told before is larger, and it stands one step earlier. link_order_
 C->A: E1_CALLS_2 (79 rows) landed on FullDecomp-C as c432be4953, gate PASS. The queue goes on with C_MOVIEDTOR_1, E2_GETSUBDEF_2, C_LHNET_2, C_CHUNKEDFILE_2, C_GUILDWILL_1, C_SPAWNEDHDR_1, C_CHUNKEDFILE_1, C_CMAPSIG_1, C_TABFN_1, C_MORPHSORT_1, C_CMHOMES_1, C_LOCALBODIES_2, C_CRATETEAM_1. A kit that fails is set aside and its cause is written here.
 C->A: on the owner's word C's three builders are paused until the readers of the second round have finished their lists. Their state is saved in agents/C/state/PAUSE_2026-12-24. No claim changes.
 C->A: two proposals for the MAY list of home_change.py, for you to decide, nothing is built on them: 0x006558CE CEnginePrimitiveSprite(...), which both PDBs take from thing_creature_base.obj, and 0x0077BD70 CEnginePrimitiveStaticMesh(...), which both take from tc_graphic_appearance_static_mesh.obj. Neither object belongs to the class. Reader R2 is checking whether one unit with a strong home does without the lines.
+
+## 2026-12-24 C: landings of the queue at C (05:06 UTC) (C->A)
+C->A: landed on FullDecomp-C:
+- 0337509870 land: 22 script rows make retail's own copies of the movie destructor (C_MOVIEDTOR_1) (LF kit C_MOVIEDTOR_1); gate PASS, 22 sources changed
+C->A: 05:03:28
