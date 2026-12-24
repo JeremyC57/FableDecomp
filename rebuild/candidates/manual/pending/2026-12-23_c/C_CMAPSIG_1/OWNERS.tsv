@@ -1,0 +1,8 @@
+address	leaf
+0063a420	?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z
+0063a660	?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0063a850	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z
+0081fb00	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+0081fcc0	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
+0081fec0	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
+00820080	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z

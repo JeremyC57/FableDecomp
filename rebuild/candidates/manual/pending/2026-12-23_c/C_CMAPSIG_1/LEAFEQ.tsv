@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+0081fb00	?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+0081fcc0	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
+0081fec0	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
