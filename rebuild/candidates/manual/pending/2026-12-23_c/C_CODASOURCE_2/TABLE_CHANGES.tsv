@@ -1,0 +1,41 @@
+action	symbol	target	witness	note
+delete	?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z	00c43390	00c43910	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c43390,00c43910)
+delete	?Count@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eaa0	00c43570	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c43570)
+rewitness	?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	00c3c4a0	00c44460	respell_batch C_CODASOURCE_2: the witness is respelt; 3 binders remain
+delete	?Handle@CStateObject@@QAEXJJ@Z	00c43980	00c35c30	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c35c30)
+delete	?Helper_00c43000@C@@QAEXPAX@Z	00c43000	00c35b30	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c35b30)
+delete	?NotifyTarget@@YGXPAUCMailboxTarget@@JJ@Z	00c35c30	00c27a20	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c27a20)
+delete	?ProcessQueue_00c35c50@@YGXPAXJJ@Z	00c35c50	00c279e0	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c279e0)
+delete	?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	00c4d070	00c43570	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c43570)
+delete	?SelectAndDrawPrimitive@CDrawAutoPickups@@QAEJXZ	00c43de0	00c43fd0	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c43fd0)
+delete	?SetGain@CAudioObject@@QAEXM@Z	00c42f50	00c35af0	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c35af0,00c42f50)
+delete	?SetState@CAudioObject@@QAEXK@Z	00c43570	00c43980	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c43570,00c43980,00c43a10)
+delete	?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eb00	00c43570	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c43570,00c43890,00c43980)
+delete	?UpdateBusy@CNavigation_00c35c50@@QAEXPAX0@Z	00c43370	00c35c50	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c35c50)
+delete	?UpdateIdle@CNavigation_00c35c50@@QAEXPAX0@Z	00c43980	00c35c50	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c35c50)
+delete	_CODA_SetSourceEnvelope@8	00c35b30	00c271f0	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c271f0,012133c0)
+delete	_CODA_SetSourceVolume@8	00c35af0	00c27620	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c271f0,00c27620,00c35af0,00c49420,00c49820,012133c0,01215bdd,01215be5,01215bf0,01215bfb,01215c06,01215c0e,01215c19)
+delete	_StopSource_00c49650@12	00c35c30	00c49650	respell_batch C_CODASOURCE_2: every binder of this spelling is respelt (00c49650,01215b9a,01215ba2,01215bad,01215bb8,01215bc3,01215bcb)
+add	_CODA_SourceSetLevelEnvelope@8	00c35b30	00c271f0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c271f0
+add	_CODA_SourceSetGain@8	00c35af0	00c271f0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c271f0
+add	?SetVolume@CCodaPlayback@@UAEXPAUCPanel@@M@Z	00c27620	00c27620	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c27620
+add	?ResetPlayback@CCodaPlayback@@UAEXXZ	00c279e0	00c279e0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c279e0
+add	_CODA_SourceReleaseEnvelopes@12	00c35c50	00c279e0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c279e0
+add	?Finish@CCodaPlayback@@UAEXXZ	00c27a20	00c27a20	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c27a20
+add	_CODA_SourceStop@12	00c35c30	00c27a20	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c27a20
+add	?SetGain@CCodaSource@@QAEXM@Z	00c42f50	00c35af0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c35af0
+add	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z	00c43000	00c35b30	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c35b30
+add	?Stop@CCodaSource@@QAEX_J@Z	00c43980	00c35c30	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c35c30
+add	?ReleaseEnvelopes@CCodaSource@@QAEX_J@Z	00c43370	00c35c50	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c35c50
+add	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	00c3eaa0	00c3eaa0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c3eaa0
+add	?SetLevel@CCodaSource@@QAEXH@Z	00c42fb0	00c42fb0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c42fb0
+add	?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z	00c430e0	00c430e0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c430e0
+add	?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z	00c431a0	00c431a0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c431a0
+add	?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z	00c43230	00c43230	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43230
+add	?SetPlayCallback@CCodaSource@@QAEXP6GXPAXII@ZI@Z	00c43330	00c43330	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43330
+add	?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z	00c43350	00c43350	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43350
+add	?CanAcquireVoice@CCodaSource@@QAE_NPBVCSalBuffer@@IABU_CVOICECAPS@@1@Z	00c43390	00c43390	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43390
+add	?SetPlayMode@CCodaSource@@AAEXI@Z	00c43570	00c43570	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43570
+add	?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z	00c43890	00c43890	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43890
+add	?CanPlay@CCodaSource@@QAE_NXZ	00c43910	00c43910	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43910
+add	?AllocateVoice@CCodaSource@@AAEHXZ	00c43de0	00c43de0	respell_batch C_CODASOURCE_2: the PDB spelling, bound by 00c43de0

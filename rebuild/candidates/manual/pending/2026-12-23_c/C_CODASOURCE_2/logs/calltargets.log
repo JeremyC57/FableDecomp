@@ -1,0 +1,11 @@
+stand-in 00c271f0 -> 00c2d8e0 ?HasLoop@CAudioFormat@@QAEJXZ | home self ?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z
+stand-in 00c271f0 -> 00c2d900 ?GetLoopStart@CAudioFormat@@QBEKXZ | home self ?GetIntMember_00c2d900@@YIHPBE@Z
+stand-in 00c271f0 -> 00c2d910 ?GetLoopEnd@CAudioFormat@@QBEKXZ | home self ?GetLoopEnd@CAudioFormat@@QAEKXZ
+stand-in 00c271f0 -> 00c21e90 ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z | home self ?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ
+stand-in 00c271f0 -> 00c33f20 _CODA_SetSourceRangeCallback@12 | home self ?SetRangeOnAcceptingObject@@YGXPAUCRangedObject@@JJ@Z
+stand-in 00c271f0 -> 00c35f20 _CODA_SetSourcePropertyFCUnlessAccepted@8 | home self ?Enable2DSceneRenderingOnRejectingObject@@YGXPAVCRenderTarget@@_N@Z
+stand-in 00c271f0 -> 00c35b10 _CODA_SetSourcePitch@8 | home self _New_c35b10@8
+stand-in 00c43390 -> 00c3d090 ?SetError@CCodaContext@@QAEXH@Z | home self ?SetError@CAudioSystem@@QAEXJ@Z
+stand-in 00c49650 -> 00c35d50 _ReleaseSource_00c49650@4 | home self ?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z
+stand-in 00c49820 -> 00c359e0 _AudioObject_Play@16 | home self ?AudioObject_Play@@YGHPAUCAudioObject@@JJJ@Z
+CALLTARGETS C_CODASOURCE_2: 181 references, 0 BAD, 0 BAD VALUE, 10 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 14 funclet rows left out
