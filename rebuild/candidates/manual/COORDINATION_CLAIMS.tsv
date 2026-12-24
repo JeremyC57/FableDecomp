@@ -5249,3 +5249,6 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h	naming	claimed	C_R3HDR_1 (CB4): one add-only switch
 2026-12-24	C	00910df0	naming	claimed	C_R3PLAIN_3 (CB2): its unit also holds 00910d50 and 00910da0
 2026-12-24	C	005bfa44	naming	claimed	C_INVCAT_1 (CB2): only landed caller of 005bf97d
+2026-12-24	C	0075cc60	naming	claimed	C_R3HDR_1 (CB4): constructor of CTCCameraPointScripted
+2026-12-24	C	01215369,01215374,0121537f,01215387,012153aa,012153b5,012153c0,012153d9,012153e1	naming	claimed	C_LIBPK_1 (CB4): thin unwind rows of 00c44eb0 and 00c44f80
+2026-12-24	C	00c46d30	naming	claimed	home of the SRegionNode keyed list destructor (table 0x012B7DF8), with 00c46ce0
