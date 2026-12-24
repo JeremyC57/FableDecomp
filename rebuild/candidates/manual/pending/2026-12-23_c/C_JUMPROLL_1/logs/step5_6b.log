@@ -1,0 +1,19 @@
+step4 regrade 77 / 77
+CALLTARGETS C_JUMPROLL_1: 568 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_JUMPROLL_1: 77 rows read, 5 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_JUMPROLL_1 4 rows done
+new-self definers (N4_TOOLS3): 65 landed objects outside the kit define 2 of the 4 new selves (orphan cache census)
+strong-definition pre-check: 4 row objects, 8 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 4 new selves (0 homes define no copy, 0 anonymous-namespace), 78 candidate objects read (66 landed compiled, 0 not compilable), 66 define the self: 66 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 0048d680 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCInputProcessCombat@@UAEPAXI@Z
+SELECTION_CHANGE summary: 4 rows measured, 3 unchanged, 1 changed, 0 not measured
+ 
+step6 C_JUMPROLL_1: 67 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
+0068f470	0065654a	70	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 3161ab33	??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z
+0068f470	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+0068f470	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z

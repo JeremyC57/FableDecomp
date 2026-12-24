@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_GCInputProcessCombat@@UAEPAXI@Z	0048d680	0048d680	respell_batch C_JUMPROLL_1: the PDB spelling, bound by 0048d680
+add	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b2e0	0068b2e0	respell_batch C_JUMPROLL_1: the PDB spelling, bound by 0068b2e0
+add	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130	00691130	respell_batch C_JUMPROLL_1: the PDB spelling, bound by 00691130

@@ -1,0 +1,2 @@
+address	field	old	new
+0048d680	name	CInputProcessCombat::`scalar_deleting_destructor'	CInputProcessCombat::`scalar deleting destructor'
