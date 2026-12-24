@@ -1,0 +1,8 @@
+address	field	old	new
+004405d0	name	_global::StdList_Dtor_004405d0	std::_List_base<NPlayerGui::CScriptScreenText>::~_List_base
+00440cb0	name	_global::StdList_Dtor_00440cb0	std::list<NPlayerGui::CScriptScreenText>::~list
+004519c2	name	_global::StdList_Dtor_004519c2	std::_Rb_tree<EOpinionDeedType, std::pair<const EOpinionDeedType, bool> >::~_Rb_tree
+00512890	name	_global::StdList_Dtor_00512890	std::_List_base<CIntelligentPointer<CThingAICreature> >::~_List_base
+005142e0	name	_global::StdList_Dtor_005142e0	std::list<CIntelligentPointer<CThingAICreature> >::~list
+00550800	name	sub_00550800	CIVCountedPointeeBase::~CIVCountedPointeeBase
+005938d5	name	_global::ScalarDeletingDtor_005938d5	std::pair<long, CDefPointer<const CContextSensitiveItemDef> >::`scalar deleting destructor'

@@ -1,0 +1,487 @@
+# C_THIN3_1: every changed line against 8d2f00c344: 22 source files, 616 lines. X is the class the row declares.
+# lines	files	pattern
+32	14	- (empty line)
+31	15	- };
+28	21	- }
+21	20	- {
+11	2	- public:
+6	6	+ (empty line)
+3	1	- protected:
+2	2	+ #define FABLE_RETAIL_CBULLETTIMEMANAGER
+2	2	+ #define FABLE_RETAIL_CBULLETTIMEMANAGER_INTERPOLATE
+2	2	+ #define FABLE_RETAIL_STLP_MAP_EMPTY
+2	2	+ #define FABLE_RETAIL_STLP_SET_EMPTY
+2	2	+ #include "../src/compiled/00/43/CPlayerGui_CPlayerGui_0043a570.cpp"
+2	2	+ #include "../src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddb80.cpp"
+2	2	+ #include "engine/CBulletTimeManager.h"
+2	2	- #include "engine/CIntelligentPointer.h"
+2	2	- class CBaseObjectPointer;
+1	1	+ #define FABLE_RETAIL_CBULLETTIMEMANAGER_CTOR
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CTCBASE
+1	1	+ #define FABLE_RETAIL_CTCTROPHY_HASFRAMEUPDATE
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE // ...
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesSummonSpellDef_CSpecialAbilitiesSummonSpellDef_00457da9.cpp"
+1	1	+ #include "../src/compiled/00/45/CTCCarryable_OnKill_00450f50.cpp"
+1	1	+ #include "../src/compiled/00/45/stdmapEOpinionDeedTypeboolstdlessEOpinionDeedTypestdallocatorstdpairEOpinionDeed_map_00453465.cpp"
+1	1	+ #include "../src/compiled/00/46/CResource_scalardeletingdestructor_004664ff.cpp"
+1	1	+ #include "../src/compiled/00/59/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00594697.cpp"
+1	1	+ #include "../src/compiled/00/74/CTCBed_CTCBed_00746820.cpp"
+1	1	+ #include "../src/compiled/00/74/NCreatureModeCModeDragonStrafeBurninate_CModeDragonStrafeBurninate_00743990.cpp"
+1	1	+ #include "../src/compiled/00/74/NCreatureModeCModeDragonStrafe_CModeDragonStrafe_007438a0.cpp"
+1	1	+ #include "../src/compiled/00/78/CTCHeroRangedAttacks_CTCHeroRangedAttacks_00789bb0.cpp"
+1	1	+ #include "../src/compiled/00/7b/CTCTavernTable_CTCTavernTable_007b8710.cpp"
+1	1	+ #include "../src/compiled/00/7e/CTCCreditsUI_CTCCreditsUI_007e4a50.cpp"
+1	1	+ #include "../src/compiled/00/7e/CTCWillResponse_CTCWillResponse_007e3c70.cpp"
+1	1	+ #include "../src/compiled/00/8d/NCreatureModeCModeConversation_CModeConversation_008d9220.cpp"
+1	1	+ #include "../src/compiled/00/8d/NCreatureModeCModeRockTrollVulnerable_CModeRockTrollVulnerable_008d7de0.cpp"
+1	1	+ #include "engine/CTCTrophy.h"
+1	1	+ #include "engine/ETCInterfaceType.h"
+1	1	+ #include "fable_string.h"
+1	1	+ }
+1	1	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CDefPointer.h"
+1	1	- class CBaseObject;
+1	1	- class CPlayerManager;
+1	1	- class CThing;
+1	1	- class CThingAICreature;
+1	1	- class CTrophyDef;
+1	1	- class CWorld;
+1	1	- namespace std {
+1	1	- private:
+1	1	- struct CActiveFile;
+1	1	- virtual void v00();
+1	1	- virtual ~X();
+1	1	- virtual ~X(); // ...
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 427
+004405d0	- struct CActiveFile {
+004405d0	- // Leaf: OnReadFinished
+004405d0	-     void* p; // +0x0
+004405d0	-     void* q; // +0x4
+004405d0	+ // std::_List_base<NPlayerGui::CScriptScreenText, std::allocator<NPlayerGui::CScriptScreenText>>::~_List_base<NPlayerGui::CScriptScreenText, std::allocator<NPlayerGui::CScriptScreenText>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+004405d0	+ // Leaf: ??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+004405d0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0043A570, whose file uses this function, so its object holds it; it has no code of its own.
+004405d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004405D0; the callees are named by the unit.
+004405d0	- extern "C" void __fastcall CActiveFile_Helper(CActiveFile* self);
+004405d0	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+004405d0	- void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+004405d0	-     CActiveFile_Helper(self);
+004405d0	-     void* p = self->p;
+004405d0	-     if (p)
+004405d0	-         free(p);
+00440cb0	- struct CActiveFile {
+00440cb0	- // Leaf: OnReadFinished
+00440cb0	-     void* p; // +0x0
+00440cb0	-     void* q; // +0x4
+00440cb0	+ // std::list<NPlayerGui::CScriptScreenText, std::allocator<NPlayerGui::CScriptScreenText>>::~list<NPlayerGui::CScriptScreenText, std::allocator<NPlayerGui::CScriptScreenText>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+00440cb0	+ // Leaf: ??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+00440cb0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x0043A570, whose file uses this function, so its object holds it; it has no code of its own.
+00440cb0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00440CB0; the callees are named by the unit.
+00440cb0	- extern "C" void __fastcall CActiveFile_Helper(CActiveFile* self);
+00440cb0	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+00440cb0	- void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+00440cb0	-     CActiveFile_Helper(self);
+00440cb0	-     void* p = self->p;
+00440cb0	-     if (p)
+00440cb0	-         free(p);
+0045071a	- #pragma optimize("s",on)
+0045071a	- struct Node {
+0045071a	-     char pad0[8];
+0045071a	-     Node* next;   /* +0x8 */
+0045071a	-     int   value;  /* +0xc */
+0045071a	+ // void std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long>>, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long>>>::_M_erase(std::_Rb_tree_node<std::pair<EWorldMapNameGraphic const, unsigned long>> *) -- compiled where the unit uses it, with the bytes of Fable.exe
+0045071a	+ // Leaf: ?_M_erase@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@Z
+0045071a	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00450F50, whose file uses this function, so its object holds it; it has no code of its own.
+0045071a	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045071A; the callees are named by the unit.
+0045071a	- struct CTree {
+0045071a	-     void Handle(int v);
+0045071a	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+0045071a	- void __fastcall LTextTreeWalkThrough_BuildTreeArray(CTree* self, void* edx, Node* node)
+0045071a	-     (void)edx;
+0045071a	-     while (node != 0) {
+0045071a	-         self->Handle(node->value);
+0045071a	-         Node* nxt = node->next;
+0045071a	-         free(node);
+0045071a	-         node = nxt;
+004519c2	- #pragma optimize("s",on)
+004519c2	- // Leaf: ?dtor_004519c2@@YIXPAUCActiveFile@@@Z
+004519c2	- // Name: dtor_004519c2 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+004519c2	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+004519c2	- //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
+004519c2	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z was a shared catalog label, also
+004519c2	- //   defined at 0x004405D0, 0x00440CB0, 0x00440D40, 0x00450DAB, 0x00451763, 0x004517A4 and 37 more. Callers resolve through the alias table: they keep their spelling (?MemberAt3C_dtor@@YIXPAX@Z), which only this address
+004519c2	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+004519c2	- //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+004519c2	- //   Neighbour (not a witness, B batch 3 / Q2): 00451940 agree_std _Rb_tree<enum ETargetingType, struct std::pair<enum ETargetingType .
+004519c2	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): Dinkumware map proposal (never retail STLport) and no binder proves an STLport spelling: cheaper edit. Evidence seen: map 7eef ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@@ | pdb-set proposal ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@ | map d1bd ??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@$0A@@std@.
+004519c2	- struct CActiveFile { void* field0; };
+004519c2	- extern void __fastcall CActiveFile_step(CActiveFile* self);
+004519c2	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+004519c2	+ // std::_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool>>, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool>>>::~_Rb_tree<EOpinionDeedType, std::pair<EOpinionDeedType const, bool>, std::_Select1st<std::pair<EOpinionDeedType const, bool>>, std::less<EOpinionDeedType>, std::allocator<std::pair<EOpinionDeedType const, bool>>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+004519c2	+ // Leaf: ??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ
+004519c2	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00453465, whose file uses this function, so its object holds it; it has no code of its own.
+004519c2	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004519C2; the callees are named by the unit.
+004519c2	- void __fastcall dtor_004519c2(CActiveFile* self)
+004519c2	-     CActiveFile_step(self);
+004519c2	-     void* p = self->field0;
+004519c2	-     if (p) {
+004519c2	-         free(p);
+00457de7	- #pragma optimize("s",on)
+00457de7	- class CSpecialAbilitiesSummonSpellDef { public: void* vftable; };
+00457de7	+ // CSpecialAbilitiesSummonSpellDef::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+00457de7	+ // Leaf: ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z
+00457de7	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00457DA9, whose file writes the class table and with it this function; it has no code of its own.
+00457de7	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457DE7; the callees are named by the unit.
+00457de7	- extern void __fastcall CSpecialAbilitiesSummonSpellDef_dtor(CSpecialAbilitiesSummonSpellDef* def);
+00457de7	- void* __fastcall CSpecialAbilitiesSummonSpellDef_scalar_deleting_destructor(CSpecialAbilitiesSummonSpellDef* def, int /*edx*/, unsigned int flags)
+00457de7	-     CSpecialAbilitiesSummonSpellDef_dtor(def);
+00457de7	-     if (flags & 1)
+00457de7	-         operator delete(def);
+00457de7	-     return def;
+004ad960	- // CRetailTree_erase004aa650::~CRetailTree_erase004aa650() -- std::map/set destructor: erase all nodes through 0x004AA650, reset the head, free it
+004ad960	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AD960, oracle length 66 bytes.
+004ad960	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004ad960	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004ad960	- //
+004ad960	- // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+004ad960	- // Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+004ad960	- // erase @ 0x004AA650 (a __fastcall member taking the root, head->parent) frees them, then the
+004ad960	- // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+004ad960	- // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+004ad960	- // distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+004ad960	- extern "C" void __cdecl free(void* block);
+004ad960	+ // CBulletTimeManager::~CBulletTimeManager(void) -- the destructor that the compiler writes: it destroys BulletTimeInfoMap at +0x00
+004ad960	+ // Leaf: ??1CBulletTimeManager@@QAE@XZ
+004ad960	+ // Name: FableWin.pdb (one PDB); Ego_r.pdb and FableWin.pdb both flag the function as compiler-generated.
+004ad960	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004AD960, 66 bytes, thiscall.
+004ad960	+ // Callees: _Rb_tree::_M_erase 0x004AA650, operator delete 0x00BFEA14.
+004ad960	+ // Home: pick-any, because the original compiler wrote it (owner, 2026-12-19).
+004ad960	- struct CRetailTree_erase004aa650 {
+004ad960	-     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+004ad960	-     node* head;
+004ad960	-     unsigned long size;
+004ad960	-     void Erase(node* root);                // 0x004AA650
+004ad960	-     ~CRetailTree_erase004aa650();
+004ad960	+ // Not retail: a function that is never called. `delete[]` hands the destructor's address to the compiler's array helper, so VC7.1 writes the destructor out of line.
+004ad960	+ namespace {
+004ad960	+ void DestroyAll(CBulletTimeManager* managers) { delete[] managers; }
+004ad960	- CRetailTree_erase004aa650::~CRetailTree_erase004aa650()
+004ad960	-     if (size) {
+004ad960	-         Erase(head->parent);
+004ad960	-         head->left = head;
+004ad960	-         head->parent = 0;
+004ad960	-         head->right = head;
+004ad960	-         size = 0;
+004ad960	-     if (head)
+004ad960	-         free(head);
+004ae080	- // ---- STLport 4.x _Rb_tree skeleton (malloc allocator) ----
+004ae080	- #include <stdlib.h>                                   // free @ 0x00BFEA14
+004ae080	- typedef bool _Rb_tree_Color_type;
+004ae080	- struct _Rb_tree_node_base {
+004ae080	-     _Rb_tree_Color_type _M_color;                     // +0x00
+004ae080	-     _Rb_tree_node_base* _M_parent;                    // +0x04
+004ae080	-     _Rb_tree_node_base* _M_left;                      // +0x08
+004ae080	-     _Rb_tree_node_base* _M_right;                     // +0x0C
+004ae080	- template <class _Value> struct _Rb_tree_node : _Rb_tree_node_base {
+004ae080	-     _Value _M_value_field;                            // +0x10
+004ae080	- template <class _Tp> struct allocator {
+004ae080	-     allocator() { }
+004ae080	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+004ae080	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+004ae080	- struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+004ae080	-     _Value _M_data;
+004ae080	- template <class _Tp> struct _Rb_tree_base {
+004ae080	-     typedef _Rb_tree_node<_Tp> _Node;
+004ae080	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;   // +0x00
+004ae080	-     ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+004ae080	- template <class _Key, class _Value, class _Compare>
+004ae080	- class _Rb_tree : public _Rb_tree_base<_Value> {
+004ae080	-     typedef _Rb_tree_node<_Value>* _Link_type;
+004ae080	-     unsigned int _M_node_count;                       // +0x04
+004ae080	-     _Compare     _M_key_compare;                      // +0x08
+004ae080	-     _Rb_tree_node_base*& _M_root() const { return this->_M_header._M_data->_M_parent; }
+004ae080	-     _Rb_tree_node_base*& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
+004ae080	-     _Rb_tree_node_base*& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
+004ae080	-     void _M_erase(_Link_type __x);                    // out-of-line COMDAT (address per instantiation)
+004ae080	-     void clear()
+004ae080	-         if (_M_node_count != 0) {
+004ae080	-             _M_erase((_Link_type)_M_root());
+004ae080	-             _M_leftmost() = this->_M_header._M_data;
+004ae080	-             _M_root() = 0;
+004ae080	-             _M_rightmost() = this->_M_header._M_data;
+004ae080	-             _M_node_count = 0;
+004ae080	-     ~_Rb_tree() { clear(); }
+004ae080	- template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
+004ae080	- template <class _Tp> struct _Identity { };
+004ae080	- template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+004ae080	- class CBulletTimeManager {
+004ae080	-     class CBulletTimeInfo { public:
+004ae080	-         float Multiplier;                             // +0x00
+004ae080	-         float SoundPitch;                             // +0x04
+004ae080	-     _Rb_tree<void*, pair<void* const, CBulletTimeInfo>, less<void*> > BulletTimeInfoMap;   // +0x00 map (_M_erase 0x004AA650)
+004ae080	-     bool            Override;                         // +0x0C
+004ae080	-     bool            UseDefaultMultiplier;             // +0x0D
+004ae080	-     long            LastStrikeActionTick;             // +0x10
+004ae080	-     CWorld*         World;                            // +0x14
+004ae080	-     CPlayerManager* PlayerManager;                    // +0x18
+00512890	- // CActiveFile::OnReadFinished @ 00512890
+00512890	- // Leaf: OnReadFinished
+00512890	- // shape: base_510d40(this); if(*this) free_bfea14(*this);
+00512890	+ // std::_List_base<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature>>>::~_List_base<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature>>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+00512890	+ // Leaf: ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+00512890	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x006DDB80, whose file uses this function, so its object holds it; it has no code of its own.
+00512890	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00512890; the callees are named by the unit.
+00512890	- struct CActiveFile {
+00512890	-     void* p;   // *this at +0
+00512890	- extern "C" void __fastcall base_510d40(CActiveFile* self);   // 00510d40 thiscall
+00512890	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+00512890	- void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+00512890	-     base_510d40(self);
+00512890	-     void* q = self->p;
+00512890	-     if (q)
+00512890	-         free(q);
+005142e0	- // CActiveFile::OnReadFinished @ 005142e0
+005142e0	- // Leaf: OnReadFinished
+005142e0	- // 56 8bf1 e8.. 8b36 85f6 7409 56 e8.. 83c404 5e c3
+005142e0	- //   push esi; mov esi,ecx; call base(this); mov esi,[esi];
+005142e0	- //   test esi,esi; je +; push esi; call free; add esp,4; pop esi; ret
+005142e0	+ // std::list<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature>>>::~list<CIntelligentPointer<CThingAICreature>, std::allocator<CIntelligentPointer<CThingAICreature>>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+005142e0	+ // Leaf: ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+005142e0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x006DDB80, whose file uses this function, so its object holds it; it has no code of its own.
+005142e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005142E0; the callees are named by the unit.
+005142e0	- extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+005142e0	- // base method @ 0x510d40, __fastcall(this)
+005142e0	- void __fastcall CActiveFile_base_00510d40(CActiveFile* self);
+005142e0	- struct CActiveFile {
+005142e0	-     void* buffer; // +0
+005142e0	- void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+005142e0	-     CActiveFile_base_00510d40(self);
+005142e0	-     void* p = self->buffer;
+005142e0	-     if (p)
+005142e0	-         free(p);
+00550800	- // Destructor of a polymorphic class with no members to release: MSVC still
+00550800	- // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+00550800	- // address is a data relocation. __fastcall this=ecx.
+00550800	- struct T {
+00550800	-     virtual void Method() {}
+00550800	-     ~T();
+00550800	- T::~T() {}
+00550800	+ // CIVCountedPointeeBase::~CIVCountedPointeeBase(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+00550800	+ // Leaf: ??1CIVCountedPointeeBase@@UAE@XZ
+00550800	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004664FF, whose file uses this function, so its object holds it; it has no code of its own.
+00550800	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00550800; the callees are named by the unit.
+005938d5	- #pragma optimize("s", on)
+005938d5	- // Leaf: ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+005938d5	- extern void __fastcall AutoTinyScalarDestructor_005930f3(void* self);
+005938d5	- void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+005938d5	-     AutoTinyScalarDestructor_005930f3(self);
+005938d5	-     if (flags & 1)
+005938d5	-         operator delete(self);
+005938d5	-     return self;
+005938d5	+ // std::pair<long, CDefPointer<CContextSensitiveItemDef const>>::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+005938d5	+ // Leaf: ??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z
+005938d5	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00594697, whose file uses this function, so its object holds it; it has no code of its own.
+005938d5	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005938D5; the callees are named by the unit.
+006ddb80	- //   +0x34, WitnessesAchieved +0x38, IsGlobalTC +0x40, Mountable +0x48 (as the landed OnCreate 0x006DDA20). engine/CTCBase.h is
+006ddb80	- //   flattened (vptr word), so the CTCBase chain is the local model of the landed 0x007710A0; CDefPointer and
+006ddb80	- //   CBaseClassNonCopyable come from the shared headers. No engine/CTCTrophy.h.
+006ddb80	+ //   +0x34, WitnessesAchieved +0x38, IsGlobalTC +0x40, Mountable +0x48 (as the landed OnCreate 0x006DDA20). The class is
+006ddb80	+ //   the shared engine/CTCTrophy.h, which declares its overrides (class table 0x0125FC54).
+006ddb80	- extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+006ddb80	- template <class _Tp> class allocator {
+006ddb80	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+006ddb80	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+006ddb80	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+006ddb80	-     _Value _M_data;
+006ddb80	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+006ddb80	- // ---- list (stl/_list.h, stl/_list.c)
+006ddb80	- struct _List_node_base {
+006ddb80	-     _List_node_base* _M_next;
+006ddb80	-     _List_node_base* _M_prev;
+006ddb80	- template <class _Tp> struct _List_node : public _List_node_base {
+006ddb80	-     _Tp _M_data;
+006ddb80	- template <class _Tp, class _Alloc> class _List_base {
+006ddb80	-     typedef _List_node<_Tp> _Node;
+006ddb80	-     _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+006ddb80	-     ~_List_base()
+006ddb80	-         clear();
+006ddb80	-         _M_node.deallocate((_Node*)_M_node._M_data, 1);
+006ddb80	-     void clear();
+006ddb80	- template <class _Tp, class _Alloc>
+006ddb80	- void _List_base<_Tp, _Alloc>::clear()
+006ddb80	-     _List_node<_Tp>* __cur = (_List_node<_Tp>*)this->_M_node._M_data->_M_next;
+006ddb80	-     while (__cur != this->_M_node._M_data) {
+006ddb80	-         _List_node<_Tp>* __tmp = __cur;
+006ddb80	-         __cur = (_List_node<_Tp>*)__cur->_M_next;
+006ddb80	-         _Destroy(&__tmp->_M_data);
+006ddb80	-         this->_M_node.deallocate(__tmp, 1);
+006ddb80	-     this->_M_node._M_data->_M_next = this->_M_node._M_data;
+006ddb80	-     this->_M_node._M_data->_M_prev = this->_M_node._M_data;
+006ddb80	- template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+006ddb80	- class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
+006ddb80	-     CTCBase(CThing& parent);                                // 0x00686800
+006ddb80	-     void RemoveFromGlobalTCs();                             // 0x00686DF0
+006ddb80	-     CThing* ParentThing;                                    // +0x04
+006ddb80	-     bool    ToBeRemoved;                                    // +0x08
+006ddb80	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+006ddb80	- class CTCTrophy : public CTCBase {                          // vtable 0x0125FC54
+006ddb80	-     CDefPointer<const CTrophyDef>                   PDef;                           // +0x0C
+006ddb80	-     long                                            NonMinigameDeedHandle;          // +0x10
+006ddb80	-     bool                                            MinigameInProgress;             // +0x14
+006ddb80	-     long                                            BestWitnessesAheadToDate;       // +0x18
+006ddb80	-     long                                            MinigameInitialFramesLeft;      // +0x1C
+006ddb80	-     long                                            MinigameCurrentFramesLeft;      // +0x20
+006ddb80	-     long                                            MinigameStartingWitnessCount;   // +0x24
+006ddb80	-     long                                            NumberOfWitnessesLeft;          // +0x28
+006ddb80	-     long                                            PendingGainedWitnessSounds;     // +0x2C
+006ddb80	-     long                                            FrameForNextGainedWitnessSound; // +0x30
+006ddb80	-     std::list<CIntelligentPointer<CThingAICreature> > AvailableWitnesses;           // +0x34
+006ddb80	-     std::list<CIntelligentPointer<CThingAICreature> > WitnessesAchieved;            // +0x38
+006ddb80	-     bool                                            WaitingForConfirmation;         // +0x3C
+006ddb80	-     bool                                            WaitingForScore;                // +0x3D
+006ddb80	-     bool                                            WaitingForTerminate;            // +0x3E
+006ddb80	-     bool                                            WaitingForNextInstructionsPage; // +0x3F
+006ddb80	-     bool                                            IsGlobalTC;                     // +0x40
+006ddb80	-     long                                            CurrentInstructionsPage;        // +0x44
+006ddb80	-     bool                                            Mountable;                      // +0x48
+00743960	- #pragma optimize("t", on)
+00743960	- extern void __fastcall DestructMember_00739db0(void* member);
+00743960	- extern void __fastcall CModeDragonStrafe_Destruct(void* mode);
+00743960	- void* __fastcall CModeDragonStrafe_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+00743960	-     DestructMember_00739db0(static_cast<unsigned char*>(mode) + 56);
+00743960	-     CModeDragonStrafe_Destruct(mode);
+00743960	-     if (flags & 1)
+00743960	-         operator delete(mode);
+00743960	-     return mode;
+00743960	+ // NCreatureMode::CModeDragonStrafe::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+00743960	+ // Leaf: ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z
+00743960	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007438A0, whose file writes the class table and with it this function; it has no code of its own.
+00743960	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00743960; the callees are named by the unit.
+00743a40	- // NCreatureMode::CModeDragonStrafeBurninate::`scalar deleting destructor'(unsigned int) -- destroy the member at +0x98 out of line, the CModeIntangible member at +0 destroyed out of line, then the flag-tested operator delete
+00743a40	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+00743a40	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00743A40.
+00743a40	- // Callees: the member destructor @ 0x00A01C10 (CBaseIntelligentPointer::~CBaseIntelligentPointer), the base destructor @ 0x00743000 (CModeIntangible::~CModeIntangible), operator delete @ 0x00BFE9BC. Shape: no vtable store (the class is
+00743a40	- // non-polymorphic: the polymorphic object at +0 is a member, so VC7.1 emits the non-virtual deleting destructor); the member at +0x98 is destroyed first. The chunk label
+00743a40	- // "CEngineSubPrimitiveText `scalar deleting destructor'" is propagated; the class is named by address.
+00743a40	+ // NCreatureMode::CModeDragonStrafeBurninate::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+00743a40	+ // Leaf: ??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z
+00743a40	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00743990, whose file writes the class table and with it this function; it has no code of its own.
+00743a40	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00743A40; the callees are named by the unit.
+00743a40	- struct CModeIntangible {                                  // polymorphic base of 0x98 bytes
+00743a40	-     unsigned char _pad[0x94];
+00743a40	-     ~CModeIntangible();                                   // 0x00743000
+00743a40	- struct CModeIntangiblePointer_00743a40 {                                   // non-polymorphic: the polymorphic CModeIntangible is its FIRST MEMBER, not a base (no vtable store, members destroyed in reverse order)
+00743a40	-     CModeIntangible m_base;                                 // +0x00
+00743a40	-     CBaseIntelligentPointer m_member;                            // +0x98
+00743a40	-     ~CModeIntangiblePointer_00743a40() { }
+00743a40	- // The delete-expression that makes the compiler emit the (non-virtual) scalar deleting destructor.
+00743a40	- void Destroy_00743a40(CModeIntangiblePointer_00743a40* object)
+00743a40	-     delete object;
+00746ce0	- class CTCBed { public:
+00746ce0	-     void* vftable;
+00746ce0	+ // CTCBed::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+00746ce0	+ // Leaf: ??_GCTCBed@@UAEPAXI@Z
+00746ce0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00746820, whose file writes the class table and with it this function; it has no code of its own.
+00746ce0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00746CE0; the callees are named by the unit.
+00746ce0	- void __fastcall CTCBed_dtor(CTCBed* bed);
+00746ce0	- void operator delete(void*);
+00746ce0	- void* __fastcall CTCBed_scalar_deleting_destructor(CTCBed* bed, int edx_unused, unsigned int flags)
+00746ce0	-     CTCBed_dtor(bed);
+00746ce0	-     if (flags & 1)
+00746ce0	-         operator delete(bed);
+00746ce0	-     return bed;
+0078afa0	- class CTCHeroRangedAttacks { public:
+0078afa0	-     void* vftable;
+0078afa0	+ // CTCHeroRangedAttacks::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+0078afa0	+ // Leaf: ??_GCTCHeroRangedAttacks@@UAEPAXI@Z
+0078afa0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x00789BB0, whose file writes the class table and with it this function; it has no code of its own.
+0078afa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0078AFA0; the callees are named by the unit.
+0078afa0	- void __fastcall CTCHeroRangedAttacks_dtor(CTCHeroRangedAttacks* attacks);
+0078afa0	- void operator delete(void*);
+0078afa0	- void* __fastcall CTCHeroRangedAttacks_scalar_deleting_destructor(CTCHeroRangedAttacks* attacks, int edx_unused, unsigned int flags)
+0078afa0	-     CTCHeroRangedAttacks_dtor(attacks);
+0078afa0	-     if (flags & 1)
+0078afa0	-         operator delete(attacks);
+0078afa0	-     return attacks;
+007b9d10	- class CTCTavernTable { public:
+007b9d10	-     void* vftable;
+007b9d10	+ // CTCTavernTable::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+007b9d10	+ // Leaf: ??_GCTCTavernTable@@UAEPAXI@Z
+007b9d10	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007B8710, whose file writes the class table and with it this function; it has no code of its own.
+007b9d10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007B9D10; the callees are named by the unit.
+007b9d10	- void __fastcall CTCTavernTable_dtor(CTCTavernTable* table);
+007b9d10	- void operator delete(void*);
+007b9d10	- void* __fastcall CTCTavernTable_scalar_deleting_destructor(CTCTavernTable* table, int edx_unused, unsigned int flags)
+007b9d10	-     CTCTavernTable_dtor(table);
+007b9d10	-     if (flags & 1)
+007b9d10	-         operator delete(table);
+007b9d10	-     return table;
+007e48c0	- class CTCWillResponse { public:
+007e48c0	-     void* vftable;
+007e48c0	+ // CTCWillResponse::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+007e48c0	+ // Leaf: ??_GCTCWillResponse@@UAEPAXI@Z
+007e48c0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007E3C70, whose file writes the class table and with it this function; it has no code of its own.
+007e48c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E48C0; the callees are named by the unit.
+007e48c0	- void __fastcall CTCWillResponse_dtor(CTCWillResponse* response);
+007e48c0	- void operator delete(void*);
+007e48c0	- void* __fastcall CTCWillResponse_scalar_deleting_destructor(CTCWillResponse* response, int edx_unused, unsigned int flags)
+007e48c0	-     CTCWillResponse_dtor(response);
+007e48c0	-     if (flags & 1)
+007e48c0	-         operator delete(response);
+007e48c0	-     return response;
+007e4c50	- class CTCCreditsUI { public:
+007e4c50	-     void* vftable;
+007e4c50	+ // CTCCreditsUI::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+007e4c50	+ // Leaf: ??_GCTCCreditsUI@@UAEPAXI@Z
+007e4c50	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x007E4A50, whose file writes the class table and with it this function; it has no code of its own.
+007e4c50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007E4C50; the callees are named by the unit.
+007e4c50	- void __fastcall CTCCreditsUI_dtor(CTCCreditsUI* creditsUI);
+007e4c50	- void operator delete(void*);
+007e4c50	- void* __fastcall CTCCreditsUI_scalar_deleting_destructor(CTCCreditsUI* creditsUI, int edx_unused, unsigned int flags)
+007e4c50	-     CTCCreditsUI_dtor(creditsUI);
+007e4c50	-     if (flags & 1)
+007e4c50	-         operator delete(creditsUI);
+007e4c50	-     return creditsUI;
+008d7de0	+     unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+008d7de0	+     const char* GetAsCharArray() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+008d7de0	-         const char* data;
+008d7de0	-         unsigned long length;
+008d7de0	-         if (name.m_pData == 0) {
+008d7de0	-             length = 0;
+008d7de0	-             data = "";
+008d7de0	-         else {
+008d7de0	-             length = name.m_pData->m_length;
+008d7de0	-             data = name.m_pData->m_pData;
+008d7de0	-         m_hash = CCRC::Calc(0, data, length);
+008d7de0	+         m_hash = CCRC::Calc(0, name.GetAsCharArray(), name.GetLength());
+008e36b0	- #pragma optimize("t", on)
+008e36b0	- extern void __fastcall DestructMember_00739db0(void* member);
+008e36b0	- extern void __fastcall CModeRockTrollVulnerable_Destruct(void* mode);
+008e36b0	- void* __fastcall CModeRockTrollVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+008e36b0	-     DestructMember_00739db0(static_cast<unsigned char*>(mode) + 32);
+008e36b0	-     CModeRockTrollVulnerable_Destruct(mode);
+008e36b0	-     if (flags & 1)
+008e36b0	-         operator delete(mode);
+008e36b0	-     return mode;
+008e36b0	+ // NCreatureMode::CModeRockTrollVulnerable::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+008e36b0	+ // Leaf: ??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z
+008e36b0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x008D7DE0, whose file writes the class table and with it this function; it has no code of its own.
+008e36b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008E36B0; the callees are named by the unit.
+008e39d0	- #pragma optimize("t", on)
+008e39d0	- extern void __fastcall DestructMember_00739db0(void* member);
+008e39d0	- extern void __fastcall CModeConversation_Destruct(void* mode);
+008e39d0	- void* __fastcall CModeConversation_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+008e39d0	-     DestructMember_00739db0(static_cast<unsigned char*>(mode) + 36);
+008e39d0	-     CModeConversation_Destruct(mode);
+008e39d0	-     if (flags & 1)
+008e39d0	-         operator delete(mode);
+008e39d0	-     return mode;
+008e39d0	+ // NCreatureMode::CModeConversation::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+008e39d0	+ // Leaf: ??_GCModeConversation@NCreatureMode@@UAEPAXI@Z
+008e39d0	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x008D9220, whose file writes the class table and with it this function; it has no code of its own.
+008e39d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008E39D0; the callees are named by the unit.
+CTCTrophy.h	(header) see README
