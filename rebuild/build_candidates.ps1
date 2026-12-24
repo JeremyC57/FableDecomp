@@ -196076,7 +196076,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cdb360'
-        Module = 'CCrateTeamManager'
+        Module = 'NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager'
         Source = '00/cd/CCrateTeamManager_CCrateTeamManager_00cdb360.cpp'
         TestSource = '00/cd/CCrateTeamManager_CCrateTeamManager_00cdb360_test.cpp'
         PassPattern = '00cdb360_TEST PASS'
@@ -223772,7 +223772,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cdb3c0'
-        Module = 'CCrateTeamManager'
+        Module = 'NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager'
         Source = '00/cd/CCrateTeamManager_CCrateTeamManager_00cdb3c0.cpp'
         TestSource = '00/cd/CCrateTeamManager_CCrateTeamManager_00cdb3c0_test.cpp'
         PassPattern = '00cdb3c0_TEST PASS'

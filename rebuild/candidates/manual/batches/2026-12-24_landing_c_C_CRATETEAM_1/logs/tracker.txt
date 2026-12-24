@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00cdb360	agree_descriptive	->	agree_pdb	1	??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+MOVE	00cdb3c0	split_fixable	->	agree_pdb	1	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

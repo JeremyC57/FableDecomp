@@ -1,0 +1,4 @@
+SAME	0x00CDB360 new self (pickany) v 0x00CDB3C0 (pickany): ??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CDB360 new self (pickany) v 0x00DCC040 (pickany): ??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CDB3C0 new self (pickany) v 0x00CDB360 (pickany): ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CDB3C0 new self (pickany) v 0x00DCC040 (pickany): ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ [comdat_cmp IDENTICAL]

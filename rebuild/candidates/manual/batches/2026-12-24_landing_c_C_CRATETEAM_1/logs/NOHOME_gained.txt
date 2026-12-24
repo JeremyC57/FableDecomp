@@ -1,0 +1,11 @@
+00cdb360	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00cdb360	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00cdb3c0	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00dcc040	??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z	listed: unbooked, unreached
+00dcc040	??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z	listed: unbooked, unreached
+00dcc040	??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00dcc040	??0?$allocator@VCScriptThing@@@std@@QAE@XZ	listed: unbooked, unreached
+00dcc040	??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00dcc040	??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00dcc040	??1?$allocator@VCScriptThing@@@std@@QAE@XZ	listed: unbooked, unreached
+00dcc040	?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z	listed: unbooked, unreached

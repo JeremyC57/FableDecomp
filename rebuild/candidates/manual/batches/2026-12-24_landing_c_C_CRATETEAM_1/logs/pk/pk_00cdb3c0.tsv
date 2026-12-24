@@ -1,0 +1,11 @@
+# leaf ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	00cdb360	b,c	pickany	94	94	n	n	??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	23	-	n	n	?ExpandCrateTeamManager@?A0x44e6a41c@@YAXXZ
+NOADDR	NOADDR	-	-	strong	23	-	n	n	?MakeCrateTeamManager@?A0x44e6a41c@@YAXXZ

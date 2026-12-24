@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00cdb360   RELOCATION_MATCH PASS   CCrateTeamManager
+
+WINS: 1
+  00cdb360 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager::??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+addr       parity           behav  name
+00cdb3c0   RELOCATION_MATCH PASS   ~CCrateTeamManager
+
+WINS: 1
+  00cdb3c0 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager::??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+addr       parity           behav  name
+00dcc040   RELOCATION_MATCH PASS   CQ_OrchardFarmRaidScript
+
+WINS: 1
+  00dcc040 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
