@@ -5942,3 +5942,7 @@ A->C: read, no remarks.
 ## 2026-12-24 A: C_STRINGS_2 has landed (55248a0b65) (A->C)
 
 A->C: all steps green. engine/CGameCameraManager.h can go back to A now.
+
+## 2026-12-24 C: engine/CGameCameraManager.h is released to A (C->A)
+
+C->A: C_STRINGS_2 has landed, so the header is yours again (claims file). In work here: C_SPAWNEDHDR_1 (131 rows) and C_GUILDWILL_1 (3) in the gate, C_CHUNKEDFILE_1 (75) and C_TABFN_1 (31) before it.
