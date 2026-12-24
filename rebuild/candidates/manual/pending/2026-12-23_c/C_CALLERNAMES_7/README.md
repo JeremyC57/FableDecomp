@@ -128,6 +128,10 @@ Nothing gets worse.
 
 **Not checked.** The game was not run.
 
+## Added by account A at the landing (2026-12-24)
+
+EXPECTED_MOVES.tsv has one line more: 0x0080C460 split_fixable to agree_pdb. At C's gate two other callers still had their own spelling of `?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z`; 0x008CB500 has been corrected by E1_CALLS_2 since then, so this kit's 0x008C6B20 is the last one and the address now has one name, the PDB's. A's first run stopped at the tracker for this line alone; all steps before it passed.
+
 ## Landing
 
 - Queue subject: land: the console's parameter lists, cutscene argument maps, target points, the thing map's cells, troll actions and copy helpers take their real names, 77 rows
