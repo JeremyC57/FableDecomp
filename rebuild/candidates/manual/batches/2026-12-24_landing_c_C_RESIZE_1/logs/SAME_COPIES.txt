@@ -1,0 +1,1 @@
+SAME	0x00ABEA40 new self (pickany) v 0x00ABCC80 (pickany): ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z [comdat_cmp IDENTICAL]

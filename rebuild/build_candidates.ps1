@@ -63764,7 +63764,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579f8a'
-        Module = 'vector<EWeaponClass'
+        Module = 'std::vector<CTCInventoryExperience::ExperienceSpendInfo>'
         Source = '00/57/vectorEWeaponClass_UmoveEWeaponClass_00579f8a.cpp'
         TestSource = '00/57/vectorEWeaponClass_UmoveEWeaponClass_00579f8a_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -170670,7 +170670,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076c000'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/global_SortSElement160076c000_0076c000.cpp'
         TestSource = '00/76/global_SortSElement160076c000_0076c000_test.cpp'
         PassPattern = '0076c000_TEST PASS'
@@ -172294,7 +172294,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00abea40'
-        Module = 'CRetailVector_pod8'
+        Module = 'std::vector<C3DVertexBlend2>'
         Source = '00/ab/CRetailVectorpod8_erase_00abea40.cpp'
         TestSource = '00/ab/CRetailVectorpod8_erase_00abea40_test.cpp'
         PassPattern = '00abea40_TEST PASS'
@@ -172413,7 +172413,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0046ffd0'
-        Module = 'CRetailVector_elem24'
+        Module = 'std::vector<CAppearanceModifierGraphics::CEntry>'
         Source = '00/46/CRetailVectorelem24_resize_0046ffd0.cpp'
         TestSource = '00/46/CRetailVectorelem24_resize_0046ffd0_test.cpp'
         PassPattern = '0046ffd0_TEST PASS'
@@ -172427,7 +172427,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579ef5'
-        Module = 'CRetailVector_elem12'
+        Module = 'std::vector<CTCInventoryExperience::ExperienceSpendInfo>'
         Source = '00/57/CRetailVectorelem12_resize_00579ef5.cpp'
         TestSource = '00/57/CRetailVectorelem12_resize_00579ef5_test.cpp'
         PassPattern = '00579ef5_TEST PASS'
@@ -285411,7 +285411,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076aec0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/global_InsertionSort0076aec0_0076aec0.cpp'
         TestSource = '00/76/global_InsertionSort0076aec0_0076aec0_test.cpp'
         PassPattern = '0076aec0_TEST PASS'

@@ -23,6 +23,10 @@ public:
     };
     long GetNoGraphics() const { return Graphics.size(); }
     const CEntry& GetGraphic(long n) const { return Graphics[n]; }
+#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_TRANSFERBINARYIN
+    // Opt-in (row 0x0046FEE9): Ego_r.pdb and FableWin.pdb ?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z. Declaration only.
+    void TransferBinaryIn(class CMemoryDataInputStream& stream);         // 0x0046FEE9
+#endif
 protected:
     CArray<CEntry> Graphics;
 };

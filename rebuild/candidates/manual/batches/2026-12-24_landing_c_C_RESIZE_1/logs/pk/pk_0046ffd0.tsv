@@ -1,0 +1,4 @@
+# leaf ?resize@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEXIABUCEntry@CAppearanceModifierGraphics@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEPAUCEntry@CAppearanceModifierGraphics@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEPAUCEntry@CAppearanceModifierGraphics@@XZ

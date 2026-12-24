@@ -25,6 +25,10 @@ public:
     const C3DVertexBlend2* PeekVertexBlends() const;         // 0x00AC40A0
 #endif
     void SetBoneIndex(long bone_index);                      // 0x00AC4070
+#ifdef FABLE_RETAIL_C3DGROUP2_RESIZE
+    // Opt-in (row 0x00AC41D0): Ego_r.pdb and FableWin.pdb ?Resize@C3DGroup2@@QAEXK@Z. Declaration only.
+    void Resize(unsigned long size);                         // 0x00AC41D0
+#endif
 private:
     long BoneIndex;                                          // +0x00
     CArray<C3DVertexBlend2> VertexBlends;                    // +0x04

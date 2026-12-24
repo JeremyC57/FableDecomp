@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057713f   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  0057713f RELOCATION_MATCH CTCInventoryExperience::?OnCreate@CTCInventoryExperience@@UAEXXZ
+addr       parity           behav  name
+00579f8a   RELOCATION_MATCH PASS   resize
+
+WINS: 1
+  00579f8a RELOCATION_MATCH std::vector<CTCInventoryExperience::ExperienceSpendInfo>::?resize@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+0076be30   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 1
+  0076be30 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@KVC3DVector@@@std@@U12@HV?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@00HV?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z

@@ -1,3 +1,4 @@
+// Leaf: ?OnCreate@CTCInventoryExperience@@UAEXXZ
 // CTCInventoryExperience::OnCreate() -- registers the experience screen with the hero-information screen manager, points the inventory at the owner's CCreatureDef ExperienceScreenInventory def, runs the base OnCreate, resets the stat indicators and the spend state and sizes the three spend-record vectors (10 stats, 20 abilities, 4 pools)
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -17,6 +18,8 @@
 // ExperienceSpendMagnitude at +0x204 (PDB offsets minus 0x44: 16-byte debug containers).
 // Shape: the zero stores (one zero register, ebx) are sunk below the first resize call's argument push and `lea ecx`; they are written
 // in retail's store order (magnitude first, then the two events).
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "stlport/fable_containers.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CDefPointeeBase { public:
@@ -58,17 +61,6 @@ public:
 class CPlayerGui { public:
     NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
 };
-struct ExperienceSpendInfo {
-    long currentSpend;      // +0x0
-    long initialSpend;      // +0x4
-    long levelUpSpend;      // +0x8
-};
-struct SSpendInfoVector {
-    ExperienceSpendInfo* _M_start;
-    ExperienceSpendInfo* _M_finish;
-    ExperienceSpendInfo* _M_end_of_storage;
-    void resize(unsigned long count);           // 0x00579F8A
-};
 struct ExperienceSpendEvent {                   // 8 bytes
     bool enable;                                // +0
     bool initiate;                              // +1
@@ -88,13 +80,18 @@ struct CTCInventoryBase_Experience {            // retail 0x130 bytes
 };
 class CTCInventoryExperience : public CTCInventoryBase_Experience, public NHeroInformationScreens::CBase {
 public:
+    struct ExperienceSpendInfo {                    // Ego_r.pdb, 12 bytes
+        long currentSpend;                          // +0x0
+        long initialSpend;                          // +0x4
+        long levelUpSpend;                          // +0x8
+    };
     unsigned char _pad_0x134[0x1C8 - 0x134];
     ExperienceSpendEvent ExperienceSpendAdd;        // +0x1C8
     ExperienceSpendEvent ExperienceSpendRemove;     // +0x1D0
     unsigned char _pad_0x1d8[0x1E0 - 0x1D8];
-    SSpendInfoVector ExperienceSpendValuesPool;     // +0x1E0
-    SSpendInfoVector ExperienceSpendValuesStats;    // +0x1EC
-    SSpendInfoVector ExperienceSpendValuesAbility;  // +0x1F8
+    std::vector<ExperienceSpendInfo> ExperienceSpendValuesPool;     // +0x1E0
+    std::vector<ExperienceSpendInfo> ExperienceSpendValuesStats;    // +0x1EC
+    std::vector<ExperienceSpendInfo> ExperienceSpendValuesAbility;  // +0x1F8
     long ExperienceSpendMagnitude;                  // +0x204
     void ResetStatIndicatorValues();                // 0x0056E5AB
     virtual void OnCreate();

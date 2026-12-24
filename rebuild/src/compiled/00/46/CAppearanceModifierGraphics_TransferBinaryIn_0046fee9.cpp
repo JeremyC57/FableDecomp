@@ -1,10 +1,8 @@
-// CPODVector_0046fee9::TransferBinaryIn(CDataInputStream*) -- read a vector of 0x18-byte POD elements: the count, a resize filled with zeroed elements, then the raw element block
-// Leaf: TransferBinaryIn
+// CAppearanceModifierGraphics::TransferBinaryIn(CMemoryDataInputStream& stream) -- read the entries: the count, a resize filled with zeroed entries, the raw block
+// Leaf: ?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z
+// Name: Ego_r.pdb and FableWin.pdb; landed caller CPersistContext::Transfer<CAppearanceModifierGraphics> 0x0046FE40. The class is its one vector (Graphics +0x00).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046FEE9, 231 bytes, `ret 4` (__fastcall on the vector itself, the stream on the stack).
-// Label: the catalog name "CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn" is propagated:
-//   `this` is the vector, not a traits object -- its only caller, the persist-context transfer helper 0x0046FE40,
-//   calls it as `value->TransferBinaryIn(inputStream)` with the value in ecx (the write twin is 0x0046FE8A). The
-//   element type is unknown; it is modelled by size (0x18 bytes) and the class named by address.
+// Callers: 0x0046FE40 with the value in ecx; the write twin is 0x0046FE8A.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inline Read's slow path, x2),
 //   vector::resize(unsigned long, const T&) @ 0x0046FFD0.
 // Layout: engine/CDataInputStream.h (StreamPos +4, CurrentSourcePtr +0xC, SourceChunkBytesRemaining +0x14).
@@ -13,6 +11,10 @@
 //   `if (bytes > 0)` Read(data, bytes) with the `size <= remaining` test and the intrinsic memcpy; `this` is spilled
 //   to [ebp-4] across the first read. Size-optimised TU: #pragma optimize("s", on) (ebp frame, `leave`).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_APPEARANCE_MODIFIER_TRANSFERBINARYIN
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY      // resize(n, x) 0x0046FFD0 out of line
+#include "engine/CAppearanceModifierGraphics.h"
 #pragma optimize("s", on)
 #define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
 #include "engine/CDataInputStream.h"
@@ -37,26 +39,14 @@ struct CDataInputStreamReader : CDataInputStream {
     }
 };
 
-struct SPODElement_0046fee9 { long _words[6]; };
-
-struct CPODVector_0046fee9 {            // STLport vector, 12 bytes
-    SPODElement_0046fee9* _M_start;
-    SPODElement_0046fee9* _M_finish;
-    SPODElement_0046fee9* _M_end_of_storage;
-    FABLE_FORCEINLINE unsigned long size() const { return _M_finish - _M_start; }
-    FABLE_FORCEINLINE SPODElement_0046fee9* data() { return size() > 0 ? _M_start : (SPODElement_0046fee9*)this; }
-    void resize(unsigned long count, const SPODElement_0046fee9& value);   // 0x0046FFD0
-    void TransferBinaryIn(CDataInputStream* stream);
-};
-
-void CPODVector_0046fee9::TransferBinaryIn(CDataInputStream* stream)
+void CAppearanceModifierGraphics::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    CDataInputStreamReader* in = (CDataInputStreamReader*)stream;
+    CDataInputStreamReader* in = (CDataInputStreamReader*)&stream;
     unsigned long count;
     in->Read(&count, sizeof(count));
-    resize(count, SPODElement_0046fee9());
-    SPODElement_0046fee9* elements = data();
-    long bytes = size() * sizeof(SPODElement_0046fee9);
+    Graphics.resize(count, CEntry());
+    CEntry* elements = Graphics.size() > 0 ? &*Graphics.begin() : (CEntry*)this;
+    long bytes = Graphics.size() * sizeof(CEntry);
     if (bytes > 0)
         in->Read(elements, bytes);
 }

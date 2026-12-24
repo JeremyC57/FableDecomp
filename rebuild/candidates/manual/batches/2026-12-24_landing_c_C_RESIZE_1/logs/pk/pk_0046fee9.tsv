@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?Read@CDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEPAUCEntry@CAppearanceModifierGraphics@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QBEIXZ

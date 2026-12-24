@@ -1,33 +1,14 @@
-#pragma optimize("s",on)
-// CRetailVector_elem12::resize(unsigned long, const T&) -- Erase @ 0x005798A3 of the tail or Insert @ 0x00579B3C of the missing elements (12-byte elements, signed size)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00579EF5, oracle length 73 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0xc ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0xc ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
-// Retail vector resize for 12-byte elements: the size is a signed element count (`cdq / idiv`),
-// `n` below it erases the tail through Erase(first + n, last) @ 0x005798A3, otherwise
-// Insert(last, n - size, value) @ 0x00579B3C appends the missing elements (the size is
-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
-// propagated. One of 9 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct CRetailVector_elem12 {
-    SElement12* first;
-    SElement12* last;
-    SElement12* end;
-    SElement12* Erase_005798a3(SElement12* f, SElement12* l);   // 0x005798A3
-    void Insert_00579b3c(SElement12* where, unsigned long count, const SElement12& value);   // 0x00579B3C
-    long size() const { return last - first; }
-    void resize(unsigned long n, const SElement12& value);
-};
-
-void CRetailVector_elem12::resize(unsigned long n, const SElement12& value)
-{
-    if (n < (unsigned long)size())
-        Erase_005798a3(first + n, last);
-    else
-        Insert_00579b3c(last, n - size(), value);
-}
+// std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize(unsigned int new_size, const ExperienceSpendInfo& x) -- erase the surplus or insert copies of x
+// Leaf: ?resize@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEXIABUExperienceSpendInfo@CTCInventoryExperience@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00579EF5, 73 bytes, thiscall, `ret 8`; size-optimised TU.
+// Callees: erase 0x005798A3, _M_fill_insert 0x00579B3C (both landed under this element type). Caller: the one-argument resize 0x00579F8A.
+// Shape: STLport 4.6 resize; the element count is a signed division by 12 (`cdq ; idiv`).
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE    // 0x005798A3
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY    // 0x00579B3C
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+#include "engine/CTCInventoryExperience.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+template void std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize(unsigned int, const CTCInventoryExperience::ExperienceSpendInfo&);

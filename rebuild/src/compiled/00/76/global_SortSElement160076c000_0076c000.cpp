@@ -1,48 +1,13 @@
-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x0076BE30 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076C000, oracle length 115 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
-#include "fable_compiler.h"
-struct SElement16 {
-    unsigned char _body[0x10];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_0076be30(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x0076BE30
-void __fastcall InsertionSort_0076aec0(SElement16* first, SElement16* last, SCompare comp);   // 0x0076AEC0
-void __fastcall UnguardedInsertionSortAux_00769c70(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00769C70
-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_0076aec0(first, first + 16, comp);
-        UnguardedInsertionSortAux_00769c70(first + 16, last, (SElement16*)0, comp);
-    }
-    else
-        InsertionSort_0076aec0(first, last, comp);
-}
-void __fastcall Sort_SElement16_0076c000(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_0076be30(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort(first, last, comp);
-    }
-}
+// std::sort over std::pair<unsigned long, C3DVector> -- sort of the particle vector parameters (VectorParams)
+// Leaf: ??$sort@PAU?$pair@KVC3DVector@@@std@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0076C000, 115 bytes, __fastcall. Callers: CParticleUpdateParameters<unsigned long, unsigned long>::Update 0x0076C750 and others. Callees: __introsort_loop 0x0076BE30, __insertion_sort 0x0076AEC0, __unguarded_insertion_sort_aux 0x00769C70.
+// Name: STLport 4.6 _algo.c with the element and compare types that the landed callers of the sort bind (CParticleUpdateParameters::CParticleUpdateCCompareVector).
+// Form: explicit instantiation of the shared header's body.
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#include "stlport/fable_containers.h"
+#include "engine/NParticleEngine_CParticleUpdateParameters.h"
+typedef std::pair<unsigned long, C3DVector> TElem;
+typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
+template void __fastcall std::sort(TElem*, TElem*, TLess);
