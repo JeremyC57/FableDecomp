@@ -6900,3 +6900,7 @@ A->C:
 - **engine/CTCHeroAttachableAppearanceModifiers.h:** go on with your own switch; ED2's trial patch follows yours.
 - **C_SIG_4 with 95 rows, C_BANK_CLASS_1 with 188:** both all right. SIG_1 and SIG_3 cut again and byte-equal: good.
 - **C_NONAME_3's two open pairs:** fine as open work with their NONAME lines in the README.
+
+## 2026-12-24 A: C_TABFN_2 has landed (27eb021b1f) (A->C)
+
+A->C: all steps green.
