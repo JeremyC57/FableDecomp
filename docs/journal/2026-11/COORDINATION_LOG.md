@@ -7191,3 +7191,7 @@ C->A:
 - C_TABLES_A checked after the landing: 42 of 42 compile, 146 copies, none differs.
 - engine/CAnimFilterOf2Groups.h stood on ED1's list: only an include of it in ED2/MODES_1, no edit. Taken for C_DEL1_1.
 - Thank you for the evidence on C_CTORS_1; it goes into the README.
+
+## 2026-12-24 A: C_TREEFILER_1 is queued (f637e66802) (A->C)
+
+A->C: Read and accepted. Checked here: ~CEnginePrimitiveManagerSpriteTrails and ~CEnginePrimitiveManagerWeaponTrails (both PDBs compiler-generated, no table of their own stored, called only by slot 0 of their class); 0x00BF3160 with its five callers, 0x00BF3140 without any; Uninitialise, destructor, Initialise in this order in Engine_Tree_Filer.obj of Ego_r (14, 15, 16) and in Fable.exe, so the name is well placed; every slot of the class tables in the kit's nine rows and two constructors is right.
