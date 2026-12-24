@@ -1,0 +1,4 @@
+address	leaf
+00d5dc50	??0CQ_GuildTrainingWillScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d5e070	?OnPersist@CQ_GuildTrainingWillScript@NScript@@UAEXAAVCPersistContext@@@Z
+00d61bb0	?Alloc@CQ_GuildTrainingWillScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
