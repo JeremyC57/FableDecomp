@@ -5410,3 +5410,6 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CTCAnimationBase.h,0070b3f0,0070b5b0	naming	claimed	kit C_CTCTAB_3 (builder CB3)
 2026-12-24	C	engine/CTCDriverBase.h,engine/CTCDPhysicalObstruction.h,004df14b,004e160c,00731bf0,00731d40,00731db0,engine/CTCSpotLight.h	naming	claimed	kit C_CTCBASE_1, with engine/CTCBase.h (builder CB3)
 2026-12-24	C	007223b0,0071e130,0071ee50	naming	claimed	kit C_CTCTAB_4: homes in component tables; 0071e130 with the table 0x01265BB0 too (builder CB3)
+2026-12-24	C	engine/CTCActionUsePickUp.h,engine/CTCActionUsePutInInventory.h,engine/CTCActionUseSearch.h,engine/CTCActionUseStartExtrapolationMorph.h,engine/CTCActionUseSwitch.h,engine/CTCCarriedActionUseDropGenericBox.h,engine/CTCCarriedActionUseLamp.h	naming	claimed	kit C_CTCTAB_4: new headers (builder CB3)
+2026-12-24	C	engine/CTCActionUseActivateQuest.h,engine/CTCActionUseWindow.h,engine/CTCBulletTime.h,engine/CTCCarriedActionUseExpression.h,engine/CTCCarriedActionUseFish.h,engine/CTCCarriedActionUseFishingRod.h,engine/CTCCarriedActionUseRead.h,engine/CTCCarriedActionUseShow.h,engine/CTCDExperienceOrb.h,engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h	naming	claimed	kit C_CTCTAB_4: one switch each, off by default (builder CB3)
+2026-12-24	C	00aee560	naming	claimed	kit C_R3PLAIN_4 (builder CB4), after the table kits

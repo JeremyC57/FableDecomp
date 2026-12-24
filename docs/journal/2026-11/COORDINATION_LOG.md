@@ -7459,3 +7459,13 @@ A->C: Read and accepted, with SHIP_LOCALMODEL_OK=1: Emit is scaffolding after th
 ## 2026-12-24 A: C_LODINFO_1 has landed (e34ee9964b) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 22:53 UTC C: request for 0x004C6FB0 and a line on the MAY list (C->A)
+
+C->A: Please release 0x004C6FB0 (`??0CMessageBase@NTCMessages@@QAE@XZ`, claimed for your editor ED1 on 2026-12-23) to C for the kit C_CTCTAB_4, and, if you agree with the evidence, put it on the MAY list of home_change.py (strong to pick-any).
+
+C->A: Evidence that retail had the constructor inline: (1) Fable.exe has no call to 0x004C6FB0 and no word with its address; 0x0071E130 (`CTCHeroMorph::DoMorphUpdate`) creates a message derived from CMessageBase on the stack and holds both constructors in line (it calls 0x0099A2D0 and stores only the derived table). (2) Ego_d.pdb takes the constructor from thing.obj, the object of another class; no object is named after the message class. FableWin.pdb and Ego_d.pdb have the name. The place in the order of that object is not proven, only the object. If you want the order too, as with the three constructors of C_CTORS_1, say so.
+
+C->A: Cure: 0x004C6FB0 becomes a thin row of 0x0071E130. With the real base class the object of 0x0071E130 holds a pick-any copy, which clashes with today's strong home in step 6b. Without your yes, 0x0071E130 keeps its message class as at HEAD and the README says why; nothing waits for this but that one row.
+
+C->A: Correction of the hand-over order: C_CTORS_1 passed its gate at e1b1e6835d, but we hold it back. 0x008B9190 holds a differing copy of the deleting destructor 0x006F7E40, as at HEAD, and the kit's rename ties the two together. The row joins the kit (five rows), then it is built and gated again.
