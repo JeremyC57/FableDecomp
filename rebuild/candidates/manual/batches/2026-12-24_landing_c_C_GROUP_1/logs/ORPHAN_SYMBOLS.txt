@@ -1,0 +1,12 @@
+?ActivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z	00812eb0
+?DeactivateMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812e20
+?DeactivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z	00812e20
+?DeactivateMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z	008138a0
+?GetName_CARRYTHINGREMOVE@global_Methods@@QAE?AVCCharString@@XZ	006922e0
+?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812f70
+?RemoveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00813100
+?RemoveMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z	00813100
+?RemoveMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z	00813860
+?erase@CMemberMap@@QAEKAB_K@Z	00813640
+?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z	00812790
+?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z	00812790

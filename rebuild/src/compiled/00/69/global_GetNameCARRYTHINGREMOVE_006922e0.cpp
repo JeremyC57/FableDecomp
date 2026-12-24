@@ -1,20 +1,14 @@
-// _global::GetName_CARRYTHINGREMOVE() -- returns "CARRYTHINGREMOVE" as a CCharString
+// NCreatureAction::CActionEventRemoveObject::GetHook() const -- returns the event name "CARRYTHINGREMOVE" as a CCharString
+// Leaf: ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006922E0, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
-//
-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "CARRYTHINGREMOVE" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
-// name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
-#include "fable_string.h"
+// Name: Ego_r.pdb and FableWin.pdb. The class table of CActionEventRemoveObject (0x0125C1A0) holds this function in slot 2, the place of
+//   GetHook in the virtual list of the base class CActionEventBase.
+// Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0 with length -1 (strlen).
+// Shape: a CCharString returned by value: the literal is constructed in the hidden result slot (first stack argument), whose address is
+//   returned in eax; `this` is unused.
+#include "engine/NCreatureActionEvents.h"
 
-struct global_Methods {
-    CCharString GetName_CARRYTHINGREMOVE();
-};
-
-CCharString global_Methods::GetName_CARRYTHINGREMOVE()
+CCharString NCreatureAction::CActionEventRemoveObject::GetHook() const
 {
     return CCharString("CARRYTHINGREMOVE", -1);
 }

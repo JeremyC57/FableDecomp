@@ -1,0 +1,7 @@
+?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z

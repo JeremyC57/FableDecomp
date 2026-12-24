@@ -1,0 +1,5 @@
+# leaf ?RemoveMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@CMemberMap@@QBEKXZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	?FindMember@@YAPAUCMemberNode@@AAUCMemberMap@@_K@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	?EraseMember@@YAXAAUCMemberMap@@_K@Z

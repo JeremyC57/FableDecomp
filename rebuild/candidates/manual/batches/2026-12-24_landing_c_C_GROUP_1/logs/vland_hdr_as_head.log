@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00812e20   RELOCATION_MATCH PASS   DeactivateMember
+00813100   RELOCATION_MATCH PASS   RemoveMember
+008138a0   RELOCATION_MATCH PASS   DeactivateMember
+
+WINS: 3
+  00812e20 RELOCATION_MATCH CTCCreatureGroup::?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+  00813100 RELOCATION_MATCH CTCCreatureGroup::?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+  008138a0 RELOCATION_MATCH CTCCreatureGroupTag::?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+addr       parity           behav  name
+00812eb0   RELOCATION_MATCH PASS   ActivateMember
+008137b0   RELOCATION_MATCH PASS   SetTagger
+009347b0   RELOCATION_MATCH PASS   Cleanup
+
+WINS: 3
+  00812eb0 RELOCATION_MATCH CTCCreatureGroup::?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+  008137b0 RELOCATION_MATCH CTCCreatureGroupTag::?SetTagger@CTCCreatureGroupTag@@QAE_NPBVCThingAICreature@@@Z
+  009347b0 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?Cleanup@CAIStateGroup_MinionKidGroupTag@@UAEXXZ
+addr       parity           behav  name
+00812f70   RELOCATION_MATCH PASS   IsActiveMember
+00813860   RELOCATION_MATCH PASS   RemoveMember
+
+WINS: 2
+  00812f70 RELOCATION_MATCH CTCCreatureGroup::?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+  00813860 RELOCATION_MATCH CTCCreatureGroupTag::?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z

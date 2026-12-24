@@ -1,0 +1,6 @@
+addr       parity           behav  name
+006922e0   WARN STANDIN_LEAF ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ (catalog _global::GetName_CARRYTHINGREMOVE; names another function)
+006922e0   RELOCATION_MATCH PASS   GetName_CARRYTHINGREMOVE
+
+WINS: 1
+  006922e0 RELOCATION_MATCH _global::?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ

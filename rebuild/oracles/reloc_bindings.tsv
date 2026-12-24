@@ -1885,9 +1885,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CEventHitThing@NEntityEvents@@6B@	01272390	008110a0
 ??_7CEventShownItem@@6B@	012723d8	008116d0
 ??_7CEventHitBase@NEntityEvents@@6B@	01272344	00811be0
-?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z	00812790	00812e20
-?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z	00812790	00812f70
-?erase@CMemberMap@@QAEKAB_K@Z	00813640	00813100
 ?InsertionSort_008183e0@@YIXPAUSElement32@@0USCompare@@@Z	008183e0	00818c20
 ?IntrosortLoop_00818b00@@YIXPAUSElement32@@00JUSCompare@@@Z	00818b00	00818c20
 ?UnguardedInsertionSortAux_00817540@@YIXPAUSElement32@@00USCompare@@@Z	00817540	00818c20
@@ -10362,8 +10359,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z	00810c80	008100a0
 ?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z	0074e240	00812370
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00812ca0
-?RemoveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00813100	00813860
-?DeactivateMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812e20	008138a0
 ?GetFirstIntersectionWithTriangle@CSphere@@QBE_NABU?$vector@VC3DVector@@@@AAVC3DVector@@1@Z	00a58b50	00814d90
 ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	008158d0	00815aa0
 ?GetFirstIntersectionWithFiniteLine@CCylinder@@QBE_NABVC3DVector@@0PAV2@1@Z	00a59fd0	00815ba0
@@ -21922,7 +21917,6 @@ __imp__GetFileSizeEx@8	0143fd5c	009c4440
 ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ	00438570	0082ba00
 ??$__find@PAW4EHeroAbility@@W41@@std@@YIPAW4EHeroAbility@@PAW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z	005f7acc	005f8150
 ?DeleteData@?$CCountedPointer@VCScriptThing@@@@SIXPAX@Z	007044b0	007045f0
-?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812f70	008137b0
 ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z	008cffe0	008d0250
 ??0CCreatureAction_FillTankardFromJug@@QAE@PAVCThingAICreature@@@Z	00842a80	00967b40
 ??0CCreatureAction_PutDownJug@@QAE@PAVCThingAICreature@@@Z	00842af0	00967b40
@@ -47367,3 +47361,11 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z	00bcd7a0	00bcd7a0
 ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ	00bcd7c0	00bcd7a0
 ?Uninitialise@CEngineTreeFilerBase@@QAEXXZ	00bf3140	00bf3140
+?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ	006922e0	006922e0
+?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	00812e20	00812e20
+?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	00812eb0	00812eb0
+?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z	00812f70	00812f70
+?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	00813100	00813100
+?erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEIAB_K@Z	00813640	00813100
+?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	00813860	00813860
+?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z	008138a0	008138a0

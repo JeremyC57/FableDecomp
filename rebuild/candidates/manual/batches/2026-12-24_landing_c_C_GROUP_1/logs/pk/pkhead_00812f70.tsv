@@ -1,0 +1,3 @@
+# leaf ?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CGroupMemberMap@@QAEPAUSGroupMemberNode@@XZ

@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	006922e0	standin	->	agree_pdb	1	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+MOVE	00812790	split_unknown	->	agree_std	1	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z
+MOVE	00812e20	split_unknown	->	agree_pdb	1	?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+MOVE	00812eb0	agree_unverified	->	agree_pdb	1	?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+MOVE	00812f70	agree_unverified	->	agree_pdb	1	?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+MOVE	00813100	split_unknown	->	agree_pdb	1	?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z
+MOVE	00813640	split_unknown	->	agree_std	1	?erase@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAEIAB_K@Z
+MOVE	00813860	agree_unverified	->	agree_pdb	1	?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+MOVE	008138a0	agree_unverified	->	agree_pdb	1	?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

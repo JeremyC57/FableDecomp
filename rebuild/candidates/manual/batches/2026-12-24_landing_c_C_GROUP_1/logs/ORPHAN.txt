@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13794 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 34 landed candidate objects
+orphan check: preprocessor cache 34 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?ActivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_CARRYTHINGREMOVE@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroup@@UAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroupTag@@QAE_NPBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CMemberMap@@QAEKAB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared

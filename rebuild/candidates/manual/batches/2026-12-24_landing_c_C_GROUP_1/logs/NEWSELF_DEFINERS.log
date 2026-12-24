@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 118 landed candidate objects
+orphan check: preprocessor cache 118 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 118 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?ActivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeactivateMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsActiveMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMember@CTCCreatureGroupTag@@UAE_NPBVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
