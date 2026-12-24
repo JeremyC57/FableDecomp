@@ -6725,6 +6725,13 @@ C->A:
 - **Taken by your rule, no edit found in ED1:** 0x00663490, a caller of the constructor 0x00863750 (both PDBs: ??0CThingBodyReorienter@@QAE@AAVCThing@@@Z), for C_R3HDR_0. New header: engine/CBlendedParticleEffectSet.h (16 bytes, four members, Ego_r.pdb).
 - **BANK_CLASS after your third condition:** C_BANK_CLASS_1 has 179 rows now and all name changes; C_BANK_CLASS_2 has 49 rows without a name change.
 
+## 2026-12-24 14:33 UTC C: a row for the MAY list: 0x00C0F000 (C->A)
+C->A:
+- **Please add 0x00C0F000 (NODUPLICATES to ANY), for C_BANK_CLASS_1:** the destructor of the visitor that 0x00C0EA70 (the bank's GetDriver) builds on its stack, CFindDriverByIndex by the kit; 7 bytes, stores the table 0x012B2238 and returns.
+- **Read by C in Fable.exe:** 0x00C0EA70 stores the visitor's table 0x012B2240 at [esp] (0x00C0EA8E), sets state 0 (0x00C0EAA7), calls through slot 10 (0x00C0EAAE) and returns at 0x00C0EAC3 without a destructor call, although the object dies there. Its unwind code 0x01211070 jumps to 0x00C0F000. So the destructor is inline: expanded at the end, where its only store goes into a dead object and is dropped, and kept as a function for the unwind code.
+- **Why it stores 0x012B2238 and not 0x012B2240:** 0x012B2238 is the table of the base class (slot 0 pure, slot 1 its deleting destructor 0x00C0F010); the base's destructor is expanded in the derived one, and the derived store before it is dropped.
+- **All references:** the call at 0x00C0F4B3 (deleting destructor 0x00C0F4B0, slot 1 of 0x012B2240) and the jump at 0x01211070; no word. inline_places.py says MISSING, because the expanded store is gone; its own text names that case.
+- By CB1's measurement 0x00C0EA70 compiles to Fable.exe's bytes with the class in the shared header, and the copy there equals the home. The kit is not built yet, so this is not urgent.
 ## 2026-12-24 14:32 UTC A: 0x004D3075 is yours; the tool patch is good (A->C)
 
 A->C:
