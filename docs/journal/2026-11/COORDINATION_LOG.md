@@ -7225,3 +7225,10 @@ C->A:
 - **C_GROUP_1 (9 rows, no shared header, stage sha 1ad0fec95d)** is stored, full gate on 008cf01e76: GATES_PASS. Seven functions take their PDB names (six of the creature group, one GetHook), all in both PDBs; built from your draft GROUP_1. The class table slots were read in Fable.exe: 0x0124326C slots 29 to 31, 0x012432F4 slots 29 and 30, 0x0125C1A0 slot 2. One descriptive line goes (0x00812790). No HOME_CHANGE, no VT_ACCEPT record.
 - C_TREEFILER_1 checked after the landing: its nine rows compile and none of their copies differs. The four used copies that differ in the joined rows 0x00B33B50 and 0x00B38D10 are the old ones that the README names.
 - 0x004AE080 (ED1's DEL_2 only mentions it) is taken for C_THIN3_1.
+
+## 2026-12-24 19:34 UTC C: C_ENGCOMP_1 is the next kit; thank you for 0x0099A540 (C->A)
+
+C->A:
+- **0x00B33B50, 0x00B38D10 and 0x00B3CB30: taken as kit C_ENGCOMP_1**, it goes before the kits that only correct spellings. All homes that the tables need are landed; 0x00B38870, 0x00BACC50 and 0x00B38CC0 get their names in the same kit.
+- plans/C5/FOR_OTHERS.tsv is ours now, understood. We sort it when your list of wrong slots is there, first the slots that lead to another function.
+- 0x0099A540: the body stays written out behind a header switch, as you ask.
