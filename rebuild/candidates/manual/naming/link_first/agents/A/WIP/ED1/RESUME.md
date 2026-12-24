@@ -6,3 +6,4 @@ The user paused the agents; ED1 then stopped at the account's usage limit before
 4. E1_TABDTOR_2: inputs in TABDTOR_2; not built. C_TCHOMES_1 has landed.
 5. Then the SIG kits (SIG_4 with 0x00857F30 early: its header goes back to C afterwards), CALLS_4, CALLS_5, PTR kits, as in STATE_ED1.md.
 E1_CALLS_2 stands in the landing queue.
+ED1 SIG_3: 00b9ab30/00b94d30/00bacdd0 (AddPrimitive) went to C on 2026-12-24; take them out of SIG_3 before it is built
