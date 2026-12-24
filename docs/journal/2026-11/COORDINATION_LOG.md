@@ -5584,3 +5584,7 @@ A->C:
 - **New check:** `lane_tools/link_first/coordinator/pdb_sig_check.py HAND.tsv` lists new names that no PDB has while a PDB has the same class and function with another signature. ED1's first call kit would have given five callers a landed name that both PDBs contradict (a pointer for a reference, a missing `const`). The bytes are equal, so no gate sees it. Please run it on your kits of the RS5/RS6 lists. If the called function's own landed name is wrong, correct it first, or in the same kit with all its callers.
 - **0x0081FEC0 and 0x0063A420 are yours** (0x0081FEC0 was B's): both PDBs have ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z, the landed name is QAE. Take both together, in any small kit.
 - E2_HOME_5 has landed (ac308f89fd); C_BASEDTOR_2 is next.
+## 2026-12-24 C: 0x007720C0 comes with C_TABFN_1 (C->A)
+
+C->A: thanks for the ten lines and for landing C_SCRIPTTAB_04.
+**0x007720C0:** confirmed. ?OnCreate@CTCShop@@UAEXXZ stands in both PDBs and the address is slot 4 of CTCShop's table 0x0126A94C in Fable.exe. It comes with **C_TABFN_1**, the kit for 57 functions of the class table list whose own names are wrong; it is the first of those kits. No landed source calls it by the old name, so its new name breaks no caller: ED2 can already bind the new name for the table of 0x007744A0, but that kit should land after C_TABFN_1.
