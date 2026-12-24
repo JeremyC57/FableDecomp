@@ -1,4 +1,5 @@
 // C3DAnimFileTimingEventChunk::CreateNewInstance() const -- allocate and register a fresh "TMEV" chunk
+// Leaf: ?CreateNewInstance@C3DAnimFileTimingEventChunk@@UBEPAVCChunkedFileChunk@@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAE250, length 80 bytes.
@@ -12,6 +13,7 @@ class CChunkedFileSaver;
 class CCharString { public:
     void* m_pData;                          // CBasicString<char> data block
     CCharString();                          // 0x0099E4B0
+    ~CCharString();                         // 0x0099EAE0
 };
 
 class CDataOutputStream { public:
@@ -31,22 +33,32 @@ class CDataOutputStream { public:
 
 #include "engine/CCountedPointer.h"
 
-
 class CChunkedFileSuperChunk;
 
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk { public:                  // PDB sizeof 0x10
-    virtual void v00();                     // slot 0: deleting destructor
-    virtual void v01();                     // slot 1: GetChunkDescription
-    virtual void v02();                     // slot 2: GetChunkInfo
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();                     // slot 7: ReadFromFile
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;   // slot 8
-    virtual CChunkedFileChunk* CreateNewInstance() const;                                // slot 9
-    virtual CChunkedFileChunk* InitNewInstance(CChunkedFileChunk* chunk) const;          // slot 10 (0x00AA8460 in the super chunk)
-    char ChunkType[5];                      // +0x04
+public:
+    virtual ~CChunkedFileChunk();                                                                 // slot 0  0x00AA8D50
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
+public:
+
+char ChunkType[5];                      // +0x04
     unsigned char _pad_0x09[3];
     CChunkedFileSuperChunk* Parent;         // +0x0c
     protected:
@@ -60,8 +72,18 @@ class CChunkedFileSuperChunk : public CChunkedFileChunk { public:   // retail si
     unsigned long CurrentChunkIndex;                                       // +0x28
     protected:
     CChunkedFileSuperChunk(const char* type);                              // 0x00AA8360 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
-    public:
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;   // 0x00AA78C0
+public:
+    virtual ~CChunkedFileSuperChunk();                                                         // slot 0  0x00AA9600
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA76A0
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA76C0
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA76B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA8830
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA78C0
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA8460
+public:
+    
     CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const; // 0x00AA7F40
 };
 
@@ -69,9 +91,19 @@ class C3DAnimFileTimingEventChunk : public CChunkedFileChunk { public:   // size
     CCharString Name;                       // +0x10
     float Time;                             // +0x14
     C3DAnimFileTimingEventChunk() : CChunkedFileChunk("TMEV") {}   // literal @ 0x0129E7AC, vtable 0x0129E7F0
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
-    virtual CChunkedFileChunk* CreateNewInstance() const;
+public:
+    // slot 0: the implicit destructor, 0x00AAEED0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEAB0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAE190
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAE440
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AAE220
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAE250
 };
+namespace {
+// Fidelity: scaffolding, not retail. The compiler sees the destructor's body here before it writes the deleting destructor (slot 0) out, and
+// then expands it there, as retail does. Internal to this TU, never called.
+void DestroyOne(C3DAnimFileTimingEventChunk* p) { p->C3DAnimFileTimingEventChunk::~C3DAnimFileTimingEventChunk(); }
+}
 
 CChunkedFileChunk* C3DAnimFileTimingEventChunk::CreateNewInstance() const
 {

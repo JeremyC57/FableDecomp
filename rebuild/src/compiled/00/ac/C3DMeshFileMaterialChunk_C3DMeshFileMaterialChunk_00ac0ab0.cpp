@@ -13,13 +13,17 @@
 // Slot respell (NF548, 2026-11-30; F544-13, R522-7 qualifier respell): the row-local GetChunkInfo (base slot 2 and the C3DMeshFileMaterialChunk
 //   override) returns `const CCharString`, as engine/CChunkedFileChunk.h and engine/C3DMeshFileMaterialChunk.h declare it, so the emitted vftable's slot 2
 //   names the Ego_r.pdb / FableWin.pdb ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ the definer row defines (was ?AV). Nothing else changes.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#include "engine/CChunkedFileChunk.h"
+#include "engine/CChunkedFileSuperChunk.h"
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CDataInputStream;
+class CDataOutputStream;
+
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
@@ -38,21 +42,6 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual const CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
 struct CChunkedFileChunkFactory {
@@ -63,7 +52,15 @@ struct CChunkedFileChunkFactory {
 // ------------------------------------------------------------------------------------------------
 
 class CRGBColour { public: unsigned long m_argb; };
-class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
+class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AC1E90
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AC1E70
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00ABFBF0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AC0010
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00ABFCF0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AC0FC0
+private: public:
     long          MaterialIndex;     // +0x2c (PDB +0x34)
     bool          TwoSided;          // +0x30
     CRGBColour    Ambient;           // +0x34
@@ -76,7 +73,7 @@ class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
     C3DMeshFileMaterialChunk();
     void Reset();                    // 0x00AC0250 -- fills the colour/shininess defaults
     CCharString GetName() const { return Name; }
-    const CCharString GetChunkInfo() const;
+    
 };
 
 C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk()

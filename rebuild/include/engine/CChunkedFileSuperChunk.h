@@ -17,6 +17,10 @@ virtual ~CChunkedFileSuperChunk();
 virtual int IsSuperChunk() const;
 virtual const CChunkedFileSuperChunk* GetAsSuperChunk() const;
 virtual CChunkedFileSuperChunk* GetAsSuperChunk();
+#ifdef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_REMOVEALLSUBCHUNKS
+// Opt-in (row 0x00AA8490): both PDBs ?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ (0x00AA8400). Declaration only.
+void RemoveAllSubChunks();
+#endif
 void RegisterSubChunkType(const CCountedPointer<CChunkedFileChunk>&);   // 0x00AA87E0 (FableWin QAE; chunk 725b)
 #ifdef FABLE_RETAIL_QUADRIC_COPY_TO_PASS30
 void RemoveSubChunk(const CCountedPointer<CChunkedFileChunk>&); // 00AA8280.

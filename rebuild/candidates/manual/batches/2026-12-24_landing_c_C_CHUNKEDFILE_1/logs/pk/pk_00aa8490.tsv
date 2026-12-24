@@ -1,0 +1,13 @@
+# leaf ??1CChunkedFileSuperChunk@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	00aa75c0	b,c	pickany	11	11	n	n	??1CChunkedFileChunk@@UAE@XZ
+EQ	EQ	00aa8d50	b,c	pickany	36	36	n	y	??_GCChunkedFileChunk@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAE@XZ
+EQ	EQ	00aa9600	c	pickany	30	30	n	y	??_GCChunkedFileSuperChunk@@UAEPAXI@Z

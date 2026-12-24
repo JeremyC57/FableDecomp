@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00a9c960   RELOCATION_MATCH PASS   Dtor_CChunkedFileSuperChunkBase_00a9c960
+00aa8830   RELOCATION_MATCH PASS   ReadFromFile
+00aa7850   RELOCATION_MATCH PASS   CreateNewInstance
+00aa8d80   WARN STANDIN_LEAF ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z (catalog CChunkedFileRawDataChunk::`scalar_deleting_destructor'; names another function)
+00aa8d80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00a9c960 RELOCATION_MATCH _global::?_Dest_val_CSymbolInfo___@@YIXPAUPairVal@@@Z
+  00aa8830 RELOCATION_MATCH CChunkedFileSuperChunk::?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00aa7850 RELOCATION_MATCH CChunkedFileRawDataChunk::?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa8d80 RELOCATION_MATCH CChunkedFileRawDataChunk::??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+addr       parity           behav  name
+00aa75c0   RELOCATION_MATCH PASS   ~CChunkedFileChunk
+00aa7590   RELOCATION_MATCH PASS   CChunkedFileChunk
+00aa84f0   RELOCATION_MATCH PASS   AddSubChunk
+
+WINS: 3
+  00aa75c0 RELOCATION_MATCH CChunkedFileChunk::??1CChunkedFileChunk@@UAE@XZ
+  00aa7590 RELOCATION_MATCH CChunkedFileChunk::??0CChunkedFileChunk@@IAE@PBD@Z
+  00aa84f0 RELOCATION_MATCH CChunkedFileSuperChunk::?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+addr       parity           behav  name
+00aa7710   RELOCATION_MATCH PASS   ~CChunkedFileRawDataChunk
+00aa76d0   RELOCATION_MATCH PASS   CChunkedFileRawDataChunk
+00aa8d50   WARN STANDIN_LEAF ??_GCChunkedFileChunk@@UAEPAXI@Z (catalog CChunkedFileChunk::ScalarDeletingDestructor; names another function)
+00aa8d50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 3
+  00aa7710 RELOCATION_MATCH CChunkedFileRawDataChunk::??1CChunkedFileRawDataChunk@@UAE@XZ
+  00aa76d0 RELOCATION_MATCH CChunkedFileRawDataChunk::??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+  00aa8d50 RELOCATION_MATCH CChunkedFileChunk::??_GCChunkedFileChunk@@UAEPAXI@Z

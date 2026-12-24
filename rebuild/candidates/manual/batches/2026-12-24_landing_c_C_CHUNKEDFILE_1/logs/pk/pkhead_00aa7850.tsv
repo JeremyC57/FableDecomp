@@ -1,0 +1,6 @@
+# leaf ?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CChunkedFileChunk_Retail@@QAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CChunkedFileChunk_Retail@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCChunkedFileChunk_Retail@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCChunkedFileRawDataChunk_Retail@@UAEPAXI@Z

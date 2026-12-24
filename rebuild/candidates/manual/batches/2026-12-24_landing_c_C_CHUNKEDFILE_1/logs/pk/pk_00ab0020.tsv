@@ -1,0 +1,4 @@
+# leaf ??0C3DAnimFileObjectChunk@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1C3DAnimFileObjectChunk@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	00ab0a10	nohome	pickany	40	40	n	y	??_GC3DAnimFileObjectChunk@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?DestroyOne@?A0xb539563c@@YAXPAVC3DAnimFileObjectChunk@@@Z

@@ -1,5 +1,5 @@
 // C3DAnimFileLoader::C3DAnimFileLoader() -- build the "3DAF" chunked-file loader: create the ANRT root chunk type, then register the object/helpers sub-chunk types under the root, sequence/bone-mask under the object, movement-vector/timing-event under the helpers and the movement track under the movement vector, keeping each registered type
-// Leaf: ??0C3DAnimFileLoader
+// Leaf: ??0C3DAnimFileLoader@@QAE@XZ
 // Name fix (NF202, 2026-11-20, q12220..q12223): the four C3DAnimFileLoader sub-chunk registrars are Register<X>SubChunkType in both PDBs (Ego_r.pdb 0x00B97E00 / 0x00B97E70 / 0x00B97EE0 / 0x00B97F50, FableWin.pdb 0x032045A0 / 0x03204670 / 0x03204740 / 0x03204810; no Add<X>SubChunkType in either), respelled in place in the local model (was Add<X>SubChunkType).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -51,11 +51,31 @@ template <class T> struct vector : _Vector_base<T> {
 };
 
 class CChunkedFileSuperChunk;
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk { public:                  // 0x10
     char ChunkType[5];                      // +0x04
     unsigned char _pad_0x09[3];
     CChunkedFileSuperChunk* Parent;         // +0x0c
-    virtual ~CChunkedFileChunk();           // 0x00AA75C0
+public:
+    // +0x0c
+    virtual ~CChunkedFileChunk();
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
 };
 class CChunkedFileSuperChunk : public CChunkedFileChunk { public:   // 0x2c
     CArray<CCountedPointer<CChunkedFileChunk> > SubChunks;               // +0x10
@@ -63,24 +83,60 @@ class CChunkedFileSuperChunk : public CChunkedFileChunk { public:   // 0x2c
     unsigned long CurrentChunkIndex;                                      // +0x28
     protected:
     CChunkedFileSuperChunk(const char* type);                             // 0x00AA8360 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
-    public:
-    virtual ~CChunkedFileSuperChunk();                                    // 0x00AA8490
+public:
+    virtual ~CChunkedFileSuperChunk();
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA76A0
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA76C0
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA76B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA8830
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA78C0
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA8460
 };
 class CMatrix3x4 { public: float m[12]; };
-class C3DAnimFileRootChunk : public CChunkedFileSuperChunk { public:        // vtable 0x0129DFF0
+class C3DAnimFileRootChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00A9A2E0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00A99E30
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00A98AF0
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00A98A70
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00A98AB0
+private: public:        // vtable 0x0129DFF0
     bool LoopFlag;                          // +0x2c
     float Duration;                         // +0x30
     C3DAnimFileRootChunk() : CChunkedFileSuperChunk("ANRT") {}
 };
-class C3DAnimFileObjectChunk : public CChunkedFileSuperChunk { public:
+class C3DAnimFileObjectChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AB0A10
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AB0870
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AB01E0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AB0130
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AB0090
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AB00C0
+private: public:
     CCharString Name;                       // +0x2c
     long SubMeshIndex, ParentIndex, FirstChildIndex, NextSiblingIndex;
     C3DAnimFileObjectChunk();               // 0x00AB0020
 };
-class C3DAnimFileHelpersChunk : public CChunkedFileSuperChunk { public:
+class C3DAnimFileHelpersChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AAEE70
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEA90
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAE0B0
+private: public:
     C3DAnimFileHelpersChunk();              // 0x00AAE090
 };
-class C3DAnimFileSequenceChunk : public CChunkedFileSuperChunk { public:
+class C3DAnimFileSequenceChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AAFFF0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAFF90
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAF5B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAF850
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AAF650
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAF7A0
+private: public:
     long BoneIndex;                         // +0x2c
     long ParentIndex;                       // +0x30
     CCharString BoneName;                   // +0x34
@@ -89,16 +145,40 @@ class C3DAnimFileSequenceChunk : public CChunkedFileSuperChunk { public:
     CArray<CMatrix3x4> Matrices;            // +0x40
     C3DAnimFileSequenceChunk();             // 0x00AAF730
 };
-class C3DAnimFileBoneMaskChunk : public CChunkedFileChunk { public:
+class C3DAnimFileBoneMaskChunk : public CChunkedFileChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AB0B50
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AB0B30
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AB0110
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AB0790
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AB06B0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AB0730
+private: public:
     CArray<bool> EnableMask;                // +0x10
     C3DAnimFileBoneMaskChunk();             // 0x00AB0700
 };
 #include "engine/C3DVector.h"
-class C3DAnimFileMovementVectorChunk : public CChunkedFileSuperChunk { public:
+class C3DAnimFileMovementVectorChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AAEEB0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEE90
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAE0F0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAE2C0
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AAE130
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAE400
+private: public:
     C3DVector Vector;                       // +0x2c
     C3DAnimFileMovementVectorChunk();       // 0x00AAE2A0
 };
-class C3DAnimFileTimingEventChunk : public CChunkedFileChunk { public:
+class C3DAnimFileTimingEventChunk : public CChunkedFileChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AAEED0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEAB0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAE190
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAE440
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AAE220
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAE250
+private: public:
     CCharString Name;                       // +0x10
     float Time;                             // +0x14
     C3DAnimFileTimingEventChunk();          // 0x00AAE170

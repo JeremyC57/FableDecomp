@@ -1,12 +1,12 @@
-// C3DMeshFileXVertexDataChunk::CreateNewInstance() -- registers `new C3DMeshFileXVertexDataChunk` (inline ctor: CChunkedFileChunk("XVBD"), unit position scale, zero bias, empty vertex array; 0x4c bytes) through virtual slot 10
+// C3DMeshFileXVertexDataChunk::CreateNewInstance() const -- hands `new C3DMeshFileXVertexDataChunk` (inline ctor: CChunkedFileChunk("XVBD"), unit position scale, zero bias, empty vertex array; 0x4c bytes) through virtual slot 10
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA59C0, length 105 bytes.
-// Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28 RegisterNewChunk.
+// Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28 InitNewInstance.
 // Shape: the four format words (+0x10..+0x1c) are left uninitialised; every store follows the vtable store, so
 // the compression parameters and the vertex array are member objects with inline constructors
 // (CVertexCompressionParams: scale 1.0f x4 then bias 0 x4, in member order; CArray: three null pointers).
 // Layout: the PDB header agrees on the offsets but its CArray is 0x10 wide; the retail allocation is 0x4c,
 // so this file models the retail layout with the PDB names (see 0x00AA58C0).
-// Leaf: CreateNewInstance
+// Leaf: ?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 //
@@ -51,8 +51,26 @@ class CDataInputStream { public:
 };
 
 // CChunkedFileChunk (0x10: vptr, ChunkType[5], Parent) is the base of the X* chunks.
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk { public:
-    virtual void v0();
+    virtual ~CChunkedFileChunk();                                                                 // slot 0  0x00AA8D50
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
     protected:
     CChunkedFileChunk(const char* chunkType);           // 0x00AA7590 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
     public:
@@ -74,15 +92,6 @@ struct C3DMeshFileChunk {
     unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
 };
 
-// The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
-// (rtti-vtables.tsv lists CreateNewInstance at slot 9 of the chunk's own vtable: the prototype chunk
-// creates its sibling and registers it through slot 10; both models give the same bytes.)
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
-};
-// ------------------------------------------------------------------------------------------------
 
 class CVertexCompressionParams { public:        // 32 bytes (PDB)
     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
@@ -93,7 +102,13 @@ class CVertexCompressionParams { public:        // 32 bytes (PDB)
 };
 
 class C3DMeshFileXVertexDataChunk : public CChunkedFileChunk { public:
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    // slot 0: the implicit destructor, 0x00AA7250
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA7230
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA66B0
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA58C0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA59C0
+public:
+          
     unsigned long            FormatID;       // +0x10
     unsigned long            VertexCount;    // +0x14
     unsigned long            VertexSize;     // +0x18
@@ -103,10 +118,13 @@ class C3DMeshFileXVertexDataChunk : public CChunkedFileChunk { public:
     C3DMeshFileXVertexDataChunk() : CChunkedFileChunk("XVBD") {}
 };
 
-struct C3DMeshFileXVertexDataChunkFactory : CChunkedFileChunkFactory {
-    CChunkedFileChunk* CreateNewInstance();
-};
-CChunkedFileChunk* C3DMeshFileXVertexDataChunkFactory::CreateNewInstance()
+namespace {
+// Fidelity: scaffolding, not retail. The compiler sees the implicit destructor here before it writes the deleting destructor (slot 0) out, and
+// then expands it there, as in retail's 0x00AA7250. Internal to this TU, never called.
+void DestroyOne(C3DMeshFileXVertexDataChunk* p) { p->C3DMeshFileXVertexDataChunk::~C3DMeshFileXVertexDataChunk(); }
+}
+
+CChunkedFileChunk* C3DMeshFileXVertexDataChunk::CreateNewInstance() const
 {
-    return RegisterNewChunk(new C3DMeshFileXVertexDataChunk);
+    return InitNewInstance(new C3DMeshFileXVertexDataChunk);
 }

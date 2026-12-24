@@ -1,0 +1,9 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	d2204748e951cb9e2211b81eaa3183bc12b96ffa	d2204748e951cb9e2211b81eaa3183bc12b96ffa	same
+relocs	3	3	same
+  reloc	+c	type 20	_free
+  reloc	+16	type 20	??1CChunkedFileChunk@@UAE@XZ
+  reloc	+23	type 20	??3@YAXPAX@Z
+IDENTICAL

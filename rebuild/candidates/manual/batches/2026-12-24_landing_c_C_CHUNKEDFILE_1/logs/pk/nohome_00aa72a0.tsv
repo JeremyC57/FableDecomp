@@ -1,0 +1,17 @@
+??$_Destroy@PAG@std@@YAXPAG0@Z
+??$__destroy@PAGG@std@@YAXPAG00@Z
+??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z
+??0?$CArray@G@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z
+??0?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+??0?$allocator@G@std@@QAE@ABV01@@Z
+??0?$allocator@G@std@@QAE@XZ
+??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+??0C3DMeshFileXTriangleStripChunk@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??1?$CArray@G@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ
+??1?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@XZ
+??1?$allocator@G@std@@QAE@XZ
+??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ
+?deallocate@?$allocator@G@std@@QAEXPAGI@Z

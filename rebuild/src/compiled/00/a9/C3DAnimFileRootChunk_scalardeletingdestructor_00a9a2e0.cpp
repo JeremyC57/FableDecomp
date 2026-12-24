@@ -1,8 +1,6 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class C3DAnimFileRootChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* C3DAnimFileRootChunk::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// C3DAnimFileRootChunk::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CChunkedFileSuperChunk 0x00AA8490 (the class's own
+//   destructor is implicit), then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A9A2E0, 30 bytes, `ret 4`; slot 0 of the class table 0x0129DFF0 (RTTI C3DAnimFileRootChunk, virtual function records of Ego_r.pdb and FableWin.pdb).
+// TU: Option S thin row: VC7.1 writes this function out beside the class table, in a unit that stores it. 0x00A98AB0 CreateNewInstance does, so its source is included.
+#include "../src/compiled/00/a9/C3DAnimFileRootChunk_CreateNewInstance_00a98ab0.cpp"

@@ -13,33 +13,56 @@
 //   (retail CArray<bool> = 12-byte STLport vector, one byte per element: the ctor 0x00AB0700 zeroes +0x10/+0x14/+0x18 and
 //   WriteToFile 0x00AB06B0 reads `byte [start+i]` up to finish-start). engine/C3DAnimFileBoneMaskChunk.h and
 //   engine/CChunkedFileChunk.h are flattened records (vptr as data), so the polymorphic chain is a local model.
-// TU: the PDB constructor ??0C3DAnimFileBoneMaskChunk@@QAE@XZ is defined with an empty body only to emit the vtable, the ??_G
-//   and this implicit ??1 (not graded).
-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
-
+// TU: both PDBs flag the destructor compgen=1, so the class declares none; a file-local helper that nothing calls makes the compiler write it out.
 #include "engine/CArray.h"
-
 
 #include "engine/CBaseClassNonCopyable.h"
 
 class CChunkedFileSuperChunk;
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk : public CBaseClassNonCopyable {    // vtable 0x0129E474
 protected:
     CChunkedFileChunk(const char* chunkType);               // 0x00AA7590
 public:
-    virtual ~CChunkedFileChunk();                           // 0x00AA75C0
+    virtual ~CChunkedFileChunk();
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
+public:
+    
     char                    ChunkType[5];                   // +0x04
     CChunkedFileSuperChunk* Parent;                         // +0x0C
 };
 
 class C3DAnimFileBoneMaskChunk : public CChunkedFileChunk { // vtable 0x0129E980
 public:
+    // slot 0: the implicit destructor, 0x00AB0B50
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AB0B30
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AB0110
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AB0790
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AB06B0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AB0730
+public:
     C3DAnimFileBoneMaskChunk();                             // 0x00AB0700
     static const char* GetStaticChunkType();
     CArray<bool> EnableMask;                                // +0x10
 };
 
-C3DAnimFileBoneMaskChunk::C3DAnimFileBoneMaskChunk()
-    : CChunkedFileChunk(GetStaticChunkType())
-{
+namespace {
+// Fidelity: scaffolding, not retail: makes this object hold the implicit destructor. File-local, never called.
+void DestroyOne(C3DAnimFileBoneMaskChunk* p) { p->C3DAnimFileBoneMaskChunk::~C3DAnimFileBoneMaskChunk(); }
 }

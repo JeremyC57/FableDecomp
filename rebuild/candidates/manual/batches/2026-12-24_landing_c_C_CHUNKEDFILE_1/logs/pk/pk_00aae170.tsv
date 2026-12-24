@@ -1,0 +1,4 @@
+# leaf ??0C3DAnimFileTimingEventChunk@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1C3DAnimFileTimingEventChunk@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	00aaeed0	nohome	pickany	40	40	n	y	??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?DestroyOne@?A0x8e3ab274@@YAXPAVC3DAnimFileTimingEventChunk@@@Z

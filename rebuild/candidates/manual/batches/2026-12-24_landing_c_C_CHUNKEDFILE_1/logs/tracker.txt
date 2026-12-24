@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00a9a2e0	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+MOVE	00a9ce20	rtti_identified	->	agree_pdb	1	??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+MOVE	00aa59c0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa7590	split_fixable	->	agree_pdb	1	??0CChunkedFileChunk@@IAE@PBD@Z
+MOVE	00aa76d0	standin	->	agree_pdb	1	??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+MOVE	00aa7850	rtti_identified	->	agree_pdb	1	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa83b0	standin	->	agree_pdb	1	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
+MOVE	00aa8400	split_fixable	->	agree_pdb	1	?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ
+MOVE	00aa8490	split_fixable	->	agree_pdb	1	??1CChunkedFileSuperChunk@@UAE@XZ
+MOVE	0129e474	split_fixable	->	agree_pdb	1	
+MOVE	0129e4b8	split_fixable	->	agree_pdb	1	
+MOVE	0129e4f0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

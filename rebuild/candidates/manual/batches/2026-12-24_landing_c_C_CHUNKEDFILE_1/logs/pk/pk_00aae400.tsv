@@ -1,0 +1,4 @@
+# leaf ?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	00aae2a0	b,c	pickany	23	23	n	n	??0C3DAnimFileMovementVectorChunk@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00aaeeb0	nohome	pickany	30	30	n	y	??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z

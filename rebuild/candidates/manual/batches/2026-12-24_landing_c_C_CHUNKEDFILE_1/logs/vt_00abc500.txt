@@ -1,0 +1,3 @@
+00abc500.obj ??_7C3DMeshFileSmoothingGroupsChunk@@6B@ retail 0129ec28 slots 11 OK notes 0
+  0 OK 00abecb0 ??_EC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

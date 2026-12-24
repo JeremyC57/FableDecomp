@@ -1,4 +1,5 @@
 // C3DAnimFileSequenceChunk::C3DAnimFileSequenceChunk() -- "ASEQ" super chunk: bone index -1, empty name, type 0, no matrices
+// Leaf: ??0C3DAnimFileSequenceChunk@@QAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAF730, length 52 bytes.
 // Callees: CChunkedFileSuperChunk::CChunkedFileSuperChunk(const char*) @ 0x00AA8360, CCharString::CCharString() @ 0x0099E4B0.
@@ -41,22 +42,32 @@ class CArray { public:                             // retail CArray is 12 bytes 
 
 #include "engine/CCountedPointer.h"
 
-
 class CChunkedFileSuperChunk;
 
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk { public:                  // PDB sizeof 0x10
-    virtual void v00();                     // slot 0: deleting destructor
-    virtual void v01();                     // slot 1: GetChunkDescription
-    virtual void v02();                     // slot 2: GetChunkInfo
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();                     // slot 7: ReadFromFile
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;   // slot 8
-    virtual CChunkedFileChunk* CreateNewInstance() const;                                // slot 9
-    virtual CChunkedFileChunk* InitNewInstance(CChunkedFileChunk* chunk) const;          // slot 10 (0x00AA8460 in the super chunk)
-    char ChunkType[5];                      // +0x04
+public:
+    virtual ~CChunkedFileChunk();                                                                 // slot 0  0x00AA8D50
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
+public:
+
+char ChunkType[5];                      // +0x04
     unsigned char _pad_0x09[3];
     CChunkedFileSuperChunk* Parent;         // +0x0c
     protected:
@@ -70,8 +81,18 @@ class CChunkedFileSuperChunk : public CChunkedFileChunk { public:   // retail si
     unsigned long CurrentChunkIndex;                                       // +0x28
     protected:
     CChunkedFileSuperChunk(const char* type);                              // 0x00AA8360 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
-    public:
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;   // 0x00AA78C0
+public:
+    virtual ~CChunkedFileSuperChunk();                                                         // slot 0  0x00AA9600
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA76A0
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA76C0
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA76B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA8830
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA78C0
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA8460
+public:
+    
     CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const; // 0x00AA7F40
 };
 
@@ -83,7 +104,13 @@ class C3DAnimFileSequenceChunk : public CChunkedFileSuperChunk { public:   // re
     long BoneType;                          // +0x3c EBoneType
     CArray<unsigned char> Matrices;         // +0x40 CArray<CMatrix3x4>
     C3DAnimFileSequenceChunk();
-    virtual CChunkedFileChunk* CreateNewInstance() const;
+public:
+    virtual ~C3DAnimFileSequenceChunk();                                                       // slot 0  0x00AAFFF0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAFF90
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAF5B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAF850
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AAF650
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAF7A0
 };
 
 C3DAnimFileSequenceChunk::C3DAnimFileSequenceChunk()

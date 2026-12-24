@@ -13,17 +13,39 @@
 //   before it generates the vtable's deleting destructor, which then inlines it (without it the deleting destructor
 //   calls an out-of-line ??1 whose body holds the inline free: 30 bytes against 48).
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CBaseClassNonCopyable : public CBaseClass {             // vtable 0x0129A7C4
 protected:
     CBaseClassNonCopyable();                                  // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
-    virtual ~CBaseClassNonCopyable();                         // 0x0099A300 (FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+protected:
+    // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
+    virtual ~CBaseClassNonCopyable();
 };
 class CChunkedFileSuperChunk;
 class CChunkedFileChunk : public CBaseClassNonCopyable {      // vtable 0x0129E474, 0x10 bytes
 protected:
     CChunkedFileChunk();
 public:
-    virtual ~CChunkedFileChunk();                             // 0x00AA75C0 (stores 0x0129E474, tail jmp ~CBaseClassNonCopyable)
+    virtual ~CChunkedFileChunk();
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
+public:
+    
     char ChunkType[5];                                        // +0x04
     CChunkedFileSuperChunk* Parent;                           // +0x0c
 };
@@ -35,6 +57,12 @@ public:
     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;             // +0x10
 };
 class C3DMeshFileXVertexDataChunk : public CChunkedFileChunk { // 0x4c bytes
+public:
+    // slot 0: the implicit destructor, 0x00AA7250
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA7230
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA66B0
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA58C0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA59C0
 public:
     unsigned long            FormatID;                        // +0x10
     unsigned long            VertexCount;                     // +0x14

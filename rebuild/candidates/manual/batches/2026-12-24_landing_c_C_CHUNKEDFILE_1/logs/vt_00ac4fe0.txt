@@ -1,0 +1,3 @@
+00ac4fe0.obj ??_7CMirroredTextureHighlightsChunk@@6B@ retail 0129e0e0 slots 11 OK notes 0
+  0 OK 00a9d360 ??_ECMirroredTextureHighlightsChunk@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

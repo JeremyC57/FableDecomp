@@ -1,0 +1,8 @@
+selection	2	2	same
+size	47	47	same
+value	0	0	same
+bytes	3dcbdd899e319b0ff8d5cff3a41225a946e02be6	3dcbdd899e319b0ff8d5cff3a41225a946e02be6	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+d	type 6	??_7CChunkedFileChunk@@6B@
+IDENTICAL

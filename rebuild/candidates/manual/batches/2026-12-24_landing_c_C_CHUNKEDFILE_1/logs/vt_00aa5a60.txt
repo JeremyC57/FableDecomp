@@ -1,0 +1,3 @@
+00aa5a60.obj ??_7C3DMeshFileXTriangleStripChunk@@6B@ retail 0129e380 slots 11 OK notes 0
+  0 OK 00aa72a0 ??_EC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

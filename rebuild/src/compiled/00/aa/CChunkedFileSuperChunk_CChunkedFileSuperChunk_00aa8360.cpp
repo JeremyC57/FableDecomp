@@ -19,7 +19,16 @@
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
 #include <string.h>
 
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 struct CBaseClassNonCopyable {                  // vtable 0x0129A7C4
+protected:
+    // vtable 0x0129A7C4
     virtual ~CBaseClassNonCopyable();
     protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
 };
@@ -40,7 +49,19 @@ class CChunkedFileChunk : public CBaseClassNonCopyable { public:      // vtable 
         memset(ChunkType, 0, sizeof(ChunkType));
         memcpy(ChunkType, type, 4);
     }
-    virtual ~CChunkedFileChunk();
+public:
+    virtual ~CChunkedFileChunk() { }
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
 };
 
 class CChunkedFileSuperChunk : public CChunkedFileChunk { public:     // vtable 0x0129E4F0, retail sizeof 0x2c
@@ -51,6 +72,14 @@ protected:
     CChunkedFileSuperChunk(const char* type);
 public:
     virtual ~CChunkedFileSuperChunk();
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA76A0
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA76C0
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA76B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA8830
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA78C0
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA8460
 };
 
 CChunkedFileSuperChunk::CChunkedFileSuperChunk(const char* type)

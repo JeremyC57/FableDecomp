@@ -1,0 +1,4 @@
+# leaf ?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	00aa9b20	b,c	pickany	51	51	n	n	??0C3DMeshFileHelperPointChunk@@QAE@XZ
+EQ	EQ	00aab150	c	pickany	40	40	n	y	??_GC3DMeshFileHelperPointChunk@@UAEPAXI@Z

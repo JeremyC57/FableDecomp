@@ -1,0 +1,21 @@
+# leaf ??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@G@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@G@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@G@std@@QAEXPAGI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@G@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@PAG@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAGG@std@@YAXPAG00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAG@std@@YAXPAG0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@G@@QAE@XZ
+EQ	EQ	00aa7210	b,c	pickany	27	27	n	n	??1C3DMeshFileXTriangleStripChunk@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	29	-	n	n	?KillOne@@YAXPAVC3DMeshFileXTriangleStripChunk@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@G@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0C3DMeshFileXTriangleStripChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	59	-	n	n	?MakeOne@?A0x952d37ac@@YAPAXXZ

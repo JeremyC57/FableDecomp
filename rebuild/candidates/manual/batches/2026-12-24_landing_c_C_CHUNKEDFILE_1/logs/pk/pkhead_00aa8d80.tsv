@@ -1,0 +1,6 @@
+# leaf ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CChunkedFileChunk@@QAE@XZ
+EQ	EQ	00aa75c0	b,c	pickany	11	11	n	n	??1CChunkedFileChunk@@UAE@XZ
+EQ	EQ	00aa8d50	b,c	pickany	36	36	n	y	??_GCChunkedFileChunk@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CChunkedFileRawDataChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?Create_CChunkedFileRawDataChunk@@YAPAUCChunkedFileRawDataChunk@@XZ

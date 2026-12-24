@@ -1,0 +1,7 @@
+SELECTION_CHANGE 00a9a2e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+SELECTION_CHANGE 00a9ce20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+SELECTION_CHANGE 00a9d330 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CMirroredTextureHighlightsChunk@@UAE@XZ
+SELECTION_CHANGE 00aa7590 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION_CHANGE 00aa75c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CChunkedFileChunk@@UAE@XZ
+SELECTION_CHANGE 00aa76d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION_CHANGE summary: 75 rows measured, 69 unchanged, 6 changed, 0 not measured

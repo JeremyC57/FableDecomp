@@ -1,0 +1,13 @@
+# leaf ??1C3DMeshFileGroupChunk@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VC3DVertexBlend2@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC3DVertexBlend2@@@std@@QAEXPAVC3DVertexBlend2@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC3DVertexBlend2@@@std@@YAXPAVC3DVertexBlend2@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVC3DVertexBlend2@@V1@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC3DVertexBlend2@@@std@@YAXPAVC3DVertexBlend2@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVC3DVertexBlend2@@V1@@std@@YAXPAVC3DVertexBlend2@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC3DVertexBlend2@@@std@@YAXPAVC3DVertexBlend2@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC3DVertexBlend2@@@@QAE@XZ
+EQ	EQ	00abedd0	b,c	pickany	54	54	n	y	??_GC3DMeshFileGroupChunk@@UAEPAXI@Z

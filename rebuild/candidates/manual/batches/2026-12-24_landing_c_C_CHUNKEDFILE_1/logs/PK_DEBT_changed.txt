@@ -1,0 +1,8 @@
+00a9d360 no-home debt copy changed: ??0CMirroredTextureHighlightsChunk@@QAE@XZ
+00aa84f0 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+00aa84f0 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+00aa84f0 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXXZ
+00aa9670 no-home debt copy changed: ??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z
+00aae0b0 no-home debt copy changed: ??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z
+00aae400 no-home debt copy changed: ??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z
+00abfbb0 no-home debt copy changed: ??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z

@@ -11,18 +11,30 @@
 // Shape: the derived constructor is inline (base call with the four-character type literal 0x0129EDCC, then the vtable store);
 //   the null result of new still goes through InitNewInstance; no EH frame (built without /GX).
 class CChunkedFileSuperChunk;
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk {
 public:
-    virtual ~CChunkedFileChunk();                            // slot 0
-    virtual void v01(); virtual void v02();                  // GetChunkDescription, GetChunkInfo
-    virtual int IsSuperChunk() const;                        // slot 3
-    virtual int IsUnknownType() const;                       // slot 4
-    virtual void v05(); virtual void v06();                  // GetAsSuperChunk (both constnesses)
-    virtual void v07(); virtual void v08();                  // ReadFromFile, WriteToFile
-    virtual CChunkedFileChunk* CreateNewInstance() const = 0;   // slot 9
+    virtual ~CChunkedFileChunk();
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
 protected:
     CChunkedFileChunk(const char* chunkType);                // 0x00AA7590
-    virtual CChunkedFileChunk* InitNewInstance(CChunkedFileChunk* chunk) const;   // slot 10 (+0x28)
+    
     char ChunkType[5];                                       // +0x04
     CChunkedFileSuperChunk* Parent;                          // +0x0c
 };
@@ -30,7 +42,15 @@ protected:
 class C3DMeshFileMaterialExtChunk : public CChunkedFileChunk {
 public:
     C3DMeshFileMaterialExtChunk() : CChunkedFileChunk("MTLE") { }
-    virtual CChunkedFileChunk* CreateNewInstance() const;
+public:
+    // slot 0: the implicit destructor, 0x00AC1940
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AC1920
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00ABFD70
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AC02D0
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00ABFDE0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AC03B0
+public:
+    
     unsigned long SelfIllumination;                          // +0x10
 };
 

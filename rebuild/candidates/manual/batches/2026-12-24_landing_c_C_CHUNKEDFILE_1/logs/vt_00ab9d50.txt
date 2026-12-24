@@ -1,0 +1,3 @@
+00ab9d50.obj ??_7C3DMeshFileBoneChunk@@6B@ retail 0129eb9c slots 11 OK notes 0
+  0 OK 00abe0d0 ??_EC3DMeshFileBoneChunk@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

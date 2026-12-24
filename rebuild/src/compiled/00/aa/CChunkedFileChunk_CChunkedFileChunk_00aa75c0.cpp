@@ -7,9 +7,7 @@
 //   (??1CBaseClassNonCopyable@@MAE@XZ, protected virtual, both PDBs).
 // Shape: an empty user destructor of a derived polymorphic class stores its own vtable and tail-jumps to the base
 //   destructor (no members with destructors: ChunkType char[5], Parent pointer).
-#define FABLE_RETAIL_CCHUNKEDFILECHUNK
-#include "engine/CChunkedFileChunk.h"
-
-CChunkedFileChunk::~CChunkedFileChunk()
-{
-}
+// Flags: /GS
+// Option S thin row of the unit 0x00AA8830 (CChunkedFileSuperChunk::ReadFromFile): that unit holds this body, because retail
+// expands it there; this row has no code of its own.
+#include "../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp"

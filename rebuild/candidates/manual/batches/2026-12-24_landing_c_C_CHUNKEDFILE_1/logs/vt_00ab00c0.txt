@@ -1,0 +1,3 @@
+00ab00c0.obj ??_7C3DAnimFileObjectChunk@@6B@ retail 0129e904 slots 11 OK notes 0
+  0 OK 00ab0a10 ??_EC3DAnimFileObjectChunk@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

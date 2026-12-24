@@ -148034,6 +148034,7 @@ $catalog = @(
         Module = 'CChunkedFileChunk'
         Source = '00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50.cpp'
         TestSource = '00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa8d50_TEST PASS'
     }
     [pscustomobject]@{
@@ -193942,6 +193943,7 @@ $catalog = @(
         Module = 'CChunkedFileChunk'
         Source = '00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa7590.cpp'
         TestSource = '00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa7590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa7590_TEST PASS'
     }
     [pscustomobject]@{
@@ -193949,6 +193951,7 @@ $catalog = @(
         Module = 'CChunkedFileRawDataChunk'
         Source = '00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa76d0.cpp'
         TestSource = '00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa76d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa76d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -193956,6 +193959,7 @@ $catalog = @(
         Module = 'CChunkedFileRawDataChunk'
         Source = '00/aa/CChunkedFileRawDataChunk_CreateNewInstance_00aa7850.cpp'
         TestSource = '00/aa/CChunkedFileRawDataChunk_CreateNewInstance_00aa7850_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa7850_TEST PASS'
     }
     [pscustomobject]@{
@@ -220664,6 +220668,7 @@ $catalog = @(
         Module = 'CChunkedFileRawDataChunk'
         Source = '00/aa/CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80.cpp'
         TestSource = '00/aa/CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa8d80_TEST PASS'
     }
     [pscustomobject]@{
@@ -303279,6 +303284,7 @@ $catalog = @(
         Module = 'CChunkedFileSuperChunk'
         Source = '00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0.cpp'
         TestSource = '00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa84f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -381118,6 +381124,7 @@ $catalog = @(
         Module = 'CChunkedFileChunk'
         Source = '00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa75c0.cpp'
         TestSource = '00/aa/CChunkedFileChunk_CChunkedFileChunk_00aa75c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa75c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -383823,6 +383830,7 @@ $catalog = @(
         Module = 'CChunkedFileRawDataChunk'
         Source = '00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa7710.cpp'
         TestSource = '00/aa/CChunkedFileRawDataChunk_CChunkedFileRawDataChunk_00aa7710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa7710_TEST PASS'
     }
     [pscustomobject]@{

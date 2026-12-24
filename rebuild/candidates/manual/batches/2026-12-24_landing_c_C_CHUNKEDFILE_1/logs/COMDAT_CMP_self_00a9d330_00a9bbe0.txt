@@ -1,0 +1,9 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	0011f3efffd2ed4d7e403e6e8353e851f1c61ab1	0011f3efffd2ed4d7e403e6e8353e851f1c61ab1	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CMirroredTextureHighlightsChunk@@6B@
+  reloc	+12	type 20	_free
+  reloc	+1d	type 20	??1CChunkedFileChunk@@UAE@XZ
+IDENTICAL

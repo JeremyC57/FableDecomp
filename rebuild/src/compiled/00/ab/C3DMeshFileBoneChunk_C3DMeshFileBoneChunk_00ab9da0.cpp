@@ -1,4 +1,5 @@
 // C3DMeshFileBoneChunk::C3DMeshFileBoneChunk() -- base chunk "BONE", all four indices -1, default Name; Transform left uninitialised
+// Leaf: ??0C3DMeshFileBoneChunk@@QAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB9DA0, length 48 bytes.
 // Callees: 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString::CCharString()
@@ -8,13 +9,17 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#include "engine/CChunkedFileChunk.h"
+#include "engine/CChunkedFileSuperChunk.h"
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CDataInputStream;
+class CDataOutputStream;
+
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
@@ -33,21 +38,6 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
 struct CChunkedFileChunkFactory {
@@ -57,7 +47,15 @@ struct CChunkedFileChunkFactory {
 };
 // ------------------------------------------------------------------------------------------------
 
-class C3DMeshFileBoneChunk : public CChunkedFileSuperChunk { public:
+class C3DMeshFileBoneChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00ABE0D0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00ABD400
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00ABADD0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00ABA170
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AB9EA0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AB9F00
+private: public:
     long        BoneIndex;        // +0x2c
     long        ParentIndex;      // +0x30
     long        FirstChildIndex;  // +0x34
@@ -66,7 +64,7 @@ class C3DMeshFileBoneChunk : public CChunkedFileSuperChunk { public:
     CCharString Name;             // +0x6c   (sizeof == 0x70, the factory's operator new size)
     C3DMeshFileBoneChunk();
     C3DMeshFileBoneChunk(long boneIndex, const CMatrix3x4& transform);
-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
+    
 };
 
 // BoneIndex is a member initialiser; the three link indices are assigned in the body (they are stored

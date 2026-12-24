@@ -1,0 +1,15 @@
+??0CChunkedFileChunk_Retail@@QAE@PBD@Z	00aa7590
+??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z	00aa76d0
+??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z	00aa83b0
+??1CChunkedFileSuperChunk_Retail@@UAE@XZ	00aa8490
+??1FirstPart@@QAE@XZ	00aa8490
+??_7CChunkedFileChunk_Retail@@6B@	0129e474
+??_7CChunkedFileRawDataChunk_Retail@@6B@	0129e4b8
+??_7CChunkedFileSuperChunk_Retail@@6B@	0129e4f0
+?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa59c0
+?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ	00aa7850
+?Dtor@C3DAnimFileRootChunk@@QAEXXZ	00aa8490
+?Dtor@C3DMeshFileRootChunk@@QAEXXZ	00aa8490
+?RemoveAllSubChunks@CChunkedFileSuperChunk_Retail@@QAEXXZ	00aa8400
+?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	00a9a2e0
+?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	00a9ce20

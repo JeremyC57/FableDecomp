@@ -1,0 +1,5 @@
+00aa8490.obj ??_7CChunkedFileChunk@@6B@ retail 0129e474 slots 11 OK notes 0
+  0 OK 00aa8d50 ??_ECChunkedFileChunk@@UAEPAXI@Z ??_G bytes EQ (36)
+00aa8490.obj ??_7CChunkedFileSuperChunk@@6B@ retail 0129e4f0 slots 11 OK notes 0
+  0 OK 00aa9600 ??_ECChunkedFileSuperChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

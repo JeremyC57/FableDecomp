@@ -1,0 +1,47 @@
+orphan check: 43 symbols to census (--symbols)
+orphan check: 20610 landed candidate objects
+orphan check: preprocessor cache 20196 hits, 1348 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 20461 hits (934 of them thin rows read from their unit), 149 compiled ($S/orphan_cache)
+  ??0C3DAnimFileBoneMaskChunk@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0C3DMeshFileTrianglesChunk@@QAE@XZ: 9 landed objects define or reference it, 9 not cleared
+  ??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CChunkedFileChunk@@IAE@PBD@Z: 22 landed objects define or reference it, 22 not cleared
+  ??0CChunkedFileRawDataChunk@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CChunkedFileSuperChunk@@AAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1C3DAnimFileBoneMaskChunk@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1C3DMeshFileGroupChunk@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1C3DMeshFileSmoothingGroupsChunk@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1C3DMeshFileTrianglesChunk@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CChunkedFileChunk@@UAE@XZ: 31 landed objects define or reference it, 31 not cleared
+  ??1CChunkedFileRawDataChunk@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CChunkedFileSuperChunk@@UAE@XZ: 56 landed objects define or reference it, 56 not cleared
+  ??1CMirroredTextureHighlightsChunk@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DAnimFileBoneMaskChunk@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GC3DAnimFileRootChunk@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GC3DMeshFileGroupChunk@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GC3DMeshFileRootChunk@@UAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z: 7 landed objects define or reference it, 7 not cleared
+  ??_GCMirroredTextureHighlightsChunk@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?CreateNewInstance@C3DAnimFileBoneMaskChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?CreateNewInstance@C3DAnimFileXAllocationSizeChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ: 6 landed objects define or reference it, 6 not cleared
+  ?CreateNewInstance@C3DMeshFileSmoothingGroupsChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileUniqueVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ: 7 landed objects define or reference it, 7 not cleared
+  ?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ: 7 landed objects define or reference it, 7 not cleared
+  ?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?_Dest_val_CSymbolInfo___@@YIXPAUPairVal@@@Z: 0 landed objects define or reference it, 0 not cleared

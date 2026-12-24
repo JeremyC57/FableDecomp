@@ -1,0 +1,4 @@
+HOME_CHANGE 00aa7590 NODUPLICATES -> ANY, as measured (inline function of a shared header; Fable.exe has it inline at 0x00AA8830, 0x00AA7850 and 0x00AA83B0)
+HOME_CHANGE 00aa75c0 NODUPLICATES -> ANY, as measured (inline function of a shared header; Fable.exe has it inline at 0x00AA8490 and 0x00AA8D80)
+HOME_CHANGE 00aa76d0 NODUPLICATES -> ANY, as measured (inline function of a shared header; Fable.exe has it inline at 0x00AA8830 and 0x00AA7850)
+HOME_CHANGE 00a9d330 NODUPLICATES -> ANY, as measured (inline function of a shared header; the class's own object has its other functions in all three PDBs, FableWin and Ego_d take this destructor from lib_3d_mesh_file.obj; Fable.exe has it inline at 0x00A9D360 and 0x00A9BBE0)

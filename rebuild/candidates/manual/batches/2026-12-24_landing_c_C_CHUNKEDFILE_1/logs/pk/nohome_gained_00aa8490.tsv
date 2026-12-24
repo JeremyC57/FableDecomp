@@ -1,0 +1,8 @@
+??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+??1?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@I@Z

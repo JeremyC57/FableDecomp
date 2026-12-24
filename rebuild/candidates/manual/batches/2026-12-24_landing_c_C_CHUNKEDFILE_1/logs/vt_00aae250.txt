@@ -1,0 +1,3 @@
+00aae250.obj ??_7C3DAnimFileTimingEventChunk@@6B@ retail 0129e7f0 slots 11 OK notes 0
+  0 OK 00aaeed0 ??_EC3DAnimFileTimingEventChunk@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

@@ -1,0 +1,3 @@
+00abecf0.obj ??_7C3DMeshFileUniqueVerticesChunk@@6B@ retail 0129ec6c slots 11 OK notes 0
+  0 OK 00abecf0 ??_EC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

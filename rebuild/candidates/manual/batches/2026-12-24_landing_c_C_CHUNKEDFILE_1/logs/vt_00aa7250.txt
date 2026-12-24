@@ -1,0 +1,3 @@
+00aa7250.obj ??_7C3DMeshFileXVertexDataChunk@@6B@ retail 0129e33c slots 11 OK notes 0
+  0 OK 00aa7250 ??_EC3DMeshFileXVertexDataChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

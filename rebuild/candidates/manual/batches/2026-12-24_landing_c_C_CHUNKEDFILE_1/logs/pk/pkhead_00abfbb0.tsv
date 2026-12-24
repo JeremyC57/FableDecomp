@@ -1,0 +1,4 @@
+# leaf ?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NEQ	NEQ	00aa8490	b,c	pickany	5	95	n	n	??1CChunkedFileSuperChunk@@UAE@XZ
+EQ	EQ	00abfb90	b,c	pickany	23	23	n	n	??0C3DMeshFileMaterialListChunk@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00ac1900	nohome	pickany	30	30	n	y	??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z

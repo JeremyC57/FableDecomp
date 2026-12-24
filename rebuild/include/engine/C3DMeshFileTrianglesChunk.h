@@ -17,6 +17,11 @@ public:
 #endif
     virtual ~C3DMeshFileTrianglesChunk();
     virtual const CCharString GetChunkDescription() const;
+#ifdef FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK_GETCHUNKINFO
+    // Opt-in (row 0x00ABC860, which stores the class table 0x0129ED34): the override of slot 2, 0x00ABBE90 (Ego_r.pdb / FableWin.pdb
+    // ?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ). Without it the table names the base's function.
+    virtual const CCharString GetChunkInfo() const;
+#endif
     virtual void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
     virtual void WriteToFile(CDataOutputStream&,CChunkedFileSaver&) const;
     virtual CChunkedFileChunk* CreateNewInstance() const;

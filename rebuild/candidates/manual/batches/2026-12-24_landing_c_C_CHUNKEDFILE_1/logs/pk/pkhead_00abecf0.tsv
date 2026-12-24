@@ -1,0 +1,6 @@
+# leaf ??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CArrayULong@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CChunkedFileChunk@@QAE@XZ
+NEQ	NEQ	00aa8d50	b,c	pickany	30	36	n	n	??_GCChunkedFileChunk@@UAEPAXI@Z
+NEQ	NEQ	00abc560	b,c	pickany	9	34	n	n	??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x85e2b747@@YAPAXXZ

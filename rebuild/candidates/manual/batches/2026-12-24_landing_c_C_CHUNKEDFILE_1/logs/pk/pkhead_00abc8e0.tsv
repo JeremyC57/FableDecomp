@@ -1,0 +1,18 @@
+# leaf ?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBaseClassNonCopyable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00aa75c0	b,c	pickany	5	11	n	n	??1CChunkedFileChunk@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00aa8490	b,c	pickany	5	95	n	n	??1CChunkedFileSuperChunk@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VC3DTriangle2@@@@QAE@XZ
+EQ	EQ	00abc860	b,c	pickany	34	34	n	n	??0C3DMeshFileTrianglesChunk@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot01@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot02@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot03@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot04@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot05@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot06@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot07@CChunkedFileChunk@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	y	?UnusedSlot08@CChunkedFileChunk@@UAEXXZ
+EQ	EQ	00aa7690	b,c	pickany	7	7	n	y	?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+NEQ	NEQ	00abee50	b,c	pickany	30	54	n	y	??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z

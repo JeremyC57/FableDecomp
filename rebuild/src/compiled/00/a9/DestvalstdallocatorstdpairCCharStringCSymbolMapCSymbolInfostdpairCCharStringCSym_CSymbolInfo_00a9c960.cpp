@@ -15,21 +15,15 @@
 //   lea ecx,[esi+0x30] ; call 0x99eae0     // ~s0
 //   mov ecx,esi ; pop esi ; jmp 0xaa8490   // ~first (tail)
 
-// 4-byte CCharString (buffer pointer). Non-inline dtor -> real call.
-class CCharString { public:
-    char* buf;
-    ~CCharString();
-};
+// The leading 0x2C bytes are a CChunkedFileSuperChunk; its destructor is tail-called.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#include "engine/CChunkedFileSuperChunk.h"
 
-// Leading subobject occupying offsets 0..0x30; its dtor is tail-called.
-struct FirstPart {
-    char pad[0x30];
-    ~FirstPart();
-};
-
-// The pair value: FirstPart @0, then two CCharString members @0x30 / @0x34.
-struct PairVal {
-    FirstPart first;
+// The value: the super chunk @0, then two CCharString members @0x30 / @0x34.
+struct PairVal : CChunkedFileSuperChunk {
+    unsigned long _data2c;
     CCharString s0;   // +0x30
     CCharString s1;   // +0x34
 };
@@ -39,5 +33,5 @@ struct PairVal {
 // tail-destroyed.  __fastcall so the object pointer arrives in ecx like retail.
 void __fastcall _Dest_val_CSymbolInfo___(PairVal* self)
 {
-    self->~PairVal();
+    self->PairVal::~PairVal();
 }

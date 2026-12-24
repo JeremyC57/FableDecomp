@@ -1,0 +1,298 @@
+addr       parity           behav  name
+00a98ab0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00a98ab0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a98ab0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileRootChunk (engine/C3DAnimFileRootChunk.h)
+00a98ab0   RELOCATION_MATCH PASS   CreateNewInstance
+00a9a7c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00a9a7c0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileBoneMaskChunk (engine/C3DAnimFileBoneMaskChunk.h)
+00a9a7c0   RELOCATION_MATCH PASS   ~C3DAnimFileBoneMaskChunk
+00a9d330   RELOCATION_MATCH PASS   ~CMirroredTextureHighlightsChunk
+00aa59c0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa59c0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa59c0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa59c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa59c0   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00aa59c0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXVertexDataChunk (engine/C3DMeshFileXVertexDataChunk.h)
+00aa59c0   RELOCATION_MATCH PASS   CreateNewInstance
+00aa72a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa72a0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa72a0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXTriangleStripChunk (engine/C3DMeshFileXTriangleStripChunk.h)
+00aa72a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa7850   RELOCATION_MATCH PASS   CreateNewInstance
+00aa8490   RELOCATION_MATCH PASS   ~CChunkedFileSuperChunk
+00aa8d80   WARN STANDIN_LEAF ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z (catalog CChunkedFileRawDataChunk::`scalar_deleting_destructor'; names another function)
+00aa8d80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aa9b20   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa9b20   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00aa9b20   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa9b20   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelperPointChunk (engine/C3DMeshFileHelperPointChunk.h)
+00aa9b20   RELOCATION_MATCH PASS   C3DMeshFileHelperPointChunk
+00aae090   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+00aae090   RELOCATION_MATCH PASS   C3DAnimFileHelpersChunk
+00aae250   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aae250   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aae250   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aae250   RELOCATION_MATCH PASS   CreateNewInstance
+00aaf730   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aaf730   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00aaf730   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aaf730   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aaf730   WARN SHARED_HEADER_AVAILABLE C3DAnimFileSequenceChunk (engine/C3DAnimFileSequenceChunk.h)
+00aaf730   RELOCATION_MATCH PASS   C3DAnimFileSequenceChunk
+00ab00c0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ab00c0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ab00c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00ab00c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00ab00c0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileObjectChunk (engine/C3DAnimFileObjectChunk.h)
+00ab00c0   RELOCATION_MATCH PASS   CreateNewInstance
+00ab0b50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ab9be0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ab9be0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileTransformationChunk (engine/C3DMeshFileTransformationChunk.h)
+00ab9be0   RELOCATION_MATCH PASS   C3DMeshFileTransformationChunk
+00abc470   RELOCATION_MATCH PASS   C3DMeshFileSmoothingGroupsChunk
+00abc560   RELOCATION_MATCH PASS   C3DMeshFileUniqueVerticesChunk
+00abc650   RELOCATION_MATCH PASS   C3DMeshFileGroupChunk
+00abc860   RELOCATION_MATCH PASS   C3DMeshFileTrianglesChunk
+00abd080   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00abd080   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00abd080   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00abd080   WARN SHARED_HEADER_AVAILABLE C3DMeshFilePrimitiveChunk (engine/C3DMeshFilePrimitiveChunk.h)
+00abd080   RELOCATION_MATCH PASS   C3DMeshFilePrimitiveChunk
+00abecf0   WARN STANDIN_LEAF ??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z (catalog C3DMeshFileUniqueVerticesChunk::ScalarDeletingDestructor; names another function)
+00abecf0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00abfb90   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialListChunk (engine/C3DMeshFileMaterialListChunk.h)
+00abfb90   RELOCATION_MATCH PASS   C3DMeshFileMaterialListChunk
+00ac03b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00ac03b0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialExtChunk (engine/C3DMeshFileMaterialExtChunk.h)
+00ac03b0   RELOCATION_MATCH PASS   CreateNewInstance
+00ac66a0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ac66a0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ac66a0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileClothChunk (engine/C3DMeshFileClothChunk.h)
+00ac66a0   RELOCATION_MATCH PASS   C3DMeshFileClothChunk
+00aab150   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00abe0b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ac1e90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 27
+  00a98ab0 RELOCATION_MATCH C3DAnimFileRootChunk::?CreateNewInstance@C3DAnimFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00a9a7c0 RELOCATION_MATCH C3DAnimFileBoneMaskChunk::??1C3DAnimFileBoneMaskChunk@@UAE@XZ
+  00a9d330 RELOCATION_MATCH CMirroredTextureHighlightsChunk::??1CMirroredTextureHighlightsChunk@@UAE@XZ
+  00aa59c0 RELOCATION_MATCH C3DMeshFileXVertexDataChunk::?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa72a0 RELOCATION_MATCH C3DMeshFileXTriangleStripChunk::??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z
+  00aa7850 RELOCATION_MATCH CChunkedFileRawDataChunk::?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa8490 RELOCATION_MATCH CChunkedFileSuperChunk::??1CChunkedFileSuperChunk@@UAE@XZ
+  00aa8d80 RELOCATION_MATCH CChunkedFileRawDataChunk::??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+  00aa9b20 RELOCATION_MATCH C3DMeshFileHelperPointChunk::??0C3DMeshFileHelperPointChunk@@QAE@XZ
+  00aae090 RELOCATION_MATCH C3DAnimFileHelpersChunk::??0C3DAnimFileHelpersChunk@@QAE@XZ
+  00aae250 RELOCATION_MATCH C3DAnimFileTimingEventChunk::?CreateNewInstance@C3DAnimFileTimingEventChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aaf730 RELOCATION_MATCH C3DAnimFileSequenceChunk::??0C3DAnimFileSequenceChunk@@QAE@XZ
+  00ab00c0 RELOCATION_MATCH C3DAnimFileObjectChunk::?CreateNewInstance@C3DAnimFileObjectChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ab0b50 RELOCATION_MATCH C3DAnimFileBoneMaskChunk::??_GC3DAnimFileBoneMaskChunk@@UAEPAXI@Z
+  00ab9be0 RELOCATION_MATCH C3DMeshFileTransformationChunk::??0C3DMeshFileTransformationChunk@@QAE@XZ
+  00abc470 RELOCATION_MATCH C3DMeshFileSmoothingGroupsChunk::??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ
+  00abc560 RELOCATION_MATCH C3DMeshFileUniqueVerticesChunk::??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ
+  00abc650 RELOCATION_MATCH C3DMeshFileGroupChunk::??0C3DMeshFileGroupChunk@@QAE@XZ
+  00abc860 RELOCATION_MATCH C3DMeshFileTrianglesChunk::??0C3DMeshFileTrianglesChunk@@QAE@XZ
+  00abd080 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::??0C3DMeshFilePrimitiveChunk@@QAE@XZ
+  00abecf0 RELOCATION_MATCH C3DMeshFileUniqueVerticesChunk::??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z
+  00abfb90 RELOCATION_MATCH C3DMeshFileMaterialListChunk::??0C3DMeshFileMaterialListChunk@@QAE@XZ
+  00ac03b0 RELOCATION_MATCH C3DMeshFileMaterialExtChunk::?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ac66a0 RELOCATION_MATCH C3DMeshFileClothChunk::??0C3DMeshFileClothChunk@@QAE@XZ
+  00aab150 RELOCATION_MATCH C3DMeshFileHelperPointChunk::??_GC3DMeshFileHelperPointChunk@@UAEPAXI@Z
+  00abe0b0 RELOCATION_MATCH C3DMeshFileTransformationChunk::??_GC3DMeshFileTransformationChunk@@UAEPAXI@Z
+  00ac1e90 RELOCATION_MATCH C3DMeshFileMaterialChunk::??_GC3DMeshFileMaterialChunk@@UAEPAXI@Z
+addr       parity           behav  name
+00a999b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileRootChunk (engine/C3DAnimFileRootChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileObjectChunk (engine/C3DAnimFileObjectChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileSequenceChunk (engine/C3DAnimFileSequenceChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileBoneMaskChunk (engine/C3DAnimFileBoneMaskChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileMovementVectorChunk (engine/C3DAnimFileMovementVectorChunk.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileLoader (engine/CChunkedFileLoader.h)
+00a999b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileLoader (engine/C3DAnimFileLoader.h)
+00a999b0   RELOCATION_MATCH PASS   C3DAnimFileLoader
+00a9a8c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00a9a8c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a9a8c0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileRootChunk (engine/C3DMeshFileRootChunk.h)
+00a9a8c0   RELOCATION_MATCH PASS   CreateNewInstance
+00a9d360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa5a60   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXTriangleStripChunk (engine/C3DMeshFileXTriangleStripChunk.h)
+00aa5a60   RELOCATION_MATCH PASS   CreateNewInstance
+00aa7590   RELOCATION_MATCH PASS   CChunkedFileChunk
+00aa8360   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa8360   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa8360   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa8360   RELOCATION_MATCH PASS   CChunkedFileSuperChunk
+00aa84f0   RELOCATION_MATCH PASS   AddSubChunk
+00aa9650   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelpersChunk (engine/C3DMeshFileHelpersChunk.h)
+00aa9650   RELOCATION_MATCH PASS   C3DMeshFileHelpersChunk
+00aa9da0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa9da0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00aa9da0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa9da0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelperPointChunk (engine/C3DMeshFileHelperPointChunk.h)
+00aa9da0   RELOCATION_MATCH PASS   CreateNewInstance
+00aae0b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aae0b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aae0b0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+00aae0b0   RELOCATION_MATCH PASS   CreateNewInstance
+00aae2a0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileMovementVectorChunk (engine/C3DAnimFileMovementVectorChunk.h)
+00aae2a0   RELOCATION_MATCH PASS   C3DAnimFileMovementVectorChunk
+00aaf7a0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aaf7a0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aaf7a0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aaf7a0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileSequenceChunk (engine/C3DAnimFileSequenceChunk.h)
+00aaf7a0   RELOCATION_MATCH PASS   CreateNewInstance
+00ab0700   RELOCATION_MATCH PASS   C3DAnimFileBoneMaskChunk
+00ab9a70   RELOCATION_MATCH PASS   C3DMeshFileSubMeshChunk
+00ab9d50   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ab9d50   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ab9d50   WARN SHARED_HEADER_AVAILABLE C3DMeshFileBoneChunk (engine/C3DMeshFileBoneChunk.h)
+00ab9d50   RELOCATION_MATCH PASS   C3DMeshFileBoneChunk
+00abc4a0   RELOCATION_MATCH PASS   ~C3DMeshFileSmoothingGroupsChunk
+00abc590   RELOCATION_MATCH PASS   ~C3DMeshFileUniqueVerticesChunk
+00abc680   RELOCATION_MATCH PASS   ~C3DMeshFileGroupChunk
+00abc890   RELOCATION_MATCH PASS   ~C3DMeshFileTrianglesChunk
+00abd0d0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00abd0d0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00abd0d0   WARN SHARED_HEADER_AVAILABLE C3DMeshFilePrimitiveChunk (engine/C3DMeshFilePrimitiveChunk.h)
+00abd0d0   RELOCATION_MATCH PASS   CreateNewInstance
+00abedd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00abfbb0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00abfbb0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00abfbb0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialListChunk (engine/C3DMeshFileMaterialListChunk.h)
+00abfbb0   RELOCATION_MATCH PASS   CreateNewInstance
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialChunk (engine/C3DMeshFileMaterialChunk.h)
+00ac0ab0   RELOCATION_MATCH PASS   C3DMeshFileMaterialChunk
+00ac66e0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ac66e0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ac66e0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileClothChunk (engine/C3DMeshFileClothChunk.h)
+00ac66e0   RELOCATION_MATCH PASS   CreateNewInstance
+00aab6e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00abe0d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 26
+  00a999b0 RELOCATION_MATCH C3DAnimFileLoader::??0C3DAnimFileLoader@@QAE@XZ
+  00a9a8c0 RELOCATION_MATCH C3DMeshFileRootChunk::?CreateNewInstance@C3DMeshFileRootChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00a9d360 RELOCATION_MATCH CMirroredTextureHighlightsChunk::??_GCMirroredTextureHighlightsChunk@@UAEPAXI@Z
+  00aa5a60 RELOCATION_MATCH C3DMeshFileXTriangleStripChunk::?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa7590 RELOCATION_MATCH CChunkedFileChunk::??0CChunkedFileChunk@@IAE@PBD@Z
+  00aa8360 RELOCATION_MATCH CChunkedFileSuperChunk::??0CChunkedFileSuperChunk@@IAE@PBD@Z
+  00aa84f0 RELOCATION_MATCH CChunkedFileSuperChunk::?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+  00aa9650 RELOCATION_MATCH C3DMeshFileHelpersChunk::??0C3DMeshFileHelpersChunk@@QAE@XZ
+  00aa9da0 RELOCATION_MATCH C3DMeshFileHelperPointChunk::?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aae0b0 RELOCATION_MATCH C3DAnimFileHelpersChunk::?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aae2a0 RELOCATION_MATCH C3DAnimFileMovementVectorChunk::??0C3DAnimFileMovementVectorChunk@@QAE@XZ
+  00aaf7a0 RELOCATION_MATCH C3DAnimFileSequenceChunk::?CreateNewInstance@C3DAnimFileSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ab0700 RELOCATION_MATCH C3DAnimFileBoneMaskChunk::??0C3DAnimFileBoneMaskChunk@@QAE@XZ
+  00ab9a70 RELOCATION_MATCH C3DMeshFileSubMeshChunk::??0C3DMeshFileSubMeshChunk@@QAE@XZ
+  00ab9d50 RELOCATION_MATCH C3DMeshFileBoneChunk::??0C3DMeshFileBoneChunk@@QAE@JABVCMatrix3x4@@@Z
+  00abc4a0 RELOCATION_MATCH C3DMeshFileSmoothingGroupsChunk::??1C3DMeshFileSmoothingGroupsChunk@@UAE@XZ
+  00abc590 RELOCATION_MATCH C3DMeshFileUniqueVerticesChunk::??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ
+  00abc680 RELOCATION_MATCH C3DMeshFileGroupChunk::??1C3DMeshFileGroupChunk@@UAE@XZ
+  00abc890 RELOCATION_MATCH C3DMeshFileTrianglesChunk::??1C3DMeshFileTrianglesChunk@@UAE@XZ
+  00abd0d0 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00abedd0 RELOCATION_MATCH C3DMeshFileGroupChunk::??_GC3DMeshFileGroupChunk@@UAEPAXI@Z
+  00abfbb0 RELOCATION_MATCH C3DMeshFileMaterialListChunk::?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ac0ab0 RELOCATION_MATCH C3DMeshFileMaterialChunk::??0C3DMeshFileMaterialChunk@@QAE@XZ
+  00ac66e0 RELOCATION_MATCH C3DMeshFileClothChunk::?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aab6e0 RELOCATION_MATCH C3DMeshFileConvexVolumeChunk::??_GC3DMeshFileConvexVolumeChunk@@UAEPAXI@Z
+  00abe0d0 RELOCATION_MATCH C3DMeshFileBoneChunk::??_GC3DMeshFileBoneChunk@@UAEPAXI@Z
+addr       parity           behav  name
+00a9a2e0   WARN STANDIN_LEAF ??_GC3DAnimFileRootChunk@@UAEPAXI@Z (catalog C3DAnimFileRootChunk::`scalar_deleting_destructor'; names another function)
+00a9a2e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a9ce20   WARN STANDIN_LEAF ??_GC3DMeshFileRootChunk@@UAEPAXI@Z (catalog C3DMeshFileRootChunk::`scalar_deleting_destructor'; names another function)
+00a9ce20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aa4530   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa4530   WARN SHARED_HEADER_AVAILABLE C3DAnimFileXAllocationSizeChunk (engine/C3DAnimFileXAllocationSizeChunk.h)
+00aa4530   RELOCATION_MATCH PASS   CreateNewInstance
+00aa7250   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00aa7250   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa7250   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00aa7250   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXVertexDataChunk (engine/C3DMeshFileXVertexDataChunk.h)
+00aa7250   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa76d0   RELOCATION_MATCH PASS   CChunkedFileRawDataChunk
+00aa83b0   RELOCATION_MATCH PASS   CChunkedFileSuperChunk
+00aa8d50   WARN STANDIN_LEAF ??_GCChunkedFileChunk@@UAEPAXI@Z (catalog CChunkedFileChunk::ScalarDeletingDestructor; names another function)
+00aa8d50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00aa9670   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa9670   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa9670   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelpersChunk (engine/C3DMeshFileHelpersChunk.h)
+00aa9670   RELOCATION_MATCH PASS   CreateNewInstance
+00aaaa10   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aaaa10   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aaaa10   WARN SHARED_HEADER_AVAILABLE C3DMeshFileConvexVolumeChunk (engine/C3DMeshFileConvexVolumeChunk.h)
+00aaaa10   RELOCATION_MATCH PASS   C3DMeshFileConvexVolumeChunk
+00aae170   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aae170   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aae170   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aae170   RELOCATION_MATCH PASS   C3DAnimFileTimingEventChunk
+00aae400   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aae400   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aae400   WARN SHARED_HEADER_AVAILABLE C3DAnimFileMovementVectorChunk (engine/C3DAnimFileMovementVectorChunk.h)
+00aae400   RELOCATION_MATCH PASS   CreateNewInstance
+00ab0020   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ab0020   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ab0020   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00ab0020   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00ab0020   WARN SHARED_HEADER_AVAILABLE C3DAnimFileObjectChunk (engine/C3DAnimFileObjectChunk.h)
+00ab0020   RELOCATION_MATCH PASS   C3DAnimFileObjectChunk
+00ab0730   RELOCATION_MATCH PASS   CreateNewInstance
+00ab9bb0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00ab9bb0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ab9bb0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileTransformationChunk (engine/C3DMeshFileTransformationChunk.h)
+00ab9bb0   RELOCATION_MATCH PASS   C3DMeshFileTransformationChunk
+00ab9da0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ab9da0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ab9da0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileBoneChunk (engine/C3DMeshFileBoneChunk.h)
+00ab9da0   RELOCATION_MATCH PASS   C3DMeshFileBoneChunk
+00abc500   RELOCATION_MATCH PASS   CreateNewInstance
+00abc5f0   RELOCATION_MATCH PASS   CreateNewInstance
+00abc6e0   RELOCATION_MATCH PASS   CreateNewInstance
+00abc8e0   RELOCATION_MATCH PASS   CreateNewInstance
+00abecb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00abee50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ac02b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00ac02b0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialExtChunk (engine/C3DMeshFileMaterialExtChunk.h)
+00ac02b0   RELOCATION_MATCH PASS   C3DMeshFileMaterialExtChunk
+00ac4fe0   RELOCATION_MATCH PASS   CreateNewInstance
+00aa9600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00abe080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ac1940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 26
+  00a9a2e0 RELOCATION_MATCH C3DAnimFileRootChunk::??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+  00a9ce20 RELOCATION_MATCH C3DMeshFileRootChunk::??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+  00aa4530 RELOCATION_MATCH C3DAnimFileXAllocationSizeChunk::?CreateNewInstance@C3DAnimFileXAllocationSizeChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa7250 RELOCATION_MATCH C3DMeshFileXVertexDataChunk::??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z
+  00aa76d0 RELOCATION_MATCH CChunkedFileRawDataChunk::??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+  00aa83b0 RELOCATION_MATCH CChunkedFileSuperChunk::??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
+  00aa8d50 RELOCATION_MATCH CChunkedFileChunk::??_GCChunkedFileChunk@@UAEPAXI@Z
+  00aa9670 RELOCATION_MATCH C3DMeshFileHelpersChunk::?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aaaa10 RELOCATION_MATCH C3DMeshFileConvexVolumeChunk::??0C3DMeshFileConvexVolumeChunk@@QAE@XZ
+  00aae170 RELOCATION_MATCH C3DAnimFileTimingEventChunk::??0C3DAnimFileTimingEventChunk@@QAE@XZ
+  00aae400 RELOCATION_MATCH C3DAnimFileMovementVectorChunk::?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ab0020 RELOCATION_MATCH C3DAnimFileObjectChunk::??0C3DAnimFileObjectChunk@@QAE@XZ
+  00ab0730 RELOCATION_MATCH C3DAnimFileBoneMaskChunk::?CreateNewInstance@C3DAnimFileBoneMaskChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ab9bb0 RELOCATION_MATCH C3DMeshFileTransformationChunk::??0C3DMeshFileTransformationChunk@@QAE@ABVCMatrix3x4@@@Z
+  00ab9da0 RELOCATION_MATCH C3DMeshFileBoneChunk::??0C3DMeshFileBoneChunk@@QAE@XZ
+  00abc500 RELOCATION_MATCH C3DMeshFileSmoothingGroupsChunk::?CreateNewInstance@C3DMeshFileSmoothingGroupsChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00abc5f0 RELOCATION_MATCH C3DMeshFileUniqueVerticesChunk::?CreateNewInstance@C3DMeshFileUniqueVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00abc6e0 RELOCATION_MATCH C3DMeshFileGroupChunk::?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00abc8e0 RELOCATION_MATCH C3DMeshFileTrianglesChunk::?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00abecb0 RELOCATION_MATCH C3DMeshFileSmoothingGroupsChunk::??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z
+  00abee50 RELOCATION_MATCH C3DMeshFileTrianglesChunk::??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z
+  00ac02b0 RELOCATION_MATCH C3DMeshFileMaterialExtChunk::??0C3DMeshFileMaterialExtChunk@@QAE@XZ
+  00ac4fe0 RELOCATION_MATCH CMirroredTextureHighlightsChunk::?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa9600 RELOCATION_MATCH CChunkedFileSuperChunk::??_GCChunkedFileSuperChunk@@UAEPAXI@Z
+  00abe080 RELOCATION_MATCH C3DMeshFileSubMeshChunk::??_GC3DMeshFileSubMeshChunk@@UAEPAXI@Z
+  00ac1940 RELOCATION_MATCH C3DMeshFileMaterialExtChunk::??_GC3DMeshFileMaterialExtChunk@@UAEPAXI@Z

@@ -1,4 +1,5 @@
 // C3DMeshFileTransformationChunk::C3DMeshFileTransformationChunk() -- base chunk "TRFM", Transform set to the identity (three unit axes, zero position) by the matrix's own constructor
+// Leaf: ??0C3DMeshFileTransformationChunk@@QAE@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB9BE0, length 80 bytes.
@@ -15,14 +16,10 @@
 // pointers (0x0c: the XUVTangent factory allocates 0x28 bytes for two CArrays behind a 0x10 base).
 // The bytes decide, so this file models the retail layout with the PDB member names and says so here
 // instead of including the disagreeing header.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#include "engine/CChunkedFileSuperChunk.h"
 #include "engine/C3DVector.h"
 class CMatrix3x4 { public:                                     // 48 bytes: three axis vectors and the position, copied with rep movsd
     C3DVector XAxis, YAxis, ZAxis, Position;
@@ -34,66 +31,15 @@ class CMatrix3x4 { public:                                     // 48 bytes: thre
     }
 };
 
-#include "engine/CArray.h"
-
-class CChunkedFileSaver;
-class CChunkedFileLoader;
-class CDataOutputStream { public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void WriteData(const void* data, unsigned long size);   // slot 4 (+0x10)
-    void WriteULong(unsigned long value);               // 0x00993EA0
-    void WriteLong(long value);                         // 0x00993EB0
-    void WriteFloat(float value);                       // 0x00993EE0
-    void WriteBool(bool value);                         // 0x00993E30
-    void WriteMatrix3x4(const CMatrix3x4& m);           // 0x00994070
-    void WriteNullTerminatedString(const CCharString& s); // 0x00995AE0
-};
-class CDataInputStream { public:
-    virtual void v0(); virtual void v1();
-    virtual unsigned long GetPosition();                // slot 2 (+0x08)
-    CMatrix3x4 ReadMatrix3x4();                         // 0x00995340 (by value through the hidden pointer)
-};
-
-// CChunkedFileChunk (0x10: vptr, ChunkType[5], Parent) is the base of the X* chunks.
-class CChunkedFileChunk { public:
-    virtual void v0();
-    CChunkedFileChunk(const char* chunkType);           // 0x00AA7590
-    unsigned char _base_body[0x0c];                     // ChunkType[5] + pad + Parent  (sizeof == 0x10)
-};
-
-// CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // slot 7, 0x00AA8830 (CChunkedFileSuperChunk)
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0 (CChunkedFileSuperChunk)
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
-
-// The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
-// (rtti-vtables.tsv lists CreateNewInstance at slot 9 of the chunk's own vtable: the prototype chunk
-// creates its sibling and registers it through slot 10; both models give the same bytes.)
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
-};
-// ------------------------------------------------------------------------------------------------
-
 class C3DMeshFileTransformationChunk : public CChunkedFileSuperChunk { public:
-    CMatrix3x4 Transform;          // +0x2c (PDB +0x34)   sizeof == 0x5c
     C3DMeshFileTransformationChunk();
     C3DMeshFileTransformationChunk(const CMatrix3x4& transform);
-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);
-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
+    virtual const CCharString GetChunkDescription() const;                                  // slot 1
+    virtual const CCharString GetChunkInfo() const;                                         // slot 2 0x00AB9C30
+    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7
+    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                   // slot 9
+    CMatrix3x4 Transform;          // +0x2c (PDB +0x34)   sizeof == 0x5c
 };
 
 C3DMeshFileTransformationChunk::C3DMeshFileTransformationChunk()

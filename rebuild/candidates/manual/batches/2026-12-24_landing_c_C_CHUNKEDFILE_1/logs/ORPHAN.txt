@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13851 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 412 landed candidate objects
+orphan check: preprocessor cache 451 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 412 hits (39 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CChunkedFileChunk_Retail@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CChunkedFileSuperChunk_Retail@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1FirstPart@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CChunkedFileChunk_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CChunkedFileRawDataChunk_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CChunkedFileSuperChunk_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DAnimFileRootChunk@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DMeshFileRootChunk@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAllSubChunks@CChunkedFileSuperChunk_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

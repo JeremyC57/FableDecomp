@@ -24,16 +24,24 @@
 #include "engine/CChunkedFileRawDataChunk.h"
 
 void __cdecl operator delete[](void*);
-CChunkedFileChunk::~CChunkedFileChunk() {}
+// Kind: the three bodies 0x00AA75C0, 0x00AA7590 and 0x00AA76D0 are inline, so pick-any: the rows 0x00AA83B0 and 0x00AA8490 of the same retail TU expand them
+// too and carry equal copies. Beside a strong home those copies would stop the link.
+inline CChunkedFileChunk::~CChunkedFileChunk() {}
 CChunkedFileRawDataChunk::~CChunkedFileRawDataChunk() { delete[] Data; }
-CChunkedFileChunk::CChunkedFileChunk(const char* chunktype) : Parent(0)
+inline CChunkedFileChunk::CChunkedFileChunk(const char* chunktype) : Parent(0)
 {
     memset(ChunkType, 0, sizeof(ChunkType));
     memcpy(ChunkType, chunktype, 4);
 }
-CChunkedFileRawDataChunk::CChunkedFileRawDataChunk(const char* chunktype)
+inline CChunkedFileRawDataChunk::CChunkedFileRawDataChunk(const char* chunktype)
     : CChunkedFileChunk(chunktype), Data(0), ByteSize(0)
 {
+}
+
+// 0x00AA7850, slot 9 of the class table 0x0129E4B8: a new raw data chunk of the same chunk type.
+CChunkedFileChunk* CChunkedFileRawDataChunk::CreateNewInstance() const
+{
+    return new CChunkedFileRawDataChunk(GetChunkType());
 }
 
 // FindRegisteredSubChunkType (NF538): declared by engine/CChunkedFileSuperChunk.h and called out of line; its body is the landed row
