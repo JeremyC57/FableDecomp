@@ -1,0 +1,13 @@
+old_symbol	target
+??0SPairLongCSecond_004b73a0@@QAE@ABU0@@Z	0056cb60
+?Inner@Vec@@QAEPAHPAH@Z	00619470
+??$GFSerialiseVectorBinaryIn@J@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@J@@@Z	00619620
+??$TransferVector@W4ECategory@@@CPersistContext@@QAEXPBDAAU?$vector@W4ECategory@@@@@Z	00619890
+?CThingCreatureBase__GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	00661ec0
+?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QAEMXZ	006a9640
+?GetFollowers@CTCRegionFollower@@QAEXPAU?$CRetailVector@PAVCThing@@@@@Z	006aee40
+?Add@CPointerListOwner_00778b30@@QAEXPBUCListItem@@@Z	00778b30
+??$GetAllThings@VCThingMarker@@U?$CResultVector@PAVCThingMarker@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultVector@PAVCThingMarker@@@@@Z	00799fb0
+?IsCombinationAnimation@C3DAnimationInfo_Methods@@QAE_NXZ	00a23f00
+??1T@@QAE@XZ	00c73ea0
+??1T@@QAE@XZ	00c88890
