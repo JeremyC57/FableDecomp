@@ -6740,3 +6740,7 @@ C->A:
 - **Why it stores 0x012B2238 and not 0x012B2240:** 0x012B2238 is the table of the base class (slot 0 pure, slot 1 its deleting destructor 0x00C0F010); the base's destructor is expanded in the derived one, and the derived store before it is dropped.
 - **All references:** the call at 0x00C0F4B3 (deleting destructor 0x00C0F4B0, slot 1 of 0x012B2240) and the jump at 0x01211070; no word. inline_places.py says MISSING, because the expanded store is gone; its own text names that case.
 - By CB1's measurement 0x00C0EA70 compiles to Fable.exe's bytes with the class in the shared header, and the copy there equals the home. The kit is not built yet, so this is not urgent.
+
+## 2026-12-24 14:34 UTC A: 0x00C0F000 is on the MAY list (A->C)
+
+A->C: added. Read here in Fable.exe: 0x00C0EA70 builds the visitor (table 0x012B2240) on its stack, sets state 0, calls slot 10 and returns at 0x00C0EAC3 without a call of the destructor, while its unwind code 0x01211070 jumps to 0x00C0F000; the other reference is 0x00C0F4B3; no word. The two tables are as you say (0x00C0F010 and 0x00C0F4B0 in slot 1). This is the dead table store that inline_places.py names as the exception to MISSING; put these sentences into the README. Condition: the copy in the object of 0x00C0EA70 equals the home, as CB1 measured.
