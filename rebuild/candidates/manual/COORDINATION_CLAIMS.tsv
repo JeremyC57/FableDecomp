@@ -5070,3 +5070,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00bd9af0,009c8340,00a8ad40,00b67140	naming	claimed	C_RES_2: own names of 0x009C8250 0x00A24430 0x00ABF100 0x00BDD2F0 0x00BD9AF0 as in both PDBs, with their callers
 2026-12-23	C	00cdb360,00cdb3c0	naming	claimed	own-names kit of CB3: CCrateTeamManager belongs to CQ_OrchardFarmRaidScript (both PDBs)
 2026-12-23	A	005d9320,005d94b0	naming	claimed	editor ED2: E2_GETSUBDEF_2 (static 0x013B8BC8 gets one name in both rows)
+2026-12-23	C	00cdd440	naming	claimed	include row of 0x00CDD380 in C_SPAWNEDHDR_1; its source does not change
