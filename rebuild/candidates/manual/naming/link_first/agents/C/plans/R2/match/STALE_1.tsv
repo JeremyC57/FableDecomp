@@ -1,0 +1,134 @@
+row	heap	kind	entry	holder	new_name
+004016b0	STALE	4	RS3/N_NAMES:2131	C	??_GCDiskFileWin32@@UAEPAXI@Z
+00403510	STALE	4	RS5/link-only names:235	C	?DestroyElementMembers_00403510@@YIXPAUHost@@@Z
+00419650	STALE	3	RS4/HOME_EQUAL:204	A	
+0041cadc	STALE	2	RS2/for_b	A	
+0041cb70	STALE	2	RS2/for_b	A	
+0041cbe4	STALE	2	RS2/for_b	A	
+0041cc11	STALE	2	RS2/for_b	A	
+004404b0	STALE	4	RS5/link-only names:238	C	?DestroyElementMembers_004404b0@@YIXPAUHost@@@Z
+00449d20	STALE	1	RS6/G001:228	A	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z
+0047c290	STALE	1	RS6/G006:542	A	??0?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@ABV01@@Z
+0047c2e0	STALE	1	RS6/G006:543	A	??0?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@ABV01@@Z
+004a8f50	STALE	3	RS4/HOME_EQUAL:281	A	
+004b7630	STALE	4	RS5/deleting destructors:510	C	?ScalarDeletingDestructor_004b7630@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+004bae90	STALE	4	RS6/G001:261	A	?clear@?$_List_base@VCScriptThingInfo@CGameScriptThingManager@@V?$allocator@VCScriptThingInfo@CGameScriptThingManager@@@std@@@std@@QAEXXZ
+004bb140	STALE	4	RS6/G002:297	A	?clear@?$_List_base@VCScriptThingInfo@CGameScriptThingManager@@V?$allocator@VCScriptThingInfo@CGameScriptThingManager@@@std@@@std@@QAEXXZ
+004c7000	STALE	4	RS3/N_NAMES:2169	C	??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+004cb780	STALE	4	RS3/N_NAMES:2170	C	??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+004fde50	STALE	3	RS4/HOME_EQUAL:408	A	
+00592ffb	STALE	1	-	A	??$__median@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@ABU10@00VCContextSensitivePriorityCompare@@@Z
+00594637	STALE	1	RS6/G002:338	A	??$swap@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXAAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0@Z
+00594e4d	STALE	1	RS6/G001:268	A	??$__median@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@ABU10@00VCContextSensitivePriorityCompare@@@Z
+005c0c24	STALE	3	RS4/HOME_EQUAL:435	A	
+005cc1e8	STALE	2	RS2/for_b	A	
+005d91f0	STALE	1	-	A	?GetInventoryCategory@CTCInventoryItem@@QBEJXZ
+005d9f50	STALE	4	RS3/N_NAMES:2250	C	??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+005da240	STALE	3	RS4/HOME_EQUAL:437	A	
+0065f152	STALE	1	C7/INTELLIGENT_POINTER:220	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+006953c0	STALE	4	RS3/N_NAMES:2260	C	??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+006954d0	STALE	4	RS2/D_DELETING_DTORS:1427	C	??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
+00695540	STALE	4	RS2/D_DELETING_DTORS:1428	C	??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z
+006955b0	STALE	4	RS2/D_DELETING_DTORS:1429	C	??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z
+00697c10	STALE	2	RS5/pointer tables:680	A	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+006e1080	STALE	1	C7/INTELLIGENT_POINTER:221	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+006e2cf0	STALE	3	RS4/HOME:48	A	
+006e5790	STALE	2	RS3/for B	A	
+007004b0	STALE	4	RS5/pointer tables:640	A	??_7?$CIntelligentPointer@VCThing@@@@6B@
+007223d0	STALE	2	RS2/for_b	A	
+0074f6a0	STALE	3	RS4/HOME_SAME:879	A	
+00788e53	STALE	3	RS4/HOME_SAME:880	A	
+007a6be0	STALE	4	RS3/N_NAMES:2373	C	??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+007f9660	STALE	3	RS4/HOME_SAME:849	A	
+007f9730	STALE	3	RS4/HOME_EQUAL:582	A	
+007f9f00	STALE	3	RS6/G025:1884	A	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+007f9ff0	STALE	4	RS6/G025:1885	A	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+007fa160	STALE	4	RS6/G025:1887	A	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
+00820f80	STALE	4	RS6/G033:2370	A	?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z
+00825440	STALE	4	B:research/O2_3B/B	A	
+0083ea10	STALE	3	RS4/HOME_EQUAL:596	A	
+0083fbc0	STALE	3	RS4/HOME_EQUAL:598	A	
+00859d80	STALE	1	C7/INTELLIGENT_POINTER:218	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00866d80	STALE	1	C7/INTELLIGENT_POINTER:219	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d0200	STALE	1	RS6/G023:1752	A	?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z
+008d06c0	STALE	1	C7/INTELLIGENT_POINTER:212	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d0960	STALE	1	C7/INTELLIGENT_POINTER:213	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d09d0	STALE	1	C7/INTELLIGENT_POINTER:214	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d0a40	STALE	1	C7/INTELLIGENT_POINTER:215	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d0ac0	STALE	1	C7/INTELLIGENT_POINTER:216	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d0b30	STALE	1	C7/INTELLIGENT_POINTER:217	A	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008fc430	STALE	4	B:research/O2_9/B	C	
+009041a0	STALE	3	RS4/HOME_EQUAL:760	A	
+0097b780	STALE	1	RS6/G014:1049	A	?M@C00787c07@@QAEXXZ
+009a5b60	STALE	1	-	C	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z
+009a64b0	STALE	1	C3/G11:603	C	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z
+009b0470	STALE	2	C5/OTHER:462	C	
+00a0bd00	STALE	2	RS3c/C:98	C	
+00a0bd80	STALE	1	C6/N:0099a2f0:347	C	??0CBaseClassNonCopyable@@IAE@XZ
+00a187c0	STALE	3	C6/D:CPhysicsMesh::GetPointIntersectionFromTo:381	C	
+00a35360	STALE	3	C6/H:engine/C3DMeshVolume.h:303	C	
+00a6ff40	STALE	3	C6/H:engine/C3DMeshVolume.h:304	C	
+00a97850	STALE	2	RS3c/C:217	C	
+00ae1030	STALE	4	C4/A1_use_ready:4	C	?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z
+00ae3a60	STALE	3	C6/S:vector::erase:97	C	
+00aeb990	STALE	4	B:research/K3_13/B	C	
+00aee560	STALE	4	B:research/K3_13/B	C	
+00af2360	STALE	4	C4/A2_thin_dtor:26	C	??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+00af2620	STALE	2	C5/PSC:343	C	
+00af5330	STALE	4	B:research/K3_3B/B	C	
+00af56e0	STALE	4	B:research/K3_3B/B	C	
+00af7c10	STALE	4	B:research/K3_3B/B	C	
+00af7c80	STALE	4	B:research/K3_3B/B	C	
+00b0c910	STALE	4	C4/A1_use_ready:9	C	?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z
+00b103f0	STALE	2	C5/PSC:331	C	
+00b2d1b0	STALE	2	RS2/for_c	C	
+00b2f5d0	STALE	2	C5/COMP:155	C	
+00b39f30	STALE	2	C5/COMP:156	C	
+00b3aad0	STALE	2	C5/COMP:157	C	
+00b3adc0	STALE	2	C5/COMP:158	C	
+00b423f0	STALE	2	C5/COMP:160	C	
+00b42e70	STALE	2	RS3c/C:286	C	
+00b47b50	STALE	2	RS2/for_c	C	
+00b4aaa0	STALE	2	RS2/for_c	C	
+00b513b0	STALE	2	RS2/for_c	C	
+00b564e0	STALE	2	RS3c/C:294	C	
+00b59be0	STALE	2	RS3c/C:296	C	
+00b5c050	STALE	2	RS2/for_c	C	
+00b5ee80	STALE	2	RS2/for_c	C	
+00b621a0	STALE	2	RS2/for_c	C	
+00b66e70	STALE	2	RS2/for_c	C	
+00b6fa40	STALE	3	C6/D:CEngineWaterRenderer::RenderBackgroundList:333	C	
+00b70230	STALE	3	C6/D:CEngineWaterRenderer::RenderBackgroundList:334	C	
+00b8da80	STALE	2	RS2/for_c	C	
+00b8fb60	STALE	2	C5/COMP:170	C	
+00ba1ac0	STALE	2	RS3c/C:335	C	
+00ba7cf0	STALE	1	-	C	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@PAVCEngineSimulationBase@@@Z
+00bacdb0	STALE	2	RS3c/C:345	C	
+00bacf70	STALE	2	C5/PMAN:194	C	
+00bba140	STALE	2	RS3c/C:359	C	
+00bbea70	STALE	2	C5/IPRIM:6	C	
+00bc3410	STALE	2	C5/IPRIM:9	C	
+00bc5b70	STALE	2	C5/IPRIM:12	C	
+00bc68b0	STALE	2	C5/IPRIM:13	C	
+00bc7a00	STALE	2	RS3c/C:381	C	
+00bc7ab0	STALE	2	RS3c/C:382	C	
+00bca8b0	STALE	2	C5/IPRIM:15	C	
+00bcd600	STALE	2	C5/IPRIM:16	C	
+00bce160	STALE	2	C5/PMAN:220	C	
+00bd1ef0	STALE	2	RS3c/C:395	C	
+00bd1f30	STALE	2	RS3c/C:396	C	
+00be1a00	STALE	2	C5/IPRIM:17	C	
+00be21f0	STALE	2	C5/IPRIM:18	C	
+00bebc30	STALE	2	C5/PMAN:203	C	
+00bebc50	STALE	2	RS3c/C:430	C	
+00c202d0	STALE	1	RS6/G023:1760	A	??1CNamedItem@@UAE@XZ
+00cd27b4	STALE	1	C2/P6:650	C	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+00d12cb0	STALE	2	RS1/G04_INSERT_02:455	C	
+00d68f00	STALE	1	C2/P5:621	C	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d7c700	STALE	2	RS1/G04_INSERT_05:732	C	
+00d7dd80	STALE	1	C2/P8:711	C	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00d83dc0	STALE	1	C2/P8:712	C	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00d88540	STALE	1	C2/P8:713	C	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00dc2570	STALE	2	RS1/G04_INSERT_08:923	C	
+00ea76e0	STALE	3	C1/W_NEEDCTOR:1196	C	
+00f35b10	STALE	1	-	C	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z

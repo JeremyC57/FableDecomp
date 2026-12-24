@@ -1,0 +1,10 @@
+action	address	symbol	basis	note
+delete	0055a5b0	?OnHovered@CScrollBar@NUISystem@@UAEXXZ	both PDBs name the function	was:?OnHovered@CScrollBar@NUISystem@@UAEXXZ
+delete	006e2cb0	?Persist@CTCTalk@@UAEXPAVCPersistContext@@_N@Z	both PDBs name the function	was:?Persist@CTCTalk@@UAEXPAVCPersistContext@@_N@Z
+delete	004dda7f	?GetInterfaceType@CTCTargetingAI@@UBE?AW4ETCInterfaceType@@XZ	both PDBs name the function	was:?GetInterfaceType@CTCTargetingAI@@UBE?AW4ETCInterfaceType@@XZ
+delete	00641480	?ApplyDefActiveState@CTCLight@@QAEXXZ	both PDBs name the function	was:?ApplyDefActiveState@CTCLight@@QAEXXZ
+delete	004d5472	?GetInterfaceType@CTCShotDefinitionThrow@NThingShot@@UBE?AW4ETCInterfaceType@@XZ	both PDBs name the function	was:?GetInterfaceType@CTCShotDefinitionThrow@NThingShot@@UBE?AW4ETCInterfaceType@@XZ
+delete	004d5476	?GetStatToModifyOnHit@CTCShotDefinitionThrow@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z	both PDBs name the function	was:?GetStatToModifyOnHit@CTCShotDefinitionThrow@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+delete	004dce6f	?GetInterfaceType@CTCSoundAtmosphereVillage@@UBE?AW4ETCInterfaceType@@XZ	both PDBs name the function	was:?GetInterfaceType@CTCSoundAtmosphereVillage@@UBE?AW4ETCInterfaceType@@XZ
+delete	006af740	?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ	both PDBs name the function	was:?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ
+delete	007720c0	?Clear@CTCShop@@QAEXXZ	both PDBs name the function	was:?Clear@CTCShop@@QAEXXZ

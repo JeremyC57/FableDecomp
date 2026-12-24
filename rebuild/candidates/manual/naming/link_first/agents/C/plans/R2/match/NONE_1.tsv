@@ -1,0 +1,2583 @@
+row	heap	kind	entry	holder	new_name
+004022b0	NONE	1	-/user without an edit	A	
+00404a90	NONE	1	-/user without an edit	A	
+00404f00	NONE	4	-/list	C	
+00405350	NONE	1	-/user without an edit	A	
+00405650	NONE	4	-/list	C	
+004085f0	NONE	3	CURE/used copies	A	
+00408820	NONE	1	CURE/used copies	A	
+004091c0	NONE	3	CURE/used copies	A	decl:inc:00412450
+0040f020	NONE	1	-	A	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+004126e0	NONE	3	CURE/used copies	A	
+0041674a	NONE	1	-/user without an edit	A	
+00416c8a	NONE	1	-/user without an edit	A	
+0041799b	NONE	1	-/user without an edit	A	
+004179ee	NONE	1	-/user without an edit	A	
+0041cfb2	NONE	1	-	A	?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z
+0041db84	NONE	1	-/user without an edit	A	?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z
+0041e6d3	NONE	1	CURE/used copies	A	decl:inc:0042b707
+00427216	NONE	3	CURE/used copies	A	decl:inc:0042d4d3
+0042b4c3	NONE	3	CURE/used copies	A	
+0042b646	NONE	3	CURE/used copies	A	
+0042b6b8	NONE	3	CURE/used copies	A	
+0042b98b	NONE	3	CURE/used copies	A	
+0042bd4a	NONE	3	CURE/used copies	A	
+0042c082	NONE	3	CURE/used copies	A	
+0042c1c1	NONE	3	CURE/used copies	A	
+0042c300	NONE	3	CURE/used copies	A	
+0042c940	NONE	3	CURE/used copies	A	
+0042cc98	NONE	3	CURE/used copies	A	
+0042cde0	NONE	3	CURE/used copies	A	
+0042cf69	NONE	3	CURE/used copies	A	
+0042d2c6	NONE	3	CURE/used copies	A	
+004321e0	NONE	3	CURE/used copies	A	
+00435530	NONE	1	-/user without an edit	A	
+00438770	NONE	1	-/user without an edit	A	
+00439070	NONE	1	-/user without an edit	A	
+0043a570	NONE	1	-/user without an edit	A	
+0043b570	NONE	1	-/user without an edit	A	?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+0043f750	NONE	1	-	A	??_GCRecordWithWideStringAt10@@QAEPAXI@Z
+00440d70	NONE	3	CURE/used copies	A	
+004485e0	NONE	1	-	A	??$__push_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
+00448950	NONE	1	-/user without an edit	A	??$__push_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
+00449440	NONE	3	CURE/used copies	A	
+0045c212	NONE	3	CURE/used copies	A	
+0045dd9f	NONE	3	CURE/used copies	A	
+0045e0fa	NONE	3	CURE/used copies	A	
+00463057	NONE	3	CURE/used copies	A	
+0046381b	NONE	1	CURE/used copies	A	
+004647b9	NONE	3	CURE/used copies	A	
+00469639	NONE	3	CURE/used copies	A	
+0047c8c0	NONE	3	CURE/used copies	A	
+0047e651	NONE	3	CURE/used copies	A	
+0047f30f	NONE	3	CURE/used copies	A	
+0047f58b	NONE	3	CURE/used copies	A	decl:inc:00485b18 decl:inc:00433040 decl:inc:00433530 decl:inc:00440990 decl:inc:0044bff0
+0047fe83	NONE	3	CURE/used copies	A	decl:inc
+004804de	NONE	3	CURE/used copies	A	
+004830a1	NONE	3	CURE/used copies	A	
+00485d30	NONE	3	CURE/used copies	A	
+00488b20	NONE	1	-/user without an edit	A	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@@@std@@YI?AVCFillListIfPlayerStart@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V1@@Z
+0048e012	NONE	4	-/list	C	
+00490927	NONE	3	CURE/used copies	A	decl:inc:004365b0
+00490a22	NONE	1	CURE/used copies	A	
+00492973	NONE	3	CURE/used copies	A	decl:inc:004937cb b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+004940ac	NONE	3	CURE/used copies	A	
+004941f2	NONE	3	CURE/used copies	A	
+004942a2	NONE	1	EMITTER/double constructor	A	
+00497a60	NONE	4	-/list	C	
+00498410	NONE	4	-/list	C	
+00498490	NONE	1	-/user without an edit	C	
+00499aa0	NONE	1	-/user without an edit	A	
+00499d90	NONE	1	-/user without an edit	A	
+0049a0b0	NONE	1	-/user without an edit	A	
+0049ba70	NONE	1	-/user without an edit	A	?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+0049c450	NONE	1	-/user without an edit	A	
+0049c490	NONE	1	-/user without an edit	A	
+0049d870	NONE	1	-/user without an edit	A	
+0049d880	NONE	1	-/user without an edit	A	
+0049e7c0	NONE	1	-/user without an edit	A	
+0049e8c0	NONE	1	-/user without an edit	A	
+0049f4c0	NONE	1	-/user without an edit	A	
+004a0940	NONE	1	-/user without an edit	A	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@?A0x72298f75@@@std@@YI?AVCFillListIfPlayerStart@?A0x72298f75@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V12@@Z
+004a21f0	NONE	1	-/user without an edit	A	
+004a3740	NONE	1	CURE/used copies	C	decl:inc:004ac0f0 decl:inc:00440d70
+004a5a40	NONE	1	-/user without an edit	A	
+004ad810	NONE	1	-/user without an edit	A	
+004b05c0	NONE	3	CURE/used copies	A	
+004b0b90	NONE	3	CURE/used copies	A	
+004b2b70	NONE	3	CURE/used copies	A	
+004b5500	NONE	3	CURE/used copies	A	decl:inc:004b97d0
+004b9fb0	NONE	3	CURE/used copies	A	
+004bb810	NONE	3	CURE/used copies	A	
+004bfe20	NONE	1	-/user without an edit	A	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z
+004c2070	NONE	1	-	A	?CopyBackward_SElement12_004c2070@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+004c2ad0	NONE	1	-	C	??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV12@0PAV12@ABU__false_type@0@@Z
+004c3760	NONE	1	-	A	?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z
+004c4430	NONE	3	CURE/used copies	A	
+004c5100	NONE	1	-/user without an edit	A	?CopyBackward_SElement12_004c2070@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+004c5190	NONE	1	-/user without an edit	A	?CopyBackward_SElement12_004c2070@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+004c5890	NONE	3	CURE/used copies	A	
+004c6b60	NONE	3	CURE/used copies	A	
+004caa00	NONE	1	-/user without an edit	A	
+004d9861	NONE	1	EMITTER/double constructor	A	
+004da5bd	NONE	1	-	A	??$__destroy_aux@PAVCShopItemDef@@@std@@YIXPAVCShopItemDef@@0ABU__false_type@0@@Z
+004da5e2	NONE	1	-	A	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z
+004da5fe	NONE	1	-	A	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z
+004da61a	NONE	1	-	A	??$__destroy_aux@PAVCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0ABU__false_type@0@@Z
+004da636	NONE	1	-	A	??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z
+004db024	NONE	1	-/user without an edit	C	
+004dc6ba	NONE	1	-/user without an edit	A	
+004dd80b	NONE	3	CURE/used copies	A	
+004dd875	NONE	3	CURE/used copies	A	
+004dfcea	NONE	3	CURE/used copies	A	
+004dfdbb	NONE	3	CURE/used copies	A	
+004e1c8a	NONE	3	CURE/used copies	A	
+004e1d20	NONE	3	CURE/used copies	A	decl:inc
+004e3526	NONE	3	CURE/used copies	A	
+004e4399	NONE	3	CURE/used copies	A	
+004e58eb	NONE	3	CURE/used copies	A	
+004e5ba7	NONE	3	CURE/used copies	A	
+004e6180	NONE	3	CURE/used copies	A	
+004e6466	NONE	3	CURE/used copies	A	
+004e6e9e	NONE	3	CURE/used copies	A	
+004e7c3b	NONE	3	CURE/used copies	A	
+004eaad0	NONE	1	-/user without an edit	A	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z
+004eae1e	NONE	1	-/user without an edit	A	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z
+004ed0c6	NONE	1	-/user without an edit	A	??$__destroy_aux@PAVCShopItemDef@@@std@@YIXPAVCShopItemDef@@0ABU__false_type@0@@Z
+004edab7	NONE	1	-/user without an edit	A	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z
+004ee23f	NONE	1	-/user without an edit	A	
+004f932c	NONE	3	CURE/used copies	A	
+004f9d7b	NONE	1	-/user without an edit	A	??$__destroy_aux@PAVCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0ABU__false_type@0@@Z
+004fa1f0	NONE	1	-/user without an edit	A	??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z
+004fbf60	NONE	3	CURE/used copies	A	
+00501450	NONE	3	CURE/used copies	A	
+0050a650	NONE	3	CURE/used copies	C	
+00513830	NONE	1	-	C	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+00516af0	NONE	1	CURE/used copies	A	
+005179c0	NONE	3	CURE/used copies	A	
+005185f0	NONE	1	-/user without an edit	A	
+00518850	NONE	1	-/user without an edit	C	
+00518900	NONE	1	-/user without an edit	A	
+00519cd0	NONE	1	-/user without an edit	C	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+0051b880	NONE	3	CURE/used copies	A	
+0051c110	NONE	1	CURE/used copies	A	
+0051c1f0	NONE	3	CURE/used copies	A	
+0051d630	NONE	3	CURE/used copies	A	
+0051d870	NONE	3	CURE/used copies	A	decl:inc:0051bcd0
+005248b0	NONE	3	CURE/used copies	C	
+00528610	NONE	1	-	A	?_M_lower_bound@CNPCNameMapTree@@QBEPAU_Rb_tree_node_base@@AB_K@Z
+00528930	NONE	1	-	A	?_M_clone_node@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@PAU32@@Z
+00529230	NONE	1	-/user without an edit	A	?_M_clone_node@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntim
+0052a2d0	NONE	3	CURE/used copies	A	
+0052afb0	NONE	3	CURE/used copies	A	
+0052b5e0	NONE	1	-	A	??$__copy@PBUCEntityScriptInfo@NThingManager@@PAU12@H@std@@YIPAUCEntityScriptInfo@NThingManager@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+0052b8b0	NONE	1	-/user without an edit	A	?_M_lower_bound@CNPCNameMapTree@@QBEPAU_Rb_tree_node_base@@AB_K@Z
+0052bff0	NONE	1	-/user without an edit	A	??$__copy@PBUCEntityScriptInfo@NThingManager@@PAU12@H@std@@YIPAUCEntityScriptInfo@NThingManager@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+0052c630	NONE	1	-/user without an edit	A	??$__copy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
+0052d900	NONE	3	CURE/used copies	A	
+0052d940	NONE	1	CURE/used copies	A	
+00531560	NONE	3	CURE/used copies	A	
+00532d90	NONE	3	CURE/used copies	A	
+005331a0	NONE	3	CURE/used copies	A	
+00533bc0	NONE	3	CURE/used copies	A	
+00535b10	NONE	3	CURE/used copies	A	
+0053822b	NONE	3	CURE/used copies	A	decl:inc:00467831
+005385ae	NONE	3	CURE/used copies	A	
+005392fc	NONE	3	CURE/used copies	A	
+0053a0a1	NONE	3	CURE/used copies	A	
+0053cb20	NONE	3	CURE/used copies	A	
+0053cd69	NONE	3	CURE/used copies	A	
+0053cef6	NONE	3	CURE/used copies	A	
+0053f1c0	NONE	3	CURE/used copies	A	
+00540980	NONE	4	-/list	C	
+00544c10	NONE	1	CURE/used copies	A	
+005453d0	NONE	3	CURE/used copies	A	
+00545b10	NONE	3	CURE/used copies	A	
+00546320	NONE	3	CURE/used copies	A	
+00549b20	NONE	3	CURE/used copies	A	decl:inc:00429f43
+0054b4b0	NONE	3	CURE/used copies	A	decl:inc:00429f43
+0054d170	NONE	3	CURE/used copies	A	
+0054f4b0	NONE	4	-/list	C	
+0054f8e0	NONE	4	-/list	C	
+0054fb10	NONE	4	-/list	C	
+00550dc0	NONE	3	CURE/used copies	A	
+005518e0	NONE	3	CURE/used copies	A	
+00551bc0	NONE	3	CURE/used copies	A	
+00551ea0	NONE	3	CURE/used copies	A	
+005537f0	NONE	3	CURE/used copies	A	
+00553e60	NONE	3	CURE/used copies	A	
+005562d0	NONE	1	EMITTER/double constructor	A	
+005562e0	NONE	1	EMITTER/double constructor	A	
+00556350	NONE	1	-/user without an edit	C	
+00557340	NONE	1	EMITTER/double constructor	A	
+00557350	NONE	1	EMITTER/double constructor	A	
+00557360	NONE	1	-/user without an edit	C	
+00557840	NONE	1	-/user without an edit	A	
+00557af0	NONE	1	-/user without an edit	A	
+00557bd0	NONE	1	-/user without an edit	A	
+00557ca0	NONE	1	-/user without an edit	A	
+00557eb0	NONE	1	-/user without an edit	A	
+00558660	NONE	1	-/user without an edit	A	
+00558b30	NONE	1	-/user without an edit	C	
+0055bd50	NONE	1	CURE/used copies	A	
+0055c510	NONE	1	-/user without an edit	A	
+0055c560	NONE	1	-/user without an edit	A	
+0055c580	NONE	1	-/user without an edit	A	
+0055c650	NONE	1	-/user without an edit	A	
+0055c8d0	NONE	1	-/user without an edit	A	
+0055f710	NONE	1	-/user without an edit	A	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+005615c0	NONE	1	-/user without an edit	A	
+005664b0	NONE	1	-	A	??$fill@PAUSQuestStringRecord@@U1@@std@@YIXPAUSQuestStringRecord@@0ABU1@@Z
+00568230	NONE	3	CURE/used copies	A	
+005686c0	NONE	1	-	A	?_M_fill_insert@?$vector@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$allocator@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@IABW434@@Z
+005692b0	NONE	3	CURE/used copies	A	
+00569550	NONE	1	-/user without an edit	A	??$fill@PAUSQuestStringRecord@@U1@@std@@YIXPAUSQuestStringRecord@@0ABU1@@Z
+005697c0	NONE	1	-/user without an edit	A	?_M_fill_insert@?$vector@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$allocator@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@IABW434@@Z
+00569b10	NONE	1	-/user without an edit	A	?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+0056e866	NONE	1	-/user without an edit	A	
+0056e974	NONE	1	-/user without an edit	A	
+00570009	NONE	1	-/user without an edit	A	
+005701da	NONE	1	-/user without an edit	A	
+005726a0	NONE	3	CURE/used copies	A	decl:inc
+00574576	NONE	3	CURE/used copies	A	
+00576c4f	NONE	1	-/user without an edit	A	
+00576ed1	NONE	1	-/user without an edit	A	
+00577216	NONE	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005798a3	NONE	3	CURE/used copies	A	
+0057aeb4	NONE	3	CURE/used copies	A	
+0057b26f	NONE	3	CURE/used copies	A	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057be71	NONE	3	CURE/used copies	A	
+0057c4f1	NONE	3	CURE/used copies	A	
+0057d9fd	NONE	3	CURE/used copies	A	
+0057daf5	NONE	3	CURE/used copies	A	
+0057dc22	NONE	1	-/user without an edit	A	
+0057df85	NONE	3	CURE/used copies	A	
+0057e2f1	NONE	3	CURE/used copies	A	decl:inc
+0057f8a7	NONE	1	-/user without an edit	A	?allocate@CRetailAllocator_24@@QAEPAUelement@1@KPBX@Z
+0057fd32	NONE	3	CURE/used copies	A	
+0058034c	NONE	3	CURE/used copies	A	
+0058044a	NONE	1	-/user without an edit	A	?allocate@CRetailAllocator_24@@QAEPAUelement@1@KPBX@Z
+005806df	NONE	1	-/user without an edit	A	?allocate@CRetailAllocator_24@@QAEPAUelement@1@KPBX@Z
+005807fa	NONE	3	CURE/used copies	A	
+00580b59	NONE	3	CURE/used copies	A	
+005812df	NONE	1	CURE/used copies	A	
+00581bde	NONE	1	-/user without an edit	A	
+00581bfe	NONE	1	-/user without an edit	A	
+005820e7	NONE	3	CURE/used copies	A	
+00582673	NONE	3	CURE/used copies	A	
+0058400a	NONE	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005841f9	NONE	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005849ea	NONE	3	CURE/used copies	A	
+0058578b	NONE	3	CURE/used copies	A	
+00587bff	NONE	3	CURE/used copies	A	decl:inc:00429fbe decl:inc:0042aadc
+0058807d	NONE	3	CURE/used copies	A	
+00589a30	NONE	3	CURE/used copies	A	
+0058a0c7	NONE	3	CURE/used copies	A	
+0058a763	NONE	3	CURE/used copies	A	decl:inc:00429fbe decl:inc:0042aadc b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0058af10	NONE	3	CURE/used copies	A	
+0058e208	NONE	3	CURE/used copies	A	
+0058f016	NONE	1	-/user without an edit	A	
+0058f649	NONE	3	CURE/used copies	A	decl:inc:0042a008 decl:inc:0042ab8a decl:inc:00485dbc b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0058f9bc	NONE	3	CURE/used copies	A	decl:inc:0042d5b1
+00590235	NONE	1	-/user without an edit	A	
+005907ab	NONE	1	-/user without an edit	C	
+00593139	NONE	3	CURE/used copies	A	
+005938f1	NONE	3	CURE/used copies	A	
+0059400c	NONE	3	CURE/used copies	A	
+005940ec	NONE	3	CURE/used copies	A	
+005946b2	NONE	1	CURE/used copies	A	
+0059485b	NONE	3	CURE/used copies	A	
+005953e2	NONE	1	-/user without an edit	A	?map@map_T_00486055@std@@QAEPAU12@XZ
+00595cc1	NONE	3	CURE/used copies	C	
+00596cce	NONE	3	CURE/used copies	C	decl:inc:0059b559 decl:inc:0059aa86 decl:inc:00429fbe decl:inc:0042aadc
+00597006	NONE	3	CURE/used copies	C	decl:inc:0059b559 decl:inc:00429fbe decl:inc:0042aadc pragma:ks
+00597228	NONE	3	CURE/used copies	A	decl:inc:00433040 decl:inc:00433530 decl:inc:00440990 decl:inc:0044bff0 decl:inc:00485b18
+00597bf2	NONE	3	CURE/used copies	A	decl:inc:0059b559
+00598463	NONE	3	CURE/used copies	A	decl:inc:0059ae54 decl:inc:00412130 decl:inc:00535900
+00598a1c	NONE	3	CURE/used copies	A	decl:inc:00412130
+00599e3f	NONE	3	CURE/used copies	A	decl:inc:0059b559 decl:inc:004292c0 pragma:kd
+0059aaf9	NONE	1	-	A	?_M_increment@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXXZ
+0059afd7	NONE	1	-/user without an edit	A	?_M_increment@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXXZ
+0059b1be	NONE	3	CURE/used copies	A	
+0059b35c	NONE	3	CURE/used copies	A	
+0059d820	NONE	3	CURE/used copies	A	
+005a04f7	NONE	1	-/user without an edit	A	
+005a29f4	NONE	3	CURE/used copies	A	
+005a3734	NONE	1	CURE/used copies	C	
+005a3e47	NONE	3	CURE/used copies	A	
+005a45f6	NONE	3	CURE/used copies	A	
+005a4cdd	NONE	1	-/user without an edit	A	
+005a5b31	NONE	1	-/user without an edit	A	
+005a731f	NONE	3	CURE/used copies	A	
+005a79e6	NONE	3	CURE/used copies	A	
+005a8175	NONE	1	-/user without an edit	C	
+005a887d	NONE	3	CURE/used copies	A	decl:inc:004292c0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005a8a5d	NONE	3	CURE/used copies	A	
+005a8c66	NONE	3	CURE/used copies	A	decl:inc:005b1904 decl:inc:005b1931 decl:inc:0042a20a a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005a9a87	NONE	3	CURE/used copies	A	decl:inc:004292c0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005a9cbe	NONE	3	CURE/used copies	A	decl:inc:004292c0 decl:inc:0042d4d3 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005aaf28	NONE	3	CURE/used copies	A	decl:inc:004292c0 decl:inc:0042d4d3 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005ad305	NONE	3	CURE/used copies	A	decl:inc:004294e2 decl:inc:004a9cb0 decl:inc:004ac140 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005ad571	NONE	3	CURE/used copies	A	decl:inc:00412130 decl:inc:004292c0 decl:inc:0042d4d3 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005ae6af	NONE	3	CURE/used copies	A	
+005ae9de	NONE	3	CURE/used copies	A	
+005aeaee	NONE	3	CURE/used copies	A	
+005aecc0	NONE	1	-/user without an edit	C	
+005b01fe	NONE	1	-/user without an edit	A	
+005b0aac	NONE	3	CURE/used copies	A	
+005b2337	NONE	3	CURE/used copies	A	
+005b23bf	NONE	3	CURE/used copies	A	
+005b25db	NONE	3	CURE/used copies	A	
+005b2779	NONE	3	CURE/used copies	A	
+005b48a2	NONE	3	CURE/used copies	A	
+005b690b	NONE	3	CURE/used copies	A	
+005b76d1	NONE	3	CURE/used copies	C	decl:inc:00412130 decl:inc:00412330 decl:inc:004128a0
+005b8743	NONE	3	CURE/used copies	C	decl:inc:005baec4
+005ba146	NONE	1	-	A	?__uninitialized_copy@std@@YIPAUSValue04@FableCopy_005ba146@@PBU23@0PAU23@ABU__false_type@@@Z
+005bb4e6	NONE	1	-/user without an edit	A	?__uninitialized_copy@std@@YIPAUSValue04@FableCopy_005ba146@@PBU23@0PAU23@ABU__false_type@@@Z
+005bb9e4	NONE	1	EMITTER/double constructor	C	
+005be284	NONE	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005c2de1	NONE	1	-/user without an edit	A	
+005c3444	NONE	1	-/user without an edit	A	
+005c4f42	NONE	1	-/user without an edit	A	
+005c552c	NONE	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005c574e	NONE	1	-/user without an edit	A	
+005c5f11	NONE	1	-/user without an edit	A	
+005c66b2	NONE	3	CURE/used copies	A	
+005c69aa	NONE	1	-/user without an edit	A	
+005c6b26	NONE	1	-/user without an edit	A	
+005c71aa	NONE	1	-/user without an edit	A	
+005c8176	NONE	3	CURE/used copies	A	
+005c8459	NONE	3	CURE/used copies	A	
+005c90fc	NONE	1	-/user without an edit	A	
+005c9a95	NONE	3	CURE/used copies	A	
+005cacb9	NONE	1	-/user without an edit	A	
+005cbc36	NONE	3	CURE/used copies	A	
+005ce0e6	NONE	3	CURE/used copies	A	decl:inc:00412130 decl:inc:00412330 decl:inc:004128a0
+005d1f0c	NONE	3	CURE/used copies	A	decl:inc:00412130 decl:inc:00412330 decl:inc:004128a0
+005d8978	NONE	3	CURE/used copies	A	decl:inc:004292c0 decl:inc:004294e2 decl:inc:005d8561
+005d8ef0	NONE	1	-/user without an edit	A	
+005dd670	NONE	1	-/user without an edit	A	
+005e0580	NONE	3	CURE/used copies	A	
+005e4860	NONE	3	CURE/used copies	A	
+005e4be0	NONE	3	CURE/used copies	A	
+005ea950	NONE	1	-/user without an edit	A	
+005eea9b	NONE	1	CURE/used copies	A	decl:inc:004365b0
+005f1b10	NONE	3	CURE/used copies	A	decl:inc:005f9ea5
+005f4b30	NONE	3	CURE/used copies	C	
+005f64dd	NONE	3	CURE/used copies	C	
+005f6793	NONE	3	CURE/used copies	A	
+005f6bd6	NONE	3	CURE/used copies	A	
+005f6e40	NONE	1	CURE/used copies	A	decl:inc:005f9df8 decl:inc:00414ea0 decl:inc:00433040 decl:inc:0043336a decl:inc:00433530 decl:inc:00440990 decl:inc:0044bff0
+005f8750	NONE	3	CURE/used copies	A	
+005f87c0	NONE	3	CURE/used copies	A	
+005f8ec0	NONE	3	CURE/used copies	A	
+005f8f89	NONE	3	CURE/used copies	A	
+005f926b	NONE	3	CURE/used copies	A	
+005f957e	NONE	3	CURE/used copies	A	
+005f9714	NONE	3	CURE/used copies	A	
+005f9853	NONE	3	CURE/used copies	A	
+005f9bfe	NONE	3	CURE/used copies	A	
+005ff190	NONE	3	CURE/used copies	A	decl:inc:0042cb08
+006001e0	NONE	3	CURE/used copies	A	
+00600b60	NONE	3	CURE/used copies	A	
+00603000	NONE	3	CURE/used copies	C	
+00606300	NONE	3	CURE/used copies	A	
+0060c900	NONE	3	CURE/used copies	A	decl:inc:0042d5b1 decl:inc:00429f43
+0060eeb0	NONE	3	CURE/used copies	A	decl:inc:0042d5b1 decl:inc:00429f43
+00618de0	NONE	3	CURE/used copies	A	
+0061b610	NONE	3	CURE/used copies	A	decl:inc:00429f43 decl:inc:0051cf10
+00625340	NONE	3	CURE/used copies	A	
+00626110	NONE	3	CURE/used copies	C	decl:inc:00429f43
+006412b0	NONE	1	-/user without an edit	A	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00644ffc	NONE	3	CURE/used copies	A	
+00646762	NONE	3	CURE/used copies	A	
+00649e8b	NONE	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0064a060	NONE	3	CURE/used copies	A	
+0064a2db	NONE	3	CURE/used copies	A	
+0064a639	NONE	3	CURE/used copies	C	
+0064a9c8	NONE	1	-/user without an edit	A	
+0064ae80	NONE	3	CURE/used copies	A	
+0064b5c1	NONE	1	CURE/used copies	A	decl:inc:004365b0
+0064be45	NONE	3	CURE/used copies	A	
+0064c869	NONE	3	CURE/used copies	A	
+0064d62f	NONE	3	CURE/used copies	A	
+0064d92a	NONE	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0064db2b	NONE	3	CURE/used copies	C	
+0064dd9a	NONE	3	CURE/used copies	A	decl:inc:00656837 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0064e0da	NONE	1	CURE/used copies	A	decl:inc:004365b0
+0064ed4f	NONE	3	CURE/used copies	A	
+0065574c	NONE	3	CURE/used copies	A	
+00655a52	NONE	1	-/user without an edit	A	??_GCRecordWithWideStringAt10@@QAEPAXI@Z
+006566c3	NONE	3	CURE/used copies	A	
+00656837	NONE	3	CURE/used copies	A	
+006568f2	NONE	1	CURE/used copies	A	
+00656a40	NONE	1	CURE/used copies	C	
+00656d5e	NONE	3	CURE/used copies	A	
+00659800	NONE	3	CURE/used copies	A	decl:inc:004aa6c0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0065a075	NONE	3	CURE/used copies	C	
+0065a28f	NONE	1	CURE/used copies	A	
+0065a686	NONE	1	CURE/used copies	A	
+0065ad37	NONE	1	-/user without an edit	A	??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@H@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@0@H@Z
+0065b854	NONE	3	CURE/used copies	A	decl:inc:0065e133 decl:inc:0065e15d decl:inc:0065e21e decl:inc:004a96f0 decl:inc:0050f380 decl:inc:0050f3f0 b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL pragma:ks
+0065c781	NONE	1	CURE/used copies	A	
+0065f8b2	NONE	1	-	A	??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@H@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@0@H@Z
+0065f9e0	NONE	3	CURE/used copies	A	
+0065fa0a	NONE	3	CURE/used copies	A	
+0065fa34	NONE	3	CURE/used copies	A	
+0065fa5e	NONE	3	CURE/used copies	A	
+0065fa88	NONE	3	CURE/used copies	A	
+0065fab2	NONE	3	CURE/used copies	A	
+0066000a	NONE	3	CURE/used copies	A	
+006600ec	NONE	1	-	A	??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@VHasBuildingAsHomeOrWork@@@std@@YGJU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@0@0VHasBuildingAsHomeOrWork@@@Z
+006604eb	NONE	3	CURE/used copies	A	
+00660787	NONE	3	CURE/used copies	A	
+00660894	NONE	3	CURE/used copies	A	
+0066090a	NONE	3	CURE/used copies	A	
+00660980	NONE	3	CURE/used copies	A	
+006609f6	NONE	3	CURE/used copies	A	
+00660a6c	NONE	3	CURE/used copies	A	
+00660ae2	NONE	3	CURE/used copies	A	decl:inc:00660117
+00660b5d	NONE	3	CURE/used copies	A	decl:inc:00660141
+00660bd8	NONE	3	CURE/used copies	A	decl:inc:0066016b
+00660c53	NONE	3	CURE/used copies	A	decl:inc:00660195
+00660cce	NONE	3	CURE/used copies	A	decl:inc:006601bf
+00660d49	NONE	3	CURE/used copies	A	decl:inc:006601e9
+006610c7	NONE	3	CURE/used copies	A	
+0066a920	NONE	1	-/user without an edit	A	
+0066a9e0	NONE	1	-/user without an edit	A	
+0066ace0	NONE	1	-/user without an edit	A	
+0066b080	NONE	1	-/user without an edit	A	
+0066b120	NONE	1	-/user without an edit	A	
+0066b370	NONE	1	-/user without an edit	A	
+0066bd00	NONE	1	-/user without an edit	A	
+0066bdf0	NONE	1	-/user without an edit	A	
+0066cf00	NONE	3	CURE/used copies	A	
+0066fab0	NONE	1	-/user without an edit	A	
+0066fc90	NONE	1	-/user without an edit	C	
+006753f0	NONE	1	CURE/used copies	A	
+006755a0	NONE	1	CURE/used copies	C	
+00678760	NONE	3	CURE/used copies	A	
+0067c2f0	NONE	1	-/user without an edit	A	??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z
+0067c520	NONE	3	CURE/used copies	A	
+0067c720	NONE	3	CURE/used copies	C	
+0067c7e0	NONE	3	CURE/used copies	A	
+0067c8b0	NONE	3	CURE/used copies	C	
+0067cad0	NONE	3	CURE/used copies	A	
+0067d6b0	NONE	3	CURE/used copies	A	
+00680a40	NONE	1	-/user without an edit	A	?Sort_SElement8_006813a0@@YIXPAUSElement8@@0USCompare@@@Z
+00681440	NONE	1	-/user without an edit	A	?Sort_SElement8_006813a0@@YIXPAUSElement8@@0USCompare@@@Z
+006821e0	NONE	1	-/user without an edit	A	??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAEAAU01@XZ
+00682810	NONE	1	-/user without an edit	A	
+006856c0	NONE	1	-	A	??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Const_traits@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAEAAU01@XZ
+006860f0	NONE	3	CURE/used copies	A	
+00686f10	NONE	1	-/user without an edit	A	
+00686f60	NONE	1	-/user without an edit	A	
+00686fa0	NONE	1	-/user without an edit	A	
+00687fd0	NONE	1	-/user without an edit	A	
+00689df0	NONE	1	-/user without an edit	A	
+00697f80	NONE	1	-/user without an edit	A	
+00699670	NONE	1	-/user without an edit	A	
+00699b00	NONE	1	EMITTER/double constructor	A	
+0069d300	NONE	1	CURE/used copies	A	
+006b1a20	NONE	3	CURE/used copies	A	
+006b1d30	NONE	3	CURE/used copies	A	
+006b6af0	NONE	3	CURE/used copies	A	
+006b6e10	NONE	1	-/user without an edit	A	
+006b7f70	NONE	1	-/user without an edit	A	?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7bb0@@PBU23@0PAU23@ABU__false_type@@@Z
+006b8050	NONE	1	-/user without an edit	A	?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7bb0@@PBU23@0PAU23@ABU__false_type@@@Z
+006bafb0	NONE	3	CURE/used copies	A	
+006bb1e0	NONE	1	-/user without an edit	A	
+006bb790	NONE	1	-/user without an edit	A	
+006bc380	NONE	3	CURE/used copies	A	
+006c0f00	NONE	1	-/user without an edit	A	
+006c14d0	NONE	1	-/user without an edit	A	
+006c3620	NONE	3	CURE/used copies	A	
+006c37d0	NONE	3	CURE/used copies	A	
+006c3e80	NONE	1	CURE/used copies	A	
+006c6990	NONE	1	EMITTER/double constructor	A	
+006c9220	NONE	3	CURE/used copies	A	
+006ca8c0	NONE	3	CURE/used copies	A	
+006cb0d0	NONE	3	CURE/used copies	A	
+006cb390	NONE	3	CURE/used copies	A	
+006cb470	NONE	3	CURE/used copies	A	
+006cd890	NONE	1	-/user without an edit	A	
+006cdd50	NONE	1	-/user without an edit	A	
+006ce670	NONE	1	-/user without an edit	A	
+006d0830	NONE	1	-/user without an edit	A	
+006d1e30	NONE	1	-/user without an edit	C	
+006d75c0	NONE	1	-/user without an edit	C	??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ
+006d86d0	NONE	1	-/user without an edit	A	??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ
+006da140	NONE	1	-	C	??F?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Const_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAU01@XZ
+006dcb20	NONE	3	CURE/used copies	A	
+006dd1c0	NONE	3	CURE/used copies	A	
+006dfe70	NONE	1	-/user without an edit	A	
+006e13e0	NONE	1	-/user without an edit	A	
+006e2940	NONE	1	-/user without an edit	A	
+006e3580	NONE	1	-/user without an edit	A	
+006e94d0	NONE	1	-/user without an edit	A	
+006ebf70	NONE	1	-/user without an edit	A	??$for_each@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@std@@VCGetBestAttackerForProng@?A0x97ac1bd1@@@std@@YI?AVCGetBestAttackerForProng@?A0x97ac1bd1@@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@0@0V12@@Z
+006f1360	NONE	1	-	A	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@ABVCCharString@@@Z
+006f2110	NONE	1	CURE/used copies	A	
+006f3200	NONE	3	CURE/used copies	A	
+006f3340	NONE	3	CURE/used copies	A	
+006f34b0	NONE	1	-	A	??$for_each@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@std@@VCGetBestAttackerForProng@?A0x97ac1bd1@@@std@@YI?AVCGetBestAttackerForProng@?A0x97ac1bd1@@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@0@0V12@@Z
+006f3570	NONE	1	-/user without an edit	A	
+006f37b0	NONE	1	-/user without an edit	A	
+006f50b0	NONE	3	CURE/used copies	A	
+006f9640	NONE	3	CURE/used copies	A	
+006fa3f0	NONE	1	-/user without an edit	A	?Sort_SElement12_006fd380@@YIXPAUSElement12@@0USCompare@@@Z
+006fd3e0	NONE	1	-/user without an edit	A	?Sort_SElement12_006fd380@@YIXPAUSElement12@@0USCompare@@@Z
+006fd440	NONE	1	-/user without an edit	A	?Sort_SElement12_006fd380@@YIXPAUSElement12@@0USCompare@@@Z
+007091a0	NONE	1	-/user without an edit	C	??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV12@0PAV12@ABU__false_type@0@@Z
+0070aa50	NONE	3	CURE/used copies	C	
+0070b1c0	NONE	3	CURE/used copies	A	
+0070b240	NONE	1	CURE/used copies	C	
+0070d940	NONE	1	-/user without an edit	A	
+0070ec30	NONE	1	-/user without an edit	A	?clear@?$_List_base@VCDelayedAnimation@CAnimateThing@@V?$allocator@VCDelayedAnimation@CAnimateThing@@@std@@@std@@QAEXXZ
+00712e40	NONE	1	-/user without an edit	A	
+007167e0	NONE	1	-/user without an edit	A	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@@I_N@Z
+00716b30	NONE	1	-/user without an edit	A	
+00716de0	NONE	1	-/user without an edit	A	
+007196d0	NONE	1	-	A	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@@I_N@Z
+0071edd0	NONE	1	-	A	?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+007204b0	NONE	1	CURE/used copies	A	decl:own:0071f290
+00720960	NONE	1	CURE/used copies	A	
+00720cb0	NONE	1	-/user without an edit	A	?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+007306c0	NONE	1	-/user without an edit	A	
+00730c00	NONE	1	-/user without an edit	A	
+00730dd0	NONE	1	-/user without an edit	A	
+007310c0	NONE	1	-/user without an edit	A	
+00732690	NONE	1	EMITTER/double constructor	A	
+007332d0	NONE	1	-/user without an edit	A	
+007339e0	NONE	1	-/user without an edit	A	
+007345d0	NONE	3	CURE/used copies	A	
+007348c0	NONE	1	-/user without an edit	A	
+00740420	NONE	1	EMITTER/double constructor	A	
+00743fe0	NONE	1	EMITTER/double constructor	A	
+00745120	NONE	3	CURE/used copies	A	
+00746560	NONE	1	-/user without an edit	A	
+00747890	NONE	1	-/user without an edit	A	
+00747c70	NONE	3	CURE/used copies	A	
+0074a5d0	NONE	1	-/user without an edit	A	
+0074d710	NONE	1	-/user without an edit	A	
+0074e140	NONE	1	-/user without an edit	A	
+00750be0	NONE	1	CURE/used copies	C	
+00755d00	NONE	1	-	A	?TransferBinaryIn@?$CPersistTraits@U?$pair@JJ@@@@QAEXPAVCMemoryDataInputStream@@PAU?$pair@JJ@@@Z
+0075ddf0	NONE	1	-/user without an edit	A	
+00762620	NONE	1	-/user without an edit	A	
+00762d80	NONE	1	-/user without an edit	A	
+00762f50	NONE	1	-/user without an edit	A	
+00762fd0	NONE	1	-/user without an edit	A	
+00764970	NONE	1	-/user without an edit	A	
+007677e0	NONE	3	CURE/used copies	A	decl:inc:0076b850
+00768210	NONE	3	CURE/used copies	A	
+0076a700	NONE	3	CURE/used copies	A	
+0076b320	NONE	3	CURE/used copies	C	
+0076b760	NONE	3	CURE/used copies	A	
+0076b950	NONE	3	CURE/used copies	A	
+007735d0	NONE	1	-/user without an edit	A	
+00773790	NONE	1	-/user without an edit	A	
+00774100	NONE	3	CURE/used copies	A	
+00774b40	NONE	3	CURE/used copies	A	decl:inc:00777a90
+00774c60	NONE	3	CURE/used copies	A	decl:inc:00777a90 decl:inc:00777fe0 decl:inc:00485ff3
+00774d20	NONE	3	CURE/used copies	A	decl:inc:00777a90 decl:inc:00777fe0
+00775c60	NONE	3	CURE/used copies	A	
+00777b30	NONE	3	CURE/used copies	A	
+00777ba0	NONE	3	CURE/used copies	A	
+0077b700	NONE	3	CURE/used copies	A	
+0077b860	NONE	1	CURE/used copies	C	
+0077bec0	NONE	1	EMITTER/double constructor	A	
+0077c4d0	NONE	1	EMITTER/double constructor	A	
+0077e820	NONE	3	CURE/used copies	A	
+0077f510	NONE	1	-/user without an edit	A	
+00783f00	NONE	3	CURE/used copies	A	
+007877e0	NONE	1	-/user without an edit	A	
+00788f17	NONE	3	CURE/used copies	A	
+00788f42	NONE	3	CURE/used copies	A	
+007893ae	NONE	3	CURE/used copies	A	
+0078ebf0	NONE	1	-/user without an edit	A	
+007940f0	NONE	1	-/user without an edit	A	
+0079ce80	NONE	1	-/user without an edit	A	
+0079de00	NONE	1	-/user without an edit	A	
+007a0400	NONE	1	-/user without an edit	A	
+007a0490	NONE	1	-/user without an edit	A	
+007a3410	NONE	3	CURE/used copies	A	
+007a37b0	NONE	3	CURE/used copies	A	
+007a3ac0	NONE	3	CURE/used copies	A	
+007a3f30	NONE	3	CURE/used copies	A	
+007a4140	NONE	3	CURE/used copies	A	
+007a6760	NONE	1	EMITTER/double constructor	A	
+007ade60	NONE	3	CURE/used copies	A	
+007aff70	NONE	1	EMITTER/double constructor	C	
+007b7140	NONE	3	CURE/used copies	A	
+007bbb3b	NONE	3	CURE/used copies	A	
+007bbe34	NONE	3	CURE/used copies	A	
+007bc004	NONE	3	CURE/used copies	A	
+007bd845	NONE	3	CURE/used copies	A	
+007bdd77	NONE	3	CURE/used copies	A	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+007be05c	NONE	3	CURE/used copies	A	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+007be3e0	NONE	3	CURE/used copies	A	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+007be4e0	NONE	3	CURE/used copies	A	decl:inc:004a9760 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+007cb8b0	NONE	3	CURE/used copies	A	
+007cdfe0	NONE	2	CURE/used copies	C	decl:inc:004ac940
+007ce730	NONE	4	-/list	C	
+007ceb00	NONE	3	CURE/used copies	C	decl:inc:004ac940
+007d14b0	NONE	3	CURE/used copies	A	
+007d17a0	NONE	3	CURE/used copies	A	
+007d2260	NONE	3	CURE/used copies	A	
+007d24f0	NONE	1	-/user without an edit	A	??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+007dda30	NONE	3	CURE/used copies	A	
+007dfaf0	NONE	1	EMITTER/double constructor	C	
+007e24d0	NONE	1	EMITTER/double constructor	C	
+007e51d0	NONE	1	-/user without an edit	A	
+007e60f0	NONE	1	-/user without an edit	A	
+007e7880	NONE	1	-/user without an edit	A	
+007e9d80	NONE	3	CURE/used copies	A	
+007ea580	NONE	3	CURE/used copies	A	
+007f53b0	NONE	3	CURE/used copies	A	
+007f6200	NONE	1	-/user without an edit	A	
+007f8760	NONE	1	-	C	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@USKillThing@@@std@@YI?AUSKillThing@@PAV?$CIntelligentPointer@VCThing@@@@0U1@@Z
+007f8860	NONE	1	-/user without an edit	C	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@USKillThing@@@std@@YI?AUSKillThing@@PAV?$CIntelligentPointer@VCThing@@@@0U1@@Z
+007f9960	NONE	1	-/user without an edit	A	
+007fecb0	NONE	3	CURE/used copies	A	
+008008b0	NONE	2	CURE/used copies	A	
+00802110	NONE	3	CURE/used copies	A	
+00803540	NONE	1	-/user without an edit	A	
+00804020	NONE	1	-/user without an edit	A	??$for_each@PAVCTargetPoint@NPlayerTargeting@@VCGetBestTargetInDirection@@@std@@YI?AVCGetBestTargetInDirection@@PAVCTargetPoint@NPlayerTargeting@@0V1@@Z
+008076d0	NONE	1	-	A	?CopyBackward_CTargetPoint_008076d0@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00USRandomAccessIteratorTag@@PAJ@Z
+00807b70	NONE	1	-	A	??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00807b70@@PAU123@UCTargetPointIsNotEnemyOfThing@3@@N00807b70@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00UCTargetPointIsNotEnemyOfThing@0@@Z
+008092d0	NONE	1	CURE/used copies	C	
+0080a550	NONE	1	-/user without an edit	A	
+0080d300	NONE	1	-/user without an edit	A	
+0080e2a0	NONE	1	-/user without an edit	A	??$__find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x2393e3d2@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x2393e3d2@@ABUrandom_access_iterator_tag@0@@Z
+0080ec50	NONE	1	-/user without an edit	A	
+00811380	NONE	1	-/user without an edit	A	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@0@U10@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinpu
+00811e20	NONE	1	-	A	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@0@U10@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinput_iterator_tag@0@@Z
+00813640	NONE	3	CURE/used copies	A	
+00814260	NONE	1	-/user without an edit	A	
+00816410	NONE	1	-/user without an edit	A	
+008178e0	NONE	1	-/user without an edit	A	
+00818450	NONE	1	-/user without an edit	A	
+008185b0	NONE	1	-/user without an edit	A	
+0081cd00	NONE	3	CURE/used copies	C	decl:own:0081c990
+0081fb00	NONE	4	-/list	C	
+00821a80	NONE	1	-/user without an edit	A	
+00825270	NONE	1	-	A	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@FableHeap_00825270@@UCKeyPairCompareLess@2@@FableHeap_00825270@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@0@HHU10@UCKeyPairCompareLess@0@@Z
+00825b80	NONE	1	-/user without an edit	A	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@FableHeap_00825270@@UCKeyPairCompareLess@2@@FableHeap_00825270@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00825270@@@FableHeap_00825270@@@0@HHU10@UCKeyPairCompareLess@0@@Z
+00828160	NONE	1	-	A	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@FableHeap_00828160@@UCKeyPairCompareLess@2@@FableHeap_00828160@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@0@HHU10@UCKeyPairCompareLess@0@@Z
+00828dc0	NONE	1	-/user without an edit	A	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@FableHeap_00828160@@UCKeyPairCompareLess@2@@FableHeap_00828160@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@0@HHU10@UCKeyPairCompareLess@0@@Z
+00829760	NONE	3	CURE/used copies	A	
+0082afa0	NONE	1	-/user without an edit	A	?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z
+0082c920	NONE	1	-	A	?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z
+0082cd80	NONE	1	CURE/used copies	C	
+0082f930	NONE	3	CURE/used copies	C	
+00835960	NONE	3	CURE/used copies	A	
+00836810	NONE	1	-/user without an edit	A	
+00836840	NONE	1	-/user without an edit	A	
+00836ad0	NONE	3	CURE/used copies	A	
+00853830	NONE	1	-/user without an edit	A	
+00853ba0	NONE	1	-/user without an edit	A	
+008548b0	NONE	3	CURE/used copies	A	
+00854b90	NONE	3	CURE/used copies	A	
+00859ef0	NONE	1	CURE/used copies	C	
+0085d180	NONE	3	CURE/used copies	C	
+00861e60	NONE	3	CURE/used copies	A	
+00864170	NONE	1	-/user without an edit	A	
+008657e0	NONE	3	CURE/used copies	A	
+0086be40	NONE	3	CURE/used copies	A	
+0086ffc0	NONE	3	CURE/used copies	A	
+008702d0	NONE	1	-	A	?Handle_InitInvalid_008702d0@@YIPAUInvalidHandle@@PAU1@@Z
+00870370	NONE	1	-/user without an edit	A	?Handle_InitInvalid_008702d0@@YIPAUInvalidHandle@@PAU1@@Z
+00872af0	NONE	1	-/user without an edit	A	
+008764e0	NONE	1	-/user without an edit	A	
+0087a7c0	NONE	1	-/user without an edit	A	
+0087aa10	NONE	1	-/user without an edit	A	
+0087aff0	NONE	1	-/user without an edit	A	
+0087bd70	NONE	1	-/user without an edit	A	
+0087d590	NONE	1	-/user without an edit	A	
+00881a40	NONE	3	CURE/used copies	A	
+00884710	NONE	3	CURE/used copies	A	
+00884830	NONE	3	CURE/used copies	A	
+00885ed0	NONE	1	-	A	?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+008884d0	NONE	3	CURE/used copies	A	
+008886e0	NONE	3	CURE/used copies	A	
+00888ee0	NONE	1	-/user without an edit	A	?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+0088b4f0	NONE	3	CURE/used copies	A	
+0088e500	NONE	1	-/user without an edit	A	
+0088f570	NONE	1	-/user without an edit	A	
+0088f620	NONE	1	-/user without an edit	A	
+00891170	NONE	1	-/user without an edit	A	
+0089bdf0	NONE	1	-/user without an edit	A	
+008a09b0	NONE	1	-/user without an edit	A	
+008a0a20	NONE	1	-/user without an edit	A	
+008a7a70	NONE	3	CURE/used copies	A	
+008a8260	NONE	3	CURE/used copies	A	
+008a8f20	NONE	3	CURE/used copies	A	
+008ac060	NONE	3	CURE/used copies	A	
+008ac9d0	NONE	3	CURE/used copies	A	
+008ae420	NONE	3	CURE/used copies	A	
+008aeac0	NONE	3	CURE/used copies	A	
+008b0b60	NONE	1	-/user without an edit	A	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@
+008b3180	NONE	3	CURE/used copies	C	
+008da990	NONE	1	-/user without an edit	A	
+008dd6e0	NONE	1	-/user without an edit	A	
+008df680	NONE	1	-/user without an edit	A	
+008e16a0	NONE	3	CURE/used copies	A	
+008e20f0	NONE	3	CURE/used copies	A	
+008e24f0	NONE	3	CURE/used copies	A	
+008e37c0	NONE	1	EMITTER/double constructor	A	
+008ee790	NONE	1	-/user without an edit	A	?find@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@ABJ@Z
+008ee890	NONE	1	-	A	?find@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@ABJ@Z
+008ef200	NONE	1	-/user without an edit	A	
+008ef400	NONE	1	-/user without an edit	A	
+008f78e0	NONE	1	-/user without an edit	A	
+008faa80	NONE	1	-/user without an edit	A	
+008fac30	NONE	1	-/user without an edit	C	
+008faf70	NONE	1	-/user without an edit	A	
+008fc050	NONE	1	-/user without an edit	A	
+008fcc60	NONE	3	CURE/used copies	A	
+00905d10	NONE	1	-/user without an edit	A	
+0090aa40	NONE	1	-/user without an edit	A	
+0090b160	NONE	1	-/user without an edit	A	
+00919a10	NONE	1	-/user without an edit	A	
+0091a390	NONE	1	-/user without an edit	A	
+0091c9c0	NONE	1	-/user without an edit	A	
+0091e660	NONE	1	-/user without an edit	A	
+009205d0	NONE	3	CURE/used copies	A	
+0092ace0	NONE	1	-/user without an edit	A	
+0092ae70	NONE	1	-/user without an edit	A	
+0092afe0	NONE	1	-/user without an edit	A	
+00931390	NONE	1	-/user without an edit	A	
+0093b1d0	NONE	2	CURE/used copies	A	
+0094b740	NONE	1	-/user without an edit	A	
+009537b0	NONE	1	-/user without an edit	A	
+0095df40	NONE	3	CURE/used copies	A	
+0095e430	NONE	1	-/user without an edit	A	
+0095e470	NONE	1	-/user without an edit	A	
+0095ede0	NONE	1	-/user without an edit	C	
+0097a1b0	NONE	1	-/user without an edit	A	
+00985f40	NONE	1	-/user without an edit	C	
+00990cd0	NONE	3	CURE/used copies	C	
+00990d60	NONE	3	CURE/used copies	C	
+00990dc0	NONE	3	CURE/used copies	C	
+00991030	NONE	3	CURE/used copies	C	
+0099af00	NONE	1	-/user without an edit	C	
+0099af10	NONE	1	-/user without an edit	C	
+0099af20	NONE	1	-/user without an edit	C	
+0099af70	NONE	1	-/user without an edit	C	
+0099bdb0	NONE	1	-/user without an edit	C	
+009a4ec0	NONE	1	-/user without an edit	C	
+009a6ee0	NONE	1	-/user without an edit	C	?FreeSelf_009a6b90@CClass_009a6b90@@QAEXXZ
+009ab870	NONE	3	CURE/used copies	C	
+009abdb0	NONE	1	CURE/used copies	C	
+009ac7c0	NONE	1	EMITTER/double constructor	C	
+009aef60	NONE	1	CURE/used copies	C	
+009af480	NONE	1	CURE/used copies	C	
+009b00d0	NONE	3	CURE/used copies	C	
+009b05f0	NONE	1	-/user without an edit	C	
+009b0ac0	NONE	1	-/user without an edit	C	
+009b54e0	NONE	1	CURE/used copies	C	
+009b6580	NONE	3	CURE/used copies	C	
+009b7930	NONE	3	CURE/used copies	C	
+009bc900	NONE	4	-/list	C	
+009bcef0	NONE	4	-/list	C	
+009be530	NONE	1	-/user without an edit	C	
+009c2800	NONE	3	CURE/used copies	C	
+009c2fd0	NONE	1	EMITTER/double constructor	C	
+009c53a0	NONE	1	EMITTER/double constructor	C	
+009c75a0	NONE	3	CURE/used copies	C	
+009c80f0	NONE	1	-/user without an edit	C	
+009c8340	NONE	1	-/user without an edit	C	
+009cd620	NONE	3	CURE/used copies	C	
+009ce050	NONE	1	CURE/used copies	C	
+009d4ab0	NONE	1	-/user without an edit	C	
+009d4f90	NONE	1	-/user without an edit	C	
+009d5240	NONE	1	-/user without an edit	C	
+009d52d0	NONE	1	-/user without an edit	C	
+009d7f40	NONE	3	CURE/used copies	C	
+009d86b0	NONE	1	-/user without an edit	C	
+009d87f0	NONE	1	-/user without an edit	C	
+009d8cf0	NONE	1	-/user without an edit	C	
+009d9c80	NONE	1	-/user without an edit	C	
+009da9f0	NONE	1	-/user without an edit	C	
+009e16e0	NONE	1	EMITTER/double constructor	C	
+009e1c70	NONE	1	-/user without an edit	C	
+009e24b0	NONE	1	-/user without an edit	C	
+009e3620	NONE	1	-/user without an edit	C	
+009ed190	NONE	2	CURE/used copies	C	
+009ef4d0	NONE	3	CURE/used copies	C	
+009f7890	NONE	3	CURE/used copies	C	
+009fed30	NONE	3	CURE/used copies	C	
+00a038c0	NONE	1	-/user without an edit	C	?_M_insert_overflow@?$vector@PAVCUnprovenElement_00a03780@@V?$allocator@PAVCUnprovenElement_00a03780@@@std@@@std@@IAEXPAPAVCUnprovenElement_00a03780@@ABQAV3@ABU__true_type@2@I_N@Z
+00a0bc90	NONE	1	-/user without an edit	C	@DeleteIfSet_00a0bb40@4
+00a0c450	NONE	1	-/user without an edit	C	
+00a0ef90	NONE	3	CURE/used copies	C	
+00a0fd90	NONE	4	-/list	C	
+00a0fdb0	NONE	4	-/list	C	
+00a10310	NONE	4	-/list	C	
+00a10390	NONE	4	-/list	C	
+00a10560	NONE	4	-/list	C	
+00a13af0	NONE	3	CURE/used copies	C	
+00a2ca70	NONE	3	CURE/used copies	C	
+00a2d3b0	NONE	3	CURE/used copies	C	
+00a3e290	NONE	1	-/user without an edit	C	
+00a3f9c0	NONE	1	-/user without an edit	C	
+00a3f9e0	NONE	1	-/user without an edit	C	
+00a47d10	NONE	1	-/user without an edit	C	
+00a47d80	NONE	1	-/user without an edit	C	
+00a48ba0	NONE	3	CURE/used copies	C	
+00a48f10	NONE	3	CURE/used copies	C	
+00a495f0	NONE	3	CURE/used copies	C	
+00a49f60	NONE	3	CURE/used copies	C	
+00a4a670	NONE	3	CURE/used copies	C	
+00a555a0	NONE	1	EMITTER/double constructor	C	
+00a555c0	NONE	1	EMITTER/double constructor	C	
+00a55f90	NONE	1	-/user without an edit	C	
+00a5fa30	NONE	1	EMITTER/double constructor	C	
+00a628d0	NONE	1	EMITTER/double constructor	C	
+00a6b5b0	NONE	1	EMITTER/double constructor	C	
+00a71910	NONE	3	CURE/used copies	C	
+00a793d0	NONE	3	CURE/used copies	C	
+00a79680	NONE	3	CURE/used copies	C	
+00a7d900	NONE	1	EMITTER/double constructor	C	
+00a84500	NONE	3	CURE/used copies	C	
+00a86e20	NONE	1	-/user without an edit	C	
+00a86ea0	NONE	1	-/user without an edit	C	
+00a8ad40	NONE	4	-/list	C	
+00a8b6c0	NONE	3	CURE/used copies	C	
+00a90900	NONE	3	CURE/used copies	C	decl:inc:005149f0
+00a91640	NONE	3	CURE/used copies	C	decl:inc:00a96a90 decl:inc:00a96b30 decl:inc:00a97040
+00aa65a0	NONE	3	CURE/used copies	C	decl:own:00a96c20
+00aab810	NONE	4	-/list	C	
+00ab5fa0	NONE	1	EMITTER/double constructor	C	
+00abf840	NONE	4	-/list	C	
+00ac2be0	NONE	3	CURE/used copies	C	
+00ac53f0	NONE	4	-/list	C	
+00ac8720	NONE	3	CURE/used copies	C	
+00ac8a60	NONE	3	CURE/used copies	C	
+00ac8c80	NONE	3	CURE/used copies	C	
+00ad28e0	NONE	3	CURE/used copies	C	
+00ad8ed0	NONE	3	CURE/used copies	C	
+00ad9980	NONE	3	CURE/used copies	C	
+00ad9f10	NONE	1	CURE/used copies	C	
+00adce60	NONE	1	CURE/used copies	C	
+00ae3920	NONE	1	CURE/used copies	C	decl:inc:00ae6690
+00aea6f0	NONE	3	CURE/used copies	C	
+00aeaa90	NONE	1	-/user without an edit	C	
+00aeaab0	NONE	1	-/user without an edit	C	
+00aeef40	NONE	1	-/user without an edit	C	
+00af1600	NONE	1	-/user without an edit	C	
+00af1670	NONE	1	-/user without an edit	C	
+00af2010	NONE	3	CURE/used copies	C	
+00afcc30	NONE	1	CURE/used copies	C	decl:inc:00440f00
+00afe6f0	NONE	3	CURE/used copies	C	
+00afe7c0	NONE	3	CURE/used copies	C	
+00b03ca0	NONE	1	CURE/used copies	C	decl:inc:00440f00
+00b0a060	NONE	1	EMITTER/double constructor	C	
+00b0a210	NONE	4	-/list	C	
+00b122c0	NONE	1	-/user without an edit	C	
+00b13530	NONE	1	-/user without an edit	C	
+00b15bd0	NONE	1	-/user without an edit	C	
+00b16410	NONE	1	-/user without an edit	C	
+00b17030	NONE	3	CURE/used copies	C	
+00b1f200	NONE	1	CURE/used copies	C	decl:inc:00440f00
+00b211b0	NONE	1	-/user without an edit	C	
+00b22310	NONE	1	-/user without an edit	C	
+00b22670	NONE	1	-/user without an edit	C	
+00b23ec0	NONE	1	-/user without an edit	C	
+00b23f00	NONE	1	-/user without an edit	C	
+00b24010	NONE	1	-/user without an edit	C	
+00b24020	NONE	1	-/user without an edit	C	
+00b24690	NONE	1	-/user without an edit	C	
+00b25c00	NONE	1	-/user without an edit	C	
+00b26360	NONE	1	-/user without an edit	C	
+00b2f240	NONE	3	CURE/used copies	C	
+00b2f6e0	NONE	1	EMITTER/double constructor	C	
+00b314e0	NONE	1	-/user without an edit	C	
+00b36ec0	NONE	1	EMITTER/double constructor	C	
+00b3ab10	NONE	1	EMITTER/double constructor	C	
+00b3be10	NONE	3	CURE/used copies	C	
+00b3c5d0	NONE	3	CURE/used copies	C	decl:inc:00451583 decl:inc:004649a3 decl:inc:0049b480 decl:inc:0049b5a0
+00b40000	NONE	1	-/user without an edit	C	
+00b41fa0	NONE	1	-/user without an edit	C	
+00b42750	NONE	1	-/user without an edit	C	
+00b4ac10	NONE	1	CURE/used copies	C	
+00b4b720	NONE	4	-/list	C	
+00b54890	NONE	3	CURE/used copies	C	
+00b54e30	NONE	3	CURE/used copies	C	
+00b67140	NONE	4	-/list	C	
+00b73760	NONE	3	CURE/used copies	C	
+00b76bc0	NONE	1	-/user without an edit	C	
+00b7f0f0	NONE	1	-/user without an edit	C	
+00b806a0	NONE	4	-/list	C	
+00b806c0	NONE	1	-/user without an edit	C	
+00b806d0	NONE	1	-/user without an edit	C	
+00b806e0	NONE	1	-/user without an edit	C	
+00b80900	NONE	1	-/user without an edit	C	
+00b80940	NONE	1	-/user without an edit	C	
+00b80f90	NONE	1	-/user without an edit	C	
+00b80fe0	NONE	1	-/user without an edit	C	
+00b81450	NONE	1	-/user without an edit	C	
+00b81820	NONE	1	-/user without an edit	C	
+00b81ad0	NONE	1	-/user without an edit	C	
+00b81d60	NONE	1	-/user without an edit	C	
+00b829d0	NONE	4	-/list	C	
+00b84170	NONE	4	-/list	C	
+00b841e0	NONE	4	-/list	C	
+00b94bf0	NONE	3	CURE/used copies	C	
+00b975e0	NONE	3	CURE/used copies	C	
+00b985d0	NONE	3	CURE/used copies	C	
+00b9de90	NONE	1	-/user without an edit	C	
+00ba7ff0	NONE	4	-/list	C	
+00bac970	NONE	1	EMITTER/double constructor	C	
+00bad2e0	NONE	1	-/user without an edit	C	
+00bb6520	NONE	1	EMITTER/double constructor	C	
+00bb6b50	NONE	1	-/user without an edit	C	
+00bbbbc0	NONE	1	EMITTER/double constructor	C	
+00bc5a20	NONE	4	-/list	C	
+00bc5e90	NONE	1	-/user without an edit	C	??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z
+00bc7a80	NONE	1	EMITTER/double constructor	C	
+00bcb800	NONE	1	-/user without an edit	C	
+00bcbea0	NONE	1	-/user without an edit	C	?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z
+00bcd7c0	NONE	1	-/user without an edit	C	?ReleaseAndFreeBuffer_00bf3160@@YIXPAUCActiveFile@@@Z
+00bcd8a0	NONE	1	-/user without an edit	C	
+00bcd920	NONE	1	-/user without an edit	C	
+00bcfcb0	NONE	1	-/user without an edit	C	
+00bd8dc0	NONE	3	CURE/used copies	C	
+00bd9110	NONE	1	-/user without an edit	C	
+00bd93c0	NONE	4	-/list	C	
+00bdf100	NONE	3	CURE/used copies	C	
+00be7be0	NONE	1	-/user without an edit	C	
+00bec680	NONE	3	CURE/used copies	C	
+00bee660	NONE	3	CURE/used copies	C	
+00bee840	NONE	3	CURE/used copies	C	
+00beee40	NONE	3	CURE/used copies	C	
+00bef2b0	NONE	3	CURE/used copies	C	
+00bef580	NONE	3	CURE/used copies	C	
+00bef640	NONE	3	CURE/used copies	C	
+00bef700	NONE	3	CURE/used copies	C	
+00bef830	NONE	3	CURE/used copies	C	
+00befa20	NONE	3	CURE/used copies	C	
+00bf44a0	NONE	1	-/user without an edit	C	
+00bfd290	NONE	1	-/user without an edit	C	
+00c04f90	NONE	1	-	A	@set_data_type@4
+00c057d0	NONE	1	-/user without an edit	A	@set_data_type@4
+00c088d0	NONE	1	-/user without an edit	A	
+00c08940	NONE	1	-/user without an edit	A	
+00c08a00	NONE	1	-/user without an edit	A	
+00c08a80	NONE	1	-/user without an edit	A	
+00c08ae0	NONE	1	-/user without an edit	A	
+00c08b80	NONE	1	-/user without an edit	A	
+00c08c50	NONE	1	-/user without an edit	A	
+00c08d40	NONE	1	-/user without an edit	A	
+00c09110	NONE	1	-/user without an edit	A	
+00c091f0	NONE	1	-/user without an edit	A	
+00c09270	NONE	1	-/user without an edit	A	
+00c092d0	NONE	1	-/user without an edit	A	
+00c09380	NONE	1	-/user without an edit	A	
+00c094a0	NONE	1	-/user without an edit	A	
+00c09770	NONE	1	-/user without an edit	A	
+00c09780	NONE	1	-/user without an edit	A	
+00c09860	NONE	1	-/user without an edit	A	
+00c09890	NONE	1	-/user without an edit	A	
+00c098b0	NONE	1	-/user without an edit	A	
+00c098c0	NONE	1	-/user without an edit	A	
+00c098d0	NONE	1	-/user without an edit	A	
+00c09920	NONE	1	-/user without an edit	A	
+00c099f0	NONE	1	-/user without an edit	A	
+00c09ad0	NONE	1	-/user without an edit	A	
+00c09b60	NONE	1	-/user without an edit	A	
+00c09b70	NONE	1	-/user without an edit	A	
+00c09db0	NONE	1	-/user without an edit	A	
+00c09f30	NONE	1	-/user without an edit	A	
+00c0a160	NONE	1	-/user without an edit	A	
+00c0a250	NONE	1	-/user without an edit	A	
+00c0a300	NONE	1	-/user without an edit	A	
+00c0a660	NONE	1	-/user without an edit	A	
+00c0aa10	NONE	1	-/user without an edit	A	
+00c0aa40	NONE	1	-/user without an edit	A	
+00c0aad0	NONE	1	-/user without an edit	A	
+00c0ab60	NONE	1	-/user without an edit	A	
+00c0ac00	NONE	1	-/user without an edit	A	
+00c0ac30	NONE	1	-/user without an edit	A	
+00c0af90	NONE	1	-/user without an edit	A	
+00c0b060	NONE	1	-/user without an edit	A	
+00c0b380	NONE	1	-/user without an edit	A	
+00c0b4c0	NONE	1	-/user without an edit	A	
+00c0b510	NONE	1	-/user without an edit	A	
+00c0b8c0	NONE	1	-/user without an edit	A	
+00c0b910	NONE	1	-/user without an edit	A	
+00c0b9f0	NONE	1	-/user without an edit	A	
+00c0ba40	NONE	1	-/user without an edit	A	
+00c0bb70	NONE	1	-/user without an edit	A	
+00c0bc50	NONE	1	-/user without an edit	A	
+00c0bce0	NONE	1	-/user without an edit	A	
+00c0bd60	NONE	1	-/user without an edit	A	
+00c0bda0	NONE	1	-/user without an edit	A	
+00c0be20	NONE	1	-/user without an edit	A	
+00c0bee0	NONE	1	-/user without an edit	A	
+00c0c060	NONE	1	-/user without an edit	A	
+00c0c0c0	NONE	1	-/user without an edit	A	
+00c0c270	NONE	1	-/user without an edit	A	
+00c0c4b0	NONE	1	-/user without an edit	A	
+00c0c630	NONE	1	-/user without an edit	A	
+00c0c970	NONE	1	-/user without an edit	A	
+00c0cb50	NONE	1	-/user without an edit	A	
+00c0ce50	NONE	1	-/user without an edit	A	
+00c0d1b0	NONE	1	-/user without an edit	A	
+00c0d740	NONE	1	-/user without an edit	A	
+00c0d7c0	NONE	1	-/user without an edit	A	
+00c0d970	NONE	1	-/user without an edit	A	
+00c0dab0	NONE	1	-/user without an edit	A	
+00c0dcf0	NONE	1	-/user without an edit	A	
+00c0df50	NONE	1	-/user without an edit	A	
+00c0e0f0	NONE	1	-/user without an edit	A	
+00c0e1f0	NONE	1	-/user without an edit	A	
+00c0e2c0	NONE	1	-/user without an edit	A	
+00c0e310	NONE	1	-/user without an edit	A	
+00c0e440	NONE	1	-/user without an edit	A	
+00c0e580	NONE	1	-/user without an edit	A	
+00c0e590	NONE	1	-/user without an edit	A	
+00c0e600	NONE	1	-/user without an edit	A	
+00c0e980	NONE	1	-/user without an edit	A	
+00c0eb70	NONE	1	-/user without an edit	A	
+00c0ece0	NONE	1	-/user without an edit	A	
+00c0edf0	NONE	1	-/user without an edit	A	
+00c0ef80	NONE	1	-/user without an edit	A	
+00c0ef90	NONE	1	-/user without an edit	A	
+00c0efa0	NONE	1	-/user without an edit	A	
+00c0f000	NONE	1	-/user without an edit	A	
+00c0f010	NONE	1	-/user without an edit	A	
+00c0f030	NONE	1	-/user without an edit	A	
+00c0f040	NONE	1	-/user without an edit	A	
+00c0f050	NONE	1	-/user without an edit	A	
+00c0f060	NONE	1	-/user without an edit	A	
+00c0f4d0	NONE	1	-/user without an edit	A	
+00c0f580	NONE	1	-/user without an edit	A	
+00c0f780	NONE	1	-/user without an edit	A	
+00c0f980	NONE	1	-/user without an edit	A	
+00c0fdf0	NONE	1	-/user without an edit	A	
+00c0fe40	NONE	1	-/user without an edit	A	
+00c0fe90	NONE	1	-/user without an edit	A	
+00c0fee0	NONE	1	-/user without an edit	A	
+00c0ff30	NONE	1	-/user without an edit	A	
+00c0ffe0	NONE	1	-/user without an edit	A	
+00c10320	NONE	1	-/user without an edit	A	
+00c10400	NONE	1	-/user without an edit	A	
+00c104f0	NONE	1	-/user without an edit	A	
+00c10730	NONE	1	-/user without an edit	A	
+00c10740	NONE	1	-/user without an edit	A	
+00c10760	NONE	1	-/user without an edit	A	
+00c10770	NONE	1	-/user without an edit	A	
+00c107a0	NONE	1	-/user without an edit	A	
+00c107d0	NONE	1	-/user without an edit	A	
+00c10a90	NONE	1	-/user without an edit	A	
+00c10b00	NONE	1	-/user without an edit	A	
+00c10b30	NONE	1	-/user without an edit	A	
+00c10ba0	NONE	1	-/user without an edit	A	
+00c10c10	NONE	1	-/user without an edit	A	
+00c10d40	NONE	1	-/user without an edit	A	
+00c10dd0	NONE	1	-/user without an edit	A	
+00c10e50	NONE	1	-/user without an edit	A	
+00c10f40	NONE	1	-/user without an edit	A	
+00c10fe0	NONE	1	-/user without an edit	A	
+00c110a0	NONE	1	-/user without an edit	A	
+00c11120	NONE	1	-/user without an edit	A	
+00c11150	NONE	1	-/user without an edit	A	
+00c11180	NONE	1	-/user without an edit	A	
+00c111c0	NONE	1	-/user without an edit	A	
+00c11200	NONE	1	-/user without an edit	A	
+00c11330	NONE	1	-/user without an edit	A	
+00c113b0	NONE	1	-/user without an edit	A	
+00c11430	NONE	1	-/user without an edit	A	
+00c114b0	NONE	1	-/user without an edit	A	
+00c11520	NONE	1	-/user without an edit	A	
+00c115d0	NONE	1	-/user without an edit	A	
+00c11650	NONE	1	-/user without an edit	A	
+00c11710	NONE	1	-/user without an edit	A	
+00c11780	NONE	1	-/user without an edit	A	
+00c117f0	NONE	1	-/user without an edit	A	
+00c11860	NONE	1	-/user without an edit	A	
+00c118e0	NONE	1	-/user without an edit	A	
+00c11950	NONE	1	-/user without an edit	A	
+00c119d0	NONE	1	-/user without an edit	A	
+00c11ac0	NONE	1	-/user without an edit	A	
+00c11c00	NONE	1	-/user without an edit	A	
+00c11f50	NONE	1	-/user without an edit	A	
+00c120a0	NONE	1	-/user without an edit	A	
+00c12140	NONE	1	-/user without an edit	A	
+00c12270	NONE	1	-/user without an edit	A	
+00c12300	NONE	1	-/user without an edit	A	
+00c123b0	NONE	1	-/user without an edit	C	
+00c12460	NONE	1	-/user without an edit	A	
+00c12520	NONE	1	-/user without an edit	A	
+00c125e0	NONE	1	-/user without an edit	A	
+00c12680	NONE	1	-/user without an edit	A	
+00c12720	NONE	1	-/user without an edit	A	
+00c127c0	NONE	1	-/user without an edit	A	
+00c12880	NONE	1	-/user without an edit	A	
+00c12940	NONE	1	-/user without an edit	A	
+00c12cd0	NONE	1	-/user without an edit	A	
+00c12d50	NONE	1	-/user without an edit	A	
+00c12e50	NONE	1	-/user without an edit	A	
+00c13140	NONE	1	-/user without an edit	A	
+00c131c0	NONE	1	-/user without an edit	A	
+00c13310	NONE	1	-/user without an edit	A	
+00c133d0	NONE	1	-/user without an edit	A	
+00c13470	NONE	1	-/user without an edit	A	
+00c13620	NONE	1	-/user without an edit	A	
+00c13700	NONE	1	-/user without an edit	A	
+00c14770	NONE	1	-/user without an edit	A	
+00c14780	NONE	1	-/user without an edit	A	
+00c147b0	NONE	1	-/user without an edit	A	
+00c147d0	NONE	1	-/user without an edit	A	
+00c14820	NONE	1	-/user without an edit	A	
+00c14860	NONE	1	-/user without an edit	A	
+00c14890	NONE	1	-/user without an edit	A	
+00c148c0	NONE	1	-/user without an edit	A	
+00c14930	NONE	1	-/user without an edit	A	
+00c14970	NONE	1	-/user without an edit	A	
+00c149e0	NONE	1	-/user without an edit	A	
+00c14b20	NONE	1	-/user without an edit	A	
+00c14b50	NONE	1	-/user without an edit	A	
+00c14bc0	NONE	1	-/user without an edit	A	
+00c14ca0	NONE	1	-/user without an edit	A	
+00c14d00	NONE	1	-/user without an edit	A	
+00c14dd0	NONE	1	-/user without an edit	A	
+00c14e40	NONE	1	-/user without an edit	A	
+00c14f90	NONE	1	-/user without an edit	A	
+00c15090	NONE	1	-/user without an edit	A	
+00c15100	NONE	1	-/user without an edit	A	
+00c15130	NONE	1	-/user without an edit	A	
+00c15150	NONE	1	-/user without an edit	A	
+00c15160	NONE	1	-/user without an edit	A	
+00c15170	NONE	1	-/user without an edit	A	
+00c15440	NONE	1	-/user without an edit	A	
+00c154f0	NONE	1	-/user without an edit	A	
+00c15740	NONE	1	-/user without an edit	A	
+00c157f0	NONE	1	-/user without an edit	A	
+00c15900	NONE	1	-/user without an edit	A	
+00c15950	NONE	1	-/user without an edit	A	
+00c159a0	NONE	1	-/user without an edit	A	
+00c15a10	NONE	1	-/user without an edit	A	
+00c15a40	NONE	1	-/user without an edit	A	
+00c15a50	NONE	1	-/user without an edit	A	
+00c15aa0	NONE	1	-/user without an edit	A	
+00c15b00	NONE	1	-/user without an edit	A	
+00c15b90	NONE	1	-/user without an edit	A	
+00c15c00	NONE	1	-/user without an edit	A	
+00c15c70	NONE	1	-/user without an edit	A	
+00c15cd0	NONE	1	-/user without an edit	A	
+00c15d50	NONE	1	-/user without an edit	A	
+00c15e30	NONE	1	-/user without an edit	A	
+00c15ea0	NONE	1	-/user without an edit	A	
+00c15f10	NONE	1	-/user without an edit	A	
+00c15f30	NONE	1	-/user without an edit	A	
+00c15f60	NONE	1	-/user without an edit	A	
+00c15f90	NONE	1	-/user without an edit	A	
+00c15fc0	NONE	1	-/user without an edit	A	
+00c15ff0	NONE	1	-/user without an edit	A	
+00c16020	NONE	1	-/user without an edit	A	
+00c16050	NONE	1	-/user without an edit	A	
+00c16130	NONE	1	-/user without an edit	A	
+00c161a0	NONE	1	-/user without an edit	A	
+00c16310	NONE	1	-/user without an edit	A	
+00c164b0	NONE	1	-/user without an edit	A	
+00c16620	NONE	1	-/user without an edit	A	
+00c16670	NONE	1	-/user without an edit	A	
+00c16680	NONE	1	-/user without an edit	A	
+00c16690	NONE	1	-/user without an edit	A	
+00c166b0	NONE	1	-/user without an edit	A	
+00c166d0	NONE	1	-/user without an edit	A	
+00c169d0	NONE	1	-/user without an edit	A	
+00c16b10	NONE	1	-/user without an edit	A	
+00c16c10	NONE	1	-	A	?HasBankSegments@@YA_NPAVCSegmentFile@@@Z
+00c16d90	NONE	1	-/user without an edit	A	?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z
+00c16f00	NONE	1	-/user without an edit	A	?HasBankSegments@@YA_NPAVCSegmentFile@@@Z
+00c17400	NONE	1	-/user without an edit	C	?RunProcessor@@YGXPAVCScriptHost@@PAUCBankData@@PAVCLoadLog@@PBUSProcessorSettings_00c16ce0@@@Z
+00c174a0	NONE	1	-/user without an edit	A	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
+00c17640	NONE	1	-/user without an edit	A	?LoadBankFile@@YGXPAUCProcessor_00c09110@@PAVCLoadLog@@PBGPAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@@Z
+00c17850	NONE	1	-/user without an edit	A	
+00c17940	NONE	1	-/user without an edit	A	?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c17850@@@@QAEPAVCUnprovenPKObject_00c17850@@XZ
+00c17be0	NONE	1	-/user without an edit	A	
+00c17d90	NONE	1	-/user without an edit	A	
+00c17e60	NONE	1	-/user without an edit	A	
+00c17f30	NONE	1	-/user without an edit	A	
+00c18000	NONE	1	-/user without an edit	A	
+00c180d0	NONE	1	-/user without an edit	A	
+00c181a0	NONE	1	-/user without an edit	A	
+00c18270	NONE	1	-/user without an edit	A	
+00c18340	NONE	1	-/user without an edit	A	
+00c18410	NONE	1	-/user without an edit	A	
+00c184e0	NONE	1	-/user without an edit	A	
+00c185b0	NONE	1	-/user without an edit	A	
+00c186d0	NONE	1	-/user without an edit	A	
+00c187a0	NONE	1	-/user without an edit	A	
+00c18870	NONE	1	-/user without an edit	A	
+00c18e20	NONE	1	-/user without an edit	A	
+00c191b0	NONE	1	-/user without an edit	A	
+00c19250	NONE	1	-/user without an edit	A	
+00c19340	NONE	1	-/user without an edit	A	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z
+00c194f0	NONE	1	-/user without an edit	A	
+00c19610	NONE	1	-	A	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z
+00c19760	NONE	1	-/user without an edit	A	
+00c19850	NONE	1	-/user without an edit	A	
+00c198c0	NONE	1	-/user without an edit	A	
+00c199a0	NONE	1	-/user without an edit	A	
+00c19ad0	NONE	1	-/user without an edit	A	
+00c19b70	NONE	1	-/user without an edit	A	
+00c19c10	NONE	1	-/user without an edit	A	
+00c19cb0	NONE	1	-/user without an edit	A	
+00c19d20	NONE	1	-/user without an edit	A	
+00c19d90	NONE	1	-/user without an edit	A	
+00c19f00	NONE	1	-/user without an edit	A	
+00c19f10	NONE	1	-/user without an edit	A	
+00c19f60	NONE	1	-/user without an edit	A	
+00c19f70	NONE	1	-/user without an edit	A	
+00c19fa0	NONE	1	-/user without an edit	A	
+00c1a230	NONE	1	-/user without an edit	A	
+00c1a370	NONE	1	-/user without an edit	A	
+00c1a510	NONE	1	-/user without an edit	A	
+00c1a870	NONE	1	-/user without an edit	A	
+00c1a9c0	NONE	1	-/user without an edit	A	
+00c1ac40	NONE	1	-/user without an edit	A	
+00c1aec0	NONE	1	-/user without an edit	A	
+00c1b030	NONE	1	-/user without an edit	A	
+00c1b370	NONE	1	-/user without an edit	A	
+00c1b990	NONE	1	-/user without an edit	A	
+00c1bd80	NONE	1	-/user without an edit	A	
+00c1bda0	NONE	1	-/user without an edit	A	
+00c1bed0	NONE	1	-/user without an edit	A	
+00c1c030	NONE	1	-/user without an edit	A	
+00c1c0b0	NONE	1	-/user without an edit	A	
+00c1c110	NONE	1	-/user without an edit	A	
+00c1c280	NONE	1	-/user without an edit	A	
+00c1c460	NONE	1	-/user without an edit	A	
+00c1c620	NONE	1	-/user without an edit	A	
+00c1c6a0	NONE	1	-/user without an edit	A	
+00c1c820	NONE	1	-	A	??1PKCCriticalSection@@QAE@XZ
+00c1d880	NONE	1	-/user without an edit	A	
+00c1d8b0	NONE	1	-/user without an edit	A	
+00c1da30	NONE	1	-/user without an edit	A	
+00c1db60	NONE	1	-/user without an edit	A	
+00c1dd70	NONE	1	-/user without an edit	A	
+00c1de50	NONE	1	-/user without an edit	A	
+00c1df70	NONE	1	-/user without an edit	A	
+00c1e110	NONE	1	-/user without an edit	A	
+00c1e180	NONE	1	-/user without an edit	A	
+00c1e280	NONE	1	-/user without an edit	A	
+00c1e300	NONE	1	-/user without an edit	A	
+00c1e4d0	NONE	1	-/user without an edit	A	
+00c1e500	NONE	1	-/user without an edit	A	
+00c1e570	NONE	1	-/user without an edit	A	
+00c1ed80	NONE	1	-/user without an edit	A	
+00c1ed90	NONE	1	-/user without an edit	A	
+00c1f550	NONE	1	-/user without an edit	A	
+00c1f5a0	NONE	1	-/user without an edit	A	
+00c1f5f0	NONE	1	-/user without an edit	A	
+00c1fa20	NONE	1	-/user without an edit	A	
+00c1fb00	NONE	1	-/user without an edit	A	
+00c1fbe0	NONE	1	-/user without an edit	A	
+00c1fcc0	NONE	1	-/user without an edit	A	
+00c1fd60	NONE	1	-/user without an edit	A	
+00c1fe00	NONE	1	-/user without an edit	A	
+00c1fea0	NONE	1	-/user without an edit	A	
+00c1fef0	NONE	1	-/user without an edit	A	
+00c1ff20	NONE	1	-/user without an edit	A	
+00c1ff90	NONE	1	-/user without an edit	A	
+00c20000	NONE	1	-/user without an edit	A	
+00c200d0	NONE	1	-/user without an edit	A	
+00c20150	NONE	1	-/user without an edit	A	
+00c201d0	NONE	1	-/user without an edit	A	
+00c202f0	NONE	1	-/user without an edit	A	
+00c20cb0	NONE	1	-/user without an edit	A	?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
+00c21a50	NONE	1	-/user without an edit	A	?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
+00c222d0	NONE	1	-/user without an edit	A	
+00c22520	NONE	1	-/user without an edit	A	
+00c227b0	NONE	1	-/user without an edit	A	
+00c227c0	NONE	1	-/user without an edit	A	
+00c227d0	NONE	1	-/user without an edit	A	
+00c227e0	NONE	1	-/user without an edit	A	
+00c227f0	NONE	1	-/user without an edit	A	
+00c22840	NONE	1	-/user without an edit	A	
+00c22920	NONE	1	-/user without an edit	A	
+00c22a40	NONE	1	-/user without an edit	A	
+00c22b40	NONE	1	-/user without an edit	A	
+00c22e80	NONE	1	-/user without an edit	A	
+00c22e90	NONE	1	-/user without an edit	A	
+00c22ea0	NONE	1	-/user without an edit	A	
+00c22eb0	NONE	1	-/user without an edit	A	
+00c22ec0	NONE	1	-/user without an edit	A	
+00c22ed0	NONE	1	-/user without an edit	A	
+00c22ee0	NONE	1	-/user without an edit	A	
+00c22ef0	NONE	1	-/user without an edit	A	
+00c23120	NONE	1	-/user without an edit	A	
+00c23280	NONE	1	-/user without an edit	A	
+00c23370	NONE	1	-/user without an edit	A	
+00c23420	NONE	1	-/user without an edit	A	
+00c239b0	NONE	1	-/user without an edit	A	
+00c23c10	NONE	1	-/user without an edit	A	
+00c23e00	NONE	1	-/user without an edit	A	
+00c24050	NONE	1	-/user without an edit	A	
+00c24310	NONE	1	-/user without an edit	A	
+00c243c0	NONE	1	-/user without an edit	A	
+00c24470	NONE	1	-/user without an edit	A	
+00c24520	NONE	1	-/user without an edit	A	
+00c24680	NONE	1	-/user without an edit	A	
+00c247e0	NONE	1	-/user without an edit	A	
+00c249e0	NONE	1	-/user without an edit	A	
+00c25230	NONE	1	-/user without an edit	A	
+00c25280	NONE	1	-/user without an edit	A	
+00c252d0	NONE	1	-/user without an edit	A	
+00c25320	NONE	1	-/user without an edit	A	
+00c25370	NONE	1	-/user without an edit	A	
+00c253c0	NONE	1	-/user without an edit	A	
+00c25410	NONE	1	-/user without an edit	A	
+00c25460	NONE	1	-/user without an edit	A	
+00c254b0	NONE	1	-/user without an edit	A	
+00c25500	NONE	1	-/user without an edit	A	
+00c25550	NONE	1	-/user without an edit	A	
+00c255a0	NONE	1	-/user without an edit	A	
+00c255f0	NONE	1	-/user without an edit	A	
+00c25a50	NONE	1	-/user without an edit	A	
+00c25b10	NONE	1	-/user without an edit	A	
+00c25c60	NONE	1	-	A	?GetIntMember_00c25c60@T@@QAEHXZ
+00c25ce0	NONE	1	-/user without an edit	A	?GetIntMember_00c25c60@T@@QAEHXZ
+00c25d50	NONE	1	-/user without an edit	A	?GetIntMember_00c25c60@T@@QAEHXZ
+00c25ea0	NONE	1	-/user without an edit	A	
+00c25f00	NONE	1	-/user without an edit	A	
+00c267e0	NONE	1	-/user without an edit	A	
+00c26de0	NONE	1	-/user without an edit	A	
+00c271f0	NONE	1	-/user without an edit	A	
+00c27550	NONE	1	-/user without an edit	A	
+00c275e0	NONE	1	-/user without an edit	A	
+00c27620	NONE	1	-/user without an edit	A	
+00c27670	NONE	1	-/user without an edit	A	
+00c276b0	NONE	1	-/user without an edit	A	
+00c27760	NONE	1	-/user without an edit	A	
+00c27890	NONE	1	-/user without an edit	A	
+00c279a0	NONE	1	-/user without an edit	A	
+00c279e0	NONE	1	-/user without an edit	A	
+00c27a20	NONE	1	-/user without an edit	A	
+00c27a60	NONE	1	-/user without an edit	A	
+00c28050	NONE	1	-	A	?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ
+00c28870	NONE	1	-/user without an edit	A	?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ
+00c295b0	NONE	1	-/user without an edit	A	?_Ucopy@CVector_ulong_00c29480@@QAEPAKPAK00@Z
+00c29b30	NONE	1	-	A	?push_back@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@PKCHandleBasedMemoryPool@@@Z
+00c29fc0	NONE	1	-/user without an edit	A	
+00c2a090	NONE	1	-/user without an edit	A	
+00c2a150	NONE	1	-/user without an edit	A	
+00c2a230	NONE	1	-/user without an edit	A	
+00c2a2d0	NONE	1	-/user without an edit	A	
+00c2a8c0	NONE	1	-/user without an edit	A	
+00c2a9b0	NONE	1	-/user without an edit	A	
+00c2ab40	NONE	1	-/user without an edit	A	
+00c2ab70	NONE	1	-/user without an edit	A	
+00c2aba0	NONE	1	-/user without an edit	A	
+00c2ac20	NONE	1	-/user without an edit	A	
+00c2ac50	NONE	1	-/user without an edit	A	
+00c2ac70	NONE	1	-/user without an edit	A	
+00c2aca0	NONE	1	-/user without an edit	A	
+00c2acb0	NONE	1	-/user without an edit	A	
+00c2acc0	NONE	1	-/user without an edit	A	
+00c2acd0	NONE	1	-/user without an edit	A	
+00c2ace0	NONE	1	-/user without an edit	A	
+00c2acf0	NONE	1	-/user without an edit	A	
+00c2b170	NONE	1	-/user without an edit	A	
+00c2b220	NONE	1	-/user without an edit	A	
+00c2b380	NONE	1	-/user without an edit	A	
+00c2b4e0	NONE	1	-/user without an edit	A	
+00c2b8f0	NONE	1	-/user without an edit	A	
+00c2b940	NONE	1	-/user without an edit	A	
+00c2b990	NONE	1	-/user without an edit	A	
+00c2b9e0	NONE	1	-/user without an edit	A	
+00c2ba30	NONE	1	-/user without an edit	A	
+00c2bcf0	NONE	1	EMITTER/double constructor	A	
+00c2bd40	NONE	1	EMITTER/double constructor	A	
+00c2bd90	NONE	1	-/user without an edit	A	
+00c2be10	NONE	1	-/user without an edit	A	
+00c2bee0	NONE	1	-/user without an edit	A	
+00c2bf10	NONE	1	-/user without an edit	A	
+00c2bf30	NONE	1	-/user without an edit	A	
+00c2bf60	NONE	1	-/user without an edit	A	
+00c2bf90	NONE	1	-/user without an edit	A	
+00c2bfa0	NONE	1	-/user without an edit	A	
+00c2c0c0	NONE	1	-/user without an edit	A	
+00c2c170	NONE	1	-/user without an edit	A	
+00c2c480	NONE	1	-/user without an edit	A	
+00c2c4d0	NONE	1	-/user without an edit	A	
+00c2c520	NONE	1	-/user without an edit	A	
+00c2c590	NONE	1	-/user without an edit	A	
+00c2c600	NONE	1	-/user without an edit	A	
+00c2c700	NONE	1	-/user without an edit	A	
+00c2c710	NONE	1	-/user without an edit	A	
+00c2c750	NONE	1	-/user without an edit	A	
+00c2c7e0	NONE	1	-/user without an edit	A	
+00c2c8f0	NONE	1	-/user without an edit	A	
+00c2c970	NONE	1	-/user without an edit	A	
+00c2c9d0	NONE	1	-/user without an edit	A	
+00c2ca40	NONE	1	-/user without an edit	A	
+00c2cad0	NONE	1	-/user without an edit	A	
+00c2cbd0	NONE	1	-/user without an edit	A	
+00c2cc60	NONE	1	-/user without an edit	A	
+00c2cd40	NONE	1	-/user without an edit	A	
+00c2cd70	NONE	1	-/user without an edit	A	
+00c2cd90	NONE	1	-/user without an edit	A	
+00c2ce60	NONE	1	-/user without an edit	A	
+00c2cf10	NONE	1	-/user without an edit	A	
+00c2cfe0	NONE	1	-/user without an edit	A	
+00c2d030	NONE	1	-/user without an edit	A	
+00c2d520	NONE	1	-/user without an edit	A	
+00c2d5e0	NONE	1	-/user without an edit	C	
+00c2dbe0	NONE	1	-/user without an edit	A	
+00c2dcc0	NONE	1	-/user without an edit	A	
+00c2dde0	NONE	1	-/user without an edit	A	
+00c2e030	NONE	1	-/user without an edit	A	
+00c2e2b0	NONE	1	-/user without an edit	A	
+00c2e960	NONE	1	-/user without an edit	A	??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+00c2ebc0	NONE	1	-/user without an edit	A	
+00c2f070	NONE	1	-/user without an edit	C	
+00c2f190	NONE	1	-/user without an edit	C	
+00c2f2b0	NONE	1	-/user without an edit	C	
+00c2f380	NONE	1	-/user without an edit	A	
+00c2f390	NONE	1	-/user without an edit	A	
+00c2f3a0	NONE	1	-/user without an edit	A	
+00c2f3b0	NONE	1	-/user without an edit	A	
+00c2f3e0	NONE	1	-/user without an edit	A	
+00c2f410	NONE	1	-/user without an edit	A	
+00c2f440	NONE	1	-/user without an edit	A	
+00c2f460	NONE	1	-/user without an edit	A	
+00c2f480	NONE	1	-/user without an edit	A	
+00c2f970	NONE	1	-/user without an edit	A	
+00c2fbc0	NONE	1	-/user without an edit	A	
+00c2fe10	NONE	1	-/user without an edit	A	
+00c302b0	NONE	1	-/user without an edit	A	
+00c30300	NONE	1	-/user without an edit	A	
+00c30350	NONE	1	-/user without an edit	A	
+00c30400	NONE	1	-/user without an edit	A	
+00c30450	NONE	1	-/user without an edit	A	
+00c304a0	NONE	1	-/user without an edit	A	
+00c304f0	NONE	1	-/user without an edit	A	
+00c30550	NONE	1	-/user without an edit	A	
+00c305e0	NONE	1	-/user without an edit	A	
+00c30640	NONE	1	-/user without an edit	A	
+00c306d0	NONE	1	-/user without an edit	A	
+00c30730	NONE	1	-/user without an edit	A	
+00c307e0	NONE	1	-/user without an edit	A	
+00c30840	NONE	1	-/user without an edit	A	
+00c308f0	NONE	1	-/user without an edit	A	
+00c30940	NONE	1	-/user without an edit	A	
+00c30ab0	NONE	1	-/user without an edit	A	
+00c30bd0	NONE	1	-/user without an edit	A	
+00c30dd0	NONE	1	-/user without an edit	A	
+00c30e20	NONE	1	-/user without an edit	A	
+00c312c0	NONE	1	-/user without an edit	A	
+00c31560	NONE	1	-/user without an edit	A	
+00c31710	NONE	1	-/user without an edit	A	
+00c31810	NONE	1	-/user without an edit	A	
+00c319b0	NONE	1	-/user without an edit	A	
+00c31a70	NONE	1	-/user without an edit	A	
+00c31b90	NONE	1	-/user without an edit	A	
+00c31db0	NONE	1	-/user without an edit	A	
+00c31e80	NONE	1	-/user without an edit	A	
+00c31e90	NONE	1	-/user without an edit	A	
+00c31f00	NONE	1	-/user without an edit	A	
+00c32060	NONE	1	-/user without an edit	A	
+00c322e0	NONE	1	-/user without an edit	A	
+00c324f0	NONE	1	-/user without an edit	A	
+00c325f0	NONE	1	-/user without an edit	A	
+00c326d0	NONE	1	-/user without an edit	A	
+00c327b0	NONE	1	-/user without an edit	A	
+00c328b0	NONE	1	-/user without an edit	A	
+00c32950	NONE	1	-/user without an edit	A	
+00c32bf0	NONE	1	-/user without an edit	A	
+00c32cd0	NONE	1	-/user without an edit	A	
+00c33000	NONE	1	-/user without an edit	A	
+00c33040	NONE	1	-/user without an edit	A	
+00c330e0	NONE	1	-/user without an edit	A	
+00c34710	NONE	1	-/user without an edit	A	
+00c34780	NONE	1	-/user without an edit	A	
+00c347b0	NONE	1	-/user without an edit	A	
+00c35510	NONE	1	-/user without an edit	A	
+00c355e0	NONE	1	-/user without an edit	A	
+00c363e0	NONE	1	EMITTER/double constructor	A	
+00c364a0	NONE	1	-/user without an edit	A	
+00c36590	NONE	1	-/user without an edit	A	
+00c36650	NONE	1	-/user without an edit	A	
+00c366d0	NONE	1	-/user without an edit	A	
+00c36700	NONE	1	-/user without an edit	A	
+00c36730	NONE	1	-/user without an edit	A	
+00c36760	NONE	1	-/user without an edit	A	
+00c36790	NONE	1	-/user without an edit	A	
+00c368b0	NONE	1	-/user without an edit	A	
+00c36ab0	NONE	1	-/user without an edit	A	
+00c36b00	NONE	1	-/user without an edit	A	
+00c36e00	NONE	1	EMITTER/double constructor	A	
+00c37130	NONE	1	-/user without an edit	A	
+00c372c0	NONE	1	-/user without an edit	A	
+00c37360	NONE	1	-/user without an edit	A	
+00c37390	NONE	1	-/user without an edit	A	
+00c373d0	NONE	1	-/user without an edit	A	
+00c37400	NONE	1	-/user without an edit	A	
+00c37430	NONE	1	-/user without an edit	A	
+00c37460	NONE	1	-/user without an edit	A	
+00c37470	NONE	1	-/user without an edit	A	
+00c37560	NONE	1	-/user without an edit	A	
+00c37610	NONE	1	-/user without an edit	A	
+00c37720	NONE	1	-/user without an edit	A	
+00c37c90	NONE	1	-/user without an edit	C	
+00c37da0	NONE	1	-/user without an edit	A	
+00c37e80	NONE	1	-/user without an edit	A	
+00c37ec0	NONE	1	-/user without an edit	A	
+00c37ef0	NONE	1	-/user without an edit	A	
+00c37f40	NONE	1	-/user without an edit	A	
+00c38060	NONE	1	-/user without an edit	A	
+00c38260	NONE	1	-/user without an edit	A	
+00c382b0	NONE	1	-/user without an edit	A	
+00c38350	NONE	1	-	C	?M@C00c38350@@QAEXXZ
+00c383a0	NONE	1	-/user without an edit	A	
+00c383b0	NONE	1	-/user without an edit	A	
+00c38410	NONE	1	-/user without an edit	A	
+00c38470	NONE	1	-/user without an edit	A	
+00c38510	NONE	1	-/user without an edit	A	
+00c38600	NONE	1	-/user without an edit	A	
+00c388a0	NONE	1	-/user without an edit	A	
+00c38d60	NONE	1	-/user without an edit	A	
+00c392f0	NONE	1	-/user without an edit	A	
+00c394b0	NONE	1	-/user without an edit	A	
+00c39670	NONE	1	-/user without an edit	A	
+00c39830	NONE	1	-/user without an edit	A	
+00c399f0	NONE	1	-/user without an edit	A	
+00c39d50	NONE	1	-/user without an edit	A	
+00c39e20	NONE	1	-/user without an edit	A	
+00c39f30	NONE	1	-/user without an edit	A	
+00c3a010	NONE	1	-/user without an edit	A	
+00c3a130	NONE	1	-/user without an edit	A	
+00c3a210	NONE	1	-/user without an edit	A	
+00c3a330	NONE	1	-/user without an edit	A	
+00c3a420	NONE	1	-/user without an edit	A	
+00c3a540	NONE	1	-/user without an edit	A	
+00c3a610	NONE	1	-/user without an edit	A	
+00c3a7a0	NONE	1	-	A	?M@C00c3a7a0@@QAEXXZ
+00c3a7d0	NONE	1	-/user without an edit	A	
+00c3a8f0	NONE	1	-/user without an edit	A	
+00c3abf0	NONE	1	-/user without an edit	A	
+00c3ac40	NONE	1	-/user without an edit	A	
+00c3acc0	NONE	1	-/user without an edit	A	
+00c3ade0	NONE	1	-/user without an edit	A	
+00c3aff0	NONE	1	-/user without an edit	A	
+00c3b040	NONE	1	-/user without an edit	A	
+00c3b180	NONE	1	-/user without an edit	A	
+00c3b1d0	NONE	1	-/user without an edit	A	
+00c3b250	NONE	1	-/user without an edit	A	
+00c3b370	NONE	1	-/user without an edit	A	
+00c3b580	NONE	1	-/user without an edit	A	
+00c3b5d0	NONE	1	-/user without an edit	A	
+00c3b6b0	NONE	1	-	A	??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+00c3bf30	NONE	1	-/user without an edit	A	
+00c3c6b0	NONE	1	-/user without an edit	A	
+00c3c720	NONE	1	-/user without an edit	A	
+00c3c750	NONE	1	-/user without an edit	A	
+00c3c7a0	NONE	1	-/user without an edit	A	
+00c3c830	NONE	1	-/user without an edit	A	
+00c3c840	NONE	1	-/user without an edit	A	
+00c3caa0	NONE	1	-/user without an edit	A	
+00c3cb30	NONE	1	-/user without an edit	A	
+00c3cd00	NONE	1	-/user without an edit	A	
+00c3cde0	NONE	1	-/user without an edit	A	
+00c3cea0	NONE	1	-/user without an edit	A	
+00c3cec0	NONE	1	-/user without an edit	A	
+00c3d090	NONE	1	-/user without an edit	A	
+00c3d160	NONE	1	-/user without an edit	A	
+00c3d470	NONE	1	-/user without an edit	A	
+00c3da00	NONE	1	-/user without an edit	A	
+00c3da60	NONE	1	-/user without an edit	A	
+00c3db80	NONE	1	-/user without an edit	A	
+00c3dcd0	NONE	1	-/user without an edit	A	
+00c3dde0	NONE	1	-/user without an edit	A	
+00c3df10	NONE	1	-/user without an edit	A	
+00c3dfd0	NONE	1	-/user without an edit	A	
+00c3e2a0	NONE	1	-/user without an edit	A	
+00c3e3c0	NONE	1	-/user without an edit	A	
+00c3e4c0	NONE	1	-/user without an edit	A	
+00c3e510	NONE	1	-/user without an edit	A	
+00c3ec30	NONE	1	-/user without an edit	A	
+00c3efa0	NONE	1	EMITTER/double constructor	A	
+00c3f490	NONE	1	-/user without an edit	A	
+00c3f630	NONE	1	-/user without an edit	A	
+00c3f9d0	NONE	1	-/user without an edit	A	
+00c40750	NONE	1	-/user without an edit	A	
+00c40800	NONE	1	-/user without an edit	A	
+00c40830	NONE	1	-/user without an edit	A	
+00c40c70	NONE	1	-/user without an edit	A	
+00c40cc0	NONE	1	-/user without an edit	A	
+00c40cf0	NONE	1	-/user without an edit	A	
+00c41fb0	NONE	1	-/user without an edit	A	?AmplitudeToMillibels@@YAJM@Z
+00c44eb0	NONE	1	-/user without an edit	A	
+00c450f0	NONE	1	-/user without an edit	A	
+00c454e0	NONE	1	-/user without an edit	A	
+00c45590	NONE	1	-/user without an edit	A	
+00c456b0	NONE	1	-/user without an edit	A	
+00c45750	NONE	1	-/user without an edit	A	
+00c45940	NONE	1	-/user without an edit	A	
+00c45990	NONE	1	-/user without an edit	A	
+00c467d0	NONE	1	-/user without an edit	A	
+00c46d30	NONE	1	-/user without an edit	A	
+00c475e0	NONE	1	-/user without an edit	A	
+00c475f0	NONE	1	-/user without an edit	A	
+00c47b90	NONE	1	-/user without an edit	A	
+00c47c40	NONE	1	-/user without an edit	A	
+00c47d60	NONE	1	-/user without an edit	A	
+00c47e00	NONE	1	-/user without an edit	A	
+00c485e0	NONE	1	-/user without an edit	A	
+00c48640	NONE	1	-/user without an edit	A	
+00c48860	NONE	1	-/user without an edit	A	
+00c48e00	NONE	1	-/user without an edit	A	
+00c49010	NONE	1	-/user without an edit	A	
+00c491e0	NONE	1	-/user without an edit	A	
+00c49420	NONE	1	-/user without an edit	A	
+00c49470	NONE	1	-/user without an edit	A	
+00c49650	NONE	1	-/user without an edit	A	
+00c49820	NONE	1	-/user without an edit	A	
+00c49e30	NONE	1	-/user without an edit	A	
+00c49f10	NONE	1	-/user without an edit	A	
+00c49ff0	NONE	1	-/user without an edit	A	
+00c4a1a0	NONE	1	-/user without an edit	A	
+00c4a3b0	NONE	1	-/user without an edit	A	
+00c4aa40	NONE	1	-/user without an edit	A	
+00c4ab90	NONE	1	-/user without an edit	A	
+00c4ac70	NONE	1	-/user without an edit	A	
+00c4aeb0	NONE	1	-/user without an edit	A	
+00c4b060	NONE	1	-/user without an edit	A	
+00c4b160	NONE	1	-/user without an edit	A	
+00c4b640	NONE	1	-/user without an edit	A	
+00c4b890	NONE	1	-/user without an edit	A	
+00c4bb20	NONE	1	-/user without an edit	A	
+00c4bc80	NONE	1	-/user without an edit	A	
+00c4beb0	NONE	1	-/user without an edit	A	?HoverHornetQueen_GetNextCirclePoint_h@@YIJPAUCAIStateGroup_HoverHornetQueen@@H@Z
+00c4bf80	NONE	1	-	A	?HoverHornetQueen_GetNextCirclePoint_h@@YIJPAUCAIStateGroup_HoverHornetQueen@@H@Z
+00c4c080	NONE	1	-/user without an edit	A	
+00c4c1d0	NONE	1	-/user without an edit	A	
+00c4c370	NONE	1	-/user without an edit	A	
+00c4c440	NONE	1	-/user without an edit	A	
+00c4c6c0	NONE	1	-/user without an edit	A	
+00c4cc90	NONE	1	-/user without an edit	A	
+00c4cd80	NONE	1	-/user without an edit	A	
+00c4cf40	NONE	1	-/user without an edit	A	
+00c4d1f0	NONE	1	-/user without an edit	A	
+00c4d340	NONE	1	-/user without an edit	A	
+00c4d9b0	NONE	1	-/user without an edit	A	
+00c4dc40	NONE	1	-/user without an edit	A	
+00c4de00	NONE	1	-/user without an edit	A	
+00c4f220	NONE	1	-/user without an edit	A	
+00c52e40	NONE	1	-/user without an edit	A	
+00c54c10	NONE	1	-/user without an edit	A	
+00c54ea0	NONE	1	-/user without an edit	A	
+00c54f30	NONE	1	-/user without an edit	A	
+00c55130	NONE	1	-/user without an edit	A	
+00c55270	NONE	1	-/user without an edit	A	
+00c557f0	NONE	1	-/user without an edit	A	
+00c56370	NONE	1	-/user without an edit	A	
+00c56a40	NONE	1	-/user without an edit	A	
+00c56e60	NONE	1	-/user without an edit	A	
+00c56ec0	NONE	1	-/user without an edit	A	
+00c57310	NONE	1	-/user without an edit	A	
+00c57780	NONE	1	-/user without an edit	A	
+00c577b0	NONE	1	-/user without an edit	A	
+00c57800	NONE	1	-/user without an edit	A	
+00c579c0	NONE	1	-/user without an edit	A	
+00c57af0	NONE	1	-/user without an edit	A	
+00c57b60	NONE	1	-/user without an edit	A	
+00c57c90	NONE	1	-/user without an edit	A	
+00c57d80	NONE	1	-/user without an edit	A	
+00c57ef0	NONE	1	-/user without an edit	A	
+00c592c0	NONE	1	-/user without an edit	A	
+00c59570	NONE	1	-/user without an edit	A	
+00c595a0	NONE	1	-/user without an edit	A	
+00c59960	NONE	1	-/user without an edit	A	
+00c599c0	NONE	1	-/user without an edit	A	
+00c5acb0	NONE	1	-/user without an edit	A	
+00c5b0f0	NONE	1	-/user without an edit	A	
+00c5b7c0	NONE	1	-/user without an edit	A	
+00c5c360	NONE	1	-/user without an edit	A	
+00c5c800	NONE	1	-/user without an edit	A	
+00c5c880	NONE	1	-/user without an edit	A	
+00c5d1f0	NONE	1	-	A	?ScaleAccumulate16Ramp@Row00c5d1f0@@YAXPBFKPAJFF@Z
+00c5d530	NONE	1	-/user without an edit	A	?ScaleAccumulate16Ramp@Row00c5d1f0@@YAXPBFKPAJFF@Z
+00c5d550	NONE	1	-/user without an edit	A	
+00c5d570	NONE	1	-/user without an edit	A	
+00c5d5b0	NONE	1	-/user without an edit	A	
+00c5d750	NONE	1	-/user without an edit	A	
+00c5dfd0	NONE	1	-/user without an edit	A	
+00c5e0c0	NONE	1	-/user without an edit	A	
+00c5e650	NONE	1	-/user without an edit	A	
+00c5ead0	NONE	1	-/user without an edit	A	
+00c5ebd0	NONE	1	-/user without an edit	A	
+00c5ec00	NONE	1	-/user without an edit	A	
+00c5ec50	NONE	1	-/user without an edit	A	
+00c5eca0	NONE	1	-/user without an edit	A	
+00c5ed90	NONE	1	-/user without an edit	A	
+00c5eec0	NONE	1	-/user without an edit	A	
+00c5eef0	NONE	1	-/user without an edit	A	
+00c60930	NONE	1	-/user without an edit	A	
+00c60a20	NONE	1	-/user without an edit	A	
+00c60b90	NONE	1	-/user without an edit	A	
+00c61bd0	NONE	1	-	A	??1CPKArray@@QAE@XZ
+00c62a50	NONE	1	-/user without an edit	A	
+00c62c70	NONE	1	-/user without an edit	A	
+00c62e60	NONE	1	-/user without an edit	A	
+00c6ac20	NONE	1	-/user without an edit	A	
+00c6ac50	NONE	1	-/user without an edit	A	
+00c6b260	NONE	1	-/user without an edit	A	
+00c6b3a0	NONE	1	-/user without an edit	A	
+00c6b490	NONE	1	-/user without an edit	A	
+00c6b5d0	NONE	1	-/user without an edit	A	
+00c6bdc0	NONE	1	-/user without an edit	A	
+00c6cc60	NONE	1	-/user without an edit	A	
+00c6cf40	NONE	1	-/user without an edit	A	
+00c6d150	NONE	1	-/user without an edit	A	
+00c6d630	NONE	1	-/user without an edit	A	
+00c6dba0	NONE	1	-/user without an edit	A	
+00c6dea0	NONE	1	-/user without an edit	A	
+00c6e050	NONE	1	-/user without an edit	A	
+00c6e410	NONE	1	-/user without an edit	A	
+00c6e630	NONE	1	-/user without an edit	A	
+00c6e6a0	NONE	1	-/user without an edit	A	
+00c6e8f0	NONE	1	-/user without an edit	A	
+00c6eef0	NONE	1	-/user without an edit	A	
+00c6f3e0	NONE	1	-/user without an edit	A	
+00c6f990	NONE	1	-/user without an edit	A	
+00c6fe10	NONE	1	-/user without an edit	A	
+00c70390	NONE	1	-/user without an edit	A	
+00c708a0	NONE	1	-/user without an edit	A	
+00c70d60	NONE	1	-/user without an edit	A	
+00c71270	NONE	1	-/user without an edit	A	
+00c71820	NONE	1	-/user without an edit	A	
+00c71870	NONE	1	-/user without an edit	A	
+00c71cf0	NONE	1	-/user without an edit	A	
+00c71e10	NONE	1	-/user without an edit	A	
+00c71e90	NONE	1	-/user without an edit	A	
+00c72620	NONE	1	-/user without an edit	A	
+00c727b0	NONE	1	-/user without an edit	A	
+00c72800	NONE	1	-/user without an edit	A	
+00c72930	NONE	1	-/user without an edit	A	
+00c72a40	NONE	1	-/user without an edit	A	
+00c72c40	NONE	1	-/user without an edit	A	
+00c72d00	NONE	1	-/user without an edit	A	
+00c73050	NONE	1	-/user without an edit	A	
+00c733d0	NONE	1	-/user without an edit	A	
+00c73a00	NONE	1	-	A	?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ
+00c73af0	NONE	1	-/user without an edit	A	?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ
+00c73d90	NONE	1	-/user without an edit	A	
+00c73e60	NONE	1	-/user without an edit	A	
+00c73e70	NONE	1	-/user without an edit	A	
+00c74360	NONE	1	-/user without an edit	A	
+00c880a0	NONE	1	-/user without an edit	A	
+00c885c0	NONE	1	-/user without an edit	A	
+00c8d9d0	NONE	1	-	A	@_packetout@12
+00c8db10	NONE	1	-/user without an edit	A	@_packetout@12
+00c8db20	NONE	1	-/user without an edit	A	@_packetout@12
+00c8db80	NONE	1	-	A	__v_writestring
+00c8dbb0	NONE	1	-	A	__v_readstring
+00c8e120	NONE	1	-	A	__vorbis_unpack_info
+00c8e580	NONE	1	-/user without an edit	A	__v_readstring
+00c8e880	NONE	1	-/user without an edit	A	__v_writestring
+00c918c0	NONE	1	-	A	_min_curve
+00c91980	NONE	1	-	A	_max_curve
+00c91ab0	NONE	1	-/user without an edit	A	_min_curve
+00c93b30	NONE	1	-/user without an edit	A	
+00c942b0	NONE	1	-/user without an edit	A	
+00c954f0	NONE	1	-	A	_bitreverse
+00c95580	NONE	1	-/user without an edit	A	_bitreverse
+00c9cb60	NONE	1	-	A	?Math_ComputeByteChunkCount@@YIHH@Z
+00c9cff0	NONE	1	-/user without an edit	A	?Math_ComputeByteChunkCount@@YIHH@Z
+00c9ec40	NONE	1	-/user without an edit	A	@ilog2@4
+00c9ed80	NONE	1	-/user without an edit	A	@ilog2@4
+00ca1e00	NONE	1	-	A	_render_point@20
+00ca2010	NONE	1	-	A	_render_line0@20
+00ca2bb0	NONE	1	-/user without an edit	A	_render_point@20
+00ca3150	NONE	1	-/user without an edit	A	_render_point@20
+00ca39c0	NONE	1	-/user without an edit	A	@floor0_map_lazy_init@12
+00ca3a40	NONE	1	-	A	_cheby
+00ca4160	NONE	1	-/user without an edit	A	_cheby
+00ca62d0	NONE	1	EMITTER/double constructor	A	
+00cab120	NONE	1	-/user without an edit	A	
+00cab6d0	NONE	1	-/user without an edit	A	
+00cac170	NONE	1	-/user without an edit	A	
+00cb2230	NONE	1	-/user without an edit	A	
+00cb25f0	NONE	1	-/user without an edit	A	
+00cb26b0	NONE	1	-/user without an edit	A	
+00cb2710	NONE	1	-/user without an edit	A	
+00cb2820	NONE	1	-	A	?DrawCaret@@YAXKKK@Z
+00cb2d90	NONE	1	-	A	?SetSupportLevel@@YAXK@Z
+00cb2f80	NONE	1	-/user without an edit	A	
+00cb3570	NONE	1	-/user without an edit	A	
+00cb37a0	NONE	1	-/user without an edit	A	
+00cb38e0	NONE	1	-/user without an edit	A	?DrawCaret@@YAXKKK@Z
+00cb4340	NONE	1	-/user without an edit	A	
+00cb5180	NONE	1	-/user without an edit	A	
+00cb66e0	NONE	3	CURE/used copies	A	
+00cb7d60	NONE	1	-/user without an edit	A	
+00cb8170	NONE	3	CURE/used copies	A	
+00cb8440	NONE	1	CURE/used copies	A	
+00cb93e0	NONE	1	-	A	??$_Push_heap@PAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@N00cb93e0@@HU12@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@2@@N00cb93e0@@YIXPAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@HHU10@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@@Z
+00cb9fa0	NONE	1	-/user without an edit	A	??$_Push_heap@PAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@N00cb93e0@@HU12@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@2@@N00cb93e0@@YIXPAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@HHU10@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@@Z
+00cbf6dc	NONE	1	CURE/used copies	A	
+00cbfb7d	NONE	1	CURE/used copies	C	decl:inc:00cd3d2e decl:inc:00cd36df decl:inc:00cd3228 decl:inc:00cd3dcd
+00cd2f60	NONE	3	CURE/used copies	C	
+00cd3228	NONE	3	CURE/used copies	C	decl:inc:007e70e0 decl:inc:008aa8e0 decl:inc:008ab1e0
+00cd3282	NONE	3	CURE/used copies	C	
+00cd34c5	NONE	3	CURE/used copies	C	
+00cd378d	NONE	1	CURE/used copies	C	
+00cd38fc	NONE	3	CURE/used copies	C	
+00cd3ab6	NONE	3	CURE/used copies	C	
+00cd3d2e	NONE	3	CURE/used copies	C	
+00cd3f50	NONE	3	CURE/used copies	C	
+00cdbdc0	NONE	1	CURE/used copies	C	
+00cdbf10	NONE	1	-/user without an edit	C	?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
+00cdd0a0	NONE	3	CURE/used copies	C	
+00ce0600	NONE	3	CURE/used copies	C	
+00d04ae0	NONE	3	CURE/used copies	C	
+00d0b3e0	NONE	3	CURE/used copies	C	
+00d11930	NONE	3	CURE/used copies	C	decl:inc
+00d154e0	NONE	4	-/list	C	
+00d15a20	NONE	4	-/list	C	
+00d16090	NONE	4	-/list	C	
+00d16180	NONE	4	-/list	C	
+00d16270	NONE	4	-/list	C	
+00d16360	NONE	4	-/list	C	
+00d16440	NONE	4	-/list	C	
+00d1f610	NONE	3	CURE/used copies	C	
+00d2f640	NONE	1	EMITTER/double constructor	C	
+00d32630	NONE	3	CURE/used copies	C	
+00d347b0	NONE	3	CURE/used copies	C	decl:inc:008adf10 decl:inc:00cd3ccb
+00d3d150	NONE	3	CURE/used copies	C	
+00d3e2e0	NONE	3	CURE/used copies	C	
+00d45060	NONE	1	CURE/used copies	C	decl:inc
+00d49d50	NONE	3	CURE/used copies	C	
+00d4dea0	NONE	3	CURE/used copies	C	decl:inc
+00d50c60	NONE	1	CURE/used copies	C	
+00d56790	NONE	3	CURE/used copies	C	
+00d58490	NONE	3	CURE/used copies	C	decl:inc
+00d5ae70	NONE	3	CURE/used copies	C	decl:inc
+00d5e0c0	NONE	3	CURE/used copies	C	decl:inc
+00d62480	NONE	3	CURE/used copies	C	
+00d643a0	NONE	3	CURE/used copies	C	
+00d67270	NONE	3	CURE/used copies	C	
+00d69450	NONE	1	EMITTER/double constructor	C	
+00d6d670	NONE	3	CURE/used copies	C	text:004ab130 decl:inc
+00d6ed40	NONE	1	EMITTER/double constructor	C	
+00d6ef20	NONE	3	CURE/used copies	C	
+00d706e0	NONE	3	CURE/used copies	C	text:004ab130
+00d71b30	NONE	2	CURE/used copies	C	
+00d77690	NONE	3	CURE/used copies	C	text:004ab130 decl:inc
+00d7b510	NONE	3	CURE/used copies	C	
+00d80c30	NONE	1	CURE/used copies	C	
+00d80e10	NONE	1	CURE/used copies	C	
+00d82640	NONE	3	CURE/used copies	C	
+00d886b0	NONE	3	CURE/used copies	C	
+00d8abf0	NONE	3	CURE/used copies	C	decl:inc
+00d8bcd0	NONE	3	CURE/used copies	C	decl:inc
+00d92940	NONE	3	CURE/used copies	C	decl:inc
+00d973d0	NONE	3	CURE/used copies	C	decl:inc
+00d9f270	NONE	3	CURE/used copies	C	
+00da4e30	NONE	2	CURE/used copies	C	
+00da5490	NONE	3	CURE/used copies	C	
+00da8480	NONE	3	CURE/used copies	C	
+00db5330	NONE	3	CURE/used copies	C	
+00db6c60	NONE	3	CURE/used copies	C	
+00db97a0	NONE	3	CURE/used copies	C	decl:inc
+00dbb310	NONE	3	CURE/used copies	C	decl:inc
+00dc4d70	NONE	3	CURE/used copies	C	
+00dc5f80	NONE	3	CURE/used copies	C	
+00dc8030	NONE	3	CURE/used copies	C	
+00dc93f0	NONE	3	CURE/used copies	C	
+00dcdc50	NONE	3	CURE/used copies	C	
+00dce230	NONE	3	CURE/used copies	C	text:004ab130
+00dd03d0	NONE	3	CURE/used copies	C	
+00dd1af0	NONE	1	CURE/used copies	C	
+00dd4ad0	NONE	3	CURE/used copies	C	
+00dd6a60	NONE	3	CURE/used copies	C	
+00dde940	NONE	3	CURE/used copies	C	
+00ddf090	NONE	3	CURE/used copies	C	decl:inc
+00de2610	NONE	3	CURE/used copies	C	
+00de3f90	NONE	3	CURE/used copies	C	
+00de4cb0	NONE	3	CURE/used copies	C	
+00de6c20	NONE	3	CURE/used copies	C	
+00de8370	NONE	3	CURE/used copies	C	
+00de9690	NONE	3	CURE/used copies	C	
+00dea3f0	NONE	3	CURE/used copies	C	
+00dec7f0	NONE	3	CURE/used copies	C	
+00dee2e0	NONE	3	CURE/used copies	C	
+00df10b0	NONE	3	CURE/used copies	C	
+00df6010	NONE	3	CURE/used copies	C	
+00df80b0	NONE	1	CURE/used copies	C	
+00e052d0	NONE	3	CURE/used copies	C	
+00e06440	NONE	3	CURE/used copies	C	
+00e07640	NONE	3	CURE/used copies	C	decl:inc:00cd344a
+00e0e700	NONE	3	CURE/used copies	C	
+00e17840	NONE	3	CURE/used copies	C	
+00e19d80	NONE	3	CURE/used copies	C	decl:inc
+00e1f780	NONE	3	CURE/used copies	C	
+00e2a320	NONE	1	CURE/used copies	C	
+00e2ab60	NONE	3	CURE/used copies	C	
+00e2c100	NONE	3	CURE/used copies	C	
+00e2ea60	NONE	3	CURE/used copies	C	
+00e322f0	NONE	3	CURE/used copies	C	
+00e374c0	NONE	3	CURE/used copies	C	
+00e3bb70	NONE	3	CURE/used copies	C	
+00e3eb10	NONE	3	CURE/used copies	C	
+00e40e80	NONE	3	CURE/used copies	C	
+00e44ea0	NONE	3	CURE/used copies	C	
+00e50fd0	NONE	3	CURE/used copies	C	
+00e54200	NONE	3	CURE/used copies	C	
+00e54290	NONE	3	CURE/used copies	C	
+00e54e90	NONE	3	CURE/used copies	C	
+00e55ce0	NONE	1	-/user without an edit	C	
+00e57aa0	NONE	1	EMITTER/double constructor	C	
+00e58d40	NONE	3	CURE/used copies	C	
+00e5b3b0	NONE	3	CURE/used copies	C	
+00e5fd40	NONE	3	CURE/used copies	C	
+00e62760	NONE	1	EMITTER/double constructor	C	
+00e64fb0	NONE	3	CURE/used copies	C	decl:inc
+00e68e90	NONE	1	EMITTER/double constructor	C	
+00e6b3a0	NONE	3	CURE/used copies	C	
+00e6da80	NONE	3	CURE/used copies	C	
+00e6fc40	NONE	3	CURE/used copies	C	
+00e72630	NONE	3	CURE/used copies	C	
+00e755f0	NONE	3	CURE/used copies	C	
+00e776f0	NONE	3	CURE/used copies	C	
+00e78630	NONE	3	CURE/used copies	C	
+00e799f0	NONE	3	CURE/used copies	C	
+00e7c830	NONE	3	CURE/used copies	C	
+00e7e020	NONE	3	CURE/used copies	C	
+00e801a0	NONE	3	CURE/used copies	C	
+00e81f60	NONE	3	CURE/used copies	C	
+00e87030	NONE	3	CURE/used copies	C	decl:inc
+00e8d240	NONE	3	CURE/used copies	C	
+00e90be0	NONE	3	CURE/used copies	C	decl:inc
+00e96e10	NONE	1	EMITTER/double constructor	C	
+00e97070	NONE	3	CURE/used copies	C	
+00e9cfd0	NONE	3	CURE/used copies	C	text:004ab130
+00e9d800	NONE	3	CURE/used copies	C	
+00e9e0b0	NONE	3	CURE/used copies	C	
+00ea36b0	NONE	3	CURE/used copies	C	
+00ea8f40	NONE	3	CURE/used copies	C	
+00eaafe0	NONE	3	CURE/used copies	C	
+00eabb30	NONE	3	CURE/used copies	C	
+00eac5b0	NONE	3	CURE/used copies	C	
+00eacf00	NONE	3	CURE/used copies	C	
+00eadbb0	NONE	3	CURE/used copies	C	
+00eaf1e0	NONE	3	CURE/used copies	C	
+00eaf810	NONE	3	CURE/used copies	C	
+00eb2900	NONE	3	CURE/used copies	C	
+00eb2dc0	NONE	3	CURE/used copies	C	
+00eb3280	NONE	3	CURE/used copies	C	
+00eb40c0	NONE	3	CURE/used copies	C	
+00eb4760	NONE	3	CURE/used copies	C	
+00eb5750	NONE	3	CURE/used copies	C	
+00eb5d50	NONE	3	CURE/used copies	C	
+00eb8900	NONE	3	CURE/used copies	C	
+00eb9980	NONE	3	CURE/used copies	C	decl:inc
+00ebcf70	NONE	3	CURE/used copies	C	
+00ece7f0	NONE	3	CURE/used copies	C	
+00ed17d0	NONE	3	CURE/used copies	C	
+00ed4aa0	NONE	3	CURE/used copies	C	
+00ed5830	NONE	3	CURE/used copies	C	text:004ab130 decl:inc
+00ed5f50	NONE	3	CURE/used copies	C	decl:inc:00cd344a
+00ed75c0	NONE	3	CURE/used copies	C	
+00ed8680	NONE	3	CURE/used copies	C	
+00edd000	NONE	3	CURE/used copies	C	
+00edd170	NONE	3	CURE/used copies	C	
+00edeba0	NONE	3	CURE/used copies	C	
+00edf3a0	NONE	1	CURE/used copies	C	
+00edfa00	NONE	1	CURE/used copies	C	
+00ee1e40	NONE	1	CURE/used copies	C	
+00ee8100	NONE	3	CURE/used copies	C	
+00ee8390	NONE	3	CURE/used copies	C	
+00ef5bc0	NONE	3	CURE/used copies	C	
+00ef5c40	NONE	3	CURE/used copies	C	
+00ef6d50	NONE	3	CURE/used copies	C	
+00ef6d90	NONE	3	CURE/used copies	C	
+00ef6de0	NONE	3	CURE/used copies	C	
+00ef6ea0	NONE	3	CURE/used copies	C	
+00ef6ec0	NONE	3	CURE/used copies	C	
+00ef6f00	NONE	3	CURE/used copies	C	
+00ef6fa0	NONE	3	CURE/used copies	C	
+00ef7020	NONE	3	CURE/used copies	C	
+00ef70b0	NONE	3	CURE/used copies	C	
+00ef7100	NONE	3	CURE/used copies	C	
+00ef7160	NONE	3	CURE/used copies	C	
+00efa4f0	NONE	3	CURE/used copies	C	
+00efdc40	NONE	3	CURE/used copies	C	
+00f051d0	NONE	1	CURE/used copies	C	
+00f0a960	NONE	3	CURE/used copies	C	
+00f0fb70	NONE	3	CURE/used copies	C	decl:inc
+00f170c0	NONE	3	CURE/used copies	C	
+00f25f50	NONE	1	EMITTER/double constructor	C	
+00f29530	NONE	1	EMITTER/double constructor	C	
+00f29da0	NONE	1	EMITTER/double constructor	C	
+00f29dc0	NONE	1	EMITTER/double constructor	C	
+00f2a250	NONE	1	EMITTER/double constructor	C	
+00f2d6e0	NONE	1	CURE/used copies	C	decl:inc:00f349b0 decl:inc:0043336a
+00f3bdd0	NONE	3	CURE/used copies	C	
+00f3d320	NONE	3	CURE/used copies	C	
+00f3e6b0	NONE	3	CURE/used copies	C	
+00f3f960	NONE	3	CURE/used copies	C	
+01210b86	NONE	1	-/user without an edit	A	??1CVtable_012b1c98@@QAE@XZ
+01210b9c	NONE	1	-/user without an edit	A	
+01210bb6	NONE	1	-/user without an edit	A	
+01210bbe	NONE	1	-/user without an edit	A	??1CVtable_012b1c98@@QAE@XZ
+01210ce0	NONE	1	-/user without an edit	A	
+01210da0	NONE	1	-/user without an edit	A	
+0121106d	NONE	1	-/user without an edit	A	??1CVtable_012b2240@@UAE@XZ
+012110af	NONE	1	-/user without an edit	A	??1CVtable_012b2560@@QAE@XZ
+012110ba	NONE	1	-/user without an edit	A	??1CVtable_012b2350@@QAE@XZ
+012110c5	NONE	1	-/user without an edit	A	??1CVtable_012b23a0@@QAE@XZ
+012110d0	NONE	1	-/user without an edit	A	??1CVtable_012b23f0@@QAE@XZ
+012110db	NONE	1	-/user without an edit	A	
+012110e3	NONE	1	-/user without an edit	A	
+012110eb	NONE	1	-/user without an edit	A	
+012110f3	NONE	1	-/user without an edit	A	
+01211123	NONE	1	-/user without an edit	A	
+0121112b	NONE	1	-/user without an edit	A	??1CVtable_012b2560@@QAE@XZ
+01211136	NONE	1	-/user without an edit	A	
+0121113e	NONE	1	-/user without an edit	A	??1CVtable_012b2350@@QAE@XZ
+01211149	NONE	1	-/user without an edit	A	
+01211151	NONE	1	-/user without an edit	A	??1CVtable_012b23a0@@QAE@XZ
+0121115c	NONE	1	-/user without an edit	A	
+01211164	NONE	1	-/user without an edit	A	??1CVtable_012b23f0@@QAE@XZ
+012111a0	NONE	1	-/user without an edit	A	
+012111e0	NONE	1	-/user without an edit	A	
+01211220	NONE	1	-/user without an edit	A	
+01211260	NONE	1	-/user without an edit	A	
+01211280	NONE	1	-/user without an edit	A	
+012112a0	NONE	1	-/user without an edit	A	
+012112c0	NONE	1	-/user without an edit	A	
+012112e0	NONE	1	-/user without an edit	A	
+012118e0	NONE	1	-/user without an edit	A	??1PKCCriticalSection@@QAE@XZ
+01211910	NONE	1	-/user without an edit	A	??1PKCCriticalSection@@QAE@XZ
+012119d3	NONE	1	-/user without an edit	A	??1CParam_012b283c@@UAE@XZ
+012119ff	NONE	1	-/user without an edit	A	
+01211a07	NONE	1	-/user without an edit	A	??1CVtable_012b29b0@@QAE@XZ
+01211a12	NONE	1	-/user without an edit	A	
+01211a1a	NONE	1	-/user without an edit	A	??1CVtable_012b28d8@@QAE@XZ
+01211a74	NONE	1	-/user without an edit	A	??1CVtable_012b29b0@@QAE@XZ
+01211a7f	NONE	1	-/user without an edit	A	??1CVtable_012b28d8@@QAE@XZ
+01211a8a	NONE	1	-/user without an edit	A	??1CFlagOverride@@UAE@XZ
+01211a95	NONE	1	-/user without an edit	A	??1CFlagOverride@@UAE@XZ
+01211aa3	NONE	1	-/user without an edit	A	??1CFlagOverride@@UAE@XZ
+01211ab1	NONE	1	-/user without an edit	A	
+01211ab9	NONE	1	-/user without an edit	A	
+01211b10	NONE	1	-/user without an edit	A	
+01211b70	NONE	1	-/user without an edit	A	
+01211b90	NONE	1	-/user without an edit	A	
+01211bb0	NONE	1	-/user without an edit	A	
+01211e30	NONE	1	-/user without an edit	A	??1CTypedContainer_00c30940@@QAE@XZ
+01211e82	NONE	1	-/user without an edit	A	??1CTypedContainer_00c30940@@QAE@XZ
+012121bc	NONE	1	-/user without an edit	A	??1CVtable_012b2f88@@UAE@XZ
+012121c4	NONE	1	-/user without an edit	A	??1CNodeVisitor_00c19d90@@UAE@XZ
+012125d0	NONE	1	-/user without an edit	A	??1CSample@@UAE@XZ
+012125e2	NONE	1	-/user without an edit	A	??1CSample@@UAE@XZ
+012127e8	NONE	1	-/user without an edit	A	??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ
+01212808	NONE	1	-/user without an edit	A	??1CVtable_012b3420_Derived_00c1f5a0@@QAE@XZ
+01212828	NONE	1	-/user without an edit	A	??1CVtable_012b3420_Derived_00c1f5f0@@QAE@XZ
+012128a0	NONE	1	-/user without an edit	A	??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ
+012128c0	NONE	1	-/user without an edit	A	??1CVtable_012b3420_Derived_00c1f5a0@@QAE@XZ
+012128e0	NONE	1	-/user without an edit	A	??1CVtable_012b3420_Derived_00c1f5f0@@QAE@XZ
+01212b4a	NONE	1	-/user without an edit	A	
+01212c2e	NONE	1	-/user without an edit	A	
+01212c44	NONE	1	-/user without an edit	A	
+01212c5a	NONE	1	-/user without an edit	A	
+01212c70	NONE	1	-/user without an edit	A	
+01212cac	NONE	1	-/user without an edit	A	??1CVtable_012b3ec8@@QAE@XZ
+01212d0a	NONE	1	-/user without an edit	A	??1CVtable_012b3f10@@QAE@XZ
+01212d18	NONE	1	-/user without an edit	A	??1CVtable_012b3f58@@QAE@XZ
+01212d26	NONE	1	-/user without an edit	A	??1CVtable_012b3ac8@@QAE@XZ
+01212d34	NONE	1	-/user without an edit	A	??1CVtable_012b3ac8@@QAE@XZ
+01212d42	NONE	1	-/user without an edit	A	??1CVtable_012b3ac8@@QAE@XZ
+01212d50	NONE	1	-/user without an edit	A	??1CVtable_012b3b10@@QAE@XZ
+01212d7a	NONE	1	-/user without an edit	A	??1CVtable_012b3b58@@QAE@XZ
+01212d88	NONE	1	-/user without an edit	A	??1CVtable_012b3ba8@@QAE@XZ
+01212d96	NONE	1	-/user without an edit	A	??1CVtable_012b3860@@QAE@XZ
+01212da4	NONE	1	-/user without an edit	A	??1CVtable_012b38a8@@QAE@XZ
+01212db2	NONE	1	-/user without an edit	A	??1CVtable_012b38f0@@QAE@XZ
+01212dce	NONE	1	-/user without an edit	A	
+01212dd6	NONE	1	-/user without an edit	A	
+01212dde	NONE	1	-/user without an edit	A	
+01212de6	NONE	1	-/user without an edit	A	
+01212dee	NONE	1	-/user without an edit	A	
+01212df6	NONE	1	-/user without an edit	A	
+01212dfe	NONE	1	-/user without an edit	A	
+01212e06	NONE	1	-/user without an edit	A	
+01212e0e	NONE	1	-/user without an edit	A	
+01212e16	NONE	1	-/user without an edit	A	
+01212e1e	NONE	1	-/user without an edit	A	
+01212e26	NONE	1	-/user without an edit	A	
+01212e40	NONE	1	-/user without an edit	A	
+01212e60	NONE	1	-/user without an edit	A	
+01212e80	NONE	1	-/user without an edit	A	
+01212ff0	NONE	1	-/user without an edit	A	
+01213010	NONE	1	-/user without an edit	A	
+01213030	NONE	1	-/user without an edit	A	
+01213070	NONE	1	-/user without an edit	A	
+012130b0	NONE	1	-/user without an edit	A	
+012130d0	NONE	1	-/user without an edit	A	
+012130f0	NONE	1	-/user without an edit	A	
+01213110	NONE	1	-/user without an edit	A	
+01213130	NONE	1	-/user without an edit	A	
+01213150	NONE	1	-/user without an edit	A	
+01213170	NONE	1	-/user without an edit	A	
+01213190	NONE	1	-/user without an edit	A	
+012131b0	NONE	1	-/user without an edit	A	
+012131d0	NONE	1	-/user without an edit	A	
+012131f0	NONE	1	-/user without an edit	A	
+01213210	NONE	1	-/user without an edit	A	
+01213230	NONE	1	-/user without an edit	A	
+012135cf	NONE	1	-/user without an edit	A	
+012135d7	NONE	1	-/user without an edit	A	??1CVtable_012b4460@@QAE@XZ
+012135e2	NONE	1	-/user without an edit	A	
+012135ea	NONE	1	-/user without an edit	A	??1CVtable_012b4268@@QAE@XZ
+012135f5	NONE	1	-/user without an edit	A	
+012135fd	NONE	1	-/user without an edit	A	??1CVtable_012b42b0@@QAE@XZ
+01213608	NONE	1	-/user without an edit	A	
+0121361a	NONE	1	-/user without an edit	A	??1CVtable_012b4460@@QAE@XZ
+01213625	NONE	1	-/user without an edit	A	??1CVtable_012b4268@@QAE@XZ
+01213630	NONE	1	-/user without an edit	A	??1CVtable_012b42b0@@QAE@XZ
+0121363b	NONE	1	-/user without an edit	A	
+01213643	NONE	1	-/user without an edit	A	
+0121364b	NONE	1	-/user without an edit	A	
+01213653	NONE	1	-/user without an edit	A	
+012136d0	NONE	1	-/user without an edit	A	
+012136f0	NONE	1	-/user without an edit	A	
+01213710	NONE	1	-/user without an edit	A	
+01213730	NONE	1	-/user without an edit	A	
+01213750	NONE	1	-/user without an edit	A	
+01213770	NONE	1	-/user without an edit	A	
+01213790	NONE	1	-/user without an edit	A	
+012137b0	NONE	1	-/user without an edit	A	
+012137d0	NONE	1	-/user without an edit	A	?M@C00c38350@@QAEXXZ
+012137ed	NONE	1	-/user without an edit	A	??1CEmitterDeactivateVisitor@@UAE@XZ
+012137ff	NONE	1	-/user without an edit	A	??1CEmitterCreateEntryVisitor@@UAE@XZ
+01213811	NONE	1	-/user without an edit	A	??1CEmitterDestroyEntryVisitor@@UAE@XZ
+01213823	NONE	1	-/user without an edit	A	
+0121382b	NONE	1	-/user without an edit	A	??1CVtable_012b45e8@@QAE@XZ
+01213836	NONE	1	-/user without an edit	A	
+01213848	NONE	1	-/user without an edit	A	??1CVtable_012b45e8@@QAE@XZ
+01213853	NONE	1	-/user without an edit	A	
+0121385b	NONE	1	-/user without an edit	A	
+01213890	NONE	1	-/user without an edit	A	
+012138b0	NONE	1	-/user without an edit	A	
+012138d0	NONE	1	-/user without an edit	A	
+012138f0	NONE	1	-/user without an edit	A	
+012139c9	NONE	1	-/user without an edit	A	??1CParam_012b4664@@UAE@XZ
+01213a1e	NONE	1	-/user without an edit	A	??1CFlagOverride@@UAE@XZ
+01213a29	NONE	1	-/user without an edit	A	??1?$PKCTRList@UCEvent@@@@UAE@XZ
+01213a80	NONE	1	-/user without an edit	A	??1?$PKCTRList@UCEvent@@@@UAE@XZ
+01213ac0	NONE	1	-/user without an edit	A	??1CActivationReceptor_00c38b20@@QAE@XZ
+01213c46	NONE	1	-/user without an edit	A	??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+01213dd0	NONE	1	-/user without an edit	A	
+01213df0	NONE	1	-/user without an edit	A	
+01213e10	NONE	1	-/user without an edit	A	
+01213e30	NONE	1	-/user without an edit	A	
+01213e50	NONE	1	-/user without an edit	A	
+01213e70	NONE	1	-/user without an edit	A	
+01213e90	NONE	1	-/user without an edit	A	
+01213e98	NONE	1	-/user without an edit	A	??1CVtable_012b4b48@@QAE@XZ
+01213eb0	NONE	1	-/user without an edit	A	??1CVtable_012b4b48@@QAE@XZ
+01213eb8	NONE	1	-/user without an edit	A	
+01213ed0	NONE	1	-/user without an edit	A	
+01213ed8	NONE	1	-/user without an edit	A	??1CVtable_012b4b90@@QAE@XZ
+01213ef0	NONE	1	-/user without an edit	A	??1CVtable_012b4b90@@QAE@XZ
+01213ef8	NONE	1	-/user without an edit	A	
+01213f10	NONE	1	-/user without an edit	A	
+01213f18	NONE	1	-/user without an edit	A	??1CVtable_012b4bd8@@QAE@XZ
+01213f30	NONE	1	-/user without an edit	A	??1CVtable_012b4bd8@@QAE@XZ
+01213f38	NONE	1	-/user without an edit	A	
+01213f50	NONE	1	-/user without an edit	A	??1CTypedContainer_00c30550@@QAE@XZ
+01213f58	NONE	1	-/user without an edit	A	??1CTypedContainer_00c30640@@QAE@XZ
+01213f6d	NONE	1	-/user without an edit	A	??1CTypedContainer_00c30550@@QAE@XZ
+01213f75	NONE	1	-/user without an edit	A	??1CTypedContainer_00c30640@@QAE@XZ
+01213fa2	NONE	1	-/user without an edit	A	
+01213fb4	NONE	1	-/user without an edit	A	??1CVtable_012b4cc0@@QAE@XZ
+01213fbc	NONE	1	-/user without an edit	A	
+01213ff0	NONE	1	-/user without an edit	A	
+01214010	NONE	1	-/user without an edit	A	
+012142f0	NONE	1	-/user without an edit	A	??1CVtable_012b4f74@@UAE@XZ
+01214310	NONE	1	-/user without an edit	A	??1CVtable_012b4f9c@@UAE@XZ
+01214437	NONE	1	-/user without an edit	A	??1CAmbientEmitterUpdateVisitor@@UAE@XZ
+01214449	NONE	1	-/user without an edit	A	??1CEmitterClearCellsVisitor@@UAE@XZ
+0121445b	NONE	1	-/user without an edit	A	??1CEmitterAddCellVisitor@@UAE@XZ
+0121446d	NONE	1	-/user without an edit	A	
+01214475	NONE	1	-/user without an edit	A	??1CVtable_012b5180@@QAE@XZ
+0121448a	NONE	1	-/user without an edit	A	??1CVtable_012b5180@@QAE@XZ
+01214495	NONE	1	-/user without an edit	A	
+012144d0	NONE	1	-/user without an edit	A	
+012144f0	NONE	1	-/user without an edit	A	
+01214510	NONE	1	-/user without an edit	A	??1CVarState_00c37050@@QAE@XZ
+01214522	NONE	1	-/user without an edit	A	??1CGridRestartVisitor@@UAE@XZ
+01214534	NONE	1	-/user without an edit	A	??1CGridBeginVisitor@@UAE@XZ
+01214546	NONE	1	-/user without an edit	A	??1CGridEndVisitor@@UAE@XZ
+0121457c	NONE	1	-/user without an edit	A	??1CVarState_00c37050@@QAE@XZ
+01214599	NONE	1	-/user without an edit	A	??1CVtable_012b51f0@@QAE@XZ
+012145a4	NONE	1	-/user without an edit	A	
+012145b6	NONE	1	-/user without an edit	A	
+012145be	NONE	1	-/user without an edit	A	??1CVtable_012b51f0@@QAE@XZ
+012145e0	NONE	1	-/user without an edit	A	
+01214640	NONE	1	-/user without an edit	A	
+01214675	NONE	1	-/user without an edit	A	??1CAmbientSourceUpdateVisitor@@UAE@XZ
+01214699	NONE	1	-/user without an edit	A	?M@C00c38350@@QAEXXZ
+012146a4	NONE	1	-/user without an edit	A	
+012146ac	NONE	1	-/user without an edit	A	??1CVtable_012b5328@@QAE@XZ
+012146c1	NONE	1	-/user without an edit	A	?M@C00c38350@@QAEXXZ
+012146cc	NONE	1	-/user without an edit	A	??1CVtable_012b5328@@QAE@XZ
+012146d7	NONE	1	-/user without an edit	A	
+01214710	NONE	1	-/user without an edit	A	
+01214730	NONE	1	-/user without an edit	A	
+0121476a	NONE	1	-/user without an edit	A	??1CFlagOverride@@UAE@XZ
+01214a84	NONE	1	-/user without an edit	A	??1CAInputProcess_00c48290@@QAE@XZ
+01214a92	NONE	1	-/user without an edit	A	?M@C00c3a7a0@@QAEXXZ
+01214b09	NONE	1	-/user without an edit	A	??1CAInputProcess_00c48290@@QAE@XZ
+01214d30	NONE	1	-/user without an edit	A	
+01214d50	NONE	1	-/user without an edit	A	
+01214d70	NONE	1	-/user without an edit	A	
+01214d82	NONE	1	-/user without an edit	A	??1CVtable_012b5578@@QAE@XZ
+01214d8a	NONE	1	-/user without an edit	A	
+01214dc0	NONE	1	-/user without an edit	A	
+01214de0	NONE	1	-/user without an edit	A	
+01214e00	NONE	1	-/user without an edit	A	
+01214e12	NONE	1	-/user without an edit	A	??1CVtable_012b5650@@QAE@XZ
+01214e1a	NONE	1	-/user without an edit	A	
+01214ec0	NONE	1	-/user without an edit	A	??1CVtable_012b4f74@@UAE@XZ
+01215374	NONE	1	-/user without an edit	A	??1CVtable_012b7ca0@@QAE@XZ
+0121537f	NONE	1	-/user without an edit	A	
+01215387	NONE	1	-/user without an edit	A	??1CVtable_012b7ce8@@QAE@XZ
+01215392	NONE	1	-/user without an edit	A	??1CPKArray@@QAE@XZ
+012153b5	NONE	1	-/user without an edit	A	??1CVtable_012b7ca0@@QAE@XZ
+012153c0	NONE	1	-/user without an edit	A	??1CVtable_012b7ce8@@QAE@XZ
+012153cb	NONE	1	-/user without an edit	A	??1CPKArray@@QAE@XZ
+012153d9	NONE	1	-/user without an edit	A	
+012153e1	NONE	1	-/user without an edit	A	
+01215460	NONE	1	-/user without an edit	A	
+01215480	NONE	1	-/user without an edit	A	
+012154a0	NONE	1	-/user without an edit	A	
+012154c0	NONE	1	-/user without an edit	A	
+01215575	NONE	1	-/user without an edit	A	??1CVtable_012b7df8@@QAE@XZ
+0121558a	NONE	1	-/user without an edit	A	??1CVtable_012b7df8@@QAE@XZ
+01215595	NONE	1	-/user without an edit	A	
+012155d0	NONE	1	-/user without an edit	A	
+012155f0	NONE	1	-/user without an edit	A	
+01215670	NONE	1	-/user without an edit	A	
+01215678	NONE	1	-/user without an edit	A	??1CVtable_012b7f88@@QAE@XZ
+01215683	NONE	1	-/user without an edit	A	
+0121568b	NONE	1	-/user without an edit	A	??1CVtable_012b7fd0@@QAE@XZ
+012156a0	NONE	1	-/user without an edit	A	??1CVtable_012b7f88@@QAE@XZ
+012156ab	NONE	1	-/user without an edit	A	??1CVtable_012b7fd0@@QAE@XZ
+012156b6	NONE	1	-/user without an edit	A	
+012156be	NONE	1	-/user without an edit	A	
+01215750	NONE	1	-/user without an edit	A	
+01215770	NONE	1	-/user without an edit	A	
+01215790	NONE	1	-/user without an edit	A	
+012157b0	NONE	1	-/user without an edit	A	
+01215943	NONE	1	-/user without an edit	A	??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ
+01215960	NONE	1	-/user without an edit	A	??1CScriptDefinitionManager_00c48220@@QAE@XZ
+012159cc	NONE	1	-/user without an edit	A	??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ
+012159e1	NONE	1	-/user without an edit	A	??1CScriptDefinitionManager_00c48220@@QAE@XZ
+0121a110	NONE	1	-/user without an edit	A	?M@C01228a50@@QAEXXZ
+0121a630	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_01228dd0@@YIXXZ
+0121a7ca	NONE	1	-/user without an edit	A	
+0121ab3f	NONE	1	-/user without an edit	A	
+0121ab5a	NONE	1	-/user without an edit	A	
+0121ab77	NONE	1	-/user without an edit	A	
+0121abb1	NONE	1	-/user without an edit	A	
+0121abce	NONE	1	-/user without an edit	A	
+0121abeb	NONE	1	-/user without an edit	A	
+0121ac30	NONE	1	-/user without an edit	A	
+0121ac70	NONE	1	-/user without an edit	A	
+0121aca0	NONE	1	-/user without an edit	A	
+0121acd0	NONE	1	-/user without an edit	A	
+0121ad20	NONE	1	-/user without an edit	A	
+0121ad50	NONE	1	-/user without an edit	A	
+0121ad80	NONE	1	-/user without an edit	A	
+0121adc0	NONE	1	-/user without an edit	A	
+0121adf0	NONE	1	-/user without an edit	A	
+0121ae40	NONE	1	-/user without an edit	A	
+0121e000	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_01229270@@YIXXZ
+0121e0c0	NONE	1	-/user without an edit	A	
+0121e0e0	NONE	1	-/user without an edit	A	
+0121e100	NONE	1	-/user without an edit	A	
+0121e120	NONE	1	-/user without an edit	A	
+0121e260	NONE	1	-/user without an edit	A	
+0121e3d0	NONE	1	-/user without an edit	A	
+0121e440	NONE	1	-/user without an edit	A	?Release_013babb4@@YAXXZ
+0121e450	NONE	1	-/user without an edit	A	?Release_013babbc@@YAXXZ
+0121ed00	NONE	1	-/user without an edit	A	
+0121ed20	NONE	1	-/user without an edit	A	
+0121ed60	NONE	1	-/user without an edit	A	
+0121ee50	NONE	1	-/user without an edit	C	_$E5
+0121ef30	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_01229b20@@YIXXZ
+0121f4b0	NONE	1	-/user without an edit	A	
+0121f4d0	NONE	1	-/user without an edit	A	
+0121f530	NONE	1	-/user without an edit	C	
+0121f550	NONE	1	-/user without an edit	C	
+0121f630	NONE	1	-/user without an edit	A	
+0121f810	NONE	1	-/user without an edit	A	
+0121f830	NONE	1	-/user without an edit	A	
+01221840	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122a230@@YIXXZ
+01221b20	NONE	1	-/user without an edit	C	_$E3
+01221cc0	NONE	1	-/user without an edit	A	
+01221cf0	NONE	1	-/user without an edit	A	
+01223d20	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122a4d0@@YIXXZ
+01223ff0	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122a680@@YIXXZ
+01224010	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122a6a0@@YIXXZ
+012240a0	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122a780@@YIXXZ
+01224140	NONE	1	-/user without an edit	C	?GlobalMethodTailThunk_0122a820@@YIXXZ
+01224290	NONE	1	-/user without an edit	A	?Release_013cb4fc@@YAXXZ
+01224320	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122aaa0@@YIXXZ
+012244e0	NONE	1	-/user without an edit	A	?Release_013d2e2c@@YAXXZ
+01224680	NONE	1	-/user without an edit	A	
+012246a0	NONE	1	-/user without an edit	A	
+012246c0	NONE	1	-/user without an edit	A	
+01224b00	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122add0@@YIXXZ
+01224b20	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122ade0@@YIXXZ
+01224b40	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122adf0@@YIXXZ
+01224b60	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122ae00@@YIXXZ
+01224b80	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122ae10@@YIXXZ
+01224ba0	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122ae20@@YIXXZ
+01224bc0	NONE	1	-/user without an edit	A	?GlobalMethodTailThunk_0122ae30@@YIXXZ
+01224c20	NONE	1	-/user without an edit	A	
+01224c30	NONE	1	-/user without an edit	A	
+01224c40	NONE	1	-/user without an edit	A	
+01228b70	NONE	1	-/user without an edit	A	
+01228ed8	NONE	1	-/user without an edit	A	
+01228fd9	NONE	1	-/user without an edit	A	
+01228fe3	NONE	1	-/user without an edit	A	
+01228fed	NONE	1	-/user without an edit	A	
+01229001	NONE	1	-/user without an edit	A	
+0122900b	NONE	1	-/user without an edit	A	
+01229015	NONE	1	-/user without an edit	A	
+012290c0	NONE	1	-/user without an edit	A	
+01229270	NONE	1	-/user without an edit	A	
+012293a0	NONE	1	-/user without an edit	A	
+012293b0	NONE	1	-/user without an edit	A	
+012293c0	NONE	1	-/user without an edit	A	
+012293d0	NONE	1	-/user without an edit	A	
+01229480	NONE	1	-/user without an edit	A	
+012299e0	NONE	1	-/user without an edit	A	
+012299f0	NONE	1	-/user without an edit	A	
+0122a230	NONE	1	-/user without an edit	A	
+0122a680	NONE	1	-/user without an edit	A	
+0122a820	NONE	1	-/user without an edit	C	
+0122aaa0	NONE	1	-/user without an edit	A	
+0122acd0	NONE	1	-/user without an edit	A	
+0122ace0	NONE	1	-/user without an edit	A	
+0122acf0	NONE	1	-/user without an edit	A	
+0122ad80	NONE	1	-/user without an edit	A	
+0122adf0	NONE	1	-/user without an edit	A	
+0122ae00	NONE	1	-	A	?GlobalMethodTailThunk_0122ae00@@YIXXZ
+0122ae10	NONE	1	-/user without an edit	A	
+0122ae20	NONE	1	-	A	?GlobalMethodTailThunk_0122ae20@@YIXXZ
+0122ae30	NONE	1	-/user without an edit	A	
+01230a5c	NONE	1	-	A	
+01238e00	NONE	1	-	C	
+0124a968	NONE	1	-	C	
+0124a970	NONE	1	-	C	
+0124a994	NONE	1	-	C	
+0124c200	NONE	1	-	A	
+0124c208	NONE	1	-	A	
+0124c22c	NONE	1	-	A	
+0124f2b8	NONE	1	-	C	
+0125d640	NONE	1	-	A	
+0128f604	NONE	1	-	A	
+0128f608	NONE	1	-	C	
+0129a8e0	NONE	1	-	C	
+0129ba48	NONE	1	-	C	
+0129d25c	NONE	1	-	C	
+0129d264	NONE	1	-	C	
+0129f38c	NONE	1	-	C	
+012b1a64	NONE	1	-	A	
+012b1aa0	NONE	1	-	A	
+012b1ab0	NONE	1	-	A	
+012b1c98	NONE	1	-	A	
+012b1eb8	NONE	1	-	A	
+012b221c	NONE	1	-	A	
+012b2238	NONE	1	-	A	
+012b2350	NONE	1	-	A	
+012b23a0	NONE	1	-	A	
+012b23f0	NONE	1	-	A	
+012b2560	NONE	1	-	A	
+012b25a8	NONE	1	-	A	
+012b260c	NONE	1	-	A	
+012b27e0	NONE	1	-	A	
+012b2828	NONE	1	-	A	
+012b2834	NONE	1	-	A	
+012b28d8	NONE	1	-	A	
+012b29b0	NONE	1	-	A	
+012b2a40	NONE	1	-	A	
+012b2a74	NONE	1	-	A	
+012b2f60	NONE	1	-	A	
+012b2fb8	NONE	1	-	A	
+012b32a0	NONE	1	-	A	
+012b32cc	NONE	1	-	A	
+012b33c0	NONE	1	-	A	
+012b3420	NONE	1	-	A	
+012b3528	NONE	1	-	A	
+012b354c	NONE	1	-	A	
+012b3570	NONE	1	-	A	
+012b3860	NONE	1	-	A	
+012b38a8	NONE	1	-	A	
+012b38f0	NONE	1	-	A	
+012b3ac8	NONE	1	-	A	
+012b3b10	NONE	1	-	A	
+012b3b58	NONE	1	-	A	
+012b3ba8	NONE	1	-	A	
+012b3ec8	NONE	1	-	A	
+012b3f10	NONE	1	-	A	
+012b3f58	NONE	1	-	A	
+012b4148	NONE	1	-	A	
+012b4150	NONE	1	-	A	
+012b4160	NONE	1	-	A	
+012b4268	NONE	1	-	A	
+012b42b0	NONE	1	-	A	
+012b42f8	NONE	1	-	A	
+012b4460	NONE	1	-	A	
+012b44a8	NONE	1	-	A	
+012b4510	NONE	1	-	A	
+012b45e8	NONE	1	-	A	
+012b463c	NONE	1	-	A	
+012b465c	NONE	1	-	C	
+012b46b8	NONE	1	-	A	
+012b4964	NONE	1	-	A	
+012b496c	NONE	1	-	A	
+012b4974	NONE	1	-	A	
+012b4b48	NONE	1	-	A	
+012b4b90	NONE	1	-	A	
+012b4bd8	NONE	1	-	A	
+012b4cc0	NONE	1	-	A	
+012b4e00	NONE	1	-	A	
+012b4f38	NONE	1	-	A	
+012b4f9c	NONE	1	-	A	
+012b50c4	NONE	1	-	A	
+012b5180	NONE	1	-	A	
+012b51f0	NONE	1	-	A	
+012b527c	NONE	1	-	A	
+012b5328	NONE	1	-	C	
+012b5370	NONE	1	-	C	
+012b53a0	NONE	1	-	A	
+012b5578	NONE	1	-	A	
+012b5650	NONE	1	-	A	
+012b5868	NONE	1	-	A	
+012b5a84	NONE	1	-	A	
+012b7ca0	NONE	1	-	A	
+012b7ce8	NONE	1	-	A	
+012b7df8	NONE	1	-	A	
+012b7f88	NONE	1	-	A	
+012b7fd0	NONE	1	-	A	
+012b8034	NONE	1	-	A	
+012b8dc0	NONE	1	-	A	
+012b8ed4	NONE	1	-	A	
+012b8f64	NONE	1	-	A	
+012b8fc8	NONE	1	-	A	
+012b90d4	NONE	1	-	A	
+012b90d8	NONE	1	-	A	
+012b9174	NONE	1	-	A	
+012beffc	NONE	1	-	C	
+012bf6bc	NONE	1	-	A	
+012bf6e0	NONE	1	-	A	
+0137cf8c	NONE	1	-	A	
+0137cfa4	NONE	1	-	A	
+0137cfd4	NONE	1	-	A	
+0137cfec	NONE	1	-	A	
+0137d01c	NONE	1	-	A	
+0137d034	NONE	1	-	A	
+0137e974	NONE	1	-	A	
+0137ea24	NONE	1	-	C	
+01380104	NONE	1	-	C	
+01380c30	NONE	1	-	A	
+01380c34	NONE	1	-	A	
+01382998	NONE	1	-	A	
+013893ac	NONE	1	-	C	
+0138c694	NONE	1	-	A	
+0138cba8	NONE	1	-	A	
+0138e189	NONE	1	-	C	
+01396314	NONE	1	-	C	
+01396dd0	NONE	1	-	C	
+0139c960	NONE	1	-	A	
+0139c974	NONE	1	-	A	
+013a3948	NONE	1	-	A	
+013ac74c	NONE	1	-	A	
+013b7ce4	NONE	1	-	A	
+013b7d60	NONE	1	-	A	
+013b7d64	NONE	1	-	A	
+013b7d68	NONE	1	-	A	
+013b860c	NONE	1	-	A	
+013b8629	NONE	1	-	A	
+013b8636	NONE	1	-	A	
+013b878c	NONE	1	-	C	
+013b89bc	NONE	1	-	A	
+013b89c1	NONE	1	-	C	
+013b8ac8	NONE	1	-	C	
+013b8acc	NONE	1	-	A	
+013b8ad0	NONE	1	-	A	
+013b8ad8	NONE	1	-	A	
+013b8b04	NONE	1	-	A	
+013b8b10	NONE	1	-	A	
+013b8b44	NONE	1	-	A	
+013b8b4c	NONE	1	-	C	
+013b8b70	NONE	1	-	C	
+013b8b74	NONE	1	-	C	
+013b8b78	NONE	1	-	C	
+013b8ba8	NONE	1	-	A	
+013b8bac	NONE	1	-	A	
+013b8bb0	NONE	1	-	A	
+013b8bb8	NONE	1	-	A	
+013b8bbc	NONE	1	-	A	
+013b8bc0	NONE	1	-	A	
+013b8bcc	NONE	1	-	A	
+013b8be4	NONE	1	-	A	
+013b8bfc	NONE	1	-	A	
+013b8c1c	NONE	1	-	A	
+013ba898	NONE	1	-	C	
+013ba89c	NONE	1	-	A	
+013baaf8	NONE	1	-	A	
+013baafc	NONE	1	-	A	
+013bab00	NONE	1	-	A	
+013bab04	NONE	1	-	A	
+013bab40	NONE	1	-	C	
+013bab90	NONE	1	-	A	
+013bac20	NONE	1	-	A	
+013bad00	NONE	1	-	A	
+013bad34	NONE	1	-	A	
+013bad38	NONE	1	-	A	
+013bad40	NONE	1	-	A	
+013badb4	NONE	1	-	A	
+013baf24	NONE	1	-	A	
+013baf28	NONE	1	-	A	
+013baf38	NONE	1	-	C	
+013baf3c	NONE	1	-	C	
+013baf94	NONE	1	-	A	
+013baff4	NONE	1	-	A	
+013baff8	NONE	1	-	A	
+013bb664	NONE	1	-	C	
+013bb730	NONE	1	-	A	
+013bb738	NONE	1	-	A	
+013bb768	NONE	1	-	C	
+013ca618	NONE	1	-	C	
+013ca824	NONE	1	-	C	
+013ca868	NONE	1	-	C	
+013ca8a0	NONE	1	-	C	
+013ca8a8	NONE	1	-	C	
+013ca9f8	NONE	1	-	C	
+013d2834	NONE	1	-	C	
+013d2d44	NONE	1	-	C	
+013d2e0c	NONE	1	-	C	
+01436e40	NONE	1	-	C	
+01436e44	NONE	1	-	C	
+01436e54	NONE	1	-	C	
+01436e68	NONE	1	-	C	
+01436ec4	NONE	1	-	C	
+01436ec8	NONE	1	-	C	
+01436ecc	NONE	1	-	C	
+01437888	NONE	1	-	C	
+01437898	NONE	1	-	C	
+014378a8	NONE	1	-	C	
+014378b8	NONE	1	-	C	
+0143baf8	NONE	1	-	A	
+0143bafc	NONE	1	-	A	
+0143bb14	NONE	1	-	C	
+0143bb2c	NONE	1	-	C	
+0143bb34	NONE	1	-	A	
+0143bb44	NONE	1	-	A	
+0143bb48	NONE	1	-	A	
+0143bc00	NONE	1	-	A	
+0143bc28	NONE	1	-	A	
+0143bc2c	NONE	1	-	A	
+0143bc78	NONE	1	-	A	
+0143bc7a	NONE	1	-	A	
+0143bc7c	NONE	1	-	A	
+0143bc7d	NONE	1	-	A	
+0143bdb0	NONE	1	-	A	
+0143cd68	NONE	1	-	A	
+0143e8c0	NONE	1	-	A	
+0143e8c4	NONE	1	-	A	

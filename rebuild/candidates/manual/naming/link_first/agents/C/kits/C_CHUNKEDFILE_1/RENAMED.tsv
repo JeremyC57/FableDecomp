@@ -1,0 +1,9 @@
+old_symbol	target
+?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	00a9a2e0
+?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	00a9ce20
+?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa59c0
+??0CChunkedFileChunk_Retail@@QAE@PBD@Z	00aa7590
+??0CChunkedFileRawDataChunk_Retail@@QAE@PBD@Z	00aa76d0
+?CreateNewInstance@CChunkedFileRawDataChunk_Retail@@UAEPAUCChunkedFileChunk_Retail@@XZ	00aa7850
+??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z	00aa83b0
+??1CChunkedFileSuperChunk_Retail@@UAE@XZ	00aa8490

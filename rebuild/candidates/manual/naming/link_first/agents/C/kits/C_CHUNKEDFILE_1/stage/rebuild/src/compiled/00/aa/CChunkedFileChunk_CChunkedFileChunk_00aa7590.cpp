@@ -1,0 +1,11 @@
+// CChunkedFileChunk::CChunkedFileChunk(const char* type) -- CBase shell with no parent and the four-byte
+// Leaf: ??0CChunkedFileChunk@@IAE@PBD@Z
+// chunk type copied into the zeroed five-byte ChunkType buffer. Vtable 0x0129E474 (RTTI: CChunkedFileChunk).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA7590, length 47 bytes.
+// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. memset(5)/memcpy(4) are the intrinsics (dword + byte zero, dword copy).
+// CBase: the engine's polymorphic root (vtable @ 0x0129A7C4 in the ctor, 0x01231710 in the dtor);
+// both members are out of line in retail.
+// Flags: /GS
+// Option S thin row of the unit 0x00AA8830 (CChunkedFileSuperChunk::ReadFromFile): that unit holds this body, because retail
+// expands it there; this row has no code of its own.
+#include "../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp"

@@ -5134,3 +5134,6 @@ date	account	item	kind	status	note
 2026-12-24	C	00baba70,rebuild/include/engine/CEngineScene.h,rebuild/include/engine/CEngineSceneMap.h	naming	claimed	C_PRIMHOMES_1: CEngineScene::AddPrimitive and CEnginePrimitiveManager::AddPrimitive with their callers; add-only opt-ins
 2026-12-24	C	00b32ff0,rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	naming	claimed	C_PRIMHOMES_1: AddRepeatedZSprite, the caller of 0x00BABA70, and its manager's header
 2026-12-24	C	00b98d50,00b98de0,00b98da0,00b99bb0,00b9c710,rebuild/include/engine/CEngineInternalPrimitiveRepeatedStaticMesh.h	naming	claimed	C_STATICMESHPRIM_1: the static-mesh primitive gets one shared class
+2026-12-24	C	00b49300,00b499c0,00b499e0,rebuild/include/engine/CShaderPointLight.h	naming	claimed	C_TABLES_A: destructors that include the unit; new header of the shader point light
+2026-12-24	C	rebuild/include/engine/CDiskFileWin32.h	naming	claimed	C_DISKFILE_1: copy constructor as two add-only switches
+2026-12-24	C	0099a2d0,0099a330,0099a340,0099a350,0099a360,0099a3b0,0099a3c0,0099a400,0099a410,0099a470	naming	claimed	C_BASECLASS_1: CBaseClass, CBaseClassNonCopyable, CInitBaseClass and CBaseObject are one unit, as in both PDBs

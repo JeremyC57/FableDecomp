@@ -1,0 +1,2330 @@
+row	heap	kind	entry	holder	new_name
+00404f60	READY	4	RS3/H_NAMES:1222	A	?GetTextExtent@CIMEFont@NUISystem@@UAEXPB_WPAK1@Z
+00405020	READY	4	RS3/H_NAMES:1223	A	?DrawTextW@CIMEFont@NUISystem@@UAEXPB_W@Z
+004082d0	READY	1	-	A	?GetProfileDir@CUserProfileManager@@QAE?AVCWideString@@ABV2@_N@Z
+004109a0	READY	2	RS2/R_PERSIST:1174	C	
+00410ac0	READY	2	RS2/R_PERSIST:1175	C	
+00410be0	READY	2	RS2/R_PERSIST:1176	C	
+004174f1	READY	3	CURE/used copies	A	decl:inc
+0041b870	READY	2	RS2/R_UI:575	C	
+0041cce4	READY	2	RS3/F_CAnimFilterBase:118	A	
+0042b687	READY	3	CURE/used copies	A	decl:inc
+0042ba13	READY	3	CURE/used copies	A	decl:inc
+0042ba99	READY	3	CURE/used copies	A	decl:inc
+0042bb21	READY	3	CURE/used copies	A	decl:inc
+0042bba7	READY	3	CURE/used copies	A	decl:inc
+0042bc2f	READY	3	CURE/used copies	A	decl:inc
+0042cb08	READY	3	CURE/used copies	A	decl:inc
+0042ce7a	READY	1	-	A	??4?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+0042cee3	READY	3	CURE/used copies	A	decl:inc
+0042d4f7	READY	4	RS3/H_NAMES:1226	A	?SetKeyPressed@CManager@NUISystem@@UAEX_W@Z
+0042d506	READY	4	RS3/H_NAMES:1227	A	?GetKeyPressed@CManager@NUISystem@@UAE_WXZ
+0042d5b1	READY	3	CURE/used copies	A	decl:inc
+0042e17c	READY	3	CURE/used copies	A	decl:inc
+0042e204	READY	3	CURE/used copies	A	decl:inc
+0042e98f	READY	3	CURE/used copies	A	decl:own
+0042fa30	READY	1	-	A	??0CEngineInterpolationInfo@@QAE@XZ
+00431363	READY	3	CURE/used copies	A	decl:inc
+004313e9	READY	3	CURE/used copies	A	decl:inc
+00432aa8	READY	3	CURE/used copies	A	decl:inc
+00433273	READY	3	CURE/used copies	A	decl:inc
+00437800	READY	1	-	A	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z
+004378e0	READY	1	-	A	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
+00437ff0	READY	1	-	A	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
+0043f700	READY	1	C7/INTELLIGENT_POINTER:275	A	??1CBaseIntelligentPointer@@UAE@XZ
+00440d60	READY	1	-	A	?ReleaseFirstMember_00440d60@CFirstMemberOwner_00440d60@@QAEXXZ
+004473a0	READY	1	C3/G01:25	C	??1CBaseClassNonCopyable@@MAE@XZ
+0044c72b	READY	3	CURE/used copies	A	decl:inc
+00451159	READY	1	-	A	?clear@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAEXXZ
+00453de0	READY	1	-	A	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+00455dff	READY	3	CURE/used copies	A	decl:inc
+0045619e	READY	1	-	A	??1CHeroStatsDef@@UAE@XZ
+0045720a	READY	1	-	A	??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ
+004573fd	READY	1	-	A	??1CSpecialAbilitiesBerserkDef@@UAE@XZ
+004575fc	READY	1	-	A	??1CSpecialAbilitiesBulletTimeDef@@UAE@XZ
+0045784b	READY	1	-	A	??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ
+00457936	READY	3	CURE/used copies	A	decl:inc
+004579c2	READY	1	-	A	??1CSpecialAbilitiesHealLifeDef@@UAE@XZ
+00457ae4	READY	1	-	A	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
+00457b8b	READY	2	RS2/R_OTHER:1199	C	
+00457ca0	READY	1	-	A	??1CSpecialAbilitiesLightningSpellDef@@UAE@XZ
+00457e03	READY	1	-	A	??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ
+00458111	READY	1	-	A	??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ
+0045c442	READY	3	CURE/used copies	A	decl:inc
+0045c811	READY	3	CURE/used copies	A	decl:inc
+0045ca09	READY	3	CURE/used copies	A	decl:inc
+0045ca8f	READY	3	CURE/used copies	A	decl:inc
+0045d871	READY	3	CURE/used copies	A	decl:own
+0045dbf2	READY	3	CURE/used copies	A	decl:own
+0045dc78	READY	3	CURE/used copies	A	decl:own
+0045e074	READY	3	CURE/used copies	A	decl:inc
+0045e221	READY	3	CURE/used copies	A	decl:inc
+0045e42e	READY	3	CURE/used copies	A	decl:inc
+0045e4b4	READY	3	CURE/used copies	A	decl:inc
+0045e707	READY	3	CURE/used copies	A	decl:inc
+0045ed88	READY	3	CURE/used copies	A	decl:inc
+0045ee0e	READY	3	CURE/used copies	A	decl:inc
+0045efe5	READY	1	-	A	??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z
+0045f0ad	READY	3	CURE/used copies	A	decl:inc
+0045f477	READY	3	CURE/used copies	A	decl:inc
+0045f4fd	READY	3	CURE/used copies	A	decl:inc
+0045fee3	READY	1	-	A	??4CSpecialAbilitiesPhysicalShieldDef@@QAEAAV0@ABV0@@Z
+0046140e	READY	3	CURE/used copies	A	decl:inc
+00461533	READY	3	CURE/used copies	A	decl:inc
+00461786	READY	3	CURE/used copies	A	decl:inc
+0046180c	READY	3	CURE/used copies	A	decl:inc
+004619ba	READY	3	CURE/used copies	A	decl:inc
+00461a40	READY	3	CURE/used copies	A	decl:inc
+00461c63	READY	3	CURE/used copies	A	decl:inc
+0046225c	READY	3	CURE/used copies	A	decl:inc
+00462381	READY	3	CURE/used copies	A	decl:inc
+0046367a	READY	1	-	A	??$GFSerialiseMultiMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+00463e2e	READY	3	CURE/used copies	A	decl:inc
+00463eb4	READY	3	CURE/used copies	A	decl:inc
+00463f9c	READY	1	-	A	??$GFSerialiseVectorBinaryIn@W4EWeaponClass@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
+00464733	READY	3	CURE/used copies	A	decl:inc
+00465d36	READY	3	CURE/used copies	A	decl:inc
+00465dbc	READY	3	CURE/used copies	A	decl:inc
+004661c5	READY	3	CURE/used copies	A	decl:inc
+00466939	READY	3	CURE/used copies	A	decl:inc
+004669bf	READY	3	CURE/used copies	A	decl:inc
+00466aa7	READY	1	-	A	??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+004671ca	READY	1	-	A	?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainBehaviour@@@Z
+004695b3	READY	3	CURE/used copies	A	decl:inc
+0046aeaa	READY	1	-	A	??$uninitialized_fill_n@PAVCSoundBankEntry@@IV1@@std@@YIPAVCSoundBankEntry@@PAV1@IABV1@@Z
+0046c16a	READY	1	-	A	??$uninitialized_fill_n@PAVCReverbEnvironmentEntry@@IV1@@std@@YIPAVCReverbEnvironmentEntry@@PAV1@IABV1@@Z
+0046caf4	READY	1	-	A	??$GFSerialiseVectorBinaryIn@W4EActionRegisteredType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
+0046fb43	READY	3	CURE/used copies	A	decl:inc
+0046fbc9	READY	3	CURE/used copies	A	decl:inc
+0047297f	READY	3	CURE/used copies	A	decl:inc
+00472a05	READY	3	CURE/used copies	A	decl:inc
+00475453	READY	4	RS6/G001:246	A	?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z
+00475cdd	READY	4	RS6/G001:248	A	?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABVCCharString@@@Z
+0047652b	READY	3	CURE/used copies	A	decl:inc
+004769d0	READY	3	CURE/used copies	A	decl:inc
+00476e3e	READY	3	CURE/used copies	A	decl:inc
+00479466	READY	3	CURE/used copies	A	decl:inc
+004798ab	READY	3	CURE/used copies	A	decl:inc
+00479ef4	READY	3	CURE/used copies	A	decl:inc
+0047a2f5	READY	3	CURE/used copies	A	decl:inc
+0047d6f2	READY	1	-	A	?IsSaveComponentReceivingInput@CTCInGameMenu@@QAE_NXZ
+0047da50	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0047dc69	READY	3	CURE/used copies	A	decl:inc
+00485348	READY	1	C7/PERSIST_TRANSFEROUT:50	A	?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z
+00485eee	READY	3	CURE/used copies	A	decl:own
+004861c3	READY	4	RS2/D_DELETING_DTORS:1284	C	??_GCTCInGameMenu@@UAEPAXI@Z
+004861df	READY	3	CURE/used copies	A	decl:inc
+00487bd0	READY	1	-	A	?UninitCharacter@CPlayer@@QAEXXZ
+00493e5f	READY	3	CURE/used copies	A	decl:own
+00493efc	READY	3	CURE/used copies	A	decl:own
+00493f48	READY	3	CURE/used copies	A	decl:own
+004959e0	READY	3	CURE/used copies	A	decl:inc
+00497460	READY	1	-	C	??$copy_backward@PAVCWideString@@PAV1@@std@@YIPAVCWideString@@PAV1@00@Z
+00497570	READY	1	-	A	??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+0049b5a0	READY	3	CURE/used copies	A	decl:own
+0049b6b0	READY	3	CURE/used copies	A	decl:inc
+004a3200	READY	1	C3/G06:30	A	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z
+004aa030	READY	1	-	A	??$_Construct@V?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
+004aa360	READY	1	-	C	?TransferBinaryIn@?$CPersistTraits@N@@QBEXPAUCMemoryDataInputStreamReader@@PAN@Z
+004ab710	READY	1	RS6/G001:258	C	?TransferBinaryIn@?$CPersistTraits@N@@QBEXPAUCMemoryDataInputStreamReader@@PAN@Z
+004b0d30	READY	1	-	C	?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z
+004b27f0	READY	3	CURE/used copies	A	decl:inc
+004b4e30	READY	3	CURE/used copies	A	decl:inc
+004b4f30	READY	3	CURE/used copies	A	decl:inc
+004b8680	READY	4	RS2/HAND_NAMES:1745	A	?TransferOut@?$CPersistContext_TransferableComponent@H@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+004b8d70	READY	2	RS2/R_PERSIST:1182	C	
+004c00e0	READY	2	RS2/R_CTC:865	C	
+004c9d60	READY	1	-	A	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+004cb450	READY	1	C7/INTELLIGENT_POINTER:276	A	??1CBaseIntelligentPointer@@UAE@XZ
+004cc3f0	READY	2	RS2/R_PERSIST:1179	C	
+004cf580	READY	1	-	A	??$__copy_backward@PAU?$pair@MVCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCCharString@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+004d2b2a	READY	2	RS2/R_CTC:683	C	
+004d369b	READY	2	RS2/R_CTC:866	C	
+004d3a03	READY	2	RS2/R_CTC:867	C	
+004d3a73	READY	2	RS2/R_CTC:868	C	
+004d3ab5	READY	2	RS2/R_CTC:869	C	
+004d3af4	READY	2	RS2/R_CTC:870	C	
+004d3b41	READY	2	RS2/R_CTC:871	C	
+004d3b9f	READY	2	RS2/R_CTC:872	C	
+004d3d0e	READY	2	RS2/R_CTC:724	C	
+004d3f10	READY	2	RS2/R_CTC:873	C	
+004d3f4d	READY	4	RS2/F_FUNCTIONS:1477	C	?DrawPreparePrimitivesForRendering@CTCDNone@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+004d40bf	READY	2	RS2/R_CTC:763	C	
+004d416d	READY	2	RS2/R_CTC:764	C	
+004d41f6	READY	2	RS2/R_CTC:874	C	
+004d4260	READY	2	RS2/R_CTC:875	C	
+004d43b9	READY	2	RS2/R_CTC:877	C	
+004d45c7	READY	2	RS2/R_CTC:878	C	
+004d486f	READY	4	RS2/D_DELETING_DTORS:1227	C	??_GCTCSwitchableNavigation@@UAEPAXI@Z
+004d49dd	READY	1	RS6/G002:308	C	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ
+004d4eef	READY	2	RS2/R_CTC:880	C	
+004d4f94	READY	2	RS2/R_CTC:725	C	
+004d51c8	READY	2	RS2/R_CTC:726	C	
+004d5769	READY	2	RS2/R_CTC:766	C	
+004d5aaa	READY	4	RS6/G018:1470	A	?Alloc@CTCTavernGameCardBlackjack@@SIPAVCTCBase@@AAVCThing@@@Z
+004d5b2c	READY	2	RS2/R_CTC:884	C	
+004d5efb	READY	2	RS2/R_CTC:885	C	
+004d60e5	READY	2	RS2/R_CTC:767	C	
+004d6379	READY	2	RS2/R_CTC:769	C	
+004d63ba	READY	2	RS2/R_CTC:770	C	
+004d656f	READY	2	RS2/R_CTC:887	C	
+004d6760	READY	2	RS2/R_CTC:888	C	
+004d7b3f	READY	4	RS2/D_DELETING_DTORS:1286	C	??_GCTCMeshAutomaticEntityCreator@@UAEPAXI@Z
+004d7d62	READY	4	RS2/D_DELETING_DTORS:1287	C	??_GCTCWeatherVane@@UAEPAXI@Z
+004d7d7e	READY	2	RS2/R_CTC:889	C	
+004d7dbc	READY	4	RS2/D_DELETING_DTORS:1288	C	??_GCTCExclusiveUse@@UAEPAXI@Z
+004d7de2	READY	2	RS2/R_CTC:890	C	
+004d7e20	READY	4	RS2/D_DELETING_DTORS:1289	C	??_GCTCCreatedEntity@@UAEPAXI@Z
+004d7e90	READY	4	RS2/D_DELETING_DTORS:1290	C	??_GCTCOwnedEntity@@UAEPAXI@Z
+004d7f5f	READY	4	RS2/D_DELETING_DTORS:1291	C	??_GCTCCupboard@@UAEPAXI@Z
+004d7ff6	READY	2	RS2/R_CTC:891	C	
+004d8036	READY	4	RS2/D_DELETING_DTORS:1292	C	??_GCTCGeneratedCreature@@UAEPAXI@Z
+004d812a	READY	2	RS2/R_CTC:892	C	
+004d8177	READY	4	RS2/D_DELETING_DTORS:1416	C	??_GCTCDCameraPoint@@UAEPAXI@Z
+004d8193	READY	2	RS2/R_CTC:893	C	
+004d81ca	READY	4	RS2/D_DELETING_DTORS:1293	C	??_GCTCCameraPointBuilding@@UAEPAXI@Z
+004d833e	READY	4	RS2/D_DELETING_DTORS:1417	C	??_GCTCCarryable@@UAEPAXI@Z
+004d83bd	READY	4	RS2/D_DELETING_DTORS:1294	C	??_GCTCDNone@@UAEPAXI@Z
+004d8466	READY	4	RS2/D_DELETING_DTORS:1295	C	??_GCTCBlacksmiths@@UAEPAXI@Z
+004d852b	READY	4	RS2/D_DELETING_DTORS:1296	C	??_GCTCGift@@UAEPAXI@Z
+004d85aa	READY	4	RS2/D_DELETING_DTORS:1228	C	??_GCTCDNavigationSeed@@UAEPAXI@Z
+004d85e3	READY	4	RS2/D_DELETING_DTORS:1229	C	??_GCTCDInternalMarker@@UAEPAXI@Z
+004d861c	READY	4	RS2/D_DELETING_DTORS:1297	C	??_GCTCDRegionEntrance@@UAEPAXI@Z
+004d8655	READY	4	RS2/D_DELETING_DTORS:1298	C	??_GCTCActivationTrigger@@UAEPAXI@Z
+004d86d4	READY	4	RS2/D_DELETING_DTORS:1299	C	??_GCTCCreatureHive@@UAEPAXI@Z
+004d87fc	READY	4	RS2/D_DELETING_DTORS:1300	C	??_GCTCMoneyReceiver@@UAEPAXI@Z
+004d8896	READY	2	RS2/R_CTC:894	C	
+004d88d6	READY	4	RS2/D_DELETING_DTORS:1301	C	??_GCTCSinglePersonOccupiable@@UAEPAXI@Z
+004d895f	READY	4	RS2/D_DELETING_DTORS:1302	C	??_GCTCCombatLeader@@UAEPAXI@Z
+004d8998	READY	4	RS2/D_DELETING_DTORS:1418	C	??_GCTCStealableItemLocation@@UAEPAXI@Z
+004d8b3c	READY	2	RS2/R_CTC:895	C	
+004d8b82	READY	4	RS2/D_DELETING_DTORS:1303	C	??_GCTCTavernTankard@@UAEPAXI@Z
+004d8bc5	READY	4	RS2/D_DELETING_DTORS:1304	C	??_GCTCTavernJug@@UAEPAXI@Z
+004d8c27	READY	2	RS2/R_CTC:771	C	
+004d8c6b	READY	4	RS2/D_DELETING_DTORS:1305	C	??_GCTCGossip@@UAEPAXI@Z
+004d8cf4	READY	4	RS2/D_DELETING_DTORS:1306	C	??_GCTCOnHeroPush@@UAEPAXI@Z
+004d8dbc	READY	4	RS2/D_DELETING_DTORS:1307	C	??_GCTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z
+004d8e34	READY	4	RS2/D_DELETING_DTORS:1308	C	??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z
+004d8e70	READY	4	RS2/D_DELETING_DTORS:1309	C	??_GCTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z
+004d8ea9	READY	4	RS2/D_DELETING_DTORS:1310	C	??_GCTCGeneratesExperienceOnKilling@@UAEPAXI@Z
+004d8fdd	READY	2	RS2/R_CTC:772	C	
+004d9021	READY	4	RS2/D_DELETING_DTORS:1311	C	??_GCTCGamePlayer@@UAEPAXI@Z
+004d90aa	READY	4	RS2/D_DELETING_DTORS:1312	C	??_GCTCTavernGameMaster@@UAEPAXI@Z
+004d9305	READY	4	RS2/D_DELETING_DTORS:1230	C	??_GCTCAmbientBird@@UAEPAXI@Z
+004d9384	READY	4	RS2/D_DELETING_DTORS:1313	C	??_GCTCSleep@@UAEPAXI@Z
+004d9449	READY	4	RS2/D_DELETING_DTORS:1314	C	??_GCTCWobble@@UAEPAXI@Z
+004d952b	READY	4	RS2/D_DELETING_DTORS:1315	C	??_GCTCDestroyThingOnActionFinish@@UAEPAXI@Z
+004d9564	READY	4	RS2/D_DELETING_DTORS:1316	C	??_GCTCDestroyThingOnSpecialAbilityFinish@@UAEPAXI@Z
+004d95cf	READY	4	RS2/D_DELETING_DTORS:1317	C	??_GCTCObstacle@@UAEPAXI@Z
+004d95eb	READY	2	RS2/R_CTC:798	C	
+004d96b7	READY	4	RS2/D_DELETING_DTORS:1318	C	??_GCTCFlourishTarget@@UAEPAXI@Z
+004d9740	READY	4	RS2/D_DELETING_DTORS:1319	C	??_GCTCFireRangedWeaponOnLeavingStateGroup@@UAEPAXI@Z
+004d992b	READY	4	RS2/D_DELETING_DTORS:1320	C	??_GCTCAbsorbHits@@UAEPAXI@Z
+004da9d7	READY	2	RS2/R_CTC:896	C	
+004dac1a	READY	4	RS2/D_DELETING_DTORS:1206	C	??_GCTCActionUseBed@@UAEPAXI@Z
+004daea9	READY	2	RS2/R_CTC:898	C	
+004db004	READY	1	-	A	??1CTCSmashableBase@@UAE@XZ
+004db433	READY	2	RS2/R_CTC:904	C	
+004db4d7	READY	2	RS2/R_CTC:664	C	
+004dbc87	READY	1	-	A	?clear@?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAEXXZ
+004dbcd4	READY	1	-	A	?clear@?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAEXXZ
+004dbfaf	READY	2	RS2/R_CTC:687	C	
+004dbfe8	READY	2	RS2/R_CTC:688	C	
+004dc021	READY	4	RS2/D_DELETING_DTORS:1231	C	??_GCTCActionUseReadable@@UAEPAXI@Z
+004dc082	READY	2	RS2/R_CTC:689	C	
+004dc0bb	READY	2	RS2/R_CTC:690	C	
+004dc0f4	READY	2	RS2/R_CTC:691	C	
+004dc12d	READY	2	RS2/R_CTC:692	C	
+004dc166	READY	2	RS2/R_CTC:693	C	
+004dc19f	READY	2	RS2/R_CTC:694	C	
+004dc1d8	READY	2	RS2/R_CTC:695	C	
+004dc211	READY	2	RS2/R_CTC:696	C	
+004dc24a	READY	2	RS2/R_CTC:697	C	
+004dc2a0	READY	2	RS2/R_CTC:698	C	
+004dc2f5	READY	2	RS2/R_CTC:728	C	
+004dc32e	READY	2	RS2/R_CTC:729	C	
+004dc367	READY	2	RS2/R_CTC:730	C	
+004dc3a0	READY	2	RS2/R_CTC:731	C	
+004dc3d9	READY	2	RS2/R_CTC:732	C	
+004dc412	READY	2	RS2/R_CTC:733	C	
+004dc44b	READY	2	RS2/R_CTC:734	C	
+004dc484	READY	2	RS2/R_CTC:735	C	
+004dc4bd	READY	2	RS2/R_CTC:736	C	
+004dc4f6	READY	2	RS2/R_CTC:737	C	
+004dc52f	READY	2	RS2/R_CTC:738	C	
+004dc568	READY	2	RS2/R_CTC:634	C	
+004dc5ab	READY	2	RS2/R_CTC:699	C	
+004dc63d	READY	4	RS2/D_DELETING_DTORS:1321	C	??_GCTCVillageMember@@UAEPAXI@Z
+004dc69e	READY	2	RS2/R_CTC:700	C	
+004dc71b	READY	4	RS2/D_DELETING_DTORS:1322	C	??_GCTCSmashableBarrier@@UAEPAXI@Z
+004dc805	READY	2	RS2/R_CTC:739	C	
+004dca62	READY	2	RS2/R_CTC:910	C	
+004dcb20	READY	4	RS2/D_DELETING_DTORS:1323	C	??_GCTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z
+004dcc0b	READY	2	RS2/R_CTC:701	C	
+004dcc44	READY	2	RS2/R_CTC:702	C	
+004dcc7d	READY	2	RS2/R_CTC:703	C	
+004dcd88	READY	2	RS2/R_CTC:665	C	
+004dcec1	READY	4	RS2/D_DELETING_DTORS:1419	C	??_GCTCLightningOrb@@UAEPAXI@Z
+004dcf8b	READY	2	RS2/R_CTC:740	C	
+004dd7ea	READY	1	RS6/G018:1476	A	??1CHitLocation_004da6c8@@QAE@XZ
+004ddf6f	READY	1	-	A	??1CTCUserActionPointBase@@UAE@XZ
+004de431	READY	4	RS3/N_NAMES:2213	C	??_GCTCStockItem@@UAEPAXI@Z
+004de6b6	READY	2	RS2/R_CTC:741	C	
+004de742	READY	2	RS2/R_CTC:915	C	
+004de839	READY	2	RS2/R_CTC:636	C	
+004dea77	READY	4	RS2/D_DELETING_DTORS:1324	C	??_GCTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z
+004deaef	READY	4	RS2/D_DELETING_DTORS:1420	C	??_GCTCShotDefinitionNymphFun@NThingShot@@UAEPAXI@Z
+004debd4	READY	2	RS2/R_CTC:916	C	
+004df14b	READY	2	RS2/R_CTC:917	C	
+004e0350	READY	2	RS2/R_CTC:918	C	
+004e0398	READY	2	RS2/R_CTC:919	C	
+004e079c	READY	2	RS2/R_CTC:920	C	
+004e0ae8	READY	3	CURE/used copies	A	decl:inc
+004e0afb	READY	2	RS2/R_CTC:921	C	
+004e0bda	READY	4	RS2/D_DELETING_DTORS:1325	C	??_GCTCParticleAttacher@@UAEPAXI@Z
+004e0c61	READY	2	RS2/R_CTC:705	C	
+004e0cdf	READY	2	RS2/R_CTC:667	C	
+004e108c	READY	1	-	A	??1CTavernGameDef@@UAE@XZ
+004e183a	READY	4	RS2/D_DELETING_DTORS:1232	C	??_GCTCAISummon@@UAEPAXI@Z
+004e27e0	READY	2	RS3/F_CIVCountedPointeeBase:274	A	
+004e30e7	READY	2	RS2/R_CTC:925	C	
+004e339f	READY	4	RS2/D_DELETING_DTORS:1326	C	??_GCTCNymph@@UAEPAXI@Z
+004e33bb	READY	1	RS6/G007:610	C	??0CTCBase@@QAE@AAVCThing@@@Z
+004e3401	READY	2	RS2/R_CTC:834	C	
+004e48c3	READY	4	RS2/F_FUNCTIONS:1501	C	?GetInterfaceType@CTCContainer@@UBE?AW4ETCInterfaceType@@XZ
+004e4c89	READY	3	CURE/used copies	A	decl:inc
+004e4e3a	READY	3	CURE/used copies	A	decl:inc
+004e4f5f	READY	3	CURE/used copies	A	decl:inc
+004e5170	READY	3	CURE/used copies	A	decl:inc
+004e51f6	READY	3	CURE/used copies	A	decl:inc
+004e539f	READY	3	CURE/used copies	A	decl:inc
+004e5425	READY	3	CURE/used copies	A	decl:inc
+004e553f	READY	3	CURE/used copies	A	decl:inc
+004e5726	READY	3	CURE/used copies	A	decl:inc
+004e57ac	READY	3	CURE/used copies	A	decl:inc
+004e5b21	READY	3	CURE/used copies	A	decl:inc
+004e5f18	READY	2	RS2/R_CTC:926	C	
+004e63e0	READY	3	CURE/used copies	A	decl:inc
+004e6593	READY	3	CURE/used copies	A	decl:inc
+004e66b8	READY	3	CURE/used copies	A	decl:inc
+004e6918	READY	3	CURE/used copies	A	decl:inc
+004e699e	READY	3	CURE/used copies	A	decl:inc
+004e6bb3	READY	3	CURE/used copies	A	decl:inc
+004e6c39	READY	3	CURE/used copies	A	decl:inc
+004e7683	READY	4	RS2/D_DELETING_DTORS:1328	C	??_GCTCLightningNode@@UAEPAXI@Z
+004e769f	READY	1	RS6/G007:611	C	??0CTCBase@@QAE@AAVCThing@@@Z
+004e7bb5	READY	3	CURE/used copies	A	decl:inc
+004e7d7b	READY	4	RS2/D_DELETING_DTORS:1421	C	??_GCTCInventoryClothing@@UAEPAXI@Z
+004e9213	READY	3	CURE/used copies	A	decl:inc
+004e9299	READY	3	CURE/used copies	A	decl:inc
+004e9442	READY	3	CURE/used copies	A	decl:inc
+004e94c8	READY	3	CURE/used copies	A	decl:inc
+004e9a21	READY	3	CURE/used copies	A	decl:inc
+004e9d71	READY	1	-	A	??$GFSerialiseVectorBinaryIn@VCParticleAttachmentInfo@NParticleAttachment@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z
+004ebb1c	READY	3	CURE/used copies	A	decl:inc
+004ec28c	READY	3	CURE/used copies	A	decl:inc
+004ec3b1	READY	3	CURE/used copies	A	decl:inc
+004ec717	READY	3	CURE/used copies	A	decl:inc
+004ec79d	READY	3	CURE/used copies	A	decl:inc
+004ec9d3	READY	3	CURE/used copies	A	decl:inc
+004eca59	READY	3	CURE/used copies	A	decl:inc
+004ecafd	READY	1	RS6/G018:1495	A	??1list_T_004eb98f@std@@QAE@XZ
+004ece60	READY	3	CURE/used copies	A	decl:inc
+004ecee6	READY	3	CURE/used copies	A	decl:inc
+004ed437	READY	1	RS6/G025:1877	A	??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z
+004edcc2	READY	1	-	A	??$__copy_backward_ptrs@VCPrizeScoreDef@@@std@@YIPAVCPrizeScoreDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+004eddf9	READY	1	RS6/G024:1813	A	??$_Construct@VCPrizeScoreDef@@V1@@std@@YIXPAVCPrizeScoreDef@@ABV1@@Z
+004ede2b	READY	3	CURE/used copies	A	decl:inc
+004edf0a	READY	3	CURE/used copies	A	decl:inc
+004f927a	READY	3	CURE/used copies	A	decl:inc
+004f96d3	READY	3	CURE/used copies	A	decl:inc
+004f98a4	READY	3	CURE/used copies	A	decl:inc
+004f99de	READY	3	CURE/used copies	A	decl:inc
+004fa087	READY	1	RS6/G033:2345	A	??$_Construct@VCCardPositionsDef@@V1@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z
+004fa0a9	READY	3	CURE/used copies	A	decl:inc
+004fa516	READY	1	RS6/G029:2156	A	??$_Construct@VCCardDef@@V1@@std@@YIXPAVCCardDef@@ABV1@@Z
+004ff150	READY	4	B:plans/B_BLOCKAGE_1/B	A	?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z
+00507650	READY	3	CURE/used copies	A	decl:inc
+00515250	READY	1	RS6/G018:1499	C	??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z
+00515bc0	READY	1	-	A	?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z
+00522530	READY	3	CURE/used copies	A	decl:inc
+00523440	READY	2	RS3/F_other:77	A	
+0052cab0	READY	1	-	C	?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0052ccf0	READY	2	RS2/for_b	A	
+005334a0	READY	3	CURE/used copies	A	decl:inc
+00533720	READY	3	CURE/used copies	A	decl:inc
+00535ab0	READY	3	CURE/used copies	A	decl:inc
+00535ac0	READY	3	CURE/used copies	A	decl:inc
+00540120	READY	4	RS6/HR:2729	A	?ProcessEvent@CEditBox@NUISystem@@UAEXW4EEvent@2@@Z
+00540320	READY	4	RS3/H_NAMES:1432	C	?KeyPressed@CEditBox@NUISystem@@UAEX_W@Z
+00542330	READY	2	RS2/R_UI:578	C	
+00543b30	READY	2	RS2/R_UI:579	C	
+005465d0	READY	2	RS2/R_UI:581	C	
+00546660	READY	2	RS2/R_UI:582	C	
+00546c20	READY	2	RS2/R_UI:561	C	
+00546f00	READY	2	RS2/R_UI:583	C	
+00547260	READY	2	RS2/R_UI:585	C	
+00547b70	READY	1	C7/USE_NAMES:424	C	??1CVideoSys@@QAE@XZ
+00547f60	READY	4	RS6/G002:327	A	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
+005483c0	READY	2	RS2/R_UI:538	C	
+0054c360	READY	2	RS2/R_UI:589	C	
+0054e3d0	READY	2	RS2/R_UI:590	C	
+0054e450	READY	2	RS2/R_UI:564	C	
+0054ea60	READY	2	RS2/R_UI:591	C	
+0054ff70	READY	4	RS2/F_FUNCTIONS:1459	C	?MakeUnavailable@CText@NUISystem@@UAEXXZ
+0054ff80	READY	4	RS2/F_FUNCTIONS:1460	C	?MakeUnavailableDynamically@CText@NUISystem@@UAEXXZ
+00550230	READY	2	RS2/R_UI:593	C	
+00550d50	READY	2	RS2/R_UI:566	C	
+005551d0	READY	2	RS2/R_UI:568	C	
+005578a0	READY	1	-	A	?AreAllowedToCoexist@@YI_NW4EGameAction@@0@Z
+00557a10	READY	4	RS6/G002:328	A	?GetActionName@CGamePlayerInterface@@SI_NABVCActionInputControl@@AAVCWideString@@_N@Z
+00558d30	READY	2	RS2/R_UI:595	C	
+00558e10	READY	3	CURE/used copies	A	decl:inc
+00559020	READY	1	RS6/G006:549	C	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+00559030	READY	1	RS6/G006:550	C	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+00559520	READY	2	RS2/R_UI:599	C	
+00559a10	READY	2	RS2/R_UI:600	C	
+0055aa20	READY	2	RS2/R_UI:601	C	
+0055b040	READY	3	CURE/used copies	A	decl:inc
+0055b4c0	READY	2	RS2/R_UI:602	C	
+0055ba80	READY	2	RS2/R_UI:603	C	
+0055c600	READY	4	RS2/F_FUNCTIONS:1452	C	?GetSize@CMouseCursor@NUISystem@@UBE?AVC2DVector@@XZ
+00562ec0	READY	2	RS2/R_CTC:928	C	
+0056a740	READY	1	RS2/D_DELETING_DTORS:1333	C	??_GCTCHeroOnlineScoreboard@@UAEPAXI@Z
+0056ac80	READY	2	RS2/R_CTC:931	C	
+0056e410	READY	1	RS2/D_DELETING_DTORS:1236	C	??_GCTCBoastUI@@UAEPAXI@Z
+0056f177	READY	3	CURE/used copies	A	decl:inc
+0056f30b	READY	3	CURE/used copies	A	decl:inc
+0056f615	READY	3	CURE/used copies	A	decl:inc
+0056fbed	READY	3	CURE/used copies	A	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0056ff3d	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0056ff81	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0056ffc5	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+00570161	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+00570332	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+00571280	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005729d8	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+00573792	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+00578797	READY	4	RS2/F_FUNCTIONS:1502	C	?OnSerialise@CTCInventoryExperience@@UAEXAAVCPersistContext@@_N@Z
+005795c3	READY	1	-	A	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ
+005796fe	READY	3	CURE/used copies	A	decl:own
+00579958	READY	3	CURE/used copies	A	decl:own
+0057a124	READY	3	CURE/used copies	A	decl:inc
+0057a1aa	READY	3	CURE/used copies	A	decl:inc
+0057a28b	READY	1	RS2/D_DELETING_DTORS:1424	C	??_GCTCInventoryExperience@@UAEPAXI@Z
+0057b05f	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057b0f7	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057b169	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057b1db	READY	3	CURE/used copies	A	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057b327	READY	3	CURE/used copies	A	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057bc6e	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0057c239	READY	3	CURE/used copies	A	decl:inc
+0057c2e6	READY	3	CURE/used copies	A	decl:inc
+0057d5a0	READY	3	CURE/used copies	A	decl:inc
+0057fdbd	READY	1	-	A	??1list_T_0057fdbd@std@@QAE@XZ
+00580371	READY	2	RS2/R_PERSIST:1183	C	
+005808a0	READY	3	CURE/used copies	A	decl:inc
+00580d21	READY	3	CURE/used copies	A	decl:inc
+00580da7	READY	3	CURE/used copies	A	decl:own
+00580df2	READY	3	CURE/used copies	A	decl:own
+00580e3d	READY	3	CURE/used copies	A	decl:own
+00580e89	READY	3	CURE/used copies	A	decl:own
+00580ed5	READY	3	CURE/used copies	A	decl:own
+00580f20	READY	3	CURE/used copies	A	decl:own
+00580f6c	READY	3	CURE/used copies	A	decl:own
+00580fb8	READY	3	CURE/used copies	A	decl:own
+00581003	READY	3	CURE/used copies	A	decl:own
+0058104f	READY	3	CURE/used copies	A	decl:own
+005813bc	READY	3	CURE/used copies	A	decl:inc
+005814e5	READY	1	RS6/G019:1508	A	??1list_T_0057fdbd@std@@QAE@XZ
+0058301a	READY	3	CURE/used copies	A	decl:own
+00583bd5	READY	3	CURE/used copies	A	decl:inc
+00583cd4	READY	3	CURE/used copies	A	decl:inc
+00583e26	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005840a6	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+00584a73	READY	3	CURE/used copies	A	decl:inc
+00584af6	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+00584b42	READY	3	CURE/used copies	A	decl:own
+00584f15	READY	3	CURE/used copies	A	decl:inc
+00584fe3	READY	3	CURE/used copies	A	c:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+00587b93	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+00593924	READY	1	-	A	??$__unguarded_linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@U10@VCContextSensitivePriorityCompare@@@Z
+00593bd6	READY	3	CURE/used copies	A	decl:own
+00593c5e	READY	3	CURE/used copies	A	decl:own
+00593e10	READY	1	RS6/G024:1814	A	??$__unguarded_linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@U10@VCContextSensitivePriorityCompare@@@Z
+0059422b	READY	3	CURE/used copies	A	decl:inc
+00594276	READY	3	CURE/used copies	A	decl:inc
+005942c1	READY	3	CURE/used copies	A	decl:inc
+0059430c	READY	3	CURE/used copies	A	decl:inc
+00594357	READY	3	CURE/used copies	A	decl:inc
+005943a2	READY	3	CURE/used copies	A	decl:inc
+005943eb	READY	3	CURE/used copies	A	decl:inc
+00594436	READY	3	CURE/used copies	A	decl:own
+00594706	READY	1	RS6/G019:1509	A	??$__adjust_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@HU12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@HHU10@VCContextSensitivePriorityCompare@@@Z
+00594b8d	READY	1	-	A	??$sort_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
+005954ad	READY	3	CURE/used copies	A	decl:inc
+005958f5	READY	3	CURE/used copies	A	decl:inc
+00596763	READY	3	CURE/used copies	A	decl:inc
+00597df7	READY	3	CURE/used copies	A	decl:inc
+0059b246	READY	3	CURE/used copies	A	decl:inc
+0059d9c2	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0059da10	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0059de04	READY	3	CURE/used copies	A	decl:inc
+0059de76	READY	3	CURE/used copies	A	decl:inc:004292c0 decl:inc:0042a008 decl:inc:0042ab8a b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005a3436	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005a3581	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005b320f	READY	4	RS2/D_DELETING_DTORS:1237	C	??_GCTCInventoryTrade@@UAEPAXI@Z
+005b406d	READY	1	RS6/G030:2214	A	?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXW4EHeroAttachableAppearanceModifierType@@@Z
+005bb220	READY	3	CURE/used copies	A	decl:inc
+005bc5c6	READY	1	C7/SELF_NAMES:99	A	?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z
+005bdac5	READY	1	RS6/G002:340	A	?GetInventoryText@CTCInventoryBase@NInventory@@QBE?AVCWideString@@J@Z
+005bedcb	READY	3	CURE/used copies	A	decl:inc:00440590 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005bf32d	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005c19a3	READY	3	CURE/used copies	A	decl:inc
+005c1e91	READY	3	CURE/used copies	A	decl:inc
+005c2118	READY	3	CURE/used copies	A	decl:inc
+005c7452	READY	3	CURE/used copies	A	decl:inc
+005cd074	READY	2	RS2/R_UI:544	C	
+005d85de	READY	3	CURE/used copies	A	decl:inc
+005d86e5	READY	3	CURE/used copies	A	decl:inc
+005d8933	READY	4	RS6/G002:344	A	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@ABK@Z
+005dae40	READY	1	-	A	??1CTCWeapon@@UAE@XZ
+005dd2e0	READY	1	-	A	??0CAnimationSet@@QAE@XZ
+005ded00	READY	2	RS2/R_OTHER:1194	C	
+005df750	READY	2	RS2/R_OTHER:1195	C	
+005e0030	READY	2	RS2/R_OTHER:1201	C	
+005eb9e0	READY	1	-	A	?FrameUpdate@CTCTavernGame@@UAEXXZ
+005ed120	READY	2	RS1/G07_ENGINE_FILL:1989	A	
+005ed210	READY	2	RS1/G07_ENGINE_FILL:1990	A	
+005ed3e0	READY	2	RS1/G07_ENGINE_FILL:1992	A	
+005eda30	READY	1	RS2/D_DELETING_DTORS:1334	C	??_GCTCTavernGame@@UAEPAXI@Z
+005ee418	READY	3	CURE/used copies	A	decl:inc
+005ee6bf	READY	3	CURE/used copies	A	decl:own
+005ee887	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+005f519f	READY	3	CURE/used copies	A	decl:inc:005947b6 a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+005f6423	READY	3	CURE/used copies	A	decl:inc
+005f92f3	READY	3	CURE/used copies	A	decl:inc
+005f9992	READY	3	CURE/used copies	A	decl:inc
+005f99de	READY	3	CURE/used copies	A	decl:own
+005fe840	READY	3	CURE/used copies	A	decl:inc
+00601310	READY	3	CURE/used copies	A	decl:inc
+00619560	READY	3	CURE/used copies	A	decl:inc
+006243d0	READY	1	-	A	??$__adjust_heap@PAVCTestQuest@@HV1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@HHV1@VCTestQuestNameCompare@@@Z
+006259e0	READY	2	RS2/R_CTC:935	C	
+00625a20	READY	2	RS2/R_CTC:936	C	
+00626750	READY	3	CURE/used copies	A	decl:inc
+00628610	READY	1	RS2/D_DELETING_DTORS:1238	C	??_GCTCQuickAccessMenu@@UAEPAXI@Z
+0062d890	READY	2	RS2/R_ACTION:251	C	
+0062dad0	READY	2	RS2/R_ACTION:322	C	
+0062ed20	READY	4	RS2/D_DELETING_DTORS:1335	C	??_GCCreatureActionBase@@UAEPAXI@Z
+006327e0	READY	1	-	A	??$GFSerialiseMapBinaryOut@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z
+00632990	READY	3	CURE/used copies	A	decl:inc
+00632c90	READY	3	CURE/used copies	A	decl:inc
+00634160	READY	1	-	A	?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z
+00637980	READY	1	-	A	?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCMapwhoCell@@PAUCMapwhoNode@@@Z
+006398b0	READY	2	RS2/R_CTC:837	C	
+0063a230	READY	2	RS2/R_CTC:838	C	
+00640f00	READY	2	RS2/R_CTC:623	C	
+00640f80	READY	2	RS2/R_CTC:745	C	
+006420f0	READY	2	RS2/R_PERSIST:1180	C	
+006421f0	READY	1	C7/PERSIST_TRANSFEROUT:53	A	?TransferOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCRGBColour@@@Z
+00642670	READY	1	RS2/D_DELETING_DTORS:1425	C	??_GCTCLight@@UAEPAXI@Z
+00643d8c	READY	1	RS6/G002:353	A	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+006495a8	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0064a3a1	READY	3	CURE/used copies	A	decl:inc
+0064b668	READY	3	CURE/used copies	A	decl:inc
+0064e1e4	READY	3	CURE/used copies	A	decl:inc
+0064e24f	READY	3	CURE/used copies	A	decl:inc
+006563cf	READY	3	CURE/used copies	A	decl:inc
+0065641b	READY	3	CURE/used copies	A	decl:inc
+00656467	READY	3	CURE/used copies	A	decl:inc
+006564b3	READY	3	CURE/used copies	A	decl:inc
+006564fe	READY	3	CURE/used copies	A	decl:inc
+0065654a	READY	3	CURE/used copies	A	decl:inc
+00656595	READY	3	CURE/used copies	A	decl:inc
+006565e0	READY	3	CURE/used copies	A	decl:inc
+0065662b	READY	3	CURE/used copies	A	decl:own
+00656677	READY	3	CURE/used copies	A	decl:inc
+00657c80	READY	1	-	A	?GetExpressionButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+00659085	READY	1	RS6/G033:2349	A	?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ
+006590a0	READY	1	RS6/G033:2350	A	?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ
+00659295	READY	3	CURE/used copies	A	decl:own
+0065a41c	READY	3	CURE/used copies	A	decl:inc:004292c0 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0065a7a9	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0065a8ee	READY	3	CURE/used copies	A	decl:own:0065d624 decl:inc:00410de0
+0065aa6f	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0065b0b4	READY	1	RS6/G019:1526	A	?M@C007e2780@@QAEXXZ
+0065b142	READY	3	CURE/used copies	A	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER a:FABLE_RETAIL_STLP_BITSET_TEST_DECL
+0065b349	READY	3	CURE/used copies	A	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0065be6c	READY	3	CURE/used copies	A	decl:inc
+0065c1fc	READY	3	CURE/used copies	A	decl:inc
+0065c2d0	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0065c45a	READY	3	CURE/used copies	A	a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+0065c5bb	READY	3	CURE/used copies	A	decl:inc:004292c0 a:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+006606f0	READY	3	CURE/used copies	A	decl:inc
+0066073c	READY	3	CURE/used copies	A	decl:inc
+006607fd	READY	3	CURE/used copies	A	decl:own
+00660848	READY	3	CURE/used copies	A	decl:inc
+00660dd8	READY	3	CURE/used copies	A	decl:own
+00660e23	READY	3	CURE/used copies	A	decl:inc
+00660e6e	READY	3	CURE/used copies	A	decl:inc
+00660eba	READY	3	CURE/used copies	A	decl:inc
+00660f06	READY	3	CURE/used copies	A	decl:inc
+00660f6a	READY	3	CURE/used copies	A	decl:inc
+0066126b	READY	4	RS2/D_DELETING_DTORS:1426	C	??_GCTCVillage@@UAEPAXI@Z
+00662020	READY	1	-	A	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z
+00662190	READY	1	-	A	?CTCPhysicsBase_GetAirResistance@@YIMPBVCTCPhysicsBase@@@Z
+006635d0	READY	4	RS3/H_NAMES:1516	A	?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z
+006644f0	READY	1	-	A	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+00665df0	READY	1	-	A	?AutoPlaceNear@CThingCreatureBase@@QAE_NABVC3DVector@@M@Z
+00669b50	READY	1	-	A	?clear@?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEXXZ
+0066c2f0	READY	1	-	A	??1CAggregate_0066c2f0@@QAE@XZ
+00671100	READY	1	-	A	??1CThingCreatureDef@@UAE@XZ
+00672210	READY	1	RS6/G019:1531	C	??$__copy_backward_ptrs@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00ABU__false_type@0@@Z
+00677520	READY	2	RS3/F_other:81	A	
+00685f80	READY	2	RS2/R_PERSIST:1184	C	
+006866f0	READY	1	-	A	??1CTCCreatureOpinionOfHero@@UAE@XZ
+00687db0	READY	4	RS3/H_NAMES:1531	A	?IsInputEventToBeSentToThisInputProcess@CInputProcessControlFreeCamera@@UBE_NABVCInputEvent@@@Z
+00690480	READY	1	RS6/G019:1534	A	?IsSaveComponentReceivingInput@CTCInGameMenu@@QAE_NXZ
+00695480	READY	2	RS2/R_ACTION:253	C	
+006954f0	READY	2	RS2/R_ACTION:128	C	
+00695560	READY	2	RS2/R_ACTION:129	C	
+00695640	READY	4	RS2/D_DELETING_DTORS:1430	C	??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z
+00695710	READY	2	RS2/R_ACTION:254	C	
+00695760	READY	4	RS2/D_DELETING_DTORS:1431	C	??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z
+0069f0f0	READY	1	-	C	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+0069f1f0	READY	1	RS6/G001:273	C	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+0069f230	READY	2	RS2/R_ACTION:342	C	
+006a0880	READY	4	RS2/D_DELETING_DTORS:1239	C	??_GCCreatureAction_UseObject@@UAEPAXI@Z
+006a0c50	READY	2	RS2/R_ACTION:130	C	
+006a0e80	READY	2	RS2/R_ACTION:131	C	
+006a1440	READY	1	-	A	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+006a15a0	READY	1	-	A	?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+006a1620	READY	1	-	A	?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+006a2900	READY	1	C7/INTELLIGENT_POINTER:277	A	??1CBaseIntelligentPointer@@UAE@XZ
+006a4ba0	READY	1	-	A	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
+006aed80	READY	2	RS2/R_CTC:776	C	
+006afbf0	READY	4	RS3/H_NAMES:1545	A	?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+006b0730	READY	2	RS2/R_CTC:604	C	
+006b42f0	READY	3	CURE/used copies	A	decl:inc
+006b5df0	READY	1	-	A	??4CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEAAV01@ABV01@@Z
+006b9e00	READY	1	-	C	??4?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEAAV01@ABV01@@Z
+006babd0	READY	2	RS2/R_PERSIST:1185	C	
+006bad20	READY	4	RS2/HAND_NAMES:1786	A	?TransferOut@?$CPersistContext_TransferableComponent@VCFaction@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+006bc4d0	READY	3	CURE/used copies	A	decl:inc
+006bc4f0	READY	3	CURE/used copies	A	decl:inc
+006bc510	READY	3	CURE/used copies	A	decl:inc
+006c5920	READY	1	-	A	?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z
+006c7960	READY	1	C7/PERSIST_TRANSFEROUT:51	A	?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z
+006c7c30	READY	4	RS2/HAND_NAMES:1912	A	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+006c9b30	READY	4	RS2/HAND_NAMES:1913	A	?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+006ca760	READY	1	-	A	??1CTCTargetedCountedComponent_006ca760@@UAE@XZ
+006cb2d0	READY	1	-	A	?erase@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEPAVCEngineTextureMorph@@PAV3@0@Z
+006cc170	READY	2	RS2/R_CTC:624	C	
+006cc1e0	READY	2	RS2/R_CTC:938	C	
+006cd7f0	READY	1	RS2/D_DELETING_DTORS:1240	C	??_GCTCCreatureNavigation@@UAEPAXI@Z
+006ce300	READY	3	CURE/used copies	A	decl:inc
+006cf1d0	READY	2	RS2/R_CTC:777	C	
+006d4730	READY	1	RS2/D_DELETING_DTORS:1241	C	??_GCTCWife@@UAEPAXI@Z
+006d4ce0	READY	4	RS5/calls by hand:1064	A	??$IS_THING_DEAD@PBVCThing@@@@YI_NABQBVCThing@@@Z
+006d4e10	READY	2	RS2/R_CTC:708	C	
+006d5ab0	READY	1	-	A	?ForceAIReset@CThingAICreature@@QAEXXZ
+006d5ae0	READY	1	-	A	?GetCurrentStateGroupType@CThingAICreature@@QBE?AW4EAIStateGroupType@@XZ
+006d6570	READY	1	-	A	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ
+006dd6c0	READY	1	C7/INTELLIGENT_POINTER:269	A	??1CBaseIntelligentPointer@@UAE@XZ
+006dd8f0	READY	2	RS2/R_ACTION:132	C	
+006ddb80	READY	2	RS2/R_CTC:939	C	
+006df7c0	READY	2	RS2/R_ACTION:255	C	
+006df8c0	READY	2	RS2/R_ACTION:343	C	
+006dfc50	READY	2	RS2/R_ACTION:344	C	
+006dfcb0	READY	4	RS2/F_FUNCTIONS:1461	C	?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ
+006e1e60	READY	1	C7/INTELLIGENT_POINTER:268	A	??1CBaseIntelligentPointer@@UAE@XZ
+006e44e0	READY	1	C7/INTELLIGENT_POINTER:278	A	??1CBaseIntelligentPointer@@UAE@XZ
+006e4690	READY	2	RS2/R_CTC:940	C	
+006e4b90	READY	1	-	A	?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ
+006e4d10	READY	1	RS6/G031:2240	A	?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ
+006e4e60	READY	1	RS6/G031:2241	A	?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ
+006e5800	READY	1	-	C	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z
+006f7e40	READY	4	RS2/D_DELETING_DTORS:1242	C	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+006f8110	READY	4	RS2/D_DELETING_DTORS:1337	C	??_GCCreatureAction_HobbeSpellcasterAim@@UAEPAXI@Z
+006f81a0	READY	4	RS2/D_DELETING_DTORS:1207	C	??_GCCreatureAction_SummonerFlameSlice@@UAEPAXI@Z
+006f8210	READY	2	RS2/R_ACTION:116	C	
+006f8390	READY	4	RS2/F_FUNCTIONS:1483	C	?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@XZ
+006f8500	READY	4	RS2/F_FUNCTIONS:1484	C	?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ
+006f8830	READY	4	RS2/F_FUNCTIONS:1485	C	?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ
+006f88e0	READY	4	RS2/F_FUNCTIONS:1463	C	?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ
+006f8940	READY	2	RS2/R_ACTION:352	C	
+006f90b0	READY	1	-	C	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+006f92a0	READY	1	C3/G01:72	C	??1CBaseClassNonCopyable@@MAE@XZ
+007022a0	READY	1	-	A	?IsExclusive@CTCQuestCard@@QBE_NXZ
+00702a50	READY	1	-	A	??1CTCQuestCard@@UAE@XZ
+00702aa0	READY	2	RS2/R_CTC:941	C	
+00709970	READY	1	RS2/D_DELETING_DTORS:1433	C	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
+0070a520	READY	2	RS2/R_CTC:778	C	
+0070a7f0	READY	1	-	A	?dtor_0070a7f0@@YIXPAUTreeList@@@Z
+0070aea0	READY	3	CURE/used copies	A	decl:inc
+00711fd0	READY	4	RS3/H_NAMES:1584	A	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+007185b0	READY	1	C3/G01:80	C	??1CBaseClassNonCopyable@@MAE@XZ
+007186e0	READY	4	RS2/D_DELETING_DTORS:1243	C	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
+00718790	READY	4	RS2/D_DELETING_DTORS:1244	C	??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z
+00719c70	READY	1	-	A	??1CTCScriptedControl@@UAE@XZ
+0071a670	READY	2	RS2/R_CTC:746	C	
+0071a810	READY	1	RS6/G007:629	C	??0CTCBase@@QAE@AAVCThing@@@Z
+0071afe0	READY	2	RS2/R_CTC:942	C	
+0071b100	READY	1	RS2/D_DELETING_DTORS:1245	C	??_GCTCEmoteIcon@@UAEPAXI@Z
+0071b120	READY	1	-	C	??1CTCEmoteIcon@@UAE@XZ
+0071c360	READY	2	RS3/F_other:85	A	
+00720d30	READY	1	-	A	?_Sort_heap@@YIXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@@Z
+007223b0	READY	1	RS2/D_DELETING_DTORS:1434	C	??_GCTCHeroMorph@@UAEPAXI@Z
+00722540	READY	2	RS2/R_CTC:611	C	
+00722e80	READY	1	-	C	??$_Destroy@VCGenerationPos@CTCSmokeGenerator@@@std@@YIXPAVCGenerationPos@CTCSmokeGenerator@@0@Z
+00723400	READY	2	RS2/R_CTC:943	C	
+007234c0	READY	4	RS3/H_NAMES:1602	A	?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z
+00723f90	READY	2	RS2/R_CTC:944	C	
+00723fd0	READY	2	RS2/R_CTC:842	C	
+00724f50	READY	2	RS2/R_CTC:945	C	
+0072a680	READY	2	RS2/R_CTC:779	C	
+0072a730	READY	2	RS2/R_CTC:747	C	
+0072c6e0	READY	2	RS2/R_CTC:947	C	
+0072da40	READY	1	RS2/D_DELETING_DTORS:1340	C	??_GCTCSpecialAbilities@@UAEPAXI@Z
+0072da60	READY	1	-	C	??1CTCSpecialAbilities@@UAE@XZ
+0072e6c0	READY	2	RS2/R_CTC:669	C	
+0072f040	READY	2	RS2/R_CTC:845	C	
+00731310	READY	1	RS2/D_DELETING_DTORS:1435	C	??_GCTCDoor@@UAEPAXI@Z
+00731330	READY	1	-	C	??1CTCDoor@@UAE@XZ
+007315f0	READY	2	RS2/R_CTC:748	C	
+00731a50	READY	4	RS2/D_DELETING_DTORS:1342	C	??_GCTCJackShield@@UAEPAXI@Z
+00731ab0	READY	4	RS3/H_NAMES:1618	A	?SetFromPropertiesStruct@CTCSpotLight@@UAEXABVCGuiVarTransferStruct@@@Z
+00731d40	READY	2	RS2/R_CTC:613	C	
+00731db0	READY	2	RS2/R_CTC:846	C	
+00732cb0	READY	1	-	A	??1CTCClock@@UAE@XZ
+007331e0	READY	1	-	A	?IsBlocking@CTCCombat@@QBE_NXZ
+00733620	READY	1	-	A	?GetCombatAbilityData@CTCCombat@@AAE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4ECombatAbilityInterfaceType@@@Z
+00733750	READY	1	RS6/G017:1186	A	?GetCombatAbilityData@CTCCombat@@AAE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4ECombatAbilityInterfaceType@@@Z
+00734570	READY	1	RS6/G017:1190	A	?HasAppropriateFollowingCombo@CTCCombat@@QAE_NPBVCAnimationEntry@@@Z
+007352d0	READY	1	-	A	?AddThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z
+00735340	READY	2	RS2/R_CTC:948	C	
+00738d70	READY	3	CURE/used copies	A	a:FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+00739d20	READY	1	RS2/D_DELETING_DTORS:1343	C	??_GCTCCombat@@UAEPAXI@Z
+0073a8a0	READY	1	-	A	?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z
+0073aea0	READY	2	RS2/R_CTC:710	C	
+0073cfc0	READY	1	-	A	??$__unguarded_linear_insert@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@U10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
+0073de50	READY	1	-	A	??$__unguarded_partition@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
+0073df30	READY	1	-	A	??$__make_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@U12@H@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@0PAH@Z
+007442b0	READY	1	RS2/D_DELETING_DTORS:1436	C	??_GCTCCreatureModeManager@@UAEPAXI@Z
+00744440	READY	1	-	A	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+007445e0	READY	2	RS2/R_CTC:607	C	
+007462d0	READY	1	RS2/D_DELETING_DTORS:1437	C	??_GCTCPerceiveThing@@UAEPAXI@Z
+007462f0	READY	1	-	C	??1CTCPerceiveThing@@UAE@XZ
+00746d00	READY	1	-	A	??1CTCBed@@UAE@XZ
+00747820	READY	1	RS6/G007:632	C	??0CTCBase@@QAE@AAVCThing@@@Z
+00748370	READY	1	C7/INTELLIGENT_POINTER:279	A	??1CBaseIntelligentPointer@@UAE@XZ
+007495b0	READY	1	RS2/D_DELETING_DTORS:1344	C	??_GCTCStealth@@UAEPAXI@Z
+007495d0	READY	1	-	C	??1CTCStealth@@UAE@XZ
+0074aa00	READY	2	RS2/R_CTC:614	C	
+0074dd20	READY	2	RS2/R_ACTION:258	C	
+0074ddf0	READY	4	RS2/D_DELETING_DTORS:1346	C	??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+0074df80	READY	4	RS2/F_FUNCTIONS:1450	C	?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ
+0074e6b0	READY	2	RS2/R_CTC:950	C	
+00750010	READY	4	RS3/H_NAMES:1642	A	?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z
+00750850	READY	1	-	A	??1CTCChest@@UAE@XZ
+007509a0	READY	2	RS2/R_CTC:780	C	
+00750a60	READY	4	RS2/D_DELETING_DTORS:1347	C	??_GCTCDiscovery@@UAEPAXI@Z
+00750cd0	READY	2	RS2/R_CTC:951	C	
+007512a0	READY	1	RS2/D_DELETING_DTORS:1438	C	??_GCTCExplodingObject@@UAEPAXI@Z
+00753170	READY	2	RS2/R_CTC:781	C	
+00753290	READY	2	RS2/R_CTC:847	C	
+00755460	READY	1	RS2/D_DELETING_DTORS:1348	C	??_GCTCLook@@UAEPAXI@Z
+00757680	READY	2	RS2/R_CTC:952	C	
+00759550	READY	1	RS2/D_DELETING_DTORS:1349	C	??_GCTCWound@@UAEPAXI@Z
+0075a480	READY	2	RS2/R_CTC:953	C	
+0075aa80	READY	2	RS2/R_CTC:954	C	
+0075c020	READY	1	RS2/D_DELETING_DTORS:1439	C	??_GCTCPhysicsRigidBody@@UAEPAXI@Z
+0075d8f0	READY	4	RS2/F_FUNCTIONS:1511	C	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ
+0075ffe0	READY	4	RS3/H_NAMES:1650	A	?SetFromPropertiesStruct@CTCShapeManager@@UAEXABVCGuiVarTransferStruct@@@Z
+00765810	READY	1	RS2/D_DELETING_DTORS:1351	C	??_GCTCShapeManager@@UAEPAXI@Z
+007676a0	READY	2	RS2/R_CTC:957	C	
+0076c790	READY	1	RS2/D_DELETING_DTORS:1352	C	??_GCTCObjectAugmentations@@UAEPAXI@Z
+0076d930	READY	2	RS2/R_CTC:782	C	
+0076e620	READY	2	RS2/R_CTC:958	C	
+0076eb00	READY	3	CURE/used copies	A	decl:inc
+00770aa0	READY	1	RS2/D_DELETING_DTORS:1246	C	??_GCTCWeaponTrail@@UAEPAXI@Z
+00770ac0	READY	1	-	C	??1CTCWeaponTrail@@UAE@XZ
+00770e50	READY	2	RS2/R_CTC:959	C	
+007710a0	READY	2	RS2/R_CTC:960	C	
+00771140	READY	2	RS2/R_CTC:783	C	
+007711e0	READY	4	RS2/D_DELETING_DTORS:1355	C	??_GCTCThingUIDDummyForSerialisation@@UAEPAXI@Z
+00771200	READY	2	RS2/R_CTC:784	C	
+00771360	READY	2	RS2/R_CTC:848	C	
+00771a90	READY	2	RS2/R_CTC:962	C	
+00771f10	READY	1	RS2/D_DELETING_DTORS:1357	C	??_GCTCHeroPodium@@UAEPAXI@Z
+00771f30	READY	2	RS2/R_CTC:963	C	
+00773ee0	READY	3	CURE/used copies	A	a:FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
+007783f0	READY	1	-	A	??1CTCShop@@UAE@XZ
+00778860	READY	4	RS2/D_DELETING_DTORS:1358	C	??_GCTCTimeAppearanceFade@@UAEPAXI@Z
+00778fa0	READY	2	RS2/R_CTC:964	C	
+007795a0	READY	2	RS2/R_CTC:965	C	
+00779990	READY	1	RS2/D_DELETING_DTORS:1247	C	??_GCTCDRegionExit@@UAEPAXI@Z
+00779ca0	READY	2	RS2/R_CTC:849	C	
+00779cd0	READY	2	RS2/R_CTC:626	C	
+0077b290	READY	2	RS2/R_CTC:751	C	
+0077b6b0	READY	1	RS6/G007:637	C	??0CTCBase@@QAE@AAVCThing@@@Z
+0077b9f0	READY	2	RS2/R_CTC:786	C	
+0077bd20	READY	1	RS6/G007:638	C	??0CTCBase@@QAE@AAVCThing@@@Z
+0077be80	READY	2	RS2/R_CTC:850	C	
+0077c2a0	READY	1	RS6/G007:639	C	??0CTCBase@@QAE@AAVCThing@@@Z
+0077c440	READY	2	RS2/R_CTC:712	C	
+0077c7e0	READY	1	RS6/G007:640	C	??0CTCBase@@QAE@AAVCThing@@@Z
+0077d140	READY	2	RS2/R_CTC:966	C	
+0077f570	READY	2	RS2/R_CTC:627	C	
+0077f5c0	READY	2	RS2/R_CTC:967	C	
+0077fed0	READY	1	RS2/D_DELETING_DTORS:1248	C	??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z
+00780000	READY	1	-	A	?dtor_00780000@@YIXPAUTreeList@@@Z
+00780070	READY	2	RS2/R_CTC:789	C	
+00781da0	READY	2	RS2/R_CTC:968	C	
+00781df0	READY	2	RS2/R_CTC:851	C	
+00782700	READY	1	RS2/D_DELETING_DTORS:1208	C	??_GCTCBoastingPosition@@UAEPAXI@Z
+00784bd0	READY	2	RS2/R_CTC:970	C	
+00784ce0	READY	1	RS2/D_DELETING_DTORS:1360	C	??_GCTCCreatureGroupBoastingCrowd@@UAEPAXI@Z
+00785d80	READY	1	-	A	??1CTCVolumeContainmentTracker@@UAE@XZ
+007876d0	READY	2	RS2/R_CTC:852	C	
+00787750	READY	2	RS2/R_CTC:971	C	
+00787a40	READY	4	RS2/D_DELETING_DTORS:1249	C	??_GCTCBob@@UAEPAXI@Z
+00787dbc	READY	2	RS2/R_CTC:972	C	
+00787ddc	READY	2	RS2/R_CTC:973	C	
+00789085	READY	1	-	A	?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@PAU32@@Z
+00789111	READY	3	CURE/used copies	A	decl:own
+0078918d	READY	2	RS2/R_CTC:645	C	
+007894d3	READY	4	RS2/D_DELETING_DTORS:1361	C	??_GCTCMeleeTrap@@UAEPAXI@Z
+0078afc0	READY	1	-	A	??1CTCHeroRangedAttacks@@UAE@XZ
+0078db00	READY	1	RS2/D_DELETING_DTORS:1362	C	??_GCTCBerserk@@UAEPAXI@Z
+007923c0	READY	1	RS6/G020:1595	C	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z
+007941d0	READY	2	RS2/R_CTC:629	C	
+00794ac0	READY	2	RS2/R_CTC:975	C	
+00798310	READY	4	RS2/D_DELETING_DTORS:1363	C	??_GCTCUnholyPower@@UAEPAXI@Z
+00798570	READY	2	RS2/R_CTC:976	C	
+00798620	READY	2	RS2/R_CTC:977	C	
+00798cc0	READY	1	RS2/D_DELETING_DTORS:1250	C	??_GCTCForcePushed@@UAEPAXI@Z
+0079a4d0	READY	1	-	A	??1CTCShopKeeper@@UAE@XZ
+0079bdf0	READY	2	RS2/R_CTC:756	C	
+0079c240	READY	2	RS2/R_CTC:715	C	
+0079c570	READY	2	RS2/R_CTC:854	C	
+0079d110	READY	2	RS2/R_CTC:978	C	
+0079d360	READY	3	CURE/used copies	A	decl:inc
+0079d7e0	READY	3	CURE/used copies	A	decl:inc
+0079dc90	READY	1	RS2/D_DELETING_DTORS:1364	C	??_GCTCBulletTime@@UAEPAXI@Z
+007a34a0	READY	1	-	A	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_NearestToPos@@@Z
+007a4090	READY	1	RS2/D_DELETING_DTORS:1365	C	??_GCTCWillLightning@@UAEPAXI@Z
+007a50f0	READY	2	RS2/R_CTC:757	C	
+007a62d0	READY	2	RS2/R_CTC:856	C	
+007a7000	READY	1	C7/SELF_NAMES:101	A	?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z
+007a73f0	READY	2	RS2/R_CTC:980	C	
+007a9800	READY	1	RS2/D_DELETING_DTORS:1366	C	??_GCTCBattleCharge@@UAEPAXI@Z
+007a9960	READY	1	C7/SELF_NAMES:102	A	?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z
+007ab450	READY	2	RS1/G07_ENGINE_FILL:1995	A	
+007ab5e0	READY	1	RS2/D_DELETING_DTORS:1367	C	??_GCTCAssassinRush@@UAEPAXI@Z
+007ad6d0	READY	2	RS2/R_PERSIST:1187	C	
+007ad7d0	READY	4	RS1/G00_NAMES:28	A	?TransferOut@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+007ada80	READY	4	RS2/D_DELETING_DTORS:1368	C	??_GCTCAIScratchpad@@UAEPAXI@Z
+007adaa0	READY	2	RS2/R_CTC:857	C	
+007aefd0	READY	2	RS2/R_CTC:759	C	
+007af870	READY	4	RS2/D_DELETING_DTORS:1369	C	??_GCTCRockTrollShield@@UAEPAXI@Z
+007aff50	READY	1	RS2/D_DELETING_DTORS:1370	C	??_GCTCBoss@@UAEPAXI@Z
+007b2720	READY	1	-	A	??1CTCNamedTargetBase_007b2720@@UAE@XZ
+007b45a0	READY	2	RS2/R_PERSIST:1181	C	
+007b5b40	READY	2	RS2/R_CTC:718	C	
+007b5ba0	READY	2	RS2/R_CTC:983	C	
+007b62e0	READY	1	RS2/D_DELETING_DTORS:1252	C	??_GCTCWaterWader@@UAEPAXI@Z
+007b80b0	READY	1	-	A	??1CTCOverheadDisplay@@UAE@XZ
+007b98c0	READY	1	-	A	?_M_fill_insert@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXPAPAVCThingAICreature@@IABQAV3@@Z
+007b9d30	READY	1	-	A	??1CTCTavernTable@@UAE@XZ
+007babc0	READY	2	RS2/R_CTC:791	C	
+007bad00	READY	4	RS2/D_DELETING_DTORS:1371	C	??_GCTCTavern@@UAEPAXI@Z
+007bad20	READY	2	RS2/R_CTC:792	C	
+007bae00	READY	2	RS2/R_CTC:719	C	
+007bb800	READY	2	RS2/R_CTC:984	C	
+007bba30	READY	4	RS2/D_DELETING_DTORS:1253	C	??_GCTCDrunkenness@@UAEPAXI@Z
+007bbb35	READY	4	RS2/F_FUNCTIONS:1513	C	?UpdateMovement@CTCShotDefinitionNymphFun@NThingShot@@UAEXXZ
+007bc8fc	READY	4	RS3/H_NAMES:1684	A	?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ
+007bd80a	READY	2	RS2/R_CTC:986	C	
+007bdb66	READY	3	CURE/used copies	A	decl:inc
+007bde31	READY	3	CURE/used copies	A	b:FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+007be696	READY	1	RS2/D_DELETING_DTORS:1373	C	??_GCTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z
+007bea08	READY	3	CURE/used copies	A	decl:inc
+007bea53	READY	3	CURE/used copies	A	decl:inc
+007bf2b0	READY	2	RS2/R_CTC:987	C	
+007bf3d0	READY	1	-	A	?HasPassedTarget@CTCShotDefinitionBase@@QBE_NXZ
+007c0e80	READY	1	-	A	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z
+007c1000	READY	3	CURE/used copies	A	decl:inc
+007c3e70	READY	1	RS2/D_DELETING_DTORS:1254	C	??_GCTCDrainLife@@UAEPAXI@Z
+007c3f10	READY	2	RS2/R_CTC:990	C	
+007c53d0	READY	1	RS2/D_DELETING_DTORS:1255	C	??_GCTCHealLife@@UAEPAXI@Z
+007c5660	READY	2	RS2/R_CTC:993	C	
+007c66b0	READY	1	RS2/D_DELETING_DTORS:1256	C	??_GCTCGhostSword@@UAEPAXI@Z
+007c7720	READY	1	-	A	?GetDef_007c7720@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+007c78c0	READY	2	RS2/R_CTC:995	C	
+007c7960	READY	2	RS2/R_CTC:996	C	
+007c8100	READY	1	RS2/D_DELETING_DTORS:1257	C	??_GCTCTurncoat@@UAEPAXI@Z
+007c8560	READY	2	RS2/R_CTC:997	C	
+007c8760	READY	2	RS2/R_CTC:998	C	
+007c95c0	READY	1	RS2/D_DELETING_DTORS:1258	C	??_GCTCFireballSpell@@UAEPAXI@Z
+007c9eb0	READY	4	RS2/D_DELETING_DTORS:1375	C	??_GCTCCreatureGeneratorCreator@@UAEPAXI@Z
+007ca830	READY	2	RS2/R_CTC:1000	C	
+007ca8e0	READY	2	RS2/R_CTC:1001	C	
+007cbb80	READY	1	-	A	?clear@?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAEXXZ
+007cbd80	READY	1	RS2/D_DELETING_DTORS:1259	C	??_GCTCHeroReceiveItems@@UAEPAXI@Z
+007cbda0	READY	2	RS2/R_CTC:1002	C	
+007cbf60	READY	2	RS2/R_CTC:1003	C	
+007cc7d0	READY	2	RS2/R_CTC:654	C	
+007cc990	READY	1	RS2/D_DELETING_DTORS:1260	C	??_GCTCMultiArrow@@UAEPAXI@Z
+007cdc20	READY	2	RS2/R_CTC:1005	C	
+007ce1b0	READY	1	RS2/D_DELETING_DTORS:1377	C	??_GCTCBurntEffect@@UAEPAXI@Z
+007ce1f0	READY	3	CURE/used copies	C	decl:inc
+007cf0b0	READY	2	RS2/R_CTC:859	C	
+007cf390	READY	4	RS2/D_DELETING_DTORS:1261	C	??_GCTCCreatureTintEffect@@UAEPAXI@Z
+007d5e80	READY	1	-	C	??1CTCTavernGameCardBase@@UAE@XZ
+007db280	READY	2	RS2/R_CTC:1009	C	
+007dca90	READY	1	-	A	??1CTCTavernGameCardBlackjack@@UAE@XZ
+007dcf90	READY	2	RS2/R_CTC:678	C	
+007de440	READY	1	-	A	??1CTCCreatureFlyInCircles@@UAE@XZ
+007df2e0	READY	4	RS2/D_DELETING_DTORS:1378	C	??_GCTCWallMount@@UAEPAXI@Z
+007df610	READY	2	RS2/R_CTC:633	C	
+007dfad0	READY	1	RS2/D_DELETING_DTORS:1379	C	??_GCTCWallMountEffects@@UAEPAXI@Z
+007dfb20	READY	1	RS6/G007:644	C	??0CTCBase@@QAE@AAVCThing@@@Z
+007dfca0	READY	1	-	A	??1CTCFish@@UAE@XZ
+007dfe20	READY	2	RS2/R_CTC:1012	C	
+007dfee0	READY	2	RS2/R_CTC:1013	C	
+007e0600	READY	1	RS2/D_DELETING_DTORS:1262	C	??_GCTCTeleporter@@UAEPAXI@Z
+007e0b90	READY	2	RS2/R_CTC:793	C	
+007e1180	READY	4	RS2/D_DELETING_DTORS:1381	C	??_GCTCAICreatureWillPowerIndicator@@UAEPAXI@Z
+007e1ac0	READY	2	RS2/R_CTC:657	C	
+007e2450	READY	2	RS2/R_CTC:795	C	
+007e24b0	READY	1	RS2/D_DELETING_DTORS:1382	C	??_GCTCFishingRod@@UAEPAXI@Z
+007e25c0	READY	4	RS2/D_DELETING_DTORS:1383	C	??_GCTCDiggingSpot@@UAEPAXI@Z
+007e25e0	READY	2	RS2/R_CTC:796	C	
+007e2710	READY	4	RS2/D_DELETING_DTORS:1384	C	??_GCTCElectrocuteOnTouch@@UAEPAXI@Z
+007e2760	READY	2	RS2/R_CTC:1015	C	
+007e2780	READY	1	-	A	?M@C007e2780@@QAEXXZ
+007e2d70	READY	2	RS2/R_CTC:861	C	
+007e3350	READY	1	RS2/D_DELETING_DTORS:1385	C	??_GCTCCameraCollision@@UAEPAXI@Z
+007e3370	READY	2	RS2/R_CTC:1017	C	
+007e37a0	READY	4	RS2/D_DELETING_DTORS:1386	C	??_GCTCAtmosPlayer@@UAEPAXI@Z
+007e4330	READY	1	-	A	?SetThingIsEpicSpellable@CTCWillResponse@@SIXPAVCThing@@_N@Z
+007e48e0	READY	1	-	A	??1CTCWillResponse@@UAE@XZ
+007e4c70	READY	1	-	A	??1CTCCreditsUI@@UAE@XZ
+007e5970	READY	2	RS2/R_CTC:862	C	
+007e5f00	READY	1	RS6/G007:645	C	??0CTCBase@@QAE@AAVCThing@@@Z
+007e7010	READY	1	RS2/D_DELETING_DTORS:1389	C	??_GCTCOracleMinigame@@UAEPAXI@Z
+007e7030	READY	1	-	C	??1CTCOracleMinigame@@UAE@XZ
+007e7640	READY	2	RS2/R_CTC:682	C	
+007e88f0	READY	4	RS2/HAND_NAMES:1926	A	?OnSerialise@CTCDCameraPoint@@UAEXAAVCPersistContext@@_N@Z
+007ebdd0	READY	2	RS2/R_CTC:1019	C	
+007ed4e0	READY	4	RS2/D_DELETING_DTORS:1209	C	??_GCCreatureAction_GiveMoneyToThing@@UAEPAXI@Z
+007ed700	READY	2	RS2/R_ACTION:359	C	
+007f05f0	READY	4	RS2/D_DELETING_DTORS:1390	C	??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z
+007f0660	READY	2	RS2/R_ACTION:117	C	
+007f06b0	READY	4	RS2/D_DELETING_DTORS:1210	C	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
+007f58e0	READY	2	RS2/R_CTC:863	C	
+007f5d00	READY	4	RS2/D_DELETING_DTORS:1440	C	??_GCTCTargetingBase@@UAEPAXI@Z
+007f6150	READY	1	-	A	?IsActionPointFree@@YI_NPAUS@@@Z
+007f7b70	READY	1	-	A	??$_For_each@PAPAVCThing@@VCInformTriggerOfReceptorDeath@@@std@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z
+007fa7b0	READY	1	-	A	??$__pop_heap_aux@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z
+007ffe80	READY	4	RS2/HAND_NAMES:1932	A	?OnSerialiseLeaf@CTCGatherPointRadialArea@@MAEXAAVCPersistContext@@@Z
+00800b90	READY	1	C3/G06:92	C	?Read2DVector@CDataInputStream@@QAE?AVC2DVector@@XZ
+008023a0	READY	1	RS6/G021:1638	C	?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ
+00806c00	READY	1	RS6/G021:1639	C	??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z
+00806e10	READY	1	RS6/G021:1640	C	??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+00806ea0	READY	1	RS6/G021:1641	C	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+00807980	READY	1	RS6/G021:1642	C	??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z
+0080a340	READY	1	-	A	??$__unguarded_linear_insert@PAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@V12@VCThingCompare_BestForTargeting2@@@Z
+0080cc40	READY	3	CURE/used copies	A	decl:inc
+00815010	READY	4	RS3/H_NAMES:1747	A	?TransferBinaryOut@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXAAVCDataOutputStream@@@Z
+00815770	READY	4	RS3/H_NAMES:1749	A	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@2M@Z
+0082e090	READY	1	-	A	?SetIsAvailableForResidency@CThingBuilding@@QAEX_N@Z
+00833ba0	READY	1	RS6/G021:1648	A	?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z
+00835560	READY	1	-	A	?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z
+00839420	READY	3	CURE/used copies	A	decl:inc
+008425e0	READY	2	RS2/R_ACTION:261	C	
+008427e0	READY	2	RS2/R_ACTION:366	C	
+008428b0	READY	2	RS2/R_ACTION:367	C	
+00842a20	READY	2	RS2/R_ACTION:262	C	
+00842db0	READY	2	RS2/R_ACTION:370	C	
+00842df0	READY	2	RS2/R_ACTION:371	C	
+00842e40	READY	2	RS2/R_ACTION:372	C	
+00843a80	READY	2	RS2/R_ACTION:380	C	
+00845ce0	READY	1	-	A	?DropWeapon@CCreatureAction_DropWeapon@@SIXAAVCThing@@AAVCTCCarrying@@0@Z
+0084ac40	READY	4	RS2/D_DELETING_DTORS:1211	C	??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z
+0084b240	READY	4	RS2/D_DELETING_DTORS:1212	C	??_GCCreatureAction_BlowHorn@@UAEPAXI@Z
+0084b300	READY	4	RS2/D_DELETING_DTORS:1264	C	??_GCCreatureAction_UseLamp@@UAEPAXI@Z
+0084b330	READY	4	RS2/D_DELETING_DTORS:1265	C	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
+0084b540	READY	4	RS2/D_DELETING_DTORS:1213	C	??_GCCreatureAction_PickUpThingAtTable@@UAEPAXI@Z
+0084bd40	READY	2	RS2/R_ACTION:384	C	
+0084be30	READY	2	RS2/R_ACTION:385	C	
+0084c170	READY	2	RS2/R_ACTION:388	C	
+0084c340	READY	2	RS2/R_ACTION:139	C	
+0084c3e0	READY	2	RS2/R_ACTION:391	C	
+0084c490	READY	2	RS2/R_ACTION:140	C	
+0084c9a0	READY	2	RS2/R_ACTION:396	C	
+00850280	READY	1	-	A	?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ
+00851b50	READY	1	-	A	?IsValid@CHeroAbilityStatPackage@@QBE_NABVCTCHeroExperience@@@Z
+008525f0	READY	2	RS1/G07_ENGINE_FILL:1998	A	
+00852710	READY	2	RS1/G07_ENGINE_FILL:1999	A	
+00854310	READY	2	RS1/G07_ENGINE_FILL:2002	A	
+00854380	READY	2	RS1/G07_ENGINE_FILL:2003	A	
+00854480	READY	2	RS1/G07_ENGINE_FILL:2004	A	
+00854610	READY	2	RS2/R_ACTION:399	C	
+00854660	READY	2	RS2/R_ACTION:141	C	
+008550c0	READY	4	RS2/D_DELETING_DTORS:1214	C	??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z
+008551c0	READY	2	RS2/R_ACTION:400	C	
+00855be0	READY	2	RS2/R_ACTION:142	C	
+00855d90	READY	4	RS2/D_DELETING_DTORS:1391	C	??_GCCreatureAction_BlockRespond@@UAEPAXI@Z
+00855e80	READY	2	RS2/R_ACTION:403	C	
+00855ee0	READY	2	RS2/R_ACTION:404	C	
+008561c0	READY	1	-	A	?ResetStrikeState@CCombatActionBase@@QAEXXZ
+00857b70	READY	1	RS6/G024:1841	A	?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ
+0085bb60	READY	2	RS2/R_ACTION:263	C	
+0085bba0	READY	2	RS2/R_ACTION:143	C	
+0085bc40	READY	4	RS2/D_DELETING_DTORS:1215	C	??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z
+0085bce0	READY	2	RS2/R_ACTION:406	C	
+00867af0	READY	2	RS2/R_ACTION:409	C	
+0086b210	READY	1	C3/G06:94	A	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+0086c4d0	READY	1	-	A	??0CRandomAppearanceMorph@@QAE@XZ
+0086f930	READY	1	-	A	??$__make_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@HU12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@PAH0@Z
+008718b0	READY	4	RS2/HAND_NAMES:1726	A	?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+00874cc0	READY	1	-	A	?dtor_00874cc0@@YIXPAUTreeList@@@Z
+008786e0	READY	3	CURE/used copies	A	decl:inc
+0087cdf0	READY	2	RS2/R_ACTION:145	C	
+0087cec0	READY	2	RS2/R_ACTION:146	C	
+00882c40	READY	1	-	A	?clear@?$_List_base@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ
+00892b50	READY	2	RS1/G07_ENGINE_FILL:2007	A	
+00892c20	READY	2	RS1/G07_ENGINE_FILL:2008	A	
+0089ac10	READY	4	RS1/G00_NAMES_HELD_B:51	C	?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+008aae80	READY	2	RS1/G07_ENGINE_FILL:2009	A	
+008aaef0	READY	2	RS1/G07_ENGINE_FILL:2010	A	
+008ac120	READY	1	-	A	??$_Construct@VCScriptThing@@V1@@std@@YIXPAVCScriptThing@@ABV1@@Z
+008adf90	READY	3	CURE/used copies	C	decl:own
+008adfe0	READY	1	RS6/G004:444	C	??1CCombatActionBase@@UAE@XZ
+008ae280	READY	4	RS2/D_DELETING_DTORS:1266	C	??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z
+008ae2a0	READY	2	RS2/R_ACTION:265	C	
+008ae330	READY	2	RS2/R_ACTION:118	C	
+008b0600	READY	1	-	A	?DecrementScriptCounter@CGameScriptThing@@QAEXXZ
+008b7f80	READY	2	RS2/R_ACTION:266	C	
+008b7ff0	READY	2	RS2/R_ACTION:267	C	
+008b8110	READY	2	RS2/R_ACTION:148	C	
+008b8260	READY	2	RS2/R_ACTION:150	C	
+008b8310	READY	2	RS2/R_ACTION:151	C	
+008b8560	READY	2	RS2/R_ACTION:270	C	
+008b85d0	READY	2	RS2/R_ACTION:271	C	
+008b8740	READY	4	RS2/D_DELETING_DTORS:1441	C	??_GCCreatureAction_LeapLong@@UAEPAXI@Z
+008b87c0	READY	4	RS2/D_DELETING_DTORS:1442	C	??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+008b88a0	READY	4	RS2/F_FUNCTIONS:1468	C	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase@@XZ
+008b9110	READY	2	RS2/R_ACTION:416	C	
+008b91e0	READY	4	RS2/D_DELETING_DTORS:1216	C	??_GCCreatureAction_ScreamerDie@@UAEPAXI@Z
+008bb2c0	READY	2	RS2/R_ACTION:154	C	
+008bb5b0	READY	2	RS2/R_ACTION:156	C	
+008bb610	READY	2	RS2/R_ACTION:157	C	
+008bb670	READY	2	RS2/R_ACTION:272	C	
+008bb7d0	READY	2	RS2/R_ACTION:158	C	
+008bb830	READY	2	RS2/R_ACTION:159	C	
+008bb890	READY	2	RS2/R_ACTION:160	C	
+008bb8f0	READY	2	RS2/R_ACTION:273	C	
+008bb9a0	READY	2	RS2/R_ACTION:161	C	
+008bba50	READY	2	RS2/R_ACTION:162	C	
+008bbab0	READY	2	RS2/R_ACTION:163	C	
+008bbb40	READY	2	RS2/R_ACTION:274	C	
+008bbba0	READY	2	RS2/R_ACTION:275	C	
+008bbc00	READY	2	RS2/R_ACTION:164	C	
+008bbc60	READY	2	RS2/R_ACTION:165	C	
+008bbcc0	READY	2	RS2/R_ACTION:276	C	
+008bbd80	READY	2	RS2/R_ACTION:166	C	
+008bbf20	READY	2	RS2/R_ACTION:277	C	
+008bc000	READY	2	RS2/R_ACTION:169	C	
+008bc060	READY	2	RS2/R_ACTION:170	C	
+008bc6d0	READY	2	RS2/R_ACTION:171	C	
+008bc730	READY	2	RS2/R_ACTION:172	C	
+008bcd60	READY	2	RS2/R_ACTION:422	C	
+008bcdb0	READY	2	RS2/R_ACTION:173	C	
+008bce10	READY	2	RS2/R_ACTION:279	C	
+008bcf20	READY	2	RS2/R_ACTION:423	C	
+008bd0b0	READY	2	RS2/R_ACTION:280	C	
+008bd110	READY	2	RS2/R_ACTION:175	C	
+008bd170	READY	2	RS2/R_ACTION:281	C	
+008bd1c0	READY	2	RS2/R_ACTION:176	C	
+008bd220	READY	2	RS2/R_ACTION:121	C	
+008bd280	READY	2	RS2/R_ACTION:177	C	
+008bd2e0	READY	2	RS2/R_ACTION:282	C	
+008bd330	READY	2	RS2/R_ACTION:178	C	
+008bd390	READY	2	RS2/R_ACTION:122	C	
+008bd880	READY	2	RS2/R_ACTION:283	C	
+008bdd00	READY	4	RS2/D_DELETING_DTORS:1392	C	??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z
+008bdfc0	READY	4	RS2/D_DELETING_DTORS:1393	C	??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z
+008be0d0	READY	4	RS2/D_DELETING_DTORS:1394	C	??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z
+008be130	READY	4	RS2/D_DELETING_DTORS:1267	C	??_GCCreatureAction_TeleportOut@@UAEPAXI@Z
+008beb40	READY	2	RS2/R_ACTION:180	C	
+008bfa60	READY	2	RS2/R_ACTION:181	C	
+008bfac0	READY	2	RS2/R_ACTION:182	C	
+008bfb20	READY	2	RS2/R_ACTION:290	C	
+008c0300	READY	2	RS2/R_ACTION:428	C	
+008c3b50	READY	4	RS2/D_DELETING_DTORS:1395	C	??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z
+008c3bc0	READY	4	RS2/D_DELETING_DTORS:1396	C	??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z
+008c3d60	READY	4	RS2/F_FUNCTIONS:1454	C	?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ
+008c5370	READY	2	RS2/R_ACTION:114	C	
+008c5c90	READY	4	RS2/D_DELETING_DTORS:1268	C	??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z
+008c5cb0	READY	4	RS2/D_DELETING_DTORS:1269	C	??_GCCreatureAction_ScorpionChargeStrike@@UAEPAXI@Z
+008c5d40	READY	2	RS2/R_ACTION:191	C	
+008c5e40	READY	2	RS2/R_ACTION:436	C	
+008c7d80	READY	2	RS2/R_ACTION:439	C	
+008c91b0	READY	2	RS2/R_ACTION:441	C	
+008c93e0	READY	4	RS2/D_DELETING_DTORS:1217	C	??_GCCreatureAction_BanditKingThrowWeapons@@UAEPAXI@Z
+008c96d0	READY	4	RS2/D_DELETING_DTORS:1270	C	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z
+008c96f0	READY	4	RS2/D_DELETING_DTORS:1218	C	??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z
+008c9860	READY	2	RS2/R_ACTION:446	C	
+008c9930	READY	2	RS2/R_ACTION:297	C	
+008ca5a0	READY	2	RS2/R_ACTION:193	C	
+008ca780	READY	2	RS2/R_ACTION:447	C	
+008ca960	READY	4	RS2/D_DELETING_DTORS:1219	C	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+008ca9e0	READY	4	RS2/D_DELETING_DTORS:1397	C	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+008caad0	READY	2	RS2/R_ACTION:449	C	
+008cab70	READY	4	RS2/F_FUNCTIONS:1519	C	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ
+008cbd50	READY	2	RS2/R_ACTION:194	C	
+008cbee0	READY	2	RS2/R_ACTION:452	C	
+008cc4c0	READY	4	RS2/D_DELETING_DTORS:1271	C	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+008cc5a0	READY	2	RS2/R_ACTION:299	C	
+008cdf90	READY	2	RS2/R_ACTION:199	C	
+008cdff0	READY	2	RS2/R_ACTION:200	C	
+008ce100	READY	2	RS2/R_ACTION:457	C	
+008ce1b0	READY	2	RS2/R_ACTION:458	C	
+008ce2f0	READY	2	RS2/R_ACTION:460	C	
+008ce3c0	READY	2	RS2/R_ACTION:462	C	
+008ce630	READY	2	RS2/R_ACTION:201	C	
+008ce690	READY	2	RS2/R_ACTION:202	C	
+008cecc0	READY	4	RS2/D_DELETING_DTORS:1272	C	??_GCCreatureAction_CastTimeSpell@@UAEPAXI@Z
+008ced20	READY	4	RS2/D_DELETING_DTORS:1203	C	??_GCCreatureAction_CastAssassinRush@@UAEPAXI@Z
+008ced50	READY	4	RS2/D_DELETING_DTORS:1202	C	??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z
+008cef50	READY	2	RS2/R_ACTION:465	C	
+008cf020	READY	2	RS2/R_ACTION:466	C	
+008cf0f0	READY	2	RS2/R_ACTION:467	C	
+008cf190	READY	2	RS2/R_ACTION:468	C	
+008cf990	READY	2	RS2/R_ACTION:469	C	
+008cfae0	READY	4	RS2/D_DELETING_DTORS:1398	C	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z
+008d04e0	READY	1	RS6/G017:1367	C	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z
+008d2610	READY	4	RS3/H_NAMES:1898	A	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z
+008d4740	READY	2	RS1/G02_ENGINE_RESLOT:287	C	
+008d5020	READY	2	RS2/R_ACTION:470	C	
+008d5110	READY	2	RS2/R_ACTION:471	C	
+008d60f0	READY	4	RS2/D_DELETING_DTORS:1205	C	??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z
+008d63f0	READY	2	RS2/R_ACTION:474	C	
+008d6660	READY	4	RS3/H_NAMES:1902	A	?GetModeDurationSeconds@CModeDazed@NCreatureMode@@EBEMXZ
+008d6680	READY	4	RS3/H_NAMES:1904	A	?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ
+008d6860	READY	4	RS3/H_NAMES:1906	A	?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
+008dd7e0	READY	3	CURE/used copies	A	decl:inc
+008ddad0	READY	3	CURE/used copies	A	decl:inc
+008de650	READY	2	RS2/R_ACTION:305	C	
+008dfef0	READY	2	RS2/R_ACTION:204	C	
+008e08c0	READY	2	RS2/R_ACTION:113	C	
+008e4420	READY	2	RS2/R_ACTION:205	C	
+008e4490	READY	2	RS2/R_ACTION:206	C	
+008e4560	READY	2	RS2/R_ACTION:207	C	
+008e4770	READY	2	RS2/R_ACTION:307	C	
+008e4d00	READY	4	RS2/D_DELETING_DTORS:1273	C	??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z
+008e4f20	READY	2	RS2/R_ACTION:478	C	
+008e4f90	READY	2	RS2/R_ACTION:479	C	
+008e6880	READY	2	RS2/R_ACTION:211	C	
+008e8d00	READY	4	RS2/D_DELETING_DTORS:1274	C	??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z
+008ea8a0	READY	4	RS3/H_NAMES:1925	A	?GetMovementSpeed@CModeBase@CTCCreatureModeManager@@UBEMABVC3DVector@@0W4EMovementType@@@Z
+008ec6a0	READY	2	RS2/R_ACTION:213	C	
+008f2ac0	READY	1	RS2/D_DELETING_DTORS:1399	C	??_GCTCTavernGameCardBase@@UAEPAXI@Z
+008f5020	READY	2	RS2/R_ACTION:216	C	
+008f56a0	READY	4	RS2/D_DELETING_DTORS:1222	C	??_GCCreatureAction_DragonFlight@@UAEPAXI@Z
+008f56e0	READY	4	RS2/D_DELETING_DTORS:1223	C	??_GCCreatureAction_DragonSwoop@@UAEPAXI@Z
+008f57f0	READY	2	RS2/R_ACTION:488	C	
+008f6c90	READY	1	-	A	?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z
+008f7e70	READY	3	CURE/used copies	A	decl:inc
+008f7f50	READY	3	CURE/used copies	A	decl:inc
+008fbab0	READY	1	-	A	?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
+008fd29b	READY	4	RS2/D_DELETING_DTORS:1443	C	??_GCAIStateGroupBase@@UAEPAXI@Z
+008fda5d	READY	2	RS2/R_AISTATE:1098	C	
+008fdb27	READY	2	RS2/R_AISTATE:1099	C	
+008fe862	READY	2	RS2/R_AISTATE:1100	C	
+008fec21	READY	2	RS2/R_AISTATE:1076	C	
+008fec9c	READY	2	RS2/R_AISTATE:1101	C	
+008fed07	READY	2	RS2/R_AISTATE:1102	C	
+008fed51	READY	2	RS2/R_AISTATE:1103	C	
+008fee89	READY	2	RS2/R_AISTATE:1104	C	
+008feed3	READY	2	RS2/R_AISTATE:1105	C	
+008fefb9	READY	2	RS2/R_AISTATE:1106	C	
+008ff003	READY	2	RS2/R_AISTATE:1077	C	
+008ff04d	READY	2	RS2/R_AISTATE:1107	C	
+008ff09a	READY	2	RS2/R_AISTATE:1078	C	
+008ff0e4	READY	2	RS2/R_AISTATE:1108	C	
+008ff12e	READY	2	RS2/R_AISTATE:1109	C	
+008ff1f8	READY	2	RS2/R_AISTATE:1110	C	
+008ff38b	READY	2	RS2/R_AISTATE:1111	C	
+008ff418	READY	2	RS2/R_AISTATE:1112	C	
+008ff4a2	READY	2	RS2/R_AISTATE:1079	C	
+008ff4ec	READY	2	RS2/R_AISTATE:1113	C	
+008ff588	READY	2	RS2/R_AISTATE:1114	C	
+008ff5d6	READY	2	RS2/R_AISTATE:1115	C	
+008ff9f2	READY	2	RS2/R_AISTATE:1116	C	
+008ffa3c	READY	2	RS2/R_AISTATE:1117	C	
+008ffa86	READY	2	RS2/R_AISTATE:1118	C	
+008ffad0	READY	2	RS2/R_AISTATE:1119	C	
+008ffb1a	READY	2	RS2/R_AISTATE:1120	C	
+008ffba4	READY	2	RS2/R_AISTATE:1080	C	
+008ffbee	READY	2	RS2/R_AISTATE:1121	C	
+008ffc78	READY	2	RS2/R_AISTATE:1081	C	
+008ffd1e	READY	4	RS2/D_DELETING_DTORS:1275	C	??_GCAIStateGroup_MoveGoodsBase@@UAEPAXI@Z
+008ffd3a	READY	2	RS2/R_AISTATE:1122	C	
+008ffd84	READY	2	RS2/R_AISTATE:1123	C	
+008ffdce	READY	2	RS2/R_AISTATE:1124	C	
+008ffed8	READY	4	RS2/D_DELETING_DTORS:1276	C	??_GCAIStateGroup_Clean@@UAEPAXI@Z
+008fff74	READY	2	RS2/R_AISTATE:1125	C	
+008fffbe	READY	2	RS2/R_AISTATE:1126	C	
+009000bc	READY	2	RS2/R_AISTATE:1127	C	
+009000f2	READY	1	RS2/D_DELETING_DTORS:1444	C	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z
+00900129	READY	2	RS2/R_AISTATE:1128	C	
+00900173	READY	2	RS2/R_AISTATE:1082	C	
+009001f2	READY	2	RS2/R_AISTATE:1129	C	
+00900241	READY	2	RS2/R_AISTATE:1083	C	
+009002a5	READY	2	RS2/R_AISTATE:1084	C	
+00900412	READY	2	RS2/R_AISTATE:1130	C	
+0090054e	READY	2	RS2/R_AISTATE:1131	C	
+009005ec	READY	1	-	A	??1CAggregate_009005ec@@QAE@XZ
+00900647	READY	2	RS2/R_AISTATE:1133	C	
+009006c1	READY	4	RS2/D_DELETING_DTORS:1400	C	??_GCAIStateGroup_JackDragon@@UAEPAXI@Z
+009008c1	READY	2	RS2/R_AISTATE:1134	C	
+0090090f	READY	2	RS2/R_AISTATE:1135	C	
+0090095d	READY	2	RS2/R_AISTATE:1136	C	
+009009a7	READY	2	RS2/R_AISTATE:1137	C	
+00900a6d	READY	2	RS2/R_AISTATE:1138	C	
+00900ab7	READY	2	RS2/R_AISTATE:1139	C	
+00900e1e	READY	2	RS2/R_AISTATE:1140	C	
+00900eec	READY	2	RS2/R_AISTATE:1141	C	
+00900f5e	READY	2	RS2/R_AISTATE:1142	C	
+00900fac	READY	2	RS2/R_AISTATE:1143	C	
+0090107a	READY	2	RS2/R_AISTATE:1064	C	
+009010c4	READY	2	RS2/R_AISTATE:1144	C	
+0090110e	READY	2	RS2/R_AISTATE:1145	C	
+00901226	READY	2	RS2/R_AISTATE:1146	C	
+00901274	READY	2	RS2/R_AISTATE:1147	C	
+009012c2	READY	2	RS2/R_AISTATE:1148	C	
+00901310	READY	2	RS2/R_AISTATE:1149	C	
+0090135e	READY	2	RS2/R_AISTATE:1150	C	
+009013ac	READY	2	RS2/R_AISTATE:1151	C	
+0090143e	READY	2	RS2/R_AISTATE:1152	C	
+0090148c	READY	2	RS2/R_AISTATE:1153	C	
+009015b9	READY	2	RS2/R_AISTATE:1155	C	
+00901635	READY	1	-	A	??1CAggregate_00901635@@QAE@XZ
+00901658	READY	2	RS2/R_AISTATE:1156	C	
+009016b6	READY	1	-	A	??1CAggregate_009016b6@@QAE@XZ
+009016d9	READY	2	RS2/R_AISTATE:1157	C	
+00901734	READY	4	RS2/D_DELETING_DTORS:1401	C	??_GCAIStateGroup_TavernServer@@UAEPAXI@Z
+00901783	READY	2	RS2/R_AISTATE:1158	C	
+0090181d	READY	2	RS2/R_AISTATE:1159	C	
+00901867	READY	2	RS2/R_AISTATE:1160	C	
+0090190f	READY	1	C7/INTELLIGENT_POINTER:271	A	??1CBaseIntelligentPointer@@UAE@XZ
+00901e85	READY	2	RS2/R_AISTATE:1162	C	
+00902825	READY	2	RS2/R_AISTATE:1163	C	
+00902d03	READY	2	RS2/R_AISTATE:1093	C	
+00902d2f	READY	2	RS2/R_AISTATE:1094	C	
+00903095	READY	2	RS2/R_AISTATE:1165	C	
+009030cb	READY	2	RS2/R_AISTATE:1166	C	
+009031ba	READY	2	RS2/R_AISTATE:1168	C	
+00903216	READY	2	RS2/R_AISTATE:1169	C	
+0090332e	READY	1	-	A	??1CAggregate_0090332e@@QAE@XZ
+00903383	READY	2	RS2/R_AISTATE:1097	C	
+00903bc0	READY	4	RS3/H_NAMES:2032	A	?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z
+00903e20	READY	4	RS3/H_NAMES:2033	A	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z
+00903f30	READY	4	RS3/H_NAMES:2034	A	?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z
+009046a0	READY	4	RS3/H_NAMES:2035	A	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+00904780	READY	4	RS3/H_NAMES:2036	A	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z
+00904cd0	READY	4	RS3/H_NAMES:2037	A	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z
+009050d0	READY	1	C3/G01:98	C	??1CBaseClassNonCopyable@@MAE@XZ
+009050f0	READY	1	C3/G01:99	C	??1CBaseClassNonCopyable@@MAE@XZ
+00907320	READY	2	RS2/R_ACTION:219	C	
+009073a0	READY	2	RS2/R_ACTION:220	C	
+00907440	READY	2	RS2/R_ACTION:221	C	
+0090ba20	READY	4	Bplan/K_LAST_1	C	??1DatagrammPacket@LHNetworkLib@@QAE@XZ
+0090ba50	READY	4	Bplan/K_LAST_1	A	??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z
+00910570	READY	2	RS2/R_ACTION:120	C	
+00910c90	READY	4	RS2/D_DELETING_DTORS:1277	C	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z
+009126c0	READY	2	RS2/R_AISTATE:1073	C	
+00916710	READY	2	RS2/R_ACTION:313	C	
+00918190	READY	2	RS2/R_AISTATE:1074	C	
+009182b0	READY	2	RS2/R_AISTATE:1171	C	
+00921630	READY	1	RS6/G017:1373	C	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+00923b90	READY	4	RS2/D_DELETING_DTORS:1402	C	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z
+00923ec0	READY	4	RS2/HAND_NAMES:1962	A	?FinishAction@CCreatureAction_KrakenReturnToWater@?A0xe2035276@@UAEXXZ
+00923f60	READY	4	RS2/HAND_NAMES:1963	A	?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@UAEXXZ
+009243b0	READY	4	RS2/HAND_NAMES:1964	A	?Initialise@CCreatureAction_KrakenHighAttackOutOf@?A0xe2035276@@UAEXXZ
+00924670	READY	1	RS6/G024:1850	A	??0CCreatureAction_KrakenLowAttackLoop@@QAE@PAVCThingCreatureBase@@PAVCThing@@J_N@Z
+00924720	READY	1	RS2/HAND_NAMES:1965	A	?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ
+00924880	READY	1	RS6/G024:1853	A	??0CCreatureAction_KrakenLowAttackOutOf@@QAE@PAVCThingCreatureBase@@@Z
+00924a90	READY	1	RS6/G021:1686	A	??0CCreatureAction_KrakenHighAttackOutOf@@QAE@PAVCThingCreatureBase@@@Z
+00924b40	READY	4	RS2/HAND_NAMES:1966	A	?FinishAction@CCreatureAction_KrakenRoarInto@?A0xe2035276@@UAEXXZ
+00924c70	READY	1	RS6/G017:1374	A	??0CCreatureAction_KrakenHighAttackInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+009250f0	READY	2	RS2/R_ACTION:225	C	
+00925170	READY	2	RS2/R_ACTION:226	C	
+009251e0	READY	2	RS2/R_ACTION:227	C	
+009253c0	READY	2	RS2/R_ACTION:495	A	
+009258a0	READY	2	RS2/R_ACTION:504	A	
+00925a90	READY	2	RS2/D_DELETING_DTORS:1403	C	
+00925ad0	READY	2	RS2/D_DELETING_DTORS:1404	C	
+00925b10	READY	2	RS2/D_DELETING_DTORS:1405	C	
+00925b30	READY	2	RS2/D_DELETING_DTORS:1406	C	
+00925b70	READY	2	RS2/D_DELETING_DTORS:1407	C	
+00925b90	READY	2	RS2/D_DELETING_DTORS:1408	C	
+00925bb0	READY	2	RS2/D_DELETING_DTORS:1409	C	
+00925bf0	READY	2	RS2/D_DELETING_DTORS:1410	C	
+00925c80	READY	2	RS2/F_FUNCTIONS:1521	A	
+00925cb0	READY	2	RS2/F_FUNCTIONS:1472	A	
+00925ce0	READY	2	RS2/F_FUNCTIONS:1522	A	
+00925d60	READY	2	RS2/F_FUNCTIONS:1523	A	
+00925de0	READY	2	RS2/F_FUNCTIONS:1492	A	
+00925e10	READY	2	RS2/F_FUNCTIONS:1524	A	
+00925e90	READY	2	RS2/F_FUNCTIONS:1493	A	
+00925ec0	READY	2	RS2/F_FUNCTIONS:1494	A	
+00925f30	READY	2	RS2/F_FUNCTIONS:1473	A	
+00930a70	READY	4	RS6/G001:282	A	?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@AAE_N_NPAVCThingPlayerCreature@@@Z
+00938a10	READY	2	RS2/R_ACTION:230	C	
+009415b0	READY	1	RS6/G022:1688	C	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z
+0094b380	READY	4	RS2/D_DELETING_DTORS:1411	C	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z
+00953780	READY	1	RS6/G004:469	C	??1CCreatureAction_DragonFireBlastBase@@UAE@XZ
+009539e0	READY	1	RS2/D_DELETING_DTORS:1224	C	??_GCCreatureAction_DragonFireBlastBase@@UAEPAXI@Z
+00953a40	READY	2	RS2/R_ACTION:517	C	
+00953a80	READY	2	RS2/R_ACTION:317	C	
+00953d30	READY	4	RS2/F_FUNCTIONS:1526	C	?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@XZ
+00953eb0	READY	4	RS2/F_FUNCTIONS:1474	C	?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ
+00957340	READY	4	RS2/D_DELETING_DTORS:1279	C	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z
+00957370	READY	4	RS2/D_DELETING_DTORS:1280	C	??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z
+0095aa00	READY	1	-	A	?KillBossHelpers@CAIStateGroup_HoverHornetQueen@@QAEXXZ
+0095ca00	READY	2	RS2/R_ACTION:238	C	
+0095cac0	READY	2	RS2/R_ACTION:239	C	
+00968070	READY	4	RS2/D_DELETING_DTORS:1281	C	??_GCCreatureAction_PutDownJug@@UAEPAXI@Z
+009680d0	READY	4	RS2/F_FUNCTIONS:1475	C	?Clone@CCreatureAction_PickUpJug@@UBEPAVCCreatureActionBase@@XZ
+0096d4b0	READY	4	RS2/D_DELETING_DTORS:1412	C	??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z
+00970240	READY	2	RS2/R_ACTION:524	A	
+009703d0	READY	2	Bplan/K5	C	?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x9a5c7089@@UAEXXZ
+00970470	READY	2	RS2/D_DELETING_DTORS:1413	C	
+00970490	READY	2	RS2/D_DELETING_DTORS:1282	C	
+009704b0	READY	2	RS2/D_DELETING_DTORS:1414	C	
+009704d0	READY	2	RS2/F_FUNCTIONS:1476	A	
+00970f30	READY	3	CURE/used copies	A	decl:inc
+009710d0	READY	3	CURE/used copies	A	decl:inc
+009717a0	READY	2	RS2/R_ACTION:528	C	
+00971820	READY	4	RS2/D_DELETING_DTORS:1225	C	??_GCCreatureAction_DuckAndCover@@UAEPAXI@Z
+00971870	READY	2	RS2/R_ACTION:529	C	
+00976e80	READY	2	RS2/R_ACTION:245	C	
+00977100	READY	2	RS2/R_ACTION:530	C	
+00977290	READY	2	RS2/R_ACTION:531	C	
+009774c0	READY	4	RS2/D_DELETING_DTORS:1283	C	??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z
+0097b620	READY	2	RS2/R_ACTION:247	C	
+0097ca00	READY	4	RS2/D_DELETING_DTORS:1226	C	??_GCCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z
+0097cab0	READY	2	RS2/R_ACTION:534	C	
+0097cf30	READY	2	RS2/R_ACTION:250	C	
+0097d360	READY	1	RS6/G022:1696	C	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z
+009825a0	READY	1	C3/G13:107	C	??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ
+009825c0	READY	1	C3/G13:108	C	??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ
+009826d0	READY	1	RS5/pointer tables:852	C	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+00982750	READY	2	RS2/for_c	C	
+00982c10	READY	2	RS2/for_c	C	
+00982c70	READY	2	RS2/for_c	C	
+00987d10	READY	2	RS3c/N_C:7	C	??_GCShaderBase@@MAEPAXI@Z
+00987e20	READY	2	RS3c/C:9	C	
+00988350	READY	1	C3/G03:112	C	?SetViewTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z
+009887b0	READY	1	C3/G03:113	C	?SetVSMatrixConstantTransposed@CShaderRenderManager@@AAEXJABVCMatrix3x4@@K@Z
+009899b0	READY	1	C3/G03:114	C	?SetVSMatrixConstantTransposed@CShaderRenderManager@@AAEXJABVCMatrix3x4@@K@Z
+0098a9a0	READY	2	RS3c/C:10	C	
+0098b2c0	READY	1	C3/G03:118	C	?erase@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@PAV3@0@Z
+0098b5e0	READY	3	C6/S:vector::erase:90	C	
+0098cf70	READY	1	-	C	?erase@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@PAV3@0@Z
+0098d000	READY	1	-	C	?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z
+0098d360	READY	1	-	C	?_M_fill_insert@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@IABV3@@Z
+0098d870	READY	1	C3/G03:121	C	?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z
+0098de90	READY	1	C3/G03:123	C	??1CShaderRenderManager@@UAE@XZ
+00991330	READY	1	C3/G09:128	C	??1CThreadedFileManager@@UAE@XZ
+00993eb0	READY	1	-	A	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+00994430	READY	2	C5/STREAM:419	C	
+00994780	READY	2	C5/STREAM:420	C	
+00994c80	READY	1	C3/G06:132	C	?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ
+009950f0	READY	1	C3/G06:133	C	?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ
+00995770	READY	1	C3/G06:134	C	?ReadDateAndTime@CDataInputStream@@QAE?AVCDateAndTime@@XZ
+009967e0	READY	1	C6/N:00a3a7d0:354	C	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+00996a40	READY	1	C6/N:00a3a7d0:353	C	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+00996d80	READY	2	RS3c/C:22	C	
+00996f30	READY	2	C5/STREAM:425	C	
+00999a30	READY	1	-	A	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z
+0099a390	READY	2	C5/OTHER:460	C	
+0099a430	READY	2	C5/OTHER:507	C	
+0099a4d0	READY	2	C5/OTHER:508	C	
+0099a6a0	READY	1	-	C	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+0099eaf0	READY	1	-	C	?MakeOwnCopyOfData@CCharString@@IAEXXZ
+009a0080	READY	1	-	C	?Truncate@?$CBasicString@D@@QAEXK@Z
+009a0300	READY	1	-	C	?SetString@?$CBasicString@D@@IAEXPBDK@Z
+009a5800	READY	2	C5/OTHER:461	C	
+009a7440	READY	2	C5/OTHER:509	C	
+009a7720	READY	2	RS3c/C:39	C	
+009ac7a0	READY	1	C3/G12:155	C	??_GCRetailBank@NBankFileManager@@UAEPAXI@Z
+009ac870	READY	1	C3/G12:157	C	??1CBankFileManager@@UAE@XZ
+009b2d40	READY	1	-	C	??$__unguarded_insertion_sort_aux@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@00V?$CKeyPairCompareLess@KJ@@@Z
+009b2db0	READY	1	-	C	??$__unguarded_insertion_sort_aux@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@00V?$CKeyPairCompareLess@KK@@@Z
+009b5730	READY	3	C6/H:fable_string.h:162	C	
+009b7ed0	READY	1	-	C	??$__introsort_loop@PAU?$pair@KJ@std@@U12@HV?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@00HV?$CKeyPairCompareLess@KJ@@@Z
+009b7fa0	READY	1	-	C	??$__introsort_loop@PAU?$pair@KK@std@@U12@HV?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@00HV?$CKeyPairCompareLess@KK@@@Z
+009b8520	READY	1	C3/G07:168	C	??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z
+009b85a0	READY	1	C3/G07:169	C	??$sort@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z
+009baa10	READY	1	C3/G08:174	C	?Init@CPersistContext@@QAEXAAVCCharString@@PBVCDefinitionManager@@@Z
+009bd910	READY	1	C3/G11:176	C	?pop_front@?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ
+009bdb40	READY	4	C3/G09:177	C	?OnFileReadBegin@CThreadedFileCallback@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+009be060	READY	1	-	C	?clear@?$_List_base@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ
+009be100	READY	1	-	C	?pop_front@?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ
+009be1e0	READY	2	RS3c/C:45	C	
+009be2d0	READY	1	C3/G11:184	C	?CalculateD3DPresentationInterval@CDisplayManager@@AAEIABVCPresentationIntervalDesc@1@@Z
+009be980	READY	1	C3/G11:186	C	?InitVirtualPixels@CDisplayManager@@AAEXXZ
+009c3ae0	READY	1	C3/G09:193	C	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+009c4120	READY	1	C7/USE_NAMES:516	C	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+009c6cc0	READY	1	-	C	?clear@?$_List_base@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXXZ
+009c6f40	READY	2	C5/OTHER:463	C	
+009c7850	READY	1	C3/G09:208	C	?erase@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@PAV34@0@Z
+009c8700	READY	1	C3/G06:212	C	?ReadFromDataStream@CGroupEntry@NGameText@@QAEXAAVCDataInputStream@@@Z
+009caa30	READY	1	-	C	?_M_fill_insert@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QAEXPAPAVCDataBankEntry@NGameText@@IABQAV34@@Z
+009cacd0	READY	1	-	C	?erase@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@PAV34@0@Z
+009cae40	READY	1	C3/G10:214	C	??1CGroupEntry@NGameText@@UAE@XZ
+009cae60	READY	1	-	C	??1CGroupEntry@NGameText@@UAE@XZ
+009caeb0	READY	1	C3/G10:215	C	?_M_fill_insert@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QAEXPAPAVCDataBankEntry@NGameText@@IABQAV34@@Z
+009cb350	READY	1	-	C	??1CTextEntry@NGameText@@UAE@XZ
+009cb7d0	READY	1	C3/G10:217	C	?erase@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@PAV34@0@Z
+009cb840	READY	1	C3/G10:220	C	??1CDataBank@NGameText@@UAE@XZ
+009ce180	READY	2	C5/BANK:366	C	
+009d1260	READY	1	C3/G04:240	C	?FindEmptyBlockOffset@CBankFile@@AAEKK@Z
+009d4e90	READY	1	-	A	??1CDefStringTable@@QAE@XZ
+009d5140	READY	2	RS3c/C:64	C	
+009d5630	READY	1	C3/G09:253	C	?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z
+009d5eb0	READY	1	-	C	??0CLoadingMemoryFailureHandler@@QAE@XZ
+009d5f80	READY	2	C5/BANK:367	C	
+009d6420	READY	1	C7/USE_NAMES:517	C	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+009e3430	READY	1	-	C	?_M_fill_insert@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEXPAPAVCVertexBufferWin32@@IABQAV3@@Z
+009e3560	READY	4	B:B_CALLERNAMES_5/B	C	??_GCFontManager@@UAEPAXI@Z
+009e3580	READY	1	C7/STL_CONTAINERS:2	C	?_M_fill_insert@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEXPAPAVCVertexBufferWin32@@IABQAV3@@Z
+009e3830	READY	1	-	C	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z
+009e3940	READY	1	-	C	?IsCompressed@CPixelFormat@@QBE_NXZ
+009e3970	READY	1	-	C	?IsSigned@CPixelFormat@@QBE_NXZ
+009e41b0	READY	1	-	C	?Update@CJoystick@@UAEXXZ
+009e43b0	READY	2	C5/OTHER:510	C	
+009e4420	READY	1	C7/SELF_NAMES:9	C	??1CJoystick@@UAE@XZ
+009e4470	READY	1	C7/SELF_NAMES:12	C	?ProcessMaintainedEvents@CJoystick@@IAEXPBVCInputEvent@@@Z
+009e4710	READY	1	-	C	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ
+009e4830	READY	1	C7/STL_CONTAINERS:13	C	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ
+009e48f0	READY	1	C7/STL_CONTAINERS:14	C	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ
+009e7f90	READY	1	-	A	?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z
+009e8110	READY	1	C7/PERSIST_TRANSFEROUT:52	C	?TransferOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCRGBColour@@@Z
+009e9330	READY	2	RS3c/C:73	C	
+009e9f40	READY	1	-	C	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+009ecf30	READY	1	-	C	??1CConsole@@UAE@XZ
+009f0040	READY	1	C7/USE_NAMES:67	C	??1CConsole@@UAE@XZ
+009f1730	READY	1	C7/SELF_NAMES:87	C	?GetPackage@CGameEventPackageSet@@QBEPBVCGameEventPackage@@K@Z
+009f1f10	READY	1	C7/SELF_NAMES:89	C	?GetNoAllocations@CMemoryAllocator@@QAEKXZ
+009f3520	READY	1	-	C	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z
+009f4980	READY	1	C7/SELF_NAMES:97	C	?Lock@CScratchBuffer@@QAE_NPAPAX@Z
+009f50a0	READY	1	C7/SELF_NAMES:104	C	?IsEventInQueue@CInputManager@@IBE_NABVCInputEvent@@@Z
+009f52a0	READY	1	C7/SELF_NAMES:105	C	?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z
+009f6750	READY	1	-	C	??$__destroy_aux@PAV?$CCountedPointer@VCJoystick@@@@@std@@YIXPAV?$CCountedPointer@VCJoystick@@@@0ABU__false_type@0@@Z
+009f67e0	READY	1	C7/STL_CONTAINERS:111	C	?erase@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEPAVCInputEvent@@PAV3@0@Z
+009f6d50	READY	1	C7/STL_CONTAINERS:116	C	?_M_insert_overflow@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@IAEXPAVCInputEvent@@ABV3@ABU__false_type@2@I_N@Z
+009f8af0	READY	1	C7/USE_NAMES:121	C	??1CGraphicBankManager@@UAE@XZ
+009f8c10	READY	1	C7/SELF_NAMES:127	C	?Update@CProfileManager@@QAEXXZ
+009f8d60	READY	1	C7/SELF_NAMES:129	C	?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z
+009f9b80	READY	1	C7/STL_CONTAINERS:131	C	?clear@?$_List_base@UCProfileTreeEntry@CProfileManager@@V?$allocator@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAEXXZ
+009f9c20	READY	1	C7/STL_CONTAINERS:132	C	?clear@?$_List_base@UCProfileTreeEntry@CProfileManager@@V?$allocator@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAEXXZ
+009f9e60	READY	1	C7/SELF_NAMES:135	C	?GenerateMipmaps@CTexture@@QAEXKK@Z
+009fa280	READY	1	C7/SELF_NAMES:138	C	?CalcByteLength@CTexture@@AAEXXZ
+009fc160	READY	1	C7/SELF_NAMES:149	C	?IncrementFrameCounter@CResourceList@@QAEXK@Z
+009fc250	READY	1	C7/SELF_NAMES:151	C	?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z
+009fc380	READY	1	C7/SELF_NAMES:153	C	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
+009fc430	READY	1	C7/SELF_NAMES:161	C	?FrameEnd@CResourceBank@@QAEXXZ
+009fc450	READY	1	C7/SELF_NAMES:164	C	?SetAsLRU@CResource@@QAEXXZ
+009fc4a0	READY	1	C7/SELF_NAMES:165	C	?SetAsMRU@CResource@@QAEXXZ
+009fc550	READY	1	-	A	??1CResource@@UAE@XZ
+009fd0c0	READY	1	C7/SELF_NAMES:150	C	?IncrementFrameCounter@CResourceList@@QAEXK@Z
+009fd2b0	READY	1	C7/USE_NAMES:6	C	?IsCompressed@CPixelFormat@@QBE_NXZ
+009fd910	READY	4	RS3c/N_C:43	C	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+009fe550	READY	1	C7/SELF_NAMES:182	C	?InitialiseFrame@CGraphicInfoFrame@@AAEXAAVCGraphicFrame@@AAVCManagedTexture@@C@Z
+009fea20	READY	2	RS2/for_c	C	
+00a009a0	READY	4	C7/DELETING_DTORS:189	C	??_GCGraphicInfoFrame@@UAEPAXI@Z
+00a00e60	READY	1	C7/STL_CONTAINERS:190	C	?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
+00a01800	READY	1	C7/USE_NAMES:184	C	??1CGraphicDataBank@@UAE@XZ
+00a01820	READY	1	-	C	?resize@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXI@Z
+00a01950	READY	1	C7/USE_NAMES:54	C	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+00a026f0	READY	1	C7/SELF_NAMES:288	C	?Lock@CHandleBasedMemoryPool@@QAEXJ@Z
+00a02db0	READY	2	C5/OTHER:512	C	
+00a03bb0	READY	1	-	C	?GetMouseWheelMovement@CInputEvent@@QBEMXZ
+00a0a150	READY	1	-	C	??1CMeshBankManager@@UAE@XZ
+00a0a550	READY	4	Bplan/K_TWINS	C	?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ
+00a0a8a0	READY	1	C7/USE_NAMES:302	C	??1CMeshBankManager@@UAE@XZ
+00a0a8f0	READY	2	C5/OTHER:514	C	
+00a0a940	READY	1	C7/SELF_NAMES:308	C	?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z
+00a0ab50	READY	1	C7/SELF_NAMES:312	C	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
+00a0b0a0	READY	1	C7/SELF_NAMES:313	C	?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z
+00a0be10	READY	4	Bplan/K_TWINS	C	?Normalise@CRightHandedSet@@QAEXXZ
+00a0d4f0	READY	1	C7/SELF_NAMES:314	C	?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+00a0d780	READY	1	C7/SELF_NAMES:315	C	?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+00a102b0	READY	1	-	C	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z
+00a12840	READY	1	C7/USE_NAMES:318	C	??$for_each@PAVC3DVector@@UCRescaleBy@@@std@@YI?AUCRescaleBy@@PAVC3DVector@@0U1@@Z
+00a13440	READY	1	-	C	??$for_each@PAVC3DVector@@UCRescaleBy@@@std@@YI?AUCRescaleBy@@PAVC3DVector@@0U1@@Z
+00a14e80	READY	1	C7/SELF_NAMES:319	C	?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z
+00a14eb0	READY	1	C7/SELF_NAMES:320	C	?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z
+00a150a0	READY	1	C7/SELF_NAMES:612	C	?IsActionPoint@CNavQuadTree@@QBE_NABVC2DVector@@@Z
+00a17390	READY	1	-	C	?clear@?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAEXXZ
+00a17510	READY	1	C7/STL_CONTAINERS:325	C	?clear@?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAEXXZ
+00a175a0	READY	2	C5/OTHER:466	C	
+00a18f70	READY	2	C5/OTHER:467	C	
+00a19c00	READY	2	RS3c/C:106	C	
+00a1c950	READY	1	C7/USE_NAMES:459	C	?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z
+00a1ca70	READY	2	C5/OTHER:516	C	
+00a1cb40	READY	2	C5/OTHER:468	C	
+00a22330	READY	4	C7/DELETING_DTORS:335	C	??_GCSBCCorridor@@UAEPAXI@Z
+00a23b00	READY	1	C7/SELF_NAMES:157	C	?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z
+00a243b0	READY	4	RS3c/N_C:69	C	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z
+00a24a70	READY	1	C7/SELF_NAMES:338	C	?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ
+00a25530	READY	1	C7/USE_NAMES:55	C	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+00a25e70	READY	1	C7/USE_NAMES:56	C	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+00a262b0	READY	1	C7/USE_NAMES:57	C	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+00a269c0	READY	1	-	C	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ
+00a27350	READY	2	C5/BANK:368	C	
+00a2aa80	READY	2	C5/OTHER:469	C	
+00a2dc90	READY	3	C6/H:fable_string.h:165	C	
+00a2e900	READY	1	C7/USE_NAMES:356	C	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+00a2e910	READY	1	C7/USE_NAMES:357	C	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+00a2e960	READY	1	C7/USE_NAMES:358	C	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+00a2e970	READY	1	C7/USE_NAMES:359	C	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+00a2e9a0	READY	1	C7/SELF_NAMES:348	C	??0C3DMeshVolume@@QAE@ABVC3DMeshFileConvexVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z
+00a316b0	READY	1	-	C	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+00a31700	READY	1	-	C	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z
+00a31790	READY	1	-	C	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+00a317e0	READY	1	-	C	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z
+00a32960	READY	3	C6/M:FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA:7	C	
+00a37160	READY	1	C7/SELF_NAMES:402	C	?Unregister@CClass@@QAEXAAVCClassFactory@@@Z
+00a37300	READY	1	C7/SELF_NAMES:403	C	?MoveAllocatedClassInLists@CClassFactory@@QAEXAAVCClass@@J_N@Z
+00a39b40	READY	2	C5/OTHER:470	C	
+00a39b70	READY	2	C5/OTHER:517	C	
+00a3a7f0	READY	1	C7/SELF_NAMES:416	C	?CompressStream@CCompressorZlib@@QAEKPAXK@Z
+00a3a8c0	READY	1	C7/SELF_NAMES:418	C	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+00a3ab90	READY	1	C7/SELF_NAMES:420	C	?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z
+00a3ad20	READY	3	CURE/used copies	C	decl:inc
+00a3b0f0	READY	1	-	C	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z
+00a3b1a0	READY	1	C7/SELF_NAMES:423	C	?AttemptToPlay@CVideoSys@@QAE_NXZ
+00a3b330	READY	1	C7/USE_NAMES:422	C	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z
+00a3bc20	READY	1	-	C	??1CVideoSys@@QAE@XZ
+00a3c260	READY	2	RS6/G030:2221	C	?Delete@CIVCountedPointeeBase@@UBEXXZ
+00a3c330	READY	1	C7/STL_CONTAINERS:429	C	?erase@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEPAVC3DAnimationStateAlpha@@PAV3@0@Z
+00a3d060	READY	2	RS2/for_c	C	
+00a3d190	READY	2	RS2/for_c	C	
+00a3d460	READY	2	RS3c/C:141	C	
+00a3d570	READY	2	RS3c/C:142	C	
+00a3e420	READY	1	-	C	?AllocateSampleID@CSoundManagerLH@@QAEJXZ
+00a3ef00	READY	2	RS3c/C:145	C	
+00a42af0	READY	1	C7/USE_NAMES:441	C	?Sizeof@CLipSyncSampleData@@QBEKXZ
+00a43960	READY	1	-	C	?Sizeof@CLipSyncSampleData@@QBEKXZ
+00a445d0	READY	2	C5/OTHER:471	C	
+00a44840	READY	1	C7/SELF_NAMES:467	C	?CheckTermination@CASuspendableProcess@@QAE_NXZ
+00a44eb0	READY	1	-	C	??1C3DSkeletalMorph@@UAE@XZ
+00a46530	READY	1	-	C	??$__linear_insert@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0V1@P6I_NABV1@2@Z@Z
+00a47020	READY	1	C7/USE_NAMES:446	C	??1C3DSkeletalMorph@@UAE@XZ
+00a470e0	READY	1	C7/USE_NAMES:334	C	??1CSteeringAgent@@QAE@XZ
+00a47ef0	READY	1	C7/STL_CONTAINERS:460	C	??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ
+00a4b200	READY	1	C7/SELF_NAMES:465	C	?TerminateProcess@CASuspendableProcess@@QAEXXZ
+00a4b220	READY	1	C7/SELF_NAMES:466	C	?CheckTermination@CASuspendableProcess@@QAE_NXZ
+00a4cd70	READY	1	C7/SELF_NAMES:468	C	?RelocateData@C3DAnimationSequenceData@@QAEXPAX0@Z
+00a4eb50	READY	2	C5/OTHER:521	C	
+00a53300	READY	1	-	C	?clear@?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXXZ
+00a54130	READY	1	C7/STL_CONTAINERS:472	C	?clear@?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXXZ
+00a544c0	READY	1	C7/STL_CONTAINERS:473	C	?clear@?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXXZ
+00a546d0	READY	3	C6/H:fable_string.h:166	C	
+00a547c0	READY	1	C7/STL_CONTAINERS:476	C	?_M_copy@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@M@std@@@2@PAU32@0@Z
+00a552b0	READY	1	-	C	?_M_fill_insert@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXPAVC3DVectorWord@C3DAnimationSequenceData@@IABV34@@Z
+00a55420	READY	1	-	C	??1C3DAnimFileSequenceChunk@@UAE@XZ
+00a55670	READY	1	C7/STL_CONTAINERS:478	C	?_M_fill_insert@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXPAVC3DVectorWord@C3DAnimationSequenceData@@IABV34@@Z
+00a55c00	READY	1	C7/SELF_NAMES:481	C	?InitOpened@COpenCloseHelper@@QAEXXZ
+00a593f0	READY	1	-	A	?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z
+00a59fd0	READY	1	-	C	?GetFirstIntersectionWithFiniteLine@CCylinder@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z
+00a5c790	READY	1	C7/SELF_NAMES:492	C	?Reset@CSimpleMemoryPool@@QAEXXZ
+00a5c850	READY	1	C7/SELF_NAMES:493	C	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
+00a5cab0	READY	1	C7/SELF_NAMES:494	C	?Transpose@CMatrix4x4@@QAEXXZ
+00a5cb00	READY	1	C7/SELF_NAMES:495	C	?SetInverse@CMatrix4x4@@QAEXABV1@@Z
+00a5d4e0	READY	1	C7/SELF_NAMES:496	C	?SetVertexShaderDeclaration@CShaderResource@@QAEXPBU_D3DVERTEXELEMENT9@@@Z
+00a5d4f0	READY	1	C7/SELF_NAMES:497	C	?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z
+00a5e3b0	READY	1	-	C	?_M_fill_insert@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEXPAPAVCShaderBase@@IABQAV3@@Z
+00a5ed00	READY	4	C7/DELETING_DTORS:507	C	??_GCPixelShaderData@@EAEPAXI@Z
+00a5f3a0	READY	2	C5/BANK:369	C	
+00a60aa0	READY	2	RS3c/C:174	C	
+00a62020	READY	2	RS2/for_c	C	
+00a620d0	READY	2	C5/BANK:370	C	
+00a62920	READY	1	-	C	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+00a62980	READY	1	C7/SELF_NAMES:518	C	?Lock@CCriticalSectionLock@@QAEXXZ
+00a630d0	READY	4	C7/DELETING_DTORS:524	C	??_GCVertexShaderData@@EAEPAXI@Z
+00a63630	READY	2	C5/BANK:371	C	
+00a63680	READY	2	C5/BANK:386	C	
+00a65ad0	READY	2	C5/POOL:454	C	
+00a66600	READY	1	C7/SELF_NAMES:532	C	??3CMemoryAllocatorBase@@SIXPAX@Z
+00a66750	READY	1	C7/SELF_NAMES:530	C	??3CMemoryAllocatorBase@@SIXPAX@Z
+00a66760	READY	1	C7/SELF_NAMES:534	C	?EmptyEventStore@CKeyboard@@IAEXXZ
+00a66ac0	READY	4	C7/SELF_NAMES:538	C	?SetHasInputFocus@CKeyboard@@UAEX_N@Z
+00a66b10	READY	1	C7/SELF_NAMES:539	C	?EmptyEventStore@CMouse@@IAEXXZ
+00a673a0	READY	4	C7/SELF_NAMES:540	C	?SetHasInputFocus@CMouse@@UAEX_N@Z
+00a69830	READY	1	C7/SELF_NAMES:166	C	?SetAsMRU@CResource@@QAEXXZ
+00a69980	READY	2	RS3c/C:187	C	
+00a69ad0	READY	3	C6/M:FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT:394	C	
+00a6a330	READY	2	C5/OTHER:473	C	
+00a6ca20	READY	1	C7/USE_NAMES:574	C	?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+00a6ca80	READY	1	C7/USE_NAMES:575	C	?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+00a6cbc0	READY	1	C7/USE_NAMES:576	C	?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+00a6d550	READY	2	RS3c/C:193	C	
+00a6fc40	READY	1	-	C	?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+00a6fcb0	READY	1	-	C	?UpperBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z
+00a71fc0	READY	1	-	C	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z
+00a720e0	READY	1	-	C	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DDummyObject@@@2@ABU32@ABU__false_type@2@I_N@Z
+00a72690	READY	1	C7/STL_CONTAINERS:587	C	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z
+00a72700	READY	1	C7/STL_CONTAINERS:588	C	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DDummyObject@@@2@ABU32@ABU__false_type@2@I_N@Z
+00a72b90	READY	1	C7/USE_NAMES:592	C	?push_back@CSkeletalMorphEntryVector@@QAEXABUSSkeletalMorphEntry@@@Z
+00a755c0	READY	1	C7/USE_NAMES:608	C	??$copy@PBVCPlane@@PAV1@@std@@YIPAVCPlane@@PBV1@0PAV1@@Z
+00a759e0	READY	1	-	C	??$copy@PBVCPlane@@PAV1@@std@@YIPAVCPlane@@PBV1@0PAV1@@Z
+00a75c20	READY	2	RS3c/C:196	C	
+00a76370	READY	2	RS3c/C:197	C	
+00a76900	READY	2	C5/NAV:440	C	
+00a77b80	READY	4	C5/NAV:452	C	?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+00a80da0	READY	1	-	C	??$__copy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a80e40	READY	1	-	C	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0ABU__false_type@0@@Z
+00a80ff0	READY	1	-	C	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
+00a83fd0	READY	1	C4/A3_use_test_by_hand:56	C	??$__copy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a85f90	READY	2	RS3c/C:208	C	
+00a893c0	READY	1	C7/SELF_NAMES:287	C	?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z
+00a8e000	READY	1	-	C	??1?$CCountedPointer@VCUnprovenPointee_00a8e000@@@@QAE@XZ
+00a8e770	READY	1	C4/A5_rename_home:149	C	?SaveBinary@CAnimatedBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z
+00a8fd40	READY	1	C4/A5_rename_home:148	C	?SaveBinary@CAnimatedBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z
+00a901e0	READY	1	C4/A3_use_test_by_hand:59	C	??$DestructArray@UCAnimatedBlock@@@@YIXPAUCAnimatedBlock@@K@Z
+00a96810	READY	1	-	C	??$DestructArray@UCAnimatedBlock@@@@YIXPAUCAnimatedBlock@@K@Z
+00a98470	READY	1	-	C	??1CDeviceIndependent@N3DPrimitive@@UAE@XZ
+00a98af0	READY	1	C4/A3_use_test_by_hand:58	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00a9d270	READY	1	-	C	??1C3DMeshFileEngineMaterialChunk@@UAE@XZ
+00a9d3a0	READY	1	-	C	??1C3DMeshFilePrimitiveChunk@@UAE@XZ
+00a9d3c0	READY	1	-	C	??1C3DMeshFileClothChunk@@UAE@XZ
+00a9f0d0	READY	2	RS2/for_c	C	
+00aa46b0	READY	2	RS3k/CHUNKEDFILE:10	C	
+00aa49f0	READY	2	RS3k/CHUNKEDFILE:12	C	
+00aa5370	READY	1	C4/A3_use_test_by_hand:64	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00aa7ea0	READY	1	C4/A5_rename_home:157	C	?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z
+00aa9ba0	READY	1	C4/A3_use_test_by_hand:62	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00aab500	READY	1	-	C	?erase@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEPAVCPlane@@PAV3@0@Z
+00ab0130	READY	1	C4/A3_use_test_by_hand:66	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00ab5320	READY	2	C5/OTHER:475	C	
+00ab5fc0	READY	2	C5/OTHER:476	C	
+00ab6a50	READY	2	C5/OTHER:531	C	
+00ab6a90	READY	2	C5/OTHER:532	C	
+00ab7950	READY	2	C5/OTHER:477	C	
+00ab7a70	READY	2	RS3c/C:235	C	
+00ab9fc0	READY	1	C4/A3_use_test_by_hand:70	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00aba170	READY	1	C4/A3_use_test_by_hand:67	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00abcc80	READY	1	C4/A3_use_test_by_hand:68	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00ac0010	READY	1	C4/A3_use_test_by_hand:74	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00ac03f0	READY	1	C4/A3_use_test_by_hand:73	C	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00ac1f30	READY	1	C4/A5_rename_home:161	C	?Sizeof@CIndexBuffer@@QBEKXZ
+00ac3bd0	READY	1	C7/SELF_NAMES:293	C	?Allocate@CHandleBasedMemoryPool@@QAE_NAAVCScopedMemoryHandle@@KK@Z
+00ac5190	READY	2	RS3k/CHUNKEDFILE:78	C	
+00ac56f0	READY	2	RS3k/CHUNKEDFILE:79	C	
+00ac6ae0	READY	2	RS3c/C:242	C	
+00aced20	READY	2	RS3c/C:243	C	
+00adcfd0	READY	1	C6/N:00adce60:357	C	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z
+00add1f0	READY	2	C5/SOUND:597	C	
+00add5f0	READY	2	C5/SOUND:598	C	
+00adf760	READY	1	C4/A5_rename_home:164	C	?ApplyForces@CParticleSimulation@@AAEXABVCParticleContext@@@Z
+00ae18c0	READY	3	C6/S:vector::vector:421	C	
+00ae3360	READY	3	C6/S:vector::erase:93	C	
+00ae6760	READY	1	-	C	??$__linear_insert@PAU?$pair@JK@std@@U12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@0U10@U?$less@U?$pair@JK@std@@@0@@Z
+00ae7110	READY	1	C4/A5_rename_home:174	C	??$__linear_insert@PAU?$pair@JK@std@@U12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@0U10@U?$less@U?$pair@JK@std@@@0@@Z
+00ae8490	READY	4	Bplan/K3_5	C	?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ
+00ae85b0	READY	1	C4/A5_rename_home:167	C	?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@NParticleEngine@@QBEJABVCCharString@@@Z
+00ae8680	READY	2	RS3c/C:253	C	
+00ae8980	READY	1	C4/A5_rename_home:168	C	?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z
+00ae8bf0	READY	1	C4/A5_rename_home:166	C	??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ
+00ae9db0	READY	1	-	C	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+00aea780	READY	1	-	C	??$__introsort_loop@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@HV?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00HV?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+00aeac90	READY	2	RS3c/C:254	C	
+00aeb000	READY	1	C4/A5_rename_home:169	C	?GetParticleStats@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleStats@2@@Z
+00aed020	READY	1	C4/A5_rename_home:170	C	?GetEmitterCost@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z
+00aedaf0	READY	1	C4/A5_rename_home:173	C	?WriteBinary@CParticleSystem@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
+00af15b0	READY	1	C4/A3_use_test_by_hand:81	C	??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+00af1ce0	READY	1	C4/A5_rename_home:182	C	??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+00af1d90	READY	1	-	C	??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z
+00af2170	READY	1	-	C	?resize@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXIABVCParticleEmitterInfo@NParticleEngine@@@Z
+00af28c0	READY	3	C6/H:fable_string.h:167	C	
+00af2910	READY	1	C4/A3_use_test_by_hand:78	C	?push_back@?$vector@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@2@@Z
+00af2e70	READY	3	C6/H:fable_string.h:170	C	
+00af30f0	READY	3	C6/H:fable_string.h:172	C	
+00af31c0	READY	3	C6/H:fable_string.h:171	C	
+00af3240	READY	1	-	C	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z
+00af35a0	READY	3	C6/H:fable_string.h:168	C	
+00af3920	READY	3	C6/H:fable_string.h:169	C	
+00af39c0	READY	1	-	C	?push_back@?$vector@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@2@@Z
+00af3a40	READY	1	C4/A3_use_test_by_hand:79	C	?push_back@?$vector@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@2@@Z
+00af3aa0	READY	1	-	C	??$__introsort_loop@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@00HV?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z
+00af3dc0	READY	1	-	C	?GetSystemCost@CParticleSystem@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z
+00af3ee0	READY	1	C4/A5_rename_home:178	C	?GetApproximateTotalSplineLength@CParticleSystem@NParticleEngine@@QAEMXZ
+00af4240	READY	1	C4/A5_rename_home:179	C	?WriteBinary@CParticleSystem@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
+00af5380	READY	4	C4/A1_use_ready:7	C	?Delete@CDecal@NParticleEngine@@UAEXXZ
+00af6ed0	READY	1	C4/A5_rename_home:181	C	??$__copy@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+00af8b00	READY	4	C4/A1_use_ready:6	C	?CreateMoreBlocks@?$CDynamicObjectHeap@$0HE@$0CBB@@@QAEXXZ
+00b09360	READY	2	C5/PSC:327	C	
+00b0a160	READY	1	-	C	??1CPSCSingleSprite@NParticleEngine@@UAE@XZ
+00b16d50	READY	1	C4/A5_rename_home:183	C	?Initialise@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@PAK@Z
+00b18780	READY	1	-	C	??1CPSCAttractor@NParticleEngine@@UAE@XZ
+00b1b350	READY	2	C5/PSC:333	C	
+00b20630	READY	1	-	C	?WriteBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
+00b20d30	READY	3	C6/S:CParticleUpdateParameters::GetVectorParam:420	C	
+00b21630	READY	1	C4/A5_rename_home:187	C	?WriteBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
+00b21e90	READY	3	CURE/used copies	C	decl:inc
+00b2fa40	READY	1	C4/A4_header:125	C	?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z
+00b2fc50	READY	1	C4/A4_header:124	C	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ
+00b31c70	READY	4	B:B_CALLERNAMES_7/B	C	??_GCEngineCamera@@UAEPAXI@Z
+00b36c00	READY	2	C5/OTHER:534	C	
+00b38590	READY	2	RS3c/C:281	C	
+00b393d0	READY	1	C7/SELF_NAMES:340	C	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
+00b3acf0	READY	2	RS3c/C:283	C	
+00b3b180	READY	1	C7/SELF_NAMES:162	C	?FrameEnd@CResourceBank@@QAEXXZ
+00b3b5d0	READY	1	C3/G03:300	C	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ
+00b48be0	READY	4	C4/A1_use_ready:10	C	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ
+00b492c0	READY	2	C5/SHADER:562	C	
+00b49320	READY	2	C5/SHADER:563	C	
+00b49950	READY	2	C5/SHADER:564	C	
+00b50c60	READY	1	C4/A5_rename_home:194	C	?Set@CShaderBankStateBlock@@QAEXPAVCEngineVideoOptionsDef@@@Z
+00b54310	READY	1	C3/G03:311	C	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+00b59710	READY	2	RS2/for_c	C	
+00b599c0	READY	1	C4/A5_rename_home:193	C	?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+00b5a160	READY	1	C4/A4_header:129	C	?UpdateUVs@CEngineScreenEffectColourFilter@@AAEXXZ
+00b5bb00	READY	2	C5/COMP:162	C	
+00b5ec90	READY	1	C4/A4_header:131	C	?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ
+00b5f8c0	READY	1	C4/A4_header:130	C	?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ
+00b61690	READY	1	C4/A4_header:135	C	?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ
+00b619b0	READY	1	C4/A5_rename_home:196	C	?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ
+00b6bba0	READY	1	C4/A5_rename_home:201	C	??$uninitialized_fill_n@PAUCLandscapeTheme@@IU1@@std@@YIPAUCLandscapeTheme@@PAU1@IABU1@@Z
+00b6c5d0	READY	2	RS3c/C:306	C	
+00b6cbd0	READY	2	RS3c/C:307	C	
+00b6d420	READY	1	C4/A5_rename_home:198	C	??0CWaterSeaGenerator@@QAE@XZ
+00b6e010	READY	4	C3/G03:324	C	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+00b77370	READY	3	C6/S:vector::erase:105	C	
+00b7fa20	READY	3	C6/S:vector::erase:107	C	
+00b80660	READY	2	C5/OTHER:480	C	
+00b81ea0	READY	2	C5/CLOTH:410	C	
+00b81ed0	READY	2	C5/CLOTH:411	C	
+00b81f00	READY	2	C5/CLOTH:412	C	
+00b83df0	READY	1	-	C	??1?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ
+00b84070	READY	1	C4/A3_use_test_by_hand:96	C	??1?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ
+00b84120	READY	2	C5/CLOTH:413	C	
+00b84190	READY	2	C5/CLOTH:418	C	
+00b8f950	READY	3	CURE/used copies	C	decl:own
+00b8fad0	READY	1	C4/A4_header:136	C	?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrimitiveManager@@@Z
+00b906c0	READY	1	C4/A5_rename_home:206	C	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@AAEXPAVC3DPrimitive2@@ABVCMatrix3x4@@@Z
+00b91340	READY	1	C4/A5_rename_home:208	C	?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@@Z
+00b92250	READY	1	C4/A5_rename_home:211	C	?EnumeratePrimitives@CEngineSceneGrid@@QAEXKKAAVCEngineSceneEnumerator@@@Z
+00b93660	READY	1	-	C	??1CEngineSceneGridCell@@QAE@XZ
+00b936e0	READY	1	C4/A5_rename_home:209	C	?DeleteOcclusionGroup@CEngineSceneGridCell@@AAEXW4EEngineOcclusionLayer@@_N@Z
+00b939e0	READY	1	-	C	?CheckVisibilityResults@CEngineSceneGrid@@QAE_NW4EEngineOcclusionLayer@@KKKK_N@Z
+00b93cc0	READY	1	C4/A3_use_test_by_hand:99	C	?CheckVisibilityResults@CEngineSceneGrid@@QAE_NW4EEngineOcclusionLayer@@KKKK_N@Z
+00b970f0	READY	1	C4/A3_use_test_by_hand:97	C	??1CEngineSceneGridCell@@QAE@XZ
+00b98230	READY	1	C4/A3_use_test_by_hand:100	C	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@Z
+00b9bcc0	READY	1	C7/USE_NAMES:342	C	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z
+00ba8c70	READY	2	RS3c/C:337	C	
+00bad670	READY	1	C4/A4_header:139	C	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
+00bb1900	READY	2	RS3c/C:350	C	
+00bb1db0	READY	2	C5/OTHER:535	C	
+00bb5040	READY	1	C3/G01:353	C	?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ
+00bb6a30	READY	2	RS3/for B	C	
+00bb99a0	READY	2	RS5/uses that follow	C	??_GCMovableResource@@UAEPAXI@Z
+00bbda70	READY	1	-	C	?resize@?$list@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+00bc2280	READY	2	RS5/uses that follow	C	??_GCMovableResource@@UAEPAXI@Z
+00bc5ae0	READY	1	C4/A3_use_test_by_hand:105	C	?reserve@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+00bc61f0	READY	2	RS3/for B	C	
+00bc64d0	READY	1	C4/A3_use_test_by_hand:107	C	?reserve@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+00bc7f70	READY	1	C4/A4_header:140	C	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
+00bc9a00	READY	2	RS3c/C:384	C	
+00bc9d60	READY	1	C4/A3_use_test_by_hand:112	C	??0CEngineTreeFilerBase@@QAE@XZ
+00bcde40	READY	2	RS3c/C:391	C	
+00bd7ef0	READY	2	RS3c/C:399	C	
+00bd91c0	READY	4	Bplan/K_LAST_1	C	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+00bd9ab0	READY	1	C4/A4_header:143	C	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00bd9ac0	READY	1	C4/A5_rename_home:227	C	?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ
+00bd9ae0	READY	1	C4/A4_header:145	C	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00bd9af0	READY	1	C4/A5_rename_home:225	C	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+00bd9b50	READY	1	C4/A4_header:146	C	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ
+00bd9ed0	READY	2	RS3c/C:406	C	
+00bd9fd0	READY	4	C3/G05:381	C	?Verify@CMovableResource@@UBEKXZ
+00bda470	READY	1	C4/A5_rename_home:226	C	?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMovableResource@@ABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z
+00bdc040	READY	1	C4/A5_rename_home:224	C	?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ
+00bdc450	READY	1	C3/G05:384	C	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+00bdcbb0	READY	1	C4/A5_rename_home:222	C	?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+00bdd980	READY	1	C4/A3_use_test_by_hand:114	C	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bdda30	READY	1	C4/A3_use_test_by_hand:115	C	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bdda80	READY	1	C4/A5_rename_home:231	C	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z
+00bdde80	READY	2	C3/G05:386	C	?Verify@CMovableResource@@UBEKXZ
+00bdf720	READY	2	RS3c/N_C:351	C	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z
+00bdf9e0	READY	2	RS3c/C:420	C	
+00be5d80	READY	1	C4/A5_rename_home:234	C	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00be9150	READY	1	C4/A5_rename_home:235	C	??1CWaterSeaGenerator@@QAE@XZ
+00beaca0	READY	4	C3/G03:388	C	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+00bf2880	READY	1	-	C	??0CEngineTreeFilerBase@@QAE@XZ
+00bf29e0	READY	1	C4/A5_rename_home:236	C	?DeleteTree@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@@Z
+00bf63e0	READY	1	C4/A3_use_test_by_hand:118	C	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bf6410	READY	1	C4/A3_use_test_by_hand:119	C	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bf6b70	READY	1	C4/A5_rename_home:240	C	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00bf6cd0	READY	1	C4/A5_rename_home:238	C	?InvalidateEdge@CLandscapeBackgroundTreeNode@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+00bf8c10	READY	1	C4/A3_use_test_by_hand:120	C	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bf9420	READY	1	-	C	?erase@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@QAEPAUCPaletteEntry@CEngineTexturePalette@@PAU34@0@Z
+00bf9b40	READY	1	C4/A5_rename_home:242	C	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00bfc510	READY	1	C4/A5_rename_home:244	C	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00bfdd70	READY	1	C4/A5_rename_home:241	C	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+00bfe96b	READY	4	RS3c/N_C:370	C	??_Gtype_info@@UAEPAXI@Z
+00c09830	READY	1	RS6/G022:1704	A	??1CAudioParamBlock@@QAE@XZ
+00c09ae0	READY	1	RS6/G022:1705	A	??1CVtable_012b1b40@@UAE@XZ
+00c0aee0	READY	1	-	A	?SetMaskBit16@@YIXK_NPAG1@Z
+00c0af00	READY	1	-	A	?SetMaskBit8@@YIXK_NPAG1@Z
+00c0e6e0	READY	1	-	A	?GetAlignment@CMemoryArena@@QBEKXZ
+00c0f4b0	READY	1	RS5/NE4: deleting destructors:623	A	?ScalarDeletingDestructor_00c0f4b0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c0fb80	READY	1	RS5/NE4: deleting destructors:624	A	?ScalarDeletingDestructor_00c0fb80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c0fba0	READY	1	RS5/NE4: deleting destructors:625	A	?ScalarDeletingDestructor_00c0fba0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c0fbc0	READY	1	RS6/G022:1712	A	??1CVtable_012b23f0@@QAE@XZ
+00c0ff80	READY	1	RS5/NE4: deleting destructors:627	A	?ScalarDeletingDestructor_00c0ff80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c0ffa0	READY	1	RS5/NE4: deleting destructors:628	A	?ScalarDeletingDestructor_00c0ffa0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c108a0	READY	1	RS6/G025:1894	A	??0CSoundPosition@@QAE@XZ
+00c14560	READY	1	RS6/G001:285	A	??1PKCCriticalSection@@QAE@XZ
+00c14630	READY	1	RS6/G001:287	A	??1PKCCriticalSection@@QAE@XZ
+00c14700	READY	1	-	A	??1CVtable_012b401c@@QAE@XZ
+00c14710	READY	1	-	A	??1CVtable_012b4030@@QAE@XZ
+00c14720	READY	1	RS5/NE4: deleting destructors:629	A	??_GCVtable_012b401c@@QAEPAXI@Z
+00c14740	READY	1	RS6/G022:1716	A	??1CVtable_012b4030@@QAE@XZ
+00c14c30	READY	1	RS6/G022:1717	A	?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ
+00c14d70	READY	1	RS6/G022:1718	A	?OnActivate@CActivator_00c2cb80@@QAEXXZ
+00c15110	READY	1	RS6/G022:1721	A	??1CParam_012b283c@@UAE@XZ
+00c15660	READY	1	RS5/NE4: deleting destructors:631	A	?ScalarDeletingDestructor_00c15660@T@@QAEPAXI@Z
+00c159f0	READY	1	RS5/NE4: deleting destructors:633	A	?ScalarDeletingDestructor_00c159f0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c16280	READY	1	RS5/NE4: deleting destructors:635	A	??_GCArtResourceSet_00c2d3b0@@QAEPAXI@Z
+00c162c0	READY	1	RS6/G022:1725	A	??1CAInputProcess_00c16130@@QAE@XZ
+00c167c0	READY	1	RS6/G017:1386	A	??1CHeapBlock@@QAE@XZ
+00c19f20	READY	1	RS6/G022:1733	A	??1CVtable_012b2f88@@UAE@XZ
+00c19f40	READY	1	RS6/G022:1734	A	??1CNodeVisitor_00c19d90@@UAE@XZ
+00c1b460	READY	1	-	A	?GetNextCirclePoint_a@CAIStateGroup_HoverHornetQueen@@QAEJXZ
+00c1b6b0	READY	1	RS5/NE4: deleting destructors:636	A	?ScalarDeletingDestructor_00c1b6b0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c1b970	READY	1	RS5/NE4: deleting destructors:637	A	?ScalarDeletingDestructor_00c1b970@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c1bd50	READY	1	-	A	?GetY@CFloatPair@@QBEMXZ
+00c1dd30	READY	1	RS5/NE4: deleting destructors:638	A	?ScalarDeletingDestructor_00c1dd30@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c1e230	READY	1	RS6/G022:1740	A	??1CUIComponent_00c1e180@@QAE@XZ
+00c1ff00	READY	1	RS6/G022:1741	A	??1CVtable_012b3420_Derived_00c1ff20@@QAE@XZ
+00c1ff70	READY	1	RS6/G022:1742	A	??1CVtable_012b3420_Derived_00c1ff90@@QAE@XZ
+00c1ffe0	READY	1	RS6/G022:1743	A	??1CVtable_012b3420_Derived_00c20000@@QAE@XZ
+00c20050	READY	1	RS6/G022:1744	A	??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ
+00c20070	READY	1	RS6/G022:1745	A	??1CVtable_012b3420_Derived_00c1f5a0@@QAE@XZ
+00c20090	READY	1	RS6/G022:1746	A	??1CVtable_012b3420_Derived_00c1f5f0@@QAE@XZ
+00c200b0	READY	1	RS6/G023:1757	A	??1SPair_00c200d0@@QAE@XZ
+00c20130	READY	1	RS6/G023:1758	A	??1SPair_00c20150@@QAE@XZ
+00c201b0	READY	1	RS6/G023:1759	A	??1SPair_00c201d0@@QAE@XZ
+00c20440	READY	1	-	A	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z
+00c258d0	READY	1	RS5/link-only names:233	A	?NormaliseReturnLength_00c258d0@C3DVector@@QAEMXZ
+00c26a80	READY	1	RS5/deleting destructors:537	A	?ScalarDeletingDestructor_00c26a80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c26aa0	READY	1	-	A	??1PKCWorkerThread@@UAE@XZ
+00c26ee0	READY	1	RS5/deleting destructors:538	A	?ScalarDeletingDestructor_00c26ee0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c26f00	READY	1	-	A	??1PKCStreamWorkerThread@@UAE@XZ
+00c27af0	READY	4	RS6/G001:289	A	?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z
+00c2a210	READY	1	RS6/G005:500	A	?Release@CSemaphore@@QAEXXZ
+00c2a2a0	READY	1	-	A	?Join@PKCThread@@QAEXXZ
+00c2aa70	READY	1	RS5/deleting destructors:539	A	??_GCResourceMapOwner_00c36590@@QAEPAXI@Z
+00c2aa90	READY	1	RS5/deleting destructors:540	A	??_GCResourceMap_00c37130@@QAEPAXI@Z
+00c2b640	READY	1	RS5/deleting destructors:541	A	?ScalarDeletingDestructor_00c2b640@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2b660	READY	1	RS5/deleting destructors:542	A	?ScalarDeletingDestructor_00c2b660@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2bf40	READY	1	RS5/deleting destructors:544	A	?ScalarDeletingDestructor_00c2bf40@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2bf70	READY	1	RS5/deleting destructors:545	A	?ScalarDeletingDestructor_00c2bf70@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2c570	READY	1	RS5/deleting destructors:547	A	?ScalarDeletingDestructor_00c2c570@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2d9b0	READY	1	-	A	??1SSegment@@QAE@XZ
+00c2dca0	READY	1	RS5/deleting destructors:549	A	??_GSSegment@@QAEPAXI@Z
+00c2f3c0	READY	1	RS5/deleting destructors:550	A	?ScalarDeletingDestructor_00c2f3c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c2f3f0	READY	1	RS5/deleting destructors:551	A	?ScalarDeletingDestructor_00c2f3f0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c303a0	READY	1	RS5/deleting destructors:553	A	?ScalarDeletingDestructor_00c303a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c303c0	READY	1	RS5/deleting destructors:554	A	?ScalarDeletingDestructor_00c303c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c303e0	READY	1	RS5/deleting destructors:555	A	?ScalarDeletingDestructor_00c303e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c309e0	READY	1	-	A	??1CClass_00c309e0@@QAE@XZ
+00c30a90	READY	1	RS5/deleting destructors:556	A	??_GCClass_00c309e0@@QAEPAXI@Z
+00c30e70	READY	1	RS5/deleting destructors:558	A	?ScalarDeletingDestructor_00c30e70@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c31d40	READY	1	-	A	?TransferVersion@PKSerialiseCParser@@QAEEK@Z
+00c31d80	READY	1	-	A	??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z
+00c33020	READY	1	RS5/deleting destructors:560	A	?ScalarDeletingDestructor_00c33020@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c330c0	READY	1	RS5/deleting destructors:561	A	?ScalarDeletingDestructor_00c330c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c33170	READY	1	RS5/deleting destructors:562	A	?ScalarDeletingDestructor_00c33170@T@@QAEPAXI@Z
+00c34320	READY	1	RS6/G001:293	A	??0CSoundPosition@@QAE@XZ
+00c34790	READY	1	RS5/deleting destructors:563	A	?ScalarDeletingDestructor_00c34790@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c34aa0	READY	1	-	A	??0CSingleRowTable@@QAE@XZ
+00c35d50	READY	1	RS6/G005:507	A	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z
+00c36170	READY	1	-	A	?Release@CSemaphore@@QAEXXZ
+00c36740	READY	1	RS5/deleting destructors:564	A	?ScalarDeletingDestructor_00c36740@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c36770	READY	1	RS5/deleting destructors:565	A	?ScalarDeletingDestructor_00c36770@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c36b50	READY	1	RS5/deleting destructors:567	A	?ScalarDeletingDestructor_00c36b50@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c36c70	READY	1	RS6/G005:509	A	?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z
+00c37370	READY	1	RS5/deleting destructors:568	A	?ScalarDeletingDestructor_00c37370@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c373e0	READY	1	RS5/deleting destructors:569	A	?ScalarDeletingDestructor_00c373e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c37840	READY	1	RS6/G025:1905	A	??0CSoundPosition@@QAE@XZ
+00c37980	READY	4	RS5/link-only names:290	A	?GetByteMember_00c37980@T@@QAEDH@Z
+00c3a970	READY	1	RS6/G005:512	A	?SetImmediate@CRampedParam@@QAEXM@Z
+00c3b090	READY	1	RS5/deleting destructors:575	A	?ScalarDeletingDestructor_00c3b090@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c3c600	READY	1	RS5/deleting destructors:577	A	?ScalarDeletingDestructor_00c3c600@T@@QAEPAXI@Z
+00c3c810	READY	1	RS5/deleting destructors:578	A	??_GCScriptDefinitionManager@@QAEPAXI@Z
+00c3f090	READY	1	RS5/deleting destructors:579	A	?ScalarDeletingDestructor_00c3f090@T@@QAEPAXI@Z
+00c463c0	READY	1	-	A	?GetCellOffset@CRegionSnapshot@@QBEPBVC2DVector@@K@Z
+00c465d0	READY	1	-	A	?GetCount@CRegionMap@@QBEJXZ
+00c46c40	READY	1	RS6/G007:657	C	??8@YI_NABUSRegionLookupKey@@0@Z
+00c46e90	READY	1	-	A	?GetLength@C2DVector@@QBEMXZ
+00c470e0	READY	1	-	A	?CreateChannels@CAmbientSource@@QAEXXZ
+00c47f00	READY	1	-	A	?Issue@CAIStateGroup_BirdFlyToFood_00c48300@@QAEXPAUSActionRequest_00c48300@@@Z
+00c52980	READY	1	RS6/G001:295	A	?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+00c565f0	READY	1	-	A	?LoadDLL@CSalOpenAL@@QAE_N_N@Z
+00c5d2e0	READY	1	-	A	?AccumulateFloatBlockSSE2@@YAXPBMPAJ@Z
+00c61610	READY	1	-	A	??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
+00c62440	READY	1	-	A	?GetHandleTable@CAmbientTrigger@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z
+00c78970	READY	1	-	A	?BuildKernelRows4@@YAXPBFJPAFJ@Z
+00c79440	READY	1	-	A	?ResampleMonoRampMMX@@YAXPBFKKKPAJFF@Z
+00c7ab20	READY	1	-	A	?ResampleStereoRampMMX@@YAXPBFKKKPAJ1GFF@Z
+00c7ba00	READY	1	-	A	?BuildKernelRows8@@YAXPBFJPAFJ@Z
+00c7e420	READY	1	-	A	?ResampleMonoRampFIR@@YAXPBFKKKPAJFF@Z
+00c843f0	READY	1	-	A	?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GFF@Z
+00cb12e0	READY	1	-	A	??0CBaseList@@QAE@PAG@Z
+00cb5d80	READY	1	C2/P8+P9:720	A	?Get@CScriptDefinitionManager@@SIAAV1@XZ
+00cb7b00	READY	1	C2/P8+P9:721	A	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
+00cb7b60	READY	1	C2/P8+P9:721	A	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
+00cb8110	READY	2	RS1/G07_ENGINE_FILL:2011	A	
+00cbb090	READY	1	-	A	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ
+00cbbda0	READY	1	-	A	?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z
+00cbd510	READY	1	-	C	??1CScriptBase@@UAE@XZ
+00cbe1aa	READY	1	-	A	?IsThingActive@@YI_NABVCScriptThing@@@Z
+00cbed00	READY	1	-	C	?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+00cbf647	READY	1	C2/P8+P9:720	A	?Get@CScriptDefinitionManager@@SIAAV1@XZ
+00cd237a	READY	1	C2/P6:648	C	??0?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@QAE@ABU01@@Z
+00cd2790	READY	1	C2/P6:649	C	?begin@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@
+00cd283c	READY	1	C2/P6:651	C	??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+00cd2860	READY	1	C2/P6:652	C	??0?$_Rb_tree_base@U?$pair@$$CBHVCCharString@@@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBHVCCharString@@@std@@@1@@Z
+00cd2b86	READY	1	-	C	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@ABVCCharString@@@Z
+00cd2bf1	READY	1	-	C	??$__copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00cd2c1e	READY	1	C2/P6+P8:673	C	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+00cd2c3a	READY	1	C2/P6:648	C	??0?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@QAE@ABU01@@Z
+00cd2c7c	READY	1	-	C	??$__copy_backward@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00cd2cab	READY	1	-	C	??0?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@ABU01@@Z
+00cd2d37	READY	1	C2/P6:651	C	??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+00cd2d61	READY	1	C2/P6:653	C	??0?$_Rb_tree_base@U?$pair@$$CBHVCCharString@@@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBHVCCharString@@@std@@@1@@Z
+00cd2eb6	READY	1	C2/P8:679	C	??$__copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00cd300b	READY	3	CURE/used copies	C	decl:inc
+00cd3093	READY	3	CURE/used copies	C	decl:inc
+00cd3119	READY	1	C2/P8:680	C	??$__copy_backward@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00cd3187	READY	1	C2/P6:654	C	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScri
+00cd3604	READY	1	C2/P6:656	C	??0?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@ABU01@@Z
+00cd3640	READY	1	C2/P6:657	C	??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+00cd365e	READY	1	C2/P6:659	C	??0?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHVCCharString@@@std@@@1@@Z
+00cd3a16	READY	3	CURE/used copies	C	decl:inc
+00cd4df0	READY	1	-	C	?clear@?$_List_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+00cd4ff0	READY	3	C1/STREQ_MOVE:1208	C	
+00cd5090	READY	3	C1/STREQ_MOVE:1209	C	
+00cdb3c0	READY	1	C2/P5:615	C	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+00cdb530	READY	1	C2/P8:683	C	?clear@?$_List_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+00cdb730	READY	1	C2/P8:684	C	?clear@?$_List_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+00cdb790	READY	1	C2/P6:664	C	??$_Destroy@PAVCConversation@@@std@@YIXPAVCConversation@@0@Z
+00cdb7c0	READY	1	C2/P6:665	C	??$_Destroy@PAVCFireHeartPatternDef@@@std@@YIXPAVCFireHeartPatternDef@@0@Z
+00cdb7f0	READY	1	C2/P6:666	C	??$_Destroy@PAVCArenaRoundDef@@@std@@YIXPAVCArenaRoundDef@@0@Z
+00cdbf70	READY	1	C2/P6:667	C	??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+00cdca70	READY	1	C2/P1:549	C	?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGameflowPosition@@@Z
+00cdcb50	READY	1	C2/P1:549	C	?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGameflowPosition@@@Z
+00cdcdd0	READY	1	C2/P1:550	C	?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPlaceInHeroSouls@@@Z
+00cdceb0	READY	1	C2/P1:550	C	?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPlaceInHeroSouls@@@Z
+00cdeb40	READY	1	C2/G1_01:3	C	??1CEntityScriptBase@@UAE@XZ
+00cdec30	READY	1	C2/G1_01:3	C	??1CEntityScriptBase@@UAE@XZ
+00cded90	READY	2	RS1/G06_FILL:1966	C	
+00cdedb0	READY	3	C1/DELDATA:1202	C	
+00ce10b0	READY	3	C1/DELDATA:1203	C	
+00cfac20	READY	2	C1/SCAFCTOR:1077	C	
+00cfca60	READY	1	C2/G1_01:35	C	??1CEntityScriptBase@@UAE@XZ
+00cfcb00	READY	1	C2/G1_01:35	C	??1CEntityScriptBase@@UAE@XZ
+00cfcb30	READY	2	RS1/G05_INSERT_NAMED_01:1866	C	
+00cfee30	READY	1	C2/P5:616	C	?RemoveCursedTablets@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@AAEXXZ
+00d15170	READY	1	C2/P5:617	C	??4TeleportData@CQ_BountyHuntScript@NScript@@QAEAAU012@ABU012@@Z
+00d18c50	READY	1	C2/P5:618	C	??0TeleportData@CQ_BountyHuntScript@NScript@@QAE@ABU012@@Z
+00d19bd0	READY	3	CURE/used copies	C	decl:inc
+00d1a740	READY	3	CURE/used copies	C	decl:inc
+00d22f30	READY	3	CURE/used copies	C	decl:inc
+00d2d930	READY	3	CURE/used copies	C	decl:inc
+00d2ed20	READY	3	CURE/used copies	C	decl:inc
+00d321c0	READY	3	CURE/used copies	C	decl:inc
+00d328c0	READY	3	CURE/used copies	C	decl:inc
+00d33280	READY	3	CURE/used copies	C	decl:inc
+00d33730	READY	3	CURE/used copies	C	decl:inc
+00d34e80	READY	1	C2/P6:668	C	?_M_clear@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEXXZ
+00d38f70	READY	3	CURE/used copies	C	decl:inc
+00d3a9b0	READY	1	C2/P5:619	C	?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
+00d3ace0	READY	1	C2/P5:620	C	?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
+00d3aff0	READY	2	RS1/G06_FILL:1969	C	
+00d3b390	READY	1	RS6/G028:2054	C	??1CScriptBase@@UAE@XZ
+00d4a270	READY	3	CURE/used copies	C	decl:inc
+00d4c720	READY	3	CURE/used copies	C	decl:inc
+00d4efe0	READY	3	CURE/used copies	C	decl:inc
+00d50600	READY	1	RS6/G028:2055	C	??1CScriptBase@@UAE@XZ
+00d51520	READY	3	CURE/used copies	C	decl:inc
+00d647f0	READY	3	CURE/used copies	C	decl:inc
+00d782c0	READY	2	C1/SCAFCTOR:1080	C	
+00d7acb0	READY	3	C1/LSB_VTABLE:1189	C	
+00d7ae80	READY	3	CURE/used copies	C	decl:inc
+00d83e60	READY	2	C1/SCRIPTDTOR:276	C	
+00d83f00	READY	2	C1/SCRIPTDTOR:277	C	
+00d84470	READY	2	RS1/G05_INSERT_NAMED_01:1870	C	
+00d84b50	READY	3	C1/W_CLASS:1179	C	
+00d87ae0	READY	1	RS6/G028:2068	C	??1CScriptBase@@UAE@XZ
+00d89cf0	READY	1	RS6/G028:2069	C	??1CScriptBase@@UAE@XZ
+00d8d600	READY	1	RS6/G028:2071	C	??1CScriptBase@@UAE@XZ
+00d8f4f0	READY	1	C2/G1_05:167	C	??1CEntityScriptBase@@UAE@XZ
+00d8f590	READY	1	C2/G1_05:167	C	??1CEntityScriptBase@@UAE@XZ
+00d8f5c0	READY	2	RS1/G05_INSERT_NAMED_01:1873	C	
+00d8f5e0	READY	1	C2/G1_05:165	C	??1CEntityScriptBase@@UAE@XZ
+00d8f680	READY	1	C2/G1_05:165	C	??1CEntityScriptBase@@UAE@XZ
+00d8f6b0	READY	2	RS1/G05_INSERT_NAMED_01:1876	C	
+00d905c0	READY	1	-	C	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z
+00d906d0	READY	1	C2/G1_05:171	C	??1CEntityScriptBase@@UAE@XZ
+00d90770	READY	1	C2/G1_05:171	C	??1CEntityScriptBase@@UAE@XZ
+00d90790	READY	2	RS1/G05_INSERT_NAMED_01:1879	C	
+00d90a50	READY	1	C2/G1_05:172	C	??1CEntityScriptBase@@UAE@XZ
+00d90af0	READY	1	C2/G1_05:172	C	??1CEntityScriptBase@@UAE@XZ
+00d90b10	READY	2	RS1/G05_INSERT_NAMED_01:1882	C	
+00d93c30	READY	3	CURE/used copies	C	decl:inc
+00d95910	READY	3	CURE/used copies	C	decl:inc
+00d99dc0	READY	1	RS6/G028:2072	C	??1CScriptBase@@UAE@XZ
+00d9ecf0	READY	1	C2/P5:623	C	?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z
+00d9ed50	READY	1	C2/G1_05:174	C	??1CEntityScriptBase@@UAE@XZ
+00d9edf0	READY	1	C2/G1_05:174	C	??1CEntityScriptBase@@UAE@XZ
+00d9ee00	READY	2	RS1/G05_INSERT_NAMED_01:1885	C	
+00da0c40	READY	1	C2/P5:624	C	?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z
+00da0d90	READY	1	C2/P5:624	C	?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z
+00da0e40	READY	1	C2/P5:625	C	?GetRandomSpawnPoint@CQ_MinionCampScript@NScript@@QAEXABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAVCScriptThing@@@Z
+00da0ed0	READY	1	-	C	?size@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+00da5b40	READY	1	C2/G1_06:193	C	??1CEntityScriptBase@@UAE@XZ
+00da5be0	READY	1	C2/G1_06:193	C	??1CEntityScriptBase@@UAE@XZ
+00da5c70	READY	2	RS1/G05_INSERT_NAMED_01:1891	C	
+00da6320	READY	1	C2/G1_06:184	C	??1CEntityScriptBase@@UAE@XZ
+00da63c0	READY	1	C2/G1_06:184	C	??1CEntityScriptBase@@UAE@XZ
+00da6670	READY	1	C2/G1_06:186	C	??1CEntityScriptBase@@UAE@XZ
+00da6710	READY	1	C2/G1_06:186	C	??1CEntityScriptBase@@UAE@XZ
+00da6810	READY	1	C2/G1_06:181	C	??1CEntityScriptBase@@UAE@XZ
+00da68b0	READY	1	C2/G1_06:181	C	??1CEntityScriptBase@@UAE@XZ
+00da91a0	READY	3	CURE/used copies	C	decl:inc
+00db7d00	READY	1	C2/G1_06:201	C	??1CEntityScriptBase@@UAE@XZ
+00db7da0	READY	1	C2/G1_06:201	C	??1CEntityScriptBase@@UAE@XZ
+00db7df0	READY	2	RS1/G05_INSERT_NAMED_01:1894	C	
+00db7ff0	READY	1	C2/G1_06:206	C	??1CEntityScriptBase@@UAE@XZ
+00db8090	READY	1	C2/G1_06:206	C	??1CEntityScriptBase@@UAE@XZ
+00db86b0	READY	3	CURE/used copies	C	decl:inc
+00dbcd60	READY	3	CURE/used copies	C	decl:inc
+00dbefa0	READY	2	C1/SCAFCTOR:1084	C	
+00dbf190	READY	3	C1/W_NEEDCTOR:1194	C	
+00dbfdd0	READY	1	C2/G1_06:214	C	??1CEntityScriptBase@@UAE@XZ
+00dbfe80	READY	2	RS1/G05_INSERT_NAMED_01:1896	C	
+00dc1770	READY	3	CURE/used copies	C	decl:inc
+00dc24e0	READY	3	C1/V_CLASSVEC:1210	C	
+00dca6d0	READY	3	CURE/used copies	C	decl:inc
+00dcf540	READY	1	C2/G1_07:227	C	??1CEntityScriptBase@@UAE@XZ
+00dcf5e0	READY	1	C2/G1_07:227	C	??1CEntityScriptBase@@UAE@XZ
+00dcf610	READY	1	C2/G1_07:226	C	??1CEntityScriptBase@@UAE@XZ
+00dcf6b0	READY	1	C2/G1_07:226	C	??1CEntityScriptBase@@UAE@XZ
+00dcfa60	READY	3	CURE/used copies	C	decl:inc
+00dd26e0	READY	1	RS6/G028:2076	C	??1CScriptBase@@UAE@XZ
+00dd68a0	READY	1	C2/G1_07:228	C	??1CEntityScriptBase@@UAE@XZ
+00dd6940	READY	1	C2/G1_07:228	C	??1CEntityScriptBase@@UAE@XZ
+00dd6a40	READY	2	RS1/G05_INSERT_NAMED_01:1899	C	
+00dd94f0	READY	1	C2/G1_07:228	C	??1CEntityScriptBase@@UAE@XZ
+00dd9520	READY	3	CURE/used copies	C	decl:inc
+00dd9a50	READY	3	CURE/used copies	C	decl:inc
+00dddc90	READY	1	RS6/G028:2080	C	??1CScriptBase@@UAE@XZ
+00dddcd0	READY	1	RS6/G028:2081	C	??1CScriptBase@@UAE@XZ
+00ddec30	READY	1	C2/G1_07:221	C	??1CEntityScriptBase@@UAE@XZ
+00ddecd0	READY	1	C2/G1_07:221	C	??1CEntityScriptBase@@UAE@XZ
+00ddedf0	READY	1	C2/G1_07:220	C	??1CEntityScriptBase@@UAE@XZ
+00ddee90	READY	1	C2/G1_07:220	C	??1CEntityScriptBase@@UAE@XZ
+00de0290	READY	1	RS6/G028:2082	C	??1CScriptBase@@UAE@XZ
+00de2100	READY	1	C2/G1_07:241	C	??1CEntityScriptBase@@UAE@XZ
+00de3760	READY	1	C2/G1_07:243	C	??1CEntityScriptBase@@UAE@XZ
+00de6730	READY	3	CURE/used copies	C	decl:inc
+00dec4c0	READY	1	C2/G1_07:255	C	??1CEntityScriptBase@@UAE@XZ
+00df11f0	READY	1	RS6/G028:2084	C	??1CScriptBase@@UAE@XZ
+00df2090	READY	1	C2/P5:628	C	?FollowHero@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@AAEX_N@Z
+00df4070	READY	1	RS6/G028:2085	C	??1CScriptBase@@UAE@XZ
+00df40f0	READY	1	RS6/G028:2086	C	??1CScriptBase@@UAE@XZ
+00df4820	READY	1	C2/G1_08:285	C	??1CEntityScriptBase@@UAE@XZ
+00df48c0	READY	1	C2/G1_08:285	C	??1CEntityScriptBase@@UAE@XZ
+00df5c00	READY	1	RS6/G028:2088	C	??1CScriptBase@@UAE@XZ
+00df7b20	READY	1	C2/G1_08:302	C	??1CEntityScriptBase@@UAE@XZ
+00df7bc0	READY	1	C2/G1_08:302	C	??1CEntityScriptBase@@UAE@XZ
+00df90b0	READY	1	C2/G1_08:303	C	??1CEntityScriptBase@@UAE@XZ
+00df9150	READY	1	C2/G1_08:303	C	??1CEntityScriptBase@@UAE@XZ
+00df9640	READY	1	C2/G1_08:282	C	??1CEntityScriptBase@@UAE@XZ
+00df96e0	READY	1	C2/G1_08:282	C	??1CEntityScriptBase@@UAE@XZ
+00df9710	READY	4	C2/P5:629	C	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+00dfb050	READY	1	C2/G1_08:308	C	??1CEntityScriptBase@@UAE@XZ
+00dfb0f0	READY	1	C2/G1_08:308	C	??1CEntityScriptBase@@UAE@XZ
+00dfb190	READY	2	RS1/G05_INSERT_NAMED_01:1903	C	
+00dfb250	READY	1	C2/G1_08:300	C	??1CEntityScriptBase@@UAE@XZ
+00dfb2f0	READY	1	C2/G1_08:300	C	??1CEntityScriptBase@@UAE@XZ
+00dfb320	READY	2	RS1/G01_RESLOT_02:223	C	
+00dfb990	READY	1	C2/G1_08:301	C	??1CEntityScriptBase@@UAE@XZ
+00dfba30	READY	1	C2/G1_08:301	C	??1CEntityScriptBase@@UAE@XZ
+00dfbcf0	READY	1	C2/G1_08:267	C	??1CEntityScriptBase@@UAE@XZ
+00dfbd90	READY	1	C2/G1_08:267	C	??1CEntityScriptBase@@UAE@XZ
+00dfbde0	READY	1	C2/G1_08:266	C	??1CEntityScriptBase@@UAE@XZ
+00dfbe80	READY	1	C2/G1_08:266	C	??1CEntityScriptBase@@UAE@XZ
+00dfbed0	READY	1	C2/G1_08:269	C	??1CEntityScriptBase@@UAE@XZ
+00dfbf70	READY	1	C2/G1_08:269	C	??1CEntityScriptBase@@UAE@XZ
+00dfbfa0	READY	1	C2/G1_08:270	C	??1CEntityScriptBase@@UAE@XZ
+00dfc040	READY	1	C2/G1_08:270	C	??1CEntityScriptBase@@UAE@XZ
+00dfde90	READY	1	-	A	??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@IABV?$allocator@VCScriptThing@@@1@@Z
+00e01670	READY	2	RS1/G06_FILL:1972	C	
+00e02870	READY	1	C2/G1_08:281	C	??1CEntityScriptBase@@UAE@XZ
+00e02930	READY	2	RS1/G05_INSERT_NAMED_01:1905	C	
+00e02e50	READY	1	C2/P8:714	C	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00e03a50	READY	1	C2/G1_08:275	C	??1CEntityScriptBase@@UAE@XZ
+00e03d10	READY	2	RS1/G05_INSERT_NAMED_01:1907	C	
+00e0a820	READY	3	CURE/used copies	C	text:004ab130 decl:inc
+00e0cf20	READY	1	C2/G1_09:328	C	??1CEntityScriptBase@@UAE@XZ
+00e0cfc0	READY	1	C2/G1_09:328	C	??1CEntityScriptBase@@UAE@XZ
+00e0cfd0	READY	2	RS1/G05_INSERT_NAMED_01:1910	C	
+00e0d590	READY	1	C2/G1_09:329	C	??1CEntityScriptBase@@UAE@XZ
+00e0d630	READY	1	C2/G1_09:329	C	??1CEntityScriptBase@@UAE@XZ
+00e0d680	READY	2	RS1/G05_INSERT_NAMED_01:1913	C	
+00e0e7e0	READY	1	RS6/G028:2096	C	??1CScriptBase@@UAE@XZ
+00e0e9f0	READY	1	RS6/G028:2097	C	??1CScriptBase@@UAE@XZ
+00e10b20	READY	1	C2/G1_09:339	C	??1CEntityScriptBase@@UAE@XZ
+00e10bc0	READY	1	C2/G1_09:339	C	??1CEntityScriptBase@@UAE@XZ
+00e11380	READY	1	C2/G1_09:337	C	??1CEntityScriptBase@@UAE@XZ
+00e11420	READY	1	C2/G1_09:337	C	??1CEntityScriptBase@@UAE@XZ
+00e11cd0	READY	1	C2/G1_09:317	C	??1CEntityScriptBase@@UAE@XZ
+00e11d70	READY	1	C2/G1_09:317	C	??1CEntityScriptBase@@UAE@XZ
+00e11da0	READY	2	RS1/G05_INSERT_NAMED_02:1916	C	
+00e137b0	READY	3	CURE/used copies	C	decl:inc
+00e13c20	READY	1	RS6/G028:2098	C	??1CScriptBase@@UAE@XZ
+00e183b0	READY	1	RS6/G028:2100	C	??1CScriptBase@@UAE@XZ
+00e18440	READY	1	RS6/G028:2101	C	??1CScriptBase@@UAE@XZ
+00e19290	READY	1	C2/G1_09:330	C	??1CEntityScriptBase@@UAE@XZ
+00e1a770	READY	1	RS6/G028:2102	C	??1CScriptBase@@UAE@XZ
+00e1bb80	READY	1	C2/G1_09:318	C	??1CEntityScriptBase@@UAE@XZ
+00e1bc20	READY	1	C2/G1_09:318	C	??1CEntityScriptBase@@UAE@XZ
+00e1bc40	READY	1	C2/G1_09:318	C	??1CEntityScriptBase@@UAE@XZ
+00e1bc50	READY	2	RS1/G05_INSERT_NAMED_02:1920	C	
+00e1cac0	READY	4	C2/P3:592	C	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+00e1e040	READY	1	C2/P1:551	C	?TransferBinaryIn@?$CPersistTraits@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@Z
+00e247f0	READY	3	CURE/used copies	C	decl:inc
+00e257c0	READY	1	C2/P1:552	C	??$Transfer@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@CPersistContext@@QAEXPBDAAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@ABW4123@@Z
+00e258a0	READY	1	C2/P1:553	C	?TransferBinaryIn@?$CPersistTraits@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@Z
+00e25f70	READY	3	CURE/used copies	C	decl:inc
+00e26e30	READY	3	CURE/used copies	C	decl:inc
+00e27e90	READY	3	CURE/used copies	C	decl:inc
+00e28f70	READY	1	C2/G1_10:386	C	??1CEntityScriptBase@@UAE@XZ
+00e29010	READY	1	C2/G1_10:386	C	??1CEntityScriptBase@@UAE@XZ
+00e29040	READY	1	C2/G1_10:387	C	??1CEntityScriptBase@@UAE@XZ
+00e290e0	READY	1	C2/G1_10:387	C	??1CEntityScriptBase@@UAE@XZ
+00e299f0	READY	3	C1/W_CLASS:1181	C	
+00e29e80	READY	1	C2/G1_10:390	C	??1CEntityScriptBase@@UAE@XZ
+00e29f20	READY	1	C2/G1_10:390	C	??1CEntityScriptBase@@UAE@XZ
+00e32fe0	READY	1	C2/P5:630	C	?UpdateGameScore@CV_ArcheryCompetitionScript@NScript@@QAEXXZ
+00e335b0	READY	1	C2/G1_10:344	C	??1CEntityScriptBase@@UAE@XZ
+00e33700	READY	2	RS1/G05_INSERT_NAMED_02:1922	C	
+00e38eb0	READY	1	C2/P1:554	C	?TransferBinaryIn@?$CPersistTraits@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@Z
+00e3b270	READY	1	C2/G1_10:381	C	??1CEntityScriptBase@@UAE@XZ
+00e3b3d0	READY	1	C2/G1_10:354	C	??1CEntityScriptBase@@UAE@XZ
+00e46a30	READY	2	C1/SCAFCTOR:1090	C	
+00e46d30	READY	3	CURE/used copies	C	decl:inc
+00e477d0	READY	2	C1/SCAFCTOR:1092	C	
+00e49f10	READY	1	C2/G1_10:388	C	??1CEntityScriptBase@@UAE@XZ
+00e4a040	READY	2	RS1/G05_INSERT_NAMED_02:1924	C	
+00e4a190	READY	1	C2/G1_10:389	C	??1CEntityScriptBase@@UAE@XZ
+00e4a260	READY	2	RS1/G05_INSERT_NAMED_02:1926	C	
+00e4a890	READY	2	C1/SCRIPTDTOR:726	C	
+00e4a9d0	READY	2	RS1/G05_INSERT_NAMED_02:1928	C	
+00e54990	READY	3	CURE/used copies	C	decl:inc
+00e54c10	READY	1	C2/P6:669	C	?_M_clear@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@IAEXXZ
+00e57020	READY	3	CURE/used copies	C	decl:inc
+00e57530	READY	1	C2/P5:632	C	?AskForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAE_NJVCCharString@@@Z
+00e57e60	READY	3	CURE/used copies	C	decl:inc
+00e5dde0	READY	2	RS1/G06_FILL:1975	C	
+00e5dff0	READY	1	C2/G1_10:380	C	??1CEntityScriptBase@@UAE@XZ
+00e5e090	READY	1	C2/G1_10:380	C	??1CEntityScriptBase@@UAE@XZ
+00e621f0	READY	3	CURE/used copies	C	decl:inc
+00e63590	READY	1	C2/G1_10:375	C	??1CEntityScriptBase@@UAE@XZ
+00e63630	READY	1	C2/G1_10:375	C	??1CEntityScriptBase@@UAE@XZ
+00e64210	READY	3	CURE/used copies	C	decl:inc
+00e6e960	READY	1	C2/G1_10:370	C	??1CEntityScriptBase@@UAE@XZ
+00e6f0f0	READY	1	C2/G1_10:373	C	??1CEntityScriptBase@@UAE@XZ
+00e6f640	READY	1	C2/G1_10:361	C	??1CEntityScriptBase@@UAE@XZ
+00e6fb70	READY	1	C2/G1_10:363	C	??1CEntityScriptBase@@UAE@XZ
+00e702c0	READY	1	C2/G1_10:371	C	??1CEntityScriptBase@@UAE@XZ
+00e70390	READY	1	C2/G1_10:360	C	??1CEntityScriptBase@@UAE@XZ
+00e70af0	READY	1	C2/G1_10:362	C	??1CEntityScriptBase@@UAE@XZ
+00e71380	READY	1	C2/G1_10:365	C	??1CEntityScriptBase@@UAE@XZ
+00e718b0	READY	1	C2/G1_10:366	C	??1CEntityScriptBase@@UAE@XZ
+00e71e40	READY	1	C2/G1_10:364	C	??1CEntityScriptBase@@UAE@XZ
+00e72560	READY	1	C2/G1_10:372	C	??1CEntityScriptBase@@UAE@XZ
+00e73340	READY	1	C2/G1_10:368	C	??1CEntityScriptBase@@UAE@XZ
+00e73860	READY	1	C2/G1_10:369	C	??1CEntityScriptBase@@UAE@XZ
+00e73ff0	READY	1	C2/G1_10:367	C	??1CEntityScriptBase@@UAE@XZ
+00e75840	READY	1	C2/P1:555	C	??$Transfer@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@ABW4123@@Z
+00e75920	READY	1	C2/P1:556	C	?TransferBinaryIn@?$CPersistTraits@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@Z
+00e759f0	READY	1	C2/P1:557	C	??$Transfer@W4PATH_ID@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4PATH_ID@CV_ExposeMayorScript@NScript@@ABW4123@@Z
+00e75ad0	READY	1	C2/P1:558	C	?TransferBinaryIn@?$CPersistTraits@W4PATH_ID@CV_ExposeMayorScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4PATH_ID@CV_ExposeMayorScript@NScript@@@Z
+00e76040	READY	1	C2/P5:635	C	?DeclareGossipCategories@CV_ExposeMayorScript@NScript@@QAEXXZ
+00e76730	READY	1	C2/G1_11:395	C	??1CEntityScriptBase@@UAE@XZ
+00e767d0	READY	1	C2/G1_11:395	C	??1CEntityScriptBase@@UAE@XZ
+00e76800	READY	1	C2/G1_11:408	C	??1CEntityScriptBase@@UAE@XZ
+00e768a0	READY	1	C2/G1_11:408	C	??1CEntityScriptBase@@UAE@XZ
+00e78100	READY	3	CURE/used copies	C	decl:inc
+00e7b2c0	READY	2	C1/SCAFCTOR:1098	C	
+00e7ba40	READY	1	C2/G1_11:402	C	??1CEntityScriptBase@@UAE@XZ
+00e7bae0	READY	1	C2/G1_11:402	C	??1CEntityScriptBase@@UAE@XZ
+00e7bb10	READY	2	RS1/G05_INSERT_NAMED_02:1936	C	
+00e7c8e0	READY	3	CURE/used copies	C	decl:inc
+00e7e570	READY	1	C2/G1_11:400	C	??1CEntityScriptBase@@UAE@XZ
+00e7e610	READY	1	C2/G1_11:400	C	??1CEntityScriptBase@@UAE@XZ
+00e7ec90	READY	1	C2/G1_11:394	C	??1CEntityScriptBase@@UAE@XZ
+00e7ed30	READY	1	C2/G1_11:394	C	??1CEntityScriptBase@@UAE@XZ
+00e7f210	READY	3	C1/SCAFCTOR:1101	C	
+00e7f330	READY	3	CURE/used copies	C	decl:inc
+00e7f410	READY	1	C2/P5+P8:646	C	?RespawnFishermen@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@AAEXXZ
+00e7f7f0	READY	1	C2/P5+P8:646	C	?RespawnFishermen@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@AAEXXZ
+00e7fb80	READY	1	C2/P5+P8:647	C	?RemoveFishermen@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@AAEXXZ
+00e80cd0	READY	4	C2/P5:636	C	?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+00e80cf0	READY	4	C2/P5:637	C	?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z
+00e81d10	READY	3	C2/P5:638	C	?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+00e83780	READY	1	C2/G1_11:425	C	??1CEntityScriptBase@@UAE@XZ
+00e83820	READY	1	C2/G1_11:425	C	??1CEntityScriptBase@@UAE@XZ
+00e83880	READY	2	RS1/G05_INSERT_NAMED_02:1942	C	
+00e8a2b0	READY	3	CURE/used copies	C	text:004ab130 decl:inc
+00e8b730	READY	2	C1/SCAFCTOR:1102	C	
+00e8dfa0	READY	3	CURE/used copies	C	decl:inc
+00e8ef80	READY	3	CURE/used copies	C	decl:inc
+00e92f70	READY	2	C1/SCRIPTDTOR:802	C	
+00e93050	READY	2	RS1/G05_INSERT_NAMED_02:1944	C	
+00e9a270	READY	1	C2/P5:641	C	?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ
+00e9a970	READY	3	CURE/used copies	C	decl:inc
+00e9b240	READY	3	CURE/used copies	C	decl:inc
+00e9be60	READY	3	CURE/used copies	C	decl:inc
+00e9d8e0	READY	1	C2/G1_11:431	C	??1CEntityScriptBase@@UAE@XZ
+00e9d980	READY	1	C2/G1_11:431	C	??1CEntityScriptBase@@UAE@XZ
+00e9fbd0	READY	1	RS6/G028:2127	C	??1CScriptBase@@UAE@XZ
+00ea09f0	READY	1	C2/G1_11:410	C	??1CEntityScriptBase@@UAE@XZ
+00ea0a90	READY	1	C2/G1_11:410	C	??1CEntityScriptBase@@UAE@XZ
+00ea0af0	READY	2	RS1/G05_INSERT_NAMED_02:1947	C	
+00ea2c60	READY	1	RS6/G028:2128	C	??1CScriptBase@@UAE@XZ
+00ea4de0	READY	1	C2/P5:642	C	?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ
+00ea7a60	READY	1	C2/G1_11:409	C	??1CEntityScriptBase@@UAE@XZ
+00ea7b00	READY	1	C2/G1_11:409	C	??1CEntityScriptBase@@UAE@XZ
+00ea7b20	READY	2	RS1/G05_INSERT_NAMED_02:1950	C	
+00eb3c60	READY	2	C1/SCRIPTDTOR:841	C	
+00eb3d00	READY	2	C1/SCRIPTDTOR:842	C	
+00eb6310	READY	2	RS1/G05_INSERT_NAMED_02:1953	C	
+00eb65a0	READY	1	C2/P1:559	C	??$Transfer@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z
+00eb6680	READY	1	C2/P1:560	C	?TransferBinaryIn@?$CPersistTraits@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@@Z
+00eb6750	READY	1	C2/P1:561	C	??$Transfer@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z
+00eb6830	READY	1	C2/P1:562	C	?TransferBinaryIn@?$CPersistTraits@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@@Z
+00eb6a90	READY	2	C1/SCAFCTOR:1103	C	
+00eb6b90	READY	1	RS6/G028:2134	C	??1CScriptBase@@UAE@XZ
+00eb78b0	READY	1	C2/G1_11:412	C	??1CEntityScriptBase@@UAE@XZ
+00eb7950	READY	1	C2/G1_11:412	C	??1CEntityScriptBase@@UAE@XZ
+00eb79d0	READY	2	RS1/G05_INSERT_NAMED_02:1956	C	
+00ebcc10	READY	1	RS6/G028:2135	C	??1CScriptBase@@UAE@XZ
+00ebfb00	READY	1	C2/G1_11:427	C	??1CEntityScriptBase@@UAE@XZ
+00ebfcf0	READY	2	RS1/G05_INSERT_NAMED_02:1958	C	
+00ec7ff0	READY	1	C2/G1_12:474	C	??1CEntityScriptBase@@UAE@XZ
+00ec80a0	READY	2	RS1/G05_INSERT_NAMED_02:1960	C	
+00ed0b10	READY	3	CURE/used copies	C	decl:inc
+00ed41d0	READY	1	C2/P8:692	C	?GetTimeOfDayFraction@CV_StatueMasterScript@NScript@@QAEMXZ
+00ed43d0	READY	1	-	C	?GetTimeOfDayFraction@CV_StatueMasterScript@NScript@@QAEMXZ
+00ed7620	READY	2	C1/SCAFCTOR:1105	C	
+00ed7d50	READY	2	RS1/G06_FILL:1983	C	
+00ed7db0	READY	2	RS1/G06_FILL:1984	C	
+00ed8050	READY	1	C2/G1_12:456	C	??1CEntityScriptBase@@UAE@XZ
+00ed80f0	READY	1	C2/G1_12:456	C	??1CEntityScriptBase@@UAE@XZ
+00ed99d0	READY	1	C2/P5:643	C	?GetRandomSpeech@CTB_Bard@CV_TalentlessBardScript@NScript@@AAE?AVCCharString@@XZ
+00eda8c0	READY	3	CURE/used copies	C	decl:inc
+00edacf0	READY	2	C1/SCAFCTOR:1106	C	
+00ee40d0	READY	2	C1/SCAFCTOR:1108	C	
+00ee6c30	READY	2	C1/SCAFCTOR:1110	C	
+00ee8870	READY	3	CURE/used copies	C	decl:inc
+00ef3e20	READY	1	C2/G1_13:497	C	??1CEntityScriptBase@@UAE@XZ
+00ef3ec0	READY	1	C2/G1_13:497	C	??1CEntityScriptBase@@UAE@XZ
+00ef3ee0	READY	2	RS1/G05_INSERT_NAMED_02:1963	C	
+00efd9c0	READY	1	C2/G1_13:505	C	??1CEntityScriptBase@@UAE@XZ
+00efe9f0	READY	1	C2/P5:644	C	?FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z
+00eff930	READY	2	RS1/G09_HELD_B:2018	C	
+00f00a10	READY	1	C2/G1_13:490	C	??1CEntityScriptBase@@UAE@XZ
+00f079d0	READY	1	C2/P5:645	C	?SwitchBanditAllegience@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@AAEXXZ
+00f21880	READY	3	CURE/used copies	C	decl:inc
+00f22d80	READY	3	CURE/used copies	C	decl:inc
+00f25980	READY	1	C2/P8:698	C	??$_M_allocate_and_copy@PBVCArenaRoundDef@@@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEPAVCArenaRoundDef@@IPBV2@0@Z
+00f25ca0	READY	1	C2/P8:696	C	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+00f25cb0	READY	1	C2/P8:693	C	??_GCArenaWaveDef@@UAEPAXI@Z
+00f25ce0	READY	1	-	C	??1?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@XZ
+00f25d20	READY	1	-	C	??0?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV01@@Z
+00f25f90	READY	1	C2/P8:697	C	??$_M_allocate_and_copy@PBVCArenaCreatureDef@@@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEPAVCArenaCreatureDef@@IPBV2@0@Z
+00f26150	READY	1	-	C	??$_M_allocate_and_copy@PBVCArenaCreatureDef@@@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEPAVCArenaCreatureDef@@IPBV2@0@Z
+00f261a0	READY	1	-	C	??$_M_allocate_and_copy@PBVCArenaRoundDef@@@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEPAVCArenaRoundDef@@IPBV2@0@Z
+00f26400	READY	4	C2/P2:565	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+00f26920	READY	1	C2/P8:699	C	??$_M_allocate_and_copy@PBVCArenaWaveDef@@@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEPAVCArenaWaveDef@@IPBV2@0@Z
+00f26ae0	READY	1	-	C	??$_M_allocate_and_copy@PBVCArenaWaveDef@@@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEPAVCArenaWaveDef@@IPBV2@0@Z
+00f26c30	READY	1	C2/P8:700	C	??$_M_allocate_and_copy@PBVCHeroSoulsRoundDef@@@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEPAVCHeroSoulsRoundDef@@IPBV2@0@Z
+00f27440	READY	1	-	C	??$_M_allocate_and_copy@PBVCHeroSoulsRoundDef@@@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEPAVCHeroSoulsRoundDef@@IPBV2@0@Z
+00f27d10	READY	1	C2/P6:670	C	?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ
+00f28010	READY	4	C2/P2:566	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ
+00f28030	READY	4	C2/P2:567	C	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z
+00f28050	READY	4	C2/P2:568	C	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z
+00f28080	READY	4	C2/P2:569	C	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+00f280a0	READY	2	RS3c/C:457	C	
+00f28100	READY	1	C2/P8:701	C	?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEXIABVCArenaWaveDef@@@Z
+00f28170	READY	1	-	C	?erase@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEPAVCArenaWaveDef@@PAV3@0@Z
+00f281e0	READY	1	-	C	?_M_fill_insert@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXPAVCArenaWaveDef@@IABV3@@Z
+00f28780	READY	4	C2/P2:570	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ
+00f287a0	READY	4	C2/P2:571	C	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z
+00f287c0	READY	4	C2/P2:572	C	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z
+00f287f0	READY	4	C2/P2:573	C	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+00f28810	READY	2	RS3c/C:459	C	
+00f2a0f0	READY	1	C2/P8+P9:720	C	?Get@CScriptDefinitionManager@@SIAAV1@XZ
+00f2d1c0	READY	1	C2/P6:671	C	?_M_clear@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@IAEXXZ
+00f2d4d0	READY	1	C2/P1:563	C	?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EFeatAttackType@@@Z
+00f2d5b0	READY	1	C2/P1:563	C	?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EFeatAttackType@@@Z
+00f33470	READY	4	C2/P2:574	C	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+00f334e0	READY	3	CURE/used copies	C	decl:inc
+00f33d00	READY	4	C2/P2:577	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ
+00f33d20	READY	4	C2/P2:578	C	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z
+00f33d40	READY	4	C2/P2:579	C	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z
+00f33d70	READY	4	C2/P2:580	C	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z
+00f33d90	READY	3	CURE/used copies	C	decl:inc
+00f34160	READY	3	C1/V_FIREHEART:1223	C	
+00f344f0	READY	4	C2/P2:581	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+00f34b60	READY	4	C2/P2:582	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ
+00f34b80	READY	4	C2/P2:583	C	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z
+00f34ba0	READY	4	C2/P2:584	C	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z
+00f34bd0	READY	4	C2/P2:585	C	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+00f34bf0	READY	2	RS3c/C:469	C	
+00f34cc0	READY	1	-	C	?erase@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEPAVCArenaRoundDef@@PAV3@0@Z
+00f34d70	READY	1	-	C	?_M_fill_insert@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXPAVCArenaRoundDef@@IABV3@@Z
+00f35360	READY	4	C2/P2:586	C	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ
+00f35380	READY	4	C2/P2:587	C	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z
+00f353a0	READY	4	C2/P2:588	C	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z
+00f353d0	READY	4	C2/P2:589	C	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+00f353f0	READY	2	RS3c/C:471	C	
+00f354c0	READY	1	-	C	?erase@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEPAVCHeroSoulsRoundDef@@PAV3@0@Z
+00f35570	READY	1	-	C	?_M_fill_insert@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXPAVCHeroSoulsRoundDef@@IABV3@@Z
+00f359f0	READY	1	C2/P8:709	C	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
+00f35a00	READY	1	C2/P8:710	C	?TestPredicate@CSpawnedFuncBase@@QBE_NXZ
+00f36c60	READY	2	RS3c/C:473	C	
+00f388d0	READY	1	C2/P8:717	C	??1CGPUScratchBufferTextureManager@@UAE@XZ
+00f39d10	READY	1	C2/P8:719	C	??_GCSurfaceCompositor@@UAEPAXI@Z
+012243d0	READY	2	C5/NAV:448	C	
+01237f14	READY	1	-	A	??_7?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@
+01264bac	READY	1	-	A	??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@
+0126552c	READY	1	-	A	??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@
+0127b4d8	READY	1	-	A	??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@
+0128b098	READY	1	-	A	??_7?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@6B@
+0128b0a8	READY	1	-	A	??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@

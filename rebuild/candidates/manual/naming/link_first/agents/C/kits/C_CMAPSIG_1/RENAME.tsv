@@ -1,0 +1,11 @@
+old	new	address	note
+?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	0063a420	the call / reference to 0x0081FEC0 (respell_batch)
+?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a660	the call / reference to 0x00820080 (respell_batch)
+?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a850	the call / reference to 0x00820080 (respell_batch)
+?GetWaterSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0063a850	the call / reference to 0x0081FCC0 (respell_batch)
+?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z	0081fb00	the self (respell_batch)
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0081fcc0	the self (respell_batch)
+?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z	0081fcc0	the call / reference to 0x0081FB00 (respell_batch)
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	0081fec0	the self (respell_batch)
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0081fec0	the call / reference to 0x0081FCC0 (respell_batch)
+?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	00820080	the self (respell_batch)

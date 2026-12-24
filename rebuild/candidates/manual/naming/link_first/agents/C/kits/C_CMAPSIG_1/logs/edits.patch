@@ -1,0 +1,211 @@
+diff --git a/rebuild/src/compiled/00/63/CWorldMap_GetGroundSizeZAtBlock_0063a660.cpp b/rebuild/src/compiled/00/63/CWorldMap_GetGroundSizeZAtBlock_0063a660.cpp
+index 61bb0f8894..d98617572f 100644
+--- a/rebuild/src/compiled/00/63/CWorldMap_GetGroundSizeZAtBlock_0063a660.cpp
++++ b/rebuild/src/compiled/00/63/CWorldMap_GetGroundSizeZAtBlock_0063a660.cpp
+@@ -26,12 +26,15 @@ class CMap
+ public:
+     bool IsPassableAt(const C2DCoordI& pos) const;                // 0x0081F3D0
+     bool IsCameraPassableAt(const C2DCoordI& pos) const;          // 0x0081F460
++    friend class CWorldMap;                                       // the size-Z family is protected in both PDBs
++protected:
+     // theme/height TU callees (0x0063Axxx rows)
+     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
+     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
+     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const; // 0x0081FA90
+     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
+     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
++public:
+     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
+     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
+     C3DVector GetGroundFaceNormalAt(const C3DVector& localPos) const; // 0x0081F6C0
+diff --git a/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAtBlock_0063a850.cpp b/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAtBlock_0063a850.cpp
+index 957d4c73cc..2bf0e796e0 100644
+--- a/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAtBlock_0063a850.cpp
++++ b/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAtBlock_0063a850.cpp
+@@ -1,8 +1,8 @@
+-// CWorldMap::GetWaterSizeZAtBlock(const C2DCoordI&) -- per-block query: forwards to CMap::GetThemeMinCameraSizeZOffsetAt of the loaded map holding the block, else 0
++// CWorldMap::GetWaterSizeZAtBlock(const C2DCoordI&) -- per-block query: the ground height plus the water height (CMap::GetGroundSizeZAt + CMap::GetWaterSizeZOffsetAt) of the loaded map holding the block, else 0
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z. Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
+ // Retail 0x000063a850, 0xc0 bytes (world-map theme/height TU, 0x0063Axxx). Callees: IsPosInMap(C2DCoordI) 0x004FC5B0,
+ // slot 17 GetMapNumberAt(C2DCoordI) [+0x44], slot 10 IsMapLoaded [+0x28], ConvertWorldMapCoordsToLocalCoords(long,
+-// C2DCoordI) 0x004FC3C0 (out of line here), slot 19 PeekMap [+0x4C], CMap::GetThemeMinCameraSizeZOffsetAt 0x0081FA90. Default 0.0f (pool 0x0122DEDC).
++// C2DCoordI) 0x004FC3C0 (out of line here), slot 19 PeekMap [+0x4C], CMap::GetGroundSizeZAt 0x00820080, CMap::GetWaterSizeZOffsetAt 0x0081FCC0. Default 0.0f (pool 0x0122DEDC).
+ // Retail calls PeekMap after the conversion and only then forms &local, so the map reference is a named local. 
+ // ---- local CWorldMap model (retail offsets; the PDB header rebuild/include/engine/CWorldMap.h
+ // uses 16-byte STL containers, retail uses 12-byte STLport vectors, so every member after +0x14
+@@ -26,14 +26,17 @@ class CMap
+ public:
+     bool IsPassableAt(const C2DCoordI& pos) const;                // 0x0081F3D0
+     bool IsCameraPassableAt(const C2DCoordI& pos) const;          // 0x0081F460
++    friend class CWorldMap;                                       // the size-Z family is protected in both PDBs
++protected:
+     // theme/height TU callees (0x0063Axxx rows)
+     float GetGroundSizeZAt(const C3DVector& localPos) const;      // 0x0081EA50
+     float GetInterpolatedSizeZAt(const C3DVector& localPos) const; // 0x008200B0
+     float GetThemeMinCameraSizeZOffsetAt(const C2DCoordI& pos) const;
+-    float GetWaterSizeZAt(const C2DCoordI& pos) const;
++    float GetWaterSizeZOffsetAt(const C2DCoordI& pos) const;      // 0x0081FCC0
+     float GetThemeMinCameraSizeZOffsetAt(const C3DVector& pos) const; // 0x0081FA90
+     float GetThemeSizeZAt(const C2DCoordI& pos) const;            // 0x00820100
+     float GetGroundSizeZAt(const C2DCoordI& pos) const;           // 0x00820080
++public:
+     long GetSoundAt(const C2DCoordI& pos) const;                  // 0x0081F590
+     bool IsPassableAtBlock(const C2DCoordI& pos) const;           // 0x0081F630
+     C3DVector GetGroundFaceNormalAt(const C3DVector& localPos) const; // 0x0081F6C0
+@@ -140,7 +143,7 @@ float CWorldMap::GetWaterSizeZAtBlock(const C2DCoordI& pos) const
+         {
+             C2DCoordI local = ConvertWorldMapCoordsToLocalCoords(map, pos);
+             const CMap& theMap = PeekMap(map);
+-            return theMap.GetGroundSizeZAt(local) + theMap.GetWaterSizeZAt(local);
++            return theMap.GetGroundSizeZAt(local) + theMap.GetWaterSizeZOffsetAt(local);
+         }
+     }
+     return 0.0f;
+diff --git a/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp b/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp
+index 8f8f6558bb..9af8047137 100644
+--- a/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp
++++ b/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp
+@@ -14,7 +14,8 @@
+ //   &local is pushed), as in the sibling.
+ #include "engine/C3DVector.h"
+ class CMap {
+-public:
++    friend class CWorldMap;                                         // the callee is protected in both PDBs
++protected:
+     float GetWaterSizeZOffsetAt(const C3DVector& localPos) const;   // 0x0081FEC0
+ };
+ class CWorldMap {
+diff --git a/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fcc0.cpp b/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fcc0.cpp
+index b84b85f155..694400b178 100644
+--- a/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fcc0.cpp
++++ b/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fcc0.cpp
+@@ -1,4 +1,6 @@
+ // CMap::GetWaterSizeZOffsetAt(const C2DCoordI& pos) -- the water height at a map cell: 0 unless HasWaterAt, else the blend-weighted sum of the water heights of the (up to three) engine themes painted there (blends +7/+8, the third weight 255 minus both, all scaled by 1/255)
++// Leaf: ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z
++// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067AF00, FableWin.pdb), CWorldMap is a friend.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081FCC0, length 512 bytes (`ret 4`).
+ // Callees: CMap::HasWaterAt @ 0x0081FB00, CDefinitionManager::GetDef<CEngineThemeDef> @ 0x0063F3A0 (manifest label
+ //   GetDef<CThingPhysicalSwitchDef>, a byte-twin), the def's virtual slot 1 (self-destroy) on the last reference. Floats: 0x0122DEDC 0.0f,
+@@ -37,7 +39,7 @@ template <class T> struct CRetailVector {          // STLport vector: begin / en
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return *(_M_start + n); }
++    T& operator[](unsigned long n) const { return *(_M_start + n); }
+ };
+ class CHeightMap { public:                                // retail layout
+     unsigned char                  _pad00[0x10];
+@@ -62,11 +64,12 @@ class CMap { public:
+     CRetailVector<CEngineThemePaletteEntry>  EngineThemePalette;  // +0x1a6c
+     unsigned char                            _pad1a78[4];
+     CHeightMap*                              HeightMap;           // +0x1a7c
+-    bool HasWaterAt(const C2DCoordI& pos);       // 0x0081FB00
+-    float GetWaterSizeZOffsetAt(const C2DCoordI& pos);
++protected:
++    bool HasWaterAt(const C2DCoordI& pos) const;       // 0x0081FB00
++    float GetWaterSizeZOffsetAt(const C2DCoordI& pos) const;
+ };
+ 
+-float CMap::GetWaterSizeZOffsetAt(const C2DCoordI& pos)
++float CMap::GetWaterSizeZOffsetAt(const C2DCoordI& pos) const
+ {
+     if (!HasWaterAt(pos))
+         return 0.0f;
+diff --git a/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fec0.cpp b/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fec0.cpp
+index 1fea8da644..ccb13452bd 100644
+--- a/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fec0.cpp
++++ b/rebuild/src/compiled/00/81/CMap_GetWaterSizeZOffsetAt_0081fec0.cpp
+@@ -1,5 +1,6 @@
+ // CMap::GetWaterSizeZOffsetAt(const C3DVector& pos) -- the average water surface height over the four map cells around a world position: for each of (x,y) (x+1,y) (x,y+1) (x+1,y+1) whose water size offset exceeds 0.05, add that offset plus the cell's ground height; the sum over the count, or 0 when no cell has water
+-// Leaf: ?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector
++// Leaf: ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z
++// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067B0F0, FableWin.pdb), CWorldMap is a friend.
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081FEC0, length 448 bytes (`ret 4`).
+ // Callees: _ftol @ 0x00BFEA70 (the two float -> long casts), CMap::GetWaterSizeZOffsetAt(const C2DCoordI&) @ 0x0081FCC0.
+@@ -21,7 +22,7 @@ template <class T> struct CRetailVector {          // STLport vector: begin / en
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return *(_M_start + n); }
++    T& operator[](unsigned long n) const { return *(_M_start + n); }
+ };
+ class CHeightMap { public:                                // retail layout
+     unsigned char                  _pad00[0x10];
+@@ -36,12 +37,13 @@ class CMap { public:
+     void*                                    DefinitionManager;   // +0x1c
+     unsigned char                            _pad20[0x1a7c - 0x20];
+     CHeightMap*                              HeightMap;           // +0x1a7c
+-    bool HasWaterAt(const C2DCoordI& pos);       // 0x0081FB00
+-    float GetWaterSizeZOffsetAt(const C2DCoordI& pos);   // 0x0081FCC0
+-    float GetWaterSizeZOffsetAt(const C3DVector& pos);
++protected:
++    bool HasWaterAt(const C2DCoordI& pos) const;       // 0x0081FB00
++    float GetWaterSizeZOffsetAt(const C2DCoordI& pos) const;   // 0x0081FCC0
++    float GetWaterSizeZOffsetAt(const C3DVector& pos) const;
+ };
+ 
+-float CMap::GetWaterSizeZOffsetAt(const C3DVector& pos)
++float CMap::GetWaterSizeZOffsetAt(const C3DVector& pos) const
+ {
+     long x = (long)pos.X;
+     long y = (long)pos.Y;
+diff --git a/rebuild/src/compiled/00/81/CMap_HasWaterAt_0081fb00.cpp b/rebuild/src/compiled/00/81/CMap_HasWaterAt_0081fb00.cpp
+index bc0929d8f6..0c7ce777cb 100644
+--- a/rebuild/src/compiled/00/81/CMap_HasWaterAt_0081fb00.cpp
++++ b/rebuild/src/compiled/00/81/CMap_HasWaterAt_0081fb00.cpp
+@@ -1,4 +1,6 @@
+ // CMap::HasWaterAt(const C2DCoordI& pos) -- true if any of the (up to three) engine themes painted on the map cell is a water theme (WaterType not none/8); each theme def stays referenced until the function returns
++// Leaf: ?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z
++// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067AD30, FableWin.pdb), CWorldMap is a friend.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081FB00, length 448 bytes (`ret 4`).
+ // Callees: CDefinitionManager::GetDef<CEngineThemeDef> @ 0x0063F3A0 (manifest label GetDef<CThingPhysicalSwitchDef>, a byte-twin), the
+ //   def's virtual slot 1 (self-destroy) on the last reference.
+@@ -39,7 +41,7 @@ template <class T> struct CRetailVector {          // STLport vector: begin / en
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return *(_M_start + n); }
++    T& operator[](unsigned long n) const { return *(_M_start + n); }
+ };
+ class CHeightMap { public:                                // retail layout
+     unsigned char                  _pad00[0x10];
+@@ -64,10 +66,11 @@ class CMap { public:
+     CRetailVector<CEngineThemePaletteEntry>  EngineThemePalette;  // +0x1a6c
+     unsigned char                            _pad1a78[4];
+     CHeightMap*                              HeightMap;           // +0x1a7c
+-    bool HasWaterAt(const C2DCoordI& pos);
++protected:
++    bool HasWaterAt(const C2DCoordI& pos) const;
+ };
+ 
+-bool CMap::HasWaterAt(const C2DCoordI& pos)
++bool CMap::HasWaterAt(const C2DCoordI& pos) const
+ {
+     long x = pos.X;
+     long y = pos.Y;
+diff --git a/rebuild/src/compiled/00/82/CMap_GetGroundSizeZAt_00820080.cpp b/rebuild/src/compiled/00/82/CMap_GetGroundSizeZAt_00820080.cpp
+index 704bfb73c8..507dbda376 100644
+--- a/rebuild/src/compiled/00/82/CMap_GetGroundSizeZAt_00820080.cpp
++++ b/rebuild/src/compiled/00/82/CMap_GetGroundSizeZAt_00820080.cpp
+@@ -1,4 +1,6 @@
+ // CMap::GetGroundSizeZAt(const C2DCoordI& pos) -- the height of the game map cell at pos (rows stored top-down: (maxY - y) * (width + 1) + x)
++// Leaf: ?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z
++// Signature: protected and const in both PDBs (Ego_r.pdb 0x0067A620, FableWin.pdb), CWorldMap is a friend.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00820080, length 42 bytes.
+ // Shape: the row count's `inc esi`, the 12-byte cell index through `lea eax,[eax+eax*2]`, `fld dword ptr [ecx+eax*4]`, `ret 4`.
+ class CHeightMapCell { public:                           // engine/CHeightMapCell.h: 12 bytes
+@@ -23,10 +25,11 @@ class C2DCoordI { public: long X; long Y; };
+ class CMap { public:
+     unsigned char _pad[0x1a7c];
+     CGameMapGrid* m_pGameMapGrid;                  // +0x1a7c
+-    float GetGroundSizeZAt(const C2DCoordI& pos);
++protected:
++    float GetGroundSizeZAt(const C2DCoordI& pos) const;
+ };
+ 
+-float CMap::GetGroundSizeZAt(const C2DCoordI& pos)
++float CMap::GetGroundSizeZAt(const C2DCoordI& pos) const
+ {
+     CGameMapGrid* grid = m_pGameMapGrid;
+     return grid->m_pCells[(grid->m_maxY - pos.Y) * (grid->m_width + 1) + pos.X].Height;

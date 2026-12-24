@@ -1,0 +1,329 @@
+address	right_name	basis	was_a_conflict_of_plans	users_that_need_the_edit
+00401296	__onexit	the only PDB name, and the address list gives it: PDB egor fablewin	-	00401296
+004012bc	_atexit	the only PDB name, and the address list gives it: PDB egor fablewin	-	004012bc
+004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	the only PDB name, and the address list gives it: PDB fablewin	-	00402510 004046b0 004047a0 004047d0 004138d0 004a0d90 004a21f0 004b3760 004b5080 004b6380 004c88e0 004c8a30 004c9120 004ca230 004caa00 004cdc40 004ce1b0 004ce550 004fe2a0 00501d30 00509a20 00520570 00520d00 00521ae0 005dc3c0 005dc450 005dc4d0 005dc550 005dc650 005dc730 005dc7b0 005dc8b0 005dc9b0 005dca60 00684610 00686e10 006ba8b0 006bbba0 006fa4e0 00756d00 007ae3d0 00814260 00816000 00816150 00828710 008315c0 00837e40 0083c2d0 0083d990 0088b0c0 00998570 00998a30 009ade90 009ae150 009af1e0 009bb110 009bba40 009bbbf0 009bbcc0 009bc120 009bd460 009e5ad0 009eb2c0 009eb430 009ebdd0 009ec430 009ec710 009ec890 00a38e50 00ae8d50 00cb7cb0 00cb7da0 00cb8440 00cb8690
+0041a8d0	?Initialise@CSprite@NUISystem@@UAEXXZ	the only PDB name, class and function as the row says: PDB egor fablewin	yes	0041a8d0 0054a5d0 0054c250 005540f0 0055c560
+0042ac25	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	the only PDB name, and the address list gives it: PDB fablewin	-	0042bec0 0055cb10
+00450bff	??1CGameDefinitionManager@@UAE@XZ	the only PDB name, destructor of the class the file names: PDB egor fablewin	yes	00450be3 00450bff
+004da6c8	??1CHitLocation@NHitLocations@@QAE@XZ	the only PDB name, and the address list gives it: PDB egor fablewin	-	004da6c8 004dd7ea 004e1c5c
+004e1437	??1CTCKraken@@UAE@XZ	the only PDB name, destructor of the class the file names: PDB egor fablewin	yes	004e141b 004e1437
+00519800	?reserve@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00519800 0051b560
+0051f980	?SetSuspendAllAI@CThingManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	0051f980
+0051fa00	?SetAllBossesToBossPhase@CThingManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	0051fa00
+00567fc0	?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z	the only PDB name, class and function as the row says: PDB fablewin	yes	00561dc0 00567fc0
+006637d0	?CreateWeaponHitTargetEffect@?A0x864c6036@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	006637d0 00667d30
+00668ab0	??RCThingFindHeightZBelowAt@?A0x1d259e8d@@QBE_NABVCThing@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00668ab0 0066a1e0
+006b01d0	?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	006b01d0 00726700
+006b8e70	??$iter_swap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@PAU12@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0@Z	the only PDB name, and the address list gives it: PDB fablewin	-	006b8e70 006ba100
+006c78f0	?TransferOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JPAVCOpinionDeed@@@std@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	006c78b0 006c78f0
+006dba50	??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	006d8f10 006dba50
+006e7630	??1CScriptGameResourceObjectMovie@@UAE@XZ	ruling RS6 4: Fable.exe stores the table 0x01260f00	yes	006e7630 0089b110
+00727500	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00727500
+00751610	??0CGetBestTurningAnim@?A0x0c9cbbdb@@QAE@ABVC3DVector@@0@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00751610 00753630
+00777f80	?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z	the only PDB name, and the address list gives it: PDB fablewin	-	007748e0 00777f80
+0079fe90	?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	0079fe90 007a0310 007a1b20
+00802890	?GetTargetingRange@?A0x36b4849b@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00802890
+008028d0	?GetTargetingRangeForTargetType@?A0x3985ee85@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	00802d10 008039a0
+00805890	??0CThingFilter_IsValidTargetForPlayerCreature@?A0x58ed6966@@QAE@ABVCThingPlayerCreature@@PBVCThing@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00804020 00805890
+008059f0	??0CGetBestTargetInDirection@?A0x58ed6966@@QAE@ABVC3DVector@@0M@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	008059f0
+008077b0	??RCThingFilter_ViableProjectileAimingTarget@?A0x558be60f@@QBE_NABVCThing@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	008077b0 0080a550
+008090e0	??RCThingFilter_IsInTargetingRangeAndFOV@?A0x58ed6966@@QBE_NABVCThing@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	008090e0 00809a70
+0080e480	??RCThingFilter_IsAffectedByExplosions@?A0x41ace303@@QBE_NABVCThing@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	0080e480 0080ecc0
+00812e20	?DeactivateMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00812e20 008138a0
+00813100	?RemoveMember@CTCCreatureGroup@@UAE_NPBVCThingAICreature@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00813100 00813860
+00815f00	?GetPBestHitLocationFromList@?A0x0ce0e1f5@@YIPAVCHitLocation@NHitLocations@@PBUTHitLocationIntersectionElement@1@KABVC3DVector@@AAV5@2@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	008168b0 008169b0
+008250e0	??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0@Z	the only PDB name, and the address list gives it: PDB fablewin	-	008250e0 00826180
+00827fd0	??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@PAU12@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00827fd0 00828f60
+0084d270	?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	0084d270
+00850410	??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00850410 00850580 0085c950
+00856780	?IsValidStrikeEventName@?A0x062297b6@@YI_NABVCCharString@@AA_N111@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	00856780 00859a70
+0085b720	??RCGetMatchingStrikeEndEventName@?A0x0bc475c0@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	the only PDB name, and the address list gives it: PDB fablewin	yes	00859a70 0085b720
+0085d680	??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	0085e570
+008686e0	?GetArmourThresholdValueFromArmourWeights@?A0x23f4dc30@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	008686e0 00869020
+008687a0	?GetArmourResponseDamageAttributeDamageMultiplier@?A0x23f4dc30@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	008687a0 00869020
+00868a80	?GetArmourResponseAugmentationDamageMultiplier@?A0x23f4dc30@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00868a80
+00880f60	?GetRadialBlurParam@CScreenEffectPriorityStack@NScreenEffect@@QBE?AUCRadialBlurParams@CEnvironmentSpellEffectInterface@@PAX@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	006b8350 00880f60
+00881010	?SetAreaCenter@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXABVC3DVector@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	006b8310 00881010
+008810c0	?SetBlurCenter@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXABVC3DVector@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	006b8310 008810c0
+00881150	?SetAreaTrackPos@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXW4ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	006b8310 00881150
+008811d0	?SetBlurTrackPos@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXW4ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	006b8310 008811d0
+008ccbd0	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z	ruling RS6 4: Fable.exe stores the table 0x0128390c	yes	008ccbd0 008ccd70 0096af60
+008ccc10	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	ruling RS6 4: Fable.exe stores the table 0x0128390c	yes	008ccc10 008ccd70
+008e8a10	??RCIsImposterHit@?A0x34c51557@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	008e7e10 008e8a10 008e8a90 008e8b80
+0090b8e0	?remove@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXABQAVLSocket@LHNetworkLib@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	0090aa10 0090ac50 0090b8e0
+00915890	?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00915890 00917130
+009255e0	??0CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00924520 00924670 009255e0
+00925680	??0CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00924520 00924670 00924720 00924880 00925680
+00925820	??0CCreatureAction_KrakenHighAttackOutOf@?A0x3fb52632@@QAE@AAVCThingCreatureBase@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00924930 00924a90 00925820
+009259b0	??0CCreatureAction_KrakenRoarOutOf@?A0xa4c7275b@@QAE@AAVCThingCreatureBase@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00924b90 009259b0
+00944470	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PBVCTCVillage@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00943cf0 00944470
+00945e70	??RCIsSeatWithSpaceOwnedBy@?A0x3a4f8ff0@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00945e70 00946020
+00970420	??0CCreatureAction_SummonerChargeSuccess@?A0x59f40d2b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	0096ff10
+009812c0	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	00929820 0094bb20 0094ce60 009812c0 009857d0 009859a0
+00a0ccd0	?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	0048f50c 004900f5 00491ad2 00492381 00497fd0 009bca20 00a0ccd0
+00a44740	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	006c26b0 0088c160 00a44740
+00a663d0	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00a663d0 00a66450
+00a6b000	??$fill@PAV?$CIVCountedPointer@VCLocalDetailPlacementGrid@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCLocalDetailPlacementGrid@@@@0ABV1@@Z	the only PDB name, and the address list gives it: PDB fablewin	yes	00a6bcd0
+00adcb90	?reserve@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXI@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00ad9b20 00adcb90
+00ae83d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	yes	00ae83d0
+00ae9970	??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00ae9970 00ae9f40
+00af5430	?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@@std@@@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00af5430 00af5690 00af5770 00af58d0 00b1dc70 00b1f200
+00b31fe0	?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00b31fe0 00bf9cc0
+00b94d30	?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	the only PDB name, class and function as the row says: PDB egor fablewin	yes	00b94d30 00b9ab30 00bacdd0
+00bed690	??$iter_swap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0@Z	the only PDB name, and the address list gives it: PDB fablewin	-	00bed690 00bedfe0
+00bfeed8	??_M@YGXPAXIHP6EX0@Z@Z	the only PDB name, and the address list gives it: PDB egor fablewin	-	00bfeed8
+00c1f720	??0CVtable_012b3498@@QAE@PAX@Z	ruling RS6 4: Fable.exe stores the table 0x012b3498	yes	00c1ee60 00c1efc0
+0122e638	??_7CConsoleCommandBase@@6B@	RTTI class CConsoleCommandBase + PDB egod	-	00414f30
+0122f598	??_7CEnginePrimitiveHandle@@6B@	RTTI class CEnginePrimitiveHandle + PDB egod	-	0043f450 00442350 0054ea00 00550190 00b9ab30 00baba70
+0122f5a4	??_7CSprite@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CSprite + PDB egod	-	0041b800
+0122f5ac	??_7CSprite@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CSprite + PDB egod	-	0041b800
+0122f5d4	??_7CSprite@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CSprite + PDB egod	-	0041b800
+0122f84c	??_7CSurface@@6B@	RTTI class CSurface + PDB egod	-	00b27ee0 00f37390
+0122ffcc	??_7CAnimFilterBase@@6B@	RTTI class CAnimFilterBase + PDB egod	-	008d8620 008d86e0
+01230ba0	??_7CDefPointeeBase@@6B@	RTTI class CDefPointeeBase + PDB egod	-	0044f71b 0044f753 0044f78b 0044f7c3 0044f98d 0044feeb 00453e51 0045470e 0045ce22 0046642a 00472b63 004d7b7f 004d83ef 004d8427 004d84a6 004d8874 004d8920 004d89ca 004d8a48 004d92c6 004d9489 004da7d1 004da809 004e281f 004e5eec 004eac59 004eafa7 004eb8a1 004eba84
+01231710	??_7CBaseClass@@6B@	RTTI class CBaseClass + PDB egod	-	00d408b0
+01231c4c	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00487b80 00902233 00911020 00929b10 00931010 00933310 0094ef90 009612f0 009614a0
+01233f8c	??_7COpinionPersonalityDef@@6B@	RTTI class COpinionPersonalityDef + PDB egod	-	00456fd8
+0123543c	??_7CDialogueLayerDef@NSpeechGainManager@@6B@	RTTI class NSpeechGainManager::CDialogueLayerDef + PDB egod	-	00472b63
+012354d0	??_7CIVCountedPointeeBase@@6B@	RTTI class CIVCountedPointeeBase + PDB egod	-	00550800
+01237f14	??_7?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00935530
+01237f1c	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	005ed070 005ed440 0065ee66 00688eb0 006f5720 007187c0 007446b0 0074d0d0 007509d0 007c21a0 007e3450 007e3490 007f83f0 0082c5e0 00852750 00852d10 00852d90 008530b0 00853120 00853190 00857e40 00857f30 00858030 0085ab00 00860560 00860750 00860a00 00860c00 00860e20 00860e70 008678b0 0087e690 009009ea 0090151a 00911630 00915290 00916910 00929820 0092a8a0 0092b3e0 009352c0 0094ce60 00965320 009812c0 009857d0 009859a0
+01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	004ab270 004cbfb0 005ed070 0062ef60 0062efe0 0062f060 0062f0e0 0062f160 0062f1e0 0062f330 00666090 006873d0 00687420 00692f30 00693b30 00693c70 00693dc0 006a3da0 006d50c0 006dff30 006e4bd0 006f8560 006f8890 006f89f0 0072a4a0 00740450 00784b30 0078e700 0078f4d0 00792430 00793c00 00797890 0079f910 007a09b0 007a4350 007a7150 007a9ab0 007c25a0 007c6760 007c76d0 007ddf90 007eb260 007eb600 007ee160 007eea80 007f0810 007f3b10 007f3b60 007f5890 007fcd00 00802650 008081b0 008110a0 00842ec0 00843f50 008448e0 00845350 008455c0 0084ae00 0084b1c0 0084c070 0084c0f0 0084c240 0084c2c0 0084c670 0084c880 0084cac0 0084cb40 00857e40 00857f30 00858030 00860240 00868220 00883180 00883a30 008840b0 008abc90 008b8d30 008b9240 008b97e0 008b9970 008b9b00 008ba220 008ba3c0 008ba7f0 008c0900 008c3d10 008c4cb0 008c8380 008c87a0 008c8f70 008c91e0 008c94d0 008cd5a0 008cd730 008cffe0 008d7510 008d8120 008d81f0 008d8330 008d8580 008e78c0 008f3100 008f5060 008f5220 0090151a 00941210 00954690 0095d3a0 00963640 00965320 0096c2e0 0096dd10 0096f770 00977820 0097b900
+01238c8c	??_7CScriptThing@@6B@	RTTI class CScriptThing + PDB egod	-	0089f910 0089f9e0 0089fbb0 00cdb360 00d167c0 00d16bb0 00d16dc0 00d1e310 00d408b0 00d907b0 00d90b30 00d9c2b0 00e38f80 00ed76e0 00ef3f00 00efc500 00efeb60 00f00ae0 00f081e0 00f08a30 00f08c30
+01239a8c	??_7CMessageClearPrimitives@NTCMessages@@6B@	RTTI class NTCMessages::CMessageClearPrimitives + PDB egod	-	004cb750
+0123aedc	??_7CTCCameraPointShapeActivationBase@@6B@	RTTI class CTCCameraPointShapeActivationBase + PDB egod	-	004d3a3e 004d8203 004d8242 004d8281 004d82c0 004d82ff
+0123e7d8	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	006624f0 00666090 00693b30 00693c70 00693dc0 006e8b60 006e9140 006f17a0 00773dc0 0078e700 0078e820 00792430 00793c00 00793d20 00797890 00798e10 0079fe90 007a0310 007a09b0 007c6760 0084b010 008abba0 008c7fd0 008c9790 008d8120 008d81f0 008e78c0 008e8bb0 008e8d60 008e8de0 0091c080 0091c3d0 00929820 0092e950 00934000 009352c0 0094bad0 0094ce60 0094dac0 00952e80 00957400 00957480 0095aa60 0095b5a0 00962c10 00963640 0096c2e0 00972280 009723d0 009725b0 0097b900 009812c0 009857d0 009859a0
+0123e7e0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	006d50c0 00831f80 00843790 00843840 008438c0 0084c5f0 0084c750 0090ca60 00933280 00944470 0094d480 00960f80 009683a0 00968bc0 00968e00 00982320
+01241064	??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@	RTTI class NThingShot::CTCShotDefinitionFireballSpell + PDB egod	-	004dcae9
+0124356c	??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@	RTTI class CTCInventoryClothing + PDB egod	-	004e7cc3
+012439dc	??_7CCardPositionsDef@@6B@	RTTI class CCardPositionsDef + PDB egod	-	004ebdf1
+01244344	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00830360 00831f80 00843790 009432c0 0094c7e0 0094c850 0094d020 00967650
+01245974	??_7CCompressorZlib@@6B@	RTTI class CCompressorZlib + PDB egod	-	009c7060
+01245db4	??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CChangingStateComponent + PDB egod	-	0052cc50 0052d770
+01245dbc	??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CChangingStateComponent + PDB egod	-	0052cc50 0052d770
+01245de4	??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CChangingStateComponent + PDB egod	-	0052cc50 0052d770
+01246044	??_7CUIInterface@NUISystem@@6B@	RTTI class NUISystem::CUIInterface + PDB egod	-	0052e360
+012468a4	??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CScrollingViewport + PDB egod	-	0053f120
+012468ac	??_7CScrollingViewport@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CScrollingViewport + PDB egod	-	0053f120
+012468d4	??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CScrollingViewport + PDB egod	-	0053f120
+01246e18	??_7CDynamicList@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CDynamicList + PDB egod	-	00541870
+01246e20	??_7CDynamicList@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CDynamicList + PDB egod	-	00541870
+01246e44	??_7CDynamicList@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CDynamicList + PDB egod	-	00541870
+01247330	??_7CParticleEffect@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CParticleEffect + PDB egod	-	00544010 005440b0
+01247338	??_7CParticleEffect@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CParticleEffect + PDB egod	-	00544010 005440b0
+0124735c	??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CParticleEffect + PDB egod	-	00544010 005440b0
+01247598	??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CSpellContainerList + PDB egod	-	00544c10
+012475c4	??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CSpellContainerList + PDB egod	-	00544c10
+01247840	??_7CSpellContainer@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CSpellContainer + PDB egod	-	00545720
+01247848	??_7CSpellContainer@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CSpellContainer + PDB egod	-	00545720
+0124786c	??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CSpellContainer + PDB egod	-	00545720
+01247d98	??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CZoomingComponent + PDB egod	-	00546b00
+01247da0	??_7CZoomingComponent@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CZoomingComponent + PDB egod	-	00546b00
+01247dc4	??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CZoomingComponent + PDB egod	-	00546b00
+01248034	??_7CTextContainer@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CTextContainer + PDB egod	-	00546d30
+0124803c	??_7CTextContainer@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CTextContainer + PDB egod	-	00546d30
+01248064	??_7CTextContainer@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CTextContainer + PDB egod	-	00546d30
+0124857c	??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CSwappingStateComponent + PDB egod	-	00547600 00547ab0
+01248584	??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CSwappingStateComponent + PDB egod	-	00547600 00547ab0
+012485ac	??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CSwappingStateComponent + PDB egod	-	00547600 00547ab0
+012487ec	??_7CMovie@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CMovie + PDB egod	-	00548350
+012487f4	??_7CMovie@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CMovie + PDB egod	-	00548350
+0124881c	??_7CMovie@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CMovie + PDB egod	-	00548350
+01249528	??_7CFrontEndButton@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CFrontEndButton + PDB egod	-	0054e0b0
+01249530	??_7CFrontEndButton@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CFrontEndButton + PDB egod	-	0054e0b0
+01249554	??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CFrontEndButton + PDB egod	-	0054e0b0
+01249a30	??_7CViewport@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CViewport + PDB egod	-	0054ea00
+01249a38	??_7CViewport@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CViewport + PDB egod	-	0054ea00
+01249a5c	??_7CViewport@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CViewport + PDB egod	-	0054ea00
+01249c9c	??_7CText@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CText + PDB egod	-	0054f5c0
+01249ca4	??_7CText@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CText + PDB egod	-	0054f5c0
+01249ccc	??_7CText@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CText + PDB egod	-	0054f5c0
+01249f6c	??_7CMesh@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CMesh + PDB egod	-	00550190
+01249f74	??_7CMesh@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CMesh + PDB egod	-	00550190
+01249f9c	??_7CMesh@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CMesh + PDB egod	-	00550190
+0124a1f4	??_7CTable@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CTable + PDB egod	-	005517e0
+0124a1fc	??_7CTable@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CTable + PDB egod	-	005517e0
+0124a224	??_7CTable@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CTable + PDB egod	-	005517e0
+0124a46c	??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CMorphingSprite + PDB egod	-	005545d0
+0124a474	??_7CMorphingSprite@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CMorphingSprite + PDB egod	-	005545d0
+0124a49c	??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CMorphingSprite + PDB egod	-	005545d0
+0124a700	??_7CScrollableList@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CScrollableList + PDB egod	-	00555180
+0124a708	??_7CScrollableList@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CScrollableList + PDB egod	-	00555180
+0124a72c	??_7CScrollableList@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CScrollableList + PDB egod	-	00555180
+0124ad90	??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CKeyRedefiner + PDB egod	-	00558b30
+0124ad98	??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CKeyRedefiner + PDB egod	-	00558b30
+0124adbc	??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CKeyRedefiner + PDB egod	-	00558b30
+0124b2a8	??_7CDraggableInto@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CDraggableInto + PDB egod	-	00558fd0 00559040
+0124b2b0	??_7CDraggableInto@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CDraggableInto + PDB egod	-	00558fd0 00559040
+0124b2d4	??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CDraggableInto + PDB egod	-	00558fd0 00559040
+0124b520	??_7CScrollBarOutside@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CScrollBarOutside + PDB egod	-	00559360
+0124b528	??_7CScrollBarOutside@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CScrollBarOutside + PDB egod	-	00559360
+0124b54c	??_7CScrollBarOutside@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CScrollBarOutside + PDB egod	-	00559360
+0124b7b4	??_7CScrollBar@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CScrollBar + PDB egod	-	00559830
+0124b7bc	??_7CScrollBar@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CScrollBar + PDB egod	-	00559830
+0124b7e4	??_7CScrollBar@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CScrollBar + PDB egod	-	00559830
+0124ba68	??_7CDraggable@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CDraggable + PDB egod	-	0055a9c0 0055aba0
+0124ba70	??_7CDraggable@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CDraggable + PDB egod	-	0055a9c0 0055aba0
+0124ba94	??_7CDraggable@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CDraggable + PDB egod	-	0055a9c0 0055aba0
+0124bd00	??_7CClickable@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CClickable + PDB egod	-	0055b460
+0124bd08	??_7CClickable@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CClickable + PDB egod	-	0055b460
+0124bd2c	??_7CClickable@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CClickable + PDB egod	-	0055b460
+0124bf88	??_7CHoverable@NUISystem@@6BCActionParam@1@@	RTTI class NUISystem::CHoverable + PDB egod	-	0055ba20 0055bc30
+0124bf90	??_7CHoverable@NUISystem@@6BCObserver@1@@	RTTI class NUISystem::CHoverable + PDB egod	-	0055ba20 0055bc30
+0124bfb4	??_7CHoverable@NUISystem@@6BCUIInterface@1@@	RTTI class NUISystem::CHoverable + PDB egod	-	0055ba20 0055bc30
+0124f11c	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@	RTTI class CTCInventoryExperience + PDB egod	-	0057832d
+012554e0	??_7CMessageOnPickup@NTCMessages@@6B@	RTTI class NTCMessages::CMessageOnPickup + PDB egod	-	005d8c90
+01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@	RTTI class CTCInventoryMap + PDB egod	-	00606d20
+0125871c	??_7CUIStateDef@NUISystem@@6B@	RTTI class NUISystem::CUIStateDef + PDB egod	-	00630350
+0125a26c	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	006dff30
+0125a46c	??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@	RTTI class NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar + PDB egod	-	0064a515
+0125a518	??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@	RTTI class NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick + PDB egod	-	00656c3c
+0125a830	??_7CVillageTaskBase@@6B@	RTTI class CVillageTaskBase + PDB egod	-	006582df
+0125a858	??_7?$CIntelligentPointer@VCThingObject@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00719d50 00719dd0 007b85f0 007eb2d0 007eb420 008d5480 009236c0 0093ae80 009406e0 00966930 00967a20
+0125a8a4	??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00940240
+0125aaec	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00669230 007ddf90 00835c20 0097fbe0 009826d0
+0125b97c	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	RTTI class NHitLocations::CPhysicalPrimitiveBase + PDB egod	-	0067f710 0067f770 0067f7b0
+0125c29c	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00911630
+0125c37c	??_7CStringAndCageBase@NCameraModes@@6B@	RTTI class NCameraModes::CStringAndCageBase + PDB egod	-	0069e6b0 008734c0
+0125c818	??_7CTCParamsPhysicsBase@@6B@	RTTI class CTCParamsPhysicsBase + PDB egod	-	00715710
+0125fee4	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@	RTTI class CParticleUpdateParamDesc + PDB egod (RTTI does not give the template argument)	-	0076bb70 00b0f310 00b0f670
+0125ffdc	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	RTTI class CParticleUpdateParameters + PDB egod (RTTI does not give the template argument)	-	00af0380 00af4e10
+0126008c	??_7CScriptGameResourceObjectBase@@6B@	RTTI class CScriptGameResourceObjectBase + PDB egod	-	00ce15e0 00d22880 00d29db0 00d2a180 00d732f0 00ddd030 00deb000 00df4be0 00e1bc70 00e292c0 00e96660 00eb10c0 00eb15c0 00eb19c0 00eb23e0 00eb3740 00eb4f80 00ef3f00 00efc500 00efeb60 00f14770
+01264bac	??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00812890
+01265520	??_7CScriptConversation@NTCScriptedControl@@6B@	RTTI class NTCScriptedControl::CScriptConversation + PDB egod	-	00717e60
+0126552c	??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00712c20 00712c80 00713850
+0126653c	??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@	RTTI class CTCRandomAppearanceMorph + PDB egod	-	00728000
+012673cc	??_7CModeBase@CTCCreatureModeManager@@6B@	RTTI class CTCCreatureModeManager::CModeBase + PDB egod	-	007420e0 0084b840 008d71d0
+01267bbc	??_7CModeSitFloor@NCreatureMode@@6B@	RTTI class NCreatureMode::CModeSitFloor + PDB egod	-	0090f830
+01268c24	??_7CTCCreatureGenerator@@6B@	RTTI class CTCCreatureGenerator + PDB egod	-	0074ab00
+0126cb54	??_7CMessageOnMeshReplaced@NTCMessages@@6B@	RTTI class NTCMessages::CMessageOnMeshReplaced + PDB egod	-	007a6650
+0126deac	?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	the only PDB name, and the address list gives it: PDB egod	-	007ed2c0
+012723d8	??_7CEventShownItem@NEntityEvents@@6B@	RTTI class NEntityEvents::CEventShownItem + PDB egod	-	008116d0
+01272494	??_7CIDrawMap@@6B@	RTTI class CIDrawMap + PDB egod	-	00820e20
+01272524	??_7CMap@@6BCBaseClassNonCopyable@@@	RTTI class CMap + PDB egod	-	00820e20
+0127252c	??_7CMap@@6BCIDrawMap@@@	RTTI class CMap + PDB egod	-	00820e20
+0127261c	??_7CAnimFilterAnyGroup@@6B@	RTTI class CAnimFilterAnyGroup + PDB egod	-	0090f830
+01276c2c	??_7CCreatureAction_GetUpFromSitting@@6B@	RTTI class CCreatureAction_GetUpFromSitting + PDB egod	-	0093afc0
+0127b4d8	??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	008be820 009183a0
+0128a1dc	??_7CAIStateGroup_HoverMovementBase@@6B@	RTTI class CAIStateGroup_HoverMovementBase + PDB egod	-	00900c19 00900c54 00900c8f 00900d06 00900d41 00900d7c
+0128b098	??_7?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	0093fbc0
+0128b0a0	??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00940180 00940240
+0128b0a8	??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00940820
+0128b0b0	??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	00944470
+0128b0b8	??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	RTTI class CIntelligentPointer + PDB egod (RTTI does not give the template argument)	-	009009ea
+0128d7bc	??_7CActionDropGenericBox@NTCScriptedControl@@6B@	RTTI class NTCScriptedControl::CActionDropGenericBox + PDB egod	-	009036a0
+01290c64	??_7CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@6B@	RTTI class ?A0x29922355::CCreatureAction_KrakenLowAttackLoop + PDB egod (no row uses it yet)	-	009255e0
+01291494	??_7CCreatureAction_KrakenRoarLoop@?A0x29922355@@6B@	RTTI class ?A0x29922355::CCreatureAction_KrakenRoarLoop + PDB egod (no row uses it yet)	-	00925ef0
+01296c9c	??_7CCreatureAction_StartEatingAtTable@@6B@	RTTI class CCreatureAction_StartEatingAtTable + PDB egod	-	0096c9a0
+012971ec	??_7CCreatureAction_SummonerCharge@?A0xe09fd86b@@6B@	RTTI class ?A0xe09fd86b::CCreatureAction_SummonerCharge + PDB egod (no row uses it yet)	-	0096ff10 009702d0 00970500
+0129733c	??_7CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@6B@	RTTI class ?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess + PDB egod (no row uses it yet)	-	00970370 00970530
+0129a030	??_7CShaderBase@@6B@	RTTI class CShaderBase + PDB egod	-	00bc5420
+0129a054	??_7CPixelShader@@6B@	RTTI class CPixelShader + PDB egod	-	00bc5420
+0129a758	??_7CCompressedMemoryDataInputStream@@6B@	RTTI class CCompressedMemoryDataInputStream + PDB egod	-	00996990
+0129aaf4	?NullChar@CCharString@@1DB	the only PDB name, and the address list gives it: PDB egod	-	00402130 00404720 00407e10 004138d0 004380a0 004b64e0 004b7980 004fb880 00501d30 005dc020 005dcf70 0069d090 006ba030 00702d10 0073e1d0 0076d640 00830150 0083b3e0 0083d710 008e72d0 009959f0 00995a20 00995a80 00995ae0 00995f50 00997bb0 00998010 00998250 0099f4d0 009ad580 009bb0d0 009bba40 009cc750 009cd140 009ce050 009eb2c0 009eb590 009eb760 009eb9b0 009ecb70 009ecc70 00a36140 00a36350 00a38420 00a44df0 00a63db0 00a64230 00aaf5b0 00ab01e0 00aba390 00abadd0 00cd5170
+0129ab38	??_7CFontBank@@6B@	RTTI class CFontBank + PDB egod	-	009a0b00
+0129b3d0	??_7CVertexShader@@6B@	RTTI class CVertexShader + PDB egod	-	00a63020 00bc5420
+0129b424	??_7CACompressor@@6B@	RTTI class CACompressor + PDB egod	-	009c7060
+0129b528	??_7CDataBank@NGameText@@6BCResourceBank@@@	RTTI class NGameText::CDataBank + PDB egod	-	009c87c0
+0129ba40	?GD3DFormats@@3QBVCD3DFormatInfo@@B	the only PDB name, and the address list gives it: PDB egod	-	009be8f0 009bfb30 009c02d0 009c05c0 009e3820
+0129c75c	??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@	RTTI class CTBaseSingleton + PDB egod (RTTI does not give the template argument)	-	009f1560
+0129c82c	??_7CBankStateBlock@@6B@	RTTI class CBankStateBlock + PDB egod	-	009febc0
+0129c880	??_7CManagedTexture@@6B@	RTTI class CManagedTexture + PDB egod	-	009fe380
+0129c89c	??_7CFrameData@CGraphicInfoFrame@@6B@	RTTI class CGraphicInfoFrame::CFrameData + PDB egod	-	009fe380
+0129cb44	?NAVIGATOR_TYPE_FLYER@@3KB	the only PDB name, and the address list gives it: PDB egod	-	004a6e30 00665860 00912700 0095b020
+0129d568	??_7CMemoryBlock@CSimpleMemoryPool@@6B@	RTTI class CSimpleMemoryPool::CMemoryBlock + PDB egod	-	00a5c7e0 00a5c890
+0129dea4	??_7CPhysicsFacesSegmentLeaf@@6B@	RTTI class CPhysicsFacesSegmentLeaf + PDB egod	-	00a87140
+0129dfb0	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@	RTTI class N3DPrimitive::CVertexShaderInputAnimated + PDB egod	-	00a90fc0 00a98680 00a986b0
+0129dfb8	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@	RTTI class N3DPrimitive::CVertexShaderInputStatic + PDB egod	-	00a91390 00a98710 00a98740
+0129e474	??_7CChunkedFileChunk@@6B@	RTTI class CChunkedFileChunk + PDB egod	-	00aa7590 00aa75c0 00aa76d0 00aa7850 00aa83b0 00aa8490 00aa8d50
+0129e4b8	??_7CChunkedFileRawDataChunk@@6B@	RTTI class CChunkedFileRawDataChunk + PDB egod	-	00aa76d0 00aa7710 00aa7850
+0129e4f0	??_7CChunkedFileSuperChunk@@6B@	RTTI class CChunkedFileSuperChunk + PDB egod	-	00aa83b0 00aa8490
+0129f06c	??_7CFile@LHA@@6B@	RTTI class LHA::CFile, in no PDB list	-	00add0e0
+0129f380	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	RTTI class NParticleEngine::CParticleDataBank + PDB egod	-	00af1600
+012a2544	??_7CEngineComponent@@6B@	RTTI class CEngineComponent + PDB egod	-	00b59730
+012a524c	??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@	RTTI class CEngineInternalPrimitiveRepeatedZSprite + PDB egod	-	00baba70
+012a69dc	??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@6B@	RTTI class CEngineDynamic3DResourceManager + PDB egod (RTTI does not give the template argument)	-	00bca770 00bcbea0 00bcc5f0 00bcd7c0
+012a7df0	??_7CQuadTreeElement@CLocalDetailCacheMap@@6B@	RTTI class CLocalDetailCacheMap::CQuadTreeElement + PDB egod	-	00bddfb0
+012a835c	??_7CLandscapeLayerMesh@@6B@	RTTI class CLandscapeLayerMesh + PDB egod	-	00bfddd0
+012b8fcc	??_7CCreatureAction_SummonerFlameSlice@@6B@	the only PDB name; no RTTI; every other name is made up	-	00c5d750
+012c3224	??_7CEntityScriptBase@@6B@	the only PDB name; no RTTI; every other name is made up	-	00eb2000
+012e15d0	??_7?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@6B@	the only PDB name; no RTTI; every other name is made up	-	
+012fb778	??_7CFeatDef@@6B@	the only PDB name; no RTTI; every other name is made up	-	00f344c0
+01301cd4	??_7CDynamicObjectHeapBase@@6B@	RTTI class CDynamicObjectHeapBase + PDB egod	-	00f36c90
+01375550	?ConstantFPS@CMainGameComponent@@1JA	the only PDB name, and the address list gives it: PDB egod	-	0057cb7e 006d8580 0075aec0 008c6db0
+013828a0	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0x22d77832@@3JA	the only PDB name, and the address list gives it: PDB egod	-	0076e4d0
+0138306c	?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA	the only PDB name, and the address list gives it: PDB egod	-	0072ab40
+01388a7c	?JACK_FLASH_DURATION@?A0x5a95d369@@3JA	the only PDB name, and the address list gives it: PDB egod	-	0121f780
+01388a80	?JACK_POWERUP_DURATION@?A0x63665487@@3JA	the only PDB name, and the address list gives it: PDB egod	-	0121f7a0 0121f7c0
+01396dc8	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	the only PDB name, and the address list gives it: PDB egod	-	00b76bc0
+01396f9c	?D3DPolyShadeModeTable@CRenderStateManager@@0PAKA	the only PDB name, and the address list gives it: PDB egod	-	00bb8090
+013979e8	?BitMasks@CPackedUIntArray@@0PAKA	the only PDB name, and the address list gives it: PDB egod	-	00a62c90
+0139a728	?StaticMapLoadingPriority@@3JA	the only PDB name, and the address list gives it: PDB egod	-	00b6dc40 00be06b0
+013b8384	?GPRenderManager@@3PAVCRenderManager@@A	the only PDB name, and the address list gives it: PDB egod	-	004022b0 004179ee 005bcafe 00637c80 0069e980
+013b8388	?GPInputManager@@3PAVCInputManager@@A	the only PDB name, and the address list gives it: PDB egod	-	0062b070 00651b04 006ab0e0
+013b861b	?GLeftAlignText@@3_NA	the only PDB name, and the address list gives it: PDB egod	-	00491ad2
+013b8648	?GOnlyBuildStaticMaps@@3_NA	the only PDB name, and the address list gives it: PDB egod	-	00402510 004138d0 00416953 0042f70b 00499aa0 006e0730 006e0970
+013b864f	?GDisableCapsLock@@3_NA	the only PDB name, and the address list gives it: PDB egod	-	00408820 00557960
+013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	the only PDB name, and the address list gives it: PDB egod	-	00541f20 00542140 005dc230 006e28a0 006e28d0 006e2dc0 0073a690 0095e790 0095f9a0
+013b8774	?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA	the only PDB name, and the address list gives it: PDB egod	-	00434f60 004bd2e0 00663c40 00665860 0070d940
+013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	the only PDB name, and the address list gives it: PDB egod	-	004175e5 0047db73 0048f1f4 0048f230 004a0220 005eadc0 005eaf30 00636e90 00645ce9 00645f2e 00646010 0064a515 0064f6dc 0077d3e0 008918c0 00891940 00891a00 00891ad0 00891c30 00891fa0 00892050 008922c0 00892810 008929d0 00892a80 0089b110 0089d600 0089eec0 008a8440
+013b89fc	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	the only PDB name, and the address list gives it: PDB egod	-	0064a3ed 00892d80
+013b8a04	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A	the only PDB name, and the address list gives it: PDB egod	-	004bc4f0 004bd160 004be170 004be2c0 004be3e0 004c0560
+013b8a1c	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	the only PDB name, and the address list gives it: PDB egod	-	006e11f0
+013b8a54	?AttitudeSymbols@?A0x61c6825b@@3VCCRCSymbolMap@@A	the only PDB name, and the address list gives it: PDB egod	-	004cdb10 004ce1b0 004ce550 0121a630 01228dd0
+013b8a80	?DrawPerceptionDebug@CThingManager@@0_NA	the only PDB name, and the address list gives it: PDB egod	-	006aa2e0
+013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	0056be00 00625ed0
+013b8ad4	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	0053d970 0055bb40 0055bbf0 0055bc30 0121a6d0
+013b8b40	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	00581bde 00581bfe 005829cd 0058502d
+013b8c14	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	the only PDB name, and the address list gives it: PDB egod	-	005d9320 005d94b0 01229030
+013ba888	?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	0067f810
+013ba8b4	?StaticCurrentActionID@CCreatureActionBase@@0JA	the only PDB name, and the address list gives it: PDB egod	-	00693b30 00693c70 00693dc0
+013ba8c8	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A	the only PDB name among those in use: PDB egod	-	0121e070 012292e0
+013ba8d8	?DEFAULT_CAMERA_MODE_DEF@?A0x0798b957@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	the only PDB name, and the address list gives it: PDB egod	-	00699bf0
+013babb4	?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	the only PDB name, and the address list gives it: PDB egod	-	01229560
+013babbc	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	the only PDB name, and the address list gives it: PDB egod	-	012295a0
+013bad18	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	00712e40 007167e0
+013bad54	?RegionCreationCount@CTCCreatureGenerator@@1JA	the only PDB name, and the address list gives it: PDB egod	-	0074ab00
+013bad80	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	00762090 00762110
+013bae10	?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA	the only PDB name, and the address list gives it: PDB egod	-	007a09b0
+013bae14	?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA	the only PDB name, and the address list gives it: PDB egod	-	007a09b0
+013bae50	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	the only PDB name among those in use: PDB egod	-	0121f1a0 01229d00
+013bae5c	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	the only PDB name among those in use: PDB egod	-	0121f1e0 01229d60
+013baef8	?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	007e92d0
+013baefc	?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	the only PDB name among those in use: PDB egod	-	007e92d0
+013baf00	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A	the only PDB name among those in use: PDB egod	-	007e9250 0121f430 01229e80
+013baf20	?PlayerTargetingLineOfSightTest@CTCTargetingPlayer@@0_NA	the only PDB name, and the address list gives it: PDB egod	-	00802370
+013baf21	?PlayerTargetingBuildingVolumeTest@CTCTargetingPlayer@@0_NA	the only PDB name, and the address list gives it: PDB egod	-	00802370
+013bc870	?Manager@CThreadedFile@@0VCThreadedFileManager@@A	the only PDB name, and the address list gives it: PDB egod	-	00401b80 0098ec40 0098ec70 0098ec90 0098f0e0 0098f350 0098f370 00991450 01223d20 0122a4d0
+013bca28	?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B	the only PDB name, and the address list gives it: PDB egod	-	00401fe0
+013bd800	?NoStrings@CCharString@@1JA	the only PDB name, and the address list gives it: PDB egod	-	0099ebf0 0099ed10 01223ec0 0122a5e0
+013bd804	?NullString@CCharString@@2V1@A	the only PDB name, and the address list gives it: PDB egod	-	004b0540 007791f0 00779260 007792d0
+013bda70	?glyphLookup@?A0x0e853322@@3PAY07UCStreamingGlyphLookup@@A	the only PDB name, and the address list gives it: PDB egod	-	009a1090
+013c5a70	?GFontTextureCacheUpdateFlag@?A0x94641dc1@@3_NA	the only PDB name, and the address list gives it: PDB egod	-	009a25d0
+013c5a98	?g_StreamingFontCacheBufferData@?A0x0e853322@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	the only PDB name, and the address list gives it: PDB egod	-	009a25d0
+013c7ac8	?g_StreamingFontCacheBufferData2@?A0x0e853322@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	the only PDB name, and the address list gives it: PDB egod	-	009a25d0
+013ca79c	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A	the only PDB name, and the address list gives it: PDB egod	-	0122a6a0
+013ca828	?GDefStringTable@@3VCDefStringTable@@A	the only PDB name, and the address list gives it: PDB egod	-	005dcf70 0122a780
+013caa28	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	the only PDB name, and the address list gives it: PDB egod	-	009a60d0
+013caa40	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	the only PDB name, and the address list gives it: PDB egod	-	00687fd0
+013cb508	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	the only PDB name, and the address list gives it: PDB egod	-	00b25950 00b25c00 00b2e6c0 00b6b0b0 00b76bc0 00b870a0 00b89140 00b898d0 00b89a20 00bad2e0 00bcb800 00f38930
+013cb530	?GFastArcCosTable@@3PAMA	the only PDB name, and the address list gives it: PDB egod	-	00b03ca0
+013d2838	?PActiveProcess@CASuspendableProcess@@1PAV1@A	the only PDB name, and the address list gives it: PDB egod	-	006e71b0 006e71f0 006e7410 006e7820 008902e0 00898c40 0089b5b0 00a44660 00cbf6dc
+013d2880	?GEnableSIMD@@3_NA	the only PDB name, and the address list gives it: PDB egod	-	00a9d480 00a9d750 00aa0fa0 00aa2110 00bb1f50
+013d28d4	?CurrentAlignment@CMemoryAllocatorBase@@1KA	the only PDB name, and the address list gives it: PDB egod	-	00a643b0 00a64560 00a64db0 00a651b0 00a651e0 00a65210 00a65260 00a652d0 00a65330 00a65410 00a65590 00a65690 00a65830 00a65930 00a65a50
+013d28d8	?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA	the only PDB name, and the address list gives it: PDB egod	-	00a643b0 00a64560 00a64db0 00a651b0 00a651e0 00a65210 00a65260 00a652d0 00a65330 00a65410 00a65590 00a65690 00a65830 00a65930 00a65a50
+013d2d48	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	the only PDB name, and the address list gives it: PDB egod	-	00a86e20 00a86ea0
+013d2e2c	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A	the only PDB name, and the address list gives it: PDB egod	-	0122ac30
+01436e18	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	the only PDB name, and the address list gives it: PDB egod	-	00b76bc0 00b87680 00b89a20 00bad2e0 00bb8090 00bcb800
+01436e20	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	the only PDB name, and the address list gives it: PDB egod	-	00b23d00 00b26360 00b33b50 00b4ac10 00b8fd40 00b8ff00 00bdd2f0
+01436e48	?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A	the only PDB name, and the address list gives it: PDB egod	-	00b23b90 00b52b30 00b990b0
+01436e84	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A	the only PDB name, and the address list gives it: PDB egod	-	00b4ac10 00bad2e0
+01436e98	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	the only PDB name, and the address list gives it: PDB egod	-	00bcb800
+01436ea8	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	the only PDB name, and the address list gives it: PDB egod	-	00b3b1a0 00b3b4a0 00b428e0 00bde860 00be3660 00be61b0 00beaa30 00bf8030 00bf84c0 00bfb210
+01436eac	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A	the only PDB name, and the address list gives it: PDB egod	-	00b239c0 00b23ce0 00b26360 00b3b4f0 00b3b7f0
+01437884	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56	the only PDB name, and the address list gives it: PDB egod	-	00b7c510
+0143b8e0	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A	the only PDB name, and the address list gives it: PDB egod	-	00b31d10 00b32660 00b812f0 00b9e950 00bafa00 00bb0970 00bcf040 00bd1f70 00bd2d90 00bd5c90 00bd7110 00bd71b0 00bf18b0 01224900
+0143bac4	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A	the only PDB name, and the address list gives it: PDB egod	-	00b84470
+0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	the only PDB name, and the address list gives it: PDB egod	-	00d6b240 00d701c0 00d7f880 00e0f4e0
+0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	the only PDB name, and the address list gives it: PDB egod	-	00d907b0 00d90b30 00d9e9e0 00ed76e0
+0143e920	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	the only PDB name, and the address list gives it: PDB egod	-	00cd3ef0
