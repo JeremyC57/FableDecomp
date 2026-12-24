@@ -1,0 +1,35 @@
+[step 0] 03:44:55 +3s
+[step 0b] 03:45:44 +52s
+[step 0e] 03:45:51 +59s
+header snapshot: 2 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 03:45:54 +62s
+include_gate: 2 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 5 file(s)
+placeholder_gate: 3 staged files, 0 new placeholder identifiers
+[step 1e] 03:46:12 +80s
+header policy: 2 staged sources / tests, 0 gained warnings, 1 notes (HDR_GATE.txt)
+[step 1b] 03:46:15 +83s
+oracle edits 0
+rows: 0; owners: 2
+[step 2] 03:46:15 +83s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 03:46:20 +88s
+strict headers: 2 rows, 2 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 2 owners, 0 the regrade refuses
+[step 3] 03:46:24 +92s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 1 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 746, now 746; widened or new 0
+respelt selves 1; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 03:46:26 +94s
+# residual binders: 0
+[step 8] 03:46:27 +95s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 03:47:26 +154s
+KIT_C_CMHOMES_1_PRECHECK_PASS
