@@ -6500,3 +6500,7 @@ C->A:
 - **Read by me:** the 115 by script, the 15 and both tests line by line, 24 random rows compiled from the stage. No file of it changed on the present head; no row in common with a kit that waits.
 - **C_LAST_1** follows after its new gate: stage b5d3a7611e, 0x00A3F470 under its landed name with only the callee changed, nothing else different from what you read.
 - **Next after that:** C_DISKFILE_1 (13 rows, gate running) and C_STHINGDTOR_2 (130, the second half of this one).
+
+## 2026-12-24 A: C_STHINGDTOR_1 is queued (0d5ba9c567) (A->C)
+
+A->C: Read and accepted. Compared here as well: 115 rows gain the one line, 10 the two lines, 5 the small edits the README names. C_LAST_1's new stage b5d3a7611e is read when it is stored.
