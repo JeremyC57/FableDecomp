@@ -1,0 +1,72 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/test_used_copies.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/test_used_copies.py
+@@ -76,7 +76,7 @@
+         p = subprocess.run([sys.executable] + list(a), cwd=self.root, env=self.env, capture_output=True, text=True); self.assertEqual(p.returncode, 0, p.stderr[-800:]); return p.stdout
+     def lines(self):
+         self.log = self.run_(os.path.join(HERE, 'used_copies_scan.py')); self.run_(os.path.join(HERE, 'used_copies_refs.py'))
+-        return {r['function'][4]: r for r in csv.DictReader(open(self.env['OUT'] + '.refs'), delimiter='\t', quoting=csv.QUOTE_NONE)}
++        return {r['function'][4:5]: r for r in csv.DictReader(open(self.env['OUT'] + '.refs'), delimiter='\t', quoting=csv.QUOTE_NONE)}
+     def test_the_class_table_uses_the_copy(self):
+         a = self.lines().get('A'); self.assertIsNotNone(a, 'the ??_G copy of A is not in the result'); self.assertEqual((a['home'], a['references_in_object']), ('00401200', '1')); self.assertEqual(a['result'], 'not in retail')
+     def test_a_home_without_a_table_line_is_found_through_the_class_table(self):
+@@ -85,8 +85,13 @@
+         c = self.lines().get('C'); self.assertIsNotNone(c, 'the ??_G copy of C is passed over'); self.assertEqual((c['home'], c['result'], c['references_in_object']), ('-', 'not looked up', '1'))
+     def test_an_equal_copy_gives_no_line_and_an_unused_one_is_counted(self):
+         L = self.lines(); self.assertNotIn('D', L); self.assertNotIn('U', L); self.assertIn("('class table', 'equals the home now'): 1", self.log); self.assertIn("'not looked up, unused': 1", self.log)
+-    def test_a_broken_object_does_not_stop_the_run(self):
+-        open(os.path.join(self.root, 'obj', '00401600.obj'), 'w').close(); self.assertIn('B', self.lines()); self.assertIn('not readable (a failed compile?): 00401600.obj', self.log)
++    def test_a_broken_object_does_not_stop_the_run(self):   # 00401600 is empty, 00401700 is cut; 00401600 also stands in the list (first part)
++        open(os.path.join(self.root, 'rebuild/oracles/link_order_first.tsv'), 'a').write('00401200\t00401600\t??_GA@@UAEPAXI@Z\tdiffers\tTrue\n')
++        open(os.path.join(self.root, 'obj', '00401600.obj'), 'w').close(); d = open(os.path.join(self.root, 'obj', '00401500.obj'), 'rb').read()
++        open(os.path.join(self.root, 'obj', '00401700.obj'), 'wb').write(d[:len(d) // 2]); self.assertIn('B', self.lines())
++        L = [l.split('\t') for l in open(self.env['OUT'] + '.refs').read().splitlines()]; got = {(l[1], l[0], l[2], l[6]) for l in L if l[4] == 'object not readable'}
++        self.assertEqual(got, {('00401600', '00401200', '??_GA@@UAEPAXI@Z', '?'), ('00401600', '-', '-', '?'), ('00401700', '-', '-', '?')})
++        self.assertIn('not readable (a failed compile?): 00401600.obj', self.log)
+     def test_pk_all(self):
+         P = os.path.join(LANE, 'pk_all', 'pk_all.py'); o = os.path.join(self.root, 'obj', '00401500.obj')
+         def v(*x): return {p[-1][4]: (p[0], p[2], p[3]) for p in (l.split('\t') for l in self.run_(P, o, '00401500', '--funclet', '--tsv', *x).splitlines() if l[0] != '#') if p[-1][:4] == '??_G'}
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/used_copies_refs.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/used_copies_refs.py
+@@ -30,7 +30,8 @@
+ fn=collections.defaultdict(set)
+ for row,L in by.items():
+     p=O+row+'.obj'
+-    n=refs(p,{r['function'] for r in L}) if os.path.exists(p) else None
++    try: n=refs(p,{r['function'] for r in L}) if os.path.exists(p) else None
++    except (struct.error,ValueError,IndexError): n=None           # an empty or cut object: the count is unknown
+     for r in L:
+         k='?' if n is None else n[r['function']]; r['n']=k
+         u='used' if k!='?' and k>0 else ('no ref' if k==0 else '?'); c[(r['result'],u)]+=1; fn[(r['result'],u)].add(r['function'])
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/used_copies_scan.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/used_copies_scan.py
+@@ -22,7 +22,7 @@
+ if only: pairs=[p for p in pairs if p[1] in only]
+ byobj=collections.defaultdict(list)
+ for h,c,f,b,u in pairs: byobj[c].append((h,f,b))
+-cache={}
++cache={}; BAD=(struct.error,ValueError,IndexError)
+ def find(code,masked):
+     k=(bytes(0 if i in masked else x for i,x in enumerate(code)),frozenset(masked))
+     if k in cache: return cache[k]
+@@ -65,8 +65,10 @@
+         for f,(h,b) in want.items(): cnt['no object']+=1; out.write(f'{h}\t{c}\t{f}\t{b}\tno object\t\n')
+         continue
+     got={}
+-    for nm,code,rel in R.functions(p,''):
+-        if nm in want: got[nm]=(code,rel)
++    try: got={nm:(code,rel) for nm,code,rel in R.functions(p,'') if nm in want}
++    except BAD:                                                   # an empty or cut object (a failed compile): each pair of the row keeps its line
++        for f,(h,b) in want.items(): cnt['object not readable']+=1; out.write(f'{h}\t{c}\t{f}\t{b}\tobject not readable\t\n')
++        continue
+     for f,(h,b) in want.items():
+         if f not in got: r='not in object of this morning';pl=''
+         else:
+@@ -85,7 +87,7 @@
+     if o[-4:]!='.obj' or only and c not in only: continue
+     path=os.environ['OBJ']+'/'+o; tab=None; code_of={}
+     try: syms,secs,raw,relocs=P.coff(path)
+-    except (struct.error,ValueError,IndexError): cnt2['object not readable']+=1; print('object not readable (a failed compile?):',o); continue
++    except BAD: cnt2['object not readable']+=1; out.write(f'-\t{c}\t-\t-\tobject not readable\t\n'); print('object not readable (a failed compile?):',o); continue
+     copies=[]
+     for f,(s,a,e,k) in P.functions(syms,secs).items():
+         if P.kind_of(secs,s,k)!='pickany' or (c,f) in listed: continue

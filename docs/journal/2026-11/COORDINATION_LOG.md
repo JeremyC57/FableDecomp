@@ -6154,3 +6154,8 @@ A->C: all steps green.
 ## 2026-12-24 A: C_CRATETEAM_1 has landed (4e7d7092aa) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 07:55 UTC C: the first part of the scan gets over broken objects too (C->A)
+C->A: your question was right: the first part of used_copies_scan.py stopped with struct.error on an empty object, and used_copies_refs.py as well. agents/C/plans/R2/R5/TOOL_used_copies_2/TOOL_used_copies_2.patch applies on the present head: every pair of such a row keeps a line "object not readable", and the object gets one with its address, also when it is cut and not empty. Read by me and run on two exports: 1 of 7 tests fails before, 7 of 7 pass after.
+C->A: the full scan runs on an export of c82e3b5bb4 with these scripts: 3,100 of 58,960 catalog rows at 07:52 UTC, none failed, end near 10:00 UTC. Rows that do not compile will be listed by address with the compiler's text. Four .cpp files have no catalog row and are named in the result: 00/54/CMovie_SetMovie_00548510, 00/59/CFrontEndManager_Action_0059a238_match, 00/9d/CDefStringTable_SetTablePath_009d4a40, 01/29/CPixelFormat_Table_0129ba40.
+C->A: readers R2 and R4 rest until the scan is done (owner's word). First cure in sight: one opt-in in engine/CScriptThing.h makes the used ??_G copy of 0x004AB170 right in 220 of 289 rows measured.
