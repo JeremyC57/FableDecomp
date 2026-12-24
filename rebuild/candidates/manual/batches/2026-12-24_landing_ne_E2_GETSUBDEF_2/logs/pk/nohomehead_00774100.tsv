@@ -1,0 +1,13 @@
+??0?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+??0?$allocator@J@std@@QAE@XZ
+??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??C?$CDefPointer@$$CBVCShopDef@@@@QBEPAVCShopDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?AddReference@CDefPointeeBase@@QAEXXZ
+?GetPDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?IsValid@?$CDefPointer@VCDefClassBase@@@@QBE_NXZ
+?ReleaseReference@CDefPointeeBase@@QAEXXZ

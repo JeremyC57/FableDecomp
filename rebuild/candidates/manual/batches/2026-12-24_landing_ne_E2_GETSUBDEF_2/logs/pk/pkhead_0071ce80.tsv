@@ -1,0 +1,18 @@
+# leaf ?GetTattooNames@CTCHeroMorph@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+NEQ	NEQ	004d998f	b,c	pickany	17	24	n	n	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+NEQ	NEQ	005bade1	a,b	strong	25	162	y	y	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CTextEntry@NGameText@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCThingBaseDefPointer@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CTattooVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACTattooVector@@QBEABUCThingBaseDefPointer@@K@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NEQ	NEQ	00412330	a,a2,b	pickany	24	280	y	y	?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
+EQ	EQ	004128a0	b	pickany	59	59	n	n	?push_back@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXABVCWideString@@@Z

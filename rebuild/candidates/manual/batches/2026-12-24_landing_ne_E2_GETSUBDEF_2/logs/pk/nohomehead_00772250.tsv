@@ -1,0 +1,12 @@
+??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+??C?$CDefPointer@$$CBVCShopDef@@@@QBEPBVCShopDef@@XZ
+?DecRef@CDefPointeeBase@@QAEXXZ
+?GetRefCount@CDefPointeeBase@@QBEJXZ
+?ReleaseReference@CDefPointeeBase@@QAEXXZ
+?ReleaseTemporary@CDefPointeeBase@@QAEXXZ

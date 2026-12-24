@@ -45,6 +45,22 @@ public:
 #else
     unsigned char _after_greet[0x50-0x34];
 #endif
+#elif defined(FABLE_RETAIL_CHEROTITLEDEF_MEMBERS)
+    // Opt-in (ED2, 2026-12-23, row 0x006D7960 CTCHeroExperience::GetFullHeroTitle): the Ego_r.pdb members (struct_layouts_egor.tsv), as in
+    // the generated branch below. Same size.
+    unsigned char _before_title[0x28-0x25];
+    unsigned char Title[4];                                  // +0x28 EHeroTitle
+    long HeroTitleGuiTag;                                    // +0x2c
+    long HeroTitleGreetToHeroTag;                            // +0x30
+    long HeroTitleCommentAtHeroTag;                          // +0x34
+    long HeroTitleCommentToSelfTag;                          // +0x38
+    long RequiredRenownLevel;                                // +0x3c
+    long RequiredStrengthExpLevel;                           // +0x40
+    long RequiredSkillExpLevel;                              // +0x44
+    long RequiredWillExpLevel;                               // +0x48
+    bool IsBuyable;                                          // +0x4c
+    bool IsAutomatic;                                        // +0x4d
+    unsigned char _pad_0x4e[2];
 #else
     unsigned char _members[0x2b];                            // +0x25 .. +0x4f (Ego_r.pdb members, not modelled)
 #endif

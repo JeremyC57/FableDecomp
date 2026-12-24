@@ -11,110 +11,53 @@
 // Globals: CTCInventoryItem's static def cache -- 0x013B8BC8 the cached def index, 0x013B8C14 the cached thing def,
 //   0x013B8C18 the cached inventory-item def (descriptive member names, as the landed ClearCachedDefs binds them; data
 //   symbols are not in the PDB name sets).
-// Shape: the two out-pointer locals share the one `push ecx` frame word: the GetDef / GetSubDef stand-in bodies below
-//   (same TU, noinline, real names) only fill their out slot, so VC keeps the thing def in edi once read and reuses the
-//   word for the sub-def. The cache stores are the CDefPointer assignment (null-safe release, then add-ref).
-class CIVCountedPointeeBase {
-public:
-    virtual ~CIVCountedPointeeBase();
-    virtual void Delete() const;                            // slot 1
-    mutable unsigned long IVRefCount;                       // +0x04
-    void AddRef() const { ++IVRefCount; }
-    long GetRefCount() const { return (long)IVRefCount; }
-    long Release() const
-    {
-        long result = (long)--IVRefCount;
-        if (result == 0)
-            Delete();
-        return result;
-    }
-};
-class CResourceList;
-class CResource : public CIVCountedPointeeBase {
-public:
-    CResourceList* ResourceList;
-    CResource*     PrevResource;
-    CResource*     NextResource;
-    unsigned long  ResourceSize;
-    unsigned long  LastUsedFrame;
-    virtual ~CResource();
-};
-class CDefPointeeBase : public CResource {
-public:
-};
-enum ENullDef { NULL_DEF = 0 };
-template <class T> class CDefPointer {
-public:
-    CDefPointeeBase* Object;
-    CDefPointer(ENullDef = NULL_DEF) : Object(0) { }
-    ~CDefPointer() { Release(); }
-    void Release()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                Object->AddRef();
-        }
-        return *this;
-    }
-    T* operator->() const { return (T*)Object; }
-};
-class CDefClassBase : public CDefPointeeBase {
-public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005BADE1 for CInventoryItemDef
-};
-class CThingBaseDef : public CDefClassBase { };
-class CInventoryItemDef : public CDefClassBase { };
-class CDefinitionManager {
-public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C for CThingBaseDef
-};
-class CGameDefinitionManager : public CDefinitionManager {
-public:
-    static CGameDefinitionManager& __fastcall Get();        // 0x0044C6B0
-};
-// Same-TU stand-ins for the two retail template COMDATs (0x0042AF3C, 0x005BADE1): they only fill the out slot, which
-// lets VC see that the out-pointer locals are not captured (layout-only bodies; the retail ones are linked).
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    out->Object = (CDefPointeeBase*)(this + index);
-    return out->Object != 0;
-}
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    out->Object = (CDefPointeeBase*)this;
-    return out->Object != 0;
-}
-#pragma auto_inline(on)
-
-class CTCInventoryItem {
-private:
-    static bool __fastcall CacheDef(long defIndex);
-public:
-    static long                                  s_CachedDefIndex;      // 0x013B8BC8
-    static CDefPointer<const CThingBaseDef>      s_CachedThingDef;      // 0x013B8C14
-    static CDefPointer<const CInventoryItemDef>  s_CachedItemDef;       // 0x013B8C18
-};
+// Shape: the two out-pointer locals share the one `push ecx` frame word: the shared GetDef / GetSubDef bodies are visible and stay out of
+//   line, so VC keeps the thing def in edi once read and reuses the word for the sub-def. The cache stores are the CDefPointer assignment
+//   (null-safe release, then add-ref) with the pointee releasing itself (RELEASE_SELFDELETING_POINTEE).
+// ED2 2026-12-23: on the shared headers (was: local stand-in classes and stand-in template bodies).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CLOTHING_DEFS
+#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CInventoryItemDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CTCInventoryItem.h"
 
 bool __fastcall CTCInventoryItem::CacheDef(long defIndex)
 {
-    if (defIndex > 0 && defIndex == s_CachedDefIndex)
+    if (defIndex > 0 && defIndex == MostRecentDefIndexCached)
         return true;
     CDefPointer<const CThingBaseDef> thingDef;
     if (CGameDefinitionManager::Get().GetDef(defIndex, &thingDef)) {
         CDefPointer<const CInventoryItemDef> itemDef;
         if (thingDef->GetSubDef(&itemDef)) {
-            s_CachedDefIndex = defIndex;
-            s_CachedThingDef = thingDef;
+            MostRecentDefIndexCached = defIndex;
+            MostRecentThingDef = thingDef;
             s_CachedItemDef = itemDef;
             return true;
         }

@@ -8,10 +8,16 @@
 //   0x0059C447, RefreshBuyDescriptionsPC 0x005AE9DE, RefreshEntriesAmountsAndAvailabilitiesPC 0x0059FAFE) and PC strings
 //   ("PC_MENU_ENTRY_TRADE_SELL", "PC_TRADING_SELL_TEXT", "PC_LIST_BUY_ACTIONS", "PC_UI_INACTIVE_FRAME", "PC_GOLD_AMOUNT_TRADE_SCREEN");
 //   its only caller is 0x0041F5E5.
-// Shape: the landed BuyItem 0x005AF64E source (same TU, same opt-ins and same-TU GetDef / GetSubDef<CHeroTitleDef> bodies); the gold
+// Shape: the landed BuyItem 0x005AF64E source (same TU; GetDef / GetSubDef<CHeroTitleDef> are the shared bodies, out of line); the gold
 //   readouts are every PC_GOLD_AMOUNT_TRADE_SCREEN child of the open trade menu (FindAllChildren into a local list<CComponent*>).
 // Callees: as 0x005AF64E, plus the PC ones named above, CComponent::FindAllChildren (slot 5, +0x14), list<CComponent*> ctor
 //   0x0042ABAF / dtor 0x0042ABCA.
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
+#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // GetDef<T>(long, ...) from the shared header (PLAN3 S2_TBD1; was a same-TU copy of the template)
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
@@ -86,6 +92,7 @@
 #include "engine/NUISystem_CText.h"
 #include "engine/NUISystem_enums.h"
 #include "engine/CCountedPointer.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 #pragma optimize("s", on)   // the TU's optimize pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
 using namespace NUISystem;
 using NGameText::CDataBank;
@@ -98,18 +105,6 @@ CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x0
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
 
-#pragma auto_inline(off)
-template <> bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CHeroTitleDef"));
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
 
 void CTCInventoryTrade::BuyItemPC(CComponent* entry, long count)
 {

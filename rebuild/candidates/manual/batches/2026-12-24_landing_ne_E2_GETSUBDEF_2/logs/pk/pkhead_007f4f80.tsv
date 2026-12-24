@@ -1,0 +1,3 @@
+# leaf ?GetBuyersPhrase@CTCStockItem@@QAEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+NEQ	NEQ	0059350c	a,b	pickany	11	162	y	y	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z

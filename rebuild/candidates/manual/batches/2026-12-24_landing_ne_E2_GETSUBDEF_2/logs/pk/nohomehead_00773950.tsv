@@ -1,0 +1,12 @@
+??$GetTC@VCTCVillageMember@@@CThing@@QAEPAVCTCVillageMember@@J@Z
+??0?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+??B?$CDefPointer@VCDefClassBase@@@@QBE_NXZ
+??C?$CDefPointer@$$CBVCShopDef@@@@QBEPAVCShopDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?GetDef@CTCShop@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?HasTC@CThing@@QBE_NJ@Z
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?ReleaseReference@CDefPointeeBase@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

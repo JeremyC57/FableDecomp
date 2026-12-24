@@ -1,0 +1,13 @@
+0059350c no-home debt copy changed: ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+0059350c no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCStockItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005bd82e no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+005d94b0 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+00646dbd no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+006bffd0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+006d7960 no-home debt copy changed: ??1?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ
+0071ce80 no-home debt copy changed: ??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+00772250 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00772250 no-home debt copy changed: ??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+00773e10 no-home debt copy changed: ??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+007744a0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+008a1360 no-home debt copy changed: ??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ

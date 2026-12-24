@@ -3,6 +3,8 @@
 // Flags: none
 // Leaf: ?Update@CAIStateGroup_SetupWares@@UAEXXZ
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
@@ -63,24 +65,6 @@
 
 // Native external GetSubDef<CStockItemDef>,0059350C..005935AE,162 bytes: size optimization and frame pointer.
 // This real specialization retains the shared template's complete original behavior.
-#ifdef _MSC_VER
-#pragma optimize("s",on)
-#pragma optimize("y",off)
-#endif
-template<> bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* def)const
-{
-    const CSubDefInfo* psub_def_info=GetPSubDefInfo(CStockItemDef::StatGetTypeName());
-    if(psub_def_info){
-        CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
-        def->SetDynamicCast(pbase);
-        return true;
-    }
-    return false;
-}
-#ifdef _MSC_VER
-#pragma optimize("",on)
-#endif
-
 void CAIStateGroup_SetupWares::Update()
 {
     CTCShop* tc_shop;

@@ -1,0 +1,4 @@
+?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	009812c0
+?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ	007f4f40
+?s_CachedDefIndex@CTCInventoryItem@@2JA	013b8bc8
+?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	013b8c14

@@ -331,4 +331,58 @@ bool CDefClassBase::GetSubDef<CTrapDef>(CDefPointer<const CTrapDef>* def)const {
 #pragma optimize("", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
+// Opt-in (ED2, 2026-12-23, row 0x00772250): the CDEFCLASSBASE_RELEASE_SIZE_BODY device of engine/CDefPointer.h for T = const CInventoryItemDef
+// (kept here: only a TU that names GetSubDef<CInventoryItemDef> needs it). Fidelity: scaffolding, not retail. The homes 0x004D69BC / 0x004D998F
+// are size-mode copies. Same conditions: no optimize pragma before this include, before the TU's first use.
+class CInventoryItemDef;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> FABLE_DEFPTR_INLINE void CDefPointer<const CInventoryItemDef>::Release()
+{
+#ifdef FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE   // the same two texts as the template's own Release (row 0x005D94B0)
+    if (Object) {
+        Object->Release();
+        Object = 0;
+    }
+#else
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+#endif
+}
+template<> FABLE_DEFPTR_INLINE CDefPointer<const CInventoryItemDef>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
+#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
+// Opt-in (ED2, 2026-12-23): the CInventoryItemDef twin of the NF357 CWeaponDef block above, same device, same conditions and same ordering rule;
+// needs FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE (the inline StatGetTypeName). Fidelity: scaffolding, not retail. Home 0x005BADE1 (162 B;
+// optimize("s", on)). The body is the template body above with T = CInventoryItemDef, token for token.
+#include "engine/CInventoryItemDef.h"
+#if defined(_MSC_VER)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* def)const {
+ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CInventoryItemDef::StatGetTypeName());
+ if(psub_def_info){
+  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+  def->SetDynamicCast(pbase);
+  return true;
+ }
+ return false;
+}
+#if defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
+#endif
 #endif

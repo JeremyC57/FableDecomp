@@ -1,0 +1,8 @@
+stand-in 005af64e -> 005b1a8d ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 005af64e -> 005b1a43 ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISyste | home self ?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUI
+stand-in 00773e10 -> 00773c00 ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z | home self ?SetStockState@CTCShop@@QAEXJ@Z
+stand-in 00927f30 -> 00773c00 ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z | home self ?SetStockState@CTCShop@@QAEXJ@Z
+stand-in 00927f30 -> 00773c00 ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z | home self ?SetStockState@CTCShop@@QAEXJ@Z
+stand-in 00927f30 -> 00773c00 ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z | home self ?SetStockState@CTCShop@@QAEXJ@Z
+stand-in 0094bb20 -> 009812c0 ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionRet | home self ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionRet
+CALLTARGETS E2_GETSUBDEF_2: 655 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	007f4f40	standin	->	agree_pdb	1	?GetSellersBanter@CTCStockItem@@QAEKXZ
+MOVE	013b8bc8	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,6 @@
+00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00485ff3	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+0050f8f0	??1?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+005130a0	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+00514160	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z

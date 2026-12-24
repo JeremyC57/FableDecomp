@@ -287,6 +287,11 @@ public:
     // the hero's TCI_HERO_EXPERIENCE component). Declaration only.
     void OnRegionLoad();                                                 // 0x006D7570
 #endif // FABLE_RETAIL_CTCHEROEXPERIENCE_ONREGIONLOAD
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_GETFULLHEROTITLE
+public:
+    // Opt-in (ED2, 2026-12-23): declaration only, no layout change; Ego_r.pdb ?GetFullHeroTitle@CTCHeroExperience@@QBE?AVCWideString@@XZ.
+    CWideString GetFullHeroTitle() const;                                // 0x006D7960
+#endif
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FRACTIONCOMPLETE
 public:
     // Opt-in (w23 e15, row 0x006D63F0): Ego_r.pdb 0x00587B20 / FableWin.pdb 0x01EEE540

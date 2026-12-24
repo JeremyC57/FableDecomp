@@ -25,74 +25,50 @@ template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? 
 
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CShopItem { public:                              // 28 bytes
-    float Quantity;                             // +0x00
-    float PriceMultiplier;                      // +0x04
-    float MaxStock;                             // +0x08
-    long  RestockPeriod;                        // +0x0c
-    float RestockPeriodRandomness;              // +0x10
-    float SalesPerDay;                          // +0x14
-    float SalesPerDayRandomness;                // +0x18
-};
-class CDefPointeeBase { public:
-    virtual void Destroy();                     // slot 0
-    virtual void Delete();                      // slot 1 (+0x04)
-    long m_refCount;                            // +0x04
-    void ReleaseReference() { if (--m_refCount == 0) Delete(); }
-};
-template <class T> class CDefPointer { public:
-    CDefPointeeBase* Object;                    // the pointee as its non-const base (engine/CDefPointer.h)
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) Object->ReleaseReference(); }
-    T* operator->() const { return static_cast<T*>(Object); }
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005130A0 GetSubDef<CShopDef> (pushes "CShopDef")
-};
-class CThingBaseDef : public CDefClassBase { public: };
-class CShopItemDef : public CDefClassBase { public:   // 0x48-byte stock record (Ego_r.pdb CShopItemDef)
-    unsigned char _pad08[0x28 - 0x08];
-    long          Type;                         // +0x28 (item def index or inventory category)
-    CShopItem     Item;                         // +0x2c
-};
-struct CShopItemDefVector {                     // STLport vector<CShopItemDef> (12 bytes)
-    CShopItemDef* _M_start;
-    CShopItemDef* _M_finish;
-    CShopItemDef* _M_end_of_storage;
-};
-class CShopDef : public CDefClassBase { public:
-    unsigned char      _pad08[0x40 - 0x08];
-    CShopItemDefVector DefaultStock;            // +0x40
-    void Test() const;                          // 0x007773A0 (FableWin.pdb ?Test@CShopDef@@QBEXXZ; catalog CShopDef::Test)
-};
-void* FindDef_CDefClassBase_GetSubDef_1();      // stand-in callee of the stand-in body below
-// Stand-in bodies (the real ones are out of line in retail): they write the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed GetName 0x00772610 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_1();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef>
-};
-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
-void* FindDef_CDefinitionManager_GetDef_0();    // stand-in callee of the stand-in body below
-#pragma auto_inline(off)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CSHOPITEMDEF
+#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CShopItem.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CShopItemDef.h"
+#include "engine/CShopDef.h"
+
+// GetDef<CThingBaseDef> 0x0042AF3C: the shared template's text (engine/CDefinitionManager.h) as a strong definition, as this row had one;
+// other landed rows still define the symbol strongly.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
 {
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
 }
-#pragma auto_inline(on)
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 class CThing { public:
     unsigned char  _pad00[0x8c];
@@ -148,7 +124,7 @@ CTCShop::CTCShop(CThing& thing)
     CDefPointer<const CShopDef> shopDef;
     if (thingDef->GetSubDef(&shopDef)) {
         shopDef->Test();
-        for (const CShopItemDef* it = shopDef->DefaultStock._M_start; it != shopDef->DefaultStock._M_finish; ++it) {
+        for (std::vector<CShopItemDef>::const_iterator it = shopDef->DefaultStock.begin(); it != shopDef->DefaultStock.end(); ++it) {
             CShopItem& item = Stock[it->Type];
             item = it->Item;
             item.Quantity = Max(item.Quantity, item.MaxStock);

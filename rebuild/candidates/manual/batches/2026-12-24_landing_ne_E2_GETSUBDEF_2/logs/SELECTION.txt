@@ -1,0 +1,5 @@
+SELECTION_CHANGE 005130a0 NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+SELECTION_CHANGE 0059350c NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+SELECTION_CHANGE 005b1e5a NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+SELECTION_CHANGE 005bade1 NODUPLICATES -> ANY NOT STATED (template) ??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+SELECTION_CHANGE summary: 26 rows measured, 22 unchanged, 4 changed, 0 not measured

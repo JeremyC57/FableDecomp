@@ -1,0 +1,6 @@
+# leaf ?ClearCachedDefs@CTCInventoryItem@@SIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	004d69bc	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Reset@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXPBVCInventoryItemDef@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+EQ	EQ	005d9e50	b,c	pickany	45	45	n	n	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z

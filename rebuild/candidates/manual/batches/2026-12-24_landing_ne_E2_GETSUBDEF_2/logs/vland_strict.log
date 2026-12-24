@@ -1,0 +1,12 @@
+addr       parity           behav  name
+005b4eba   WARN RELOC_NAME: ??0?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@1@@Z -> 005bab9d labelled 'DoublyLinkedList_InitializeEmpty_12Bytes'
+005b4eba   RELOCATION_MATCH PASS   CalculateArmorValues
+
+WINS: 1
+  005b4eba RELOCATION_MATCH CTCInventoryClothing::?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+addr       parity           behav  name
+00927f30   WARN RELOC_NAME: ??1CCreatureAction_ShopkeeperPutAway@@UAE@XZ -> 00927dd0 labelled '_global::Dtor_CCreatureActionBaseBase_00927dd0'
+00927f30   RELOCATION_MATCH PASS   Update
+
+WINS: 1
+  00927f30 RELOCATION_MATCH CAIStateGroup_SetupWares::?Update@CAIStateGroup_SetupWares@@UAEXXZ

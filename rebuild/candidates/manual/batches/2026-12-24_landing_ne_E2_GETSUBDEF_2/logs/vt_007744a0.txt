@@ -1,0 +1,13 @@
+007744a0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 1
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+007744a0.obj ??_7CTCShop@@6B@ retail 0126a94c slots 28 BAD notes 1
+  0 BAD 007783d0 ??_ECTCShop@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (48; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00775c60 ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z want ?OnSerialise@CTCShop@@UAEXAAVCPersistContext@@_N@Z
+  4 BAD 007720c0 ?OnCreate@CTCBase@@UAEXXZ want ?Clear@CTCShop@@QAEXXZ
+  6 BAD 00775b20 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCShop@@UAEXXZ
+  8 BAD 007783b0 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCShop@@UBE_NXZ
+  9 BAD 00775b40 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCShop@@UAEXXZ
+  21 BAD 00778380 __purecall want ?GetInterfaceType@CTCShop@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 00778390 __purecall want ?GetClassTypeName@CTCShop@@UBE?AVCCharString@@XZ
+  23 BAD 007783c0 ?IsComponentSerialisable@CTCBase@@UBE_NXZ want ?IsComponentSerialisable@CTCShop@@UBE_NXZ
+GATE2 BAD

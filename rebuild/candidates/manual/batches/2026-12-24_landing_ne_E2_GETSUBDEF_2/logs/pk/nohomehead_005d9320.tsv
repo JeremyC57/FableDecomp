@@ -1,0 +1,5 @@
+?Clear@?$CDefPointer@$$CBUCThingDef@@@@QAEXXZ
+?Clear@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+?DecRef@CDefPointeeBase@@QBEXXZ
+?GetRefCount@CDefPointeeBase@@QBEJXZ
+?Release@CDefPointeeBase@@QBEXXZ

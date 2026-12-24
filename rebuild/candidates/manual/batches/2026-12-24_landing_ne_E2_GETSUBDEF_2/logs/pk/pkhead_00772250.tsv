@@ -1,0 +1,18 @@
+# leaf ?FindDefaultStockItem@CTCShop@@QBEPBVCShopItem@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseReference@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?DecRef@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CDefPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseTemporary@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+NEQ	NEQ	0059350c	a,b	strong	25	162	y	y	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+NEQ	NEQ	005bade1	a,b	strong	25	162	y	y	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+NEQ	NEQ	005130a0	a,b	strong	25	182	y	y	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+NEQ	NEQ	004d998f	b,c	pickany	17	24	n	n	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+NEQ	NEQ	0050f8f0	b,c	pickany	17	27	n	n	??1?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCShopDef@@@@QBEPBVCShopDef@@XZ

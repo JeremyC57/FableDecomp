@@ -1,0 +1,4 @@
+# leaf ?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ  source_a=yes  
+NEQ	NEQ	0059350c	a,b	strong	25	162	y	y	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThing@CTCStockItem_Methods@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ

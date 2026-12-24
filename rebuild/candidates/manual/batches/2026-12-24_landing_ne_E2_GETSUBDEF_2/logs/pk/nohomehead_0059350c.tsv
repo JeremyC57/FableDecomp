@@ -1,0 +1,10 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCStockItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCStockItemDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCStockItemDef@@@@QAEXXZ
+?StatGetTypeName@CStockItemDef@@SI?AVCCharString@@XZ

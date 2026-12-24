@@ -87,6 +87,8 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CHEROTITLEDEF
+#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
 #define FABLE_RETAIL_CHAIRCARDDEF
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #include "engine/ETCInterfaceType.h"
@@ -135,8 +137,12 @@ namespace { extern CCharString CATEGORY_CHILD_SELL_LIST_STRING; }               
 // Same-TU bodies of the callees retail emits in this TU and calls out of line (CTCInventoryTrade.cpp): with them visible VC7.1 knows
 // the def handles' addresses do not escape (their scope-end releases are the fused `dec [ecx+4] ; jne` with the null store dropped)
 // and that GetMenuBranchFromDefIndex's out-parameter is only written inside the call, so `type`'s frame word is reused after the
-// switch (the symbol temporaries). Logic: engine/CDefinitionManager.h's GetDef, the landed GetSubDef<T> rows, the landed
+// switch (the symbol temporaries). Logic: engine/CDefinitionManager.h's GetDef, the shared GetSubDef<T> body, the landed
 // GetMenuBranchFromDefIndex 0x0059B79A. Not inlined under /Os; only the row is graded.
+// GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's two settings follow again.
+#include "engine/CDefClassBase_GetSubDef.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #pragma auto_inline(off)
 template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
 {
@@ -147,16 +153,6 @@ template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const
         return false;
     out->SetDynamicCast(def);
     return true;
-}
-template <> bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
-{
-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CHeroTitleDef"));
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
 }
 CComponent* CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CComponent* menu, EItem_Menu_Type& type)
 {

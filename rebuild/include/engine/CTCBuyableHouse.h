@@ -112,6 +112,11 @@ private:
 #else
     unsigned char _pad_0x13[0x4c - 0x13];                    // +0x13 DaySomeoneWillMoveIn .. IsResidential (opaque)
 #endif
+#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETVALUEOFTROPHIES
+    // Opt-in (ED2, 2026-12-23): Ego_r.pdb ?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ, out of line. Declaration only.
+public:
+    long GetValueOfTrophies() const;                                     // 0x006BFFD0
+#endif
 #ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_COLLECTABLERENT
     // Opt-in (row 0x004A0370): Ego_r.pdb / FableWin.pdb ?GetCurrentCollectableRentValue@CTCBuyableHouse@@QBEJXZ and
     // ?GetMaxCollectableRentValue@CTCBuyableHouse@@QBEJXZ, out of line. Declarations only.

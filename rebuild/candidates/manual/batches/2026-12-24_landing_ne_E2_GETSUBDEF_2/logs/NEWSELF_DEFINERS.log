@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 16975 landed candidate objects
+orphan check: preprocessor cache 17269 hits, 565 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 16938 hits (859 of them thin rows read from their unit), 37 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z: 9 landed objects define or reference it, 9 not cleared
+  ??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z: 20 landed objects define or reference it, 20 not cleared
+  ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z: 55 landed objects define or reference it, 55 not cleared
+  ?GetSellersBanter@CTCStockItem@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared

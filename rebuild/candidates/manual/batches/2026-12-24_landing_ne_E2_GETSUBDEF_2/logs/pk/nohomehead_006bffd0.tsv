@@ -1,0 +1,12 @@
+??$GetInterface@UCTCThingList_0x21@@@CThing@@QBE_NPAPAUCTCThingList_0x21@@J@Z
+??$GetInterface@VCTCWallMount@@@CThing@@QBE_NPAPAVCTCWallMount@@J@Z
+??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCStockItemDef@@@@QBEPAVCStockItemDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

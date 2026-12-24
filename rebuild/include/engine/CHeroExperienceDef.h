@@ -40,6 +40,13 @@ class CHeroExperienceDef:public CSubDefClassBase {public:
  unsigned char ComboMultiplierIncrease[12],ComboMultiplierLock[12],ComboMultiplierLost[12],ComboMultiplierRunningHitsIncrease[12];
  std::map<EDamageAttribute,CHeroStatIncreaseData> StatIncreasePerHitType;
  unsigned char AttackHistoryCombos[12];
+#elif defined(FABLE_RETAIL_CHEROEXPERIENCEDEF_LEVELTITLES)
+ // Opt-in (ED2, 2026-12-23, row 0x006D7960 CTCHeroExperience::GetFullHeroTitle): the three leading std::vector<long> of the TRANSFER
+ // variant (Ego_r.pdb); the rest as in the default. Same size. Needs stlport/fable_containers.h.
+ std::vector<long> ExperienceLevelThresholds,HeroLevelTitles,FallbackMultipliers;
+ unsigned char SoundIntensityThresholds[12],ComboMultiplierMap[12];
+ float ExperienceMultiplierParamPerUnitComboMultiplier,ExperienceMultiplierRegionChangeMultiplier;
+ unsigned char ComboMultiplierIncrease[12],ComboMultiplierLock[12],ComboMultiplierLost[12],ComboMultiplierRunningHitsIncrease[12],StatIncreasePerHitType[12],AttackHistoryCombos[12];
 #else
  unsigned char ExperienceLevelThresholds[12],HeroLevelTitles[12],FallbackMultipliers[12];
  unsigned char SoundIntensityThresholds[12],ComboMultiplierMap[12];

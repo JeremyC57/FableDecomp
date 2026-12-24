@@ -1,0 +1,14 @@
+??$GetTC@UCTCStealable@@@CThing@@QBEPBUCTCStealable@@J@Z
+??0?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ
+??B?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??C?$CDefPointer@$$CBVCShopDef@@@@QBEPAVCShopDef@@XZ
+??C?$CDefPointer@$$CBVCStockItemDef@@@@QBEPAVCStockItemDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?Release@CDefBase@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

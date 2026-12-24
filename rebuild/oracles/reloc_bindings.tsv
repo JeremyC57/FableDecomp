@@ -6335,7 +6335,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	0040f0a0	0059a238
 ?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z	005cc9ad	005cd6b7
 ?push_back@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z	005d86b2	005cd6b7
-?s_CachedDefIndex@CTCInventoryItem@@2JA	013b8bc8	005d9320
 ?GetRHSetFromOrientation@CTCInventoryItem@@CI?AVCRightHandedSet@@W4EInventoryObjectOrientation@@@Z	005d8ef0	005d9730
 ?LowerBound@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QBEPBU?$pair@KVCAnimationEntry@@@std@@ABK@Z	005df960	005dc020
 ?FindFirstAnimWithName@CAnimationSet@@QBEPBU?$pair@KVCAnimationEntry@@@std@@ABVCCharString@@@Z	005dc020	005dc290
@@ -10045,7 +10044,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetThingAsActiveWeapon@CTCInventoryWeapons@@QAEXJPAVCComponent@NUISystem@@@Z	005cb2b0	005cb742
 ?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z	004c7820	005d8d50
 ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	005d9320
-?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	013b8c14	005d9320
 ?Write2DVector@CDataOutputStream@@QAEXABVC2DVector@@@Z	00993f90	005db3d0
 ?ReadC2DVector@CMemoryDataInputStream@@QAE?AVC2DVector@@XZ	00995030	005dbda0
 ?TransferBinaryOut@CAnimationEntry@@QBEXAAVCDataOutputStream@@@Z	005db630	005dc070
@@ -29761,7 +29759,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?CheckForOtherGuardsNewWarning@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ	00939d70	0093a080
 ?IsAnotherGuardAdmonishingPlayer@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ	00939d00	0093a080
 ?RemoveMessageEventsAdded@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAEXXZ	00939dd0	0093a080
-?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	009812c0	0094bb20
 ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z	00843a80	009574d0
 ?AlertAlliesInVicinity@CAIStateGroup_MeleeCombatNearby@@AAE_NXZ	0096eb40	0096ee90
 ?AttackEnemy@CAIStateGroup_MeleeCombatNearby@@AAEXXZ	0096ea50	0096ee90
@@ -47298,3 +47295,5 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?clear@?$_List_base@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEXXZ	00882c40	00883360
 ?SetIsAvailableForResidency@CThingBuilding@@QAEX_N@Z	0082e090	008a1cc0
 ?_M_fill_insert@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAEXPAVCHeightMapCell@@IABV3@@Z	008f6c90	008f6e30
+?MostRecentDefIndexCached@CTCInventoryItem@@0JA	013b8bc8	005d9320
+?GetSellersBanter@CTCStockItem@@QAEKXZ	007f4f40	007f4f40

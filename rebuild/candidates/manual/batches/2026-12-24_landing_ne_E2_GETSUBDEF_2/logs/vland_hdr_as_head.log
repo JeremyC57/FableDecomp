@@ -1,0 +1,68 @@
+addr       parity           behav  name
+005130a0   RELOCATION_MATCH PASS   GetSubDef<CShopDef>
+005b0aac   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005b0aac   RELOCATION_MATCH PASS   BuyItemPC
+005bd82e   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bd82e   RELOCATION_MATCH PASS   GetInventoryItemDef
+005d94b0   RELOCATION_MATCH PASS   CacheDef
+006d7960   RELOCATION_MATCH PASS   GetFullHeroTitle
+00773950   RELOCATION_MATCH PASS   IsOpeningHours
+007744a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+007744a0   RELOCATION_MATCH PASS   CTCShop
+007f4f80   RELOCATION_MATCH PASS   GetBuyersPhrase
+
+WINS: 8
+  005130a0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+  005b0aac RELOCATION_MATCH CTCInventoryTrade::?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  005bd82e RELOCATION_MATCH CItem::?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ
+  005d94b0 RELOCATION_MATCH CTCInventoryItem::?CacheDef@CTCInventoryItem@@CI_NJ@Z
+  006d7960 RELOCATION_MATCH CTCHeroExperience::?GetFullHeroTitle@CTCHeroExperience@@QBE?AVCWideString@@XZ
+  00773950 RELOCATION_MATCH CTCShop::?IsOpeningHours@CTCShop@@QBE_NXZ
+  007744a0 RELOCATION_MATCH CTCShop::??0CTCShop@@QAE@AAVCThing@@@Z
+  007f4f80 RELOCATION_MATCH CTCStockItem::?GetBuyersPhrase@CTCStockItem@@QAEKXZ
+addr       parity           behav  name
+0059350c   RELOCATION_MATCH PASS   GetSubDef<CStockItemDef>
+005b1e5a   RELOCATION_MATCH PASS   GetSubDef<CHeroTitleDef>
+005bf654   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+005bf654   RELOCATION_MATCH PASS   AddItemToInventory
+00646dbd   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+00646dbd   WARN SHARED_HEADER_AVAILABLE CAutoPickupBar (engine/NPlayerGui_CAutoPickupBar.h)
+00646dbd   RELOCATION_MATCH PASS   DrawStatBarOnLeft
+0071ce80   RELOCATION_MATCH PASS   GetTattooNames
+00773e10   RELOCATION_MATCH PASS   RemoveStockItemsFromShop
+007f4e80   RELOCATION_MATCH PASS   OnCreate
+008a1360   RELOCATION_MATCH PASS   GetStealDuration
+
+WINS: 8
+  0059350c RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+  005b1e5a RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+  005bf654 RELOCATION_MATCH NInventory::CTCInventoryBase::?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z
+  00646dbd RELOCATION_MATCH NPlayerGui::CAutoPickupBar::?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  0071ce80 RELOCATION_MATCH CTCHeroMorph::?GetTattooNames@CTCHeroMorph@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+  00773e10 RELOCATION_MATCH CTCShop::?RemoveStockItemsFromShop@CTCShop@@QAEXXZ
+  007f4e80 RELOCATION_MATCH CTCStockItem::?OnCreate@CTCStockItem@@UAEXXZ
+  008a1360 RELOCATION_MATCH CGameScriptInterface::?GetStealDuration@CGameScriptInterface@@UBEJABVCScriptThing@@@Z
+addr       parity           behav  name
+005af64e   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005af64e   RELOCATION_MATCH PASS   BuyItem
+005bade1   RELOCATION_MATCH PASS   GetSubDef<CInventoryItemDef>
+005d9320   RELOCATION_MATCH PASS   ClearCachedDefs
+006bffd0   RELOCATION_MATCH PASS   GetValueOfTrophies
+00772250   RELOCATION_MATCH PASS   FindDefaultStockItem
+00774100   RELOCATION_MATCH PASS   GetWantedItemsList
+007f4f40   RELOCATION_MATCH PASS   GetSellersBanter
+0094bb20   RELOCATION_MATCH PASS   Update
+
+WINS: 8
+  005af64e RELOCATION_MATCH CTCInventoryTrade::?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  005bade1 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+  005d9320 RELOCATION_MATCH CTCInventoryItem::?ClearCachedDefs@CTCInventoryItem@@SIXXZ
+  006bffd0 RELOCATION_MATCH CTCBuyableHouse::?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ
+  00772250 RELOCATION_MATCH CTCShop::?FindDefaultStockItem@CTCShop@@QBEPBVCShopItem@@J@Z
+  00774100 RELOCATION_MATCH CTCShop::?GetWantedItemsList@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ
+  007f4f40 RELOCATION_MATCH CTCStockItem::?GetSellersBanter@CTCStockItem@@QAEKXZ
+  0094bb20 RELOCATION_MATCH CAIStateGroup_MinionHawkingFromStall::?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ

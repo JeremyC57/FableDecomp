@@ -1,0 +1,7 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCStockItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+?Assign@?$CDefPointer@$$CBVCInventoryItemDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Assign@?$CDefPointer@$$CBVCStockItemDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ
+?StatGetTypeName@CStockItemDef@@SI?AVCCharString@@XZ

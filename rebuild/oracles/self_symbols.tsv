@@ -11464,7 +11464,7 @@ address	symbol	status	leaf_given
 007f4c80	?OnCreate@CTCHasName@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCHasName@@UAEXXZ
 007f4e80	?OnCreate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCStockItem@@UAEXXZ
 007f4ed0	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
-007f4f40	?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ	RELOCATION_MATCH	GetSellersBanter
+007f4f40	?GetSellersBanter@CTCStockItem@@QAEKXZ	RELOCATION_MATCH	?GetSellersBanter@CTCStockItem@@QAEKXZ
 007f4fc0	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	RELOCATION_MATCH	GetShopTC
 007f5050	?OnInitialActivate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCStockItem@@UAEXXZ
 007f5070	?FrameUpdate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCStockItem@@UAEXXZ

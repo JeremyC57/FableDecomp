@@ -1,0 +1,12 @@
+??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+??ACTattooVector@@QBEABUCThingBaseDefPointer@@K@Z
+??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+??CCThingBaseDefPointer@@QBEPAVCDefClassBase@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QBEXXZ
+?ReleaseTemporary@CTextEntry@NGameText@@QBEXXZ
+?size@CTattooVector@@QBEKXZ

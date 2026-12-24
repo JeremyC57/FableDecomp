@@ -1,0 +1,5 @@
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+0050f8f0	??1?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+005130a0	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+0059350c	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

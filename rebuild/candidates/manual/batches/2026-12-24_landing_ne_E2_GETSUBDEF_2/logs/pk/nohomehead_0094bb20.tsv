@@ -1,0 +1,13 @@
+??$GetInterfaceT@VCTCShopKeeper@@@CThing@@QAE_NPAPAVCTCShopKeeper@@J@Z
+??0?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABUCBaseIntelligentPointer@@@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??C?$CDefPointer@$$CBVCShopDef@@@@QBEPAVCShopDef@@XZ
+??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+?Random@CAIStateGroupBase@@QAEKK@Z
+?Release@CDefPointee@@QAEXXZ
+?TestTC@CThing@@QBE_NJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

@@ -1,0 +1,9 @@
+??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@W4ENullDef@@@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEAAV0@ABV0@@Z
+??4?$CDefPointer@$$CBVCThingBaseDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

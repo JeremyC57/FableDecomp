@@ -5,6 +5,10 @@
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
@@ -17,6 +21,9 @@
 #define FABLE_RETAIL_CTCINVENTORYCLOTHING_ARMOUR
 #define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
 #define FABLE_RETAIL_CLOTHING_DEFS
+#define FABLE_RETAIL_CSTOCKITEMDEF
+#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
 #define FABLE_RETAIL_CHEROSTATSDEF_APPEARANCESCALING
 #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
 #define FABLE_RETAIL_CTHING
@@ -44,12 +51,14 @@
 #include "engine/CTCHeroAttachableAppearanceModifiers.h"
 #include "engine/CTCVolumeContainmentTracker.h"
 #include "engine/CTCShop.h"
-template<class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T&);
-template<> bool FABLE_FASTCALL IS_THING_ALIVE<const CThing*>(const CThing* const& thing)
-{
-    if(thing && !thing->IsDead())return true;
-    return false;
-}
+#include "engine/CDefClassBase_GetSubDef.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER   // the pick-any copy = the home 0x00436380
+#include "engine/ThingAlive.h"
+// The shared LowerBound bodies end with optimize("", on): the row's size setting again.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
 template<> bool CDefinitionManager::GetDef<CThingBaseDef>(long index,CDefPointer<const CThingBaseDef>* output)const
 {
     if(index<=0)return false;
@@ -66,27 +75,11 @@ template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSu
     *output=definition;
     return true;
 }
-template<> bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* output)const
-{
-    const CSubDefInfo* info=GetPSubDefInfo("CInventoryItemDef");
-    if(!info)return false;
-    CDefPointer<const CInventoryItemDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-    *output=definition;
-    return true;
-}
 template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* output)const
 {
     const CSubDefInfo* info=GetPSubDefInfo("CAppearanceModifierDef");
     if(!info)return false;
     CDefPointer<const CAppearanceModifierDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-    *output=definition;
-    return true;
-}
-template<> bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* output)const
-{
-    const CSubDefInfo* info=GetPSubDefInfo("CStockItemDef");
-    if(!info)return false;
-    CDefPointer<const CStockItemDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
     *output=definition;
     return true;
 }

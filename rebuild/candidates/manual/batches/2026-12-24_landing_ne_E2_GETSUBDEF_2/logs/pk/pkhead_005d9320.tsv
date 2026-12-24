@@ -1,0 +1,6 @@
+# leaf ?ClearCachedDefs@CTCInventoryItem@@SIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?DecRef@CDefPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CDefPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Clear@?$CDefPointer@$$CBUCThingDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Clear@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
