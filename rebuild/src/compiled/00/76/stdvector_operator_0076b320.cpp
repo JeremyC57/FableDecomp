@@ -14,6 +14,7 @@ inline void* operator new(size_t,void* p){return p;}
 class CThing;class CBaseObject;class CBaseObjectPointer;class CCPPointerInfo;class CContainmentVolume;
 class CCharString {public:void* PStringData;CCharString();CCharString(const CCharString&);const CCharString& operator=(const CCharString&);~CCharString();};
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 struct AttackParticleAndEndPoints {CCharString StartDummy,EndDummy;long ParticleType,PeriodicFrames;CIntelligentPointer<CThing> ParticleEffect;};
 #include "engine/CCountedPointer.h"
@@ -30,7 +31,7 @@ struct random_access_iterator_tag {random_access_iterator_tag(){}};
 template<class T,class U>inline void _Construct(T* p,const U& x){new(p)T(x);}
 template<class T>inline void _Destroy(T* p){p->~T();}
 #pragma auto_inline(off)
-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){Output cur=result;for(;first!=last;++first,++cur)_Construct(cur,*first);return cur;}
+template<class Input,class Output>Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&);   // 0x007698C0, defined in its own row
 template<class Iter>__declspec(noinline) void __fastcall __destroy_aux(Iter first,Iter last,const __false_type&){for(;first!=last;++first)_Destroy(first);}
 template<class Input,class Output,class Distance>__declspec(noinline) Output __fastcall __copy(Input first,Input last,Output result,const random_access_iterator_tag&,Distance*){for(Distance n=last-first;n>0;--n){*result=*first;++first;++result;}return result;}
 #pragma auto_inline(on)

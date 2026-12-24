@@ -17,14 +17,18 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CTCCARRYING_ALLCARRIED
 #define FABLE_RETAIL_ELECTROCUTED_ORIGINAL_PASS23
+#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+#define FABLE_RETAIL_DIVINE_FINALCLEANUP
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_STLP_COPY_GENERIC_INLINE
 #define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
 #define FABLE_RETAIL_STLP_COPY_NOINLINE
@@ -36,6 +40,7 @@
 #include "engine/CDefPointer.h"
 #include "engine/CTCCarrying.h"
 #include "engine/CGameDefinitionManager.h"
+#include "engine/CTCSpecialAbilities.h"
 #include "engine/CTCElectrocutedEffect.h"
 
 CTCElectrocutedEffect::CTCElectrocutedEffect(CThing& thing)
@@ -52,4 +57,10 @@ CTCElectrocutedEffect::CTCElectrocutedEffect(CThing& thing)
         std::copy(things.begin(), things.end(), std::back_inserter(TintList));
     }
     Reset();
+}
+
+// 0x007CE730 (row of its own, which includes this file)
+CTCElectrocutedEffect::~CTCElectrocutedEffect()
+{
+    CTCSpecialAbilities::FadeOrKillEffect(PEffect);
 }

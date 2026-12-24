@@ -1,0 +1,1 @@
+009ed190.obj : error LNK2005: "public: __thiscall CConsoleCommandParameters::CConsoleCommandParameters(enum EGenericVarType)" (??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z) already defined in 009ebb30.obj

@@ -1,5 +1,5 @@
 // _global::UninitCopy_CTargetPoint_00806c00(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const __false_type&) -- STLport __uninitialized_copy<NPlayerTargeting::CTargetPoint*>: placement copy-construct 28-byte target points, return the advanced result
-// Leaf: UninitCopy_CTargetPoint_00806c00
+// Leaf: ??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00806C00, length 122 bytes (+ int3 padding), `ret 8`.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90.
@@ -14,47 +14,13 @@
 // __forceinline (VC7.1 otherwise calls an out-of-line copy). The advanced result (ebx) is returned.
 // Label: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` names the element correctly (the body is STLport
 // __uninitialized_copy, not Dinkumware _Copy_impl).
-#include "fable_compiler.h"
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class CThing;
-class CBaseObject;
-
-struct CBaseIntelligentPointer {
-    void* PData;                                 // +0x04
-    CBaseIntelligentPointer();                   // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();          // 0x00A01C10
-    CBaseObject* GetPItem() const;               // 0x00A01B50
-    void SetPItem(CBaseObject* item);            // 0x00A01B90
-};
-
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C for CThing
-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-#include "engine/C3DVector.h"
-
-namespace NPlayerTargeting {
-class CTargetPoint { public:
-    CIntelligentPointer<CThing> PThing;          // +0x00
-    long                        Index;           // +0x08
-    C3DVector                   TargetingPosition; // +0x0C
-    long                        FrameRejected;   // +0x18
-    FABLE_FORCEINLINE CTargetPoint(const CTargetPoint& other)
-        : PThing(other.PThing), Index(other.Index), TargetingPosition(other.TargetingPosition),
-          FrameRejected(other.FrameRejected) { }
-};
-}
-using NPlayerTargeting::CTargetPoint;
-
-struct __false_type { __false_type() { } };
-
-CTargetPoint* __fastcall UninitCopy_CTargetPoint_00806c00(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const __false_type&)
-{
-    CTargetPoint* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) CTargetPoint(*first);
-    return cur;
-}
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "stlport/fable_containers.h"
+#include "engine/NPlayerTargeting.h"
+typedef NPlayerTargeting::CTargetPoint TTargetPoint;
+template TTargetPoint* __fastcall std::__uninitialized_copy(TTargetPoint*, TTargetPoint*, TTargetPoint*, const std::__false_type&);

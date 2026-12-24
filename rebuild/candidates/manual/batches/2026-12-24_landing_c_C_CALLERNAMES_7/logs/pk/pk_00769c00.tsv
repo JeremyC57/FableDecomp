@@ -1,0 +1,4 @@
+# leaf ??$__copy@PBUAttackParticleAndEndPoints@@PAU1@H@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4BasicParticleAndEndPoints@@QAEAAU0@ABU0@@Z
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??4AttackParticleAndEndPoints@@QAEAAU0@ABU0@@Z

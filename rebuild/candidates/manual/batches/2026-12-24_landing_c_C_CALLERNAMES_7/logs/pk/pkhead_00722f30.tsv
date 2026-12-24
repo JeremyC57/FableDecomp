@@ -1,0 +1,25 @@
+# leaf ??4?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?capacity@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAEPAVCGenerationPos@CTCSmokeGenerator@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??4CBaseIntelligentPointer@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ	NEQ	00a01c50	c	pickany	30	72	n	y	??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NEQ	NEQ	004a9760	b,c	pickany	15	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NEQ_AMBIG	NEQ	004a9730	b,c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	006a2ba0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	0080dec0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	0080e1a0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CGenerationPos@CTCSmokeGenerator@@QAEAAV01@ABV01@@Z
+NEQ	NEQ	007229d0	c	pickany	45	65	n	n	??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z
+NEQ	NEQ	00722c90	a,b,c	pickany	80	96	y	y	??$__copy@PBVCGenerationPos@CTCSmokeGenerator@@PAV12@H@std@@YIPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$_Construct@VCGenerationPos@CTCSmokeGenerator@@V12@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@VCGenerationPos@CTCSmokeGenerator@@@std@@YAPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABU__false_type@0@@Z
+NEQ	NEQ	00722c30	a,b	pickany	70	90	y	y	??$__uninitialized_copy@PBVCGenerationPos@CTCSmokeGenerator@@PAV12@@std@@YIPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_M_allocate_and_copy@PBVCGenerationPos@CTCSmokeGenerator@@@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@IAEPAVCGenerationPos@CTCSmokeGenerator@@IPBV23@0@Z

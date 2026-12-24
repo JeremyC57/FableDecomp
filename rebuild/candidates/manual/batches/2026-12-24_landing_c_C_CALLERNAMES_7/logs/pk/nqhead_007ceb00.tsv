@@ -1,0 +1,8 @@
+004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+004ac940	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+004ad520	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+006a2ba0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+007ce1f0	??$__copy@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+0080dec0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+0080e1a0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+00a01c50	??_GCBaseIntelligentPointer@@UAEPAXI@Z

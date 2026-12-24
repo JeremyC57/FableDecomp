@@ -1,5 +1,5 @@
 // _global::Copy_CTargetPoint_00806e10(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const random_access_iterator_tag&, int*) -- STLport __copy<NPlayerTargeting::CTargetPoint*>: counted forward assignment of 28-byte target points, returns the advanced result
-// Leaf: Copy_CTargetPoint_00806e10
+// Leaf: ??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00806E10, length 135 bytes (+ int3 padding), `ret 0Ch`.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
@@ -12,52 +12,13 @@
 // and FrameRejected, the four pointers (src, src+0xC, dst, dst+0xC) stepped by 0x1c. The advanced result is returned.
 // /Gr algorithm TU: __fastcall, first in ecx, last in edx, result + the tag reference + the null distance pointer on the stack.
 // Label: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` names the element correctly (the body is STLport __copy).
-#include "fable_compiler.h"
-class CThing;
-class CBaseObject;
-
-struct CBaseIntelligentPointer {
-    void* PData;                                 // +0x04
-    CBaseIntelligentPointer();                   // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();          // 0x00A01C10
-    CBaseObject* GetPItem() const;               // 0x00A01B50
-    void SetPItem(CBaseObject* item);            // 0x00A01B90
-};
-
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-#include "engine/C3DVector.h"
-
-namespace NPlayerTargeting {
-class CTargetPoint { public:
-    CIntelligentPointer<CThing> PThing;          // +0x00
-    long                        Index;           // +0x08
-    C3DVector                   TargetingPosition; // +0x0C
-    long                        FrameRejected;   // +0x18
-    FABLE_FORCEINLINE CTargetPoint& operator=(const CTargetPoint& other)
-    {
-        PThing = other.PThing;
-        Index = other.Index;
-        TargetingPosition = other.TargetingPosition;
-        FrameRejected = other.FrameRejected;
-        return *this;
-    }
-};
-}
-using NPlayerTargeting::CTargetPoint;
-
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-CTargetPoint* __fastcall Copy_CTargetPoint_00806e10(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const random_access_iterator_tag& category, int* distance)
-{
-    for (int n = int(last - first); n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/NPlayerTargeting.h"
+typedef NPlayerTargeting::CTargetPoint TTargetPoint;
+template TTargetPoint* __fastcall std::__copy(TTargetPoint*, TTargetPoint*, TTargetPoint*, const std::random_access_iterator_tag&, int*);

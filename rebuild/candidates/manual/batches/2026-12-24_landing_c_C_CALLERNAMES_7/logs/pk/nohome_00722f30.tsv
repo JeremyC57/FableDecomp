@@ -1,0 +1,8 @@
+??$_M_allocate_and_copy@PBVCGenerationPos@CTCSmokeGenerator@@@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@IAEPAVCGenerationPos@CTCSmokeGenerator@@IPBV23@0@Z
+??$__copy_ptrs@VCGenerationPos@CTCSmokeGenerator@@@std@@YAPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4CGenerationPos@CTCSmokeGenerator@@QAEAAV01@ABV01@@Z
+?allocate@?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAEPAVCGenerationPos@CTCSmokeGenerator@@I@Z
+?capacity@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QBEIXZ
+?size@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QBEIXZ

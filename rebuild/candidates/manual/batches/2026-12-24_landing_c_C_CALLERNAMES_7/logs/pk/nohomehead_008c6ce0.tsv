@@ -1,0 +1,14 @@
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+??C?$CDefPointer@$$CBVCTrollBattleDef@@@@QBEPBVCTrollBattleDef@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefPointeeBase@@QBEXXZ
+?ReleaseTemporary@CDefPointeeBase@@QBEXXZ

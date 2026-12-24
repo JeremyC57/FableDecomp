@@ -1,0 +1,10 @@
+# leaf ?PlayAnimation@CTCAnimatingObject@@QAEXABVCCharString@@J_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NEQ	NEQ	007f9330	a	strong	25	182	y	y	?GetSubDef_007f9330@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterNoGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCAnimatingObjectDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCAnimatingObjectDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCAnimatingObjectDef@@@@QBEPAVCAnimatingObjectDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterNoGroup@@QAE@XZ

@@ -1,0 +1,10 @@
+??$_Construct@W4CUnprovenEnum4_0085de40@@W41@@std@@YAXPAW4CUnprovenEnum4_0085de40@@ABW41@@Z
+??$__uninitialized_copy@PBW4CUnprovenEnum4_0085de40@@PAW41@@std@@YAPAW4CUnprovenEnum4_0085de40@@PBW41@0PAW41@ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAW4CUnprovenEnum4_0085de40@@W41@V?$allocator@W4CUnprovenEnum4_0085de40@@@std@@@std@@QAE@ABV?$allocator@W4CUnprovenEnum4_0085de40@@@1@PAW4CUnprovenEnum4_0085de40@@@Z
+??0?$_Vector_base@W4CUnprovenEnum4_0085de40@@V?$allocator@W4CUnprovenEnum4_0085de40@@@std@@@std@@QAE@IABV?$allocator@W4CUnprovenEnum4_0085de40@@@1@@Z
+??0?$allocator@W4CUnprovenEnum4_0085de40@@@std@@QAE@ABV01@@Z
+??0?$allocator@W4CUnprovenEnum4_0085de40@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@W4CUnprovenEnum4_0085de40@@@std@@QAEPAW4CUnprovenEnum4_0085de40@@I@Z
+?get_allocator@?$vector@W4CUnprovenEnum4_0085de40@@V?$allocator@W4CUnprovenEnum4_0085de40@@@std@@@std@@QBE?AV?$allocator@W4CUnprovenEnum4_0085de40@@@2@XZ
+?size@?$vector@W4CUnprovenEnum4_0085de40@@V?$allocator@W4CUnprovenEnum4_0085de40@@@std@@@std@@QBEIXZ

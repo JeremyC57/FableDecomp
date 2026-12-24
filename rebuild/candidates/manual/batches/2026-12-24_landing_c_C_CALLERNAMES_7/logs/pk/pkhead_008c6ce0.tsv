@@ -1,0 +1,19 @@
+# leaf ?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefPointeeBase@@QBEXXZ
+NEQ	NEQ	0048550c	b,c	pickany	35	24	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NEQ	NEQ	004118c0	b	pickany	33	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+NEQ	NEQ	008c77f0	b,c	pickany	17	27	n	n	??1?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCTrollBattleDef@@@@QBEPBVCTrollBattleDef@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+EQ	EQ	008c78f0	a,b	strong	182	182	y	y	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ

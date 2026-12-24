@@ -1,0 +1,16 @@
+??$_Construct@UAttackParticleAndEndPoints@@U1@@std@@YAXPAUAttackParticleAndEndPoints@@ABU1@@Z
+??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+??$__copy_ptrs@PBUAttackParticleAndEndPoints@@PAU1@@std@@YAPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABU__false_type@0@@Z
+??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??4AttackParticleAndEndPoints@@QAEAAU0@ABU0@@Z
+??4CBaseIntelligentPointer@@QAEAAV0@ABV0@@Z
+??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+?_M_allocate_and_copy@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEPAUAttackParticleAndEndPoints@@IPBU3@0@Z
+?_M_clear@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEXXZ
+?allocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEPAUAttackParticleAndEndPoints@@I@Z
+?capacity@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z
+?size@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBEIXZ

@@ -1,0 +1,9 @@
+??$_Destroy@PAVCThingObject@@@std@@YAXPAPAVCThingObject@@@Z
+??0?$_List_iterator@PAVCThingObject@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVCThingObject@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCThingObject@@@std@@QBEAAPAVCThingObject@@XZ
+??E?$_List_iterator@PAVCThingObject@@@std@@QAEAAU01@XZ
+?begin@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE?AU?$_List_iterator@PAVCThingObject@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@PAVCThingObject@@@std@@@std@@QAEXPAU?$_List_node@PAVCThingObject@@@2@I@Z
+?end@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE?AU?$_List_iterator@PAVCThingObject@@@2@XZ
+?erase@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE?AU?$_List_iterator@PAVCThingObject@@@2@U32@@Z

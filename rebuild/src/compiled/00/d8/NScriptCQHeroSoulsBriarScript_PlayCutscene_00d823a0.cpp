@@ -13,6 +13,7 @@
 //   csargs +0x5c (PDB +0x70).
 // Shape: the landed CQ_WaspBossScript::WaspIntro 0x00E12F20 model (local cast map with malloc'd header, implicit-literal
 //   movie name, one named copy of Game for the pause pair); here the cast map's destructor is inline (free of the header).
+// Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ (the cast map's tree clear() (home 0x00CD3699, a size copy)) is emitted here but not referenced; the copy is the one the landed 0x00D32630 emits (PK_DEBT).
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
@@ -60,41 +61,14 @@ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase 
     CMovieImpPointer PImp;
 };
 
-struct CCutsceneCastMap {                               // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (retail STLport, 12 bytes)
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
-    node*         head;
-    unsigned long size;
-    unsigned char compare;
-    FABLE_FORCEINLINE CCutsceneCastMap()
-        : head(0)
-    {
-        head = (node*)malloc(sizeof(node));
-        size = 0;
-        head->colour = 0;
-        head->parent = 0;
-        head->left   = head;
-        head->right  = head;
-    }
-    FABLE_FORCEINLINE ~CCutsceneCastMap()                   // inline here (out of line elsewhere: 0x00CDBFB0)
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-        if (head)
-            free(head);
-    }
-    void Erase(node* root);                             // 0x00CD344A
-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
-};
-struct CCutsceneFlagMap;
-struct CCutsceneArgMap {                                // map<CCharString, CCharString> (retail STLport, 12 bytes)
-    void* _body[3];
-    void clear();                                       // 0x009AACE0
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY            // operator[] 0x00CD3D2E
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY          // _M_erase 0x00CD344A
+#include "stlport/fable_map.h"
+extern template void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+typedef std::map<CCharString, bool> CCutsceneFlagMap;
+typedef std::map<CCharString, CCharString> CCutsceneArgMap;
 void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

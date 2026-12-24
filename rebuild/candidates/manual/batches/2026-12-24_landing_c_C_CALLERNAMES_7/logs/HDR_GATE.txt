@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/7c/CTCBurntEffect_CTCBurntEffect_007cdfe0.cpp: 6 declarations added to the local model of CTCBurntEffect, which has a shared header
+NOTE	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_CTCCreatureTintEffect_007cf110.cpp: 7 declarations added to the local model of CTCCreatureTintEffect, which has a shared header
+NOTE	rebuild/src/compiled/00/91/CAIStateGroupHandyMan_AcquireWorkSpot_0091b010.cpp: 1 declarations added to the local model of CThingFilter_ObjectHasProperty, which has a shared header

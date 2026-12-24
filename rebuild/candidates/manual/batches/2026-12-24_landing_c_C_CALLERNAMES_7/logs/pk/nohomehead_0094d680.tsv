@@ -1,0 +1,10 @@
+??0?$CDefPointer@UCTrollThrowDef@@@@QAE@XZ
+??0?$CDefReleaser@UCTrollThrowDef@@@@QAE@PAUCTrollThrowDef@@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@PBM@Z
+??1?$CDefReleaser@UCTrollThrowDef@@@@QAE@XZ
+??DC3DVector@@QBE?AV0@M@Z
+??GC3DVector@@QBE?AV0@ABV0@@Z
+??HC3DVector@@QBE?AV0@ABV0@@Z
+?GetThingDef@@YAPAVCDefClassBase@@PAVCThing@@@Z
+?Release@CTrollThrowDef@@QAEXXZ

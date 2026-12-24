@@ -1,29 +1,25 @@
-// _global::__copy_aux<const SPair8*, back_insert_iterator<deque<SPair8> > >(const SPair8*, const SPair8*, back_insert_iterator<deque<SPair8> >, const __false_type&) -- STLport copy dispatch: forward to the random-access __copy
-// Leaf: __copy_aux
+// std::__copy_aux<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >(...) -- STLport copy dispatch: forward to the random-access __copy
+// Leaf: ??$__copy_aux@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B5530, 33 bytes, __fastcall: the hidden result pointer in ecx (returned in
 //   eax), first in edx (passed straight through), last / result / the __false_type tag on the stack (`ret 0Ch`).
-//   Catalogued FUN_007b5530 (unreferenced). Callee: __copy(first, last, result, random_access_iterator_tag(),
-//   (ptrdiff_t*)0) @ 0x007B5400 (manifest Vector_InsertRange_8byte_StdVector), whose loop is the inlined
-//   deque::push_back of 8-byte elements (`_M_finish._M_cur` +0x10, `_M_finish._M_last` +0x18, overflow
-//   _M_push_back_aux_v 0x007B4F70). Its twin 0x007B5560 is copy() itself.
+//   Unreferenced. Callee: __copy(first, last, result, random_access_iterator_tag(), (int*)0) 0x007B5400. Its twin 0x007B5560 is copy() itself.
+// Name: by form (STLport 4.6 template instance of the bribe deque CTCGuard::PendingCrimes); no PDB name set has it.
 // Shape: the empty random_access_iterator_tag temporary is homed in the dead `result` argument slot
 //   (`lea eax,[esp+10h]` after `result` was read into ecx).
-struct SPair8 { long first; long second; };      // the 8-byte element
-struct deque_SPair8;                             // std::deque<SPair8>
+#define FABLE_STLPORT_DEQUE_PUSH_BACK
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "stlport/fable_deque.h"
+#include "engine/CCrimeWaitingForBribe.h"
 
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-struct __false_type { __false_type() { } };
+typedef std::back_insert_iterator<std::deque<CCrimeWaitingForBribe> > CBribeInserter;
 
-struct back_insert_iterator_deque {              // std::back_insert_iterator<deque<SPair8> >
-    deque_SPair8* container;
-    explicit back_insert_iterator_deque(deque_SPair8& x) : container(&x) { }
-};
-
-back_insert_iterator_deque __fastcall __copy(const SPair8* __first, const SPair8* __last, back_insert_iterator_deque __result,
-                                             const random_access_iterator_tag&, long*);   // 0x007B5400
-
-back_insert_iterator_deque __fastcall __copy_aux(const SPair8* __first, const SPair8* __last, back_insert_iterator_deque __result,
-                                                 const __false_type&)
+namespace std {
+// STLport 4.6 _algobase.h; __fastcall as the rest of the unit (/Gr in retail), like the landed 0x007B51B0
+template <class _InputIter, class _OutputIter>
+_OutputIter __fastcall __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
-    return __copy(__first, __last, __result, random_access_iterator_tag(), (long*)0);
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
+}
+template CBribeInserter __fastcall std::__copy_aux(const CCrimeWaitingForBribe*, const CCrimeWaitingForBribe*, CBribeInserter, const std::__false_type&);

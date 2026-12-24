@@ -1,0 +1,12 @@
+??$_Construct@VCMapwhoLevelInfo@NThingMap@@V12@@std@@YAXPAVCMapwhoLevelInfo@NThingMap@@ABV12@@Z
+??$_Destroy@PAVCMapwhoLevelInfo@NThingMap@@@std@@YAXPAVCMapwhoLevelInfo@NThingMap@@0@Z
+??$_Destroy@VCMapwhoLevelInfo@NThingMap@@@std@@YAXPAVCMapwhoLevelInfo@NThingMap@@@Z
+??$__destroy@PAVCMapwhoLevelInfo@NThingMap@@V12@@std@@YAXPAVCMapwhoLevelInfo@NThingMap@@00@Z
+??$__destroy_aux@PAVCMapwhoLevelInfo@NThingMap@@@std@@YAXPAVCMapwhoLevelInfo@NThingMap@@0ABU__false_type@0@@Z
+??0C2DExtentsI@@QAE@ABV0@@Z
+??0CMapwhoLevelInfo@NThingMap@@QAE@ABV01@@Z
+?_M_clear@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@IAEXPAVCMapwhoLevelInfo@NThingMap@@00@Z
+?allocate@?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@QAEPAVCMapwhoLevelInfo@NThingMap@@IPBX@Z
+?deallocate@?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@QAEXPAVCMapwhoLevelInfo@NThingMap@@I@Z
+?size@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEIXZ

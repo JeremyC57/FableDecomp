@@ -1,0 +1,4 @@
+00673e10	??0?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAE@ABV01@@Z
+00675230	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV01@@Z
+0086dc50	??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+0086e3b0	?_M_insert_overflow@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@ABV34@ABU__false_type@2@I_N@Z

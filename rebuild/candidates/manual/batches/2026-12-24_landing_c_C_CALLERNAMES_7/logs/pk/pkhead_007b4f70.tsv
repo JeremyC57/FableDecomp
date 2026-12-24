@@ -1,0 +1,9 @@
+# leaf ?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$deque@VCCrimeWaitingForBribe@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?_M_reserve_map_at_back@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCCrimeWaitingForBribe@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEPAVCCrimeWaitingForBribe@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_S_buffer_size@?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VCCrimeWaitingForBribe@@V1@@std@@YAXPAVCCrimeWaitingForBribe@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@QAEXPAPAVCCrimeWaitingForBribe@@@Z

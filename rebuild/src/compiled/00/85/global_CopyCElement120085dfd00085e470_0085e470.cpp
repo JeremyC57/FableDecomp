@@ -1,27 +1,10 @@
-// SGI __copy<CElement12_0085dfd0*> (random-access, 12-byte elements assigned through operator= @ 0x0085DFD0) -- counted forward copy, returns the advanced result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085E470, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; sub edx,esi ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push edi ; mov edi,[result] ; mov ebx,eax ; L: push esi ; mov ecx,edi ; call CElement12_0085dfd0::operator= ; add esi,0xc ; add edi,0xc ; dec ebx ; jne L ; mov eax,edi ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
-// elements with an out-of-line copy-assignment operator @ 0x0085DFD0: the signed element count
-// is computed once, each element is assigned (`*result = *first`) and the advanced result is
-// returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the stack).
-// The manifest label (`_Copy_impl<...>`) is propagated from Dinkumware. One of 9 bodies.
-struct CElement12_0085dfd0 {
-    unsigned char _body[0xc];
-    CElement12_0085dfd0& operator=(const CElement12_0085dfd0& other);   // 0x0085DFD0
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-CElement12_0085dfd0* __fastcall Copy_CElement12_0085dfd0_0085e470(CElement12_0085dfd0* first, CElement12_0085dfd0* last, CElement12_0085dfd0* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+// std::__copy for vector<NThingMap::CThingMapCell> -- assigns [first, last) to the range that starts at result
+// Leaf: ??$__copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085E470, 66 bytes, __fastcall. Callee: operator= 0x0085DFD0.
+// Identity: called by 0x0085EA40, which binds this name.
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/NThingMap_CThingMap.h"
+template std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >* __fastcall std::__copy(std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, const std::random_access_iterator_tag&, int*);

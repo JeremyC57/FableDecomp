@@ -16,6 +16,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
@@ -23,6 +24,7 @@
 #define FABLE_RETAIL_CTCCARRYING_ALLCARRIED
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_STLP_COPY_GENERIC_INLINE
 #define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
 #define FABLE_RETAIL_STLP_COPY_NOINLINE
@@ -40,6 +42,12 @@ class CTCBurntEffect : public CTCBase {
 public:
     CTCBurntEffect(CThing& parent);
     virtual ~CTCBurntEffect();
+    virtual void OnRemove();                                             // slot 2, 0x007CD990
+    virtual bool HasFrameUpdate() const;                                 // slot 8, 0x007CE1A0
+    virtual void FrameUpdate();                                          // slot 9, 0x007CD9A0
+    virtual void OnKill();                                               // slot 14, 0x007CD980
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21, 0x007CE170
+    virtual CCharString GetClassTypeName() const;                        // slot 22, 0x007CE180
     void Reset();                                                        // 0x007CDD10
 private:
     CDefPointer<const CSpecialAbilitiesBurntEffectDef> PDef;             // +0x0C

@@ -1,19 +1,9 @@
-// fill<CElement12_0085dfd0*> -- assign value to every element of [first, last) through CElement12_0085dfd0::operator= @ 0x0085DFD0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085E410, oracle length 37 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; push ebx ; mov ebx,[value] ; L: push ebx ; mov ecx,esi ; call CElement12_0085dfd0::operator= ; add esi,0xc ; cmp esi,edi ; jne L ; pop ebx ; E: pop edi ; pop esi ; ret 4
-// `fill(first, last, value)` (`__fastcall`: first in ecx, last in edx, the value reference on
-// the stack) for 12-byte elements with an out-of-line copy-assignment @ 0x0085DFD0.
-// One of 12 bodies of this shape.
-struct CElement12_0085dfd0 {
-    unsigned char _body[0xc];
-    CElement12_0085dfd0& operator=(const CElement12_0085dfd0& other);   // 0x0085DFD0
-};
-
-void __fastcall Fill_CElement12_0085dfd0_0085e410(CElement12_0085dfd0* first, CElement12_0085dfd0* last, const CElement12_0085dfd0& value)
-{
-    for (; first != last; ++first)
-        *first = value;
-}
+// std::fill for vector<NThingMap::CThingMapCell> -- assigns value to every vector of [first, last)
+// Leaf: ??$fill@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V12@@std@@YIXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0ABV10@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085E410, 37 bytes, __fastcall. Callee: operator= 0x0085DFD0.
+// Identity: called by _M_fill_insert 0x0085EBB0.
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/NThingMap_CThingMap.h"
+template void __fastcall std::fill(std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, const std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >&);

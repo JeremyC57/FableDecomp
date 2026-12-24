@@ -1,0 +1,12 @@
+??$_Construct@VCTargetPoint@NPlayerTargeting@@V12@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@ABV12@@Z
+??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@0@Z
+??$_Destroy@VCTargetPoint@NPlayerTargeting@@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CTargetPoint@NPlayerTargeting@@QAE@XZ
+??_GCTargetPoint@NPlayerTargeting@@QAEPAXI@Z
+?_M_set@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NPlayerTargeting@@00@Z
+?allocate@?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@I@Z
+?deallocate@?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAEXPAVCTargetPoint@NPlayerTargeting@@I@Z
+?size@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QBEIXZ

@@ -1,5 +1,5 @@
 // std::vector<CThingMapCell>::operator=(const vector& x) -- STLport vector assignment of 4-byte thing-map cells: reallocate when x outgrows the capacity, else assign over the live cells and copy-construct the tail; returns *this
-// Leaf: ??4?$vector@VCThingMapCell@NThingMap@@
+// Leaf: ??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085DFD0, length 222 bytes (+2 int3), thiscall `ret 4`.
 // Full name: std::vector<NThingMap::CThingMapCell>::operator=(const std::vector<NThingMap::CThingMapCell>&). Evidence: its
 //   callers are the landed fill / copy / copy_backward helpers over 12-byte elements (0x0085E410, 0x0085E470, 0x0085E4C0),
@@ -44,7 +44,8 @@ FABLE_FORCEINLINE OutputIter __copy(RandomAccessIter first, RandomAccessIter las
     return result;
 }
 
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class Alloc = allocator<T> > class vector {
 public:
     typedef T* pointer;
     typedef const T* const_pointer;
@@ -54,7 +55,7 @@ public:
 
     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
     unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-    pointer _M_allocate_and_copy(unsigned int n, const_pointer first, const_pointer last);   // 0x0085DCA0
+    template <class ForwardIter> pointer _M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last);   // 0x0085DCA0
     void _M_clear()
     {
         if (_M_start)
@@ -63,7 +64,7 @@ public:
     vector& operator=(const vector& x);
 };
 
-template <class T> vector<T>& vector<T>::operator=(const vector<T>& x)
+template <class T, class Alloc> vector<T, Alloc>& vector<T, Alloc>::operator=(const vector<T, Alloc>& x)
 {
     if (&x != this) {
         const unsigned int xlen = x.size();

@@ -1,0 +1,12 @@
+??$_Construct@VCThingMapCell@NThingMap@@V12@@std@@YAXPAVCThingMapCell@NThingMap@@ABV12@@Z
+??$__uninitialized_copy@PBVCThingMapCell@NThingMap@@PAV12@@std@@YAPAVCThingMapCell@NThingMap@@PBV12@0PAV12@ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCThingMapCell@NThingMap@@V12@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@ABV?$allocator@VCThingMapCell@NThingMap@@@1@PAVCThingMapCell@NThingMap@@@Z
+??0?$_Vector_base@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@IABV?$allocator@VCThingMapCell@NThingMap@@@1@@Z
+??0?$allocator@VCThingMapCell@NThingMap@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAVCThingMapCell@NThingMap@@V12@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@XZ
+??1?$allocator@VCThingMapCell@NThingMap@@@std@@QAE@XZ
+?allocate@?$allocator@VCThingMapCell@NThingMap@@@std@@QAEPAVCThingMapCell@NThingMap@@IPBX@Z
+?deallocate@?$allocator@VCThingMapCell@NThingMap@@@std@@QAEXPAVCThingMapCell@NThingMap@@I@Z
+?get_allocator@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBE?AV?$allocator@VCThingMapCell@NThingMap@@@2@XZ
+?size@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEIXZ

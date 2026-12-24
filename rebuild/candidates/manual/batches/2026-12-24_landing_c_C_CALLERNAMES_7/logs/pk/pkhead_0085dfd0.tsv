@@ -1,0 +1,5 @@
+# leaf ??4?$vector@VCThingMapCell@NThingMap@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCThingMapCell@NThingMap@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCThingMapCell@NThingMap@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCThingMapCell@NThingMap@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__copy@PBVCThingMapCell@NThingMap@@PAV12@H@std@@YAPAVCThingMapCell@NThingMap@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z

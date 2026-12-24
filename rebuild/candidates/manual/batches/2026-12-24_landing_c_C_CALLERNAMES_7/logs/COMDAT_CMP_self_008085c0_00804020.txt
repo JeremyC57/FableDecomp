@@ -1,0 +1,13 @@
+selection	2	2	same
+size	325	325	same
+value	0	0	same
+bytes	bdb4fdb9803ed4146cdeaebc842a79c1b1ab5d9e	bdb4fdb9803ed4146cdeaebc842a79c1b1ab5d9e	same
+relocs	7	7	same
+  reloc	+5a	type 20	_malloc
+  reloc	+74	type 20	??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z
+  reloc	+7b	type 20	?_M_clear@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXXZ
+  reloc	+ca	type 20	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+d4	type 20	??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z
+  reloc	+fa	type 20	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+12f	type 20	??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z
+IDENTICAL

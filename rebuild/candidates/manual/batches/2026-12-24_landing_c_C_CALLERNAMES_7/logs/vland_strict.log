@@ -1,0 +1,94 @@
+addr       parity           behav  name
+007b5530   RELOCATION_MATCH PASS   __copy_aux<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >
+008001f0   MATCH            PASS   __copy<pair<C2DVector, unsigned char>*, pair<C2DVector, unsigned char>*, int>
+008085c0   WARN RELOC_NAME: ??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z -> 00807980 labelled 'std::__uninitialized_copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>'
+008085c0   WARN RELOC_NAME: ??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z -> 00806ea0 labelled 'std::__copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*, int>'
+008085c0   RELOCATION_MATCH PASS   operator=
+0085d680   MATCH            PASS   CMapwhoLevelInfo>
+0085db50   MATCH            PASS   CMapwhoLevelInfo*>
+0085e200   RELOCATION_MATCH PASS   _M_insert_overflow
+0085e440   RELOCATION_MATCH PASS   CThingMapCell>>
+0085e570   RELOCATION_MATCH PASS   _M_fill_insert
+0086e3b0   RELOCATION_MATCH PASS   _M_insert_overflow
+0091ad70   RELOCATION_MATCH PASS   remove
+009ebc00   RELOCATION_MATCH PASS   CConsoleCommandParameters
+00b2aa50   RELOCATION_MATCH PASS   ~CEngineCamera
+007ce730   RELOCATION_MATCH PASS   ~CTCElectrocutedEffect
+
+WINS: 13
+  007b5530 RELOCATION_MATCH std::??$__copy_aux@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABU__false_type@0@@Z
+  008001f0 MATCH std::??$__copy@PAU?$pair@VC2DVector@@E@std@@PAU12@H@std@@YIPAU?$pair@VC2DVector@@E@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008085c0 RELOCATION_MATCH std::vector<NPlayerTargeting::CTargetPoint>::??4?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0085d680 MATCH std::??$fill@PAVCMapwhoLevelInfo@NThingMap@@V12@@std@@YIXPAVCMapwhoLevelInfo@NThingMap@@0ABV12@@Z
+  0085db50 MATCH std::??$__uninitialized_copy@PAVCMapwhoLevelInfo@NThingMap@@PAV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABU__false_type@0@@Z
+  0085e200 RELOCATION_MATCH std::vector<NThingMap::CMapwhoLevelInfo>::?_M_insert_overflow@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@IAEXPAVCMapwhoLevelInfo@NThingMap@@ABV34@ABU__false_type@2@I_N@Z
+  0085e440 RELOCATION_MATCH std::??$uninitialized_fill_n@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@IABV10@@Z
+  0085e570 RELOCATION_MATCH std::vector<NThingMap::CMapwhoLevelInfo>::?_M_fill_insert@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QAEXPAVCMapwhoLevelInfo@NThingMap@@IABV34@@Z
+  0086e3b0 RELOCATION_MATCH std::vector<CRandomAppearanceMorph::CBodyPartMesh>::?_M_insert_overflow@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@ABV34@ABU__false_type@2@I_N@Z
+  0091ad70 RELOCATION_MATCH std::list<CThingObject*>::?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+  009ebc00 RELOCATION_MATCH CConsoleCommandParameters::??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@00@Z
+  00b2aa50 RELOCATION_MATCH CEngineCamera::??1CEngineCamera@@UAE@XZ
+  007ce730 RELOCATION_MATCH CTCElectrocutedEffect::??1CTCElectrocutedEffect@@UAE@XZ
+addr       parity           behav  name
+007b5560   RELOCATION_MATCH PASS   copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >
+00800c60   RELOCATION_MATCH PASS   erase
+008092d0   WARN RELOC_NAME: ??0CTargetPoint@NPlayerTargeting@@QAE@ABV01@@Z -> 00806ae0 labelled 'SIcicleRecord_00806ae0::SIcicleRecord_00806ae0'
+008092d0   RELOCATION_MATCH PASS   _M_insert_overflow
+0085d7a0   MATCH            PASS   CMapwhoLevelInfo>
+0085de40   RELOCATION_MATCH PASS   vector
+0085e3e0   RELOCATION_MATCH PASS   CThingMapCell>*>
+0085e470   RELOCATION_MATCH PASS   CThingMapCell>*, int>
+0085ebb0   WARN RELOC_NAME: ??$__uninitialized_copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABU__false_type@0@@Z -> 0085e3e0 labelled 'std::__uninitialized_copy<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*>'
+0085ebb0   WARN RELOC_NAME: ??$__copy_backward@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0085e4c0 labelled 'std::__copy_backward<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*, int>'
+0085ebb0   WARN RELOC_NAME: ??$uninitialized_fill_n@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@IV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@IABV10@@Z -> 0085e440 labelled 'std::uninitialized_fill_n<std::vector<NThingMap::CThingMapCell>*, unsigned int, std::vector<NThingMap::CThingMapCell>>'
+0085ebb0   WARN RELOC_NAME: ??$fill@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V12@@std@@YIXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0ABV10@@Z -> 0085e410 labelled 'std::fill<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>>'
+0085ebb0   RELOCATION_MATCH PASS   _M_fill_insert
+008fac30   RELOCATION_MATCH PASS   DoThemeEvasion
+009ebb30   RELOCATION_MATCH PASS   CConsoleCommandParameters
+009ebcb0   RELOCATION_MATCH PASS   CConsoleCommandParameters
+00b31700   RELOCATION_MATCH PASS   CEngineCamera
+007ced40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 13
+  007b5560 RELOCATION_MATCH std::??$copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@@Z
+  00800c60 RELOCATION_MATCH std::vector<pair<C2DVector, unsigned char>>::?erase@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEPAU?$pair@VC2DVector@@E@2@PAU32@0@Z
+  008092d0 RELOCATION_MATCH std::vector<CTargetPoint>::?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@IAEXPAVCTargetPoint@NPlayerTargeting@@ABV34@ABU__false_type@2@I_N@Z
+  0085d7a0 MATCH std::??$__uninitialized_fill_n@PAVCMapwhoLevelInfo@NThingMap@@IV12@@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@IABV12@ABU__false_type@0@@Z
+  0085de40 RELOCATION_MATCH std::vector<NThingMap::CThingMapCell>::??0?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@ABV01@@Z
+  0085e3e0 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+  0085e470 RELOCATION_MATCH std::??$__copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0085ebb0 RELOCATION_MATCH std::vector<std::vector<NThingMap::CThingMapCell>>::?_M_fill_insert@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@IABV32@@Z
+  008fac30 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoThemeEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+  009ebb30 RELOCATION_MATCH CConsoleCommandParameters::??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z
+  009ebcb0 RELOCATION_MATCH CConsoleCommandParameters::??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@000@Z
+  00b31700 RELOCATION_MATCH CEngineCamera::??0CEngineCamera@@QAE@_N@Z
+  007ced40 RELOCATION_MATCH CTCElectrocutedEffect::??_GCTCElectrocutedEffect@@UAEPAXI@Z
+addr       parity           behav  name
+007ceb00   RELOCATION_MATCH PASS   CTCElectrocutedEffect
+00808520   WARN STANDIN_LEAF ?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z (catalog _global::NPlayerTargeting_CTargetPoint_Vector_Assign; names another function)
+00808520   RELOCATION_MATCH PASS   NPlayerTargeting_CTargetPoint_Vector_Assign
+0085d180   RELOCATION_MATCH PASS   InitMapwhoLevels
+0085d870   MATCH            PASS   CMapwhoLevelInfo*, int>
+0085dfd0   RELOCATION_MATCH PASS   operator=
+0085e410   RELOCATION_MATCH PASS   CThingMapCell>>
+0085e4c0   RELOCATION_MATCH PASS   CThingMapCell>*, int>
+0086d870   RELOCATION_MATCH PASS   CBodyPartMesh*>
+008fbb90   RELOCATION_MATCH PASS   PotentialFieldBufferPoints
+009ebb80   RELOCATION_MATCH PASS   CConsoleCommandParameters
+009ebd90   RELOCATION_MATCH PASS   AddParameterType
+00b31c70   WARN STANDIN_LEAF ??_GCEngineCamera@@UAEPAXI@Z (catalog CEngineCamera::`scalar_deleting_destructor'; names another function)
+00b31c70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 12
+  007ceb00 RELOCATION_MATCH CTCElectrocutedEffect::??0CTCElectrocutedEffect@@QAE@AAVCThing@@@Z
+  00808520 RELOCATION_MATCH std::vector<NPlayerTargeting::CTargetPoint>::?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z
+  0085d180 RELOCATION_MATCH NThingMap::CThingMap::?InitMapwhoLevels@CThingMap@NThingMap@@IAEXXZ
+  0085d870 MATCH std::??$__copy_backward@PAVCMapwhoLevelInfo@NThingMap@@PAV12@H@std@@YIPAVCMapwhoLevelInfo@NThingMap@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0085dfd0 RELOCATION_MATCH std::vector<NThingMap::CThingMapCell>::??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0085e410 RELOCATION_MATCH std::??$fill@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V12@@std@@YIXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0ABV10@@Z
+  0085e4c0 RELOCATION_MATCH std::??$__copy_backward@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0086d870 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABU__false_type@0@@Z
+  008fbb90 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?PotentialFieldBufferPoints@CPhysicsForceModelBase@NCameraModes@@IBE?AVC3DVector@@ABV3@ABV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@MM@Z
+  009ebb80 RELOCATION_MATCH CConsoleCommandParameters::??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@0@Z
+  009ebd90 RELOCATION_MATCH CConsoleCommandParameters::?AddParameterType@CConsoleCommandParameters@@QAEXABW4EGenericVarType@@@Z
+  00b31c70 RELOCATION_MATCH CEngineCamera::??_GCEngineCamera@@UAEPAXI@Z

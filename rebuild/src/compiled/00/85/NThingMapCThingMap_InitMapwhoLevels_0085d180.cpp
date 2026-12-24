@@ -1,7 +1,9 @@
 // NThingMap::CThingMap::InitMapwhoLevels -- size the per-layer info vector and the per-layer cell vectors to NThingMap::MaxLayers, then fill each layer from the NThingMap::LayerInfo table: a layer of size -1 is one cell covering the whole map (extents 1x1, no scale shift); any other layer gets the map area divided by its cell size, rounded up, extents.Y * extents.X cells, and the table's scale shift and size.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0085D180, 481 bytes, thiscall, no arguments, `ret`. Protected member, called once from the constructor 0x0085D370.
 // Leaf: ?InitMapwhoLevels@CThingMap@NThingMap@@IAEXXZ
-// Flags: none
+// Flags: /Gr
+// Copies: with /Gr (as the landed vector units 0x0085E6C0 and 0x00770990) every library copy of this file equals its landed home
+//   (0x0085E6C0, 0x0085EBB0, 0x0085E4C0 and the others). The resize of the info vector is declared only: 0x0085E870 is its home.
 // Identity: Ego_r.pdb and FableWin.pdb both name ?InitMapwhoLevels@CThingMap@NThingMap@@IAEXXZ; globals NThingMap::MaxLayers 0x013BA848
 //   and NThingMap::LayerInfo[] 0x0137DAD8 (16-byte CLayerInfo rows: Size, ScaleShift, two colours).
 // Callees: vector<CMapwhoLevelInfo>::resize(n, x) 0x0085E870, vector<vector<CThingMapCell> >::resize(n, x) 0x0085ED20,
@@ -17,12 +19,21 @@
 //   both arms run at half the loop frequency and VC7.1 expands both (531 bytes); with the second arm written as `else if (size != -1)`
 //   (the test folds away, no code) c2's static frequencies put that arm lower and the split is retail's. `size` is read before the
 //   NoThings store (0x0085D1E0), and LayerInfo[i].Size is read again after the resize call (0x0085D327).
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY
 #define FABLE_RETAIL_MAP_VALIDATE
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_CTHINGMAP_INLINE_CTORS
 #define FABLE_RETAIL_CTHINGMAP_LAYERINFO
 #define FABLE_RETAIL_STLP_VECTOR
 #include "engine/NThingMap_CThingMap.h"
+
+extern template void std::vector<NThingMap::CMapwhoLevelInfo>::resize(unsigned int, const NThingMap::CMapwhoLevelInfo&);   // 0x0085E870
 
 void NThingMap::CThingMap::InitMapwhoLevels()
 {

@@ -1,0 +1,5 @@
+??$_Construct@VCCrimeWaitingForBribe@@V1@@std@@YAXPAVCCrimeWaitingForBribe@@ABV1@@Z
+?_M_reserve_map_at_back@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI@Z
+?_M_set_node@?$_Deque_iterator_base@VCCrimeWaitingForBribe@@@std@@QAEXPAPAVCCrimeWaitingForBribe@@@Z
+?allocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEPAVCCrimeWaitingForBribe@@IPBX@Z
+?buffer_size@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@SAIXZ

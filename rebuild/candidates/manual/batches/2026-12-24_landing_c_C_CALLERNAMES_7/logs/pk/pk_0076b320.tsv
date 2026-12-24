@@ -1,0 +1,18 @@
+# leaf ??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?capacity@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEPAUAttackParticleAndEndPoints@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?_M_allocate_and_copy@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEPAUAttackParticleAndEndPoints@@IPBU3@0@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??4AttackParticleAndEndPoints@@QAEAAU0@ABU0@@Z
+EQ	EQ	00768bf0	c	pickany	27	27	n	n	??1AttackParticleAndEndPoints@@QAE@XZ
+EQ	EQ	00769c00	a,b,c	pickany	108	108	y	y	??$__copy@PBUAttackParticleAndEndPoints@@PAU1@H@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??_GAttackParticleAndEndPoints@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBUAttackParticleAndEndPoints@@PAU1@@std@@YAPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Destroy@UAttackParticleAndEndPoints@@@std@@YAXPAUAttackParticleAndEndPoints@@@Z
+EQ	EQ	0076a2a0	a,b	pickany	51	51	y	y	??$__destroy_aux@PAUAttackParticleAndEndPoints@@@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEXXZ

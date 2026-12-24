@@ -1,0 +1,11 @@
+??$GetDriver@UCTCDriver41@@@CThing@@QAE_NPAPAUCTCDriver41@@J@Z
+??$GetDriver@UCTCDriverED@@@CThing@@QAE_NPAPAUCTCDriverED@@J@Z
+??$GetInterface@VCTCTrapBase@@@CThing@@QAE_NPAPAVCTCTrapBase@@J@Z
+??0?$CDefPointer@UCTrollGroundPoundDef@@@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??1?$CDefPointer@UCTrollGroundPoundDef@@@@QAE@XZ
+?CreateThingObject@@YAPAVCThing@@ABJABVC3DVector@@PBV1@ABVCCharString@@@Z
+?GetCreature@CCreatureActionBase@@QBEPAVCThing@@XZ
+?GetDef@CThing@@QBEPAVCDefClassBase@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

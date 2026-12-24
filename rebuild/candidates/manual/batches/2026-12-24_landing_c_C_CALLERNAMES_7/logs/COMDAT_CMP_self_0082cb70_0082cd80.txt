@@ -1,0 +1,11 @@
+selection	2	2	same
+size	203	203	same
+value	0	0	same
+bytes	1d3d2e54fdffa5e2a982a4af81ee2f83cccb7166	1d3d2e54fdffa5e2a982a4af81ee2f83cccb7166	same
+relocs	5	5	same
+  reloc	+3c	type 20	??0?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+48	type 20	??0CSurface@@QAE@ABV0@@Z
+  reloc	+54	type 20	??0CTexture@@QAE@ABV0@@Z
+  reloc	+7f	type 20	_malloc
+  reloc	+9d	type 20	??$__uninitialized_copy@PBVCRGBColour@@PAV1@@std@@YIPAVCRGBColour@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

@@ -1,0 +1,11 @@
+??$mem_fun@XVCTCPerceiveThing@@@std@@YA?AU?$mem_fun_t@XVCTCPerceiveThing@@@0@P8CTCPerceiveThing@@AEXXZ@Z
+??0?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@QAE@ABVCThingFilter_IsPerceivingThing@@ABVCThingFilter_IsNot@@@Z
+??0?$CRetailVector@PAVCTCPerceiveThing@@@@QAE@XZ
+??0?$mem_fun_t@XVCTCPerceiveThing@@@std@@QAE@P8CTCPerceiveThing@@AEXXZ@Z
+??0C2DBoxI@@QAE@ABVC2DCoordI@@0@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0CThingFilter_IsNot@@QAE@PBVCThing@@@Z
+??0CThingFilter_IsPerceivingThing@@QAE@PBVCThing@@@Z
+??1?$CRetailVector@PAVCTCPerceiveThing@@@@QAE@XZ
+?begin@?$CRetailVector@PAVCTCPerceiveThing@@@@QBEPAPAVCTCPerceiveThing@@XZ
+?end@?$CRetailVector@PAVCTCPerceiveThing@@@@QBEPAPAVCTCPerceiveThing@@XZ

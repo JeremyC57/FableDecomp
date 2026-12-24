@@ -1,5 +1,5 @@
 // std::deque::_M_reallocate_map(unsigned int nodes_to_add, bool add_at_front) -- (deque<CCrimeWaitingForBribe>) grow or recentre the node map: slide the node pointers inside the old map when it is more than twice the needed node count, else allocate size + max(size, nodes_to_add) + 2, copy the node pointers to the centre and free the old map; then re-point start and finish
-// Leaf: ?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI_N@Z
+// Leaf: ?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B4980, 318 bytes, thiscall, `ret 8`.
 // Identity (proven): 8-byte element (0x80-byte node); callers deque<CCrimeWaitingForBribe>::_M_push_back_aux_v 0x007B4F70 (landed) and 0x007B4D4E in the CTCGuard TU (PendingCrimes).
 // Callees: memmove 0x00BFEAE6 (__copy_trivial / __copy_trivial_backward of the node pointers), malloc 0x00BFEA0E, free 0x00BFEA14.
@@ -169,7 +169,9 @@ public:
     void _M_fill_insert(iterator __pos, size_type __n, const value_type& __x);          // 0x00A0FAA0
     void _M_push_front_aux_v(const value_type& __t);                                     // 0x00A0F3B0
     void _M_pop_back_aux();
+protected:                                                // STLport 4.6 _deque.h
     void _M_reallocate_map(size_type __nodes_to_add, bool __add_at_front);
+public:
     void _M_reserve_map_at_back(size_type __nodes_to_add = 1)
     {
         if (__nodes_to_add + 1 > this->_M_map_size._M_data - (this->_M_finish._M_node - this->_M_map._M_data))

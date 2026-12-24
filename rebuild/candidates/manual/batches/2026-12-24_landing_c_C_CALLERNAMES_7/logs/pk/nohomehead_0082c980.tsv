@@ -1,0 +1,10 @@
+??$_Construct@W4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@ABW412@@Z
+??$__copy@PBW4MinimapTheme@CMinimapData@@PAW412@H@std@@YAPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@W4MinimapTheme@CMinimapData@@@std@@YAPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEXXZ
+?allocate@?$allocator@W4MinimapTheme@CMinimapData@@@std@@QAEPAW4MinimapTheme@CMinimapData@@I@Z
+?capacity@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@W4MinimapTheme@CMinimapData@@@std@@QAEXPAW4MinimapTheme@CMinimapData@@I@Z
+?size@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QBEIXZ

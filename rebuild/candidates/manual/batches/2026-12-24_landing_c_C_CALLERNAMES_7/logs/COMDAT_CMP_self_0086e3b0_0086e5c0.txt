@@ -1,0 +1,12 @@
+selection	2	2	same
+size	242	242	same
+value	0	0	same
+bytes	3164a5c92088ec6380fdbfe1f6348ccd744a4472	3164a5c92088ec6380fdbfe1f6348ccd744a4472	same
+relocs	6	6	same
+  reloc	+41	type 20	_malloc
+  reloc	+69	type 20	??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABU__false_type@0@@Z
+  reloc	+92	type 20	??0?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAE@ABV01@@Z
+  reloc	+b2	type 20	??$__uninitialized_fill_n@PAVCBodyPartMesh@CRandomAppearanceMorph@@IV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+ce	type 20	??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABU__false_type@0@@Z
+  reloc	+d7	type 20	?_M_clear@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@IAEXXZ
+IDENTICAL

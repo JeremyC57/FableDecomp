@@ -1,0 +1,141 @@
+addr       parity           behav  name
+006755a0   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+006755a0   RELOCATION_MATCH PASS   ~vector
+00769c00   RELOCATION_MATCH PASS   __copy<const AttackParticleAndEndPoints*, AttackParticleAndEndPoints*, int>
+007b4980   WARN SHARED_HEADER_AVAILABLE CCrimeWaitingForBribe (engine/CCrimeWaitingForBribe.h)
+007b4980   RELOCATION_MATCH PASS   _M_reallocate_map
+007b5400   RELOCATION_MATCH PASS   __copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> >, int>
+007ced40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00806c00   RELOCATION_MATCH PASS   CTargetPoint*>
+00807980   RELOCATION_MATCH PASS   CTargetPoint*>
+0082cb70   RELOCATION_MATCH PASS   __uninitialized_copy<CMinimapData*, CMinimapData*>
+0084f130   RELOCATION_MATCH PASS   CSubComponentBase>*, int>
+008c6b20   RELOCATION_MATCH PASS   PerformAction
+008c7bb0   RELOCATION_MATCH PASS   CCreatureAction_RockTrollShakeAndExplode
+0091b010   WARN SHARED_HEADER_AVAILABLE CThingFilter_ObjectHasProperty (engine/CThingFilter_ObjectHasProperty.h)
+0091b010   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0091b010   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091b010   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0091b010   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HandyMan (engine/CAIStateGroup_HandyMan.h)
+0091b010   RELOCATION_MATCH PASS   AcquireWorkSpot
+00d823a0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d823a0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d823a0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d823a0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d823a0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d823a0   RELOCATION_MATCH PASS   PlayCutscene
+00e80d60   RELOCATION_MATCH PASS   PlayCutscene
+008fac30   RELOCATION_MATCH PASS   DoThemeEvasion
+
+WINS: 15
+  006755a0 RELOCATION_MATCH std::vector::??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ
+  00769c00 RELOCATION_MATCH std::??$__copy@PBUAttackParticleAndEndPoints@@PAU1@H@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+  007b4980 RELOCATION_MATCH std::deque::?_M_reallocate_map@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI_N@Z
+  007b5400 RELOCATION_MATCH std::??$__copy@PBVCCrimeWaitingForBribe@@V?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@0@PBVCCrimeWaitingForBribe@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+  007ced40 RELOCATION_MATCH CTCElectrocutedEffect::??_GCTCElectrocutedEffect@@UAEPAXI@Z
+  00806c00 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z
+  00807980 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z
+  0082cb70 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCMinimapData@@PAV1@@std@@YIPAVCMinimapData@@PAV1@00ABU__false_type@0@@Z
+  0084f130 RELOCATION_MATCH std::??$__copy@PBV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  008c6b20 RELOCATION_MATCH CCreatureAction_TrollGroundPound::?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ
+  008c7bb0 RELOCATION_MATCH CCreatureAction_RockTrollShakeAndExplode::??0CCreatureAction_RockTrollShakeAndExplode@@QAE@AAVCThingCreatureBase@@@Z
+  0091b010 RELOCATION_MATCH CAIStateGroup_HandyMan::?AcquireWorkSpot@CAIStateGroup_HandyMan@@AAE_NXZ
+  00d823a0 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::?PlayCutscene@CQ_HeroSoulsBriarScript@NScript@@QAEXVCCharString@@@Z
+  00e80d60 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?PlayCutscene@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z
+  008fac30 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoThemeEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+addr       parity           behav  name
+00722c90   RELOCATION_MATCH PASS   CGenerationPos*, int>
+0076b320   WARN SHARED_HEADER_AVAILABLE AttackParticleAndEndPoints (engine/AttackParticleAndEndPoints.h)
+0076b320   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0076b320   WARN SHARED_HEADER_AVAILABLE CVertexStreamFormat (engine/CVertexStreamFormat.h)
+0076b320   WARN SHARED_HEADER_AVAILABLE CVertexShaderInput (engine/CVertexShaderInput.h)
+0076b320   RELOCATION_MATCH PASS   operator=
+007b4f70   RELOCATION_MATCH PASS   _M_push_back_aux_v
+007cdfe0   WARN SHARED_HEADER_AVAILABLE CTCBurntEffect (engine/CTCBurntEffect.h)
+007cdfe0   RELOCATION_MATCH PASS   CTCBurntEffect
+007cf110   WARN SHARED_HEADER_AVAILABLE CTCCreatureTintEffect (engine/CTCCreatureTintEffect.h)
+007cf110   RELOCATION_MATCH PASS   CTCCreatureTintEffect
+00806e10   RELOCATION_MATCH PASS   CTargetPoint*, int>
+0082c450   RELOCATION_MATCH PASS   MinimapTheme const *>
+0082cd80   RELOCATION_MATCH PASS   _M_insert_overflow
+0084f740   WARN RELOC_NAME: ??$__copy@PBV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z -> 0084f130 labelled 'std::__copy<const CCountedPointer<NCameraModes::CSubComponentBase>*, CCountedPointer<NCameraModes::CSubComponentBase>*, int>'
+0084f740   RELOCATION_MATCH PASS   operator=
+008c6ce0   RELOCATION_MATCH PASS   FinishAction
+008c7e00   RELOCATION_MATCH PASS   Clone
+0094d680   RELOCATION_MATCH PASS   GetEnemyPredictedPos
+00e2a900   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e2a900   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e2a900   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e2a900   WARN SHARED_HEADER_AVAILABLE CQS_ScytheInfoScript (engine/CQS_ScytheInfoScript.h)
+00e2a900   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e2a900   RELOCATION_MATCH PASS   PlayCutscene
+00ee2db0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00ee2db0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ee2db0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00ee2db0   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00ee2db0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00ee2db0   RELOCATION_MATCH PASS   PlayCutscene
+008fbb90   RELOCATION_MATCH PASS   PotentialFieldBufferPoints
+
+WINS: 15
+  00722c90 RELOCATION_MATCH std::??$__copy@PBVCGenerationPos@CTCSmokeGenerator@@PAV12@H@std@@YIPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  0076b320 RELOCATION_MATCH std::vector::??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z
+  007b4f70 RELOCATION_MATCH std::deque<CCrimeWaitingForBribe>::?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXABVCCrimeWaitingForBribe@@@Z
+  007cdfe0 RELOCATION_MATCH CTCBurntEffect::??0CTCBurntEffect@@QAE@AAVCThing@@@Z
+  007cf110 RELOCATION_MATCH CTCCreatureTintEffect::??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z
+  00806e10 RELOCATION_MATCH std::??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0082c450 RELOCATION_MATCH std::vector<CMinimapData::MinimapTheme>::??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z
+  0082cd80 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCMinimapData@@V?$allocator@VCMinimapData@@@std@@@std@@IAEXPAVCMinimapData@@ABV3@ABU__false_type@2@I_N@Z
+  0084f740 RELOCATION_MATCH std::vector<CCountedPointer<NCameraModes::CSubComponentBase>>::??4?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEAAV01@ABV01@@Z
+  008c6ce0 RELOCATION_MATCH CCreatureAction_RockTrollShakeAndExplode::?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ
+  008c7e00 RELOCATION_MATCH CCreatureAction_RockTrollShakeAndExplode::?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ
+  0094d680 RELOCATION_MATCH CAIStateGroup_TrollBase::?GetEnemyPredictedPos@CAIStateGroup_TrollBase@@IAE?AVC3DVector@@XZ
+  00e2a900 RELOCATION_MATCH NScript::CQS_ScytheInfoScript::?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z
+  00ee2db0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::?PlayCutscene@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@@Z
+  008fbb90 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?PotentialFieldBufferPoints@CPhysicsForceModelBase@NCameraModes@@IBE?AVC3DVector@@ABV3@ABV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@MM@Z
+addr       parity           behav  name
+00722f30   WARN SHARED_HEADER_AVAILABLE CTCSmokeGenerator (engine/CTCSmokeGenerator.h)
+00722f30   WARN RELOC_NAME: ??$__copy@PBVCGenerationPos@CTCSmokeGenerator@@PAV12@H@std@@YIPAVCGenerationPos@CTCSmokeGenerator@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z -> 00722c90 labelled 'std::__copy<const CTCSmokeGenerator::CGenerationPos*, CTCSmokeGenerator::CGenerationPos*, int>'
+00722f30   WARN RELOC_NAME: ??$_Destroy@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YIXPAVCGenerationPos@CTCSmokeGenerator@@0@Z -> 00722e80 labelled '_Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>'
+00722f30   RELOCATION_MATCH PASS   operator=
+007b3760   WARN SHARED_HEADER_AVAILABLE CCrimeWaitingForBribe (engine/CCrimeWaitingForBribe.h)
+007b3760   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007b3760   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007b3760   WARN SHARED_HEADER_AVAILABLE CTCGuard (engine/CTCGuard.h)
+007b3760   RELOCATION_MATCH PASS   OnSerialise
+007b5270   RELOCATION_MATCH PASS   operator=
+007ce730   RELOCATION_MATCH PASS   ~CTCElectrocutedEffect
+007f90b0   RELOCATION_MATCH PASS   PlayAnimation
+00806ea0   RELOCATION_MATCH PASS   CTargetPoint*, int>
+0082c980   RELOCATION_MATCH PASS   operator=
+0084a720   RELOCATION_MATCH PASS   AlertAllNearby
+0086e880   RELOCATION_MATCH PASS   push_back
+008c74f0   RELOCATION_MATCH PASS   FinishAction
+008fadb0   RELOCATION_MATCH PASS   DoGroundEvasion
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsoleVariable (engine/CConsoleVariable.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009ed190   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ed190   RELOCATION_MATCH PASS   Initialise
+00e3e720   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e3e720   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e3e720   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00e3e720   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e3e720   RELOCATION_MATCH PASS   PlayCutscene
+008c7d30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 14
+  00722f30 RELOCATION_MATCH std::vector<CTCSmokeGenerator::CGenerationPos>::??4?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAEAAV01@ABV01@@Z
+  007b3760 RELOCATION_MATCH CTCGuard::?OnSerialise@CTCGuard@@UAEXAAVCPersistContext@@_N@Z
+  007b5270 RELOCATION_MATCH std::back_insert_iterator<deque<CCrimeWaitingForBribe> >::??4?$back_insert_iterator@V?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z
+  007ce730 RELOCATION_MATCH CTCElectrocutedEffect::??1CTCElectrocutedEffect@@UAE@XZ
+  007f90b0 RELOCATION_MATCH CTCAnimatingObject::?PlayAnimation@CTCAnimatingObject@@QAEXABVCCharString@@J_N@Z
+  00806ea0 RELOCATION_MATCH std::??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  0082c980 RELOCATION_MATCH vector::??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0084a720 RELOCATION_MATCH CCreatureAction_AlertAllNearbyToThing::?AlertAllNearby@CCreatureAction_AlertAllNearbyToThing@@SIXABVCThingSearchTools@@ABVCThing@@AAVCThingCreatureBase@@M@Z
+  0086e880 RELOCATION_MATCH std::vector::?push_back@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEXABVCBodyPartMesh@CRandomAppearanceMorph@@@Z
+  008c74f0 RELOCATION_MATCH CCreatureAction_RockTrollFallToDeath::?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
+  008fadb0 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+  009ed190 RELOCATION_MATCH CConsole::?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+  00e3e720 RELOCATION_MATCH NScript::CV_BordelloScript::?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z
+  008c7d30 RELOCATION_MATCH CCreatureAction_RockTrollShakeAndExplode::??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z

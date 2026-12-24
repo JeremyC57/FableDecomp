@@ -38,14 +38,7 @@ inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, co
     return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
 template <class _InputIter, class _ForwardIter>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
-                                                                  _ForwardIter __result, const __false_type&)  // 0x00722C30
-{
-    _ForwardIter __cur = __result;
-    for (; __first != __last; ++__first, ++__cur)
-        _Construct(&*__cur, *__first);
-    return __cur;
-}
+_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&);   // 0x00722C30, defined in its own row
 template <class _ForwardIterator>
 void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __last);                  // 0x00722E80
 template <class _Tp> class allocator {
@@ -110,6 +103,7 @@ vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& _
 #include "engine/C3DVector.h"
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 class CThing;
 class CTCSmokeGenerator {

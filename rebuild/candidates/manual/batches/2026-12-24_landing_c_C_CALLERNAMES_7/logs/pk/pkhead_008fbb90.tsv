@@ -1,0 +1,16 @@
+# leaf ?PotentialFieldBufferPoints@CPhysicsForceModelBase@NCameraModes@@IBE?AVC3DVector@@ABV3@ABV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ	EQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?PotentialField@CPhysicsForceModelBase@NCameraModes@@IBEMABVC3DVector@@0MM@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_const_iterator@VC3DVector@@@std@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_const_iterator@VC3DVector@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_const_iterator@VC3DVector@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_const_iterator@VC3DVector@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBE?AU?$_List_const_iterator@VC3DVector@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBE?AU?$_List_const_iterator@VC3DVector@@@2@XZ

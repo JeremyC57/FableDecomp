@@ -1,0 +1,14 @@
+00722f30 no-home debt copy changed: ??4CGenerationPos@CTCSmokeGenerator@@QAEAAV01@ABV01@@Z
+0076b320 no-home debt copy changed: ??4AttackParticleAndEndPoints@@QAEAAU0@ABU0@@Z
+007cdfe0 no-home debt copy changed: ??$_Construct@V?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
+007cdfe0 no-home debt copy changed: ??4?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThing@@@@@Z
+007ceb00 no-home debt copy changed: ??$_Construct@V?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
+007ceb00 no-home debt copy changed: ??4?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThing@@@@@Z
+00808520 no-home debt copy changed: ??4CTargetPoint@NPlayerTargeting@@QAEAAV01@ABV01@@Z
+008085c0 no-home debt copy changed: ??$_Construct@VCTargetPoint@NPlayerTargeting@@V12@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@ABV12@@Z
+008085c0 no-home debt copy changed: ??4CTargetPoint@NPlayerTargeting@@QAEAAV01@ABV01@@Z
+0084f740 no-home debt copy changed: ??$_Construct@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@@std@@YAXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@ABV1@@Z
+0084f740 no-home debt copy changed: ??$_Destroy@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YAXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@Z
+0084f740 no-home debt copy changed: ??_G?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAEPAXI@Z
+008c6ce0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+0091b010 no-home debt copy changed: ?push_back@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z

@@ -1,0 +1,12 @@
+# leaf ?GetEnemyPredictedPos@CAIStateGroup_TrollBase@@IAE?AVC3DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@PBM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??HC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CTrollThrowDef@@QAEXXZ
+NEQ	NEQ	008c78f0	a	strong	29	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollThrowDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetThingDef@@YAPAVCDefClassBase@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@UCTrollThrowDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefReleaser@UCTrollThrowDef@@@@QAE@PAUCTrollThrowDef@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefReleaser@UCTrollThrowDef@@@@QAE@XZ

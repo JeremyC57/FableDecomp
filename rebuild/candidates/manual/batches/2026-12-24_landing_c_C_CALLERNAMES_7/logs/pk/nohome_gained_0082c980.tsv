@@ -1,0 +1,9 @@
+??$_Construct@W4MinimapTheme@CMinimapData@@W412@@std@@YAXPAW4MinimapTheme@CMinimapData@@ABW412@@Z
+??$_Destroy@PAW4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@0@Z
+??$_Destroy@W4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@@Z
+??$__copy_ptrs@PBW4MinimapTheme@CMinimapData@@PAW412@@std@@YAPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABU__false_type@0@@Z
+??$__destroy@PAW4MinimapTheme@CMinimapData@@W412@@std@@YAXPAW4MinimapTheme@CMinimapData@@00@Z
+??$__destroy_aux@PAW4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@0ABU__false_type@0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEXXZ

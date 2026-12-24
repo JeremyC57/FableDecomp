@@ -1,0 +1,6 @@
+# leaf ??$_M_allocate_and_copy@PBW4MinimapTheme@CMinimapData@@@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEPAW4MinimapTheme@CMinimapData@@IPBW423@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@W4MinimapTheme@CMinimapData@@@std@@QAEPAW4MinimapTheme@CMinimapData@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@W4MinimapTheme@CMinimapData@@W412@@std@@YAXPAW4MinimapTheme@CMinimapData@@ABW412@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__uninitialized_copy@PBW4MinimapTheme@CMinimapData@@PAW412@@std@@YAPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABU__false_type@0@@Z

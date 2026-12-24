@@ -1,0 +1,18 @@
+# leaf ?AcquireWorkSpot@CAIStateGroup_HandyMan@@AAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_ObjectHasProperty@@QAE@W4EObjectProperty@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GFRandom@@YAKKPAK@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_ObjectHasProperty@@ABVCThingFilter_In2DRange@@@Z
+EQ	EQ	00792240	a,b,c	pickany	62	62	y	y	??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+NEQ	NEQ	0091ad70	a,b,c	pickany	58	54	y	y	?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$advance@PAU?$_List_node@PAVCThingObject@@@std@@@std@@YAXAAPAU?$_List_node@PAVCThingObject@@@0@J@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?push_back@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+NEQ	NEQ	0091adb0	a,b	pickany	63	602	y	y	??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z

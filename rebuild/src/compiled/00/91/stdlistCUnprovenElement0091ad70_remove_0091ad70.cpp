@@ -1,12 +1,12 @@
-// std::list<CUnprovenElement_0091ad70*>::remove(CUnprovenElement_0091ad70* const& value) -- erase every node holding `value`
-// Leaf: ?remove@?$list@PAVCUnprovenElement_0091ad70@@
+// std::list<CThingObject*>::remove(CThingObject* const& value) -- erase every node holding `value`
+// Leaf: ?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0091AD70, 54 bytes, thiscall, `ret 4`.
 // Identity (descriptive): its only caller is the HandyMan FindClosestThing 0x0091B010 (on a local list filled by 0x0091ADB0); the pointee is not named, and list<CThing*>::remove is 0x00863130.
 // Callee: free 0x00BFEA14 (the node; the pointer element has a trivial destructor).
 // Shape (family K114, representative 0x004C3460): the landed list<CCountedPointer<..>>::remove 0x004BA390 with a pointer element:
 //   `value` re-read through its reference every trip, the unlink, the node freed.
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
-class CUnprovenElement_0091ad70;
+class CThingObject;
 namespace std {
 template <class _Tp> class allocator {
 public:
@@ -87,4 +87,4 @@ public:
 }
 
 
-template void std::list<CUnprovenElement_0091ad70*>::remove(CUnprovenElement_0091ad70* const&);
+template void std::list<CThingObject*>::remove(CThingObject* const&);

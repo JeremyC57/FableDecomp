@@ -1,27 +1,9 @@
-// _Uninit_copy<CElement12_0085de40*> -- placement-copy [first, last) to dest (12-byte elements, copy ctor @ 0x0085DE40)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085E3E0, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement12_0085de40::CElement12_0085de40(const CElement12_0085de40&) ; S: add esi,12 ; add edi,12 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x0085DE40 and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 12 bodies.
-#include <new>
-
-struct CElement12_0085de40 {
-    unsigned char _body[0xc];
-    CElement12_0085de40(const CElement12_0085de40& other);           // 0x0085DE40
-};
-
-struct CRetailAllocator { };
-
-CElement12_0085de40* __fastcall UninitCopy_CElement12_0085de40_0085e3e0(CElement12_0085de40* first, CElement12_0085de40* last, CElement12_0085de40* dest, CRetailAllocator allocator)
-{
-    CElement12_0085de40* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement12_0085de40(*first);
-    return d;
-}
+// std::__uninitialized_copy for vector<NThingMap::CThingMapCell> -- copy-constructs [first, last) at result, one vector at a time
+// Leaf: ??$__uninitialized_copy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085E3E0, 46 bytes, __fastcall. Callee: the copy constructor 0x0085DE40.
+// Identity: called by _M_insert_overflow 0x0085EAA0, which binds this name, and _M_fill_insert 0x0085EBB0.
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "stlport/fable_containers.h"
+#include "engine/NThingMap_CThingMap.h"
+template std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >* __fastcall std::__uninitialized_copy(std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell> >*, const std::__false_type&);

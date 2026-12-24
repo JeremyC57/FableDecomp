@@ -1,0 +1,7 @@
+selection	2	2	same
+size	107	107	same
+value	0	0	same
+bytes	52f4125c1b9c917ea2578de8a6bc1580eb8fa655	52f4125c1b9c917ea2578de8a6bc1580eb8fa655	same
+relocs	1	1	same
+  reloc	+45	type 20	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXABVCCrimeWaitingForBribe@@@Z
+IDENTICAL

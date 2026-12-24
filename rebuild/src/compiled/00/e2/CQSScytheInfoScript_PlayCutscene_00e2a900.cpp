@@ -1,5 +1,5 @@
 // CQS_ScytheInfoScript::PlayCutscene(CCharString name, bool inMovieSequence) -- play a scripted cut-scene: take the hero under scripted control and enter him in the cut-scene cast as the hero, fix the movie camera, run the cut-scene (inside a paused movie sequence when inMovieSequence), then release the camera and clear the argument and cast maps
-// Leaf: ?PlayCutscene@CQS_ScytheInfoScript@
+// Leaf: ?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E2A900, 499 bytes (`ret 8`; the by-value name is destroyed by the callee). Callees: CBaseObject
 // ctor/dtor/operator= 0x0099A380 / 0x0099A430 / 0x0099A3B0, CCharString(const char*, long) 0x0099EBF0 / dtor 0x0099EAE0, operator delete
 // 0x00BFE9BC, the cast map's operator[] 0x00CD3D2E and clear 0x00CD3699, the argument map's clear 0x009AACE0, the movie PImp dtor
@@ -13,6 +13,7 @@
 // the source's Data/Info into locals before releasing (two frame words); the scripted-thing handle's destructor is inline (PImp
 // release + base vptr store) while the movie handle's PImp dtor is out of line (as the landed CFireHeartHolder::Main 0x00DF2D30); the
 // movie-sequence name is a block-local named string; Pause/unpause go through one named copy of Game.
+// Pick-any: ?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEXXZ (the cast map's clear() (home 0x00CD3699; here the jump to it)) is emitted here but not referenced; the copy is the one the landed 0x00CBFB7D emits (PK_DEBT).
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);        // 0x0099EBF0
@@ -53,17 +54,17 @@ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
-struct CCutsceneArgMap {                                    // map<CCharString, CCharString> (retail 12 bytes)
-    void* _body[3];
-    void clear();                                           // 0x009AACE0
-};
-struct CCutsceneCastMap {                                   // map<CCharString, CScriptGameResourceObjectScriptedThingBase>
-    void* _body[3];
-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
-    void clear();                                           // 0x00CD3699
-};
-bool __fastcall RunScriptedCutscene(const CCharString& name, CCutsceneCastMap& cast, void* a3, CCutsceneArgMap& args, void* a5, bool a6);   // 0x00CBFB7D (descriptive)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE           // clear 0x00CD3699
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY            // operator[] 0x00CD3D2E
+#include "stlport/fable_map.h"
+extern template void std::map<CCharString, CCharString>::clear();   // 0x009AACE0
+typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+typedef std::map<CCharString, bool> CCutsceneFlagMap;
+typedef std::map<CCharString, CCharString> CCutsceneArgMap;
+void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
 
+namespace NScript {
 class CQS_ScytheInfoScript {
 public:
     unsigned char         _pad00[0x40];
@@ -89,11 +90,12 @@ void CQS_ScytheInfoScript::PlayCutscene(CCharString name, bool inMovieSequence)
         }
         CGameScriptInterface* game = Game;
         game->PauseAllNonScriptedEntities(true);
-        RunScriptedCutscene(name, cs_chars, 0, cs_args, 0, true);
+        RunCutsceneMacro(name, cs_chars, 0, &cs_args, false, true);
         game->PauseAllNonScriptedEntities(false);
     } else
-        RunScriptedCutscene(name, cs_chars, 0, cs_args, 0, true);
+        RunCutsceneMacro(name, cs_chars, 0, &cs_args, false, true);
     Game->FixMovieSequenceCamera(false);
     cs_args.clear();
     cs_chars.clear();
 }
+}   // namespace NScript

@@ -1,0 +1,13 @@
+??$_Construct@VCTargetPoint@NPlayerTargeting@@V12@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@ABV12@@Z
+??$_M_allocate_and_copy@PBVCTargetPoint@NPlayerTargeting@@@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@IPBV23@0@Z
+??$__copy_ptrs@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YAPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??4CTargetPoint@NPlayerTargeting@@QAEAAV01@ABV01@@Z
+?allocate@?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@IPBX@Z
+?capacity@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QBEIXZ
+?size@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QBEIXZ

@@ -1,0 +1,14 @@
+??$advance@PAU?$_List_node@PAVCThingObject@@@std@@@std@@YAXAAPAU?$_List_node@PAVCThingObject@@@0@J@Z
+??0?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_ObjectHasProperty@@ABVCThingFilter_In2DRange@@@Z
+??0?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+??0?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+??0C2DBoxI@@QAE@JJJJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+??0CThingFilter_ObjectHasProperty@@QAE@W4EObjectProperty@@@Z
+??1?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+?GFRandom@@YAKKPAK@Z
+?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+?empty@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QBE_NXZ
+?push_back@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+?size@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QBEKXZ

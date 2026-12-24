@@ -9,7 +9,8 @@
 #define __declspec(x)
 #endif
 inline void* operator new(size_t,void* p){return p;}
-class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;CCountedPointer();CCountedPointer(const CCountedPointer&);CCountedPointer& operator=(const CCountedPointer&);~CCountedPointer();};namespace NCameraModes{class CSubComponentBase;}class CCombatActionBase;class CCombatAction{public:CCountedPointer<CCombatActionBase> CreatureAction;};
+#include "engine/CCountedPointer.h"
+namespace NCameraModes{class CSubComponentBase;}
 namespace std {
 template<class F,class S>struct pair {F first;S second;};
 struct __false_type {__false_type(){}};

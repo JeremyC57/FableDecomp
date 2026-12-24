@@ -1,0 +1,18 @@
+# leaf ??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4MinimapTheme@CMinimapData@@@std@@QAEXPAW4MinimapTheme@CMinimapData@@I@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__copy@PBW4MinimapTheme@CMinimapData@@PAW412@H@std@@YAPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@W4MinimapTheme@CMinimapData@@W412@@std@@YAXPAW4MinimapTheme@CMinimapData@@ABW412@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_ptrs@PBW4MinimapTheme@CMinimapData@@PAW412@@std@@YAPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABU__false_type@0@@Z
+EQ	EQ	0082c420	a,b	pickany	38	38	y	y	??$__uninitialized_copy@PBW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PBW412@0PAW412@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4MinimapTheme@CMinimapData@@W412@@std@@YAXPAW4MinimapTheme@CMinimapData@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4MinimapTheme@CMinimapData@@@std@@YAXPAW4MinimapTheme@CMinimapData@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEXXZ

@@ -1,5 +1,5 @@
 // std::vector::~vector() -- (vector<CRandomAppearanceMorph::CBodyPartMesh >) out-of-line destructor: destroy every 0x18-byte element (its implicit destructor frees the inner CVectorMap's vector at +0x8 when it has a block), then free the vector's own block
-// Leaf: ??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@
+// Leaf: ??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006755A0, 58 bytes (+ int3 padding), thiscall, plain `ret`.
@@ -39,4 +39,4 @@ public:
         };
     };
 };
-template class std::vector<CRandomAppearanceMorph::CBodyPartMesh >;
+template std::vector<CRandomAppearanceMorph::CBodyPartMesh >::~vector();

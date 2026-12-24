@@ -1,0 +1,7 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	5d5b3b170a5046a1315da427dd905c6c318195c9	5d5b3b170a5046a1315da427dd905c6c318195c9	same
+relocs	1	1	same
+  reloc	+2b	type 20	??4?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

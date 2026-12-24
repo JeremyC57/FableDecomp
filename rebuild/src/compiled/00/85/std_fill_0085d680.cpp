@@ -1,5 +1,5 @@
 // std::fill(CTextureManagerPoolInfo* first, CTextureManagerPoolInfo* last, const CTextureManagerPoolInfo& value) -- assign value to every 20-byte pool record of [first, last)
-// Leaf: ??$fill@
+// Leaf: ??$fill@PAVCMapwhoLevelInfo@NThingMap@@V12@@std@@YIXPAVCMapwhoLevelInfo@NThingMap@@0ABV12@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085D680, length 61 bytes (+3 int3). STLport `fill`, compiled /Gr like the
 //   other SGI algorithm instantiations: `__fastcall` (first in ecx, last in edx, the value reference on the stack, `ret 4`).
 // Mangled (Ego_r.pdb): ??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z.
@@ -8,24 +8,13 @@
 //   UseMipmaps is a PDB `bool` but the retail memberwise copy moves its whole word, so it is modelled as a dword.
 // Shape: the implicit copy assignment (a block copy: the source/destination re-based into esi/edi per element, words through
 //   ebx); the class's user memberwise copy constructor (needed by the uninitialized_fill_n 0x0085D7A0) does not change it.
-#include "engine/CPixelFormat.h"
-class CTextureManagerPoolInfo {
-public:
-    unsigned long Width;                                // +0x00
-    unsigned long Height;                               // +0x04
-    CPixelFormat  PixelFormat;                          // +0x08
-    unsigned long UseMipmaps;                           // +0x0C (bool in Ego_r.pdb; the retail copy moves the whole word)
-    unsigned long Count;                                // +0x10
-    CTextureManagerPoolInfo(const CTextureManagerPoolInfo& other)
-        : Width(other.Width), Height(other.Height), PixelFormat(other.PixelFormat), UseMipmaps(other.UseMipmaps), Count(other.Count) {}
-};
-namespace std {
-template<class _ForwardIter, class _Tp>
-void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
-{
-    for (; __first != __last; ++__first)
-        *__first = __val;
-}
-template void __fastcall fill<CTextureManagerPoolInfo*, CTextureManagerPoolInfo>(CTextureManagerPoolInfo*, CTextureManagerPoolInfo*,
-                                                                                 const CTextureManagerPoolInfo&);
-}
+#define FABLE_RETAIL_C2DEXTENTSI_ORIGINAL_CTOR_BODIES_PASS22
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "stlport/fable_containers.h"
+#include "engine/NThingMap_CThingMap.h"
+typedef NThingMap::CMapwhoLevelInfo TLevelInfo;
+template void __fastcall std::fill(TLevelInfo*, TLevelInfo*, const TLevelInfo&);

@@ -23,6 +23,18 @@ public:
 #ifdef FABLE_RETAIL_CCONSOLECOMMAND_CTORS
     CConsoleCommandParameters(EGenericVarType type);                      // 0x009EBB30
 #endif
+#ifdef FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE
+    // Add-only opt-in (rows 0x009EBB30, 0x009EBB80, 0x009EBC00, 0x009EBCB0, 0x009EBD90, 0x00B31700): the constructors and
+    // AddParameterType, in the order of Ego_r.pdb and FableWin.pdb. The source of 0x009EBB30 defines all five; its four sibling rows include it.
+    CConsoleCommandParameters() { }
+#ifndef FABLE_RETAIL_CCONSOLECOMMAND_CTORS
+    CConsoleCommandParameters(EGenericVarType type);                      // 0x009EBB30
+#endif
+    CConsoleCommandParameters(EGenericVarType type1, EGenericVarType type2);                                                  // 0x009EBB80
+    CConsoleCommandParameters(EGenericVarType type1, EGenericVarType type2, EGenericVarType type3);                           // 0x009EBC00
+    CConsoleCommandParameters(EGenericVarType type1, EGenericVarType type2, EGenericVarType type3, EGenericVarType type4);    // 0x009EBCB0
+    void AddParameterType(const EGenericVarType& type);                   // 0x009EBD90
+#endif
     long GetSize() const {return ParamTypes.size();}
     CGenericVar GetCorrectlyTypedParameter(long) const;
     CCharString GetParameterTypeAsString(long) const;

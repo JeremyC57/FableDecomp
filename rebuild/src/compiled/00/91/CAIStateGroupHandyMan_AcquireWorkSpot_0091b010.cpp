@@ -13,128 +13,49 @@
 //   copy constructor keeps the position copy in memory (re-read for the range filter), freeing ebp for the shared zero;
 //   the box is a named local built before the call; empty() then size() (VC folds the first walk into the test); the
 //   random index is taken before begin() is read.
-// Layout: Ego_r.pdb CAIStateGroup_HandyMan (WorkSpot +0x14), CFilter_Bind2 {F1, F2 pointers}, CThingFilter_In2DRange
-//   {Pos, Range}, CThingFilter_ObjectHasProperty {Property}, C2DBoxI {TLX, TLY, BRX, BRY}.
-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
-
-namespace std {
-template <class T> class allocator { };
-template <class T> struct _List_node {
-    _List_node* _M_next;
-    _List_node* _M_prev;
-    T           _M_data;
-};
-template <class T, class A> class _List_base { public:
-    typedef _List_node<T> _Node;
-    _Node* _M_node;
-    _List_base()
-    {
-        _Node* node = (_Node*)malloc(sizeof(_Node));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-    ~_List_base();
-};
-template <class T, class A = allocator<T> > class list : public _List_base<T, A> { public:
-    typedef _List_node<T> _Node;
-    bool empty() const { return _M_node->_M_next == _M_node; }
-    unsigned long size() const
-    {
-        unsigned long n = 0;
-        for (_Node* p = _M_node->_M_next; p != _M_node; p = p->_M_next)
-            ++n;
-        return n;
-    }
-    void push_back(const T& x)
-    {
-        _Node* node = (_Node*)malloc(sizeof(_Node));
-        node->_M_data = x;
-        _Node* prev = _M_node->_M_prev;
-        node->_M_next = _M_node;
-        node->_M_prev = prev;
-        prev->_M_next = node;
-        _M_node->_M_prev = node;
-    }
-    void remove(const T& value);
-};
-}
-
+// Layout: Ego_r.pdb CAIStateGroup_HandyMan (WorkSpot +0x14).
+// Shared model: the search tools, the filters, C2DBoxI and the STLport list come from the shared headers, with the defines of the landed 0x0091ADB0.
+//   The bodies of 0x0091ADB0, 0x0091AD70 and 0x00792240 in this object are the shared ones and equal their homes.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REMOVE_NOINLINE
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGOBJECT_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_ORIGINAL_FOUR_COORD_CTOR
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#include <stddef.h>
+#include "engine/C2DExtentsI.h"
 #include "engine/C3DVector.h"
-class C2DBoxI { public:
-    long TLX, TLY, BRX, BRY;
-    C2DBoxI(long tlx, long tly, long brx, long bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) {}
-};
-class CThing { public:
-    const C3DVector& GetPos() const;                    // 0x004C73D0
-};
-class CThingObject : public CThing { public: };
-class CThingCreatureBase : public CThing { public: };
+#include "engine/CThing.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CFilter_Bind2.h"
+#include "engine/CThingFilter_In2DRange.h"
 enum EObjectProperty { };
 class CThingFilter_ObjectHasProperty { public:
     EObjectProperty Property;
     CThingFilter_ObjectHasProperty(EObjectProperty property) : Property(property) {}
+    bool operator()(const CThingObject& object) const;   // 0x006A7590
 };
-class CThingFilter_In2DRange { public:
-    C3DVector Pos;
-    float Range;
-    CThingFilter_In2DRange(const C3DVector& pos, float range) : Pos(pos), Range(range) {}
-};
-template <class F1T, class F2T> class CFilter_Bind2 { public:
-    const F1T* F1;
-    const F2T* F2;
-    CFilter_Bind2(const F1T& f1, const F2T& f2) : F1(&f1), F2(&f2) {}
-};
-class CThingSearchTools { public:
-    template <class T, class C, class F> void GetAllThingsInRoughArea(const C2DBoxI& box, const F& filter, C& things) const;
-};
-CThingObject* FindThingInRoughArea(const C2DBoxI* box, const void* filter);
-
-// Same-TU bodies of 0x0091ADB0, 0x0091AD70 and 0x00792240, kept out of line as in retail.
-template <class T, class C, class F> __declspec(noinline) void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& box, const F& filter, C& things) const
-{
-    CThingObject* thing = FindThingInRoughArea(&box, &filter);
-    if (thing)
-        things.push_back(thing);
-}
-template <class T, class A> __declspec(noinline) void std::list<T, A>::remove(const T& value)
-{
-    _Node* cur = _M_node->_M_next;
-    while (cur != _M_node) {
-        _Node* next = cur->_M_next;
-        if (cur->_M_data == value) {
-            cur->_M_prev->_M_next = next;
-            next->_M_prev = cur->_M_prev;
-            free(cur);
-        }
-        cur = next;
-    }
-}
-template <class T, class A> __declspec(noinline) std::_List_base<T, A>::~_List_base()
-{
-    _Node* cur = _M_node->_M_next;
-    while (cur != _M_node) {
-        _Node* tmp = cur;
-        cur = cur->_M_next;
-        free(tmp);
-    }
-    _M_node->_M_next = _M_node;
-    _M_node->_M_prev = _M_node;
-    if (_M_node)
-        free(_M_node);
-}
-
-namespace std {
-template <class I> inline void advance(I& it, long n)          // STLport __advance, bidirectional
-{
-    if (n > 0)
-        while (n--) it = it->_M_next;
-    else
-        while (n++) it = it->_M_prev;
-}
-}
-
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
 inline unsigned long GFRandom(unsigned long range, unsigned long* seed)
 {
@@ -143,6 +64,17 @@ inline unsigned long GFRandom(unsigned long range, unsigned long* seed)
     return range ? *seed % range : 0;
 }
 
+namespace std {
+template <class I> inline void advance(I& it, long n)          // STLport __advance, bidirectional
+{
+    if (n > 0)
+        while (n--) ++it;
+    else
+        while (n++) --it;
+}
+}
+
+class CThingCreatureBase : public CThing { public: };
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThingCreatureBase* PCreature;                      // +0x18
@@ -170,7 +102,7 @@ bool CAIStateGroup_HandyMan::AcquireWorkSpot()
     long x = (long)pos.X;
     long y = (long)pos.Y;
     C2DBoxI box(x - 30, y - 30, x + 30, y + 30);
-    PeekThingSearchTools().GetAllThingsInRoughArea<CThingObject>(box,
+    PeekThingSearchTools().GetAllThingsInRoughArea<CThingObject, std::list<CThingObject*>, CFilter_Bind2<CThingFilter_ObjectHasProperty, CThingFilter_In2DRange> >(box,
         CFilter_Bind2<CThingFilter_ObjectHasProperty, CThingFilter_In2DRange>(
             CThingFilter_ObjectHasProperty((EObjectProperty)0x4000000), CThingFilter_In2DRange(pos, 20.0f)),
         work_spots);
@@ -178,8 +110,8 @@ bool CAIStateGroup_HandyMan::AcquireWorkSpot()
     if (work_spots.empty())
         return false;
     long index = GFRandom(work_spots.size(), GetPWorldSeed());
-    std::_List_node<CThingObject*>* it = work_spots._M_node->_M_next;
+    std::list<CThingObject*>::iterator it = work_spots.begin();
     std::advance(it, index);
-    WorkSpot = it->_M_data;
+    WorkSpot = *it;
     return true;
 }

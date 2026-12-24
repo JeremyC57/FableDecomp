@@ -165647,7 +165647,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e440'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_UninitFillNCElement120085de400085e440_0085e440.cpp'
         TestSource = '00/85/global_UninitFillNCElement120085de400085e440_0085e440_test.cpp'
         PassPattern = '0085e440_TEST PASS'
@@ -166672,7 +166672,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009ebd90'
-        Module = '_global'
+        Module = 'CConsoleCommandParameters'
         Source = '00/9e/global_PushBackdword009ebd90_009ebd90.cpp'
         TestSource = '00/9e/global_PushBackdword009ebd90_009ebd90_test.cpp'
         PassPattern = '009ebd90_TEST PASS'
@@ -169014,7 +169014,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0084f130'
-        Module = '_global'
+        Module = 'std'
         Source = '00/84/global_MoveCountedPointer0084f130_0084f130.cpp'
         TestSource = '00/84/global_MoveCountedPointer0084f130_0084f130_test.cpp'
         PassPattern = '0084f130_TEST PASS'
@@ -170312,7 +170312,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008001f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_CopySElement9008001f0_008001f0.cpp'
         TestSource = '00/80/global_CopySElement9008001f0_008001f0_test.cpp'
         PassPattern = '008001f0_TEST PASS'
@@ -172102,7 +172102,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e410'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_FillCElement120085dfd00085e410_0085e410.cpp'
         TestSource = '00/85/global_FillCElement120085dfd00085e410_0085e410_test.cpp'
         PassPattern = '0085e410_TEST PASS'
@@ -173183,7 +173183,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e3e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_UninitCopyCElement120085de400085e3e0_0085e3e0.cpp'
         TestSource = '00/85/global_UninitCopyCElement120085de400085e3e0_0085e3e0_test.cpp'
         PassPattern = '0085e3e0_TEST PASS'
@@ -173255,7 +173255,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e470'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_CopyCElement120085dfd00085e470_0085e470.cpp'
         TestSource = '00/85/global_CopyCElement120085dfd00085e470_0085e470_test.cpp'
         PassPattern = '0085e470_TEST PASS'
@@ -173447,7 +173447,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e4c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_CopyBackwardCElement120085dfd00085e4c0_0085e4c0.cpp'
         TestSource = '00/85/global_CopyBackwardCElement120085dfd00085e4c0_0085e4c0_test.cpp'
         PassPattern = '0085e4c0_TEST PASS'
@@ -259609,7 +259609,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e2a900'
-        Module = 'CQS_ScytheInfoScript'
+        Module = 'NScript::CQS_ScytheInfoScript'
         Source = '00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900.cpp'
         TestSource = '00/e2/CQSScytheInfoScript_PlayCutscene_00e2a900_test.cpp'
         PassPattern = '00e2a900_TEST PASS'
@@ -265371,6 +265371,7 @@ $catalog = @(
         Module = 'NCameraModes::CPhysicsForceModelBase'
         Source = '00/8f/NCameraModesCPhysicsForceModelBase_DoGroundEvasion_008fadb0.cpp'
         TestSource = '00/8f/NCameraModesCPhysicsForceModelBase_DoGroundEvasion_008fadb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT370'
         PassPattern = '008fadb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -267316,14 +267317,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b5530'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7b/global_copyauxconstSPair8backinsertiteratordequeSPair8_007b5530.cpp'
         TestSource = '00/7b/global_copyauxconstSPair8backinsertiteratordequeSPair8_007b5530_test.cpp'
         PassPattern = '007b5530_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007b5560'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7b/global_copyconstSPair8backinsertiteratordequeSPair8_007b5560.cpp'
         TestSource = '00/7b/global_copyconstSPair8backinsertiteratordequeSPair8_007b5560_test.cpp'
         PassPattern = '007b5560_TEST PASS'
@@ -267386,7 +267387,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00800c60'
-        Module = '_global'
+        Module = 'std::vector<pair<C2DVector, unsigned char>>'
         Source = '00/80/global_FUN00800c60_00800c60.cpp'
         TestSource = '00/80/global_FUN00800c60_00800c60_test.cpp'
         PassPattern = '00800c60_TEST PASS'
@@ -274861,7 +274862,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086e3b0'
-        Module = 'STL::Vector24_vector24'
+        Module = 'std::vector<CRandomAppearanceMorph::CBodyPartMesh>'
         Source = '00/86/STLVector24vector24_InsertGrow0086e3b0_0086e3b0.cpp'
         TestSource = '00/86/STLVector24vector24_InsertGrow0086e3b0_0086e3b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -275968,14 +275969,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e570'
-        Module = 'std::vector'
+        Module = 'std::vector<NThingMap::CMapwhoLevelInfo>'
         Source = '00/85/stdvector_Resizewithvalue_0085e570.cpp'
         TestSource = '00/85/stdvector_Resizewithvalue_0085e570_test.cpp'
         PassPattern = '0085e570_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0085ebb0'
-        Module = 'std::vector'
+        Module = 'std::vector<std::vector<NThingMap::CThingMapCell>>'
         Source = '00/85/stdvector_Resizewithfill_0085ebb0.cpp'
         TestSource = '00/85/stdvector_Resizewithfill_0085ebb0_test.cpp'
         PassPattern = '0085ebb0_TEST PASS'
@@ -276195,7 +276196,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e80d60'
-        Module = '_global'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
         Source = '00/e8/global_CTCCarryableInitialize_00e80d60.cpp'
         TestSource = '00/e8/global_CTCCarryableInitialize_00e80d60_test.cpp'
         PassPattern = '00e80d60_TEST PASS'
@@ -283411,7 +283412,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00722c90'
-        Module = '_global'
+        Module = 'std'
         Source = '00/72/global_CopyGenerationPos00722c90_00722c90.cpp'
         TestSource = '00/72/global_CopyGenerationPos00722c90_00722c90_test.cpp'
         PassPattern = '00722c90_TEST PASS'
@@ -283425,7 +283426,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00769c00'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/global_CopyStringStringThing00769c00_00769c00.cpp'
         TestSource = '00/76/global_CopyStringStringThing00769c00_00769c00_test.cpp'
         PassPattern = '00769c00_TEST PASS'
@@ -283835,28 +283836,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00806c00'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_UninitCopyCTargetPoint00806c00_00806c00.cpp'
         TestSource = '00/80/global_UninitCopyCTargetPoint00806c00_00806c00_test.cpp'
         PassPattern = '00806c00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00806e10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_CopyCTargetPoint00806e10_00806e10.cpp'
         TestSource = '00/80/global_CopyCTargetPoint00806e10_00806e10_test.cpp'
         PassPattern = '00806e10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00806ea0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_CopyCTargetPoint00806ea0_00806ea0.cpp'
         TestSource = '00/80/global_CopyCTargetPoint00806ea0_00806ea0_test.cpp'
         PassPattern = '00806ea0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00807980'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_UninitCopyCTargetPoint00807980_00807980.cpp'
         TestSource = '00/80/global_UninitCopyCTargetPoint00807980_00807980_test.cpp'
         PassPattern = '00807980_TEST PASS'
@@ -285202,7 +285203,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085d870'
-        Module = '_global'
+        Module = 'std'
         Source = '00/85/global_CopyBackwardSElement200085d870_0085d870.cpp'
         TestSource = '00/85/global_CopyBackwardSElement200085d870_0085d870_test.cpp'
         PassPattern = '0085d870_TEST PASS'
@@ -287764,7 +287765,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086d870'
-        Module = '_global'
+        Module = 'std'
         Source = '00/86/global_UninitCopyPairVectorMapRecord0086d870_0086d870.cpp'
         TestSource = '00/86/global_UninitCopyPairVectorMapRecord0086d870_0086d870_test.cpp'
         PassPattern = '0086d870_TEST PASS'
@@ -297228,7 +297229,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085dfd0'
-        Module = 'std::vector<CThingMapCell>'
+        Module = 'std::vector<NThingMap::CThingMapCell>'
         Source = '00/85/stdvectorCThingMapCell_operator_0085dfd0.cpp'
         TestSource = '00/85/stdvectorCThingMapCell_operator_0085dfd0_test.cpp'
         PassPattern = '0085dfd0_TEST PASS'
@@ -313331,7 +313332,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085e200'
-        Module = 'std::vector<CTextureManagerPoolInfo>'
+        Module = 'std::vector<NThingMap::CMapwhoLevelInfo>'
         Source = '00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200.cpp'
         TestSource = '00/85/stdvectorCTextureManagerPoolInfo_Minsertoverflow_0085e200_test.cpp'
         PassPattern = '0085e200_TEST PASS'
@@ -326021,6 +326022,7 @@ $catalog = @(
         Module = 'NCameraModes::CPhysicsForceModelBase'
         Source = '00/8f/NCameraModesCPhysicsForceModelBase_PotentialFieldBufferPoints_008fbb90.cpp'
         TestSource = '00/8f/NCameraModesCPhysicsForceModelBase_PotentialFieldBufferPoints_008fbb90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT370'
         PassPattern = '008fbb90_TEST PASS'
     }
     [pscustomobject]@{
@@ -336757,7 +336759,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085de40'
-        Module = 'std::vector<CUnprovenEnum4_0085de40>'
+        Module = 'std::vector<NThingMap::CThingMapCell>'
         Source = '00/85/stdvectorCUnprovenEnum40085de40_vector_0085de40.cpp'
         TestSource = '00/85/stdvectorCUnprovenEnum40085de40_vector_0085de40_test.cpp'
         PassPattern = '0085de40_TEST PASS'
@@ -337388,7 +337390,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0091ad70'
-        Module = 'std::list<CUnprovenElement_0091ad70*>'
+        Module = 'std::list<CThingObject*>'
         Source = '00/91/stdlistCUnprovenElement0091ad70_remove_0091ad70.cpp'
         TestSource = '00/91/stdlistCUnprovenElement0091ad70_remove_0091ad70_test.cpp'
         PassPattern = '0091ad70_TEST PASS'
@@ -393348,7 +393350,7 @@ $catalog = @(
         Module = 'NCameraModes::CPhysicsForceModelBase'
         Source = '00/8f/NCameraModesCPhysicsForceModelBase_DoThemeEvasion_008fac30.cpp'
         TestSource = '00/8f/NCameraModesCPhysicsForceModelBase_DoThemeEvasion_008fac30_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT400'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT370'
         PassPattern = '008fac30_TEST PASS'
     }
     [pscustomobject]@{
@@ -395551,6 +395553,7 @@ $catalog = @(
         Module = 'NThingMap::CThingMap'
         Source = '00/85/NThingMapCThingMap_InitMapwhoLevels_0085d180.cpp'
         TestSource = '00/85/NThingMapCThingMap_InitMapwhoLevels_0085d180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0085d180_TEST PASS'
     }
     [pscustomobject]@{

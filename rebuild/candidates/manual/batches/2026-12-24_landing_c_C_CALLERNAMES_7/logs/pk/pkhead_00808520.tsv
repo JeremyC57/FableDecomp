@@ -1,0 +1,14 @@
+# leaf ?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??4CBaseIntelligentPointer@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	004a9760	b,c	pickany	15	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTargetPoint@NPlayerTargeting@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??4CTargetPoint@NPlayerTargeting@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTargetPoint@NPlayerTargeting@@QAEPAXI@Z
+NEQ	NEQ	00806e10	a,b,c	pickany	101	135	y	y	??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCTargetPoint@NPlayerTargeting@@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@VCTargetPoint@NPlayerTargeting@@@std@@YAPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCTargetPoint@NPlayerTargeting@@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCTargetPoint@NPlayerTargeting@@@std@@YAXPAVCTargetPoint@NPlayerTargeting@@0@Z

@@ -231,6 +231,10 @@ protected:
  float PotentialField(const C3DVector& pos,const C3DVector& source,float scale,float r_prime) const {
   return (scale*0.1f)/((pos-source).GetMagnitude()-r_prime);
  }
+#ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_POTENTIAL_OUT_OF_CLASS
+ // Opt-in (unit of 0x008FADB0): declared only; the body stands in that source, strong, as in retail (cm_sc_physics_force_base.obj). 0x008FBB90.
+ C3DVector PotentialFieldBufferPoints(const C3DVector&,const std::list<C3DVector>&,float,float) const;
+#else
  C3DVector PotentialFieldBufferPoints(const C3DVector& field_is_at,const std::list<C3DVector>& points_list,float override_scale_factor,float r_prime) const {
   float field_at_pos[4]={0.0f,0.0f,0.0f,0.0f};
   for(std::list<C3DVector>::const_iterator it=points_list.begin();it!=points_list.end();++it) {
@@ -241,6 +245,7 @@ protected:
   }
   return C3DVector((field_at_pos[1]-field_at_pos[0])/0.1f,(field_at_pos[2]-field_at_pos[0])/0.1f,(field_at_pos[3]-field_at_pos[0])/0.1f);
  }
+#endif
 private:
  CPhysicsState& LinkedState;
  CPhysicsCollisionPointsObject Things,Themes,Ground;

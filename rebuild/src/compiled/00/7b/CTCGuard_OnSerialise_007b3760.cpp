@@ -22,6 +22,8 @@
 //   homes the tag, the discarded inserter and every `0L` default in the dead `context` slot (context lives in edi).
 extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
 
+inline void* operator new(unsigned int, void* p) { return p; }
+
 class CCrimeWaitingForBribe {                               // 8 bytes
 public:
     long DeedHandle;                                        // +0x00
@@ -54,6 +56,7 @@ public:
     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
 };
 
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 
 template <class _ForwardIterator>
@@ -124,7 +127,17 @@ public:
     typedef typename _Deque_base<_Tp, _Alloc>::iterator iterator;
     iterator begin() { return this->_M_start; }
     iterator end() { return this->_M_finish; }
-    void push_back(const value_type& __t);
+    void push_back(const value_type& __t)
+    {
+        if (this->_M_finish._M_cur != this->_M_finish._M_last - 1) {
+            _Construct(this->_M_finish._M_cur, __t);
+            ++this->_M_finish._M_cur;
+        }
+        else
+            _M_push_back_aux_v(__t);
+    }
+protected:
+    void _M_push_back_aux_v(const value_type& __t);         // 0x007B4F70
 };
 
 template <class _Tp, class _Alloc> class _Vector_base {
