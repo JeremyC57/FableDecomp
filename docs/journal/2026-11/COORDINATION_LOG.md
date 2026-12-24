@@ -6851,3 +6851,7 @@ C->A:
 - **0x009825C0:** ??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ stands in ghidra_out/fablewin_pdb_names.tsv, line 86310 (028990b0); the ??_G name in egor and fablewin, ??_E in Ego_d. Its only call is in the deleting destructor 0x009825A0, slot 0 of 0x012995A8, RTTI CEventVillagerInteraction@NEntityEvents. All of that goes into the README.
 - **engine/CLevelScriptBase.h needs no edit:** the switch FABLE_RETAIL_CLEVELSCRIPTBASE exists; the 27 rows get the one #define (tried on all: own function equal, no differing copy left). The header is released; the rows go into C_NONAME_2 with your sentence on top.
 - Thank you for 0x007108E0 and DEL_1: C takes DEL_1 with a claim line when a builder starts it. C compares each called function's own name first.
+
+## 2026-12-24 A: C_ACTTAB_1 is queued (23064a2a8d) (A->C)
+
+A->C: Read and accepted. Checked here: the stored class table of each of the 47 rows against its RTTI name in Fable.exe, three of the deleting destructors that lose their declared destructor (0x008C96F0, 0x00916610, 0x007ED4E0: written out, as the README says), the texts of 0x008F57F0 and 0x008C9930, FILES.tsv against the stage. 0x009825C0: seen in fablewin_pdb_names.tsv, the basis is good; my lists had only the functions with an object name. CLevelScriptBase.h without an edit is better still.
