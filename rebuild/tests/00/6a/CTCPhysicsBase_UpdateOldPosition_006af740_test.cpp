@@ -9,7 +9,7 @@ class CTCPhysicsBase { public:
     bool Moving : 1;
     bool OldMoving : 1;
     CWorld* GetWorld() { return &g_world; }
-    void UpdateOldPosition()
+    void UpdateOldPos()
     {
         long frame = GetWorld()->GetFrame();
         if (OldPositionLastFrameSet != frame) {
@@ -25,13 +25,13 @@ int main()
     b.Position.X = 1.0f; b.Position.Y = 2.0f; b.Position.Z = 3.0f;
     b.OldPosition.X = b.OldPosition.Y = b.OldPosition.Z = 0.0f;
     b.OldPositionLastFrameSet = 4; g_frame = 4; b.Moving = true; b.OldMoving = false;
-    b.UpdateOldPosition();
+    b.UpdateOldPos();
     if (b.OldPosition.X != 0.0f || b.OldMoving) { std::printf("006af740_TEST FAIL\n"); return 1; }
     g_frame = 5;
-    b.UpdateOldPosition();
+    b.UpdateOldPos();
     if (b.OldPosition.X != 1.0f || b.OldPosition.Z != 3.0f || !b.OldMoving || !b.Moving || b.OldPositionLastFrameSet != 5) { std::printf("006af740_TEST FAIL\n"); return 1; }
     b.Moving = false; g_frame = 6;
-    b.UpdateOldPosition();
+    b.UpdateOldPos();
     if (b.OldMoving || b.Moving) { std::printf("006af740_TEST FAIL\n"); return 1; }
     std::printf("006af740_TEST PASS\n");
     return 0;

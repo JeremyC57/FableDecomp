@@ -1,0 +1,61 @@
+addr       parity           behav  name
+004dda7f   MATCH            PASS   GetInterfaceType
+0054e4f0   WARN SHARED_HEADER_AVAILABLE CFrontEndScreen (engine/CFrontEndScreen.h)
+0054e4f0   RELOCATION_MATCH PASS   AddActionOnLeftClicked
+00641480   RELOCATION_MATCH PASS   OnInitialActivate
+006b1070   MATCH            PASS   ResetRHSet
+006e2cb0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006e2cb0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+006e2cb0   RELOCATION_MATCH PASS   OnSerialise
+007bdcfc   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007bdcfc   WARN SHARED_HEADER_AVAILABLE CTCMultiArrow (engine/CTCMultiArrow.h)
+007bdcfc   RELOCATION_MATCH PASS   GetShotDamage
+
+WINS: 6
+  004dda7f MATCH CTCTargetingBase::?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ
+  0054e4f0 RELOCATION_MATCH NUISystem::CFrontEndScreen::?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00641480 RELOCATION_MATCH CTCLight::?OnInitialActivate@CTCLight@@UAEXXZ
+  006b1070 MATCH CTCPhysicsBase::?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z
+  006e2cb0 RELOCATION_MATCH CTCTalk::?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z
+  007bdcfc RELOCATION_MATCH NThingShot::CTCShotDefinitionMultiArrow::?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ
+addr       parity           behav  name
+0053d150   RELOCATION_MATCH PASS   AddChild
+00550be0   MATCH            PASS   SetOrientation
+006a0ef0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnsheatheItemFromInventoryWithHasteAction (engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h)
+006a0ef0   RELOCATION_MATCH PASS   Clone
+006b1080   MATCH            PASS   SetPositionToNavigateTo
+007720c0   MATCH            PASS   OnCreate
+007bee10   MATCH            PASS   GetShotDamage
+
+WINS: 6
+  0053d150 RELOCATION_MATCH NUISystem::CMenuEntry::?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  00550be0 MATCH NUISystem::CMesh::?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z
+  006a0ef0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventoryWithHasteAction::?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ
+  006b1080 MATCH CTCPhysicsBase::?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+  007720c0 MATCH CTCShop::?OnCreate@CTCShop@@UAEXXZ
+  007bee10 MATCH NThingShot::CTCShotDefinitionBase::?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ
+addr       parity           behav  name
+0053d170   RELOCATION_MATCH PASS   AddChildDynamically
+0055a5b0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055a5b0   RELOCATION_MATCH PASS   OnHovered
+006af740   RELOCATION_MATCH PASS   UpdateOldPos
+006b13c0   MATCH            PASS   UpdateOldRHSet
+007b6a80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007b6a80   WARN SHARED_HEADER_AVAILABLE CTCCrateStack (engine/CTCCrateStack.h)
+007b6a80   RELOCATION_MATCH PASS   OnInitialActivate
+0084c4e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimationWithLookTurning (engine/CCreatureAction_PlayAnimationWithLookTurning.h)
+0084c4e0   RELOCATION_MATCH PASS   Clone
+
+WINS: 6
+  0053d170 RELOCATION_MATCH NUISystem::CMenuEntry::?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  0055a5b0 RELOCATION_MATCH NUISystem::CDraggable::?OnHovered@CDraggable@NUISystem@@MAEXXZ
+  006af740 RELOCATION_MATCH CTCPhysicsBase::?UpdateOldPos@CTCPhysicsBase@@MAEXXZ
+  006b13c0 MATCH CTCPhysicsBase::?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ
+  007b6a80 RELOCATION_MATCH CTCCrateStack::?OnInitialActivate@CTCCrateStack@@UAEXXZ
+  0084c4e0 RELOCATION_MATCH CCreatureAction_PlayAnimationWithLookTurning::?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ

@@ -1,27 +1,23 @@
-// CTCLight::ApplyDefActiveState() -- once a light def is attached and the component is not yet initialised, switch the light on or off from the def's default-active byte (+0x40) through SetActive
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00641480, length 25 bytes.
-// Leaf: ApplyDefActiveState
-// Callees: CTCLight::SetActive(bool) @ 0x006412B0 (the byte widened with `movzx` and pushed).
-// Vtable: slot 6 of CTCLight's primary vtable (0x0125A194); the slot's real name is not recorded (catalog "vfunc_6"),
-// so the method is named from what it does. Layout (local model, no engine header): PLightDef +0x18 (the def pointer),
-// Initialised +0x28 (PDB offsets; nothing before the first retail vector moves).
-// Shape: two early-outs then the call; retail keeps `call ; ret` for the last call.
-class CLightDef { public:
-    unsigned char _pad_0x00[0x40];
-    bool          m_bStartActive;                  // +0x40
-};
+// CTCLight::OnInitialActivate() -- with a light def attached and not initialised yet, switch the light on or off as the def's StartActive says
+// Leaf: ?OnInitialActivate@CTCLight@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00641480, 25 bytes, thiscall; slot 6 of the class table 0x0125A194.
+// Name: Ego_r.pdb and FableWin.pdb. Was "ApplyDefActiveState".
+// Callee: CTCLight::SetActive(bool) 0x006412B0 (the byte is widened with `movzx` and pushed).
+// Shape: two early ways out, then the call; the last call stays `call ; ret`.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CLIGHTDEF
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#include "engine/CThing.h"
+#include "engine/CTCLight.h"
 
-class CTCLight { public:
-    unsigned char    _pad_0x00[0x18];
-    const CLightDef* PLightDef;                    // +0x18
-    unsigned char    _pad_0x1c[0x28 - 0x1c];
-    bool             Initialised;                  // +0x28
-    void SetActive(bool active);                   // 0x006412B0
-    void ApplyDefActiveState();
-};
-
-void CTCLight::ApplyDefActiveState()
+void CTCLight::OnInitialActivate()
 {
-    if (PLightDef && !Initialised)
-        SetActive(PLightDef->m_bStartActive);
+    if (!PLightDef.IsNull() && !Initialised)
+        SetActive(PLightDef->StartActive);
 }

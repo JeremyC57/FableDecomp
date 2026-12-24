@@ -1,5 +1,5 @@
-// CTCShotDefinitionMultiArrow::GetShotDamage() const -- the base shot damage scaled by the shooter's divine-wrath damage multiplier (interface 0x88) when the shooter is alive and has one
-// Leaf: GetShotDamage
+// NThingShot::CTCShotDefinitionMultiArrow::GetShotDamage() const -- the base shot damage scaled by the shooter's divine-wrath damage multiplier (interface 0x88) when the shooter is alive and has one
+// Leaf: ?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed; map pointer made const (the row grades the const LowerBound).
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -7,7 +7,7 @@
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x2), IS_THING_ALIVE<CThing*> @ 0x0040DCE0 (out-of-line
 // `__fastcall`, by reference; the GetPItem result binds through a frame temporary), std::bitset::test @ 0x00410DE0,
 // CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0, CTCDivineWrath::GetDamageMultiplier() @ 0x007CBF50,
-// CTCShotDefinitionBase::GetShotDamage() @ 0x007BEE10 (manifest "CTCPhysicsBase::GetAirResistance" is propagated).
+// NThingShot::CTCShotDefinitionBase::GetShotDamage() const @ 0x007BEE10. Names: Ego_r.pdb and FableWin.pdb.
 // Layout: retail CTCShotDefinitionBase (4 bytes below the PDB after HitThingsList): PShooter +0x28 (PDB 0x2C);
 // CThing presence bitset +0x20, interface map +0x44.
 // Shape: the multiplier is a float local initialised with fld1; the interface key temporary reuses the alive
@@ -45,18 +45,19 @@ class CBaseObject;
 class CTCMultiArrow { public:
     float GetPerArrowDamageMultiplier() const;      // 0x007CBF50
 };
+namespace NThingShot {
 struct CTCShotDefinitionBase {
-    void*                   __vftable;              // +0x00
     CThing*                 ParentThing;            // +0x04
     unsigned char           _pad08[0x28 - 0x08];
     CBaseIntelligentPointer PShooter;               // +0x28
-    float GetShotDamage() const;                    // 0x007BEE10
+    virtual float GetShotDamage() const;            // 0x007BEE10, slot 31 of the class table (the other slots are not modelled)
 };
 struct CTCShotDefinitionMultiArrow : CTCShotDefinitionBase {
-    float GetShotDamage() const;
+    virtual float GetShotDamage() const;
 };
+}
 
-float CTCShotDefinitionMultiArrow::GetShotDamage() const
+float NThingShot::CTCShotDefinitionMultiArrow::GetShotDamage() const
 {
     float multiplier = 1.0f;
     if (IS_THING_ALIVE<CThing*>(((CThing*)PShooter.GetPItem()))) {
@@ -66,3 +67,6 @@ float CTCShotDefinitionMultiArrow::GetShotDamage() const
     }
     return CTCShotDefinitionBase::GetShotDamage() * multiplier;
 }
+// The map's LowerBound is an inline template function: VC7.1 compiles the copy in this object with the setting at the end of the file, and
+// Fable.exe's 0x004365B0 has the project's setting.
+#pragma optimize("", on)

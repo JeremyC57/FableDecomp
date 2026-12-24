@@ -1,15 +1,17 @@
-// NUISystem::CScrollBar::OnHovered() -- the clickable hover handling, then turn the front end's mouse cursor into the hand
-// Leaf: OnHovered
+// NUISystem::CDraggable::OnHovered() -- the clickable hover handling, then turn the front end's mouse cursor into the hand
+// Leaf: ?OnHovered@CDraggable@NUISystem@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055A5B0, 29 bytes (tail `jmp` into the cursor's vtable).
-// Callees: NUISystem::NUISystem::CClickable::OnHovered @ 0x0055AEB0 (CClickable vtable 0x0124BD2C slot 143; it runs the hoverable
+// Callees: NUISystem::CClickable::OnHovered @ 0x0055AEB0 (CClickable vtable 0x0124BD2C slot 143; it runs the hoverable
 // handling and observes the click events), CManager::GetInstance @ 0x0041E5F2 (static `__fastcall`), the cursor's
 // virtual slot 149 (+0x254, TurnToHand, 0x0055C810).
-// Label: CScrollBar vtable 0x0124B7E4 slot 143, overriding NUISystem::CClickable::OnHovered (Ego_r.pdb ?OnHovered@CClickable@NUISystem@@MAEXXZ;
-// this retail override has no Ego_r symbol). Its slot-144 twin OnUnhovered (0x0055A740) turns the cursor back to the pointer.
+// Slot 143 of the class tables of CDraggable 0x0124BA94 and CScrollBar 0x0124B7E4, overriding NUISystem::CClickable::OnHovered. Name: Ego_r.pdb
+// and FableWin.pdb; neither has an OnHovered of CScrollBar, under which this row stood. Its slot-144 twin OnUnhovered (0x0055A740) turns the cursor back to the pointer.
 // Layout: the front-end manager keeps the mouse cursor component at +0xb8 (descriptive name).
 // Shape: `this` is dead after the base call (ecx passes through untouched); the cursor comes through an inline accessor
 // (`mov ecx,[eax+0B8h]` straight into ecx; the plain member read loads eax and copies), is null-tested, and the
 // virtual call is the tail jump.
+#define FABLE_RETAIL_CCLICKABLE
+#include "engine/NUISystem_CScrollBar.h"
 namespace NUISystem {
 class CMouseCursor {
 public:
@@ -41,17 +43,7 @@ public:
     static CManager* __fastcall GetInstance();   // 0x0041E5F2
     CMouseCursor* GetMouseCursor() const { return PMouseCursor; }
 };
-class CClickable {
-public:
-protected:
-    virtual void OnHovered();   // 0x0055AEB0
-};
-class CScrollBar : public CClickable {
-public:
-    void OnHovered();
-};
-
-void CScrollBar::OnHovered()
+void CDraggable::OnHovered()
 {
     CClickable::OnHovered();
     CMouseCursor* cursor = CManager::GetInstance()->GetMouseCursor();

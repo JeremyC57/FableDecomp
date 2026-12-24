@@ -1,0 +1,35 @@
+orphan check: 31 symbols to census (--symbols)
+orphan check: 32229 landed candidate objects
+orphan check: preprocessor cache 33156 hits, 37 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32208 hits (964 of them thin rows read from their unit), 21 compiled ($S/orphan_cache)
+  ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?EndRound@CTCTavernGame@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetInterfaceType@CTCShotDefinitionBase@NThingShot@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MakeUnavailable@CIconText@NUISystem@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnCreate@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCShop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnHovered@CDraggable@NUISystem@@MAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?OnInitialActivate@CTCCrateStack@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnInitialActivate@CTCLight@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: 63 landed objects define or reference it, 63 not cleared
+  ?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOldPos@CTCPhysicsBase@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared

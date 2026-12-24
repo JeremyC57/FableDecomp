@@ -9,7 +9,7 @@ namespace NUISystem { class CManager { public:
 static NUISystem::CManager g_mgr;
 NUISystem::CManager* NUISystem::CManager::GetInstance() { return &g_mgr; }
 struct CClickable { void OnHovered() { ++g_clickHover; } };
-struct CScrollBar : CClickable {
+struct CDraggable : CClickable {
     void OnHovered()
     {
         CClickable::OnHovered();
@@ -19,7 +19,7 @@ struct CScrollBar : CClickable {
 };
 int main()
 {
-    CMouseCursor c; CScrollBar b;
+    CMouseCursor c; CDraggable b;
     g_mgr.PMouseCursor = 0; b.OnHovered();
     if (g_clickHover != 1 || g_hand != 0) { std::printf("0055a5b0_TEST FAIL\n"); return 1; }
     g_mgr.PMouseCursor = &c; b.OnHovered();

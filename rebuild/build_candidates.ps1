@@ -96565,7 +96565,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dce6f'
-        Module = 'CTCSoundAtmosphereVillage'
+        Module = 'CTCSoundAtmosphere'
         Source = '00/4d/CTCSoundAtmosphereVillage_GetInterfaceType_004dce6f.cpp'
         TestSource = '00/4d/CTCSoundAtmosphereVillage_GetInterfaceType_004dce6f_test.cpp'
         PassPattern = '004dce6f_TEST PASS'
@@ -119571,7 +119571,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d5472'
-        Module = 'NThingShot::CTCShotDefinitionThrow'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/4d/NThingShotCTCShotDefinitionThrow_GetInterfaceType_004d5472.cpp'
         TestSource = '00/4d/NThingShotCTCShotDefinitionThrow_GetInterfaceType_004d5472_test.cpp'
         PassPattern = '004d5472_TEST PASS'
@@ -120278,7 +120278,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dda7f'
-        Module = 'CTCTargetingAI'
+        Module = 'CTCTargetingBase'
         Source = '00/4d/CTCTargetingAI_GetInterfaceType_004dda7f.cpp'
         TestSource = '00/4d/CTCTargetingAI_GetInterfaceType_004dda7f_test.cpp'
         PassPattern = '004dda7f_TEST PASS'
@@ -185151,7 +185151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007bee10'
-        Module = 'NThingShot::CTCShotDefinitionThrow'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/7b/NThingShotCTCShotDefinitionThrow_GetShotDamage_007bee10.cpp'
         TestSource = '00/7b/NThingShotCTCShotDefinitionThrow_GetShotDamage_007bee10_test.cpp'
         PassPattern = '007bee10_TEST PASS'
@@ -233471,7 +233471,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007bdcfc'
-        Module = 'CTCShotDefinitionMultiArrow'
+        Module = 'NThingShot::CTCShotDefinitionMultiArrow'
         Source = '00/7b/CTCShotDefinitionMultiArrow_GetShotDamage_007bdcfc.cpp'
         TestSource = '00/7b/CTCShotDefinitionMultiArrow_GetShotDamage_007bdcfc_test.cpp'
         PassPattern = '007bdcfc_TEST PASS'
@@ -281616,7 +281616,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055a5b0'
-        Module = 'NUISystem::CScrollBar'
+        Module = 'NUISystem::CDraggable'
         Source = '00/55/NUISystemCScrollBar_OnHovered_0055a5b0.cpp'
         TestSource = '00/55/NUISystemCScrollBar_OnHovered_0055a5b0_test.cpp'
         PassPattern = '0055a5b0_TEST PASS'
@@ -347480,7 +347480,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d5476'
-        Module = 'NThingShot::CTCShotDefinitionThrow'
+        Module = 'NThingShot::CTCShotDefinitionBase'
         Source = '00/4d/NThingShotCTCShotDefinitionThrow_GetStatToModifyOnHit_004d5476.cpp'
         TestSource = '00/4d/NThingShotCTCShotDefinitionThrow_GetStatToModifyOnHit_004d5476_test.cpp'
         PassPattern = '004d5476_TEST PASS'

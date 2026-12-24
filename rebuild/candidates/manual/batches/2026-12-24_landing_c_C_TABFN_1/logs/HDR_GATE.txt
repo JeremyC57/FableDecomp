@@ -1,0 +1,13 @@
+NOTE	rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrow_GetInterfaceType_004d5472_test.cpp: new local class CTCShotDefinitionBase (no shared header)
+NOTE	rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrow_GetStatToModifyOnHit_004d5476_test.cpp: new local class CTCShotDefinitionBase (no shared header)
+NOTE	rebuild/src/compiled/00/4d/CTCSoundAtmosphereVillage_GetInterfaceType_004dce6f.cpp: new local class CTCSoundAtmosphere (no shared header)
+NOTE	rebuild/tests/00/4d/CTCSoundAtmosphereVillage_GetInterfaceType_004dce6f_test.cpp: new local class CTCSoundAtmosphere (no shared header)
+NOTE	rebuild/tests/00/4d/CTCTargetingAI_GetInterfaceType_004dda7f_test.cpp: gains SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+NOTE	rebuild/tests/00/4d/CTCTargetingBase_GetPBestCreatureForInteractionTypeWithinRangeLim_004debff_test.cpp: gains SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+NOTE	rebuild/src/compiled/00/54/NUISystemCFrontEndScreen_AddActionOnLeftClicked_0054e4f0.cpp: 3 declarations added to the local model of CFrontEndScreen, which has a shared header
+NOTE	rebuild/tests/00/55/NUISystemCScrollBar_OnHovered_0055a5b0_test.cpp: new local class CDraggable (no shared header)
+NOTE	rebuild/src/compiled/00/6a/CCreatureActionUnsheatheItemFromInventoryWithHasteAction_Clone_006a0ef0.cpp: 1 declarations added to the local model of CCreatureAction_UnsheatheItemFromInventoryWithHasteAction, which has a shared header
+NOTE	rebuild/src/compiled/00/6e/CTCTalk_Persist_006e2cb0.cpp: 3 declarations added to the local model of CTCTalk, which has a shared header
+NOTE	rebuild/src/compiled/00/7b/CTCCrateStack_vfunc6_007b6a80.cpp: 2 declarations added to the local model of CTCCrateStack, which has a shared header
+NOTE	rebuild/tests/00/7b/NThingShotCTCShotDefinitionThrow_GetShotDamage_007bee10_test.cpp: new local class CTCShotDefinitionBase (no shared header)
+NOTE	rebuild/src/compiled/00/84/CCreatureActionPlayAnimationWithLookTurning_Clone_0084c4e0.cpp: 1 declarations added to the local model of CCreatureAction_PlayAnimationWithLookTurning, which has a shared header
