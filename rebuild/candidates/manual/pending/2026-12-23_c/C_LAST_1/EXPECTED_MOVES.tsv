@@ -1,0 +1,13 @@
+address	from	to
+00a819b0	split_unknown	agree_descriptive
+00b6b700	split_unknown	agree_std
+00b6bab0	split_unknown	agree_std
+00bd91c0	standin	agree_pdb
+00bd9200	agree_unverified	agree_pdb
+00c466b0	split_unknown	agree_descriptive
+00c466c0	split_unknown	agree_unverified
+00c46c40	standin	agree_descriptive
+00c46c60	standin	agree_descriptive
+00c46c80	standin	agree_descriptive
+00c46ca0	standin	agree_descriptive
+00c5c130	split_unknown	agree_descriptive

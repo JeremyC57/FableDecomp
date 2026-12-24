@@ -1,0 +1,5 @@
+address	field	old	new
+00c5c130	name	_global::MillibelsToAmplitude_00c5c130	sal_levelToGain
+00bd91c0	name	std::_Rb_tree<T_node0x20_00bd91c0>::_Rb_tree	CEngineInternalPrimitiveAnimatedMesh::CCache::CCache
+00bd9200	name	CRetailTree_erase00bd8a10::~CRetailTree_erase00bd8a10	CEngineInternalPrimitiveAnimatedMesh::CCache::~CCache
+00b6bab0	name	_global::UninitCopy_CVertexShader_00b6bab0	std::__uninitialized_copy<CVertexShader *, CVertexShader *>

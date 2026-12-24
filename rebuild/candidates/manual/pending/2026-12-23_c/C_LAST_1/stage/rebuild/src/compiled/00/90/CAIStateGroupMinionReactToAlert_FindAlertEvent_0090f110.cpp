@@ -1,0 +1,167 @@
+// CAIStateGroup_MinionReactToAlert::FindAlertEvent() -- the most recent alert message (type 12) addressed to this
+// Leaf: ?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ
+// NF127 (2026-11-20, q5126): Ego_r.pdb 0x00933F50 + FableWin.pdb 0x02B723E0 ?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ
+//   (private, returns const CMessageEvent*); respelled in place in the row's local model; was QAEPAVCMessageEvent.
+// Grade: RELOCATION_MATCH (was DIFFER 146v154 nd=21) -- lever: the originator read written in the landed 0x00744D00
+//   shape `POriginator.GetPItem() != 0 && IsThingOfType<CThing>(POriginator.GetPItem())` then the item fetched again
+//   (CThing::StatGetTypeFlags() 0, ThingTypeFlags +0x6c): gives retail's three GetPItem calls, the dead frame store and xor
+//   dl,dl; jne.
+// creature whose originator is alive and an ally of the creature.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0090F110, length 154 bytes (+ int3 padding).
+// Callees: the second world accessor @ 0x008FCFA0 (message manager at +0x60), CMessageEventManager::
+// FindMostRecentMessage<CFilter_Bind2<IsOfType, IsForThing>> @ 0x00746260, CBaseIntelligentPointer::GetPItem
+// @ 0x00A01B50 (three times on the event's POriginator at +0x48: the typed read, see GetTypedThing below),
+// GFAreThingsAllies @ 0x0076D4F0 (__fastcall: originator, creature).
+// Shape: filter chain `IsOfType(12) && IsForThing(creature)` by const reference (0x10-byte frame: type at +8,
+// creature at +0xc, Bind2 pointers at +0x10..+0x14); the event is kept in edi, the originator pointer address
+// in ebx; `xor eax,eax` null result shared by every failed test.
+// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+class CTCBase;
+class CThing;
+class CWorld;
+class CThingAICreature;
+
+// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
+// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"      // CBaseIntelligentPointer::GetPItem 0x00A01B50 returns CBaseObject*
+#include "engine/CThing.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+struct CThingUpcast;
+
+class CAIBrain { public:
+    unsigned char _pad[0x18];
+    CThing* PCreature;                          // +0x18
+};
+
+class CAIStateGroupBase { public:
+    virtual ~CAIStateGroupBase();               // slot 0
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void Cleanup();                     // slot 9  (+0x24)
+    virtual void OnReplace();                   // slot 10 (+0x28)
+    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+    virtual void Update();                      // slot 12 (+0x30)
+    virtual void v13();
+    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+    virtual void v15(); virtual void v16(); virtual void v17();
+    CAIBrain* PBrain;                           // +0x04
+    long ScriptAIPriority;                      // +0x08
+    void* Name_PStringData;                     // +0x0c
+    unsigned char Terminated;                   // +0x10
+    unsigned char Priority;                     // +0x11
+    unsigned char Enabled;                      // +0x12
+    unsigned char _pad_0x13;
+protected:
+    CWorld& GetWorld() const;                   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
+    unsigned long* GetPWorldSeed() const;       // 0x008FCFD0 (Ego_r.pdb ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ)
+    const CWorld& PeekWorld() const;            // 0x008FCFA0 (Ego_r.pdb ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ)
+public:
+};
+
+long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
+unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+
+// Retail builds message filters as an expression chain: `IsOfType(n) && HasExtraData() && IsForThing(t)`.
+// Each `operator&&` returns a CFilter_Bind2/CFilter_Bind3 holding POINTERS to its operands (the filter
+// temporaries live in the caller's frame until the call returns; the empty one-byte filter has a user
+// constructor so it takes no store and sits in the high byte of a slot), and FindMostRecentMessage takes the
+// bound filter by const reference (one `lea ; push`) -- the landed 0x00910D50 / 0x00939D70 model.
+class CMessageEventFilter_IsOfType { public:
+    long m_type;
+    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+};
+
+class CMessageEventFilter_HasExtraData { public:
+    CMessageEventFilter_HasExtraData() { }
+};
+
+class CMessageEventFilter_CanBeSeenOrHeard { public:
+    CThing* m_pThing;
+    CMessageEventFilter_CanBeSeenOrHeard(CThing* thing) : m_pThing(thing) { }
+};
+
+class CMessageEventFilter_IsOriginatedByThing { public:
+    unsigned __int64 UID;                       // the originator's 64-bit UID (PDB)
+    CMessageEventFilter_IsOriginatedByThing(const CThing* thing);    // 0x006AF2B0 (out of line, `ret 4`)
+};
+
+template<class A, class B> class CFilter_Bind2 { public:
+    const A* m_pFirst;
+    const B* m_pSecond;
+    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+};
+
+template<class A, class B, class C> class CFilter_Bind3 { public:
+    const A* m_pFirst;
+    const B* m_pSecond;
+    const C* m_pThird;
+    CFilter_Bind3(const CFilter_Bind2<A, B>& ab, const C& c) : m_pFirst(ab.m_pFirst), m_pSecond(ab.m_pSecond), m_pThird(&c) { }
+};
+
+template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+template<class A, class B, class C> inline CFilter_Bind3<A, B, C> operator&&(const CFilter_Bind2<A, B>& ab, const C& c) { return CFilter_Bind3<A, B, C>(ab, c); }
+
+// CMessageEvent (PDB): Type +8, OriginatorUID +0x20, TimeStamp +0x34, Lifespan +0x38, MessageID +0x40, POriginator +0x48
+class CMessageEvent { public:
+    unsigned char _pad0[0x20];
+    unsigned __int64 OriginatorUID;             // +0x20
+    unsigned char _pad1[0x14];
+    void* PSource;                              // +0x3c
+    long MessageID;                             // +0x40
+    unsigned char _pad2[4];
+    CIntelligentPointer<CThing> POriginator;    // +0x48
+};
+
+class CMessageEventManager;
+class CWorld {
+public:
+    unsigned char _pad[0x60];
+    CMessageEventManager* m_pMessageManager;    // +0x60
+    CMessageEventManager* GetPMessageManager() const { return m_pMessageManager; }
+};
+
+class CMessageEventManager { public:
+    template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x00746260
+};
+
+struct CThingUpcast : CThing { };
+
+// The typed read of an intelligent pointer as retail inlines it in this module: a null test, the item bound to
+// the const-reference parameter of a (release-empty) type check whose constant-false result is still
+// materialised (`xor dl,dl ; mov [slot],eax ; jne`: the referenced temporary is homed in a dead slot), then the
+// item fetched once more as the result.
+template <class T> inline bool IsThingOfType(const CThing* const& thing)   // landed 0x00744D00 shape
+{
+    unsigned long mask = T::StatGetTypeFlags();
+    return (thing->GetTypeFlags() & mask) == mask;
+}
+
+struct CAIStateGroup_MinionReactToAlert : CAIStateGroupBase {
+private:
+    const CMessageEvent* FindAlertEvent();
+};
+
+// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x0076D4F0 ?AreThingsAllies@CTCEnemy@@SI_NABVCThing@@0@Z (was ?GFAreThingsAllies@@YI_NPAVCThing@@0@Z)
+class CTCEnemy { public: static bool __fastcall AreThingsAllies(CThing const&, CThing const&); };
+const CMessageEvent* CAIStateGroup_MinionReactToAlert::FindAlertEvent()
+{
+    const CMessageEvent* event = PeekWorld().GetPMessageManager()->FindMostRecentMessage(
+        CMessageEventFilter_IsOfType(12) && CMessageEventFilter_CanBeSeenOrHeard(PBrain->PCreature));
+    if (event) {
+        CThing* originator = 0;
+        if (event->POriginator.Get() != 0 && IsThingOfType<CThing>(event->POriginator.Get()))
+            originator = event->POriginator.Get();
+        if (originator != 0 && !originator->IsDead()) {
+            if (CTCEnemy::AreThingsAllies(*(originator), *(PBrain->PCreature)))
+                return event;
+        }
+    }
+    return 0;
+}

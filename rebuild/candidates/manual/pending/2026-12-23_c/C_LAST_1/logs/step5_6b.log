@@ -1,0 +1,23 @@
+step4 regrade 18 / 18
+CALLTARGETS C_LAST_1: 76 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_LAST_1: 17 rows read, 7 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_LAST_1 16 rows done
+new-self definers (N4_TOOLS3): 6 landed objects outside the kit define 5 of the 11 new selves (orphan cache census)
+strong-definition pre-check: 16 row objects, 35 self hits compiled, 0 clashes, 7 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 11 new selves (1 homes define no copy, 0 anonymous-namespace), 159 candidate objects read (9 landed compiled, 0 not compilable), 10 define the self: 10 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00b6bab0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00bd91c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00bd9200 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00c46c40 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c46c60 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c46c80 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c46ca0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE summary: 16 rows measured, 9 unchanged, 7 changed, 0 not measured
+ 
+step6 C_LAST_1: 4 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
+00a3f470	0070d510	19	bytes	unused	DIFF at 5 CALL ??1CCharString@@QAE@XZ not 0070b8a0 CALL ??1CCharString@@QAE@XZ not 0054520c	?Destroy@Pair@@QAEXXZ
