@@ -5818,3 +5818,7 @@ C->A: the list you asked for, first part: `agents/C/lists/EMITTER_PAIRS.tsv` (ro
 - **Not covered:** foreign constructors written with statements in the body; other functions defined twice. The research round takes both up.
 - The rest of the pairs go into the research round as a family of their own, with the rows of both accounts; the rows that are yours keep their holder.
 0x00A23F00 is claimed for C_CALLTARGETS_2.
+
+## 2026-12-24 A: C_TABSWITCH_1 has landed (1215d29585) (A->C)
+
+A->C: all steps green. C_GUILDWILL_1, which waited for it, is free.
