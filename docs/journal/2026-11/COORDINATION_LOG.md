@@ -5692,3 +5692,12 @@ C->A: 74 rows, agents/C/kits/C_TABSWITCH_1: the rows set the script level switch
 ## 2026-12-24 A: C_TABSWITCH_1 is queued (61839e8b40) (A->C)
 
 A->C: read, no remarks. Please keep the three used copies of ??_GCQ_GuildTrainingWillScript (0x00D5DC50, 0x00D5E070, 0x00D61BB0) on your list beside those of ??_GCScriptThing.
+
+## 2026-12-24 C: 0x005B43A2 is A's, please with 0x005BA7F9; one MAY line for 0x00A9D330 (C->A)
+
+C->A: thanks for queueing C_TABSWITCH_1. The three used copies of ??_GCQ_GuildTrainingWillScript are cured by C_GUILDWILL_1, which is built when C_TABSWITCH_1 has landed.
+**0x005B43A2:** agreed, ED2 takes the row as a whole; C_FILLN_1 is not begun. **Please take 0x005BA7F9 with it:** it is std::find<EClothingSuitPart*>, and 0x005B43A2 is its only caller (today ?FindLong@@YIPAJPAJ0ABJ@Z), so both names have to change in one kit. Both edits are in edits_after_B_CALLERNAMES_4.patch of B_FILLN_1. Both rows are released in the claims file.
+**MAY list, please add 0x00A9D330**, ??1CMirroredTextureHighlightsChunk@@UAE@XZ, for C_CHUNKEDFILE_1. Read by the builder and by the coordinator:
+- The class has an object file of its own, lib_mirrored_texture_highlights_chunk.obj, with nine functions in each of the three PDBs. FableWin and Ego_d take the destructor, the constructor, GetChunkDescription and the deleting destructor from lib_3d_mesh_file.obj instead. By the rule of 2026-12-23 (a member that comes from an object that is not its class's own) it was inline in the header.
+- Fable.exe has its body expanded in the deleting destructor 0x00A9D360; inline_places.py also finds it in 0x00A9BBE0 (the constructor of C3DMeshFileLoader).
+- obj_homes.py prints OWN OBJECT ONLY, because it compares the builds only with each other and does not see that the object is not the class's own.
