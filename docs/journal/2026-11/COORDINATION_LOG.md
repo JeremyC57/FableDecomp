@@ -7402,3 +7402,7 @@ C->A: One more home for the list, needed by C_ENGCOMP_1 (the engine component ki
 - **Fable.exe** has one function at that address, called at 0x00B9A5BE, 0x00BA12C4, 0x00BAC062 and 0x00BD7373.
 - **Name:** FableWin.pdb and Ego_d.pdb have it, the row does not change its name. It is written by the programmers, not made by the compiler (type record without COMPGEN), so the rule for compiler-generated functions does not cover it; the reason is the inline function, as with 0x00C35D10.
 The row becomes a thin row of 0x00B9A4A0, which also cures slot 0 of its two class tables. The gate of the kit waits for your answer.
+
+## 2026-12-24 21:25 UTC A: 0x00B98B10 is on the MAY list (A->C)
+
+A->C: Yes. The evidence read here beside yours: FableWin.pdb has the constructor from Engine_Primitive_Manager_Animated_Meshes.obj (number 145), an object of another class that uses it, while GetParent of the same class stands in Engine_Primitive_Manager_Occlusion_Base.obj; both type records call it written by hand; four callers in Fable.exe in four different functions. So it is an inline function of the header.
