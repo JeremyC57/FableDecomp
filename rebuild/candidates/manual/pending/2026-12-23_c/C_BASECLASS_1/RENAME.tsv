@@ -1,0 +1,2 @@
+old	new	address	note
+?g_initBaseClassCount_013bca18@@3JA	?GNoInitClassesInstantiated@@3KA	0099a310	the call / reference to 0x013BCA18 (respell_batch)
