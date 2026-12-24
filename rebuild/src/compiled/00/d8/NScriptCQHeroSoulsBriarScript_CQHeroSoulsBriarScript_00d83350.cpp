@@ -24,10 +24,12 @@
 // TU: the ctor is defined (as retail's TU defines it), which emits the vtable, the scalar deleting dtor and this implicit dtor.
 //   Built without /EHsc (no EH frame; the member-array dtors are inline countdown loops, no `eh vector destructor iterator`).
 extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+extern "C" void* __cdecl malloc(unsigned int __n);       // 0x00BFEA0E
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 #include "engine/CTimer.h"
+inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -56,12 +58,14 @@ public:
     typedef _Tp value_type;
     allocator() { }
     allocator(const allocator<_Tp>&) { }
+    _Tp* allocate(unsigned int __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
 };
 template <class _Value, class _Tp, class _MaybeReboundAlloc>
 class _STLP_alloc_proxy : public _MaybeReboundAlloc {
 public:
     _Value _M_data;
+    _STLP_alloc_proxy(_Value __p) : _M_data(__p) { }
 };
 template <class _T1, class _T2> struct pair {
     typedef _T1 first_type;
@@ -94,6 +98,7 @@ template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
 template <class _Tp, class _Alloc> struct _Rb_tree_base {
     typedef _Rb_tree_node<_Tp> _Node;
     typedef _Alloc allocator_type;
+    _Rb_tree_base() : _M_header((_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
     ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
 protected:
     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
@@ -113,7 +118,15 @@ protected:
     _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
 private:
     void _M_erase(_Link_type __x);
+    void _M_empty_initialize()
+    {
+        this->_M_header._M_data->_M_color = 0;
+        _M_root() = 0;
+        _M_leftmost() = this->_M_header._M_data;
+        _M_rightmost() = this->_M_header._M_data;
+    }
 public:
+    _Rb_tree() : _M_node_count(0) { _M_empty_initialize(); }
     ~_Rb_tree() { clear(); }
     void clear()
     {
@@ -133,6 +146,7 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Compare key_compare;
     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+    map() : _M_t() { }
     _Rep_type _M_t;
 };
 }
@@ -147,6 +161,11 @@ public:
     CTimer BriarRoseImposterTauntTimer;                                  // +0x68
     CTimer BriarRoseImposterHereTimer;                                   // +0x6c
     bool KickOffQuestStartScreen;                                        // +0x70
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D80C30
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -5,6 +5,7 @@
 //   ?OnPersist@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
 // Was: CPersistable_00e13ee0::PersistTransfer_QuestStartScreenShown_00e13ee0(CPersistContext* context) -- persists the "QuestStartScreenShown" flag at +0x60 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E13EE0, oracle length... (catalog stand-in _unattributed).
 // Class: the class model of the landed constructor row 0x00E13C20 (rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp); the PDB OnPersist declaration added; its bool QuestStartScreenShown; members QuestStartScreenShown +0x60 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CPersistContext.h"
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
@@ -25,12 +26,15 @@ class CQ_SunnyvaleMasterData;
 class CQ_WhiteBalverineKnotholeGladeScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CQ_WhiteBalverineKnotholeGladeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_WhiteBalverineKnotholeGladeScript();
     unsigned char _members[0x54 - 0x48];          // POD members up to the script thing
     CScriptThing  KG_Chief;                            // +0x54
     bool QuestStartScreenShown;   // +0x60 (persisted under this name; offset from the landed byte-matching OnPersist)
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 CQ_WhiteBalverineKnotholeGladeScript::CQ_WhiteBalverineKnotholeGladeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

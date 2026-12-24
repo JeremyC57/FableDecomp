@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CQ_WhiteBalverineWWScript (0x70; retail 0x5C = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
 //   retail +0x40 / +0x44, WhiteBalverine (CScriptThing) Ego_r +0x64 -> retail +0x50.
 // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CCPPointerInfo;
@@ -28,10 +29,13 @@ class CQ_WhiteBalverineWWScript : public CLevelScriptBase<CQ_SunnyvaleMasterData
 public:
     CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    virtual ~CQ_WhiteBalverineWWScript();
     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
     CScriptThing  WhiteBalverine;                            // +0x50
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 CScriptBase* __fastcall CQ_WhiteBalverineWWScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {

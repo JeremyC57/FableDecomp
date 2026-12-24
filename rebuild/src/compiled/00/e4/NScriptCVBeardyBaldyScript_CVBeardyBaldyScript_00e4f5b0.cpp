@@ -62,6 +62,7 @@ class CCharString { public:
 namespace NScript {
 class CV_BeardyBaldyScript : public CQuestScriptObject {
 public:   // vtable 0x012E5790
+    virtual ~CV_BeardyBaldyScript();
     bool QuestFinished;                            // +0x48
     bool QuestComplete;                            // +0x49
     bool QuestActivated;                           // +0x4a
@@ -86,8 +87,13 @@ public:   // vtable 0x012E5790
     CTimer RandomSpeechTimer;                      // +0x74
     CCharString RandomSpeech[10];                  // +0x78
     long BeardyBaldyPhase;                         // +0xa0
-    virtual void v00();
+    
     CV_BeardyBaldyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_BeardyBaldyScript;

@@ -1,0 +1,9 @@
+00d12920.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 OK notes 0
+  BOUND 012c2eec from the landed bindings; stored by the instruction at 00cdd173
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f00 starts here, stored by the instruction at 00cdd1a3
+00d12920.obj ??_7CQ_BanditCampBossBattleScript@NScript@@6B@ retail 012c88e0 slots 5 OK notes 0
+  BOUND 012c88e0 from the landed bindings; stored by the instruction at 00d035f6, 00d12945
+  0 OK 00d12960 ??_ECQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c88f4 starts here, stored by the instruction at 00d03861
+GATE2 OK

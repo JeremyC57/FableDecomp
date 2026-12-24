@@ -127,6 +127,7 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Compare key_compare;
     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+    map();                                                               // called out of line, no copy
     _Rep_type _M_t;
 };
 }
@@ -134,7 +135,8 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_BordelloScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool                                       HeroPartying;             // +0x48
     bool                                       HeroTricking;             // +0x49
     bool                                       MagicianSleeping;         // +0x4a
@@ -156,8 +158,13 @@ public:
     CScriptGameResourceObjectScriptedThingBase seh_Madam;                // +0x94
     CScriptGameResourceObjectScriptedThingBase seh_Whore;                // +0xa4
     std::map<CCharString, CCharString>         csargs;                   // +0xb4
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E398F0
+CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E398F0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

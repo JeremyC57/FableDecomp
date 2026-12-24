@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CV_MayorsInvitationScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
 //   destinationHSP (CScriptThing) Ego_r +0x74 -> retail +0x60 (quest-script members sit 0x14 lower in retail).
 // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CCPPointerInfo;
@@ -27,9 +28,13 @@ class CQ_SunnyvaleMasterData;
 class CV_MayorsInvitationScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CV_MayorsInvitationScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CV_MayorsInvitationScript();
     unsigned char _members[0x60 - 0x48];          // POD members up to the script thing
     CScriptThing  destinationHSP;                            // +0x60
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_MayorsInvitationScript::CV_MayorsInvitationScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

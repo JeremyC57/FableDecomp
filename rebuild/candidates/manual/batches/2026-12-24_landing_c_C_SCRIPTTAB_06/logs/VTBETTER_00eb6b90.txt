@@ -1,0 +1,2 @@
+  CURED ??_7CV_MayorsInvitationScript@NScript@@6B@ 012f0528
+VTBETTER 00eb6b90 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 1, gone 0, stopping 0

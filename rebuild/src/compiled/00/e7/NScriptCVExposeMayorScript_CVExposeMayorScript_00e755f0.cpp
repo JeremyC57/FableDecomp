@@ -58,6 +58,7 @@ class CCharString { public:
 namespace NScript {
 class CV_ExposeMayorScript : public CQuestScriptObject {
 public:   // vtable 0x012E96CC
+    virtual ~CV_ExposeMayorScript();
     long Path;                                     // +0x48 (PATH_ID)
     long StageNumber;                              // +0x4c (STAGE_IN_PATH)
     bool HeroFlashedLightsCorrectly;               // +0x50
@@ -72,8 +73,13 @@ public:   // vtable 0x012E96CC
     CScriptGameResourceObjectScriptedThingBase seh_Rhodri;       // +0x88
     CCharString Evidence;                          // +0x98
     float MaxFlashDistFromStables;                 // +0x9c
-    virtual void v00();
+    
     CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_ExposeMayorScript;

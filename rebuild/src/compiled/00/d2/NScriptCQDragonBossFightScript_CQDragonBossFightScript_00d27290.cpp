@@ -131,6 +131,7 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Compare key_compare;
     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+    map();                                                               // called out of line, no copy
     _Rep_type _M_t;
 };
 }
@@ -160,7 +161,8 @@ class CQ_SunnyvaleMasterData;
 enum EDragonState { };
 class CQ_DragonBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     EDragonState DragonState;                                            // +0x48
     std::vector<CScriptThing> MinionSpawnPoints;                         // +0x4c
     std::vector<CScriptThing> SummonerSpawnPoints;                       // +0x58
@@ -176,8 +178,12 @@ public:
     std::map<CCharString, bool> cs_flags;                                // +0x84
     CTimer MinionSpawnDelay;                                             // +0x90
     CTimer SummonerSpawnDelay;                                           // +0x94
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
-CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D25410
+CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D25410
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

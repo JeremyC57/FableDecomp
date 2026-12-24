@@ -133,13 +133,15 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Compare key_compare;
     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+    map();                                                               // called out of line, no copy
     _Rep_type _M_t;
 };
 }
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_SecretPassageScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
-    CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool MissionSucceeded;                                                       // +0x48
     bool MissionFailed;                                                          // +0x49
     bool MissionOver;                                                            // +0x4A
@@ -153,8 +155,12 @@ class CQ_SecretPassageScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
     std::map<CCharString, bool> FlagMap;                                         // +0x60
     CScriptGameResourceObjectScriptedThingBase minions[11];                      // +0x6C
     CScriptGameResourceObjectScriptedThingBase seh_Mother;                       // +0x11C
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
-CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DEC7F0
+CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DEC7F0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

@@ -123,6 +123,7 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Compare key_compare;
     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+    map();                                                               // called out of line, no copy
     _Rep_type _M_t;
 };
 }
@@ -130,7 +131,8 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_ChickenKickingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool                                       ChickenLanded;            // +0x48
     long                                       FinalSector;              // +0x4c
     long                                       DistanceBand;             // +0x50
@@ -144,8 +146,13 @@ public:
     std::map<CCharString, CCharString>         csargs;                   // +0x64
     CScriptGameResourceObjectScriptedThingBase seh_Chicken;              // +0x70
     CScriptGameResourceObjectScriptedThingBase seh_ChickenMaster;        // +0x80
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E62830
+CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E62830
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

@@ -16,43 +16,27 @@
 // Naming wave 35: identity out-of-line copy of the ctor the Alloc 00d80ba0 inlines: base CScriptBase ctor 0x00CB8110 on ecx, stores script vtable 012d3994, ret 8 (two args); PDB ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQ_HeroSoulsArenaScript proven by its Main 00d7c890 entity registrations; was CVtable_012D3994::CVtable_012D3994 (wave3/labels_alloc.tsv); PDB ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
 //   Was `??0CVtable_012D3994@@QAE@PAXPAVCGameScriptInterface@@@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
 //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
-class CScriptDataBase;
-class CGameScriptInterfaceBase;
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
-#include "engine/CTimer.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CHeroSoulsRoundDef.h"
+#include "engine/CHeroSoulsWaveDef.h"
+#include "engine/CQ_HeroSoulsArenaScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-
-struct __declspec(novtable) CScriptObject : CScriptBase {
-    CGameScriptInterface* m_pGame;                   // +0x40
-    void* m_pOwner;                                  // +0x44
-    CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
-};
-
-namespace NScript {
-class CQ_HeroSoulsArenaScript : public CScriptObject {
-public:            // vtable 0x012D3994
-    unsigned char _pad48[0x58 - 0x48];
-    CTimer m_timer;                                  // +0x58
-    long m_value5c;                                  // +0x5c
-    long m_value60;                                  // +0x60
-    long m_value64;                                  // +0x64
-    virtual void v00();
-    CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_HeroSoulsArenaScript();    // ??1CQ_HeroSoulsArenaScript@NScript@@UAE@XZ
-};
-}
-using NScript::CQ_HeroSoulsArenaScript;
-
 NScript::CQ_HeroSoulsArenaScript::CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CScriptObject((void*)data, (CGameScriptInterface*)&game), m_value5c(0), m_value60(0), m_value64(0)
+    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

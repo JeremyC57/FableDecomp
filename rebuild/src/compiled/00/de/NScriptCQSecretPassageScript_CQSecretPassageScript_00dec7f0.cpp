@@ -72,6 +72,7 @@ template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {  
 namespace NScript {
 class CQ_SecretPassageScript : public CQuestScriptObject {
 public:   // vtable 0x012DDC30
+    virtual ~CQ_SecretPassageScript();
     bool MissionSucceeded;                         // +0x48
     bool MissionFailed;                            // +0x49
     bool MissionOver;                              // +0x4a
@@ -85,8 +86,12 @@ public:   // vtable 0x012DDC30
     CRetailMap<0x18> FlagMap;                      // +0x60 map<CCharString, bool>
     CScriptGameResourceObjectScriptedThingBase minions[11];   // +0x6c
     CScriptGameResourceObjectScriptedThingBase seh_Mother;   // +0x11c
-    virtual void v00();
+    
     CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_SecretPassageScript;

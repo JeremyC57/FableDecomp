@@ -1,0 +1,7 @@
+00e81f60.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00e81f60.obj ??_7CV_FisticuffsClubScript@NScript@@6B@ retail 012eaf14 slots 5 OK notes 0
+  BOUND 012eaf14 from the landed bindings; stored by the instruction at 00e81f78
+  0 OK 00e8b730 ??_ECV_FisticuffsClubScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012eaf28 starts here, stored by the instruction at 00e82111
+GATE2 BAD

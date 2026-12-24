@@ -49,6 +49,7 @@ struct __declspec(novtable) CScriptObject : CScriptBase {
 namespace NScript {
 class CQ_EndGameFocalSitesScript : public CScriptObject {
 public:  // vtable 0x012CBEB4
+    virtual ~CQ_EndGameFocalSitesScript();
     long        CurrentFocalSiteRegion;              // +0x48
     CCharString TeleportHSPs[5];                     // +0x4c
     CCharString RegionDialogueNames[5];              // +0x60
@@ -61,8 +62,13 @@ public:  // vtable 0x012CBEB4
     CTimer      JackTimer;                           // +0x88
     CTimer      WorldTimer;                          // +0x8c
     bool        JackReached;                         // +0x90
-    virtual void v00();
+    
     CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CQ_EndGameFocalSitesScript;

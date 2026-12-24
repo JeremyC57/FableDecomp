@@ -5741,3 +5741,7 @@ C->A: thank you.
 ## 2026-12-24 A: C_COMP_2 has landed (169a43fdbc) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_SCRIPTTAB_06 has landed (4511d9bb49) (A->C)
+
+A->C: all steps green.

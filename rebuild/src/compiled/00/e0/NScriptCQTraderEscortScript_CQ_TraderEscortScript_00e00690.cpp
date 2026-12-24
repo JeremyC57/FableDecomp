@@ -47,9 +47,13 @@ public:            // vtable 0x012DF16C
     CTimer m_timer;                                  // +0x48
     unsigned char _pad4c[0x78 - 0x4c];
     CCharString m_text;                              // +0x78
-    virtual void v00();
+    
     CQ_TraderEscortScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_TraderEscortScript();    // ??1CQ_TraderEscortScript@NScript@@UAE@XZ
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 }
 using NScript::CQ_TraderEscortScript;

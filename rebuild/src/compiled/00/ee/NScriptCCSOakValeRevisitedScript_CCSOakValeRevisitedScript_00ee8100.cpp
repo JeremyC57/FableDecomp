@@ -80,6 +80,7 @@ struct CMapNodeCharStringBool;
 namespace NScript {
 class CCS_OakValeRevisitedScript : public CQuestScriptObject {   // vtable 0x012F53C0
 public:
+    virtual ~CCS_OakValeRevisitedScript();
     CRetailVector<CScriptThing*> FirePoint;        // +0x48 (vector<CScriptThing>, 12 bytes)
     CRetailVector<CScriptThing*> Fires;            // +0x54
     CRetailMap<0x18> OakValeFlag;                  // +0x60 map<CCharString,bool>
@@ -90,8 +91,11 @@ public:
     CScriptGameResourceObjectScriptedThingBase v5; // +0xac
     CScriptGameResourceObjectScriptedThingBase v6; // +0xbc
     CScriptGameResourceObjectScriptedThingBase v7; // +0xcc
-    virtual void v00();
+    
     CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
 };
 }
 NScript::CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

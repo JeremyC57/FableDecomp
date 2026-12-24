@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00dec7f0   RELOCATION_MATCH PASS   CQ_SecretPassageScript
+00e0e9f0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00dec7f0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::??0CQ_SecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e0e9f0 RELOCATION_MATCH NScript::CQ_WaspBossScript::?Alloc@CQ_WaspBossScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00df10b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec3bc0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00df10b0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::??_GCQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00ec3bc0 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::?Alloc@CV_RandomPopulationSimScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00e0e7e0   RELOCATION_MATCH PASS   CQ_WaspBossScript
+00efc8d0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00e0e7e0 RELOCATION_MATCH NScript::CQ_WaspBossScript::??0CQ_WaspBossScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00efc8d0 RELOCATION_MATCH NScript::CPersonalScript_AardvarkScript::?Alloc@CPersonalScript_AardvarkScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

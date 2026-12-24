@@ -1,0 +1,10 @@
+??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z
+??0?$_List_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCScriptThing@@@std@@U12@V?$allocator@U?$_List_node@VCScriptThing@@@std@@@2@@std@@QAE@XZ
+??0?$allocator@U?$_List_node@VCScriptThing@@@std@@@std@@QAE@XZ
+??0?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+??1?$_List_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??1?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@VCScriptThing@@@std@@@std@@QAEXPAU?$_List_node@VCScriptThing@@@2@I@Z

@@ -42,7 +42,8 @@ class CV_ExposeMayorScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     enum PATH_ID { };                                                    // Ego_r nested enum (Transfer<PATH_ID>); enumerators not in the dump
     enum STAGE_IN_PATH { };                                              // Ego_r nested enum (Transfer<STAGE_IN_PATH>)
-    CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     PATH_ID                                    Path;                     // +0x48
     STAGE_IN_PATH                              StageNumber;              // +0x4c
     bool                                       HeroFlashedLightsCorrectly;   // +0x50
@@ -57,8 +58,13 @@ public:
     CScriptGameResourceObjectScriptedThingBase seh_Rhodri;               // +0x88
     CCharString                                Evidence;                 // +0x98
     float                                      MaxFlashDistFromStables;  // +0x9c
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E755F0
+CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E755F0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

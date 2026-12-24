@@ -75,6 +75,7 @@ struct CRetailVector : _Vector_base<T> {             // STLport vector<T>: three
 namespace NScript {
 class CQ_HangingTreeGoodScript : public CScriptObject {
 public:    // vtable 0x012D260C
+    virtual ~CQ_HangingTreeGoodScript();
     bool LeaderSpokenTo;                             // +0x48
     bool PartySuccessfullySetUp;                     // +0x49
     bool MissionSucceeded;                           // +0x4a
@@ -107,8 +108,13 @@ public:    // vtable 0x012D260C
     CRetailVector<CCharString>  RegionsWhereSpawned; // +0xb8
     CRetailVector<CCharString>  AreasSpawnedIn;      // +0xc4
     CRetailVector<float>        GuardsHealthVector;  // +0xd0
-    virtual void v00();
+    
     CQ_HangingTreeGoodScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CQ_HangingTreeGoodScript;

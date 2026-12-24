@@ -1,0 +1,2 @@
+  CURED ??_7CQ_WhiteBalverineKnotholeGladeScript@NScript@@6B@ 012e0768
+VTBETTER 00e13c20 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 1, gone 0, stopping 0

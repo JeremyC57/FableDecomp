@@ -1,0 +1,4 @@
+# leaf ??0CV_ChapelOfEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptObject@@QAE@PAX0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptObject@@UAE@XZ
+NEQ	NEQ	00e6e280	c	pickany	30	43	n	y	??_GCV_ChapelOfEvilScript@NScript@@UAEPAXI@Z

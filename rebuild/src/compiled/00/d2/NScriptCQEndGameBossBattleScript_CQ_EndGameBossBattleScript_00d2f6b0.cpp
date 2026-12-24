@@ -49,9 +49,12 @@ public:          // vtable 0x012CC60C
     unsigned char _pad48[8];                       // +0x48..+0x4f
     CScriptGameResourceObjectScriptedThingBase m_scriptedThing;   // +0x50
     CScriptThing  m_thing;                         // +0x60
-    virtual void v00();
+    
     CQ_EndGameBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_EndGameBossBattleScript();    // ??1CQ_EndGameBossBattleScript@NScript@@UAE@XZ
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 }
 using NScript::CQ_EndGameBossBattleScript;

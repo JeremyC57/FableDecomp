@@ -89,7 +89,8 @@ class CV_TalentlessBardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> 
         CCharString name;                                   // +0x00
         CCharString tag;                                    // +0x04
     };
-    CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool                     bHurtBard;                     // +0x48
     bool                     bBard_finished;                // +0x49
     unsigned long            lNumber_of_things_sung_about;  // +0x4C
@@ -103,8 +104,13 @@ class CV_TalentlessBardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> 
     QuestData                QuestInfo[12];                 // +0x74
     std::vector<bool>        SongThingAvailable;            // +0xD4
     CTimer                   RandomSpeechTimer;             // +0xE0
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00ED76E0
+CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00ED76E0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

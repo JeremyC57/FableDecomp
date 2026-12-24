@@ -1,0 +1,7 @@
+HEAD	00d12920 (pickany) v 0x00D035E0 (strong): ??0CQ_BanditCampBossBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00d23c80 (pickany) v 0x00D1CC10 (strong): ??0CQ_BreakSiegeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00dfa020 (pickany) v 0x00DF5C90 (strong): ??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00e0e760 (pickany) v 0x00E0AFE0 (strong): ??0CQ_UndeadRisingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00ea7680 (pickany) v 0x00EA2CF0 (strong): ??0CV_LostTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00ec3bc0 (pickany) v 0x00EC17E0 (strong): ??0CV_RandomPopulationSimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00efc8d0 (pickany) v 0x00EFC4C0 (strong): ??0CPersonalScript_AardvarkScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

@@ -11,6 +11,7 @@
 // Layout: Ego_r.pdb CQ_HobbeCaveScript (0x8C; retail 0x78 = Ego_r - 0x14, the script-base difference): CLevelScriptBase<T>
 //   {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44, BanditComment (CTimer) Ego_r +0x68 -> retail +0x54.
 // Model: agent952 H037 (the out-of-line constructor of the same classes); local classes -- Review at landing.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
@@ -31,11 +32,15 @@ class CQ_HobbeCaveScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    virtual ~CQ_HobbeCaveScript();
     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x54 - 0x48];          // POD members up to the timer
     CTimer        BanditComment;                            // +0x54
     unsigned char _tail[0x20];                           // members after the timer
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CScriptBase* __fastcall CQ_HobbeCaveScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {

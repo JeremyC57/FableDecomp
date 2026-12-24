@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CV_KnotholeGladeGatesScript (0x80; retail 0x6C = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
 //   retail +0x40 / +0x44, TheGate (CScriptThing) Ego_r +0x70 -> retail +0x5C.
 // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CCPPointerInfo;
@@ -28,11 +29,13 @@ class CV_KnotholeGladeGatesScript : public CLevelScriptBase<CQ_SunnyvaleMasterDa
 public:
     CV_KnotholeGladeGatesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    virtual ~CV_KnotholeGladeGatesScript();
     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x5C - 0x48];          // POD members up to the script thing
     CScriptThing  TheGate;                            // +0x5C
     unsigned char _tail[0x4];                          // members after the script thing
+public:
+    virtual void RegisterMain();
+    virtual void Main();
 };
 CScriptBase* __fastcall CV_KnotholeGladeGatesScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {

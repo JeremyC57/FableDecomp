@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CQ_TentacleKrakenBossFightScript (0x6C; retail 0x58 = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
 //   retail +0x40 / +0x44, TheKraken (CScriptThing) Ego_r +0x60 -> retail +0x4C.
 // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CCPPointerInfo;
@@ -28,10 +29,14 @@ class CQ_TentacleKrakenBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMas
 public:
     CQ_TentacleKrakenBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    virtual ~CQ_TentacleKrakenBossFightScript();
     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x4C - 0x48];          // POD members up to the script thing
     CScriptThing  TheKraken;                            // +0x4C
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CScriptBase* __fastcall CQ_TentacleKrakenBossFightScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {

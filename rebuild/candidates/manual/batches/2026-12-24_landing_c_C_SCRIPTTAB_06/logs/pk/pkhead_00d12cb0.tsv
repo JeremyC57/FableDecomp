@@ -1,0 +1,5 @@
+# leaf ??0CQ_BountyHuntScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptObject@@UAE@XZ
+NEQ	NEQ	00d1cbd0	c	pickany	30	54	n	y	??_GCQ_BountyHuntScript@NScript@@UAEPAXI@Z

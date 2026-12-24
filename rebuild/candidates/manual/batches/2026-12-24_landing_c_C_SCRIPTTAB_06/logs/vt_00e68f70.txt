@@ -1,0 +1,5 @@
+00e68f70.obj ??_7CV_ChapelOfEvilScript@NScript@@6B@ retail 012e8080 slots 5 OK notes 0
+  BOUND 012e8080 from the landed bindings; stored by the instruction at 00e68f8c, 00e6e25d
+  0 OK 00e6e280 ??_ECV_ChapelOfEvilScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012e8094 starts here, stored by the instruction at 00e69071
+GATE2 OK

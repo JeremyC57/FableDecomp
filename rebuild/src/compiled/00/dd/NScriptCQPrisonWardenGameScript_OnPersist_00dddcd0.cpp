@@ -5,6 +5,7 @@
 //   ?OnPersist@CQ_PrisonWardenGameScript@NScript@@UAEXAAVCPersistContext@@@Z in FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv).
 // Was: Empty member hook. __fastcall this=ecx. (catalog stand-in _gapscan).
 // Class: the class model of the landed constructor row 0x00DDDC90 (rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp); the PDB OnPersist declaration added where missing; only this member is graded.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CCPPointerInfo;
@@ -24,11 +25,14 @@ class CQ_SunnyvaleMasterData;
 class CQ_PrisonWardenGameScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CQ_PrisonWardenGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_PrisonWardenGameScript();
     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
     CScriptThing  SThingBookOpened;                            // +0x50
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_PrisonWardenGameScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 CQ_PrisonWardenGameScript::CQ_PrisonWardenGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
