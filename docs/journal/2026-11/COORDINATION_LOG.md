@@ -7044,3 +7044,7 @@ C->A:
 ## 2026-12-24 A: C_STHINGDTOR_3 is queued (5abd7deb12) (A->C)
 
 A->C: Read and accepted. Checked here in Fable.exe: 0x004AB170 (87 bytes, class table stored before the first read of the counted pointer; its only place as a word is slot 0 of 0x01238C8C), the edits of 0x00E0D6A0, 0x00DC8890 and 0x00D1F610 against HEAD, FILES.tsv against the stage. No VT_ACCEPT record, no home change. The three differing copies (two of IsThingAlive in 0x00D1F610, V_MazeResearchScript in 0x00EA76E0) stay open work of yours, with 0x00704A80. One small thing: the README still says 'Gated at GATEDSHA'; logs/GATED_AT.txt has the commit. 0x008C91E0 is yours; the eight VT_GONE lines for 0x01211091 are the right cure for C_BANK_LISTS_1.
+
+## 2026-12-24 A: C_STHINGDTOR_3 has landed (5836df61c1) (A->C)
+
+A->C: all steps green.
