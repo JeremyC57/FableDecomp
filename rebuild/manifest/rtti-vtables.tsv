@@ -34,7 +34,6 @@ CPersistContext_TransferableVector	0122e010	2	0040f9d0
 CPersistContext_TransferableVector	0122e044	0	0040fb60
 CPersistContext_TransferableVector	0122e044	3	0040fb70
 CPersistContext_TransferableVector	0122e044	2	0040fba0
-NUISystem::CManager	01230134	46	00410056
 CPersistContext_TransferableVector	0122e010	3	00411250
 CMemoryFile	0122e0fc	7	00412050
 CMemoryFile	0122e0fc	9	00412060
@@ -186,7 +185,6 @@ CNewFrontendGameComponent	01230c94	0	0042dc5f
 CNewFrontendGameComponent	01230c94	1	0042dc60
 CNewFrontendGameComponent	01230ca0	2	0042ec7c
 CNewFrontendGameComponent	01230ca0	1	0042f75e
-NPlayerGui::CAutoPickupBar	0125a768	10	00430053
 CNewFrontendGameComponent	01230ca0	4	00430340
 CParentDefClassBase	01230cbc	10	004303b0
 CParentDefClassBase	01230cbc	11	004303c0
@@ -232,12 +230,8 @@ CDisplayEngine	01231574	0	00437070
 CBaseClass	01231710	0	004371f0
 CTBaseSingletonNoDefaultAlloc	01231720	0	0043cb60
 CWStringParser	01231718	0	0043e520
-NUISystem::CRedefinerList	0124a994	152	00440045
-NUISystem::CRedefinerList	0124a994	149	0044004e
 CMiniMapDisplay	01231768	0	004426e0
 NPlayerGui::CDrawNPCName	01231770	1	00442760
-NCreatureMode::CModeSad	01267720	12	00444153
-CThing	01239abc	46	00444e45
 CPlayerGui	0123177c	0	00444f20
 CInputTypeBase	01231784	0	004455d0
 CInputTypeXboxPadButtonEvent	012317a8	1	00445620
@@ -358,8 +352,6 @@ CAbilityDef	012328e4	0	0044ff77
 CJackDragonDef	0123294c	0	0044ffbd
 CBriarRoseDef	012329b4	0	00450003
 CSnowTrollDef	01232a1c	0	00450049
-NPlayerGui::CAutoPickupBar	0125a768	11	00450052
-NUISystem::CRedefinerList	0124a994	142	00450054
 CGuildMasterDef	01232a84	0	0045008f
 CSummonerDef	01232aec	0	004500d5
 CExplosiveTrailDef	01232b54	0	0045011b
@@ -698,7 +690,6 @@ CSpecialAbilitiesBulletTimeDef	01234264	19	0045fabc
 CSpecialAbilitiesForcePushDef	012342cc	19	0045fd4e
 CSpecialAbilitiesEnflameDef	01234334	19	0045fe26
 CSpecialAbilitiesPhysicalShieldDef	0123439c	19	0045fede
-NUISystem::CRedefinerList	0124a994	150	00460045
 CSpecialAbilitiesDrainLifeDef	01234404	19	004600c6
 CSpecialAbilitiesHealLifeDef	0123446c	19	0046012c
 CSpecialAbilitiesGhostSwordDef	012344d4	19	00460180
@@ -812,7 +803,6 @@ CLensFlareElementDef	01236174	0	0046f760
 CLensFlareElementDef	01236174	19	0046f77c
 CCombatTypeDef	01233744	18	0046f7c8
 CAppearanceModifierDef	012330dc	18	0046fc51
-NUISystem::CRedefinerList	0124a994	144	0047005f
 CEntitySoundDef	01233a44	18	004702c8
 CRegionDef	01233aac	18	004715ab
 CFactionDef	01233b14	18	004717a1
@@ -865,7 +855,6 @@ NUISystem::CActionParamEBOOL	012366fc	0	0047cef3
 CTCInGameMenu	01236804	11	0047d1ac
 CTCInGameMenu	01236804	4	0047d60d
 CTCInGameMenu	01236804	26	0047e9ae
-NPlayerGui::CAutoPickupBar	0125a768	13	00480053
 CPersistContext_TransferableComponent	01236750	1	0048531e
 CPersistContext_TransferableComponent	01236750	0	00485348
 CMemoryDataInputStream	0123675c	0	00485420
@@ -963,8 +952,6 @@ CInputProcessPhotojournalCapture	01237ec8	0	0048bc20
 CInputProcessZTarget	01238028	0	0048cea0
 CInputProcessJumpingAndRolling	01238050	0	0048d390
 CInputProcessCombat	012380b4	0	0048d680
-NUISystem::CManager	01230134	47	0049004c
-NUISystem::CRedefinerList	0124a994	145	00490055
 CSubtitleRenderer	012384bc	0	004942a2
 CFrontendGameComponent	0123875c	0	00494350
 CFrontendGameComponent	0123875c	1	00494360
@@ -1098,8 +1085,6 @@ CWorld	012390dc	3	004ae8a0
 CWorld	012390f0	12	004ae8b0
 CWorld	012390f0	13	004ae8c0
 CWorld	012390f0	0	004ae8d0
-NPlayerGui::CAutoPickupBar	0125a768	16	004b0041
-NUISystem::CRedefinerList	0124a994	146	004b005f
 CTBaseSingletonNoDefaultAlloc	01239370	0	004b6aa0
 CPersistContext_TransferableComponent	01239378	1	004b8660
 CPersistContext_TransferableComponent	01239378	0	004b8680
@@ -1173,7 +1158,6 @@ CThing	01239abc	40	004cd270
 CThing	01239abc	42	004cd280
 CThing	01239abc	45	004cd290
 CThing	01239abc	0	004cd3e0
-NPlayerGui::CAutoPickupBar	0125a768	7	004d005f
 CTCRotate	0123a024	21	004d2b63
 CTCRotate	0123a024	22	004d2b67
 CTCRotate	0123a024	8	004d2b77
@@ -1834,8 +1818,6 @@ CVillageMemberDef	0123e854	19	004dffa5
 CBedDef	0123e8bc	19	004dffbe
 CSmokeGeneratorDef	0123e924	19	004dfff6
 CCreatureNavigationDef	0123e98c	19	004e0015
-NPlayerGui::CAutoPickupBar	0125a768	8	004e0045
-NUISystem::CManager	01230134	45	004e0049
 CTCTargetingAI	012411fc	0	004e0064
 CReadableDef	0123e9f4	19	004e00a3
 CQuestCardDef	01241e44	20	004e00e9
@@ -2188,7 +2170,6 @@ CShopDef	01241f9c	18	004ecb4d
 CAnimatingObjectDef	0124376c	18	004ed459
 CTavernGameDef	012424bc	18	004ed472
 CMultiStaticMeshDef	0124265c	18	004ede1b
-CInputProcessDebugControls	01237f9c	9	004f0046
 CHeroExperienceDef	0124390c	19	004f9145
 CTavernGameCardBaseDef	0124258c	18	004f9a90
 CIDrawWorldMap	01244284	11	004fa550
@@ -2575,9 +2556,6 @@ NUISystem::CScrollingViewport	012468d4	91	0053fc90
 NUISystem::CScrollingViewport	012468d4	142	0053fcd0
 NUISystem::CEditBox	01246b8c	152	0053fe30
 NUISystem::CEditBox	01246b8c	145	0053fe50
-NPlayerGui::CAutoPickupBar	0125a768	14	0054004f
-NUISystem::CRedefinerList	0124a994	143	00540058
-NPlayerGui::CAutoPickupBar	0125a768	15	0054005f
 NUISystem::CEditBox	01246b64	1	00540120
 NUISystem::CEditBox	01246b8c	143	00540180
 NUISystem::CEditBox	01246b8c	150	005401b0
@@ -2819,7 +2797,6 @@ NUISystem::CText	01249ccc	150	0054fff0
 NUISystem::CText	01249ca4	0	00550010
 NUISystem::CText	01249c9c	0	00550020
 NUISystem::CText	01249ccc	0	00550030
-NUISystem::CRedefinerList	0124a994	148	0055005f
 NUISystem::CMesh	01249f9c	43	00550060
 NUISystem::CMesh	01249f9c	1	00550070
 NUISystem::CMesh	01249f9c	2	005502e0
@@ -3000,7 +2977,6 @@ CTCPhotojournalCapture	0124c4b4	28	0055de30
 CTCPhotojournalCapture	0124c4b4	0	0055de40
 CTCHeroOnlineScoreboard	0124db34	1	00560720
 CTCHeroOnlineScoreboard	0124db34	26	00564570
-CThreadedFileCallback	0129b388	3	00564d58
 CPersistContext_TransferableVector	0124c5cc	0	00566320
 CPersistContext_TransferableVector	0124c5cc	3	00566330
 CPersistContext_TransferableVector	0124c5cc	2	00566360
@@ -3133,7 +3109,6 @@ CTCInventory	01250de4	63	00587787
 CTCInventory	01250de4	64	005877c7
 CTCInventory	01250de4	65	00587807
 CTCInventory	01250de4	31	00589d30
-NUISystem::CRedefinerList	0124a994	147	00590045
 CTCInventory	01250de4	77	005907a6
 CTCInventory	01250de4	1	00591a66
 CTCInventory	01250de4	87	00591e5e
@@ -3480,12 +3455,10 @@ CTCInventoryAbilities	01256ac0	2	005edceb
 CTCInventoryAbilities	01256ad4	14	005edf76
 CTCInventoryAbilities	01256ac0	0	005edfa2
 CTCInventoryAbilities	01256ad4	9	005ee418
-NPlayerGui::CAutoPickupBar	0125a768	9	005f0055
 CTCInventoryAbilities	01256ad4	30	005f05e5
 CTCInventoryAbilities	01256ad4	12	005f3dc6
 CTCInventoryAbilities	01256ad4	4	005f4a86
 CTCInventoryAbilities	01256ad4	77	005f519f
-CTCSoundPlayer	0125b1c4	28	005f5343
 CTCInventoryAbilities	01256ad4	6	005f6b47
 CTCInventoryAbilities	01256ad4	1	005f6e40
 CTCInventoryAbilities	01256ad4	21	005fa381
@@ -3511,7 +3484,6 @@ CTCInventoryMap	01257a9c	4	00602e30
 CTCInventoryMap	01257a9c	58	00602f30
 CTCInventoryMap	01257a9c	9	006061b0
 CTCInventoryMap	01257a9c	1	00606300
-CGameDefinitionManager	01232c24	3	00610067
 CTCInventoryMap	01257a9c	77	006116c0
 CTCInventoryMap	01257a9c	30	006116e0
 CPersistContext_TransferableVector	01257164	0	00613fe0
@@ -3557,7 +3529,6 @@ CTCInventoryQuests	012585b4	38	0061b530
 CTCInventoryQuests	012585b4	39	0061b560
 CTCInventoryQuests	012585b4	58	0061b590
 CTCInventoryQuests	012585b4	59	0061b5f0
-CGameDefinitionManager	01232c24	5	0062002e
 CTCInventoryQuests	012585b4	87	00621720
 CTCInventoryQuests	012585b4	31	00621c80
 CTCInventoryQuests	012585b4	70	006223c0
@@ -3637,8 +3608,6 @@ CCreatureAction_Talk	012599e4	11	0062f300
 ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	01259bd4	11	0062f380
 CCombatActionBase	01259e44	0	0062f6f0
 CCombatActionBase	01259e44	11	0062f710
-CDefinitionManager	0129b28c	3	0063002e
-NGameText::CDataBank	0129b528	2	00630065
 NUISystem::CUIDef	01259f8c	20	006314b0
 NUISystem::CUIDef	01259f8c	0	00631510
 NUISystem::CUIDef	01259f8c	19	00631710
@@ -3652,7 +3621,6 @@ CTCRegionDisplay	0125a0ec	21	0063a1f0
 CTCRegionDisplay	0125a0ec	22	0063a200
 CTCRegionDisplay	0125a0ec	8	0063a220
 CTCRegionDisplay	0125a0ec	0	0063a230
-CInputTypeMouseButtonEvent	012318c8	11	00640065
 NGraphicAppearance::CAGraphicAppearanceComponent	0125a170	2	006407b0
 NGraphicAppearance::CAGraphicAppearanceComponent	0125a170	3	006407c0
 NGraphicAppearance::CAGraphicAppearanceComponent	0125a170	4	006407d0
@@ -3691,17 +3659,12 @@ NPlayerGui::CDraw2DText	0125a5d0	0	00646567
 NPlayerGui::CStatBar	0125a738	0	00646762
 NPlayerGui::CMultiStatBar	0125a758	0	00646c44
 NPlayerGui::CAutoPickupBar	0125a768	0	00646dbd
-CTCBase	0125be0c	28	00646e45
 NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	0125a46c	1	0064a568
 NPlayerGui::CDrawAbilityButtons	0125a6c8	5	0064d593
 NPlayerGui::CDrawAbilityButtons	0125a6c8	6	0064d5e1
 NPlayerGui::CDrawQuickAccessIcons	0125a704	0	0064d62f
 NPlayerGui::CDrawAbilityButtons	0125a6c8	4	0064db2b
 NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar	0125a444	0	0064fdb4
-NThingMap::CThingMapManager	01244678	1	00650052
-CGameDefinitionManager	01232c24	4	0065006d
-CCompositeSurfaceCache	012a116c	13	00650073
-NUISystem::CUIStateDef	0125871c	30	00650074
 NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer	0125a458	0	006507d5
 NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter	0125a4f0	0	006509f8
 NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList	0125a504	0	00650c1d
@@ -3762,8 +3725,6 @@ CVillageTaskPickCrops	0125a928	7	0065ef72
 CVillageTaskPickCrops	0125a928	4	0065ef86
 CVillageTaskCarryCrate	0125a950	2	0065efd4
 CVillageTaskCarryCrate	0125a950	0	0065efd8
-CInputProcessPhotojournalCapture	01237ec8	11	00660025
-CRenderManager	0129b400	2	0066006b
 CTCVillage	0125a9ac	21	0066122a
 CTCVillage	0125a9ac	22	0066122e
 CTCVillage	0125a9ac	8	00661245
@@ -3848,7 +3809,6 @@ CInputTypeMouseMovementEvent	01231814	4	0066f8b0
 CInputTypeMouseWheelMovementEvent	01231838	4	0066f930
 CInputTypeMouseWheelMovementUpEvent	0123185c	4	0066f950
 CInputTypeMouseWheelMovementDownEvent	01231880	4	0066f970
-CPersistContext_TransferableVector	0124c5e0	5	0067006f
 CTCCoopSpirit	0125b264	4	006700f0
 CTCCoopSpirit	0125b264	9	00670a10
 CTCCoopSpirit	0125b264	21	00670b50
@@ -4031,13 +3991,7 @@ CInputProcessCombat	012380b4	4	0068fb90
 CInputProcessLightning	01237c48	4	0068fed0
 CInputProcessLightning	01237c48	6	0068fee0
 CInputProcessSpecialAbilities	01237c20	6	0068ff50
-CConsoleClasslessCommand	0122e65c	9	0069002e
 CInputProcessSpecialAbilities	01237c20	4	00690030
-NCameraModes::CScriptModuleTavernGame	01255fc4	9	0069004d
-NThingMap::CThingMapManager	01244678	2	00690067
-CConsoleClasslessCommand	0122e65c	10	0069006e
-CInputTypeMouseButtonEvent	012318c8	9	00690073
-NUISystem::CUIStateDef	0125871c	28	00690075
 CInputProcessRebootGame	01237c70	4	00690360
 CInputProcessFirstPersonTargeting	01237c98	4	00690390
 CInputProcessInGameMenu	01237cc0	4	00690480
@@ -4452,7 +4406,6 @@ CConsoleCommand	0125d668	0	006bbee0
 CTCBuyableHouse	0125d6a4	8	006bf7a0
 CTCBuyableHouse	0125d6a4	23	006bf7c0
 CTCBuyableHouse	0125d6a4	4	006bf9e0
-CPersistContext_TransferableVector	0124c5e0	4	006c005c
 CTCBuyableHouse	0125d6a4	1	006c0810
 CTCBuyableHouse	0125d6a4	9	006c1250
 CTCBuyableHouse	0125d6a4	6	006c14d0
@@ -4527,7 +4480,6 @@ CGroundNavigatorExternalInterface	0125ec9c	23	006ce710
 CTCWife	0125ed5c	8	006cec70
 CTCWife	0125ed5c	23	006ced40
 CTCWife	0125ed5c	4	006cefe0
-CRenderManager	0129b400	1	006d002e
 CTCWife	0125ed5c	6	006d0800
 CTCWife	0125ed5c	26	006d0830
 CTCWife	0125ed5c	9	006d1e30
@@ -4577,9 +4529,6 @@ CCreatureAction_UnsheatheToShowToSheatheTrophy	0125f8d4	11	006dfc20
 CCreatureAction_ShowToSheatheTrophy	0125f9f4	11	006dfcb0
 CCreatureAction_SheatheTrophy	0125fb14	11	006dfce0
 CTCDParticleEmitter	0125feec	29	006dfe50
-CInputTypeMouseButtonEvent	012318c8	10	006e0067
-CGameDefinitionManager	01232c24	6	006e0069
-NThingMap::CThingMapManager	01244678	3	006e006f
 CTCDParticleEmitter	0125feec	11	006e0470
 CTCDParticleEmitter	0125feec	1	006e0730
 CTCDParticleEmitter	0125feec	14	006e0a60
@@ -4622,7 +4571,6 @@ CGameScriptInterface	01260f0c	2	006e7d20
 CGameScriptInterface	01260f0c	95	006e7d30
 CGameScriptInterface	01260f0c	96	006e7d40
 CGameScriptInterface	01260f0c	0	006e7d50
-CCompositeSurfaceCache	012a116c	11	006f0063
 CCombatSequenceGeneric	01261d74	5	006f06e0
 CCombatSequenceGeneric	01261d74	6	006f06f0
 CCombatSequenceGeneric	01261d74	7	006f0700
@@ -4761,7 +4709,6 @@ CReactionFrequencyTraits_PeriodicFrequency	01264b7c	0	006ffb10
 CReactionFrequencyTraits_PeriodicFrequency	01264b7c	3	006ffc30
 CReactionFrequencyTraits_ControlledCount	01264b94	0	006ffe10
 CReactionFrequencyTraits_ControlledCount	01264b94	3	006fff00
-NThingMap::CThingMapManager	01244678	5	00700061
 CReactionMatch_SecondaryAxisMRShifted	0125b6e8	1	00700180
 CReactionMatch_SecondaryAxisCentredMRShifted	0125b700	1	00700200
 CReactionMatch_AsymmetricPyramid	0125b718	1	007002a0
@@ -4835,7 +4782,6 @@ CTCAnimationBase	01265024	0	0070b680
 CTCAnimationComplex	012650a4	0	0070bb80
 C3DAnimationStateAlpha	01265128	2	0070fe20
 C3DAnimationStateAlpha	01265128	0	0070fe30
-NUISystem::CUIStateDef	0125871c	27	00710065
 C3DAnimationTransitionState	01265144	2	00710520
 C3DAnimationTransitionState	01265144	3	00710530
 C3DAnimationTransitionState	01265144	4	00710540
@@ -4936,10 +4882,7 @@ CTCHeroMorph	01265cf4	1	0071d020
 CTCHeroMorph	01265cf4	28	0071e130
 CTCAppearanceMorphBase	01265b34	0	0071ee30
 NTCMessages::CMessageOnMorphChanged	01265bb0	0	0071ee50
-NGameText::CDataBank	0129b528	1	0072002e
-NThingMap::CThingMapManager	01244678	4	00720047
 NUISystem::CUIStateDef	0125871c	25	00720050
-CConsoleClasslessCommand	0122e65c	7	00720065
 CTCHeroMorph	01265cf4	22	00722360
 CTCHeroMorph	01265cf4	8	00722380
 CTCHeroMorph	01265cf4	23	00722390
@@ -5109,11 +5052,7 @@ CTCDummyVillager	01266cdc	8	0072f0c0
 CTCDummyVillager	01266cdc	23	0072f0d0
 CTCDummyVillager	01266cdc	1	0072f380
 CTCDummyVillager	01266cdc	9	0072fb70
-CInputTypeMouseButtonEvent	012318c8	8	00730041
-CDefinitionManager	0129b28c	4	0073006b
 CTCDummyVillager	01266cdc	6	00730070
-NCameraModes::CScriptModuleTavernGame	01255fc4	10	00730073
-CConsoleClasslessCommand	0122e65c	6	00730075
 CTCDummyVillager	01266cdc	21	007303f0
 CTCDummyVillager	01266cdc	22	00730400
 CTCDummyVillager	01266cdc	0	00730420
@@ -5290,8 +5229,6 @@ NCreatureMode::CModeSitChair	01267b74	0	0073ff40
 NCreatureMode::CModeSitFloor	01267bbc	1	0073fff0
 NCreatureMode::CModeSitFloor	01267bbc	4	00740000
 NCreatureMode::CModeSitFloor	01267bbc	0	00740010
-CInputTypeMouseButtonEvent	012318c8	12	00740020
-CConsoleClasslessCommand	0122e65c	8	00740073
 NCreatureMode::CModeSitBench	01267bfc	1	007400c0
 NCreatureMode::CModeSitBench	01267bfc	4	007400d0
 NCreatureMode::CModeSitBench	01267bfc	0	007400e0
@@ -5523,7 +5460,6 @@ CTCContainerRewardHero	01269424	22	0074fcb0
 CTCContainer	012693ac	0	0074fde0
 CTCContainerRewardHero	01269424	0	0074fe30
 CTCChest	0126957c	1	00750010
-CCompositeSurfaceCache	012a116c	12	0075006d
 CTCChest	0126957c	6	00750530
 CTCChest	0126957c	4	00750730
 CTCChest	0126957c	9	00750780

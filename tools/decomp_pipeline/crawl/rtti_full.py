@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rtti as R
 data, secs = R._load(); off = R._mk_off(secs)
 slots, vtables, cols, typedesc = R.build()
-tlo, thi = R._range(secs, ".text")
+tlo, thi = R._range(secs, ".text"); starts = R._starts()
 rows = []
 for name, sva, vsz, rp, rs in secs:
     if name not in (".data", ".rdata"): continue
@@ -20,7 +20,7 @@ for name, sva, vsz, rp, rs in secs:
             vt = base + o + 4; k = o + 4; idx = 0
             while k + 4 <= len(blob):
                 fn, = struct.unpack_from("<I", blob, k)
-                if not (tlo <= fn < thi): break
+                if not (tlo <= fn < thi) or R.is_text(fn, starts): break   # a string behind the table is no slot
                 rows.append((R.demangle_class(cols[v]), vt, idx, fn, coloff, cols[v])); idx += 1; k += 4
             o = k; continue
         o += 4

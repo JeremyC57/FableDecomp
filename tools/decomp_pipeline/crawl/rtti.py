@@ -81,6 +81,31 @@ def _cstr(data, o, limit=512):
     return data[o:end].decode("latin1", "replace")
 
 
+def _starts():
+    """the function starts of rebuild/manifest/functions.tsv (empty when the file is missing: then no word counts as text)"""
+    p = ROOT / "rebuild/manifest/functions.tsv"
+    if not p.exists():
+        return frozenset()
+    r = set()
+    for l in p.open(errors="replace"):
+        a = l.split("\t", 1)[0].strip()
+        try:
+            r.add(int(a, 16))
+        except ValueError:
+            pass
+    return frozenset(r)
+
+
+def is_text(w, starts):
+    """True for a word that is a piece of a string and no function start: a string right behind a vftable whose four bytes fall into
+    .text by value ("END\\0" behind CThing's table, L"TE" behind CAutoPickupBar's). 22 tables ended up to 15 slots late by that."""
+    if not starts or w in starts:
+        return False
+    b = struct.pack("<I", w)
+    p = lambda c: 32 <= c < 127
+    return (b[3] == 0 and all(map(p, b[:3]))) or (b[1] == 0 and b[3] == 0 and p(b[0]) and p(b[2]))
+
+
 def build():
     global _cache
     if _cache is not None:
@@ -132,6 +157,7 @@ def build():
     # 3) a vtable is a dword pointing at a COL, followed by .text pointers
     slots = {}
     vtables = []
+    starts = _starts()
     for name, sva, vsz, rp, rs in secs:
         if name not in (".data", ".rdata"):
             continue
@@ -148,7 +174,7 @@ def build():
                 idx = 0
                 while k + 4 <= len(blob):
                     fn, = struct.unpack_from("<I", blob, k)
-                    if not (tlo <= fn < thi):
+                    if not (tlo <= fn < thi) or is_text(fn, starts):
                         break
                     slots.setdefault(fn, (cls, vt_va, idx))
                     idx += 1

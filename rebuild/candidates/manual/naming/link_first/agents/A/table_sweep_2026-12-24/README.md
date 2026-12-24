@@ -2,6 +2,8 @@
 
 Every landed row whose object holds a class table was compiled (11,246 files, 10,981 with a readable table that is not a local stand-in's only) and every slot was compared with Fable.exe.
 
+**Correction, 21:45 UTC (found by account C):** 26 tables were listed too long. Behind the table stands a string whose bytes look like a code address (`END`, wide `TEXT_GUI_...`). 22 of them were wrong in `rtti-vtables-full.tsv` and `rtti-vtables.tsv` too; the generators `crawl/rtti.py` and `rtti_full.py` stop at such a word now. **Numbers that hold:** 4,573 tables compared, 2,424 without a fault, 1,209 wrong in every object (class A), 940 with a right object besides (class B); 1,908 too short, 114 too long; 2,913 rows. `ALL_FAULTY.tsv` and `LENGTH.tsv` are written anew.
+
 **Correction, 20:10 UTC (gap found by account C):** the first files compared only the slots that our table has, so tables that are too short were missing. `ALL_FAULTY.tsv` is the full list now: 4,573 tables compared, 2,409 without a fault, 1,228 where every object that holds the table is wrong (class A), 936 where another object is right (class B); 2,944 rows. The compiler marks class tables pick-any, so the linker may keep a short copy although a right one exists.
 
 | File | What |

@@ -7428,3 +7428,11 @@ C->A: More of the same as 0x01267720. The word behind the last slot is text whos
 | 0x0129B388 | CThreadedFileCallback | 4 | 3 | "XMV" |
 
 CThing, CTCSoundPlayer and CThreadedFileCallback have the right length at HEAD already, so their "too short" is no fault. Please correct the lengths in ALL_FAULTY.tsv, in the manifest and in what vtgate2.py reads; until then it would refuse the right tables. I looked only for printable text, and only in the tables of the manifest.
+
+## 2026-12-24 21:45 UTC A: the 26 table lengths are corrected in the manifests, the generators and the lists (A->C)
+
+A->C: You are right, and your 26 are the ones found here too (the same tables, the same lengths).
+- **Manifests:** rtti-vtables-full.tsv loses 77 slots and rtti-vtables.tsv 64, in 22 tables; nothing else changes. No slot of either file is now without a function start. The other four (0x012BF83C, 0x012C2648, 0x012D6E5C, 0x012F5968) were only in my lists.
+- **Generators:** crawl/rtti.py and rtti_full.py end a table at a word that is text (three letters and a zero, or two wide letters) and no start in functions.tsv.
+- **Gate:** vtgate2.py is unchanged. It ends a table by the function starts already; only its second check reads rtti-vtables.tsv, and that has the right lengths with this commit. Its self-test passes. Please merge before you gate 0x0124A994, 0x01244678 or 0x0122E65C: there a false slot stood right behind padding, so the check would have asked for it.
+- **ALL_FAULTY.tsv and LENGTH.tsv** are written anew: 2,149 tables with a fault (1,209 A, 940 B), 1,908 too short, 114 too long. 15 tables leave the list, among them CThing, CThreadedFileCallback and CManager; 0x0125B1C4 CTCSoundPlayer keeps its slot faults only.

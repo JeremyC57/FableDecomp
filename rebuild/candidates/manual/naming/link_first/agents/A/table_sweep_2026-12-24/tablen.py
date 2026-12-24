@@ -1,6 +1,7 @@
 """tablen.py: length of every table in the sweep's output against Fable.exe. The retail table ends before the next word that is no address in .text, before the next known
 table start (RTTI manifest, reloc_bindings ??_7) and before the next address that a `mov [reg+disp], imm32` stores (2026-12-24, second version: any four bytes that look like an address cut tables short)."""
-import os,struct,csv,re,glob,collections
+import os,struct,csv,re,glob,collections,sys
+sys.path.insert(0,'tools/decomp_pipeline/crawl'); import rtti as RTTI_; FNST=RTTI_._starts()   # third version: a string behind a table is no slot (C, 21:42 UTC)
 S=os.environ['S']; T=S+'/tabsweep'; OUT='rebuild/candidates/manual/naming/link_first/agents/A/table_sweep_2026-12-24'
 d=open(S+'/dl/game/Fable The Lost Chapters/Fable.exe','rb').read(); pe=struct.unpack_from('<I',d,0x3c)[0]; n=struct.unpack_from('<H',d,pe+6)[0]; o=pe+24+struct.unpack_from('<H',d,pe+20)[0]
 SEC=[(d[o+40*k:o+40*k+8].rstrip(b'\0').decode(),)+struct.unpack_from('<IIII',d,o+40*k+8) for k in range(n)]; print([(s[0],hex(s[2]+0x400000),hex(s[1])) for s in SEC])
@@ -24,7 +25,7 @@ def length(a):
     k=0
     while True:
         v=a+4*k; w=rd(v)
-        if w is None or not lo<=w<hi or (k and (v in start or v in ref)): return k
+        if w is None or not lo<=w<hi or RTTI_.is_text(w,FNST) or (k and (v in start or v in ref)): return k
         k+=1
 tab=collections.defaultdict(lambda:collections.defaultdict(set)); bad={}
 for f in glob.glob(T+'/out_*.tsv'):

@@ -8,7 +8,6 @@ A	short	0124383c	??_7CShoveHaPennyRegionDef@@6B@	25	1,2	7	7		004eaf7e,007d10f0,0
 A	slots+length	012759cc	??_7CScriptModuleSelfTerminateBase@NCameraModes@@6B@	9	1,2	7	7		00852490,008530b0,00853120,00853190,00854410,00854500,00854540
 A	short	01238c8c	??_7CScriptThingRuntime@@6B@	79	7,76	6	6		00d167c0,00d16bb0,00d16dc0,00e38f80,00f08a30,00f08c30
 A	slots+length	01281d9c	??_7CCreatureAction_BanditKingUnstuck@@6B@	81	1,2,3	6	6		008c8c30,008c8f70,008c91e0,008c95b0,008c9620,008c98e0
-A	short	0129b388	??_7CThreadedFileCallback@@6B@	4	3	6	6		009bdbe0,009bdc30,009d5d30,009d5df0,00add1c0,00add240
 A	slots+length	012b3420	??_7CVtable_012b3420@@6B@	9	1	6	6		00c1f550,00c1f5a0,00c1f5f0,00c1ff20,00c1ff90,00c20000
 A	short	012324d4	??_7CCombatAbilityAttackBase@@6B@	25	1	5	5		0044c503,0044fcd7,0044fd16,0044fd55,0044fd94
 A	short	01238c8c	??_7CScriptThingInline@@6B@	79	1	5	5		00d907b0,00d90b30,00ef3f00,00efc500,00efeb60
@@ -33,7 +32,7 @@ A	slots+length	0124a72c	??_7CScrollableList@NUISystem@@6BCUIInterface@1@@	142	1,
 A	short	0124b2b0	??_7CDraggableInto@NUISystem@@6BCGuiControl@1@@	8	1	4	4		00558fd0,00559020,00559030,00559040
 A	short	0124b2d4	??_7CDraggableInto@NUISystem@@6BCComponentRoot@1@@	146	1	4	4		00558fd0,00559020,00559030,00559040
 A	slots+length	0124b7e4	??_7CScrollBar@NUISystem@@6BCUIInterface@1@@	160	1,160	4	4		00559a10,0055a380,0055a390,0055a3a0
-A	slots+length	0125be0c	??_7CTCBase@@6B@	29	1,2	4	4		004e160c,00686800,00686830,0070bb80
+A	slots+length	0125be0c	??_7CTCBase@@6B@	28	1,2	4	4		004e160c,00686800,00686830,0070bb80
 A	short	01271bac	??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@	81	1,12	4	4		007f0660,007f06d0,00867af0,008ae330
 A	short	01272494	??_7CIDrawMap@@6B@	10	1,3	4	4		0081e250,00820cc0,008224e0,00827880
 A	slots+length	01288544	??_7CCreatureAction_DragonFlight@@6B@	81	1,2	4	4		008f4cb0,008f4d00,008f4d60,008f5740
@@ -42,10 +41,8 @@ A	slots+length	012944d4	??_7CCreatureAction_ThrowShotObject@@6B@	81	70	4	4		0095
 A	slots+length	0129c998	??_7CSystemFont@@6B@	2	1,2	4	4		00a0a8f0,00a0a920,00a0afe0,00a0b590
 A	slots+length	0129cf8c	??_7CWADFile@@6B@	16	2	4	4		00a39b40,00a39b70,00a39c80,00a39d80
 A	slots+length	0129e6ec	??_7CSoundEmitterLH@@6B@	25	1,2	4	4		00aac4f0,00aac530,00aac580,00aacea0
-A	short	012c2648	??_7CScriptDefinitionManager@@6B@	8	1,3	4	4		00c331a0,00cd3ec0,00cd3f00,00cd4330
 A	slots	012dc108	??_7CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@			4	4		00dd68a0,00dd6940,00dd6a40,00dd94f0
 A	slots	012e10cc	??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@			4	4		00e1bb80,00e1bc20,00e1bc40,00e1bc50
-A	short	0122e65c	??_7CConsoleClasslessCommand@@6B@	11	6	3	3		00413c50,00415050,00419d90
 A	long	01237f1c	??_7CConstIntelligentPointer@@6B@	1	2	3	3		00857e40,00857f30,00858030
 A	slots+length	012387a0	??_7CAProgressDisplay@@6B@	7	1,3	3	3		00497870,00499ce0,00499fb0
 A	long	01238c6c	??_7CThingPointer@@6B@	1	2	3	3		00666090,00693c70,00977820
@@ -115,7 +112,6 @@ A	short	0128d484	??_7CAIStateGroup_HoverHornetQueen@@6B@	23	1	3	3		0090310e,0090
 A	short	0128fa80	??_7CEventChildHurtGoToMother@NEntityEvents@@6B@	5	1	3	3		00915290,009156c0,00915720
 A	short	0128ffd4	??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@	2	1	3	3		0091eb60,0095e260,00979d80
 A	slots+length	012906f4	??_7CCreatureAction_KrakenReturnToWater@@6B@	81	1,70	3	3		00924c70,009253c0,00925cb0
-A	short	0129b400	??_7CRenderManager@@6B@	3	1	3	3		009c0e50,009c1050,009c3100
 A	short	0129b424	??_7CACompressor@@6B@	5	1	3	3		009c6f40,00a3ae70,00a3aea0
 A	short	0129b4d4	??_7CDataBank@NGameText@@6BCBankFileAsync@@@	20	1	3	3		009c85a0,009c87c0,009cb730
 A	short	0129b54c	??_7CBankFile@@6B@	20	1,6	3	3		009cd480,009ce180,00a62860
@@ -132,7 +128,6 @@ A	short	0129dc50	??_7CPreallocTexturePool@@6B@	2	1	3	3		00a6a330,00a6a360,00a6bf
 A	short	0129ea14	??_7CMouseDX@@6B@	18	1	3	3		00ab5320,00ab5d00,00ab5fa0
 A	short	0129ea60	??_7CKeyboardDX@@6B@	6	1,5	3	3		00ab5fc0,00ab64e0,00ab6a50
 A	slots+length	0129ea7c	??_7CJoystickDX@@6B@	19	1,2,10	3	3		00ab6a90,00ab7850,00ab7950
-A	short	012a116c	??_7CCompositeSurfaceCache@@6B@	14	1,11	3	3		00b2b910,00b2c400,00b2d9f0
 A	short	012a39c0	??_7CEngineClothSimulationAnimatedMesh@@6B@	10	1	3	3		00b81ed0,00b81f00,00b84190
 A	short	012a3bfc	??_7CEngineBillboardGenerator@@6BCEngineComponent@@@	13	1	3	3		00b8b630,00b8c790,00b8c7c0
 A	short	012a7a44	??_7CEngineInternalPrimitive2DAnimatedMesh@@6B@	36	1	3	3		00bd6b90,00bd94e0,00bd9710
@@ -160,10 +155,8 @@ A	slots	012eb0dc	??_7CRingFighter@CV_FisticuffsClubScript@NScript@@6B@			3	3		00
 A	slots	012edb5c	??_7CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@6B@			3	3		00ea09f0,00ea0a90,00ea0af0
 A	slots	012f00bc	??_7CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@6B@			3	3		00eb3c60,00eb3d00,00eb6310
 A	slots	012f05f4	??_7CLadyGrey@CV_MayorsInvitationScript@NScript@@6B@			3	3		00eb78b0,00eb7950,00eb79d0
-A	short	012f5968	??_7?$CSpawnedFunc@VCEmptyScript@NScript@@@@6B@	8	7	3	3		00eee760,00eee800,00eee920
 A	slots+length	012fb6e0	??_7CCutsceneDef@@6B@	25	1,25	3	3		00f29d00,00f29da0,00f29dc0
 A	slots+length	0122ffcc	??_7CAnimFilter@@6B@	3	1	2	2		008d8620,008d86e0
-A	short	01230134	??_7CManager@NUISystem@@6B@	48	45	2	2		0041e3f6,0041e641
 A	short	0123118c	??_7CEngineDef@@6B@	25	1	2	2		00433f90,004343f0
 A	short	0123125c	??_7CConfigOptionsDefaultsDef@@6B@	25	1	2	2		00434240,00434660
 A	short	01231574	??_7CDisplayEngine@@6B@	3	1	2	2		00434e10,004354c0
@@ -181,7 +174,6 @@ A	slots+length	012361dc	??_7COpinionDeedReactionDef@@6B@	25	25,26	2	2		00471f60,
 A	short	01236804	??_7CTCInGameMenu@@6B@	28	1	2	2		0047df8a,0047e07f
 A	short	012388b4	??_7CProgressDisplay@@6B@	7	3	2	2		00499ce0,00499fb0
 A	long	01238c6c	??_7CIntelligentPointer_01238c6c@@6B@	1	2	2	2		00883a30,008840b0
-A	short	01239abc	??_7CThing@@6B@	47	46	2	2		004c8310,004c9030
 A	short	0123a61c	??_7CBuyHouseDef@@6B@	25	1	2	2		004d324b,004d7b5b
 A	short	0123acdc	??_7CChestDef@@6B@	25	1	2	2		004d3826,004d8072
 A	short	0123b74c	??_7CStockItemDef@@6B@	25	1	2	2		004d40fe,004d8482
@@ -241,14 +233,13 @@ A	short	0124735c	??_7CParticleEffect@NUISystem@@6BCComponentRoot@1@@	142	1	2	2		
 A	short	0124bf90	??_7CHoverable@NUISystem@@6BIComponentA@1@@	8	1	2	2		0055ba20,0055bc30
 A	short	0124bfb4	??_7CHoverable@NUISystem@@6BCComponentRoot@1@@	146	1,66	2	2		0055ba20,0055bc30
 A	short	0124c208	??_7CMouseCursor@NUISystem@@6BCObserver@@@	8	1	2	2		0055c650,0055c8d0
-A	short	0124c5e0	??_7?$CPersistContext_TransferableVector@M@@6B@	6	4	2	2		00569fe0,00f2d6e0
 A	short	0124db34	??_7CTCHeroOnlineScoreboard@@6B@	28	1	2	2		00562ec0,00562ff0
 A	short	0124dcfc	??_7CTCBoastUI@@6B@	28	1	2	2		0056ac10,0056ac80
 A	short	0125589c	??_7CTCQuestCompletionUI@@6B@	28	1	2	2		005e4030,005e41e0
 A	short	01255f9c	??_7CScriptModuleGoToLookInDirection@NCameraModes@@6B@	9	1	2	2		005ed190,005ed3e0
 A	short	012585a0	??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	4	1	2	2		0061a420,0061a500
 A	short	012585b4	??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	88	1	2	2		0061a420,0061a500
-A	short	0125871c	??_7CUIStateDef@NUISystem@@6B@	31	25	2	2		006250b0,00625160
+A	short	0125871c	??_7CUIStateDef@NUISystem@@6B@	26	25	2	2		006250b0,00625160
 A	short	01258b74	??_7CTCQuickAccessMenu@@6B@	28	1	2	2		006259e0,00625a20
 A	short	012592d4	??_7CCreatureAction_PlayerInteractionGreet@@6B@	70	1	2	2		0062dad0,0062ef60
 A	short	01259404	??_7CCreatureAction_PlayerInteractionInsult@@6B@	70	1	2	2		0062dbc0,0062efe0
@@ -304,7 +295,6 @@ A	short	01269744	??_7CTCLook@@6BCTCBase@@@	28	1	2	2		00753170,00753290
 A	short	012697b8	??_7CTCLook@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	5	1,3	2	2		00753170,00753290
 A	short	0126996c	??_7CTCPhysicsRigidBody@@6B@	98	1	2	2		0075a480,0075aa80
 A	short	0126a2a4	??_7CTCShapeManager@@6B@	29	1	2	2		00762090,00762110
-A	short	0126a3a4	??_7CTCObjectAugmentations@@6B@	31	1,28	2	2		007673c0,007676a0
 A	short	0126a6a4	??_7CTCDegradableBarrier@@6B@	31	1	2	2		007710a0,007710d0
 A	short	0126ab54	??_7CTCDRegionExit@@6B@	30	1	2	2		00778fa0,007795a0
 A	slots+length	0126b044	??_7CTCHeroCentreDoorMarker@@6B@	28	1,28	2	2		0077f570,0077f5c0
@@ -408,8 +398,7 @@ A	short	01297cb4	??_7CCreatureAction_JackScream@@6B@	81	1	2	2		00977100,009775f0
 A	short	01298cd4	??_7CCreatureAction_ScorpionPrepareTailPlunge@@6B@	81	1	2	2		0097c920,0097cab0
 A	short	0129935c	??_7CCreatureAction_MagicBlast@@6B@	70	1	2	2		00982150,009826d0
 A	short	0129affc	??_7CSystemManager@@6B@	2	1	2	2		009a5800,009a7440
-A	short	0129b28c	??_7CDefinitionManager@@6B@	5	1	2	2		009b02e0,009b0470
-A	short	0129b528	??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	3	1	2	2		009c87c0,009cb730
+A	short	0129b28c	??_7CDefinitionManager@@6B@	3	1	2	2		009b02e0,009b0470
 A	short	0129b8d4	??_7CBankFileAsync@@6B@	20	1	2	2		009d5f80,009d6490
 A	short	0129ca84	??_7CNavigatorManager@@6B@	4	1	2	2		00a15670,00a175a0
 A	short	0129cccc	??_7CNavigatorAStar@@6B@	20	1,2	2	2		00a1ca70,00a1cb40
@@ -470,7 +459,6 @@ A	short	012b7df8	??_7CVtable_012b7df8@@6B@	18	1	2	2		00c46ce0,00c46d30
 A	short	012b7f88	??_7CVtable_012b7f88@@6B@	18	1	2	2		00c47d10,00c47d60
 A	short	012b7fd0	??_7CVtable_012b7fd0@@6B@	17	1	2	2		00c47db0,00c47e00
 A	short	012b8f38	??_7CMixBuffer@@6B@	11	1,10	2	2		00c591f0,00c59250
-A	short	012bf83c	??_7CMemAllocator@@6BCUnknown@@@	9	4,6	2	2		00caa410,00cac9d0
 A	short	012c1648	??_7CScriptBase@@6B@	5	1	2	2		00cb8110,00cbd4f0
 A	short	012c3224	??_7CVtable_012c3224@@6B@	7	1	2	2		00def6a0,00eb2000
 A	slots	012d9f64	??_7COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@6B@			2	2		00dbfdd0,00dbfe80
@@ -489,7 +477,6 @@ A	long	0122f598	??_7CBatchRecord_0122f598@@6B@	1	2	1	1		00550190
 A	short	0122f5ac	??_7CSprite@NUISystem@@6BCDrawableInterface@1@@	8	1	1	1		0041b800
 A	short	0122f5d4	??_7CSprite@NUISystem@@6BCComponentInterface@1@@	149	1	1	1		0041b800
 A	short	0123117c	??_7CStartupDefinitionManager@@6B@	3	1	1	1		00433693
-A	short	012318c8	??_7CInputTypeMouseButtonEvent@@6B@	13	8	1	1		00447a40
 A	long	01231c4c	??_7CIntelligentPointerPlayerCreature@@6B@	1	2	1	1		00929b10
 A	long	01231c4c	??_7CIntelligentPointerPlayer@@6B@	1	2	1	1		00931010
 A	long	01231c4c	??_7CIntelligentPointerHero@@6B@	1	2	1	1		00933310
@@ -500,7 +487,6 @@ A	short	0123200c	??_7CActionUseDef@@6B@	25	1	1	1		0044c253
 A	short	01232074	??_7CHeroMarriageDef@@6B@	25	1	1	1		0044c29c
 A	short	012323b4	??_7CTattooDef@@6B@	25	1	1	1		0044c3aa
 A	short	01232674	??_7CCombatAbilityStrafeDef_Retail@@6B@	25	1	1	1		0044c57d
-A	short	01232c24	??_7CGameDefinitionManager@@6B@	7	3	1	1		0044c6c2
 A	short	01232d84	??_7CTargetingDef@@6B@	25	1	1	1		004538cb
 A	short	01232e04	??_7CCombatAbilityBlockDefBase@@6B@	25	1	1	1		00453e2d
 A	short	01232e6c	??_7CCombatAbilityBlockUnarmedAttackDef@@6B@	25	1	1	1		00453e6a
@@ -538,8 +524,6 @@ A	slots	01234e94	??_7CThingObjectDef@@6B@			1	1		00459102
 A	short	01235274	??_7CPlayerInventoryDef@@6B@	25	1	1	1		00459af3
 A	slots+length	012352dc	??_7CPlayerGuiDef@@6B@	25	26	1	1		00459bb6
 A	short	0123543c	??_7CDialogueLayerDef@NSpeechGainManager@@6B@	25	1	1	1		004663e7
-A	short	01237ec8	??_7CInputProcessPhotojournalCapture@@6B@	12	11	1	1		00488d10
-A	short	01237f9c	??_7CInputProcessDebugControls@@6B@	10	9	1	1		00488d10
 A	short	01238c80	??_7?$CPersistContext_TransferableComponent@N@@6B@	2	1	1	1		004ab710
 A	short	01238c8c	??_7CScriptThingParam@@6B@	79	1	1	1		00f081e0
 A	short	01238c8c	??_7CScriptThingConstructorView@@6B@	79	1	1	1		00ed76e0
@@ -652,7 +636,6 @@ A	short	0124390c	??_7CHeroExperienceDef@@6B@	25	1	1	1		004eb9e8
 A	short	01243974	??_7CObjectAugmentationsDef@@6B@	25	1	1	1		004ebba3
 A	short	012439dc	??_7CCardPositionsDef@N004ebdf1@@6B@	25	1	1	1		004ebdf1
 A	long	01244344	??_7CIntelligentPointerBuilding@@6B@	1	2	1	1		00843790
-A	short	01244678	??_7CThingMapManager@NThingMap@@6B@	6	1	1	1		005191e0
 A	slots+length	0124509c	??_7CThingBuilding@@6B@	71	4	1	1		0052ac10
 A	short	012452dc	??_7CThingHolySite@@6B@	71	1	1	1		0052ac90
 A	short	01245974	??_7CCompressorZlib_Retail@@6B@	8	1	1	1		009c7060
@@ -693,8 +676,8 @@ A	short	0124a708	??_7CScrollableList@NUISystem@@6BCComponentBase2_Retail@1@@	8	1
 A	short	0124a72c	??_7CScrollableList@NUISystem@@6BCComponentRoot_Retail@1@@	142	1	1	1		00555180
 A	short	0124a970	??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@	8	1	1	1		00556350
 A	short	0124a970	??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@	8	1	1	1		00557360
-A	short	0124a994	??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@	153	1	1	1		00556350
-A	short	0124a994	??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@	153	1	1	1		00557360
+A	short	0124a994	??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@	142	1	1	1		00556350
+A	short	0124a994	??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@	142	1	1	1		00557360
 A	short	0124ad98	??_7CKeyRedefiner@NUISystem@@6BCGuiControl_00558b30@1@@	8	1	1	1		00558b30
 A	short	0124adbc	??_7CKeyRedefiner@NUISystem@@6BCComponentRoot_00558b30@1@@	151	1	1	1		00558b30
 A	slots	0124b2b0	??_7CDraggableInto@NUISystem@@6BCObserver@1@@			1	1		00558ec0
@@ -721,12 +704,12 @@ A	short	0124f2f4	??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStat
 A	slots	0124f70c	??_7CTCHeroStats@@6B@			1	1		0057cdb5
 A	short	01253f18	??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	2	1	1	1		005cc1e8
 A	short	012554fc	??_7CTCWeapon@@6B@	28	1	1	1		005da6a0
-A	short	01255fc4	??_7CScriptModuleTavernGame@NCameraModes@@6B@	12	1	1	1		005ed240
+A	short	01255fc4	??_7CScriptModuleTavernGame@NCameraModes@@6B@	9	1	1	1		005ed240
 A	short	01257164	??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@	4	1	1	1		00619710
 A	short	01257178	??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@	4	1	1	1		006197d0
 A	short	01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@@@	86	1	1	1		00606d20
 A	short	01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@	86	1	1	1		00606f80
-A	short	0125871c	??_7CUIStateDef@@6B@	31	1	1	1		00630350
+A	short	0125871c	??_7CUIStateDef@@6B@	26	1	1	1		00630350
 A	short	0125a064	??_7CMoveOnCylinder@NCameraModes@@6B@	24	1	1	1		00636e90
 A	long	0125a26c	??_7CIntelligentPointerEmitter@@6B@	1	2	1	1		006dff30
 A	slots+length	0125a2b4	??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@	4	3	1	1		00656795
@@ -748,11 +731,11 @@ A	short	0125a72c	??_7CDrawWorldTime@NPlayerGui@@6B@	2	1	1	1		006542f7
 A	short	0125a738	??_7CStatBar@NPlayerGui@@6B@	3	2	1	1		0065431d
 A	short	0125a748	??_7CCrimeStatBar@NPlayerGui@@6B@	3	1	1	1		00654392
 A	short	0125a758	??_7CMultiStatBar@NPlayerGui@@6B@	3	1	1	1		006543af
-A	short	0125a768	??_7CAutoPickupBar@NPlayerGui@@6B@	18	1	1	1		006543ff
+A	short	0125a768	??_7CAutoPickupBar@NPlayerGui@@6B@	3	1	1	1		006543ff
 A	short	0125a7d8	??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@	10	1	1	1		006579b0
 A	short	0125a814	??_7CDrawMouseCursor@NPlayerGui@@6B@	2	1	1	1		00658240
 A	long	0125a8a4	??_7CIntelligentPointerTask@@6B@	1	2	1	1		00940240
-A	slots+length	0125b1c4	??_7CTCSoundPlayer@@6B@	29	28	1	1		0066ac80
+A	slots	0125b1c4	??_7CTCSoundPlayer@@6B@			1	1		0066ac80
 A	slots+length	0125b2dc	??_7CThingCreatureDef@@6B@	25	1	1	1		00670f70
 A	slots	0125bc3c	??_7CTCCreatureOpinionOfHero@@6B@			1	1		00684420
 A	short	0125c37c	??_7CStringAndCageBase@NCameraModes@@6B@	32	1	1	1		0069de00
@@ -801,7 +784,7 @@ A	slots+length	012675f0	??_7CModeStandHappy@NCreatureMode@@6B@	12	4	1	1		0073ec7
 A	slots+length	01267630	??_7CModeStandBored@NCreatureMode@@6B@	12	4	1	1		0073ed50
 A	slots+length	012676a4	??_7CModeScared@NCreatureMode@@6B@	12	3	1	1		0073ef00
 A	slots+length	012676e0	??_7CModeOutraged@NCreatureMode@@6B@	12	3	1	1		0073efd0
-A	slots+length	01267720	??_7CModeSad@NCreatureMode@@6B@	13	3	1	1		0073f0a0
+A	slots+length	01267720	??_7CModeSad@NCreatureMode@@6B@	12	3	1	1		0073f0a0
 A	short	01267758	??_7CModeAttracted@NCreatureMode@@6B@	12	1	1	1		0073f170
 A	slots+length	0126778c	??_7CModeCreeping@NCreatureMode@@6B@	12	3	1	1		0073f240
 A	short	012677cc	??_7CModeCheering@NCreatureMode@@6B@	12	1	1	1		0073f310
@@ -1020,7 +1003,6 @@ A	short	0129a758	??_7CCompressedMemoryDataInputStream_Retail@@6B@	11	1	1	1		0099
 A	short	0129b3d0	??_7CVertexShaderConstructorView@@6B@	3	1	1	1		00a63020
 A	short	0129b3d0	??_7CVertexShader_Retail@@6B@	3	1	1	1		00bc5420
 A	short	0129b424	??_7CACompressor_Retail@@6B@	5	1	1	1		009c7060
-A	short	0129b528	??_7CDataBank@NGameText@@6BCResourceBank@@@	3	1	1	1		009c85a0
 A	short	0129cb54	??_7CNavigatorFlyer@@6B@	20	1	1	1		00a18f70
 A	short	0129ce7c	??_7CMeshBankStateBlock@@6B@	4	1	1	1		00a2d650
 A	short	0129d428	??_7CASuspendableProcess@@6B@	5	1	1	1		00a445d0
@@ -1218,7 +1200,6 @@ A	short	012c2ec4	??_7?$CPersistContext_TransferableComponent@W4EGameflowPosition
 A	short	012c2ed4	??_7?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@6B@	2	1	1	1		00cdcdd0
 A	slots	012c2edc	??_7?$CPersistContext_TransferableVector@_N@@6B@			1	1		00cdcf80
 A	short	012ccc50	??_7CDefWithByteVector@@6B@	25	1	1	1		00d34ec0
-A	short	012d6e5c	??_7?$CActiveEntityScript@VCQ_MinionCampScript@NScript@@@@6B@	12	7	1	1		00d9ffd0
 A	short	012e1da4	??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@	2	1	1	1		00e257c0
 A	short	012e9764	??_7?$CPersistContext_TransferableComponent@W4EStageNumber@@@@6B@	2	1	1	1		00e75840
 A	short	012e976c	??_7?$CPersistContext_TransferableComponent@W4EPath@@@@6B@	2	1	1	1		00e759f0
@@ -1329,6 +1310,7 @@ B	short	0129dda4	??_7CNavNavigableLeafNode@@6B@	23	1,2,23	6	3	00a76a30,00a79930,
 B	slots+length	0129de70	??_7CIPhysicsFacesSegmentBase@@6B@	5	1,4,5	4	3	00a85ff0	00a85f90,00a86cd0,00a87140
 B	slots+length	0129f048	??_7C3DOptimisedMeshBase@@6B@	3	1,2,3	4	3	00ace600	00ac6ae0,00aced20,00ad88c0
 B	slots+length	012a803c	??_7CLandscapeBackgroundPatch@@6B@	9	1,3,9	4	3	00be6090	00be5e70,00be5fa0,00be8e60
+B	short	012c2648	??_7CScriptDefinitionManager@@6B@	3	1,3	4	3	00cd3ec0	00c331a0,00cd3f00,00cd4330
 B	short	0122e5b0	??_7CConsoleInputBase@@6B@	5	1,5	12	2	00413480,00413780,00413c50,00414f90,00414fc0,00415050	00414f30,009ed190
 B	short	0122f5ac	??_7CSprite@NUISystem@@6BCObserver@1@@	8	1,8	10	2	0041c680,0041c690,0041c6a0,0041c6b0,0041c6c0,0041c6d0	0041ab40,0041b870
 B	short	0122f5d4	??_7CSprite@NUISystem@@6BCUIInterface@1@@	149	1,149	10	2	0041c680,0041c690,0041c6a0,0041c6b0,0041c6c0,0041c6d0	0041ab40,0041b870
@@ -1701,6 +1683,7 @@ B	short	01268624	??_7CModeGuildmasterPowerUpSpeed@NCreatureMode@@6B@	12	1,12	2	1
 B	slots	01268a74	??_7CTCNoise@@6B@			2	1	00749810	00749a70
 B	short	012698b4	??_7CTCWound@@6B@	28	1,28	2	1	00757640	00757680
 B	short	0126a240	??_7CSubdivisionTriangle@NShape@@6B@	6	1,6	2	1	007634e0	00765370
+B	short	0126a3a4	??_7CTCObjectAugmentations@@6B@	28	1,28	2	1	007673c0	007676a0
 B	short	0126a89c	??_7CTCHeroPodium@@6B@	28	1,28	2	1	00771db0	00771f30
 B	short	0126aadc	??_7CTCFamilyMember@@6B@	28	1,28	2	1	00778d20	00778ae0
 B	short	0126b9d4	??_7CCreatureAction_HeroLoadRangedWeapon@@6B@	70	1,70	2	1	0078bd60	0078ae30
@@ -2021,6 +2004,7 @@ B	short	0129f644	??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@	2	1,2	4	1	00af89f0,00
 B	short	0129f67c	??_7CPSCRenderSprite@NParticleEngine@@6B@	32	1,32	2	1	00afb7c0	00afbbd0
 B	short	0129f96c	??_7CPSCRenderMesh@NParticleEngine@@6B@	32	1,32	2	1	00b012e0	00b017f0
 B	short	012a0b14	??_7CPSCSplineBase@NParticleEngine@@6B@	32	1,32	2	1	00b0a060	00b21530
+B	short	012a116c	??_7CCompositeSurfaceCache@@6B@	11	1,11	3	1	00b2b910,00b2d9f0	00b2c400
 B	short	012a12e8	??_7CEngineSceneEnumerator@@6B@	2	1,2	2	1	00baca20	00b31d80
 B	slots	012a1b3c	??_7CEngineResourceManager@@6BCEngineComponent@@@			3	1	00b3b8e0,00b3eca0	00b3cb30
 B	short	012a212c	??_7CEngineInternalPrimitiveLight@@6B@	29	1,29	2	1	00b49ad0	00b44eb0
@@ -2069,6 +2053,7 @@ B	slots	012bf560	??_7CBaseVideoRenderer@@6BIQualProp@@@			2	1	00ca7310	00ca7360
 B	slots	012bf584	??_7CBaseVideoRenderer@@6BIAMovieSetup@@@			2	1	00ca7310	00ca7360
 B	slots	012bf598	??_7CBaseVideoRenderer@@6BIBaseFilter@@@			2	1	00ca7310	00ca7360
 B	slots+length	012bf5d8	??_7CBaseVideoRenderer@@6BCUnknown@@@	49	5,49	2	1	00ca7310	00ca7360
+B	short	012bf83c	??_7CMemAllocator@@6BCUnknown@@@	6	4,6	2	1	00caa410	00cac9d0
 B	short	012c3434	??_7CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	7	1,7	2	1	00ce0ec0	00cdfeb0
 B	short	012c6130	??_7?$CEntityScriptBinding@VCQ_ArenaHoldingScriptScript@NScript@@@@6B@	2	1,2	2	1	00cf66e0	00cf0790
 B	short	012c6c10	??_7CLadyGreyWifeManagerScript@NScript@@6B@	5	1,5	3	1	00cf88c0,00cf9210	00cf91f0
