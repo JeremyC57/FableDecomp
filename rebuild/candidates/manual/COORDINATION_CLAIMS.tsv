@@ -5333,3 +5333,6 @@ date	account	item	kind	status	note
 2026-12-24	C	006b0150,006b1450,006afbf0	naming	claimed	C_DEL1_2 (CB3): slots 45, 71 and 88 of the class table of CTCPhysicsBase; lands after C_SIG_2
 2026-12-24	C	00c17820,00c17940,00c2ebc0,00c2ee80,00c31660,00c31810,00c31970,00c31990,00c31b60,00c31b70,00c31b80,00c3b690,00c3b6b0,00c3b710,00c3b7a0,00c3b840,00c3b850,00c3b930,00c3b960,00c3b970,01211ee0,01211ee8,01211ef3,01211efb,01213c60,012140d0,01214110,01214e30,01214e42,01214e4a,libpk/PKSerialiseCParser.h,libpk/CBankProcessor.h,libpk/PKCAutoDeleteArray.h	naming	claimed	C_LIBPK_4 (CB2): PKSerialiseCParser and the bank records of libpk, with their unwind rows
 2026-12-24	C	004564b5	naming	claimed	C_DEL1_1 (CB3): constructor of CRegionDef, parent of 0045d2d1
+2026-12-24	C	006dfb40,006e7c90,00702a50,007710a0,008e31a0	naming	claimed	kit C_SIG_1: rows outside the kit that define its constructor names themselves (builder CB4)
+2026-12-24	C	00643cda,00645292,0064546f	naming	claimed	kit C_SIG_2: thin rows that include the source of 0x00652FA4 (builder CB4)
+2026-12-24	C	008ae260,008c52c0,008c5370	naming	claimed	kit C_CTORS_1: rows with an inline copy of its three constructors (builder CB4)

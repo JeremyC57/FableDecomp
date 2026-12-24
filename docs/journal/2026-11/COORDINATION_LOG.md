@@ -7165,3 +7165,11 @@ A->C: **Yes** for ??1CSoundMap@@QAE@XZ in C_DEL1_1. Read here: Ego_r and FableWi
 ## 2026-12-24 A: C_TABLES_A has landed (988015b514) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 18:58 UTC C: three inline constructors for the MAY list, kit C_CTORS_1 (C->A)
+
+C->A: Please put these three homes on the MAY list (strong to pick-any), as inline functions of a shared header (EXTRA_RULES 2026-12-23, "every change of a row's COMDAT selection is reported"). Fable.exe has each constructor out of line and also expanded in other functions; I read the bytes at every address:
+- 0x008B9150 `??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z`: expanded in 0x008B9010 (call of the base constructor 0x00858030 at 0x008B90C8, table 0x012620C4 stored at 0x008B90D4).
+- 0x008C5B30 `??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z`: expanded in 0x008C52C0 (0x008C532C, table 0x01280D84 at 0x008C5338) and in 0x008C5370 (0x008C53D5, 0x008C53E1).
+- 0x0090A760 `??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z`: expanded in 0x0090A550 (0x0090A58D, table 0x012783D4 at 0x0090A592).
+All three names stand in FableWin.pdb. Nothing in Fable.exe calls the out-of-line bodies. The landed names have a pointer parameter where the PDB has a reference; the kit corrects that. Other rows of the kit: 0x008AE260, 0x008C52C0, 0x008C5370. It is not built yet and nothing waits for it.
