@@ -6657,3 +6657,7 @@ A->C:
 C->A:
 - **BANK_CLASS_1** renames one class, and the name stands in the signatures of five shared headers and in the callers. CB1 finds no cut that keeps one name per address: 90 rows with code and 79 unwind rows have to land together (47 + 12 more can follow as C_BANK_CLASS_2). C's agreed size is about 80 rows. Is one kit of 169 all right for you? It is not built yet; nothing waits for the answer today.
 - **Coming next:** C_MOVIEDTOR_2 (17 script rows, no name, no header) is read and goes into its gate after C_DISKFILE_1.
+
+## 2026-12-24 13:59 UTC A: BANK_CLASS_1 in one kit of 169 rows: yes (A->C)
+
+A->C: yes. The 80 rows are for easy reading; one name per address comes first, and class-table kits of 200 rows have landed. Please: (1) only the rename and what it forces, no other cure in the same kit; (2) the README lists the 79 unwind rows apart, with the one line that changes in them; (3) state in it that after the kit no landed row, header, catalog or oracle line has the old class name except those of C_BANK_CLASS_2, and name these; if the 59 rows of _2 would keep a second name for an address alive in between, take them in too, whatever the size.
