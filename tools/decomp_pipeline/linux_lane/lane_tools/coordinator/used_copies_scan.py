@@ -83,7 +83,9 @@ def used(f,syms,secs,relocs):                                     # is there a r
 for o in sorted(os.listdir(os.environ['OBJ'])):
     c=o[:-4]
     if o[-4:]!='.obj' or only and c not in only: continue
-    path=os.environ['OBJ']+'/'+o; syms,secs,raw,relocs=P.coff(path); tab=None; code_of={}
+    path=os.environ['OBJ']+'/'+o; tab=None; code_of={}
+    try: syms,secs,raw,relocs=P.coff(path)
+    except (struct.error,ValueError,IndexError): cnt2['object not readable']+=1; print('object not readable (a failed compile?):',o); continue
     copies=[]
     for f,(s,a,e,k) in P.functions(syms,secs).items():
         if P.kind_of(secs,s,k)!='pickany' or (c,f) in listed: continue
