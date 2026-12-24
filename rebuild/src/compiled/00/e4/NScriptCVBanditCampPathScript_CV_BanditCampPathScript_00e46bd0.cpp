@@ -22,6 +22,7 @@ class CGameScriptInterface;
 
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptBase.h"
 

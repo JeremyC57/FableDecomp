@@ -5,6 +5,7 @@
 // Identity (proven, two sources): the Ego_r.pdb / FableWin.pdb name sets hold ?Main@CBordelloLady@CV_BordelloScript@NScript@@EAEXXZ (private virtual);
 //   the address has one .rdata reference, slot 1 of the entity vtable 0x012E3AC8 that the landed CBordelloLady::Alloc 0x00E3AB90
 //   stores (slot 0 ??_G 0x00E3AC40, 2 Init 0x00E3AC70, 4 OnPersist 0x00E3BA80).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT

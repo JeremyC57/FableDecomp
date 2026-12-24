@@ -14,6 +14,7 @@
 // Shape: early-out `return` arm laid out first; the zero arguments are immediates here (ebx holds the cached vtable).
 // Naming wave 35: identity reg 00eaeb95 "MurderTwistAssassinGuard" in 00eaea20; Alloc 00eb5450; vtable 012f036c slot 2; PDB ?Init@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CMurderTwistAssassinGuard::Init (wave3/labels_alloc.tsv); PDB ?Init@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Init@CMurderTwistAssassinGuard@@QAEXXZ`; this source now defines the PDB member (outer stand-in CV_MurderTwistFinalScript moved into NScript); same bytes.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 struct CScriptThingImp;

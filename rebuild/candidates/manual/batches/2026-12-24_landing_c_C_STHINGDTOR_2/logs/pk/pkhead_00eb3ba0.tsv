@@ -1,0 +1,10 @@
+# leaf ?AttackHero@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+NEQ	NEQ	00cd23b9	a,b,c	pickany	11	9	y	y	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+EQ	EQ	00704430	b,c	pickany	25	25	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEPAVCScriptGameResourceObjectScriptedThingBase@@XZ
+EQ	EQ	004abe90	b,c	pickany	33	33	n	n	??0CScriptThing@@QAE@ABV0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@I@Z

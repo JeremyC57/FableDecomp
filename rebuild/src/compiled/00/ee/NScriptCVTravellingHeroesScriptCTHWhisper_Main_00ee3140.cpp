@@ -17,6 +17,7 @@
 //   "CS_TRAVHERO_WHISPERPUB" 0x012F45B8, "TEXT_QST_B14_WHISPERPUB_" 0x012F459C.
 // Layout: engine/CV_TravellingHeroesScript.h CTH_Whisper (Ego_r.pdb, 0x1c): ParentClass +0x14, PMasterData +0x18 (PostSavePosition +4);
 //   the parent's seh_Rival +0x48, WhisperCutscenePlayed +0x7c.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
 #define FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY

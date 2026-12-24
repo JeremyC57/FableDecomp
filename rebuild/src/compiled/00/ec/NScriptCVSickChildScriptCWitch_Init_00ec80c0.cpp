@@ -13,6 +13,7 @@
 // the interface re-read for every call; the by-value CScriptThing is built in the argument area by its inline copy
 // constructor, which here stores both vtables (CBaseClass 0x01231710 then CScriptThing 0x01238C8C) before the
 // counted PImp copy (`inc` of the count block).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"

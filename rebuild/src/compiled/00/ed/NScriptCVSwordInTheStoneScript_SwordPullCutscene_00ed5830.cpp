@@ -9,6 +9,7 @@
 //   0x00CB7940, pGlobalScriptDef 0x0143E90C (SwordInTheStone* fields).
 // Layout: engine/CV_SwordInTheStoneScript.h (new, 0x80): SwordRemovalAttemptCount +0x48 .. CrowdSwordTimer +0x7C.
 // Shape: WaspBoss cutscene model plus the ScriptedThingBase OUTOFLINE_DTOR opt-in; ends with SwordRemovalAttemptCount++.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT

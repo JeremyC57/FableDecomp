@@ -8,6 +8,7 @@
 //   expand the talk arm, or call the hit arm (T54..56: copy called, talk expanded; T57+: talk expanded; S16+: both arms expanded).
 // Leaf: ?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E27E90, 3595 bytes. Identity: CGTDI_Maze vtable slot .rdata 0x012E20A8 -> ?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ (Ego_r.pdb + FableWin.pdb). Layout: engine/CQS_GuardianTrophyDealerInfoScript.h (new; CGTDI_Maze 0x20, InitialAngle +0x1C). Callees: SetPredicate 0x00F35B10, ~CIsThingAlive 0x00E241B0, AddLogbookStoryEntry 0x00CBE87F (__fastcall), ScriptedThingBase operator= 0x008ABD10.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT

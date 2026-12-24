@@ -1,0 +1,157 @@
+addr       parity           behav  name
+00d732f0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00d732f0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00d732f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d732f0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d732f0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d732f0   WARN RELOC_NAME: ??1CBaseObjectDtor@@UAE@XZ -> 0099a430 labelled 'CBaseObject::~CBaseObject'
+00d732f0   RELOCATION_MATCH PASS   RemoveParty
+00e2bd80   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e2bd80   RELOCATION_MATCH PASS   Init
+00e398f0   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e398f0   RELOCATION_MATCH PASS   CV_BordelloScript
+00e46bd0   WARN SHARED_HEADER_AVAILABLE CV_BanditCampPathScript (engine/CV_BanditCampPathScript.h)
+00e46bd0   RELOCATION_MATCH PASS   CV_BanditCampPathScript
+00e5de80   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5de80   RELOCATION_MATCH PASS   Init
+00e766a0   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e766a0   RELOCATION_MATCH PASS   Init
+00e836f0   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e836f0   RELOCATION_MATCH PASS   Init
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e9aeb0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e9aeb0   RELOCATION_MATCH PASS   SecondFleeCutscene
+00ea2c60   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea2c60   RELOCATION_MATCH PASS   Alloc
+00eb1ec0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eb1ec0   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eb1ec0   RELOCATION_MATCH PASS   AttackHero
+00eb5500   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eb5500   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eb5500   RELOCATION_MATCH PASS   Init
+00ebcc70   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00ebcc70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7e00   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed7e00   RELOCATION_MATCH PASS   Init
+00edce60   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edce60   RELOCATION_MATCH PASS   SuspendableProcess
+
+WINS: 14
+  00d732f0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z
+  00e2bd80 RELOCATION_MATCH NScript::CV_AmbushScamScript::CAS_Trickster::?Init@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
+  00e398f0 RELOCATION_MATCH NScript::CV_BordelloScript::??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e46bd0 RELOCATION_MATCH NScript::CV_BanditCampPathScript::??0CV_BanditCampPathScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e5de80 RELOCATION_MATCH NScript::CV_BodyGuardScript::CBodyGuard::?Init@CBodyGuard@CV_BodyGuardScript@NScript@@EAEXXZ
+  00e766a0 RELOCATION_MATCH NScript::CV_ExposeMayorScript::CEM_Rhodri::?Init@CEM_Rhodri@CV_ExposeMayorScript@NScript@@EAEXXZ
+  00e836f0 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CTyler::?Init@CTyler@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00e9aeb0 RELOCATION_MATCH NScript::CV_HeroDuelScript::?SecondFleeCutscene@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ea2c60 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?Alloc@CV_KnotholeGladeGatesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eb1ec0 RELOCATION_MATCH CMurderTwistSheriff::?AttackHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+  00eb5500 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::?Init@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ
+  00ebcc70 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::??_GCV_MayorsInvitationScript@NScript@@UAEPAXI@Z
+  00ed7e00 RELOCATION_MATCH NScript::CV_TalentlessBardScript::CTB_Bard::?Init@CTB_Bard@CV_TalentlessBardScript@NScript@@EAEXXZ
+  00edce60 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_TempleOfLightScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@UAEXXZ
+addr       parity           behav  name
+00e26bd0   WARN SHARED_HEADER_AVAILABLE CQS_GuardianSisterInfo2_SisterInBanditCampScript (engine/CQS_GuardianSisterInfo2_SisterInBanditCampScript.h)
+00e26bd0   RELOCATION_MATCH PASS   Init
+00e2e8c0   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e2e8c0   RELOCATION_MATCH PASS   SuspendableProcess
+00e3af30   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e3af30   RELOCATION_MATCH PASS   Init
+00e53f60   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e53f60   RELOCATION_MATCH PASS   SetWanderPointAndDistance
+00e6af20   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e6af20   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6af20   RELOCATION_MATCH PASS   WatchForAcolyteHit
+00e7c670   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7c670   RELOCATION_MATCH PASS   SuspendableProcess
+00e8d0a0   WARN SHARED_HEADER_AVAILABLE CV_GhostGrannyNecklaceScript (engine/CV_GhostGrannyNecklaceScript.h)
+00e8d0a0   RELOCATION_MATCH PASS   SuspendableProcess
+00e9def0   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9def0   RELOCATION_MATCH PASS   SuspendableProcess
+00ea2cc0   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea2cc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eb2070   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eb2070   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eb2070   RELOCATION_MATCH PASS   Init
+00eb6b90   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00eb6b90   RELOCATION_MATCH PASS   CV_MayorsInvitationScript
+00ec5010   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ec5010   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec5010   RELOCATION_MATCH PASS   WatchForRockTrollKilled
+00ed9790   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ed9790   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed9790   RELOCATION_MATCH PASS   WatchForAttack
+00ee1500   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ee1500   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ee1500   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00ee1500   RELOCATION_MATCH PASS   Main
+
+WINS: 14
+  00e26bd0 RELOCATION_MATCH NScript::CQS_GuardianSisterInfo2_SisterInBanditCampScript::CMazeAtTavern::?Init@CMazeAtTavern@CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@EAEXXZ
+  00e2e8c0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_AmbushScamScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e3af30 RELOCATION_MATCH NScript::CV_BordelloScript::CBordelloGuard::?Init@CBordelloGuard@CV_BordelloScript@NScript@@EAEXXZ
+  00e53f60 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?SetWanderPointAndDistance@CV_BeardyBaldyScript@NScript@@QAEXABVCScriptThing@@ABVC3DVector@@@Z
+  00e6af20 RELOCATION_MATCH CV_ChapelOfEvilScript::?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z
+  00e7c670 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_FishermanScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e8d0a0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_GhostGrannyNecklaceScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e9def0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_IntroductionToTrophiesScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00ea2cc0 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::??_GCV_KnotholeGladeGatesScript@NScript@@UAEPAXI@Z
+  00eb2070 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::?Init@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ
+  00eb6b90 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::??0CV_MayorsInvitationScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ec5010 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::?WatchForRockTrollKilled@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z
+  00ed9790 RELOCATION_MATCH NScript::CV_TalentlessBardScript::?WatchForAttack@CV_TalentlessBardScript@NScript@@QAEXVCScriptThing@@@Z
+  00ee1500 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_MagicBarrier::?Main@CTH_MagicBarrier@CV_TravellingHeroesScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e2a0f0   WARN SHARED_HEADER_AVAILABLE CQS_ScytheInfoScript (engine/CQS_ScytheInfoScript.h)
+00e2a0f0   RELOCATION_MATCH PASS   Init
+00e36970   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e36970   RELOCATION_MATCH PASS   SuspendableProcess
+00e3b060   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e3b060   RELOCATION_MATCH PASS   Init
+00e54060   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e54060   RELOCATION_MATCH PASS   SuspendableProcess
+00e6b200   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6b200   RELOCATION_MATCH PASS   SuspendableProcess
+00e81f60   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e81f60   RELOCATION_MATCH PASS   CV_FisticuffsClubScript
+00e909a0   WARN SHARED_HEADER_AVAILABLE CV_GuildMasterScript (engine/CV_GuildMasterScript.h)
+00e909a0   RELOCATION_MATCH PASS   Init
+00e9fbd0   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00e9fbd0   RELOCATION_MATCH PASS   CV_KnotholeGladeGatesScript
+00eaee80   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eaee80   WARN SHARED_HEADER_AVAILABLE CTimer (engine/CTimer.h)
+00eaee80   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eaee80   RELOCATION_MATCH PASS   Init
+00eb3e40   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eb3e40   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eb3e40   RELOCATION_MATCH PASS   Init
+00ebcc10   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00ebcc10   RELOCATION_MATCH PASS   Alloc
+00ed7320   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ed7320   WARN SHARED_HEADER_AVAILABLE CV_SwordInTheStoneScript (engine/CV_SwordInTheStoneScript.h)
+00ed7320   RELOCATION_MATCH PASS   WatchForDeathDuringSwordPull
+00edcb80   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00edcb80   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edcb80   RELOCATION_MATCH PASS   WatchForAcolyteHit
+00ee41f0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00ee41f0   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee41f0   RELOCATION_MATCH PASS   CV_TourGuideScript
+
+WINS: 14
+  00e2a0f0 RELOCATION_MATCH NScript::CQS_ScytheInfoScript::CScytheNearOracle::?Init@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@EAEXXZ
+  00e36970 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_ArcheryCompetitionScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e3b060 RELOCATION_MATCH NScript::CV_BordelloScript::CMagicman::?Init@CMagicman@CV_BordelloScript@NScript@@EAEXXZ
+  00e54060 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_BeardyBaldyScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e6b200 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_ChapelOfEvilScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00e81f60 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e909a0 RELOCATION_MATCH NScript::CV_GuildMasterScript::CGuildMasterGameFlow::?Init@CGuildMasterGameFlow@CV_GuildMasterScript@NScript@@EAEXXZ
+  00e9fbd0 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::??0CV_KnotholeGladeGatesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eaee80 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff::?Init@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@EAEXXZ
+  00eb3e40 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::?Init@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@EAEXXZ
+  00ebcc10 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::?Alloc@CV_MayorsInvitationScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed7320 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::?WatchForDeathDuringSwordPull@CV_SwordInTheStoneScript@NScript@@QAEXVCScriptThing@@@Z
+  00edcb80 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+  00ee41f0 RELOCATION_MATCH NScript::CV_TourGuideScript::??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

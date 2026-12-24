@@ -11,6 +11,7 @@
 //   EntitySetAsUseMovementInActions, 517 EntitySetAsKillable, 516 EntitySetAsDamageable, 70 GetHero, 498
 //   EntityForceToLookAtThing, 360 SetThingHasInformation, 477 SetThingPersistent; CScriptThing slot 67
 //   SetFriendsWithEverythingFlag. Data: pGlobalScriptDef 0x0143E90C, AssassinThreatDistSq at retail +0x720.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)

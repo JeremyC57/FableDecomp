@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+00415e67	CNetworkServer	`scalar deleting destructor'	`scalar_deleting_destructor'	CNetworkServer
+00419365	CNetworkClient	`scalar deleting destructor'	`scalar_deleting_destructor'	CNetworkClient
+0041977d	CFrameRateSmoother	`scalar deleting destructor'	`scalar_deleting_destructor'	CFrameRateSmoother
+00455e90	CSimVoice	`scalar deleting destructor'	`scalar_deleting_destructor'	CSimVoice
+0045c523	CSimVoicesDef	`scalar deleting destructor'	`scalar_deleting_destructor'	CSimVoicesDef

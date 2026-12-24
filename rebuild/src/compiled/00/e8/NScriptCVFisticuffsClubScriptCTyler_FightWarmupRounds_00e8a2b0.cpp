@@ -1,6 +1,7 @@
 // NScript::CV_FisticuffsClubScript::CTyler::FightWarmupRounds() -- stage the club opponents and count scored hits.
 // Leaf: ?FightWarmupRounds@CTyler@CV_FisticuffsClubScript@NScript@@AAEXXZ
 // Flags: /Gr
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -36,7 +37,6 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 #include "stlport/fable_map.h"
 inline CScriptThing::CScriptThing() { }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive()const{if(!PImp.IsNull()&&PImp->IsAlive())return true;return false;}
 void __fastcall RunCutsceneMacro(const CCharString&,std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>&,std::map<CCharString,bool>*,std::map<CCharString,CCharString>*,bool,bool);
 #include "engine/NScript_CV_FisticuffsClubScript.h"
 #include "engine/CDefString.h"

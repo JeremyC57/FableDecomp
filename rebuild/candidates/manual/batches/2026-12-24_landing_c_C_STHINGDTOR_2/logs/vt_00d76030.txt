@@ -1,0 +1,6 @@
+00d76030.obj ??_7?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@6B@ retail 012d264c slots 7 OK notes 0
+  BOUND 012d264c from the landed bindings; stored by the instruction at 00d6f401, 00d6f99d, 00d7447a
+  0 OK 00d6f460 ??_E?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z ??_G by name
+00d76030.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

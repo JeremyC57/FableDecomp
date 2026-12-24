@@ -32,6 +32,7 @@
 //   spelling is in the landed PlayCutscene rows (e.g. NScript::CQ_HeroSoulsMotherScript::PlayCutscene 0x00D848D0). Header overlay: FABLE_RETAIL_CQ_HANGINGTREEEVIL_CONCLUSION declares
 //   Conclusion() in engine/CQ_HangingTreeEvilScript.h. Local names are descriptive (unusedHandle: a fifth handle retail builds and
 //   destroys but never uses).
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
@@ -59,7 +60,6 @@ template <> void CCountedPointer<CScriptThing>::ShareData(CScriptThing* data, CC
 inline CScriptThing::~CScriptThing() { }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF

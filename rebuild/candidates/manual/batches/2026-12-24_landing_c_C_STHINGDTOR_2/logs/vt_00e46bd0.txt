@@ -1,0 +1,7 @@
+00e46bd0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+00e46bd0.obj ??_7CV_BanditCampPathScript@NScript@@6B@ retail 012e4a9c slots 5 OK notes 0
+  BOUND 012e4a9c from the landed bindings; stored by the instruction at 00e46be8
+  0 OK 00e477d0 ??_ECV_BanditCampPathScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012e4ab0 starts here, stored by the instruction at 00e46c81
+GATE2 OK

@@ -1,5 +1,5 @@
 // CFishCompOrganiser::Initialize() -- reset the conversation state, read the competition's rod/fish/prize counts from the script def and copy its rod and fish def names (stopping when the script is done), then set the organiser up (information marker, persistent, not pushable, no movement in actions) and attach it to the active quest
-// Leaf: ?Initialize@CFishCompOrganiser@@
+// Leaf: ?Initialize@CFishCompOrganiser@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E81D10, 412 bytes, plain `ret`.
 // Callees: CCharString() 0x0099E4B0 / ~CCharString 0x0099EAE0 / operator= 0x0099EFB0, std::vector<CCharString>::resize 0x0043332C
@@ -13,6 +13,7 @@
 // NF48 (round 7, follower of the 0x0043332C respelling): the def-name lists are STLport 4.6.2 std::vector<CCharString> from the shared
 // stlport/fable_containers.h (a local vector<T> stand-in before): the one-argument resize is STLport's inline resize(n, T()) over the
 // out-of-line vector<CCharString>::resize(size_type, const CCharString&) 0x0043332C (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
 #include "stlport/fable_containers.h"
 namespace NScript { class CPredicateBase; }

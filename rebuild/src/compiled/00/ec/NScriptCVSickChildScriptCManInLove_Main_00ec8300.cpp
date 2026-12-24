@@ -6,6 +6,7 @@
 // Identity (proven, two sources): the Ego_r.pdb / FableWin.pdb name sets hold ?Main@CManInLove@CV_SickChildScript@NScript@@EAEXXZ (private virtual);
 //   the address has one .rdata reference, slot 1 of the entity vtable 0x012F1A94 that the landed CManInLove::Alloc 0x00EC8160
 //   stores (slot 0 ??_G 0x00EC82E0, 2 Init 0x00EC8210, 4 OnPersist 0x00ECD8E0).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS

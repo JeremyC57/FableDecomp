@@ -21,6 +21,7 @@
 //       is a conditional-destruction flag word that is never read: VC7.1 leaves it when a `?:` with a class temporary in an
 //       arm is folded away (a compiled-out debug statement is the usual source). The first statement reproduces the
 //       flag and nothing else; its operands are placeholders from this function's own vocabulary.
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -34,7 +35,6 @@
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/fable_script_distance.h"
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
 
 void NScript::CV_AmbushScamScript::TricksterApproach()
 {

@@ -1,0 +1,15 @@
+stand-in 00d6d670 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d6d670 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d732f0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00d732f0 -> 0099a430 ??1CBaseObjectDtor@@UAE@XZ | home self ??1CBaseObject@@MAE@XZ
+stand-in 00e25f70 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e27e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e27e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e8a2b0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00e8a2b0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00e8a2b0 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00e9aeb0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e9aeb0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e9e420 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e9e420 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+CALLTARGETS C_STHINGDTOR_2: 4501 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

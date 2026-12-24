@@ -19,6 +19,7 @@
 //   but, the COMDAT being replaceable at link, it does not use IsValid's register summary (ecx is reloaded after the call).
 //   A plain out-of-line (non-inline) noinline body gives both (keeps ecx, 179 bytes); a declaration only gives no CSE (186 bytes).
 // Layout: engine/CV_MurderTwistFinalScript.h (Ego_r.pdb names): seh_Guards +0x7c (std::vector of 16-byte handles), guard ID +0x30.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CLEVELSCRIPTBASE

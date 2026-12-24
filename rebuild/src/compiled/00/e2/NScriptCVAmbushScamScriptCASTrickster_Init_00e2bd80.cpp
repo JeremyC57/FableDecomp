@@ -18,6 +18,7 @@
 //          reorders the Y store); the float distances travel as dwords.
 // Naming wave 35: identity reg 00e2b14c "AS_Trickster" in 00e2b090; Alloc 00e2bc90; vtable 012e2850 slot 2; PDB ?Init@CAS_Trickster@CV_AmbushScamScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CAS_Trickster::Init (wave3/labels_alloc.tsv); PDB ?Init@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Init@CAS_Trickster@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/C3DVector.h"
 enum EScriptingStateGroups { SCRIPTING_STATE_GROUP_4 = 4 };
 #include "engine/CCountedPointer.h"

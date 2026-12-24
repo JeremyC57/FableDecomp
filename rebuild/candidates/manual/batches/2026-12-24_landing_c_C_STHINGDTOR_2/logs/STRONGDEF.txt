@@ -1,0 +1,4 @@
+HEAD	00d6d670 (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+HEAD	00e25f70 (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+HEAD	00e621f0 (pickany) v 0x00E5FC70 (strong): ?GetGoldCost@CBodyGuard@CV_BodyGuardScript@NScript@@AAEJXZ
+HEAD	00e9e420 (pickany) v 0x00905330 (strong): ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z

@@ -18,6 +18,7 @@
 // Identity (wave 8): slot 4 of the RTTI-less vtable 0x012EC1A0, which only CEntityScriptBinding<NScript::CV_GuildMasterScript>::CreateActiveEntityScript
 //   stores (scripts/aes_T.py); FableWin.pdb ?SuspendableProcess@?$CActiveEntityScript@VCV_GuildMasterScript@NScript@@@@UAEXXZ. Layout and
 //   members: engine/CActiveEntityScript.h (PEntityScript +0x34, Entity +0x48, Func +0x58, PParentScript +0x5c; StopRunning +0x05).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 // CCountedPointer<T>: the Ego_r.pdb members (Data, Info; CCPPointerInfo RefCount +0); the copy is the inline addref retail
 // expands inside the CScriptThing copy below.

@@ -14,6 +14,7 @@
 // fetched once for the GetHero / EntityForceToLookAtThing pair (callee first, then its argument).
 // Naming wave 35: identity reg 00eaea6a "MurderTwistSheriff" in 00eaea20; Alloc 00eaed10; vtable 012efa0c slot 2; PDB ?Init@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CMurderTwistSheriff::Init (wave3/labels_alloc.tsv); PDB ?Init@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Init@CMurderTwistSheriff@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 struct CScriptThingImp;

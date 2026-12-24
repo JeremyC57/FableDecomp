@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?DestructMember_00455e59@@YIXPAX@Z	00455e59	0045c523	respell_batch C_SIMVOICE_1: every binder of this spelling is respelt (0045c523)
+delete	?Dtor@CFrameRateSmoother@@QAEXXZ	00419764	0041977d	respell_batch C_SIMVOICE_1: every binder of this spelling is respelt (0041977d)
+delete	?Dtor@CNetworkClient@@QAEXXZ	00419352	00419365	respell_batch C_SIMVOICE_1: every binder of this spelling is respelt (00419365)
+delete	@CSimVoice_dtor@4	00455e59	00455e90	respell_batch C_SIMVOICE_1: every binder of this spelling is respelt (00455e90)
+add	??_GCNetworkServer@@UAEPAXI@Z	00415e67	00415e67	respell_batch C_SIMVOICE_1: the PDB spelling, bound by 00415e67
+add	??_GCNetworkClient@@UAEPAXI@Z	00419365	00419365	respell_batch C_SIMVOICE_1: the PDB spelling, bound by 00419365
+add	??_GCFrameRateSmoother@@UAEPAXI@Z	0041977d	0041977d	respell_batch C_SIMVOICE_1: the PDB spelling, bound by 0041977d
+add	??_GCSimVoice@@UAEPAXI@Z	00455e90	00455e90	respell_batch C_SIMVOICE_1: the PDB spelling, bound by 00455e90
+add	??_GCSimVoicesDef@@UAEPAXI@Z	0045c523	0045c523	respell_batch C_SIMVOICE_1: the PDB spelling, bound by 0045c523

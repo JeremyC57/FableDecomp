@@ -108,7 +108,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00dc93f0	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::Main	parked (in the pool)	differs at base: DIFFER(4485v4507)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (acctB B24B, 2026-11-24; was: parked)))	DIFFER(4485v4507)	gapscan	4720			
 00df5000	NScript::CQ_TentacleKrakenBossFightScript::PhaseOne	parked (in the pool)	differs at base: COMPILE_TIMEOUT	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (acctB B24E, 2026-11-24; was: parked)))	DIFFER(3039v3071)	original	3072			
 00e5e5a0	CV_BodyGuardScript::MakeHenchmanPerformIdleComment	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1594v1580)	original	1584			
-00ee3140	NScript::CV_TravellingHeroesScript::CTH_Whisper::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1350v1366)	original	1376			
 00ee4dd0	NScript::CV_TourGuideScript::CTourGuideFollower::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1925v1946)	original	1952			
 00ee8390	DoMission_OakValeRevisited	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1224v1240)	original	1248			
 00eeaef0	NScript::CExpression_PickpocketScript::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1860v1906)	original	1920			
