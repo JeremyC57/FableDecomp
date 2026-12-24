@@ -12,7 +12,7 @@ template <class T1, class T2> class CParticleUpdateParamCallback;
 template <class T1, class T2> class CParticleUpdateParamDesc : public CBaseClass {
 public:
     CParticleUpdateParamDesc();
-    virtual ~CParticleUpdateParamDesc();
+    // ~CParticleUpdateParamDesc is implicit: retail's 0x006E1AD0 calls ~CBaseClass itself
     CParticleUpdateParamCallback<T1, T2>* Callback;       // +0x04
     unsigned long Index;                                  // +0x08
 };

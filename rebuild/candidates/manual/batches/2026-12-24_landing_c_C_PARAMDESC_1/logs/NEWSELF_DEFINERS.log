@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 398 landed candidate objects
+orphan check: preprocessor cache 409 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 398 hits (11 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z: 19 landed objects define or reference it, 19 not cleared

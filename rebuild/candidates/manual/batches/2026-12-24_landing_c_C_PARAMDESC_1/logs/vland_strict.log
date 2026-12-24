@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006e1ad0   WARN STANDIN_LEAF ??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::`scalar_deleting_destructor'; names another function)
+006e1ad0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  006e1ad0 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
+addr       parity           behav  name
+00b15950   RELOCATION_MATCH PASS   CParticleUpdateParamDesc
+
+WINS: 1
+  00b15950 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@XZ
