@@ -1,0 +1,9 @@
+??$_Destroy@PAM@std@@YAXPAM0@Z
+??$__destroy@PAMM@std@@YAXPAM00@Z
+??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@M@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+??1?$allocator@M@std@@QAE@XZ
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z

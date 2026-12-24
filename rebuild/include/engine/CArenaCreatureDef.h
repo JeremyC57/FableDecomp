@@ -13,6 +13,10 @@ class CArenaCreatureDef : public CSubDefClassBase {
 public:
     CArenaCreatureDef();
     CArenaCreatureDef(const CArenaCreatureDef&);
+#ifdef FABLE_RETAIL_CARENACREATUREDEF_ASSIGN_DECL
+    // Opt-in (row 0x00F25F00 Copy): declared only, so the assignment stays the call retail makes to 0x00F25F10 (FableWin.pdb ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z).
+    CArenaCreatureDef& operator=(const CArenaCreatureDef&);              // 0x00F25F10
+#endif
 #ifndef FABLE_RETAIL_CARENACREATUREDEF_IMPLICIT_DTOR
     virtual ~CArenaCreatureDef();
 #endif
@@ -24,5 +28,5 @@ public:
     CCharString HUDType;                                                 // +0x30
     long DeathScore;                                                     // +0x34
 };
-FABLE_STATIC_ASSERT(sizeof(CArenaCreatureDef) == 0x38);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CArenaCreatureDef) == 0x38);
 #endif

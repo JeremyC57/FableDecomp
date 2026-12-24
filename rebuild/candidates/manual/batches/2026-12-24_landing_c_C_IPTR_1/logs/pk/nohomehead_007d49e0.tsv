@@ -1,0 +1,8 @@
+??0?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ
+??0?$CRetailVector@VCoin@@@@QAE@XZ
+??0?$SRetailAllocProxy@VCoin@@@@QAE@PAVCoin@@@Z
+??0CTCTavernGameCoinBase@@QAE@PAVCThing@@@Z
+??C?$CDefPointer@$$CBVCTavernGameDef@@@@QBEPAVCTavernGameDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CTavernGameDef@@QAEXXZ

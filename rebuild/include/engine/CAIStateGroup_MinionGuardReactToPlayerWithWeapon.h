@@ -14,12 +14,18 @@ public:
     virtual void Update();
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
 private:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOPLAYERWITHWEAPON_UPDATE
+    // Opt-in (row 0x0093A080 Update): the three private members it calls (Ego_r.pdb, FableWin.pdb). Declarations only: no layout change.
+    bool IsAnotherGuardAdmonishingPlayer();                              // 0x00939D00
+    bool CheckForOtherGuardsNewWarning();                                // 0x00939D70
+    void RemoveMessageEventsAdded();                                     // 0x00939DD0
+#endif
     bool IsPlayerCarryingWeapon() const;
     long NumberOfTimesPlayerTold;
     unsigned long FrameLastToldPlayer;
     unsigned long LastMessageHeard;
     CIntelligentPointer<CThingPlayerCreature> Player;
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGuardReactToPlayerWithWeapon) == 0x28);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CAIStateGroup_MinionGuardReactToPlayerWithWeapon) == 0x28);
 #endif
 #endif

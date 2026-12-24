@@ -1,0 +1,7 @@
+??0?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ
+??0?$CRetailVector@UKnickKnack@@@@QAE@XZ
+??0?$SRetailAllocProxy@UKnickKnack@@@@QAE@PAUKnickKnack@@@Z
+??C?$CDefPointer@$$CBVCTavernGameDef@@@@QBEPAVCTavernGameDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CTavernGameDef@@QAEXXZ

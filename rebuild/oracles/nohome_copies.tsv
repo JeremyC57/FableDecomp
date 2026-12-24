@@ -266,3 +266,6 @@ symbol	shape	source	note
 ??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	addr:006a08d0	C_TABFN_1	slot 0 of the class table 0x0125CDDC, which Clone 0x006A0EF0 stores (reached through the class table); the landed row 0x006A08D0 still has a made-up name
 ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	addr:0084ac70	C_TABFN_1	slot 0 of the class table 0x012740F4, which Clone 0x0084C4E0 stores (reached through the class table); the landed row 0x0084AC70 still has a made-up name
 ??_GCTCCreatureTintEffect@@UAEPAXI@Z	addr:007cf390	B_CALLERNAMES_7	slot 0 of the class table 0x0126F13C that the constructor 0x007CF110 stores (reached by the leaf); grades EQ at 0x007CF390
+??_GCTCTavernGame@@UAEPAXI@Z	addr:005eda30	C_IPTR_1	slot 0 of the CTCTavernGame vftable 0x012560BC that 0x005EC8A0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
+??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z	addr:007d2240	C_IPTR_1	slot 0 of the CTCTavernGameShoveHaPenny vftable 0x0126F2F4 that 0x007D09C0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
+??_GCTCTavernGameCoinGolf@@UAEPAXI@Z	addr:007d4d90	C_IPTR_1	slot 0 of the CTCTavernGameCoinGolf vftable 0x0126F49C that 0x007D49E0 stores (reached by the leaf through its class table); 30 bytes, equal to retail

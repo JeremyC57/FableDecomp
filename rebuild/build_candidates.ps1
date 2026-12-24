@@ -115714,7 +115714,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f25f00'
-        Module = '_gapscan'
+        Module = 'CArenaCreatureDef'
         Source = '00/f2/gapscan_sub00f25f00_00f25f00.cpp'
         TestSource = '00/f2/gapscan_sub00f25f00_00f25f00_test.cpp'
         PassPattern = 'PASS_00f25f00'
@@ -202762,7 +202762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007d7b80'
-        Module = 'CTCTavernGame'
+        Module = 'CTCTavernGameSpotTheAddition'
         Source = '00/7d/CTCTavernGame_EndCutFade_007d7b80.cpp'
         TestSource = '00/7d/CTCTavernGame_EndCutFade_007d7b80_test.cpp'
         PassPattern = '007d7b80_TEST PASS'

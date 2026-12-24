@@ -1,0 +1,13 @@
+??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00930d20
+??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z	00930d20
+??0CTCTavernGame@@QAE@PAVCThing@@@Z	005ec8a0
+??0CTCTavernGameShoveHaPenny@@QAE@PAVCThing@@@Z	007d09c0
+?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z	0097e380
+?CTCInventoryItem_BaseOnDie@@YIXPAVCTCInventoryItem@@@Z	005eda50
+?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	00419764,00455e59,007d9ef0
+?CTCTavernGameShoveHaPenny_Alloc@@YIPAUCTCTavernGameShoveHaPenny@@PAVCThing@@@Z	004d5995
+?CTCTavernGameSpotTheAddition_dtor@@YIXPAUCTCTavernGameSpotTheAddition@@@Z	007d9ef0
+?CTCTavernGameSpotTheAddition_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameSpotTheAddition@@HI@Z	007d9ed0
+?EndCutFade@CTCTavernGame@@QAEXXZ	007d7b80
+?QuitMidGame@CTCTavernGame@@QAEXXZ	005eda20
+_ForwardTarget_00f25f10	00f25f10

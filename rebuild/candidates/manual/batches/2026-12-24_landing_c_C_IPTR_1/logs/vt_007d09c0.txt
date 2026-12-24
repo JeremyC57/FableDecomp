@@ -1,0 +1,3 @@
+007d09c0.obj ??_7CTCTavernGameShoveHaPenny@@6B@ retail 0126f2f4 slots 51 OK notes 0
+  0 OK 007d2240 ??_ECTCTavernGameShoveHaPenny@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -1,0 +1,2 @@
+00455e59.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 00419764.obj
+007d9ef0.obj : error LNK2005: "void __fastcall CTCInventoryItem_OnDie(class CTCInventoryItem *)" (?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z) already defined in 00419764.obj

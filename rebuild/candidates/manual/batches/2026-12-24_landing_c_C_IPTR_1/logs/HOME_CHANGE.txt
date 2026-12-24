@@ -1,0 +1,5 @@
+HOME_CHANGE 00419352 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 00419764 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 00455e59 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 0047955b NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)
+HOME_CHANGE 007d9ef0 NODUPLICATES -> ANY, as measured (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23)

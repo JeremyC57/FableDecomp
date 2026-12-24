@@ -2,7 +2,7 @@
 // Leaf: ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F1CD0, length 105 bytes (`ret 4`); stores vtable 0x01288294 (CTCTavernGameCardBase,
 // rtti-vtables.tsv).
-// Callees: CTCTavernGame::CTCTavernGame(CThing*) @ 0x005EC8A0.
+// Callees: CTCTavernGame::CTCTavernGame(CThing&) @ 0x005EC8A0.
 // Layout (Ego_r.pdb CTCTavernGameCardBase 0x338, retail: CTCTavernGame is 0xF0 and every vector 12 bytes): GamePositionRHSet +0xF0,
 // GamePositionPos +0x108, GamePositionActionPointIndex +0x114, MinX..MaxY +0x118..+0x124, Cards +0x128, Pack +0x134, Pointer +0x140,
 // PointerScale +0x144, ParticleEffects +0x148, Counter +0x154, RoundFinished +0x158, Times[52] +0x15C, BestTimes[52] +0x22C, NumCards +0x2FC,
@@ -13,6 +13,9 @@
 //   ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z 0x008F1CD0, ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z 0x007D5AD0,
 //   ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z 0x007D7520, ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z 0x007DB280); respelled in place
 //   on the row's local models as one family with the three Alloc factories 0x004D5A11 / 0x004D5A44 / 0x004D5AAA (were CThing*; same bytes).
+#define FABLE_RETAIL_CTCTAVERNGAME
+#include "engine/CTCTavernGame.h"
+class CInputEvent; class CInputProcessTavernGame; class CPersistContext; class CProcessedInput; class CWideString;
 class CThing;
 class CCard;
 class CThingObject;
@@ -33,12 +36,33 @@ template<class T> struct CVector : CVectorBase<T> { // STLport vector<T> (12 byt
     CVector() : CVectorBase<T>(CAllocator<T>()) { }
 };
 struct CIntelligentPointerThing { void* m_vfptr; CThing* m_pItem; };
-class CTCTavernGame { public:
-    virtual ~CTCTavernGame();
-    unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
-    CTCTavernGame(CThing* thing);               // 0x005EC8A0
-};
-struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
+struct CTCTavernGameCardBase : CTCTavernGame {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual void ProcessInput(const CInputEvent &, CProcessedInput &, CInputProcessTavernGame *);
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void EnterGame();
+    virtual void LeaveGame();
+    virtual void NewGame();
+    virtual void NewRound();
+    virtual void EndRound();
+    virtual void QuitMidGame();
+    virtual void DealCards();
+    virtual void CardsMoving();
+    virtual void CardsFinishedMoving();
+    virtual void CardsTurning();
+    virtual void TurnCardsBack();
+    virtual void CardsMainGame() = 0;
+    virtual long GetCardOrder() = 0;
+    virtual void GetRandomCard(long &, long &, long, long);
+    virtual bool SelectCard();
+    virtual void ShuffleCards();
+    virtual CWideString GetCurrentScore();
+    virtual void ReactionAndPayout();
+    virtual void UpdateHighlightedCard();
+  // vtable 0x01288294
     unsigned char GamePositionRHSet[0x18];      // +0xf0 CRightHandedSet
     float GamePositionPos[3];                   // +0x108 C3DVector
     long  GamePositionActionPointIndex;         // +0x114
@@ -63,7 +87,7 @@ struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
 };
 
 CTCTavernGameCardBase::CTCTavernGameCardBase(CThing& thing)
-    : CTCTavernGame(&thing)
+    : CTCTavernGame(thing)
     , SelectedCard(0)
     , HighlightedCard(0)
 {

@@ -1,0 +1,5 @@
+005ec8a0.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 1
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+005ec8a0.obj ??_7CTCTavernGame@@6B@ retail 012560bc slots 51 OK notes 0
+  0 OK 005eda30 ??_ECTCTavernGame@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

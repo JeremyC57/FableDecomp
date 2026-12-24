@@ -1,22 +1,23 @@
-#pragma optimize("s",on)
-// Leaf: OnDie
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// COpinionDeedReactionDef::~COpinionDeedReactionDef() -- the compiler-generated destructor: the Attitudes vector (+0x3C) is freed, then the base destructor
+// Leaf: ??1COpinionDeedReactionDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0047955B, thiscall, plain tail jump into CParentDefClassBase::~CParentDefClassBase 0x00430300; size-optimised TU.
+// Identity: the landed 0x00479466 and 0x00479630 bind this name here (the class of vtable 0x012361DC) (RTTI .?AVCOpinionDeedReactionDef@@).
+//   Ego_r.pdb and FableWin.pdb both list the destructor as compiler-generated (tpi_flags.py: [COMPGEN]). Retail stores no vftable of the class.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CTCInventoryItem
-{ public:
-    char pad[0x3c];
-    void* field3c;
-};
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/COpinionDeedReactionDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
 
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void __fastcall OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+// Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
+namespace {
+void DestroyCOpinionDeedReactionDef(COpinionDeedReactionDef* object)
 {
-    void* p = self->field3c;
-    if (p)
-        free(p);
-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+    object->COpinionDeedReactionDef::~COpinionDeedReactionDef();
+}
 }

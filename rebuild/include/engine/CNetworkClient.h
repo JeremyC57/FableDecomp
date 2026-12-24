@@ -15,6 +15,9 @@ struct CNetworkPlayer;
 // Ego_r/FableWin 2680h, native Client subobject +13AB8h.
 #ifdef FABLE_RETAIL_CNETWORKCLIENT_UPDATE
 #include "engine/CInitBaseClass.h"
+#ifdef FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
+#include "engine/CNetworkServer.h"
+#endif
 class CNetworkClient : public CInitBaseClass {
 public:
 #ifdef FABLE_RETAIL_CNETWORKCLIENT_CTOR
@@ -51,7 +54,13 @@ public:
     bool IsLocal() const { return LocalGame; }
 #endif
 private:
+#ifdef FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
+    // Opt-in (row 0x00419352): the member with its Ego_r.pdb type, so the implicit destructor destroys it. Not together with
+    // FABLE_RETAIL_CNETWORKCLIENT_CTOR, which declares the destructor.
+    CNetworkServer Server;                                   // +0x08
+#else
     unsigned char Server[8]; // CNetworkServer
+#endif
     unsigned char ReceiveBuffer[8192];
     unsigned char LocalEventPackage[0x648]; // CGameEventPackage
     double LastUpdateTime;

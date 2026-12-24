@@ -1,19 +1,13 @@
-// CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_00936860.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+// CIntelligentPointer<const CThing>::CIntelligentPointer<CThingDeadCreature>(CIntelligentPointer<CThingDeadCreature>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+// Leaf: ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00936860, 37 bytes.
-#include <stddef.h>
-class CBaseObject;
-class CThing;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer(const CIntelligentPointer<T>& other);
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-template class CIntelligentPointer<const CThing>;
+// Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+//   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands with the CThingDeadCreature helpers of CAIStateGroup_MinionWatchFires (0x00936750, 0x00936770, 0x00936910), as in FableWin (0x02B6F690).
+// Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#include "engine/CThingDeadCreature.h"
+
+template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<CThingDeadCreature>&);

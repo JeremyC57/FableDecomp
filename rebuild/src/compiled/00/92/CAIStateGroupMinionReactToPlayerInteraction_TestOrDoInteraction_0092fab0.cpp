@@ -13,7 +13,7 @@
 //   0x009812C0 (unsigned long) / AIAction_LookAtThing 0x0097D6F0; GFFloatRandom 0x004978A0; CTCWife IsMarriedToThePlayer 0x006CEC80 /
 //   GetGreetDialogueGroupName 0x006D0410 / GetGreetConfirmationText 0x006D0590; GetGossipPhrase 0x0092F310 (Ego_r order InteractionFailed
 //   0x00952630 < GetGossipPhrase 0x00952710 < TestOrDoInteraction 0x00952D30, as retail 0x0092F240 < 0x0092F310 < 0x0092FAB0);
-//   CIntelligentPointer<const CThing>(const CIntelligentPointer<CThingPlayerCreature>&) 0x00930D20; CIntelligentPointer<CThingCreatureBase>
+//   CIntelligentPointer<const CThing>(CIntelligentPointer<CThingPlayerCreature>&) 0x00930D20; CIntelligentPointer<CThingCreatureBase>
 //   (CThingCreatureBase*) 0x00668B60; IS_THING_ALIVE<CIntelligentPointer<CThingPlayerCreature> > 0x0048C740; CWorld::GetFrame 0x0049D870
 //   / IsPerformingRegionLoad 0x0048DB13; CThing::GetPos 0x004C73D0; CSubtitleRenderer::SetText 0x00492F69 / 0x00492E4B; CWideString
 //   0x0099AED0 / 0x0099B6B0 / ~ 0x0099B510; CCharString 0x0099E4B0 / 0x0099EBF0 / operator= 0x0099EFB0 / ~ 0x0099EAE0;
@@ -35,7 +35,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE_OUTOFLINE
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
@@ -51,6 +51,7 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI
+#define FABLE_RETAIL_MINION_INTERACTION_UPDATE_PASS29   // CWorld::IsPerformingRegionLoad compiled for size, as its home 0x0048DB13
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_CPLAYERGUI

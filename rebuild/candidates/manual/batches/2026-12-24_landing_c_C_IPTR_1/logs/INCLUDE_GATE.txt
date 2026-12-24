@@ -1,0 +1,3 @@
+includer	007d9ef0	rebuild/src/compiled/00/7d/CTCInventoryItem_OnDie_007d9ef0.cpp	../src/compiled/00/7d/CTCTavernGameSpotTheAddition_CTCTavernGameSpotTheAddition_007d8da0.cpp	rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_CTCTavernGameSpotTheAddition_007d8da0.cpp	carried
+includer	007d9ed0	rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_scalardeletingdestructor_007d9ed0.cpp	../src/compiled/00/7d/CTCTavernGameSpotTheAddition_CTCTavernGameSpotTheAddition_007d8da0.cpp	rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_CTCTavernGameSpotTheAddition_007d8da0.cpp	carried
+include_gate: 27 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 58 file(s)

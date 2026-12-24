@@ -1,0 +1,87 @@
+addr       parity           behav  name
+00419764   RELOCATION_MATCH PASS   ~CFrameRateSmoother
+004d5995   WARN SHARED_HEADER_AVAILABLE CTCTavernGameShoveHaPenny (engine/CTCTavernGameShoveHaPenny.h)
+004d5995   RELOCATION_MATCH PASS   Alloc
+007c2930   WARN STANDIN_LEAF ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+007c2930   RELOCATION_MATCH PASS   CIntelligentPointer
+007d7b80   RELOCATION_MATCH PASS   NewRound
+007d9ef0   RELOCATION_MATCH PASS   ~CTCTavernGameSpotTheAddition
+00910bb0   WARN STANDIN_LEAF ??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00910bb0   RELOCATION_MATCH PASS   CIntelligentPointer
+0092fab0   WARN SHARED_HEADER_AVAILABLE CTCDrunkenness (engine/CTCDrunkenness.h)
+0092fab0   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0092fab0   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+0092fab0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToPlayerInteraction (engine/CAIStateGroup_MinionReactToPlayerInteraction.h)
+0092fab0   WARN RELOC_NAME: ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z -> 00930d20 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+0092fab0   WARN RELOC_NAME: ?IsPerformingRegionLoad@CWorld@@QBE_NXZ -> 0048db13 labelled 'CWorld::Query_48db13'
+0092fab0   RELOCATION_MATCH PASS   TestOrDoInteraction
+00935a40   WARN STANDIN_LEAF ??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00935a40   RELOCATION_MATCH PASS   CIntelligentPointer
+
+WINS: 8
+  00419764 RELOCATION_MATCH CFrameRateSmoother::??1CFrameRateSmoother@@UAE@XZ
+  004d5995 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?Alloc@CTCTavernGameShoveHaPenny@@SIPAVCTCBase@@AAVCThing@@@Z
+  007c2930 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z
+  007d7b80 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?NewRound@CTCTavernGameSpotTheAddition@@UAEXXZ
+  007d9ef0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::??1CTCTavernGameSpotTheAddition@@UAE@XZ
+  00910bb0 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z
+  0092fab0 RELOCATION_MATCH CAIStateGroup_MinionReactToPlayerInteraction::?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@AAE_N_NPAVCThingPlayerCreature@@@Z
+  00935a40 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z
+addr       parity           behav  name
+00455e59   RELOCATION_MATCH PASS   ~CSimVoice
+005ec8a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ec8a0   RELOCATION_MATCH PASS   CTCTavernGame
+007d09c0   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d09c0   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d09c0   WARN SHARED_HEADER_AVAILABLE Coin (engine/Coin.h)
+007d09c0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d09c0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameShoveHaPenny (engine/CTCTavernGameShoveHaPenny.h)
+007d09c0   RELOCATION_MATCH PASS   CTCTavernGameShoveHaPenny
+007d8da0   RELOCATION_MATCH PASS   CTCTavernGameSpotTheAddition
+008f1cd0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCardBase (engine/CTCTavernGameCardBase.h)
+008f1cd0   RELOCATION_MATCH PASS   CTCTavernGameCardBase
+00911600   WARN STANDIN_LEAF ??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00911600   RELOCATION_MATCH PASS   CIntelligentPointer
+00930d20   WARN STANDIN_LEAF ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00930d20   RELOCATION_MATCH PASS   CIntelligentPointer
+00936860   WARN STANDIN_LEAF ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00936860   RELOCATION_MATCH PASS   CIntelligentPointer
+
+WINS: 8
+  00455e59 RELOCATION_MATCH CSimVoice::??1CSimVoice@@UAE@XZ
+  005ec8a0 RELOCATION_MATCH CTCTavernGame::??0CTCTavernGame@@QAE@AAVCThing@@@Z
+  007d09c0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z
+  007d8da0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z
+  008f1cd0 RELOCATION_MATCH CTCTavernGameCardBase::??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
+  00911600 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z
+  00930d20 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+  00936860 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z
+addr       parity           behav  name
+0047955b   RELOCATION_MATCH PASS   ~COpinionDeedReactionDef
+005eda20   MATCH            PASS   QuitMidGame
+007d49e0   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d49e0   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d49e0   WARN SHARED_HEADER_AVAILABLE Coin (engine/Coin.h)
+007d49e0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d49e0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinGolf (engine/CTCTavernGameCoinGolf.h)
+007d49e0   RELOCATION_MATCH PASS   CTCTavernGameCoinGolf
+007d9ed0   WARN STANDIN_LEAF ??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z (catalog CTCTavernGameSpotTheAddition::`scalar_deleting_destructor'; names another function)
+007d9ed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090dea0   WARN STANDIN_LEAF ??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+0090dea0   RELOCATION_MATCH PASS   CIntelligentPointer
+00926660   WARN STANDIN_LEAF ??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00926660   RELOCATION_MATCH PASS   CIntelligentPointer
+00935500   WARN STANDIN_LEAF ??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z (catalog CIntelligentPointer<const CThing>::CIntelligentPointer; names another function)
+00935500   RELOCATION_MATCH PASS   CIntelligentPointer
+0093a080   WARN RELOC_NAME: ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z -> 00930d20 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+0093a080   RELOCATION_MATCH PASS   Update
+
+WINS: 8
+  0047955b RELOCATION_MATCH COpinionDeedReactionDef::??1COpinionDeedReactionDef@@UAE@XZ
+  005eda20 MATCH CTCTavernGame::?QuitMidGame@CTCTavernGame@@UAEXXZ
+  007d49e0 RELOCATION_MATCH CTCTavernGameCoinGolf::??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z
+  007d9ed0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z
+  0090dea0 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+  00926660 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z
+  00935500 RELOCATION_MATCH CIntelligentPointer<const CThing>::??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z
+  0093a080 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ

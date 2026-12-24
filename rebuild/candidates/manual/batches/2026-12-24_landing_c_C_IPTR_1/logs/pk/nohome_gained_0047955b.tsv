@@ -1,0 +1,9 @@
+??$_Destroy@PAW4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@0@Z
+??$_Destroy@W4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@@Z
+??$__destroy@PAW4EOpinionAttitudeType@@W41@@std@@YAXPAW4EOpinionAttitudeType@@00@Z
+??$__destroy_aux@PAW4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAW4EOpinionAttitudeType@@W41@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+??1?$allocator@W4EOpinionAttitudeType@@@std@@QAE@XZ
+??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@W4EOpinionAttitudeType@@@std@@QAEXPAW4EOpinionAttitudeType@@I@Z

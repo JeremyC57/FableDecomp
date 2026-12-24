@@ -1,0 +1,19 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13813 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 25163 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _ForwardTarget_00f25f10
+orphan check: preprocessor cache 25796 hits, 33 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25152 hits (666 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCTavernGame@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCTavernGameShoveHaPenny@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryItem_BaseOnDie@@YIXPAVCTCInventoryItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameShoveHaPenny_Alloc@@YIPAUCTCTavernGameShoveHaPenny@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameSpotTheAddition_dtor@@YIXPAUCTCTavernGameSpotTheAddition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavernGameSpotTheAddition_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameSpotTheAddition@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EndCutFade@CTCTavernGame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?QuitMidGame@CTCTavernGame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00f25f10: 0 landed objects define or reference it, 0 not cleared

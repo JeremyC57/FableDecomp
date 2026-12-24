@@ -1,0 +1,15 @@
+??0C3DVector@@QAE@MMM@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+??D?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEAAVCThingPlayerCreature@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?GetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@ABEPAVCThingPlayerCreature@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?IsDead@CThing@@QBE_NXZ
+?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z

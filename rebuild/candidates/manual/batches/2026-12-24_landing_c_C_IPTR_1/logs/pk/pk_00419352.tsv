@@ -1,0 +1,3 @@
+# leaf ??1CNetworkClient@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CNetworkServer@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCNetworkClient@?A0x1e221f24@@YAXPAVCNetworkClient@@@Z

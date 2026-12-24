@@ -1,88 +1,39 @@
 // CTCTavernGameSpotTheAddition::CTCTavernGameSpotTheAddition(CThing& owner) -- constructor: tavern-game ctor, own vtable, empty knick-knack vector, target time from the def's last prize score, pointer and its scale cleared
-// Retail: Fable.exe @ 0x007D8DA0, 113 bytes (`ret 4`; vtable 0x0126F814 = CTCTavernGameSpotTheAddition per rtti-vtables.tsv).
-// Callees: CTCTavernGame::CTCTavernGame(CThing*) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; the
-//          def's virtual slot 1 when its count reaches 0.
-// Layout: retail = Ego_r.pdb minus 0x18: Pointer +0x104, PointerScale +0x108, KnickKnacks (12-byte vector) +0x110;
-//         CTCTavernGame::TargetTime +0x98 (PDB +0xb4). Def: PrizeScores (8-byte {Score, Mult}) end pointer +0x178.
-// Shape: the vector is a member object (_Vector_base + _STLP_alloc_proxy model) zeroed after the vtable store; the two
-//        scalars are body assignments after the def read, in retail store order; the release is the CDefPointer dtor's
-//        inline ReleaseTemporary() without a null test (the shared edi zero replaces `test`).
-// Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCTavernGameSpotTheAddition@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
-class CThing;
-class CThingObject;
-
-class CPrizeScoreDef { public: float Score; long Mult; };
-
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-};
-class CTavernGameDef : public CDefVirtual, public CRefCounted { public:
-    unsigned char _pad_0x08[0x16c];
-    CPrizeScoreDef* PrizeScoresBegin;           // +0x174
-    CPrizeScoreDef* PrizeScoresEnd;             // +0x178
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-template <class T> class CDefPointer;
-template <> class CDefPointer<const CTavernGameDef> { public:   // agentNF19: the retail class template (Ego_r ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z)
-    CTavernGameDef* Object;
-    CDefPointer() : Object(0) {}
-    ~CDefPointer() { Object->ReleaseTemporary(); }
-    CTavernGameDef* operator->() const { return Object; }
-};
-
-template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* _M_data;
-    SRetailAllocProxy(T* data) : _M_data(data) {}
-};
-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-};
-
-struct KnickKnack { unsigned char _data[0x10]; };
-
-class CTCTavernGame { public:
-    CTCTavernGame(CThing* owner);              // 0x005EC8A0
-    virtual void v00();
-    void GetDef(CDefPointer<const CTavernGameDef>* out);   // 0x005EA000
-    unsigned char _pad_0x04[0x94];
-    float         TargetTime;                  // +0x98
-    unsigned char _pad_0x9c[0x54];
-};
-
-struct CTCTavernGameSpotTheAddition : CTCTavernGame {
-    long          CurrentRound;                // +0xf0
-    float         CurrentTime;                 // +0xf4
-    CThing*       Cover;                       // +0xf8
-    float         CoverTimer;                  // +0xfc
-    bool          UpdatedKnickKnacks;          // +0x100
-    CThingObject* Pointer;                     // +0x104
-    float         PointerScale;                // +0x108
-    float         DistFromObject;              // +0x10c
-    CRetailVector<KnickKnack> KnickKnacks;     // +0x110
-    CTCTavernGameSpotTheAddition(CThing& owner);
-    virtual void v00();
-};
+// Leaf: ??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007D8DA0, 113 bytes, `ret 4`; vtable 0x0126F814 (RTTI .?AVCTCTavernGameSpotTheAddition@@).
+// Name: Ego_r.pdb and FableWin.pdb.
+// Callees: CTCTavernGame::CTCTavernGame(CThing&) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; the def's virtual slot 1 when its count reaches 0.
+// Layout: engine/CTCTavernGameSpotTheAddition.h; the last element of CTavernGameDef::PrizeScores (+0x174, 0x30-byte CPrizeScoreDef) gives the target time.
+// TU (2026-12-23): the row's local classes are gone. The object also emits the class table, the deleting destructor 0x007D9ED0 and the compiler-generated
+//   destructor 0x007D9EF0; both rows are Option S thin rows of this file.
+#include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCTAVERNGAME
+#define FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE
+#define FABLE_RETAIL_CTAVERNGAMEDEF_PRIZESCORES_VECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/fable_script_text.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTavernGameDef.h"
+#include "engine/CTCTavernGameSpotTheAddition.h"
 
 CTCTavernGameSpotTheAddition::CTCTavernGameSpotTheAddition(CThing& owner)
-    : CTCTavernGame(&owner)
+    : CTCTavernGame(owner)
 {
     CDefPointer<const CTavernGameDef> def;
     GetDef(&def);
-    TargetTime = (def->PrizeScoresEnd - 1)->Score;
+    TargetTime = (def->PrizeScores.end() - 1)->Score;
     PointerScale = 0.0f;
     Pointer = 0;
 }

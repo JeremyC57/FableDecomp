@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 31982 landed candidate objects
+orphan check: preprocessor cache 32789 hits, 49 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31976 hits (856 of them thin rows read from their unit), 6 compiled ($S/orphan_cache)
+  ??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z: 37 landed objects define or reference it, 37 not cleared
+  ??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z: 21 landed objects define or reference it, 21 not cleared
+  ??0CTCTavernGame@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CFrameRateSmoother@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CNetworkClient@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1COpinionDeedReactionDef@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CSimVoice@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CTCTavernGameSpotTheAddition@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CTCTavernGameShoveHaPenny@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?NewRound@CTCTavernGameSpotTheAddition@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?QuitMidGame@CTCTavernGame@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

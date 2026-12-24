@@ -513,7 +513,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ??_7CGoldDef@@6B@	0123d2ec	004d583d
 ??_7CCoinGameObstacleDef@@6B@	0123d3e4	004d5969
 ??_7CTavernGameCoinBaseDef@@6B@	0123d44c	004d597f
-??0CTCTavernGameShoveHaPenny@@QAE@PAVCThing@@@Z	007d09c0	004d5995
 ??_7CTavernGameCoinGolfDef@@6B@	0123d4d4	004d59c8
 ??_7CDecapitationDef@@6B@	0123d5e4	004d5b03
 ??_7CWallMountEffectsDef@@6B@	0123d74c	004d5c31
@@ -10383,7 +10382,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	007cc7d0
 ?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXIABVCShoveHaPennyRegionDef@@@Z	007d2670	007d26e0
 ?_M_insert_overflow@?$vector@PAVCCard@@@std@@QAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z	007d5d60	007d78a0
-?CTCInventoryItem_BaseOnDie@@YIXPAVCTCInventoryItem@@@Z	005eda50	007d9ef0
 ??$__copy_backward@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	007dc600	007dcb10
 ??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z	007dc350	007dcb10
 ??4?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEAAV01@ABV01@@Z	007dc3f0	007dcb10
@@ -17836,7 +17834,6 @@ _New_c35b10@8	00c35b10	00c275e0
 ?FightWarmupRounds@CTyler@CV_FisticuffsClubScript@NScript@@AAEXXZ	00e8a2b0	00e87030
 ?MonitorParanoidQuest@CV_MayorsInvitationScript@NScript@@QAEXXZ	00ebcb60	00eb9980
 ?GetDistanceBetweenThingAndPosition@@YIMABVCScriptThing@@ABVC3DVector@@@Z	00cbe551	00e64210
-??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00930d20	0092fab0
 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	0048c740	0092fab0
 ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z	00668b60	0092fab0
 ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCharString@@_NJ@Z	00981ea0	0092fab0
@@ -20452,7 +20449,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?Startup@CTCBoastingCrowdControl@@QAEXXZ	00783850	00783a10
 ?GetAllThings@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAU?$vector@PAVCThing@@@@@Z	00799fb0	00799790
 ?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
-??0CTCTavernGame@@QAE@PAVCThing@@@Z	005ec8a0	007d09c0
 ??_7CTCTavernGameShoveHaPenny@@6B@	0126f2f4	007d09c0
 ??_7CTCTavernGameCoinGolf@@6B@	0126f49c	007d49e0
 ?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z	004bfa50	007d8c20
@@ -29595,8 +29591,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?GetWanderWithInformation@CThingAICreature@@QBE_NXZ	008300e0	0090f470
 ?GetWaveWithInformation@CThingAICreature@@QBE_NXZ	008300f0	0090f470
 ?Wander@CAIStateGroup_MinionHasInformation@@AAE_NXZ	0090f320	0090f470
-??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z	00930d20	0093a080
-?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z	0097e380	0093a080
 ?CheckForOtherGuardsNewWarning@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ	00939d70	0093a080
 ?IsAnotherGuardAdmonishingPlayer@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ	00939d00	0093a080
 ?RemoveMessageEventsAdded@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAEXXZ	00939dd0	0093a080
@@ -39154,7 +39148,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCTavernGameCardPairs_dtor@@YIXPAUCTCTavernGameCardPairs@@@Z	007d5e80	007d79a0
 ?CTCTavernGameCoinBase_dtor@@YIXPAUCTCTavernGameCoinBase@@@Z	007d1aa0	007d2200
 ?CTCTavernGameShoveHaPenny_dtor@@YIXPAUCTCTavernGameShoveHaPenny@@@Z	007d1aa0	007d2240
-?CTCTavernGameSpotTheAddition_dtor@@YIXPAUCTCTavernGameSpotTheAddition@@@Z	007d9ef0	007d9ed0
 ?CTCTavernGame_dtor@@YIXPAVCTCTavernGame@@@Z	005eda50	005eda30
 ?CTCTavernTable_dtor@@YIXPAVCTCTavernTable@@@Z	007b9d30	007b9d10
 ?CTCUserActionPointBase_dtor@@YIXPAUCTCUserActionPointBase@@@Z	004ddf6f	007fefa0
@@ -39969,7 +39962,6 @@ _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c3f030	00c3f030	00c3f680
-_ForwardTarget_00f25f10	00f25f10	00f25f00
 _Helper	004292c0	004293f2
 _INV_TWO_PI	01237f08	00875a30
 _RegionExitTextHelper	004292c0	0057f564
@@ -47289,3 +47281,18 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$__partial_sort@PAU?$pair@KVC3DVector@@@std@@U12@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@000V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	0076b530	0076be30
 ??$__introsort_loop@PAU?$pair@KVC3DVector@@@std@@U12@HV?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@00HV?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	0076be30	0076be30
 ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z	00abea40	00abea40
+??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z	007d09c0	004d5995
+??0CTCTavernGame@@QAE@AAVCThing@@@Z	005ec8a0	005ec8a0
+?QuitMidGame@CTCTavernGame@@UAEXXZ	005eda20	005eda20
+??1CTCTavernGameCoinBase@@UAE@XZ	007d1aa0	007d09c0
+?NewRound@CTCTavernGameSpotTheAddition@@UAEXXZ	007d7b80	007d7b80
+??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z	007d9ed0	007d9ed0
+??1CTCTavernGameSpotTheAddition@@UAE@XZ	007d9ef0	007d9ed0
+??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z	0090dea0	0090dea0
+??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z	00910bb0	00910bb0
+??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z	00911600	00911600
+??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z	00926660	00926660
+??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z	00935500	00935500
+??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z	00935a40	00935a40
+??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z	00936860	00936860
+?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z	00f25f00	00f25f00

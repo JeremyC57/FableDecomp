@@ -29,7 +29,9 @@ public:
     // Opt-in (B6, row 0x00456DA4): the copy constructor, out of line in retail and landed. Declaration only.
     COpinionDeedReactionDef(const COpinionDeedReactionDef&);           // 0x00471F60
 #endif
+#ifndef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR   // opt-in (row 0x0047955B): compiler-generated in Ego_r.pdb and FableWin.pdb
     virtual ~COpinionDeedReactionDef();                 // slot 0 0x0047200d (scalar deleting); ~ 0x0047955B (??1COpinionDeedReactionDef@@UAE@XZ)
+#endif
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20

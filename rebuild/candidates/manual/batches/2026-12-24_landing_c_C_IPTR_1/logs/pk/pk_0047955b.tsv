@@ -1,0 +1,12 @@
+# leaf ??1COpinionDeedReactionDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@W4EOpinionAttitudeType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@W4EOpinionAttitudeType@@@std@@QAEXPAW4EOpinionAttitudeType@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAW4EOpinionAttitudeType@@W41@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@0ABU__false_type@0@@Z
+EQ	EQ	00472038	b,c	pickany	14	14	n	n	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4EOpinionAttitudeType@@W41@@std@@YAXPAW4EOpinionAttitudeType@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4EOpinionAttitudeType@@@std@@YAXPAW4EOpinionAttitudeType@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCOpinionDeedReactionDef@?A0xdd91646a@@YAXPAVCOpinionDeedReactionDef@@@Z

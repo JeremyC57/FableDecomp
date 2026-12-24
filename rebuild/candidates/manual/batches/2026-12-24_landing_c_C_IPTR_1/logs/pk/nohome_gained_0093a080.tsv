@@ -1,0 +1,9 @@
+??C?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+??D?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEAAVCThingPlayerCreature@@XZ
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?GetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@ABEPAVCThingPlayerCreature@@XZ
+?IsThingAlive@@YA_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z

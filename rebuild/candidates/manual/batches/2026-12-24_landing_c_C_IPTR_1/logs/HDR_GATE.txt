@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/4d/CTCTavernGameShoveHaPenny_Alloc_004d5995.cpp: 3 declarations added to the local model of CTCTavernGameShoveHaPenny, which has a shared header
+NOTE	rebuild/src/compiled/00/5e/CTCTavernGame_CTCTavernGame_005ec8a0.cpp: 29 declarations added to the local model of CTCTavernGame, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCTavernGameShoveHaPenny_CTCTavernGameShoveHaPenny_007d09c0.cpp: 29 declarations added to the local model of CTCTavernGame, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCTavernGameShoveHaPenny_CTCTavernGameShoveHaPenny_007d09c0.cpp: 14 declarations added to the local model of CTCTavernGameShoveHaPenny, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_CTCTavernGameCoinGolf_007d49e0.cpp: 29 declarations added to the local model of CTCTavernGame, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_CTCTavernGameCoinGolf_007d49e0.cpp: 15 declarations added to the local model of CTCTavernGameCoinGolf, which has a shared header
+NOTE	rebuild/src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp: 23 declarations added to the local model of CTCTavernGameCardBase, which has a shared header

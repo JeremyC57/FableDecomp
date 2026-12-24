@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00419352   RELOCATION_MATCH PASS   ~CNetworkClient
+
+WINS: 1
+  00419352 RELOCATION_MATCH CNetworkClient::??1CNetworkClient@@UAE@XZ
+addr       parity           behav  name
+00f25f00   RELOCATION_MATCH PASS   Copy
+
+WINS: 1
+  00f25f00 RELOCATION_MATCH CArenaCreatureDef::?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z

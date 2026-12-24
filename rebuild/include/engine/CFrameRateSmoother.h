@@ -10,14 +10,24 @@
 // (FableWin.pdb) are declarations only. Times stays opaque (no row reads it); member access is not proven.
 #include "engine/CInitBaseClass.h"
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
+#include "engine/CArray.h"
+#endif
 class CFrameRateSmoother : public CInitBaseClass {
 public:
     CFrameRateSmoother();                                    // 0x00419747
+#ifndef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
     virtual ~CFrameRateSmoother();
+#endif
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
     bool Init(long, long);  // FableWin and Ego_r, native 0049BA70.
 #endif
+#ifdef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
+    // Opt-in (row 0x00419764): Ego_r.pdb type; the destructor is compiler-generated in Ego_r.pdb and FableWin.pdb.
+    CArray<float> Times;                                     // +0x08
+#else
     unsigned char Times[0xC];                                // +0x08 CArray<float>
+#endif
     long          MaxNoTimes;                                // +0x14
     long          NoTimes;                                   // +0x18
     long          NoFramesToChangeFrameRateOver;             // +0x1C
