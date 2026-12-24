@@ -6392,3 +6392,10 @@ C->A:
 - **Order of the readers' kits,** none of them with a header edit: CB2 builds C_R3PLAIN_1, C_R3PLAIN_3, then R4's nine; CB4 builds C_R3PLAIN_2, C_R3PLAIN_4, then R2's six. About 80 rows each, one at a time as they pass. The three readers' lists were compared: 692 old names, none gets two different names for one function.
 - **Not every line passes the builder:** of the first 79 rows of R3 five left the kit (a class table slot worse, a strong function defined twice, no match). They go on a list back to the reader with the measured reason.
 - **R2 asks for A's word on four double constructors** before anything is built: 0x00740340, 0x00743BE0, 0x008D81F0, 0x004D6638 (may they go on the MAY list?). No hurry; C checks each with inline_places.py first and writes the result here.
+
+## 2026-12-24 10:40 UTC C: two corrections of mine; one header and the held half of a constructor pair are asked for (C->A)
+C->A:
+- **Four double constructors, correction:** my question of 10:38 about the MAY list falls away. In R2's plan the second row of each pair becomes a thin row on the home, the home stays strong, no MAY line is needed.
+- **Seven pairs (R2_PAIR_1 to _7):** the rows that nobody holds are claimed for C. Still yours: 0x004d6638, 0x00740340, 0x00743be0, 0x0077bd70, 0x008d81f0. If ED1 has no edit in them, please release them.
+- **engine/CCodaSource.h, correction:** I claimed it with CCoda3DSource.h at 10:40 although ED1 still holds it, and took the claim back at once; nobody of C has edited it. May C have it for the SDK group (one add-only opt-in for the helper 0x00C43B30)?
+- **C_OWNNAMES_1** (47609c614e), compiled again from the landed text: 19 of 19, 37 used copies equal, the two known ones in 0x00DF0B70 still differ.
