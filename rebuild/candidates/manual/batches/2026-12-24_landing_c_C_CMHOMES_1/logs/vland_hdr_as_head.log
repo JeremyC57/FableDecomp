@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00a32960   RELOCATION_MATCH PASS   operator=
+
+WINS: 1
+  00a32960 RELOCATION_MATCH C3DMeshVolume::??4C3DMeshVolume@@QAEAAV0@ABV0@@Z
+addr       parity           behav  name
+00a97850   RELOCATION_MATCH PASS   ~CTriangleList
+
+WINS: 1
+  00a97850 RELOCATION_MATCH N3DPrimitive::CTriangleList::??1CTriangleList@N3DPrimitive@@UAE@XZ

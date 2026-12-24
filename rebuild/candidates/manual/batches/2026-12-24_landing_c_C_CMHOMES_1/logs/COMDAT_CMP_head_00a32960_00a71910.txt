@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	78722dbf5449cf7495cae89ecd120a82f7382605	78722dbf5449cf7495cae89ecd120a82f7382605	same
+relocs	2	2	same
+  reloc	+a	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+16	type 20	??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z
+IDENTICAL

@@ -5,3 +5,5 @@ The user paused the agents; ED2 then stopped at the account's usage limit before
 3. E2_CURE_1 (71 rows) and E2_CLASSTAB_1 (47 rows, texts need a cleanup): inputs in pause_1224/kit_inputs.tgz and fit_texts.tgz.
 4. Second pass of the cure table: stopped by main with SIGTERM (pid 14175), lines so far in pause_1224/CURE2S.tsv; it continues by itself over the rows without a line: curetable3.py, OPTFIRST=1, OUT=CURE2S.tsv, ONLY=second2.lst.
 5. E2_CACHEDDEF_1 after 2. The first 1,580-row table is in the repo (used_copies/CURE_TABLE.tsv); "none" of constructors and destructors in it is not final.
+2026-12-24 06:25: given to C, take out of every plan: 00c40450 00c43570 00c52a80 00c6adb0 (SDK names), 00871250 005d9380 005d9bf0, headers engine/CCreatureActionBase.h and engine/CTCInventoryItem.h
+07:30 E2_STHINGBODY_1 landed 3e9e1a70e5; CScriptThing.h given to C

@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 422 landed candidate objects
+orphan check: preprocessor cache 359 hits, 81 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 421 hits (18 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??1CTriangleList@N3DPrimitive@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??4C3DMeshVolume@@QAEAAV0@ABV0@@Z: 30 landed objects define or reference it, 30 not cleared

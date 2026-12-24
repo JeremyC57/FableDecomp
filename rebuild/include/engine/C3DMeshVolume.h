@@ -26,6 +26,10 @@ public:
     bool IsContainingPartOfSphere(const class C3DVector& centre, float radius) const;                // 0x00A2E730
 #endif
     const CContainmentVolume* GetConvexVolume() const { return ConvexVolume.Get(); }
+#ifdef FABLE_RETAIL_C3DMESHVOLUME_ASSIGN
+    // Opt-in (row 0x00A32960): the copy assignment, compiler-generated in both PDBs (compgen=1), written out so that the home emits it.
+    C3DMeshVolume& operator=(const C3DMeshVolume& other) { Name = other.Name; ConvexVolume = other.ConvexVolume; return *this; }
+#endif
 private:
     CCharString                         Name;           // +0x00
     CCountedPointer<CContainmentVolume> ConvexVolume;   // +0x04

@@ -1,0 +1,5 @@
+00a97850.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00a97850.obj ??_7CTriangleList@N3DPrimitive@@6B@ retail 0129df7c slots 2 OK notes 0
+  0 OK 00a97830 ??_ECTriangleList@N3DPrimitive@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
