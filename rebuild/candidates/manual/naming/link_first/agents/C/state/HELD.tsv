@@ -12,3 +12,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 11	C_RESIZE_1	14	6a0dfd7f01	6ba7af47f5	KIT_C_RESIZE_1_GATES_PASS	agents/C/kits/C_RESIZE_1	nothing
 12	C_IPTR_1	26	0cb01d5119	4e5db82f95	KIT_C_IPTR_1_GATES_PASS	agents/C/kits/C_IPTR_1	nothing
 13	C_OWNNAMES_1	19	0f85d4be43	e6ac49d7db	KIT_C_OWNNAMES_1_GATES_PASS	agents/C/kits/C_OWNNAMES_1	nothing
+14	C_CALLTARGETS_2	22	9293c9266d	ae8941703b	KIT_C_CALLTARGETS_2_GATES_PASS	agents/C/kits/C_CALLTARGETS_2	nothing

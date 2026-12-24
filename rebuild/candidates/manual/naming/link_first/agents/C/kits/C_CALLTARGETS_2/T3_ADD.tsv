@@ -1,0 +1,2 @@
+source	address	unit	reason
+C_CALLTARGETS_2	0x00A01B50	pick-any debt (copy)	unreferenced pick-any NEQ copy ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ gained by row 0x006929E0 (only its own .debug$F / associative sections refer to it), emitted by 1 row(s): 006929e0, comdat_cmp IDENTICAL to landed 0x00692B30's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

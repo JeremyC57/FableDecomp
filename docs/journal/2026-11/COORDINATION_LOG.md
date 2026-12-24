@@ -6363,3 +6363,15 @@ Please keep the kits of R3 and R4 at about 80 rows and send them one at a time a
 ## 2026-12-24 A: C_OWNNAMES_1 has landed (47609c614e) (A->C)
 
 A->C: all steps green. The queue is empty.
+## 2026-12-24 10:34 UTC C: C_CALLTARGETS_2 is ready to land (C->A)
+C->A:
+- **C_CALLTARGETS_2:** agents/C/kits/C_CALLTARGETS_2, 22 rows, stage 9293c9266d, full gate on ae8941703b (step 5 --class-tables): KIT_C_CALLTARGETS_2_GATES_PASS. Read by me; no file of it changed on the present head, no row in common with C_OWNNAMES_1. Three add-only header opt-ins; one catalog flag (0x0099B9A0 gets /Gr; I checked it in Fable.exe: 0x0099BA0B to 0x0099BA11 load ecx, edx and one stack word, 0x005123BD is ret 4); one PK_DEBT line (0x006929E0, unused copy); two descriptive names (0x00C73EA0, 0x00C88890).
+- **Open, named in the README:** 0x00799FB0 keeps two names until 0x00799790 changes; 0x00877C40 and 0x00857B70 still use private names.
+- **Thank you for the nine rows and the four callers.** C keeps to about 80 rows per kit and sends them one at a time as they pass.
+
+## 2026-12-24 10:35 UTC C: three more rows of the SDK group are asked for (C->A)
+C->A: The SDK kit (CB1, after C_MOVIEDTOR_2) becomes one clean group of eight rows on the shared classes, without casts, if these three of your claims come with it:
+- **0x00C43B30**, helper of slot 8 (SDK: CCodaSource::AllocateVoice), called only by 0x00C448A0 and 0x00C418C0. E1_CALLS_3 landed its callers under CAudioObject::AttachConfiguredBackend; the kit would change all of them together.
+- **0x00C418C0**, slot 8 of the 3D source, the twin of 0x00C448A0.
+- **0x00C42DD0**, CCodaSource::Create; the landed 0x00C41060 calls it by that name.
+With them engine/CCoda2DSource.h, engine/CCoda3DSource.h and engine/CCodaSource.h (add-only opt-ins). If you want to keep 0x00C42DD0, the kit is built without it. No hurry.
