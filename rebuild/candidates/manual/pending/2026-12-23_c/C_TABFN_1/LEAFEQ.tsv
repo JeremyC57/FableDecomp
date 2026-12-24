@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+0054e4f0	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@2@@Z	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005e9aa0	?EndRound@C005e9aa0@@QAEXXZ	?EndRound@CTCTavernGame@@UAEXXZ
+00641480	?ApplyDefActiveState@CTCLight@@QAEXXZ	?OnInitialActivate@CTCLight@@UAEXXZ
+006a0ef0	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAEPAVCCreatureAction_UnsheatheItemFromInventory@@XZ	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ
+007bdcfc	?GetShotDamage@CTCShotDefinitionMultiArrow@@QBEMXZ	?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ	?GetShotDamage@CTCShotDefinitionBase@@QBEMXZ	?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ
+007bee10	?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@QAEMXZ	?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ
+0084c4e0	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@QAEPAVCCreatureAction_PlayAnimation@@XZ	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ

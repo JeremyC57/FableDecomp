@@ -1,0 +1,888 @@
+# C_TABFN_1: every changed line against 3971325bed: 31 source files, 1273 lines. X is the class the row declares.
+# lines	files	pattern
+46	26	+ (empty line)
+40	17	- };
+19	19	+ #define FABLE_RETAIL_CTCBASE
+19	12	- (empty line)
+16	14	+ }
+13	13	+ {
+12	6	- public:
+11	11	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+11	10	+ public:
+9	9	+ #include "engine/ETCInterfaceType.h"
+8	8	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+6	6	+ #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+6	6	+ #define FABLE_RETAIL_STLP_VECTOR
+6	6	+ #include "engine/NThingShot_CTCShotDefinitionBase.h"
+6	6	+ virtual ~X();
+5	5	+ #include "engine/CTCBase.h"
+5	5	+ #include "stlport/fable_containers.h"
+5	5	- virtual void v00();
+5	5	- }
+4	4	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+4	4	+ #include "engine/CTCPhysicsBase.h"
+4	4	+ virtual ETCInterfaceType GetInterfaceType() const;
+4	4	+ virtual void Initialise();
+4	4	+ virtual void ProcessEvent(NUISystem::EEvent);
+4	4	- namespace NUISystem {
+3	3	+ #define FABLE_RETAIL_BASE_OBJECT
+3	3	+ #define FABLE_RETAIL_CCLICKABLE
+3	3	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+3	3	+ #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+3	3	+ namespace NUISystem {
+3	3	+ virtual CCharString GetClassTypeName() const;
+3	3	+ virtual bool HasFrameUpdate() const;
+3	3	+ virtual void ChangeState(unsigned long);
+3	3	+ virtual void FrameUpdate();
+3	3	+ virtual void OnCreate();
+3	3	+ virtual void RemoveChild(unsigned long);
+3	3	+ virtual void Update(float);
+3	3	+ };
+3	3	- namespace NThingShot {
+3	3	- protected:
+3	3	- virtual void OnHovered(); // ...
+3	3	- virtual void ProcessEvent(EEvent); // ...
+3	3	- {
+2	2	+ #define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT
+2	2	+ #define FABLE_RETAIL_CCHANGINGSTATECOMPONENT
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+2	2	+ #define FABLE_RETAIL_FIRE_RANGED_WEAPON
+2	2	+ #include "engine/CTCTargetingBase.h"
+2	2	+ #include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+2	2	+ #include "engine/NUISystem_CChangingStateComponent.h"
+2	2	+ #include "engine/NUISystem_CClickable.h"
+2	2	+ class C3DVector;
+2	2	+ namespace NGraphicAppearance {
+2	2	+ protected:
+2	2	+ virtual CCreatureActionBase *Clone() const;
+2	2	+ virtual bool IsClickable() const;
+2	2	+ virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+2	2	+ virtual std::list<CCountedPointer<NUISystem::CAction>,std::allocator<CCountedPointer<NUISystem::CAction> > > *GetActions();
+2	2	+ virtual void AddAction(CCountedPointer<NUISystem::CAction> &);
+2	2	+ virtual void AddActionOnBack(CCountedPointer<NUISystem::CAction> &);
+2	2	+ virtual void AddActionOnSelected(CCountedPointer<NUISystem::CAction> &);
+2	2	+ virtual void AddActionOnUnselected(CCountedPointer<NUISystem::CAction> &);
+2	2	+ virtual void AddActionOnVisible(CCountedPointer<NUISystem::CAction> &);
+2	2	+ virtual void AddChild(CCountedPointer<NUISystem::CComponent> &);
+2	2	+ virtual void AddChildDynamically(CCountedPointer<NUISystem::CComponent> &);
+2	2	+ virtual void AddPreAction(CCountedPointer<NUISystem::CAction> &);
+2	2	+ virtual void AddThingActionParam(long);
+2	2	+ virtual void AddUIActionParam(NUISystem::CActionParam *);
+2	2	+ virtual void FinishAction();
+2	2	+ virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo> > &) const;
+2	2	+ virtual void GoBackwards();
+2	2	+ virtual void GoForward();
+2	2	+ virtual void MakeAvailable();
+2	2	+ virtual void MakeAvailableDynamically();
+2	2	+ virtual void MakeUnavailable();
+2	2	+ virtual void MakeUnavailableDynamically();
+2	2	+ virtual void OnAppearanceClear();
+2	2	+ virtual void OnHovered();
+2	2	+ virtual void OnInitialActivate();
+2	2	+ virtual void OnLeftClicked();
+2	2	+ virtual void OnLeftUnclicked();
+2	2	+ virtual void OnObserverRemove();
+2	2	+ virtual void OnRightClicked();
+2	2	+ virtual void OnRightUnclicked();
+2	2	+ virtual void OnUnhovered();
+2	2	- #include "engine/C3DVector.h"
+2	2	- #include "fable_compiler.h"
+2	2	- class CComponent;
+2	2	- struct CActionList; // ...
+2	2	- virtual CUIDefPointer LoadAndReturnDef() const; // ...
+2	2	- virtual ETCInterfaceType GetInterfaceType() const;
+2	2	- virtual bool AreThereAnyDeletions(); // ...
+2	2	- virtual bool ChangedStateLastUpdate() const; // ...
+2	2	- virtual unsigned long GetType() const; // ...
+2	2	- virtual void AddChild(CComponentPointer&); // ...
+2	2	- virtual void AddChildDynamically(CComponentPointer&); // ...
+2	2	- virtual void ChangeState(unsigned long); // ...
+2	2	- virtual void ExecuteActions(CActionList*); // ...
+2	2	- virtual void GoBackwards(); // ...
+2	2	- virtual void GoForward(); // ...
+2	2	- virtual void IgnoreEvent(EEvent); // ...
+2	2	- virtual void Initialise(); // ...
+2	2	- virtual void ObserveEvent(EEvent); // ...
+2	2	- virtual void OnLeftClicked(); // ...
+2	2	- virtual void OnLeftUnclicked(); // ...
+2	2	- virtual void OnObserverRemove(); // ...
+2	2	- virtual void OnRightClicked(); // ...
+2	2	- virtual void OnRightUnclicked(); // ...
+2	2	- virtual void OnUnhovered(); // ...
+2	2	- virtual void ScrollUntilChild(CComponent*); // ...
+2	2	- virtual void Slot0() = 0;
+2	2	- virtual void Slot000()=0;
+2	2	- virtual void Slot002()=0; virtual void Slot003()=0; virtual void Slot004()=0; virtual void Slot005()=0; virtual void Slot006()=0; virtual void Slot007()=0;
+2	2	- virtual void Slot008()=0; virtual void Slot009()=0; virtual void Slot010()=0; virtual void Slot011()=0; virtual void Slot012()=0; virtual void Slot013()=0;
+2	2	- virtual void Slot014()=0; virtual void Slot015()=0; virtual void Slot016()=0; virtual void Slot017()=0; virtual void Slot018()=0; virtual void Slot019()=0;
+2	2	- virtual void Slot020()=0; virtual void Slot021()=0; virtual void Slot022()=0; virtual void Slot023()=0; virtual void Slot024()=0; virtual void Slot025()=0;
+2	2	- virtual void Slot026()=0; virtual void Slot027()=0; virtual void Slot028()=0; virtual void Slot029()=0; virtual void Slot030()=0; virtual void Slot031()=0;
+2	2	- virtual void Slot032()=0; virtual void Slot033()=0; virtual void Slot034()=0; virtual void Slot035()=0; virtual void Slot036()=0; virtual void Slot037()=0;
+2	2	- virtual void Slot038()=0; virtual void Slot039()=0; virtual void Slot040()=0; virtual void Slot041()=0; virtual void Slot042()=0;
+2	2	- virtual void Slot044()=0; virtual void Slot045()=0; virtual void Slot046()=0; virtual void Slot047()=0;
+2	2	- virtual void Slot049()=0; virtual void Slot050()=0; virtual void Slot051()=0; virtual void Slot052()=0; virtual void Slot053()=0; virtual void Slot054()=0;
+2	2	- virtual void Slot055()=0; virtual void Slot056()=0; virtual void Slot057()=0; virtual void Slot058()=0;
+2	2	- virtual void Slot061()=0; virtual void Slot062()=0; virtual void Slot063()=0; virtual void Slot064()=0;
+2	2	- virtual void Slot066()=0; virtual void Slot067()=0; virtual void Slot068()=0; virtual void Slot069()=0; virtual void Slot070()=0; virtual void Slot071()=0;
+2	2	- virtual void Slot072()=0; virtual void Slot073()=0; virtual void Slot074()=0; virtual void Slot075()=0; virtual void Slot076()=0; virtual void Slot077()=0;
+2	2	- virtual void Slot078()=0; virtual void Slot079()=0; virtual void Slot080()=0; virtual void Slot081()=0; virtual void Slot082()=0; virtual void Slot083()=0;
+2	2	- virtual void Slot084()=0; virtual void Slot085()=0; virtual void Slot086()=0; virtual void Slot087()=0; virtual void Slot088()=0; virtual void Slot089()=0;
+2	2	- virtual void Slot090()=0; virtual void Slot091()=0; virtual void Slot092()=0; virtual void Slot093()=0; virtual void Slot094()=0; virtual void Slot095()=0;
+2	2	- virtual void Slot096()=0; virtual void Slot097()=0; virtual void Slot098()=0; virtual void Slot099()=0; virtual void Slot100()=0; virtual void Slot101()=0;
+2	2	- virtual void Slot102()=0; virtual void Slot103()=0; virtual void Slot104()=0; virtual void Slot105()=0; virtual void Slot106()=0; virtual void Slot107()=0;
+2	2	- virtual void Slot110()=0; virtual void Slot111()=0; virtual void Slot112()=0; virtual void Slot113()=0; virtual void Slot114()=0; virtual void Slot115()=0;
+2	2	- virtual void Slot116()=0; virtual void Slot117()=0; virtual void Slot118()=0; virtual void Slot119()=0; virtual void Slot120()=0; virtual void Slot121()=0;
+2	2	- virtual void Slot122()=0; virtual void Slot123()=0; virtual void Slot124()=0; virtual void Slot125()=0; virtual void Slot126()=0; virtual void Slot127()=0;
+2	2	- virtual void Slot128()=0; virtual void Slot129()=0; virtual void Slot130()=0;
+2	2	- virtual void Slot132()=0; virtual void Slot133()=0; virtual void Slot134()=0; virtual void Slot135()=0; virtual void Slot136()=0;
+2	2	- virtual void Slot138()=0; virtual void Slot139()=0; virtual void Slot140()=0; virtual void Slot141()=0;
+2	2	- virtual void Slot142()=0;
+2	2	- virtual void Slot142()=0; virtual void Slot143()=0; virtual void Slot144()=0; virtual void Slot145()=0; virtual void Slot146()=0; virtual void Slot147()=0;
+2	2	- virtual void Slot145()=0;
+2	2	- virtual void Slot148()=0; virtual void Slot149()=0; virtual void Slot150()=0; virtual void Slot151()=0; virtual void Slot152()=0; virtual void Slot153()=0;
+2	2	- virtual void Slot150()=0; virtual void Slot151()=0; virtual void Slot152()=0; virtual void Slot153()=0; virtual void Slot154()=0;
+2	2	- virtual void Slot154()=0; virtual void Slot155()=0; virtual void Slot156()=0; virtual void Slot157()=0; virtual void Slot158()=0; virtual void Slot159()=0;
+2	2	- virtual void Slot160()=0; virtual void Slot161()=0; virtual void Slot162()=0; virtual void Slot163()=0; virtual void Slot164()=0; virtual void Slot165()=0;
+2	2	- virtual void Slot166()=0; virtual void Slot167()=0; virtual void Slot168()=0;
+2	2	- virtual void Slot170()=0; virtual void Slot171()=0; virtual void Slot172()=0;
+2	2	- virtual void Slot2() = 0;
+2	2	- virtual void Update(float); // ...
+2	2	- virtual void v00(); // ...
+1	1	+ #define FABLE_RETAIL_C3DVECTOR
+1	1	+ #define FABLE_RETAIL_CACTIONPARAM
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_UNSHEATHE_COPYCTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+1	1	+ #define FABLE_RETAIL_CLIGHTDEF
+1	1	+ #define FABLE_RETAIL_COBSERVER
+1	1	+ #define FABLE_RETAIL_COBSERVER_DESTRUCTOR
+1	1	+ #define FABLE_RETAIL_CTCBASE_COMPONENT
+1	1	+ #define FABLE_RETAIL_CTCSHOP_VALIDSTOCK
+1	1	+ #define FABLE_RETAIL_CTCTAVERNGAME
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CUIINTERFACE
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_NUISYSTEM_CUIINTERFACE_INLINE_DTOR
+1	1	+ #define FABLE_RETAIL_SHOT_BASE_CTOR_PASS33
+1	1	+ #include "engine/CCreatureAction_PlayAnimation.h"
+1	1	+ #include "engine/CCreatureAction_UnsheatheItemFromInventory.h"
+1	1	+ #include "engine/CTCLight.h"
+1	1	+ #include "engine/CTCShop.h"
+1	1	+ #include "engine/CTCTavernGame.h"
+1	1	+ #include "engine/CThing.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "engine/NUISystem_CComponent.h"
+1	1	+ #include "engine/NUISystem_CIconText.h"
+1	1	+ #include "engine/NUISystem_CMesh.h"
+1	1	+ #include "engine/NUISystem_CScrollBar.h"
+1	1	+ #include "fable_string.h"
+1	1	+ class CCharString;
+1	1	+ namespace NThingShot {
+1	1	+ private:
+1	1	+ public: // ...
+1	1	+ virtual NUISystem::CComponent *GetPAcceptButton() const;
+1	1	+ virtual X GetClassTypeName() const;
+1	1	+ virtual bool IsAppearanceSentEveryRenderFrame();
+1	1	+ virtual bool IsComponentSerialisable() const;
+1	1	+ virtual bool IsPreventingLookTurning() const;
+1	1	+ virtual float GetGain(const CCharString &) = 0;
+1	1	+ virtual float GetShotDamage() const;
+1	1	+ virtual float GetShotDamage() const; // ...
+1	1	+ virtual std::vector<NUISystem::CComponent *,std::allocator<NUISystem::CComponent *> > &GetScrollingChildren();
+1	1	+ virtual unsigned long GetSelectedIndex();
+1	1	+ virtual void AddActionOnLeftClicked(CCountedPointer<NUISystem::CAction> &);
+1	1	+ virtual void DeleteChild(unsigned long);
+1	1	+ virtual void InsertChild(unsigned long, CCountedPointer<NUISystem::CComponent> &);
+1	1	+ virtual void OnSerialise(X &, bool);
+1	1	+ virtual void PerformAction();
+1	1	+ virtual void ResetPositions();
+1	1	+ virtual void ScrollSelectionDown();
+1	1	+ virtual void ScrollSelectionUp();
+1	1	+ virtual void SetSelectionIndex(unsigned long);
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- class CAction;
+1	1	- class CThing;
+1	1	- public: // ...
+1	1	- virtual bool GetStatToModifyOnHit(EHeroExperienceStatCategory& category); // ...
+1	1	- virtual unsigned short GetKeyPressed(); // ...
+1	1	- virtual void Action(CCountedPointer<CAction>&); // ...
+1	1	- virtual void AddActionOnLeftClicked(CCountedPointer<CAction>&);
+1	1	- virtual void Persist(X* context, bool flag); // ...
+1	1	- virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
+1	1	- virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+1	1	- virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
+1	1	- virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
+1	1	- virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
+1	1	- virtual void UpdateOldPosition();
+1	1	- virtual void UpdateOldPosition(); // ...
+1	1	- virtual void _v01(); virtual void _v02(); virtual void _v03(); virtual void _v04(); virtual void _v05();
+1	1	- virtual void _v06(); virtual void _v07(); virtual void _v08(); virtual void _v09(); virtual void _v10();
+1	1	- virtual void _v11(); virtual void _v12(); virtual void _v13(); virtual void _v14(); virtual void _v15();
+1	1	- virtual void _v16(); virtual void _v17(); virtual void _v18(); virtual void _v19(); virtual void _v20();
+1	1	- virtual void _v21(); virtual void _v22(); virtual void _v23(); virtual void _v24(); virtual void _v25();
+1	1	- virtual void _v26(); virtual void _v27(); virtual void _v28(); virtual void _v29();
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+1	1	- virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+1	1	- virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+1	1	- virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+1	1	- virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+1	1	- virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+1	1	- virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+1	1	- virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+1	1	- virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+1	1	- virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+1	1	- virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+1	1	- virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+1	1	- virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+1	1	- virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+1	1	- virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+1	1	- virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+1	1	- virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+1	1	- virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+1	1	- virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+1	1	- virtual void v95();
+1	1	- virtual void vfunc_92();
+1	1	- virtual ~X();
+1	1	- virtual ~X(); // ...
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 635
+004d5472	- // NThingShot::CTCShotDefinitionThrow::GetInterfaceType() const -- the component's interface type: 119 (0x77)
+004d5472	- // Leaf: ?GetInterfaceType@CTCShotDefinitionThrow@NThingShot@@UBE?AW4ETCInterfaceType@@XZ
+004d5472	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004D5472, 4 bytes (`push 77h; pop eax; ret`).
+004d5472	- // Identity (sweep3 GetInterfaceType family; was "NThingShot::CTCShotDefinitionThrow::vfunc_21"): slot 21 of the NThingShot::CTCShotDefinitionThrow vtable 0x0123CDC4, directly before
+004d5472	- //   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+004d5472	- //   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+004d5472	- //   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). NThingShot::CTCShotDefinitionThrow is not in the Ego_r/FableWin name sets (a class without a PDB symbol here), so the name rests on the slot and the body alone.
+004d5472	- // The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+004d5472	- #pragma optimize("s", on)                                    // the TU is size-optimised (push/pop for the constant), as landed
+004d5472	- enum ETCInterfaceType { };
+004d5472	+ // NThingShot::CTCShotDefinitionBase::GetInterfaceType() const -- the component's interface type, 119
+004d5472	+ // Leaf: ?GetInterfaceType@CTCShotDefinitionBase@NThingShot@@UBE?AW4ETCInterfaceType@@XZ
+004d5472	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D5472, 4 bytes, thiscall; slot 21 of 14 class tables of the shot definitions.
+004d5472	+ // Name: Ego_r.pdb and FableWin.pdb. Was named after CTCShotDefinitionThrow, whose table 0x0123CDC4 holds the inherited function.
+004d5472	+ #pragma optimize("s", on)   // a size-optimised unit (`push`/`pop` for the constant)
+004d5472	- class CTCShotDefinitionThrow {
+004d5472	+ ETCInterfaceType NThingShot::CTCShotDefinitionBase::GetInterfaceType() const
+004d5472	+     return TCI_SHOT_DEFINITION;
+004d5472	- ETCInterfaceType NThingShot::CTCShotDefinitionThrow::GetInterfaceType() const
+004d5472	-     return (ETCInterfaceType)0x77;
+004d5476	- // NThingShot::CTCShotDefinitionThrow::GetStatToModifyOnHit(EHeroExperienceStatCategory& category) -- a thrown shot trains stat category 1; returns true
+004d5476	- // Leaf: ?GetStatToModifyOnHit@CTCShotDefinitionThrow@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+004d5476	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D5476, length 12 bytes, `ret 4`. CTCShotDefinitionThrow vtable 0x0123CDC4
+004d5476	- // slot 30 (also inherited by the derived shot vtables). Slot 30 is CTCShotDefinitionBase's virtual
+004d5476	- // ?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z (Ego_r.pdb): the
+004d5476	- // base override in CTCShotDefinitionDrainLife's slot 30 (0x004DB19B) is `xor al,al ; ret 4` and the fireball's
+004d5476	- // (0x004DCB11) stores 2 and returns `mov al,1` -- an out-parameter category plus a bool, as the PDB signature says.
+004d5476	- // Shape: size-optimised TU (packed address): the constant 1 is built once as `xor eax,eax ; inc eax` and serves both
+004d5476	- // as the stored category and as the `true` in al.
+004d5476	- #pragma optimize("s", on)
+004d5476	- enum EHeroExperienceStatCategory { EHERO_EXPERIENCE_STAT_CATEGORY_0 = 0, EHERO_EXPERIENCE_STAT_CATEGORY_1 = 1 };
+004d5476	+ // NThingShot::CTCShotDefinitionBase::GetStatToModifyOnHit(EHeroExperienceStatCategory&) -- a shot trains stat category 1; returns true
+004d5476	+ // Leaf: ?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+004d5476	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D5476, 12 bytes, thiscall; slot 30 of 12 class tables of the shot definitions.
+004d5476	+ // Name: Ego_r.pdb and FableWin.pdb. Was named after CTCShotDefinitionThrow, whose table 0x0123CDC4 holds the inherited function.
+004d5476	+ // Overrides: CTCShotDefinitionDrainLife (0x004DB19B) returns false, the fireball (0x004DCB11) stores 2.
+004d5476	+ // Shape: the constant 1 is built once (`xor eax,eax ; inc eax`) and serves as the stored category and as `true` in al.
+004d5476	+ #pragma optimize("s", on)   // a size-optimised unit
+004d5476	- class CTCShotDefinitionThrow {
+004d5476	-     CThing* ParentThing;                        // +0x04 (CTCBase)
+004d5476	- bool NThingShot::CTCShotDefinitionThrow::GetStatToModifyOnHit(EHeroExperienceStatCategory& category)
+004d5476	+ bool NThingShot::CTCShotDefinitionBase::GetStatToModifyOnHit(EHeroExperienceStatCategory& category)
+004d5476	-     category = EHERO_EXPERIENCE_STAT_CATEGORY_1;
+004d5476	+     category = (EHeroExperienceStatCategory)1;
+004d5482	- // Empty member hook. __fastcall this=ecx.
+004d5482	- struct CTCShotDefinitionBase { void UpdateMovement(); };
+004d5482	- void CTCShotDefinitionBase::UpdateMovement() {}
+004d5482	+ // NThingShot::CTCShotDefinitionBase::UpdateMovement() -- does nothing
+004d5482	+ // Leaf: ?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+004d5482	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D5482, 1 bytes, thiscall; slot 35 of four class tables of the shot definitions.
+004d5482	+ // Name: FableWin.pdb; Ego_r.pdb has the class and the function too, its body folded with an equal one.
+004d5482	+ void NThingShot::CTCShotDefinitionBase::UpdateMovement()
+004d5518	- // Empty member hook. __fastcall this=ecx.
+004d5518	- struct CTCShotDefinitionBase { void OnSubShotTrigger(); };
+004d5518	- void CTCShotDefinitionBase::OnSubShotTrigger() {}
+004d5518	+ // NThingShot::CTCShotDefinitionBase::OnSubShotTrigger() -- does nothing
+004d5518	+ // Leaf: ?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+004d5518	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D5518, 1 bytes, thiscall; slot 40 of eleven class tables of the shot definitions.
+004d5518	+ // Name: FableWin.pdb; Ego_r.pdb has the class and the function too, its body folded with an equal one.
+004d5518	+ void NThingShot::CTCShotDefinitionBase::OnSubShotTrigger()
+004dce6f	- // CTCSoundAtmosphereVillage::GetInterfaceType() const -- the component's interface type: 244 (0xF4)
+004dce6f	- // Leaf: ?GetInterfaceType@CTCSoundAtmosphereVillage@@UBE?AW4ETCInterfaceType@@XZ
+004dce6f	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCE6F, 6 bytes (`mov eax,F4h; ret`).
+004dce6f	- // Identity (sweep3 GetInterfaceType family; was "CTCSoundAtmosphereVillage::vfunc_21"): slot 21 of the CTCSoundAtmosphereVillage vtable 0x0124111C, directly before
+004dce6f	- //   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+004dce6f	- //   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+004dce6f	- //   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). CTCSoundAtmosphereVillage is not in the Ego_r/FableWin name sets (a class without a PDB symbol here), so the name rests on the slot and the body alone.
+004dce6f	- // The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+004dce6f	- enum ETCInterfaceType { };
+004dce6f	+ // CTCSoundAtmosphere::GetInterfaceType() const -- the component's interface type, 244
+004dce6f	+ // Leaf: ?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ
+004dce6f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCE6F, 6 bytes, thiscall; slot 21 of the class tables of CTCSoundAtmosphere 0x01271DFC and CTCSoundAtmosphereVillage 0x0124111C.
+004dce6f	+ // Name: Ego_r.pdb and FableWin.pdb. Was named after CTCSoundAtmosphereVillage, which has no function of this name in the PDBs.
+004dce6f	- class CTCSoundAtmosphereVillage {
+004dce6f	+ class CTCSoundAtmosphere : public CTCBase {
+004dce6f	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004dce6f	- ETCInterfaceType CTCSoundAtmosphereVillage::GetInterfaceType() const
+004dce6f	+ ETCInterfaceType CTCSoundAtmosphere::GetInterfaceType() const
+004dce6f	-     return (ETCInterfaceType)0xF4;
+004dce6f	+     return TCI_SOUND_ATMOSPHERE;
+004dda7f	- // CTCTargetingAI::GetInterfaceType() const -- the component's interface type: 8 (0x8)
+004dda7f	- // Leaf: ?GetInterfaceType@CTCTargetingAI@@UBE?AW4ETCInterfaceType@@XZ
+004dda7f	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DDA7F, 4 bytes (`push 08h; pop eax; ret`).
+004dda7f	- // Identity (sweep3 GetInterfaceType family; was "CTCTargetingAI::vfunc_21"): slot 21 of the CTCTargetingAI vtable 0x012411FC, directly before
+004dda7f	- //   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+004dda7f	- //   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+004dda7f	- //   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). CTCTargetingAI is not in the Ego_r/FableWin name sets (a class without a PDB symbol here), so the name rests on the slot and the body alone.
+004dda7f	- // The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+004dda7f	- #pragma optimize("s", on)                                    // the TU is size-optimised (push/pop for the constant), as landed
+004dda7f	- enum ETCInterfaceType { };
+004dda7f	+ // CTCTargetingBase::GetInterfaceType() const -- the component's interface type, 8
+004dda7f	+ // Leaf: ?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ
+004dda7f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DDA7F, 4 bytes, thiscall; slot 21 of the class tables of CTCTargetingBase 0x01271E74, CTCTargetingAI 0x012411FC, CTCTargetingSpirit 0x012419A4 and CTCTargetingPlayer 0x0124280C.
+004dda7f	+ // Name: Ego_r.pdb and FableWin.pdb.
+004dda7f	+ //   None of the three derived classes has a function of this name in the PDBs. Was named after CTCTargetingAI.
+004dda7f	+ #pragma optimize("s", on)   // a size-optimised unit (`push`/`pop` for the constant)
+004dda7f	- class CTCTargetingAI {
+004dda7f	- ETCInterfaceType CTCTargetingAI::GetInterfaceType() const
+004dda7f	+ ETCInterfaceType CTCTargetingBase::GetInterfaceType() const
+004dda7f	-     return (ETCInterfaceType)0x8;
+004dda7f	+     return TCI_TARGETING;
+004debff	- // CTCTargetingBase::GetPBestCreatureForInteractionTypeWithinRangeLimit(long a0, long a1, long a2) -- constant 0
+004debff	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DEBFF, length 5 bytes (no padding: slot 32 follows at 0x004DEC04).
+004debff	- // Vtable 0x012419A4 (CTCTargetingSpirit, rtti-vtables.tsv) slot 31, shared by the vtables at 0x01242834 and 0x01271E9C.
+004debff	- // Part of the six-body catalogue row 004debf7 (skipped ledger, chunk 903).
+004debff	- // Shape: `xor eax,eax ; ret 0Ch`.
+004debff	- struct CTCTargetingSpirit_Calls {              // vtable 0x012419A4
+004debff	-     long GetPBestCreatureForInteractionTypeWithinRangeLimit(long a0, long a1, long a2);
+004debff	+ // CTCTargetingBase::GetPBestCreatureForInteractionTypeWithinRangeLimit(ECreatureInteractionType, float, float) const -- none
+004debff	+ // Leaf: ?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z
+004debff	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DEBFF, 5 bytes, thiscall; slot 31 of the class tables of CTCTargetingBase 0x01271E74, CTCTargetingSpirit 0x012419A4 and CTCTargetingPlayer 0x0124280C.
+004debff	+ // Name: Ego_r.pdb and FableWin.pdb.
+004debff	- long CTCTargetingSpirit_Calls::GetPBestCreatureForInteractionTypeWithinRangeLimit(long a0, long a1, long a2)
+004debff	+ CThingCreatureBase* CTCTargetingBase::GetPBestCreatureForInteractionTypeWithinRangeLimit(ECreatureInteractionType, float, float) const
+0052e830	- struct C0052e830 { int x; void ProcessEvent(int p0); };
+0052e830	- void C0052e830::ProcessEvent(int p0){ }
+0052e830	+ // NUISystem::CComponent::ProcessEvent(EEvent) -- does nothing
+0052e830	+ // Leaf: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z
+0052e830	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0052E830, 3 bytes, thiscall; slot 1 of the CObserver part of 17 class tables, CComponent's 0x01246064 among them.
+0052e830	+ // Name: Ego_r.pdb and FableWin.pdb. Was a method of a class named after the address.
+0052e830	+ void NUISystem::CComponent::ProcessEvent(NUISystem::EEvent)
+0053d150	+ // Leaf: ?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0053d150	- // Name: Ego_r.pdb ?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z.
+0053d150	- #ifndef _MSC_VER
+0053d150	- #define __forceinline inline
+0053d150	- #endif
+0053d150	- // CUIDef is a CIVCountedPointee: vtable at +0 (slot 1 = delete-self), reference count at +4 held in a
+0053d150	- // second (non-polymorphic) base, so the release is `add eax,4 ; dec [eax]` on that subobject.
+0053d150	- // Retail CUIDef::PCStyle sits at +0x221 (donor PDB +0x255; see landed 0x0053D3B0 / 0x0053DDD0).
+0053d150	- struct CIVRefCount { long RefCount; void DecRef() { --RefCount; } long GetRefCount() const { return RefCount; } };
+0053d150	- struct CIVDeletable { virtual void Slot0() = 0; virtual void DeleteSelf() = 0; };
+0053d150	- struct CUIDef : CIVDeletable, CIVRefCount {
+0053d150	-  unsigned char DefinitionData[0x221 - 8]; bool PCStyle;
+0053d150	-  void Release() { DecRef(); if (GetRefCount() == 0) DeleteSelf(); }
+0053d150	+ // Name: Ego_r.pdb and FableWin.pdb ?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z.
+0053d150	+ template <class T> class CCountedPointer;
+0053d150	+ namespace NUISystem { class CAction; class CActionParam; class CComponent; enum EEvent; }
+0053d150	+ // CMenuEntry (vtable 0x0124662C).
+0053d150	+ class CMenuEntry : public CClickable {
+0053d150	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0053d150	- // CDefPointer<CUIDef> returned by value (hidden pointer) from CComponent::LoadAndReturnDef.
+0053d150	- struct CUIDefPointer {
+0053d150	-  CUIDef* Object;
+0053d150	-  FABLE_FORCEINLINE ~CUIDefPointer() { if (Object) { Object->Release(); Object = 0; } }
+0053d150	-  CUIDef* operator->() const { return Object; }
+0053d150	- enum EEvent { EVENT_DUMMY = 0 };
+0053d150	- // Local models: rebuild/include/engine/CObserver.h / CHoverable.h are flattened PODs (`void* __vftable`)
+0053d150	- // that cannot carry the virtual dispatch these bodies make, and CComponent is quarantined.
+0053d150	- struct CComponentPointer { CComponent* Data; void* Info; };   // CCountedPointer<NUISystem::CComponent>
+0053d150	- class CComponent { public:
+0053d150	- // CObserver: secondary base at +4 (vtable 0x01249530 for CFrontEndButton): slot 1 ProcessEvent,
+0053d150	- // slot 3 ObserveEvent, slot 4 IgnoreEvent; EventsToObserve set + PreventObservation.
+0053d150	- class CObserver { public:
+0053d150	-  unsigned char ObserverData[0x10];   // retail CObserver is 0x14 bytes (CClickable's third vptr sits at +0x18)
+0053d150	- class CChangingStateComponent : public CComponent, public CObserver { public:
+0053d150	-  void Initialise();                   // 0x0052C730
+0053d150	-  void AddChildDynamically(CComponentPointer&);   // 0x0052CAB0
+0053d150	- class CClickable : public CChangingStateComponent { public:
+0053d150	-  void Initialise();                   // 0x0055AC90
+0053d150	- // CRedefinerList (a CList; GetType() == 8): CList's own slots continue the vtable from 142.
+0053d150	- class CRedefinerList : public CComponent { public:
+0053d150	- // CMenuEntry (vtable 0x0124662C). Retail offsets.
+0053d150	- class CMenuEntry : public CClickable { public:
+0053d150	-  unsigned char _pad18[0x30 - 0x18];
+0053d150	-  float CurrentTime;                   // +0x30
+0053d150	-  unsigned char _pad34[0xc8 - 0x34];
+0053d150	-  CComponent* Parent;                  // +0xc8
+0053d150	-  unsigned char _padcc[0x160 - 0xcc];
+0053d150	-  bool WasHovered;                     // +0x160 CHoverable::WasHovered
+0053d150	-  unsigned char _pad161[0x17c - 0x161];
+0053d150	-  CActionList* PActionsOnLeftUnclicked; // +0x17c
+0053d150	-  unsigned char _pad180[0x188 - 0x180];
+0053d150	-  CActionList* PActionsOnRightClicked;  // +0x188
+0053d150	-  unsigned char _pad18c[0x194 - 0x18c];
+0053d150	-  float LastEventTime;                 // +0x194
+0053d150	-  void AddChild(CComponentPointer&);
+0053d150	-  void AddChildDynamically(CComponentPointer&);
+0053d150	-  void Initialise();
+0053d150	-  void OnHovered();
+0053d150	-  void OnUnhovered();
+0053d150	-  void OnLeftUnclicked();
+0053d150	-  void OnRightClicked();
+0053d150	-  void OnObserverRemove();
+0053d150	- void CMenuEntry::AddChild(CComponentPointer& child)
+0053d150	+ void CMenuEntry::AddChild(CCountedPointer<NUISystem::CComponent> & child)
+0053d170	+ // Leaf: ?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0053d170	- // Name: Ego_r.pdb ?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z.
+0053d170	- #ifndef _MSC_VER
+0053d170	- #define __forceinline inline
+0053d170	- #endif
+0053d170	- // CUIDef is a CIVCountedPointee: vtable at +0 (slot 1 = delete-self), reference count at +4 held in a
+0053d170	- // second (non-polymorphic) base, so the release is `add eax,4 ; dec [eax]` on that subobject.
+0053d170	- // Retail CUIDef::PCStyle sits at +0x221 (donor PDB +0x255; see landed 0x0053D3B0 / 0x0053DDD0).
+0053d170	- struct CIVRefCount { long RefCount; void DecRef() { --RefCount; } long GetRefCount() const { return RefCount; } };
+0053d170	- struct CIVDeletable { virtual void Slot0() = 0; virtual void DeleteSelf() = 0; };
+0053d170	- struct CUIDef : CIVDeletable, CIVRefCount {
+0053d170	-  unsigned char DefinitionData[0x221 - 8]; bool PCStyle;
+0053d170	-  void Release() { DecRef(); if (GetRefCount() == 0) DeleteSelf(); }
+0053d170	+ // Name: Ego_r.pdb and FableWin.pdb ?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z.
+0053d170	+ template <class T> class CCountedPointer;
+0053d170	+ namespace NUISystem { class CAction; class CActionParam; class CComponent; enum EEvent; }
+0053d170	+ // CMenuEntry (vtable 0x0124662C).
+0053d170	+ class CMenuEntry : public CClickable {
+0053d170	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0053d170	- // CDefPointer<CUIDef> returned by value (hidden pointer) from CComponent::LoadAndReturnDef.
+0053d170	- struct CUIDefPointer {
+0053d170	-  CUIDef* Object;
+0053d170	-  FABLE_FORCEINLINE ~CUIDefPointer() { if (Object) { Object->Release(); Object = 0; } }
+0053d170	-  CUIDef* operator->() const { return Object; }
+0053d170	- enum EEvent { EVENT_DUMMY = 0 };
+0053d170	- // Local models: rebuild/include/engine/CObserver.h / CHoverable.h are flattened PODs (`void* __vftable`)
+0053d170	- // that cannot carry the virtual dispatch these bodies make, and CComponent is quarantined.
+0053d170	- struct CComponentPointer { CComponent* Data; void* Info; };   // CCountedPointer<NUISystem::CComponent>
+0053d170	- class CComponent { public:
+0053d170	- // CObserver: secondary base at +4 (vtable 0x01249530 for CFrontEndButton): slot 1 ProcessEvent,
+0053d170	- // slot 3 ObserveEvent, slot 4 IgnoreEvent; EventsToObserve set + PreventObservation.
+0053d170	- class CObserver { public:
+0053d170	-  unsigned char ObserverData[0x10];   // retail CObserver is 0x14 bytes (CClickable's third vptr sits at +0x18)
+0053d170	- class CChangingStateComponent : public CComponent, public CObserver { public:
+0053d170	-  void Initialise();                   // 0x0052C730
+0053d170	-  void AddChildDynamically(CComponentPointer&);   // 0x0052CAB0
+0053d170	- class CClickable : public CChangingStateComponent { public:
+0053d170	-  void Initialise();                   // 0x0055AC90
+0053d170	- // CRedefinerList (a CList; GetType() == 8): CList's own slots continue the vtable from 142.
+0053d170	- class CRedefinerList : public CComponent { public:
+0053d170	- // CMenuEntry (vtable 0x0124662C). Retail offsets.
+0053d170	- class CMenuEntry : public CClickable { public:
+0053d170	-  unsigned char _pad18[0x30 - 0x18];
+0053d170	-  float CurrentTime;                   // +0x30
+0053d170	-  unsigned char _pad34[0xc8 - 0x34];
+0053d170	-  CComponent* Parent;                  // +0xc8
+0053d170	-  unsigned char _padcc[0x160 - 0xcc];
+0053d170	-  bool WasHovered;                     // +0x160 CHoverable::WasHovered
+0053d170	-  unsigned char _pad161[0x17c - 0x161];
+0053d170	-  CActionList* PActionsOnLeftUnclicked; // +0x17c
+0053d170	-  unsigned char _pad180[0x188 - 0x180];
+0053d170	-  CActionList* PActionsOnRightClicked;  // +0x188
+0053d170	-  unsigned char _pad18c[0x194 - 0x18c];
+0053d170	-  float LastEventTime;                 // +0x194
+0053d170	-  void AddChild(CComponentPointer&);
+0053d170	-  void AddChildDynamically(CComponentPointer&);
+0053d170	-  void Initialise();
+0053d170	-  void OnHovered();
+0053d170	-  void OnUnhovered();
+0053d170	-  void OnLeftUnclicked();
+0053d170	-  void OnRightClicked();
+0053d170	-  void OnObserverRemove();
+0053d170	- void CMenuEntry::AddChildDynamically(CComponentPointer& child)
+0053d170	+ void CMenuEntry::AddChildDynamically(CCountedPointer<NUISystem::CComponent> & child)
+00540e10	- // Empty member hook. __fastcall this=ecx.
+00540e10	- struct CDynamicList { void ProcessEvent(int a0); };
+00540e10	- void CDynamicList::ProcessEvent(int a0) {}
+00540e10	+ // NUISystem::CDynamicList::ProcessEvent(EEvent) -- does nothing
+00540e10	+ // Leaf: ?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z
+00540e10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00540E10, 3 bytes, thiscall; slot 1 of the CObserver part's class table 0x01246E20.
+00540e10	+ // Name: Ego_r.pdb and FableWin.pdb.
+00540e10	+ template <class T> class CCountedPointer;
+00540e10	+ namespace NUISystem { class CComponent; enum EEvent; }
+00540e10	+ class CDynamicList : public NUISystem::CChangingStateComponent {
+00540e10	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00540e10	+ void CDynamicList::ProcessEvent(NUISystem::EEvent)
+00540e10	+ {}
+00543a80	- // CClass_00543a80::vfunc_92() -- sets the byte flag at +0x16c
+00543a80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00543A80, oracle length 8 bytes.
+00543a80	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00543a80	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00543a80	- //
+00543a80	- // Retail bytes:  mov byte ptr [ecx+0x16c],1 ; ret
+00543a80	- // Virtual setter: writes 1 into the one-byte member at +0x16c and returns. The class comes
+00543a80	- // from the vtable-slot label of this address; the flag's name is descriptive. One of 9 bodies.
+00543a80	- struct CClass_00543a80 {
+00543a80	-     unsigned char _pad[0x168];
+00543a80	-     bool m_flag;                           // +0x16c
+00543a80	+ // NUISystem::CIconText::MakeUnavailable() -- the text is not available any more
+00543a80	+ // Leaf: ?MakeUnavailable@CIconText@NUISystem@@UAEXXZ
+00543a80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00543A80, 8 bytes, thiscall; slot 92 of the class table 0x012470CC.
+00543a80	+ // Name: Ego_r.pdb and FableWin.pdb.
+00543a80	- void CClass_00543a80::vfunc_92()
+00543a80	+ void NUISystem::CIconText::MakeUnavailable()
+00543a80	-     m_flag = true;
+00543a80	+     Unavailable = true;
+0054e4f0	+ // Leaf: ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0054e4f0	- // Local model after the landed CFrontEndScreen rows 0x0054E4B0 / 0x0054E3D0: CComponent = CUIInterface (+0) + CObserver
+0054e4f0	- // (+4, 0x14 bytes) + CActionParam (+0x18); retail Time +0x30, m_fLastInputTime +0x15c, PLeftClickAction +0x160.
+0054e4f0	- // (rebuild/include/engine/CFrontEndScreen.h is the donor PDB layout, 0x30 larger.)
+0054e4f0	- enum EEvent { EVENT_DUMMY = 0 };
+0054e4f0	- class CUIInterface { public: virtual ~CUIInterface(); };
+0054e4f0	- class CObserver {
+0054e4f0	-  unsigned char _body[0x10];
+0054e4f0	- class CActionParam { public: virtual ~CActionParam(); };
+0054e4f0	- class CComponent : public CUIInterface, public CObserver, public CActionParam {
+0054e4f0	-  unsigned char _body1c[0x30 - 0x1c];
+0054e4f0	-  float Time;                                  // +0x30
+0054e4f0	-  unsigned char _body34[0x15c - 0x34];
+0054e4f0	- class CChangingStateComponent : public CComponent { };
+0054e4f0	- class CFrontEndManager {
+0054e4f0	-  static CFrontEndManager* __fastcall GetInstance();   // 0x00595582
+0054e4f0	-  void GotoPreviousScreen(bool);               // 0x00597BF2
+0054e4f0	- class CManager {
+0054e4f0	-  static CManager* __fastcall GetInstance();   // 0x0041E5F2
+0054e4f0	- class CIME {
+0054e4f0	-  static CIME* __fastcall GetInstance();       // 0x00404A80 (returns the static 0x013B7CD8)
+0054e4f0	-  bool IsIMEActive();                          // 0x00404C50
+0054e4f0	+ // Layout: PLeftClickAction +0x160, m_fLastInputTime +0x15C (0x30 below their PDB offsets, as in the landed rows 0x0054E4B0 / 0x0054E3D0).
+0054e4f0	+ template <class T> class CCountedPointer;
+0054e4f0	+ namespace NUISystem { class CAction; class CComponent; enum EEvent; }
+0054e4f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0054e4f0	-  void ProcessEvent(EEvent);
+0054e4f0	- void CFrontEndScreen::AddActionOnLeftClicked(CCountedPointer<CAction>& action)
+0054e4f0	+ void CFrontEndScreen::AddActionOnLeftClicked(CCountedPointer<NUISystem::CAction> & action)
+0054e4f0	+ // The inline functions of the pointer are templates: VC7.1 compiles their unused copies with the setting at the end of the file, and
+0054e4f0	+ // Fable.exe has them size-optimised (ReleaseData 0x00429160, ShareData 0x0053CEAE).
+0054e4f0	+ #pragma optimize("s", on)
+00550be0	- // NUISystem::CMesh::SetOrientation(CRightHandedSet& orientation) -- store the mesh's orientation frame
+00550be0	- // Leaf: SetOrientation
+00550be0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00550be0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00550BE0, 47 bytes (`ret 4`), no callees.
+00550be0	- // Label: CMesh vtable 0x01249F9C slot 148 (rtti-vtables.tsv); Ego_r.pdb names
+00550be0	- // ?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z (a non-const reference).
+00550be0	- // Layout: Ego_r.pdb CMesh Orientation (CRightHandedSet, 24 bytes) at PDB +0x1a4; NUISystem::CSprite-family own
+00550be0	- // members sit 0x30 below their PDB offsets in retail, so Orientation +0x174, RotationAxis +0x18c,
+00550be0	- // RotationSpeed +0x198 (the same offsets slot 1, 0x00550070, reads).
+00550be0	- // Shape: `add ecx,174h` then a six-dword memberwise copy through edx (the address of the member formed once).
+00550be0	+ // NUISystem::CMesh::SetOrientation(CRightHandedSet&) -- store the mesh's orientation frame
+00550be0	+ // Leaf: ?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z
+00550be0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00550BE0, 47 bytes, thiscall; slot 148 of the class table 0x01249F9C.
+00550be0	+ // Name: Ego_r.pdb and FableWin.pdb. No callees.
+00550be0	+ // Shape: `add ecx,174h`, then six dwords copied one member at a time through edx (the address of the member is formed once).
+00550be0	- class CRightHandedSet { public:
+00550be0	-     C3DVector Up;
+00550be0	-     C3DVector Forward;
+00550be0	- class CMesh { public:
+00550be0	-     unsigned char _pad00[0x174];
+00550be0	-     CRightHandedSet Orientation;            // +0x174
+00550be0	-     C3DVector RotationAxis;                 // +0x18c
+00550be0	-     float RotationSpeed;                    // +0x198
+00550be0	-     void SetOrientation(CRightHandedSet& orientation);
+00550be0	- void CMesh::SetOrientation(CRightHandedSet& orientation)
+00550be0	+ void NUISystem::CMesh::SetOrientation(CRightHandedSet& orientation)
+0055a5b0	- // NUISystem::CScrollBar::OnHovered() -- the clickable hover handling, then turn the front end's mouse cursor into the hand
+0055a5b0	- // Leaf: OnHovered
+0055a5b0	+ // NUISystem::CDraggable::OnHovered() -- the clickable hover handling, then turn the front end's mouse cursor into the hand
+0055a5b0	+ // Leaf: ?OnHovered@CDraggable@NUISystem@@MAEXXZ
+0055a5b0	- // Callees: NUISystem::NUISystem::CClickable::OnHovered @ 0x0055AEB0 (CClickable vtable 0x0124BD2C slot 143; it runs the hoverable
+0055a5b0	+ // Callees: NUISystem::CClickable::OnHovered @ 0x0055AEB0 (CClickable vtable 0x0124BD2C slot 143; it runs the hoverable
+0055a5b0	- // Label: CScrollBar vtable 0x0124B7E4 slot 143, overriding NUISystem::CClickable::OnHovered (Ego_r.pdb ?OnHovered@CClickable@NUISystem@@MAEXXZ;
+0055a5b0	- // this retail override has no Ego_r symbol). Its slot-144 twin OnUnhovered (0x0055A740) turns the cursor back to the pointer.
+0055a5b0	+ // Slot 143 of the class tables of CDraggable 0x0124BA94 and CScrollBar 0x0124B7E4, overriding NUISystem::CClickable::OnHovered. Name: Ego_r.pdb
+0055a5b0	+ // and FableWin.pdb; neither has an OnHovered of CScrollBar, under which this row stood. Its slot-144 twin OnUnhovered (0x0055A740) turns the cursor back to the pointer.
+0055a5b0	- class CClickable {
+0055a5b0	- class CScrollBar : public CClickable {
+0055a5b0	-     void OnHovered();
+0055a5b0	- void CScrollBar::OnHovered()
+0055a5b0	+ void CDraggable::OnHovered()
+005e9aa0	- struct C005e9aa0 { char pad[0x29]; unsigned char f; void EndRound(); };
+005e9aa0	- void C005e9aa0::EndRound(){ this->f = 0u; }
+005e9aa0	+ // CTCTavernGame::EndRound() -- the round is over: the game is not in session any more
+005e9aa0	+ // Leaf: ?EndRound@CTCTavernGame@@UAEXXZ
+005e9aa0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005E9AA0, 5 bytes, thiscall; slot 33 of the class table 0x012560BC.
+005e9aa0	+ // Name: Ego_r.pdb and FableWin.pdb. Was a method of a class named after the address.
+005e9aa0	+ void CTCTavernGame::EndRound()
+005e9aa0	+     GameInSession = false;
+00641480	- // CTCLight::ApplyDefActiveState() -- once a light def is attached and the component is not yet initialised, switch the light on or off from the def's default-active byte (+0x40) through SetActive
+00641480	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00641480, length 25 bytes.
+00641480	- // Leaf: ApplyDefActiveState
+00641480	- // Callees: CTCLight::SetActive(bool) @ 0x006412B0 (the byte widened with `movzx` and pushed).
+00641480	- // Vtable: slot 6 of CTCLight's primary vtable (0x0125A194); the slot's real name is not recorded (catalog "vfunc_6"),
+00641480	- // so the method is named from what it does. Layout (local model, no engine header): PLightDef +0x18 (the def pointer),
+00641480	- // Initialised +0x28 (PDB offsets; nothing before the first retail vector moves).
+00641480	- // Shape: two early-outs then the call; retail keeps `call ; ret` for the last call.
+00641480	- class CLightDef { public:
+00641480	-     unsigned char _pad_0x00[0x40];
+00641480	-     bool          m_bStartActive;                  // +0x40
+00641480	+ // CTCLight::OnInitialActivate() -- with a light def attached and not initialised yet, switch the light on or off as the def's StartActive says
+00641480	+ // Leaf: ?OnInitialActivate@CTCLight@@UAEXXZ
+00641480	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00641480, 25 bytes, thiscall; slot 6 of the class table 0x0125A194.
+00641480	+ // Name: Ego_r.pdb and FableWin.pdb. Was "ApplyDefActiveState".
+00641480	+ // Callee: CTCLight::SetActive(bool) 0x006412B0 (the byte is widened with `movzx` and pushed).
+00641480	+ // Shape: two early ways out, then the call; the last call stays `call ; ret`.
+00641480	- class CTCLight { public:
+00641480	-     unsigned char    _pad_0x00[0x18];
+00641480	-     const CLightDef* PLightDef;                    // +0x18
+00641480	-     unsigned char    _pad_0x1c[0x28 - 0x1c];
+00641480	-     bool             Initialised;                  // +0x28
+00641480	-     void SetActive(bool active);                   // 0x006412B0
+00641480	-     void ApplyDefActiveState();
+00641480	+ void CTCLight::OnInitialActivate()
+00641480	+     if (!PLightDef.IsNull() && !Initialised)
+00641480	+         SetActive(PLightDef->StartActive);
+00641480	- void CTCLight::ApplyDefActiveState()
+00641480	-     if (PLightDef && !Initialised)
+00641480	-         SetActive(PLightDef->m_bStartActive);
+006a0ef0	+ // Leaf: ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ
+006a0ef0	- class CCreatureAction_UnsheatheItemFromInventory { public:   // retail sizeof 0xb8
+006a0ef0	-     unsigned char _body[0xb8 - 4];
+006a0ef0	-     CCreatureAction_UnsheatheItemFromInventory(const CCreatureAction_UnsheatheItemFromInventory& other);   // 0x006A0E80
+006a0ef0	+ class CCreatureAction_UnsheatheItemFromInventoryWithHasteAction : public CCreatureAction_UnsheatheItemFromInventory {
+006a0ef0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006a0ef0	+     CCreatureActionBase* m_pHasteAction;    // +0xb8
+006a0ef0	- class CCreatureAction_UnsheatheItemFromInventoryWithHasteAction : public CCreatureAction_UnsheatheItemFromInventory { public:   // vtable 0x0125CDDC; sizeof 0xbc
+006a0ef0	-     CCreatureActionBase* m_pHasteAction;    // +0xb8
+006a0ef0	-     CCreatureAction_UnsheatheItemFromInventory* Clone();
+006a0ef0	- CCreatureAction_UnsheatheItemFromInventory* CCreatureAction_UnsheatheItemFromInventoryWithHasteAction::Clone()
+006a0ef0	+ CCreatureActionBase * CCreatureAction_UnsheatheItemFromInventoryWithHasteAction::Clone() const
+006af740	- // CTCPhysicsBase::UpdateOldPosition() -- once per world frame, copy Position into OldPosition, remember the frame and copy Moving into OldMoving
+006af740	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AF740, length 64 bytes (vtable 0x0125D2C4 = CTCPhysicsBase slot 96, also
+006af740	- // slot 96 of CTCPhysicsStandard 0x01265F84; rtti-vtables.tsv). The chunk label "CTCPhysicsStandard::UpdateOldRHSet" is
+006af740	- // propagated (that is slot 95, 0x00723930); this is its CTCPhysicsBase sibling for the position.
+006af740	- // Leaf: UpdateOldPosition
+006af740	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+006af740	- // Callees: CTCBase::GetWorld() @ 0x00686A70, CWorld::GetFrameNumber() @ 0x0049D870 (static: called with no this). Both names
+006af740	- // are descriptive: 0x00686A70 returns [0x013B8A1C]+0x24 without reading ecx, 0x0049D870 returns the global 0x013B89BC (the
+006af740	- // manifest labels CViewBase::GetDisplayEngine / GFGetPreMainMemoryUsed are propagated).
+006af740	- // Shape: as UpdateOldRHSet: static frame getter through the GetWorld() object expression, `cmp [esi+24h],eax ; je`, the
+006af740	- // 12-byte copy through `lea` bases (POD C3DVector), then the one-bit copy OldMoving = Moving (`mov dl,al ; shl dl,1 ; xor ;
+006af740	- // and dl,2 ; xor`).
+006af740	- // Layout: Ego_r.pdb CTCPhysicsBase (0x40: Position +0x0c, OldPosition +0x18, OldPositionLastFrameSet +0x24, Velocity +0x28,
+006af740	- // Radius +0x34, PhysicsDef +0x38, Moving / OldMoving bits 0 / 1 of +0x3c) and CTCPhysicsStandard (0x88: PPhysicsMeshInfo
+006af740	- // +0x40, OffsetVector3D +0x44, RHSet +0x50, OldRHSet +0x68, RHSetLastFrameSet +0x80, sixteen `bool : 1` flags in +0x84/+0x85).
+006af740	- // engine/CTCPhysicsBase.h / CTCPhysicsStandard.h are flattened PODs without virtuals (RHSet as opaque bytes), so the
+006af740	- // polymorphic hierarchy is modelled locally with the same offsets (as the landed constructor 0x00723FD0 does).
+006af740	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+006af740	- class CWorld { public:
+006af740	-     static long __fastcall GetFrame();              // 0x0049D870 (`mov eax,[0x013B89BC] ; ret`, no this)
+006af740	+ // CTCPhysicsBase::UpdateOldPos() -- once per world frame, copy Position into OldPosition, remember the frame and copy Moving into OldMoving
+006af740	+ // Leaf: ?UpdateOldPos@CTCPhysicsBase@@MAEXXZ
+006af740	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006AF740, 64 bytes, thiscall; slot 96 of six class tables, the class's own 0x0125D2C4 among them.
+006af740	+ // Name: Ego_r.pdb and FableWin.pdb. Was "UpdateOldPosition".
+006af740	+ // Callees: CTCBase::GetWorld() 0x00686A70 and the static CWorld::GetFrame() 0x0049D870, reached through the GetWorld() expression.
+006af740	+ // Shape: `cmp [esi+24h],eax ; je`, the 12-byte copy through `lea` bases, then the one-bit copy OldMoving = Moving
+006af740	+ //   (`mov dl,al ; shl dl,1 ; xor ; and dl,2 ; xor`).
+006af740	- class CTCBase
+006af740	-     CWorld& GetWorld() const;   // 0x00686A70
+006af740	- class CTCPhysicsBase : public CTCBase {
+006af740	-     void*     m_tcBase[2];                     // +0x04 CTCBase body
+006af740	-     C3DVector Position;                        // +0x0c
+006af740	-     C3DVector OldPosition;                     // +0x18
+006af740	-     long      OldPositionLastFrameSet;         // +0x24
+006af740	-     C3DVector Velocity;                        // +0x28
+006af740	-     float     Radius;                          // +0x34
+006af740	-     void*     PhysicsDef;                      // +0x38 CDefPointer<CPhysicsDef const>::Object
+006af740	-     bool Moving : 1;                           // +0x3c bit 0
+006af740	-     bool OldMoving : 1;                        // +0x3c bit 1
+006af740	- struct CTCPhysicsStandard : CTCPhysicsBase {   // 0x88 bytes
+006af740	-     void*           PPhysicsMeshInfo;          // +0x40
+006af740	-     C3DVector       OffsetVector3D;            // +0x44
+006af740	-     CRightHandedSet RHSet;                     // +0x50
+006af740	-     CRightHandedSet OldRHSet;                  // +0x68
+006af740	-     long            RHSetLastFrameSet;         // +0x80
+006af740	-     bool AlwaysFacingMovementDirection : 1;    // +0x84 bit 0
+006af740	-     bool AngledWithGround : 1;
+006af740	-     bool FeelsGravity : 1;                     // bit 2
+006af740	-     bool FeelsAirResistance : 1;
+006af740	-     bool OnGround : 1;
+006af740	-     bool OnMesh : 1;
+006af740	-     bool InteractsWithThings : 1;
+006af740	-     bool CollidesWithThings : 1;
+006af740	-     unsigned char m_flags85;                   // +0x85 CollidesWithThingsOneWay .. Impassable
+006af740	- void CTCPhysicsBase::UpdateOldPosition()
+006af740	+ void CTCPhysicsBase::UpdateOldPos()
+006b1070	- // Empty member hook. __fastcall this=ecx.
+006b1070	- class CTCPhysicsBase { public: void ResetRHSet(int rhSet); };
+006b1070	- void CTCPhysicsBase::ResetRHSet(int rhSet) {}
+006b1070	+ // CTCPhysicsBase::ResetRHSet(const CRightHandedSet&) -- does nothing
+006b1070	+ // Leaf: ?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z
+006b1070	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B1070, 3 bytes, thiscall; slot 32 of three class tables, the class's own 0x0125D2C4 among them.
+006b1070	+ // Name: FableWin.pdb; Ego_r.pdb has the class and the function too, its body folded with an equal one.
+006b1070	+ void CTCPhysicsBase::ResetRHSet(const CRightHandedSet&)
+006b1080	- // Empty member hook. __fastcall this=ecx.
+006b1080	- class CTCPhysicsBase { public: void SetPositionToNavigateTo(int pos); };
+006b1080	- void CTCPhysicsBase::SetPositionToNavigateTo(int pos) {}
+006b1080	+ // CTCPhysicsBase::SetPositionToNavigateTo(const C3DVector&) -- does nothing
+006b1080	+ // Leaf: ?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+006b1080	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B1080, 3 bytes, thiscall; slot 33 of five class tables, the class's own 0x0125D2C4 among them.
+006b1080	+ // Name: FableWin.pdb; Ego_r.pdb has the class and the function too, its body folded with an equal one.
+006b1080	+ void CTCPhysicsBase::SetPositionToNavigateTo(const C3DVector&)
+006b13c0	- // Empty member hook. __fastcall this=ecx.
+006b13c0	- class CTCPhysicsBase { public: void UpdateOldRHSet(); };
+006b13c0	- void CTCPhysicsBase::UpdateOldRHSet() {}
+006b13c0	+ // CTCPhysicsBase::UpdateOldRHSet() -- does nothing
+006b13c0	+ // Leaf: ?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ
+006b13c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B13C0, 1 bytes, thiscall; slot 95 of three class tables, the class's own 0x0125D2C4 among them.
+006b13c0	+ // Name: FableWin.pdb; Ego_r.pdb has the class and the function too, its body folded with an equal one.
+006b13c0	+ void CTCPhysicsBase::UpdateOldRHSet()
+006e2cb0	- // CTCTalk::Persist(CPersistContext* context, bool flag) -- when the flag is set, persists IsPureAISpeaker (default true) and DialogueVoice
+006e2cb0	+ // Leaf: ?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z
+006e2cb0	+ // CTCTalk::OnSerialise(CPersistContext& context, bool flag) -- when the flag is set, persists IsPureAISpeaker (default true) and DialogueVoice
+006e2cb0	- // the TC persist hook (catalogued as "CTCTalk::vfunc_1"; named after the CTCChest/CTCHeroRememberCrimes slot-1 hooks).
+006e2cb0	+ // CTCBase's OnSerialise slot. Name: Ego_r.pdb and FableWin.pdb.
+006e2cb0	- // CPersistContext::Transfer<CCharString>(name, CCharString*) @ 0x00411010.
+006e2cb0	+ // CPersistContext::Transfer<CCharString>(name, value) @ 0x00411010.
+006e2cb0	+ class CPersistContext; enum ETCInterfaceType;
+006e2cb0	- class CTCTalk { public:
+006e2cb0	-     unsigned char _body[0x30];               // CTCBase rest + SpeechSample .. LastNarrator
+006e2cb0	+ class CTCTalk : public CTCBase {
+006e2cb0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006e2cb0	+     unsigned char _body[0x28];               // CTCBase rest + SpeechSample .. LastNarrator
+006e2cb0	- void CTCTalk::Persist(CPersistContext* context, bool flag)
+006e2cb0	+ void CTCTalk::OnSerialise(CPersistContext & context, bool flag)
+006e2cb0	-         context->Transfer("IsPureAISpeaker", IsPureAISpeaker, true);
+006e2cb0	-         context->Transfer("DialogueVoice", DialogueVoice);
+006e2cb0	+         context.Transfer("IsPureAISpeaker", IsPureAISpeaker, true);
+006e2cb0	+         context.Transfer("DialogueVoice", DialogueVoice);
+007720c0	- // Clear the member at this+0x24. __fastcall this=ecx.
+007720c0	- #pragma pack(push,1)
+007720c0	- class CTCShop { public:
+007720c0	-     char pad_0[0x24];
+007720c0	-     char field;
+007720c0	-     void Clear();
+007720c0	- #pragma pack(pop)
+007720c0	- void CTCShop::Clear() { this->field = 0; }
+007720c0	+ // CTCShop::OnCreate() -- no shopkeeper is available yet
+007720c0	+ // Leaf: ?OnCreate@CTCShop@@UAEXXZ
+007720c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007720C0, 5 bytes, thiscall; slot 4 of the class table 0x0126A94C.
+007720c0	+ // Name: Ego_r.pdb and FableWin.pdb. Was "Clear".
+007720c0	+ void CTCShop::OnCreate()
+007720c0	+     ShopKeeperAvailable = false;
+0077b2d0	- // Empty member hook. __fastcall this=ecx.
+0077b2d0	- struct CTCGraphicAppearanceAnimatedMesh { void OnCreate(); };
+0077b2d0	- void CTCGraphicAppearanceAnimatedMesh::OnCreate() {}
+0077b2d0	+ // NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::OnCreate() -- does nothing
+0077b2d0	+ // Leaf: ?OnCreate@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+0077b2d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0077B2D0, 1 bytes, thiscall; slot 4 of the class table 0x0126ACDC.
+0077b2d0	+ // Name: Ego_r.pdb and FableWin.pdb.
+0077b2d0	+ class CCharString; enum ETCInterfaceType;
+0077b2d0	+ namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CMeshInfo; class CTCGraphicAppearance; }
+0077b2d0	+ class CTCGraphicAppearanceAnimatedMesh : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+0077b2d0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0077b2d0	+ void CTCGraphicAppearanceAnimatedMesh::OnCreate()
+0077c480	- // Empty member hook. __fastcall this=ecx.
+0077c480	- struct CTCGraphicAppearanceSprite { void OnCreate(); };
+0077c480	- void CTCGraphicAppearanceSprite::OnCreate() {}
+0077c480	+ // NGraphicAppearance::CTCGraphicAppearanceSprite::OnCreate() -- does nothing
+0077c480	+ // Leaf: ?OnCreate@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
+0077c480	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0077C480, 1 bytes, thiscall; slot 4 of the class table 0x0126AE94.
+0077c480	+ // Name: Ego_r.pdb and FableWin.pdb.
+0077c480	+ class CCharString; enum ETCInterfaceType;
+0077c480	+ namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CMeshInfo; class CTCGraphicAppearance; }
+0077c480	+ class CTCGraphicAppearanceSprite : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+0077c480	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0077c480	+ void CTCGraphicAppearanceSprite::OnCreate()
+007b6a80	- // CTCCrateStack::vfunc_6() -- initial activation: unless the game subsystem says otherwise, take the crate def index from the owning village's def; a stack with no village or no crate def kills its thing
+007b6a80	+ // Leaf: ?OnInitialActivate@CTCCrateStack@@UAEXXZ
+007b6a80	+ // CTCCrateStack::OnInitialActivate() -- initial activation: unless the game subsystem says otherwise, take the crate def index from the owning village's def; a stack with no village or no crate def kills its thing
+007b6a80	- // Retail 0x007B6A80, 137 bytes (plain `ret`). Vtable 0x0126DA14 (CTCCrateStack) slot 6.
+007b6a80	+ // Retail 0x007B6A80, 137 bytes (plain `ret`). Vtable 0x0126DA14 (CTCCrateStack) slot 6. Name: Ego_r.pdb and FableWin.pdb.
+007b6a80	- class CTCBase { public:                                 // row-local view of the component base (Ego_r.pdb CTCBase: vptr, ParentThing)
+007b6a80	-     CThing*       ParentThing;                              // +0x04 (CTCBase)
+007b6a80	-     const CMainGameComponent& PeekComponent() const;   // 0x00686D60 Ego_r.pdb ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
+007b6a80	+ class CTCCrateStack : public CTCBase {
+007b6a80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007b6a80	+     unsigned char _pad0c[0x1c - 0x0c];                      // +0x0c FirstCrate, SecondCrate
+007b6a80	+     long          CrateDefIndex;                            // +0x1c
+007b6a80	- class CTCCrateStack : public CTCBase { public:
+007b6a80	-     unsigned char _pad08[0x1c - 0x08];                      // +0x08 CTCBase, FirstCrate, SecondCrate
+007b6a80	-     long          CrateDefIndex;                            // +0x1c
+007b6a80	-     void vfunc_6();
+007b6a80	- void CTCCrateStack::vfunc_6()
+007b6a80	+ void CTCCrateStack::OnInitialActivate()
+007bdcfc	- // CTCShotDefinitionMultiArrow::GetShotDamage() const -- the base shot damage scaled by the shooter's divine-wrath damage multiplier (interface 0x88) when the shooter is alive and has one
+007bdcfc	- // Leaf: GetShotDamage
+007bdcfc	+ // NThingShot::CTCShotDefinitionMultiArrow::GetShotDamage() const -- the base shot damage scaled by the shooter's divine-wrath damage multiplier (interface 0x88) when the shooter is alive and has one
+007bdcfc	+ // Leaf: ?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ
+007bdcfc	- // CTCShotDefinitionBase::GetShotDamage() @ 0x007BEE10 (manifest "CTCPhysicsBase::GetAirResistance" is propagated).
+007bdcfc	+ // NThingShot::CTCShotDefinitionBase::GetShotDamage() const @ 0x007BEE10. Names: Ego_r.pdb and FableWin.pdb.
+007bdcfc	-     void*                   __vftable;              // +0x00
+007bdcfc	-     float GetShotDamage() const;                    // 0x007BEE10
+007bdcfc	-     float GetShotDamage() const;
+007bdcfc	- float CTCShotDefinitionMultiArrow::GetShotDamage() const
+007bdcfc	+ float NThingShot::CTCShotDefinitionMultiArrow::GetShotDamage() const
+007bdcfc	+ // The map's LowerBound is an inline template function: VC7.1 compiles the copy in this object with the setting at the end of the file, and
+007bdcfc	+ // Fable.exe's 0x004365B0 has the project's setting.
+007bdcfc	+ #pragma optimize("", on)
+007bee10	- // NThingShot::CTCShotDefinitionThrow::GetShotDamage() -- the shot def's HitThingDamage scaled by the definition's DamageMultiplier
+007bee10	- // Leaf: ?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@
+007bee10	- // Renamed (fistp pass, 2026-10-24) from CTCPhysicsBase::GetAirResistance @ 00/7b/CTCPhysicsBase_GetAirResistance_007bee10.cpp: vtable slot 31 of NThingShot::CTCShotDefinitionThrow; sole caller 0x007BDD6B is CTCShotDefinitionMultiArrow::GetShotDamage (the derived override calling its base); Ego_r.pdb CTCShotDefinitionBase PShotDef +0x3C / DamageMultiplier +0x48 = retail +0x38 / +0x44 (the usual -4 shift) and CThingShotDef::HitThingDamage +0x58 = retail +0x54
+007bee10	- // (was: NThingShot::CTCShotDefinitionThrow::GetShotDamage() -- the float at +0x54 of the object at +0x38 times the scale at +0x44)
+007bee10	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007BEE10, oracle length 10 bytes.
+007bee10	- // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+007bee10	- //        13.10.4035 cl.exe); the batch README records the lane verdict.
+007bee10	- //
+007bee10	- // Retail bytes:  mov eax, dword ptr [ecx + 0x38] ; fld dword ptr [eax + 0x54] ; fmul dword ptr [ecx + 0x44] ; ret
+007bee10	- // Tiny-body shape `GetScaledTargetValue` synthesised from the instruction pattern (the class comes from the
+007bee10	- // manifest label when it is a plain class name, else the method is landed under a descriptive
+007bee10	- // placeholder); member names are descriptive.
+007bee10	- class CThingShotDef { public:
+007bee10	-     unsigned char _pad1[0x54];
+007bee10	-     float HitThingDamage;                         // +0x54
+007bee10	+ // NThingShot::CTCShotDefinitionBase::GetShotDamage() const -- the shot def's HitThingDamage times the damage multiplier
+007bee10	+ // Leaf: ?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ
+007bee10	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007BEE10, 10 bytes, thiscall; slot 31 of 13 class tables of the shot definitions.
+007bee10	+ // Name: Ego_r.pdb and FableWin.pdb. Was named after CTCShotDefinitionThrow, whose table 0x0123CDC4 holds the inherited function.
+007bee10	+ // Caller: 0x007BDCFC, CTCShotDefinitionMultiArrow::GetShotDamage, the override that calls its base (at 0x007BDD6B).
+007bee10	+ // Shape: `mov eax,[ecx+38h] ; fld [eax+54h] ; fmul [ecx+44h]`.
+007bee10	- struct CTCShotDefinitionThrow {
+007bee10	-     unsigned char _pad2[0x38];
+007bee10	-     CThingShotDef* PShotDef;                     // +0x38
+007bee10	-     unsigned char _pad3[0x8];
+007bee10	-     float DamageMultiplier;                          // +0x44
+007bee10	-     float GetShotDamage();
+007bee10	- float NThingShot::CTCShotDefinitionThrow::GetShotDamage()
+007bee10	+ float NThingShot::CTCShotDefinitionBase::GetShotDamage() const
+007c2ce0	- // Empty member hook. __fastcall this=ecx.
+007c2ce0	- struct CTCShotDefinitionBase { void InitMovement(); };
+007c2ce0	- void CTCShotDefinitionBase::InitMovement() {}
+007c2ce0	+ // NThingShot::CTCShotDefinitionBase::InitMovement() -- does nothing
+007c2ce0	+ // Leaf: ?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+007c2ce0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007C2CE0, 1 bytes, thiscall; slot 33 of the class's own table 0x0126E1A4 (the derived classes override it).
+007c2ce0	+ // Name: FableWin.pdb; Ego_r.pdb has the class and the function too, its body folded with an equal one.
+007c2ce0	+ void NThingShot::CTCShotDefinitionBase::InitMovement()
+0084c4e0	- // CCreatureAction_PlayAnimationWithLookTurning::Clone() -- new CCreatureAction_PlayAnimationWithLookTurning(*this) with the implicit copy constructor inlined
+0084c4e0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084C4E0, oracle length 47 bytes.
+0084c4e0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0084c4e0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0084c4e0	- //
+0084c4e0	- // Retail bytes:  push esi ; push edi ; push 0xb4 ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(const CCreatureAction_PlayAnimation&) ; pop edi ; mov dword ptr [esi],offset CCreatureAction_PlayAnimationWithLookTurning::`vftable' ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
+0084c4e0	- // Virtual clone of a class that adds no data to its base: the implicit copy constructor is
+0084c4e0	- // inlined as the base copy constructor @ 0x0084C340 plus this class's vtable store
+0084c4e0	- // (0x012740F4, named through rtti-vtables.tsv). sizeof = 0xb4. One of 196 bodies of this shape.
+0084c4e0	- class CCreatureAction_PlayAnimation { public:
+0084c4e0	-     unsigned char _body[0xb4 - 4];    // sizeof(CCreatureAction_PlayAnimation) = sizeof(CCreatureAction_PlayAnimationWithLookTurning) = 0xb4
+0084c4e0	-     CCreatureAction_PlayAnimation(const CCreatureAction_PlayAnimation& other);     // 0x0084C340
+0084c4e0	+ // CCreatureAction_PlayAnimationWithLookTurning::Clone() const -- a new action of this class, copied from this one
+0084c4e0	+ // Leaf: ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ
+0084c4e0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0084C4E0, 47 bytes, thiscall; slot 11 of the class table 0x012740F4.
+0084c4e0	+ // Name: Ego_r.pdb and FableWin.pdb.
+0084c4e0	+ // Callees: operator new 0x00BFEA1A (0xB4 bytes) and the copy constructor of CCreatureAction_PlayAnimation 0x0084C340; the implicit copy
+0084c4e0	+ //   constructor of this class is expanded (its table store follows). engine/CCreatureAction_PlayAnimationWithLookTurning.h declares that
+0084c4e0	+ //   constructor, so with it Clone would call it; the class stays in the row.
+0084c4e0	+ class CCreatureAction_PlayAnimationWithLookTurning : public CCreatureAction_PlayAnimation {
+0084c4e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0084c4e0	- class CCreatureAction_PlayAnimationWithLookTurning : public CCreatureAction_PlayAnimation { public:
+0084c4e0	-     CCreatureAction_PlayAnimation* Clone();
+0084c4e0	- CCreatureAction_PlayAnimation* CCreatureAction_PlayAnimationWithLookTurning::Clone()
+0084c4e0	+ CCreatureActionBase * CCreatureAction_PlayAnimationWithLookTurning::Clone() const

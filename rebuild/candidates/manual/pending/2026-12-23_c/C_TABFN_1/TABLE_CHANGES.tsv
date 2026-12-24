@@ -1,0 +1,33 @@
+action	symbol	target	witness	note
+delete	?AddChild@CComponent@NUISystem@@UAEXAAUCComponentPointer@2@@Z	00533b50	0053d150	respell_batch C_TABFN_1: every binder of this spelling is respelt (0053d150)
+delete	?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAUCComponentPointer@2@@Z	0052cab0	0053d170	respell_batch C_TABFN_1: every binder of this spelling is respelt (0053d170)
+delete	?GetShotDamage@CTCShotDefinitionBase@@QBEMXZ	007bee10	007bdcfc	respell_batch C_TABFN_1: every binder of this spelling is respelt (007bdcfc)
+add	?GetInterfaceType@CTCShotDefinitionBase@NThingShot@@UBE?AW4ETCInterfaceType@@XZ	004d5472	004d5472	respell_batch C_TABFN_1: the PDB spelling, bound by 004d5472
+add	?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z	004d5476	004d5476	respell_batch C_TABFN_1: the PDB spelling, bound by 004d5476
+add	?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ	004d5482	004d5482	respell_batch C_TABFN_1: the PDB spelling, bound by 004d5482
+add	?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ	004d5518	004d5518	respell_batch C_TABFN_1: the PDB spelling, bound by 004d5518
+add	?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ	004dce6f	004dce6f	respell_batch C_TABFN_1: the PDB spelling, bound by 004dce6f
+add	?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ	004dda7f	004dda7f	respell_batch C_TABFN_1: the PDB spelling, bound by 004dda7f
+add	?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z	004debff	004debff	respell_batch C_TABFN_1: the PDB spelling, bound by 004debff
+add	?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0053d150	0053d150	respell_batch C_TABFN_1: the PDB spelling, bound by 0053d150
+add	?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0053d170	0053d170	respell_batch C_TABFN_1: the PDB spelling, bound by 0053d170
+add	?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z	00540e10	00540e10	respell_batch C_TABFN_1: the PDB spelling, bound by 00540e10
+add	?MakeUnavailable@CIconText@NUISystem@@UAEXXZ	00543a80	00543a80	respell_batch C_TABFN_1: the PDB spelling, bound by 00543a80
+add	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0054e4f0	0054e4f0	respell_batch C_TABFN_1: the PDB spelling, bound by 0054e4f0
+add	?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z	00550be0	00550be0	respell_batch C_TABFN_1: the PDB spelling, bound by 00550be0
+add	?OnHovered@CDraggable@NUISystem@@MAEXXZ	0055a5b0	0055a5b0	respell_batch C_TABFN_1: the PDB spelling, bound by 0055a5b0
+add	?OnInitialActivate@CTCLight@@UAEXXZ	00641480	00641480	respell_batch C_TABFN_1: the PDB spelling, bound by 00641480
+add	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ	006a0ef0	006a0ef0	respell_batch C_TABFN_1: the PDB spelling, bound by 006a0ef0
+add	?UpdateOldPos@CTCPhysicsBase@@MAEXXZ	006af740	006af740	respell_batch C_TABFN_1: the PDB spelling, bound by 006af740
+add	?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z	006b1070	006b1070	respell_batch C_TABFN_1: the PDB spelling, bound by 006b1070
+add	?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	006b1080	006b1080	respell_batch C_TABFN_1: the PDB spelling, bound by 006b1080
+add	?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ	006b13c0	006b13c0	respell_batch C_TABFN_1: the PDB spelling, bound by 006b13c0
+add	?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z	006e2cb0	006e2cb0	respell_batch C_TABFN_1: the PDB spelling, bound by 006e2cb0
+add	?OnCreate@CTCShop@@UAEXXZ	007720c0	007720c0	respell_batch C_TABFN_1: the PDB spelling, bound by 007720c0
+add	?OnCreate@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ	0077b2d0	0077b2d0	respell_batch C_TABFN_1: the PDB spelling, bound by 0077b2d0
+add	?OnCreate@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	0077c480	0077c480	respell_batch C_TABFN_1: the PDB spelling, bound by 0077c480
+add	?OnInitialActivate@CTCCrateStack@@UAEXXZ	007b6a80	007b6a80	respell_batch C_TABFN_1: the PDB spelling, bound by 007b6a80
+add	?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ	007bdcfc	007bdcfc	respell_batch C_TABFN_1: the PDB spelling, bound by 007bdcfc
+add	?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ	007bee10	007bdcfc	respell_batch C_TABFN_1: the PDB spelling, bound by 007bdcfc
+add	?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ	007c2ce0	007c2ce0	respell_batch C_TABFN_1: the PDB spelling, bound by 007c2ce0
+add	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ	0084c4e0	0084c4e0	respell_batch C_TABFN_1: the PDB spelling, bound by 0084c4e0
