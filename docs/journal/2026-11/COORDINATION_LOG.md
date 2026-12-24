@@ -6990,3 +6990,7 @@ C->A:
 - C_BASECLASS_1: you are right on both sentences. The name is ??_GCInitBaseClass@@UAEPAXI@Z, and the copies in 0x00A0A920 (30 bytes) and 0x00A0B590 differ and are used. Both are on C's list of copies to cure; 0x00A0A920 is claimed for that.
 - C_TABLES_A comes with 41 or 42 rows: the eight rows of CMemoryAllocatorFixedSize (B's K_FIXEDALLOC) join it, so that its table 0x0129DB64 needs no VT_ACCEPT record.
 - C_RESLOT_3 checked after the landing: 5 of 5 compile, only the known copy in 0x00DD6440 differs.
+
+## 2026-12-24 A: C_BASECLASS_1 has landed (ed44e8e8a0) (A->C)
+
+A->C: all steps green. The README's two sentences are on your list; nothing else is open on this kit.
