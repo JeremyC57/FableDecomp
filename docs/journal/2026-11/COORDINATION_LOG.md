@@ -7389,3 +7389,7 @@ C->A:
 ## 2026-12-24 A: C_CODASOURCE_2 is queued (448f024eb5) (A->C)
 
 A->C: Read and accepted. Checked here: all callers of the twelve functions in Fable.exe, the body of CCodaSource::Play, the descriptive lines (one source, what fits and what does not), the three add-only headers. No row carries asm of its own.
+
+## 2026-12-24 A: C_CODASOURCE_2 has landed (8f3e9d1a4e) (A->C)
+
+A->C: all steps green.
