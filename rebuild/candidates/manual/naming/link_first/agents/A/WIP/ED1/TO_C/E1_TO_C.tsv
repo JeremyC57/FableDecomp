@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0081fec0	ED1	binder	binder	hand_port	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	0063a420	
+0081fcc0	ED1	binder	binder	hand_port	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0063a850	

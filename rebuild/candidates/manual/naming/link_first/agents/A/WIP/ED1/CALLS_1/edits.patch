@@ -551,36 +551,6 @@ index 1547be6f70..713b88d924 100644
      context.Transfer(*(float*)(&m_50));
  }
  // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@COpinionPersonalityDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.
-diff --git a/rebuild/src/compiled/00/45/CPersistContext_TransferCPhysicalPrimitiveInit_00458833.cpp b/rebuild/src/compiled/00/45/CPersistContext_TransferCPhysicalPrimitiveInit_00458833.cpp
-index 3ffa297474..65a9615545 100644
---- a/rebuild/src/compiled/00/45/CPersistContext_TransferCPhysicalPrimitiveInit_00458833.cpp
-+++ b/rebuild/src/compiled/00/45/CPersistContext_TransferCPhysicalPrimitiveInit_00458833.cpp
-@@ -24,7 +24,7 @@
- #pragma optimize("s", on)   // the def module is size-optimised
- 
- class CDataOutputStream;
--class CMemoryDataInputStream;
-+class CDataInputStream;
- 
- namespace NHitLocations { class CPhysicalPrimitiveBase; }
- struct SCountBlock;
-@@ -45,14 +45,14 @@ template <class T> struct CPersistTraits;
- template <> struct CPersistTraits<CPhysicalPrimitiveInit> {
-     CPhysicalPrimitiveInit DefaultVal;                                                   // +0x00
-     void TransferBinaryOut(CDataOutputStream& stream, const CPhysicalPrimitiveInit& value); // 0x0067F7D0
--    void TransferBinaryIn(CMemoryDataInputStream* stream, CPhysicalPrimitiveInit* value);   // 0x0067F870
-+    void TransferBinaryIn(CDataInputStream* stream, CPhysicalPrimitiveInit* value);   // 0x0067F870
- };
- 
- class CPersistContext { public:
-     unsigned char           _pad00[0x18];
-     long                    Mode;                           // +0x18 (2 = binary load, 3 = binary save)
-     unsigned char           _pad1c[8];
--    CMemoryDataInputStream* PLoadStream;                    // +0x24
-+    CDataInputStream* PLoadStream;                    // +0x24
-     CDataOutputStream*      PSaveStream;                    // +0x28
-     protected: void CheckCRC(const char* name); public:                        // 0x00404500
-     template <class T> void Transfer(T& value);
 diff --git a/rebuild/src/compiled/00/45/std_list_T_004543c6_dtor_004543c6.cpp b/rebuild/src/compiled/00/45/std_list_T_004543c6_dtor_004543c6.cpp
 index 406fc288f8..a9d07254cb 100644
 --- a/rebuild/src/compiled/00/45/std_list_T_004543c6_dtor_004543c6.cpp
@@ -1172,27 +1142,6 @@ index 81aab16bbe..7f16335c95 100644
      if (_M_node)
          free(_M_node);
  }
-diff --git a/rebuild/src/compiled/00/4d/CTCDegradableBarrier_Alloc_004d3e99.cpp b/rebuild/src/compiled/00/4d/CTCDegradableBarrier_Alloc_004d3e99.cpp
-index 3fef8cc575..88f03c6950 100644
---- a/rebuild/src/compiled/00/4d/CTCDegradableBarrier_Alloc_004d3e99.cpp
-+++ b/rebuild/src/compiled/00/4d/CTCDegradableBarrier_Alloc_004d3e99.cpp
-@@ -16,7 +16,7 @@ class CThing;
- struct CTCDegradableBarrier {
-     static CTCBase* __fastcall Alloc(CThing& thing);
-     unsigned char _body[0x1c];       // sizeof(CTCDegradableBarrier) = 0x1c
--    CTCDegradableBarrier(void* owner);                   // 0x007710D0
-+    CTCDegradableBarrier(CThing*);                   // 0x007710D0
- };
- 
- // Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CTCDegradableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z (the static factory the TC registry stores;
-@@ -24,5 +24,5 @@ struct CTCDegradableBarrier {
- CTCBase* __fastcall CTCDegradableBarrier::Alloc(CThing& thing)
- {
-     void* owner = (void*)&thing;
--    return (CTCBase*)new CTCDegradableBarrier(owner);
-+    return (CTCBase*)new CTCDegradableBarrier((CThing*)owner);
- }
-\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/4d/STL_unguardedpartition_004dfcea.cpp b/rebuild/src/compiled/00/4d/STL_unguardedpartition_004dfcea.cpp
 index d8459f8ea8..ec080bc133 100644
 --- a/rebuild/src/compiled/00/4d/STL_unguardedpartition_004dfcea.cpp
@@ -1305,36 +1254,6 @@ index 2ff8b0bb45..5e09ab5be6 100644
 -void CMultiStaticMeshDef::Transfer(CPersistContext& ctx){ ctx.Xfer_004ede2b(reinterpret_cast<char*>(this) + 0x28); }
 +void CMultiStaticMeshDef::Transfer(CPersistContext& ctx){ ((CPersistContext*)&ctx)->TransferVectorOfSubComponents< CMultiStaticMeshEntryDef >(*(std::vector<CMultiStaticMeshEntryDef,std::allocator<CMultiStaticMeshEntryDef> >*)(reinterpret_cast<char*>(this) + 0x28)); }
  // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.
-diff --git a/rebuild/src/compiled/00/4e/CPersistContextTransferNGraphicAppearance_CReplaceableMeshes_004ea21e.cpp b/rebuild/src/compiled/00/4e/CPersistContextTransferNGraphicAppearance_CReplaceableMeshes_004ea21e.cpp
-index 9d8720c449..7eaa747075 100644
---- a/rebuild/src/compiled/00/4e/CPersistContextTransferNGraphicAppearance_CReplaceableMeshes_004ea21e.cpp
-+++ b/rebuild/src/compiled/00/4e/CPersistContextTransferNGraphicAppearance_CReplaceableMeshes_004ea21e.cpp
-@@ -22,7 +22,7 @@
- #pragma optimize("s", on)
- 
- class CDataOutputStream;
--class CMemoryDataInputStream;
-+class CDataInputStream;
- 
- namespace NGraphicAppearance {
- struct CEngineGraphicVector {                   // CArray<CEngineGraphic> = STLport vector, 12 bytes
-@@ -42,14 +42,14 @@ template <> struct CPersistTraits<NGraphicAppearance::CReplaceableMeshes> {
-     CPersistTraits();                                                                                   // 0x004EA2AE
-     ~CPersistTraits();                                                                                  // 0x004EA2BB
-     void TransferBinaryOut(CDataOutputStream& stream, const NGraphicAppearance::CReplaceableMeshes& value);   // 0x004EA26B
--    void TransferBinaryIn(CMemoryDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value);     // 0x004EA2C9
-+    void TransferBinaryIn(CDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value);     // 0x004EA2C9
- };
- 
- class CPersistContext { public:
-     unsigned char           _pad00[0x18];
-     long                    Mode;                           // +0x18 (2 = binary load, 3 = binary save)
-     unsigned char           _pad1c[8];
--    CMemoryDataInputStream* PLoadStream;                    // +0x24
-+    CDataInputStream* PLoadStream;                    // +0x24
-     CDataOutputStream*      PSaveStream;                    // +0x28
-     protected: void CheckCRC(const char* name); public:                        // 0x00404500
-     template <class T> void Transfer(T& value);
 diff --git a/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Transfer_004e7e36.cpp b/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Transfer_004e7e36.cpp
 index a90e59f1a5..cf252410ba 100644
 --- a/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Transfer_004e7e36.cpp
@@ -2040,67 +1959,6 @@ index 112a213ffc..92398ce98b 100644
  };
  
  struct CThingMapManager_Retail {
-diff --git a/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp b/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp
-index 8f8f6558bb..27586b1da2 100644
---- a/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp
-+++ b/rebuild/src/compiled/00/63/CWorldMap_GetWaterSizeZAt_0063a420.cpp
-@@ -1,7 +1,7 @@
- // CWorldMap::GetWaterSizeZAt(const C3DVector& pos) const -- water height above the ground at a world position: the
- // position and its +1 neighbours along X and Y must all lie on the same loaded map; the map's water offset at the
- // local position counts only above 0.05, else 0
--// Leaf: GetWaterSizeZAt
-+// Leaf: ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z
- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
- // Retail: Fable.exe (TLC, VC7.1) @ 0x0063A420, 275 bytes, `ret 4`. PDB ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z.
- // Callees: __ftol2 0x00BFEA70 (x6), IsPosInMap(const C3DVector&) 0x004FC600, IsPosInMap(const C2DCoordI&) 0x004FC5B0,
-@@ -13,9 +13,8 @@
- //   0x01244AEC; no data members are read here). Shape: the map reference is a named local (PeekMap runs before
- //   &local is pushed), as in the sibling.
- #include "engine/C3DVector.h"
--class CMap {
-+class CMap { public: float GetWaterSizeZOffsetAt(C3DVector const&);
- public:
--    float GetWaterSizeZOffsetAt(const C3DVector& localPos) const;   // 0x0081FEC0
- };
- class CWorldMap {
- public:
-@@ -54,7 +53,7 @@ float CWorldMap::GetWaterSizeZAt(const C3DVector& pos) const
-         if (map != 0 && GetMapNumberAt(posX1) == map && GetMapNumberAt(posY1) == map && IsMapLoaded(map)) {
-             C3DVector local = ConvertWorldMapCoordsToLocalCoords(map, pos);
-             const CMap& theMap = PeekMap(map);
--            float height = theMap.GetWaterSizeZOffsetAt(local);
-+            float height = ((CMap*)&theMap)->GetWaterSizeZOffsetAt(local);
-             if (height > 0.05f)
-                 return height;
-         }
-diff --git a/rebuild/src/compiled/00/63/NThingMapCThingMapManager_DestroyMapwhoNode_00637a10.cpp b/rebuild/src/compiled/00/63/NThingMapCThingMapManager_DestroyMapwhoNode_00637a10.cpp
-index d0c7c8004e..e59470ec40 100644
---- a/rebuild/src/compiled/00/63/NThingMapCThingMapManager_DestroyMapwhoNode_00637a10.cpp
-+++ b/rebuild/src/compiled/00/63/NThingMapCThingMapManager_DestroyMapwhoNode_00637a10.cpp
-@@ -20,12 +20,12 @@ public:
-     bool IsLocal() const;                // 0x004C7E30 ?IsLocal@CThing@@QBE_NXZ (Ego_r + FableWin publics; Codex p27 NAME_FIXES line 45, caller 0x00637FC0); NF236: was the descriptive IsMapwhoExempt
- };
- class CTCMapwho;
--struct CThingMapCell;
-+struct CMapwhoCell;
- struct CMapwhoNode {
-     CTCMapwho*     PMapwho;                     // +0x00
-     CMapwhoNode*   PNext;                       // +0x04
-     CMapwhoNode*   PPrevious;                   // +0x08
--    CThingMapCell* PCell;                       // +0x0c
-+    CMapwhoCell* PCell;                       // +0x0c
- };
- class CTCMapwho { public:
-     void*         __vftable;                    // +0x00
-@@ -41,7 +41,7 @@ class CTCMapwho { public:
- namespace NThingMap {
- class CThingMapManager : public CThingMapManagerDonor {
-  public:
--    void RemoveMapwhoNodeFromCell(CThingMapCell* cell, CMapwhoNode* node);   // 0x00637980
-+    void RemoveMapwhoNodeFromCell(CMapwhoCell* cell, CMapwhoNode* node);   // 0x00637980
-     void RemoveThing(CTCMapwho& mapwho);
- };
- 
 diff --git a/rebuild/src/compiled/00/64/CEngineManager_OnRender_00640500.cpp b/rebuild/src/compiled/00/64/CEngineManager_OnRender_00640500.cpp
 index 57efcaed32..6595179b64 100644
 --- a/rebuild/src/compiled/00/64/CEngineManager_OnRender_00640500.cpp

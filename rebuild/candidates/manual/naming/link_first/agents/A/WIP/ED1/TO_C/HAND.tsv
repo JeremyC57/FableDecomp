@@ -1,0 +1,5 @@
+owner	old	new	target
+0063a420	?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	0081fec0
+0063a660	?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z	00820080
+0063a850	?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z	00820080
+0063a850	?GetWaterSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0081fcc0

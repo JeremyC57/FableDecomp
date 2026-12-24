@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004ea2c9	ED1	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataInputStream@@PAVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea21e	
+00637980	ED1	binder	binder	hand_port	?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCMapwhoCell@@PAUCMapwhoNode@@@Z	00637a10	
+0067f870	ED1	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataInputStream@@PAVCPhysicalPrimitiveInit@@@Z	00458833	
+007710d0	ED1	binder	binder	hand_port	??0CTCDegradableBarrier@@QAE@PAVCThing@@@Z	004d3e99	
+0067f810	ED1	binder	binder	hand_port	?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z	0067f870	
+006b7760	ED1	binder	binder	hand_port	??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@ABVC2DCoordI@@@Z	0081ee00	
+006c78f0	ED1	binder	binder	hand_port	?TransferOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBU?$pair@JPAVCOpinionDeed@@@std@@@Z	006c78b0	
+007eb2d0	ED1	binder	binder	hand_port	??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	007eb390	
+007fb270	ED1	binder	binder	hand_port	?GetClosestTentacleToTarget@CTCKraken@@QAE_NAAUCTentacleIterator@@@Z	007fb4a0	
+008f63c0	ED1	binder	binder	hand_port	??0CHeightMap@@QAE@PAVCWorld@@PAVCMap@@ABUSHeightMapSize@@@Z	0081ed90	

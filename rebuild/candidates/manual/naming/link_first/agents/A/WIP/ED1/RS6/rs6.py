@@ -82,4 +82,4 @@ def main():
         out=['address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags']
         for k,(q,o) in sorted(A.items()): q=q[:]; q[1]='ED1'; q[6]=','.join(sorted(set(o))); out.append('\t'.join(q))
         open(d+a[0]+'.tsv','w').write('\n'.join(out)+'\n'); open(d+'HAND.tsv','w').write('owner\told\tnew\ttarget\n'+'\n'.join(dict.fromkeys(H1))+'\n'); print(len(out)-1,'kit lines',len(H1),'hand lines')
-main()
+if __name__=="__main__": main()

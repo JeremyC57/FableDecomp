@@ -39,7 +39,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004e6258	ED1	binder	binder	hand_port	??$TransferMap@JW4EIdleStateGroup@@@CPersistContext@@QAEXAAV?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@@Z	004e6248	
 004e8212	ED1	binder	binder	hand_port	?clear@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAEXXZ	004eb98f	
 004e86a2	ED1	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@W4EVillageTaskType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EVillageTaskType@@@Z	004e860e	
-004ea2c9	ED1	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataInputStream@@PAVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea21e	
 004eaf7e	ED1	binder	binder	hand_port	??$_Construct@VCShoveHaPennyRegionDef@@V1@@std@@YIXPAVCShoveHaPennyRegionDef@@ABV1@@Z	004eafe8	
 004ede2b	ED1	binder	binder	hand_port	??$TransferVectorOfSubComponents@VCMultiStaticMeshEntryDef@@@CPersistContext@@QAEXAAV?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@@Z	004ede1b	
 004f94d2	ED1	binder	binder	hand_port	??$__copy_ptrs@PAVCAttackHistoryCombo@@PAV1@@std@@YIPAVCAttackHistoryCombo@@PAV1@00ABU__false_type@0@@Z	004f932c	
@@ -62,15 +61,11 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 005e9c30	ED1	self	self	hand_port	?IsBetting@CTCTavernGame@@QAE_NXZ	005e9c30	
 00625920	ED1	binder	binder	hand_port	?Deactivate@CTCQuickAccessMenu@@QAEXXZ	00584a73	
 00625940	ED1	binder	binder	hand_port	?IsQuitting@CTCQuickAccessMenu@@QBE_NXZ	00584a73	
-00637980	ED1	binder	binder	hand_port	?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCMapwhoCell@@PAUCMapwhoNode@@@Z	00637a10	
 00644627	ED1	binder	binder	hand_port	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	0064dd4d	
 0065914b	ED1	binder	binder	hand_port	?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z	00930a70	
-0067f870	ED1	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataInputStream@@PAVCPhysicalPrimitiveInit@@@Z	00458833	
 006b2960	ED1	binder	binder	hand_port	?GetNavigationInformation@CGameNavigatorManagerExternalInterface@@UBEXABVC2DBoxF@@AAVCNavigationAreaUpdate@@@Z	004ab210	
 006e9360	ED1	binder	binder	hand_port	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z	00663b10	
-007710d0	ED1	binder	binder	hand_port	??0CTCDegradableBarrier@@QAE@PAVCThing@@@Z	004d3e99	
 00815270	ED1	binder	binder	hand_port	?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ	008685a0	
-0081fec0	ED1	binder	binder	hand_port	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	0063a420	
 0085cfe0	ED1	binder	binder	hand_port	?GetMemoryFootprint@CThingMap@NThingMap@@QBEJXZ	00637ae0	
 0085ee90	ED1	binder	binder	hand_port	?IsPlayHitResponse@@YI_NPAVCThing@@@Z	008685a0	
 00864cb0	ED1	binder	binder	hand_port	?IsThingRunningAwayFromCombat@NCreatureAI@@YI_NABVCThing@@@Z	00663b10	
