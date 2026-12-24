@@ -33,7 +33,7 @@ Account C link-first kit, 9 rows and three add-only opt-ins in shared headers. I
 - **Class tables.** vtgate2.py compares every slot with Fable.exe: the five tables are complete and right (2, 2, 2, 2 and 25 slots).
 - **Copies.** usedcopies.py finds no copy in the nine objects that differs from its home, the deleting destructors that only a class table uses included. An unused 5-byte `~CNetworkServer` in 0x00419323 has no home in Fable.exe; nothing refers to it.
 - **Copies outside the kit (step 6b).** None listed.
-- **Selection change (step 7d).** The five deleting destructors go from strong to pick-any.
+- **Selection change (step 7d).** The five deleting destructors go from strong to pick-any. Homes: 0x00415E67, 0x00419365, 0x0041977D, 0x00455E90, 0x0045C523 (5; line added by account A at the review, from step 7d of the gate log).
 - **Tests.** Four tests are new: 0x00415E67, 0x00419365, 0x0041977D and 0x00455E90 delete an object through the class table and check the order (destructor, then free). The first three only printed a line before, the fourth ran a model of its own. The other five are unchanged. All 9 pass, and so do the three of the including rows (logs/kit_tests.log, 12 rows).
 - **Including rows (--headers).** 2621 rows and tests include one of the changed headers or units, directly or through other headers. For 10 the text after the preprocessor differs, because CSimVoice.h and the two others have more lines: rows and tests of this kit, and 0x00455E59, 0x0045C50D and 0x00680910. The kit does not edit these three; their objects are the same as at HEAD and their tests pass, so rows.txt has 12 rows.
 - **Local models.** None is new (local_models.py).
