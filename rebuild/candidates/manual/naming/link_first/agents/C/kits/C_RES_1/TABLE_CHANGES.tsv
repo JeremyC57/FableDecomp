@@ -1,0 +1,60 @@
+action	symbol	target	witness	note
+delete	??1CLandscapeBackgroundTreeNode@@QAE@XZ	00bf73a0	00bf8d10	respell_batch C_RES_1: every binder of this spelling is respelt (00bf73a0,00bf8d10)
+delete	?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z	00bd9af0	00bde860	respell_batch C_RES_1: every binder of this spelling is respelt (00bde860)
+delete	?CParticleProgram_dtor@@YIXPAVCParticleProgram@@@Z	00ae3670	00ae8520	respell_batch C_RES_1: every binder of this spelling is respelt (00ae8520)
+delete	?CTextEntry_dtor@@YIXPAUCTextEntry@@@Z	009cb350	009cb330	respell_batch C_RES_1: every binder of this spelling is respelt (009cb330)
+delete	?Dtor@C3DMeshStats@@QAEXXZ	00a2f190	00a353f0	respell_batch C_RES_1: every binder of this spelling is respelt (00a353f0)
+delete	?Dtor@CAnimationData@@QAEXXZ	00a26860	00a2db10	respell_batch C_RES_1: every binder of this spelling is respelt (00a2db10)
+delete	?Dtor@CContainmentVolume@@QAEXXZ	00a752f0	00a758e0	respell_batch C_RES_1: every binder of this spelling is respelt (00a758e0)
+delete	?Dtor@CFrameData@@QAEXXZ	009fe6c0	00a010a0	respell_batch C_RES_1: every binder of this spelling is respelt (00a010a0)
+delete	?ReduceMipmapLevel@CTextureManager_Calls@@QAE_NAAUCGraphicFrame_Retail@@AAUCManagedTexture_Retail@@K@Z	00a69f70	00b2b120	respell_batch C_RES_1: every binder of this spelling is respelt (00b2b120)
+delete	?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z	009fbf20	00b2afd0	respell_batch C_RES_1: every binder of this spelling is respelt (00b2afd0,00b2b120)
+delete	?Sizeof@CTextEntry@NGameText@@UBEKXZ	009c7d90	009c8250	respell_batch C_RES_1: every binder of this spelling is respelt (009c8250)
+delete	?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A	01436ea8	00bde860	respell_batch C_RES_1: every binder of this spelling is respelt (00bde860)
+add	??1CGraphicFrameData@@QAE@XZ	0041bdb0	0041bdb0	respell_batch C_RES_1: the PDB spelling, bound by 0041bdb0
+add	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ	009c7e00	009c7e00	respell_batch C_RES_1: the PDB spelling, bound by 009c7e00
+add	??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	009c8250	009c8250	respell_batch C_RES_1: the PDB spelling, bound by 009c8250
+add	??_GCTextEntry@NGameText@@UAEPAXI@Z	009cb330	009cb330	respell_batch C_RES_1: the PDB spelling, bound by 009cb330
+add	??1CTextEntry@NGameText@@UAE@XZ	009cb350	009cb330	respell_batch C_RES_1: the PDB spelling, bound by 009cb330
+add	?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ	009fd7f0	009fd7f0	respell_batch C_RES_1: the PDB spelling, bound by 009fd7f0
+add	?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ	009fd830	009fd830	respell_batch C_RES_1: the PDB spelling, bound by 009fd830
+add	??1CFrameData@CGraphicInfoFrame@@UAE@XZ	009fe6c0	009fe6c0	respell_batch C_RES_1: the PDB spelling, bound by 009fe6c0
+add	??0CManagedTextureOwner@@QAE@XZ	009ffb50	009ffb50	respell_batch C_RES_1: the PDB spelling, bound by 009ffb50
+add	??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z	00a010a0	00a010a0	respell_batch C_RES_1: the PDB spelling, bound by 00a010a0
+add	?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ	00a23fc0	00a23fc0	respell_batch C_RES_1: the PDB spelling, bound by 00a23fc0
+add	??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	00a24430	00a24430	respell_batch C_RES_1: the PDB spelling, bound by 00a24430
+add	?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ	00a25470	00a25470	respell_batch C_RES_1: the PDB spelling, bound by 00a25470
+add	??1CAnimationData@C3DAnimationInfo@@UAE@XZ	00a26860	00a26860	respell_batch C_RES_1: the PDB spelling, bound by 00a26860
+add	??_GC3DMeshLODInfo@@UAEPAXI@Z	00a2b690	00a2b690	respell_batch C_RES_1: the PDB spelling, bound by 00a2b690
+add	??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z	00a2db10	00a2db10	respell_batch C_RES_1: the PDB spelling, bound by 00a2db10
+add	??0C3DMeshStats@@QAE@_N@Z	00a2f270	00a2f270	respell_batch C_RES_1: the PDB spelling, bound by 00a2f270
+add	??_GC3DMeshStats@@UAEPAXI@Z	00a353f0	00a353f0	respell_batch C_RES_1: the PDB spelling, bound by 00a353f0
+add	??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ	00a5c6e0	00a5c6e0	respell_batch C_RES_1: the PDB spelling, bound by 00a5c6e0
+add	??1CContainmentVolume@@UAE@XZ	00a752f0	00a752f0	respell_batch C_RES_1: the PDB spelling, bound by 00a752f0
+add	?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z	00a755a0	00a755a0	respell_batch C_RES_1: the PDB spelling, bound by 00a755a0
+add	??_GCContainmentVolume@@UAEPAXI@Z	00a758e0	00a758e0	respell_batch C_RES_1: the PDB spelling, bound by 00a758e0
+add	??_GC3DMesh2@@UAEPAXI@Z	00a8d700	00a8d700	respell_batch C_RES_1: the PDB spelling, bound by 00a8d700
+add	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z	00abf0c0	00abf0c0	respell_batch C_RES_1: the PDB spelling, bound by 00abf0c0
+add	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100	00abf100	respell_batch C_RES_1: the PDB spelling, bound by 00abf100
+add	??1CParticleSimulation@@UAE@XZ	00ae0630	00ae0630	respell_batch C_RES_1: the PDB spelling, bound by 00ae0630
+add	??1CParticleProgram@@UAE@XZ	00ae3670	00ae3670	respell_batch C_RES_1: the PDB spelling, bound by 00ae3670
+add	??_GCParticleSimulation@@UAEPAXI@Z	00ae6070	00ae6070	respell_batch C_RES_1: the PDB spelling, bound by 00ae6070
+add	??_GCParticleProgram@@UAEPAXI@Z	00ae8520	00ae8520	respell_batch C_RES_1: the PDB spelling, bound by 00ae8520
+add	?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ	00af1440	00af1440	respell_batch C_RES_1: the PDB spelling, bound by 00af1440
+add	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z	00af19a0	00af19a0	respell_batch C_RES_1: the PDB spelling, bound by 00af19a0
+add	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z	00af1bd0	00af1bd0	respell_batch C_RES_1: the PDB spelling, bound by 00af1bd0
+add	?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ	00b2afd0	00b2afd0	respell_batch C_RES_1: the PDB spelling, bound by 00b2afd0
+add	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ	00b2b120	00b2b120	respell_batch C_RES_1: the PDB spelling, bound by 00b2b120
+add	?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z	00bdc130	00bdc130	respell_batch C_RES_1: the PDB spelling, bound by 00bdc130
+add	?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z	00bdc140	00bdc140	respell_batch C_RES_1: the PDB spelling, bound by 00bdc140
+add	??_ECEngineLandscapePatch@@UAEPAXI@Z	00bdd3e0	00bdd3e0	respell_batch C_RES_1: the PDB spelling, bound by 00bdd3e0
+add	?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bddde0	00bddde0	respell_batch C_RES_1: the PDB spelling, bound by 00bddde0
+add	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z	00bdf9b0	00bdf9b0	respell_batch C_RES_1: the PDB spelling, bound by 00bdf9b0
+add	?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z	00bf3840	00bf3840	respell_batch C_RES_1: the PDB spelling, bound by 00bf3840
+add	??_GCEngineLandscapePatch@@UAEPAXI@Z	00bf5d30	00bf5d30	respell_batch C_RES_1: the PDB spelling, bound by 00bf5d30
+add	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z	00bf6b40	00bf6b40	respell_batch C_RES_1: the PDB spelling, bound by 00bf6b40
+add	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ	00bf6d10	00bf6d10	respell_batch C_RES_1: the PDB spelling, bound by 00bf6d10
+add	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	00bf8cc0	00bf8cc0	respell_batch C_RES_1: the PDB spelling, bound by 00bf8cc0
+add	?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z	00bf8cd0	00bf8cd0	respell_batch C_RES_1: the PDB spelling, bound by 00bf8cd0
+add	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z	00bf8ce0	00bf8ce0	respell_batch C_RES_1: the PDB spelling, bound by 00bf8ce0
+add	??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z	00bf8d10	00bf8d10	respell_batch C_RES_1: the PDB spelling, bound by 00bf8d10

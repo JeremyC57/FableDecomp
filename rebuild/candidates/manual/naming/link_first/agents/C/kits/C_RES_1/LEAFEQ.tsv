@@ -1,0 +1,62 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041bdb0	??1CGraphicFrameData@@QAE@XZ	??1CGraphicFrameData@@QAE@XZ
+009c7e00	?UnloadResource@CTextEntry@@QAE_NXZ	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ
+009c8250	??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	?Sizeof@CTextEntry@NGameText@@UBEKXZ	?Sizeof@CTextEntry@NGameText@@QBEKXZ
+009cb330	?CTextEntry_scalar_deleting_destructor@@YIPAXPAUCTextEntry@@HI@Z	??_GCTextEntry@NGameText@@UAEPAXI@Z	?CTextEntry_dtor@@YIXPAUCTextEntry@@@Z	??1CTextEntry@NGameText@@UAE@XZ
+009fd7f0	?IsResourceLoaded@CFrameData@@QBE_NXZ	?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ
+009fd830	?GetUnloadableMemory@CFrameData@@QAEJXZ	?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
+009fe6c0	??1CFrameData@CGraphicInfoFrame@@UAE@XZ	??1CFrameData@CGraphicInfoFrame@@UAE@XZ
+009ffb50	??0CManagedTextureOwner@@QAE@XZ	??0CManagedTextureOwner@@QAE@XZ
+009ffb80	??_GCManagedTextureOwner@@UAEPAXI@Z	??_GCManagedTextureOwner@@UAEPAXI@Z
+00a010a0	?ScalarDeletingDestructor@CFrameData@@QAEPAXI@Z	??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z	?Dtor@CFrameData@@QAEXXZ	??1CFrameData@CGraphicInfoFrame@@UAE@XZ
+00a23fc0	?vfunc_4@CClass_00a23fc0@@QAE_NXZ	?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ
+00a24430	??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z
+00a24470	??1C3DMeshLODInfo@@UAE@XZ	??1C3DMeshLODInfo@@UAE@XZ
+00a25470	?OnResourceLoaded@C3DMeshLODInfo@@QAEXXZ	?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ
+00a26860	??1CAnimationData@C3DAnimationInfo@@UAE@XZ	??1CAnimationData@C3DAnimationInfo@@UAE@XZ
+00a2b690	??_GC3DMeshLODInfo@@UAEPAXI@Z	??_GC3DMeshLODInfo@@UAEPAXI@Z
+00a2d5f0	??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z	??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z
+00a2db10	?ScalarDeletingDestructor@CAnimationData@@QAEPAXI@Z	??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z	?Dtor@CAnimationData@@QAEXXZ	??1CAnimationData@C3DAnimationInfo@@UAE@XZ
+00a2f190	??1C3DMeshStats@@QAE@XZ	??1C3DMeshStats@@UAE@XZ
+00a2f210	??0C3DMeshStats@@QAE@XZ	??0C3DMeshStats@@QAE@XZ
+00a2f270	??0C3DMeshStats@@QAE@_N@Z	??0C3DMeshStats@@QAE@_N@Z
+00a353f0	?ScalarDeletingDestructor@C3DMeshStats@@QAEPAXI@Z	??_GC3DMeshStats@@UAEPAXI@Z	?Dtor@C3DMeshStats@@QAEXXZ	??1C3DMeshStats@@UAE@XZ
+00a5c6e0	??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ	??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+00a752d0	??0CContainmentVolume@@QAE@XZ	??0CContainmentVolume@@QAE@XZ
+00a752f0	??1CContainmentVolume@@QAE@XZ	??1CContainmentVolume@@UAE@XZ
+00a758e0	?ScalarDeletingDestructor@CContainmentVolume@@QAEPAXI@Z	??_GCContainmentVolume@@UAEPAXI@Z	?Dtor@CContainmentVolume@@QAEXXZ	??1CContainmentVolume@@UAE@XZ
+00a89190	??0C3DMesh2@@QAE@XZ	??0C3DMesh2@@QAE@XZ
+00a895f0	??1C3DMesh2@@UAE@XZ	??1C3DMesh2@@UAE@XZ
+00a8d700	??_GC3DMesh2@@UAEPAXI@Z	??_GC3DMesh2@@UAEPAXI@Z
+00a90700	??0C3DPrimitive2@@QAE@XZ	??0C3DPrimitive2@@QAE@XZ
+00a90790	??1C3DPrimitive2@@UAE@XZ	??1C3DPrimitive2@@UAE@XZ
+00abef60	??0CFilenames@C3DMeshMaterial@@QAE@XZ	??0CFilenames@C3DMeshMaterial@@QAE@XZ
+00abf0c0	??_GCNamedPointee_00abf0c0@@QAEPAXI@Z	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
+00abf100	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z
+00ae0600	??0CParticleSimulation@@QAE@XZ	??0CParticleSimulation@@QAE@XZ
+00ae0630	??1CParticleSimulation@@UAE@XZ	??1CParticleSimulation@@UAE@XZ
+00ae3550	??0CParticleProgram@@QAE@XZ	??0CParticleProgram@@QAE@XZ
+00ae3670	??1CParticleProgram@@UAE@XZ	??1CParticleProgram@@UAE@XZ
+00ae6070	??_GCParticleSimulation@@UAEPAXI@Z	??_GCParticleSimulation@@UAEPAXI@Z
+00ae8520	?CParticleProgram_scalar_deleting_destructor@@YIPAXPAVCParticleProgram@@HI@Z	??_GCParticleProgram@@UAEPAXI@Z	?CParticleProgram_dtor@@YIXPAVCParticleProgram@@@Z	??1CParticleProgram@@UAE@XZ
+00af1440	?UnloadResource@CEmitterData@@QAE_NXZ	?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
+00af19a0	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@K@Z	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+00af1bd0	?CEmitterData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+00b2afd0	?UpdateResourceSize@CCompositeSurfaceCache_Retail@@QAEXXZ	?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ	?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z	?SetResourceSize@CResource@@QAEXK@Z
+00b2b120	?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ	?ReduceMipmapLevel@CTextureManager_Calls@@QAE_NAAUCGraphicFrame_Retail@@AAUCManagedTexture_Retail@@K@Z	?ReduceMipmapLevel@CTextureManager@@QAE_NAAVCGraphicFrame@@AAVCManagedTexture@@K@Z
+00b2b120	?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ	?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z	?SetResourceSize@CResource@@QAEXK@Z
+00b2d9f0	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+00bdd210	??1CEngineLandscapeMap@@UAE@XZ	??1CEngineLandscapeMap@@UAE@XZ
+00bdd2f0	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z
+00bdd3e0	??_ECEngineLandscapePatch@@UAEPAXI@Z	??_ECEngineLandscapePatch@@UAEPAXI@Z
+00bddda0	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ
+00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A
+00bdf9b0	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+00bf3a10	??0CEngineLandscapePatch@@QAE@XZ	??0CEngineLandscapePatch@@QAE@XZ
+00bf3a40	??1CEngineLandscapePatch@@UAE@XZ	??1CEngineLandscapePatch@@UAE@XZ
+00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	??_GCEngineLandscapePatch@@UAEPAXI@Z
+00bf73a0	??1CLandscapeBackgroundTreeNode@@QAE@XZ	??1CLandscapeBackgroundTreeNode@@UAE@XZ	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXPAX@Z	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+00bf8c80	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z
+00bf8ce0	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z
+00bf8d10	??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z	??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z	??1CLandscapeBackgroundTreeNode@@QAE@XZ	??1CLandscapeBackgroundTreeNode@@UAE@XZ

@@ -74,7 +74,7 @@ C_SCRIPTTAB_04	bdfd7bbcb0	landed 5d2cb4d6a9
 C_BASEDTOR_2	0afa991b7f	handed over
 C_BASEDTOR_2	d8174e0b13	landed 316760a5c2
 C_PARAMDESC_1	863500e84c	handed over
-C_PARAMDESC_1	d4b38f0998	queued
+C_PARAMDESC_1	d4b38f0998	landed caf5b9be83
 C_ATEXIT_1	c747c831ab	handed over
 C_ATEXIT_1	6891254c82	queued
 C_SCRIPTTAB_05	288073908e	handed over
@@ -87,3 +87,4 @@ C_STRINGS_4	f173356644	handed over
 C_STRINGS_4	f7f7211359	queued
 C_CLOTHREF_1	9b35a635b5	handed over
 C_CLOTHREF_1	9eb4fc162e	queued
+C_RES_1	e200b10bcc	handed over

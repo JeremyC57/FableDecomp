@@ -1,0 +1,4 @@
+address	verdict
+00bf3a10	slot 0 of ??_7CEngineLandscapePatch@@6B@ (012A8200): retail has the vector deleting destructor 0x00BDD3E0 there; the object holds the scalar one, 100 bytes, byte-equal to its own home 0x00BF5D30. All other slots OK
+00bf3a40	slot 0 of ??_7CEngineLandscapePatch@@6B@ (012A8200): retail has the vector deleting destructor 0x00BDD3E0 there; the object holds the scalar one, 100 bytes, byte-equal to its own home 0x00BF5D30. All other slots OK
+00bf5d30	slot 0 of ??_7CEngineLandscapePatch@@6B@ (012A8200): retail has the vector deleting destructor 0x00BDD3E0 there; the object holds the scalar one, 100 bytes, byte-equal to its own home 0x00BF5D30. All other slots OK
