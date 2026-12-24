@@ -13,6 +13,7 @@ class CPersistContext;
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44;
 //   its ctor is inline (wave 7): this row is the explicit instantiation of it, the five retail copies 0x00CDD160..0x00CDD220).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CLevelScriptBase.h"
 namespace NScript { class CQ_SunnyvaleMasterData; }
 template CLevelScriptBase<NScript::CQ_SunnyvaleMasterData >::CLevelScriptBase(CScriptDataBase*, CGameScriptInterfaceBase&);

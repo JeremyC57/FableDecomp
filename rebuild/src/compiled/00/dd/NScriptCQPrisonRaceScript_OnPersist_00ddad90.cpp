@@ -15,6 +15,7 @@ class CPersistContext;
 // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CLevelScriptBase.h"
 namespace NScript {
 class CQ_PrisonRaceScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
@@ -24,6 +25,8 @@ public:
     virtual void Main();
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_PrisonRaceScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void Init();
 };
 CQ_PrisonRaceScript::CQ_PrisonRaceScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

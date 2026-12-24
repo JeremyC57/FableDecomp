@@ -10,6 +10,7 @@ class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CPersistContext;
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CLevelScriptBase.h"

@@ -1,0 +1,6 @@
+# leaf ?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+EQ	EQ	00cdd160	c	pickany	34	34	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00cdd250	c	pickany	30	30	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+EQ	EQ	00e93d50	c	pickany	34	34	n	n	??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00e96e10	c	pickany	30	30	n	y	??_GCV_HauntedHouseScript@NScript@@UAEPAXI@Z

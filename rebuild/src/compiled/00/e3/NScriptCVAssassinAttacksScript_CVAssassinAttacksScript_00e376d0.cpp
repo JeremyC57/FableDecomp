@@ -49,6 +49,7 @@ public:
 // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CLevelScriptBase.h"
 namespace NScript {
 enum AA_LocationIdentifier { AA_LOCATION_NONE };
@@ -72,6 +73,11 @@ public:
     bool QuestComplete;                                 // +0xb4
     bool RewardsGiven;                                  // +0xb5
     bool GivenQuestCard;                                // +0xb6
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_AssassinAttacksScript::CV_AssassinAttacksScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

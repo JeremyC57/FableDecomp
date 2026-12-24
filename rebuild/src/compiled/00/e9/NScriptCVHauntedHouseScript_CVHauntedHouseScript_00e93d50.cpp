@@ -25,6 +25,7 @@
 #define FABLE_RETAIL_CM_QUESTCONTROL_MAIN_PASS26
 #define FABLE_RETAIL_CHHUNDEAD_MEMBERS
 #define FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CV_HauntedHouseScript.h"

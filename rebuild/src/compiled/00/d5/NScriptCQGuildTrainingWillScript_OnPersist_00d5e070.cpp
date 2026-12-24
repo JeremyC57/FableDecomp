@@ -5,6 +5,7 @@
 //   ?OnPersist@CQ_GuildTrainingWillScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
 // Was: CPersistable_00d5e070::PersistTransfer2_00d5e070(CPersistContext* context) -- persists the "TestFinished" and "BanditsDefeated" byte flags at +0x5c/+0x5d Retail: Fable.exe (TLC, VC7.1) function @ 0x00D5E070, oracle le... (catalog stand-in _unattributed).
 // Class: the class model of the landed constructor row 0x00D5DC50 (rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScript_CQGuildTrainingWillScript_00d5dc50.cpp); its bool TestFinished, bool BanditsDefeated. CPersistContext: engine/CPersistContext.h. Only this member is graded.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CPersistContext.h"
 class CScriptDataBase;
 class CGameScriptInterfaceBase;

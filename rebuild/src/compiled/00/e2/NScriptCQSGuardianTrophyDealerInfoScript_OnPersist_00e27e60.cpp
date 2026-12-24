@@ -5,6 +5,7 @@
 //   ?OnPersist@CQS_GuardianTrophyDealerInfoScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
 // Was: CPersistable_00e27e60::PersistTransfer_PieceOver_00e27e60(CPersistContext* context) -- persists the "PieceOver" flag at +0x48 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E27E60, oracle length 33 bytes. (catalog stand-in _unattributed).
 // Class: the class model of the landed constructor row 0x00E27840 (rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_CQSGuardianTrophyDealerInfoScript_00e27840.cpp); the PDB OnPersist declaration added; its bool PieceOver; members PieceOver +0x48 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CPersistContext.h"
 class CScriptDataBase {
 public:
@@ -27,6 +28,8 @@ public:
     bool PieceOver;   // +0x48 (persisted under this name; offset from the landed byte-matching OnPersist)
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQS_GuardianTrophyDealerInfoScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void Init();
 };
 CQS_GuardianTrophyDealerInfoScript::CQS_GuardianTrophyDealerInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

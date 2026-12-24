@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00cdd160   RELOCATION_MATCH PASS   CLevelScriptBase
+00e93d50   RELOCATION_MATCH PASS   CV_HauntedHouseScript
+00e9c300   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  00cdd160 RELOCATION_MATCH CLevelScriptBase::??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e93d50 RELOCATION_MATCH NScript::CV_HauntedHouseScript::??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e9c300 RELOCATION_MATCH NScript::CV_HeroDuelScript::?Alloc@CV_HeroDuelScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00d80ba0   RELOCATION_MATCH PASS   Alloc
+00e93e60   RELOCATION_MATCH PASS   OnPersist
+
+WINS: 2
+  00d80ba0 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e93e60 RELOCATION_MATCH NScript::CV_HauntedHouseScript::?OnPersist@CV_HauntedHouseScript@NScript@@UAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00e81eb0   RELOCATION_MATCH PASS   Alloc
+00e96dd0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00e81eb0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::?Alloc@CV_FishingCompetitionScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e96dd0 RELOCATION_MATCH NScript::CV_HauntedHouseScript::?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

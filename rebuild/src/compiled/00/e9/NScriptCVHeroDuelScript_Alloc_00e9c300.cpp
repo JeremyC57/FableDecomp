@@ -9,6 +9,7 @@
 //   every script class has). The catalog's "Alloc_CVtable_012ed0d4" was a placeholder.
 // Shape: the constructor is inline in this TU (the out-of-line copy 0x00E986A0 is the same body).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "fable_string.h"
 #include "engine/CScriptBase.h"
 #include "engine/NScript_CV_HeroDuelScript.h"

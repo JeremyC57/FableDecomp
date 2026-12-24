@@ -5,6 +5,7 @@
 //   ?OnPersist@CV_HeroDollsScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
 // Was: CPersistable_00e98610::PersistTransfer_KidIntroDone_00e98610(CPersistContext* context) -- persists the "KidIntroDone" flag at +0x49 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E98610, oracle length 33 bytes. (catalog stand-in _unattributed).
 // Class: the class model of the landed constructor row 0x00E96E30 (rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_CVHeroDollsScript_00e96e30.cpp); the PDB OnPersist declaration added; its bool KidIntroDone; members KidIntroDone +0x49 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CPersistContext.h"
 class CScriptDataBase {
 public:
@@ -28,6 +29,8 @@ public:
     bool KidIntroDone;   // +0x49 (persisted under this name; offset from the landed byte-matching OnPersist)
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CV_HeroDollsScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void Init();
 };
 CV_HeroDollsScript::CV_HeroDollsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

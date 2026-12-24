@@ -21,6 +21,7 @@ class CPersistContext;
 // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CLevelScriptBase.h"
 namespace NScript {
 class CMarkTestScriptsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {

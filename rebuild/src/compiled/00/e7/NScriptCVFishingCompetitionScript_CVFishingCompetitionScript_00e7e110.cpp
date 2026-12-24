@@ -47,6 +47,7 @@ public:
 // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CLevelScriptBase.h"
 namespace NScript {
 class CV_FishingCompetitionScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
@@ -72,6 +73,11 @@ public:
     float BiggestFish;                                  // +0x6c
     float BiggestCompetitorFish;                        // +0x70
     std::vector<long> SizeComment;                      // +0x74
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_FishingCompetitionScript::CV_FishingCompetitionScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

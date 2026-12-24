@@ -5,6 +5,7 @@
 //   ?OnPersist@CQS_GuardianSisterInfoScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
 // Was: CPersistable_00e25f40::PersistTransfer_GuardianSpokeToHero_00e25f40(CPersistContext* context) -- persists the "GuardianSpokeToHero" flag at +0x48 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E25F40, oracle length 33 ... (catalog stand-in _unattributed).
 // Class: the class model of the landed constructor row 0x00E259D0 (rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_CQSGuardianSisterInfoScript_00e259d0.cpp); the PDB OnPersist declaration added; its bool GuardianSpokeToHero; members GuardianSpokeToHero +0x48 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CPersistContext.h"
 class CScriptDataBase {
 public:
@@ -27,6 +28,8 @@ public:
     bool GuardianSpokeToHero;   // +0x48 (persisted under this name; offset from the landed byte-matching OnPersist)
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQS_GuardianSisterInfoScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void Init();
 };
 CQS_GuardianSisterInfoScript::CQS_GuardianSisterInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

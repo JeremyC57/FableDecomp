@@ -1,0 +1,268 @@
+addr       parity           behav  name
+00cdd330   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00cdd330   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterScript (engine/CQ_SunnyvaleMasterScript.h)
+00cdd330   RELOCATION_MATCH PASS   CQ_SunnyvaleMasterScript
+00cde350   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00cde350   WARN SHARED_HEADER_AVAILABLE CPersonalScript_GlobalThingsScript (engine/CPersonalScript_GlobalThingsScript.h)
+00cde350   RELOCATION_MATCH PASS   CPersonalScript_GlobalThingsScript
+00cf9350   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00cf9350   RELOCATION_MATCH PASS   CQ_AmbushTradersScript
+00d12980   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d12980   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampHoldingScriptScript (engine/CQ_BanditCampHoldingScriptScript.h)
+00d12980   RELOCATION_MATCH PASS   CQ_BanditCampHoldingScriptScript
+00d23ce0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d23ce0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d23ce0   RELOCATION_MATCH PASS   CQ_BowerstoneTownLifeIntroScript
+00d51420   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d51420   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d51420   RELOCATION_MATCH PASS   CQ_GuildTrainingPreMeleeScript
+00d5dc50   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWillScript (engine/CQ_GuildTrainingWillScript.h)
+00d5dc50   RELOCATION_MATCH PASS   CQ_GuildTrainingWillScript
+00d61c30   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d61c30   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d61c30   RELOCATION_MATCH PASS   CQ_GuildTrainingWoodsDepartureScript
+00d784d0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d784d0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsScript (engine/CQ_HeroSoulsScript.h)
+00d784d0   RELOCATION_MATCH PASS   CQ_HeroSoulsScript
+00dd1fe0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00dd1fe0   WARN SHARED_HEADER_AVAILABLE CQ_OrchardFarmRaidEvilScript (engine/CQ_OrchardFarmRaidEvilScript.h)
+00dd1fe0   RELOCATION_MATCH PASS   CQ_OrchardFarmRaidEvilScript
+00ddad90   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ddad90   WARN SHARED_HEADER_AVAILABLE CQ_PrisonRaceScript (engine/CQ_PrisonRaceScript.h)
+00ddad90   MATCH            PASS   OnPersist
+00e259d0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e259d0   WARN SHARED_HEADER_AVAILABLE CQS_GuardianSisterInfoScript (engine/CQS_GuardianSisterInfoScript.h)
+00e259d0   RELOCATION_MATCH PASS   CQS_GuardianSisterInfoScript
+00e27840   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e27840   WARN SHARED_HEADER_AVAILABLE CQS_GuardianTrophyDealerInfoScript (engine/CQS_GuardianTrophyDealerInfoScript.h)
+00e27840   RELOCATION_MATCH PASS   CQS_GuardianTrophyDealerInfoScript
+00e376d0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e376d0   WARN SHARED_HEADER_AVAILABLE CV_AssassinAttacksScript (engine/CV_AssassinAttacksScript.h)
+00e376d0   RELOCATION_MATCH PASS   CV_AssassinAttacksScript
+00e7b3f0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e7b3f0   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7b3f0   RELOCATION_MATCH PASS   CV_FishermanScript
+00e92970   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e92970   WARN SHARED_HEADER_AVAILABLE CV_HiddenBootyScript (engine/CV_HiddenBootyScript.h)
+00e92970   RELOCATION_MATCH PASS   CV_HiddenBootyScript
+00e986a0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e986a0   RELOCATION_MATCH PASS   CV_HeroDuelScript
+00eae890   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00eae890   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistScript (engine/CV_MurderTwistScript.h)
+00eae890   RELOCATION_MATCH PASS   Alloc
+00ec1210   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ec1210   WARN SHARED_HEADER_AVAILABLE CV_PicnicAreaAfterWaspBossScript (engine/CV_PicnicAreaAfterWaspBossScript.h)
+00ec1210   RELOCATION_MATCH PASS   CV_PicnicAreaAfterWaspBossScript
+00ec3c20   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ec3c20   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec3c20   RELOCATION_MATCH PASS   CV_RockTrollFirstEncounterScript
+00efc930   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00efc930   WARN SHARED_HEADER_AVAILABLE CMarkTestScriptsScript (engine/CMarkTestScriptsScript.h)
+00efc930   RELOCATION_MATCH PASS   CMarkTestScriptsScript
+00eff7d0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00eff7d0   WARN SHARED_HEADER_AVAILABLE CShowTargetedThingHealthScript (engine/CShowTargetedThingHealthScript.h)
+00eff7d0   RELOCATION_MATCH PASS   CShowTargetedThingHealthScript
+00f017c0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00f017c0   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f017c0   RELOCATION_MATCH PASS   CQ_CinemaTestScript
+
+WINS: 23
+  00cdd330 RELOCATION_MATCH NScript::CQ_SunnyvaleMasterScript::??0CQ_SunnyvaleMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00cde350 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::??0CPersonalScript_GlobalThingsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00cf9350 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::??0CQ_AmbushTradersScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d12980 RELOCATION_MATCH NScript::CQ_BanditCampHoldingScriptScript::??0CQ_BanditCampHoldingScriptScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d23ce0 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::??0CQ_BowerstoneTownLifeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d51420 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::??0CQ_GuildTrainingPreMeleeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d5dc50 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::??0CQ_GuildTrainingWillScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d61c30 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::??0CQ_GuildTrainingWoodsDepartureScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d784d0 RELOCATION_MATCH NScript::CQ_HeroSoulsScript::??0CQ_HeroSoulsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dd1fe0 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidEvilScript::??0CQ_OrchardFarmRaidEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ddad90 MATCH NScript::CQ_PrisonRaceScript::?OnPersist@CQ_PrisonRaceScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00e259d0 RELOCATION_MATCH NScript::CQS_GuardianSisterInfoScript::??0CQS_GuardianSisterInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e27840 RELOCATION_MATCH NScript::CQS_GuardianTrophyDealerInfoScript::??0CQS_GuardianTrophyDealerInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e376d0 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e7b3f0 RELOCATION_MATCH NScript::CV_FishermanScript::??0CV_FishermanScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e92970 RELOCATION_MATCH NScript::CV_HiddenBootyScript::??0CV_HiddenBootyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e986a0 RELOCATION_MATCH NScript::CV_HeroDuelScript::??0CV_HeroDuelScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eae890 RELOCATION_MATCH NScript::CV_MurderTwistScript::?Alloc@CV_MurderTwistScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ec1210 RELOCATION_MATCH NScript::CV_PicnicAreaAfterWaspBossScript::??0CV_PicnicAreaAfterWaspBossScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ec3c20 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::??0CV_RockTrollFirstEncounterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00efc930 RELOCATION_MATCH NScript::CMarkTestScriptsScript::??0CMarkTestScriptsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eff7d0 RELOCATION_MATCH NScript::CShowTargetedThingHealthScript::??0CShowTargetedThingHealthScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00f017c0 RELOCATION_MATCH NScript::CQ_CinemaTestScript::??0CQ_CinemaTestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00cdd5b0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00cdd5b0   WARN SHARED_HEADER_AVAILABLE CGlobal_TeleportToHeroGuildScript (engine/CGlobal_TeleportToHeroGuildScript.h)
+00cdd5b0   RELOCATION_MATCH PASS   CGlobal_TeleportToHeroGuildScript
+00cef9d0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00cef9d0   WARN SHARED_HEADER_AVAILABLE CGameflowAssistanceScript (engine/CGameflowAssistanceScript.h)
+00cef9d0   RELOCATION_MATCH PASS   CGameflowAssistanceScript
+00d006a0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d006a0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampScript (engine/CQ_BanditCampScript.h)
+00d006a0   RELOCATION_MATCH PASS   CQ_BanditCampScript
+00d12c20   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d12c20   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampHoldingScriptScript (engine/CQ_BanditCampHoldingScriptScript.h)
+00d12c20   RELOCATION_MATCH PASS   OnPersist
+00d27370   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d27370   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d27370   RELOCATION_MATCH PASS   CQ_EndGameScript
+00d55d70   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d55d70   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d55d70   RELOCATION_MATCH PASS   CQ_GuildTrainingMeleeScript
+00d5e070   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWillScript (engine/CQ_GuildTrainingWillScript.h)
+00d5e070   RELOCATION_MATCH PASS   OnPersist
+00d66530   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d66530   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsMeleeScript (engine/CQ_GuildTrainingWoodsMeleeScript.h)
+00d66530   RELOCATION_MATCH PASS   CQ_GuildTrainingWoodsMeleeScript
+00d89d70   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d89d70   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d89d70   RELOCATION_MATCH PASS   CQ_HerosOldHouseScript
+00dd2360   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00dd2360   WARN SHARED_HEADER_AVAILABLE CQ_OrchardFarmRaidGoodScript (engine/CQ_OrchardFarmRaidGoodScript.h)
+00dd2360   RELOCATION_MATCH PASS   CQ_OrchardFarmRaidGoodScript
+00debe10   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00debe10   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimChiefsHouseScript (engine/CQ_RansomVictimChiefsHouseScript.h)
+00debe10   RELOCATION_MATCH PASS   CQ_RansomVictimChiefsHouseScript
+00e25f40   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e25f40   WARN SHARED_HEADER_AVAILABLE CQS_GuardianSisterInfoScript (engine/CQS_GuardianSisterInfoScript.h)
+00e25f40   RELOCATION_MATCH PASS   OnPersist
+00e27e60   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e27e60   WARN SHARED_HEADER_AVAILABLE CQS_GuardianTrophyDealerInfoScript (engine/CQS_GuardianTrophyDealerInfoScript.h)
+00e27e60   RELOCATION_MATCH PASS   OnPersist
+00e478a0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e478a0   WARN SHARED_HEADER_AVAILABLE CV_BanditTollScript (engine/CV_BanditTollScript.h)
+00e478a0   RELOCATION_MATCH PASS   CV_BanditTollScript
+00e7e110   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e7e110   RELOCATION_MATCH PASS   CV_FishingCompetitionScript
+00e96e30   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e96e30   WARN SHARED_HEADER_AVAILABLE CV_HeroDollsScript (engine/CV_HeroDollsScript.h)
+00e96e30   RELOCATION_MATCH PASS   CV_HeroDollsScript
+00ea2cf0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ea2cf0   WARN SHARED_HEADER_AVAILABLE CV_LostTraderScript (engine/CV_LostTraderScript.h)
+00ea2cf0   RELOCATION_MATCH PASS   CV_LostTraderScript
+00ebcca0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ebcca0   WARN SHARED_HEADER_AVAILABLE CV_OracleScript (engine/CV_OracleScript.h)
+00ebcca0   RELOCATION_MATCH PASS   CV_OracleScript
+00ec17e0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ec17e0   RELOCATION_MATCH PASS   CV_RandomPopulationSimScript
+00ed3a50   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ed3a50   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed3a50   RELOCATION_MATCH PASS   CV_StatueMasterScript
+00efe3e0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00efe3e0   WARN SHARED_HEADER_AVAILABLE CBenTestScriptsScript (engine/CBenTestScriptsScript.h)
+00efe3e0   RELOCATION_MATCH PASS   CBenTestScriptsScript
+00effd30   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00effd30   WARN SHARED_HEADER_AVAILABLE COracleMinigameTestScript (engine/COracleMinigameTestScript.h)
+00effd30   RELOCATION_MATCH PASS   COracleMinigameTestScript
+
+WINS: 22
+  00cdd5b0 RELOCATION_MATCH NScript::CGlobal_TeleportToHeroGuildScript::??0CGlobal_TeleportToHeroGuildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00cef9d0 RELOCATION_MATCH NScript::CGameflowAssistanceScript::??0CGameflowAssistanceScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d006a0 RELOCATION_MATCH NScript::CQ_BanditCampScript::??0CQ_BanditCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d12c20 RELOCATION_MATCH NScript::CQ_BanditCampHoldingScriptScript::?OnPersist@CQ_BanditCampHoldingScriptScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00d27370 RELOCATION_MATCH NScript::CQ_EndGameScript::??0CQ_EndGameScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d55d70 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::??0CQ_GuildTrainingMeleeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d5e070 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::?OnPersist@CQ_GuildTrainingWillScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00d66530 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsMeleeScript::??0CQ_GuildTrainingWoodsMeleeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d89d70 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::??0CQ_HerosOldHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dd2360 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidGoodScript::??0CQ_OrchardFarmRaidGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00debe10 RELOCATION_MATCH NScript::CQ_RansomVictimChiefsHouseScript::??0CQ_RansomVictimChiefsHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e25f40 RELOCATION_MATCH NScript::CQS_GuardianSisterInfoScript::?OnPersist@CQS_GuardianSisterInfoScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00e27e60 RELOCATION_MATCH NScript::CQS_GuardianTrophyDealerInfoScript::?OnPersist@CQS_GuardianTrophyDealerInfoScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00e478a0 RELOCATION_MATCH NScript::CV_BanditTollScript::??0CV_BanditTollScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e7e110 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::??0CV_FishingCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e96e30 RELOCATION_MATCH NScript::CV_HeroDollsScript::??0CV_HeroDollsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ea2cf0 RELOCATION_MATCH NScript::CV_LostTraderScript::??0CV_LostTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ebcca0 RELOCATION_MATCH NScript::CV_OracleScript::??0CV_OracleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ec17e0 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::??0CV_RandomPopulationSimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed3a50 RELOCATION_MATCH NScript::CV_StatueMasterScript::??0CV_StatueMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00efe3e0 RELOCATION_MATCH NScript::CBenTestScriptsScript::??0CBenTestScriptsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00effd30 RELOCATION_MATCH NScript::COracleMinigameTestScript::??0COracleMinigameTestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00cddbc0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00cddbc0   WARN SHARED_HEADER_AVAILABLE CPersonalScriptMainScript (engine/CPersonalScriptMainScript.h)
+00cddbc0   RELOCATION_MATCH PASS   CPersonalScriptMainScript
+00cf06a0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00cf06a0   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf06a0   RELOCATION_MATCH PASS   CQ_ArenaHoldingScriptScript
+00d035e0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d035e0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d035e0   RELOCATION_MATCH PASS   CQ_BanditCampBossBattleScript
+00d1cc10   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d1cc10   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1cc10   RELOCATION_MATCH PASS   CQ_BreakSiegeScript
+00d50680   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d50680   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d50680   RELOCATION_MATCH PASS   CQ_GuildTrainingDepartureScript
+00d5aa50   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d5aa50   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingSkillScript (engine/CQ_GuildTrainingSkillScript.h)
+00d5aa50   RELOCATION_MATCH PASS   CQ_GuildTrainingSkillScript
+00d61bb0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWillScript (engine/CQ_GuildTrainingWillScript.h)
+00d61bb0   RELOCATION_MATCH PASS   Alloc
+00d677a0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d677a0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsWillScript (engine/CQ_GuildTrainingWoodsWillScript.h)
+00d677a0   RELOCATION_MATCH PASS   CQ_GuildTrainingWoodsWillScript
+00dcc040   WARN SHARED_HEADER_AVAILABLE CQ_OrchardFarmRaidScript (engine/CQ_OrchardFarmRaidScript.h)
+00dcc040   RELOCATION_MATCH PASS   CQ_OrchardFarmRaidScript
+00ddad30   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ddad30   WARN SHARED_HEADER_AVAILABLE CQ_PrisonRaceScript (engine/CQ_PrisonRaceScript.h)
+00ddad30   RELOCATION_MATCH PASS   CQ_PrisonRaceScript
+00e24dd0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e24dd0   WARN SHARED_HEADER_AVAILABLE CQR_EscortTrader_ManagerScript (engine/CQR_EscortTrader_ManagerScript.h)
+00e24dd0   RELOCATION_MATCH PASS   CQR_EscortTrader_ManagerScript
+00e267e0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e267e0   WARN SHARED_HEADER_AVAILABLE CQS_GuardianSisterInfo2_SisterInBanditCampScript (engine/CQS_GuardianSisterInfo2_SisterInBanditCampScript.h)
+00e267e0   RELOCATION_MATCH PASS   CQS_GuardianSisterInfo2_SisterInBanditCampScript
+00e28d00   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e28d00   WARN SHARED_HEADER_AVAILABLE CQS_MeetSisterScript (engine/CQS_MeetSisterScript.h)
+00e28d00   RELOCATION_MATCH PASS   CQS_MeetSisterScript
+00e6e2b0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e6e2b0   WARN SHARED_HEADER_AVAILABLE CV_DemonDoorsScript (engine/CV_DemonDoorsScript.h)
+00e6e2b0   RELOCATION_MATCH PASS   CV_DemonDoorsScript
+00e8b850   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e8b850   WARN SHARED_HEADER_AVAILABLE CV_GhostGrannyNecklaceScript (engine/CV_GhostGrannyNecklaceScript.h)
+00e8b850   RELOCATION_MATCH PASS   CV_GhostGrannyNecklaceScript
+00e98610   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00e98610   WARN SHARED_HEADER_AVAILABLE CV_HeroDollsScript (engine/CV_HeroDollsScript.h)
+00e98610   RELOCATION_MATCH PASS   OnPersist
+00ea86f0   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00ea86f0   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistScript (engine/CV_MurderTwistScript.h)
+00ea86f0   RELOCATION_MATCH PASS   CV_MurderTwistScript
+00ebee90   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ebee90   WARN SHARED_HEADER_AVAILABLE CV_ParanoidWhispersScript (engine/CV_ParanoidWhispersScript.h)
+00ebee90   RELOCATION_MATCH PASS   CV_ParanoidWhispersScript
+00ec1840   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00ec1840   MATCH            PASS   OnPersist
+00edadf0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00edadf0   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edadf0   RELOCATION_MATCH PASS   CV_TempleOfLightScript
+00eff060   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00eff060   WARN SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (engine/CTonyTestScriptsScript.h)
+00eff060   RELOCATION_MATCH PASS   CTonyTestScriptsScript
+00f01390   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00f01390   WARN SHARED_HEADER_AVAILABLE CCS_PlayCutsceneScript (engine/CCS_PlayCutsceneScript.h)
+00f01390   RELOCATION_MATCH PASS   CCS_PlayCutsceneScript
+
+WINS: 22
+  00cddbc0 RELOCATION_MATCH NScript::CPersonalScriptMainScript::??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00cf06a0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::??0CQ_ArenaHoldingScriptScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d035e0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::??0CQ_BanditCampBossBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d1cc10 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::??0CQ_BreakSiegeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d50680 RELOCATION_MATCH NScript::CQ_GuildTrainingDepartureScript::??0CQ_GuildTrainingDepartureScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d5aa50 RELOCATION_MATCH NScript::CQ_GuildTrainingSkillScript::??0CQ_GuildTrainingSkillScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d61bb0 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::?Alloc@CQ_GuildTrainingWillScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d677a0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::??0CQ_GuildTrainingWoodsWillScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dcc040 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ddad30 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::??0CQ_PrisonRaceScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e24dd0 RELOCATION_MATCH NScript::CQR_EscortTrader_ManagerScript::??0CQR_EscortTrader_ManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e267e0 RELOCATION_MATCH NScript::CQS_GuardianSisterInfo2_SisterInBanditCampScript::??0CQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e28d00 RELOCATION_MATCH NScript::CQS_MeetSisterScript::??0CQS_MeetSisterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e6e2b0 RELOCATION_MATCH NScript::CV_DemonDoorsScript::??0CV_DemonDoorsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e8b850 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::??0CV_GhostGrannyNecklaceScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e98610 RELOCATION_MATCH NScript::CV_HeroDollsScript::?OnPersist@CV_HeroDollsScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00ea86f0 RELOCATION_MATCH NScript::CV_MurderTwistScript::??0CV_MurderTwistScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ebee90 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::??0CV_ParanoidWhispersScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ec1840 MATCH NScript::CV_RandomPopulationSimScript::?OnPersist@CV_RandomPopulationSimScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00edadf0 RELOCATION_MATCH NScript::CV_TempleOfLightScript::??0CV_TempleOfLightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eff060 RELOCATION_MATCH NScript::CTonyTestScriptsScript::??0CTonyTestScriptsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00f01390 RELOCATION_MATCH NScript::CCS_PlayCutsceneScript::??0CCS_PlayCutsceneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

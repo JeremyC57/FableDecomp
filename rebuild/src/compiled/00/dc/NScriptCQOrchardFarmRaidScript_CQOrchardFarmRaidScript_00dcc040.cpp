@@ -21,6 +21,7 @@ class CScriptDataBase;
 // CGameScriptInterfaceBase / CGameScriptInterface are the retail script interface from the shared headers
 //   (FABLE_RETAIL_NSCRIPT opt-in: CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
@@ -101,6 +102,11 @@ public:
     bool ShownCombatFlourishTutorial;                   // +0x8a
     bool WhisperInCutscene;                             // +0x8b
     CCrateTeamManager Teams[2];                         // +0x8c (Ego_r.pdb +0xa4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 }
 

@@ -1,0 +1,1 @@
+HEAD	00d80ba0 (pickany) v 0x00D7C700 (strong): ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

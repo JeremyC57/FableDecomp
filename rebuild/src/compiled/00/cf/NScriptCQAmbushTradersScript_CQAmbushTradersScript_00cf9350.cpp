@@ -15,6 +15,7 @@
 //   size 0x1D0 (Alloc).
 // Shape: STLport 4.6 _Rb_tree_base/_Rb_tree/_M_empty_initialize and _Vector_base text; engine/CLevelScriptBase.h inline ctor.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 #include "engine/CTimer.h"
