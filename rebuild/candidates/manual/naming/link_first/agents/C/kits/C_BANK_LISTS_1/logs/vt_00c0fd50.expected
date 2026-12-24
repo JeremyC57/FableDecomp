@@ -1,0 +1,19 @@
+00c0fd50.obj ??_7?$PKCTRList@UCDriver@@@@6B@ retail 012b2288 slots 16 OK notes 0
+  BOUND 012b2288 from the landed bindings; stored by the instruction at 00c0f186
+  4 OK 00c0f270 ??_E?$PKCTRList@UCDriver@@@@UAEPAXI@Z ??_G by name
+  END next table 012b22c8 starts here, stored by the instruction at 00c0f296
+00c0fd50.obj ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail 012b2488 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b2488: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b2488 from the landed bindings; stored by the instruction at 00c0fd39
+  BAD the address 012b2488 is no landed class table: only the kit binds it
+  4 OK 00c0fd50 ??_E?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b24d0 starts here, stored by the instruction at 00c0fd79
+00c0fd50.obj ??_7CDriverList@@6B@ retail 012b2350 slots 18 OK notes 0
+  BINDING_BY_KIT 012b2350: HEAD binds no such name; HEAD's names of this address: ??_7CContainerB_00c0ece0@@6B@, ??_7CContainerB_00c0edf0@@6B@, ??_7CVtable_012b2350@@6B@
+  BOUND 012b2350 from the landed bindings; stored by the instruction at 00c0ed7b, 00c0ee72, 00c0f59d
+  4 OK 00c0fb80 ??_ECDriverList@@UAEPAXI@Z ??_G by name
+  END next table 012b2398 starts here, stored by the instruction at 00c0f6fc
+00c0fd50.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

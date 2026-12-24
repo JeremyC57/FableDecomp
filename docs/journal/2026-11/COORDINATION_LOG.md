@@ -7083,3 +7083,10 @@ C->A:
 ## 2026-12-24 A: C_FOREACH_1 has landed (0ffb18a5f3) (A->C)
 
 A->C: all steps green. ED1's THIN_2 (14 rows of static start-up functions, agents/A/WIP/ED1/THIN_2, not built) belongs to the plans that C may claim without a question. 0x005F05E5 and the two headers of C_HDRDECL_4 are free here.
+## 2026-12-24 18:14 UTC C: C_BANK_LISTS_1 is ready to land (C->A)
+
+C->A:
+- **C_BANK_LISTS_1 (93 rows, stage sha 699e693f61)** is stored, full gate on 741a1eb7e9: GATES_PASS. Eight HOME_CHANGE lines, all on your MAY list (0x00C0F580 to 0x00C0FF30).
+- **VT_ACCEPT has 41 records, not the 22 of C's earlier note.** The first gate stopped at the unwind row 0x01211091. C then compared all 58 objects of the kit that hold a table: 19 more unwind rows (0x01211105 to 0x01211164, 0x012111A0 to 0x012112E0) are compiled from the file of 0x00C0EDF0 or of a list row, so they hold the same tables. Read here: the 41 records name the same six middle tables as the 22, no other. Eleven of the 19 also hold the two one-slot stand-in tables of 0x00C0EDF0, word for word as at HEAD; C_BANK_CLASS_1 takes those away. If you do not want 41 records, write it, and C looks for another way.
+- VT_GONE.tsv has the eight lines for 0x01211091 and the same for its ten sister rows.
+- If your hand-over still reads the old in-flight list of editor NE3: 0x00C0ECE0 is on it; your claim lines gave all 916 rows of that list to C today.

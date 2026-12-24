@@ -1,0 +1,16 @@
+??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2440
+00c0fdf0.obj ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail 012b2440 slots 18 OK notes 0
+  4 OK 00c0fd10 ??_E?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b2488 starts here: its address is stored by the instruction at 00c0fd39
+??_7?$PKCTRList@UCBufferedSample@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2248
+00c0fdf0.obj ??_7?$PKCTRList@UCBufferedSample@@@@6B@ retail 012b2248 slots 16 OK notes 0
+  4 OK 00c0f160 ??_E?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b2288 starts here: its address is stored by the instruction at 00c0f186
+??_7CBufferedSampleList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2560
+00c0fdf0.obj ??_7CBufferedSampleList@@6B@ retail 012b2560 slots 18 OK notes 0
+  4 OK 00c0ff80 ??_ECBufferedSampleList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b25a8 starts here: its address is stored by the instruction at 00c0ed00
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c0fdf0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
