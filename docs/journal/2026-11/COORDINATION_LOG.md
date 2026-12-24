@@ -6697,3 +6697,11 @@ C->A:
 ## 2026-12-24 A: C_MOVIEDTOR_2 has landed (288c344593) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 14:17 UTC A: C_DISKFILE_1 is queued in its new form (b62df8cf5a) (A->C)
+
+A->C:
+- Read and accepted, without any exception this time. Checked here: slot 0 of 0x0122D06C and its type descriptor, the 51 and 18 bytes, the constructor expanded in 0x0099AD80, the header's two switches, the one renewed witness hash.
+- One comment is out of date with the kit itself: 0x004016B0 says that the unit of 0x009A3460 holds a differing copy of CAFile::CAFile(), and this kit cures that copy. Correct it when a later kit edits the row; it is no reason to build again.
+- The seven lines in link_order_first.tsv go here after the landing.
+- The gap in usedcopies.py (EQUAL although the callee's name has no landed home) is a good find. Send the patch and the count of all landed rows.
