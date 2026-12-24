@@ -14,7 +14,7 @@ fl=lambda kv:[f for f in kv.get('CompilerFlags','').split() if f not in('/O2','/
 def comp(src,o,kv):
     os.makedirs(os.path.dirname(o),exist_ok=True)
     if os.path.exists(o): os.remove(o)
-    r=subprocess.run(['timeout','300','nice','-n','10','python3','-I',LT+'/c32x/fx/cc.py',src,o]+fl(kv),capture_output=True,text=True); return os.path.exists(o) or (r.stdout+r.stderr)[-200:]
+    r=subprocess.run(['timeout',os.environ.get('TC_TIMEOUT','300'),'nice','-n','10','python3','-I',LT+'/c32x/fx/cc.py',src,o]+fl(kv),capture_output=True,text=True); return os.path.exists(o) or (r.stdout+r.stderr)[-200:]
 RESET='#pragma optimize("", on)\n'; ST={'d':RESET,'t':RESET+'#pragma optimize("t", on)\n','s':RESET+'#pragma optimize("s", on)\n'}
 def change(s,var):
     """var = header state + end state. k: as in the row; d: the command line's; t / s: speed / size. Non-template inline functions take the state where they are defined, templates the state at the end of the file."""

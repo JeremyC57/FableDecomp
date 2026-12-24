@@ -57,6 +57,7 @@ def main():
     if c=='edit':
         root=a[0]; rows=open(d+'rows.txt').read().split(); done=set(); n=0
         for r in rows:
+            if gr.get(r)=='OWN': continue
             f,x=next((f,x) for f,x in G[gr[r]].items() if adr(f)==r)
             for m in sorted(need(x,HM)):
                 for h,t in HM[m]:

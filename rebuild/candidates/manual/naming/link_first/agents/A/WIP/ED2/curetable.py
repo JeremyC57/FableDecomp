@@ -41,11 +41,11 @@ def comptext(s,o,kv):
     n=o[:-4]+'.cpp'; open(n,'w',errors='surrogateescape').write(s); return T.comp(n,o,kv)
 def home(h):
     if h not in HO:
-        kv=ent.get(h); f=D+'/o/h.obj'; r=kv and comptext(text(kv),f,kv); HO[h]=read(f)[0] if r is True else {}
+        kv=ent.get(h); f=D+"/o/h%d.obj"%os.getpid(); r=kv and comptext(text(kv),f,kv); HO[h]=read(f)[0] if r is True else {}
     return HO[h]
 AT={n:next(iter(a)) for n,a in SB.AT.items() if len(a)==1}
 def own(a,s):
-    m=re.search(r'^// Leaf: (\?\S+)',s,re.M); return (m and m[1]) or T.SELF.get(a)
+    m=re.search(r"^// Leaf: (\?\S+)",s,re.M); z=T.SELF.get(a) or ""; return z if m and z.startswith(m[1]) else (m and m[1]) or z      # a Leaf line that is only the start of the symbol: the full name
 def rate(p,F): return {n:SB.check(p,AT[n],n)=='SAME' for n,x in F.items() if x[2]==2 and n in AT}
 def row(a):
     kv=ent.get(a)

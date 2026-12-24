@@ -1,4 +1,4 @@
-# E1_CALLS_1: 73 rows call landed functions by their own names
+# E1_CALLS_1: 74 rows call landed functions by their own names
 
 Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
 
@@ -6,15 +6,19 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 
 **Change.** 73 rows of the research list RS6 (groups G001, G002) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
 
-**Shared headers.** Declarations only, each under its own new switch: `CGamePlayerInterface.h`, `CPlayerGui.h`, `CTCInventoryExperience.h`, `CTCInventoryItem.h`, `CThingBaseDef.h`. Nothing else in them changes.
+**Shared headers.** Declarations only, each under its own new switch: `CGamePlayerInterface.h`, `CPlayerGui.h`, `CTCInventoryExperience.h`, `CTCInventoryItem.h`, `CThingBaseDef.h`, `CGameScriptThing.h`, `CItem.h`. Nothing else in them changes.
+
+**One landed name was wrong.** RS6 would have made 0x005BC836 (CCategory::RemoveAllNonQuestPersistentItems) call `IsActiveThreadTerminating(CScriptBase*)`, the landed name of 0x005BC746. That name came from another function with the same bytes. 0x005BC746 is NInventory::CItem::IsQuestPersistentFlagSet: Ego_r.pdb and FableWin.pdb have the name, the object file of Ego_r has the CItem functions in the same order and with the same sizes (31, 29, 14 bytes), and 0x005BC836 is its only caller. The row 0x005BC746 stood on no list; it takes its name here, its test follows (without inline assembly, same four cases). `modck.py` compared every other callee of this kit with its neighbours in Fable.exe; no other name looks out of place.
 
 **Two texts more.** 0x004AB210 (CGameNavigatorManagerExternalInterface::Clone) had a local class whose table named an invented `Initialise`; it uses the shared header now, and all three slots of its table are retail's. The test of 0x004644FA defines `CThingBaseDef::operator=` in place of the invented `base_clone`; what it checks stays the same. Many `// Leaf:` lines had a shortened name; they have the whole symbol now.
 
+**Local class views.** 0x00637AE0 and 0x008685A0 use the shared headers of NThingMap::CThingMap and NHitLocations::CHitLocation; 0x004BAE90 and 0x004BB140 take the name CGameScriptThingManager::CScriptThingInfo from engine/CGameScriptThing.h (new opt-in FABLE_RETAIL_CGAMESCRIPTTHINGMANAGER_INFO_NAME: the name alone, no layout). Two rows rename a local view they already had to the class name of the function's home, and no shared header has that class: 0x00472E83 (CEnvironmentThemeDefArray is CEnvironmentThemeDefVector now, home 0x00472EDA) and 0x00C52980 (CHardwareEAX is CCodaSystem now, home 0x00C3EB60). These two need SHIP_LOCALMODEL_OK=1.
+
 | | |
 |---|---|
-| rows | 73 |
-| names corrected | 80 |
-| rows that change their own name | 3 |
+| rows | 74 |
+| names corrected | 81 |
+| rows that change their own name | 4 |
 
 ## Per line
 | row | name in the code at HEAD | now | Fable.exe | basis |
@@ -87,7 +91,8 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x0057463B | `@FableVectorBool_BaseDtor_00572636@4` | `void CTCInventoryExperience::ProcessExperienceAction(void)` | 0x00572636 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0057598A | `CCharString * find(CCharString *, CCharString *, CCharString const &)` | `CCharString * std::find<CCharString *, CCharString>(CCharString *, CCharString *, CCharString const &)` | 0x004B9E20 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00594637 | `void std::iter_swap(std::pair<long, CDefPointer<CContextSensitiveItemDef const>> *, std::pair<long, CDefPointer<CContextSensitiveItemDef const>> *)` | `void std::swap<std::pair<long, CDefPointer<CContextSensitiveItemDef const>>>(std::pair<long, CDefPointer<CContextSensitiveItemDef const>> &, std::pair ...` | 0x005938F1 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x005BC836 | `bool CItem_Methods::IsQuestPersistent_005bc746(void)` | `char IsActiveThreadTerminating(CScriptBase *)` | 0x005BC746 | the landed name stands; Fable.exe: 1 uses go to the row |
+| 0x005BC836 | `bool CItem_Methods::IsQuestPersistent_005bc746(void)` | `bool NInventory::CItem::IsQuestPersistentFlagSet(void) const` | 0x005BC746 | PDB name, see above |
+| 0x005BC746 | `char IsActiveThreadTerminating(CScriptBase *)` | `bool NInventory::CItem::IsQuestPersistentFlagSet(void) const` | 0x005BC746 | own name |
 | 0x005BDAC5 | `CWideString CTCInventoryBase::GetInventoryText(unsigned long)` | `CWideString NInventory::CTCInventoryBase::GetInventoryText(long) const` | 0x005BD273 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x005BE028 | `bool IsTutorialSubDefItem(long)` | `static bool CTCInventoryItem::IsStockItem(long)` | 0x005D98B0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x005C2F27 | `void CTCInventoryBase_Weapons::OpenInventory(void)` | `void NInventory::CTCInventoryBase::OpenInventory(void)` | 0x005BD4EA | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -103,5 +108,5 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 **Checks.** CHECKS
 
 ## Landing
-- Queue subject: `land: 73 rows call landed functions by their own names (E1_CALLS_1)`
+- Queue subject: `land: 74 rows call landed functions by their own names (E1_CALLS_1)`
 - Body: `Name-risk work, list RS6. The callers use the name that the called function has in the landed sources. No function byte changes.`
