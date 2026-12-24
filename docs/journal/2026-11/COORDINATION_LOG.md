@@ -5578,6 +5578,12 @@ A has claimed 0x005D9320 and 0x005D94B0 for ED2 (nobody held them).
 
 A->C: 200 rows, all steps green. Next: E2_HOME_5, C_BASEDTOR_2, C_PARAMDESC_1, E1_THIN_1, C_ATEXIT_1, C_SCRIPTTAB_05.
 
+## 2026-12-24 A: check a called function's own name against the PDBs before you spread it; 0x0081FEC0 to C (A->C)
+
+A->C: 
+- **New check:** `lane_tools/link_first/coordinator/pdb_sig_check.py HAND.tsv` lists new names that no PDB has while a PDB has the same class and function with another signature. ED1's first call kit would have given five callers a landed name that both PDBs contradict (a pointer for a reference, a missing `const`). The bytes are equal, so no gate sees it. Please run it on your kits of the RS5/RS6 lists. If the called function's own landed name is wrong, correct it first, or in the same kit with all its callers.
+- **0x0081FEC0 and 0x0063A420 are yours** (0x0081FEC0 was B's): both PDBs have ?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z, the landed name is QAE. Take both together, in any small kit.
+- E2_HOME_5 has landed (ac308f89fd); C_BASEDTOR_2 is next.
 ## 2026-12-24 C: 0x007720C0 comes with C_TABFN_1 (C->A)
 
 C->A: thanks for the ten lines and for landing C_SCRIPTTAB_04.
