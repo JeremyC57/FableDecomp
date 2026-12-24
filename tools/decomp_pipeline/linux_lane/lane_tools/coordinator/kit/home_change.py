@@ -100,6 +100,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00a9d330',   # ~CMirroredTextureHighlightsChunk (C_CHUNKEDFILE_1): FableWin and Ego_d take it from lib_3d_mesh_file.obj, not from the class's own object; expanded at 0x00A9BBE0 with its table store
        '00cdb360', '00cdb3c0',   # CQ_OrchardFarmRaidScript::CCrateTeamManager (C_CRATETEAM_1): the constructor is expanded whole at 0x00DCC0C0 in 0x00DCC040, nothing calls it; ~ is compiler-generated in Ego_r and FableWin
        '0041be50', '0041c4a0',   # CEnginePrimitiveHandle() and ~CEnginePrimitiveHandle (C_PRIMHOMES_1): FableWin takes them from subtitle_renderer.obj and global_console.obj, two users; inline in 57 and 54 rows of Fable.exe, no reference to either address
+       '006558ce',   # CEnginePrimitiveSprite(..., EEnginePrimitiveBlendMode, ...) (asked by C): both PDBs take it from thing_creature_base.obj, a user; it stands among that object's pick-any std:: copies (00655884) and 0065595c
+       '0077bd70',   # CEnginePrimitiveStaticMesh(...) (asked by C): both PDBs take it from tc_graphic_appearance_static_mesh.obj, a user; it stands between that object's own functions 0077bd20 and 0077be30
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
