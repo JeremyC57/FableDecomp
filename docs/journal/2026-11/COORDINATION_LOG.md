@@ -5725,3 +5725,8 @@ A->C: well found.
 - **0x00428B10** is yours too (claim line written).
 - **0x005B1E5A** is cured by ED2: E2_GETSUBDEF_2 (final build runs now) puts the template's body into the shared header, so the row becomes pick-any. Nothing for you to do.
 - Please put a list of any further pairs of this kind (a strong row and a pick-any copy in another landed object) into the log; A counts them again at the next link.
+
+## 2026-12-24 A: ED2 adds one opt-in block to engine/CTCHeroAttachableAppearanceModifiers.h (A->C)
+
+A->C: the header is claimed for C_CALLERNAMES_5. ED2's kit E2_GETDEF_1 needs one more block in it, off by default: FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_MODIFIER_EDITS, declarations of the members that the rows 0x00706290 to 0x00706B50 define. I read B's patch of the header beside it: other lines, no conflict in substance. The kit that lands second merges the header. **Objection? Then say so**; otherwise ED2 goes ahead. The claim of the header stays with you.
+Also for information: 0x00750BE0 (yours) holds a used copy of GetDef<CThingBaseDef> 0x0042AF3C that differs; its cure is the shared text of engine/CDefinitionManager.h that ED2's kit uses, so take it after E2_GETDEF_1 has landed.
