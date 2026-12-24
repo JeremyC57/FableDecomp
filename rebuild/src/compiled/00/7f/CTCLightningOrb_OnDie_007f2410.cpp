@@ -1,54 +1,75 @@
-// CTCLightningOrb::OnDie() -- when the orb dies, spawns its definition's LIGHTNING_ORB_HIT special effect at the orb's position (when the def's special-effects sub-def maps that name)
-// Leaf: OnDie
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007F2410, length 208 bytes (+ int3 padding); speed TU (no frame pointer).
-// Callees: CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>&) @ 0x00669580, CCharString(const char*, long)
-// @ 0x0099EBF0 ("LIGHTNING_ORB_HIT" 0x01271D48) and ~CCharString @ 0x0099EAE0, CSpecialEffectsDef::GetEffectFromString(const CCharString&,
-// long&) const @ 0x00669D30 (catalog "CCRC::CalcAndLookup"), CThing::GetPos @ 0x004C73D0, CreateEffectThing(long, const C3DVector*,
-// bool) @ 0x006E0880 (`__fastcall`), the defs' virtual slot 1 on release. CThing::PDef +0x70; ParentThing +0x04.
-// Shape: the thing's definition taken by value (CThing::GetPDef: the copy's addref and its release at the end of the condition) and
-// the `&&` string temporary; the effects sub-def is a zeroed out slot released by hand (null-tested) after the spawn. GetSubDef and
-// GetEffectFromString get same-TU stand-in bodies that write only the out slot / the `long&`, so VC7.1 knows neither address
-// escapes; that orders the zero stores of the effect-type word and the out slot as in retail.
-#include "fable_compiler.h"
-// NF49 (round 7): the def classes come from the shared headers (were local CDefPointerSlot / CCharString / CDefBase / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Find_CSpecialEffectsDef_GetEffectFromString / Find_CDefClassBase_GetSubDef callees): the call at
-// 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
-// (Ego_r.pdb / FableWin.pdb), its body visible and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10
-// idiom), and CSpecialEffectsDef::GetEffectFromString 0x00669D30 is the header's same-TU noinline body
-// (FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY, the 0x007941D0 idiom).
+// CTCLightningOrb::OnDie() -- makes the definition's LIGHTNING_ORB_HIT effect at the orb's position
+// Leaf: ?OnDie@CTCLightningOrb@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007F2410, 208 bytes, thiscall; slot 13 of the class table 0x01240A2C.
+// Name: Ego_r.pdb and FableWin.pdb. The row had a class of its own in which OnDie was not virtual.
+// Callees: CDefClassBase::GetSubDef<CSpecialEffectsDef> @ 0x00669580 and CSpecialEffectsDef::GetEffectFromString @ 0x00669D30, both with their
+// bodies in this unit and out of line, so that VC7.1 knows that neither address escapes (the order of the two zero stores);
+// CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0, CThing::GetPos @ 0x004C73D0, CTCDParticleEmitter::Create @ 0x006E0880.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES
+#define FABLE_RETAIL_C3DVECTOR_ROTATE_ANGLES
+#define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_SETASMOVING
+#define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_HEIGHTZ
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CDEFSTRING_EQUALS
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FORCERESEND
 #define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
-#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
 #include "fable_string.h"
-#include "engine/CDefClassBase.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/ThingAlive.h"
 #include "engine/CDefPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/GFFloatRandom.h"
+#include "engine/CTCDParticleEmitter.h"
+#include "engine/CGameDefinitionManager.h"
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CDefClassBase_GetSubDef.h"
-#include "engine/C3DVector.h"
-class CThing { public:
-    unsigned char _pad00[0x70];
-    CDefPointer<CDefClassBase> PDef;             // +0x70
-    CDefPointer<CDefClassBase> GetPDef() const { return PDef; }
-    const C3DVector& GetPos() const;        // 0x004C73D0
-};
-class CTCDParticleEmitter { public:
-    static CThing* __fastcall Create(long a0, C3DVector const&a1, bool a2);   // 0x006E0880 (Ego_r.pdb ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z)
-};
+#include "engine/CDefString.h"
+#include "engine/CTCLightningNode.h"
+#include "engine/CTCLightningOrb.h"
 
-class CTCLightningOrb { public:
-    unsigned char _pad00[0x04];
-    CThing*       ParentThing;                   // +0x04
-    void OnDie();
-};
 void CTCLightningOrb::OnDie()
 {
-    CDefPointer<const CSpecialEffectsDef> effectsSlot;   // NF49: the shared handle; its destructor is the release the row wrote by hand
-    long effectType = 0;
-    bool found = ParentThing->GetPDef()->GetSubDef(&effectsSlot) && effectsSlot.Get()->GetEffectFromString("LIGHTNING_ORB_HIT", effectType);
+    CDefPointer<const CSpecialEffectsDef> peffects_def;
+    long effect = 0;
+    bool found = ParentThing->GetPBaseDef()->GetSubDef(&peffects_def) && peffects_def->GetEffectFromString("LIGHTNING_ORB_HIT", effect);
     if (found)
-        CTCDParticleEmitter::Create(effectType, *(&ParentThing->GetPos()), false);
+        CTCDParticleEmitter::Create(effect, ParentThing->GetPos(), false);
 }

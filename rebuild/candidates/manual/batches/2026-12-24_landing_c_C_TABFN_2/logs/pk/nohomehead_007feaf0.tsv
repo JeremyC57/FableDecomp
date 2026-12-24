@@ -1,0 +1,7 @@
+??0?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_IsNot@@0ABVCThingFilter_In2DRange@@@Z
+??0C2DBoxI@@QAE@ABVC2DCoordI@@0@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+??0CThingFilter_IsNot@@QAE@PAVCThing@@@Z
+?FindFirstCreature@CTCSingleUserActionPoints@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@PAPAVCThingCreatureBase@@@Z

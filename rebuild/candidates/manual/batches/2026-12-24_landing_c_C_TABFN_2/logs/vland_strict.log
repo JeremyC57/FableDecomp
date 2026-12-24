@@ -1,0 +1,27 @@
+addr       parity           behav  name
+006b01d0   RELOCATION_MATCH PASS   ResetPosition
+00842c00   RELOCATION_MATCH PASS   PreventSneaking
+00870c40   MATCH            PASS   SetDataFromString
+
+WINS: 3
+  006b01d0 RELOCATION_MATCH CTCPhysicsBase::?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+  00842c00 RELOCATION_MATCH CCreatureAction_PerformExpression::?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ
+  00870c40 MATCH NCreatureAction::CActionEventSound::?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z
+addr       parity           behav  name
+00726700   RELOCATION_MATCH PASS   ResetPosition
+00842c50   RELOCATION_MATCH PASS   PreventSneaking
+00870c80   MATCH            PASS   SetDataFromString
+
+WINS: 3
+  00726700 RELOCATION_MATCH CTCPhysicsNavigator::?ResetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+  00842c50 RELOCATION_MATCH CCreatureAction_PerformExpressionExtended::?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ
+  00870c80 MATCH NCreatureAction::CActionEventShot::?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z
+addr       parity           behav  name
+007ffd50   MATCH            PASS   Init
+00865b40   MATCH            PASS   IsOverrideableByActionOfSamePriority
+0087fe60   MATCH            PASS   GetAnimationTransitionInTime
+
+WINS: 3
+  007ffd50 MATCH CTCGatherPointBuilding::?Init@CTCGatherPointBuilding@@MAEXXZ
+  00865b40 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
+  0087fe60 MATCH CCreatureAction_StabbedToDeath::?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ

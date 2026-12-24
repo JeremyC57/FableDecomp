@@ -1,4 +1,4 @@
-// behaviour test for 0x00705C30 CTCCarryable::vfunc_6 (def offset copy + normalise + release)
+// behaviour test for 0x00705C30 CTCCarryable::OnInitialActivate (def offset copy + normalise + release)
 #include <cstdio>
 #include <cmath>
 class C3DVector { public:
@@ -12,7 +12,7 @@ struct Def { long refs; C3DVector Offset; void Delete() { ++g_deleted; } };
 struct ThingDef { Def* sub; bool GetSubDef(Def** out) { if (!sub) return false; ++sub->refs; *out = sub; return true; } };
 struct Carryable {
     ThingDef* parentDef; C3DVector Offset;
-    void vfunc_6()
+    void OnInitialActivate()
     {
         ThingDef* thingDef = parentDef;
         Def* out = 0;
@@ -30,13 +30,13 @@ int main()
     Def d; d.refs = 0; d.Offset.X = 3; d.Offset.Y = 0; d.Offset.Z = 4;
     ThingDef td; td.sub = &d;
     Carryable c; c.parentDef = &td; c.Offset.X = c.Offset.Y = c.Offset.Z = 9;
-    c.vfunc_6();
+    c.OnInitialActivate();
     bool ok = std::fabs(c.Offset.X - 0.6f) < 1e-5f && std::fabs(c.Offset.Z - 0.8f) < 1e-5f && g_deleted == 1 && d.refs == 0;
     d.Offset.X = d.Offset.Y = d.Offset.Z = 0; d.refs = 1;
-    c.vfunc_6();
+    c.OnInitialActivate();
     ok = ok && c.Offset.X == 0 && c.Offset.Z == 0 && g_deleted == 1 && d.refs == 1;
     td.sub = 0; c.Offset.X = 5;
-    c.vfunc_6();
+    c.OnInitialActivate();
     ok = ok && c.Offset.X == 5;
     if (!ok) { std::printf("00705c30_TEST FAIL\n"); return 1; }
     std::printf("00705c30_TEST PASS\n");

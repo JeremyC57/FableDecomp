@@ -1,8 +1,9 @@
-// CTCSingleUserActionPoints::IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index) -- place the index'th action-point dummy, then report whether any creature other than the owner and the user stands within 0.5 of it
-// Leaf: IsActionPointOccupied
+// CTCSingleUserActionPoints::IsActionPointIndexBlocked(CThing& user, C3DVector& position, CRightHandedSet& orientation, long index) const -- place the index'th action-point dummy, then report whether any creature other than the owner and the user stands within 0.5 of it
+// Leaf: ?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
+// Name: Ego_r.pdb and FableWin.pdb. The row was called IsActionPointOccupied, a made-up name.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FEAF0, 190 bytes (`ret 10h`); CTCSingleUserActionPoints vtable 0x01241EAC
-// slot 28 (the catalog's "vfunc_28"; with four arguments it is not CTCBase::OnActionUse -- named descriptively here).
+// slot 28 (the catalog's "vfunc_28"; with four arguments it is not CTCBase::OnActionUse).
 // Callees: CTCGraphicAppearance::GetDummyObject(const CCharString&, long, unsigned long, C3DVector*, CRightHandedSet*, float)
 // @ 0x004C08C0 on the owner's appearance (+0x64) with the dummy-name string global @ 0x013BAC9C, __ftol2 @ 0x00BFEA70,
 // CTCBase::PeekWorld const @ 0x00686A80, CThingSearchTools::GetPFirstThingInRoughArea<CFilter_Bind3<CThingFilter_IsNot,
@@ -68,31 +69,26 @@ class CWorld { public:
     unsigned char _pad00[0x20];
     CThingSearchTools* ThingSearchTools;                // +0x20
 };
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    bool ToBeRemoved;                                   // +0x08
-    bool IsInGlobalUpdateTCs;                           // +0x09
-    unsigned char _pad0a[2];
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80
-};
-class CTCSingleUserActionPoints : public CTCBase { public:
-    FABLE_FORCEINLINE bool FindFirstCreature(const C2DBoxI& area, const CActionPointFilter& filter, CThingCreatureBase** found) const
-    {
-        CThingSearchTools* searchTools = PeekWorld().ThingSearchTools;
-        return searchTools->GetPFirstThingInRoughArea(area, filter, found);
-    }
-    bool IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index);
-};
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+#define FABLE_RETAIL_VISITED_CTCUSERACTIONPOINTBASE_PASS32
+#define FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_VTABLE
+#include "engine/CTCUserActionPointBase.h"
 
-bool CTCSingleUserActionPoints::IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index)
+namespace {
+FABLE_FORCEINLINE bool FindFirstCreature(const CWorld& world, const C2DBoxI& area, const CActionPointFilter& filter, CThingCreatureBase** found)
 {
-    ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, *position, *orientation, 1.0f);
-    C2DCoordI coord((long)position->X, (long)position->Y);
+    CThingSearchTools* searchTools = world.ThingSearchTools;
+    return searchTools->GetPFirstThingInRoughArea(area, filter, found);
+}
+}
+
+bool CTCSingleUserActionPoints::IsActionPointIndexBlocked(CThing& user, C3DVector& position, CRightHandedSet& orientation, long index) const
+{
+    ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, position, orientation, 1.0f);
+    C2DCoordI coord((long)position.X, (long)position.Y);
     C2DBoxI area(coord, coord);
     CThingCreatureBase* found;
-    return FindFirstCreature(area,
-        CActionPointFilter(CThingFilter_IsNot(ParentThing), CThingFilter_IsNot(user), CThingFilter_In2DRange(*position, 0.5f)),
+    return FindFirstCreature(PeekWorld(), area,
+        CActionPointFilter(CThingFilter_IsNot(ParentThing), CThingFilter_IsNot(&user), CThingFilter_In2DRange(position, 0.5f)),
         &found) ? true : false;
 }

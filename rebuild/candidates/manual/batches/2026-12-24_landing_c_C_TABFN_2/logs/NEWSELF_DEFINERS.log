@@ -1,0 +1,26 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 3949 landed candidate objects
+orphan check: preprocessor cache 4067 hits, 30 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3949 hits (148 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Init@CTCGatherPointBuilding@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsGravityEnabled@CTCPhysicsBase@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToHaveEmptyHands@CCreatureAction_PerformExpression@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpressionExtended@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnDie@CTCLightningOrb@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCCarryable@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCStealableItemLocation@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSetInLimbo@CTCPerceiveThing@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetForcedToMovePos@CTCPhysicsControlled@@UAEXABVC3DVector@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

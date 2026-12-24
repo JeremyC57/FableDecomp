@@ -1,0 +1,8 @@
+# leaf ?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0C2DBoxI@@QAE@ABVC2DCoordI@@0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_IsNot@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?FindFirstCreature@?A0xd21f5699@@YA_NABVCWorld@@ABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@PAPAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_IsNot@@0ABVCThingFilter_In2DRange@@@Z

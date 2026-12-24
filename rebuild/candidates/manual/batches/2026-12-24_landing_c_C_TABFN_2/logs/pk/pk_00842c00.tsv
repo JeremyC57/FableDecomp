@@ -1,0 +1,3 @@
+# leaf ?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCExpressionDef@@@@QBEPBVCExpressionDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCExpressionDef@@@@QBEPBVCExpressionDef@@XZ

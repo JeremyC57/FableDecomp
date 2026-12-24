@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/72/CTCPhysicsStandard_SetInteractionFlags_007234c0.cpp: 57 declarations added to the local model of CTCPhysicsStandard, which has a shared header
+NOTE	rebuild/src/compiled/00/72/CTCPhysicsControlled_SetForcedMoveToPos_00725000.cpp: 9 declarations added to the local model of CTCPhysicsControlled, which has a shared header

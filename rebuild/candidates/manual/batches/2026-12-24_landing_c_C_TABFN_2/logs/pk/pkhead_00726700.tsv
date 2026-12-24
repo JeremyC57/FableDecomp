@@ -1,0 +1,4 @@
+# leaf ?ResetPosition@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PositionToNavigateToVector@CTCPhysicsNavigator_Methods@@QAEAAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?ForcedMoveToPosVector@CTCPhysicsNavigator_Methods@@QAEAAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Flags@CTCPhysicsNavigator_Methods@@QAEAAUSNavigatorFlags@@XZ

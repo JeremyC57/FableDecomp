@@ -45,10 +45,10 @@ class CTCDayOrNightOnlySupport { public:
     virtual void v00() { }
     CThing* ParentThing;
     long DayNightOrBoth;
-    void vfunc_6();
+    void OnInitialActivate();
 };
 
-void CTCDayOrNightOnlySupport::vfunc_6()
+void CTCDayOrNightOnlySupport::OnInitialActivate()
 {
     CCharString suffix = g_pQuestManager->GetDayOrNightOnlyStringFromFullSectionName(ParentThing->SerialisationSectionName);
     if (suffix == g_DayOnlySuffix) {
@@ -68,15 +68,15 @@ int main()
     CThing thing; thing.SerialisationSectionName.PStringData = 0;
     CTCDayOrNightOnlySupport s; s.ParentThing = &thing; s.DayNightOrBoth = -1;
     static CCharStringData night2 = { "NightOnly", 9 }, other = { "Nightonly", 9 }, shortDay = { "Day", 3 };
-    g_result = &g_day; s.vfunc_6();                  // the same block
+    g_result = &g_day; s.OnInitialActivate();                  // the same block
     if (s.DayNightOrBoth != 1 || g_asked != &thing.SerialisationSectionName) bad |= 1;
-    g_result = &night2; s.vfunc_6();                 // equal text in another block
+    g_result = &night2; s.OnInitialActivate();                 // equal text in another block
     if (s.DayNightOrBoth != 2) bad |= 2;
-    g_result = &other; s.vfunc_6();                  // same length, different text
+    g_result = &other; s.OnInitialActivate();                  // same length, different text
     if (s.DayNightOrBoth != 0) bad |= 4;
-    g_result = &shortDay; s.DayNightOrBoth = 5; s.vfunc_6();
+    g_result = &shortDay; s.DayNightOrBoth = 5; s.OnInitialActivate();
     if (s.DayNightOrBoth != 0) bad |= 8;
-    g_result = 0; s.DayNightOrBoth = 5; s.vfunc_6(); // empty string
+    g_result = 0; s.DayNightOrBoth = 5; s.OnInitialActivate(); // empty string
     if (s.DayNightOrBoth != 0) bad |= 16;
     if (bad) { std::printf("00702b10_TEST FAIL\n"); return 1; }
     std::printf("00702b10_TEST PASS\n");

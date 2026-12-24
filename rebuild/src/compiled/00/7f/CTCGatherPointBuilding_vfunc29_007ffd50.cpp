@@ -1,21 +1,22 @@
-// CTCGatherPointBuilding::vfunc_29() -- copies the member at +0x4 into the member at +0x1c
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007FFD50, oracle length 7 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov dword ptr [ecx + 0x1c], eax ; ret 
-// Tiny-body shape `CopyMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTCGatherPointBuilding {
-    unsigned char _pad1[0x4];
-    long m_source;                         // +0x4
-    unsigned char _pad2[0x14];
-    long m_target;                         // +0x1c
-    void vfunc_29();
+// CTCGatherPointBuilding::Init() -- the thing itself is the building
+// Leaf: ?Init@CTCGatherPointBuilding@@MAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007FFD50, 7 bytes, thiscall; slot 29 of the class table 0x01242264.
+// Name: Ego_r.pdb and FableWin.pdb. The row was called vfunc_29.
+#include "engine/CTCGatherPointBase.h"
+class CThingBuilding;
+
+class CTCGatherPointBuilding : public CTCGatherPointBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCharString GetClassTypeName() const;
+protected:
+    virtual void Init();
+    virtual bool IsPointInside(const C3DVector &) const;
+private:
+    CThing* PBuilding;                                  // +0x1c
 };
 
-void CTCGatherPointBuilding::vfunc_29()
+void CTCGatherPointBuilding::Init()
 {
-    m_target = m_source;
+    PBuilding = ParentThing;
 }

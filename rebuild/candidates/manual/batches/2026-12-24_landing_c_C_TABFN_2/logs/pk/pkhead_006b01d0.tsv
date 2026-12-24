@@ -1,0 +1,4 @@
+# leaf ?ResetPosition@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThing@CTCPhysicsBase_Methods@@QAEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?OldPositionVector@CTCPhysicsBase_Methods@@QAEAAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Flags@CTCPhysicsBase_Methods@@QAEAAUSPhysicsBaseFlags@@XZ

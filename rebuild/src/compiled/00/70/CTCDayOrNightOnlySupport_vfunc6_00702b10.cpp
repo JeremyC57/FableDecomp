@@ -1,5 +1,6 @@
-// CTCDayOrNightOnlySupport::vfunc_6() -- on initial activation read the day/night-only suffix of the thing's section name: "DayOnly" -> 1, "NightOnly" -> 2, anything else -> 0
-// Leaf: ?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ
+// CTCDayOrNightOnlySupport::OnInitialActivate() -- on initial activation read the day/night-only suffix of the thing's section name: "DayOnly" -> 1, "NightOnly" -> 2, anything else -> 0
+// Leaf: ?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ
+// Name: Ego_r.pdb and FableWin.pdb. The row was called vfunc_6.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pQuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
 //   CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -37,17 +38,21 @@ class CThing { public:
     unsigned char _pad00[0x58];
     CCharString   SerialisationSectionName;             // +0x58
 };
-class CTCDayOrNightOnlySupport { public:
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CTCDayOrNightOnlySupport : public CTCBase { public:
     static const CCharString DAY_ONLY_SUFFIX;     // 0x013BAC18 ?DAY_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B "DayOnly"
     static const CCharString NIGHT_ONLY_SUFFIX;   // 0x013BAC1C ?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B "NightOnly"
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04 (CTCBase)
-    unsigned char _pad08[0x0c - 0x08];
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+private:
     long DayNightOrBoth;                                // +0x0c EDayNightOrBoth
-    void vfunc_6();
 };
 
-void CTCDayOrNightOnlySupport::vfunc_6()
+void CTCDayOrNightOnlySupport::OnInitialActivate()
 {
     CCharString suffix = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetDayOrNightOnlyStringFromFullSectionName(ParentThing->SerialisationSectionName);
     if (suffix == CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX) {

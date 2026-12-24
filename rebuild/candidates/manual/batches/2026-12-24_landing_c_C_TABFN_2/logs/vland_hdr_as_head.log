@@ -1,0 +1,54 @@
+addr       parity           behav  name
+006b14b0   RELOCATION_MATCH PASS   IsGravityEnabled
+007234c0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+007234c0   MATCH            PASS   SetInteractionFlags
+007b2800   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007b2800   RELOCATION_MATCH PASS   OnSerialise
+00842c20   MATCH            PASS   IsToHaveEmptyHands
+008717a0   RELOCATION_MATCH PASS   Dispatch
+
+WINS: 5
+  006b14b0 RELOCATION_MATCH CTCPhysicsBase::?IsGravityEnabled@CTCPhysicsBase@@UBE_NXZ
+  007234c0 MATCH CTCPhysicsStandard::?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z
+  007b2800 RELOCATION_MATCH CTCStealableItemLocation::?OnSerialise@CTCStealableItemLocation@@UAEXAAVCPersistContext@@_N@Z
+  00842c20 MATCH CCreatureAction_PerformExpression::?IsToHaveEmptyHands@CCreatureAction_PerformExpression@@UBE_NXZ
+  008717a0 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+addr       parity           behav  name
+00702b10   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00702b10   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00702b10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00702b10   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+00702b10   RELOCATION_MATCH PASS   OnInitialActivate
+00725000   WARN SHARED_HEADER_AVAILABLE CTCPhysicsControlled (engine/CTCPhysicsControlled.h)
+00725000   MATCH            PASS   SetForcedToMovePos
+007f2410   RELOCATION_MATCH PASS   OnDie
+00842c30   MATCH            PASS   IsToReplaceItemIfRemoved
+
+WINS: 4
+  00702b10 RELOCATION_MATCH CTCDayOrNightOnlySupport::?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ
+  00725000 MATCH CTCPhysicsControlled::?SetForcedToMovePos@CTCPhysicsControlled@@UAEXABVC3DVector@@_N@Z
+  007f2410 RELOCATION_MATCH CTCLightningOrb::?OnDie@CTCLightningOrb@@UAEXXZ
+  00842c30 MATCH CCreatureAction_PerformExpression::?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ
+addr       parity           behav  name
+00705c30   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00705c30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00705c30   WARN SHARED_HEADER_AVAILABLE CCarryableDef (engine/CCarryableDef.h)
+00705c30   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00705c30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00705c30   RELOCATION_MATCH PASS   OnInitialActivate
+00744f90   RELOCATION_MATCH PASS   OnSetInLimbo
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007feaf0   RELOCATION_MATCH PASS   IsActionPointIndexBlocked
+00842c40   MATCH            PASS   IsToReplaceItemIfRemoved
+
+WINS: 4
+  00705c30 RELOCATION_MATCH CTCCarryable::?OnInitialActivate@CTCCarryable@@UAEXXZ
+  00744f90 RELOCATION_MATCH CTCPerceiveThing::?OnSetInLimbo@CTCPerceiveThing@@UAEX_N@Z
+  007feaf0 RELOCATION_MATCH CTCSingleUserActionPoints::?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
+  00842c40 MATCH CCreatureAction_PerformExpressionExtended::?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpressionExtended@@UBE_NXZ

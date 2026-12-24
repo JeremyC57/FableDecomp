@@ -52,12 +52,30 @@ FABLE_STATIC_ASSERT(offsetof(CTCPhysicsNavigator, ForcedMoveToPosUsePhysics) == 
 #include "engine/C3DVector.h"
 class CTCPhysicsNavigator : public CTCPhysicsStandard {
 public:
+#ifdef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_VTABLE
+    // Opt-in (row 0x00726700 ResetPosition): every virtual function that the class overrides, in the order of its class table 0x01266314, with the
+    // access of Ego_r.pdb and FableWin.pdb (all public). Declarations only, no layout change.
+    virtual void OnCreate();                                        // slot 4, 0x007268D0
+    virtual CCharString GetClassTypeName() const;                   // slot 22, 0x007270E0
+    virtual void SetPosition(const C3DVector&);                     // slot 30, 0x00726750
+    virtual void ResetPosition(const C3DVector&);                   // slot 31, 0x00726700
+    virtual void SetPositionToNavigateTo(const C3DVector&);         // slot 33, 0x00726920
     virtual void SetForcedToMovePos(const C3DVector&, bool);        // slot 34, 0x00727120
     virtual void EnableNavigator(bool);                             // slot 40, 0x00727110
     virtual bool IsNavigationEnabled() const;                       // slot 41, 0x00727100
+    virtual void ApplyControlledImpulse(const C3DVector&);          // slot 81, 0x00726780
+    virtual void Move();                                            // slot 87, 0x00726CE0
+    virtual void FillPhysicsDebugInfoForSelf(CPhysicsDebugInfo&) const;   // slot 89, 0x00726960
+#else
+    virtual void SetForcedToMovePos(const C3DVector&, bool);        // slot 34, 0x00727120
+    virtual void EnableNavigator(bool);                             // slot 40, 0x00727110
+    virtual bool IsNavigationEnabled() const;                       // slot 41, 0x00727100
+#endif
 #ifdef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_MOVE_PASS27
     // 00726CE0: both donor PDBs, native vtable slot 87, and the three native movement helpers.
+#ifndef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_VTABLE
     virtual void Move();
+#endif
     void PerformForcedMovement(std::vector<CThing*>& thing_list, const C3DVector& impulse, C3DVector& current_pos);
 private:
     C2DBoxI GetPossibleCollidedWithAreaWithImpulse(const C3DVector& impulse) const;

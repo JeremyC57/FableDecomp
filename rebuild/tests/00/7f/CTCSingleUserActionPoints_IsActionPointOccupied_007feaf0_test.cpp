@@ -1,4 +1,4 @@
-// Behaviour test for CTCSingleUserActionPoints::IsActionPointOccupied (0x007FEAF0): the dummy is placed (index, scale 1),
+// Behaviour test for CTCSingleUserActionPoints::IsActionPointIndexBlocked (0x007FEAF0): the dummy is placed (index, scale 1),
 // the search box is the truncated dummy XY as both corners, the filter excludes the owner and the user within 0.5 of the
 // dummy, and the result follows the search.
 #include "fable_compiler.h"
@@ -80,17 +80,17 @@ class CTCSingleUserActionPoints { public:
         CThingSearchTools* searchTools = GetWorld()->ThingSearchTools;
         return searchTools->GetPFirstThingInRoughArea(area, filter, found);
     }
-    bool IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index);
+    bool IsActionPointIndexBlocked(CThing& user, C3DVector& position, CRightHandedSet& orientation, long index);
 };
 
-bool CTCSingleUserActionPoints::IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index)
+bool CTCSingleUserActionPoints::IsActionPointIndexBlocked(CThing& user, C3DVector& position, CRightHandedSet& orientation, long index)
 {
-    ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, position, orientation, 1.0f);
-    C2DCoordI coord((long)position->X, (long)position->Y);
+    ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, &position, &orientation, 1.0f);
+    C2DCoordI coord((long)position.X, (long)position.Y);
     C2DBoxI area(coord, coord);
     CThingCreatureBase* found;
     return FindFirstCreature(area,
-        CActionPointFilter(CThingFilter_IsNot(ParentThing), CThingFilter_IsNot(user), CThingFilter_In2DRange(*position, 0.5f)),
+        CActionPointFilter(CThingFilter_IsNot(ParentThing), CThingFilter_IsNot(&user), CThingFilter_In2DRange(position, 0.5f)),
         &found) ? true : false;
 }
 
@@ -104,13 +104,13 @@ int main()
     CWorld world; world.ThingSearchTools = &tools;
     CTCSingleUserActionPoints points; points.ParentThing = &owner; points.World = &world;
     C3DVector pos; CRightHandedSet* orient = (CRightHandedSet*)0x77;
-    bool r = points.IsActionPointOccupied(&user, &pos, orient, 2);
+    bool r = points.IsActionPointIndexBlocked(user, pos, *orient, 2);
     if (!r) bad |= 1;
     if (appearance.lastName != &ACTION_POINT || appearance.lastIndex != 2 || appearance.lastOrientation != orient || appearance.lastScale != 1.0f) bad |= 2;
     if (tools.lastArea.TLX != 12 || tools.lastArea.TLY != -3 || tools.lastArea.BRX != 12 || tools.lastArea.BRY != -3) bad |= 4;
     if (tools.notA != &owner || tools.notB != &user || tools.rangePos.X != pos.X || tools.rangePos.Y != pos.Y || tools.range != 0.5f) bad |= 8;
     tools.result = false;
-    if (points.IsActionPointOccupied(&user, &pos, orient, 0)) bad |= 16;
+    if (points.IsActionPointIndexBlocked(user, pos, *orient, 0)) bad |= 16;
     if (bad) { std::printf("007feaf0_TEST FAIL\n"); return 1; }
     std::printf("007feaf0_TEST PASS\n");
     return 0;

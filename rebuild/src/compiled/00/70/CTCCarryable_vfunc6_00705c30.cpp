@@ -1,4 +1,6 @@
-// CTCCarryable::vfunc_6() -- take the carry offset from the thing's carryable def and normalise it when it is not (nearly) zero
+// CTCCarryable::OnInitialActivate() -- take the carry offset from the thing's carryable def and normalise it when it is not (nearly) zero
+// Leaf: ?OnInitialActivate@CTCCarryable@@UAEXXZ
+// Name: Ego_r.pdb and FableWin.pdb. The row was called vfunc_6.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 //
@@ -47,19 +49,12 @@ class CThing { public:
     CDefPointer<CDefClassBase> PDef;            // +0x70 CDefPointer<const CThingDef>
 };
 
-class CTCCarryable { public:
-    virtual void v00();
-    CThing*       ParentThing;                  // +0x04 (CTCBase)
-    unsigned char _pad08[4];
-    bool          ForceFragility;               // +0x0c
-    unsigned char _pad0d[3];
-    void*         PCarryingTC;                  // +0x10
-    C3DVector     OffsetCoordRelativeToAttachToDummy;   // +0x14
-    float         OffsetAmount;                 // +0x20
-    void vfunc_6();
-};
+#define FABLE_RETAIL_CTCCARRYABLE_VSLOTS3
+#define FABLE_RETAIL_CARRYABLE_POSE_PASS29      // the offset as a C3DVector
+#include "engine/CRightHandedSet.h"
+#include "engine/CTCCarryable.h"
 
-void CTCCarryable::vfunc_6()
+void CTCCarryable::OnInitialActivate()
 {
     CDefClassBase* thingDef = ParentThing->PDef.operator->();
     CDefPointer<const CCarryableDef> out;

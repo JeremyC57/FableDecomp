@@ -51,7 +51,15 @@ protected:
 };
 class CTCSingleUserActionPoints : public CTCUserActionPointBase {
 public:
-#ifdef FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
+#ifdef FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_VTABLE
+    // Opt-in (row 0x007FEAF0 IsActionPointIndexBlocked): every virtual function that the class overrides, in the order of its class table
+    // 0x01241EAC, with the access of Ego_r.pdb and FableWin.pdb (all public). Declarations only. Needs
+    // FABLE_RETAIL_VISITED_CTCUSERACTIONPOINTBASE_PASS32: the base introduces slot 28.
+    virtual void OnCreate();                                             // slot 4, 0x007FE990
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21, 0x004E0368
+    virtual CCharString GetClassTypeName() const;                        // slot 22, 0x004E036C
+    virtual bool IsActionPointIndexBlocked(CThing&, C3DVector&, CRightHandedSet&, long) const;   // slot 28, 0x007FEAF0
+#elif defined(FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE)
     virtual void OnCreate();
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SINGLE_USER_ACTION_POINTS; }

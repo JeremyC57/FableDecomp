@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13801 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 1640 landed candidate objects
+orphan check: preprocessor cache 1670 hits, 18 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1640 hits (48 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?AddCombinationBlend@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@CExprField@@QAEXPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispatch@CActionEventExplosion@@QAEXABVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath_Methods@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasPositiveMass@CTCPhysicsBase_Methods@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActionPointOccupied@CTCSingleUserActionPoints@@QAE_NPAVCThing@@PAVC3DVector@@PAVCRightHandedSet@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDie@CTCLightningOrb@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCStealableItemLocation@@QAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetPosition@CTCPhysicsBase_Calls@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetPosition@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetPosition@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDataFromString@CActionEventShot@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDataFromString@CActionEventSound@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetForcedMoveToPos@CTCPhysicsControlled@@QAEXABVC3DVector@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetInteractionFlags@CTCPhysicsStandard@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helperB@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_29@CTCGatherPointBuilding@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_6@CTCCarryable@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

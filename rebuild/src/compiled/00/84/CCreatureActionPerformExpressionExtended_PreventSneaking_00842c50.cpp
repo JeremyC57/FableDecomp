@@ -1,17 +1,21 @@
-// Leaf: ?PreventSneaking@CCreatureAction_PerformExpressionExtended_Methods@@QAEXXZ
-// Literal (NF418, 2026-11-25): was extern data `kExprName_00842c50` (table ?kExprName_00842c50@@3QBDB -> 0x0125EAC8); now spelled at the use site:
-//   "Expression_Picklock", retail's pooled literal at 0x0125EAC8 (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
+// CCreatureAction_PerformExpressionExtended::PreventSneaking() const -- false for the script expression "Expression_Picklock"
+// Leaf: ?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00842C50, 20 bytes, thiscall; slot 55 of the class table 0x012744FC.
+// Name: Ego_r.pdb and FableWin.pdb. The row had a class of its own and no result.
+// Callee: CDefString::operator!=(const char*) const @ 0x005FA740.
+#define FABLE_RETAIL_EXPRESSION_FRAME
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CIntelligentPointer.h"
 #include "engine/CCreatureAction_PerformExpressionExtended.h"
-#include "rebuild_abi.h"
-// Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `p` -> `PExpressionDef_Object` (+0xa8).
+#include "engine/CExpressionDef.h"
 
-struct CExprField { void Assign(const char *name); };
-struct CCreatureAction_PerformExpressionExtended_Methods : CCreatureAction_PerformExpressionExtended {
-    void PreventSneaking();
-};
-
-void CCreatureAction_PerformExpressionExtended_Methods::PreventSneaking()
+bool CCreatureAction_PerformExpressionExtended::PreventSneaking() const
 {
-    ((CExprField*)((char*)PExpressionDef_Object + 0x78))->Assign("Expression_Picklock");
+    return PExpressionDef->ScriptName != "Expression_Picklock";
 }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ); evidence: RTTI vtable slot + PDB name set.
