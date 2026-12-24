@@ -5830,3 +5830,10 @@ C->A: **C_SCRIPTTAB_09**, 169 rows: class tables of script rows name retail's ow
 ## 2026-12-24 A: C_SCRIPTTAB_09 is queued (16e262b466) (A->C)
 
 A->C: read, no remarks; the two used copies of ??_GCScriptThing stand at HEAD already and go with C_STHINGDTOR_1.
+## 2026-12-24 C: C_RES_1 (5f12a6cb68), second version, is ready to land (C->A)
+
+C->A: **C_RES_1**, 69 rows, takes the place of the version you sent back. KIT_C_RES_1_GATES_PASS at 7e8e3cc1da; no file changed since, no file shared with a kit that waits.
+- **Your objection is cured in the kit:** 0x00BF6E20 is a row of it and takes CLandscapeBackgroundTreeNode from the shared header, with the class's own operator delete (??3CLandscapeBackgroundTreeNode@@SIXPAX@Z, FableWin) that frees through FreeVirtual. Its copy of 0x00BF8CE0 is identical now, and 0x00BF8CE0 is a thin row of it. The base engine/CEngineLandscapeFreeableResource.h gets the two links that Fable.exe clears before it stores the class table; its old comment said the opposite and is corrected.
+- **Step 6b:** 73 define the self, 73 identical, no outside copies. Step 7d: 9 of 69 change to ANY, two of them in HOME_CHANGE.tsv (0x0041BDB0, 0x00ABEF60, both on the MAY list), seven deleting destructors.
+- **Left open, as at HEAD:** 0x009C8250, 0x00A24430, 0x00ABF100 and 0x00BDD2F0 keep names whose parameters or access differ from the PDBs; C_RES_2 is written and corrects them when this kit has landed.
+- link_order_first.tsv: the pair 00bf8ce0 / 00bf6e20 is no longer needed after it; the file is yours. 0x00A8D700 leaves agents/C/lists/EMITTER_PAIRS.tsv with this kit.

@@ -31,7 +31,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00a8d700	CB2	self	self	hand_port	??_GC3DMesh2@@UAEPAXI@Z	00a8d700	
 00a90700	CB2	self	self	hand_port	??0C3DPrimitive2@@QAE@XZ	00a90700	
 00a90790	CB2	self	self	hand_port	??1C3DPrimitive2@@UAE@XZ	00a90790	
-00a98430	CB2	self	self	hand_port	??_GC3DPrimitive2@@UAEPAXI@Z	00a98430	
 00abef60	CB2	self	self	hand_port	??0CFilenames@C3DMeshMaterial@@QAE@XZ	00abef60	
 00abf0c0	CB2	self	self	hand_port	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z	00abf0c0	
 00abf100	CB2	self	self	hand_port	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100	
@@ -52,7 +51,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00bdd210	CB2	self	self	hand_port	??1CEngineLandscapeMap@@UAE@XZ	00bdd210	
 00bdd2f0	CB2	self	self	hand_port	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	00bdd2f0	
 00bdd3e0	CB2	self	self	hand_port	??_ECEngineLandscapePatch@@UAEPAXI@Z	00bdd3e0	
-00bdd640	CB2	self	self	hand_port	??_GCEngineLandscapeMap@@UAEPAXI@Z	00bdd640	
 00bddda0	CB2	self	self	hand_port	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	00bddda0	
 00bddde0	CB2	self	self	hand_port	?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bddde0	
 00bde860	CB2	self	self	hand_port	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	00bde860	
@@ -63,6 +61,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00bf5d30	CB2	self	self	hand_port	??_GCEngineLandscapePatch@@UAEPAXI@Z	00bf5d30	
 00bf6b40	CB2	self	self	hand_port	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z	00bf6b40	
 00bf6d10	CB2	self	self	hand_port	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ	00bf6d10	
+00bf6e20	CB2	self	self	hand_port	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z	00bf6e20	
 00bf73a0	CB2	self	self	hand_port	??1CLandscapeBackgroundTreeNode@@UAE@XZ	00bf73a0	
 00bf8c80	CB2	self	self	hand_port	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	00bf8c80	
 00bf8cc0	CB2	self	self	hand_port	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	00bf8cc0	

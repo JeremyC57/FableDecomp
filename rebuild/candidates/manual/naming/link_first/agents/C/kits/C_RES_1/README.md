@@ -1,6 +1,6 @@
 # C_RES_1: class tables of the resources and of the landscape and mesh data that moves in memory
 
-Account C kit (builder CB2), from plan C5, group RES: 68 rows, 8 shared headers, 31 names. Two more rows, 0x00A98430 and 0x00BDD640, include the file of a kit row (0x00A90790, 0x00BDD2F0) and follow it without a change of their own. Built with `respell_batch.py prep / build` (names in `logs/HAND.tsv`, edits in `logs/edits.patch`). Built at 3937361d27. It builds on C_SETNONCACHED_1 (`CGraphicFrame::Sizeof` in engine/CGraphicFrame.h), which has landed.
+Account C kit (builder CB2), from plan C5, group RES: 69 rows, 10 shared headers, 31 names. Two more rows, 0x00A98430 and 0x00BDD640, include the file of a kit row (0x00A90790, 0x00BDD2F0) and follow it without a change of their own. Built with `respell_batch.py prep / build` (names in `logs/HAND.tsv`, edits in `logs/edits.patch`). Built at e7c6d304b7. The first version (68 rows, passed its gate at 8aaf7de441) was not queued, because 0x00BF6E20 held a used copy that differed from its home; the row is in the kit now, see "Cure of 0x00BF6E20". It builds on C_SETNONCACHED_1 (`CGraphicFrame::Sizeof` in engine/CGraphicFrame.h), which has landed.
 
 ## 1. What changes, and why
 
@@ -10,7 +10,7 @@ Account C kit (builder CB2), from plan C5, group RES: 68 rows, 8 shared headers,
 
 Three ways were used:
 
-- The row takes the class from the shared header. Eight headers have additions, off by default: engine/CLocalDetailCacheMap.h, engine/C3DMeshStats.h, engine/CContainmentVolume.h, engine/CManagedTextureOwner.h, engine/CLandscapeBackgroundSubNodeBase.h, engine/CLandscapeBackgroundSubNodeSplitBranch.h, engine/CCompositeSurfaceCache.h and the new engine/NParticleEngine_CParticleEmitterInfo.h.
+- The row takes the class from the shared header. Ten headers have additions, off by default: engine/CLandscapeBackgroundTreeNode.h, engine/CEngineLandscapeFreeableResource.h, engine/CLocalDetailCacheMap.h, engine/C3DMeshStats.h, engine/CContainmentVolume.h, engine/CManagedTextureOwner.h, engine/CLandscapeBackgroundSubNodeBase.h, engine/CLandscapeBackgroundSubNodeSplitBranch.h, engine/CCompositeSurfaceCache.h and the new engine/NParticleEngine_CParticleEmitterInfo.h.
 - 0x00BDDDE0 takes CLocalDetailCacheMap::CObjectTypeCollection from engine/CLocalDetailCacheMap.h, where the class body is new (FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION). Members, order and access are those of both PDBs; SourceObjects is left out, because retail keeps RenderUpdateNeeded at +0x14 and the object is 0x18 bytes. The table 0x012A7D9C was read from Fable.exe: 0x00BDF9B0, 0x00BDDDE0, 0x00BDD910 and, inherited, CMovableResource::Verify 0x009D5100. Eleven other rows still have a class of that name of their own and can take this one later (`LEFT.tsv`). Two of them, 0x00BDDDA0 (the destructor) and 0x00BDF9B0 (its deleting form), are in this kit and keep their own class: both need the inline operator delete that calls FreeVirtual, which the shared class does not have yet, and 0x00BDDDA0 describes the second nested class of the same outer class as well.
 - The row described the class itself already and has members that the shared header cannot express yet. Then the class is completed in the row. No row gets a class model that it did not have.
 
@@ -42,6 +42,14 @@ Each deleting destructor stands in slot 0 of its class's table and nowhere else 
 
 0x00A8D700 differs from the plan. The plan's text, with a class of its own, gave a copy of C3DMeshStats's constructor that differs from retail. As a thin row of 0x00A89190 it has no such copy.
 
+**Cure of 0x00BF6E20 and 0x00BF8CE0.** The constructor of CLandscapeBackgroundTreeNode had a class of its own without an operator delete, so its object held a deleting destructor that frees with the global operator delete. Retail's 0x00BF8CE0 frees through CEngineLandscapeMemoryManager::FreeVirtual (0x00BD9B90) on the memory manager of the landscape renderer (0x01436EA8, +0x6B0). The class table that the constructor stores uses the copy.
+
+- 0x00BF6E20 takes the class from engine/CLandscapeBackgroundTreeNode.h. A new opt-in there, FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VIRTUALS, declares the virtual destructor, CanRelocateData (private) and the class's operator delete (`??3CLandscapeBackgroundTreeNode@@SIXPAX@Z`, public, static, __fastcall in FableWin.pdb), which calls FreeVirtual. Its table 0x012A8240 has five slots (0x00BF8CE0, 0x00BF6B40, 0x00BF6B50, 0x009D5100, 0x00BF7F70), and the object has these five now; it had one. The names of the records and members in this row (OptimizedBandRemap for the old "Loaded", for example) come from the shared header.
+- 0x00BF8CE0 is a thin row of 0x00BF6E20. Its own three-class model and its helper function are gone.
+- The base, engine/CEngineLandscapeFreeableResource.h, gets the links LRUPrev +4 and LRUNext +8 and the constructor that clears them (FABLE_RETAIL_CENGINELANDSCAPEFREEABLERESOURCE_LRU). Ego_r and FableWin list both members (private) and a written public constructor. In retail 0x00BF6E20 clears +4 and +8 (0x00BF6E27, 0x00BF6E2A) before it stores the class table (0x00BF6E2D), so they belong to the base. The header's comment said the opposite (that retail lacks these links and has the tree's own DynamicBuildTemplate and GPUUpdateTask at +4 and +8); it is corrected. What retail lacks is that pair: every later member stands 8 bytes lower than in the debug layout. With the new opt-in the tree class leaves the pair out; without it nothing changes, and the offsets are the same in both forms.
+- The copy of the deleting destructor in 0x00BF6E20 is identical to its home now. In rebuild/oracles/link_order_first.tsv the pair 00bf8ce0 / 00bf6e20 is no longer needed; the kit does not touch that file.
+- The behaviour test of 0x00BF6E20 takes the names of the base and its two links; what it checks is the same.
+
 **Two homes turn pick-any** (HOME_CHANGE.tsv; both on the list of `home_change.py`):
 
 - 0x0041BDB0, ~CGraphicFrameData: retail has it inline in 0x009FE6C0, and the kit's rows hold copies. The row uses engine/CGraphicFrame.h now; a small function in an unnamed namespace makes the object hold it, and a comment says that it is not retail's.
@@ -55,24 +63,18 @@ Each deleting destructor stands in slot 0 of its class's table and nowhere else 
 
 ## 2. Evidence
 
-- Each row was compiled at HEAD and with the kit. The row's own function is byte-equal in all 68, and in the two rows that follow, 0x00A98430 and 0x00BDD640.
+- Each row was compiled at HEAD and with the kit. The row's own function is byte-equal in all 69, and in the two rows that follow, 0x00A98430 and 0x00BDD640.
 - Every new or changed copy of a function that has a landed row was compared with Fable.exe. None differs.
 
-- The text that the compiler sees was compared for the 553 rows that include one of the first six changed headers and for the 27 rows that include engine/CLocalDetailCacheMap.h: no row outside the kit changes.
+- The text that the compiler sees was compared for the 553 rows that include one of six of the changed headers, for the 23 rows that include one of the two headers of the tree node, and for the 27 rows that include engine/CLocalDetailCacheMap.h: no row outside the kit changes.
 
-**Copies that differ from retail.** None in the kit's 68 objects (`pk_all.py`, every copy of a function that has a landed row).
+**Copies that differ from retail.** None in the kit's 69 objects (`pk_all.py`, every copy of a function that has a landed row).
 
-**Outside copies.** The copies of the two pick-any homes in all landed objects are identical to them (`logs/HOME_COPIES.txt`: 308 rows compiled at 605d3a0ba5, 62 copies; the build's own step 6b read them again at 3937361d27: 62 copies of 0x0041BDB0, all identical). Of the other functions that the kit names, 11 copies in outside objects are identical, and one is not:
-
-| Function | Home | Copy in | Bytes | Used | What differs | Cured by |
-|---|---|---|---|---|---|---|
-| ??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z | 0x00BF8CE0 (30 bytes) | 0x00BF6E20, the constructor of the class | 30 | yes, by the class table | the copy frees with the global operator delete; retail calls CEngineLandscapeMemoryManager::FreeVirtual | 0x00BF6E20 itself: its own class lacks the operator delete |
-
-The copy is the same at HEAD, its home was pick-any there already, and this kit does not touch the row. It behaves differently from retail, so it is open work: 0x00BF6E20 is to take the class of the shared header with that operator delete.
+**Outside copies.** The copies of the two pick-any homes in all landed objects are identical to them (`logs/HOME_COPIES.txt`: 308 rows compiled at 605d3a0ba5, 62 copies; the build's own step 6b read every landed object with one of the kit's new names again at e7c6d304b7: 73 copies, all identical and pick-any). No landed object outside the kit has a copy that differs.
 
 ## 3. Checks
 
-- Build: 68 rows proven, 0 lines left. Behaviour tests: 68 PASS (`logs/kit_tests.log`). Two test files change, for 0x00BDC130 and 0x00BF3840: both functions are private in the PDBs, so the tests reach them through a small model of their own. What they check is the same.
+- Build: 69 rows proven, 0 lines left. Behaviour tests: 69 PASS (`logs/kit_tests.log`). Three test files change: that of 0x00BF6E20 (above) and those of 0x00BDC130 and 0x00BF3840: both of these functions are private in the PDBs, so the tests reach them through a small model of their own. What they check is the same.
 - Pre-check with LAND_PRE=1 (`logs/precheck.log`), call targets and row data against Fable.exe: passed.
 - Full gate: `logs/land_check.log`.
 
@@ -80,7 +82,7 @@ The copy is the same at HEAD, its home was pick-any there already, and this kit 
 
 **Open.** 0x00BDE860 calls CEngineLandscapeMemoryManager::AllocVirtual (0x00BD9AF0) by its PDB name now, with the parameters (long, CMovableResource*). The row 0x00BD9AF0 itself still has (long, long); it is not in this kit. Before, the call used a made-up class, so it found no home either.
 
-**Thin row of a changed unit.** 0x009FFB80, one of the 68 rows, includes the file of 0x00B2D9F0 and gets the switch for engine/CManagedTextureOwner.h through that file. It has no change of its own.
+**Thin row of a changed unit.** 0x009FFB80, one of the 69 rows, includes the file of 0x00B2D9F0 and gets the switch for engine/CManagedTextureOwner.h through that file. It has no change of its own.
 
 **Open: four own names.** 0x009C8250, 0x00A24430, 0x00ABF100 and 0x00BDD2F0 are landed under names that differ from both PDBs in a parameter or an access letter. It is the same at HEAD, and this kit does not change them. A later kit, C_RES_2, gives them the PDB names together with 0x00BD9AF0.
 
@@ -89,4 +91,4 @@ The copy is the same at HEAD, its home was pick-any there already, and this kit 
 ## Landing
 
 - Queue subject: land: resources and movable data store retail's class tables
-- Body: 68 rows. The classes that derive from CResource and CMovableResource (text entries, animation and mesh data, particle programs, landscape maps and patches) declare every virtual function of the PDBs, so the tables in the objects name retail's functions. 31 functions get their PDB names. CParticleSimulation and CEngineLandscapePatch are one unit each, without a forced inline. Additions to seven shared headers are off by default; one header is new.
+- Body: 69 rows. The classes that derive from CResource and CMovableResource (text entries, animation and mesh data, particle programs, landscape maps and patches) declare every virtual function of the PDBs, so the tables in the objects name retail's functions. 31 functions get their PDB names. CParticleSimulation and CEngineLandscapePatch are one unit each, without a forced inline. CLandscapeBackgroundTreeNode has retail's operator delete and the two links of its base. Additions to nine shared headers are off by default; one header is new.
