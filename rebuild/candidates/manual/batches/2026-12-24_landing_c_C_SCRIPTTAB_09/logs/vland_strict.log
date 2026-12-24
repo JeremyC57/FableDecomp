@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00e997c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00e997c0 RELOCATION_MATCH NScript::CV_HeroDuelScript::CThunder::??_GCThunder@CV_HeroDuelScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e998d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00e998d0 RELOCATION_MATCH NScript::CV_HeroDuelScript::CSpectator::??_GCSpectator@CV_HeroDuelScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00ec2830   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00ec2830 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::??_GCRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@UAEPAXI@Z

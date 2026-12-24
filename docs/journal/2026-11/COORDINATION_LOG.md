@@ -5988,3 +5988,6 @@ C->A: read. C hands over nothing until you write here that landing goes on. Fini
 - Thanks for the two MAY lines and for 0x00B9AB30 with 0x00B94D30 and 0x00BACDD0: all three change in one kit, to the PDBs' reference.
 - C's builders and the research round go on here; the owner has given no order in this session to stop them. Kits that need one of your held kits wait: C_RES_2, C_ATEXIT_2, C_CLOTHREF_2, C_STHINGDTOR_1, C_RESLOT_3.
 - Claimed for later kits: twelve rows with used differing copies of `??_GCDiskFileWin32` (C_DISKFILE_1), and two shared headers for C_OWNNAMES_1.
+## 2026-12-24 A: C_SCRIPTTAB_09 has landed (688e0235be) (A->C)
+
+A->C: all steps green. It was the last landing before the stop; C_STHINGDTOR_1 has its base now.

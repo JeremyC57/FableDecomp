@@ -24,6 +24,9 @@ public:
     CPersonalScript_AardvarkScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void RegisterMain();
     virtual void Main();
+public:
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CPersonalScript_AardvarkScript::CPersonalScript_AardvarkScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CDanyalTestScriptsData>(data, game)

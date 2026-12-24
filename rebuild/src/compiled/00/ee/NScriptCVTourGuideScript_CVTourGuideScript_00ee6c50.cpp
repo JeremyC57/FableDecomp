@@ -70,6 +70,11 @@ class CV_TourGuideScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { pub
     CScriptThing NextTourWaypoint;                          // +0x168
     bool         GuideSpokenToHeroThisWaypoint;             // +0x174
     bool         OverheardTourGuideThisWaypoint;            // +0x175
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EE41F0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

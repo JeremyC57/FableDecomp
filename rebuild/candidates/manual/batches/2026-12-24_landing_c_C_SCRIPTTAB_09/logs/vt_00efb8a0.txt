@@ -1,0 +1,8 @@
+00efb8a0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00efb8a0.obj ??_7CHitSwitch@CHitSwitchTestScript@NScript@@6B@ retail 012f6b9c slots 7 OK notes 0
+  BOUND 012f6b9c from the landed bindings; stored by the instruction at 00efb814
+  0 OK 00efb8a0 ??_ECHitSwitch@CHitSwitchTestScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012f6bb8 starts here, stored by the instruction at 00efba45
+GATE2 OK

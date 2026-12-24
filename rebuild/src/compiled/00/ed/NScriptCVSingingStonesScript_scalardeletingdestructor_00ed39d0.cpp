@@ -79,6 +79,11 @@ public:
     bool                      DoorManAttackedByHero;     // +0x99
     bool                      DoorManHasBribe;           // +0x9a
     bool                      DoorManComplete;           // +0x9b
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 FABLE_STATIC_ASSERT(sizeof(CV_SingingStonesScript) == 0x9c);
 

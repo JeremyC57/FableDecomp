@@ -88,6 +88,11 @@ class CV_FisticuffsClubScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> 
     float        CheerNumber;                               // +0xAC
     float        BooNumber;                                 // +0xB0
     CCharString  RegionNames[5];                            // +0xB4
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E81F60
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

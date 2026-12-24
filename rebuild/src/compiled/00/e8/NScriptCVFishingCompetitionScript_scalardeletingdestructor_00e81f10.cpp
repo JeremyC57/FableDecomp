@@ -68,6 +68,11 @@ public:
     float BiggestFish;                                  // +0x6c
     float BiggestCompetitorFish;                        // +0x70
     std::vector<long> SizeComment;                      // +0x74
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_FishingCompetitionScript::CV_FishingCompetitionScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

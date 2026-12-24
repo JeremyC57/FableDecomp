@@ -27,6 +27,8 @@ public:
     long ScriptVar;   // +0x48 (persisted under this name; offset from the landed byte-matching OnPersist)
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CPersonalScript_AardvarkScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void Init();
 };
 CPersonalScript_AardvarkScript::CPersonalScript_AardvarkScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CDanyalTestScriptsData>(data, game)

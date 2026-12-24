@@ -63,6 +63,11 @@ public:
     CScriptThing CrowdMemberPullingCurrent;                              // +0x64
     CScriptThing CrowdMemberPullingNull;                                 // +0x70
     CTimer       CrowdSwordTimer;                                        // +0x7C
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00ED4AA0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

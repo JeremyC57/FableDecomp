@@ -1,0 +1,17 @@
+004900f5 0048dc8b 0048f50c: unit (subtitle_renderer.obj) after C_WIDETEXT_1 has landed
+009aace0 009ef320: clear() pair still swapped; swap after B's DIFFCOPY step for used copies is in the gate (used 5-byte copy of map::clear in scripts)
+vtgate2.py: C proposes to rule out table candidates inside .text (example 0x00CC076C, CEnginePrimitiveRenderUtil); test over all landed objects before/after, when the queue is short
+disk: 8.2 GB free at 18:18. If below 5 GB: lanes/GEN6 (1.5 GB, finished 05:39, hand-made files saved in keep/GEN6) is the first to look at
+00523540: back to ED2 after B_HOTNAMES_2 landed (RS3 copies finding)
+tracker: own group for static _$E<n> names (C_ATEXIT_1 question 21:47), neither proven nor open; try when queue short
+B_LEFTOVER_2 landing: enter its 16 pairs in link_order_first.tsv (homes 00431102, 0043314A, 00431020, 004046B0)
+link_order_first.tsv: pairs of 0048E78E, 00579CDE, 00579E1B, 00579E4E, 00579FD8, 0057A060 may be stale since E2_HOME_5 (harmless: all stand right); drop with the next measured list
+B ENDED 22:44; all open rows claimed for C (log 22:55). If B_QUADRICS_1/B_LHNET_1 is refused -> C repairs, tell in log. 00523540 -> ED2 after C lands B_HOTNAMES_2; E1_TABDTOR_2 after B_TCHOMES_1. ED2's cure table: B's rows now go to C.
+005AF64E: back to C after ED2's second GetSubDef kit landed
+E2_GETSUBDEF_2 landing: tell C 005AF64E is back; tell ED2 (E2_GETDEF_1 needs GETSUBDEF_2 AND E2_LISTNAMES_1 landed).
+007720C0 comes with C_TABFN_1 (C): ?OnCreate@CTCShop (ED2, for table of 007744A0); ED1 lands 007783D0; then ED2/7744_shared.bak
+when C cures 0x00BF6E20 (engine/CLandscapeBackgroundTreeNode.h): take pair 00bf8ce0/00bf6e20 out of link_order_first.tsv
+after the CCombatActionBase constructor kit (0x00857F30) lands: tell C, give engine/CCombatActionBase.h and the lent rows back
+C PLAN.tsv arrives (agents/C/plans/R2): give A rows from it to ED1/ED2/NE4; C builders restart then
+02:45 USER: agents here paused (ED1, ED2; NE4 was paused already). Do NOT wake or start any until the user says so. Resume notes: keep/ED1/RESUME.md, keep/ED2/RESUME.md, keep/NE4/RESUME.md
+02:57 USER: everything stopped (queue, editors, monitors). Nothing restarts without the user's word. Steps: agents/A/WIP/HELD_2026-12-24/README.md

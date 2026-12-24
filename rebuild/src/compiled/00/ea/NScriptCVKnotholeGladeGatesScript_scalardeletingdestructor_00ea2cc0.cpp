@@ -28,6 +28,9 @@ public:
     CV_KnotholeGladeGatesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x5C - 0x48];          // POD members up to the script thing
     CScriptThing  TheGate;                            // +0x5C
+public:
+    virtual void RegisterMain();
+    virtual void Main();
 };
 CV_KnotholeGladeGatesScript::CV_KnotholeGladeGatesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
