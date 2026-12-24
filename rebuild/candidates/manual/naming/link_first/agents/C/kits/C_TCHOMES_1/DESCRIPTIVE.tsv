@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	004db03c	?GetInterfaceType@CTCSmashableBarrier@@UBE?AW4ETCInterfaceType@@XZ	both PDBs name the base class function	was:?GetInterfaceType@CTCSmashableBarrier@@UBE?AW4ETCInterfaceType@@XZ
+delete	007710f0	?GetInterfaceType@CTCDegradableBarrier@@UBE?AW4ETCInterfaceType@@XZ	both PDBs name the base class function	was:?GetInterfaceType@CTCDegradableBarrier@@UBE?AW4ETCInterfaceType@@XZ

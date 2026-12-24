@@ -1,0 +1,8 @@
+old_symbol	target
+?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	004d959d
+?GetInterfaceType@CTCSmashableBarrier@@UBE?AW4ETCInterfaceType@@XZ	004db03c
+_CTCCreatureModeManager_OnCreate	0073b110
+_CTCCreatureModeManager_InitialActivate	0073b120
+?GetInterfaceType@CTCDegradableBarrier@@UBE?AW4ETCInterfaceType@@XZ	007710f0
+?vfunc_9@CTCOverheadDisplay@@QAEXXZ	007b7a70
+?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	008b8900

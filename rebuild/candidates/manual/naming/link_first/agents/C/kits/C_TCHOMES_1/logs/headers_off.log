@@ -1,0 +1,21 @@
+== CTCDegradableBase
+4
+equiv rc 0
+rows checked 4 -> differing lines in nv/off/EQUIV.tsv
+rows that differ: 0
+== CSteeringAgent
+34
+equiv rc 0
+rows checked 34 -> differing lines in nv/off/EQUIV.tsv
+rows that differ: 0
+== CCreatureAction_LeapLong
+5
+equiv rc 0
+rows checked 5 -> differing lines in nv/off/EQUIV.tsv
+rows that differ: 0
+== CTCCreatureModeManager
+623
+equiv rc 0
+rows checked 623 -> differing lines in nv/off/EQUIV.tsv
+rows that differ: 0
+OFFDONE

@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCCreatureAction_LeapLong@@UAEPAXI@Z	addr:008b8740	C_TCHOMES_1	slot 0 of the class table 0x0127A9EC (RTTI CCreatureAction_LeapLong); the landed row there still has a made-up name, so no table line gives this name its address
