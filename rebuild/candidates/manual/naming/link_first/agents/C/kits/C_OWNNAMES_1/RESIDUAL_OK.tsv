@@ -1,0 +1,4 @@
+symbol	reason
+??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	respell_batch: the text census greps `CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BBBDB0
+?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ	respell_batch: the text census greps `CQ_SecretPassageScript::PrisonEscape`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00DF0B70
+?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	respell_batch: the text census greps `?::?`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00E00660
