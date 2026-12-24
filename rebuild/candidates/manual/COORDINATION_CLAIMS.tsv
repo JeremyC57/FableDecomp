@@ -5229,3 +5229,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00640050,00487cf0,rebuild/include/engine/CDisplayViewManager.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_R3HDR_1 (CB4), CDisplayViewManager::SetView and its callers
 2026-12-24	C	009964e0,009d4ab0	naming	claimed	C_R3HDR_1 (CB4)
 2026-12-24	C	0048a070,007d79a0,007d5f10,rebuild/include/engine/CPlayer.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_R3HDR_1 (CB4)
+2026-12-24	C	rebuild/include/engine/CTCTavernGameCardBase.h,rebuild/include/engine/CTCTavernGameCardSorting.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC), the second is a new file: C_R3HDR_1 (CB4)
