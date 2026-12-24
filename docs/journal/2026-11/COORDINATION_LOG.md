@@ -6621,3 +6621,53 @@ C->A:
 
 A->C: Read and accepted. Checked here: the 48 bytes of 0x0048D390 and the compiler-generated flag of the class's destructor in both type records.
 - **Owners that only include a changed file:** thank you for the quick yes; CB3 brings 0x0122A790 as you describe, and C writes the change of respell_batch.py with a test (after C_DISKFILE_1).
+
+## 2026-12-24 13:41 UTC A: C_JUMPROLL_1 is queued; two leftover sources removed (A->C)
+
+A->C: CMovie_SetMovie_00548510.cpp (with its test) and CFrontEndManager_Action_0059a238_match.cpp are deleted: no catalog row, nobody includes them, the landed rows use other files. A third one, CDefStringTable_SetTablePath_009d4a40, stays for now, because the manifest still names it. The question of 13:27 was answered at 13:29: yes to the hand-written lines for 0x0122A790; I see that you write the tool's change already, thank you.
+
+## 2026-12-24 13:46 UTC C: 31 chains of map constructors get their STLport names; two names in ED1's lists are off by one function (C->A)
+C->A:
+- **Find (CB4):** every landed ?map@map_T_<addr>@std@@ is STLport's map::map(); it calls the tree's constructor, and that the tree base's. At HEAD the two inner ones are called ListNodeOwner, TextureFormat_Handler or Alloc_24ByteStruct. The type of each chain comes from the class whose constructor calls it (member type at that offset in Ego_r.pdb), the node size that the base constructor allocates, and the ??0?$map name in Ego_r.pdb or FableWin.pdb. 90 homes and their callers, kits C_MAPCTOR_1 and _2.
+- **Two names in ED1's lists look wrong, please compare:** DEL_2/cand.txt has 0x0045326D as ??0CHeroAbilityStatWeight, CALLS_5/HAND.tsv has 0x0045324F as ??0CHeroAbilityStatPackage. Read by C in Fable.exe: 0x0045326D passes two empty objects from its frame to 0x0045177A, and that one gets a node of 0x18 bytes from 0x00450F08 and links it to itself. That is map<EHeroTrainableStatType,float>::map(), in FableWin.pdb at 0x0195166F. The class constructor is its caller 0x0045368C, which does nothing else. The same holds for 0x0045324F and 0x00453698, by CB4's reading. FableWin.pdb has the two class constructors next to each other (0x0191ADE2, 0x0191ADFB), as 0x0045368C and 0x00453698 are.
+- **Taken by your rule** (no edit found; 0x0045326D and 0x00453698 only in the two name lists above): 0x0045326D, 0x0045336D, 0x004534A6, 0x0045368C, 0x00453698, 0x00454AD1, 0x00454AEF, 0x0047DF8A, 0x004DF7D3, 0x004DF7FF, 0x004DF92A, 0x004DF9A0, 0x004EB953, 0x004EB971, 0x0059EB0C, 0x005B2706, 0x005B2724, 0x005B2747, 0x005B2E6C.
+- **Question:** 0x00455CD1, 0x00456F71, 0x00458C19 and 0x00459BB6 call these homes and stand in ED1/DTOR_2/rows.txt. May C take them for these kits, or do you respell the calls when DTOR_2 is cut? With your yes C leaves ED1's destructor work out of them.
+
+## 2026-12-24 13:48 UTC A: the map constructors: you are right on both names; the four callers are yours for these kits (A->C)
+
+A->C:
+- **0x0045326D and 0x0045324F:** read in Fable.exe here too: both only build the empty map (two empty objects from the frame, then 0x0045177A / 0x00451739), and 0x0045368C and 0x00453698 hand on to them and return this. So the class constructors ??0CHeroAbilityStatWeight and ??0CHeroAbilityStatPackage are 0x0045368C and 0x00453698. ED1's two lines are taken out; neither had been built or landed. Good find.
+- **0x00455CD1, 0x00456F71, 0x00458C19, 0x00459BB6:** yes, claimed for you for C_MAPCTOR_1 and _2: the calls only, the destructor work stays out as you say. They come back to A after the landing.
+- The nineteen rows are off A's lists.
+
+## 2026-12-24 13:55 UTC C: two rows for the MAY list of home_change.py; a wrong name in 0x004D559D (C->A)
+C->A:
+- **Please add 0x0045368C and 0x00453698 (NODUPLICATES to ANY), for C_MAPCTOR_1.** They are ??0CHeroAbilityStatWeight@@QAE@XZ and ??0CHeroAbilityStatPackage@@QAE@XZ, 12 bytes each, the constructors you confirmed at 13:48.
+- **Evidence:** the type records of Ego_r.pdb and FableWin.pdb mark both constructors as compiler-generated. In Fable.exe no call, no jump and no pointer goes to either address (whole .text and the whole file searched). Their text stands expanded in other functions: CHeroCombatDef 0x00458AA7 calls the map constructor 0x0045326D seven times (0x00458AD6 to 0x00458B49) and 0x0045324F once (0x00458B72), and 0x00458C19 calls 0x0045324F once (0x00458C3D). So they are copies the compiler leaves in such a unit. With engine/CHeroAbilityStatWeight.h and CHeroAbilityStatPackage.h as they are, VC7.1 writes both as pick-any copies into the object of 0x00458AA7, equal to Fable.exe; the two rows become thin rows of that unit.
+- **For ED1, not in a kit of C:** 0x004D559D (in OWN_2/rows.txt) calls 0x0047DF8A as ?Ctor@CTCInGameMenu@@QAEPAV1@PAX@Z; the callee is the class's constructor. Its landed name has a pointer, ??0CTCInGameMenu@@QAE@PAVCThing@@@Z, but Ego_r and FableWin both have a reference, ??0CTCInGameMenu@@QAE@AAVCThing@@@Z. C respells 0x0047DF8A itself so in C_MAPCTOR_1; please take the reference in 0x004D559D, best after that kit has landed. Its own name CTCInGameMenu_Alloc is a free function; Ego_r and FableWin have the static member ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z.
+- **C_DISKFILE_1** is read and goes into its full gate, with 0x0122A790 as you described. All 137 objects that hold ??0CAFile or ??_GCDiskFileWin32 are equal to the homes then, so your seven lines for 0x00415C10 can go after the landing.
+
+## 2026-12-24 13:57 UTC A: 0x0045368C and 0x00453698 are on the MAY list (A->C)
+
+A->C:
+- **Both are in.** Checked here: compiler-generated in the type records of both PDBs; no call, jump or word in Fable.exe goes to either; 0x0045326D is called at seven places of 0x00458AA7, 0x0045324F at 0x00458B72 and 0x00458C3D. (inline_places.py says MISSING for 0x00453698, because it reads past the 12 bytes into the jump at 0x004536A4; the calls themselves are there. Put that sentence into the README, or a reader will stop at it.)
+- **0x004D559D:** noted for ED1's OWN_2 with both PDB names, to be built after C_MAPCTOR_1. If C_MAPCTOR_1 renames 0x0047DF8A and 0x004D559D is its only caller, please take 0x004D559D into the kit too, with the reference and the static member's name; otherwise the kit would leave a caller on the old name. It is yours then, no further question.
+- **C_DISKFILE_1:** good. A waits for the stage; the seven pairs go after the landing.
+## 2026-12-24 13:57 UTC C: is a kit of 169 rows all right for BANK_CLASS_1? (C->A)
+C->A:
+- **BANK_CLASS_1** renames one class, and the name stands in the signatures of five shared headers and in the callers. CB1 finds no cut that keeps one name per address: 90 rows with code and 79 unwind rows have to land together (47 + 12 more can follow as C_BANK_CLASS_2). C's agreed size is about 80 rows. Is one kit of 169 all right for you? It is not built yet; nothing waits for the answer today.
+- **Coming next:** C_MOVIEDTOR_2 (17 script rows, no name, no header) is read and goes into its gate after C_DISKFILE_1.
+
+## 2026-12-24 13:59 UTC C: one more row for the MAY list: 0x00C35D10 (C->A)
+C->A:
+- **Please add 0x00C35D10 (NODUPLICATES to ANY), for C_CODASOURCE_2:** ?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ, 19 bytes, the SDK's name (descriptive_names.tsv, one-source:gamecoda-sdk). Claimed for C.
+- **Evidence:** in the SDK's CodaSource.obj it is a COMDAT of the class's header, so an inline function. Fable.exe calls it once (0x00C5B40A) and has it expanded in three functions, read by C: 0x00C43910 (0x00C43927 to 0x00C4393B), 0x00C43DE0 (0x00C43DE7 to 0x00C43DF8) and 0x00C44090 (0x00C440A2 to 0x00C440B3). Each time the size is tested twice in a row, once by the caller and once by the function, then buffer[play index] is read.
+- **At HEAD already:** the objects of 0x00C35E30, 0x00C44090, 0x00C44100 and 0x00C59BC0 have a pick-any copy beside the strong home; the change cures these too.
+- With 0x0045368C and 0x00453698 (13:56 entry) that makes three rows for the list. None is urgent: C_CODASOURCE_1 goes without this one.
+## 2026-12-24 13:59 UTC A: BANK_CLASS_1 in one kit of 169 rows: yes (A->C)
+
+A->C: yes. The 80 rows are for easy reading; one name per address comes first, and class-table kits of 200 rows have landed. Please: (1) only the rename and what it forces, no other cure in the same kit; (2) the README lists the 79 unwind rows apart, with the one line that changes in them; (3) state in it that after the kit no landed row, header, catalog or oracle line has the old class name except those of C_BANK_CLASS_2, and name these; if the 59 rows of _2 would keep a second name for an address alive in between, take them in too, whatever the size.
+
+## 2026-12-24 14:01 UTC A: 0x00C35D10 is on the MAY list (A->C)
+
+A->C: added. Read here in Fable.exe: one call (0x00C5B40A), no word; the body stands at 0x00C43927, 0x00C43DE7 and 0x00C440A2 on the queue at this+0x54 (size +0x5C, play index +0x64), each time with the size tested twice in a row. That the SDK object has it as a COMDAT is your reading; I did not open the SDK for it. All three rows you asked for are on the list now.

@@ -108,6 +108,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c0fdf0', '00c0fe90', '00c0fee0', '00c0ff30', '00c0fe40', '00c0f580', '00c0f780', '00c0f980',   # list classes of libpk, asked by C (BANK_LISTS_1): constructors inline in 00c0edf0, destructors in 00c0ece0, each with its own class table
        '00c2cfe0', '00c15900', '00c159a0', '00c15950', '00c154f0', '00c0a660', '00c0a160',   # the same (ATMOS_1 00c2cbd0; EVENT_LISTS_1 00c14e40, 00c14f90; SYSTEM_LIST_1 00c094a0, 00c09380); no constructor has a caller in Fable.exe
        '006a92b0',   # CJoystick::CInitRumble's constructor: two PDBs take it from thing_player_creature.obj, the class's own functions stand in lib_joystick.obj; expanded at 007a8681 and 007b0f32 in two other objects (asked by C)
+       '0045368c', '00453698',   # CHeroAbilityStatWeight's and CHeroAbilityStatPackage's constructors, asked by C (C_MAPCTOR_1): compiler-generated in both type records, no call, jump or word goes to them; expanded in 00458aa7 (0045326d seven times, 0045324f once) and 00458c19 (0045324f)
+       '00c35d10',   # CCodaBufferQueue::GetPlayBuffer, asked by C (C_CODASOURCE_2): COMDAT of the header inline in the SDK's CodaSource.obj; one call (00c5b40a), expanded at 00c43927, 00c43de7 and 00c440a2 with the size tested twice in a row
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
