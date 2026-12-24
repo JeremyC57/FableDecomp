@@ -1,0 +1,131 @@
+row	header_reached_through	copy_before	copy_after	own_function	other_sections
+006e7740	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00ce11b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00cf67f0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00cf68c0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00cf88c0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00cfa660	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00cfdf50	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d01590	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d03270	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d04a60	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d04ae0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d059e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d060b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d072c0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d07410	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d0b3e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d0c390	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d0ed60	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d16460	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; new ??1CScriptThing@@UAE@XZ
+00d16780	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d17290	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d1e1b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d20710	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d23dc0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d245c0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d26110	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d29790	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d2d530	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d2d680	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d2d930	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d2f6b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d2ffb0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d34440	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d38ca0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d41d00	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d445d0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d50bc0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d52420	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d58410	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d5add0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d5dfd0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d64320	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d671f0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d68e20	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d68f00	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d69450	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d6b6a0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d6ed40	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d6ef20	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d72af0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d7a9b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d7c3f0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d7fbc0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d82320	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d845b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d87250	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d89690	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d8aa70	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d8fd90	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d900e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d916c0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d973d0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00d9da40	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00d9e210	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00da00e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00da77f0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00da8430	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00daed30	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00db8290	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00db8630	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dbf190	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dc0280	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dc24e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dc8810	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dcf8a0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dd9410	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00ddc8e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dddc90	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dddcd0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00ddeff0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00de0290	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00de02f0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00de1b60	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00de25d0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00de4590	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00de9690	CQ_RansomVictimScript.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dec6c0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00def330	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df3660	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df40f0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df4210	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df4b60	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df5c00	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df5c60	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00df9b00	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dfa450	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00dfb1b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00dfc210	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e04b50	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e05130	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e05280	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e0b160	CScriptThing.h	equal	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00e0daa0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_UndeadRisingScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00e0dbb0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e0de50	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e0e6b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e12280	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e13c20	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e13ee0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e18330	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e183b0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e18410	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e18440	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e194e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e1a770	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e1a7d0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e1c070	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e1f5e0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e1f730	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e25ea0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	new ??1CScriptThing@@UAE@XZ
+00e2f170	CScriptThing.h	equal	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00e2ff00	CScriptThing.h	equal	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00e33ea0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00e50fd0	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00ec4a00	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00ed8680	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00ee2490	CV_TravellingHeroesScript.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00ef0090	CScriptThing.h	equal	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00f09420	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ
+00f09530	CScriptThing.h	differs (??1CScriptThing@@UAE@XZ)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??1CSpawnedFuncBase@@UAE@XZ

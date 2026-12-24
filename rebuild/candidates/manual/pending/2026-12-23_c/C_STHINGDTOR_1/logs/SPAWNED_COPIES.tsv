@@ -1,0 +1,80 @@
+row	header_reached_through	copy_before	copy_after	own_function	other_sections
+00ce11b0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00cf67f0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00cfdf50	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d03270	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d0ed60	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d16460	CSpawnedFuncBase.h	equal	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d16780	CSpawnedFunc1.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d17290	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d20710	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d245c0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d26110	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d29790	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d2d530	CSpawnedFunc1.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d2d680	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d2ffb0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d38ca0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d445d0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d50bc0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d52420	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d58410	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d5add0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d5dfd0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d64320	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d671f0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d68e20	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d6b6a0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d72af0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d7a9b0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d7c3f0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d7fbc0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d82320	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d845b0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d87250	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d89690	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d8aa70	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d916c0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d973d0	CSpawnedFunc.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00d9da40	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00da00e0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00da77f0	CSpawnedFunc1.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00da8430	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00db8630	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dc0280	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dc8810	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dcf8a0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dd9410	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00ddc8e0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00ddeff0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00de4590	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dec6c0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00def330	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00df3660	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00df4b60	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00df9b00	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dfa450	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00dfc210	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e05130	CSpawnedFunc1.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e05280	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e0b160	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00e0daa0	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_UndeadRisingScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e0de50	CSpawnedFunc1.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e0e6b0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e12280	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e18330	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e194e0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e1c070	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e1f5e0	CSpawnedFunc1.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e1f730	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e25ea0	CActiveEntityScript.h	none	none	same	new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e2f170	CSpawnedFunc.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00e2ff00	CSpawnedFunc1.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00e33ea0	CSpawnedFunc1.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00e50fd0	CSpawnedFunc1.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00ec4a00	CSpawnedFunc1.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00ed8680	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00ee2490	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00ef0090	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; other bytes ?IsAlive@CScriptThing@@UBE_NXZ
+00f09420	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z
+00f09530	CSpawnedFuncBase.h	differs (??3@YAXPAX@Z)	equal	same	other bytes ??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z; gone ??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ; new ??1CScriptThing@@UAE@XZ; other bytes ??_GCScriptThing@@UAEPAXI@Z

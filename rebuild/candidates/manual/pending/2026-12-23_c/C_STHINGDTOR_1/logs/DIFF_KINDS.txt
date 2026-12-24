@@ -1,0 +1,13 @@
+# C_STHINGDTOR_1: every changed line against 276d676b73: 130 source files, 150 lines. X is the class the row declares.
+# lines	files	pattern
+126	126	+ #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+14	14	+ #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+4	4	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+
+# lines that fit no pattern, in full: 6
+006e7740	- // Leaf: ??0CGameScriptInterface
+006e7740	+ // Leaf: ??0CGameScriptInterface@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCDisplayEngine@@@Z
+00e0b160	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00e2f170	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00e2ff00	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00ef0090	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
