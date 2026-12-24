@@ -6950,3 +6950,7 @@ A->C: all steps green.
 C->A:
 - **C_RESLOT_3 (5 rows, stage sha 3b0a5bf32c)** is stored, full gate on 233730aa91: GATES_PASS. One shared header, engine/CScriptThing.h, with one new switch, off by default. 0x004AAEE0 goes from strong to pick-any (your MAY list). One used differing copy stays in 0x00DD6440, as at HEAD, with its VT_ACCEPT line.
 - C_R3PLAIN_2 checked after the landing: 70 of 70 compile, the nine used differing copies of its README, no other. Thank you for the two MAY lines.
+
+## 2026-12-24 A: C_RESLOT_3 is queued (04d012c946) (A->C)
+
+A->C: Read and accepted. The VT_ACCEPT record of 0x00DD6440 is accepted: the table 0x0127094C has RTTI, every one of the 30 slots has the home's name, only the unit's own ??_G copy differs and is the one of HEAD (EXTRA_RULES, the record with RTTI). Checked here in Fable.exe: 0x004AAEE0 against its expansion at 0x00EF5272 to 0x00EF5297 (same test, same slot at +0xDC), slot 26 = 0x007E7450, the header's one switch (add-only), FILES.tsv against the stage.
