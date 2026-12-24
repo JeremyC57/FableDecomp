@@ -31,7 +31,6 @@ owner	old	new	target
 00a8d700	??_GC3DMesh2@@UAEPAXI@Z	??_GC3DMesh2@@UAEPAXI@Z	00a8d700
 00a90700	??0C3DPrimitive2@@QAE@XZ	??0C3DPrimitive2@@QAE@XZ	00a90700
 00a90790	??1C3DPrimitive2@@UAE@XZ	??1C3DPrimitive2@@UAE@XZ	00a90790
-00a98430	??_GC3DPrimitive2@@UAEPAXI@Z	??_GC3DPrimitive2@@UAEPAXI@Z	00a98430
 00abef60	??0CFilenames@C3DMeshMaterial@@QAE@XZ	??0CFilenames@C3DMeshMaterial@@QAE@XZ	00abef60
 00abf0c0	??_GCNamedPointee_00abf0c0@@QAEPAXI@Z	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z	00abf0c0
 00abf100	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100
@@ -52,7 +51,6 @@ owner	old	new	target
 00bdd210	??1CEngineLandscapeMap@@UAE@XZ	??1CEngineLandscapeMap@@UAE@XZ	00bdd210
 00bdd2f0	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	00bdd2f0
 00bdd3e0	??_ECEngineLandscapePatch@@UAEPAXI@Z	??_ECEngineLandscapePatch@@UAEPAXI@Z	00bdd3e0
-00bdd640	??_GCEngineLandscapeMap@@UAEPAXI@Z	??_GCEngineLandscapeMap@@UAEPAXI@Z	00bdd640
 00bddda0	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	00bddda0
 00bddde0	?RelocateData@CObjectTypeCollection@@QAEXJPAX0J@Z	?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bddde0
 00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	00bde860
@@ -63,6 +61,7 @@ owner	old	new	target
 00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	??_GCEngineLandscapePatch@@UAEPAXI@Z	00bf5d30
 00bf6b40	?CLandscapeBackgroundTreeNode_RelocateData@@YGXHHHH@Z	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z	00bf6b40
 00bf6d10	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch_Methods@@UAEXXZ	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ	00bf6d10
+00bf6e20	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z	00bf6e20
 00bf73a0	??1CLandscapeBackgroundTreeNode@@QAE@XZ	??1CLandscapeBackgroundTreeNode@@UAE@XZ	00bf73a0
 00bf8c80	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	00bf8c80
 00bf8cc0	?CLandscapeBackgroundSubNodeSplitBranch_IsPatch@@YI_NXZ	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	00bf8cc0

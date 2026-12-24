@@ -56,6 +56,7 @@ address	head_leaf	new_leaf	map_old	map_new
 00bf3a10	??0CEngineLandscapePatch@@QAE@XZ	??0CEngineLandscapePatch@@QAE@XZ
 00bf3a40	??1CEngineLandscapePatch@@UAE@XZ	??1CEngineLandscapePatch@@UAE@XZ
 00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	??_GCEngineLandscapePatch@@UAEPAXI@Z
+00bf6e20	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z
 00bf73a0	??1CLandscapeBackgroundTreeNode@@QAE@XZ	??1CLandscapeBackgroundTreeNode@@UAE@XZ	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXPAX@Z	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
 00bf8c80	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z
 00bf8ce0	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z

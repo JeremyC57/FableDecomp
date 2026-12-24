@@ -60,6 +60,7 @@
 00bf5d30	??_GCEngineLandscapePatch@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLandscapePatch@@UAEPAXI@Z
 00bf6b40	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z	MATCH	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z
 00bf6d10	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ	RELOCATION_MATCH	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ
+00bf6e20	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z	RELOCATION_MATCH	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z
 00bf73a0	??1CLandscapeBackgroundTreeNode@@UAE@XZ	RELOCATION_MATCH	??1CLandscapeBackgroundTreeNode@@UAE@XZ
 00bf8c80	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z	RELOCATION_MATCH	??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z
 00bf8cc0	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	MATCH	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ
