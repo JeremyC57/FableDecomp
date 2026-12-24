@@ -1,0 +1,58 @@
+005ed070	no RS2 text	RS3:POINTERS RS4:HOME_DIFF RS5:pointer tables RS6:HU
+00666090	no RS2 text	RS3:H_POINTERS RS5:pointer tables
+00688eb0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+00692f30	no RS3 text	RS5:pointer tables RS6:HU
+00693dc0	no RS3 text	RS5:pointer tables RS6:HU
+006a3da0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HT
+006d50c0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HT
+006e8b60	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HR
+006e9140	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HR
+006f5720	no RS2 text	RS2:HAND_NAMES RS3:H_NAMES RS3:POINTERS RS5:pointer tables
+006f8890	no RS2 text	RS2:HAND_ROWS RS3:POINTERS RS5:pointer tables RS6:HU
+00712c20	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G019
+007187c0	no RS2 text	RS3:POINTERS RS4:HOME RS5:pointer tables
+00740450	no RS2 text	RS3:F_CModeBase RS5:pointer tables RS6:HU
+00773dc0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HT
+00798e10	no RS2 text	RS3:H_POINTERS RS5:pointer tables
+007c21a0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HR RS6:HT RS6:HU
+007c25a0	no RS2 text	RS2:HAND_NAMES RS3:H_NAMES RS3:POINTERS RS5:pointer tables
+007c6760	no RS3 text	RS2:R_CTC RS5:pointer tables RS6:G020 RS6:HU
+008110a0	no RS2 text	RS3:H_POINTERS RS3:POINTERS RS5:pointer tables
+00831f80	no RS2 text	RS3:H_POINTERS RS3:POINTERS RS5:pointer tables
+00835c20	no RS2 text	RS3:H_POINTERS RS5:pointer tables
+00845350	no RS3 text	RS5:pointer tables RS6:HU
+008455c0	no RS3 text	RS5:pointer tables RS6:HU
+0084ae00	no RS2 text	RS3:H_POINTERS RS3:POINTERS RS5:pointer tables
+00852d90	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G033
+00857e40	no RS2 text	RS2:N_CALLEES RS3:H_POINTERS RS5:pointer tables RS6:G026
+00858030	no RS2 text	RS3:H_POINTERS RS5:pointer tables RS6:G026
+00868220	no RS2 text	RS3:H_POINTERS RS3:POINTERS RS5:pointer tables RS6:HU
+008c4cb0	no RS3 text	RS5:pointer tables RS6:HU
+008c91e0	no RS2 text	RS2:HAND_ROWS RS3:POINTERS RS5:pointer tables
+008cffe0	no RS3 text	RS5:pointer tables RS6:G023 RS6:HU
+008d7510	no RS2 text	RS3:H_POINTERS RS5:pointer tables RS6:HU
+008d8120	no RS2 text	RS3:H_POINTERS RS5:pointer tables RS6:HU
+008d81f0	no RS2 text	RS3:H_POINTERS RS5:pointer tables RS6:HU
+009009ea	no RS3 text	RS2:R_AISTATE RS4:HOME_SAME RS5:pointer tables RS6:HU
+00911630	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+00916910	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+0091c080	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HR
+00929820	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+0092a8a0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+0092b3e0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+009352c0	no RS2 text	RS3:H_POINTERS RS5:pointer tables RS6:HU
+0093fbc0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+00940180	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+00940240	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+00940820	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+009432c0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+0094c850	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+00954690	no RS3 text	RS5:pointer tables
+009612f0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+009614a0	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:HU
+00962c10	no RS2 text	RS3:POINTERS RS4:COPY_HAND RS5:pointer tables
+00965320	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G032 RS6:HU
+00966930	no RS2 text	RS2:HAND_NAMES RS3:H_NAMES RS3:POINTERS RS5:pointer tables
+0096dd10	no RS2 text	RS3:H_POINTERS RS5:pointer tables
+00977820	no RS2 text	RS3:POINTERS RS5:pointer tables RS6:G022
+0097fbe0	no RS3 text	RS5:pointer tables

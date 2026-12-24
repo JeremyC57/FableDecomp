@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00439ab0	ED1	self	self	hand_port	?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z	00439ab0	
+0045324f	ED1	binder	binder	hand_port	??0CHeroAbilityStatPackage@@QAE@XZ	00453698	
+00497570	ED1	binder	binder	hand_port	??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497620	
+004ae0e0	ED1	binder	binder	hand_port	??1CScriptConversation@@QAE@XZ	004ae300	
+004d04f0	ED1	binder	binder	hand_port	??$__adjust_heap@PAU?$pair@MW4EConversationAttitude@@@std@@HU12@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@HHU10@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z	004d15a0	
+004d0590	ED1	binder	binder	hand_port	??$__adjust_heap@PAU?$pair@MVCCharString@@@std@@HU12@V?$CKeyPairCompareLess@MVCCharString@@@@@std@@YIXPAU?$pair@MVCCharString@@@0@HHU10@V?$CKeyPairCompareLess@MVCCharString@@@@@Z	004d1600	
+004e8997	ED1	binder	binder	hand_port	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e8987	
+00581d2a	ED1	binder	binder	hand_port	?GetContextSensitiveFadeAlpha@CTCInventory@@QBEMJ@Z	00439ab0	
+005eb4b0	ED1	binder	binder	hand_port	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	007d7ba0	
+00662fa0	ED1	binder	binder	hand_port	?GetRandomLoadedAnimFromName@CThingCreatureBase@@QBEPBVCAnimationEntry@@ABVCCharString@@_N@Z	0097fa00	
+00665190	ED1	binder	binder	hand_port	?IsThingInFOV@CThingCreatureBase@@QBE_NABVCThing@@_N@Z	0092bf50	
+0069e870	ED1	binder	binder	hand_port	?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z	0069e980	
+0070d030	ED1	self	self	hand_port	?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z	0070d030	
+00776750	ED1	binder	binder	hand_port	??$__push_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z	00777ee0	
+007ba4f0	ED1	self	self	hand_port	?FreeSlot@CTCTavernBar@@QAEXJ@Z	007ba4f0	
+00800500	ED1	binder	binder	hand_port	?HasRoute@CTCPreCalculatedNavigationRoute@@QBE_NXZ	0097f5b0	
+00842570	ED1	binder	binder	hand_port	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	0097fa00	
+00863750	ED1	binder	binder	hand_port	??0CThingBodyReorienter@@QAE@AAVCThing@@@Z	00663490	
+00886400	ED1	binder	binder	hand_port	?TransitionToDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM@Z	006b3950	
+0094a6d0	ED1	binder	binder	hand_port	?WalkToPoint@CAIStateGroup_GoToPub@@IAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	0094aac0	

@@ -6,7 +6,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004be4e0	ED1	binder	binder	hand_port	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00835ac0	
 005eb9e0	ED1	binder	binder	hand_port	?FrameUpdate@CTCTavernGame@@UAEXXZ	008f1d40	
 00644efd	ED1	binder	binder	hand_port	?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXMJJ@Z	006df480	
-0065d8d0	ED1	self	self	hand_port	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@ABV0@@Z	0065d8d0	
 0065d8f6	ED1	self	self	hand_port	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z	0065d8f6	
 00666d10	ED1	binder	binder	hand_port	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	008b8bc0	
 0066e9e9	ED1	binder	binder	hand_port	?GetAllRegisteredInventoryScreens@CManager@NHeroInformationScreens@@ABEXAAV?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@@Z	0066ea46	
@@ -39,7 +38,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 007aed40	ED1	binder	binder	hand_port	?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	009613a0	
 007b98c0	ED1	binder	binder	hand_port	?_M_fill_insert@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXPAPAVCThingAICreature@@IABQAV3@@Z	007b9dc0	
 007e79c0	ED1	binder	binder	hand_port	?ProcessInput@CTCFireheartMinigame@@QAEXW4EFireheartMinigameInput@@@Z	00691870	
-007ea2d0	ED1	self	self	hand_port	?GetNumTargetPoints@CTCTargeted@@QBEJXZ	007ea2d0	
 007f6150	ED1	binder	binder	hand_port	?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ	00911a00	
 007f7b70	ED1	binder	binder	hand_port	??$_For_each@PAPAVCThing@@VCInformTriggerOfReceptorDeath@@@std@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z	007f7850	
 0080c460	ED1	binder	binder	hand_port	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	008cb500	

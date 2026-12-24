@@ -1,7 +1,6 @@
 owner	old	new	target
 0065196c	?PeekGuiDef@@YIPAUCGuiDef@@XZ	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	00438570
 0065a852	?RemoveEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0076cc00
-0065d8d0	??0?$CCountedPointer@VCUnprovenPointee_0065d8d0@@@@QAE@ABV0@@Z	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@ABV0@@Z	0065d8d0
 0065d8f6	??0?$CCountedPointer@VCUnprovenPointee_0065d8f6@@@@QAE@ABV0@@Z	??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@ABV0@@Z	0065d8f6
 00660213	?__copy_trivial@@YIPAXPBX0PAX@Z	?__copy_trivial@std@@YIPAXPBX0PAX@Z	00405ba0
 006647f0	?GetWeapons_006a22d0@CTCCarrying@@QAEXPAUCThingVector@@_N@Z	?RemoveAllThingsInPrimarySlot@CTCCarrying@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	006a22d0

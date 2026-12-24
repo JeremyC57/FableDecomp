@@ -36,9 +36,9 @@ inline CCharString FABLE_FASTCALL CVillageDef::StatGetTypeName() { return CCharS
 '''+s[k:])
 p=E+'CTCHeroAttachableAppearanceModifiers.h'; s=open(p).read(); M='FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_MODIFIER_EDITS'
 if M not in s:
-    k='#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ADDWITHREPLACE\n'; assert s.count(k)==1
+    k='#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_HIDDENMATERIALS\n'; assert s.count(k)==1
     s=s.replace(k,'''#ifdef %s
-    // Opt-in (ED2, 2026-12-24, rows 0x00706040 / 0x00706290 / 0x00706370 / 0x007066A0 / 0x00706880; needs _LIST for the enum): the members that
+    // Opt-in (ED2, 2026-12-24, rows 0x00706040 / 0x00706290 / 0x00706370 / 0x007066A0 / 0x00706880 / 0x00706950; needs _LIST for the enum): the members that
     // Ego_r.pdb and FableWin.pdb name, out of line in retail. Declarations only: no layout change.
     bool IsNaked() const;                                              // 0x00706290
     void RemoveAppearanceModifier(long);                               // 0x00706370
@@ -227,6 +227,24 @@ B['00706040']=('#define FABLE_RETAIL_STLP_VECTOR\n#define FABLE_RETAIL_CDEFINITI
     }
 }
 ''')
+B['00706950']=('#define FABLE_RETAIL_STLP_VECTOR\n#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE\n#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ADDWITHREPLACE\n#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER\n#define FABLE_RETAIL_CMAINGAMECOMPONENT\n','#include "engine/C3DVector.h"\n#include "engine/CMessageEventManager.h"\n#include "engine/CMainGameComponent.h"\n\nvoid CTCHeroAttachableAppearanceModifiers::AddAppearanceModifierWithReplace(long def_index)\n'+"""{
+    CDefPointer<const CThingObjectDef> object_def;
+    CDefPointer<const CAppearanceModifierDef> modifier_def;
+    if (GetDefinitionManager().GetDef(def_index, &object_def) && object_def->GetSubDef(&modifier_def)) {
+        RemoveAppearanceModifiersCoveringBodyArea(modifier_def->CoversBodyAreaFlags, (EHeroAttachableAppearanceModifierType)modifier_def->AppearanceType);
+        AppearanceModifiers[modifier_def->AppearanceType].push_back(CModifierEntry(def_index, true));
+        Changed = true;
+        if (modifier_def->AppearanceType == 0) {
+@M        }
+    }
+    FrameLastChanged = PeekWorld().GetFrame();
+}
+""".replace('@M',''.join("""            if (modifier_def->CoversBodyAreaFlags & %s) {
+                C3DVector position(0.0f, 0.0f, 0.0f);
+                CWorld* world = &GetWorld();
+                world->GetMessageEventManager().AddMessage(MESSAGE_EVENT_%s_TYPE_CHANGED, CMainGameComponent::GetConstantFPS(), position, 0, 0, 0, 0, def_index);
+            }
+"""%q for q in (('0x10','HAIR'),('0x80','BEARD'),('0x100','MOUSTACHE')))))
 ES='00706290 007066a0'.split(); TAIL='''// The template copies of this object (list<long>, CDefPointer::SetDynamicCast) take the state at the end of the file: size, as at their homes.
 #ifdef _MSC_VER
 #pragma optimize("", on)

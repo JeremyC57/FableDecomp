@@ -164,3 +164,16 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 - main 24.12. on SIG kits: list checked, free rows claimed for me (also 007a7bf0, 00830dd0 from ED2). First kit after CALLS_1/2: homes with no C row, max 80. Leave out until C answers: 0047cf3f 007bf460 004dc991 005ec8a0+007d09c0 00a2e5b0 00aed2f0 00b94d30 008ccbd0 00693b30 00857f30 (each home with ALL callers). 00857f30's header CCombatActionBase.h is C's: do not edit. Drop 00ac3e00+00a91640 (C_CLOTHREF_1). CMap group 0081fcc0 00820080 0081fec0 0063a420 0063a660 0063a850 is C's.
 NOW: 2026-12-24 00:27: CALLS_1 build 6 (69 rows) handed over. CALLS_2 building ($L/run_C2.log). SIG_1/edit.py (56 rows, constructors) and SIG_2/edit.py (45 rows, functions) written, not compiled. Tools: refparam.py (pointer to reference), allocrow.py (factory rows to CLASS::Alloc), mksig.py (KIT/LABELS tables after bycode.py). Label artefacts are named _2026-12-24 now (remove after a pre-check).
 Order: CALLS_2 -> SIG_1 -> SIG_2 -> CALLS_3 (after CALLS_1 landed) -> LINK_1+DTOR_2.
+
+## 00:43 2026-12-24
+- CALLS_1 landed (1b2d608bd8). CALLS_2: first build 77/81 strict (four linked tests named the old own or callee name) and 2 residual binders (0070a3e0, 00704790: callers already spell the new name, RESIDUAL_OK.tsv). Tests corrected, rebuild at 671eea5b2a, log /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED1/run_C2.log.
+- New tools: rowtest.sh ADDR.. (compiles and runs the tests on the worktree's texts), sigrun.sh, sigdoc.py, own.py, ownkit.py, owntry.py, g8.py. testnames.py wants KEEP exported.
+- Ready, not compiled: SIG_1 (56 constructors), SIG_4 (0x00857F30, 70 rows, goes first or second), SIG_2 (53, with the CMap group), SIG_3 (49), OWN_1 (77), OWN_2 (61, after SIG_2), CALLS_3 (84).
+- C lends rows: list in the message of 23:5x; they go back when the kits land.
+- main: 00706950 moved to ED2 (E2_GETDEF_1, with 007066A0); it was in no kit of mine; in NEVER.txt.
+
+## 01:12 2026-12-24
+- CALLS_2: 81-row kit passed all checks at 671eea5b2a except two new-self clashes (0065d8d0 against the differing copy in 00659800; 007ea2d0 defined strongly in 007ea580's own source). Both rows taken out: 79 rows, rebuild at 68ca9fbfc9 (run_C2.log), then finish_pre + post (late_C2.log), copyall, README CHECKS, hand over.
+- Later: 007ea2d0 becomes a thin row of 007ea580 (same unit); 0065d8d0 with a cure of 00659800 (both rows on no list, unclaimed).
+- newdef.sh FOLDER [KIT]: run it before every build: landed objects outside the kit that define a new own name (the clash check, early).
+- Ready, not compiled: CALLS_4 (62), CALLS_5 (43), SETPTR_1 (21, after CALLS_2 landed) + PTR_2 (19), CCPY_1 (48), PTR_1 (65). Tools: claimq.sh ROWS, inpdb.py FOLDER, who.py ADDR, edits.py ADDR.

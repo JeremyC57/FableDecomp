@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042fa30	ED1	binder	binder	hand_port	??0CEngineInterpolationInfo@@QAE@XZ	00b288c0	
+00462e78	ED1	binder	binder	hand_port	??4?$vector@_NV?$allocator@_N@std@@@std@@QAEAAV01@ABV01@@Z	00d34fd0	
+00496fd0	ED1	binder	binder	hand_port	??$__unguarded_linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497500	
+00496fd0	ED1	self	self	hand_port	??$__unguarded_linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00496fd0	
+004c7820	ED1	self	self	hand_port	?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z	004c7820	
+004d1d50	ED1	binder	binder	hand_port	??1CCRCSymbolMap@@UAE@XZ	00a399e0	
+00515bc0	ED1	binder	binder	hand_port	?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z	00b424d0	
+005d8cb0	ED1	binder	binder	hand_port	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	005d8d50	
+00693030	ED1	binder	binder	hand_port	?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z	00857520	
+006aeb60	ED1	self	self	hand_port	?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z	006aeb60	
+006af6d0	ED1	self	self	hand_port	?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z	006af6d0	
+00734570	ED1	binder	binder	hand_port	?SetNextComboChainPos@CTCCombat@@QAEXABVCCombatActionBase@@@Z	00857520	
+0074e240	ED1	binder	binder	hand_port	?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z	00812370	
+007e72c0	ED1	binder	binder	hand_port	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	00d2c530	
+008561c0	ED1	binder	binder	hand_port	?ResetStrikeState@CCombatActionBase@@QAEXXZ	00857520	
+008ac120	ED1	binder	binder	hand_port	??$_Construct@VCScriptThing@@V1@@std@@YIXPAVCScriptThing@@ABV1@@Z	00dfde30	
+0092e890	ED1	self	self	hand_port	?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z	0092e890	

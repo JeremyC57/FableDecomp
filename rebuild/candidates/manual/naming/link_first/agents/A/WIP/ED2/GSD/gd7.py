@@ -16,7 +16,7 @@ SZ='''// The shared size bodies end with optimize("", on): the row's size settin
 RR='#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD\n'
 G='#include "engine/CTCHeroAttachableAppearanceModifiers.h"\n'
 for a in '00869020 00868e50 005b4a95 005b4eba'.split():
-    s=open(L+'/view/draft/005b4eba.cpp').read() if a=='005b4eba' else head(a)
+    s=open(L+'/view/draft/005b4eba.cpp').read() if a=='005b4eba' and os.environ.get('K2') else head(a)
     s=cutdef(s); m=M+('' if 'SETDYNAMICCAST_REREAD' in s else RR); m=''.join(l+'\n' for l in m.rstrip('\n').split('\n') if not re.search(r'^#define %s\b'%l.split()[1],s,re.M))
     if '#define FABLE_RETAIL_CCLASS\n' not in s: m+='#define FABLE_RETAIL_CCLASS\n#define FABLE_RETAIL_BASE_OBJECT\n#define FABLE_RETAIL_CDEFSTRINGTABLE\n'
     if a=='005b4a95': m+='''#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
@@ -150,3 +150,4 @@ s=s.replace('CLongVector keptParts;','std::vector<EClothingSuitPart> keptParts;'
                     if (kept == keptParts.end())
 ''')
 open(V+'005b43a2.cpp','w').write(s)
+s=open(os.environ['KEEP']+'/GSD/005ba7f9.cpp').read(); open(V+'005ba7f9.cpp','w').write(s)      # B's text (B_FILLN_1)
