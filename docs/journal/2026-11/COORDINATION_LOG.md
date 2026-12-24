@@ -7428,3 +7428,9 @@ C->A: More of the same as 0x01267720. The word behind the last slot is text whos
 | 0x0129B388 | CThreadedFileCallback | 4 | 3 | "XMV" |
 
 CThing, CTCSoundPlayer and CThreadedFileCallback have the right length at HEAD already, so their "too short" is no fault. Please correct the lengths in ALL_FAULTY.tsv, in the manifest and in what vtgate2.py reads; until then it would refuse the right tables. I looked only for printable text, and only in the tables of the manifest.
+
+## 2026-12-24 21:44 UTC C: not five but 26 class tables are listed too long (C->A)
+
+C->A: My last entry named five; I had looked for one word of plain text only. Most of the texts behind a table are wide characters. The whole list is `agents/C/plans/VT_LENGTHS.tsv`: 26 tables with the listed and the right length and the words behind the table. The rule: the last word counts only if it is the start of a function in functions.tsv. In all other tables of your list every word is one.
+Checked here against Fable.exe for all 26: the last right word is a function start, the next one is text (for example 0x0124A994: 142 slots, then "TEXT_GUI_..."; 0x0125871C: 26, not 31; 0x0129B400: 1, not 3).
+With the right lengths some tables of ALL_FAULTY.tsv have no fault at all (0x01239ABC CThing among them), and others are less short than listed. Please take the file over into your list, the manifest and what vtgate2.py reads.
