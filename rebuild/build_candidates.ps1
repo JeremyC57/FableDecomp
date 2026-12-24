@@ -23136,7 +23136,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e00660'
-        Module = 'CVtable_012deac8'
+        Module = 'NScript::CQ_TraderConflictGoodScript'
         Source = '00/e0/CEngineSubPrimitiveText_scalardeletingdestructor_00e00660.cpp'
         TestSource = '00/e0/CEngineSubPrimitiveText_scalardeletingdestructor_00e00660_test.cpp'
         PassPattern = 'AUTO_TINY_00e00660_TEST PASS'
@@ -133963,7 +133963,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af2330'
-        Module = 'CParticleUpdateParamCallback'
+        Module = 'NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>'
         Source = '00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330.cpp'
         TestSource = '00/af/CParticleUpdateParamCallback_CParticleUpdateParamCallback_00af2330_test.cpp'
         PassPattern = '00af2330_TEST PASS'
@@ -275762,7 +275762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00df0b70'
-        Module = 'CQ_SecretPassageScript'
+        Module = 'NScript::CQ_SecretPassageScript'
         Source = '00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp'
         TestSource = '00/df/CQSecretPassageScript_PrisonEscape_00df0b70_test.cpp'
         PassPattern = '00df0b70_TEST PASS'

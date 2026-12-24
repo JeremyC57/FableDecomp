@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00af2330   RELOCATION_MATCH PASS   CParticleUpdateParamCallback<unsigned long, unsigned long>
+00b4ac10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerAnimatedMeshesBase (engine/CEnginePrimitiveManagerAnimatedMeshesBase.h)
+00b4ac10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DStaticMeshes (engine/CEnginePrimitiveManager2DStaticMeshes.h)
+00b4ac10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DAnimatedMeshes (engine/CEnginePrimitiveManager2DAnimatedMeshes.h)
+00b4ac10   RELOCATION_MATCH PASS   CEnginePrimitiveRenderer2D
+00bb1df0   WARN STANDIN_LEAF ??_GCParticleSimulationRenderData@@UAEPAXI@Z (catalog CParticleSimulationRenderData::`scalar_deleting_destructor'; names another function)
+00bb1df0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bbbdb0   RELOCATION_MATCH PASS   CEngineSubPrimitiveParticleGroup
+00df0b70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00df0b70   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00df0b70   RELOCATION_MATCH PASS   PrisonEscape
+00af2360   WARN STANDIN_LEAF ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::`scalar_deleting_destructor'; names another function)
+00af2360   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00e00660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00af2330 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+  00b4ac10 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??0CEnginePrimitiveRenderer2D@@QAE@XZ
+  00bb1df0 RELOCATION_MATCH CParticleSimulationRenderData::??_GCParticleSimulationRenderData@@UAEPAXI@Z
+  00bbbdb0 RELOCATION_MATCH CEngineSubPrimitiveParticleGroup::??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+  00df0b70 RELOCATION_MATCH NScript::CQ_SecretPassageScript::?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ
+  00af2360 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+  00e00660 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00b0a210   WARN SHARED_HEADER_AVAILABLE CRandomAcceleration (engine/CRandomAcceleration.h)
+00b0a210   RELOCATION_MATCH PASS   CRandomAcceleration
+00b4b6c0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z (catalog CEnginePrimitiveManager2DParticleGroup::`scalar_deleting_destructor'; names another function)
+00b4b6c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bb6a30   RELOCATION_MATCH PASS   CEnginePrimitiveManagerWeatherMask
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerParticleGroup (engine/CEnginePrimitiveManagerParticleGroup.h)
+00bbbf70   RELOCATION_MATCH PASS   RenderPrimitive
+00dfa0b0   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00dfa0b0   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+00dfa0b0   RELOCATION_MATCH PASS   CQ_TraderConflictGoodScript
+00b4b720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00b0a210 RELOCATION_MATCH NParticleEngine::CRandomAcceleration::??0CRandomAcceleration@NParticleEngine@@QAE@AAK@Z
+  00b4b6c0 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+  00bb6a30 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bbbf70 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00dfa0b0 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::??0CQ_TraderConflictGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00b4b720 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z
+addr       parity           behav  name
+00b0f3a0   WARN STANDIN_LEAF ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CRandomAcceleration::`scalar_deleting_destructor'; names another function)
+00b0f3a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bb1db0   RELOCATION_MATCH PASS   CParticleSimulationRenderData
+00bb6cc0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z (catalog CEnginePrimitiveManagerWeatherMask::`scalar_deleting_destructor'; names another function)
+00bb6cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DParticleGroup (engine/CEngineInternalPrimitive2DParticleGroup.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer2D (engine/CEnginePrimitiveRenderer2D.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DParticleGroup (engine/CEnginePrimitiveManager2DParticleGroup.h)
+00be0cd0   RELOCATION_MATCH PASS   Render2DPrimitive
+00e00610   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00e00610   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+00e00610   RELOCATION_MATCH PASS   Alloc
+00bbd480   WARN STANDIN_LEAF ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z (catalog CEngineSubPrimitiveParticleGroup::`scalar_deleting_destructor'; names another function)
+00bbd480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  00b0f3a0 RELOCATION_MATCH NParticleEngine::CRandomAcceleration::??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
+  00bb1db0 RELOCATION_MATCH CParticleSimulationRenderData::??0CParticleSimulationRenderData@@QAE@XZ
+  00bb6cc0 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+  00be0cd0 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+  00e00610 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::?Alloc@CQ_TraderConflictGoodScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00bbd480 RELOCATION_MATCH CEngineSubPrimitiveParticleGroup::??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z

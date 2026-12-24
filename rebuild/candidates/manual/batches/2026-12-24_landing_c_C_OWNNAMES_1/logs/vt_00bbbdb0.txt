@@ -1,0 +1,5 @@
+00bbbdb0.obj ??_7CEngineSubPrimitiveBase@@6B@ retail 012a3e7c slots 1 OK notes 0
+  0 OK 00b9c110 ??_ECEngineSubPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00bbbdb0.obj ??_7CEngineSubPrimitiveParticleGroup@@6B@ retail 012a5bb0 slots 1 OK notes 0
+  0 OK 00bbd480 ??_ECEngineSubPrimitiveParticleGroup@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

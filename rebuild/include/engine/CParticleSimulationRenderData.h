@@ -22,12 +22,17 @@ public:
     virtual ~CParticleSimulationRenderData();
 #else
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_CTOR
+public:
+    // Opt-in (C_OWNNAMES_1, row 0x00BB1DB0; off by default): declaration only, ??0CParticleSimulationRenderData@@QAE@XZ (FableWin.pdb, one PDB).
+    CParticleSimulationRenderData();                                      // 0x00BB1DB0
+#endif
 public:
     virtual bool IsBusy() const;                                          // slot 1 0x00BB1DD0 ?IsBusy@CParticleSimulationRenderData@@UBE_NXZ
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CParticleSimulationRenderData) == 0x4);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CParticleSimulationRenderData) == 0x4);
 #else
 #pragma pack(push, 1)
 class CParticleSimulationRenderData {

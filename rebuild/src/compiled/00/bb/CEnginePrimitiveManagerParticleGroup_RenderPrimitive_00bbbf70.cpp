@@ -3,7 +3,7 @@
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBBF70, length 307 bytes (`ret 0Ch`, virtual).
 // Callees: CEngineSubPrimitiveBase::operator new @ 0x00BEB540 (`__fastcall`, size 0x18), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0,
-// CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase&) @ 0x00BBBDB0 (second
+// CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase*) @ 0x00BBBDB0 (second
 // construction out of line), CEngineSubPrimitiveRenderer::AddSubPrimitive @ 0x00B84720 (renderer @ 0x01436E74); camera @ 0x01436EA0
 // (WorldPosition +0x54), displacement-pass flag byte +0xef of the engine settings @ 0x01436E38.
 // Layout: the 2D twin Render2DPrimitive 0x00BE0CD0 (parked) and the landed Decal RenderPrimitive 0x00BBA340; the group's WorldPos
@@ -16,27 +16,14 @@
 #include "engine/C3DVector.h"
 #include <math.h>
 enum ESubPrimitiveType { };                       // the renderer's sort-list index (values unused here)
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
-class CEngineInternalPrimitiveBase;
-class CEnginePrimitiveManager;
-class __declspec(novtable) CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
-public:
-    unsigned long                 RenderFlags;      // +0x04
-    unsigned char                 Alpha;            // +0x08
-    CEngineInternalPrimitiveBase* Parent;           // +0x0c
-    CEngineSubPrimitiveBase*      NextSubPrimitive; // +0x10
-    CEnginePrimitiveManager*      Manager;          // +0x14
-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
-    static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
-};
+// The base class comes from the shared header, with its generated destructor: retail's slot 0 of the class table 0x012A5BB0, 0x00BBD480, calls ~CBaseClassNonCopyable 0x0099A300
+// itself and frees through CEngineSubPrimitiveBase::operator delete 0x00BEB550.
+#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_SETTERS_ALPHAFLOAT
+#include "engine/CEngineSubPrimitiveBase.h"
 class CEngineSubPrimitiveParticleGroup : public CEngineSubPrimitiveBase {   // vtable 0x012A5BB0
 public:
-    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
-    virtual ~CEngineSubPrimitiveParticleGroup();
+    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
 };
 
 class CEngineCamera { public:
@@ -87,9 +74,9 @@ ERendered CEnginePrimitiveManagerParticleGroup::RenderPrimitive(CEngineInternalP
     if (!Enable)
         return RENDERED_NOTHING;
     CEngineInternalPrimitiveParticleGroup& group = (CEngineInternalPrimitiveParticleGroup&)primitive;
-    CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(primitive);
-    subPrimitive->RenderFlags = 0;
-    subPrimitive->Alpha = 0xff;
+    CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(&primitive);
+    subPrimitive->SetRenderFlags(0);
+    subPrimitive->SetAlpha(0xff);
     C3DVector position = group.WorldPos;
     C3DVector delta(position.X - NEngineInternal::GPCamera->WorldPosition.X, position.Y - NEngineInternal::GPCamera->WorldPosition.Y,
                     position.Z - NEngineInternal::GPCamera->WorldPosition.Z);
@@ -97,9 +84,9 @@ ERendered CEnginePrimitiveManagerParticleGroup::RenderPrimitive(CEngineInternalP
     if (group.ScreenDisplacement) {
         if (NEngineInternal::GPScreenEffectDisplacementRenderer->GetEnable3DDisplacement()) {
             NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, distance, (CEnginePrimitiveManager*)this);
-            CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
-            displacement->RenderFlags = 0;
-            displacement->Alpha = 0xff;
+            CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(&primitive);
+            displacement->SetRenderFlags(0);
+            displacement->SetAlpha(0xff);
             NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, distance, (CEnginePrimitiveManager*)this);
         }
     } else {

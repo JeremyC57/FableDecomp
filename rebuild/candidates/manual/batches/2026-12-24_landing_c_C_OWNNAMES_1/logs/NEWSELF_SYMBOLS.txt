@@ -1,0 +1,10 @@
+??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z
+??_GCParticleSimulationRenderData@@UAEPAXI@Z
+??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
+?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ

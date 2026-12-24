@@ -1,0 +1,4 @@
+stand-in 00b4ac10 -> 004012bc _atexit | home self _atexit_impl
+stand-in 00df0b70 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00df0b70 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+CALLTARGETS C_OWNNAMES_1: 176 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

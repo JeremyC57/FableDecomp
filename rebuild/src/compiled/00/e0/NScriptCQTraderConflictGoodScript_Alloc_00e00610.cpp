@@ -11,6 +11,7 @@ typedef unsigned long RetailUID;
 #else
 typedef unsigned __int64 RetailUID;
 #endif
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
 class CCPPointerInfo;
@@ -37,7 +38,7 @@ class CGameScriptInterfaceBase;class CScriptDataBase;
 // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
 //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
 #include "engine/CTimer.h"
-namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
+namespace NScript{class CQ_TraderConflictGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData>{public:std::vector<CScriptThing> AllCreatures;long TradersFollowing,TradersReachedTeleporter,BanditSecurityLinesSaid;bool FirstRegionDead,EnteredNewRegion,IntroDone,OutroStart,OutroDone,OpenedCage,CommentedOnBanditCostume,MissionSucceeded;CQ_TraderConflictGoodScript(CScriptDataBase* data,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(data,game){}virtual void RegisterMain();virtual void Main();virtual void Init();static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};
 CScriptBase* __fastcall CQ_TraderConflictGoodScript::Alloc(CScriptDataBase* data,CGameScriptInterfaceBase& game){return new CQ_TraderConflictGoodScript(data,game);}
 }
 #ifdef _MSC_VER

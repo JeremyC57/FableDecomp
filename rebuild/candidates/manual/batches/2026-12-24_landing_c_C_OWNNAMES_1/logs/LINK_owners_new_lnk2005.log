@@ -1,0 +1,1 @@
+00e00610.obj : error LNK2005: "public: __thiscall NScript::CQ_TraderConflictGoodScript::CQ_TraderConflictGoodScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_TraderConflictGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00dfa0b0.obj

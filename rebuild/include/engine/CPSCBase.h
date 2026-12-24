@@ -17,6 +17,10 @@ template<class K,class V>class CParticleUpdateParameters;
 // parent vtable012A002C and DatabaseSerialise bit-field offsets independently agree.
 template<class K,class V>class CParticleUpdateParamCallback:public CBaseClassNonCopyable {
 public:
+#ifdef FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_CTOR
+ // Opt-in (row 0x00AF2330): the constructor as a declaration; FableWin.pdb ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ. No layout change.
+ CParticleUpdateParamCallback();
+#endif
  virtual bool GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long);
 #ifndef FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
  virtual ~CParticleUpdateParamCallback();

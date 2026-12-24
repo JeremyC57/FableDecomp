@@ -1,0 +1,153 @@
+[step 0] 10:30:04 +1s
+[step 0b] 10:30:21 +18s
+[step 0e] 10:30:27 +24s
+header snapshot: 18 staged sources / tests (0 new); HDR_AS_HEAD 15 rows
+[step 1] 10:30:28 +25s
+include_gate: 18 changed path(s), 7 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 43 file(s)
+placeholder_gate: 23 staged files, 0 new placeholder identifiers
+[step 1e] 10:30:33 +30s
+header policy: 18 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 10:30:33 +30s
+catalog edits 3
+oracle edits 2
+rows: 0; owners: 19
+[step 2] 10:30:34 +31s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 10:30:35 +32s
+strict headers: 19 rows, 15 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 19 owners, 0 the regrade refuses
+[step 3] 10:30:37 +34s
+table lines 17 to apply; 0 adds already in the table
+{'delete': 6, 'add': 11} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 1 replaced (in-place rows) 8
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
+respelt selves 9; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 10:30:38 +35s
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13817 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 441 landed candidate objects
+orphan check: preprocessor cache 312 hits, 148 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 441 hits (19 of them thin rows read from their unit), 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CParticleUpdateParamCallback@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParticleUpdateParamCallback@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CRandomAcceleration@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 10:30:50 +47s
+# residual binders: 0
+[step 4] 10:30:55 +52s
+regrade 23 / 23 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 10:31:10 +67s
+CALLTARGETS C_OWNNAMES_1: 176 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 10:31:11 +68s
+ROWDATA C_OWNNAMES_1: 19 rows read, 30 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 10:31:11 +68s
+header includers to check 258 via 22 headers
+header equivalence: 258 includers, 5 differ (kit rows only: yes)
+[step 4w] 10:31:16 +73s
+datum witnesses: none
+[step 4p] 10:31:17 +74s
+einit proc anchors: none; einit thunks: none
+[step 5] 10:31:17 +74s
+00af2330 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00af2360 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00b0a210 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00b0f3a0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 1)
+00b4ac10 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@0@Z
+00b4ac10 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@00@Z
+00b4ac10 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@@QAE@XZ
+00b4ac10 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QAE@XZ
+00b4ac10 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXXZ
+00b4ac10 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+00b4b6c0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 1)
+00b4b720 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@0@Z
+00b4b720 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@00@Z
+00b4b720 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@@QAE@XZ
+00b4b720 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QAE@XZ
+00b4b720 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXXZ
+00b4b720 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+00bb1db0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bb1df0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bb6a30 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00bb6cc0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00bbbdb0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00bbbf70 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00bbd480 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00be0cd0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00df0b70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dfa0b0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e00610 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e00660 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 74 NOADDR 220 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 3; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 47 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 10:31:43 +100s
+vtgate2: 19 objects with a vftable, 19 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 10:32:01 +118s
+new-self definers (N4_TOOLS3): 3 landed objects outside the kit define 3 of the 10 new selves (orphan cache census)
+strong-definition pre-check: 19 row objects, 48 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 10 new selves (0 homes define no copy, 0 anonymous-namespace), 180 candidate objects read (8 landed compiled, 0 not compilable), 12 define the self: 12 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 10:32:42 +159s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 10:32:42 +159s
+rename equality 00df0b70: OBJEQ_RENAME PASS (1 map lines, 55 sections, 108 symbols)
+[step 7d] 10:32:43 +160s
+SELECTION_CHANGE 00af2330 NODUPLICATES -> ANY NOT STATED (template) ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+SELECTION_CHANGE 00af2360 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00b0f3a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00b4b6c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bb1df0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCParticleSimulationRenderData@@UAEPAXI@Z
+SELECTION_CHANGE 00bb6cc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+SELECTION_CHANGE 00bbbdb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+SELECTION_CHANGE 00bbd480 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00e00660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE summary: 19 rows measured, 10 unchanged, 9 changed, 0 not measured
+HOME_CHANGE 00bbbdb0 NODUPLICATES -> ANY, as measured (EXTRA_RULES.md, 2026-12-23 "every change of a row's COMDAT selection is reported": inline in Fable.exe, where 0x00BBBF70 and 0x00BE0CD0 have the constructor expanded at their first new (the calls of 0x0099A2F0 at 0x00BBBFA2 and 0x00BE0D11) and call 0x00BBBDB0 at their second (0x00BBC048, 0x00BE0D8A))
+leaf equality 00af2330: LEAFEQ PASS (18 bytes, 2 relocations, map 2 lines)
+leaf equality 00af2360: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00b0a210: LEAFEQ PASS (235 bytes, 8 relocations, map 1 lines)
+leaf equality 00b0f3a0: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 00b4ac10: LEAFEQ PASS (826 bytes, 51 relocations, map 1 lines)
+leaf equality 00b4b6c0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00b4b720: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00bb1db0: LEAFEQ PASS (18 bytes, 2 relocations, map 1 lines)
+leaf equality 00bb1df0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00bb6a30: LEAFEQ PASS (25 bytes, 2 relocations, map 1 lines)
+leaf equality 00bb6cc0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00bbbdb0: LEAFEQ PASS (34 bytes, 2 relocations, map 1 lines)
+leaf equality 00bbbf70: LEAFEQ PASS (309 bytes, 11 relocations, map 2 lines)
+leaf equality 00bbd480: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 00be0cd0: LEAFEQ PASS (258 bytes, 15 relocations, map 2 lines)
+leaf equality 00dfa0b0: LEAFEQ PASS (45 bytes, 2 relocations, map 1 lines)
+leaf equality 00e00610: LEAFEQ PASS (75 bytes, 3 relocations, map 1 lines)
+leaf equality 00e00660: LEAFEQ PASS (40 bytes, 3 relocations, map 3 lines)
+[step 7b] 10:32:50 +167s
+owner link: 19 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=4; LNK2005 symbols or definers gained 0
+[step 8] 10:32:51 +168s
+moves 13 expected 13
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 10:33:06 +183s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 10:33:06 +183s
+[step end] 10:33:06 +183s
+steps (s): 0=17 0b=6 0e=1 1=5 1e=0 1b=1 2=1 2b=2 3=1 3d=12 3b=5 4=15 4c=1 4d=0 4b=5 4w=1 4p=0 5=26 6=18 6b=41 7=0 7c=1 7d=7 7b=1 8=15 9=0 10=0 total=183
+KIT_C_OWNNAMES_1_GATES_PASS

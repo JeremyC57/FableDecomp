@@ -1,0 +1,10 @@
+SELECTION_CHANGE 00af2330 NODUPLICATES -> ANY NOT STATED (template) ??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+SELECTION_CHANGE 00af2360 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00b0f3a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE 00b4b6c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bb1df0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCParticleSimulationRenderData@@UAEPAXI@Z
+SELECTION_CHANGE 00bb6cc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+SELECTION_CHANGE 00bbbdb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+SELECTION_CHANGE 00bbd480 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00e00660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+SELECTION_CHANGE summary: 19 rows measured, 10 unchanged, 9 changed, 0 not measured

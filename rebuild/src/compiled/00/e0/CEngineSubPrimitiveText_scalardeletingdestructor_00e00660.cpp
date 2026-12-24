@@ -1,12 +1,6 @@
-#pragma optimize("t", on)
-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-extern void __fastcall AutoTinyMemberDestructor_008ac970(void* member);
-extern void __fastcall AutoTinyCompositeDestructor_00cbd510(void* self);
-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
-{
-    AutoTinyMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 72);
-    AutoTinyCompositeDestructor_00cbd510(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// NScript::CQ_TraderConflictGoodScript::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+// Leaf: ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00E00660, 40 bytes. Callees: ~vector<CScriptThing> 0x008AC970, ~CScriptBase 0x00CBD510, operator delete 0x00BFE9BC.
+// Identity: slot 0 of the class table 0x012DEAC8 in Fable.exe, whose type descriptor names this class; the name is in Ego_d.pdb.
+// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor 0x00DFA0B0 emits it.
+#include "../src/compiled/00/df/NScriptCQTraderConflictGoodScript_CQTraderConflictGoodScript_00dfa0b0.cpp"

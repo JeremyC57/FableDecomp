@@ -3373,7 +3373,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380	00af1670
 ?SetMaximumMemory@CResourceList@@QAEXK@Z	009fc520	00af1670
 ??_7CEmitterData@CParticleEmitterInfo@NParticleEngine@@6B@	0129f354	00af19a0
-??_7CParticleUpdateParamCallback@@6B@	0129f3e4	00af2330
 ??_7CPSCBase@NParticleEngine@@6B@	0129f3f4	00af2620
 ?PushBack@SNamedEntryPairVector@@QAEXABUSNamedEntryPair@@@Z	00af39c0	00af2910
 ?RegisterPSCs@CPSCManager@NParticleEngine@@IAEXXZ	00af8170	00af2970
@@ -11472,7 +11471,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetString@CParsedItem@@QBEABVCCharString@@XZ	009b9880	00998250
 ?CompileDefinition@CDefinitionManager@@IAEXAAVCStringParser@@ABVCCharString@@1@Z	009ae7c0	009af1e0
 ??_7CStringAndCageBase@NCameraModes@@6B@	0125c37c	0069de00
-?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00e00660
 ?DestructMember_00a94c70@@YIXPAX@Z	00a94c70	00ac3960
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009d4e90
 ??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080
@@ -25708,7 +25706,6 @@ _wcscpy	00bfed76	00999850
 ?SortList@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@_N@Z	00b84990	00b849f0
 ?g_skipStencilState_0143b8cc@@3EA	0143b8cc	00b871b0
 ?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAXABVCMatrix3x4@@@Z	00b903d0	00b90700
-??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	00bbbdb0	00bbbf70
 ??_7CEngineSubPrimitiveParticleGroup@@6B@	012a5bb0	00bbbf70
 ?RenderOcclusionBox@CEngineOcclusionManager@@QAEKABVCMatrix3x4@@@Z	00b8d420	00bf7100
 ?ChangeScene@CGraphicDataBank@@QAEXXZ	009fd0c0	00b239c0
@@ -38888,7 +38885,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?AssignBase@BaseDef@@QAEPAU1@PBU1@@Z	00431f90	006313a0
 ?AttachOpinionSource@COpinionReactionManager@@QBE_NAAVCThing@@JPAPAVCTCOpinionSource@@@Z	00700820	00666310
 ?AttackStuff@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe3c0	00dbde40
-?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z	008ac970	00e00660
 ?BaseReadDone_007a3910@@YIXPAUCActiveFile@@@Z	007a3910	007a3c80
 ?BeginFlush@CBaseInputPin@@UAGJXZ	00ca8e10	00ca5030
 ?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z	009d6100	009c8340
@@ -39425,9 +39421,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FinishAction@Base@@UAEXXZ	00694430	008ed830
 ?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z	008f06f0	008f1d40
 ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670
-?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ	00beb550	00bbd480
 ?FreeSelf@CMemoryAllocatorVariableSize@@QAEXXZ	00a66750	00a65c60
-?FreeSelf@CRandomAcceleration@@QAEXXZ	00af8620	00b0f3a0
 ?FreeSelf@CThingAICreature@@QAEXXZ	004c73b0	008359c0
 ?FreeSelf@CThingDeadCreature@@QAEXXZ	004c73b0	00836680
 ?FreeSelf@CThingMarker@@QAEXXZ	004c73b0	00529c30
@@ -47296,3 +47290,14 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z	00935a40	00935a40
 ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z	00936860	00936860
 ?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z	00f25f00	00f25f00
+??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ	00af2330	00af2330
+??_7?$CParticleUpdateParamCallback@KK@NParticleEngine@@6B@	0129f3e4	00af2330
+??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z	00af2360	00af2360
+??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z	00b0f3a0	00b0f3a0
+??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z	00af8620	00b0f3a0
+??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z	00b4b6c0	00b4b6c0
+??_GCParticleSimulationRenderData@@UAEPAXI@Z	00bb1df0	00bb1df0
+??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z	00bb6cc0	00bb6cc0
+??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	00bbbdb0	00bbbf70
+??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z	00bbd480	00bbd480
+??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z	00e00660	00e00660

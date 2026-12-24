@@ -1,0 +1,6 @@
+# leaf ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveRenderUtil@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveManager@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveManagerParticleGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CEnginePrimitiveManager2DParticleGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+NOADDR	NOADDR	-	-	strong	43	-	n	n	?MakeManager@?A0x6c64f7d6@@YAPAVCEnginePrimitiveManager2DParticleGroup@@AAV?$CArray@PAVCEngineScene@@@@@Z

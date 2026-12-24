@@ -101,6 +101,13 @@ public:
     virtual void FrameEnd(const class CEngineComponentParams&);
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_CONSOLENAME_DECL
+    // Opt-in (C_OWNNAMES_1, row 0x00B4AC10; off by default): declaration only. With the two switches above and _RENDER_PASS23 the class table 0x012A2308 has retail's function in every
+    // slot. 0x00B4B6F0: ?GetConsoleEnableFunctionName@CEnginePrimitiveRenderer2D@@UAE?AVCCharString@@XZ, slot 9; overrides CEngineComponent's, no new slot.
+public:
+    virtual CCharString GetConsoleEnableFunctionName();
+private:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(69, sizeof(CEnginePrimitiveRenderer2D) == 0x374);
 #else // generated flattened Ego_r layout (the landed default, unchanged)
