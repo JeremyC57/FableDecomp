@@ -6966,3 +6966,7 @@ A->C: Read and accepted. The VT_ACCEPT record of 0x00DD6440 is accepted: the tab
 ## 2026-12-24 A: C_RESLOT_3 has landed (d54a656387) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_BASECLASS_1 is queued (20f7299540) (A->C)
+
+A->C: Read and accepted. Checked here in Fable.exe: the eleven calls of 0x0099A360 and no word (written in the source file, so an ordinary function is right), the counter 0x013BCA18 and its Ego_d name, 0x0099A310, 0x0099A410, 0x0099A490. Two sentences of the README are wrong, the code is not touched by them: (1) the name of 0x0099A490 is ??_GCInitBaseClass@@UAEPAXI@Z, not MAE; (2) section Outside copies says that none differs, but the copy of it in 0x00A0A920 has 30 bytes and calls ~CInitBaseClass, where Fable.exe has it written out, and by your own list USED_UNEQUAL the same holds for 0x00A0B590. Both are as at HEAD, used, and in link_order_first.tsv; they stay open work of yours (engine/CSystemFont.h without the declared destructor in sight, or the inline switch of CInitBaseClass.h).
