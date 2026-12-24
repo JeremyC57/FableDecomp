@@ -1,0 +1,15 @@
+00b33ae0.obj ??_7CEnginePrimitiveOcclusionGroupManager@@6B@ retail 012a1308 slots 13 OK notes 0
+  0 OK 00b38870 ??_ECEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z ??_G bytes EQ (30)
+00b33ae0.obj ??_7CEnginePrimitiveRenderer@@6BCEngineComponent@@@ retail 012a1348 slots 13 OK notes 0
+  BOUND 012a1348 from the landed bindings; stored by the instruction at 00b33543, 00b33b77
+  BASE CEngineComponent@@ at offset 616 by the type descriptor
+  0 OK 00b38cc0 ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z ??_G by name
+00b33ae0.obj ??_7CEnginePrimitiveRenderer@@6BCEnginePrimitiveRendererSharedData@@@ retail 012a1380 slots 1 OK notes 0
+  BOUND 012a1380 from the landed bindings; stored by the instruction at 00b3353d, 00b33b7d
+  BASE CEnginePrimitiveRendererSharedData@@ at offset 0 by the type descriptor
+  0 OK 00b38d10 ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z ??_G by name
+00b33ae0.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 OK notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+00b33ae0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

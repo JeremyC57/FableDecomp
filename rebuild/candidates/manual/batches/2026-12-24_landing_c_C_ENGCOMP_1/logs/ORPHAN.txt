@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13775 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 33985 landed candidate objects
+orphan check: preprocessor cache 34946 hits, 99 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33948 hits (1060 of them thin rows read from their unit), 37 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionGroupManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00b38d10@CMulti_00b38d10@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager_Methods@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4ELayer@@AAVCEngineSubPrimitiveChain@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared

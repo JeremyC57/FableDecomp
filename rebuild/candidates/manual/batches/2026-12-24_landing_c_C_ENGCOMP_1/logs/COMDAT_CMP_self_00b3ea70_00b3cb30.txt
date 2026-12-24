@@ -1,0 +1,11 @@
+selection	2	2	same
+size	232	232	same
+value	0	0	same
+bytes	4472408ab80aa2ac3152242beed7c7eba94eeba5	4472408ab80aa2ac3152242beed7c7eba94eeba5	same
+relocs	5	5	same
+  reloc	+41	type 20	_malloc
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+a0	type 20	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+  reloc	+bc	type 20	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+ca	type 20	_free
+IDENTICAL

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00b33b50.obj : error LNK2005: "private: void __thiscall CEnginePrimitiveRenderer::AddPrimitiveManager(class CCountedPointer<class CEnginePrimitiveManager> const &)" (?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z) already defined in 00b33ae0.obj
+00b38d10.obj : error LNK2005: "private: void __thiscall CEnginePrimitiveRenderer::AddPrimitiveManager(class CCountedPointer<class CEnginePrimitiveManager> const &)" (?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z) already defined in 00b33ae0.obj
+00b38d10.obj : error LNK2005: "public: __thiscall CEnginePrimitiveRenderer::CEnginePrimitiveRenderer(void)" (??0CEnginePrimitiveRenderer@@QAE@XZ) already defined in 00b33b50.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ENGCOMP_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

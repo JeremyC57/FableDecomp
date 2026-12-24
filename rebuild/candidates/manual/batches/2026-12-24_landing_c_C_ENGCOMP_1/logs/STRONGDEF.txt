@@ -1,0 +1,11 @@
+SAME	0x00B38CC0 new self (pickany) v 0x00B33520 (pickany): ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B3E340 new self (pickany) v 0x00B3CB30 (pickany): ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false [comdat_cmp IDENTICAL]
+SAME	0x00B3E390 new self (pickany) v 0x00B3CB30 (pickany): ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__ [comdat_cmp IDENTICAL]
+SAME	0x00B3EA70 new self (pickany) v 0x00B3CB30 (pickany): ?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEX [comdat_cmp IDENTICAL]
+SAME	0x00B98B10 selection 1 -> 2 (pickany) v 0x00B9A4A0 (pickany): ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B98B10 selection 1 -> 2 (pickany) v 0x00BA1140 (pickany): ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B98B10 selection 1 -> 2 (pickany) v 0x00BACC50 (pickany): ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00B98B10 selection 1 -> 2 (pickany) v 0x00BD71B0 (pickany): ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z [comdat_cmp IDENTICAL]
+HEAD	00b3cb30 (pickany) v 0x00A5EB70 (strong): ??1CVertexShaderInput@@UAE@XZ
+HEAD	00b3cb30 (pickany) v 0x00A986D0 (strong): ??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ
+HEAD	00b3cb30 (pickany) v 0x00A98640 (strong): ??1CVertexShaderInputStatic@N3DPrimitive@@UAE@XZ

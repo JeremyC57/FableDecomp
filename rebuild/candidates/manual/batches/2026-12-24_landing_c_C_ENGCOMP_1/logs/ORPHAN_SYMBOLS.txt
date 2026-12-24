@@ -1,0 +1,8 @@
+??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z	00b3e340
+??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z	00b3e390
+?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z	00b38590
+?CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionGroupManager@@HI@Z	00b38870
+?Override_00b38d10@CMulti_00b38d10@@UAEXXZ	00b38d10
+?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ	00b38cc0
+?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager_Methods@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4ELayer@@AAVCEngineSubPrimitiveChain@@@Z	00bacc50
+?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@@I_N@Z	00b3ea70

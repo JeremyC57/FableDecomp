@@ -1,0 +1,7 @@
+??1CEngineSubPrimitiveBase@@UAE@XZ
+?GetCurrentOcclusionLayer@CEnginePrimitiveRendererSharedData@@QAE?AW4EEngineOcclusionLayer@@XZ
+?IsNull@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z
+?SetupOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@QAEXW4EEngineOcclusionLayer@@@Z

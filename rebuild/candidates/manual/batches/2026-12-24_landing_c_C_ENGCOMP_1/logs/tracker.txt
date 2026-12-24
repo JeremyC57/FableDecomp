@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00b38870	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+MOVE	00b38cc0	standin	->	agree_pdb	1	??_GCEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+MOVE	00b38d10	split_fixable	->	agree_pdb	1	??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+MOVE	00b3e390	agree_descriptive	->	agree_std	1	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00b3ea70	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00bacc50	rtti_identified	->	agree_pdb	1	?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,5 @@
+??0CEngineSubPrimitiveBase@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+??0CEngineSubPrimitiveBoundingBox@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+??1CEngineSubPrimitiveBase@@UAE@XZ
+?Release@COcclusionPointee@@QAEXXZ
+?SetNew@COcclusionPointer@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z

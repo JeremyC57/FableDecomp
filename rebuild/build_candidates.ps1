@@ -158807,7 +158807,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b38cc0'
-        Module = '_unattributed'
+        Module = 'CEnginePrimitiveRenderer'
         Source = '00/b3/unattributed_Override00b38d10_00b38cc0.cpp'
         TestSource = '00/b3/unattributed_Override00b38d10_00b38cc0_test.cpp'
         PassPattern = '00b38cc0_TEST PASS'

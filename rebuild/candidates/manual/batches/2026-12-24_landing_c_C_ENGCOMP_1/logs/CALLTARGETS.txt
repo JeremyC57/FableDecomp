@@ -1,0 +1,19 @@
+stand-in 00b33ae0 -> 00b8fad0 ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrim | home self ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEn
+stand-in 00b33ae0 -> 00b8fad0 ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrim | home self ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEn
+stand-in 00b33b50 -> 00b99d90 ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEn | home self ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArr
+stand-in 00b38cc0 -> 00b38d10 ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z | home self ??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+stand-in 00b3cb30 -> 00b3b240 ?AllocatePools@CEngineResourceManager@@AAEX_NABVCEngineMemoryInit@@@Z | home self ?AllocatePools@CEngineResourceManager@@QAEX_NABUCEngineResourcePoolSiz
+stand-in 00b3cb30 -> 0098b230 ?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVer | home self ?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayout
+stand-in 00b3cb30 -> 0098b230 ?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVer | home self ?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayout
+stand-in 00b3cb30 -> 0098b230 ?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVer | home self ?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayout
+stand-in 00b3cb30 -> 0098b230 ?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVer | home self ?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayout
+stand-in 00b3cb30 -> 0098b230 ?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVer | home self ?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayout
+stand-in 00b3cb30 -> 00b3b6d0 ?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo | home self ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShader
+stand-in 00b3cb30 -> 00b3b6d0 ?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo | home self ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShader
+stand-in 00b3cb30 -> 00b3b6d0 ?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo | home self ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShader
+stand-in 00b3cb30 -> 00b3b6d0 ?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo | home self ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShader
+stand-in 00b3cb30 -> 00a5e900 ??$__destroy_aux@PAUCStreamInfo@CVertexShaderInput@@@std@@YIXPAUCStrea | home self ?__destroy_aux@std@@YIXPAU?$pair@KVCArrayHolder@@@1@0ABU__false_type@1
+stand-in 00b3cb30 -> 00a5e900 ??$__destroy_aux@PAUCStreamInfo@CVertexShaderInput@@@std@@YIXPAUCStrea | home self ?__destroy_aux@std@@YIXPAU?$pair@KVCArrayHolder@@@1@0ABU__false_type@1
+stand-in 00b3cb30 -> 00a5e900 ??$__destroy_aux@PAUCStreamInfo@CVertexShaderInput@@@std@@YIXPAUCStrea | home self ?__destroy_aux@std@@YIXPAU?$pair@KVCArrayHolder@@@1@0ABU__false_type@1
+stand-in 00b3cb30 -> 00a5e900 ??$__destroy_aux@PAUCStreamInfo@CVertexShaderInput@@@std@@YIXPAUCStrea | home self ?__destroy_aux@std@@YIXPAU?$pair@KVCArrayHolder@@@1@0ABU__false_type@1
+CALLTARGETS C_ENGCOMP_1: 725 references, 0 BAD, 0 BAD VALUE, 18 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

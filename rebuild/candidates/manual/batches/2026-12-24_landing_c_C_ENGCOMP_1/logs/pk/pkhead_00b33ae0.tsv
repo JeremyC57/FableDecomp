@@ -1,0 +1,7 @@
+# leaf ?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCEnginePrimitiveManager@@@@QBEPAVCEnginePrimitiveManager@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCEnginePrimitiveManager@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z

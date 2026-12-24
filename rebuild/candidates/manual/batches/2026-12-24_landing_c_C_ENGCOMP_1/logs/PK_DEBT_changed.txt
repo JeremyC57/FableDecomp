@@ -1,0 +1,11 @@
+00b33b50 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@0@Z
+00b33b50 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@00@Z
+00b33b50 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@@QAE@XZ
+00b33b50 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QAE@XZ
+00b33b50 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXXZ
+00b38d10 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@0@Z
+00b38d10 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@00@Z
+00b38d10 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@@QAE@XZ
+00b38d10 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@QAE@XZ
+00b38d10 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCEnginePrimitiveManager@@@@V?$allocator@V?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@@std@@IAEXXZ
+00b3cb30 no-home debt copy changed: ??$uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YAPAVCTextureManagerPoolInfo@@PAV1@IABV1@@Z

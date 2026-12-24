@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 34097 landed candidate objects
+orphan check: preprocessor cache 35157 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34097 hits (1061 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

@@ -42,6 +42,9 @@ public:
     CEngineSceneGridCell* GetGridCell() const { return GridCell; }
     bool IsRenderedMoreThanOnce() const { return FramesRendered > 1; }
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP_MANAGER_FRIEND // retail opt-in (row 0x00BACC50): the manager counts FramesRendered (+0x60) itself; neither PDB has a setter
+    friend class CEnginePrimitiveOcclusionGroupManager;
+#endif
 private:CEngineSceneGridCell* GridCell;CEngineSceneGrid* Grid;unsigned long GridX,GridY,FramesRendered;};
 #else
 #pragma pack(push, 1)

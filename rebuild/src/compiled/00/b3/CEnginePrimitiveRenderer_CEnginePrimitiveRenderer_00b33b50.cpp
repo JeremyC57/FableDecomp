@@ -7,11 +7,12 @@
 //   temporary's address re-taken with `lea` after its ctor, 0x00B33CD7); each manager `new`ed straight into Reset; one AddPrimitiveManager per
 //   manager (the converting copy temporary, released after the call); AddPrimitiveManager's landed body defined above the row (VC7.1 then keeps
 //   each temporary's Info in edi across the call, 0x00B3411E); GetMeshBank twice (one load, CSE). FITTED: none.
-//   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), g_pEnginePrimitiveTypeInfo
+//   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), NEngineInternal::GPPrimitiveTypeInfo
 //   0x01436E84 and g_pEngineDef_01436e20 0x01436E20 (landed bindings; no PDB name found).
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
+#define FABLE_RETAIL_VT_CENGINEPRIMITIVERENDERER
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SILHOUETTES
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SHADERS
@@ -21,6 +22,10 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CPIXELSHADER
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CINDEXBUFFER
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
@@ -29,6 +34,8 @@
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_CLASS
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_CLASS
 #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS
+#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_IMPLICIT_DTOR
+#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_RTTI_DECLS
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLELINEGROUP_CLASS
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHES_CTOR
@@ -161,9 +168,9 @@ extern CShaderRenderManager* GPShaderRenderManager;                     // 0x014
 extern CDisplayManager* GPDisplayManager;                               // 0x01436E1C
 extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer;             // 0x01436E74
 extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData;   // 0x01436E78
+extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo;                   // 0x01436E84 (landed binding)
 extern CEngineResourceManager* GPResourceManager;                       // 0x01436E98
 }
-extern CEnginePrimitiveTypeInfo* g_pEnginePrimitiveTypeInfo;           // 0x01436E84 (landed binding)
 extern const CEngineDef* g_pEngineDef_01436e20;                         // 0x01436E20 (no PDB name found; landed binding)
 
 // Same-TU callee defined above the row (retail 0x00B33AE0, the landed body's text on the shared headers): VC7.1 sees it does not
@@ -171,7 +178,7 @@ extern const CEngineDef* g_pEngineDef_01436e20;                         // 0x014
 void CEnginePrimitiveRenderer::AddPrimitiveManager(const CCountedPointer<CEnginePrimitiveManager>& manager)
 {
     PrimitiveManagers.push_back(manager);
-    g_pEnginePrimitiveTypeInfo->RegisterPrimitiveManager(manager.Get());
+    NEngineInternal::GPPrimitiveTypeInfo->RegisterPrimitiveManager(manager.Get());
 }
 
 CEnginePrimitiveRenderer::CEnginePrimitiveRenderer()
