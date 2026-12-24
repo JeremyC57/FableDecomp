@@ -1,0 +1,146 @@
+row	name_now	pdb_name_or_descriptive	callers	open_kit
+00412aa0	?resize@?$vector@VCActionInputControl@@@std@@QAEXI@Z	?resize@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXI@Z (egor 0040efc0, fablewin 0189e060)	-	CB2:C_R3PLAIN_1
+0042d201	??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z	descriptive	0041df10 0041e10d 0041e16e	CB4:C_R2PLAIN_2
+0042d45d	??A?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z	descriptive	00428494	-
+0043318d	??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@@std@@@Z	descriptive	004330f0	CB2:C_R3PLAIN_1
+0043fe40	?clear@?$_List_base@VCWideString@@@std@@QAEXXZ	descriptive	0043a570 00440650 00440d40	-
+004413c0	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	descriptive	00442350 005ed940	-
+00442350	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	descriptive	00443f90	CB3:C_LEFTOVER_1
+00463732	??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z	descriptive	00463334	-
+00464ced	??$GFSerialiseVectorBinaryOut@M@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@M@std@@@Z	descriptive	00464cbf 00569fe0	-
+00465852	??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCDefString@@@std@@@Z	descriptive	004657f2 004e9642 00675e20 00f333b0	-
+00467090	??$GFSerialiseVectorBinaryOut@VCBrainBehaviour@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCBrainBehaviour@@@std@@@Z	descriptive	00467062	CB4:C_SIG_2
+0046712b	??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainBehaviour@@@std@@@Z	descriptive	00467062	CB4:C_SIG_2
+00468f15	??$GFSerialiseVectorBinaryIn@VCRGBColour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCRGBColour@@@std@@@Z	descriptive	00468eb4	-
+00469309	??$GFSerialiseMapBinaryOut@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@@Z	descriptive	004692d4	-
+00469fc8	?_M_insert_overflow@?$vector@VCEntry@CTextureReplacementDef@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@ABV34@ABU__false_type@2@I_N@Z	descriptive	00469e74	CB2:C_R4NAMES_03
+0046ad59	?_M_fill_insert@?$vector@VCSoundBankEntry@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z	descriptive	0046acce	-
+0046aecc	?_M_insert_overflow@?$vector@VCSoundBankEntry@@@std@@QAEXPAVCSoundBankEntry@@ABV3@ABU__false_type@2@I_N@Z	descriptive	0046ad59	-
+0046b30c	?_M_insert_overflow@?$vector@VCAtmosBankEntry@@@std@@QAEXPAVCAtmosBankEntry@@ABV3@ABU__false_type@2@I_N@Z	descriptive	0046b1b8	-
+0046c022	?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXPAVCReverbEnvironmentEntry@@IABV3@@Z	descriptive	0046bf98	-
+0046c31c	??$GFSerialiseVectorBinaryIn@VCObjectFamilyEntry@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCObjectFamilyEntry@@@std@@@Z	descriptive	0046c2a4	-
+0046c5f8	?_M_insert_overflow@?$vector@VCObjectFamilyEntry@@@std@@QAEXPAVCObjectFamilyEntry@@ABV3@ABU__false_type@2@I_N@Z	descriptive	0046c4a4	-
+00472841	??$GFSerialiseMapBinaryOut@VCCharString@@JU?$less@J@std@@@@YIXAAVCDataOutputStream@@ABV?$map@JVCCharString@@U?$less@J@std@@@std@@@Z	descriptive	0047280c	-
+00477169	?_M_insert_overflow@?$vector@VCEnvironmentThemeDef@@@std@@QAEXPAVCEnvironmentThemeDef@@ABV3@ABU__false_type@2@I_N@Z	descriptive	00476ff7	-
+0047c030	?_M_insert_overflow@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAEXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	descriptive	0047a8e0 0047c420	-
+0047c350	??_G?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEPAXI@Z	??_G?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@QAEPAXI@Z (fablewin 01a55f70)	-	-
+0047c420	?push_back@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@@std@@QAEXABVCQuestObjectiveDesc@CHeroLogBook@@@Z	?push_back@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEXABVCQuestObjectiveDesc@CHeroLogBook@@@Z (egor 00488c90, fablewin 01a4e820)	-	-
+004c43b0	?erase@?$_Rb_tree@JU?$pair@$$CBJV?$CIVCountedPointer@VCCountedObject@@@@@std@@@std@@QAEXU_Rb_tree_iterator@2@@Z	descriptive	-	-
+004c4c70	?erase@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@std@@QAEXU_Rb_tree_iterator@2@@Z	descriptive	004bfe20	-
+004e910f	??$GFSerialiseMapBinaryOut@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z	descriptive	004e90da	-
+004e9ad3	??4?$vector@VCShopItemDef@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEAAV01@ABV01@@Z (egor 00505824, fablewin 01bc4452)	004e9813	-
+004e9c63	?_M_allocate_and_copy@?$vector@VCShopItemDef@@@std@@QAEPAVCShopItemDef@@IPBV3@0@Z	descriptive	004e9ad3	-
+004ea40b	?erase@?$vector@UCEngineGraphic@std@@@std@@QAEPAUCEngineGraphic@2@PAU32@0@Z	descriptive	004ea3c3	CB2:C_R4NAMES_08
+004eacbb	?_M_allocate_and_copy@?$vector@VCPrizeScoreDef@@@std@@QAEPAVCPrizeScoreDef@@IPBV3@0@Z	descriptive	004eaad0	-
+004eafe8	?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@IPBV3@0@Z	descriptive	004eae1e	-
+004eb1a8	??$GFSerialiseVectorBinaryOut@VCExplosionRing@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCExplosionRing@@@std@@@Z	descriptive	004eb17a	-
+004eb219	??$GFSerialiseVectorBinaryIn@VCExplosionRing@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCExplosionRing@@@std@@@Z	descriptive	004eb17a	-
+004ebca9	??4?$vector@VCCardPositionsDef@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEAAV01@ABV01@@Z (egor 0050a1a6, fablewin 01bc5796)	004ebc16	-
+004ebe1a	??0?$vector@VC2DVector@@@std@@QAE@ABU01@@Z	descriptive	004ebdf1 004f9df8	-
+004ebedb	?_M_allocate_and_copy@?$vector@VCCardPositionsDef@@@std@@QAEPAVCCardPositionsDef@@IPBV3@0@Z	descriptive	004ebca9	-
+004ebf32	??4?$vector@VCCardDef@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEAAV01@ABV01@@Z (egor 0050a2ab, fablewin 01bc59dd)	004ebc16	-
+004ec10f	?_M_allocate_and_copy@?$vector@VCCardDef@@@std@@QAEPAVCCardDef@@IPBV3@0@Z	descriptive	004ebf32	-
+004ec4b0	??0?$vector@VCDefString@@@std@@QAE@ABU01@@Z	descriptive	004ec46d	-
+004ec85a	??$GFSerialiseMapBinaryOut@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z	descriptive	004ec825	-
+004ed353	?_M_insert_overflow@?$vector@VCShopItemDef@@@std@@QAEXPAVCShopItemDef@@ABV3@ABU__false_type@2@I_N@Z	descriptive	004ed161	-
+004f963d	?_M_clear@?$vector@VCAttackHistoryCombo@@@std@@QAEXXZ	descriptive	004f932c 006dca50	CB2:C_R4NAMES_08
+004f9fa3	?_M_insert_overflow@?$vector@VCCardPositionsDef@@@std@@QAEXPAVCCardPositionsDef@@ABV3@ABU__false_type@2@I_N@Z	descriptive	004f9df8	-
+004fa434	?_M_insert_overflow@?$vector@VCCardDef@@@std@@QAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z	descriptive	004fa277	CB4:C_R2PLAIN_5
+004fe630	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	descriptive	00500230	-
+00515020	??$_M_allocate_and_copy@PAVCMapInfo@@@?$vector@VCMapInfo@@@std@@QAEPAVCMapInfo@@IPAV2@0@Z	descriptive	00519800	-
+005179c0	??0?$vector@VCRGBColour@@@std@@QAE@I@Z	??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@I@Z (fablewin 01cb1250)	004ff570	-
+00519800	?reserve@?$vector@VCMapInfo@@@std@@QAEXI@Z	?reserve@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z (egor 004e7070, fablewin 01cabff0)	0051b560	-
+0051bec0	??0?$vector@VCRegion@@@std@@QAE@I@Z	??0?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@I@Z (fablewin 01ca1e30)	-	-
+0051c110	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	descriptive	0051c800	-
+0051f980	?SetSuspendAllAI@CThingManager@@SIXAAV1@ABV?$vector@VCGenericVar@@@std@@@Z	descriptive	-	-
+0051fa00	?SetAllBossesToBossPhase@CThingManager@@SIXAAV1@ABV?$vector@VCGenericVar@@@std@@@Z	descriptive	-	-
+005355c0	?insert@?$list@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@U2@ABV?$CCountedPointer@VCSpawnedFuncBase@@@@@Z	descriptive	00540d70 00540da0	-
+00569b30	??$GFSerialiseVectorBinaryIn@UCQuestActivityRecord@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@UCQuestActivityRecord@@@std@@@Z	descriptive	00569f20	-
+0057f109	??$GFSerialiseVectorBinaryOut@VCHeroMarriageInfo@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCHeroMarriageInfo@@@std@@@Z	descriptive	0058165d	-
+005806df	?reserve@?$vector@VCHeroMarriageInfo@@@std@@QAEXI@Z	?reserve@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z (egor 005738ac, fablewin 01e7101e)	0057e2f1	CB4:C_R2PLAIN_3
+0058123a	??$__copy_aux@U?$_List_iterator@VCHeroMarriageInfo@@@std@@V?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@@std@@@0@U?$_List_iterator@VCHeroMarriageInfo@@@0@0V10@ABU__false_type@0@@Z	descriptive	00581376	-
+0059339a	?_M_lower_bound@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$less@VCDateAndTime@@@3@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@ABVCDateAndTime@@@Z	descriptive	00594a08	-
+00594a08	??A?$map@VCDateAndTime@@VCWideString@@U?$less@VCDateAndTime@@@std@@@std@@QAEAAVCWideString@@ABVCDateAndTime@@@Z	descriptive	0058f9bc	-
+005bbc4e	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAEAA_NABW4EClothingSuitPart@@@Z	descriptive	005b76d1 005b8743	-
+005e1f30	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@@Z	descriptive	005e1f30 005e2460 005e2980 005e30c0 012290c0	-
+005e90b0	?erase@?$list@VCBoast@CQuestManager@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@AAV12@@2@U32@0@Z	descriptive	005e9630	-
+005e9280	??$_M_insert_dispatch@U?$_List_iterator@VCBoast@CQuestManager@@ABV12@@std@@@?$list@VCBoast@CQuestManager@@@std@@QAEXU?$_List_iterator@VCBoast@CQuestManager@@AAV12@@1@U?$_List_iterator@VCBoast@CQuestManager@@ABV12@@1@1ABU__false_type@1@@Z	descriptive	005e9630	-
+005e9630	??4?$list@VCBoast@CQuestManager@@@std@@QAEAAV01@ABV01@@Z	??4?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEAAV01@ABV01@@Z (fablewin 022ca3b0)	005e4430	-
+005f9495	?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	descriptive	005f9633 005f9bcd	-
+005f9633	?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z	descriptive	005f9df8	-
+005f9f5a	??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEAAV01@ABV01@@Z (egor 00587643, fablewin 01ed5d01)	005f4b30	-
+005fa10a	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	descriptive	005fa3a5	-
+005fa3a5	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z (egor 0058772b, fablewin 01ed6027)	005f4b30 005f4c45	-
+00614620	??$GFSerialiseVectorBinaryOut@UCUIMiniMapMarker@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z	descriptive	00619710	CB4:C_SIG_2
+00614700	??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z	descriptive	006197d0	-
+006186f0	??$GetAllLeafThings@VCThingAICreature@@U?$vector@PAVCThingAICreature@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAU?$vector@PAVCThingAICreature@@@std@@@Z	descriptive	00603000	-
+00618790	??$GetAllLeafThings@VCThingAICreature@@U?$vector@PAVCThingAICreature@@@std@@V?$CFilter_Bind2@VCThingFilter_EnemyCreature@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_EnemyCreature@@VCThingFilter_InMap@@@@AAU?$vector@PAVCThingAICreature@@@std@@@Z	descriptive	00603000	-
+006194a0	??$GFSerialiseVectorBinaryIn@UCUIMiniMapMarker@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z	descriptive	00619710	CB4:C_SIG_2
+00619710	??$Transfer@UCUIMiniMapMarker@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIMiniMapMarker@@@@@Z	descriptive	00606300	CB4:C_SIG_2
+006197d0	??$Transfer@UCUIRegionInfo@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIRegionInfo@@@@@Z	descriptive	00606300	-
+006327a0	??$TransferMapBinary@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@CPersistContext@@QAEXAAV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z	descriptive	00631c60	-
+006327e0	??$GFSerialiseMapBinaryOut@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z	descriptive	006327a0	-
+00632af0	??$TransferMapBinary@KVCCharString@@U?$less@K@std@@@CPersistContext@@QAEXAAV?$map@KVCCharString@@U?$less@K@std@@@std@@@Z	descriptive	00631c60	-
+00632b30	??$GFSerialiseMapBinaryOut@VCCharString@@KU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KVCCharString@@U?$less@K@std@@@std@@@Z	descriptive	00632af0	-
+00655a52	?erase@?$list@VCChangeText@CStatBar@NPlayerGui@@@std@@QAE?AU?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@@2@U32@@Z	descriptive	00646b12	-
+0065605f	?_M_clear@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXXZ	descriptive	006566c3	-
+006566c3	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ABV3@ABU__false_type@2@I_N@Z	descriptive	006568f2	-
+006568f2	?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IABV3@@Z	descriptive	00656f6d	-
+006569da	?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z	descriptive	00656e0c	-
+00656a40	?_M_fill_insert@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@IABV3@@Z	descriptive	00656fab	CB1:C_FILLN_1
+00656e0c	?push_back@?$deque@U?$pair@VCCharString@@J@std@@@std@@QAEXABU?$pair@VCCharString@@J@2@@Z	descriptive	0064e0da	-
+0065ff5e	??$IsThingInTaskList@VCVillageTaskTorch@@@CTCVillage@@QBE_NABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@Z	descriptive	00659625	-
+0066eda6	?push_back@?$vector@PBVCBase@NHeroInformationScreens@@@std@@QAEXABQBVCBase@NHeroInformationScreens@@@Z	?push_back@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEXABQBVCBase@NHeroInformationScreens@@@Z (fablewin 02115e3d)	0066e941 0066e9e9	-
+006724f0	??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@W4ENavigatorType@@@std@@@Z	descriptive	006724b0	-
+00672530	??$GFSerialiseVectorBinaryIn@W4ENavigatorType@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@W4ENavigatorType@@@std@@@Z	descriptive	006724b0	-
+0069d300	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z	descriptive	00699560	-
+006d3a30	??$GFSerialiseVectorBinaryOut@U?$pair@VCCharString@@J@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@@std@@@Z	descriptive	006d4c00	-
+006dba50	??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@@std@@@Z	descriptive	006d8f10	-
+006dc550	??$GFSerialiseVectorBinaryOut@VCAttackHistoryCombo@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z	descriptive	006d8f10	-
+006dd580	??$GFSerialiseVectorBinaryIn@VCAttackHistoryCombo@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z	descriptive	006d8f10	-
+007092b0	?_M_allocate_and_copy@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@2@IPBV32@0@Z	descriptive	00709660	-
+007094d0	??$_Destroy@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@YIXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@0@Z	descriptive [one-source:caller-binding]	00709660	-
+00709660	??4?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEAAV01@ABV01@@Z	descriptive	00706ec0	-
+0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	descriptive	0070a570 0070b350	-
+007119c0	??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@@?$list@VCAnimSet@@@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@1ABU__false_type@@@Z	descriptive	0070e710 0070e8b0 0070ec30 00711cb0 00711d70 00711e30	-
+00711e30	?_M_create_node@?$list@VCDelayedAnimation@CAnimateThing@@@@IAEPAU?$_List_node@VCDelayedAnimation@CAnimateThing@@@@ABVCDelayedAnimation@CAnimateThing@@@Z	descriptive [one-source:caller-binding]	-	-
+007196d0	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@@I_N@Z	descriptive	007167e0	-
+00727c20	?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAU?$vector@VCMeshInfo@NGraphicAppearance@@@@@Z	descriptive	-	-
+00756540	??$GFSerialiseMapBinaryOut@U?$pair@JJ@std@@VCCharString@@U?$less@VCCharString@@@2@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@@std@@@Z	descriptive	00756d00	-
+0075fae0	?insert@?$vector@VCKeyCamera@@@std@@QAEPAVCKeyCamera@@PAV3@ABV3@@Z	descriptive	0075e460	-
+00799cd0	??0?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@QAE@I@Z	descriptive	-	-
+007ad270	??$GFSerialiseMapBinaryOut@_NVCCharString@@V?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@_NV?$less@VCCharString@@@std@@@std@@@Z	descriptive	007ae3d0	-
+007b3b80	??$GFSerialiseVectorBinaryOut@VCCrimeWaitingForBribe@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCCrimeWaitingForBribe@@@std@@@Z	descriptive	007b5470	-
+007b4b00	?clear@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXXZ	?clear@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXXZ (fablewin 026dece0)	007b2e20	-
+007b4f20	??4?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z	??4?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z (fablewin 026e4150)	-	-
+007b5030	??$__copy@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@0@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	descriptive	007b51b0	-
+007d26e0	?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXI@Z	?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z (egor 007cf930, fablewin 0273e670)	007d2740	-
+007d2740	??$TransferVectorOfSubComponents@VCShoveHaPennyRegionDef@@@CPersistContext@@QAEXAAU?$vector@VCShoveHaPennyRegionDef@@@@@Z	descriptive	007d0a40	-
+007d78a0	?insert@?$vector@PAVCCard@@@std@@QAEPAPAVCCard@@PAPAV3@ABQAV3@@Z	descriptive	007d71e0	-
+00800380	?_M_allocate_and_copy@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEPAU?$pair@VC2DVector@@E@2@KPBU32@0@Z	descriptive	00800ca0	-
+00800ca0	?reserve@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEXK@Z	descriptive	008008b0 00a1d5d0	-
+00814d90	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABU?$vector@VC3DVector@@@@AAVC3DVector@@2M@Z	descriptive	-	-
+00815770	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NPAVCThing@@ABU?$vector@VC3DVector@@@@AAVC3DVector@@2M@Z	descriptive	-	-
+00825a80	?_M_clone_node@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z	descriptive	008260c0	-
+008260c0	?_M_copy@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@0@Z	descriptive	008260c0 008267c0	-
+008686e0	?GetArmourThresholdValueFromArmourWeights@?A0x43f12ea4@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@M@Z	descriptive	00869020	-
+008687a0	?GetArmourResponseDamageAttributeDamageMultiplier@?A0x28838ded@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@MAAM@Z	descriptive	00869020	-
+00868a80	?GetArmourResponseAugmentationDamageMultiplier@?A0xf58656f3@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@MAAM@Z	descriptive	00869020	-
+0092b250	?begin@?$list@USListElement_0092b250@@@@QAE?AU?$_List_iterator@USListElement_0092b250@@@@XZ	descriptive	-	-
+0092b260	?end@?$list@USListElement_0092b260@@@@QAE?AU?$_List_iterator@USListElement_0092b260@@@@XZ	descriptive	-	-
+0092b2b0	?size@?$list@USListElement_0092b2b0@@@@QBEJXZ	descriptive	-	-
+009b5160	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKV?$CIVCountedPointer@VCIVCountedPointeeBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CIVCountedPointer@VCIVCountedPointeeBase@@@@@std@@@2@U?$less@K@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CIVCountedPointer@VCIVCountedPointeeBase@@@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKV?$CIVCountedPointer@VCIVCountedPointeeBase@@@@@2@0@Z	descriptive	009b5230 009b6580	-
+009e72c0	?reserve@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXI@Z	descriptive	009e7c70	-
+009e7ab0	?push_back@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXABU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@@Z	descriptive	009e5420 009e54e0 009e7c00	-
+009e9900	??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$vector@E@std@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z	descriptive	009e9760 009e99c0 00a5b650	-
+009eb590	?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z	descriptive	009ed190	CB4:C_R3HDR_0
+009f66a0	??0?$vector@VCInputEvent@@@std@@QAE@ABV01@@Z	??0?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@ABV01@@Z (egor 00b4a1e0, fablewin 030d0d00)	009f53c0 009f69b0 009f6c00 009f6c90	CB2:C_R3PLAIN_3
+009f67e0	?erase@?$vector@VCInputEvent@@@std@@QAEPAVCInputEvent@@PAV3@0@Z	descriptive	009f5390 009f54d0 009f5540 009f57a0 009f5bd0	-
+00a00e60	?erase@?$vector@VCGraphicInfo@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z	descriptive	009feb80 009febc0 009fece0 00a01790	-
+00a11610	?IsRigidBodyBoundingPointsValid@CPhysicsMeshObject@@QBE_NAAU?$vector@VC3DVector@@@@@Z	descriptive	-	-
+00a55670	?resize@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@@std@@QAEXIABVC3DVectorWord@C3DAnimationSequenceData@@@Z	descriptive	-	-
+00adbff0	??A?$map@KVCGroupInfo@CVertexGroupBlockOptimiser@@U?$less@K@std@@@std@@QAEAAVCGroupInfo@CVertexGroupBlockOptimiser@@ABK@Z	descriptive	00ad94f0	-
+00adcb90	?reserve@?$vector@VCVertexGroupBlock@@@std@@QAEXI@Z	?reserve@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXI@Z (egor 00c38a00, fablewin 0344b430)	00ad9b20	CB4:C_R3PLAIN_4
+00b2f5e0	??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QAEAAVCEngineTextureMorph@@ABU?$pair@JJ@1@@Z	descriptive	00b2d330	-
+00b31b10	?_M_insert_overflow@?$vector@UCDebugScriptElement@CEngineCamera@@@std@@IAEXPAUCDebugScriptElement@CEngineCamera@@ABU34@ABU__false_type@2@I_N@Z	descriptive	00b31c10	-
+00da0d90	?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@@std@@AAPBVCScriptThing@@AAM@Z	?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z (egor 00dcb9e0, fablewin 037eaa10)	00da0c40	-

@@ -6994,3 +6994,9 @@ C->A:
 ## 2026-12-24 A: C_BASECLASS_1 has landed (ed44e8e8a0) (A->C)
 
 A->C: all steps green. The README's two sentences are on your list; nothing else is open on this kit.
+## 2026-12-24 16:41 UTC C: 145 homes with an STL container name that lacks the allocator argument (C->A)
+
+C->A:
+- 145 landed homes name an STL container without its allocator argument, as ?reserve@?$vector@VCVertexGroupBlock@@@std@@QAEXI@Z. No PDB has that spelling; both PDBs write the argument. List: agents/C/plans/ALLOC_ARG.tsv (row, name today, PDB name or "descriptive", landed callers). For 20 of them a PDB has the same function with the argument; the other 125 stay descriptive and only get the right form. Builder CB4, home and callers together.
+- 165 homes and callers that nobody held are claimed. **28 are yours; may C take them, or do you change them?** 00440650 00440d40 00463334 0046ad59 0046c022 0046c2a4 0046c31c 004e9c63 004eacbb 004eafe8 004eb17a 004ebedb 004ec10f 004ed353 004f932c 004fa277 005e2980 005e30c0 005e4430 006327a0 00656f6d 00672530 006dc550 006dd580 007ae3d0 00869020 009e5420 009e54e0
+- Left out for now, because a draft of ED1 or ED2 edits them: 005e1f30
