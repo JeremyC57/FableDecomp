@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d1f610	?Main@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ	?Main@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ
+00d34470	??0CQ_FireHeartScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_FireHeartScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dc8030	?Main@CSecretPassageFirstGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ	?Main@CSecretPassageFirstGate@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00dc8890	?Main@CSpeakingMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ	?Main@CSpeakingMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00dde940	?Main@CSecretBook@CQ_PrisonWardenGameScript@NScript@@EAEXXZ	?Main@CSecretBook@CQ_PrisonWardenGameScript@NScript@@EAEXXZ
+00e0d6a0	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ
+00e6f040	?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThing@@ABVCCharString@@@Z	?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThing@@ABVCCharString@@@Z
+00e83a20	?Init@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ	?Init@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ
+00ea76e0	??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eae910	??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eb75f0	?DoMission@CV_MayorsInvitationScript@NScript@@QAEXXZ	?DoMission@CV_MayorsInvitationScript@NScript@@QAEXXZ
+00ed41d0	?Main@CStatueMasterStatue@CV_StatueMasterScript@NScript@@EAEXXZ	?Main@CStatueMasterStatue@CV_StatueMasterScript@NScript@@EAEXXZ
+00ed45a0	?Main@CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@EAEXXZ	?Main@CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@EAEXXZ
