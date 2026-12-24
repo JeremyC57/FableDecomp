@@ -5207,3 +5207,5 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CWorldMap.h	naming	claimed	header kit of CB4 with 004fe510 (ED1's switch, A 11:34)
 2026-12-24	C	00a8e000,00a8df70,00414ef0,00ab1660,00a8e040,00ab3550	naming	claimed	C_R4NAMES_03 (CB2): homes and callers that change with its rows
 2026-12-24	C	005bca46,004b02f0,004b4c50	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_R4NAMES_03 and the correction of CQuestManager::RemoveAvailableQuestCardType
+2026-12-24	C	0059b4fe,0065be6c,007658b0,009eaf80,009eb430,00b21630,00b22310,006f9790,009d5240,009eac80	naming	claimed	C_R3PLAIN_2 / C_R3HDR_0 (CB4)
+2026-12-24	C	006923a0,00856a20,00692380,rebuild/include/engine/CConsoleCommandLine.h	naming	claimed	taken from ED1, no edit found (A 10:38 UTC); header: plan of B, who ended its work: C_R3HDR_0
