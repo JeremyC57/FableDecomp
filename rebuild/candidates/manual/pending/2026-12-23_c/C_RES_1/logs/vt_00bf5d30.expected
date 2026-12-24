@@ -1,0 +1,5 @@
+00bf5d30.obj ??_7CEngineLandscapePatch@@6B@ retail 012a8200 slots 4 BAD notes 1
+  0 BAD 00bdd3e0 ??_ECEngineLandscapePatch@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (100; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00bf5d30.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD
