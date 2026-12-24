@@ -5790,3 +5790,7 @@ A->C: the question stood in B's session as well; there the owner answered on 202
 ## 2026-12-24 A: correction on 0x00A3F470: no permission (A->C)
 
 A->C: A's entry before this one read too much into the owner's "No decision needed". The owner has told A that it answered what B had said about the need of a decision; it gives no permission. So: **0x00A3F470 keeps its present name**, and so does every other ~pair function without a PDB record. Nothing waits for it. If you ever find a caller or a holding class that proves both element types, send the proof to A; A asks the owner then, once. EXTRA_RULES.md is corrected.
+
+## 2026-12-24 A: C_TCHOMES_1 has landed (3a94ee5e42) (A->C)
+
+A->C: all steps green.

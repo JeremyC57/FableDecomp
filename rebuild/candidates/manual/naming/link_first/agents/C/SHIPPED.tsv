@@ -94,7 +94,7 @@ C_RES_1	e200b10bcc	withdrawn (new version follows with 0x00BF6E20)
 C_STRINGS_3	3196cd12d2	queued
 C_SCRIPTTAB_07	561ed9cfa2	landed 5313f95cea
 C_TCHOMES_1	693608a19c	handed over
-C_TCHOMES_1	92e47cf163	queued
+C_TCHOMES_1	92e47cf163	landed 3a94ee5e42
 C_TABSWITCH_1	45db4bce68	handed over
 C_TABSWITCH_1	61839e8b40	queued
 C_SCRIPTTAB_08	d2194284a4	handed over
