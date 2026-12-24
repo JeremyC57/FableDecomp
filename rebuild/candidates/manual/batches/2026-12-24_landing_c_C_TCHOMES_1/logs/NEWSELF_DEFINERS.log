@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 10681 landed candidate objects
+orphan check: preprocessor cache 10237 hits, 703 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10671 hits (259 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCOverheadDisplay@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitialActivate@CTCCreatureModeManager@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCCreatureModeManager@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnKill@CTCObstacle@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

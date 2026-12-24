@@ -7,20 +7,18 @@
 // Identity: Ego_r.pdb and FableWin.pdb ?Alloc@CTCSmashableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z (public static __fastcall); its only retail reference is
 //   CTCBase::RegisterTCs 0x004EE23F, whose landed row already binds this spelling here (reloc_bindings.tsv). The constructor is
 //   ??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z (FableWin name set; Ego_r inlines it: one-source best guess, ruling r455c), 0x004DB024, landed in the same unit.
-// Naming (NF456, r454b unit with 0x004DB024): re-authored on the shared engine/CTCBase.h as the 0x004D393C pattern, same bytes (CTCBase is the
-//   first base, so the upcast needs no adjustment). Was the generated free function CTCSmashableBarrier_Alloc(void*) returning CTCSmashableBarrier*, calling the
+// Naming (NF456, r454b unit with 0x004DB024): re-authored on shared headers as the 0x004D393C pattern, same bytes (CTCBase is the
+//   first base, so the upcast needs no adjustment); since C_TCHOMES_1 the class derives from engine/CTCSmashableBase.h, which has all 0x18 bytes. Was the generated free function CTCSmashableBarrier_Alloc(void*) returning CTCSmashableBarrier*, calling the
 //   constructor as (void*).
-#define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCSmashableBase.h"
 
-class CTCSmashableBarrier : public CTCBase {
+class CTCSmashableBarrier : public CTCSmashableBase {        // Fable.exe RTTI; the base declares GetInterfaceType 0x004DB03C
 public:
     CTCSmashableBarrier(CThing& thing);                     // 0x004DB024
     static CTCBase* __fastcall Alloc(CThing& thing);
-    virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
-private:
-    unsigned char Members[0x18 - 0xC];              // the class's own members (not modelled); sizeof(CTCSmashableBarrier) = 0x18
 };
 
 CTCBase* __fastcall CTCSmashableBarrier::Alloc(CThing& thing)

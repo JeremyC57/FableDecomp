@@ -1,0 +1,7 @@
+?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ
+?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ
+?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+?InitialActivate@CTCCreatureModeManager@@MAEXXZ
+?OnCreate@CTCCreatureModeManager@@MAEXXZ
+?OnKill@CTCObstacle@@UAEXXZ

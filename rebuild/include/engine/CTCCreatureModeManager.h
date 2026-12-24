@@ -177,6 +177,15 @@ protected:
     virtual void FrameUpdate();                                          // slot 9, 0x0073A880
 public:
 #endif // FABLE_RETAIL_CTCCREATUREMODEMANAGER_FRAMEUPDATE
+#ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS
+// Opt-in (rows 0x0073B110 and 0x0073B120): slots 4 and 5 of the class table 0x01268854, and the two functions they jump to. Ego_r.pdb and FableWin.pdb. Declarations only.
+protected:
+    virtual void OnCreate();                                             // slot 4, 0x0073B110
+    virtual void InitialActivate();                                      // slot 5, 0x0073B120
+private:
+    void SetupDefaultMode();                                             // 0x0073AF60
+    void SetupInitialMode();                                             // 0x0073AFC0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(106, sizeof(CTCCreatureModeManager)==0x24);
 #if defined(FABLE_RETAIL_CMODEBASE_VIRTUALS) && defined(FABLE_RETAIL_CMODEBASE_ONDEACTIVATE_INLINE)
@@ -265,6 +274,15 @@ private:
     unsigned char PModes[0x4];                                           // std::list<CCountedPointer<CModeBase> >
     long TimeLeftForCurrentMode,TimeForNextIdleMode;
     unsigned char AvailableIdleModes[12]; // std::vector<NCreatureMode::EMode>.
+#ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS
+// Opt-in (rows 0x0073B110 and 0x0073B120): slots 4 and 5 of the class table 0x01268854, and the two functions they jump to. Ego_r.pdb and FableWin.pdb. Declarations only.
+protected:
+    virtual void OnCreate();                                             // slot 4, 0x0073B110
+    virtual void InitialActivate();                                      // slot 5, 0x0073B120
+private:
+    void SetupDefaultMode();                                             // 0x0073AF60
+    void SetupInitialMode();                                             // 0x0073AFC0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(216, sizeof(CTCCreatureModeManager)==0x24);
 FABLE_STATIC_ASSERT_AT(217, sizeof(CTCCreatureModeManager::CModeBase)==0x1c);

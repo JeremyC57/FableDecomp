@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCreatureAction_LeapLong@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	008b8740	nohome	pickany	30	30	n	y	??_GCCreatureAction_LeapLong@@UAEPAXI@Z

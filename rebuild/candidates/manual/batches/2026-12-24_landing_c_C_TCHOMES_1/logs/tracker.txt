@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	004d959d	standin	->	agree_pdb	1	?OnKill@CTCObstacle@@UAEXXZ
+MOVE	004db03c	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	0073af60	split_fixable	->	agree_pdb	1	?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ
+MOVE	0073afc0	split_fixable	->	agree_pdb	1	?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ
+MOVE	0073b110	agree_unverified	->	agree_pdb	1	?OnCreate@CTCCreatureModeManager@@MAEXXZ
+MOVE	0073b120	agree_unverified	->	agree_pdb	1	?InitialActivate@CTCCreatureModeManager@@MAEXXZ
+MOVE	007710f0	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	007b7a70	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+MOVE	008b8900	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

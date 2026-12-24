@@ -1,0 +1,8 @@
+??1CSurfaceOwner_00a1c950@@QAE@XZ	00a1c950
+?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	008b8900
+?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	004d959d
+?vfunc_9@CTCOverheadDisplay@@QAEXXZ	007b7a70
+_CTCCreatureModeManager_InitialActivate	0073b120
+_CTCCreatureModeManager_OnCreate	0073b110
+_ForwardTarget_0073af60	0073af60
+_ForwardTarget_0073afc0	0073afc0

@@ -102382,7 +102382,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007710f0'
-        Module = 'CTCDegradableBarrier'
+        Module = 'CTCDegradableBase'
         Source = '00/77/CTCDegradableBarrier_GetInterfaceType_007710f0.cpp'
         TestSource = '00/77/CTCDegradableBarrier_GetInterfaceType_007710f0_test.cpp'
         PassPattern = '007710f0_TEST PASS'
@@ -120061,7 +120061,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db03c'
-        Module = 'CTCSmashableBarrier'
+        Module = 'CTCSmashableBase'
         Source = '00/4d/CTCSmashableBarrier_GetInterfaceType_004db03c.cpp'
         TestSource = '00/4d/CTCSmashableBarrier_GetInterfaceType_004db03c_test.cpp'
         PassPattern = '004db03c_TEST PASS'
@@ -201406,7 +201406,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d959d'
-        Module = 'CPoolSurfaceOwner_004d959d'
+        Module = 'CTCObstacle'
         Source = '00/4d/CPoolSurfaceOwner004d959d_ReleaseDefaultPoolSurfaces_004d959d.cpp'
         TestSource = '00/4d/CPoolSurfaceOwner004d959d_ReleaseDefaultPoolSurfaces_004d959d_test.cpp'
         PassPattern = '004d959d_TEST PASS'
