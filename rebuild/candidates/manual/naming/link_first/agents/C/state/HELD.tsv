@@ -1,3 +1,4 @@
 order	kit	rows	stage	gated_at	gate	folder	needs
 1	C_SPAWNEDHDR_1	131	a402b2867a	7a6fd3d1a1	KIT_C_SPAWNEDHDR_1_GATES_PASS	agents/C/kits/C_SPAWNEDHDR_1	nothing
 2	C_CHUNKEDFILE_1	75	e196168c81	24518ae944	KIT_C_CHUNKEDFILE_1_GATES_PASS	agents/C/kits/C_CHUNKEDFILE_1	nothing
+3	C_CMAPSIG_1	7	8ed5c87472	a10c4e6cb7	KIT_C_CMAPSIG_1_GATES_PASS	agents/C/kits/C_CMAPSIG_1	nothing

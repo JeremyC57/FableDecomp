@@ -1,0 +1,5 @@
+old_symbol	target
+?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	0081fb00
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0081fcc0
+?GetWaterSizeZOffsetAt@CMap@@QAEMABVC3DVector@@@Z	0081fec0
+?GetGroundSizeZAt@CMap@@QAEMABVC2DCoordI@@@Z	00820080
