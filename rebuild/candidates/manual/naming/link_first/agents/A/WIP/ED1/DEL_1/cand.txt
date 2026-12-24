@@ -1,8 +1,6 @@
 0044fa51 ??_GCTattooDef@@UAEPAXI@Z 0044c3aa   
-00455e90 ??_GCSimVoice@@UAEPAXI@Z 00455e39   
 00457ac8 ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z 00457a83   
 00457de7 ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z 00457da9   
-0045c523 ??_GCSimVoicesDef@@UAEPAXI@Z 00455e72   
 0045ce06 ??_GCEntitySoundDef@@UAEPAXI@Z 0045647d   
 004e0c3b ??_GCTCAnimatingObject@@UAEPAXI@Z 004de839   
 004e0d62 ??_GCBossDef@@UAEPAXI@Z 004de8c2   
@@ -21,7 +19,6 @@
 006b14d0 ??_GCTCPhysicsBase@@UAEPAXI@Z 006b0730   
 006ca740 ??_GCTCHero@@UAEPAXI@Z 006c9fe0   
 0070b320 ??_GCTCTextureDecal@@UAEPAXI@Z 0070a520   
-007108e0 ??_GC3DAnimationTransitionState@@UAEPAXI@Z 0070d940 0070e2a0 0070fe30 00a3bf10
 00719c50 ??_GCTCScriptedControl@@UAEPAXI@Z 007156b0   
 00730420 ??_GCTCDummyVillager@@UAEPAXI@Z 0072f0f0   
 0073ff40 ??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z 0073fea0   
