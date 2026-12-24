@@ -1,0 +1,6 @@
+# leaf ??$for_each@V?$CListIterator@VCAnimSet@@@@VCMultiplyAnimSetAlphaBy@@@std@@YI?AVCMultiplyAnimSetAlphaBy@@V?$CListIterator@VCAnimSet@@@@0V1@@Z  source_a=yes  
+NEQ	NEQ	0070bfc0	b,c	pickany	16	70	n	n	?SetAlpha@CAnimSet@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??RCMultiplyAnimSetAlphaBy@@QBEXAAVCAnimSet@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$CListIterator@VCAnimSet@@@@QBEAAVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@VCAnimSet@@@@QAEAAV0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@VCAnimSet@@@@QBE_NABV0@@Z

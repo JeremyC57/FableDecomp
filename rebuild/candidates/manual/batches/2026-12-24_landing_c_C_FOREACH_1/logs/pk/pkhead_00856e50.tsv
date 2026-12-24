@@ -1,0 +1,5 @@
+# leaf ?GetPActiveStrikeEvent@CCombatActionBase@@IAEPAVCStrikeEvent@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CGetActiveStrikeEventThatIsFirstToFinish@?A0xf8327e2d@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@2@XZ

@@ -1,0 +1,1 @@
+HEAD	007100a0 (pickany) v 0x0070BFC0 (strong): ?SetAlpha@CAnimSet@@QAEXM@Z

@@ -1,0 +1,52 @@
+addr       parity           behav  name
+00658e38   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00658e38   RELOCATION_MATCH PASS   GetNearestBuildingWithProperty
+0071b200   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+0071b200   RELOCATION_MATCH PASS   OnKill
+0071b590   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0071b590   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0071b590   RELOCATION_MATCH PASS   _Nonconst_traits<CIntelligentPointer<CThing>>>, CKillThing>
+00856e50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00856e50   WARN RELOC_NAME: ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0xde53c582@4@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0xde53c582@2@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V122@@Z -> 0085a9c0 labelled 'std::for_each<std::_List_iterator<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::_Nonconst_traits<CCountedPointer<CCombatActionBase::CStrikeEvent>>>, `anonymous namespace'::CGetActiveStrikeEventThatIsFirstToFinish>'
+00856e50   RELOCATION_MATCH PASS   GetPActiveStrikeEvent
+
+WINS: 4
+  00658e38 RELOCATION_MATCH CTCVillage::?GetNearestBuildingWithProperty@CTCVillage@@QAEPAVCThingBuilding@@ABVC3DVector@@W4ESimBuildingProperty@@@Z
+  0071b200 RELOCATION_MATCH CTCThingOwner::?OnKill@CTCThingOwner@@UAEXXZ
+  0071b590 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCKillThing@@@std@@YI?AVCKillThing@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+  00856e50 RELOCATION_MATCH CCombatActionBase::?GetPActiveStrikeEvent@CCombatActionBase@@IAEPAVCStrikeEvent@1@XZ
+addr       parity           behav  name
+0065f056   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0065f056   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0065f056   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065f056   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0065f056   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0065f056   RELOCATION_MATCH PASS   operator()
+0071b2a0   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+0071b2a0   RELOCATION_MATCH PASS   OnSetInLimbo
+0071b690   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0071b690   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0071b690   RELOCATION_MATCH PASS   _Nonconst_traits<CIntelligentPointer<CThing>>>, CSetThingInLimbo>
+0085a9c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0085a9c0   WARN STANDIN_LEAF ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0xbb2bc07d@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0xbb2bc07d@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z (catalog std::for_each<std::_List_iterator<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::_Nonconst_traits<CCountedPointer<CCombatActionBase::CStrikeEvent>>>, `anonymous namespace'::CGetActiveStrikeEventThatIsFirstToFinish>; names another function)
+0085a9c0   MATCH            PASS   CGetActiveStrikeEventThatIsFirstToFinish>
+
+WINS: 4
+  0065f056 RELOCATION_MATCH CNearestBuildingWithProperty::??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  0071b2a0 RELOCATION_MATCH CTCThingOwner::?OnSetInLimbo@CTCThingOwner@@UAEX_N@Z
+  0071b690 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+  0085a9c0 MATCH std::??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z
+addr       parity           behav  name
+007100a0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+007100a0   RELOCATION_MATCH PASS   CMultiplyAnimSetAlphaBy>
+0071b2d0   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+0071b2d0   WARN STANDIN_LEAF ?SetAsDrawable@CTCThingOwner@@QAEX_N@Z (catalog CTCThingOwner::OnSetInLimbo; names another function)
+0071b2d0   RELOCATION_MATCH PASS   OnSetInLimbo
+0071b700   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0071b700   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0071b700   RELOCATION_MATCH PASS   _Nonconst_traits<CIntelligentPointer<CThing>>>, CSetThingAsDrawable>
+
+WINS: 3
+  007100a0 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z
+  0071b2d0 RELOCATION_MATCH CTCThingOwner::?SetAsDrawable@CTCThingOwner@@QAEX_N@Z
+  0071b700 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z

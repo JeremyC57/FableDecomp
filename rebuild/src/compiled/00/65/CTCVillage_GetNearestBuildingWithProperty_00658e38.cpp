@@ -1,5 +1,5 @@
 // CTCVillage::GetNearestBuildingWithProperty(const C3DVector& pos, ESimBuildingProperty property) -- run the nearest-building functor over the village's buildings and return the building it kept
-// Leaf: GetNearestBuildingWithProperty
+// Leaf: ?GetNearestBuildingWithProperty@CTCVillage@@QAEPAVCThingBuilding@@ABVC3DVector@@W4ESimBuildingProperty@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00658E38, 59 bytes, thiscall `leave ; ret 8`. Name from FableWin.pdb / Ego_r.pdb
@@ -37,30 +37,9 @@ public:
     void operator()(const CIntelligentPointer<CThingBuilding>& building);               // 0x0065F056
 };
 
-namespace std {
-struct _List_node_base {
-    _List_node_base* _M_next;                     // +0x00
-    _List_node_base* _M_prev;                     // +0x04
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;                                  // +0x08
-};
-template <class _Tp> struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
-};
-template <class _Tp> class list {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef _List_iterator<_Tp> iterator;
-    _Node* _M_node;                               // retail STLport list: the sentinel pointer only (4 bytes)
-    iterator begin() { return iterator((_Node*)(_M_node->_M_next)); }
-    iterator end() { return iterator(_M_node); }
-};
-template <class _InputIter, class _Function>
-_Function __fastcall for_each(_InputIter __first, _InputIter __last, _Function __f);   // 0x0065F5D2
-}
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 
 class CTCVillage {
 public:

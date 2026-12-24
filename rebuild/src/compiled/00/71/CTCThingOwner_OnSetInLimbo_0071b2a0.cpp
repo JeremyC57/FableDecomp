@@ -1,8 +1,7 @@
-// CTCThingOwner::OnSetInLimbo(bool) -- vtable slot 16 (0x012412A4): forwards a drawable flag to every owned object, std::for_each over the object list with a CSetThingAsDrawable functor
+// Leaf: ?OnSetInLimbo@CTCThingOwner@@UAEX_N@Z
+// CTCThingOwner::OnSetInLimbo(bool) -- vtable slot 16 (0x012412A4): forwards the in-limbo flag to every owned object, std::for_each over the object list with a CSetThingInLimbo functor
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B2A0, length 35 bytes.
-// Name: the PDB lists CTCThingOwner::SetAsDrawable(bool) (public, non-virtual) and this slot-16 virtual holds the same
-// for_each body; the slot name is kept because the virtual it overrides is not identified.
-// Callees: std::_For_each<list iterator, CSetThingAsDrawable> @ 0x0071B700 (__fastcall: hidden functor result in ecx,
+// Callees: std::for_each<list iterator, CSetThingInLimbo> @ 0x0071B690, whose functor calls CThing::SetInLimbo 0x004C8CF0 (__fastcall: hidden functor result in ecx,
 // first/last/functor on the stack, `ret 0Ch`).
 // Shape: VC evaluates the arguments right to left: the 1-byte functor (a user constructor, no copy constructor) is
 // built in the dead argument slot and pushed as a dword, then end() and begin() are 4-byte iterator classes with a
@@ -11,30 +10,16 @@
 // (`lea ecx,[esp+10h]`). The retail list is the one-pointer VC6-era Dinkumware list (landed ctor 0x004DDAED).
 class CThing;
 
-struct SThingListNode {
-    SThingListNode* next;                   // +0x00
-    SThingListNode* prev;                   // +0x04
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 
-struct CThingListIterator {
-    SThingListNode* m_node;
-    CThingListIterator(SThingListNode* node) : m_node(node) { }
-    CThingListIterator(const CThingListIterator& other) : m_node(other.m_node) { }
+class CSetThingInLimbo { public:
+    bool m_inLimbo;
+    CSetThingInLimbo(bool in_limbo) : m_inLimbo(in_limbo) { }
 };
-
-struct CThingList {                         // retail std::list<CIntelligentPointer<CThing> >, sentinel pointer only
-    SThingListNode* m_head;
-    CThingListIterator begin() { return CThingListIterator(m_head->next); }
-    CThingListIterator end() { return CThingListIterator(m_head); }
-};
-
-class CSetThingAsDrawable { public:
-    bool m_drawable;
-    CSetThingAsDrawable(bool drawable) : m_drawable(drawable) { }
-};
-
-CSetThingAsDrawable __fastcall ForEachSetThingAsDrawable(CThingListIterator first, CThingListIterator last,
-                                                   CSetThingAsDrawable func);   // 0x0071B700
 
 struct CThingComponent {
     virtual void v00();
@@ -42,12 +27,12 @@ struct CThingComponent {
 };
 
 class CTCThingOwner : public CThingComponent { public:
-    CThingList ObjectList;                  // +0x0C
+    std::list<CIntelligentPointer<CThing> > ObjectList;                  // +0x0C
     bool CallOnDie;                         // +0x10
-    virtual void OnSetInLimbo(bool drawable);
+    virtual void OnSetInLimbo(bool in_limbo);
 };
 
-void CTCThingOwner::OnSetInLimbo(bool drawable)
+void CTCThingOwner::OnSetInLimbo(bool in_limbo)
 {
-    ForEachSetThingAsDrawable(ObjectList.begin(), ObjectList.end(), CSetThingAsDrawable(drawable));
+    std::for_each(ObjectList.begin(), ObjectList.end(), CSetThingInLimbo(in_limbo));
 }

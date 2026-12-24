@@ -1,0 +1,6 @@
+# leaf ?OnKill@CTCThingOwner@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingListIterator@@QAE@PAUSThingNode@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Head@CThingList@@QAEPAUSThingNode@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CThingList@@QAE?AUCThingListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingList@@QAE?AUCThingListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CKillThing@@QAE@_N@Z

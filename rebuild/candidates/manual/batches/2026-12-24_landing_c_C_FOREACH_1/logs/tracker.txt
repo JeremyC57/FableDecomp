@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0065f056	split_fixable	->	agree_pdb	1	??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+MOVE	0065f5d2	split_unknown	->	agree_descriptive	1	??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@0V1@@Z
+MOVE	0071b590	split_unknown	->	agree_descriptive	1	??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCKillThing@@@std@@YI?AVCKillThing@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+MOVE	0071b690	split_unknown	->	agree_descriptive	1	??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+MOVE	0071b700	split_unknown	->	agree_descriptive	1	??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

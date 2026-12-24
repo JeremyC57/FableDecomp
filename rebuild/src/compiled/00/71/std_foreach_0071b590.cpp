@@ -1,34 +1,15 @@
 // std::for_each(std::list<CIntelligentPointer<CThing> >::iterator first, std::list<CIntelligentPointer<CThing> >::iterator last, CKillThing f) -- kills every live thing of a thing owner's object list
-// Leaf: for_each
+// Leaf: ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCKillThing@@@std@@YI?AVCKillThing@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0071B590, 85 bytes, `ret 0Ch`. Caller: CTCThingOwner::OnKill 0x0071B227. Callees:
 // CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice), CThing::Kill(bool) @ 0x004C9B80.
-// SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+// STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
 // Shape: the 1-byte functor (user ctor) comes back through the hidden pointer (`mov [ebp],bl`); a named `target` local
 // (`CThing* target = thing.GetPItem(); target->Kill(flag)`) evaluates the object before pushing the flag -- the direct
 // `thing.GetPItem()->Kill(flag)` pushes first and also changes the register allocation.
-template <class T> struct SListNode {             // VC6-era Dinkumware list node
-    SListNode* next;                              // +0x00
-    SListNode* prev;                              // +0x04
-    T value;                                      // +0x08
-};
-template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
-public:
-    SListNode<T>* m_node;
-    CListIterator(SListNode<T>* node) : m_node(node) {}
-    CListIterator(const CListIterator& o) : m_node(o.m_node) {}
-    T& operator*() const { return m_node->value; }
-    CListIterator& operator++() { m_node = m_node->next; return *this; }
-    bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
-};
-namespace std {
-template <class InputIter, class Function>
-Function __fastcall for_each(InputIter first, InputIter last, Function f)
-{
-    for ( ; first != last; ++first)
-        f(*first);
-    return f;
-}
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 class CThing {
 public:
     unsigned char _pad[0x91];
@@ -67,4 +48,5 @@ public:
         }
     }
 };
-template CKillThing __fastcall std::for_each(CListIterator<CIntelligentPointer<CThing> >, CListIterator<CIntelligentPointer<CThing> >, CKillThing);
+typedef std::list<CIntelligentPointer<CThing> >::iterator CIterator;
+template CKillThing __fastcall std::for_each(CIterator, CIterator, CKillThing);

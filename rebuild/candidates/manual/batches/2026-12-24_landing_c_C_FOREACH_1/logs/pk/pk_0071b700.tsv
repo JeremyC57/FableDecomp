@@ -1,0 +1,8 @@
+# leaf ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z  source_a=yes  
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??RCSetThingAsDrawable@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z

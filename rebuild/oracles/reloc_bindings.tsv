@@ -6258,7 +6258,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z	00654e67	00656a40
 ?_M_insert_overflow@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	00618550	00656a40
 ?_M_push_back_aux_v@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXABU?$pair@VCCharString@@J@2@@Z	006569da	00656e0c
-??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@0@0V1@@Z	0065f5d2	00658e38
 ??0CNearestBuildingWithProperty@@QAE@ABVC3DVector@@W4ESimBuildingProperty@@@Z	0065846c	00658e38
 ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z	0065da52	0065ea75
 ??1?$CCountedPointer@VCVillageTaskBase@@@@QAE@XZ	0065da6b	0065ea75
@@ -10202,9 +10201,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsOverlappingCells@CThingMapManager@@QAE_NPAVCTCMapwho@@ABVC3DVector@@@Z	00637f40	0071a6d0
 ?DrawEmoteTypeIcon@CTCEmoteIcon@@AAEXABVCEnginePrimitivePrepareInfo@@@Z	0071ad20	0071ae90
 ?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z	0071ab20	0071ae90
-?for_each@@YI?AVCKillThing@@UCThingListIterator@@0V1@@Z	0071b590	0071b200
-?ForEachSetThingAsDrawable@@YI?AVCSetThingAsDrawable@@UCThingListIterator@@0V1@@Z	0071b690	0071b2a0
-?ForEachSetThingInLimbo@@YI?AVCSetThingInLimbo@@UCThingListIterator@@0V1@@Z	0071b700	0071b2d0
 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	006e11f0	0071c7c0
 ??0CCompositeBlendDesc@@QAE@W4ECompositeBlendType@@KABVCRGBColour@@1@Z	006caba0	0071dbd0
 ?_Push_heap@@YIXPAUSMorphWeight@@JJU1@VCIsSkeletalMorphLowerPriorityThan@@@Z	0071ecf0	0071f650
@@ -47316,3 +47312,8 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?ClearIntelligentPointers@CBaseObject@@QAEXXZ	0099a3c0	0099a3c0
 ??_GCInitBaseClass@@UAEPAXI@Z	0099a490	0099a490
 ??_GCBaseObject@@MAEPAXI@Z	0099a4d0	0099a4d0
+??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@0V1@@Z	0065f5d2	00658e38
+??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCKillThing@@@std@@YI?AVCKillThing@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z	0071b590	0071b200
+??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z	0071b690	0071b2a0
+??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z	0071b700	0071b2d0
+??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z	0085a9c0	0085a9c0

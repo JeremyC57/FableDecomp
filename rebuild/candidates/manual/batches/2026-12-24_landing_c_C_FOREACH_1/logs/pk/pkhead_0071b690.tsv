@@ -1,0 +1,7 @@
+# leaf ??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@QAEAAV0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??RCSetThingInLimbo@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z

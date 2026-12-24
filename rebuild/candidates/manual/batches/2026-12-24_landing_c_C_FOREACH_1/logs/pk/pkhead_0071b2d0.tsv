@@ -1,0 +1,5 @@
+# leaf ?SetAsDrawable@CTCThingOwner@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingListIterator@@QAE@PAUSThingListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CThingList@@QAE?AUCThingListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingList@@QAE?AUCThingListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CSetThingInLimbo@@QAE@_N@Z

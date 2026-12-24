@@ -1,6 +1,6 @@
-// CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThing>&) -- building search functor: a building whose sim definition has the wanted property bit and lies nearer (squared distance) than the best so far becomes the nearest
+// CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThingBuilding>&) -- building search functor: a building whose sim definition has the wanted property bit and lies nearer (squared distance) than the best so far becomes the nearest
 // Grade: RELOCATION_MATCH -- GetLengthSquared written as a `s = Z*Z; s += X*X; s += Y*Y;` chain in retail's term order (the single X*X + Y*Y + Z*Z expression is reordered z,y,x by VC7.1)
-// Leaf: ??RCNearestBuildingWithProperty
+// Leaf: ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065F056, 164 bytes (`ret 4`). Size-optimised TU with a frame pointer: `#pragma optimize("y",
 //   off)` + `#pragma optimize("s", on)` (GOTCHAS: a frame-pointer body ending in `leave` that still uses esi freely).
 // Callees: CBaseIntelligentPointer::GetPItem() 0x00A01B50 (three times), CThingBuilding::PeekPSimDefinition() 0x0082D2D0
@@ -67,10 +67,10 @@ class CNearestBuildingWithProperty { public:
     C3DVector       Pos;                           // +0x04
     CThingBuilding* NearestBuilding;               // +0x10
     float           BestDistanceSquared;           // +0x14
-    void operator()(const CIntelligentPointer<CThing>& thing);
+    void operator()(const CIntelligentPointer<CThingBuilding>& thing);
 };
 
-void CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThing>& thing)
+void CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThingBuilding>& thing)
 {
     CDefPointer<CBuildingSimDefinition> def = ((CThingBuilding*)thing.GetPItem())->PeekPSimDefinition();
     if (def.Object) {

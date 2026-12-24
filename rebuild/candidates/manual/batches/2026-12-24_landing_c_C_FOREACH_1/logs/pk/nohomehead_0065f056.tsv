@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@MMM@Z
+??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ
+??GC3DVector@@QBE?AV0@ABV0@@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetLengthSquared@C3DVector@@QBEMXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ

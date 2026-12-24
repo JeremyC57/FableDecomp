@@ -1,0 +1,4 @@
+# leaf ?GetNearestBuildingWithProperty@CTCVillage@@QAEPAVCThingBuilding@@ABVC3DVector@@W4ESimBuildingProperty@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@QAE@PAU?$_List_node@V?$CIntelligentPointer@VCThingBuilding@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@2@XZ

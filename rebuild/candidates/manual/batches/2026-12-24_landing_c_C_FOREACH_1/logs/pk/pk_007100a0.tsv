@@ -1,0 +1,7 @@
+# leaf ??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x4f017c52@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x4f017c52@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z  source_a=yes  
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NEQ	NEQ	0070bfc0	b,c	pickany	16	70	n	n	?SetAlpha@CAnimSet@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??RCMultiplyAnimSetAlphaBy@?A0x4f017c52@@QBEXAAVCAnimSet@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@QBEAAVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@QAEAAU01@XZ

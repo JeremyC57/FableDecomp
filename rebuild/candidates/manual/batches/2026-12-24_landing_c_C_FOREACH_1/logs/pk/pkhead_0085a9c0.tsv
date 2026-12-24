@@ -1,0 +1,8 @@
+# leaf ??$for_each@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@VCGetActiveStrikeEventThatIsFirstToFinish@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@0V1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?IsActiveOnFrame@CStrikeEvent@CCombatActionBase@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QBEPAVCStrikeEvent@CCombatActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetPtr@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QBEPAVCStrikeEvent@CCombatActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@QBEAAV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@QAEAAV0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??RCGetActiveStrikeEventThatIsFirstToFinish@@QAEXABV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@Z

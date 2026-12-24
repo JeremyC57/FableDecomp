@@ -1,0 +1,10 @@
+# leaf ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetLengthSquared@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

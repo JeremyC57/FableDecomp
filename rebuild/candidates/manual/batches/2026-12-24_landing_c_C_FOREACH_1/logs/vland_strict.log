@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0065f5d2   RELOCATION_MATCH PASS   _Nonconst_traits<CIntelligentPointer<CThingBuilding>>>, CNearestBuildingWithProperty>
+
+WINS: 1
+  0065f5d2 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@0V1@@Z

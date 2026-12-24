@@ -1,0 +1,7 @@
+??9?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@QBE_NABV0@@Z
+??C?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QBEPAVCStrikeEvent@CCombatActionBase@@XZ
+??D?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@QBEAAV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@XZ
+??E?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@QAEAAV0@XZ
+??RCGetActiveStrikeEventThatIsFirstToFinish@@QAEXABV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@Z
+?GetPtr@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QBEPAVCStrikeEvent@CCombatActionBase@@XZ
+?IsActiveOnFrame@CStrikeEvent@CCombatActionBase@@QBE_NJ@Z

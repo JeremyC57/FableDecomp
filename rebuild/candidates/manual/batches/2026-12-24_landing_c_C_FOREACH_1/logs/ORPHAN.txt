@@ -1,0 +1,17 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13783 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: operator ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z: 16 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 30550 landed candidate objects
+orphan check: preprocessor cache 31395 hits, 32 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30516 hits (864 of them thin rows read from their unit), 34 compiled ($S/orphan_cache)
+  ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@0@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$for_each@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@VCGetActiveStrikeEventThatIsFirstToFinish@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCKillThing@@@std@@YI?AVCKillThing@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCSetThingAsDrawable@@@std@@YI?AVCSetThingAsDrawable@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@VCSetThingInLimbo@@@std@@YI?AVCSetThingInLimbo@@V?$CListIterator@V?$CIntelligentPointer@VCThing@@@@@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$for_each@V?$CListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@VCNearestBuildingWithProperty@@@std@@YI?AVCNearestBuildingWithProperty@@V?$CListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$for_each@V?$CListIterator@VCAnimSet@@@@VCMultiplyAnimSetAlphaBy@@@std@@YI?AVCMultiplyAnimSetAlphaBy@@V?$CListIterator@VCAnimSet@@@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEachSetThingAsDrawable@@YI?AVCSetThingAsDrawable@@UCThingListIterator@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEachSetThingInLimbo@@YI?AVCSetThingInLimbo@@UCThingListIterator@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?for_each@@YI?AVCKillThing@@UCThingListIterator@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared

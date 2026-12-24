@@ -1,0 +1,4 @@
+??0?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CGetActiveStrikeEventThatIsFirstToFinish@?A0xf8327e2d@@QAE@J@Z
+?begin@?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@2@XZ
+?end@?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@2@XZ

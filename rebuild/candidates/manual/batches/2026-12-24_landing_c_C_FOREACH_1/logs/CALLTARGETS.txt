@@ -1,0 +1,3 @@
+stand-in 0065f056 -> 0082d2d0 ?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimD | home self ?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuild
+no binding 00856e50 +39 ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_No retail 0085a9c0 self ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_No
+CALLTARGETS C_FOREACH_1: 28 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 1 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

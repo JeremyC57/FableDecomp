@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/71/CTCThingOwner_OnSetInLimbo_0071b2a0.cpp: new local class CSetThingInLimbo (no shared header)
+NOTE	rebuild/src/compiled/00/71/CTCThingOwner_OnSetInLimbo_0071b2d0.cpp: new local class CSetThingAsDrawable (no shared header)
