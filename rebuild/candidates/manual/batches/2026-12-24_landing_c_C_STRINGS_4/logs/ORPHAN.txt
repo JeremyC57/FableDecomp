@@ -1,0 +1,44 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13930 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 38079 landed candidate objects
+orphan check: 3 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @Cons_val@8 @Fill_n_0047b630@16
+orphan check: preprocessor cache 38918 hits, 116 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37977 hits (955 of them thin rows read from their unit), 102 compiled ($S/orphan_cache)
+  ??0CCharString@FableCopy_006e68a0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@Row00cbc940@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement4_0099ec30@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailString@@QAE@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSecond_0099ec30@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CStringFileArgument@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CWideString@N_0099ec30@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SPairLongCSecond_0099ec30@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4Str@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddAlpha@SubMember@@QAEXPAVC3DAnimationStateAlpha@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddCombinationBlend@C3DAnimationBlendState@@QAEPAV1@PAVC3DAnimationStateAlpha@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons@WStr@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConsFirst@Pair@@QAEXPAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@@YIXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@@YIXPAUPairKF@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val_CEntry___@@YIXPAUMyPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val_pair@@YIXPAUPairT@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Consume@Arg@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyCtor@CCharString@@QAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyCtor@CWideString@@QAEXPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyFrom@CCharString@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HelperReset@C3DAnimationBlendState@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_CElement4_0099ec30_007ac8f0@@YIPAUCElement4_0099ec30@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_PairCharStringCountedPointer_00cba4a0@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@UCCountedObject@@@@@std@@PBU12@0PAU12@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_SPairCharStringCountedPointer_00cba4e0@@YIPAUSPairCharStringCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Cons_val@@YIXPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Cons_val@@YIXPAUPairKV@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Cons_val@@YIXPAUPairWF@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Cons_val@@YIXPAUWPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@Row00cbc940@@YIXPAUElement@1@0AB_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UElement@Row00cbc940@@@Row00cbc940@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@Row00cbc940@@YIPAUElement@1@PAU21@00AB_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@Row00cbc940@@YIPAUElement@1@PAU21@IABU21@AB_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?copy@CArrayUL@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?copy@CCharString@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  @Cons_val@8: 0 landed objects define or reference it, 0 not cleared
+  @Fill_n_0047b630@16: 0 landed objects define or reference it, 0 not cleared

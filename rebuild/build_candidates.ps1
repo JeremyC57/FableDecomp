@@ -31717,7 +31717,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047b630'
-        Module = '_global'
+        Module = 'std'
         Source = '00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630.cpp'
         TestSource = '00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630_test.cpp'
         PassPattern = 'FILL_N_ELEM12_0047B630_TEST PASS'
@@ -45400,14 +45400,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b82d0'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp'
         TestSource = '00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0_test.cpp'
         PassPattern = 'CONS_VAL_OK'
     }
     [pscustomobject]@{
         Address = '00511f10'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10.cpp'
         TestSource = '00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10_test.cpp'
         PassPattern = 'CONS_OK'
@@ -45435,7 +45435,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006fb1a0'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0.cpp'
         TestSource = '00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -46416,7 +46416,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2a330'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330.cpp'
         TestSource = '00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330_test.cpp'
         PassPattern = 'CONS_VAL_OK'
@@ -46451,7 +46451,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a537d0'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0.cpp'
         TestSource = '00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0_test.cpp'
         PassPattern = 'CONS_VAL_OK'
@@ -48213,7 +48213,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009cb910'
-        Module = 'C3DAnimationBlendState'
+        Module = 'CBankCreatorException'
         Source = '00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910.cpp'
         TestSource = '00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910_test.cpp'
         PassPattern = 'COMBBLEND_OK'
@@ -63014,14 +63014,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00511f30'
-        Module = '_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std'
+        Module = 'std'
         Source = '00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30.cpp'
         TestSource = '00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30_test.cpp'
         PassPattern = 'CONS_VAL_OK'
     }
     [pscustomobject]@{
         Address = '00518b60'
-        Module = '_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std'
+        Module = 'std'
         Source = '00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp'
         TestSource = '00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60_test.cpp'
         PassPattern = 'CONSVAL_PAIR_OK'
@@ -63828,7 +63828,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e0f40'
-        Module = '_Cons_val<std::allocator<std::pair<CCharString_const_,CIVCountedPointer<CAnimComponentBase>_>_>,std::pair<CCharString_const_,CIVCountedPointer<CAnimComponentBase>_>,std'
+        Module = 'std'
         Source = '00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp'
         TestSource = '00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40_test.cpp'
         PassPattern = 'CONS_VAL_OK'
@@ -64165,7 +64165,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6ed60'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,CChecksumCacheFile::CEntry>_>,std::pair<CWideString_const_,CChecksumCacheFile::CEntry>,std::pair<class_CWideString_const_,struct_CChecksumCacheFile'
+        Module = 'std'
         Source = '00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp'
         TestSource = '00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60_test.cpp'
         PassPattern = 'CONS_VAL_OK'
@@ -91874,14 +91874,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f0560'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp'
         TestSource = '00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560_test.cpp'
         PassPattern = 'PASS_006f0560'
     }
     [pscustomobject]@{
         Address = '0086aaf0'
-        Module = '_Cons_val<std::allocator<std::pair<CWideString_const_,float>_>,std::pair<CWideString_const_,float>,std'
+        Module = 'std'
         Source = '00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp'
         TestSource = '00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0_test.cpp'
         PassPattern = 'PASS_0086aaf0'
@@ -166399,7 +166399,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006951a0'
-        Module = '_unattributed'
+        Module = 'std::pair<const long,CCharString>'
         Source = '00/69/unattributed_SPairLongCSecond0099ec30_006951a0.cpp'
         TestSource = '00/69/unattributed_SPairLongCSecond0099ec30_006951a0_test.cpp'
         PassPattern = '006951a0_TEST PASS'
@@ -173175,7 +173175,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007ac8f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/7a/global_UninitCopyCElement40099ec30007ac8f0_007ac8f0.cpp'
         TestSource = '00/7a/global_UninitCopyCElement40099ec30007ac8f0_007ac8f0_test.cpp'
         PassPattern = '007ac8f0_TEST PASS'
@@ -276159,7 +276159,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbc940'
-        Module = '_global'
+        Module = 'std::vector<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > >'
         Source = '00/cb/global_CScriptThingVectorReallocate_00cbc940.cpp'
         TestSource = '00/cb/global_CScriptThingVectorReallocate_00cbc940_test.cpp'
         PassPattern = '00cbc940_TEST PASS'
@@ -287624,7 +287624,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cba4a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_UninitCopyPairCharStringCountedPointer00cba4a0_00cba4a0.cpp'
         TestSource = '00/cb/global_UninitCopyPairCharStringCountedPointer00cba4a0_00cba4a0_test.cpp'
         PassPattern = '00cba4a0_TEST PASS'
@@ -288206,7 +288206,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cba4e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_UninitFillNSPairCharStringCountedPointer00cba4e0_00cba4e0.cpp'
         TestSource = '00/cb/global_UninitFillNSPairCharStringCountedPointer00cba4e0_00cba4e0_test.cpp'
         PassPattern = '00cba4e0_TEST PASS'

@@ -1,32 +1,11 @@
-// std::_Cons_val<allocator<pair<CWideString const,float>>, pair<CWideString const,float>, pair<CWideString,float>>
-// Retail 0x00a537d0. Constructs a pair<CWideString const,float> in-place at `dest`
-// from source pair `src`: copy-construct the CWideString key, then copy the float.
-//
-// Layout of pair<CWideString const, float>:
-//   +0: CWideString  (a single pointer member -> 4 bytes)
-//   +4: float
-//
-// dest arrives in ecx, src in edx (2-arg __fastcall). The CWideString copy-ctor
-// (0x0099ec30) is a real __fastcall: this=dest (ecx untouched), one stack arg = src.
-
-class CWideString { public:
-	// Copy-ctor at 0x0099ec30. Real member => true __fastcall: this in ecx,
-	// `src` pushed as the single stack arg (edx left untouched).
-	void CopyCtor(CWideString* src);
-	unsigned short* m_buf;
-};
-
-struct PairKF {
-	CWideString key;
-	float val;
-};
-
-// _Cons_val: ecx = dest pair, edx = source pair.
-void __fastcall Cons_val(PairKF* dest, PairKF* src)
-{
-	if (dest)
-	{
-		dest->key.CopyCtor(&src->key);
-		dest->val = src->val;
-	}
-}
+// std::_Construct(std::pair<const CCharString, float>* p, const std::pair<const CCharString, float>& value) -- copy-construct one element in place (STLport stl/_construct.h)
+// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@M@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@M@0@ABU10@@Z
+// Retail: Fable.exe @ 0x00A537D0, __fastcall (p in ecx, value in edx), nothing for a null p.
+// Name: The timing-event tree of C3DAnimation2 (map<CCharString,float>, 0x00A54620, 0x00A54950, 0x00A54E50) is the only container of the file with such an element; FableWin.pdb constructs the pair in lib_3d_animation_2.obj (0x0323BBF0). 0x006FB1A0 is the pair without the const.
+// Copies the key, then the float. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+// Form: explicit instantiation of the shared STLport header on the real element type.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+template void __fastcall std::_Construct(std::pair<const CCharString, float>*, const std::pair<const CCharString, float>&);

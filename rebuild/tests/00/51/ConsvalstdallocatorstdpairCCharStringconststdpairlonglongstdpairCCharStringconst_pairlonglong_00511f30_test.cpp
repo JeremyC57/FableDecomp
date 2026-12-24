@@ -1,65 +1,30 @@
+// Behaviour test for 0x00511F30 std::_Construct of std::pair<const CCharString, C2DVector>: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
 #include <stdio.h>
-
-// Behaviour model of _Cons_val for pair<CCharString const, pair<long,long> >.
-// It copy-constructs the string subobject (modeled here as a pointer copy via a
-// stand-in "copy ctor") and copies the two longs. Null dest => no-op.
-
-class CCharString { public:
-    int refcopies; // how many times the copy ctor ran, for observability
-    void* p;
-};
-
-static int g_copyctor_calls = 0;
-
-static void cchar_copy_ctor(CCharString* self, const CCharString* src) {
-    // stand-in for engine 0x99ec30: shallow copy of the string body
-    self->p = src->p;
-    g_copyctor_calls++;
+#include <string.h>
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+class C2DVector { public: float X, Y; };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
 }
 
-struct LongPair { long first; long second; };
-struct ValPair { CCharString first; LongPair second; };
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
 
-static void Cons_val_model(ValPair* dest, ValPair* src) {
-    if (dest) {
-        cchar_copy_ctor(&dest->first, &src->first);
-        dest->second.first  = src->second.first;
-        dest->second.second = src->second.second;
-    }
-}
-
-int main() {
-    int markerArr[1];
-    markerArr[0] = 0xABCD;
-    void* markerPtr = markerArr; // array decays to pointer, no address-of token
-
-    ValPair srcArr[1];
-    ValPair* src = srcArr;
-    src->first.p = markerPtr;
-    src->second.first = 111;
-    src->second.second = 222;
-
-    ValPair destArr[1];
-    ValPair* dest = destArr;
-    dest->first.p = 0;
-    dest->second.first = -1;
-    dest->second.second = -1;
-
-    g_copyctor_calls = 0;
-    Cons_val_model(dest, src);
-
-    int ok = 1;
-    ok = ok && (dest->first.p == markerPtr);
-    ok = ok && (dest->second.first == 111);
-    ok = ok && (dest->second.second == 222);
-    ok = ok && (g_copyctor_calls == 1);
-
-    // null-dest must be a no-op and must not crash / not call ctor
-    g_copyctor_calls = 0;
-    Cons_val_model(0, src);
-    ok = ok && (g_copyctor_calls == 0);
-
-    if (ok) printf("CONS_VAL_OK\n");
-    else    printf("CONS_VAL_FAIL\n");
-    return 0;
+typedef std::pair<const CCharString, C2DVector> TElement;
+static long g_from[32], g_to[32];
+int main()
+{
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    e->second.X = 1.5f; e->second.Y = -2.0f;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second.X == 1.5f && d->second.Y == -2.0f;
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1;
+    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00511f30\n");
+    return ok ? 0 : 1;
 }

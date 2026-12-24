@@ -8,7 +8,8 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00472896, length 233 bytes (__fastcall stream, out).
 // Identity: the catalog label <pair<long,long>, CCharString> is propagated; the map here is <long, CCharString>.
 // Callees: map::clear 0x00453607, map::insert 0x0047297F.
-// Shape (family recipe): `#pragma optimize("y", off)` + `("s", on)` gives retail's frame-pointer size TU; the key and value traits are
+// Shape (family recipe): `#pragma optimize("s", on)` gives retail's frame-pointer size TU. ("y", off) is not needed for it, and with it the unreferenced
+//   copy of 0x006951A0 (the pair constructor from pair<long, CCharString>) would differ from its home. The key and value traits are
 //   empty objects declared at function scope; an out-of-line traits call gets a same-TU noinline stand-in under auto_inline(off)
 //   (it only reads the stream and writes through `out`) so VC7.1 homes the empty traits object in a live slot as retail does.
 // Model: CMemoryDataInputStream from engine/CMemoryDataInputStream.h with a methods-only reader adapter (the inline Read:
@@ -42,7 +43,6 @@
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "engine/CPersistTraits.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 
 template void FABLE_FASTCALL GFSerialiseMapBinaryIn<CCharString, long, std::less<long> >(CMemoryDataInputStream& is, std::map<long, CCharString, std::less<long>, std::allocator<std::pair<const long, CCharString > > >& m);

@@ -1,27 +1,12 @@
-// _Uninit_copy<CElement4_0099ec30*> -- placement-copy [first, last) to dest (4-byte elements, copy ctor @ 0x0099EC30)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007AC8F0, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement4_0099ec30::CElement4_0099ec30(const CElement4_0099ec30&) ; S: add esi,4 ; add edi,4 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x0099EC30 and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 12 bodies.
-#include <new>
+// std::__uninitialized_copy(const CCharString* first, const CCharString* last, CCharString* result, const __false_type&) -- copy-construct a range of strings
+//   (STLport stl/_uninitialized.h)
+// Leaf: ??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Retail: Fable.exe @ 0x007AC8F0, 46 bytes, __fastcall, `ret 8`.
+// Name: best evidence, not proven (nothing in the image refers to it): the library function by its shape, the element by its copy constructor
+//   0x0099EC30 = CCharString. Its twin 0x0044B120 holds the instantiation with a non-const source, so this one has the const source of a vector copy.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 
-struct CElement4_0099ec30 {
-    unsigned char _body[0x4];
-    CElement4_0099ec30(const CElement4_0099ec30& other);           // 0x0099EC30
-};
-
-struct CRetailAllocator { };
-
-CElement4_0099ec30* __fastcall UninitCopy_CElement4_0099ec30_007ac8f0(CElement4_0099ec30* first, CElement4_0099ec30* last, CElement4_0099ec30* dest, CRetailAllocator allocator)
-{
-    CElement4_0099ec30* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement4_0099ec30(*first);
-    return d;
-}
+template CCharString* __fastcall std::__uninitialized_copy(const CCharString*, const CCharString*, CCharString*, const std::__false_type&);

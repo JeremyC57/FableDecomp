@@ -22,10 +22,6 @@
 #include "engine/CDiskFileWin32.h"
 #include "fable_string.h"
 
-struct CStringFileArgument : CCharString {
-    CStringFileArgument(const char* text, long length) : CCharString(text, length) { }
-    CStringFileArgument(const CStringFileArgument&);   // 0x0099EC30 native copy
-};
 class CExceptionBase {
 public:
     CExceptionBase() { }
@@ -35,7 +31,7 @@ class CBBBFileException : public CExceptionBase {
 public:
     enum EFileExceptionType { NullBuffer = 1, WriteFailed = 5, NotOpenForWrite = 8, BadPosition = 11 };
     EFileExceptionType Type;
-    CBBBFileException(CStringFileArgument text, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(text)), Type(type) { }
+    CBBBFileException(CCharString text, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(text)), Type(type) { }
 };
 
 union LARGE_INTEGER {
@@ -50,11 +46,11 @@ void CDiskFileWin32::MovePosition(long delta)
 {
     SetFilePointer(WinFileHandle, 0, 0, 1);
     if (Position + delta < 0) {
-        CStringFileArgument message("Cannot move before beginning of file", -1);
+        CCharString message("Cannot move before beginning of file", -1);
         throw CBBBFileException(message, CBBBFileException::BadPosition);
     }
     if (Position + delta > Length) {
-        CStringFileArgument message("Cannot seek past end of file", -1);
+        CCharString message("Cannot seek past end of file", -1);
         throw CBBBFileException(message, CBBBFileException::BadPosition);
     }
     Position += delta;

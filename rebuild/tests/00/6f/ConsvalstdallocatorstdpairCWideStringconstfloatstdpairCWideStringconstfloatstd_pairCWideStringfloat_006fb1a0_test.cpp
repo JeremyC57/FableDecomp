@@ -1,48 +1,29 @@
+// Behaviour test for 0x006FB1A0 std::_Construct of std::pair<CCharString, float>: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
 #include <stdio.h>
-
-struct WStr {
-    void* p;
-    void Cons(void* srcStr);
-};
-struct PairWF {
-    WStr  first;
-    float second;
-};
-
-static int g_consCalls = 0;
-static void* g_lastSrc = 0;
-
-void WStr::Cons(void* srcStr)
-{
-    g_consCalls++;
-    g_lastSrc = srcStr;
-    this->p = *(void**)srcStr;   // mimic a string copy
+#include <string.h>
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
 }
 
-void __fastcall _Cons_val(PairWF* _P, void* _Vraw);
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
 
+typedef std::pair<CCharString, float> TElement;
+static long g_from[32], g_to[32];
 int main()
 {
-    PairWF src;
-    src.first.p = (void*)0xABCD1234;
-    src.second = 3.5f;
-
-    PairWF dst;
-    dst.first.p = 0;
-    dst.second = 0.0f;
-
-    _Cons_val(&dst, &src);
-
-    int ok = (g_consCalls == 1)
-          && (g_lastSrc == (void*)&src.first)
-          && (dst.first.p == (void*)0xABCD1234)
-          && (dst.second == 3.5f);
-
-    // null dest path must be a no-op
-    _Cons_val((PairWF*)0, &src);
-    ok = ok && (g_consCalls == 1);
-
-    if (ok) printf("PARITY_OK cons=%d f=%.1f\n", g_consCalls, dst.second);
-    else    printf("FAIL cons=%d\n", g_consCalls);
-    return 0;
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    e->second = 3.5f;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 3.5f;
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1;
+    printf(ok ? "PARITY_OK\n" : "FAIL_006fb1a0\n");
+    return ok ? 0 : 1;
 }

@@ -1,45 +1,31 @@
-// Behaviour model for _Cons_val range-construct
+// Behaviour test for 0x00A6ED60 std::_Construct of std::pair<CCharString, C3DDummyObject>: links the row object. One element is copied
+// (the string through its copy constructor, once), and a null place is left alone.
 #include <stdio.h>
 #include <string.h>
-
-struct WStr { wchar_t* p; };
-struct Entry { int raw[13]; };
-struct Pair { WStr first; Entry second; };
-
-static int g_ctor_calls = 0;
-
-// model the copy ctor as an out-of-line call
-static void wstr_copy(WStr* dst, const WStr* src) {
-    dst->p = src->p;   // shallow, but counts
-    g_ctor_calls++;
+class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
+class C3DDummyObject { public: long Words[13]; };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
 }
 
-static void cons_val(Pair* dest, Pair* src) {
-    if (dest) {
-        wstr_copy(&dest->first, &src->first);
-        dest->second = src->second;   // 13 dwords raw copy
-    }
-}
+static int g_copies = 0;
+static const void* g_place = 0;
+CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
+static bool Words(const long* w) { for (int i = 0; i < 13; ++i) if (w[i] != i * 7 + 1) return false; return true; }
 
-int main() {
-    Pair src;
-    src.first.p = (wchar_t*)0xDEADBEEF;
-    for (int i = 0; i < 13; i++) src.second.raw[i] = i * 7 + 1;
-
-    Pair dst;
-    memset(&dst, 0, sizeof(dst));
-    cons_val(&dst, &src);
-
-    int ok = 1;
-    if (dst.first.p != src.first.p) ok = 0;
-    if (g_ctor_calls != 1) ok = 0;
-    for (int i = 0; i < 13; i++) if (dst.second.raw[i] != src.second.raw[i]) ok = 0;
-
-    // null dest = no-op, no crash
-    cons_val(0, &src);
-    if (g_ctor_calls != 1) ok = 0;
-
-    if (ok) printf("CONS_VAL_OK\n");
-    else printf("CONS_VAL_FAIL\n");
-    return 0;
+typedef std::pair<CCharString, C3DDummyObject> TElement;
+static long g_from[32], g_to[32];
+int main()
+{
+    TElement* e = reinterpret_cast<TElement*>(g_from);
+    TElement* d = reinterpret_cast<TElement*>(g_to);
+    g_from[0] = 0x1234;                                    // the string's one pointer
+    for (int i = 0; i < 13; ++i) e->second.Words[i] = i * 7 + 1;
+    std::_Construct(d, *e);
+    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && Words(d->second.Words);
+    std::_Construct((TElement*)0, *e);
+    ok = ok && g_copies == 1;
+    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00a6ed60\n");
+    return ok ? 0 : 1;
 }
