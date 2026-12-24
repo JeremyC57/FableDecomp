@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00419323	C_SIMVOICE_1	respell	self	hand_port	??0CNetworkClient@@QAE@XZ	00419323	
+00419747	C_SIMVOICE_1	respell	self	hand_port	??0CFrameRateSmoother@@QAE@XZ	00419747	
+00455e39	C_SIMVOICE_1	respell	self	hand_port	??0CSimVoice@@QAE@XZ	00455e39	
+00455e72	C_SIMVOICE_1	respell	self	hand_port	??0CSimVoicesDef@@QAE@XZ	00455e72	
+00415e67	C_SIMVOICE_1	respell	self	hand_port	??_GCNetworkServer@@UAEPAXI@Z	00415e67	
+00419365	C_SIMVOICE_1	respell	self	hand_port	??_GCNetworkClient@@UAEPAXI@Z	00419365	
+0041977d	C_SIMVOICE_1	respell	self	hand_port	??_GCFrameRateSmoother@@UAEPAXI@Z	0041977d	
+00455e90	C_SIMVOICE_1	respell	self	hand_port	??_GCSimVoice@@UAEPAXI@Z	00455e90	
+0045c523	C_SIMVOICE_1	respell	self	hand_port	??_GCSimVoicesDef@@UAEPAXI@Z	0045c523	

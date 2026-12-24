@@ -1,0 +1,99 @@
+// CV_MayorsInvitationScript::WatchExposeMayorProgress() -- once the bribe path is taken hand the hero the Mayor's Invitation quest card (once) and set its objective; if the hero duel has not been fought yet also start MonitorThunderHeroDuel
+// Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line).
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00EB94A0, 0x264 bytes, plain `ret`. PDB ?WatchExposeMayorProgress@CV_MayorsInvitationScript@NScript@@QAEXXZ.
+// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, IsActiveThreadTerminating 0x00CB7940,
+//   operator new 0x00BFEA1A, CSpawnedFuncBase(const CCharString&, unsigned long) 0x00CDD450 (CSpawnedFunc<CV_MayorsInvitationScript>
+//   vtable 0x012F0548, MonitorThunderHeroDuel 0x00EB70F0), AddSpawnedFunction 0x00CB7E50; CGameScriptInterface slots 7
+//   NewScriptFrame, 295 GiveHeroQuestCardDirectly, 296 SetQuestCardObjective, 655 GetActiveQuestName.
+// Shape: the spawn uses the inline `AddSpawnedFunction(func, CCharString(const char* region = ""))` (region temporary built after new, the
+//   thread name guarded by a flag in ebx); QuestCardGiven is set at the end of both arms.
+// Layout (retail = Ego_r.pdb - 0x14): Game +0x40, the shared master data +0x44 (its +0x63 and +0xd5 are unnamed flags:
+//   the hero duel is done / the bribe path was taken, cf. PhaseFive 0x00E7A740), QuestCardGiven +0x50.
+// NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+//   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+//   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+class CCharString { public:                                     // 4 bytes: the shared string block pointer
+    void* PStringData;
+    CCharString(const char* text, long length = -1);     // 0x0099EBF0
+    ~CCharString();                                      // 0x0099EAE0
+};
+void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
+
+#include "engine/CCountedPointer.h"
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+#include "engine/C3DVector.h"
+extern C3DVector g_ZeroVector;                           // 0x0143E8E0
+struct CScriptThingImp {                                 // the game-side thing behind a CScriptThing
+    virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3(); virtual void i4(); virtual void i5();
+    virtual const C3DVector& GetPosition() const;        // slot 6 (+0x18)
+};
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
+// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
+// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
+struct CMasterScriptData {
+    unsigned char _pad00[0x63];
+    bool HeroDuelDone;                                   // +0x63 (unnamed)
+    unsigned char _pad64[0xd5 - 0x64];
+    bool MayorBribePathTaken;                            // +0xd5 (unnamed)
+};
+namespace NScript {
+class CV_MayorsInvitationScript : public CScriptBase {
+public:
+    CGameScriptInterface* Game;                          // +0x40
+    CMasterScriptData* PMasterData;                      // +0x44
+    bool MissionSucceeded;                               // +0x48
+    bool MissionFailed;                                  // +0x49
+    bool MissionOver;                                    // +0x4a
+    bool HeroAbortedQuest;                               // +0x4b
+    bool HeroLearnedSecret;                              // +0x4c
+    bool HeroReturnedFromParanoidQuest;                  // +0x4d
+    bool HeroHasDefeatedThunder;                         // +0x4e
+    bool HeroHasLostToThunder;                           // +0x4f
+    bool QuestCardGiven;                                 // +0x50
+    void MonitorThunderHeroDuel();                       // 0x00EB70F0
+    void WatchExposeMayorProgress();
+};
+} // namespace NScript
+using NScript::CV_MayorsInvitationScript;
+
+void NScript::CV_MayorsInvitationScript::WatchExposeMayorProgress()
+{
+    while (!PMasterData->MayorBribePathTaken) {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+    }
+    if (IsActiveThreadTerminating())
+        return;
+    if (QuestCardGiven)
+        return;
+    if (IsActiveThreadTerminating())
+        return;
+    Game->GiveHeroQuestCardDirectly("OBJECT_QUEST_CARD_MAYORS_INVITATION", Game->GetActiveQuestName(), false);
+    if (PMasterData->HeroDuelDone) {
+        if (IsActiveThreadTerminating())
+            return;
+        Game->SetQuestCardObjective(Game->GetActiveQuestName(), "TEXT_QUEST_MAYORS_INVITATION_OBJECTIVE_09", "", "");
+    } else {
+        if (IsActiveThreadTerminating())
+            return;
+        Game->SetQuestCardObjective(Game->GetActiveQuestName(), "TEXT_QUEST_MAYORS_INVITATION_OBJECTIVE_07", "", "");
+        AddSpawnedFunction(new CSpawnedFunc<CV_MayorsInvitationScript>("MonitorThunderHeroDuel", 0, this, &NScript::CV_MayorsInvitationScript::MonitorThunderHeroDuel), CCharString(""));
+    }
+    QuestCardGiven = true;
+}

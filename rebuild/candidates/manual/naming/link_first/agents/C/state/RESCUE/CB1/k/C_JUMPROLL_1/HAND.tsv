@@ -1,0 +1,5 @@
+owner	old	new	target
+00488d10	?InitInterfaces@CPlayer@@AAEXXZ	?InitInterfaces@CPlayer@@AAEXXZ	00488d10
+0048d680	?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCInputProcessCombat@@UAEPAXI@Z	0048d680
+00691130	?ProcessInput@CInputProcessQuestCompletionUI@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00691130
+0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068b2e0
