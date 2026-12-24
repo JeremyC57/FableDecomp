@@ -5105,3 +5105,4 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CCoda2DSource.h	naming	claimed	C_LAST_1: AllocateVoice (slot 8), a declaration behind a switch, off by default
 2026-12-24	C	engine/CEngineInternalPrimitiveAnimatedMesh.h	naming	claimed	C_LAST_1: CCache's default constructor written out behind a switch, off by default
 2026-12-24	C	00a65690,00a66600,00a66750,009f2310,engine/CMemoryAllocatorBase.h,engine/CMemoryAllocatorVariableSize.h	naming	claimed	C_TABLES_A: deleting destructors of the memory allocators, operator delete and their callers
+2026-12-24	C	00a65a50	naming	claimed	C_TABLES_A: calls DeleteChunk and FreeArea by their PDB names
