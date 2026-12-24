@@ -1,0 +1,19 @@
+# leaf ??0CInitBaseClass@@QAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	a2,b,c	pickany	7	7	n	y	??1CBaseClass@@UAE@XZ
+EQ	EQ	004371f0	c	pickany	30	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a2d0	b,c	strong	9	9	n	n	??0CBaseClass@@QAE@XZ
+EQ	EQ	0099a2f0	b,c	strong	9	9	n	n	??0CBaseClassNonCopyable@@IAE@XZ
+EQ	EQ	0099a470	b,c	pickany	31	31	n	n	??_GCBaseClassNonCopyable@@MAEPAXI@Z
+EQ	EQ	0099a330	b,c	strong	4	4	n	n	?IsValid@CInitBaseClass@@QBE_NXZ
+EQ	EQ	0099a340	b,c	strong	1	1	n	y	?Validate@CInitBaseClass@@UBEXXZ
+EQ	EQ	0099a350	b,c	strong	6	6	n	n	?Initialise@CInitBaseClass@@IAE_NXZ
+EQ	EQ	0099a360	b,c	strong	17	17	n	n	?Uninitialise@CInitBaseClass@@IAEXXZ
+EQ	EQ	0099a410	b,c	strong	29	29	n	n	??1CInitBaseClass@@UAE@XZ
+EQ	EQ	0099a380	b,c	strong	16	16	n	n	??0CBaseObject@@IAE@XZ
+EQ	EQ	0099a390	b,c	strong	18	18	n	n	??0CBaseObject@@IAE@ABV0@@Z
+EQ	EQ	0099a3b0	b,c	strong	5	5	n	n	??4CBaseObject@@IAEAAV0@ABV0@@Z
+EQ	EQ	0099a3c0	b,c	strong	44	44	n	n	?ClearIntelligentPointers@CBaseObject@@QAEXXZ
+EQ	EQ	0099a400	b,c	strong	1	1	n	n	?Validate@CBaseObject@@UBEXXZ
+EQ	EQ	0099a430	b,c	strong	56	56	n	n	??1CBaseObject@@MAE@XZ
+EQ	EQ	0099a490	b,c	pickany	55	55	n	y	??_GCInitBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a4d0	b,c	pickany	76	76	n	n	??_GCBaseObject@@MAEPAXI@Z

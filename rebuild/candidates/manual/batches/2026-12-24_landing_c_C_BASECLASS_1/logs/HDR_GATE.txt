@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/99/CBaseObject_CBaseObject_0099a380_test.cpp: gains SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)

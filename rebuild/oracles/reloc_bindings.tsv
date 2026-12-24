@@ -2798,7 +2798,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?FreeTree_CTreeOwner_00999e50@CTreeOwner_00999e50@@QAEXPAUSNode@@@Z	00999e50	00999e50
 ?Erase@CRetailTree_erase00999e50@@QAEXPAUnode@1@@Z	00999e50	0099a020
 ??_7CInitBaseClass@@6B@	0129a7cc	0099a310
-?g_initBaseClassCount_013bca18@@3JA	013bca18	0099a310
 ??_7CBaseClass@@6B@	01231710	0099a430
 ??_7CBaseObject@@6B@	0129a7d8	0099a430
 __imp__SetFilePointer@16	0143fde8	0099a560
@@ -47313,3 +47312,7 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$copy_backward@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@00@Z	00758c50	00758e00
 ??$__unguarded_linear_insert@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@U10@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z	00758390	00758e00
 ?Validate@CTCCameraPointScripted@@UBE_NAAVCCharString@@@Z	0075cdf0	0075cdf0
+?GNoInitClassesInstantiated@@3KA	013bca18	0099a310
+?ClearIntelligentPointers@CBaseObject@@QAEXXZ	0099a3c0	0099a3c0
+??_GCInitBaseClass@@UAEPAXI@Z	0099a490	0099a490
+??_GCBaseObject@@MAEPAXI@Z	0099a4d0	0099a4d0

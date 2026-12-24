@@ -1,13 +1,5 @@
-// CBaseObject::Validate() const -- the release build's validation hook: nothing (`ret`)
+// CBaseObject::Validate() const -- empty in the release build
 // Leaf: ?Validate@CBaseObject@@UBEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A400, 1 byte (`ret`).
-// Identity: slot 1 of the CBaseObject vtable 0x0129A7D8 (rtti-vtables.tsv: 0x0099A4D0, 0x0099A400, ...); Ego_r.pdb and
-//   FableWin.pdb ?Validate@CBaseObject@@UBEXXZ (public virtual const; InternalValidate is the protected worker).
-class CBaseObjectPointer;
-
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-void CBaseObject::Validate() const
-{
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A400, slot 1 of the class table 0x0129A7D8.
+// The code stands in the file of 0x0099A2F0.
+#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"

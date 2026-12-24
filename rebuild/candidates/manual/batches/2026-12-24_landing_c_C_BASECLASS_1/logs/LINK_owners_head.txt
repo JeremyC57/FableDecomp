@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+0099a310.obj : error LNK2005: "public: __thiscall CBaseClass::CBaseClass(void)" (??0CBaseClass@@QAE@XZ) already defined in 0099a2f0.obj
+0099a490.obj : error LNK2005: "public: __thiscall CBaseClass::CBaseClass(void)" (??0CBaseClass@@QAE@XZ) already defined in 0099a2f0.obj
+0099a490.obj : error LNK2005: "public: __thiscall CInitBaseClass::CInitBaseClass(void)" (??0CInitBaseClass@@QAE@XZ) already defined in 0099a310.obj
+0099a4d0.obj : error LNK2005: "public: __thiscall CBaseClass::CBaseClass(void)" (??0CBaseClass@@QAE@XZ) already defined in 0099a2f0.obj
+0099a4d0.obj : error LNK2005: "protected: __thiscall CBaseObject::CBaseObject(void)" (??0CBaseObject@@IAE@XZ) already defined in 0099a380.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_BASECLASS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,4 @@
+# leaf ??1CBaseObject@@MAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	b,c	pickany	7	7	n	n	??1CBaseClass@@UAE@XZ
+NEQ	NEQ	004371f0	c	pickany	31	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a4d0	b,c	pickany	76	76	n	y	??_GCBaseObject@@MAEPAXI@Z

@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 25706 landed candidate objects
+orphan check: preprocessor cache 26540 hits, 33 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25678 hits (867 of them thin rows read from their unit), 28 compiled ($S/orphan_cache)
+  ??0CBaseClassNonCopyable@@IAE@XZ: 476 landed objects define or reference it, 476 not cleared
+  ??0CBaseObject@@IAE@ABV0@@Z: 22 landed objects define or reference it, 22 not cleared
+  ??0CBaseObject@@IAE@XZ: 591 landed objects define or reference it, 591 not cleared
+  ??1CBaseObject@@MAE@XZ: 554 landed objects define or reference it, 554 not cleared
+  ??4CBaseObject@@IAEAAV0@ABV0@@Z: 119 landed objects define or reference it, 119 not cleared
+  ??_GCBaseObject@@MAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ClearIntelligentPointers@CBaseObject@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CInitBaseClass@@IAE_NXZ: 10 landed objects define or reference it, 10 not cleared
+  ?IsValid@CInitBaseClass@@QBE_NXZ: 22 landed objects define or reference it, 22 not cleared
+  ?Validate@CBaseObject@@UBEXXZ: 1286 landed objects define or reference it, 1286 not cleared

@@ -1,6 +1,5 @@
+// CInitBaseClass::Validate() const -- empty in the release build
 // Leaf: ?Validate@CInitBaseClass@@UBEXXZ
-#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
-#include "engine/CInitBaseClass.h"
-void CInitBaseClass::Validate() const
-{}
-// Flatten route (flatten_pilot v4, NF324): CInitBaseClass_Validate -> CInitBaseClass::Validate, the RTTI-placed PDB member; class model: engine/CInitBaseClass.h under FABLE_RETAIL_CINITBASECLASS_VALIDATE.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A340, slot 1 of the class table 0x0129A7CC.
+// The code stands in the file of 0x0099A2F0.
+#include "../src/compiled/00/99/CBaseClassNonCopyable_CBaseClassNonCopyable_0099a2f0.cpp"
