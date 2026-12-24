@@ -1,5 +1,5 @@
 // std::__unguarded_partition(pair<CCharString, CTCBase::CRegisteredTCInfo>* first, pair* last, pair pivot, CKeyPairCompareLess comp) -- STLport quicksort partition step over the thing-component registry (ordered by name): advance first past smaller names, retreat last past larger ones, swap the out-of-place pair, return the split point; the by-value pivot is destroyed here
-// Leaf: ??$__unguarded_partition@
+// Leaf: ??$__unguarded_partition@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@0U10@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DFCEA, 113 bytes, `ret 14h` (size-optimised TU: unaligned entry).
 // Caller: 0x004E828F (the introsort loop of CVectorMap<CCharString, CTCBase::CRegisteredTCInfo, ..>::Sort, Ego_r.pdb).
 // Callees: CBasicString<char>::operator< 0x00429950 (behind the inlined CCharString::operator< block-pointer tests),
@@ -72,7 +72,7 @@ template <class _T1, class _T2> struct pair {
     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
     pair(const pair& __p) : first(__p.first), second(__p.second) { }
 };
-template <class _ForwardIter1, class _ForwardIter2> void __fastcall iter_swap(_ForwardIter1 __a, _ForwardIter2 __b);
+template <class T1> void __fastcall swap(T1 &, T1 &);
 template <class _RandomAccessIter, class _Tp, class _Compare>
 _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
 {
@@ -84,7 +84,7 @@ _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _R
             --__last;
         if (!(__first < __last))
             return __first;
-        iter_swap(__first, __last);
+        std::swap< std::pair<CCharString,CTCBase::CRegisteredTCInfo> >(*(std::pair<CCharString,CTCBase::CRegisteredTCInfo>*)__first, *(std::pair<CCharString,CTCBase::CRegisteredTCInfo>*)__last);
         ++__first;
     }
 }

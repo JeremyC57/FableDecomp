@@ -1,0 +1,6 @@
+stand-in 00448ab0 -> 00448450 ??$swap@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@ | home self ??$iter_swap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTy
+stand-in 004f932c -> 004f963d ?_M_clear@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryC | home self ?_M_clear@?$vector@VCAttackHistoryCombo@@@std@@QAEXXZ
+stand-in 00535950 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 00594637 -> 005928a8 ??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$ | home self ??RCContextSensitivePriorityCompare@@QBE_NABUSContextEntry_Retail@@0@Z
+stand-in 00594637 -> 005928a8 ??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$ | home self ??RCContextSensitivePriorityCompare@@QBE_NABUSContextEntry_Retail@@0@Z
+CALLTARGETS E1_CALLS_1: 254 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

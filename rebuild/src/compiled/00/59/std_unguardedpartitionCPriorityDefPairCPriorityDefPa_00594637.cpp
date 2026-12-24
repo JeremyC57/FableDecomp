@@ -1,5 +1,5 @@
 // std::__unguarded_partition<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>(first, last, pivot, comp) -- Hoare partition of the context-sensitive item pairs around a by-value pivot
-// Leaf: __unguarded_partition
+// Leaf: ??$__unguarded_partition@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@0U10@VCContextSensitivePriorityCompare@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00594637, 82 bytes, `ret 0Ch` (`/Gr` `__fastcall`: first in ecx, last in edx; the
 // 8-byte by-value pivot and the 4-byte comparator slot on the stack; returns the split point).
 // Element: std::pair<long, CDefPointer<const CContextSensitiveItemDef> > (8 bytes), ordered by
@@ -38,7 +38,7 @@ public:
 };
 
 namespace std {
-void __fastcall iter_swap(CPriorityDefPair* __i1, CPriorityDefPair* __i2);   // 0x005938F1
+template <class T1> void __fastcall swap(T1 &, T1 &);   // 0x005938F1
 
 template <class _RandomAccessIter, class _Tp, class _Compare>
 _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot,
@@ -52,7 +52,7 @@ _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _R
             --__last;
         if (!(__first < __last))
             return __first;
-        iter_swap(__first, __last);
+        std::swap< std::pair<long,CDefPointer<CContextSensitiveItemDef const> > >(*(std::pair<long,CDefPointer<CContextSensitiveItemDef const> >*)__first, *(std::pair<long,CDefPointer<CContextSensitiveItemDef const> >*)__last);
         ++__first;
     }
 }

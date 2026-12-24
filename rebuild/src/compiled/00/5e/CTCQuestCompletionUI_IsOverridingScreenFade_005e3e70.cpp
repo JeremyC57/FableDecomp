@@ -1,6 +1,6 @@
 // CTCQuestCompletionUI::IsOverridingScreenFade  @ 0x005e3e70  (__fastcall, this=ecx)
-// Leaf: ?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQuestCompletionUI@@@Z
-class CTCQuestCompletionUI { public:
+// Leaf: ?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+class CTCQuestCompletionUI { public: bool IsOverridingScreenFade() const; public:
     char   pad00[0x0c];
     unsigned char Active;
     char   pad0d[0x10-0x0d];
@@ -12,10 +12,10 @@ class CTCQuestCompletionUI { public:
     unsigned char m_c0;
 };
 
-bool __fastcall CTCQuestCompletionUI_IsOverridingScreenFade(CTCQuestCompletionUI* completionUI)
+bool CTCQuestCompletionUI::IsOverridingScreenFade() const
 {
-    if (completionUI->Active != 0 && completionUI->m_1c == 0 && completionUI->m_c0 == 0
-        && completionUI->m_10 != completionUI->m_14)
+    if (this->Active != 0 && this->m_1c == 0 && this->m_c0 == 0
+        && this->m_10 != this->m_14)
         return true;
     return false;
 }

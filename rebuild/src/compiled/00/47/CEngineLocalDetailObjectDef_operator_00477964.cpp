@@ -1,3 +1,4 @@
+// Leaf: ??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z
 // CEngineLocalDetailObjectDef::operator=(CEngineLocalDetailObjectDef&) -- assign the native parent state, rendering values, and the eight PDB-named flags
 // Retail: Fable.exe function 0x00477964, 294 bytes.
 // Callee: CParentDefClassBase::operator= @ 0x00431ED0.
@@ -56,7 +57,7 @@ class CEngineLocalDetailObjectDef : public CParentDefClassBase { public:
     unsigned char HasLandscapeNormalLighting : 1;
     unsigned char TiltToSlope : 1;
     unsigned char HasWindSkew : 1;
-    CEngineLocalDetailObjectDef* operator=(CEngineLocalDetailObjectDef& other);
+    CEngineLocalDetailObjectDef& operator=(CEngineLocalDetailObjectDef const&);
 };
 
 #ifdef _MSC_VER
@@ -67,34 +68,34 @@ FABLE_STATIC_ASSERT(offsetof(CEngineLocalDetailObjectDef, WindSkewSpeedFactor) =
 FABLE_STATIC_ASSERT(sizeof(CEngineLocalDetailObjectDef) == 0x88);
 #endif
 
-CEngineLocalDetailObjectDef* CEngineLocalDetailObjectDef::operator=(CEngineLocalDetailObjectDef& other)
+CEngineLocalDetailObjectDef& CEngineLocalDetailObjectDef::operator=(CEngineLocalDetailObjectDef const& other)
 {
-    CParentDefClassBase::operator=(other);
-    Mesh = other.Mesh;
-    ShadowMesh = other.ShadowMesh;
-    Probability = other.Probability;
-    ThemeBlendThreshold = other.ThemeBlendThreshold;
-    Scale = other.Scale;
-    ScaleRandomElement = other.ScaleRandomElement;
-    FadeStart = other.FadeStart;
-    FadeEnd = other.FadeEnd;
-    ZSpriteMesh = other.ZSpriteMesh;
-    ZSpriteFadeStart = other.ZSpriteFadeStart;
-    ZSpriteFadeEnd = other.ZSpriteFadeEnd;
-    SlopeFadeStart = other.SlopeFadeStart;
-    SlopeFadeEnd = other.SlopeFadeEnd;
-    AlphaRef = other.AlphaRef;
-    AlphaMipBias = other.AlphaMipBias;
-    WindSkewConstantFactor = other.WindSkewConstantFactor;
-    WindSkewRandomFactor = other.WindSkewRandomFactor;
-    WindSkewSpeedFactor = other.WindSkewSpeedFactor;
-    CastShadows = other.CastShadows;
-    ReceiveShadows = other.ReceiveShadows;
-    IsRepeatedMesh = other.IsRepeatedMesh;
-    IsZSprite = other.IsZSprite;
-    AlphaIsBoolean = other.AlphaIsBoolean;
-    HasLandscapeNormalLighting = other.HasLandscapeNormalLighting;
-    TiltToSlope = other.TiltToSlope;
-    HasWindSkew = other.HasWindSkew;
-    return this;
+    CParentDefClassBase::operator=(((CEngineLocalDetailObjectDef&)other));
+    Mesh = ((CEngineLocalDetailObjectDef&)other).Mesh;
+    ShadowMesh = ((CEngineLocalDetailObjectDef&)other).ShadowMesh;
+    Probability = ((CEngineLocalDetailObjectDef&)other).Probability;
+    ThemeBlendThreshold = ((CEngineLocalDetailObjectDef&)other).ThemeBlendThreshold;
+    Scale = ((CEngineLocalDetailObjectDef&)other).Scale;
+    ScaleRandomElement = ((CEngineLocalDetailObjectDef&)other).ScaleRandomElement;
+    FadeStart = ((CEngineLocalDetailObjectDef&)other).FadeStart;
+    FadeEnd = ((CEngineLocalDetailObjectDef&)other).FadeEnd;
+    ZSpriteMesh = ((CEngineLocalDetailObjectDef&)other).ZSpriteMesh;
+    ZSpriteFadeStart = ((CEngineLocalDetailObjectDef&)other).ZSpriteFadeStart;
+    ZSpriteFadeEnd = ((CEngineLocalDetailObjectDef&)other).ZSpriteFadeEnd;
+    SlopeFadeStart = ((CEngineLocalDetailObjectDef&)other).SlopeFadeStart;
+    SlopeFadeEnd = ((CEngineLocalDetailObjectDef&)other).SlopeFadeEnd;
+    AlphaRef = ((CEngineLocalDetailObjectDef&)other).AlphaRef;
+    AlphaMipBias = ((CEngineLocalDetailObjectDef&)other).AlphaMipBias;
+    WindSkewConstantFactor = ((CEngineLocalDetailObjectDef&)other).WindSkewConstantFactor;
+    WindSkewRandomFactor = ((CEngineLocalDetailObjectDef&)other).WindSkewRandomFactor;
+    WindSkewSpeedFactor = ((CEngineLocalDetailObjectDef&)other).WindSkewSpeedFactor;
+    CastShadows = ((CEngineLocalDetailObjectDef&)other).CastShadows;
+    ReceiveShadows = ((CEngineLocalDetailObjectDef&)other).ReceiveShadows;
+    IsRepeatedMesh = ((CEngineLocalDetailObjectDef&)other).IsRepeatedMesh;
+    IsZSprite = ((CEngineLocalDetailObjectDef&)other).IsZSprite;
+    AlphaIsBoolean = ((CEngineLocalDetailObjectDef&)other).AlphaIsBoolean;
+    HasLandscapeNormalLighting = ((CEngineLocalDetailObjectDef&)other).HasLandscapeNormalLighting;
+    TiltToSlope = ((CEngineLocalDetailObjectDef&)other).TiltToSlope;
+    HasWindSkew = ((CEngineLocalDetailObjectDef&)other).HasWindSkew;
+    return *(CEngineLocalDetailObjectDef*)((this));
 }

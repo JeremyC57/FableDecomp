@@ -1,5 +1,5 @@
 // CEnvironmentThemeDaySetDef::operator=(const CEnvironmentThemeDaySetDef&) -- memberwise assignment: base CParentDefClassBase::operator=, the TimeTheme array by its operator=, then the sun/moon angles, colour column, editor colour and fish weight; returns *this
-// Leaf: ??4CEnvironmentThemeDaySetDef
+// Leaf: ??4CEnvironmentThemeDaySetDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00472E83, length 87 bytes.
 // Pragma: #pragma optimize("s", on) (one register, eax, for every copy pair).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0,
@@ -21,11 +21,11 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
 
-struct CEnvironmentThemeDefArray {                                        // retail CArray<CEnvironmentThemeDef> (12 bytes)
+struct CEnvironmentThemeDefVector {                                        // retail CArray<CEnvironmentThemeDef> (12 bytes)
     void* m_pData;
     long  m_size;
     long  m_capacity;
-    CEnvironmentThemeDefArray& operator=(const CEnvironmentThemeDefArray& other);   // 0x00472EDA
+    CEnvironmentThemeDefVector& operator=(const CEnvironmentThemeDefVector& other);   // 0x00472EDA
 };
 
 class CRGBColour { public:
@@ -33,7 +33,7 @@ class CRGBColour { public:
 };
 
 class CEnvironmentThemeDaySetDef : public CParentDefClassBase { public:                 // vtable 0x0123360C
-    CEnvironmentThemeDefArray TimeTheme;                                  // +0x3c
+    CEnvironmentThemeDefVector TimeTheme;                                  // +0x3c
     float                     SunTilt;                                    // +0x48
     float                     SunRotate;                                  // +0x4c
     float                     SunHeight;                                  // +0x50

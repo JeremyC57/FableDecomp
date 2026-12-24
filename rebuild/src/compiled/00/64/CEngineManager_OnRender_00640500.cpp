@@ -1,9 +1,13 @@
+// Leaf: ?OnRender@CEngineManager@@QAEXXZ
 // CEngineManager::OnRender() -- for every active registered component (slot 51), call its OnRender (slot 48) once per pending 16-byte view entry of the vector at +8; then remove every view entry
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00640500, length 88 bytes.
 // Callees: virtual slots 51 (+0xcc, IsActive) and 48 (+0xc0, OnRender(entry)), Vector_RemoveAt @ 0x00515BC0 (on the vector at +8: erase(first, last) of the whole range).
 // Shape: the component list is the sentinel list at +4 (edi = node); the inner loop runs the entry pointer in esi from +8 to +0xc (re-read each iteration,
 // `add esi,10h`) and reloads the component from the node for each call; `cmp esi,[ebx+0Ch] ; je` skips an empty vector; the erase arguments are
 // (first, last) pushed last-first after `lea ecx,[ebx+8]`.
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#include "stlport/fable_containers.h"
+class C2DBoxI;
 struct CEngineComponent_00640320 {               // the registered component: vtable slots 9 (+0x24) OnUpdate, 10 (+0x28) OnPausedUpdate, 48 (+0xc0) OnRender, 51 (+0xcc) IsActive
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
     virtual void OnUpdate(void* context);          // slot 9 (+0x24)
@@ -31,7 +35,6 @@ struct CRetailViewVector {                        // VC6 Dinkumware vector<SView
     SViewEntry* m_pFirst;
     SViewEntry* m_pLast;
     SViewEntry* m_pEnd;
-    void erase(SViewEntry* first, SViewEntry* last);   // 0x00515BC0 (Vector_RemoveAt)
 };
 
 class CEngineManager { public:
@@ -49,5 +52,5 @@ void CEngineManager::OnRender()
                 node->m_pComponent->OnRender(view);
         }
     }
-    m_views.erase(m_views.m_pFirst, m_views.m_pLast);
+    ((std::vector<C2DBoxI,std::allocator<C2DBoxI> >*)&m_views)->erase((C2DBoxI*)m_views.m_pFirst, (C2DBoxI*)m_views.m_pLast);
 }

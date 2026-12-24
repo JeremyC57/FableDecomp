@@ -78,7 +78,7 @@ public:
 };
 class CFrontEndManager : public CFrontEndManagerDonor {
 public:
-    static CFrontEndManager* __fastcall GetInstance_00595582();   // 0x00595582
+    static NUISystem::CFrontEndManager* __fastcall GetInstance();   // 0x00595582
     void Init(CCountedPointer<CGraphicDataBank> graphics, CCountedPointer<CMeshDataBank> meshes, CInputManager* input,
               CDefinitionManager* defs);                 // 0x005958F5
     void BuildComponents(bool flag);                     // 0x00598A1C
@@ -110,7 +110,7 @@ public:
 };
 void CNewFrontendGameComponent::Init2()
 {
-    m_pFrontEndManager = NUISystem::CFrontEndManager::GetInstance_00595582();
+    m_pFrontEndManager = NUISystem::CFrontEndManager::GetInstance();
     m_pFrontEndManager->PGameComponent = this;
     m_pFrontEndManager->m_bQuitFromGame = !g_bFrontEndFlag_01375448;
     InitialiseGraphics();

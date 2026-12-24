@@ -62,8 +62,8 @@ class CThing { public:
 
 class CTCQuickAccessMenu { public:                            // interface type 0xF6
     bool IsActive() const;                           // 0x00625930
-    bool IsClosing() const;                          // 0x00625940
-    void RequestClose();                             // 0x00625920
+    bool IsQuitting() const;                          // 0x00625940
+    void Deactivate();                             // 0x00625920
 };
 
 #include "engine/CCountedPointer.h"
@@ -93,8 +93,8 @@ class CTCInventory : public CTCInventoryBase { public:
 void CTCInventory::AddCloseInventoryEvent()
 {
     CTCQuickAccessMenu* menu = ParentThing->GetTC<CTCQuickAccessMenu>(0xF6);
-    if (menu->IsActive() && !menu->IsClosing())
-        menu->RequestClose();
+    if (menu->IsActive() && !menu->IsQuitting())
+        menu->Deactivate();
     else
         CTCInventoryBase::AddCloseInventoryEvent();
     if (CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().LiveGuiMode)

@@ -1,0 +1,4 @@
+??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z
+?IsBetting@CTCTavernGame@@QAE_NXZ
+?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ

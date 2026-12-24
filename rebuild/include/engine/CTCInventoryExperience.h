@@ -291,6 +291,10 @@ public:
 public:
     virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 11 0x0056F090
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+public:
+    void ProcessExperienceAction();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(183, sizeof(CTCInventoryExperience) == 0x270);
 #endif
@@ -431,6 +435,10 @@ public:
     long          PointsStrength;                            // +0x264
     long          PointsSkill;                               // +0x268
     long          PointsWill;                                // +0x26c
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+public:
+    void ProcessExperienceAction();
+#endif
 };
 #pragma pack(pop)
 

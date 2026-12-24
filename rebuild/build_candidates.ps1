@@ -31346,7 +31346,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bc746'
-        Module = 'CScriptBase'
+        Module = 'NInventory::CItem'
         Source = '00/5b/CScriptBase_IsActiveThreadTerminating_005bc746.cpp'
         TestSource = '00/5b/CScriptBase_IsActiveThreadTerminating_005bc746_test.cpp'
         PassPattern = 'OK_0x005bc746'

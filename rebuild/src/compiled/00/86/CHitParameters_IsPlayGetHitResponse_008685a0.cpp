@@ -7,27 +7,26 @@
 // header's offsets, both branches). The two callees keep the spellings HEAD binds (the hit location's 0x00815270 and the
 // `__fastcall` 0x0085EE90 through the same row-local views), so no callee pair changes.)
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_HITLOCATIONS_BOUND
 #include "engine/CThing.h"
 #include "engine/CHitParameters.h"
+#include "engine/NHitLocations_CHitLocation.h"   // IsToPlayGetHitResponse 0x00815270
 
 struct CThing_008685a0 {
     unsigned char _pad[0x91];
     unsigned char m_91_0 : 1;                      // +0x91 bit 0
     unsigned char m_91_1 : 7;
 };
-struct CTCShotDefinitionBase {
-    bool CanBeHitByMeleeStrike();                  // 0x00815270
-};
-bool __fastcall IsPlayHitResponse_0085ee90(CThing_008685a0* thing);   // 0x0085EE90
+bool __fastcall IsPlayHitResponse(CThing*);   // 0x0085EE90
 
 bool CHitParameters::IsPlayGetHitResponse(const CThing* target) const
 {
     if (PlayHitResponseOverrideSet)
         return PlayHitResponse;
-    if (PHitLocation && !reinterpret_cast<CTCShotDefinitionBase*>(PHitLocation)->CanBeHitByMeleeStrike())
+    if (PHitLocation && !reinterpret_cast<NHitLocations::CHitLocation*>(PHitLocation)->IsToPlayGetHitResponse())
         return false;
     CThing_008685a0* thing = (CThing_008685a0*)target;
-    if (!thing || thing->m_91_0 || IsPlayHitResponse_0085ee90(thing))
+    if (!thing || thing->m_91_0 || IsPlayHitResponse((CThing*)thing))
         return true;
     return false;
 }

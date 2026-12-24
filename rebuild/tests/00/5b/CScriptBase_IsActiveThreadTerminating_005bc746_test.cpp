@@ -1,48 +1,50 @@
-
 #include <stdio.h>
+#include <string.h>
 
-struct Thread { char pad[0x18]; char terminating; };
-class CScriptBase { public: char pad[0x8]; Thread* activeThread; };
-
-char __fastcall IsActiveThreadTerminating(CScriptBase* self)
+struct CPerItemData { unsigned char Augmentations[0xc]; long NumberOfKills, TimeWielded, BestTrophyWitnessesAheadToDate; bool QuestPersistent; };
+struct CItem
 {
-    Thread* t = self->activeThread;
-    if (t)
-        return t->terminating;
-    return 1;
+    long ItemType, NumberOfItems;
+    CPerItemData* PPerItemData_Data;
+    bool IsQuestPersistentFlagSet() const;
+};
+
+bool CItem::IsQuestPersistentFlagSet() const
+{
+    if (PPerItemData_Data)
+        return PPerItemData_Data->QuestPersistent;
+    return true;
 }
 
-static unsigned char call_it(CScriptBase* self)
+static unsigned char call_it(const CItem* self)
 {
-    unsigned char r;
-    __asm {
-        mov ecx, self
-        call IsActiveThreadTerminating
-        mov r, al
-    }
-    return r;
+    bool r = self->IsQuestPersistentFlagSet();
+    unsigned char b;
+    memcpy(&b, &r, 1);
+    return b;
 }
 
 int main()
 {
-    // Case 1: null thread -> returns 1 (true)
-    CScriptBase a;
-    a.activeThread = 0;
+    // Case 1: no data of its own -> true
+    CItem a;
+    a.PPerItemData_Data = 0;
     if (call_it(&a) != 1) { printf("FAIL case1\n"); return 1; }
 
-    // Case 2: thread terminating flag = 1 -> returns 1
-    Thread th;
-    th.terminating = 1;
-    CScriptBase b;
-    b.activeThread = &th;
+    // Case 2: flag set -> 1
+    CPerItemData d;
+    d.QuestPersistent = true;
+    CItem b;
+    b.PPerItemData_Data = &d;
     if (call_it(&b) != 1) { printf("FAIL case2\n"); return 1; }
 
-    // Case 3: thread terminating flag = 0 -> returns 0
-    th.terminating = 0;
+    // Case 3: flag clear -> 0
+    d.QuestPersistent = false;
     if (call_it(&b) != 0) { printf("FAIL case3\n"); return 1; }
 
-    // Case 4: raw byte passthrough (retail returns raw byte, not normalized)
-    th.terminating = (char)0x18;
+    // Case 4: the flag byte is returned as it stands, not normalized
+    unsigned char raw = 0x18;
+    memcpy(&d.QuestPersistent, &raw, 1);
     if (call_it(&b) != 0x18) { printf("FAIL case4\n"); return 1; }
 
     printf("OK_0x005bc746\n");

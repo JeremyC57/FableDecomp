@@ -82,6 +82,10 @@ public:
 public:
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CTHINGBASEDEF_ASSIGN_DECL
+public:
+    CThingBaseDef& operator=(CThingBaseDef const&);
+#endif
 };
 #else
 class CThingBaseDef : public CParentDefClassBase {
@@ -90,6 +94,10 @@ class CThingBaseDef : public CParentDefClassBase {
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CThingBaseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CTHINGBASEDEF_ASSIGN_DECL
+public:
+    CThingBaseDef& operator=(CThingBaseDef const&);
 #endif
 };
 #endif

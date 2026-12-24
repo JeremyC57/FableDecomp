@@ -1,29 +1,28 @@
+// Leaf: ?RemoveAllNonQuestPersistentItems@CCategory_Retail@@QAEXXZ
 #pragma optimize("s", on)
 // CCategory::RemoveAllNonQuestPersistentItems() -- asks the owning inventory (virtual slot 79) to remove every non-empty stack that is not quest persistent
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC836, length 91 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
-// Callees: CItem::IsQuestPersistent @ 0x005BC746 (bool; manifest "CScriptBase::IsActiveThreadTerminating" is propagated), CTCInventoryBase virtual slot 79 (+0x13C) with (ItemType, NumberOfItems).
+// Callees: NInventory::CItem::IsQuestPersistentFlagSet @ 0x005BC746, CTCInventoryBase virtual slot 79 (+0x13C) with (ItemType, NumberOfItems).
 // Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte
 // vector<CItem>; the shipped vector is {first, last, end} (12 bytes), so every member after
 // ItemsInCategory sits 4 bytes lower than the header says: +0x14 PDef (CDefPointer<const
 // CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex,
 // +0x24 HighlightedItemIndex, +0x28 Selected, +0x29 DisplayItems. The header therefore cannot
 // model `this` here; the local CCategory_Retail view below carries the PDB names at the retail offsets.
-// The element is re-indexed after the IsQuestPersistent call (retail reloads `first` and re-adds the
+// The element is re-indexed after the IsQuestPersistentFlagSet call (retail reloads `first` and re-adds the
 // stride) because the virtual call could reallocate the vector: the source indexes `ItemsInCategory[i]` at every use.
-#include "engine/CItem.h"
+#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
+#include "engine/CItem.h"   // NInventory::CItem
 
-struct CItem_Methods : CItem {
-    bool IsQuestPersistent_005bc746();                 // 0x005BC746
-};
 // Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
 // converted to the unsigned size_type; elements are reached through `first`.
 struct CItemVector {
-    CItem_Methods* first;                        // +0x00
-    CItem_Methods* last;                         // +0x04
-    CItem_Methods* end_of_storage;               // +0x08
+    NInventory::CItem* first;                        // +0x00
+    NInventory::CItem* last;                         // +0x04
+    NInventory::CItem* end_of_storage;               // +0x08
     unsigned long size() const { return (unsigned long)(last - first); }
     bool empty() const { return first == last; }
-    CItem_Methods& operator[](unsigned long n) { return first[n]; }
+    NInventory::CItem& operator[](unsigned long n) { return first[n]; }
 };
 struct CTCInventoryBase_Calls {
     virtual void v00();
@@ -125,7 +124,7 @@ struct CCategory_Retail {
 void CCategory_Retail::RemoveAllNonQuestPersistentItems()
 {
     for (unsigned long i = 0; i < ItemsInCategory.size(); ++i) {
-        if (ItemsInCategory[i].NumberOfItems != 0 && !ItemsInCategory[i].IsQuestPersistent_005bc746())
+        if (ItemsInCategory[i].NumberOfItems != 0 && !ItemsInCategory[i].IsQuestPersistentFlagSet())
             PInventory->RemoveItems(ItemsInCategory[i].ItemType, ItemsInCategory[i].NumberOfItems);
     }
 }

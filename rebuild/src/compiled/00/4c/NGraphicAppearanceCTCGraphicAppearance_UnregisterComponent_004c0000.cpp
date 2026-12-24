@@ -131,7 +131,7 @@ public:
     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;   // +0x0: the sentinel node
     void clear();                                                 // _list.c, out of line
 };
-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { public: void remove(NGraphicAppearance::CAGraphicAppearanceComponent* const const&);
     typedef _List_base<_Tp, _Alloc> _Base;
 public:
     typedef _List_node<_Tp> _Node;
@@ -144,7 +144,6 @@ public:
 
 struct CComponentListObject {                           // STLport list<CAGraphicAppearanceComponent*>
     CComponentListNode* m_head;
-    void remove(NGraphicAppearance::CAGraphicAppearanceComponent* const& value);   // 0x004C3460
 };
 
 #pragma pack(push, 2)
@@ -201,7 +200,7 @@ public:
 void CTCGraphicAppearance::UnregisterComponent(CAGraphicAppearanceComponent& component)
 {
     ClearAllPrimitives();
-    Components.remove(&component);
+    ((std::list<NGraphicAppearance::CAGraphicAppearanceComponent*,std::allocator<NGraphicAppearance::CAGraphicAppearanceComponent*> >*)&Components)->remove(&component);
 }
 
 }

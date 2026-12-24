@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00431f90   RELOCATION_MATCH PASS   operator=
+004422f0   WARN STANDIN_LEAF ??1list_T_004422f0@std@@QAE@XZ (catalog std::list<T_004422f0>::~list; address-only name)
+004422f0   RELOCATION_MATCH PASS   ~list
+004644fa   RELOCATION_MATCH PASS   Copy
+004bae90   WARN STANDIN_LEAF ??1list_T_004bae90@std@@QAE@XZ (catalog std::list<T_004bae90>::~list; address-only name)
+004bae90   RELOCATION_MATCH PASS   ~list
+004cc8b0   WARN STANDIN_LEAF ??1list_T_004cc8b0@std@@QAE@XZ (catalog std::list<T_004cc8b0>::~list; address-only name)
+004cc8b0   RELOCATION_MATCH PASS   ~list
+004eafe8   WARN STANDIN_LEAF ?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@IPBV3@0@Z (catalog _global::CShoveHaPennyRegionDef_AllocateCopyConstruct_B; names another function)
+004eafe8   RELOCATION_MATCH PASS   CShoveHaPennyRegionDef_AllocateCopyConstruct_B
+0057462c   RELOCATION_MATCH PASS   allocator<bool>_>
+005d8933   RELOCATION_MATCH PASS   operator[]
+008685a0   RELOCATION_MATCH PASS   IsPlayGetHitResponse
+
+WINS: 9
+  00431f90 RELOCATION_MATCH std::vector::??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  004422f0 RELOCATION_MATCH std::??1list_T_004422f0@std@@QAE@XZ
+  004644fa RELOCATION_MATCH CThingSwitchDef::?Copy@CThingSwitchDef@@UAEXPBVCDefClassBase@@@Z
+  004bae90 RELOCATION_MATCH std::??1list_T_004bae90@std@@QAE@XZ
+  004cc8b0 RELOCATION_MATCH std::??1list_T_004cc8b0@std@@QAE@XZ
+  004eafe8 RELOCATION_MATCH std::vector<CShoveHaPennyRegionDef>::?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@IPBV3@0@Z
+  0057462c RELOCATION_MATCH vector_bool::?Dtor@@YIXPAUS@@@Z
+  005d8933 RELOCATION_MATCH std::map<unsigned long, long>::??A?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEAAJABK@Z
+  008685a0 RELOCATION_MATCH CHitParameters::?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z
+addr       parity           behav  name
+004406a0   WARN STANDIN_LEAF ??1list_T_004406a0@std@@QAE@XZ (catalog std::list<T_004406a0>::~list; address-only name)
+004406a0   RELOCATION_MATCH PASS   ~list
+00448ab0   RELOCATION_MATCH PASS   pair<EGameAction, CCountedPointer<CInputTypeBase const>>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const>>>
+00475453   RELOCATION_MATCH PASS   equal_range
+004bb140   WARN STANDIN_LEAF ??1list_T_004bb140@std@@QAE@XZ (catalog std::list<T_004bb140>::~list; address-only name)
+004bb140   RELOCATION_MATCH PASS   ~list
+004cc9b0   RELOCATION_MATCH PASS   reserve
+004eb98f   WARN STANDIN_LEAF ??1list_T_004eb98f@std@@QAE@XZ (catalog std::list<T_004eb98f>::~list; address-only name)
+004eb98f   RELOCATION_MATCH PASS   ~list
+0057463b   WARN STANDIN_LEAF @FableVectorBool_dtor_0057463b@4 (catalog std::vector<bool,std::allocator<bool>_>::~vector<bool,std::allocator<bool>_>; address-only name)
+0057463b   RELOCATION_MATCH PASS   allocator<bool>_>
+00637ae0   RELOCATION_MATCH PASS   GetMapsMemoryFootprint
+00892050   WARN RELOC_NAME: ?g_hud@@3PAUCHud@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00892050   RELOCATION_MATCH PASS   SetHUDEnabled
+
+WINS: 9
+  004406a0 RELOCATION_MATCH std::??1list_T_004406a0@std@@QAE@XZ
+  00448ab0 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@U12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z
+  00475453 RELOCATION_MATCH std::_Rb_tree::?equal_range@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@U12@@2@ABVCCharString@@@Z
+  004bb140 RELOCATION_MATCH std::??1list_T_004bb140@std@@QAE@XZ
+  004cc9b0 RELOCATION_MATCH std::vector::?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z
+  004eb98f RELOCATION_MATCH std::??1list_T_004eb98f@std@@QAE@XZ
+  0057463b RELOCATION_MATCH std::@FableVectorBool_dtor_0057463b@4
+  00637ae0 RELOCATION_MATCH CThingMapManager::?GetMapsMemoryFootprint@CThingMapManager_Retail@@QAEJXZ
+  00892050 RELOCATION_MATCH CGameScriptInterface::?SetHUDEnabled@CGameScriptInterface@@UBEX_N@Z
+addr       parity           behav  name
+00440ec0   WARN STANDIN_LEAF ??1list_T_00440ec0@std@@QAE@XZ (catalog std::list<T_00440ec0>::~list; address-only name)
+00440ec0   RELOCATION_MATCH PASS   ~list
+004543c6   WARN STANDIN_LEAF ??1list_T_004543c6@std@@QAE@XZ (catalog std::list<T_004543c6>::~list; address-only name)
+004543c6   RELOCATION_MATCH PASS   ~list
+00475cdd   RELOCATION_MATCH PASS   equal_range
+004bb7f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004ccc30   WARN STANDIN_LEAF ??1list_T_004ccc30@std@@QAE@XZ (catalog std::list<T_004ccc30>::~list; address-only name)
+004ccc30   RELOCATION_MATCH PASS   ~list
+00535950   WARN STANDIN_LEAF ??1list_T_00535950@std@@QAE@XZ (catalog std::list<T_00535950>::~list; address-only name)
+00535950   RELOCATION_MATCH PASS   ~list
+005bc836   RELOCATION_MATCH PASS   RemoveAllNonQuestPersistentItems
+00646a46   WARN RELOC_NAME: ?g_pGameUI@@3PAUCGameUI@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00646a46   RELOCATION_MATCH PASS   DrawStatBoxWithText
+
+WINS: 8
+  00440ec0 RELOCATION_MATCH std::??1list_T_00440ec0@std@@QAE@XZ
+  004543c6 RELOCATION_MATCH std::??1list_T_004543c6@std@@QAE@XZ
+  00475cdd RELOCATION_MATCH std::_Rb_tree::?equal_range@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@U12@@2@ABVCCharString@@@Z
+  004bb7f0 RELOCATION_MATCH CGameScriptThingManager::?CGameScriptThingManager_scalar_deleting_destructor@@YIPAXPAVCGameScriptThingManager@@HI@Z
+  004ccc30 RELOCATION_MATCH std::??1list_T_004ccc30@std@@QAE@XZ
+  00535950 RELOCATION_MATCH std::??1list_T_00535950@std@@QAE@XZ
+  005bc836 RELOCATION_MATCH CCategory::?RemoveAllNonQuestPersistentItems@CCategory_Retail@@QAEXXZ
+  00646a46 RELOCATION_MATCH NPlayerGui::CStatBar::?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z

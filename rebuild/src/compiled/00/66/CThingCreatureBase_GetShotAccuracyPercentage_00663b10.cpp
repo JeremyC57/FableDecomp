@@ -31,15 +31,14 @@ struct CCombatantInfo {
     long Parent;
     CThing* Attacked;                           // +0x04
 };
-class CCombatManager { public:
+class CCombatManager { public: CCombatantInfo const& GetCombatantInfo(CThingCreatureBase const&) const; public:
     bool IsAttacker(const CThingCreatureBase& creature) const;          // 0x006E92C0 ?IsAttacker@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (Ego_r + FableWin)
-    CCombatantInfo* GetCombatantInfo(const CThing& thing);              // 0x006E9360
 };
 class CWorld { public:
     unsigned char _pad[0x4c];
     CCombatManager* PCombatManager;             // +0x4c
 };
-bool __fastcall IsThingRunningAwayFromCombat(CThing* thing);            // 0x00864CB0
+namespace NCreatureAI { bool __fastcall IsThingRunningAwayFromCombat(CThing const&); }            // 0x00864CB0
 
 class CThing { public:
     unsigned char _pad00[0x20];
@@ -80,7 +79,7 @@ long CThingCreatureBase::GetShotAccuracyPercentage() const
     CCombatManager* combat = PeekWorld().PCombatManager;
     if (combat->IsAttacker(*this)) {
         CCombatManager* combat2 = PeekWorld().PCombatManager;
-        if (IsThingRunningAwayFromCombat(combat2->GetCombatantInfo(*this)->Attacked))
+        if (NCreatureAI::IsThingRunningAwayFromCombat(*(CThing const*)(((CCombatantInfo*)&((CCombatManager*)combat2)->GetCombatantInfo((CThingCreatureBase const&)(*this)))->Attacked)))
             return 100;
     }
     return ShotAccuracyPercentage;

@@ -1,0 +1,8 @@
+??$GetInterface@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@J@Z
+??$GetTC@VCTCHero@@@CThing@@QAEPAVCTCHero@@J@Z
+??$QueryTC@VCTCEntityEvents@@@CThing@@QAEPAVCTCEntityEvents@@J@Z
+??0CEventBase@NEntityEvents@@QAE@XZ
+??0CEventReceivedItemInInventory@NEntityEvents@@QAE@J@Z
+??1CEventBase@NEntityEvents@@UAE@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

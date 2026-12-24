@@ -1,5 +1,5 @@
 // std::_Rb_tree::equal_range(const key_type& k) -- (map<CCharString, EGameAction>) STLport equal_range: the [lower_bound(k), upper_bound(k)) iterator pair from the out-of-line node searches, returned through the hidden result
-// Leaf: ?equal_range@?$_Rb_tree@
+// Leaf: ?equal_range@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@U12@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00475CDD, 42 bytes, thiscall, `ret 8` (hidden result, key), returns the result.
 // Identity: map<CCharString, EGameAction> -- proven; it is called by the tree's erase(const key&) 0x00475BF6 (`pair p = equal_range(k);
 //   n = distance(p.first, p.second); erase(p.first, p.second)`), whose erase(first, last) 0x00475C5E is this chunk's G014 row
@@ -67,10 +67,10 @@ public:
     unsigned int _M_node_count;
     _Compare _M_key_compare;
     private:
-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x00475D07 (own COMDAT)
+    std::_Rb_tree_node<std::pair<CCharString const,EGameAction> >* _M_lower_bound(CCharString const&) const;   // 0x00475D07 (own COMDAT)
     public:
     private:
-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x00475D50 (own COMDAT)
+    std::_Rb_tree_node<std::pair<CCharString const,EGameAction> >* _M_upper_bound(CCharString const&) const;   // 0x00475D50 (own COMDAT)
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }

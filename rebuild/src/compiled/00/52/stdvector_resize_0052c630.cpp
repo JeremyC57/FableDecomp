@@ -8,6 +8,7 @@
 //   __fastcall, `ret 0Ch`); __destroy_aux<T*>(first, last, const __false_type&) 0x0052BD70 (its bindings ?DestroyRange@@ / ??$destroy@U__false_type@X_0052bff0@@ / ?Destroy_0052bd70@NThingManager@@ are invented spellings) (erase's _Destroy, __fastcall,
 //   `ret 4`); _M_fill_insert(pos, n, x) 0x0052C300 (insert(end(), n, x), thiscall, `ret 0Ch`).
 // Shape: STLport 4.6 _vector.h `resize(n, x)` with erase(first, last) inline; the tag temporaries live in the dead new_size slot.
+namespace NThingManager { struct CEntityScriptInfo; }
 namespace std {
 struct __false_type { __false_type() { } };
 struct input_iterator_tag { };
@@ -15,13 +16,11 @@ struct output_iterator_tag { };
 struct forward_iterator_tag : public input_iterator_tag { };
 struct bidirectional_iterator_tag : public forward_iterator_tag { };
 struct random_access_iterator_tag : public bidirectional_iterator_tag { };
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
-                              const random_access_iterator_tag&, _Distance*);
+template <class T1, class T2, class T3> T1 __fastcall __copy(T1, T1, T1, std::random_access_iterator_tag const&, T3 *);
 template <class _InputIter, class _OutputIter>
 inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+    return ((NThingManager::CEntityRuntimePersistence::CEntityScriptInfo*)std::__copy< NThingManager::CEntityScriptInfo*,NThingManager::CEntityScriptInfo*,int >((NThingManager::CEntityScriptInfo*)__first, (NThingManager::CEntityScriptInfo*)__last, (NThingManager::CEntityScriptInfo*)__result, random_access_iterator_tag(), (int*)0));
 }
 template <class _ForwardIterator>
 void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);

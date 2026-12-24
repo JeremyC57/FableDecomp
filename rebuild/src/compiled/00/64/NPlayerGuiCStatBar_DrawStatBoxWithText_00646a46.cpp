@@ -37,6 +37,7 @@
 #define FABLE_RETAIL_CFONTBANK_VSTRINGWIDTH
 #define FABLE_RETAIL_CDISPLAYMANAGER
 #define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
+#define FABLE_RETAIL_CPLAYERGUI_DRAW2DTEXT_DECL
 #include "fable_string.h"
 #include "engine/C2DVector.h"
 #include "engine/CRGBColour.h"
@@ -56,8 +57,6 @@ float FABLE_FASTCALL GFAXToVX(float x);                                     // 0
 struct CGameUI {
     unsigned char _pad[0x138];
     CFontBank*    Font;                                                 // +0x138
-    void Draw2DText(const C2DVector& pos, const CWideString& text, CFontBank* font, const CRGBColour& colour,
-                    float scale, EEngine2DLayer layer, bool flag);      // 0x00438010
 };
 extern CGameUI* g_pGameUI;                                              // 0x013B8790
 
@@ -75,5 +74,5 @@ void FABLE_FASTCALL NPlayerGui::CStatBar::DrawStatBoxWithText(const CEnginePrimi
         textPos.X = GFAXToVX((float)GPDisplayManager->GetRenderTargetDimensions().X) - textPos.X
                   - font->GetVStringWidth(text);
     font->Preload(text, false);
-    g_pGameUI->Draw2DText(textPos, text, font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
+    ((CPlayerGui*)g_pGameUI)->Draw2DText(textPos, text, *(CFontBank const*)font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
 }

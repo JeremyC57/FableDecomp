@@ -28,9 +28,11 @@ struct SComponentPair {                              // pair<ETCInterfaceType, C
 
 class CCallOnKill { public:                                 // empty functor: p.second->OnKill()
     void operator()(SComponentPair& p) const;
-};
+};enum ETCInterfaceType { ETCInterfaceType_Force32 = 0x7fffffff };
+namespace std { template <class T1, class T2> struct pair; }
 
-CCallOnKill __fastcall for_each(SComponentPair* first, SComponentPair* last, CCallOnKill f);   // 0x004CB9F0
+
+namespace std { template <class T1, class T2> T2 __fastcall for_each(T1, T1, T2); }   // 0x004CB9F0
 
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
@@ -73,7 +75,7 @@ void CThing::OnKill()
 {
     CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().OnDeactivateEntity(*this, LevelIsUnloading);
     AddingTCsPermitted = false;
-    for_each(m_componentsFirst, m_componentsLast, CCallOnKill());
+    std::for_each< std::pair<ETCInterfaceType,CTCBase*>*,CCallOnKill >((std::pair<ETCInterfaceType,CTCBase*>*)m_componentsFirst, (std::pair<ETCInterfaceType,CTCBase*>*)m_componentsLast, CCallOnKill());
     AddingTCsPermitted = true;
     CThing::GetPCurrentThingManager()->OnThingKill(*this);
 }

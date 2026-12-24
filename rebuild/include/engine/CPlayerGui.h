@@ -540,6 +540,30 @@ public:
 public:
     CMiniMapDisplay& GetMiniMap();
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_HIDESCREENSHOTMESSAGE_DECL
+public:
+    void HideScreenshotMessage();
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+public:
+    static CPlayerGuiDef const& __fastcall PeekGuiDef();
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_DRAW2DTEXT_DECL
+public:
+    void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool);
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_ADDGUILDSEALMESSAGE_DECL
+public:
+    void AddGuildSealMessage(CCharString const&, long, bool);
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_FORCECLOSE_DECL
+public:
+    void ForceClose();
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_FORCEOPEN_DECL
+public:
+    void ForceOpen();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(291, sizeof(CPlayerGui)==0x338);
 
@@ -752,6 +776,30 @@ public:
     // ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z, retail 0x00437910). Declaration only; the
     // includer brings std::vector.
     void GetPerceivedThings(std::vector<const class CThing*>& things);  // 0x00437910
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_HIDESCREENSHOTMESSAGE_DECL
+public:
+    void HideScreenshotMessage();
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+public:
+    static CPlayerGuiDef const& __fastcall PeekGuiDef();
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_DRAW2DTEXT_DECL
+public:
+    void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool);
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_ADDGUILDSEALMESSAGE_DECL
+public:
+    void AddGuildSealMessage(CCharString const&, long, bool);
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_FORCECLOSE_DECL
+public:
+    void ForceClose();
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_FORCEOPEN_DECL
+public:
+    void ForceOpen();
 #endif
 };
 #pragma pack(pop)

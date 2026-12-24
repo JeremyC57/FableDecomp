@@ -1,5 +1,5 @@
 // std::vector<CShoveHaPennyRegionDef>::_M_allocate_and_copy(unsigned int n, const CShoveHaPennyRegionDef* first, const CShoveHaPennyRegionDef* last) -- allocate n elements and copy-construct [first, last) into them
-// Leaf: ?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@
+// Leaf: ?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@IPBV3@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EAFE8, 71 bytes, thiscall `ret 0Ch`, returns the new block.
 // Identity (probable): its caller is the landed vector<CShoveHaPennyRegionDef>::operator= 0x004EAE1E (0x30 stride; _Construct 0x004EAF7E).
 // Callees: malloc 0x00BFEA0E (allocate: `n ? malloc(n * 0x30) : 0`), _Construct(T*, const T&) 0x004EAF7E (__fastcall, per element).
@@ -15,12 +15,12 @@ public:
 };
 namespace std {
 struct __false_type { };
-template <class T> void __fastcall _Construct(T* p, const T& val);                     // 0x004EAF7E
+template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&);                     // 0x004EAF7E
 template <class T> FABLE_FORCEINLINE T* __uninitialized_copy(const T* first, const T* last, T* result, const __false_type&)
 {
     T* cur = result;
     for (; first != last; ++first, ++cur)
-        _Construct(cur, *first);
+        std::_Construct< CShoveHaPennyRegionDef,CShoveHaPennyRegionDef >(cur, *first);
     return cur;
 }
 template <class T> class vector {

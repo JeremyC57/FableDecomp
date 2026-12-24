@@ -1,0 +1,8 @@
+# leaf ?GetCategoryName@CCategory_Retail@@QAE?AVCWideString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CInventoryCategoryDef_Retail@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CInventoryCategoryDef_Retail@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDefRef@@QAE@PAUCInventoryCategoryDef_Retail@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1CDefRef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefRef@@QBEPAUCInventoryCategoryDef_Retail@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??CCDefPointer@@QBE?AUCDefRef@@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

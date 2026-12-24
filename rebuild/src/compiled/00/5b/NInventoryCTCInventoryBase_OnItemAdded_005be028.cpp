@@ -15,6 +15,7 @@
 // `__declspec(novtable)` NEntityEvents::CEventBase zeroes WorldFrame before the derived vtable store; the hero lookup key homes in the
 // dead `suppressTutorials` slot; tutorials 3 (non-augmentation), 0x20 and the item's inventory category.
 // Layout: ParentThing +0x04; NEntityEvents::CEventBase {vptr, WorldFrame +4}, ItemDefIndex +8 (Ego_r.pdb).
+#define FABLE_RETAIL_CTCINVENTORYITEM_ISSTOCKITEM_DECL
 #include "fable_compiler.h"
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
@@ -78,7 +79,6 @@ class CTCHero { public:                                     // interface type 0x
 };
 class CWideString;                     // NF285: the KINDS block also declares GetDescription (CWideString by value)
 #define FABLE_RETAIL_CTCINVENTORYITEM_KINDS   // NF285: 0x005D9830 is the static ?IsExpression@CTCInventoryItem@@SI_NJ@Z (Ego_r + FableWin; was the free stand-in IsAugmentation_005d9830)
-bool __fastcall IsTutorialSubDefItem(long itemDefIndex);     // 0x005D98B0
 // NF64 (round 7, q10650): the free stand-in `GetInventoryCategory_005d9b70` is the static __fastcall CTCInventoryItem::GetTutorialCategory (Ego_r.pdb / FableWin.pdb; the
 //   NF59 self row defines it), declared by engine/CTCInventoryItem.h.
 #define FABLE_RETAIL_CTCINVENTORYITEM
@@ -116,7 +116,7 @@ void CTCInventoryBase::OnItemAdded(long itemDefIndex, bool unused, bool suppress
         if (ParentThing->GetInterface(&hero, 0x29)) {
             if (!CTCInventoryItem::IsExpression(itemDefIndex))
                 hero->GiveTutorialForCategory(TUTORIAL_CATEGORY_BASIC_OBJECTS, false);
-            if (IsTutorialSubDefItem(itemDefIndex))
+            if (CTCInventoryItem::IsStockItem(itemDefIndex))
                 hero->GiveTutorialForCategory(TUTORIAL_CATEGORY_TRADE_ITEM, false);
             ETutorialCategory category = CTCInventoryItem::GetTutorialCategory(itemDefIndex);   // NF315: the PDB return type (NF304 Q2)
             if (category)

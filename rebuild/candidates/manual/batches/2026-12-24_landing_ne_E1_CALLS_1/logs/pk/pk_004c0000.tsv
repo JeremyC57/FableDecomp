@@ -1,0 +1,3 @@
+# leaf ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?clear@?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ
+EQ	EQ	004bf9a0	b	pickany	51	51	n	n	?ClearAllPrimitives@CTCGraphicAppearance@NGraphicAppearance@@IAEXXZ

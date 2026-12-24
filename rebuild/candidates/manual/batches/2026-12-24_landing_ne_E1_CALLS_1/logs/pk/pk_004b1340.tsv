@@ -1,0 +1,9 @@
+# leaf ?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QAE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPAUCTCBase_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing_Retail@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@@YAPAUCTCBase_Retail@@PBUCThing_Retail@@J@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?IsEqual@?$CBasicString@D@@QBE_NABV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@VCCharString@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCCharString@@@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@VCCharString@@@@QAEAAVCCharString@@K@Z

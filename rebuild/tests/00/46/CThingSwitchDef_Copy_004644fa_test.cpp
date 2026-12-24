@@ -11,20 +11,22 @@ class CThingSwitchDefLayout { public:
 // (?Copy@CThingSwitchDef@@UAEXPBVCDefClassBase@@@Z).
 // The test calls it qualified through a pointer to this declaration-only model, cast from the test's object:
 // no body and never constructed, so the test emits no vftable and no copy of the row's symbol. The row's base-class copy
-// callee base_clone stays a member of the class (the row binds ?base_clone@CThingSwitchDef@@QAEXPBVCDefClassBase@@@Z), so
-// the model declares it too and the stub below defines it.
+// callee is CThingBaseDef::operator= 0x00463950 (??4CThingBaseDef@@QAEAAV0@ABV0@@Z): the stub below defines it.
+class CThingBaseDef { public:
+    CThingBaseDef& operator=(const CThingBaseDef& src);
+};
 class CThingSwitchDef { public:
-    void base_clone(const CDefClassBase* src);
     virtual void Copy(const CDefClassBase*);
 };
 
 static void* g_self;
 static const void* g_src;
 
-void CThingSwitchDef::base_clone(const CDefClassBase* src)
+CThingBaseDef& CThingBaseDef::operator=(const CThingBaseDef& src)
 {
     g_self = this;
-    g_src = src;
+    g_src = &src;
+    return *this;
 }
 
 int main()

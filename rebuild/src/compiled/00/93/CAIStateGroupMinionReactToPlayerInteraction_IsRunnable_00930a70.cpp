@@ -61,7 +61,7 @@ class COpinionDeedFilter_IsCrimeToRunAndFindAGuard { public:
 class CTCVillage { public:
     unsigned char _pad[0x88];
     long GuardCount;                                    // +0x88 (descriptive)
-    bool IsDeedHandled(long handle);                    // 0x0065914B (descriptive)
+    bool HasCrimeBeenReported(long);                    // 0x0065914B (descriptive)
 };
 class CTCVillageMember { public:                               // interface 0x23
     CTCVillage* GetPVillage() const;                      // 0x007EE540
@@ -100,13 +100,12 @@ protected:
     CWorld& GetWorld() const;                                // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
 public:
 };
-struct CAIStateGroup_MinionReactToPlayerInteraction : CAIStateGroupBase {
+struct CAIStateGroup_MinionReactToPlayerInteraction : CAIStateGroupBase { private: bool TestOrDoInteraction(bool, CThingPlayerCreature*); public:
     unsigned long NextReactionFrame[5];                 // +0x14
     long ReactionType;                                  // +0x28
     private: const CMessageEvent* FindPlayerInteractionEvent() const; public:        // 0x0092EDC0
     private: bool IsTooFarFromThePlayer(const CThingPlayerCreature& player) const; public:   // 0x0092ECD0 (Ego_r.pdb / FableWin.pdb private const)
     private: bool IsTooNearToThePlayer(const CThingPlayerCreature& player) const; public:    // 0x0092ED40 (Ego_r.pdb / FableWin.pdb private const)
-    bool TestOrDoInteraction(bool test, CThing* player);   // 0x0092FAB0
     private: void InteractionFailed(); public:                           // 0x0092F240
     virtual bool IsRunnable();
 };
@@ -133,7 +132,7 @@ bool CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable()
                     deedHandle = deed->Type == 0x35 ? deed->Handle : handle;
             }
             if (deed) {
-                if (village->GuardCount > 0 && !village->IsDeedHandled(deedHandle)) {
+                if (village->GuardCount > 0 && !village->HasCrimeBeenReported(deedHandle)) {
                     CTCWife* wife;
                     if (!GetCreature()->HasTC(0xd7)
                             || !static_cast<const CThing*>(GetCreature())->GetInterface(&wife, 0xd7)
@@ -162,7 +161,7 @@ bool CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable()
                 }
             }
         }
-        if (ReactionType != 5 && TestOrDoInteraction(true, player))
+        if (ReactionType != 5 && this->TestOrDoInteraction(true, (CThingPlayerCreature*)player))
             return true;
     }
     InteractionFailed();

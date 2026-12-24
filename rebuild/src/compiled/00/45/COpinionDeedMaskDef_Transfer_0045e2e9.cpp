@@ -12,9 +12,13 @@ struct SubB;   // object at self+0x3c
 
 // CPersistContext exposes two transfer helpers; each is a default __fastcall
 // member (ctx in ecx, object pushed on the stack).
-class CPersistContext { public:
+namespace std { template <class T1, class T2> struct pair; }
+namespace std { template <class T1> class allocator; }
+namespace std { template <class T1> struct less; }
+namespace std { template <class T1, class T2, class T3, class T4> class map; }
+enum EOpinionDeedType { EOpinionDeedType_Force32 = 0x7fffffff };
+class CPersistContext { public: template <class T1, class T2> void TransferMap(std::map< T2 , T1 ,std::less< T2 >,std::allocator<std::pair< T2 const, T1 > > >&); public:
     template <class T> void Transfer(T& value);   // 0x43314a
-    void XferB(SubB* o);   // 0x45e30a
 };
 
 class COpinionDeedMaskDef { public:
@@ -25,5 +29,5 @@ void COpinionDeedMaskDef::Transfer(CPersistContext& ctx)
 {
     char* base = reinterpret_cast<char*>(this);
     ctx.Transfer(*(bool*)(reinterpret_cast<SubA*>(base + 0x39)));
-    ctx.XferB(reinterpret_cast<SubB*>(base + 0x3c));
+    ((CPersistContext*)&ctx)->TransferMap< bool,EOpinionDeedType >(*(std::map<EOpinionDeedType,bool,std::less<EOpinionDeedType>,std::allocator<std::pair<EOpinionDeedType const,bool> > >*)(reinterpret_cast<SubB*>(base + 0x3c)));
 }

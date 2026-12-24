@@ -49,10 +49,9 @@ public:
 };
 }
 template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<EVillageTaskType> {
+template <> struct CPersistTraits<EVillageTaskType> { void TransferBinaryIn(CMemoryDataInputStream&, EVillageTaskType&);
     EVillageTaskType DefaultVal;
     CPersistTraits() : DefaultVal(EVillageTaskType(0)) { }
-    void TransferBinaryIn(CMemoryDataInputStream& stream, EVillageTaskType* out) const;   // 0x004E86A2
 };
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
 {
@@ -68,6 +67,6 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::v
     ReadCount(static_cast<CMemoryDataInputStreamReader&>(stream), &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
+        ((CPersistTraits<EVillageTaskType>*)&traits)->TransferBinaryIn(stream, *(EVillageTaskType*)(&out[i]));
 }
 template void __fastcall GFSerialiseVectorBinaryIn<EVillageTaskType>(CMemoryDataInputStream& stream, std::vector<EVillageTaskType>& out);

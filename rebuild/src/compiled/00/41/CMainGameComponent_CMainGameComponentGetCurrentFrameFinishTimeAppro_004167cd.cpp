@@ -1,7 +1,8 @@
+// Leaf: ?GetCurrentFrameFinishTimeApproximation@CMainGameComponent@@QAENXZ
 class CMainGameComponent
 {
 public:
-    double GetHelperTimeValue();
+    double GetSmoothedFrameTime() const;
     double GetCurrentFrameFinishTimeApproximation();
     char pad[0x58];
     double m_frameFinishOffset;
@@ -9,5 +10,5 @@ public:
 
 double CMainGameComponent::GetCurrentFrameFinishTimeApproximation()
 {
-    return GetHelperTimeValue() + m_frameFinishOffset;
+    return GetSmoothedFrameTime() + m_frameFinishOffset;
 }
