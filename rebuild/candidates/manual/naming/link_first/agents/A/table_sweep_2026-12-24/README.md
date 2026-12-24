@@ -2,12 +2,12 @@
 
 Every landed row whose object holds a class table was compiled (11,246 files, 10,981 with a readable table that is not a local stand-in's only) and every slot was compared with Fable.exe.
 
-**Correction, 20:10 UTC (gap found by account C):** the first files compared only the slots that our table has, so tables that are too short were missing. `ALL_FAULTY.tsv` is the full list now: 4,573 tables compared, 2,368 without a fault, 1,273 where every object that holds the table is wrong (class A), 932 where another object is right (class B); 3,047 rows. The compiler marks class tables pick-any, so the linker may keep a short copy although a right one exists.
+**Correction, 20:10 UTC (gap found by account C):** the first files compared only the slots that our table has, so tables that are too short were missing. `ALL_FAULTY.tsv` is the full list now: 4,573 tables compared, 2,409 without a fault, 1,228 where every object that holds the table is wrong (class A), 936 where another object is right (class B); 2,944 rows. The compiler marks class tables pick-any, so the linker may keep a short copy although a right one exists.
 
 | File | What |
 |---|---|
 | `ALL_FAULTY.tsv` | one line a table with a wrong slot, a wrong length or both; the rows that are right and those that are wrong. Start here |
-| `LENGTH.tsv` | tables that are shorter or longer than in Fable.exe. The table in Fable.exe ends before the next word that is no address in .text, the next known table and the next address that anything refers to; 188 lengths differ from the slot count of rtti-vtables-full.tsv, which runs on into following data in some tables (CGameScriptInterface: 918 there, 695 here) |
+| `LENGTH.tsv` | tables that are shorter or longer than in Fable.exe. The table in Fable.exe ends before the next word that is no address in .text, the next known table and the next address that an instruction stores as a class table. Every length agrees with the slot count of rtti-vtables-full.tsv (second version, 20:35 UTC: the first one took any four bytes that look like an address for a reference and cut 188 tables short) |
 | `TABLES.tsv` | tables with a slot that leads to another function than in Fable.exe. Class A (209): every object that holds the table is wrong. Class B (338): another object has a copy without this error, but the linker may pick the wrong one |
 | `SLOTS.tsv` | the wrong slots of those tables: slot, function in Fable.exe, its landed name, the name in our object, rows |
 | `SHARED_NAMES.tsv` | 10 made-up class names whose table name stands for several different tables of Fable.exe |
