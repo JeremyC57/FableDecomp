@@ -1,0 +1,6 @@
+address	name	evidence
+00c5c130	sal_levelToGain	GameCODA SDK 2.10, CODAApi.lib SalSw2DVoice.obj (one source; no PDB covers libpk)
+00bd91c0	CEngineInternalPrimitiveAnimatedMesh::CCache::CCache	FableWin.pdb ??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ (one PDB)
+00bd9200	CEngineInternalPrimitiveAnimatedMesh::CCache::~CCache	FableWin.pdb ??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ (one PDB)
+00b6bab0	std::__uninitialized_copy<CVertexShader *, CVertexShader *>	STLport instance; the name the landed callers 00b6c120 and 00b6c5d0 bind
+00a3f470	std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH *>::~pair	the compiled name of the row is ??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ
