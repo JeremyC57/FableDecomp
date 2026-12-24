@@ -1,0 +1,14 @@
+address	leaf
+004016b0	??_GCDiskFileWin32@@UAEPAXI@Z
+00415c10	??0CAFile@@QAE@XZ
+00416953	?PostInit@CMainGameComponent@@MAEXXZ
+0047f58b	?AddRegionAndTimeInfo@CTCInGameMenu@@AAEXABVCWideString@@@Z
+00597228	?AddRegionAndTimeInfo@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z
+00598463	?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ
+0099ad80	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+0099adc0	??0CDiskFileWin32@@QAE@ABV0@@Z
+0099ae00	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ
+009ce8d0	?BeginUpdateEntries@CBankFile@@QAEXXZ
+009d1090	?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z
+009d1160	?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z
+009f5bd0	??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z
