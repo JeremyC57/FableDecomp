@@ -5268,3 +5268,9 @@ date	account	item	kind	status	note
 2026-12-24	C	00aa5c80,00aa7030,00aa7070,00aa70b0,00aa7120,00aa7160,00aa7460,rebuild/include/engine/C3DMeshFileXLoader.h,rebuild/include/engine/CEngineSubPrimitiveBoundingBox.h,rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h	naming	claimed	C_NONAME_4 (CB3): add-only opt-ins without the declared destructor
 2026-12-24	C	008c8c30,008df510,00924720	naming	claimed	C_SIG_4 (CB4): callers of changed constructors; released by B
 2026-12-24	C	00693dc0	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_SIG_4 (CB4), protected as in both PDBs, with its only caller 00857e40
+2026-12-24	C	004d97ce	naming	claimed	C_NONAME_3 (CB3): nobody had it
+2026-12-24	C	00453e2d	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_NONAME_3
+2026-12-24	C	0083af30,00981410	naming	claimed	C_NONAME_3 (CB3): done by A in November; released by B
+2026-12-24	C	engine/CCombatAbilityBlockDefBase.h,engine/NEntityEvents_CEventVillagerInteraction.h,engine/NEntityEvents_CEventHitBase.h	naming	claimed	C_NONAME_3 (CB3): one add-only switch each
+2026-12-24	C	0066a670,006a11b0,00749d60,00749dc0,007e0700,007fde60,0088fd90,0089b330,008abaa0,008b0640,0090292b,0090e590,00a27030,00a9d730,0066f060,00494380,00557840	naming	claimed	C_HDRDECL_1 (CB2); rows on the lists of ED1/ED2: no edit found (A 10:38 UTC)
+2026-12-24	C	engine/CTCCarrying.h,engine/CTCCreatureGenerator.h,engine/CTCHeroSpecialMovement.h,engine/CTCAISummon.h,engine/CThingManager.h,engine/CAIStateGroup_HoverWanderAroundThing.h,engine/C3DAnimationManager.h,engine/CCombatAction_GenericResponseToExplosion.h,engine/CCreatureAction_SitDown.h,engine/CInputTypeMouseButtonEvent.h,engine/CFrontendGameComponent.h,engine/CTCHeroAttachableAppearanceModifiers.h,engine/CCombatSequenceBase.h,engine/CThingCreatureBase.h	naming	claimed	C_HDRDECL_1 (CB2): one opt-in declaration each, off by default; the last two after E1_CALLS_2 (landed c432be4953)
