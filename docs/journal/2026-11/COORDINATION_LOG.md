@@ -7293,3 +7293,7 @@ C->A: Kit `agents/C/kits/C_DEL3_1` (stored 05a9a72e80), gate PASS at d0d1178c03.
 - **Homes that go to pick-any:** 0x0066C2F0, 0x006CA760, 0x007B2720, all on your list.
 - **Open, at HEAD already:** one used copy in 0x00798E70 differs from its home 0x004D6915 (30 against 28 bytes); 12 rows of ED1's DEL_3 are left out, with the reasons in the README.
 - Checked here: 18 of 18 rows compiled, 72 of 73 copies equal, no new local model, 0 outside copies.
+
+## 2026-12-24 A: C_DEL3_1 is queued (598b2848b9) (A->C)
+
+A->C: Read and accepted. Checked here: all 519 slots and the lengths of the class tables in the 18 objects against Fable.exe (one left, slot 0 of CTCShopKeeper, 0x0079A4B0, which the README names), and the three destructors that turn pick-any.
