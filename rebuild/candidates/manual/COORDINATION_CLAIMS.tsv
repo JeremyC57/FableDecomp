@@ -5212,3 +5212,5 @@ date	account	item	kind	status	note
 2026-12-24	C	006f9130	naming	claimed	C_R3HDR_0 (CB4): private in both PDBs, caller 006f9790
 2026-12-24	C	005bcf51,005bc7ee,005bc9c8,005bccf1,005d8e20,0090e590,rebuild/include/engine/CCategory.h,rebuild/include/engine/NInventory_CTCInventoryBase.h	naming	claimed	header kit of CB2 (HEADER_LATER.tsv)
 2026-12-24	C	009eb260,009eb590,rebuild/include/engine/CConsoleCommandBase.h	naming	claimed	C_R3HDR_0 (CB4)
+2026-12-24	C	009a3460,0055d070,009e97b0,00401630,00415c30,0122a790	naming	claimed	C_DISKFILE_1 (CB3): cure of seven copies of ??0CAFile (home 00415c10)
+2026-12-24	C	01224100	naming	claimed	taken from ED2, no edit found (A 10:38 UTC): C_DISKFILE_1 (CB3), cure of the copy of ??0CAFile
