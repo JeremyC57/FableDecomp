@@ -91,6 +91,11 @@ public:
     bool                  QuestComplete;            // +0xb4
     bool                  RewardsGiven;             // +0xb5
     bool                  GivenQuestCard;           // +0xb6
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 FABLE_STATIC_ASSERT(sizeof(CV_AssassinAttacksScript) == 0xb8);
 

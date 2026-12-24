@@ -51,6 +51,10 @@ public:
     CScriptThing Maze;                                  // +0x5c
     CScriptThing TopOfLighthouse;                       // +0x68
     CScriptThing MiddleOfLighthouse;                    // +0x74
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 CQ_WizardBattleScript::CQ_WizardBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E1A800
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

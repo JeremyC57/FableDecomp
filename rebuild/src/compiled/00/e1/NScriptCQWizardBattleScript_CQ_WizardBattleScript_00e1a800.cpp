@@ -83,6 +83,10 @@ public:   // vtable 0x012E0F54
     CScriptThing MiddleOfLighthouse;               // +0x74
     CQ_WizardBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual ~CQ_WizardBattleScript();    // ??1CQ_WizardBattleScript@NScript@@UAE@XZ
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 }
 using NScript::CQ_WizardBattleScript;

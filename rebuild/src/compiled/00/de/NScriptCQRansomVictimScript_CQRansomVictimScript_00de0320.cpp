@@ -92,8 +92,12 @@ public:        // vtable 0x012DCE70
     CScriptGameResourceObjectScriptedThingBase seh_Victim;     // +0x8c
     CScriptGameResourceObjectScriptedThingBase seh_Brother;    // +0x9c
     CScriptGameResourceObjectScriptedThingBase seh_Ransommer;  // +0xac
-    virtual void v00();
+    
     CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_RansomVictimScript;

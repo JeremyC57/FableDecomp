@@ -1,0 +1,8 @@
+00e03460.obj ??_7CDarkwoodBalverineTrader@CQ_TraderEscortScript@NScript@@6B@ retail 012df5c4 slots 7 OK notes 0
+  BOUND 012df5c4 from the landed bindings; stored by the instruction at 00e033d4
+  0 OK 00e03460 ??_ECDarkwoodBalverineTrader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012df5e0 starts here, stored by the instruction at 00e03534
+00e03460.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

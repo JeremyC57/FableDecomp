@@ -1,0 +1,15 @@
+00de02f0.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 OK notes 0
+  BOUND 012c2eec from the landed bindings; stored by the instruction at 00cdd173
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f00 starts here, stored by the instruction at 00cdd1a3
+00de02f0.obj ??_7CQ_PrisonWardenGameScript@NScript@@6B@ retail 012dcb40 slots 5 BAD notes 0
+  BOUND 012dcb40 from the landed bindings; stored by the instruction at 00dddcac, 00de02b9
+  0 OK 00de02f0 ??_ECQ_PrisonWardenGameScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00dddd80 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CQ_PrisonWardenGameScript@NScript@@UAEXXZ
+  2 BAD 00ddde20 ?Main@CScriptBase@@MAEXXZ want ?Main@CQ_PrisonWardenGameScript@NScript@@UAEXXZ
+  3 BAD 00dddce0 ?Init@CScriptBase@@MAEXXZ want ?Init@CQ_PrisonWardenGameScript@NScript@@UAEXXZ
+  4 BAD 00dddcd0 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CQ_PrisonWardenGameScript@NScript@@UAEXAAVCPersistContext@@@Z
+  END next table 012dcb54 starts here, stored by the instruction at 00ddddc1
+00de02f0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

@@ -75,9 +75,14 @@ public:     // vtable 0x012E4A9C
     CRetailVector<CScriptThing> Bandits;             // +0x4c
     CScriptThing Bandit1;                            // +0x58
     CScriptThing Bandit2;                            // +0x64
-    virtual void v00();
+    
     CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual ~CV_BanditCampPathScript();    // ??1CV_BanditCampPathScript@NScript@@UAE@XZ
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 }
 using NScript::CV_BanditCampPathScript;

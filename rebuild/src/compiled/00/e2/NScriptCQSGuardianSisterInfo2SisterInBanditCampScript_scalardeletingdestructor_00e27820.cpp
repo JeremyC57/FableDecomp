@@ -24,6 +24,9 @@ public:
     CQS_GuardianSisterInfo2_SisterInBanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void RegisterMain();
     virtual void Main();
+public:
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQS_GuardianSisterInfo2_SisterInBanditCampScript::CQS_GuardianSisterInfo2_SisterInBanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

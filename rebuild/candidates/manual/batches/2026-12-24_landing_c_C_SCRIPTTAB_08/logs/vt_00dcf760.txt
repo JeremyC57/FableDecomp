@@ -1,0 +1,7 @@
+00dcf760.obj ??_7CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@6B@ retail 012db364 slots 7 OK notes 0
+  BOUND 012db364 from the landed bindings; stored by the instruction at 00dcde53
+  0 OK 00dcf760 ??_ECCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@UAEPAXI@Z ??_G by name
+00dcf760.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

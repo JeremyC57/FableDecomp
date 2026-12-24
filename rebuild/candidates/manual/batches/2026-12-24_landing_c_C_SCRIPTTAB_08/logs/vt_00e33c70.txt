@@ -1,0 +1,8 @@
+00e33c70.obj ??_7CAC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@6B@ retail 012e315c slots 7 OK notes 0
+  BOUND 012e315c from the landed bindings; stored by the instruction at 00e33bf4
+  0 OK 00e33c70 ??_ECAC_DummyStatic@CV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012e3178 starts here, stored by the instruction at 00e33d64
+00e33c70.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

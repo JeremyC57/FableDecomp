@@ -92,8 +92,13 @@ public:   // vtable 0x012E7318
     CRetailMap<0x18> csargs;                       // +0x64
     CScriptGameResourceObjectScriptedThingBase seh_Chicken;         // +0x70
     CScriptGameResourceObjectScriptedThingBase seh_ChickenMaster;   // +0x80
-    virtual void v00();
+    
     CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_ChickenKickingScript;

@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00ded270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ded7f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dee2c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0f4c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e10e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e13bf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e63570   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00ded270 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_ScreamerTrigger::??_GCSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00ded7f0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_SecretPassageGuard::??_GCSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00dee2c0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CMotherTorture::??_GCMotherTorture@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00e0f4c0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CFleeingWoman::??_GCFleeingWoman@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e10e40 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspChaseWoman::??_GCWaspChaseWoman@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e13bf0 RELOCATION_MATCH NScript::CQ_WaspBossScript::??_GCQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e63570 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CChickenMaster::??_GCChickenMaster@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00ded360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dedb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00def0d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0f880   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e11650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e1e940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e63710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00ded360 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_NymphTrigger::??_GCSP_NymphTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00dedb60 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_InvestigatingGuard::??_GCSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00def0d0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CTortureDoorCourtyard::??_GCTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00e0f880 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspHelper::??_GCWaspHelper@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e11650 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspVictim::??_GCWaspVictim@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e1e940 RELOCATION_MATCH NScript::CQR_EscortTraderScript::CM_BanditTrigger::??_GCM_BanditTrigger@CQR_EscortTraderScript@NScript@@UAEPAXI@Z
+  00e63710 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CSpectator::??_GCSpectator@CV_ChickenKickingScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00ded520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dedf10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00def200   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e10b00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e11b90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e62830   RELOCATION_MATCH PASS   CV_ChickenKickingScript
+
+WINS: 6
+  00ded520 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_AmbushGuard::??_GCSP_AmbushGuard@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00dedf10 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_DeskGuard::??_GCSP_DeskGuard@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00def200 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CDoorToMothersTortureChamber::??_GCDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@UAEPAXI@Z
+  00e10b00 RELOCATION_MATCH NScript::CQ_WaspBossScript::CGratefulVillagerSpawn::??_GCGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e11b90 RELOCATION_MATCH NScript::CQ_WaspBossScript::CQueenHornet::??_GCQueenHornet@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e62830 RELOCATION_MATCH NScript::CV_ChickenKickingScript::??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

@@ -81,6 +81,11 @@ class CV_BordelloScript : public CQuestScriptObject { public:
     CRetailMap<0x18> csargs;                            // +0xb4 map<CCharString,CCharString>
     virtual ~CV_BordelloScript();
     CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)

@@ -66,6 +66,11 @@ public:
     bool QuestComplete;                                 // +0xb4
     bool RewardsGiven;                                  // +0xb5
     bool GivenQuestCard;                                // +0xb6
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CV_AssassinAttacksScript::CV_AssassinAttacksScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

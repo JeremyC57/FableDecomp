@@ -1,0 +1,4 @@
+00df5c90.obj ??_7CQ_TraderConflictEvilScript@NScript@@6B@ retail 012de6a4 slots 5 OK notes 0
+  BOUND 012de6a4 from the landed bindings; stored by the instruction at 00df5ca6, 00dfa044
+  0 OK 00dfa080 ??_ECQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

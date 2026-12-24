@@ -1,0 +1,7 @@
+00e035c0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00e035c0.obj ??_7CTE_BanditLeader@CQ_TraderEscortScript@NScript@@6B@ retail 012df5e0 slots 7 OK notes 0
+  BOUND 012df5e0 from the landed bindings; stored by the instruction at 00e03534
+  0 OK 00e035c0 ??_ECTE_BanditLeader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

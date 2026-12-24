@@ -33,6 +33,11 @@ public:
     CQ_WaspBossScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x58 - 0x48];           // POD members up to the timer
     CTimer        ReachedWaspHelper;                            // +0x58
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 
 CQ_WaspBossScript::CQ_WaspBossScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

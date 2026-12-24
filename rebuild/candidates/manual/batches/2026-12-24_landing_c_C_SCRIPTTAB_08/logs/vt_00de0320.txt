@@ -1,0 +1,8 @@
+00de0320.obj ??_7CQ_RansomVictimScript@NScript@@6B@ retail 012dce70 slots 5 OK notes 0
+  BOUND 012dce70 from the landed bindings; stored by the instruction at 00de033b
+  0 OK 00debc90 ??_ECQ_RansomVictimScript@NScript@@UAEPAXI@Z ??_G by name
+00de0320.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00de0320.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

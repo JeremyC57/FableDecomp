@@ -26,8 +26,13 @@ class CV_ChapelOfEvilScript : public CScriptObject {
 public:       // vtable 0x012E8080
     unsigned char _pad[0x88 - 0x48];        // +0x48..+0x88
     CCharString   m_name;                   // +0x88
-    virtual void v00();
+    
     CV_ChapelOfEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 }
 using NScript::CV_ChapelOfEvilScript;

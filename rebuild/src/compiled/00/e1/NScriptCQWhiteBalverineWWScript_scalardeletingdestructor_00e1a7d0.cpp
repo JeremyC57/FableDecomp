@@ -28,6 +28,10 @@ public:
     CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
     CScriptThing  WhiteBalverine;                            // +0x50
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 CQ_WhiteBalverineWWScript::CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

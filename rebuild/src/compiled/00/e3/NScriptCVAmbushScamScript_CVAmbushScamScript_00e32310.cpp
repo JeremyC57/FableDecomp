@@ -74,6 +74,11 @@ public:
     long        BuddyCounter;                       // +0x78
     CTimer      RandomSpeechTimer;                  // +0x7c
     CCharString RandomSpeech[5];                    // +0x80
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 FABLE_STATIC_ASSERT(sizeof(CV_AmbushScamScript) == 0x94);
 

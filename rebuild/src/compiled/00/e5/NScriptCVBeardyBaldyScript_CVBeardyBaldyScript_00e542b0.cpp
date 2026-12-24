@@ -56,6 +56,11 @@ public:
     CTimer      RandomSpeechTimer;                  // +0x74
     CCharString RandomSpeech[10];                   // +0x78
     enum { } BeardyBaldyPhase;                      // +0xa0 (Ego_r: <unnamed-type-BeardyBaldyPhase>; enumerators not recovered)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 FABLE_STATIC_ASSERT(sizeof(CV_BeardyBaldyScript) == 0xa4);
 

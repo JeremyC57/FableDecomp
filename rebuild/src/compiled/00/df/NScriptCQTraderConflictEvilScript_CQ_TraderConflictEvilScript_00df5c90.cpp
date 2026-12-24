@@ -46,9 +46,13 @@ public:  // vtable 0x012DE6A4
     SSwordState   m_state;                         // +0x48
     unsigned char _pad54[0x18];                    // +0x54..+0x6b
     long          m_crowdTimer;                    // +0x6c
-    virtual void v00();
+    
     CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual ~CQ_TraderConflictEvilScript();    // ??1CQ_TraderConflictEvilScript@NScript@@UAE@XZ
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 }
 using NScript::CQ_TraderConflictEvilScript;

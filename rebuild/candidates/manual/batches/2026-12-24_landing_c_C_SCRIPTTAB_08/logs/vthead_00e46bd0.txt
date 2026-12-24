@@ -1,0 +1,13 @@
+00e46bd0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00e46bd0.obj ??_7CV_BanditCampPathScript@NScript@@6B@ retail 012e4a9c slots 6 BAD notes 0
+  BOUND 012e4a9c from the landed bindings; stored by the instruction at 00e46be8
+  BAD another table starts at slot 5 (012e4ab0): ours is longer than retail
+  0 OK 00e477d0 ??_ECV_BanditCampPathScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00e46c40 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CV_BanditCampPathScript@NScript@@UAEXXZ
+  2 BAD 00e46d30 ?Main@CScriptBase@@MAEXXZ want ?Main@CV_BanditCampPathScript@NScript@@UAEXXZ
+  3 BAD 00e46c30 ?Init@CScriptBase@@MAEXXZ want ?Init@CV_BanditCampPathScript@NScript@@UAEXXZ
+  4 BAD 00e46d00 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z
+  5 BAD 00e46ce0 ?v00@CV_BanditCampPathScript@NScript@@UAEXXZ want ??_G?$CSpawnedFunc@VCV_BanditCampPathScript@NScript@@@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a44880 is a manifest function start
+GATE2 BAD
