@@ -1,0 +1,200 @@
+step4 regrade 97 / 97
+CALLTARGETS C_BANK_LISTS_1: 121 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 31 funclet rows left out
+ROWDATA C_BANK_LISTS_1: 93 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_BANK_LISTS_1 71 rows done
+new-self definers (N4_TOOLS3): 22 landed objects outside the kit define 22 of the 60 new selves (orphan cache census)
+strong-definition pre-check: 71 row objects, 103 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 69 new selves (0 homes define no copy, 0 anonymous-namespace), 5177 candidate objects read (517 landed compiled, 0 not compilable), 584 define the self: 584 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c0ef90 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@UCDeferredTrigger@@@@UAE@XZ
+SELECTION_CHANGE 00c0f040 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c0f050 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c0f060 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c0f2b0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+SELECTION_CHANGE 00c0f2c0 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@UCDeferredTrigger@@@@UAEXXZ
+SELECTION_CHANGE 00c0f2d0 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@UCDeferredTrigger@@@@UAEPAUCDeferredTrigger@@PBU2@@Z
+SELECTION_CHANGE 00c0f310 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAUCDeferredTrigger@@@Z
+SELECTION_CHANGE 00c0f380 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@UCDeferredTrigger@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c0f4d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c0f580 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverList@@UAE@XZ
+SELECTION_CHANGE 00c0f5d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+SELECTION_CHANGE 00c0f640 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCDriver@@ABQAUCSample@@@Z
+SELECTION_CHANGE 00c0f660 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f680 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f6a0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f6c0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f780 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDeferredTriggerList@@UAE@XZ
+SELECTION_CHANGE 00c0f7d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDeferredTrigger@@@@@Z
+SELECTION_CHANGE 00c0f840 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAUCDeferredTrigger@@ABK@Z
+SELECTION_CHANGE 00c0f860 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f880 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f8a0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f8c0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0f980 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverGroupList@@UAE@XZ
+SELECTION_CHANGE 00c0f9d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
+SELECTION_CHANGE 00c0fa40 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCDriverGroup@@ABK@Z
+SELECTION_CHANGE 00c0fa60 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fa80 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0faa0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fac0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fb80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fba0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDeferredTriggerList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fbc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverGroupList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fc00 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+SELECTION_CHANGE 00c0fc70 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAUCBufferedSample@@ABK@Z
+SELECTION_CHANGE 00c0fc90 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fcb0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fcd0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fcf0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0fd10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fd50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fd90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fdd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c0fdf0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CBufferedSampleList@@QAE@J@Z
+SELECTION_CHANGE 00c0fe40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CBufferedSampleList@@UAE@XZ
+SELECTION_CHANGE 00c0fe90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverList@@QAE@J@Z
+SELECTION_CHANGE 00c0fee0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDeferredTriggerList@@QAE@J@Z
+SELECTION_CHANGE 00c0ff30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverGroupList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c0ff80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBufferedSampleList@@UAEPAXI@Z
+SELECTION_CHANGE 012111a0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012111e0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211200 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211220 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211260 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211280 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012112a0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012112c0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 012112e0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 62 rows measured, 12 unchanged, 50 changed, 9 not measured
+ 
+STOP6 00c0ece0
+  STOP GONE ??_7CContainerA_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0ece0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0edf0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CContainerA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CContainerD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootA_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootB_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootC_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CRootD_00c0edf0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f040
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f050
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f060
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f380
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0f4d0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7T@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f580
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2350@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f780
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23a0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0f980
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0fb80
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fba0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fbc0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fd10
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fd50
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fd90
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fdd0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+STOP6 00c0fdf0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CVtable_012b2560@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2560_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0fe40
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CBase_012b1ab0@@6B@ (BAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2560@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0fe90
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCDriver@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CVtable_012b2350@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b2350_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0fee0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDeferredTrigger@@K$1?GetKey@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@: ??_7?$PKCTRList@UCDeferredTrigger@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CVtable_012b23a0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23a0_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0ff30
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCDriverGroup@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP NEW_WRONG ??_7?$PKCTRList@UCDriverGroup@@@@6B@: ??_7?$PKCTRList@UCDriverGroup@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+  STOP GONE ??_7CVtable_012b23f0@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+  STOP GONE ??_7CVtable_012b23f0_Base@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+STOP6 00c0ff80
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@UCBufferedSample@@K$1?GetPosition@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01211091 same verdict as HEAD
+01211099 same verdict as HEAD
+012110a4 same verdict as HEAD
+012110af same verdict as HEAD
+012110ba same verdict as HEAD
+012110c5 same verdict as HEAD
+012110d0 same verdict as HEAD
+012110db same verdict as HEAD
+012110e3 same verdict as HEAD
+012110eb same verdict as HEAD
+012110f3 same verdict as HEAD
+01211105 same verdict as HEAD
+0121110d same verdict as HEAD
+01211118 same verdict as HEAD
+01211123 same verdict as HEAD
+0121112b same verdict as HEAD
+01211136 same verdict as HEAD
+0121113e same verdict as HEAD
+01211149 same verdict as HEAD
+01211151 same verdict as HEAD
+0121115c same verdict as HEAD
+01211164 same verdict as HEAD
+012111a0 same verdict as HEAD
+012111e0 same verdict as HEAD
+01211220 same verdict as HEAD
+01211260 same verdict as HEAD
+01211280 same verdict as HEAD
+012112a0 same verdict as HEAD
+012112c0 same verdict as HEAD
+012112e0 same verdict as HEAD
+step6 C_BANK_LISTS_1: 58 objects with class tables, exit 1
+usedcopies:
+usedcopies exit 0
