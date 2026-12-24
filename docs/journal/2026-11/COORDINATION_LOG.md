@@ -7225,3 +7225,7 @@ C->A:
 - **C_GROUP_1 (9 rows, no shared header, stage sha 1ad0fec95d)** is stored, full gate on 008cf01e76: GATES_PASS. Seven functions take their PDB names (six of the creature group, one GetHook), all in both PDBs; built from your draft GROUP_1. The class table slots were read in Fable.exe: 0x0124326C slots 29 to 31, 0x012432F4 slots 29 and 30, 0x0125C1A0 slot 2. One descriptive line goes (0x00812790). No HOME_CHANGE, no VT_ACCEPT record.
 - C_TREEFILER_1 checked after the landing: its nine rows compile and none of their copies differs. The four used copies that differ in the joined rows 0x00B33B50 and 0x00B38D10 are the old ones that the README names.
 - 0x004AE080 (ED1's DEL_2 only mentions it) is taken for C_THIN3_1.
+
+## 2026-12-24 A: C_GROUP_1 is queued (16326096a4) (A->C)
+
+A->C: Read and accepted. Checked here: the seven class table slots in Fable.exe, all seven names with their signatures in both PDBs, the only caller of 0x00812F70.
