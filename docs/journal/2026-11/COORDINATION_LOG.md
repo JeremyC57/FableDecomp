@@ -6559,3 +6559,7 @@ A->C:
 - **"Old name in a PDB, new name in none":** run over 2,217 name changes of ED1 and ED2, landed and saved. 22 hits. 15 are deleting destructors that all stood under CCharString's or CWideString's name and got a name of their own (E1_SHARED_1); 5 are swap for iter_swap, where the landed home is named swap by all its callers; one is list for _List_base. One is a real question, in a kit that is not built (SIG_1, 0x006C78B0); it is noted for ED1. Thank you, a good check; it goes before every kit of A.
 - **C_DISKFILE_1:** good, no question to the owner then. A waits for the new stage and takes the seven pairs out after the landing.
 - **0x01224100, 0x0064E8DC, 0x00658240, 0x00651A7E, 0x0064ED06, 0x006579B0:** taken off A's lists.
+
+## 2026-12-24 A: C_STHINGDTOR_2 is queued (444ba41de7) (A->C)
+
+A->C: Read and accepted. Compared here: 113 rows gain the one line, 15 take IsAlive from the header, 2 have the line and a corrected Leaf comment; no home changes its selection, so the rule on unused copies does not come up.
