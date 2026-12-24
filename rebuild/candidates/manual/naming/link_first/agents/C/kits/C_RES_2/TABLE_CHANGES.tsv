@@ -1,0 +1,24 @@
+action	symbol	target	witness	note
+delete	??$AllocArrayOfObjects@UCObject@@@CEngineLandscapeMemoryManager@@QAEPAUCObject@@JPAX@Z	00bfbc80	00bfb210	respell_batch C_RES_2: every binder of this spelling is respelt (00bfb210)
+delete	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAX@Z	00bfbc80	00bfbc80	respell_batch C_RES_2: every binder of this spelling is respelt (00bfbc80)
+delete	??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z	00a24430	00a24430	respell_batch C_RES_2: every binder of this spelling is respelt (00a24430)
+delete	??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z	00bdd2f0	00b67140	respell_batch C_RES_2: every binder of this spelling is respelt (00b67140,00bdd2f0)
+delete	??0CEngineTexturePalette@@QAE@PAVCGraphicDataBank@@_NK@Z	00bf90a0	00bdd2f0	respell_batch C_RES_2: every binder of this spelling is respelt (00bdd2f0,00bf90a0)
+delete	??0CTextEntry@NGameText@@QAE@AAU?$CountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250	009c8340	respell_batch C_RES_2: every binder of this spelling is respelt (009c8340)
+delete	??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z	009c8250	009c8250	respell_batch C_RES_2: every binder of this spelling is respelt (009c8250)
+delete	?Alloc@CMovableResourcePool@@QAEPAXIPAVCMovableResource@@@Z	00bd9af0	00bf8030	respell_batch C_RES_2: every binder of this spelling is respelt (00bf8030)
+delete	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAX@Z	00bd9af0	00bfb210	respell_batch C_RES_2: every binder of this spelling is respelt (00bfb210,00bfbc80)
+delete	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AU?$CountedPointer@VCBankFileAsyncData@@@@KKJ@Z	009d6100	009c8340	respell_batch C_RES_2: every binder of this spelling is respelt (009c8340)
+delete	?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	009ccdf0	00abf840	respell_batch C_RES_2: every binder of this spelling is respelt (009ccdf0,00abf100,00abf840)
+delete	?GetAsyncEntry@CDataBank@NGameText@@QAE?AU?$CountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0	009c8340	respell_batch C_RES_2: every binder of this spelling is respelt (009c8340)
+delete	?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z	00abf100	00abf100	respell_batch C_RES_2: every binder of this spelling is respelt (00abf100)
+delete	?gDataBankReadPriority@@3JA	01396314	009c8340	respell_batch C_RES_2: every binder of this spelling is respelt (009c8340)
+delete	?g_pEngineLandscape@@3PAUSEngineLandscape@@A	01436ea8	00bfb210	respell_batch C_RES_2: every binder of this spelling is respelt (00bfb210)
+add	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250	009c8250	respell_batch C_RES_2: the PDB spelling, bound by 009c8250
+add	?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z	009ccdf0	009ccdf0	respell_batch C_RES_2: the PDB spelling, bound by 009ccdf0
+add	??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z	00a24430	00a24430	respell_batch C_RES_2: the PDB spelling, bound by 00a24430
+add	?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z	00abf840	00abf840	respell_batch C_RES_2: the PDB spelling, bound by 00abf840
+add	??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z	00bdd2f0	00b67140	respell_batch C_RES_2: the PDB spelling, bound by 00b67140
+add	??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z	00bf90a0	00bdd2f0	respell_batch C_RES_2: the PDB spelling, bound by 00bdd2f0
+add	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z	00bfb210	00bfb210	respell_batch C_RES_2: the PDB spelling, bound by 00bfb210
+add	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z	00bfbc80	00bfb210	respell_batch C_RES_2: the PDB spelling, bound by 00bfb210

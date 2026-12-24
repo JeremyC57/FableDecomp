@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009c8250	CB2	self	self	hand_port	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z	009c8250	
+009c8340	CB2	self	self	hand_port	?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	009c8340	
+009ccdf0	CB2	self	self	hand_port	?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z	009ccdf0	
+00a24430	CB2	self	self	hand_port	??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z	00a24430	
+00abef60	CB2	self	self	hand_port	??0CFilenames@C3DMeshMaterial@@QAE@XZ	00abef60	
+00abf0c0	CB2	self	self	hand_port	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z	00abf0c0	
+00abf100	CB2	self	self	hand_port	?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z	00abf100	
+00abf840	CB2	self	self	hand_port	?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z	00abf840	
+00b67140	CB2	self	self	hand_port	?CreateMap@CEngineLandscapeRenderer@@QAEXPAVCEngineMap@@J@Z	00b67140	
+00bd9af0	CB2	self	self	hand_port	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z	00bd9af0	
+00bdd2f0	CB2	self	self	hand_port	??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z	00bdd2f0	
+00bf8030	CB2	self	self	hand_port	?ProcessBackgroundLoading@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@00@Z	00bf8030	
+00bf90a0	CB2	self	self	hand_port	??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z	00bf90a0	
+00bfb210	CB2	self	self	hand_port	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z	00bfb210	
+00bfbc80	CB2	self	self	hand_port	??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z	00bfbc80	
+00a2b690	CB2	self	self	hand_port	??_GC3DMeshLODInfo@@UAEPAXI@Z	00a2b690	
+00a24a80	CB2	self	self	hand_port	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	00a24a80	

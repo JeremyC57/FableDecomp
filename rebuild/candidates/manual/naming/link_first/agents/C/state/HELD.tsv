@@ -36,3 +36,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 35	C_TABLES_A	42	3225b19a0d	27056059e3	KIT_C_TABLES_A_GATES_PASS	agents/C/kits/C_TABLES_A	nothing
 36	C_TREEFILER_1	20	8a21558ed0	e5e988fb48	KIT_C_TREEFILER_1_GATES_PASS	agents/C/kits/C_TREEFILER_1	nothing
 37	C_GROUP_1	9	1ad0fec95d	008cf01e76	KIT_C_GROUP_1_GATES_PASS	agents/C/kits/C_GROUP_1	nothing
+38	C_RES_2	19	c3ba6215ce	e9689f33d5	KIT_C_RES_2_GATES_PASS	agents/C/kits/C_RES_2	nothing
