@@ -5322,3 +5322,6 @@ date	account	item	kind	status	note
 2026-12-24	C	00465c54	naming	claimed	C_MAPCTOR_1 (CB4): its used copy of the tree constructor 0x00451ADD differed; cured
 2026-12-24	C	008ff98e,008ff9c0,0090233c,00900b81,009019ea,00902c55	naming	claimed	C_R2PLAIN_4 (CB4): used copies of three destructors; the ED2 draft for these rows has landed as E2_HOME_4
 2026-12-24	C	007bed30,008c89d0	naming	claimed	C_R3HDR_0 (CB4): CTCShotDefinitionBase::SetKnockDown and a caller that bound it by a navigator name
+2026-12-24	C	004d975c	naming	claimed	C_NONAME_3 (CB3): new parent of thin row 004d97ce; E3_CTCTAB_1 has landed
+2026-12-24	C	00461bb7,00463bdb,00453e9a,00461d0d,00461d2c,00461b98	naming	claimed	C_BLOCKDEF_1 (CB3): the family of CCombatAbilityBlockDefBase
+2026-12-24	C	engine/CTCAppearanceMorphBase.h,engine/CCombatAbilityBlockingData.h,engine/CTCTrophy.h	naming	claimed	C_NONAME_3, C_BLOCKDEF_1, C_THIN3_1 (CB3): add-only switches; the second taken from ED1, no edit found (A 10:38 UTC)
