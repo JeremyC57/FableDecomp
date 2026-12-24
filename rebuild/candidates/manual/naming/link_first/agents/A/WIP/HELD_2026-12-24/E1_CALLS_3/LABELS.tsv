@@ -1,0 +1,13 @@
+address	name	evidence
+0043fdf0	std::_List_base<NPlayerGui::CScriptScreenText>::clear	STLport instance of a PDB class
+00658620	CTCVillage::IsTimeBetween	PDB name
+006a4df0	CThingPhysical::IsInRange	PDB name
+006cba80	CTCCreatureNavigation::SetNavigatorToType	PDB name
+00700820	COpinionReactionManager::AttachOpinionSource	PDB name
+0070c0d0	CAnimateThing::GetMeshBank	PDB name
+0073a840	CTCCreatureModeManager::RefreshCurrentMode	PDB name
+00750240	CTCChest::GetOpenAnimNameForCreature	PDB name
+00c4bf90	CRACBuffer::~CRACBuffer	descriptive
+00c61c90	CPKVoiceHandle::~CPKVoiceHandle	descriptive
+00c62a20	C16BitSamplePtr::~C16BitSamplePtr	descriptive
+00cb7900	CScriptBase::Activate	PDB name

@@ -1,0 +1,73 @@
+row	setting	result	pairs_cured	pairs_not_cured	other_landed_better	other_landed_equal	other_landed_worse	unlanded_copies_changed	homes_not_cured	pairs_cured_by	unlanded_names
+008f4990		none	0	1					0066c3f0
+0060c900	decl:inc:0042d5b1 decl:inc:00429f43	cure in part	2	2	3	75	0	0	0042cb08 0051cf10	0042d5b1 by decl (gone); 00429f43 by decl (gone)	
+0060eeb0	decl:inc:0042d5b1 decl:inc:00429f43	cure in part	2	2	3	76	0	0	0042cb08 0051cf10	0042d5b1 by decl (gone); 00429f43 by decl (gone)	
+0061b610	decl:inc:00429f43 decl:inc:0051cf10	cure in part	2	2	3	100	0	0	0042cb08 004ac940	00429f43 by decl (gone); 0051cf10 by decl (gone)	
+00621a20	decl:inc:004ac940	cure in part	1	1	1	18	0	0	005c2a8e	004ac940 by decl (gone)	
+0063e6f0		none	0	1					0063fae0
+006566c3	pragma:ks	cure	2	0	2	2	0	4		00654e90 by pragma:ks; 006556a8 by pragma:ks	?_M_set@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@00@Z ?allocate@?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IPBX@Z ??$max@I@std@@YAABIABI0@Z ??$_Copy_Construct@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ABV1@@Z
+006568f2	pragma:ks	cure	4	0	4	2	0	1		00654e90 by pragma:ks; 006556a8 by pragma:ks; 006556d3 by pragma:ks; 00655855 by pragma:ks	??$_Copy_Construct@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ABV1@@Z
+006c9490	a:FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI	cure	1	0	1	3	0	0		00403ff0 by a:FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI	
+00715a70		none	0	1					007197c0
+00745120		none: decl 007463e0 own CHANGED, tables same, worse 0, undefined 0	0	2					007463e0 00746560
+007677e0	decl:inc:0076b850 a:FABLE_RETAIL_COMBATRING_ASSIGN_PASS27	cure in part	2	3	2	30	0	1	0076b760 0076c470 0076c590	0076b850 by decl (gone); 004292c0 by a:FABLE_RETAIL_COMBATRING_ASSIGN_PASS27	??E?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Const_traits@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@@std@@QAEAAU01@XZ
+00785620		none	0	1					00786140
+007a3f30		none	0	2					007a2f90 007a3ac0
+007d46d0		none	0	1					007d4ce0
+007f5ae0		none	0	1					007f5d20
+007f67c0		none	0	1					007f70d0
+007f68b0		none	0	1					007f7340
+007f9960		none	0	1					007f9c00
+007fecb0		none: decl 00440990 own CHANGED, tables same, worse 0, undefined 0; decl 00440990 own CHANGED, tables same, worse 0, undefined 0; decl 00454886 own CHANGED, tables same, worse 0, undefined 0	0	2					00440990 00454886
+00804020		none: decl 008092d0 own CHANGED, tables same, worse 0, undefined 6	0	3					008060c0 00806cf0 008092d0
+008099b0	decl:inc	cure	1	0	1	2	0	0		004ac940 by decl (gone)	
+008315c0	a:FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI	cure	1	0	1	8	0	0		00403ff0 by a:FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI	
+00863ca0	decl:inc:004ac940	cure in part	1	1	1	7	0	0	00863e70	004ac940 by decl (gone)	
+008657e0		none	0	2					00865650 008656b0
+00877720		none	0	1					00878430
+00878390		none	0	1					008780d0
+008a8010		none	0	1					008adcc0
+008dcb60		none	0	1					008e3bb0
+008f2280		none	0	1					008f28a0
+0090d030	decl:inc:0090dfb0	cure in part	1	1	1	15	0	0	0090e4a0	0090dfb0 by decl (gone)	
+009104d0		none	0	1					00910a90
+00913f30		none	0	2					009142b0 00914330
+00914650		none	0	1					009147e0
+00920480		none	0	1					009200c0
+00941fc0		none	0	1					00942390
+00959800		none	0	2					00959380 009595c0
+0051d630		none: decl 00515320 own CHANGED, tables same, worse 1, undefined 0; decl 0051b4c0 own CHANGED, tables same, worse 1, undefined 0; decl 0051bcd0 own CHANGED, tables same, worse 1, undefined 0	0	7					00514eb0 00515320 0051a810 0051b4c0 0051bcd0 0051bba0 0051c590
+0056be00		none: decl 0056c8d0 own same, tables same, worse 0, undefined 0	0	1					0056c8d0
+00788f17		none	0	1					00788d88
+00788f42		none	0	1					00788d88
+006b6af0		none	0	2					00889ab0 006b58f0
+0095b820		none	0	1					008e3eb0
+0095ddf0		none	0	1					0095da90
+009609b0		none	0	1					00961080
+00964360		none	0	1					00964230
+00964ca0		none	0	2					00964ef0 009642d0
+00969e70		none	0	1					00969fb0
+00972830		none	0	1					007fd110
+00972990		none	0	1					007fcef0
+00972f30		none	0	2					007fd110 0096bcb0
+0099ba70		none: decl 005149f0 own CHANGED, tables same, worse 0, undefined 0	0	1					005149f0
+0099bb80		none: decl 005149f0 own CHANGED, tables same, worse 0, undefined 0	0	1					005149f0
+00a0f040		none	0	1					00a0ef90
+00a7a7f0		none	0	3					00a827d0 00a83420 00a85930
+00a852b0		none	0	2					00a83030 00a84c20
+00ac2be0		none: decl 004676ef own CHANGED, tables same, worse 0, undefined 0; decl 004676ef own CHANGED, tables same, worse 0, undefined 0; decl 00467831 own CHANGED, tables same, worse 0, undefined 0	0	2					004676ef 00467831
+00ad9770		none: decl 00adce60 own CHANGED, tables same, worse 0, undefined 0; decl 00adce60 own CHANGED, tables same, worse 0, undefined 0; decl 00adca30 own CHANGED, tables same, worse 0, undefined 0	0	2					00adce60 00adca30
+00ad9980		none: decl 00adce60 own CHANGED, tables same, worse 0, undefined 0; decl 00adca30 own CHANGED, tables same, worse 0, undefined 0; decl 00451583 own CHANGED, tables same, worse 0, undefined 0	0	3					00adce60 00adca30 00451583
+00afe6f0		none	0	2					00afe4b0 00afe5c0
+00afe7c0		none	0	2					00afe4b0 00afe5c0
+00b21a50		none	0	1					004649a3
+00f37660		none: decl 00f38770 own CHANGED, tables same, worse 0, undefined 0	0	1					00f38770
+00f386d0		none	0	1					00f38770
+00f3e6b0		none: decl 00f3f960 own CHANGED, tables same, worse 0, undefined 0; decl 00f3f960 own CHANGED, tables same, worse 0, undefined 0; decl 00f3e120 own CHANGED, tables same, worse 0, undefined 0	0	2					00f3f960* 00f3e120*
+00f3f960		none	0	2					00f3b760 00f3b7d0
+004091c0	decl:inc:00412450	cure in part	1	2	1	9	0	0	004125a0 00412330	00412450 by decl (gone)	
+004126e0		none	0	1					0040fbf0
+0041e6d3	c:FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND	cure in part (stopped after 200 s)	1	6	3	98	0	2	0042b677 0042b636 0042b707 0042b467 0042b4c3 0042d5b1	0041c7c0 by c:FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND	??0C2DVector@@QAE@MM@Z ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+00427216	decl:inc:0042d4d3 pragma:ks	cure in part	2	1	2	6	0	10	0042d5b1	0042aa96 by pragma:ks; 0042d4d3 by decl (gone)	??R?$less@K@std@@QBE_NABK0@Z ??0?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z ?key_comp@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QBE?AU?$less@K@2@XZ ??0?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z ??R?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@QBEABKABU?$pair@$$CBKVCUIState@NUISystem@@@1@@Z ?key_comp@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QBE?AU?$less@K@2@XZ ?end@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@XZ ?end@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@XZ ?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUISta
+0042b4c3	pragma:ks	cure	2	0	2	5	0	3		0042a008 by pragma:ks; 0042ab8a by pragma:ks	??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z ??0?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z ?allocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCComponent@NUISystem@@@2@IPBX@Z
+0042b646	b:FABLE_RETAIL_STLP_ACTION_PARAM_LIST_SIZE_OWNERS_PASS26	cure	2	0	4	1	0	0		00429fbe by b:FABLE_RETAIL_STLP_ACTION_PARAM_LIST_SIZE_OWNERS_PASS26; 0042aadc by b:FABLE_RETAIL_STLP_ACTION_PARAM_LIST_SIZE_OWNERS_PASS26	

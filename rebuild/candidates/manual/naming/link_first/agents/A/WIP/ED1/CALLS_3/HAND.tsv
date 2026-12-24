@@ -76,3 +76,4 @@ owner	old	new	target
 00788555	?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z	?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z	0070e8b0
 007e6ec0	?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	0049c770
 008918c0	?ShowGuildMasterMessage@CGameUI_Retail@@QAEXABVCCharString@@J_N@Z	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	00437800
+01215560	?Height@SRegionKey_00c465f0@@QBEMXZ	?GetLength@C2DVector@@QBEMXZ	00c46e90

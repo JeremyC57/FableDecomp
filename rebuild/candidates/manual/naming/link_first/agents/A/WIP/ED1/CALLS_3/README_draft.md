@@ -99,6 +99,8 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 
 **Three empty destructors.** 0x00C4BF90, 0x00C61C90 and 0x00C62A20 are one `ret` each. Their callers destroy a CRACBuffer, a CPKVoiceHandle and a C16BitSamplePtr object there, so the rows take these names (class names as the landed callers have them).
 
+**One unwind row more.** 0x01215560 is the unwind funclet of 0x00C465F0 and is compiled from the same file. Its text does not change; its object names `C2DVector::GetLength` now, so it is listed with the kit.
+
 **Checks.** CHECKS
 
 ## Landing

@@ -1,5 +1,7 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-24 03:00 (Account A): STOPPED by the owner. Queue, editors and monitors stand still until the owner restarts A; C holds its kits.** Read first: `rebuild/candidates/manual/naming/link_first/agents/A/WIP/HELD_2026-12-24/README.md` (seven held kits, two built ones, how to go on).
+
 **2026-12-24 01:40 (Account A): 82 kits (about 4,040 rows) landed since the names became first (2026-12-23 09:29).** Work lists of both accounts (editors/ROWS.tsv, ROWS_TABLES_B.tsv, claims of C): 9,874 rows, 2,875 touched by a landed kit, 337 queued, 6,662 left (A about 2,640, C about 4,000). naming_status.py: 65,488 addresses, 47,825 settled, 4,892 best guess, 6,521 one consistent spelling that is not proven, 5,426 with two or more spellings.
 Two editors run: ED1 (calls, own names), ED2 (GetDef kits, cure table for used copies: read it before the first cure kit). NE4 stays paused. Queue: C_TCHOMES_1, C_TABSWITCH_1, E2_GETSUBDEF_2, C_SCRIPTTAB_08, C_STRINGS_3, C_STRINGS_2, E2_LISTNAMES_1. 0x00A3F470 keeps its present name (no ruling; EXTRA_RULES.md).
 

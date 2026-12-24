@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+0051b770	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z	??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+0054da50	??_ECFrontEndList@NUISystem@@W3AEPAXI@Z	??_ECFrontEndList@NUISystem@@W3AEPAXI@Z
+0054da60	??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z	??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z
+005bff07	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z	??0CTCBase@@QAE@PAVCThing@@@Z	??0CTCBase@@QAE@AAVCThing@@@Z
+00783850	?Startup@CTCBoastingCrowdControl@@QAEXXZ	?Startup@CTCBoastingCrowdControl@@QAEXXZ
+00788555	?UpdateAnimation@CTCMeleeTrap@@AAEXXZ	?UpdateAnimation@CTCMeleeTrap@@AAEXXZ	?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z	?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z
+0122add0	?GlobalMethodTailThunk_0122add0@@YIXXZ	?GlobalMethodTailThunk_0122add0@@YIXXZ	?Invoke_00c1c820@AutoTinyThunkTarget@@QAEXXZ	??1PKCCriticalSection@@QAE@XZ
+0122ade0	?GlobalMethodTailThunk_0122ade0@@YIXXZ	?GlobalMethodTailThunk_0122ade0@@YIXXZ	?Invoke_00c1c820@AutoTinyThunkTarget@@QAEXXZ	??1PKCCriticalSection@@QAE@XZ

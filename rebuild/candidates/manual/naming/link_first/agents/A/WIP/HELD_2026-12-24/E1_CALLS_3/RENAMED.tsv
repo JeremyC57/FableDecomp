@@ -1,0 +1,13 @@
+old_symbol	target
+?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@@std@@QAEXXZ	0043fdf0
+?IsTimeBetween@CTCVillage@@QBE_NABUCLongVector@@J@Z	00658620
+?IsInRange@CThingPhysical@@QAEJABVC3DVector@@M@Z	006a4df0
+?SetNavigatorToType@CTCCreatureNavigation@@QAEXJ@Z	006cba80
+?AttachOpinionSource@COpinionReactionManager@@QAE_NPAVCThing@@JPAPAVCTCOpinionSource@@@Z	00700820
+?GetMeshBank_2@CAnimateThing@@QAEPAVCMeshDataBank@@XZ	0070c0d0
+?func_0073a840@CTCCreatureModeManager@@QAEXXZ	0073a840
+?GetOpenAnimationForCreature@CTCChest@@QBE?AVCCharString@@XZ	00750240
+?M@C00c4bf90@@QAEXXZ	00c4bf90
+?M@C00c61c90@@QAEXXZ	00c61c90
+?M@C00c62a20@@QAEXXZ	00c62a20
+?Activate@@YIXPAVCScriptBase@@@Z	00cb7900

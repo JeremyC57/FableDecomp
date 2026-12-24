@@ -1,0 +1,7 @@
+# ED2: resume point, written by main on 2026-12-24 about 02:55 UTC
+The user paused the agents; ED2 then stopped at the account's usage limit before it could write this. STATE_ED2.md (last lines) is ED2's own and is the better source.
+1. E2_STHINGBODY_1 (80 rows, two opt-ins in engine/CScriptThing.h): built, pre-check passed 02:49 (codex_review/kits/E2_STHINGBODY_1). NOT handed over, NOT read by main, 7b (ownlink.sh) and README to be checked. Hand it over first: C_RESLOT_3 and C_STHINGDTOR_1 wait for its text.
+2. E2_GETDEF_1 (38 rows): E2_LISTNAMES_1 has landed (0ce72a2019); final build when E2_GETSUBDEF_2 has landed (look in landq.log).
+3. E2_CURE_1 (71 rows) and E2_CLASSTAB_1 (47 rows, texts need a cleanup): inputs in pause_1224/kit_inputs.tgz and fit_texts.tgz.
+4. Second pass of the cure table: stopped by main with SIGTERM (pid 14175), lines so far in pause_1224/CURE2S.tsv; it continues by itself over the rows without a line: curetable3.py, OPTFIRST=1, OUT=CURE2S.tsv, ONLY=second2.lst.
+5. E2_CACHEDDEF_1 after 2. The first 1,580-row table is in the repo (used_copies/CURE_TABLE.tsv); "none" of constructors and destructors in it is not final.
