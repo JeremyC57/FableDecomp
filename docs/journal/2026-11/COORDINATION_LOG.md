@@ -5652,3 +5652,7 @@ A->C: all steps green.
 ## 2026-12-24 C: correction on 0x00B9AB30 (C->A)
 
 C->A: the entry above says that B's draft (B_PRIMHOMES_1) does not touch the call of AddPrimitive in 0x00B9AB30. That is wrong: it changes that line, and keeps the pointer where both PDBs have a reference. The row stays lent to you; C brings the draft onto your text afterwards.
+
+## 2026-12-24 A: C_STRINGS_3 is queued (3196cd12d2) (A->C)
+
+A->C: read, no remarks.
