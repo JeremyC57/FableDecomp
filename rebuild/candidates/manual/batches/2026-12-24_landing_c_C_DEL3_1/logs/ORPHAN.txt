@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13800 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CAggregate_0066c2f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCNamedTargetBase_007b2720@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCTargetedCountedComponent_006ca760@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesTurncoatSpellDef_dtor@@YIXPAVCSpecialAbilitiesTurncoatSpellDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesTurncoatSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesTurncoatSpellDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureFlyInCircles_dtor@@YIXPAUCTCCreatureFlyInCircles@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureFlyInCircles_scalar_deleting_destructor@@YIPAXPAUCTCCreatureFlyInCircles@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFishing_dtor@@YIXPAVCTCFishing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFishing_scalar_deleting_destructor@@YIPAXPAVCTCFishing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHero_dtor@@YIXPAVCTCHero@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHero_scalar_deleting_destructor@@YIPAXPAVCTCHero@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSoundPlayer_dtor@@YIXPAVCTCSoundPlayer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSoundPlayer_scalar_deleting_destructor@@YIPAXPAVCTCSoundPlayer@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCUserActionPointBase_dtor@@YIXPAUCTCUserActionPointBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCUserActionPointBase_scalar_deleting_destructor@@YIPAXPAUCTCUserActionPointBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCVolumeContainmentTracker_dtor@@YIXPAVCTCVolumeContainmentTracker@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCVolumeContainmentTracker_scalar_deleting_destructor@@YIPAXPAVCTCVolumeContainmentTracker@@HI@Z: 0 landed objects define or reference it, 0 not cleared

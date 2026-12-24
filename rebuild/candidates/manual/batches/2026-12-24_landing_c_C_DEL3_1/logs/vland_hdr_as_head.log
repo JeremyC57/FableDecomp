@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00457a83   RELOCATION_MATCH PASS   CSpecialAbilitiesTurncoatSpellDef
+0066c2d0   WARN STANDIN_LEAF ??_GCTCSoundPlayer@@UAEPAXI@Z (catalog CTCSoundPlayer::`scalar_deleting_destructor'; names another function)
+0066c2d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006ca740   WARN STANDIN_LEAF ??_GCTCHero@@UAEPAXI@Z (catalog CTCHero::`scalar_deleting_destructor'; names another function)
+006ca740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00785d60   WARN STANDIN_LEAF ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z (catalog CTCVolumeContainmentTracker::`scalar_deleting_destructor'; names another function)
+00785d60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007b2700   WARN STANDIN_LEAF ??_GCTCFishing@@UAEPAXI@Z (catalog CTCFishing::`scalar_deleting_destructor'; names another function)
+007b2700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007de420   WARN STANDIN_LEAF ??_GCTCCreatureFlyInCircles@@UAEPAXI@Z (catalog CTCCreatureFlyInCircles::`scalar_deleting_destructor'; names another function)
+007de420   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  00457a83 RELOCATION_MATCH CSpecialAbilitiesTurncoatSpellDef::??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ
+  0066c2d0 RELOCATION_MATCH CTCSoundPlayer::??_GCTCSoundPlayer@@UAEPAXI@Z
+  006ca740 RELOCATION_MATCH CTCHero::??_GCTCHero@@UAEPAXI@Z
+  00785d60 RELOCATION_MATCH CTCVolumeContainmentTracker::??_GCTCVolumeContainmentTracker@@UAEPAXI@Z
+  007b2700 RELOCATION_MATCH CTCFishing::??_GCTCFishing@@UAEPAXI@Z
+  007de420 RELOCATION_MATCH CTCCreatureFlyInCircles::??_GCTCCreatureFlyInCircles@@UAEPAXI@Z
+addr       parity           behav  name
+00457ac8   WARN STANDIN_LEAF ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z (catalog CSpecialAbilitiesTurncoatSpellDef::`scalar_deleting_destructor'; names another function)
+00457ac8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0066c2f0   RELOCATION_MATCH PASS   ~CTCSoundPlayer
+006ca760   RELOCATION_MATCH PASS   ~CTCHero
+00798e70   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00798e70   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+00798e70   RELOCATION_MATCH PASS   CTCShopKeeper
+007b2720   RELOCATION_MATCH PASS   ~CTCFishing
+007fec60   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+007fec60   RELOCATION_MATCH PASS   CTCUserActionPointBase
+
+WINS: 6
+  00457ac8 RELOCATION_MATCH CSpecialAbilitiesTurncoatSpellDef::??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z
+  0066c2f0 RELOCATION_MATCH CTCSoundPlayer::??1CTCSoundPlayer@@UAE@XZ
+  006ca760 RELOCATION_MATCH CTCHero::??1CTCHero@@UAE@XZ
+  00798e70 RELOCATION_MATCH CTCShopKeeper::??0CTCShopKeeper@@QAE@AAVCThing@@@Z
+  007b2720 RELOCATION_MATCH CTCFishing::??1CTCFishing@@UAE@XZ
+  007fec60 RELOCATION_MATCH CTCUserActionPointBase::??0CTCUserActionPointBase@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+0066ac80   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066ac80   RELOCATION_MATCH PASS   CTCSoundPlayer
+006c9fe0   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+006c9fe0   RELOCATION_MATCH PASS   CTCHero
+00785110   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00785110   WARN SHARED_HEADER_AVAILABLE CTCVolumeContainmentTracker (engine/CTCVolumeContainmentTracker.h)
+00785110   RELOCATION_MATCH PASS   CTCVolumeContainmentTracker
+007b0800   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007b0800   WARN SHARED_HEADER_AVAILABLE CTCFishing (engine/CTCFishing.h)
+007b0800   RELOCATION_MATCH PASS   CTCFishing
+007ddf90   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+007ddf90   WARN SHARED_HEADER_AVAILABLE CTCCreatureFlyInCircles (engine/CTCCreatureFlyInCircles.h)
+007ddf90   RELOCATION_MATCH PASS   CTCCreatureFlyInCircles
+007fefa0   WARN STANDIN_LEAF ??_GCTCUserActionPointBase@@UAEPAXI@Z (catalog CTCUserActionPointBase::`scalar_deleting_destructor'; names another function)
+007fefa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  0066ac80 RELOCATION_MATCH CTCSoundPlayer::??0CTCSoundPlayer@@QAE@AAVCThing@@@Z
+  006c9fe0 RELOCATION_MATCH CTCHero::??0CTCHero@@QAE@AAVCThing@@@Z
+  00785110 RELOCATION_MATCH CTCVolumeContainmentTracker::??0CTCVolumeContainmentTracker@@QAE@AAVCThing@@@Z
+  007b0800 RELOCATION_MATCH CTCFishing::??0CTCFishing@@QAE@AAVCThing@@@Z
+  007ddf90 RELOCATION_MATCH CTCCreatureFlyInCircles::??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z
+  007fefa0 RELOCATION_MATCH CTCUserActionPointBase::??_GCTCUserActionPointBase@@UAEPAXI@Z

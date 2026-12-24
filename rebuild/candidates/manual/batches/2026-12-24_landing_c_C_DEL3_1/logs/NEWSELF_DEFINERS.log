@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 34492 landed candidate objects
+orphan check: preprocessor cache 35452 hits, 78 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34459 hits (1038 of them thin rows read from their unit), 33 compiled ($S/orphan_cache)
+  ??1CTCFishing@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCHero@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCSoundPlayer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCreatureFlyInCircles@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCFishing@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCHero@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSoundPlayer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCUserActionPointBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

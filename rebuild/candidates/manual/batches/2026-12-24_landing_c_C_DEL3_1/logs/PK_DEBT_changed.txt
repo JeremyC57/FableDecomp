@@ -1,0 +1,1 @@
+00798e70 no-home debt copy changed: ?uninitialized_fill_n@CCustomerVector@@SAPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV2@KABV2@@Z

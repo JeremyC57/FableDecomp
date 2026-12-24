@@ -20,6 +20,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 
 class CEnginePrimitiveThemeChannelDesc { public:
@@ -32,16 +33,22 @@ class CEnginePrimitiveThemeChannelDesc { public:
 
 class CTCVolumeContainmentTrackerDef;
 
-struct CDefPointerTrackerDef {
-    const CTCVolumeContainmentTrackerDef* Object;
-    CDefPointerTrackerDef() : Object(0) { }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"                          // CDefPointer<T> (forced-inline release)
 
-class CTCVolumeContainmentTracker : public CTCBase { public:
+class CTCVolumeContainmentTracker : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnCreate();
+ public:
     CIntelligentPointer<CThing>              PThingInside;            // +0x0C
     CEnginePrimitiveThemeChannelDesc CurrentThemeChannel;     // +0x14
     bool                             PreviouslyUpdated;       // +0x18
-    CDefPointerTrackerDef            PDef;                    // +0x1C
+    CDefPointer<const CTCVolumeContainmentTrackerDef> PDef;                    // +0x1C
     bool                             UpdateLightingChannels;  // +0x20
     CTCVolumeContainmentTracker(CThing& thing);
 };

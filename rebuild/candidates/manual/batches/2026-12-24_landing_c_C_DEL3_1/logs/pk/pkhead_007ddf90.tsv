@@ -1,0 +1,19 @@
+# leaf ??0CTCCreatureFlyInCircles@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerConstCreature@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerConstCreature@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@VC3DVector@@@@QAE@PAVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector3D@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CCardinalSpline@@QAE@XZ
+EQ_AMBIG	EQ	0044aa60	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008fea95	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feab1	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feacd	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ	EQ	00668c50	t	pickany	30	30	n	y	??_GCIntelligentPointerConstCreature@@UAEPAXI@Z
+NEQ	NEQ	007de420	b,c	pickany	48	30	n	y	??_GCTCCreatureFlyInCircles@@UAEPAXI@Z

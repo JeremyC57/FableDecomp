@@ -22,19 +22,11 @@
 class CThing;
 class CThingCreatureBase;
 #include "engine/C3DVector.h"
-template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* _M_data;
-    SRetailAllocProxy(T* data) : _M_data(data) {}
-};
-struct CVector3D {                              // STLport vector<C3DVector> (12 bytes)
-    C3DVector* _M_start;
-    C3DVector* _M_finish;
-    SRetailAllocProxy<C3DVector> _M_end_of_storage;
-    CVector3D() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    void resize(unsigned int newSize, const C3DVector& value = C3DVector());   // 0x0075C040
-};
+class CCharString; enum ETCInterfaceType;
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // calls vector<C3DVector>::resize(n, value) 0x0075C040
+#include "stlport/fable_containers.h"
 class CCardinalSpline { public:                        // retail 0x14 bytes
-    CVector3D ControlPoints;                    // +0x00
+    std::vector<C3DVector> ControlPoints;       // +0x00
     float     Tension;                          // +0x0c
     bool      EndPointsConnected;               // +0x10
     CCardinalSpline() : EndPointsConnected(false) { Tension = 0.5f; }
@@ -42,15 +34,15 @@ class CCardinalSpline { public:                        // retail 0x14 bytes
 #pragma pack(push, 1)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThing : CBaseIntelligentPointer {                 // vtable 0x01238C6C
-    virtual void v01();
-    CIntelligentPointerThing() {}
-};
-struct CIntelligentPointerConstCreature : CBaseIntelligentPointer {         // vtable 0x0125AAEC
-    virtual void v01();
-    CIntelligentPointerConstCreature() {}
-};
 struct CTCCreatureFlyInCircles : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual ~CTCCreatureFlyInCircles();   // 0x007DE440, which the deleting destructor 0x007DE420 calls
+
     CThingCreatureBase* Creature;               // +0x0c
     C3DVector Centre;                           // +0x10
     float Speed;                                // +0x1c
@@ -63,15 +55,14 @@ struct CTCCreatureFlyInCircles : CTCBase {
     bool  Transitioning;                        // +0x38
     bool  ModeChangeQueued;                     // +0x39
     bool  Active;                               // +0x3a
-    CIntelligentPointerThing PBurninationEffect;            // +0x3b
+    CIntelligentPointer<CThing> PBurninationEffect;            // +0x3b
     bool  HasBeenHit;                           // +0x43
-    CIntelligentPointerConstCreature PSwoopTarget;          // +0x44
+    CIntelligentPointer<const CThingCreatureBase> PSwoopTarget;          // +0x44
     CCardinalSpline SwoopSpline;                // +0x4c
     C3DVector SwoopTargOffset;                  // +0x60
     float SwoopProgress;                        // +0x6c
     float SwoopDelta;                           // +0x70
     long  LastExplodeTick;                      // +0x74
-    virtual void v01();
     CTCCreatureFlyInCircles(CThing& parent);
 };
 #pragma pack(pop)

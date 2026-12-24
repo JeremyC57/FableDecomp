@@ -20,6 +20,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class C3DVector; class CRightHandedSet; class CThing;
 
 
 struct CLongAllocator {                     // std::allocator<long> (empty)
@@ -43,6 +44,11 @@ struct CLongVector : CLongVectorBase {      // std::vector<long> (retail 12 byte
 };
 
 struct CTCUserActionPointBase : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCUserActionPointBase();                  // 0x004DDF6F: retail calls it
+    virtual bool IsActionPointIndexBlocked(CThing &, C3DVector &, CRightHandedSet &, long) const = 0;
+
     CLongVector         FreeActionPointIndexes;      // +0x0C
     CLongVector         BlockedActionPointIndexes;   // +0x18
     long                NumberOfActionPoints;        // +0x24

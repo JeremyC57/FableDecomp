@@ -12,34 +12,33 @@
 // inline converting constructor from a null pointer (base constructor, own vtable, SetPItem(0)).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CBaseObject;
 class CThingSoundEmitter;
 
 class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"                                // CCharString() 0x0099E4B0, ~CCharString 0x0099EAE0
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"                  // ~CBaseIntelligentPointer 0x00A01C10
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#include "engine/CThingSoundEmitter.h"
+
+
+
+class CTCSoundPlayer : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {      // CIntelligentPointer<CThingSoundEmitter>, vtable 0x0125B1B8
-public:
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
-
-class CCharString { public:
-    void* m_pData;
-    CCharString();                                          // 0x0099E4B0
-};
-
-class CTCSoundPlayer : public CTCBase { public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void BulletTimeFrameUpdate();
+    virtual void OnInitialActivate();
+ public:
     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;                   // +0x0c
     CCharString         VoiceName;                          // +0x14
     CCharString         ExtraTag;                           // +0x18

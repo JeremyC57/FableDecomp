@@ -18,6 +18,8 @@
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "fable_compiler.h"
+class CCharString; enum ETCInterfaceType;
+extern "C" void __cdecl free(void* block);             // 0x00BFEA14
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 inline void* operator new(unsigned int, void* where) { return where; }
 
@@ -26,22 +28,9 @@ class CThingCreatureBase;
 
 class CBaseObject;
 class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer() { }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"                  // ~CBaseIntelligentPointer 0x00A01C10
 
 struct SCustomerAllocProxy {                           // STLport _STLP_alloc_proxy: the end-of-storage pointer
     CIntelligentPointer<CThingCreatureBase>* _M_data;
@@ -59,6 +48,9 @@ struct CCustomerVector {                               // vector<CIntelligentPoi
             new (cur) CIntelligentPointer<CThingCreatureBase>(value);
         return cur;
     }
+    static void Destroy(CIntelligentPointer<CThingCreatureBase>* pointer) { pointer->~CIntelligentPointer<CThingCreatureBase>(); }
+    static void Destroy(CIntelligentPointer<CThingCreatureBase>* first, CIntelligentPointer<CThingCreatureBase>* last) { for (; first != last; ++first) Destroy(&*first); }
+    ~CCustomerVector() { Destroy(_M_start, _M_finish); if (_M_start != 0) free(_M_start); }
     FABLE_FORCEINLINE explicit CCustomerVector(unsigned long n)
         : _M_start(0), _M_finish(0), _M_end_of_storage(0)
     {
@@ -80,7 +72,16 @@ class CEngineGraphic { public:                                // Ego_r.pdb: 14 b
 };
 #pragma pack(pop)
 
-class CTCShopKeeper : public CTCBase { public:                       // vtable 0x0126C154
+class CTCShopKeeper : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnDie();
+ public:                       // vtable 0x0126C154
     CIntelligentPointer<CThingCreatureBase> Customer;  // +0x0c
     CIntelligentPointer<CThing>             Shop;      // +0x14
     CCustomerVector                         PreviousCustomers;   // +0x1c

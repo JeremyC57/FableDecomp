@@ -14827,7 +14827,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0066c2a0	GetClassTypeName	CTCSoundPlayer	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0066c2c0	HasFrameUpdate	CTCSoundPlayer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0066c2d0	`scalar_deleting_destructor'	CTCSoundPlayer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CLandscapeBackgroundPatch_vectordeletingdestructor_0066c2d0.cpp
-0066c2f0	~CAggregate_0066c2f0	_unattributed	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
+0066c2f0	~CTCSoundPlayer	CTCSoundPlayer	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
 0066c340	GetDef<CMaterialDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 0066c3f0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 0066c4d0	push_back	std::vector<CAnimSet*,std::allocator<CAnimSet*>>	unknown	undefined	0		0	yes	accepted									
@@ -17004,7 +17004,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006ca720	HasFrameUpdate	CTCHero	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006ca730	IsComponentSerialisable	CTCHero	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006ca740	`scalar_deleting_destructor'	CTCHero	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6c\CLandscapeBackgroundPatch_vectordeletingdestructor_006ca740.cpp
-006ca760	~CTCTargetedCountedComponent_006ca760	CTCTargetedCountedComponent_006ca760	__thiscall	void	1	CCreatureAction_PerformExpressionExtended *	1	yes	accepted									
+006ca760	~CTCHero	CTCHero	__thiscall	void	1	CCreatureAction_PerformExpressionExtended *	1	yes	accepted									
 006ca7f0	UploadTextureMorphsToEngine	CTCAppearanceMorphBase	__thiscall	void	5	CTCAppearanceMorphBase *,CIEngine *,set<long,std::less<long>,std::allocator<long>_> *,bool,float	1	yes	accepted									
 006ca850	ClearTextureMorph	CEngineTextureMorphSet	unknown	undefined	0		0	yes	accepted									
 006ca8b0	CComponent_	SetStaticCast_NUISystem	__thiscall	void	2	CCountedPointer<NUISystem::CList> *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
@@ -22155,7 +22155,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007b26d0	GetClassTypeName	CTCFishing	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 007b26f0	HasFrameUpdate	CTCFishing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007b2700	`scalar_deleting_destructor'	CTCFishing	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CLandscapeBackgroundPatch_vectordeletingdestructor_007b2700.cpp
-007b2720	~CTCNamedTargetBase_007b2720	CTCNamedTargetBase_007b2720	__thiscall	void	1	CAIStateGroup_SummonerCharge *	1	yes	accepted									
+007b2720	~CTCFishing	CTCFishing	__thiscall	void	1	CAIStateGroup_SummonerCharge *	1	yes	accepted									
 007b2800	OnSerialise	CTCStealableItemLocation	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007b2910	GetType	NEntityEvents::CEventApologyReceived	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007b2990	GetWaitForRebribeInSeconds	CTCGuard	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CEngineInternalPrimitiveBase_AddChildPrimitive_007b2990.cpp

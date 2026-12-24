@@ -1,0 +1,11 @@
+# leaf ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@QAE@XZ
+EQ	EQ	00785110	b	strong	64	64	n	n	??0CTCVolumeContainmentTracker@@QAE@AAVCThing@@@Z
+EQ	EQ	00785d80	a,b	pickany	43	43	y	y	??1CTCVolumeContainmentTracker@@UAE@XZ

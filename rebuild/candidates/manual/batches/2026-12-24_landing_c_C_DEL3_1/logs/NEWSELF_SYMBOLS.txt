@@ -1,0 +1,10 @@
+??1CTCFishing@@UAE@XZ
+??1CTCHero@@UAE@XZ
+??1CTCSoundPlayer@@UAE@XZ
+??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z
+??_GCTCCreatureFlyInCircles@@UAEPAXI@Z
+??_GCTCFishing@@UAEPAXI@Z
+??_GCTCHero@@UAEPAXI@Z
+??_GCTCSoundPlayer@@UAEPAXI@Z
+??_GCTCUserActionPointBase@@UAEPAXI@Z
+??_GCTCVolumeContainmentTracker@@UAEPAXI@Z

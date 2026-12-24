@@ -1,0 +1,7 @@
+# leaf ??_GCTCSoundPlayer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingSoundEmitter@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingSoundEmitter@@@@AAEXPBVCThingSoundEmitter@@@Z
+EQ	EQ	0066c0c0	c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingSoundEmitter@@@@QAE@PAVCThingSoundEmitter@@@Z
+EQ	EQ	0066c0e0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEPAXI@Z
+EQ	EQ	0066ac80	b	strong	81	81	n	n	??0CTCSoundPlayer@@QAE@AAVCThing@@@Z
+EQ	EQ	0066c2f0	a,b,c	pickany	35	35	y	y	??1CTCSoundPlayer@@UAE@XZ

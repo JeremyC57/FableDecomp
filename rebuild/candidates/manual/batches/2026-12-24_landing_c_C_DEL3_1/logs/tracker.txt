@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	00457ac8	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z
+MOVE	00457ae4	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
+MOVE	004ddf6f	split_fixable	->	agree_pdb	1	??1CTCUserActionPointBase@@UAE@XZ
+MOVE	0066c2d0	agree_unverified	->	agree_pdb	1	??_GCTCSoundPlayer@@UAEPAXI@Z
+MOVE	0066c2f0	split_unknown	->	agree_pdb	1	??1CTCSoundPlayer@@UAE@XZ
+MOVE	006ca740	agree_unverified	->	agree_pdb	1	??_GCTCHero@@UAEPAXI@Z
+MOVE	006ca760	split_unknown	->	agree_pdb	1	??1CTCHero@@UAE@XZ
+MOVE	00785d60	agree_unverified	->	agree_pdb	1	??_GCTCVolumeContainmentTracker@@UAEPAXI@Z
+MOVE	00785d80	split_fixable	->	agree_pdb	1	??1CTCVolumeContainmentTracker@@UAE@XZ
+MOVE	007b2700	agree_unverified	->	agree_pdb	1	??_GCTCFishing@@UAEPAXI@Z
+MOVE	007b2720	split_unknown	->	agree_pdb	1	??1CTCFishing@@UAE@XZ
+MOVE	007de420	agree_unverified	->	agree_pdb	1	??_GCTCCreatureFlyInCircles@@UAEPAXI@Z
+MOVE	007de440	split_fixable	->	agree_pdb	1	??1CTCCreatureFlyInCircles@@UAE@XZ
+MOVE	007fefa0	agree_unverified	->	agree_pdb	1	??_GCTCUserActionPointBase@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

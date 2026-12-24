@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/66/CTCSoundPlayer_CTCSoundPlayer_0066ac80.cpp: 6 declarations added to the local model of CTCSoundPlayer, which has a shared header
+NOTE	rebuild/src/compiled/00/6c/CTCHero_CTCHero_006c9fe0.cpp: 9 declarations added to the local model of CTCHero, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCVolumeContainmentTracker_CTCVolumeContainmentTracker_00785110.cpp: 5 declarations added to the local model of CTCVolumeContainmentTracker, which has a shared header
+NOTE	rebuild/src/compiled/00/79/CTCShopKeeper_CTCShopKeeper_00798e70.cpp: 6 declarations added to the local model of CTCShopKeeper, which has a shared header
+NOTE	rebuild/src/compiled/00/7b/CTCFishing_CTCFishing_007b0800.cpp: 4 declarations added to the local model of CTCFishing, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCCreatureFlyInCircles_CTCCreatureFlyInCircles_007ddf90.cpp: 4 declarations added to the local model of CTCCreatureFlyInCircles, which has a shared header
+NOTE	rebuild/src/compiled/00/7f/CTCUserActionPointBase_CTCUserActionPointBase_007fec60.cpp: 2 declarations added to the local model of CTCUserActionPointBase, which has a shared header

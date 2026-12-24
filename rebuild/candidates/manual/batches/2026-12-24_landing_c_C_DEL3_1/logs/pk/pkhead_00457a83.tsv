@@ -1,0 +1,3 @@
+# leaf ??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@M@@QAE@XZ
+NEQ	NEQ	00457ac8	b,c	pickany	30	28	n	y	??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z

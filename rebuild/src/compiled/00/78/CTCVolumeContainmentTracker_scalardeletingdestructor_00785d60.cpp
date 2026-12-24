@@ -1,14 +1,5 @@
-class CTCVolumeContainmentTracker { public:
-    void* vftable;
-};
-
-void __fastcall CTCVolumeContainmentTracker_dtor(CTCVolumeContainmentTracker* tracker);
-void operator delete(void*);
-
-void* __fastcall CTCVolumeContainmentTracker_scalar_deleting_destructor(CTCVolumeContainmentTracker* tracker, int edx_unused, unsigned int flags)
-{
-    CTCVolumeContainmentTracker_dtor(tracker);
-    if (flags & 1)
-        operator delete(tracker);
-    return tracker;
-}
+// CTCVolumeContainmentTracker::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00785110, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00785D60; the callees are named by the unit.
+#include "../src/compiled/00/78/CTCVolumeContainmentTracker_CTCVolumeContainmentTracker_00785110.cpp"

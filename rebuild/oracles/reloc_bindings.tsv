@@ -1814,7 +1814,7 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z	007dc350	007dcad0
 ?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z	007dc9a0	007dcad0
 ??_7CTCCreatureFlyOnSpline@@6B@	0126f9f4	007dcf90
-??_7CIntelligentPointerConstCreature@@6B@	0125aaec	007ddf90
+??_7CIntelligentPointerConstCreature@@6B@	0125aaec	0097fbe0
 ??_7CTCCreatureFlyInCircles@@6B@	0126fb04	007ddf90
 ??_7CTCWallMount@@6B@	0126fb7c	007de4a0
 ?IsGameStatePersisted@CThing@@QBE_NXZ	004c8280	007df3e0
@@ -11239,7 +11239,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CSpecialAbilitiesForcePushDef_dtor@@YIXPAVCSpecialAbilitiesForcePushDef@@@Z	004576db	004576bf
 @CSpecialAbilitiesPhysicalShieldDef_scalar_dtor@4	0045784b	0045782f
 @CSpecialAbilitiesHealLifeDef_dtor@4	004579c2	004579a6
-?CSpecialAbilitiesTurncoatSpellDef_dtor@@YIXPAVCSpecialAbilitiesTurncoatSpellDef@@@Z	00457ae4	00457ac8
 ?CSpecialAbilitiesSummonSpellDef_dtor@@YIXPAVCSpecialAbilitiesSummonSpellDef@@@Z	00457e03	00457de7
 ?CSpecialAbilitiesDivineWrathDef_dtor@@YIXPAVCSpecialAbilitiesDivineWrathDef@@@Z	00458111	004580f5
 ?CSpecialAbilitiesCreatureTintDef_Destruct@@YIXPAX@Z	004583fa	004583de
@@ -38961,7 +38960,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCChest_dtor@@YIXPAVCTCChest@@@Z	00750850	00750980
 ?CTCClock_dtor@@YIXPAVCTCClock@@@Z	00732cb0	00732c90
 ?CTCContainerRewardHero_dtor@@YIXPAVCTCContainerRewardHero@@@Z	004e3c6e	0074fe30
-?CTCCreatureFlyInCircles_dtor@@YIXPAUCTCCreatureFlyInCircles@@@Z	007de440	007de420
 ?CTCCreatureGenerator_dtor@@YIXPAVCTCCreatureGenerator@@@Z	0074ab00	0074dd90
 ?CTCCreatureModeManager_dtor@@YIXPAVCTCCreatureModeManager@@@Z	0073aea0	007442b0
 ?CTCCreatureOpinionOfHero_dtor@@YIXPAVCTCCreatureOpinionOfHero@@@Z	006866f0	006866d0
@@ -38977,7 +38975,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCFamilyMember_dtor@@YIXPAVCTCFamilyMember@@@Z	00778d20	00778d00
 ?CTCFish_dtor@@YIXPAVCTCFish@@@Z	007dfca0	007dfc80
 ?CTCFishingRod_dtor@@YIXPAVCTCFishingRod@@@Z	007e24d0	007e24b0
-?CTCFishing_dtor@@YIXPAVCTCFishing@@@Z	007b2720	007b2700
 ?CTCGraphicAppearanceMultipleStaticMeshes_dtor@@YIXPAUCTCGraphicAppearanceMultipleStaticMeshes@@@Z	007e1510	007e1aa0
 ?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z	004c5da0	004c5d80
 ?CTCGuard_dtor@@YIXPAVCTCGuard@@@Z	007b5130	007b5110
@@ -38988,7 +38985,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCHeroRangedAttacks_dtor@@YIXPAVCTCHeroRangedAttacks@@@Z	0078afc0	0078afa0
 ?CTCHeroReceiveItems_dtor@@YIXPAVCTCHeroReceiveItems@@@Z	007ca8e0	007cbd80
 ?CTCHeroSpecialMovement_dtor@@YIXPAVCTCHeroSpecialMovement@@@Z	007e0b20	007e0b00
-?CTCHero_dtor@@YIXPAVCTCHero@@@Z	006ca760	006ca740
 ?CTCInventoryQuests_dtor@@YIXPAVCTCInventoryQuests@@@Z	0061a500	00625090
 ?CTCMultiArrow_dtor@@YIXPAVCTCMultiArrow@@@Z	007cbf60	007cc990
 ?CTCNoise_dtor@@YIXPAVCTCNoise@@@Z	00749a70	00749a50
@@ -39005,7 +39001,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCShopKeeper_dtor@@YIXPAVCTCShopKeeper@@@Z	0079a4d0	0079a4b0
 ?CTCShop_dtor@@YIXPAVCTCShop@@@Z	007783f0	007783d0
 ?CTCShotDefinitionBase_dtor@@YIXPAUCTCShotDefinitionBase@@@Z	007bf2b0	007c2cf0
-?CTCSoundPlayer_dtor@@YIXPAVCTCSoundPlayer@@@Z	0066c2f0	0066c2d0
 ?CTCSpecialAbilities_dtor@@YIXPAVCTCSpecialAbilities@@@Z	0072da60	0072da40
 ?CTCStealth_dtor@@YIXPAVCTCStealth@@@Z	007495d0	007495b0
 ?CTCTavernGameCardBase_dtor@@YIXPAUCTCTavernGameCardBase@@@Z	007d5e80	008f2ac0
@@ -39015,8 +39010,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCTavernGameShoveHaPenny_dtor@@YIXPAUCTCTavernGameShoveHaPenny@@@Z	007d1aa0	007d2240
 ?CTCTavernGame_dtor@@YIXPAVCTCTavernGame@@@Z	005eda50	005eda30
 ?CTCTavernTable_dtor@@YIXPAVCTCTavernTable@@@Z	007b9d30	007b9d10
-?CTCUserActionPointBase_dtor@@YIXPAUCTCUserActionPointBase@@@Z	004ddf6f	007fefa0
-?CTCVolumeContainmentTracker_dtor@@YIXPAVCTCVolumeContainmentTracker@@@Z	00785d80	00785d60
 ?CTCWallMountEffects_dtor@@YIXPAVCTCWallMountEffects@@@Z	007dfaf0	007dfad0
 ?CTCWaterWader_dtor@@YIXPAUCTCWaterWader@@@Z	007b5ba0	007b62e0
 ?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z	00770ac0	00770aa0
@@ -47362,3 +47355,15 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z	00bf90a0	00bdd2f0
 ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z	00bfb210	00bfb210
 ??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z	00bfbc80	00bfb210
+??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z	00457ac8	00457ac8
+??_GCTCSoundPlayer@@UAEPAXI@Z	0066c2d0	0066c2d0
+??1CTCSoundPlayer@@UAE@XZ	0066c2f0	0066c2d0
+??_GCTCHero@@UAEPAXI@Z	006ca740	006ca740
+??1CTCHero@@UAE@XZ	006ca760	006ca740
+??_GCTCVolumeContainmentTracker@@UAEPAXI@Z	00785d60	00785d60
+??1CTCVolumeContainmentTracker@@UAE@XZ	00785d80	00785d60
+??_GCTCFishing@@UAEPAXI@Z	007b2700	007b2700
+??1CTCFishing@@UAE@XZ	007b2720	007b2700
+??_GCTCCreatureFlyInCircles@@UAEPAXI@Z	007de420	007de420
+??1CTCCreatureFlyInCircles@@UAE@XZ	007de440	007de420
+??_GCTCUserActionPointBase@@UAEPAXI@Z	007fefa0	007fefa0

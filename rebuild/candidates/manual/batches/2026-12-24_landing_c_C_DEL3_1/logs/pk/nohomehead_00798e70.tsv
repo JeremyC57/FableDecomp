@@ -1,0 +1,8 @@
+??0CCustomerVector@@QAE@K@Z
+??0CEngineGraphic@@QAE@XZ
+??0SCustomerAllocProxy@@QAE@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+?uninitialized_fill_n@CCustomerVector@@SAPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV2@KABV2@@Z

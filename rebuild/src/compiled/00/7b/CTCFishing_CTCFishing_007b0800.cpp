@@ -26,31 +26,32 @@ class CFishingDef;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length);             // 0x0099EBF0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"                                // CCharString() 0x0099E4B0, ~CCharString 0x0099EAE0
 
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    T* operator->() const { return Object; }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"                          // CDefPointer<T> (forced-inline release)
+#include "engine/CDefClassBase.h"                         // GetSubDef<T>
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x007B2540 ??$GetSubDef@VCFishingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFishingDef@@@@@Z (was ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBVCFishingDef@@@@@Z)
-class CDefClassBase { public:
-    template <class T1> bool GetSubDef(CDefPointer<T1 const>*) const;    // 0x007B2540
-};
 
 class CThing { public:
     unsigned char              _pad00[0x70];
     CDefPointer<CDefClassBase> PDef;                        // +0x70
 };
 
-class CTCFishing : public CTCBase { public:                               // vtable 0x0126D5CC
+class CTCFishing : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+ public:                               // vtable 0x0126D5CC
     CIntelligentPointer<CThing> PFish;                      // +0x0c
     long          Stage;                                    // +0x14 EFishingStage
     bool          StageInitialised;                         // +0x18

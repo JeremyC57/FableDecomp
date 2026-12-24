@@ -1,0 +1,12 @@
+# leaf ??1CTCFishing@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCFishingDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+EQ	EQ	007b23a0	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCFishingDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+EQ	EQ	007b2420	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCFishingDef@@@@QAE@XZ
+EQ	EQ	007b0800	b,c	strong	127	127	n	n	??0CTCFishing@@QAE@AAVCThing@@@Z
+EQ	EQ	007b2700	b,c	pickany	30	30	n	n	??_GCTCFishing@@UAEPAXI@Z

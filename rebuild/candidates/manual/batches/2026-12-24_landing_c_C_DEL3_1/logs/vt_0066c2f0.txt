@@ -1,0 +1,6 @@
+0066c2f0.obj ??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6B@ retail 0125b1b8 slots 1 OK notes 0
+  0 OK 0066c0e0 ??_E?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0066c2f0.obj ??_7CTCSoundPlayer@@6B@ retail 0125b1c4 slots 28 OK notes 0
+  0 OK 0066c2d0 ??_ECTCSoundPlayer@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 005f5343 is in .text but no manifest function start (A4.1)
+GATE2 OK

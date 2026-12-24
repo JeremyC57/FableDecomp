@@ -1,0 +1,19 @@
+# leaf ??0CTCShopKeeper@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SCustomerAllocProxy@@QAE@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Destroy@CCustomerVector@@SAXPAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Destroy@CCustomerVector@@SAXPAV?$CIntelligentPointer@VCThingCreatureBase@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CCustomerVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CEngineGraphic@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+EQ	EQ	006ef410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?uninitialized_fill_n@CCustomerVector@@SAPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV2@KABV2@@Z
+NOADDR	NOADDR	-	-	pickany	144	-	n	n	??0CCustomerVector@@QAE@K@Z
+EQ	EQ	0079a4b0	t	pickany	30	30	n	y	??_GCTCShopKeeper@@UAEPAXI@Z
+EQ	EQ	0079a4d0	a2,c	pickany	73	73	n	y	??1CTCShopKeeper@@UAE@XZ

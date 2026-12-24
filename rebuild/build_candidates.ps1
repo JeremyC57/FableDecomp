@@ -166170,7 +166170,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066c2f0'
-        Module = '_unattributed'
+        Module = 'CTCSoundPlayer'
         Source = '00/66/unattributed_CAggregate0066c2f0_0066c2f0.cpp'
         TestSource = '00/66/unattributed_CAggregate0066c2f0_0066c2f0_test.cpp'
         PassPattern = '0066c2f0_TEST PASS'
@@ -189803,7 +189803,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b2720'
-        Module = 'CTCNamedTargetBase_007b2720'
+        Module = 'CTCFishing'
         Source = '00/7b/CTCNamedTargetBase007b2720_CTCNamedTargetBase007b2720_007b2720.cpp'
         TestSource = '00/7b/CTCNamedTargetBase007b2720_CTCNamedTargetBase007b2720_007b2720_test.cpp'
         PassPattern = '007b2720_TEST PASS'
@@ -198506,7 +198506,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ca760'
-        Module = 'CTCTargetedCountedComponent_006ca760'
+        Module = 'CTCHero'
         Source = '00/6c/CTCTargetedCountedComponent006ca760_CTCTargetedCountedComponent006ca760_006ca760.cpp'
         TestSource = '00/6c/CTCTargetedCountedComponent006ca760_CTCTargetedCountedComponent006ca760_006ca760_test.cpp'
         PassPattern = '006ca760_TEST PASS'

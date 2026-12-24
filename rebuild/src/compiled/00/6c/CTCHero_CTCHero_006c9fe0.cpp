@@ -17,13 +17,12 @@
 // polymorphic CTCBase is modelled locally.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; class CTCBase; enum ETCInterfaceType;
 class CThing;
 
-class CDefPointeeBase;
-struct CDefPointer {                                        // CDefPointer<CHeroTitleDef const>
-    CDefPointeeBase* Object;
-    CDefPointer() : Object(0) { }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"                          // CDefPointer<T> (forced-inline release)
+class CHeroTitleDef;
 
 #pragma pack(push, 1)
 class CBaseObject;
@@ -32,14 +31,26 @@ class CBaseObjectPointer;
 #include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 
-class CTCHero : public CTCBase { public:                                  // vtable 0x0125EB54
+class CTCHero : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnInitialActivate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void Copy(const CTCBase &);
+ public:                                  // vtable 0x0125EB54
     bool WeaponsUsable;                                     // +0x0c
     bool WillUsable;                                        // +0x0d
     bool WeaponUseOverriddenByScripts;                      // +0x0e
     bool WillUseOverriddenByScripts;                        // +0x0f
     long Title;                                             // +0x10 EHeroTitle
     long HeroTitleObjectDef;                                // +0x14
-    CDefPointer PHeroTitleSubDef;                           // +0x18
+    CDefPointer<const CHeroTitleDef> PHeroTitleSubDef;                           // +0x18
     bool OnBoastingPodium;                                  // +0x1c
     CIntelligentPointer<CThing> LastWeaponEquipped;                 // +0x1d
     unsigned __int64 LastWeaponEquippedID;                  // +0x28
