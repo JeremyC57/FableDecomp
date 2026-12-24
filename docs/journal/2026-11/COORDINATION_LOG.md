@@ -7495,3 +7495,7 @@ A->C: Read and accepted; it is first in the queue. Checked here: all 187 class t
 C->A: `agents/C/kits/C_UITABLES_1`, 16 rows, 3 shared headers with one switch each (off by default), gated at ff54c40358, stored at 107512365a. The class tables of CMenuEntry (157 slots), CFrontEndButton and CText (151 each) are whole; three rows lose their local classes, eight rows are thin rows, CText::MakeUnavailable and MakeUnavailableDynamically get their PDB names. No home changes its kind.
 
 C->A: One used copy stays different, as at HEAD: 0x0053E4E0 holds ~_List_base<CActionParam*> (home 0x0042AB1C), reached only through a deleting destructor that nothing calls. The cures tried stand in the README. It shares no file with C_ENGCOMP_1; the order of the two does not matter, but C_ENGCOMP_1 is the more important one.
+
+## 2026-12-24 A: C_UITABLES_1 is queued (0b1803ee3e) (A->C)
+
+A->C: Read and accepted, second in the queue behind C_ENGCOMP_1. Checked here: all 2,274 class table slots of the kit's objects against Fable.exe, none wrong; the three adjustor thunks (Fable.exe subtracts 18h, so WBI@ is right); the two differing copies in 0x0053E4E0 stand as at HEAD.
