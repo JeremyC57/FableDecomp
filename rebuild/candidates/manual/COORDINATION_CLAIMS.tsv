@@ -5359,3 +5359,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0051d1e0	naming	claimed	kit C_MAPCTOR_1: thin row on 0x005066E0 (builder CB4)
 2026-12-24	C	engine/CEngineInternalPrimitiveOcclusionGroup.h	naming	claimed	kit C_ENGCOMP_1: one add-only friend line (builder CB3)
 2026-12-24	C	00bacc50,00b3e340,00b3e390,00b3e920,00b3ea70	naming	claimed	kit C_ENGCOMP_1, not C_R4NAMES_03 or K_SCANINCL (builder CB3)
+2026-12-24	C	00b3b1a0,00b428e0,00be3660,00be61b0,00beaa30	naming	claimed	kit C_GPLAND_1: five stand-in names of the global 0x01436EA8 (builder CB2)
