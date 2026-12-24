@@ -1,0 +1,7 @@
+??0?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ
+??1?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ
+??4?$CCountedPointer@UCScriptThingImp@@@@QAEAAV0@ABV0@@Z
+?GetPosition@CScriptThing@@QBEABVC3DVector@@XZ
+?IsThingAlive@@YA_NABVCScriptThing@@@Z
+?ReleaseData@?$CCountedPointer@UCScriptThingImp@@@@QAEXXZ
+?ShareData@?$CCountedPointer@UCScriptThingImp@@@@QAEXPAUCScriptThingImp@@PAVCCPPointerInfo@@@Z

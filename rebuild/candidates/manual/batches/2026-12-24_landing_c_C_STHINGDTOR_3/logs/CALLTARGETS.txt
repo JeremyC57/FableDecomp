@@ -1,0 +1,2 @@
+stand-in 00ed41d0 -> 00ed43d0 ?GetStatueAngle@CV_StatueMasterScript@NScript@@QAEMXZ | home self ?GetTimeOfDayFraction@CV_StatueMasterScript@NScript@@QAEMXZ
+CALLTARGETS C_STHINGDTOR_3: 311 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

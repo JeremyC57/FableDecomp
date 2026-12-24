@@ -1,5 +1,5 @@
 // CUndeadRisingZombieAttackerBoss::OnPredicateFail() -- when the boss's predicate fails (its death), play the ZOMBIE_BOSS1_DEATH effect at its position
-// Leaf: OnPredicateFail
+// Leaf: ?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E0D6A0, length 179 bytes (192 with padding); slot 5 of the vtable at
 // 0x012DFFDC (no RTTI locator: the entity-script module).
@@ -18,31 +18,17 @@ class CCharString { public:
     ~CCharString();                                         // 0x0099EAE0
 };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-struct SScriptThingInfo {                                   // the counted block behind CScriptThing::PImp_Info
-    long m_references;                                      // +0
-    void (__fastcall* m_pfnDestroy)(void*);                 // +4
-    void* m_pObject;                                        // +8
-};
-
+#include "engine/CCountedPointer.h"
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
-    void*             PImp_Data;                            // +0x04
-    SScriptThingInfo* PImp_Info;                            // +0x08
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
+    CCountedPointer<CScriptThing> PImp;               // +0x04
     CScriptThing(const CScriptThing& other);
-    ~CScriptThing()
-    {
-        if (PImp_Info) {
-            --PImp_Info->m_references;
-            if (PImp_Info->m_references == 0) {
-                PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
-                delete PImp_Info;
-            }
-        }
-        PImp_Data = 0;
-        PImp_Info = 0;
-    }
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual const C3DVector& GetPos() const;                // slot 6 (+0x18)
+    virtual ~CScriptThing();                            // 0x004AA840, expanded in the deleting destructor 0x004AB170
 };
+inline CScriptThing::~CScriptThing() { }
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT

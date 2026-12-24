@@ -18,6 +18,8 @@
 //   +0x1c. CScriptThing / CCountedPointer models as the landed CBanditAttacker::Main 0x00D1F610.
 // Naming wave 35: identity reg 00dddedf "SecretBook" in 00ddde20; Alloc 00dde720; vtable 012dcc6c slot 1; PDB ?Main@CSecretBook@CQ_PrisonWardenGameScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CSecretBook::Main (wave3/labels_alloc.tsv); PDB ?Main@CSecretBook@CQ_PrisonWardenGameScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CSecretBook@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_PrisonWardenGameScript moved into NScript); same bytes.
+class CScriptThing;
+#include "engine/CCountedPointer.h"
 namespace NScript { class CPredicateBase; }
 #include "engine/C3DVector.h"
 static inline C3DVector RaisedBy(const C3DVector& pos, float height)
@@ -31,11 +33,6 @@ class CCharString { public:
     const CCharString& operator=(const char* text);          // 0x0099EFE0
 };
 void operator delete(void* p);                          // 0x00BFE9BC
-class CCPPointerInfo { public:
-    long RefCount;                                      // +0
-    void (__fastcall* DeleteFunc)(void* data);          // +4
-    void* Data;                                         // +8
-};
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:
@@ -43,22 +40,11 @@ class CScriptThing : public CBaseClass { public:
 #define FABLE_SLOT_FIRST 1
 #define FABLE_SLOT_LAST 78
 #include "engine/CScriptThingSlots.h"
-    void*           PImp_Data;                          // +0x04
-    CCPPointerInfo* PImp_Info;                          // +0x08
+    CCountedPointer<CScriptThing> PImp;               // +0x04
     CScriptThing& operator=(const CScriptThing& other); // 0x008AB980
-    ~CScriptThing()                                     // inline here; out-of-line copy 0x004AA840
-    {
-        if (PImp_Info) {
-            --PImp_Info->RefCount;
-            if (PImp_Info->RefCount == 0) {
-                PImp_Info->DeleteFunc(PImp_Info->Data);
-                delete PImp_Info;
-            }
-        }
-        PImp_Data = 0;
-        PImp_Info = 0;
-    }
+    virtual ~CScriptThing();                            // 0x004AA840, expanded in the deleting destructor 0x004AB170
 };
+inline CScriptThing::~CScriptThing() { }
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
