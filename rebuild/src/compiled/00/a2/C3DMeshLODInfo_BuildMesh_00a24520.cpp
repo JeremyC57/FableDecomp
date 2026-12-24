@@ -17,7 +17,7 @@
 // Shape: no /EH (no SEH frame despite the two destructed locals), as the same-file siblings 0x00A24D70 / 0x00A26AD0. The upload
 //   result is folded with `ok &=` in each arm (one `and bl,al` tail): with a shared `result` local VC spills ok instead of the
 //   primitive index. The mesh release on failure is the header's default ReleaseData (Info zeroed first); FileData.Reset(0) and
-//   Sizeof() are expanded inline. g_MeshDataMemoryPool (0x013D2D6C) is a descriptive name (no symbol found).
+//   Sizeof() are expanded inline.
 // Leaf: ?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z
 // Flags: none
 #define FABLE_RETAIL_BASE_OBJECT
@@ -26,8 +26,12 @@
 #define FABLE_RETAIL_CMESHDATABANKENTRY
 #define FABLE_RETAIL_CMESHDATABANKENTRY_LODINFO_FRIEND
 #define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK_CTOR
+#define FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
 #define FABLE_RETAIL_CMESHDATABANK
 #define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNC_GETASYNCENTRY
 #define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
@@ -55,8 +59,7 @@
 #include "engine/C3DMesh2.h"
 #include "engine/C3DMeshLODInfo.h"
 
-extern unsigned long g_NextMeshID;                         // 0x01397248
-extern CMovableResourceMemoryPool* g_MeshDataMemoryPool;   // 0x013D2D6C
+namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* DataMemoryPool; }    // 0x013D2D6C: Ego_r.pdb / FableWin.pdb / Ego_d ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A; stands directly before ClothMemoryPool in all of them, as here
 namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* ClothMemoryPool; }   // 0x013D2D70: Ego_d.pdb ?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A (NF94, q11257; was g_ParticleMemoryPool)
 
 bool C3DMeshLODInfo::BuildMesh(bool, bool flag)
@@ -68,9 +71,9 @@ bool C3DMeshLODInfo::BuildMesh(bool, bool flag)
     bool repeated = type == 2;
     bool type4 = type == 4;
     CMemoryDataInputStream stream(FileData->GetData(), FileData->GetLength());
-    unsigned long id = g_NextMeshID++;
-    CMovableResourceMemoryPool* oldMeshPool = g_MeshDataMemoryPool;
-    g_MeshDataMemoryPool = bank->MeshDataMemoryPool_Data;
+    unsigned long id = bank->AllocateMeshID();
+    CMovableResourceMemoryPool* oldMeshPool = N3DMeshAllocators::DataMemoryPool;
+    N3DMeshAllocators::DataMemoryPool = bank->MeshDataMemoryPool_Data;
     CMovableResourceMemoryPool* oldClothPool = N3DMeshAllocators::ClothMemoryPool;
     N3DMeshAllocators::ClothMemoryPool = bank->ClothMemoryPool_Data;
     if (LOD == 4)
@@ -108,7 +111,7 @@ bool C3DMeshLODInfo::BuildMesh(bool, bool flag)
             ok &= prim->UploadStaticBuffers(uploadFlags | 8);
         Mesh->UnlockPrimitive(i);
     }
-    g_MeshDataMemoryPool = oldMeshPool;
+    N3DMeshAllocators::DataMemoryPool = oldMeshPool;
     N3DMeshAllocators::ClothMemoryPool = oldClothPool;
     if (!ok) {
         Mesh.ReleaseData();

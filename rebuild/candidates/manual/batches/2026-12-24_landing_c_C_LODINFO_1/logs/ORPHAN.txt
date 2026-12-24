@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13773 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 1161 landed candidate objects
+orphan check: preprocessor cache 1004 hits, 231 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1161 hits (74 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_7CMeshData@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_MeshDataMemoryPool@@3PAVCMovableResourceMemoryPool@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_MeshReadPriority@@3W4EThreadedFilePriority@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_NextMeshID@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00a2b690.obj : error LNK2005: "private: __thiscall C3DMeshLODInfo::C3DMeshLODInfo(class C3DMeshInfo const *,unsigned long)" (??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z) already defined in 00a24430.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_LODINFO_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

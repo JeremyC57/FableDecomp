@@ -1,0 +1,16 @@
+# leaf ?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@CBankFileAsyncData@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@CDataInputStream@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetResourceList@CResourceBank@@QAEAAVCResourceList@@XZ
+EQ	EQ	00a244e0	c	pickany	62	62	n	n	?Sizeof@C3DMeshLODInfo@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DMesh2@@@@QBEPAVC3DMesh2@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VC3DMesh2@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+EQ	EQ	00a281e0	a2,b,c	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VC3DMesh2@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+EQ	EQ	009a42b0	a2,b,c	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z
+EQ	EQ	00a299c0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VC3DMesh2@@@@QAEXPAVC3DMesh2@@@Z
+EQ	EQ	009a4490	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z

@@ -7,7 +7,7 @@
 // 0x00A2D5F0 (the landed ctor calls its argument `size`: it is this owner pointer), the counted data's virtual
 // destroy (slot 1), CBankFileAsyncEntry::BeginReadDataAutoAlloc(ulong, ulong, EThreadedFilePriority) 0x009D6100,
 // CCountedPointer<CBankFileAsyncData>::operator= 0x009A4440, CResource::SetResourceSize(ulong) 0x009FBF20,
-// CResourceBank::AddResource(CResource*) 0x009FC3D0, operator delete 0x00BFE9BC; read priority global 0x01397244.
+// CResourceBank::AddToLoadingQueue(CResource&) 0x009FC3D0, operator delete 0x00BFE9BC; read priority global 0x01397244.
 // Shape: as the landed NParticleEngine::CEmitterData::BeginLoading 0x00AF1360: the entry is a counted-pointer local,
 // the read result an unnamed temporary assigned through the out-of-line operator= and released (long form) right
 // after; the CIVCountedPointer assignment from `new` is the inline Reset (dead zero store kept) then the store.
@@ -47,7 +47,7 @@
 #include "engine/C3DAnimationInfo.h"
 #include "engine/CBankFileAsyncEntry.h"
 
-extern EThreadedFilePriority g_AnimationReadPriority;
+extern long AnimationLoadingPriority;   // 0x01397244 ?AnimationLoadingPriority@@3JA (Ego_r.pdb / FableWin.pdb / Ego_d names; a long)
 
 void C3DAnimationInfo::BeginLoading(bool wait) const
 {
@@ -57,7 +57,7 @@ void C3DAnimationInfo::BeginLoading(bool wait) const
     unsigned long size = GetBank()->GetEntryDataSize(GetIndex());
     CCountedPointer<CBankFileAsyncEntry> entry = GetBank()->GetAsyncEntry(GetIndex());
     Data.Reset(new CAnimationData(this));
-    Data->FileData = entry->BeginReadDataAutoAlloc(0, size, g_AnimationReadPriority);
+    Data->FileData = entry->BeginReadDataAutoAlloc(0, size, static_cast<EThreadedFilePriority>(AnimationLoadingPriority));
     Data->SetResourceSize(size);
     GetBank()->GetAnimationResourceBank().AddToLoadingQueue(*Data);
 }

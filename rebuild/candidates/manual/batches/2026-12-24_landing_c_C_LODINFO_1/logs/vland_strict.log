@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00a24520   RELOCATION_MATCH PASS   BuildMesh
+00a91640   RELOCATION_MATCH PASS   InitialiseFromMeshFileData
+
+WINS: 2
+  00a24520 RELOCATION_MATCH C3DMeshLODInfo::?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z
+  00a91640 RELOCATION_MATCH C3DPrimitive2::?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
+addr       parity           behav  name
+00a26730   RELOCATION_MATCH PASS   BeginLoading
+
+WINS: 1
+  00a26730 RELOCATION_MATCH C3DAnimationInfo::?BeginLoading@C3DAnimationInfo@@QBEX_N@Z
+addr       parity           behav  name
+00a2b690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00a2b690 RELOCATION_MATCH C3DMeshLODInfo::??_GC3DMeshLODInfo@@UAEPAXI@Z

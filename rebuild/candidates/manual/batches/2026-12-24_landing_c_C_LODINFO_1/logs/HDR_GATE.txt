@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp: new local class Emit (no shared header)

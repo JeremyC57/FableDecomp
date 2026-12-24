@@ -1,0 +1,10 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??C?$CCountedPointer@VC3DMesh2@@@@QBEPAVC3DMesh2@@XZ
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+?GetLength@CBankFileAsyncData@@QBEKXZ
+?GetLength@CDataInputStream@@QBEKXZ
+?GetResourceList@CResourceBank@@QAEAAVCResourceList@@XZ
+?ReleaseData@?$CCountedPointer@VC3DMesh2@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ

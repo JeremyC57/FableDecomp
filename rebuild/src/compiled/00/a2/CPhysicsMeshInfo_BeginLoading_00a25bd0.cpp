@@ -60,7 +60,7 @@ public:
     unsigned long   PaddedSize;                              // +0x0c
 };
 
-extern EThreadedFilePriority g_PhysicsMeshReadPriority;     // 0x0139723C (landed descriptive name; no PDB name found)
+extern long PhysicsMeshLoadingPriority;                     // 0x0139723C ?PhysicsMeshLoadingPriority@@3JA (Ego_r.pdb / FableWin.pdb / Ego_d names; a long)
 
 class CPhysicsMeshInfo : public CMeshDataBankEntry {
 public:
@@ -95,6 +95,6 @@ void CPhysicsMeshInfo::BeginLoading() const
     CCountedPointer<CBankFileAsyncEntry> entry = Bank->GetAsyncEntry(Index);
     unsigned long size = entry->BankFile->GetEntryDataSize(entry->Index);
     Bank->PhysicsMeshResourceBank.AddToLoadingQueue(*MeshData);
-    MeshData->FileData = entry->BeginReadDataAutoAlloc(0, size, g_PhysicsMeshReadPriority);
+    MeshData->FileData = entry->BeginReadDataAutoAlloc(0, size, static_cast<EThreadedFilePriority>(PhysicsMeshLoadingPriority));
     MeshData->SetResourceSize(MeshData->Sizeof());
 }

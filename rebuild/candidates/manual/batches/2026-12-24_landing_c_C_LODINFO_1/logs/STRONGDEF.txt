@@ -1,0 +1,2 @@
+HEAD	00a24520 (pickany) v 0x00A281E0 (strong): ?DeleteData@?$CCountedPointer@VC3DMesh2@@@@SIXPAX@Z
+HEAD	00a25bd0 (pickany) v 0x00A25000 (strong): ?Sizeof@CMeshData@CPhysicsMeshInfo@@QBEKXZ

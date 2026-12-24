@@ -1,0 +1,7 @@
+??_7CMeshData@@6B@	0129cdd0
+?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0
+?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A	01397244
+?g_MeshDataMemoryPool@@3PAVCMovableResourceMemoryPool@@A	013d2d6c
+?g_MeshReadPriority@@3W4EThreadedFilePriority@@A	01397240
+?g_NextMeshID@@3KA	01397248
+?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A	0139723c

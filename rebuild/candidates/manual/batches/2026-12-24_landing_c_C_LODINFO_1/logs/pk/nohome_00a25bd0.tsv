@@ -1,0 +1,16 @@
+??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z
+??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+??C?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBEPBVCPhysicsMesh@@XZ
+??C?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QBEPAVCMeshData@CPhysicsMeshInfo@@XZ
+??D?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QBEAAVCMeshData@CPhysicsMeshInfo@@XZ
+?IsNull@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+?Reset@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXPAVCMeshData@CPhysicsMeshInfo@@@Z
+?ShareData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@PAVCCPPointerInfo@@@Z

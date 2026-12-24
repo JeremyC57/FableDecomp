@@ -1,0 +1,20 @@
+# leaf ?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0CCountedBase@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DMesh2@@@@QAE@XZ
+NEQ	NEQ	00a29980	b,c	pickany	40	53	n	n	??1?$CCountedPointer@VC3DMesh2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DMesh2@@@@QBEPAVC3DMesh2@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NEQ	NEQ	009a4400	b	pickany	40	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	009a4440	b	pickany	72	72	n	n	??4?$CCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEAAV0@PAVC3DMeshLODInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@UCMeshData@@@@QAEAAV0@PAUCMeshData@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@UCMeshData@@@@QBEPAUCMeshData@@XZ
+NEQ	NEQ	009c9fc0	b	pickany	40	53	n	n	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0C3DMeshLODInfo@@QAE@PBVC3DMeshInfo@@E@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0CMeshData@@QAE@XZ

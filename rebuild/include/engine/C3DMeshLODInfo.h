@@ -22,8 +22,13 @@ public:
     virtual void OnResourceLoadAborted();
 private:
     friend class C3DMeshInfo;
+#ifdef FABLE_RETAIL_C3DMESHLODINFO_CTOR_DECL
+    // Opt-in (unit of 0x00A24430, which defines it): Ego_r.pdb + FableWin.pdb ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z. Declaration only.
+    C3DMeshLODInfo(const C3DMeshInfo* info, unsigned long lod);          // 0x00A24430
+#else
     C3DMeshLODInfo(const C3DMeshInfo* info, unsigned long lod)
         : MeshInfo(const_cast<C3DMeshInfo*>(info)), LOD(static_cast<unsigned char>(lod)), UsedMeshStats(false) {}
+#endif
 public:
 #endif
     unsigned long Sizeof() const

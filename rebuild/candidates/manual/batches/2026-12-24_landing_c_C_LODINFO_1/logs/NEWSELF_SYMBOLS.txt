@@ -1,0 +1,3 @@
+?BeginLoading@CPhysicsMeshInfo@@QBEXXZ
+?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
+?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z

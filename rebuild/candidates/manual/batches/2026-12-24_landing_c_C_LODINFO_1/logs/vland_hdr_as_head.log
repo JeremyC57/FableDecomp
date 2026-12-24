@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00a24430   RELOCATION_MATCH PASS   C3DMeshLODInfo
+00a25bd0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00a25bd0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+00a25bd0   RELOCATION_MATCH PASS   BeginLoading
+
+WINS: 2
+  00a24430 RELOCATION_MATCH C3DMeshLODInfo::??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+  00a25bd0 RELOCATION_MATCH CPhysicsMeshInfo::?BeginLoading@CPhysicsMeshInfo@@QBEXXZ
+addr       parity           behav  name
+00a24a80   RELOCATION_MATCH PASS   BeginLoadingStats
+00a2b690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00a24a80 RELOCATION_MATCH C3DMeshInfo::?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
+  00a2b690 RELOCATION_MATCH C3DMeshLODInfo::??_GC3DMeshLODInfo@@UAEPAXI@Z
+addr       parity           behav  name
+00a256f0   RELOCATION_MATCH PASS   BeginLoading
+
+WINS: 1
+  00a256f0 RELOCATION_MATCH C3DMeshInfo::?BeginLoading@C3DMeshInfo@@QBEXK_N0@Z

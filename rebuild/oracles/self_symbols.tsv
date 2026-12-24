@@ -18505,7 +18505,7 @@ address	symbol	status	leaf_given
 00a248f0	??0C3DMeshInfo@@QAE@KKPAVCMeshDataBank@@@Z	RELOCATION_MATCH	??0C3DMeshInfo@@QAE@KKPAVCMeshDataBank@@@Z
 00a24930	??1C3DMeshInfo@@UAE@XZ	RELOCATION_MATCH	??1C3DMeshInfo@@UAE@XZ
 00a24a70	?PeekPhysicsMesh@@YIPAXPAUS@@@Z	MATCH	PeekPhysicsMesh
-00a24a80	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z	RELOCATION_MATCH	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z
+00a24a80	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z	RELOCATION_MATCH	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z
 00a24d40	?Reset@C3DAnimationInfo@@EAEXXZ	MATCH	?Reset@C3DAnimationInfo@@EAEXXZ
 00a24f30	??1CPhysicsMeshInfo@@UAE@XZ	RELOCATION_MATCH	??1CPhysicsMeshInfo@@UAE@XZ
 00a24f90	?Reset@CPhysicsMeshInfo@@EAEXXZ	MATCH	Reset
@@ -18521,7 +18521,7 @@ address	symbol	status	leaf_given
 00a26370	?Sizeof@CPhysicsMeshInfo@@UBEKXZ	RELOCATION_MATCH	Sizeof
 00a265b0	?Sizeof@C3DAnimationInfo@@UBEKXZ	RELOCATION_MATCH	?Sizeof@C3DAnimationInfo@@UBEKXZ
 00a26660	?NotifyBankSize@CMeshDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	RELOCATION_MATCH	?NotifyBankSize@CMeshDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
-00a26730	?BeginLoading@C3DAnimationInfo@@QBEX_N@Z	RELOCATION_MATCH	BeginLoading@C3DAnimationInfo
+00a26730	?BeginLoading@C3DAnimationInfo@@QBEX_N@Z	RELOCATION_MATCH	?BeginLoading@C3DAnimationInfo@@QBEX_N@Z
 00a26860	??1CAnimationData@C3DAnimationInfo@@UAE@XZ	RELOCATION_MATCH	??1CAnimationData@C3DAnimationInfo@@UAE@XZ
 00a26a50	?TouchAnimation@C3DAnimationInfo@@QBEXXZ	RELOCATION_MATCH	?TouchAnimation@C3DAnimationInfo@@QBEXXZ
 00a26c60	?GetAnimation@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimation2@@@@ABVC3DMesh2@@@Z	RELOCATION_MATCH	GetAnimation@C3DAnimationInfo
@@ -34250,3 +34250,5 @@ address	symbol	status	leaf_given
 00c43910	?CanPlay@CCodaSource@@QAE_NXZ	RELOCATION_MATCH	?CanPlay@CCodaSource@@QAE_NXZ
 00c43980	?Stop@CCodaSource@@QAEX_J@Z	RELOCATION_MATCH	?Stop@CCodaSource@@QAEX_J@Z
 00c43de0	?AllocateVoice@CCodaSource@@AAEHXZ	RELOCATION_MATCH	?AllocateVoice@CCodaSource@@AAEHXZ
+00a24520	?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z	RELOCATION_MATCH	?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z
+00a25bd0	?BeginLoading@CPhysicsMeshInfo@@QBEXXZ	RELOCATION_MATCH	?BeginLoading@CPhysicsMeshInfo@@QBEXXZ

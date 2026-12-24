@@ -1,0 +1,23 @@
+# leaf ?BeginLoading@CPhysicsMeshInfo@@QBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBEPBVCPhysicsMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QBEPAVCMeshData@CPhysicsMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QBEAAVCMeshData@CPhysicsMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QBE_NXZ
+EQ	EQ	009c9fc0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEXXZ
+EQ	EQ	00a28290	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+EQ	EQ	00a25000	c	pickany	62	62	n	n	?Sizeof@CMeshData@CPhysicsMeshInfo@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Reset@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXPAVCMeshData@CPhysicsMeshInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z
+EQ	EQ	00a2b610	b,c	pickany	30	30	n	y	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
+EQ	EQ	009a4440	a,b	pickany	72	72	y	y	??4?$CCountedPointer@VCBankFileAsyncData@@@@QAEAAV0@ABV0@@Z

@@ -24740,10 +24740,7 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?GetPointIntersectionFromToUsingSegmentation@CPhysicsMesh@@ABE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z	00a177a0	00a18760
 ?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z	00a17690	00a18760
 ?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z	009fc3d0	00a24a80
-?g_MeshReadPriority@@3W4EThreadedFilePriority@@A	01397240	00a24a80
-?g_NextMeshID@@3KA	01397248	00a24a80
 ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z	00a2d5f0	00a26730
-?g_AnimationReadPriority@@3W4EThreadedFilePriority@@A	01397244	00a26730
 ?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z	00aeeba0	00aeb550
 ?ShowScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ	00657280	004379e0
 ?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	004649a3	00464931
@@ -26686,7 +26683,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?GetHiddenCoverPos@CAIStateGroup_CreatureUseCoverBase@@IAE_NAAVC3DVector@@ABVCThing@@@Z	00970930	0097a630
 ?IsLowCover@CAIStateGroup_CreatureUseCoverBase@@IBE_NABVCThing@@@Z	00970760	0097a630
 ?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	0097a1b0	0097a630
-?g_PhysicsMeshReadPriority@@3W4EThreadedFilePriority@@A	0139723c	00a25bd0
 ??$__copy_backward@PAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00ad7120	00ad85d0
 ??$fill@PAVCOptimisedVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedVertex@QuadricOptimiserInternals@@0ABV12@@Z	00ad78d0	00ad85d0
 ??$uninitialized_fill_n@PAVCOptimisedVertex@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@IABV12@@Z	00ad7b90	00ad85d0
@@ -27096,8 +27092,6 @@ __wcsicmp	00f3fb84	00599e3f
 ?DirtyDiscError@CThreadedFileManager@@0_NA	013bc868	0098e320
 ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ	00404440	0098e320
 ?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA	013bc864	0098e320
-??_7CMeshData@@6B@	0129cdd0	00a256f0
-?CreateEntry@CMeshDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	009d58d0	00a24a80
 ?BeginReadData@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KPAXKKW4EThreadedFilePriority@@@Z	009d6060	00a5f010
 ?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A	0143bac4	00beb540
 ?SetUpControlsBasedOnAggressiveMode@CPlayer@@AAEXXZ	00487de0	00487e90
@@ -27721,7 +27715,6 @@ __imp__ReadFileEx@20	0143fdf4	009c3ae0
 ?LockPrimitive@C3DMesh2@@QAEPAVC3DPrimitive2@@K@Z	00a89250	00a24520
 ?Reset@?$CCountedPointer@VC3DMesh2@@@@QAEXPAVC3DMesh2@@@Z	00a299c0	00a24520
 ?UnlockPrimitive@C3DMesh2@@QAEXK@Z	00a892a0	00a24520
-?g_MeshDataMemoryPool@@3PAVCMovableResourceMemoryPool@@A	013d2d6c	00a24520
 ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ	00aa96b0	00aa9910
 ?ClearStaticParticleSims@CEngineClothSimulationMeshBase@@SIXXZ	00b81450	00b81820
 ??0CParticleSimulation@@QAE@XZ	00ae0600	00b81f30
@@ -47370,3 +47363,9 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z	00c43890	00c43890
 ?CanPlay@CCodaSource@@QAE_NXZ	00c43910	00c43910
 ?AllocateVoice@CCodaSource@@AAEHXZ	00c43de0	00c43de0
+?NextMeshID@CMeshDataBank@@0KA	01397248	00a24520
+?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A	013d2d6c	00a24520
+??_7CMeshData@C3DMeshInfo@@6B@	0129cdd0	00a24a80
+?MeshLoadingPriority@@3JA	01397240	00a24a80
+?PhysicsMeshLoadingPriority@@3JA	0139723c	00a25bd0
+?AnimationLoadingPriority@@3JA	01397244	00a26730

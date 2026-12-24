@@ -72,7 +72,7 @@ template<class T> void FABLE_FASTCALL GFExplicitNew(T* objects, unsigned long co
 template<> inline __declspec(noinline) void std::vector<C3DVector>::resize(std::vector<C3DVector>::size_type n, const C3DVector& x)
 {if(n<size())erase(begin()+n,end());else _M_fill_insert(end(),n-size(),x);}   // 0x0075C040 (landed text; out of line)
 
-extern CMovableResourceMemoryPool* g_MeshDataMemoryPool;      // 0x013D2D6C (descriptive)
+namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* DataMemoryPool; }   // 0x013D2D6C: Ego_r.pdb / FableWin.pdb / Ego_d ?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
 extern bool GLoadMirroredTextureHighlights;                  // 0x013D2D74 (descriptive)
 
 static inline bool IsValidSize(__int64 size) { return size >= 0 && size <= 0x7fffffff; }
@@ -131,7 +131,7 @@ bool C3DPrimitive2::InitialiseFromMeshFileData(const C3DMeshFilePrimitiveChunk& 
     unsigned long staticBytes = StaticBlockCount * sizeof(N3DPrimitive::CStaticBlock);
     long handle;
     if (IsValidSize((__int64)(AnimatedBlockCount * sizeof(N3DPrimitive::CAnimatedBlock) + staticBytes))) {
-        CMovableResourceMemoryPool* pool = g_MeshDataMemoryPool;
+        CMovableResourceMemoryPool* pool = N3DMeshAllocators::DataMemoryPool;
         if (!pool->AllocateResource(&handle, this, (AnimatedBlockCount * sizeof(N3DPrimitive::CAnimatedBlock) + staticBytes), 0))
             return false;
         memoryHandle.Initialise(pool, handle);

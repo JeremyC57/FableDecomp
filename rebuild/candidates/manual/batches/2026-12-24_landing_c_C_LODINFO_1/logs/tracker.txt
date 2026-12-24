@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	009d58d0	split_fixable	->	agree_pdb	1	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+MOVE	0129cdd0	rtti_conflict	->	agree_pdb	1	
+MOVE	0139723c	agree_descriptive	->	agree_pdb	1	
+MOVE	01397240	agree_descriptive	->	agree_pdb	1	
+MOVE	01397244	agree_descriptive	->	agree_pdb	1	
+MOVE	01397248	agree_descriptive	->	agree_pdb	1	
+MOVE	013d2d6c	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

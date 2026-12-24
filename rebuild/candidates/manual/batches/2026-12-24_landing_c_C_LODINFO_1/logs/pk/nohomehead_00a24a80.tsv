@@ -1,0 +1,15 @@
+??0?$CCountedPointer@VC3DMesh2@@@@QAE@XZ
+??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+??0?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@XZ
+??0C3DMeshLODInfo@@QAE@PBVC3DMeshInfo@@E@Z
+??0CCountedBase@@QAE@XZ
+??0CMeshData@@QAE@XZ
+??4?$CIVCountedPointer@UCMeshData@@@@QAEAAV0@PAUCMeshData@@@Z
+??4?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEAAV0@PAVC3DMeshLODInfo@@@Z
+??C?$CCountedPointer@VC3DMesh2@@@@QBEPAVC3DMesh2@@XZ
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+??C?$CIVCountedPointer@UCMeshData@@@@QBEPAUCMeshData@@XZ
+??C?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+?GetFirstLoadedLOD@C3DMeshInfo@@QBEJXZ
+?IsLODPresent@C3DMeshInfo@@QBE_NK@Z

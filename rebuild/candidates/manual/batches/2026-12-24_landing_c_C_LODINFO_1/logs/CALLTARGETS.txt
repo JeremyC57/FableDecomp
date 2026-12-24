@@ -1,0 +1,4 @@
+stand-in 00a24520 -> 009fc380 ?AddResource@CResourceBank@@QAEXAAVCResource@@@Z | home self ?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z
+stand-in 00a91640 -> 00aa7ea0 ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+stand-in 00a91640 -> 00aa7ea0 ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+CALLTARGETS C_LODINFO_1: 225 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

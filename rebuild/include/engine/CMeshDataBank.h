@@ -264,6 +264,9 @@ public:
 #ifdef FABLE_RETAIL_CMESHDATABANK
 #ifdef FABLE_RETAIL_CMESHDATABANK_STATS_LOADING_PASS33
     friend class C3DMeshInfo;
+#ifdef FABLE_RETAIL_CMESHDATABANKENTRY_LODINFO_FRIEND
+    friend class C3DMeshLODInfo;                                         // BuildMesh 0x00A24520 takes the next mesh id (AllocateMeshID) in place
+#endif
 private:
     static unsigned long NextMeshID;
     unsigned long AllocateMeshID() { return NextMeshID++; }

@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 866 landed candidate objects
+orphan check: preprocessor cache 923 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 866 hits (60 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?BeginLoading@CPhysicsMeshInfo@@QBEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?BuildMesh@C3DMeshLODInfo@@AAE_N_N0@Z: 2 landed objects define or reference it, 2 not cleared
