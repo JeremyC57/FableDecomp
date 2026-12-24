@@ -1,0 +1,29 @@
+address	head_leaf	new_leaf	map_old	map_new
+005130a0	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+0059350c	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+005af64e	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+005b0aac	?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+005b1e5a	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+005bade1	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z
+005bd82e	?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ	?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ
+005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	?GetCategoryIdentifier@CTCInventoryItem@@QBEJXZ	?GetInventoryCategory@CTCInventoryItem@@QBEJXZ
+005d9320	?ClearCachedDefs@CTCInventoryItem@@SIXXZ	?ClearCachedDefs@CTCInventoryItem@@SIXXZ	?s_CachedDefIndex@CTCInventoryItem@@2JA	?MostRecentDefIndexCached@CTCInventoryItem@@0JA
+005d9320	?ClearCachedDefs@CTCInventoryItem@@SIXXZ	?ClearCachedDefs@CTCInventoryItem@@SIXXZ	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	?CacheDef@CTCInventoryItem@@CI_NJ@Z	?s_CachedDefIndex@CTCInventoryItem@@2JA	?MostRecentDefIndexCached@CTCInventoryItem@@0JA
+005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	?CacheDef@CTCInventoryItem@@CI_NJ@Z	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+00646dbd	?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+006bffd0	?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ	?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ
+006d7960	?GetFullHeroTitle@CTCHeroExperience@@QBE?AVCWideString@@XZ	?GetFullHeroTitle@CTCHeroExperience@@QBE?AVCWideString@@XZ
+0071ce80	?GetTattooNames@CTCHeroMorph@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetTattooNames@CTCHeroMorph@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+00772250	?FindDefaultStockItem@CTCShop@@QBEPBVCShopItem@@J@Z	?FindDefaultStockItem@CTCShop@@QBEPBVCShopItem@@J@Z
+00773950	?IsOpeningHours@CTCShop@@QBE_NXZ	?IsOpeningHours@CTCShop@@QBE_NXZ
+00773e10	?RemoveStockItemsFromShop@CTCShop@@QAEXXZ	?RemoveStockItemsFromShop@CTCShop@@QAEXXZ	?SetStockState@CTCShop@@QAEXJ@Z	?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z
+00774100	?GetWantedItemsList@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ	?GetWantedItemsList@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ
+007744a0	??0CTCShop@@QAE@AAVCThing@@@Z	??0CTCShop@@QAE@AAVCThing@@@Z
+007f4e80	?OnCreate@CTCStockItem@@UAEXXZ	?OnCreate@CTCStockItem@@UAEXXZ
+007f4f40	?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ	?GetSellersBanter@CTCStockItem@@QAEKXZ
+007f4f80	?GetBuyersPhrase@CTCStockItem@@QAEKXZ	?GetBuyersPhrase@CTCStockItem@@QAEKXZ
+008a1360	?GetStealDuration@CGameScriptInterface@@UBEJABVCScriptThing@@@Z	?GetStealDuration@CGameScriptInterface@@UBEJABVCScriptThing@@@Z
+00927f30	?Update@CAIStateGroup_SetupWares@@UAEXXZ	?Update@CAIStateGroup_SetupWares@@UAEXXZ
+0094bb20	?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z

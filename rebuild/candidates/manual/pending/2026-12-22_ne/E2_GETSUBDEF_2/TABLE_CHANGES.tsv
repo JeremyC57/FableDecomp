@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	009812c0	0094bb20	respell_batch E2_GETSUBDEF_2: every binder of this spelling is respelt (0094bb20)
+delete	?s_CachedDefIndex@CTCInventoryItem@@2JA	013b8bc8	005d9320	respell_batch E2_GETSUBDEF_2: every binder of this spelling is respelt (005d9320,005d94b0)
+delete	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	013b8c14	005d9320	respell_batch E2_GETSUBDEF_2: every binder of this spelling is respelt (005d9320)
+add	?MostRecentDefIndexCached@CTCInventoryItem@@0JA	013b8bc8	005d9320	respell_batch E2_GETSUBDEF_2: the PDB spelling, bound by 005d9320
+add	?GetSellersBanter@CTCStockItem@@QAEKXZ	007f4f40	007f4f40	respell_batch E2_GETSUBDEF_2: the PDB spelling, bound by 007f4f40

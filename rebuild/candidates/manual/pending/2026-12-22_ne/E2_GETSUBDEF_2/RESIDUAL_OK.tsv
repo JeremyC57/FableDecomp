@@ -1,0 +1,3 @@
+symbol	reason
+?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	respell_batch: the text census greps `CAIStateGroupBase::AIAction_SpeakAISpeechToTarget`, which also matches 4 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009812C0
+?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	respell_batch: the text census greps `CTCInventoryItem::s_CachedThingDef`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013B8C14
