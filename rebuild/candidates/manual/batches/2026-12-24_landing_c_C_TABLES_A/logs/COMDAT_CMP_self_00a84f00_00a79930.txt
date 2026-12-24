@@ -1,0 +1,8 @@
+selection	2	2	same
+size	27	27	same
+value	0	0	same
+bytes	8e6e59b2df423d8af84f4376867c0d54c098f227	8e6e59b2df423d8af84f4376867c0d54c098f227	same
+relocs	2	2	same
+  reloc	+c	type 20	_free
+  reloc	+17	type 20	??1CNavNavigableLeafNode@@UAE@XZ
+IDENTICAL

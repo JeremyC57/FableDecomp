@@ -14,8 +14,31 @@
 inline unsigned long FABLE_FASTCALL GFAlignShift(unsigned long value,unsigned long alignment,unsigned long shift)
 {return ((value+alignment-1)>>shift)<<shift;}
 class CMemoryAllocatorBase {
+#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
+ // Retail opt-in (rows 0x00A65AD0, 0x00A65930): the constructor, Ego_r.pdb and FableWin.pdb ??0CMemoryAllocatorBase@@QAE@K@Z (declaration
+ // only), and the member class whose inline constructor it expands, FableWin.pdb ??0CPerformanceStats@CMemoryAllocatorBase@@QAE@XZ.
+public:
+ class CPerformanceStats {
+ public:
+  unsigned long AllocsThisFrame;
+  unsigned long TotalAllocs;
+  unsigned long TotalFrames;
+  unsigned long MaxAllocsPerFrame;
+  unsigned long TotalAllocsPerID[256];
+  unsigned long TotalAllocsPerIDLastFrame[256];
+  unsigned long TotalAllocsPerIDThisFrame[256];
+  CPerformanceStats() : AllocsThisFrame(0), TotalAllocs(0), TotalFrames(0), MaxAllocsPerFrame(0)
+  {
+   for (int i = 0; i < 256; ++i) TotalAllocsPerID[i] = 0;
+  }
+ };
+ CMemoryAllocatorBase(unsigned long alignment);                           // 0x00A65AD0
+protected:
+ CPerformanceStats PerformanceStats;
+#else
 protected:
  unsigned char PerformanceStats[0xc10];
+#endif
  unsigned long Alignment,AlignmentShift;
  static unsigned long CurrentAlignment,CurrentAlignmentShift;
 public:
@@ -39,6 +62,10 @@ public:
  // public static __fastcall class allocation function. Declaration only.
  static void* FABLE_FASTCALL operator new(unsigned int size);
 #endif
+#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
+ // Retail opt-in (row 0x00A66750): Ego_r.pdb and FableWin.pdb ??3CMemoryAllocatorBase@@SIXPAX@Z. Declaration only.
+ static void FABLE_FASTCALL operator delete(void* p);
+#endif
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
  // Retail opt-in (Codex pass 17): original SetCurrentAlignment body, both PDBs.
  void SetCurrentAlignment(){CurrentAlignmentShift=AlignmentShift;CurrentAlignment=Alignment;}
@@ -46,7 +73,7 @@ public:
  static unsigned long FABLE_FASTCALL StaticAlign(unsigned long value){return GFAlignShift(value,CurrentAlignment,CurrentAlignmentShift);}
  unsigned long Align(unsigned long value)const{return GFAlignShift(value,Alignment,AlignmentShift);}
 };
-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase)==0xc1c);
+FABLE_STATIC_ASSERT_AT(49, sizeof(CMemoryAllocatorBase)==0xc1c);
 #else
 #pragma pack(push, 1)
 struct CMemoryAllocatorBase {
@@ -57,11 +84,11 @@ struct CMemoryAllocatorBase {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase) == 0xc1c);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, PerformanceStats) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, Alignment) == 0xc14);
-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, AlignmentShift) == 0xc18);
+FABLE_STATIC_ASSERT_AT(60, sizeof(CMemoryAllocatorBase) == 0xc1c);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CMemoryAllocatorBase, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CMemoryAllocatorBase, PerformanceStats) == 0x4);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CMemoryAllocatorBase, Alignment) == 0xc14);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CMemoryAllocatorBase, AlignmentShift) == 0xc18);
 
 #endif
 #endif // FABLE_ENGINE_CMEMORYALLOCATORBASE_H

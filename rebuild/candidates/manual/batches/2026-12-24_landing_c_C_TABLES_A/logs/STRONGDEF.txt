@@ -1,0 +1,15 @@
+SAME	0x00A65C60 new self (pickany) v 0x00A65930 (pickany): ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A84EE0 new self (pickany) v 0x00A79930 (pickany): ??_GCNavSwitchableLeafNode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A84F00 new self (pickany) v 0x00A79930 (pickany): ??1CNavSwitchableLeafNode@@UAE@XZ [comdat_cmp IDENTICAL]
+NOCOPY	0x012243D0: the home object defines no copy of its new self
+HEAD	0098d490 (pickany) v 0x00987D50 (strong): ??0CShaderConstantRange@@QAE@XZ
+HEAD	00994430 (pickany) v 0x00993B10 (strong): ??1CDataStream@@UAE@XZ
+HEAD	00994780 (pickany) v 0x00993B10 (strong): ??1CDataStream@@UAE@XZ
+HEAD	00a76900 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+HEAD	00a79930 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+HEAD	012243d0 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+HEAD	012243d0 (pickany) v 0x00A768C0 (strong): ??0CNavBlockedQuadTreeNode@@QAE@EE@Z
+HEAD	0122aad0 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+HEAD	0122aad0 (pickany) v 0x00A768C0 (strong): ??0CNavBlockedQuadTreeNode@@QAE@EE@Z
+HEAD	0098d990 (pickany) v 0x00987D50 (strong): ??0CShaderConstantRange@@QAE@XZ
+HEAD	00a7d990 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z

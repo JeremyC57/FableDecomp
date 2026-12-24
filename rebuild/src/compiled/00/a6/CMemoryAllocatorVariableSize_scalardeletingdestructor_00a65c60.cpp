@@ -1,24 +1,5 @@
-// CMemoryAllocatorVariableSize::`vector deleting destructor'
-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
-//
-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
-// Both callees are declared but NOT defined in this TU so /O2 cannot
-// inline them away -- the compiler must emit a real `call`.
-
-class CMemoryAllocatorVariableSize
-{ public:
-    void Destroy();                 // @0x838a00
-    void FreeSelf();                // @0x4c73b0
-    void *ScalarDeletingDestructor(unsigned int flags);
-};
-
-void *CMemoryAllocatorVariableSize::ScalarDeletingDestructor(unsigned int flags)
-{
-    Destroy();
-    if (flags & 1)
-        FreeSelf();
-    return this;
-}
+// CMemoryAllocatorVariableSize::`scalar deleting destructor'(unsigned int) -- the destructor, then the class's operator delete for flag bit 0.
+// Leaf: ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A65C60, 28 bytes; slot 15 of the table 0x0129DB1C. Name: Ego_r.pdb (FableWin.pdb has the ??_E form).
+// The compiler emits it with the table in the file of the destructor 0x00A65690.
+#include "../src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp"

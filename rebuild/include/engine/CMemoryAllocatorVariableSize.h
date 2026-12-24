@@ -1,3 +1,9 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+#ifndef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CMEMORYALLOCATORVARIABLESIZE_H
 #define FABLE_ENGINE_CMEMORYALLOCATORVARIABLESIZE_H
 #include "engine/CMemoryAllocatorBase.h"
@@ -5,7 +11,27 @@
 class CDeletedNodeChildInfo;
 #endif
 // Original PDB nested types and complete storage; native field offsets preserved.
+#ifdef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+#endif
 class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase {   // Ego_r.pdb: 0xc38 bytes
+#ifdef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+public:
+    virtual void* Allocate(unsigned long);                                                                                   // slot 0 0x00A659C0
+    virtual void Deallocate(void*);                                                                                          // slot 1 0x00A65A50
+    virtual unsigned long GetAllAllocatedAreas(void**, unsigned long);                                                       // slot 2 0x00A65260
+    virtual unsigned long GetAllocationSize(void*);                                                                          // slot 3 0x00A651B0
+    virtual unsigned long GetAllocationSizeIncludingHeader(void*);                                                           // slot 4 0x00A651E0
+    virtual unsigned long GetLargestFreeAreaSize();                                                                          // slot 5 0x00A64500
+    virtual unsigned long GetTotalMemoryControlledByAllocator();                                                             // slot 6 0x00A65210
+    virtual unsigned long GetTotalMemoryAllocated();                                                                         // slot 7 0x00A64DB0
+    virtual unsigned long GetNoFreeAreas();                                                                                  // slot 8 0x00A64530
+    virtual unsigned long GetNoAllocatedAreas();                                                                             // slot 9 0x00A64560
+    virtual float GetFragmentation();                                                                                        // slot 10 0x00A64590
+    virtual void* GetAllocatedArea(long);                                                                                    // slot 11 0x00A652D0
+    virtual unsigned long GetHeaderOverhead();                                                                               // slot 12 0x00A64E20
+    virtual void Validate();                                                                                                 // slot 14 0x00A65330
+private:
+#endif
 public:
     class CMemoryArea;
     class CMemoryAreaChunk {                    // Ego_r.pdb: 52 bytes
@@ -37,6 +63,10 @@ public:
     public:
 #endif
         void Init(void* memory, long size, CMemoryAllocatorVariableSize* parent);   // 0x00A65410
+#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
+        // Retail opt-in (row 0x00A65A50): ?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z.
+        void FreeArea(CMemoryArea* area);   // 0x00A658E0
+#endif
     };
     class CMemoryArea {                         // Ego_r.pdb: 32 bytes
     public:
@@ -80,7 +110,9 @@ protected:
     CMemoryArea*      PTreeRoot;                // +0xc34
 public:
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual void* Allocate(unsigned long size);
+#endif
     CMemoryArea* AllocateMemoryFromExistingChunks(unsigned long size)
     {
         unsigned long data_size = Align(size);
@@ -102,25 +134,61 @@ public:
     CMemoryAllocatorVariableSize(void* heap,long min_chunk_size,void* pbase,long initial_size,unsigned long alignment,unsigned long flags,unsigned long internal_flags);
     virtual ~CMemoryAllocatorVariableSize();
 #ifndef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual void* Allocate(unsigned long size);
 #endif
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual void Deallocate(void*);
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetAllAllocatedAreas(void**,unsigned long);
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetAllocationSize(void*);
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetAllocationSizeIncludingHeader(void*);
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetLargestFreeAreaSize();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetTotalMemoryControlledByAllocator();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetTotalMemoryAllocated();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetNoFreeAreas();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetNoAllocatedAreas();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual float GetFragmentation();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual void* GetAllocatedArea(long);
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual unsigned long GetHeaderOverhead();
+#endif
+#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
     virtual void Validate();
+#endif
 #endif
     long InternalAlloc(long no_bytes,void** pdata);
 protected:
     CMemoryAreaChunk* NewChunk(long request_size);
+#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
+    // Retail opt-in (rows 0x00A65690, 0x00A65A50): Ego_r.pdb and FableWin.pdb ?DeleteChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryAreaChunk@1@@Z.
+    void DeleteChunk(CMemoryAreaChunk* chunk);   // 0x00A65390
+#endif
+#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
+    // Retail opt-in (row 0x00A65930): Ego_r.pdb and FableWin.pdb ?NewChunkDemandPaged@..@@IAEPAVCMemoryAreaChunk@1@PAXJ@Z.
+    CMemoryAreaChunk* NewChunkDemandPaged(void* memory, long size);   // 0x00A65830
+#endif
 };
 
 #ifdef FABLE_RETAIL_ALLOCATOR_REMOVE_TREE_PASS32
@@ -132,7 +200,7 @@ public:
     unsigned char Colour;
     bool Valid;
 };
-FABLE_STATIC_ASSERT(sizeof(CDeletedNodeChildInfo) == 12);
+FABLE_STATIC_ASSERT_AT(135, sizeof(CDeletedNodeChildInfo) == 12);
 #endif
 
 #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOC_FROM_AREA

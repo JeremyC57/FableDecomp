@@ -1,0 +1,89 @@
+addr       parity           behav  name
+0098d490   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+0098d490   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+0098d490   RELOCATION_MATCH PASS   CVertexShaderConstantLayout
+00a64530   WARN STANDIN_LEAF ?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ (catalog CMemoryAllocatorVariableSize::GetNoAreas; names another function)
+00a64530   RELOCATION_MATCH PASS   GetNoAreas
+00a65a50   RELOCATION_MATCH PASS   Deallocate
+00a65e70   WARN STANDIN_LEAF ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z (catalog CMemoryAllocatorFixedSize::DeleteChunk; names another function)
+00a65e70   MATCH            PASS   DeleteChunk
+00a661d0   MATCH            PASS   CreateChunk
+00a77b80   RELOCATION_MATCH PASS   MakeRegion
+00a84f00   RELOCATION_MATCH PASS   ~CNavSwitchableLeafNode
+00b49950   RELOCATION_MATCH PASS   CShaderDirectionalLight
+00a7d990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b499e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  0098d490 RELOCATION_MATCH CVertexShaderConstantLayout::??0CVertexShaderConstantLayout@@QAE@XZ
+  00a64530 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ
+  00a65a50 RELOCATION_MATCH CMemoryAllocatorVariableSize::?Deallocate@CMemoryAllocatorVariableSize@@UAEXPAX@Z
+  00a65e70 MATCH CMemoryAllocatorFixedSize::?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+  00a661d0 MATCH CMemoryAllocatorFixedSize::?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z
+  00a77b80 RELOCATION_MATCH CNavSwitchableLeafNode::?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+  00a84f00 RELOCATION_MATCH CNavSwitchableLeafNode::??1CNavSwitchableLeafNode@@UAE@XZ
+  00b49950 RELOCATION_MATCH CShaderDirectionalLight::??0CShaderDirectionalLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@1@Z
+  00a7d990 RELOCATION_MATCH CNavBlockedQuadTreeNode::??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+  00b499e0 RELOCATION_MATCH CShaderPointLight::??_GCShaderPointLight@@UAEPAXI@Z
+addr       parity           behav  name
+00994430   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00994430   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00994430   WARN SHARED_HEADER_AVAILABLE CFileDataOutputStream (engine/CFileDataOutputStream.h)
+00994430   RELOCATION_MATCH PASS   ~CFileDataOutputStream
+00a65690   RELOCATION_MATCH PASS   ~CMemoryAllocatorVariableSize
+00a65ad0   RELOCATION_MATCH PASS   CMemoryAllocatorBase
+00a65ff0   RELOCATION_MATCH PASS   CMemoryAllocatorFixedSize
+00a66600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a84e40   RELOCATION_MATCH PASS   IsSwitchableOn
+00b492c0   RELOCATION_MATCH PASS   CShaderLight
+012243d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+012243d0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+012243d0   WARN RELOC_NAME: _$E2 -> 0122aad0 labelled '`dynamic atexit destructor for 'CNavQuadTree::BlockedNode'''
+012243d0   RELOCATION_MATCH PASS   BlockedNode''
+00b49300   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0122aad0   RELOCATION_MATCH PASS   BlockedNode''
+
+WINS: 10
+  00994430 RELOCATION_MATCH CFileDataOutputStream::??1CFileDataOutputStream@@UAE@XZ
+  00a65690 RELOCATION_MATCH CMemoryAllocatorVariableSize::??1CMemoryAllocatorVariableSize@@UAE@XZ
+  00a65ad0 RELOCATION_MATCH CMemoryAllocatorBase::??0CMemoryAllocatorBase@@QAE@K@Z
+  00a65ff0 RELOCATION_MATCH CMemoryAllocatorFixedSize::??0CMemoryAllocatorFixedSize@@QAE@PAXKKKKK@Z
+  00a66600 RELOCATION_MATCH CMemoryAllocatorFixedSize::??_GCMemoryAllocatorFixedSize@@UAEPAXI@Z
+  00a84e40 RELOCATION_MATCH CNavSwitchableLeafNode::?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z
+  00b492c0 RELOCATION_MATCH CShaderLight::??0CShaderLight@@QAE@XZ
+  012243d0 RELOCATION_MATCH CNavQuadTree::_$E1
+  00b49300 RELOCATION_MATCH CShaderLight::??_GCShaderLight@@UAEPAXI@Z
+  0122aad0 RELOCATION_MATCH CNavQuadTree::_$E2
+addr       parity           behav  name
+00994780   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00994780   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00994780   WARN SHARED_HEADER_AVAILABLE CFileDataInputStream (engine/CFileDataInputStream.h)
+00994780   RELOCATION_MATCH PASS   ~CFileDataInputStream
+00a65930   RELOCATION_MATCH PASS   CMemoryAllocatorVariableSize
+00a65c60   WARN STANDIN_LEAF ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z (catalog CMemoryAllocatorVariableSize::`scalar_deleting_destructor'; names another function)
+00a65c60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a66160   RELOCATION_MATCH PASS   DeleteChunk
+00a76900   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a76900   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a76900   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+00a76900   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a76900   WARN SHARED_HEADER_AVAILABLE CNavBlockedQuadTreeNode (engine/CNavBlockedQuadTreeNode.h)
+00a76900   RELOCATION_MATCH PASS   CNavBlockedQuadTreeNode
+00a84ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b49320   RELOCATION_MATCH PASS   CShaderPointLight
+0098d990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b499c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00994780 RELOCATION_MATCH _global::??1CFileDataInputStream@@UAE@XZ
+  00a65930 RELOCATION_MATCH CMemoryAllocatorVariableSize::??0CMemoryAllocatorVariableSize@@QAE@PAXJ0JKKK@Z
+  00a65c60 RELOCATION_MATCH CMemoryAllocatorVariableSize::??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
+  00a66160 RELOCATION_MATCH CMemoryAllocatorFixedSize::?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+  00a76900 RELOCATION_MATCH CNavBlockedQuadTreeNode::??0CNavBlockedQuadTreeNode@@QAE@ABV0@@Z
+  00a84ee0 RELOCATION_MATCH CNavSwitchableLeafNode::??_GCNavSwitchableLeafNode@@UAEPAXI@Z
+  00b49320 RELOCATION_MATCH CShaderPointLight::??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z
+  0098d990 RELOCATION_MATCH CVertexShaderConstantLayout::??_GCVertexShaderConstantLayout@@UAEPAXI@Z
+  00b499c0 RELOCATION_MATCH CShaderDirectionalLight::??_GCShaderDirectionalLight@@UAEPAXI@Z

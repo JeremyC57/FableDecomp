@@ -1,0 +1,3 @@
+# leaf ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
+EQ	EQ	00a65690	a,b,c	strong	74	74	y	y	??1CMemoryAllocatorVariableSize@@UAE@XZ

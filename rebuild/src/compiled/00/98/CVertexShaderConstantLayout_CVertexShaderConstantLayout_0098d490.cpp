@@ -10,6 +10,8 @@
 // Leaf: ??0CVertexShaderConstantLayout@@QAE@XZ
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
 class CShaderConstantRange : public CBaseClass { public:
     long Offset;                                   // +0x04
     unsigned long Count;                           // +0x08
@@ -25,7 +27,11 @@ struct CVertexShaderConstantArray {
     CVertexShaderConstantArray() : Data(0), Count(0), Allocated(0) {}
 };
 
-class CVertexShaderConstantLayout : public CBaseClass { public:
+class CVertexShaderConstantLayout : public CBaseClass {
+public:
+    virtual CCharString PeekName() const;
+private:
+ public:
     CShaderConstantRange Reserved;                 // +0x04
     CShaderConstantRange User;                     // +0x10
     CShaderConstantRange Compression;              // +0x1c

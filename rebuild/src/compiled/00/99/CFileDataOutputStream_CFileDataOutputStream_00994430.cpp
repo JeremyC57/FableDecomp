@@ -26,6 +26,10 @@ protected:
 class CDataStream : public CBaseClassNonCopyable {
 public:
     virtual ~CDataStream() { }
+    virtual void SetPosition(unsigned long) = 0;
+    virtual unsigned long GetPosition() const = 0;
+    virtual void Close() = 0;
+
 };
 
 class __declspec(novtable) CDataOutputStream : public CDataStream {
@@ -37,6 +41,11 @@ public:
 class CFileDataOutputStream : public CDataOutputStream {
 public:
     virtual ~CFileDataOutputStream();
+    virtual void SetPosition(unsigned long);
+    virtual unsigned long GetPosition() const;
+    virtual void Close();
+    virtual void Write(const void*, long);
+
     CAFile* File;                                     // +0x08
 };
 

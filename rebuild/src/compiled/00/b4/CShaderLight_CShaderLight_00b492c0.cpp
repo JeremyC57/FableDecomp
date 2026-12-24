@@ -9,17 +9,28 @@
 // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A2108
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
 // bodies of this shape.
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                           // 0x0099A2F0
-};
-
-class CShaderLight : public CBaseClassNonCopyable { public:
-    CShaderLight();
-};
+// This file is the unit of retail's engine_lighting.obj constructors (FableWin.pdb): 0x00B49320 and 0x00B49950 are rows on it. Both derived
+// constructors expand this one; its table store is dead there.
+#define FABLE_RETAIL_CSHADERLIGHT_CTOR
+#include "engine/CShaderLight.h"
+#include "engine/CShaderPointLight.h"
+#include "engine/CShaderDirectionalLight.h"
 
 CShaderLight::CShaderLight()
     : CBaseClassNonCopyable()
+{
+}
+
+// 0x00B49320
+CShaderPointLight::CShaderPointLight(const C3DVector& position, const CRGBFloatColour& colour, float intensity,
+                                     const CShaderLightAttenuation& attenuation)
+    : Position(position), Colour(colour), Intensity(intensity), Attenuation(attenuation)
+{
+}
+
+// 0x00B49950
+CShaderDirectionalLight::CShaderDirectionalLight(const C3DVector& direction, const CRGBFloatColour& colour,
+                                                 const CRGBFloatColour& back_colour)
+    : Direction(direction), Colour(colour), BackColour(back_colour)
 {
 }

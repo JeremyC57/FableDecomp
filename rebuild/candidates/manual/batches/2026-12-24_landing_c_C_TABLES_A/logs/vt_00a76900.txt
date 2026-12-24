@@ -1,0 +1,5 @@
+00a76900.obj ??_7CANavQuadTreeNode@@6B@ retail 0129cbbc slots 23 OK notes 0
+  0 OK 00a19c00 ??_ECANavQuadTreeNode@@UAEPAXI@Z ??_G bytes EQ (36)
+00a76900.obj ??_7CNavBlockedQuadTreeNode@@6B@ retail 0129dd3c slots 23 OK notes 0
+  0 OK 00a7d990 ??_ECNavBlockedQuadTreeNode@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

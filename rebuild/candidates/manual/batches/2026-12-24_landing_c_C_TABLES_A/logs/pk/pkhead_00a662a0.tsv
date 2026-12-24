@@ -1,0 +1,7 @@
+# leaf ?Deallocate@FixedSizeAllocator@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetNext@CMemoryArea@@QAEPAU1@K@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetPrevious@CMemoryArea@@QAEPAU1@K@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetNext@CMemoryArea@@QAEXE@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetPrevious@CMemoryArea@@QAEXE@Z
+EQ	EQ	00a65e70	a	strong	69	69	y	y	?UnlinkChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z
+EQ	EQ	00a65ec0	a	strong	58	58	y	y	?PrependChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z

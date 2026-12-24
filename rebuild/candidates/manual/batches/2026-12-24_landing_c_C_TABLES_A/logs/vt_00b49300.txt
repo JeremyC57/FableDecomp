@@ -1,0 +1,7 @@
+00b49300.obj ??_7CShaderDirectionalLight@@6B@ retail 012a221c slots 2 OK notes 0
+  0 OK 00b499c0 ??_ECShaderDirectionalLight@@UAEPAXI@Z ??_G bytes EQ (30)
+00b49300.obj ??_7CShaderLight@@6B@ retail 012a2108 slots 2 OK notes 0
+  0 OK 00b49300 ??_ECShaderLight@@UAEPAXI@Z ??_G bytes EQ (30)
+00b49300.obj ??_7CShaderPointLight@@6B@ retail 012a2114 slots 2 OK notes 0
+  0 OK 00b499e0 ??_ECShaderPointLight@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

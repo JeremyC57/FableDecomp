@@ -1,5 +1,5 @@
 // `dynamic atexit destructor for 'CNavQuadTree::BlockedNode'' -- the implicit ~CNavBlockedQuadTreeNode on the static node: the inline
-// ~CANavQuadTreeNode (its vftable store), then ~CBaseClassNonCopyable 0x0099A300 as the tail jump
+// ~CANavQuadTreeNode (it stores the class table 0x0129CBBC of CANavQuadTreeNode), then ~CBaseClassNonCopyable 0x0099A300 as the tail jump
 // Leaf: _$E2
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AAD0, 20 bytes, registered with atexit by the dynamic initializer 0x012243D0.
 // Identity: Ego_r.pdb / FableWin.pdb `dynamic atexit destructor for 'CNavQuadTree::BlockedNode'` (undecorated; the VS2010 builds name

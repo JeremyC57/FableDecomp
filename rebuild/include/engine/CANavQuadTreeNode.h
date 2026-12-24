@@ -1,3 +1,52 @@
+// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
+#ifdef FABLE_RETAIL_VT_CANAVQUADTREENODE
+#ifndef FABLE_ENGINE_CANAVQUADTREENODE_H
+#define FABLE_ENGINE_CANAVQUADTREENODE_H
+#include "rebuild_abi.h"
+class C2DVector;
+class CAFile;
+class CNavRegion;
+enum ENavQuadTreeNeighbours;
+enum ENavQuadTreeNodeType;
+template<class, int> class CSmallVector;
+namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+#include "engine/CBaseClassNonCopyable.h"
+class CANavQuadTreeNode : public CBaseClassNonCopyable {
+public:
+    virtual ~CANavQuadTreeNode();                                                                                            // slot 0
+    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;                                          // slot 2 (new)
+    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();                                                      // slot 1 (new)
+    virtual bool HasNeighbours() const = 0;                                                                                  // slot 3 (new)
+    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                                                              // slot 4 (new)
+    virtual long GetRegionID() const = 0;                                                                                    // slot 5 (new)
+    virtual ENavQuadTreeNodeType GetNodeType() const = 0;                                                                    // slot 6 (new)
+    virtual const CNavRegion* GetRegion() const;                                                                             // slot 7 (new)
+    virtual unsigned char GetPreferabilityCost() const;                                                                      // slot 8 (new)
+    virtual bool IsSwitchable() const;                                                                                       // slot 9 (new)
+    virtual bool IsSwitchableOn(unsigned __int64) const;                                                                     // slot 10 (new)
+protected:
+    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const = 0;                                              // slot 11 (new)
+    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;    // slot 12 (new)
+    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0; // slot 13 (new)
+    virtual bool RemoveRegionZero() = 0;                                                                                     // slot 14 (new)
+    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const = 0;          // slot 15 (new)
+    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                        // slot 16 (new)
+    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                                // slot 17 (new)
+    virtual void CalculateChildrenNeighbours();                                                                              // slot 18 (new)
+    virtual void RemoveNeighbours();                                                                                         // slot 19 (new)
+    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const = 0; // slot 20 (new)
+    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const = 0; // slot 21 (new)
+    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&) = 0; // slot 22 (new)
+public:   // members: flat class of this header
+    float         Position_X;                                // +0x04 C2DVector::X
+    float         Position_Y;                                // +0x08 C2DVector::Y
+    unsigned char QuadTreeLevel;                             // +0x0c
+    unsigned char NavLayer;                                  // +0x0d
+    bool          LeafNode;                                  // +0x0e
+    bool          Blocked;                                   // +0x0f
+};
+#endif
+#endif
 #ifndef FABLE_ENGINE_CANAVQUADTREENODE_H
 #define FABLE_ENGINE_CANAVQUADTREENODE_H
 #ifdef FABLE_RETAIL_CANAVQUADTREENODE

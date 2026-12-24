@@ -1,0 +1,2 @@
+stand-in 00a79a30 -> 00a772d0 ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCN | home self ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionLis
+CALLTARGETS C_TABLES_A: 133 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 2 funclet rows left out

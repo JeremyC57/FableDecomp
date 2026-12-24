@@ -13,14 +13,30 @@
 // polymorphic hierarchy (rtti-vtables.tsv), so the classes are modelled locally with the PDB data members.
 class CAFile;
 #include "engine/CBaseClassNonCopyable.h"             // ~CBaseClassNonCopyable 0x0099A300 (CBaseClass: ~CBaseClass 0x0099A2E0)
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CWideString;
 class CDataStream : public CBaseClassNonCopyable {
 public:
     virtual ~CDataStream() {}
-    virtual void _slot01();
-    virtual void _slot02();
-    virtual void Close() = 0;                            // slot 3
+    virtual void SetPosition(unsigned long) = 0;
+    virtual unsigned long GetPosition() const = 0;
+    virtual void Close() = 0;
+    
 };
 class CDataInputStream : public CDataStream {
+public:
+    virtual void SetPosition(unsigned long);
+    virtual unsigned long GetPosition() const;
+    virtual void Close();
+    virtual void ReadCompressed(void*, long);
+    virtual void ReadZlibCompressed(void*, long);
+    virtual CCharString ReadNullTerminatedString();
+    virtual CWideString ReadNullTerminatedWString();
+private:
+    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
+    virtual bool NeedsBufferedRead(long);
+    virtual void InternalReadUnbuffered(unsigned char*, long);
 public:
     unsigned long  StreamPos;                            // +0x04
     long           StreamSize;                           // +0x08
@@ -34,7 +50,13 @@ public:
     unsigned char* Buffer;                               // +0x1c
     long           BufferSize;                           // +0x20
     virtual ~CFileDataInputStream();
-    virtual void Close();                                // slot 3, 0x00994300
+    virtual void Close();
+private:
+    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
+    virtual bool NeedsBufferedRead(long);
+    virtual void InternalReadUnbuffered(unsigned char*, long);
+public:
+    
 };
 CFileDataInputStream::~CFileDataInputStream()
 {

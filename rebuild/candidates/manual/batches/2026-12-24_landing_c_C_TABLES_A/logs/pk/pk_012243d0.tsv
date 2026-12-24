@@ -1,0 +1,10 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+EQ	EQ	00a76370	b,c	pickany	57	57	n	n	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CANavQuadTreeNode@@UAE@XZ
+EQ	EQ	00a19c00	c	pickany	36	36	n	y	??_GCANavQuadTreeNode@@UAEPAXI@Z
+EQ	EQ	00a768c0	b,c	pickany	53	53	n	n	??0CNavBlockedQuadTreeNode@@QAE@EE@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CNavBlockedQuadTreeNode@@UAE@XZ
+EQ	EQ	00a7d990	b,c	pickany	36	36	n	y	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+EQ	EQ	0122aad0	a	static	20	20	y	y	_$E2

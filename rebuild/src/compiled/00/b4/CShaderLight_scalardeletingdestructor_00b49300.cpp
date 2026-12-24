@@ -4,7 +4,6 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B49300, 30 bytes, thiscall, `ret 4`; vftable 0x012A2108 slot 0.
 // Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
 //   Was ?CShaderLight_scalar_deleting_destructor@@YIPAXPAVCShaderLight@@HI@Z.
-// TU: VC7.1 emits ??_GCShaderLight@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B492C0
-//   ??0CShaderLight@@QAE@XZ stores vftable 0x012A2108, so this function is produced by that translation unit, included below with no code of its own
-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+// TU: VC7.1 emits this function as a pick-any COMDAT beside the class table, in the object whose code stores that table. The constructor 0x00B492C0 does it
+//   (one unit with the two other light constructors, as in retail's engine_lighting.obj), so the row only includes the file of that unit.
 #include "../src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp"

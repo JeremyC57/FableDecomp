@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	00994470	rtti_identified	->	agree_pdb	1	?Close@CFileDataOutputStream@@UAEXXZ
+MOVE	00a64530	rtti_identified	->	agree_pdb	1	?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ
+MOVE	00a65390	split_fixable	->	agree_pdb	1	?DeleteChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65690	split_unknown	->	agree_pdb	1	??1CMemoryAllocatorVariableSize@@UAE@XZ
+MOVE	00a658e0	split_fixable	->	agree_pdb	1	?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z
+MOVE	00a65c60	rtti_identified	->	agree_pdb	1	??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
+MOVE	00a65e70	split_unknown	->	agree_pdb	1	?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65ec0	split_unknown	->	agree_pdb	1	?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65f00	split_unknown	->	agree_pdb	1	?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65f40	split_fixable	->	agree_pdb	1	?InternalAlloc@CMemoryAllocatorFixedSize@@IAEKKPAPAX@Z
+MOVE	00a66160	split_unknown	->	agree_pdb	1	?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a661d0	split_unknown	->	agree_pdb	1	?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z
+MOVE	00a662a0	rtti_identified	->	agree_pdb	1	?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z
+MOVE	00a663d0	split_unknown	->	agree_pdb	1	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ
+MOVE	00a66450	rtti_identified	->	agree_pdb	1	?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z
+MOVE	00a66750	split_unknown	->	agree_pdb	1	??3CMemoryAllocatorBase@@SIXPAX@Z
+MOVE	00a75be0	rtti_identified	->	agree_pdb	1	?GetRegionID@CNavSwitchableLeafNode@@UBEJXZ
+MOVE	00a76270	rtti_identified	->	agree_pdb	1	?GetLeafNodeAt@CNavBlockedQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+MOVE	00a76530	rtti_identified	->	agree_pdb	1	?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ
+MOVE	00a77b80	rtti_conflict	->	agree_pdb	1	?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+MOVE	00a84e40	rtti_identified	->	agree_pdb	1	?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z
+MOVE	00a84e80	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QBEPBU?$pair@_K_N@std@@AB_K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

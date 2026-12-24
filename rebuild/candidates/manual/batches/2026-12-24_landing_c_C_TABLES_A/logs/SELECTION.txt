@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00a65c60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
+SELECTION_CHANGE summary: 42 rows measured, 41 unchanged, 1 changed, 0 not measured

@@ -1,0 +1,22 @@
+# leaf ??1CNavSwitchableLeafNode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$pair@_K_N@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@_K_N@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@_K_N@std@@U12@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@_K_N@std@@@std@@QAEXPAU?$pair@_K_N@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$pair@_K_N@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@_K_N@std@@@std@@YAXPAU?$pair@_K_N@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$pair@_K_N@std@@U12@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@_K_N@std@@@1@PAU?$pair@_K_N@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@_K_N@std@@@std@@YAXPAU?$pair@_K_N@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@_K_N@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@_K_N@std@@U12@@std@@YAXPAU?$pair@_K_N@0@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@_K_N@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@_K_N@std@@@std@@YAXPAU?$pair@_K_N@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@U?$pair@_K_N@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@U?$pair@_K_N@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAE@XZ
+NEQ	NEQ	00a79930	b,c	strong	53	255	n	n	??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+EQ	EQ	00a84ee0	b,c	pickany	30	30	n	n	??_GCNavSwitchableLeafNode@@UAEPAXI@Z

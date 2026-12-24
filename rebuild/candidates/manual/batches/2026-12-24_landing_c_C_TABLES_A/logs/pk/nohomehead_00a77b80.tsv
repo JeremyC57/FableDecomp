@@ -1,0 +1,7 @@
+??0iterator@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE@PAU?$_List_node@PAVCANavQuadTreeNode@@@2@@Z
+?_M_create_node@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEPAU?$_List_node@PAVCANavQuadTreeNode@@@2@ABQAVCANavQuadTreeNode@@@Z
+?begin@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+?end@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+?end@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE?AUiterator@12@XZ
+?insert@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE?AUiterator@12@U312@ABQAVCANavQuadTreeNode@@@Z
+?push_back@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXABQAVCANavQuadTreeNode@@@Z

@@ -1,0 +1,36 @@
+orphan check: 29 symbols to census (--symbols)
+orphan check: operator ??3CMemoryAllocatorBase@@SIXPAX@Z: 114 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 4389 landed candidate objects
+orphan check: 795 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E1
+orphan check: preprocessor cache 4752 hits, 43 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4389 hits (295 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CMemoryAllocatorFixedSize@@QAE@PAXKKKKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CNavBlockedQuadTreeNode@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CShaderLight@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFileDataOutputStream@@UAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??1CMemoryAllocatorVariableSize@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CNavSwitchableLeafNode@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??3CMemoryAllocatorBase@@SIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMemoryAllocatorFixedSize@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCNavSwitchableLeafNode@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CFileDataOutputStream@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Deallocate@CMemoryAllocatorVariableSize@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLeafNodeAt@CNavBlockedQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegionID@CNavSwitchableLeafNode@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  _$E1: 798 landed objects define or reference it, 798 not cleared

@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00994470   MATCH            PASS   Close
+00a65f00   WARN STANDIN_LEAF ?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z (catalog CGuiWindowManager::AddWindowToFront; names another function)
+00a65f00   MATCH            PASS   AddWindowToFront
+00a66450   WARN RELOC_NAME: ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z -> 00a65e70 labelled 'CMemoryAllocatorFixedSize::DeleteChunk'
+00a66450   WARN RELOC_NAME: ?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z -> 00a65f00 labelled 'CGuiWindowManager::AddWindowToFront'
+00a66450   RELOCATION_MATCH PASS   Allocate
+00a76270   MATCH            PASS   GetLeafNodeAt
+00a79a30   RELOCATION_MATCH PASS   CNavSwitchableLeafNode
+00b499e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a7d990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a84ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00994470 MATCH CFileDataOutputStream::?Close@CFileDataOutputStream@@UAEXXZ
+  00a65f00 MATCH CMemoryAllocatorFixedSize::?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+  00a66450 RELOCATION_MATCH CMemoryAllocatorFixedSize::?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z
+  00a76270 MATCH CNavBlockedQuadTreeNode::?GetLeafNodeAt@CNavBlockedQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+  00a79a30 RELOCATION_MATCH CNavSwitchableLeafNode::??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z
+  00b499e0 RELOCATION_MATCH CShaderPointLight::??_GCShaderPointLight@@UAEPAXI@Z
+  00a7d990 RELOCATION_MATCH CNavBlockedQuadTreeNode::??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z
+  00a84ee0 RELOCATION_MATCH CNavSwitchableLeafNode::??_GCNavSwitchableLeafNode@@UAEPAXI@Z
+addr       parity           behav  name
+009f2310   RELOCATION_MATCH PASS   ~CMemoryAllocator
+00a662a0   WARN RELOC_NAME: ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z -> 00a65e70 labelled 'CMemoryAllocatorFixedSize::DeleteChunk'
+00a662a0   WARN RELOC_NAME: ?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z -> 00a65ec0 labelled 'CGuiWindowManager::AddWindow'
+00a662a0   RELOCATION_MATCH PASS   Deallocate
+00a66750   WARN STANDIN_LEAF ??3CMemoryAllocatorBase@@SIXPAX@Z (catalog CMemoryAllocator::operator_delete; names another function)
+00a66750   RELOCATION_MATCH PASS   operator_delete
+00a76530   MATCH            PASS   HasNeighbours
+00b49300   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0122aad0   RELOCATION_MATCH PASS   BlockedNode''
+00a65e70   WARN STANDIN_LEAF ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z (catalog CMemoryAllocatorFixedSize::DeleteChunk; names another function)
+00a65e70   MATCH            PASS   DeleteChunk
+00a84f00   RELOCATION_MATCH PASS   ~CNavSwitchableLeafNode
+
+WINS: 8
+  009f2310 RELOCATION_MATCH CMemoryAllocator::??1CMemoryAllocator@@IAE@XZ
+  00a662a0 RELOCATION_MATCH CMemoryAllocatorFixedSize::?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z
+  00a66750 RELOCATION_MATCH _global::??3CMemoryAllocatorBase@@SIXPAX@Z
+  00a76530 MATCH CNavSwitchableLeafNode::?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ
+  00b49300 RELOCATION_MATCH CShaderLight::??_GCShaderLight@@UAEPAXI@Z
+  0122aad0 RELOCATION_MATCH CNavQuadTree::_$E2
+  00a65e70 MATCH CMemoryAllocatorFixedSize::?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+  00a84f00 RELOCATION_MATCH CNavSwitchableLeafNode::??1CNavSwitchableLeafNode@@UAE@XZ
+addr       parity           behav  name
+00a65ec0   WARN STANDIN_LEAF ?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z (catalog CGuiWindowManager::AddWindow; names another function)
+00a65ec0   MATCH            PASS   AddWindow
+00a663d0   RELOCATION_MATCH PASS   NewChunk
+00a75be0   MATCH            PASS   GetRegionID
+00a79930   RELOCATION_MATCH PASS   CNavSwitchableLeafNode
+00b499c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0098d990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a66160   RELOCATION_MATCH PASS   DeleteChunk
+
+WINS: 7
+  00a65ec0 MATCH CMemoryAllocatorFixedSize::?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+  00a663d0 RELOCATION_MATCH CMemoryAllocatorFixedSize::?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ
+  00a75be0 MATCH CNavSwitchableLeafNode::?GetRegionID@CNavSwitchableLeafNode@@UBEJXZ
+  00a79930 RELOCATION_MATCH CNavSwitchableLeafNode::??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00b499c0 RELOCATION_MATCH CShaderDirectionalLight::??_GCShaderDirectionalLight@@UAEPAXI@Z
+  0098d990 RELOCATION_MATCH CVertexShaderConstantLayout::??_GCVertexShaderConstantLayout@@UAEPAXI@Z
+  00a66160 RELOCATION_MATCH CMemoryAllocatorFixedSize::?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z

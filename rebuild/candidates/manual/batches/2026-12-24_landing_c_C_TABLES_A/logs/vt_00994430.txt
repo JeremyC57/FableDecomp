@@ -1,0 +1,5 @@
+00994430.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 OK notes 0
+  0 OK 00996ea0 ??_ECDataStream@@UAEPAXI@Z ??_G bytes EQ (36)
+00994430.obj ??_7CFileDataOutputStream@@6B@ retail 0129a6f8 slots 5 OK notes 0
+  0 OK 00996f30 ??_ECFileDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (52)
+GATE2 OK

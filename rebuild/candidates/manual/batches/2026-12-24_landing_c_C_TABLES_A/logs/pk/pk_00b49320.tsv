@@ -1,0 +1,9 @@
+# leaf ??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00b492c0	b,c	strong	18	18	n	n	??0CShaderLight@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CShaderLight@@UAE@XZ
+EQ	EQ	00b49950	b,c	strong	99	99	n	n	??0CShaderDirectionalLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@1@Z
+EQ	EQ	00b49300	b,c	pickany	30	30	n	n	??_GCShaderLight@@UAEPAXI@Z
+EQ	EQ	00b499e0	b,c	pickany	30	30	n	y	??_GCShaderPointLight@@UAEPAXI@Z
+EQ	EQ	00b499c0	b,c	pickany	30	30	n	n	??_GCShaderDirectionalLight@@UAEPAXI@Z

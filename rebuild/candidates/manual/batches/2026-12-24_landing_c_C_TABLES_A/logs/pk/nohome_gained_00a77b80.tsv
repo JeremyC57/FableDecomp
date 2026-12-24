@@ -1,0 +1,8 @@
+??0?$_List_iterator@PAVCANavQuadTreeNode@@U?$_Nonconst_traits@PAVCANavQuadTreeNode@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+?_M_create_node@?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@IAEPAU?$_List_node@PAVCANavQuadTreeNode@@@2@ABQAVCANavQuadTreeNode@@@Z
+?allocate@?$allocator@U?$_List_node@PAVCANavQuadTreeNode@@@std@@@std@@QAEPAU?$_List_node@PAVCANavQuadTreeNode@@@2@IPBX@Z
+?begin@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEPAPBVCANavQuadTreeNode@@XZ
+?end@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEPAPBVCANavQuadTreeNode@@XZ
+?end@?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE?AU?$_List_iterator@PAVCANavQuadTreeNode@@U?$_Nonconst_traits@PAVCANavQuadTreeNode@@@std@@@2@XZ
+?insert@?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE?AU?$_List_iterator@PAVCANavQuadTreeNode@@U?$_Nonconst_traits@PAVCANavQuadTreeNode@@@std@@@2@U32@ABQAVCANavQuadTreeNode@@@Z
+?push_back@?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXABQAVCANavQuadTreeNode@@@Z

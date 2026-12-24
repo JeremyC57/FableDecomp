@@ -1,0 +1,5 @@
+?Get@CMemoryAllocator@@SIPAV1@XZ
+?GetNext@CMemoryArea@CMemoryAllocatorFixedSize@@QAEPAV12@K@Z
+?GetPrevious@CMemoryArea@CMemoryAllocatorFixedSize@@QAEPAV12@K@Z
+?SetNextAreaID@CMemoryArea@CMemoryAllocatorFixedSize@@QAEXE@Z
+?SetPreviousAreaID@CMemoryArea@CMemoryAllocatorFixedSize@@QAEXE@Z

@@ -1,0 +1,9 @@
+NOTE	rebuild/src/compiled/00/98/CVertexShaderConstantLayout_CVertexShaderConstantLayout_0098d490.cpp: 1 declarations added to the local model of CVertexShaderConstantLayout, which has a shared header
+NOTE	rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp: 3 declarations added to the local model of CDataStream, which has a shared header
+NOTE	rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp: 4 declarations added to the local model of CFileDataOutputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp: 10 declarations added to the local model of CDataInputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp: 3 declarations added to the local model of CFileDataInputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp: 22 declarations added to the local model of CANavQuadTreeNode, which has a shared header
+NOTE	rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp: 11 declarations added to the local model of CNavBlockedQuadTreeNode, which has a shared header
+NOTE	rebuild/src/compiled/01/22/CNavQuadTree_EBlockedNode_012243d0.cpp: 22 declarations added to the local model of CANavQuadTreeNode, which has a shared header
+NOTE	rebuild/src/compiled/01/22/CNavQuadTree_EBlockedNode_012243d0.cpp: 11 declarations added to the local model of CNavBlockedQuadTreeNode, which has a shared header

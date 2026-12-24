@@ -1,0 +1,9 @@
+# leaf ?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?end@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEPAPBVCANavQuadTreeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEPAU?$_List_node@PAVCANavQuadTreeNode@@@2@ABQAVCANavQuadTreeNode@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE@PAU?$_List_node@PAVCANavQuadTreeNode@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE?AUiterator@12@U312@ABQAVCANavQuadTreeNode@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXABQAVCANavQuadTreeNode@@@Z

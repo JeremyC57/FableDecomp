@@ -1,0 +1,39 @@
+orphan check: 34 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13793 live self addresses added)
+orphan check: 34 symbols lose their last address
+orphan check: 428 landed candidate objects
+orphan check: preprocessor cache 265 hits, 172 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 419 hits (9 of them thin rows read from their unit), 9 compiled ($S/orphan_cache)
+  ??1CMemoryAllocatorVariableSize@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddWindow@CGuiWindowManager@@QAEXPAVCGuiWindow@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddWindowToFront@CGuiWindowManager@@QAEXPAVCGuiWindow@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@FixedSizeAllocator@@QAEPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AppendChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CFileDataOutputStream_Close@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CNavBlockedQuadTreeNode_GetLeafNodeAt@@YIPAXPAXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavSwitchableLeafNode_HasNeighbours@@YI_NPAVCNavSwitchableLeafNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateChunk@CMemoryAllocatorFixedSize@@QAEPAUCMemoryAreaChunk@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateChunk@CMemoryAllocatorFixedSizeChunks@@QAEPAUCMemoryAreaChunk@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Deallocate@FixedSizeAllocator@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteChunk@CMemoryAllocatorFixedSize@@QAEXPAUCMemoryAreaChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteChunk@CMemoryAllocatorFixedSize@@QAEXPAUSFixedChunk_00a65e70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteEmptyChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CMemoryAllocatorVariableSize@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf@CMemoryAllocatorVariableSize@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoAreas@CMemoryAllocatorVariableSize@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegionID@CNavSwitchableLeafNode_Methods@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InternalAlloc@CMemoryAllocatorFixedSizeChunks@@QAEKKPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSwitchableOn@CNavSwitchableLeafNode@@QAE_N_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CVectorMap_00a84e40@@QAEPAUSKeyEntry_00a84e40@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NewChunk@CMemoryAllocatorFixedSizeChunks@@QAEPAUCMemoryAreaChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?NewChunk@FixedSizeAllocator@@QAEPAUCMemoryAreaChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrependChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAllocator@@YIXPAUCMemoryAllocatorBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseAllocator_00a66750@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseChunk@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryAreaChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseChunk@CMemoryAllocatorVariableSize@@QAEXPAUSVarChunk_00a65a50@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAreaFromFreeList@SVarChunk_00a65a50@@QAEXPAUSAreaHeader_00a65a50@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMemoryAllocatorVariableSize@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnlinkChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_LastAllocatorChunkCounter_013d28d8@@3PAUCMemoryAreaChunk@@A: 0 landed objects define or reference it, 0 not cleared
+  ?operator_delete@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared

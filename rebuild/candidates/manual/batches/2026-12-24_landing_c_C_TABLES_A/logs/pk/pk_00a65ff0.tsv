@@ -1,0 +1,4 @@
+# leaf ??0CMemoryAllocatorFixedSize@@QAE@PAXKKKKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFAlignShift@@YIKKKK@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Align@CMemoryAllocatorBase@@QBEKK@Z
+EQ	EQ	00a66600	b,c	pickany	27	27	n	y	??_GCMemoryAllocatorFixedSize@@UAEPAXI@Z

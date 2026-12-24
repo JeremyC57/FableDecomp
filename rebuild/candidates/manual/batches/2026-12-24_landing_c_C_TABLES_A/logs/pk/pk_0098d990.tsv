@@ -1,0 +1,7 @@
+# leaf ??_GCVertexShaderConstantLayout@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00987d50	c	pickany	26	26	n	n	??0CShaderConstantRange@@QAE@XZ
+EQ	EQ	0098c390	b,c	pickany	30	30	n	n	??_GCShaderConstantRange@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVertexShaderConstantArray@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+EQ	EQ	0098d490	b,c	strong	603	603	n	n	??0CVertexShaderConstantLayout@@QAE@XZ

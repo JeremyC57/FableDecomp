@@ -54081,6 +54081,7 @@ $catalog = @(
         Module = 'CNavSwitchableLeafNode'
         Source = '00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp'
         TestSource = '00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_00a84ee0_TEST PASS'
     }
     [pscustomobject]@{
@@ -203986,14 +203987,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a65ec0'
-        Module = 'CGuiWindowManager'
+        Module = 'CMemoryAllocatorFixedSize'
         Source = '00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp'
         TestSource = '00/a6/CGuiWindowManager_AddWindow_00a65ec0_test.cpp'
         PassPattern = '00a65ec0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a65f00'
-        Module = 'CGuiWindowManager'
+        Module = 'CMemoryAllocatorFixedSize'
         Source = '00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp'
         TestSource = '00/a6/CGuiWindowManager_AddWindowToFront_00a65f00_test.cpp'
         PassPattern = '00a65f00_TEST PASS'
@@ -373275,6 +373276,7 @@ $catalog = @(
         Module = 'CNavSwitchableLeafNode'
         Source = '00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00.cpp'
         TestSource = '00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a84f00_TEST PASS'
     }
     [pscustomobject]@{

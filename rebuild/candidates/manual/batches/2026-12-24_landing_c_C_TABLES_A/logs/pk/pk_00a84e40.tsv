@@ -1,0 +1,5 @@
+# leaf ?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QBEPBU?$pair@_K_N@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@_K_N@std@@V?$allocator@U?$pair@_K_N@std@@@2@@std@@QBEPBU?$pair@_K_N@2@XZ
+EQ	EQ	00a84e80	a,b	pickany	89	89	y	y	?LowerBound@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QBEPBU?$pair@_K_N@std@@AB_K@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?Find@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QBEPBU?$pair@_K_N@std@@AB_K@Z

@@ -1,0 +1,2 @@
+# leaf ?Allocate@FixedSizeAllocator@@QAEPAXK@Z  source_a=yes  
+EQ	EQ	00a65e70	a	strong	69	69	y	y	?UnlinkChunk@FixedSizeAllocator@@QAEXPAUCMemoryAreaChunk@@@Z

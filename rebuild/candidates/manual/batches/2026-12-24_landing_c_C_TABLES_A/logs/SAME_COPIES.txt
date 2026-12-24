@@ -1,0 +1,3 @@
+SAME	0x00A65C60 new self (pickany) v 0x00A65930 (pickany): ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A84EE0 new self (pickany) v 0x00A79930 (pickany): ??_GCNavSwitchableLeafNode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A84F00 new self (pickany) v 0x00A79930 (pickany): ??1CNavSwitchableLeafNode@@UAE@XZ [comdat_cmp IDENTICAL]

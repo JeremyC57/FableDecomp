@@ -5850,7 +5850,7 @@ va	section	kind	evidence
 0x013D2880	.data	bound	?GEnableSIMD@@3_NA (witness 00bf7bc0)
 0x013D2890	.data	bound	?Identity@CMatrix4x4@@2V1@B (witness 00adf300)
 0x013D28D0	.data	bound	_optionSafe (witness 0099dcb0)
-0x013D28D4	.data	bound	?g_LastAllocatorUsage_013d28d4@@3JA (witness 00a65690)
+0x013D28D4	.data	bound	?g_LastAllocatorUsage_013d28d4@@3JA (witness 00a64560)
 0x013D28D8	.data	bound	?g_LastAllocatorChunkCounter_013d28d8@@3JA (witness 00a64560)
 0x013D28DC	.data	bound	?g_VolumeMemoryBytes@@3KA (witness 00a67770)
 0x013D28E0	.data	bound	?g_VolumeTextureMemoryBytes@@3KA (witness 00a67f60)

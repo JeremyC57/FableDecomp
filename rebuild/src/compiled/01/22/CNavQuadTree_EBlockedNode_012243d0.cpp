@@ -12,6 +12,14 @@
 // Shape: the PDB constructors CNavBlockedQuadTreeNode(unsigned char, unsigned char) over
 //   CANavQuadTreeNode(const C2DVector&, unsigned char, unsigned char) (landed 0x00A768C0 / 0x00A76370), inline: the
 //   base's Blocked = false is dead under the derived body's Blocked = true; the base vtable store is dead.
+// Types that the virtual functions below name (declarations only)
+class CAFile;
+class CANavQuadTreeNode;
+class CNavRegion;
+enum ENavQuadTreeNeighbours;
+enum ENavQuadTreeNodeType;
+template<class, int> class CSmallVector;
+namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
 class C2DVector {
 public:
     float X, Y;
@@ -35,9 +43,49 @@ public:
     CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer)
         : Position(position), QuadTreeLevel(level), NavLayer(layer), LeafNode(true), Blocked(false) { }
     virtual ~CANavQuadTreeNode() { }
+    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;
+    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();
+    virtual bool HasNeighbours() const = 0;
+    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;
+    virtual long GetRegionID() const = 0;
+    virtual ENavQuadTreeNodeType GetNodeType() const = 0;
+    virtual const CNavRegion* GetRegion() const;
+    virtual unsigned char GetPreferabilityCost() const;
+    virtual bool IsSwitchable() const;
+    virtual bool IsSwitchableOn(unsigned __int64) const;
+protected:
+    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const = 0;
+    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
+    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
+    virtual bool RemoveRegionZero() = 0;
+    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const = 0;
+    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
+    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
+    virtual void CalculateChildrenNeighbours();
+    virtual void RemoveNeighbours();
+    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const = 0;
+    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const = 0;
+    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&) = 0;
+public:
+
 };
 
-class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {  // vtable 0x0129DD3C
+class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
+public:
+    virtual bool HasNeighbours() const;
+    virtual long GetRegionID() const;
+    virtual ENavQuadTreeNodeType GetNodeType() const;
+protected:
+    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;
+    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
+    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
+    virtual bool RemoveRegionZero();
+    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
+    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const;
+    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const;
+    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&);
+private:
+  // vtable 0x0129DD3C
 public:
     CNavBlockedQuadTreeNode(unsigned char level, unsigned char layer)
         : CANavQuadTreeNode(C2DVector(-1.0f, -1.0f), level, layer) { Blocked = true; }
