@@ -1,32 +1,49 @@
-# C_DISKFILE_1: every changed line against d1efa5138f: 13 source files, 327 lines. X is the class the row declares.
+# C_DISKFILE_1: every changed line against 95a9db6aa3: 17 source files, 542 lines. X is the class the row declares.
 # lines	files	pattern
-22	8	- };
-15	5	- (empty line)
-8	8	+ #define FABLE_RETAIL_CDISKFILEWIN32
-7	7	+ #include "engine/CDiskFileWin32.h"
-7	7	- protected:
-6	6	- virtual ~X(); // ...
-5	5	+ #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
-5	3	- public:
+36	10	- };
+26	7	- (empty line)
+17	5	- public:
+9	9	+ #define FABLE_RETAIL_CDISKFILEWIN32
+9	9	- protected:
+9	8	- virtual ~X(); // ...
+9	3	- }
+8	8	+ #include "engine/CDiskFileWin32.h"
+8	2	- {
+6	6	+ #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
 4	4	+ #define FABLE_RETAIL_CDISKFILEWIN32_DTOR_DECL_ONLY // ...
 3	2	+ }
+3	2	- virtual void Close(); // ...
 3	3	- virtual void Open(CWideString const&a0, FileAccessType a1, unsigned long a2); // ...
 3	3	- virtual void Open(const CWideString& pathname, long access, unsigned long flags); // ...
 3	2	- virtual ~X();
 3	3	- }; // ...
+2	2	+ #define FABLE_RETAIL_CAFILE
+2	2	+ #define FABLE_RETAIL_CWIDESTRING
+2	2	+ (empty line)
+2	2	- #define FABLE_RETAIL_CAFILE_NOVTABLE
+2	2	- class CASuspendableProcess;
 2	2	- virtual long GetLength(); // ...
-2	2	- }
+2	1	- virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags); // ...
+2	1	- virtual void Read(void* data, long length, CASuspendableProcess* process); // ...
+2	1	- virtual void Write(const void* data, long length, CASuspendableProcess* process); // ...
 1	1	+ #define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+1	1	+ #define FABLE_RETAIL_CARRAY
 1	1	+ #define FABLE_RETAIL_CDISKFILEWIN32_COPYCTOR
 1	1	+ #define FABLE_RETAIL_CDISKFILEWIN32_COPYCTOR_DECL
+1	1	+ #define FABLE_RETAIL_CMEMORYFILE
+1	1	+ #define FABLE_RETAIL_MEMFILE_CONSTRUCTORS_PASS33
+1	1	+ #include "engine/CMemoryFile.h"
 1	1	+ {
 1	1	- #define NATIVE_NOVTABLE
+1	1	- #include "engine/CBaseClass.h" // ...
 1	1	- #include "fable_filesystem.h"
 1	1	- #undef CAFile
 1	1	- #undef CDiskFileWin32
 1	1	- class CAFile;
-1	1	- class CASuspendableProcess;
 1	1	- class CFileInformation;
+1	1	- class CWideStringData;
+1	1	- namespace std {
+1	1	- private:
 1	1	- virtual CAFile* Clone() const;
 1	1	- virtual CAFile* Clone()const;
 1	1	- virtual CAFile* Clone()const=0;
@@ -42,12 +59,16 @@
 1	1	- virtual long GetLength()const=0;
 1	1	- virtual long GetPosition() const=0;
 1	1	- virtual long GetPosition()const;
+1	1	- virtual void Close() = 0;
+1	1	- virtual void Close() = 0; // ...
 1	1	- virtual void Close();
 1	1	- virtual void Close()=0;
 1	1	- virtual void MovePosition(long);
 1	1	- virtual void MovePosition(long)=0;
+1	1	- virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags) = 0; // ...
 1	1	- virtual void Open(const CWideString&,FileAccessType,unsigned long);
 1	1	- virtual void Open(const CWideString&,FileAccessType,unsigned long)=0;
+1	1	- virtual void Read(void* data, long length, CASuspendableProcess* process) = 0; // ...
 1	1	- virtual void Read(void*,long,CASuspendableProcess*);
 1	1	- virtual void Read(void*,long,CASuspendableProcess*)=0;
 1	1	- virtual void Seek(long position); // ...
@@ -55,14 +76,16 @@
 1	1	- virtual void SetLength(long)=0;
 1	1	- virtual void SetPosition(long);
 1	1	- virtual void SetPosition(long)=0;
+1	1	- virtual void Write(const void* data, long length, CASuspendableProcess* process) = 0; // ...
 1	1	- virtual void Write(const void*,long,CASuspendableProcess*);
 1	1	- virtual void Write(const void*,long,CASuspendableProcess*)=0;
 1	1	- virtual void v02(); virtual void v03(); virtual void v04();
 1	1	- virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
 1	1	- virtual void v06(); virtual void v07(); virtual void v08();
-1	1	- {
+1	1	- virtual ~X() { }
+1	1	- } // ...
 
-# lines that fit no pattern, in full: 185
+# lines that fit no pattern, in full: 308
 004016b0	- // Leaf: ?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
 004016b0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004016B0, 51 bytes, slot 0 of the class table 0x0122D06C. Callees: CDiskFileWin32::Close 0x0099A920, ~CWideString 0x0099B510,
 004016b0	- //   ~CBaseClassNonCopyable 0x0099A300, operator delete 0x00BFE9BC.
@@ -161,6 +184,8 @@
 0099ae00	-     CDiskFileWin32(const CDiskFileWin32& other) : Opened(false) { Open(other.Pathname, FILE_ACCESS_READ, 2); }
 0099ae00	-     return (CAFile*)new CDiskFileWin32(*this);
 0099ae00	+     return new CDiskFileWin32(*this);
+009a3460	- // Leaf: ?ReadTextFileIntoArray@?A0x
+009a3460	+ // Leaf: ?ReadTextFileIntoArray@?A0xcd77839d@@YIKABVCWideString@@AAV?$CArray@G@@@Z
 009ce8d0	+ // Leaf: ?BeginUpdateEntries@CBankFile@@QAEXXZ
 009ce8d0	- typedef unsigned short wchar16;
 009ce8d0	- void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
@@ -228,6 +253,106 @@
 009d1160	+         BankFile->Open(Filename, FILE_ACCESS_READ, 4);
 009d1160	-         BankFile->Open(Filename, 4, 4);
 009d1160	+         BankFile->Open(Filename, FILE_ACCESS_CREATE, 4);
+009e97b0	- // Layout: local model -- engine/CMemoryFile.h is the flat Ego_r layout (16-byte CArray, vptr as a data member). Header debt.
+009e97b0	- // ---- CMemoryFile model (retail STLport layout; engine/CMemoryFile.h is the flat Ego_r layout with a 16-byte CArray) ----
+009e97b0	- // RTTI (ghidra_out/rtti_bases.tsv): CMemoryFile : CAFile : CBaseClassNonCopyable : CBaseClass, all single-inheritance at 0.
+009e97b0	- // CBaseClassNonCopyable's protected ctor 0x0099A2F0 (stores vtable 0x0129A7C4, PDB ??0CBaseClassNonCopyable@@IAE@XZ) and protected
+009e97b0	- // virtual dtor 0x0099A300 (PDB ??1CBaseClassNonCopyable@@MAE@XZ) are out of line; CAFile adds no vtable store of its own in any
+009e97b0	- // retail ctor/dtor (modelled __declspec(novtable), implicit inline dtor).
+009e97b0	- extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+009e97b0	- extern "C" void __cdecl free(void* block);                                          // 0x00BFEA14
+009e97b0	- enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+009e97b0	- class CWideString {
+009e97b0	-     CWideStringData* PStringData;
+009e97b0	-     CWideString();                                      // 0x0099AED0
+009e97b0	-     ~CWideString();                                     // 0x0099B510
+009e97b0	-     const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+009e97b0	- class CBaseClassNonCopyable : public CBaseClass {
+009e97b0	-     CBaseClassNonCopyable();                            // 0x0099A2F0
+009e97b0	- class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
+009e97b0	- class CDiskFileWin32 : public CAFile {                  // vtable 0x0122D06C, 0x1C bytes
+009e97b0	-     FileAccessType AccessType;                          // +0x04
+009e97b0	-     long           Position;                            // +0x08
+009e97b0	-     long           Length;                              // +0x0C
+009e97b0	-     void*          WinFileHandle;                       // +0x10
+009e97b0	-     bool           Opened;                              // +0x14
+009e97b0	-     CWideString    Pathname;                            // +0x18
+009e97b0	-     CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+009e97b0	-     ~CDiskFileWin32() { Close(); }
+009e97b0	- struct __true_type { __true_type() {} };
+009e97b0	- struct __false_type { __false_type() {} };
+009e97b0	- struct input_iterator_tag { input_iterator_tag() {} };
+009e97b0	- struct output_iterator_tag { output_iterator_tag() {} };
+009e97b0	- struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() {} };
+009e97b0	- struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() {} };
+009e97b0	- struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() {} };
+009e97b0	- inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+009e97b0	-     return (__last == __first) ? __result :
+009e97b0	-         ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+009e97b0	-         ((const char*)__last - (const char*)__first);
+009e97b0	- template <class _InputIter, class _OutputIter>
+009e97b0	- inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __true_type&)
+009e97b0	-     return (_OutputIter)__copy_trivial(__first, __last, __result);
+009e97b0	- template <class _InputIter, class _OutputIter>
+009e97b0	- inline _OutputIter __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __true_type&)
+009e97b0	-     return __copy_ptrs(__first, __last, __result, __true_type());
+009e97b0	- template <class _InputIter, class _OutputIter>
+009e97b0	- inline _OutputIter copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+009e97b0	-     return __copy_aux(__first, __last, __result, __true_type());
+009e97b0	- template <class _ForwardIterator>
+009e97b0	- inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) {}
+009e97b0	- template <class _ForwardIterator>
+009e97b0	- inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+009e97b0	-     __destroy_aux(__first, __last, __true_type());
+009e97b0	- template <class _Tp> class allocator {
+009e97b0	-     allocator() {}
+009e97b0	-     void deallocate(_Tp* __p, unsigned int) { free(__p); }
+009e97b0	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+009e97b0	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+009e97b0	-     _Value _M_data;
+009e97b0	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+009e97b0	- template <class _Tp, class _Alloc>
+009e97b0	- class _Vector_base {
+009e97b0	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) {}
+009e97b0	-     ~_Vector_base()
+009e97b0	-         if (_M_start != 0)
+009e97b0	-             _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+009e97b0	-     _Tp* _M_start;                                      // +0x00
+009e97b0	-     _Tp* _M_finish;                                     // +0x04
+009e97b0	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+009e97b0	- template <class _Tp, class _Alloc = allocator<_Tp> >
+009e97b0	- class vector : public _Vector_base<_Tp, _Alloc> {
+009e97b0	-     typedef _Tp value_type;
+009e97b0	-     typedef _Tp* iterator;
+009e97b0	-     typedef const _Tp* const_iterator;
+009e97b0	-     typedef unsigned int size_type;
+009e97b0	-     typedef _Alloc allocator_type;
+009e97b0	-     explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) {}
+009e97b0	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+009e97b0	-     iterator begin() { return this->_M_start; }
+009e97b0	-     iterator end() { return this->_M_finish; }
+009e97b0	-     const_iterator begin() const { return this->_M_start; }
+009e97b0	-     const_iterator end() const { return this->_M_finish; }
+009e97b0	-     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+009e97b0	-     iterator erase(iterator __first, iterator __last)
+009e97b0	-         _Tp* __i = copy(__last, this->_M_finish, __first);
+009e97b0	-         _Destroy(__i, this->_M_finish);
+009e97b0	-         this->_M_finish = __i;
+009e97b0	-         return __first;
+009e97b0	-     void clear() { erase(begin(), end()); }
+009e97b0	- template <class T> class CArray : public std::vector<T> {   // retail 0x0C bytes (STLport vector)
+009e97b0	- class CMemoryFile : public CAFile {                     // vtable 0x0122E0FC, 0x24 bytes in retail
+009e97b0	-     FileAccessType        AccessType;                   // +0x04
+009e97b0	-     long                  Position;                     // +0x08
+009e97b0	-     long                  Length;                       // +0x0C
+009e97b0	-     CArray<unsigned char> DataBuffer;                   // +0x10 (Ego_r CArray<unsigned char>; 12 bytes in retail)
+009e97b0	-     bool                  Opened;                       // +0x1C
+009e97b0	-     CWideString           Pathname;                     // +0x20
+009e97b0	-     CMemoryFile(const CWideString& pathname, FileAccessType access, unsigned long flags);
+009e97b0	-     void DumpToFile();
+009e97b0	-     void Copy(const CMemoryFile& other);
+009e97b0	+ // Layout: engine/CMemoryFile.h, retail branch, on engine/CAFile.h: CMemoryFile : CAFile : CBaseClassNonCopyable : CBaseClass (RTTI, ghidra_out/rtti_bases.tsv).
+009e97b0	+ //   FABLE_RETAIL_MEMFILE_CONSTRUCTORS_PASS33 declares the constructors and gives the inline destructor, so slot 0 is 0x004120C0 with it written out, as in retail.
 009f5bd0	- // Leaf: ??0CInputManager
 009f5bd0	+ // Leaf: ??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z
 009f5bd0	- #define CDiskFileWin32 DonorCDiskFileWin32
@@ -247,4 +372,25 @@
 009f5bd0	-     CWideString Pathname;
 009f5bd0	-     CDiskFileWin32(){Opened=false;}
 009f5bd0	- NATIVE_ONLY(sizeof(CDiskFileWin32)==sizeof(DonorCDiskFileWin32));
+01224100	- // Layout: Ego_r.pdb CDiskFileWin32 (0x1c): AccessType +4, Position +8, Length +0xc, WinFileHandle +0x10, Opened +0x14,
+01224100	- //   CWideString Pathname +0x18; CAFile adds no vtable store of its own (novtable, as the landed 0x00401630).
+01224100	+ // Layout: engine/CDiskFileWin32.h, retail branch (Ego_r.pdb, 0x1c bytes).
+01224100	- class CWideString {
+01224100	-     CWideString();                                    // 0x0099AED0
+01224100	-     ~CWideString();                                   // 0x0099B510
+01224100	-     void* PStringData;
+01224100	- class CBaseClassNonCopyable {
+01224100	-     CBaseClassNonCopyable();                          // 0x0099A2F0
+01224100	- enum FileAccessType { };
+01224100	- class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
+01224100	-     CAFile() { }
+01224100	- class CDiskFileWin32 : public CAFile {               // vtable 0x0122D06C
+01224100	-     CDiskFileWin32() { Opened = false; }
+01224100	-     virtual ~CDiskFileWin32() { Close(); }
+01224100	-     FileAccessType AccessType;                        // +0x04
+01224100	-     long           Position;                          // +0x08
+01224100	-     long           Length;                            // +0x0C
+01224100	-     void*          WinFileHandle;                     // +0x10
+01224100	-     bool           Opened;                            // +0x14
+01224100	-     CWideString    Pathname;                          // +0x18
 CDiskFileWin32.h	(header) see README
