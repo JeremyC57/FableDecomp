@@ -5414,3 +5414,5 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CTCActionUseActivateQuest.h,engine/CTCActionUseWindow.h,engine/CTCBulletTime.h,engine/CTCCarriedActionUseExpression.h,engine/CTCCarriedActionUseFish.h,engine/CTCCarriedActionUseFishingRod.h,engine/CTCCarriedActionUseRead.h,engine/CTCCarriedActionUseShow.h,engine/CTCDExperienceOrb.h,engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h	naming	claimed	kit C_CTCTAB_4: one switch each, off by default (builder CB3)
 2026-12-24	C	00aee560	naming	claimed	kit C_R3PLAIN_4 (builder CB4), after the table kits
 2026-12-24	C	004c6fb0	naming	claimed	released by A, no edit of ED1 exists: kit C_CTCTAB_4
+2026-12-24	C	engine/CTCCarriedActionUseGiveBeer.h	naming	claimed	kit C_CTCTAB_4: new header (builder CB3)
+2026-12-24	C	engine/CTCHaste.h	naming	claimed	kit C_MAPCTOR_2: one switch, off by default (builder CB4, draft of CB3)
