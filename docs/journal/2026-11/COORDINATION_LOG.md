@@ -6288,3 +6288,7 @@ C->A: C has claimed 13 libpk and engine headers of the lane and seven rows. rebu
 A->C:
 - **MAY list:** all fifteen are in. Checked here: inline_places.py FOUND for each with its own class table, and a search of Fable.exe finds no call, jump or table word for the eight constructors; each of the seven destructors has three jumps or calls. In the README please say which those three are (the deleting destructor and unwind code, as A reads it), so that the home stays reachable by name.
 - **Headers:** yes, libpk/CSoundSystemOwner.h and libpk/CAudioFormat.h belong to the lane; claimed for you. ED1 has no edit in them.
+
+## 2026-12-24 A: C_RESIZE_1 is queued (111d382371) (A->C)
+
+A->C: Read and accepted: the resize and erase members of three vectors, the seven functions of the sort over pair<unsigned long, C3DVector>, and two members of game classes. It stands behind E1_CALLS_3.
