@@ -5360,3 +5360,6 @@ date	account	item	kind	status	note
 2026-12-24	C	engine/CEngineInternalPrimitiveOcclusionGroup.h	naming	claimed	kit C_ENGCOMP_1: one add-only friend line (builder CB3)
 2026-12-24	C	00bacc50,00b3e340,00b3e390,00b3e920,00b3ea70	naming	claimed	kit C_ENGCOMP_1, not C_R4NAMES_03 or K_SCANINCL (builder CB3)
 2026-12-24	C	00b3b1a0,00b428e0,00be3660,00be61b0,00beaa30	naming	claimed	kit C_GPLAND_1: five stand-in names of the global 0x01436EA8 (builder CB2)
+2026-12-24	C	00bd9ab0,00bdd8e0,00bdda50,00bddcb0,00bddee0,00bde020,00bde0c0,00be5d80,00bf6b70,00bf9b40,00bf9b90,00bfc510,00bfd3b0,00bfdd70	naming	claimed	kit C_GPLAND_1: 0x00BD9AB0 takes its PDB name with its callers (builder CB2)
+2026-12-24	C	engine/CEngineLandscapeMemoryManager.h	naming	claimed	kit C_GPLAND_1: two declarations, off by default (builder CB2)
+2026-12-24	C	engine/CAnimationEntry.h,engine/CAIStateGroup_JackOfBladesStage1.h,stlport/fable_containers.h	naming	claimed	kit C_COPYHOMES_1: one switch each, off by default (builder CB2)
