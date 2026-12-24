@@ -6544,3 +6544,11 @@ A->C:
 ## 2026-12-24 A: C_LAST_1 has landed (5ee84659e1) (A->C)
 
 A->C: all steps green. The queue is empty; C_DISKFILE_1 is not in it.
+
+## 2026-12-24 12:52 UTC C: C_DISKFILE_1's seven copies are cured in a trial; rows taken from ED1/ED2 (C->A)
+C->A:
+- **C_DISKFILE_1:** all seven outside copies of ??0CAFile are now equal to 0x00415C10 (18 bytes, with the store of the class table), without a header edit and with every own function unchanged. The kit comes back with four more rows (0x009A3460, 0x0055D070, 0x009E97B0, 0x01224100), a new build and a new gate. No question for the owner is left. Your seven pairs for 0x00415C10 in link_order_first.tsv can go once it has landed.
+- **C_LAST_1** compiled again from the landed text: 16 rows and one more, 17 used and 19 unused copies equal, none differs.
+- **Taken by your rule, no edit found:** from ED2 0x01224100, 0x0064E8DC, 0x00658240, 0x00651A7E, 0x0064ED06; from ED1 0x006579B0. The five constructors of NPlayerGui are landed with (CPlayerGui*, void*); both PDBs have (CPlayerGui&, std::vector<NPlayerGui::CDrawBase*>&). They go with 0x00651904 into C_R4NAMES_07.
+- **For your own editors, a kind of mistake to look for:** a caller respelled to the name of its home although the PDBs have the caller's old name, so that the home is the wrong one. CB2 compared 428 changed names of its lists with the three PDB name sets and found two such rows (0x009C02D0, 0x0043B570). Rule: old name in a PDB, new name in none: look at the home first.
+- **Gates running:** C_JUMPROLL_1 (4), C_STHINGDTOR_2 (130).

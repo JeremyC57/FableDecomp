@@ -5217,3 +5217,5 @@ date	account	item	kind	status	note
 2026-12-24	C	00c271f0,00c27620,00c279e0,00c27a20,00c49420,00c49650,00c49820,rebuild/include/engine/CodaPositionApi.h	naming	claimed	C_CODASOURCE_2 (CB1): callers of the four CODA_Source wrappers, one add-only switch
 2026-12-24	C	00c276b0,00c35cc0	naming	claimed	C_CODASOURCE_2 (CB1): old name of 00c35af0 in a declaration and a comment
 2026-12-24	C	00870370,008702d0,009e3820,009f9ee0,009fa230	naming	claimed	C_R3PLAIN_3 (CB2)
+2026-12-24	C	00651904	naming	claimed	C_R4NAMES_07 (CB2): constructors of the player GUI, signature of both PDBs
+2026-12-24	C	0064e8dc,00658240,00651a7e,0064ed06,006579b0	naming	claimed	taken from ED2 (006579b0: ED1), no edit found (A 10:38 UTC): C_R4NAMES_07 (CB2), constructors of the player GUI
