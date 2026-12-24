@@ -1,7 +1,8 @@
-// CTCCrateStack::vfunc_6() -- initial activation: unless the game subsystem says otherwise, take the crate def index from the owning village's def; a stack with no village or no crate def kills its thing
+// Leaf: ?OnInitialActivate@CTCCrateStack@@UAEXXZ
+// CTCCrateStack::OnInitialActivate() -- initial activation: unless the game subsystem says otherwise, take the crate def index from the owning village's def; a stack with no village or no crate def kills its thing
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 //
-// Retail 0x007B6A80, 137 bytes (plain `ret`). Vtable 0x0126DA14 (CTCCrateStack) slot 6.
+// Retail 0x007B6A80, 137 bytes (plain `ret`). Vtable 0x0126DA14 (CTCCrateStack) slot 6. Name: Ego_r.pdb and FableWin.pdb.
 // Callees: the CTCBase accessor @ 0x00686D60 (`[0x013B8A1C]+0x1c`, unidentified subsystem; its virtual
 // slot 9 returns a bool -- landed CTCAmbientBird::OnInitialActivate 0x007E1F70 model),
 // CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0, CTCVillageMember::GetPVillage
@@ -15,6 +16,8 @@
 // (`dec [ecx+4] ; jne`); CrateDefIndex is re-read for the test; one shared Kill(false).
 #include "fable_compiler.h"
 class CTCBase;
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_COMPONENT
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -83,19 +86,19 @@ class CMainGameComponent { public:                                     // partia
     virtual bool IsEditorActive() const;                            // slot 9 (+0x24) 0x004197B0 FableWin.pdb ?IsEditorActive@CMainGameComponent@@UBE_NXZ (was IsSuppressed)
 };
 
-class CTCBase { public:                                 // row-local view of the component base (Ego_r.pdb CTCBase: vptr, ParentThing)
-    virtual void v00();
-    CThing*       ParentThing;                              // +0x04 (CTCBase)
-protected:
-    const CMainGameComponent& PeekComponent() const;   // 0x00686D60 Ego_r.pdb ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
-};
-class CTCCrateStack : public CTCBase { public:
-    unsigned char _pad08[0x1c - 0x08];                      // +0x08 CTCBase, FirstCrate, SecondCrate
-    long          CrateDefIndex;                            // +0x1c
-    void vfunc_6();
-};
+#include "engine/CTCBase.h"
 
-void CTCCrateStack::vfunc_6()
+class CTCCrateStack : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+ public:
+    unsigned char _pad0c[0x1c - 0x0c];                      // +0x0c FirstCrate, SecondCrate
+    long          CrateDefIndex;                            // +0x1c
+};
+void CTCCrateStack::OnInitialActivate()
 {
     if (!PeekComponent().IsEditorActive())
     {

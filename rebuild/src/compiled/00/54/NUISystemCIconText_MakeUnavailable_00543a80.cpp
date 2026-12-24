@@ -1,19 +1,12 @@
-// CClass_00543a80::vfunc_92() -- sets the byte flag at +0x16c
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00543A80, oracle length 8 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov byte ptr [ecx+0x16c],1 ; ret
-// Virtual setter: writes 1 into the one-byte member at +0x16c and returns. The class comes
-// from the vtable-slot label of this address; the flag's name is descriptive. One of 9 bodies.
-struct CClass_00543a80 {
-    virtual void v00();
-    virtual void vfunc_92();
-    unsigned char _pad[0x168];
-    bool m_flag;                           // +0x16c
-};
+// NUISystem::CIconText::MakeUnavailable() -- the text is not available any more
+// Leaf: ?MakeUnavailable@CIconText@NUISystem@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00543A80, 8 bytes, thiscall; slot 92 of the class table 0x012470CC.
+// Name: Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/NUISystem_CIconText.h"
 
-void CClass_00543a80::vfunc_92()
+void NUISystem::CIconText::MakeUnavailable()
 {
-    m_flag = true;
+    Unavailable = true;
 }

@@ -1,0 +1,35 @@
+addr       parity           behav  name
+004d5472   MATCH            PASS   GetInterfaceType
+004d5518   MATCH            PASS   OnSubShotTrigger
+0052e830   MATCH            PASS   ProcessEvent
+005e9aa0   MATCH            PASS   EndRound
+007c2ce0   MATCH            PASS   InitMovement
+
+WINS: 5
+  004d5472 MATCH NThingShot::CTCShotDefinitionBase::?GetInterfaceType@CTCShotDefinitionBase@NThingShot@@UBE?AW4ETCInterfaceType@@XZ
+  004d5518 MATCH NThingShot::CTCShotDefinitionBase::?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+  0052e830 MATCH NUISystem::CComponent::?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z
+  005e9aa0 MATCH CTCTavernGame::?EndRound@CTCTavernGame@@UAEXXZ
+  007c2ce0 MATCH NThingShot::CTCShotDefinitionBase::?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+addr       parity           behav  name
+004d5476   MATCH            PASS   GetStatToModifyOnHit
+004dce6f   MATCH            PASS   GetInterfaceType
+00540e10   MATCH            PASS   ProcessEvent
+0077b2d0   MATCH            PASS   OnCreate
+
+WINS: 4
+  004d5476 MATCH NThingShot::CTCShotDefinitionBase::?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+  004dce6f MATCH CTCSoundAtmosphere::?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ
+  00540e10 MATCH NUISystem::CDynamicList::?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z
+  0077b2d0 MATCH NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::?OnCreate@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+addr       parity           behav  name
+004d5482   MATCH            PASS   UpdateMovement
+004debff   MATCH            PASS   GetPBestCreatureForInteractionTypeWithinRangeLimit
+00543a80   MATCH            PASS   MakeUnavailable
+0077c480   MATCH            PASS   OnCreate
+
+WINS: 4
+  004d5482 MATCH NThingShot::CTCShotDefinitionBase::?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+  004debff MATCH CTCTargetingBase::?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z
+  00543a80 MATCH NUISystem::CIconText::?MakeUnavailable@CIconText@NUISystem@@UAEXXZ
+  0077c480 MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::?OnCreate@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ

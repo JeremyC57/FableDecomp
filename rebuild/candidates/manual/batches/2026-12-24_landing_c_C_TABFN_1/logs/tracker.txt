@@ -1,0 +1,33 @@
+moves 30 expected 30
+
+MOVE	004d5472	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCShotDefinitionBase@NThingShot@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	004d5476	agree_descriptive	->	agree_pdb	1	?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+MOVE	004d5482	agree_unverified	->	agree_pdb	1	?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+MOVE	004d5518	agree_unverified	->	agree_pdb	1	?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+MOVE	004dce6f	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	004dda7f	agree_descriptive	->	agree_pdb	1	?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ
+MOVE	004debff	agree_unverified	->	agree_pdb	1	?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z
+MOVE	0052e830	split_fixable	->	agree_pdb	1	?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	0053d150	agree_unverified	->	agree_pdb	1	?AddChild@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+MOVE	0053d170	agree_unverified	->	agree_pdb	1	?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+MOVE	00540e10	agree_unverified	->	agree_pdb	1	?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	00543a80	standin	->	agree_pdb	1	?MakeUnavailable@CIconText@NUISystem@@UAEXXZ
+MOVE	0054e4f0	agree_unverified	->	agree_pdb	1	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	00550be0	agree_unverified	->	agree_pdb	1	?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z
+MOVE	0055a5b0	agree_descriptive	->	agree_pdb	1	?OnHovered@CDraggable@NUISystem@@MAEXXZ
+MOVE	00641480	agree_descriptive	->	agree_pdb	1	?OnInitialActivate@CTCLight@@UAEXXZ
+MOVE	006a0ef0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ
+MOVE	006af740	agree_descriptive	->	agree_pdb	1	?UpdateOldPos@CTCPhysicsBase@@MAEXXZ
+MOVE	006b1070	agree_unverified	->	agree_pdb	1	?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z
+MOVE	006b1080	agree_unverified	->	agree_pdb	1	?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+MOVE	006b13c0	agree_unverified	->	agree_pdb	1	?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ
+MOVE	006e2cb0	agree_descriptive	->	agree_pdb	1	?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z
+MOVE	007720c0	agree_descriptive	->	agree_pdb	1	?OnCreate@CTCShop@@UAEXXZ
+MOVE	0077b2d0	agree_unverified	->	agree_pdb	1	?OnCreate@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+MOVE	0077c480	agree_unverified	->	agree_pdb	1	?OnCreate@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
+MOVE	007b6a80	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCCrateStack@@UAEXXZ
+MOVE	007bdcfc	agree_unverified	->	agree_pdb	1	?GetShotDamage@CTCShotDefinitionMultiArrow@NThingShot@@UBEMXZ
+MOVE	007bee10	split_unknown	->	agree_pdb	1	?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ
+MOVE	007c2ce0	agree_unverified	->	agree_pdb	1	?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+MOVE	0084c4e0	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

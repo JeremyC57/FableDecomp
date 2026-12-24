@@ -1,0 +1,35 @@
+orphan check: 30 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13846 live self addresses added)
+orphan check: 30 symbols lose their last address
+orphan check: 30343 landed candidate objects
+orphan check: preprocessor cache 20896 hits, 10279 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29760 hits (832 of them thin rows read from their unit), 583 compiled ($S/orphan_cache)
+  ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChild@CComponent@NUISystem@@UAEXAAUCComponentPointer@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChild@CMenuEntry@NUISystem@@UAEXAAUCComponentPointer@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAUCComponentPointer@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAUCComponentPointer@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyDefActiveState@CTCLight@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CTCShop@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@QAEPAVCCreatureAction_PlayAnimation@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAEPAVCCreatureAction_UnsheatheItemFromInventory@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?EndRound@C005e9aa0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingSpirit_Calls@@QAEJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetShotDamage@CTCShotDefinitionBase@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetShotDamage@CTCShotDefinitionMultiArrow@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitMovement@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCGraphicAppearanceAnimatedMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCGraphicAppearanceSprite@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnHovered@CScrollBar@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSubShotTrigger@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Persist@CTCTalk@@UAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessEvent@C0052e830@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessEvent@CDynamicList@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetRHSet@CTCPhysicsBase@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOrientation@CMesh@NUISystem@@QAEXAAVCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPositionToNavigateTo@CTCPhysicsBase@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMovement@CTCShotDefinitionBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOldRHSet@CTCPhysicsBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_6@CTCCrateStack@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_92@CClass_00543a80@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,3 @@
+# leaf ?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ

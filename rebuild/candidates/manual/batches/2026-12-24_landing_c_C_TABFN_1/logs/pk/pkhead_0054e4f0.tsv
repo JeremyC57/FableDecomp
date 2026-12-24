@@ -1,0 +1,4 @@
+# leaf ?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@QAEXPAVCAction@2@PAVCCPPointerInfo@2@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@QAEAAV01@ABV01@@Z
