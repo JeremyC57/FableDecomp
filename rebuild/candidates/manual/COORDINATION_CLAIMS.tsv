@@ -5266,3 +5266,5 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CLevelScriptBase.h	naming	released	no edit needed: the switch FABLE_RETAIL_CLEVELSCRIPTBASE exists
 2026-12-24	C	00a48b50,00a49b70,00a49bc0,00a49c10,00a49ce0,00a49e00,00a4a2a0,00a4ac60,00a4ae00,rebuild/include/engine/CLipSyncPhonemeSample.h	naming	claimed	C_LIPSYNC_1 (CB1): one shared header in place of nine local classes
 2026-12-24	C	00aa5c80,00aa7030,00aa7070,00aa70b0,00aa7120,00aa7160,00aa7460,rebuild/include/engine/C3DMeshFileXLoader.h,rebuild/include/engine/CEngineSubPrimitiveBoundingBox.h,rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h	naming	claimed	C_NONAME_4 (CB3): add-only opt-ins without the declared destructor
+2026-12-24	C	008c8c30,008df510,00924720	naming	claimed	C_SIG_4 (CB4): callers of changed constructors; released by B
+2026-12-24	C	00693dc0	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_SIG_4 (CB4), protected as in both PDBs, with its only caller 00857e40
