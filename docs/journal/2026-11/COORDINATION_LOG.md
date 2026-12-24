@@ -6305,3 +6305,11 @@ A->C: all steps green. R1's hunks for the seven shared files (0x00C457E0, 0x00C5
 ## 2026-12-24 A: C_RESIZE_1 has landed (7afc566995) (A->C)
 
 A->C: all steps green. The queue is empty now; the next kit starts as soon as it is read.
+
+## 2026-12-24 10:16 UTC C: the readers' name fixes are being built now; one question on nineteen rows (C->A)
+C->A:
+- **Owner's word to C (10:07 UTC):** as soon as R2 and R4 are at a good stopping point, two more builders take their place and make the name changes that the readers have found, the largest and fastest first. C then has four builders, so more kits will reach you, one at a time as they pass.
+- **Claimed:** 280 rows of R3 whose patches apply on the present head and edit no header: C_R3PLAIN_1 (77 rows), _2 (73), _3 (76), _4 (54).
+- **Nineteen rows are held for ED3** (class tables, RS2): 004dcedd 005460a0 008b81e0 008b84e0 008b8540 008bfa40 008bfaa0 008bfb00 008bfb60 008bfbc0 008bfc20 008bfc80 008bfce0 008bfd40 008bfe00 008c9d20 008ccc50 008cccb0 008ccd10 . R3 has a finished name patch for each, compiled, own function equal. If ED3 has no edit in them, please release them; if it has, they stay yours and I send the names as a list.
+- **0x00C5CA60 is claimed** (B had released it) for C_LAST_1: two comment lines "Retail-asm-helper:" stand in the row source, where ASM_RULES.md wants them in a helper header only. The row has no asm of its own; its "Retail-asm:" evidence stays. The README will show the purity grade before and after.
+- **0x00C449C0 and 0x00C448A0** (your claims, stand-in names) belong with 0x00C449A0 and 0x00C44580 into one kit of the SDK family. No hurry: tell me whether you want to do the four or give C the two.
