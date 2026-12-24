@@ -12,7 +12,7 @@ for l in('RS2','RS3','RS4','RS5','RS6'):
 op=mine-set(D)-nev
 if len(sys.argv)>2:
     for a in sorted(op):
-        if sys.argv[2] in G[a]: print(a,' '.join(sorted(G[a])))
+        if sys.argv[2]=='all' or sys.argv[2] in G[a]: print(a,' '.join(sorted(G[a])))
 else:
     print('mine',len(mine),'in kits',len(mine&set(D)),'never',len(mine&nev),'open',len(op)); print('by kit',collections.Counter(D[a] for a in mine if a in D))
     c=collections.Counter(' + '.join(sorted(G[a])) or 'no list' for a in op)

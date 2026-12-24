@@ -130,6 +130,11 @@ class CQ_NewOakValeIntroScript : public CLevelScriptBase<CQ_SunnyvaleMasterData>
     bool        WhichBadDeedsPerformed[5];                  // +0xFC
     CTimer      TalkIntermittentTimer;                      // +0x104
     CTimer      WatchTimer;                                 // +0x108
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DAAC00
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

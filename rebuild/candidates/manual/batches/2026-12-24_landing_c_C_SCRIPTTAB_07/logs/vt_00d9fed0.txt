@@ -1,0 +1,14 @@
+00d9fed0.obj ??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@ retail 012d6d0c slots 7 OK notes 0
+  BOUND 012d6d0c from the landed bindings; stored by the instruction at 00d9e95a
+  0 OK 00d9feb0 ??_ECBriarRose@CQ_MinionCampScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012d6d28 starts here, stored by the instruction at 00d9eab3
+00d9fed0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d9fed0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d9fed0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00d9fed0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

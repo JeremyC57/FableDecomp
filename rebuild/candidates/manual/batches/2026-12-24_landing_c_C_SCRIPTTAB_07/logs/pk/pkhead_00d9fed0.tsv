@@ -1,0 +1,17 @@
+# leaf ??1CBriarRose@CQ_MinionCampScript@NScript@@UAE@XZ  source_a=yes  
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	b	pickany	66	66	n	n	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	n	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NEQ	NEQ	00d9e930	b	strong	104	143	n	n	??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+EQ	EQ	00d9feb0	c	pickany	30	30	n	n	??_GCBriarRose@CQ_MinionCampScript@NScript@@UAEPAXI@Z

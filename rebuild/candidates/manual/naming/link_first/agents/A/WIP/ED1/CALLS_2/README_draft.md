@@ -1,10 +1,10 @@
-# E1_CALLS_2: 81 rows call landed functions by their own names
+# E1_CALLS_2: 79 rows call landed functions by their own names
 
 Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
 
 **Problem.** The code of these rows calls a landed function by a name that the function does not have: an invented name, or the right function with other parameter or return types. A linker finds no such function, or a stand-in that is bound to it by hand.
 
-**Change.** 81 rows of the research list RS6 (G003, G004) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
+**Change.** 79 rows of the research list RS6 (G003, G004) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
 
 **Shared headers.** Declarations only, each under its own new switch: `CCombatSequenceBase.h`, `CCreatureAction_DropWeapon.h`, `CMainGameComponent.h`, `CQuestManager.h`, `CTCCombat.h`, `CTCPerceiveThing.h`, `CTCTargetingAI.h`, `CThingAICreature.h`, `CThingBuilding.h`, `CThingCreatureBase.h`. Nothing else in them changes.
 
@@ -14,11 +14,17 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 - 0x007F6150 is CTCTargetingAI::HasThingsToNotAttack (was CTCUserActionPointBase::IsActionPointFree): it reads the list at +0x48 that its neighbour ClearAllThingsToNotAttack 0x007F6160 clears; its only caller 0x00911A00 asks the targeting component.
 `modck.py` (class against neighbours) and `pdb_sig_check.py` (signature against the PDBs) found no other doubtful name in this kit; the one line pdb_sig_check.py prints is an STLport vector::erase, whose iterators are plain pointers in retail.
 
+**Tests that follow the names.** 0x00850310 stubs the callee under its new name, 0x0077D3E0 calls the row as the member that it is now; 0x004AFDB0 checks the quest card function in place of the camera function and prints the same pass marker. Each test checks as much as before.
+
+**Two rows left out.** 0x007EA2D0 (CTCTargeted::GetNumTargetPoints): the landed row 0x007EA580 defines the same function in its own source, because retail expands it there; both belong into one unit. 0x0065D8D0 (copy constructor of CCountedPointer<CVillageTaskSecuritySweep>): the landed row 0x00659800 calls a copy of its own that differs from this home. Both come in later kits.
+
+**One partial move.** 0x0065D8F6 has its PDB name now; its caller 0x0065F3FE (a list node function on the open list HS) still uses an invented name, so the tracker counts the address as split until that row follows.
+
 **Nine class tables stay short.** 0x00855C40, 0x008BC0C0, 0x008BD040, 0x008CE3F0, 0x008E4AD0, 0x0094E5F0, 0x009534D0, 0x00956760 and 0x0096C6E0 are constructors whose local class has only its destructor. Here only the call of the deleting destructor changes, to ~CCombatActionBase 0x0062E900, as in Fable.exe. Their tables give the verdict they gave before.
 
 | | |
 |---|---|
-| rows | 81 |
+| rows | 79 |
 | names corrected | 71 |
 | rows that change their own name | 14 |
 
@@ -27,7 +33,6 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 |---|---|---|---|---|
 | 0x0065196C | `CGuiDef * PeekGuiDef(void)` | `static CPlayerGuiDef const & CPlayerGui::PeekGuiDef(void)` | 0x00438570 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0065A852 | `void CTCEnemy::RemoveEnemyThing(CThing *)` | `void CTCEnemy::RemoveEnemyThing(CThing const *)` | 0x0076CC00 | B settles it (O2_2); Fable.exe: 1 uses go to the row |
-| 0x0065D8D0 | `CCountedPointer<CUnprovenPointee_0065d8d0>::CCountedPointer<CUnprovenPointee_0065d8d0>(CCountedPointer<CUnprovenPointee_0065d8d0> const &)` | `CCountedPointer<CVillageTaskSecuritySweep>::CCountedPointer<CVillageTaskSecuritySweep>(CCountedPointer<CVillageTaskSecuritySweep> const &)` | 0x0065D8D0 | follows the renamed row |
 | 0x0065D8F6 | `CCountedPointer<CUnprovenPointee_0065d8f6>::CCountedPointer<CUnprovenPointee_0065d8f6>(CCountedPointer<CUnprovenPointee_0065d8f6> const &)` | `CCountedPointer<CVillageTaskCarryCrate>::CCountedPointer<CVillageTaskCarryCrate>(CCountedPointer<CVillageTaskCarryCrate> const &)` | 0x0065D8F6 | follows the renamed row |
 | 0x00660213 | `void * __copy_trivial(void const *, void const *, void *)` | `void * std::__copy_trivial(void const *, void const *, void *)` | 0x00405BA0 | the landed name stands; Fable.exe: 2 uses go to the row |
 | 0x006647F0 | `void CTCCarrying::GetWeapons_006a22d0(CThingVector *, bool)` | `void CTCCarrying::RemoveAllThingsInPrimarySlot(std::vector<CThing *, std::allocator<CThing *>> &, bool)` | 0x006A22D0 | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -100,5 +105,5 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 **Checks.** CHECKS
 
 ## Landing
-- Queue subject: `land: 81 rows call landed functions by their own names (E1_CALLS_2)`
+- Queue subject: `land: 79 rows call landed functions by their own names (E1_CALLS_2)`
 - Body: `Name-risk work, list RS6. The callers use the name that the called function has in the landed sources. No function byte changes.`

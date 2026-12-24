@@ -1,0 +1,58 @@
+0044fa51 ??_GCTattooDef@@UAEPAXI@Z 0044c3aa   
+00455e90 ??_GCSimVoice@@UAEPAXI@Z 00455e39   
+00457ac8 ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z 00457a83   
+00457de7 ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z 00457da9   
+0045c523 ??_GCSimVoicesDef@@UAEPAXI@Z 00455e72   
+0045ce06 ??_GCEntitySoundDef@@UAEPAXI@Z 0045647d   
+004e0c3b ??_GCTCAnimatingObject@@UAEPAXI@Z 004de839   
+004e0d62 ??_GCBossDef@@UAEPAXI@Z 004de8c2   
+004e26d5 ??_GCShopDef@@UAEPAXI@Z 004e06c3   
+004e27c4 ??_GCExperienceDef@@UAEPAXI@Z 004e0860   
+004e48da ??_GCTCSearchableContainer@@UAEPAXI@Z 004e48a7   
+004e4913 ??_GCTCEntityEvents@@UAEPAXI@Z 004e3cd7   
+004e74dc ??_GCTCCarrying@@UAEPAXI@Z 004e748a   
+004ebe96 ??_GCCardPositionsDef@@UAEPAXI@Z 004f9d15 004f9df8  
+0052abf0 ??_GCThingPlayerCreature@@UAEPAXI@Z 0052ab20 006aa230  
+005ed420 ??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z 005ed240   
+00637830 ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z 00636e90   
+0066a6f0 ??_GCThingCreatureBase@@UAEPAXI@Z 006661b0   
+0066c2d0 ??_GCTCSoundPlayer@@UAEPAXI@Z 0066ac80   
+006866d0 ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z 00684420   
+006b14d0 ??_GCTCPhysicsBase@@UAEPAXI@Z 006b0730   
+006ca740 ??_GCTCHero@@UAEPAXI@Z 006c9fe0   
+0070b320 ??_GCTCTextureDecal@@UAEPAXI@Z 0070a520   
+007108e0 ??_GC3DAnimationTransitionState@@UAEPAXI@Z 0070d940 0070e2a0 0070fe30 00a3bf10
+00719c50 ??_GCTCScriptedControl@@UAEPAXI@Z 007156b0   
+00730420 ??_GCTCDummyVillager@@UAEPAXI@Z 0072f0f0   
+0073ff40 ??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z 0073fea0   
+00743960 ??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z 007438a0 008ddfb0  
+00743a40 ??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z 00743990 008e1580  
+00746ce0 ??_GCTCBed@@UAEPAXI@Z 00746820   
+0074dd90 ??_GCTCCreatureGenerator@@UAEPAXI@Z 0074aa00   
+007783d0 ??_GCTCShop@@UAEPAXI@Z 007744a0   
+00780310 ??_GCTCHeroGuide@@UAEPAXI@Z 00780070   
+00785d60 ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z 00785110   
+0078afa0 ??_GCTCHeroRangedAttacks@@UAEPAXI@Z 00789bb0   
+0079a4b0 ??_GCTCShopKeeper@@UAEPAXI@Z 00798e70   
+007b2700 ??_GCTCFishing@@UAEPAXI@Z 007b0800   
+007b5110 ??_GCTCGuard@@UAEPAXI@Z 007b2db0   
+007b8090 ??_GCTCOverheadDisplay@@UAEPAXI@Z 007b7bc0   
+007b9d10 ??_GCTCTavernTable@@UAEPAXI@Z 007b8710   
+007de420 ??_GCTCCreatureFlyInCircles@@UAEPAXI@Z 007ddf90   
+007e48c0 ??_GCTCWillResponse@@UAEPAXI@Z 007e3c70   
+007e4c50 ??_GCTCCreditsUI@@UAEPAXI@Z 007e4a50   
+007eef60 ??_GCTCSmashableBase@@UAEPAXI@Z 007eebe0   
+007fefa0 ??_GCTCUserActionPointBase@@UAEPAXI@Z 007fec60   
+00812130 ??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z 0084aee0   
+008359c0 ??_GCThingAICreature@@UAEPAXI@Z 008320c0   
+00836680 ??_GCThingDeadCreature@@UAEPAXI@Z 00835b10   
+0084b670 ??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z 009041a0   
+008e36b0 ??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z 008d7de0   
+008e39d0 ??_GCModeConversation@NCreatureMode@@UAEPAXI@Z 008d9220 008d92c0  
+008ece80 ??_GCTCDegradableBase@@UAEPAXI@Z 008ec850   
+009005d0 ??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z 0090059c   
+009018f3 ??_GCAIStateGroup_Thunder@@UAEPAXI@Z 009018b8   
+0090343a ??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z 00903177   
+0091a570 ??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z 00919a40   
+00938180 ??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z 009380e0   
+00938250 ??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z 009381b0   

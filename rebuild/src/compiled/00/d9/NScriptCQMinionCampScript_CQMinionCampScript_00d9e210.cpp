@@ -80,6 +80,10 @@ public:
     long BriarState;                               // +0xa8 (BriarRoseState)
     virtual ~CQ_MinionCampScript();
     CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_MinionCampScript;

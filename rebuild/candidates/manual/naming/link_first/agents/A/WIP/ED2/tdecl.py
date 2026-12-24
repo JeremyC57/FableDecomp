@@ -29,10 +29,17 @@ def decl(sym):
     nm=head[s:]
     if 'operator ' in head and d==0 and re.search(r'operator [a-z]',head): return None      # conversion operators: not tried
     if '<' not in re.sub(r'operator\s*[<>=!\-]+','operator',nm): return None
+    d=0; j=-1      # a member template of a class template: 'template <> template <>' and no explicit arguments at the member's name
+    for i,c in enumerate(nm):
+        if c=='<': d+=1
+        elif c=='>': d-=1
+        elif c==':' and d==0: j=i
+    two='<' in nm[j+1:] and j>0 and '<' in nm[:j] and 'operator' not in nm
+    if two: t=head[:s]+nm[:j+1]+nm[j+1:].split('<')[0]+t[k:]
     while '>>' in t and 'operator>>' not in t: t=t.replace('>>','> >')
     t=re.sub(r'\b(class|struct|enum|union) ','',t)      # 'template <> struct X * f()' would be read as a specialization of X
     if 'unnamed' in t or 'anonymous' in t: return None
-    return 'template <> '+t+';'
+    return 'template <> '*(2 if two else 1)+t+';'
 def depth0(s,e):
     """the first place at or behind e that stands in no #if block"""
     d=0

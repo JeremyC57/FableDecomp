@@ -1,6 +1,5 @@
 address	name	evidence
 004afdb0	CQuestManager::RemoveAllAvailableQuestCards	PDB name
-0065d8d0	CCountedPointer<CVillageTaskSecuritySweep>::CCountedPointer<CVillageTaskSecuritySweep>	PDB name
 0065d8f6	CCountedPointer<CVillageTaskCarryCrate>::CCountedPointer<CVillageTaskCarryCrate>	PDB name
 006af1a0	CMessageEventFilter_HasExtraData::operator()	PDB name
 00704790	CGameScriptThingManager::HasScriptThing	PDB name
@@ -10,6 +9,5 @@ address	name	evidence
 00749e20	CTCCreatureGenerator::IsDepleted	PDB name
 0077d3e0	CTCHeroCentre::OnHeroCloseDoor	PDB name
 007a5420	CTCForcePushPower::CancelMove	PDB name
-007ea2d0	CTCTargeted::GetNumTargetPoints	PDB name
 007f6150	CTCTargetingAI::HasThingsToNotAttack	PDB name
 008b0600	CCombatSequenceBase::IncrementActionIndex	PDB name

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00d69450.obj : error LNK2005: "public: __thiscall NScript::CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void *,class CGameScriptInterface *)" (??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z) already defined in 00d68f00.obj
+00d6ed40.obj : error LNK2005: "public: __thiscall NScript::CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void *,class CGameScriptInterface *)" (??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z) already defined in 00d68f00.obj
+00dbefc0.obj : error LNK2005: "public: __thiscall NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00daac00.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_SCRIPTTAB_07\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

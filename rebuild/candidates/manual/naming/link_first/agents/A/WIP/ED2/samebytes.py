@@ -13,8 +13,10 @@ for l in open('rebuild/oracles/reloc_bindings.tsv',errors='replace'):
         try: AT.setdefault(q[0],set()).add(int(q[1],16))
         except ValueError: pass
 import glob,re
+FI={}
+for _p in glob.glob('rebuild/src/compiled/*/*/*.cpp'): FI.setdefault(_p[-12:-4],[]).append(_p)      # one listing of the tree, not one per address
 def leaf(a):
-    f=glob.glob('rebuild/src/compiled/*/*/*_%08x.cpp'%a); m=f and re.search(r'^// Leaf: (\?\S+)',open(f[0],errors='replace').read(),re.M); return m and m[1]
+    f=FI.get('%08x'%a,[]); m=f and re.search(r'^// Leaf: (\?\S+)',open(f[0],errors='replace').read(),re.M); return m and m[1]
 bad=0;n=0
 def check(p,h,f):
     o=HC.Obj(p); D=o.d; e=[(v,sc) for nm,v,sc,ty,cl in o.sym.values() if nm==f and sc>0]

@@ -54,6 +54,10 @@ public:
     CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game);
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game)
     : CQuestScriptObject(data, game)

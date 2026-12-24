@@ -1,0 +1,6 @@
+# leaf ??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuestScriptObject@@UAE@XZ
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCCharString@@@@QAE@XZ
+EQ	EQ	00dbefa0	c	pickany	30	30	n	y	??_GCQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z

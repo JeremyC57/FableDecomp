@@ -50,6 +50,9 @@ public:
         virtual void Main();
     public:
         virtual CScriptBase* GetParentScript() const;
+    private:
+        virtual void Init();
+        virtual void OnPredicateFail();
     };
 };
 CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00D9E930

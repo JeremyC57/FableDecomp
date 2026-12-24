@@ -1,0 +1,2 @@
+  CURED ??_7CQ_MinionCampScript@NScript@@6B@ 012d6c60
+VTBETTER 00d9e210 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 1, gone 0, stopping 0

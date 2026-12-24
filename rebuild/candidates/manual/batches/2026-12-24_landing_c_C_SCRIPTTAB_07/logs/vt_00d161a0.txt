@@ -1,0 +1,8 @@
+00d161a0.obj ??_7CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@6B@ retail 012ca58c slots 7 OK notes 0
+  BOUND 012ca58c from the landed bindings; stored by the instruction at 00d161d4
+  0 OK 00d16270 ??_ECBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012ca5a8 starts here, stored by the instruction at 00d162c4
+00d161a0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

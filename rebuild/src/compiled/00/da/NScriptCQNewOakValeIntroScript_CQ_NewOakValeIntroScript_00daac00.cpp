@@ -55,6 +55,11 @@ class CQ_NewOakValeIntroScript : public CQuestScriptObject { public:
     CTimer WatchTimer;                                          // +0x108
     virtual ~CQ_NewOakValeIntroScript();
     CQ_NewOakValeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject((void*)data, (CGameScriptInterface*)&game)
