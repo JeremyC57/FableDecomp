@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	?Assign@CExprField@@QAEXPBD@Z	005fa740	00842c00	respell_batch C_TABFN_2: every binder of this spelling is respelt (00842c00,00842c50)
+delete	?ResetPosition@CTCPhysicsBase_Calls@@QAEXABVC3DVector@@@Z	006b01d0	00726700	respell_batch C_TABFN_2: every binder of this spelling is respelt (00726700)
+delete	?helperB@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z	00686910	00744f90	respell_batch C_TABFN_2: every binder of this spelling is respelt (00744f90)
+add	?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	006b01d0	006b01d0	respell_batch C_TABFN_2: the PDB spelling, bound by 006b01d0
+add	?IsGravityEnabled@CTCPhysicsBase@@UBE_NXZ	006b14b0	006b14b0	respell_batch C_TABFN_2: the PDB spelling, bound by 006b14b0
+add	?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ	00702b10	00702b10	respell_batch C_TABFN_2: the PDB spelling, bound by 00702b10
+add	?OnInitialActivate@CTCCarryable@@UAEXXZ	00705c30	00705c30	respell_batch C_TABFN_2: the PDB spelling, bound by 00705c30
+add	?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z	007234c0	007234c0	respell_batch C_TABFN_2: the PDB spelling, bound by 007234c0
+add	?SetForcedToMovePos@CTCPhysicsControlled@@UAEXABVC3DVector@@_N@Z	00725000	00725000	respell_batch C_TABFN_2: the PDB spelling, bound by 00725000
+add	?ResetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z	00726700	00726700	respell_batch C_TABFN_2: the PDB spelling, bound by 00726700
+add	?OnSetInLimbo@CTCPerceiveThing@@UAEX_N@Z	00744f90	00744f90	respell_batch C_TABFN_2: the PDB spelling, bound by 00744f90
+add	?OnSerialise@CTCStealableItemLocation@@UAEXAAVCPersistContext@@_N@Z	007b2800	007b2800	respell_batch C_TABFN_2: the PDB spelling, bound by 007b2800
+add	?OnDie@CTCLightningOrb@@UAEXXZ	007f2410	007f2410	respell_batch C_TABFN_2: the PDB spelling, bound by 007f2410
+add	?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z	007feaf0	007feaf0	respell_batch C_TABFN_2: the PDB spelling, bound by 007feaf0
+add	?Init@CTCGatherPointBuilding@@MAEXXZ	007ffd50	007ffd50	respell_batch C_TABFN_2: the PDB spelling, bound by 007ffd50
+add	?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ	00842c00	00842c00	respell_batch C_TABFN_2: the PDB spelling, bound by 00842c00
+add	?IsToHaveEmptyHands@CCreatureAction_PerformExpression@@UBE_NXZ	00842c20	00842c20	respell_batch C_TABFN_2: the PDB spelling, bound by 00842c20
+add	?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ	00842c30	00842c30	respell_batch C_TABFN_2: the PDB spelling, bound by 00842c30
+add	?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpressionExtended@@UBE_NXZ	00842c40	00842c40	respell_batch C_TABFN_2: the PDB spelling, bound by 00842c40
+add	?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ	00842c50	00842c50	respell_batch C_TABFN_2: the PDB spelling, bound by 00842c50
+add	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ	00865b40	00865b40	respell_batch C_TABFN_2: the PDB spelling, bound by 00865b40
+add	?SetDataFromString@CActionEventSound@NCreatureAction@@MAE_NABVCCharString@@@Z	00870c40	00870c40	respell_batch C_TABFN_2: the PDB spelling, bound by 00870c40
+add	?SetDataFromString@CActionEventShot@NCreatureAction@@MAE_NABVCCharString@@@Z	00870c80	00870c80	respell_batch C_TABFN_2: the PDB spelling, bound by 00870c80
+add	?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	008717a0	008717a0	respell_batch C_TABFN_2: the PDB spelling, bound by 008717a0
+add	?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ	0087fe60	0087fe60	respell_batch C_TABFN_2: the PDB spelling, bound by 0087fe60

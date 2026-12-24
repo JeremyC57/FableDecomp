@@ -1,0 +1,12 @@
+address	head_leaf	new_leaf	map_old	map_new
+006b01d0	?ResetPosition@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+006b14b0	?HasPositiveMass@CTCPhysicsBase_Methods@@QBEJXZ	?IsGravityEnabled@CTCPhysicsBase@@UBE_NXZ
+00726700	?ResetPosition@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsBase_Calls@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+007f2410	?OnDie@CTCLightningOrb@@QAEXXZ	?OnDie@CTCLightningOrb@@UAEXXZ
+007feaf0	?IsActionPointOccupied@CTCSingleUserActionPoints@@QAE_NPAVCThing@@PAVC3DVector@@PAVCRightHandedSet@@J@Z	?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
+00842c00	?PreventSneaking@CCreatureAction_PerformExpression_Methods@@QAEXXZ	?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ	?Assign@CExprField@@QAEXPBD@Z	??9CDefString@@QBE_NPBD@Z
+00842c20	?CCreatureAction_PerformExpression_IsToHaveEmptyHands@@YIEPAUS@@@Z	?IsToHaveEmptyHands@CCreatureAction_PerformExpression@@UBE_NXZ
+00842c30	?CCreatureAction_PerformExpression_IsToReplaceItemIfRemoved@@YIEPAUS@@@Z	?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ
+00842c40	?CCreatureAction_PerformExpressionExtended_IsToReplaceItemIfRemoved@@YIEPAUS@@@Z	?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpressionExtended@@UBE_NXZ
+00842c50	?PreventSneaking@CCreatureAction_PerformExpressionExtended_Methods@@QAEXXZ	?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ	?Assign@CExprField@@QAEXPBD@Z	??9CDefString@@QBE_NPBD@Z
+008717a0	?Dispatch@CActionEventExplosion@@QAEXABVCCreatureActionBase@@@Z	?Dispatch@CActionEventExplosion@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
