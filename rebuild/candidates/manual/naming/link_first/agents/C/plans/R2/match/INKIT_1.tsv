@@ -1,0 +1,773 @@
+row	heap	kind	entry	holder	new_name
+00419352	INKIT	1	B:B_IPTR_1/B	C	??1CNetworkClient@@UAE@XZ
+00419764	INKIT	1	B:B_IPTR_1/B	C	??1CFrameRateSmoother@@UAE@XZ
+0041bdb0	INKIT	3	RS4/HOME_EQUAL:207	C	
+00438570	INKIT	1	-/user without an edit	C	
+00455e59	INKIT	1	B:B_IPTR_1/B	C	??1CSimVoice@@UAE@XZ
+0047955b	INKIT	1	B:B_IPTR_1/B	C	??1COpinionDeedReactionDef@@UAE@XZ
+004aaee0	INKIT	4	-/list	C	
+004c20d0	INKIT	3	RS4/HOME_EQUAL:290	C	
+004c2110	INKIT	3	RS4/HOME_EQUAL:291	C	
+004c2dd0	INKIT	3	RS4/COPY_HAND:1266	C	
+004c2e20	INKIT	3	RS4/COPY_HAND:1267	C	
+004d5472	INKIT	4	RS2/F_FUNCTIONS:1495	C	?GetInterfaceType@CTCShotDefinitionBase@NThingShot@@UBE?AW4ETCInterfaceType@@XZ
+004d5476	INKIT	4	RS2/F_FUNCTIONS:1496	C	?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
+004d5482	INKIT	4	RS2/F_FUNCTIONS:1497	C	?UpdateMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+004d5518	INKIT	4	RS2/F_FUNCTIONS:1498	C	?OnSubShotTrigger@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+004d5995	INKIT	1	B:B_IPTR_1/B	C	?Alloc@CTCTavernGameShoveHaPenny@@SIPAVCTCBase@@AAVCThing@@@Z
+004dce6f	INKIT	4	RS2/F_FUNCTIONS:1499	C	?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ
+004dda7f	INKIT	4	RS2/F_FUNCTIONS:1480	C	?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ
+004debff	INKIT	4	RS2/F_FUNCTIONS:1500	C	?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingBase@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z
+0052e830	INKIT	1	RS2/F_FUNCTIONS:1445	C	?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z
+0053d150	INKIT	1	RS6/HU:5926	C	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0053d170	INKIT	1	RS2/F_FUNCTIONS:1447	C	?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+00540e10	INKIT	4	RS2/F_FUNCTIONS:1449	C	?ProcessEvent@CDynamicList@NUISystem@@UAEXW4EEvent@2@@Z
+00543a80	INKIT	4	RS2/F_FUNCTIONS:1457	C	?MakeUnavailable@CIconText@NUISystem@@UAEXXZ
+00543a90	INKIT	4	RS2/F_FUNCTIONS:1458	C	?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ
+00546140	INKIT	1	C3/G02:572	C	??1CCharString@@QAE@XZ
+0054e4f0	INKIT	4	RS2/F_FUNCTIONS:1451	C	?AddActionOnLeftClicked@CFrontEndScreen@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00550be0	INKIT	4	RS2/F_FUNCTIONS:1481	C	?SetOrientation@CMesh@NUISystem@@UAEXAAVCRightHandedSet@@@Z
+0055a5b0	INKIT	4	RS2/F_FUNCTIONS:1446	C	?OnHovered@CDraggable@NUISystem@@MAEXXZ
+00560d00	INKIT	1	RS4/SPELL:1013	C	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z
+00561dc0	INKIT	1	B:B_LHNET_2/B	C	?ReplaceDoubleApostrophes@?A0x856533c4@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+005672d0	INKIT	1	B:B_LHNET_2/B	C	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+00567400	INKIT	4	B:B_LHNET_2/B	C	??$append@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+00567d00	INKIT	1	B:B_LHNET_2/B	C	??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+00567d60	INKIT	4	B:B_LHNET_2/B	C	??$append@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+00567e80	INKIT	3	CURE/used copies	C	pragma:sk
+00567fc0	INKIT	1	B:B_LHNET_2/B	C	?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z
+00568440	INKIT	1	-/user without an edit	C	
+00568e70	INKIT	1	RS6/HT:4086	C	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+00568f10	INKIT	1	RS6/HT:4087	C	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+00569140	INKIT	4	B:B_LHNET_2/B	C	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+005693b0	INKIT	1	B:B_LHNET_2/B	C	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+00569690	INKIT	3	RS4/OPEN	C	
+00569c50	INKIT	1	RS6/HT:4112	C	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+00569e30	INKIT	1	-/user without an edit	C	
+0056a2d0	INKIT	1	-/user without an edit	C	?_M_insert_overflow@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@ABV32@ABU__false_type@2@I_N@Z
+00590f0b	INKIT	1	-/user without an edit	C	
+005ac10e	INKIT	1	-/user without an edit	C	
+005e9aa0	INKIT	1	RS2/F_FUNCTIONS:1503	C	?EndRound@CTCTavernGame@@UAEXXZ
+005ec8a0	INKIT	2	B:B_IPTR_1/B	C	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+005eda20	INKIT	4	RS2/F_FUNCTIONS:1504	C	?QuitMidGame@CTCTavernGame@@UAEXXZ
+00641480	INKIT	4	RS2/F_FUNCTIONS:1482	C	?OnInitialActivate@CTCLight@@UAEXXZ
+00699090	INKIT	1	C7/INTELLIGENT_POINTER:235	C	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+006a0ef0	INKIT	4	RS2/F_FUNCTIONS:1505	C	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ
+006ac910	INKIT	1	C3/G02:575	C	??0CCharString@@QAE@PBDJ@Z
+006af740	INKIT	4	RS2/F_FUNCTIONS:1506	C	?UpdateOldPos@CTCPhysicsBase@@MAEXXZ
+006b1070	INKIT	4	RS2/F_FUNCTIONS:1507	C	?ResetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z
+006b1080	INKIT	4	RS2/F_FUNCTIONS:1508	C	?SetPositionToNavigateTo@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+006b13c0	INKIT	4	RS2/F_FUNCTIONS:1509	C	?UpdateOldRHSet@CTCPhysicsBase@@MAEXXZ
+006e11f0	INKIT	1	B:B_SHAPES_1/B	C	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z
+006e2cb0	INKIT	4	RS2/F_FUNCTIONS:1462	C	?OnSerialise@CTCTalk@@UAEXAAVCPersistContext@@_N@Z
+00755f40	INKIT	1	B:B_SHAPES_1/B	C	?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+007560c0	INKIT	4	Bplan/O2_CLEARA	C	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+007563e0	INKIT	4	Bplan/O2_CLEARA	C	?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+00756d00	INKIT	1	RS4/OPEN	C	
+00760020	INKIT	4	-/list	C	
+00760190	INKIT	4	-/list	C	
+00761200	INKIT	4	B:B_SHAPES_1/B	C	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
+00761f40	INKIT	1	RS6/HU:6421	C	??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z
+00762090	INKIT	1	B:B_SHAPES_1/B	C	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@IAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z
+00762110	INKIT	1	B:B_SHAPES_1/B	C	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A
+007624e0	INKIT	3	RS4/COPY_HAND:1443	C	
+00762e10	INKIT	1	B:B_SHAPES_1/B	C	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+00763060	INKIT	1	-/user without an edit	C	
+007634e0	INKIT	1	-/user without an edit	C	
+007640f0	INKIT	1	B:B_SHAPES_1/B	C	??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z
+00764bc0	INKIT	1	B:B_SHAPES_1/B	C	??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+007720c0	INKIT	4	RS2/F_FUNCTIONS:1512	C	?OnCreate@CTCShop@@UAEXXZ
+007748e0	INKIT	1	RS6/HT:4562	C	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z
+0077b2d0	INKIT	4	RS2/F_FUNCTIONS:1488	C	?OnCreate@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ
+0077c480	INKIT	4	RS2/F_FUNCTIONS:1465	C	?OnCreate@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ
+00789238	INKIT	1	B:B_SHAPES_1/B	C	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ
+0078d250	INKIT		B:B_SHAPES_1/B	C	??0CCreatureAction_ReleaseStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z
+007b6a80	INKIT	4	RS2/F_FUNCTIONS:1466	C	?OnInitialActivate@CTCCrateStack@@UAEXXZ
+007bdcfc	INKIT	1	-/user without an edit	C	
+007bee10	INKIT	1	RS2/F_FUNCTIONS:1514	C	?GetShotDamage@CTCShotDefinitionBase@NThingShot@@UBEMXZ
+007c2930	INKIT	1	RS6/HU:5008	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+007c2ce0	INKIT	4	RS2/F_FUNCTIONS:1515	C	?InitMovement@CTCShotDefinitionBase@NThingShot@@MAEXXZ
+007d09c0	INKIT	2	B:B_IPTR_1/B	C	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+007d49e0	INKIT	2	B:B_IPTR_1/B	C	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+007d7b80	INKIT	4	B:B_IPTR_1/B	C	?NewRound@CTCTavernGameSpotTheAddition@@UAEXXZ
+007d8da0	INKIT	2	B:B_IPTR_1/B	C	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+007d9ed0	INKIT	1	B:B_IPTR_1/B	C	??1CTCTavernGameSpotTheAddition@@UAE@XZ
+007d9ef0	INKIT	1	B:B_IPTR_1/B	C	??1CTCTavernGameSpotTheAddition@@UAE@XZ
+0082fb90	INKIT	1	B:B_SHAPES_1/B	C	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z
+0083ea50	INKIT	1	RS6/G033:2372	C	?IsReadable@LSocket@LHNetworkLib@@QAE_NJ@Z
+0083f5c0	INKIT	4	B:B_LHNET_2/B	C	?GetLocationHost@LHHttpHeaderStatus@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0083f600	INKIT	4	B:B_LHNET_2/B	C	?GetLocationURI@LHHttpHeaderStatus@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0083f870	INKIT	3	RS4/OPEN	C	
+0083f9b0	INKIT	1	RS6/HT:4109	C	??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z
+0083fb20	INKIT	1	RS4/OPEN	C	
+00840f50	INKIT	1	RS6/for B	C	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+00841b70	INKIT	3	CURE/used copies	C	pragma:sk
+00841c50	INKIT	3	CURE/used copies	C	pragma:sk
+00841e90	INKIT	1	RS6/for B	C	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+00841ee0	INKIT	3	RS4/OPEN	C	
+0084c4e0	INKIT	4	RS2/F_FUNCTIONS:1517	C	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ
+00854dd0	INKIT		B:B_SHAPES_1/B	C	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008f1cd0	INKIT	2	B:B_IPTR_1/B	C	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+008f8210	INKIT	1	B:B_LHNET_2/B	C	?IsReadable@LSocket@LHNetworkLib@@QAE_NJ@Z
+008f86a0	INKIT	4	-/list	C	
+008f86f0	INKIT	4	-/list	C	
+008f87a0	INKIT	1	RS6/G021:1676	C	?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z
+008f8bb0	INKIT	1	RS6/G021:1677	C	?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z
+008f9320	INKIT	1	RS4/SPELL:1021	C	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z
+008f99a0	INKIT	1	RS4/OPEN	C	
+0090aec0	INKIT	1	RS6/for B	C	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+0090dea0	INKIT	4	RS6/HU:5017	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00910bb0	INKIT	4	RS6/HU:5022	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00911600	INKIT	4	RS6/HU:5023	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00926660	INKIT	4	RS6/HU:5028	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+0092fab0	INKIT	1	RS6/G022:1687	C	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+00930d20	INKIT	1	RS6/HU:5033	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00935500	INKIT	4	RS6/HU:5034	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00935a40	INKIT	4	RS6/HU:5035	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+00936860	INKIT	4	RS6/HU:5036	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+0093a080	INKIT	1	RS6/HU:5030	C	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+0096c2e0	INKIT	1	RS5/pointer tables:1009	C	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+00987e50	INKIT	4	-/list	C	
+0099b070	INKIT	1	-/user without an edit	C	
+0099b2a0	INKIT	1	C3/G02:139	C	?Sizeof@CWideString@@QBEKXZ
+0099e500	INKIT	1	C3/G02:140	C	?Sizeof@CCharString@@QBEKXZ
+0099eb40	INKIT	1	C3/G02:141	C	?SetString@?$CBasicString@D@@IAEXKD@Z
+0099ed10	INKIT	1	C6/N:empty-string data:128	C	?NoStrings@CCharString@@1JA
+0099f040	INKIT	1	C3/G02:144	C	??0?$CBasicString@D@@QAE@PBD@Z
+0099f390	INKIT	1	C3/G02:145	C	?SetChar@CCharString@@QAEXJD@Z
+0099f400	INKIT	1	C3/G02:146	C	?Truncate@?$CBasicString@D@@QAEXK@Z
+009a0390	INKIT	1	C3/G02:595	C	?SetString@?$CBasicString@D@@IAEXKD@Z
+009a0550	INKIT	1	C3/G02:599	C	?SetString@?$CBasicString@D@@IAEXKD@Z
+009a07a0	INKIT	1	C3/G02:597	C	?SetString@?$CBasicString@D@@IAEXKD@Z
+009a07f0	INKIT	1	C3/G02:147	C	?SetString@?$CBasicString@D@@IAEXPBDK@Z
+009a0b00	INKIT	1	C3/G01:529	C	??1CBaseClassNonCopyable@@MAE@XZ
+009a0ea0	INKIT	4	C3/G11:148	C	?GetFontMaxHeight@CStreamingFontBank@@UBEMXZ
+009a1090	INKIT	1	SCRIPT/name settled	C	?glyphLookup@?A0x0e853322@@3PAY07UCStreamingGlyphLookup@@A
+009a1140	INKIT	4	-/list	C	
+009a14e0	INKIT	4	-/list	C	
+009a2000	INKIT	4	-/list	C	
+009a3c20	INKIT	4	-/list	C	
+009c7e00	INKIT	4	C5/RES:301	C	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ
+009c8250	INKIT	1	C3/G05:657	C	??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z
+009cb330	INKIT	1	C5/RES:302	C	??_GCTextEntry@NGameText@@UAEPAXI@Z
+009d47a0	INKIT	4	-/list	C	
+009e6d10	INKIT	1	C7/SORT_FAMILIES:19	C	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+009e6fa0	INKIT	1	C3/for others	C	??0CCharString@@QAE@ABV0@@Z
+009e7590	INKIT	1	-/user without an edit	C	?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z
+009e7d30	INKIT	1	C7/SORT_FAMILIES:41	C	??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+009e7e40	INKIT	1	C7/SORT_FAMILIES:22	C	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+009fd7f0	INKIT	4	C5/RES:303	C	?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ
+009fd830	INKIT	4	C5/RES:304	C	?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
+009fe6c0	INKIT	2	C5/RES:243	C	
+009ffb50	INKIT	2	C5/RES:281	C	
+009ffb80	INKIT	4	-/list	C	
+00a010a0	INKIT	1	C5/RES:305	C	??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+00a23fc0	INKIT	4	C5/RES:306	C	?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ
+00a24430	INKIT	2	C5/RES:282	C	
+00a24470	INKIT	2	C5/RES:244	C	
+00a25470	INKIT	4	C5/RES:278	C	?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ
+00a26860	INKIT	1	C7/STL_CONTAINERS:347	C	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@Z
+00a2b690	INKIT	2	C5/RES:283	C	
+00a2d5f0	INKIT	2	C5/RES:284	C	
+00a2db10	INKIT	1	C5/RES:309	C	??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+00a2e370	INKIT	4	-/list	C	
+00a2f190	INKIT	1	C7/STL_CONTAINERS:379	C	??$__destroy_aux@PAU?$pair@KVC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@0ABU__false_type@0@@Z
+00a2f210	INKIT	2	C5/RES:285	C	
+00a2f270	INKIT	2	C5/RES:286	C	
+00a353f0	INKIT	1	C5/RES:310	C	??_GC3DMeshStats@@UAEPAXI@Z
+00a5c6e0	INKIT	2	RS6/G030:2224	C	?Delete@CIVCountedPointeeBase@@UBEXXZ
+00a752d0	INKIT	2	C5/RES:248	C	
+00a752f0	INKIT	1	C7/SELF_NAMES:600	C	??1CContainmentVolume@@UAE@XZ
+00a755a0	INKIT	4	C5/RES:311	C	?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z
+00a758e0	INKIT	1	C5/RES:312	C	??_GCContainmentVolume@@UAEPAXI@Z
+00a89190	INKIT	2	C5/RES:288	C	
+00a895f0	INKIT	2	C5/RES:249	C	
+00a8d700	INKIT	1	EMITTER/double constructor	C	
+00a90700	INKIT	2	C5/RES:290	C	
+00a90790	INKIT	2	C5/RES:250	C	
+00a98430	INKIT	4	-/list	C	
+00a98ab0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00a999b0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??0C3DAnimFileLoader@@QAE@XZ
+00a9a2e0	INKIT	1	RS3/for B	C	
+00a9a7c0	INKIT	2	C6/OPEN	C	
+00a9a8c0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00a9c960	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??1CChunkedFileSuperChunk@@UAE@XZ
+00a9ce20	INKIT	1	RS3/for B	C	
+00a9d330	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7CMirroredTextureHighlightsChunk@@6B@
+00a9d360	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7CMirroredTextureHighlightsChunk@@6B@
+00aa4530	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00aa49d0	INKIT	1	C3/G02:577	C	??0CCharString@@QAE@PBDJ@Z
+00aa59c0	INKIT	2	RS3k/CHUNKEDFILE:13	C	
+00aa5a60	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00aa5b30	INKIT	2	RS3k/CHUNKEDFILE:15	C	
+00aa6a60	INKIT	1	B:B_CHUNKEDFILE_1/B	C	?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00aa7250	INKIT	2	B:B_CHUNKEDFILE_1/B	C	_free
+00aa72a0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	_free
+00aa7590	INKIT	1	RS3k/CHUNKEDFILE:18	C	??0CChunkedFileChunk@@IAE@PBD@Z
+00aa75c0	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??_7CChunkedFileChunk@@6B@
+00aa76d0	INKIT	1	RS3k/CHUNKEDFILE:19	C	??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+00aa7710	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??_7CChunkedFileRawDataChunk@@6B@
+00aa7850	INKIT	1	RS3/for B	C	
+00aa8360	INKIT	2	RS3k/CHUNKEDFILE:21	C	
+00aa83b0	INKIT	1	RS3k/CHUNKEDFILE:22	C	??0CChunkedFileSuperChunk@@QAE@ABUSChunkInfo@@@Z
+00aa8490	INKIT	1	B:B_CHUNKEDFILE_1/B	C	?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ
+00aa84f0	INKIT	3	C6/M:FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY:229	C	
+00aa8830	INKIT	4	B:B_CHUNKEDFILE_1/B	C	___security_cookie
+00aa8d50	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??_7CChunkedFileChunk@@6B@
+00aa8d80	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+00aa9650	INKIT	2	RS3k/CHUNKEDFILE:26	C	
+00aa9670	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00aa9b20	INKIT	2	RS3k/CHUNKEDFILE:28	C	
+00aa9da0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00aa9e10	INKIT	2	RS3k/CHUNKEDFILE:30	C	
+00aaa0c0	INKIT	4	B:B_CHUNKEDFILE_1/B	C	?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ
+00aaaa10	INKIT	2	RS3k/CHUNKEDFILE:31	C	
+00aae090	INKIT	2	RS3k/CHUNKEDFILE:32	C	
+00aae0b0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00aae170	INKIT	1	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00aae250	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00aae2a0	INKIT	2	RS3k/CHUNKEDFILE:36	C	
+00aae400	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00aaf730	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00aaf7a0	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00ab0020	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00ab00c0	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00ab0700	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??0CChunkedFileChunk@@IAE@PBD@Z
+00ab0730	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00ab0b50	INKIT	2	C6/OPEN	C	
+00ab7b00	INKIT	4	-/list	C	
+00ab7c20	INKIT	4	-/list	C	
+00ab9a70	INKIT	2	RS3k/CHUNKEDFILE:45	C	
+00ab9bb0	INKIT	2	RS3k/CHUNKEDFILE:46	C	
+00ab9be0	INKIT	2	RS3k/CHUNKEDFILE:47	C	
+00ab9d50	INKIT	2	RS3k/CHUNKEDFILE:48	C	
+00ab9da0	INKIT	2	RS3k/CHUNKEDFILE:49	C	
+00abc470	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??0CChunkedFileChunk@@IAE@PBD@Z
+00abc4a0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7C3DMeshFileSmoothingGroupsChunk@@6B@
+00abc500	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00abc560	INKIT	1	B:B_CHUNKEDFILE_1/B	C	??0CChunkedFileChunk@@IAE@PBD@Z
+00abc590	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7C3DMeshFileUniqueVerticesChunk@@6B@
+00abc5f0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00abc650	INKIT	2	RS3k/CHUNKEDFILE:56	C	
+00abc680	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7C3DMeshFileGroupChunk@@6B@
+00abc6e0	INKIT	4	-/list	C	
+00abc780	INKIT	1	C6/OPEN	C	
+00abc7b0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7C3DMeshFileVerticesChunk@@6B@
+00abc800	INKIT	2	C6/OPEN	C	
+00abc860	INKIT	2	C6/OPEN	C	
+00abc890	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??_7C3DMeshFileTrianglesChunk@@6B@
+00abc8e0	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00abd080	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00abd0d0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00abd150	INKIT	1	B:B_CHUNKEDFILE_1/B	C	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z
+00abec70	INKIT	3	B:B_CHUNKEDFILE_1/B	C	?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ
+00abecb0	INKIT	2	C6/OPEN	C	
+00abecf0	INKIT	2	C6/OPEN	C	
+00abedd0	INKIT	2	C6/OPEN	C	
+00abee10	INKIT	2	C6/OPEN	C	
+00abee50	INKIT	2	C6/OPEN	C	
+00abef60	INKIT	2	C5/RES:313	C	
+00abf0c0	INKIT	2	C5/RES:314	C	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
+00abf100	INKIT	1	C4/H_other:608	C	?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z
+00abfb90	INKIT	2	RS3k/CHUNKEDFILE:71	C	
+00abfbb0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00ac02b0	INKIT	1	RS3k/CHUNKEDFILE:73	C	
+00ac03b0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00ac0ab0	INKIT	2	RS3k/CHUNKEDFILE:75	C	
+00ac2920	INKIT	1	B:B_CHUNKEDFILE_1/B	C	?WriteToFile@C3DMeshPartitionElement@@QBEXAAVCDataOutputStream@@@Z
+00ac2970	INKIT	4	B:B_CHUNKEDFILE_1/B	C	?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00ac29c0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ
+00ac4fe0	INKIT	2	C4/for others	C	?IsUnknownType@CChunkedFileChunk@@UBEHXZ
+00ac66a0	INKIT	2	RS3k/CHUNKEDFILE:80	C	
+00ac66e0	INKIT	2	B:B_CHUNKEDFILE_1/B	C	??2@YAPAXI@Z
+00ae0600	INKIT	2	C5/RES:252	C	
+00ae0630	INKIT	2	C6/OPEN	C	
+00ae3550	INKIT	2	C5/RES:253	C	
+00ae3670	INKIT	2	C5/RES:292	C	
+00ae6070	INKIT	2	C6/OPEN	C	
+00ae8520	INKIT	1	C5/RES:315	C	??_GCParticleProgram@@UAEPAXI@Z
+00af1440	INKIT	4	C5/RES:316	C	?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
+00af19a0	INKIT	2	C5/RES:254	C	
+00af1bd0	INKIT	4	C5/RES:318	C	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+00b12ef0	INKIT	1	B:B_SHAPES_1/B	C	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+00b2afd0	INKIT	1	C7/USE_NAMES:144	C	?SetResourceSize@CResource@@QAEXK@Z
+00b2b120	INKIT	1	C4/H_onto_header:464	C	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ
+00b2d9f0	INKIT	2	C5/RES:255	C	
+00b56690	INKIT	4	-/list	C	
+00b89050	INKIT	4	-/list	C	
+00b8b5e0	INKIT	4	-/list	C	
+00b8b600	INKIT	1	C4/A2_thin_dtor:35	C	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+00b8b630	INKIT	1	C3/G01:509	C	??1CBaseClassNonCopyable@@MAE@XZ
+00b8c790	INKIT	2	C6/OPEN	C	
+00b8c7a0	INKIT	3	C6/OPEN	C	
+00b8c7c0	INKIT	2	C6/OPEN	C	
+00b8f930	INKIT	4	-/list	C	
+00b9e8c0	INKIT	2	RS5/uses that follow	C	??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
+00ba2350	INKIT	4	-/list	C	
+00ba50a0	INKIT	3	C6/OPEN	C	
+00ba5260	INKIT	4	-/list	C	
+00ba7820	INKIT	2	C5/IPRIM:20	C	
+00ba80f0	INKIT	1	C4/H_other:668	C	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ
+00ba81b0	INKIT	4	C5/IPRIM:72	C	??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
+00ba8210	INKIT	1	C4/H_onto_header:509	C	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ
+00ba92b0	INKIT	4	-/list	C	
+00baa380	INKIT	4	C5/IPRIM:74	C	??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z
+00baa820	INKIT	2	C5/IPRIM:22	C	
+00bac6e0	INKIT	1	C4/H_other:667	C	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ
+00bacc00	INKIT	2	RS3c/C:343	C	
+00bacd50	INKIT	1	C4/H_model:393	C	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ
+00bacde0	INKIT	4	-/list	C	
+00bb18e0	INKIT	4	-/list	C	
+00bb9980	INKIT	4	-/list	C	
+00bbd660	INKIT	4	-/list	C	
+00bc7b00	INKIT	4	-/list	C	
+00bc7b20	INKIT	4	-/list	C	
+00bd6b90	INKIT	2	C6/N:base destructor 0099a2e0:283	C	??1CBaseClass@@UAE@XZ
+00bd6df0	INKIT	2	C6/N:base destructor 0099a2e0:285	C	??1CBaseClass@@UAE@XZ
+00bd8680	INKIT	4	-/list	C	
+00bd86a0	INKIT	4	-/list	C	
+00bd9250	INKIT	1	C6/OPEN	C	
+00bd92e0	INKIT	2	C5/IPRIM:105	C	
+00bd94c0	INKIT	1	C5/IPRIM:106	C	??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
+00bd94e0	INKIT	2	C5/IPRIM:107	C	
+00bd96f0	INKIT	1	C4/H_model:397	C	??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ
+00bd9710	INKIT	2	RS5/uses that follow	C	??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
+00bd9830	INKIT	2	C5/IPRIM:110	C	
+00bd9920	INKIT	1	C4/H_model:399	C	??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ
+00bd9940	INKIT	2	RS5/uses that follow	C	??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z
+00bd9a40	INKIT	1	C4/H_signature:311	C	??1CEngineInternalPrimitiveMorphInfo@@QAE@XZ
+00bd9a70	INKIT	1	C4/H_signature:313	C	??1CEngineInternalPrimitiveMorphInfo@@QAE@XZ
+00bdc130	INKIT	4	C5/RES:279	C	?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z
+00bdc140	INKIT	4	C5/RES:319	C	?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z
+00bdd210	INKIT	2	C5/RES:256	C	
+00bdd2f0	INKIT	1	SCRIPT/name settled	C	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B
+00bdd3e0	INKIT	2	C6/OPEN	C	
+00bdd640	INKIT	4	-/list	C	
+00bddda0	INKIT	2	C3/G05:385	C	?Verify@CMovableResource@@UBEKXZ
+00bddde0	INKIT	4	C5/RES:320	C	?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+00bde860	INKIT	1	C4/H_onto_header:524	C	?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+00bdf9b0	INKIT	2	C5/RES:297	C	
+00bf3840	INKIT	4	C5/RES:280	C	?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z
+00bf3a10	INKIT	2	C6/OPEN	C	
+00bf3a40	INKIT	2	C5/RES:298	C	
+00bf5d30	INKIT	2	C6/OPEN	C	
+00bf6b40	INKIT	4	C5/RES:321	C	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z
+00bf6d10	INKIT	4	C5/RES:322	C	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ
+00bf6e20	INKIT	2	C5/RES:323	C	
+00bf73a0	INKIT	1	C4/H_model:412	C	??1CLandscapeBackgroundTreeNode@@UAE@XZ
+00bf8c80	INKIT	2	C5/RES:259	C	
+00bf8cc0	INKIT	4	C5/RES:324	C	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ
+00bf8cd0	INKIT	4	C5/RES:325	C	?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z
+00bf8ce0	INKIT	2	C5/RES:260	C	
+00bf8d10	INKIT	1	C4/H_model:410	C	??1CLandscapeBackgroundTreeNode@@UAE@XZ
+00cdd160	INKIT	1	RS6/G028:2032	C	??1CScriptBase@@UAE@XZ
+00cdd330	INKIT	1	RS6/G028:2033	C	??1CScriptBase@@UAE@XZ
+00cdd380	INKIT	3	CSPAWNED/one #define	C	
+00cdd440	INKIT	4	-/list	C	
+00cdd4a0	INKIT	3	CSPAWNED/one #define	C	
+00cdd530	INKIT	3	CSPAWNED/one #define	C	
+00cdd5b0	INKIT	1	RS6/G028:2034	C	??1CScriptBase@@UAE@XZ
+00cdd5f0	INKIT	3	CSPAWNED/one #define	C	
+00cdd690	INKIT	3	CSPAWNED/one #define	C	
+00cddbc0	INKIT	1	RS6/G028:2035	C	??1CScriptBase@@UAE@XZ
+00cddbf0	INKIT	3	CSPAWNED/one #define	C	
+00cddc90	INKIT	3	CSPAWNED/one #define	C	
+00cde350	INKIT	1	RS6/G028:2036	C	??1CScriptBase@@UAE@XZ
+00cde380	INKIT	3	CSPAWNED/one #define	C	
+00ce1230	INKIT	3	CSPAWNED/one #define	C	
+00ce1a30	INKIT	3	CSPAWNED/one #define	C	
+00ce1ad0	INKIT	3	CSPAWNED/one #define	C	
+00ce1af0	INKIT	3	CSPAWNED/one #define	C	
+00ce6be0	INKIT	3	CSPAWNED/one #define	C	
+00ce6c10	INKIT	3	CSPAWNED/one #define	C	
+00ce75b0	INKIT	3	CSPAWNED/one #define	C	
+00ce7650	INKIT	3	CSPAWNED/one #define	C	
+00ce7670	INKIT	3	CURE/used copies	C	decl:inc
+00cef9d0	INKIT	1	RS6/G028:2038	C	??1CScriptBase@@UAE@XZ
+00cefa20	INKIT	3	CSPAWNED/one #define	C	
+00cefac0	INKIT	3	CSPAWNED/one #define	C	
+00cf0540	INKIT	3	CSPAWNED/one #define	C	
+00cf06a0	INKIT	1	RS6/G028:2039	C	??1CScriptBase@@UAE@XZ
+00cf06f0	INKIT	3	CSPAWNED/one #define	C	
+00cf6840	INKIT	3	CSPAWNED/one #define	C	
+00cf9100	INKIT	3	CSPAWNED/one #define	C	
+00cf91a0	INKIT	3	CSPAWNED/one #define	C	
+00cf9350	INKIT	1	RS6/G028:2040	C	??1CScriptBase@@UAE@XZ
+00cf9550	INKIT	3	CSPAWNED/one #define	C	
+00cf95f0	INKIT	3	CSPAWNED/one #define	C	
+00cfaa50	INKIT	3	CSPAWNED/one #define	C	
+00cfaaf0	INKIT	3	CSPAWNED/one #define	C	
+00cfaeb0	INKIT	3	CSPAWNED/one #define	C	
+00cfaf50	INKIT	3	CSPAWNED/one #define	C	
+00cfb080	INKIT	3	CSPAWNED/one #define	C	
+00d006a0	INKIT	1	RS6/G028:2041	C	??1CScriptBase@@UAE@XZ
+00d009d0	INKIT	3	CSPAWNED/one #define	C	
+00d00a70	INKIT	3	CSPAWNED/one #define	C	
+00d00af0	INKIT	3	CSPAWNED/one #define	C	
+00d035e0	INKIT	1	RS6/G028:2044	C	??1CScriptBase@@UAE@XZ
+00d03820	INKIT	3	CSPAWNED/one #define	C	
+00d038c0	INKIT	3	CSPAWNED/one #define	C	
+00d038e0	INKIT	3	CSPAWNED/one #define	C	
+00d0edb0	INKIT	3	CSPAWNED/one #define	C	
+00d12980	INKIT	1	RS6/G028:2047	C	??1CScriptBase@@UAE@XZ
+00d12b60	INKIT	3	CSPAWNED/one #define	C	
+00d12c00	INKIT	3	CSPAWNED/one #define	C	
+00d12c20	INKIT	1	RS6/G028:2048	C	??1CScriptBase@@UAE@XZ
+00d13070	INKIT	3	CSPAWNED/one #define	C	
+00d13110	INKIT	3	CSPAWNED/one #define	C	
+00d16460	INKIT	3	CSPAWNED/one #define	C	
+00d16dc0	INKIT	1	RS6/HU:5184	C	??1CScriptThing@@UAE@XZ
+00d172e0	INKIT	3	CURE/used copies	C	
+00d17f20	INKIT	3	CSPAWNED/one #define	C	
+00d18df0	INKIT	3	CSPAWNED/one #define	C	
+00d1b200	INKIT	3	CSPAWNED/one #define	C	
+00d1cc10	INKIT	1	RS6/G028:2049	C	??1CScriptBase@@UAE@XZ
+00d1cf00	INKIT	3	CSPAWNED/one #define	C	
+00d1cfa0	INKIT	3	CSPAWNED/one #define	C	
+00d1d100	INKIT	3	CSPAWNED/one #define	C	
+00d23ce0	INKIT	1	RS6/G028:2052	C	??1CScriptBase@@UAE@XZ
+00d23d20	INKIT	3	CSPAWNED/one #define	C	
+00d24610	INKIT	3	CSPAWNED/one #define	C	
+00d25520	INKIT	3	CSPAWNED/one #define	C	
+00d255c0	INKIT	3	CSPAWNED/one #define	C	
+00d255e0	INKIT	3	CSPAWNED/one #define	C	
+00d26190	INKIT	3	CSPAWNED/one #define	C	
+00d27370	INKIT	1	RS6/G028:2053	C	??1CScriptBase@@UAE@XZ
+00d273c0	INKIT	3	CSPAWNED/one #define	C	
+00d27460	INKIT	3	CSPAWNED/one #define	C	
+00d297e0	INKIT	3	CSPAWNED/one #define	C	
+00d2a950	INKIT	3	CSPAWNED/one #define	C	
+00d2a9f0	INKIT	3	CSPAWNED/one #define	C	
+00d2c810	INKIT	1	RS6/HU:6647	C	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+00d2d6d0	INKIT	3	CURE/used copies	C	
+00d2f730	INKIT	3	CSPAWNED/one #define	C	
+00d2f7d0	INKIT	3	CSPAWNED/one #define	C	
+00d30030	INKIT	3	CSPAWNED/one #define	C	
+00d34660	INKIT	3	CSPAWNED/one #define	C	
+00d34700	INKIT	3	CSPAWNED/one #define	C	
+00d35090	INKIT	3	CSPAWNED/one #define	C	
+00d39960	INKIT	3	CSPAWNED/one #define	C	
+00d3a4a0	INKIT	3	CSPAWNED/one #define	C	
+00d3ad60	INKIT	1	C2/for others	C	
+00d3bb50	INKIT	3	CSPAWNED/one #define	C	
+00d3bbf0	INKIT	3	CSPAWNED/one #define	C	
+00d3bc60	INKIT	3	CSPAWNED/one #define	C	
+00d50680	INKIT	1	RS6/G028:2056	C	??1CScriptBase@@UAE@XZ
+00d50760	INKIT	3	CSPAWNED/one #define	C	
+00d50c10	INKIT	3	CSPAWNED/one #define	C	
+00d51420	INKIT	1	RS6/G028:2057	C	??1CScriptBase@@UAE@XZ
+00d51460	INKIT	3	CSPAWNED/one #define	C	
+00d51500	INKIT	3	CSPAWNED/one #define	C	
+00d524a0	INKIT	3	CURE/used copies	C	
+00d52e90	INKIT	3	CURE/used copies	C	decl:inc
+00d55d70	INKIT	1	RS6/G028:2058	C	??1CScriptBase@@UAE@XZ
+00d55dd0	INKIT	3	CSPAWNED/one #define	C	
+00d55e70	INKIT	3	CSPAWNED/one #define	C	
+00d5aa50	INKIT	1	RS6/G028:2059	C	??1CScriptBase@@UAE@XZ
+00d5aaa0	INKIT	3	CSPAWNED/one #define	C	
+00d5ae20	INKIT	3	CSPAWNED/one #define	C	
+00d5dc50	INKIT	1	RS6/G028:2060	C	??1CScriptBase@@UAE@XZ
+00d5dca0	INKIT	3	CSPAWNED/one #define	C	
+00d5e020	INKIT	3	CSPAWNED/one #define	C	
+00d5e070	INKIT	1	RS6/G028:2061	C	??1CScriptBase@@UAE@XZ
+00d61bb0	INKIT	1	RS6/G028:2062	C	??1CScriptBase@@UAE@XZ
+00d61c30	INKIT	1	RS6/G028:2063	C	??1CScriptBase@@UAE@XZ
+00d61c60	INKIT	3	CSPAWNED/one #define	C	
+00d61d00	INKIT	3	CSPAWNED/one #define	C	
+00d61d20	INKIT	3	CSPAWNED/one #define	C	
+00d63dc0	INKIT	3	CSPAWNED/one #define	C	
+00d66530	INKIT	1	RS6/G028:2064	C	??1CScriptBase@@UAE@XZ
+00d66560	INKIT	3	CSPAWNED/one #define	C	
+00d66600	INKIT	3	CSPAWNED/one #define	C	
+00d66620	INKIT	3	CSPAWNED/one #define	C	
+00d66ca0	INKIT	3	CSPAWNED/one #define	C	
+00d677a0	INKIT	1	RS6/G028:2065	C	??1CScriptBase@@UAE@XZ
+00d677d0	INKIT	3	CSPAWNED/one #define	C	
+00d67870	INKIT	3	CSPAWNED/one #define	C	
+00d69390	INKIT	3	CSPAWNED/one #define	C	
+00d69430	INKIT	3	CSPAWNED/one #define	C	
+00d6bb80	INKIT	3	CSPAWNED/one #define	C	
+00d6be20	INKIT	3	CSPAWNED/one #define	C	
+00d6bfa0	INKIT	3	CSPAWNED/one #define	C	
+00d6c4a0	INKIT	3	CSPAWNED/one #define	C	
+00d6f3c0	INKIT	3	CSPAWNED/one #define	C	
+00d6f460	INKIT	3	CSPAWNED/one #define	C	
+00d74430	INKIT	3	CSPAWNED/one #define	C	
+00d76030	INKIT	3	CSPAWNED/one #define	C	
+00d784d0	INKIT	1	RS6/G028:2066	C	??1CScriptBase@@UAE@XZ
+00d78520	INKIT	3	CSPAWNED/one #define	C	
+00d785c0	INKIT	3	CSPAWNED/one #define	C	
+00d7ad70	INKIT	3	CSPAWNED/one #define	C	
+00d7ae10	INKIT	3	CSPAWNED/one #define	C	
+00d7c740	INKIT	3	CSPAWNED/one #define	C	
+00d7c7e0	INKIT	3	CSPAWNED/one #define	C	
+00d7c890	INKIT	3	CSPAWNED/one #define	C	
+00d7e0c0	INKIT	3	CURE/used copies	C	
+00d80ba0	INKIT	1	RS6/G028:2067	C	??1CScriptBase@@UAE@XZ
+00d80d50	INKIT	3	CSPAWNED/one #define	C	
+00d80df0	INKIT	3	CSPAWNED/one #define	C	
+00d834e0	INKIT	3	CSPAWNED/one #define	C	
+00d83580	INKIT	3	CSPAWNED/one #define	C	
+00d835d0	INKIT	3	CSPAWNED/one #define	C	
+00d84c20	INKIT	3	CSPAWNED/one #define	C	
+00d84cc0	INKIT	3	CSPAWNED/one #define	C	
+00d87ba0	INKIT	3	CSPAWNED/one #define	C	
+00d87c40	INKIT	3	CSPAWNED/one #define	C	
+00d87cb0	INKIT	1	CSPAWNED/one #define	C	
+00d89d70	INKIT	1	RS6/G028:2070	C	??1CScriptBase@@UAE@XZ
+00d89dc0	INKIT	3	CSPAWNED/one #define	C	
+00d89e60	INKIT	3	CSPAWNED/one #define	C	
+00d8aac0	INKIT	3	CSPAWNED/one #define	C	
+00d8dc00	INKIT	3	CSPAWNED/one #define	C	
+00d8dca0	INKIT	3	CSPAWNED/one #define	C	
+00d8dd10	INKIT	3	CSPAWNED/one #define	C	
+00d973a0	INKIT	3	CSPAWNED/one #define	C	
+00daf080	INKIT	3	CURE/used copies	C	
+00db09e0	INKIT	3	CURE/used copies	C	
+00db2b10	INKIT	3	CURE/used copies	C	
+00dcc040	INKIT	1	RS6/G028:2073	C	??1CScriptBase@@UAE@XZ
+00dd1fe0	INKIT	1	RS6/G028:2074	C	??1CScriptBase@@UAE@XZ
+00dd2360	INKIT	1	RS6/G028:2075	C	??1CScriptBase@@UAE@XZ
+00dd6440	INKIT	1	RS6/HU:6648	C	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+00ddad30	INKIT	1	RS6/G028:2078	C	??1CScriptBase@@UAE@XZ
+00ddad90	INKIT	1	RS6/G028:2079	C	??1CScriptBase@@UAE@XZ
+00debe10	INKIT	1	RS6/G028:2083	C	??1CScriptBase@@UAE@XZ
+00e24dd0	INKIT	1	RS6/G028:2103	C	??1CScriptBase@@UAE@XZ
+00e259d0	INKIT	1	RS6/G028:2104	C	??1CScriptBase@@UAE@XZ
+00e25f40	INKIT	1	RS6/G028:2105	C	??1CScriptBase@@UAE@XZ
+00e267e0	INKIT	1	RS6/G028:2106	C	??1CScriptBase@@UAE@XZ
+00e27840	INKIT	1	RS6/G028:2107	C	??1CScriptBase@@UAE@XZ
+00e27e60	INKIT	1	RS6/G028:2108	C	??1CScriptBase@@UAE@XZ
+00e28d00	INKIT	1	RS6/G028:2109	C	??1CScriptBase@@UAE@XZ
+00e2ff00	INKIT	3	CURE/used copies	C	text:004ab130
+00e376d0	INKIT	1	RS6/G028:2110	C	??1CScriptBase@@UAE@XZ
+00e478a0	INKIT	1	RS6/G028:2111	C	??1CScriptBase@@UAE@XZ
+00e6bc50	INKIT	3	CURE/used copies	C	decl:inc
+00e6e2b0	INKIT	1	RS6/G028:2113	C	??1CScriptBase@@UAE@XZ
+00e740c0	INKIT	3	CURE/used copies	C	
+00e7b3f0	INKIT	1	RS6/G028:2114	C	??1CScriptBase@@UAE@XZ
+00e7b860	INKIT	2	RS1/G04_INSERT_14:1398	C	
+00e7b950	INKIT	2	RS1/G04_INSERT_14:1401	C	
+00e7bd40	INKIT	2	RS1/G04_INSERT_14:1404	C	
+00e7e0f0	INKIT	2	RS1/G04_INSERT_14:1405	C	
+00e7e110	INKIT	1	RS6/G028:2115	C	??1CScriptBase@@UAE@XZ
+00e81eb0	INKIT	1	RS6/G028:2116	C	??1CScriptBase@@UAE@XZ
+00e81f10	INKIT	2	RS1/G04_INSERT_14:1408	C	
+00e836c0	INKIT	2	RS1/G04_INSERT_14:1411	C	
+00e84b80	INKIT	3	CURE/used copies	C	
+00e8b750	INKIT	2	RS1/G04_INSERT_14:1412	C	
+00e8b850	INKIT	1	RS6/G028:2117	C	??1CScriptBase@@UAE@XZ
+00e8bdf0	INKIT	2	RS1/G04_INSERT_14:1415	C	
+00e8bed0	INKIT	2	RS1/G04_INSERT_14:1417	C	
+00e8bef0	INKIT	3	CURE/used copies	C	
+00e8cb20	INKIT	2	RS1/G04_INSERT_14:1419	C	
+00e90730	INKIT	2	RS1/G04_INSERT_14:1420	C	
+00e90980	INKIT	2	RS1/G04_INSERT_14:1424	C	
+00e92940	INKIT	2	RS1/G04_INSERT_14:1426	C	
+00e92970	INKIT	1	RS6/G028:2119	C	??1CScriptBase@@UAE@XZ
+00e93d30	INKIT	2	RS1/G04_INSERT_14:1428	C	
+00e93d50	INKIT	1	RS6/G028:2120	C	??1CScriptBase@@UAE@XZ
+00e93e60	INKIT	1	EMITTER/double constructor	C	
+00e96dd0	INKIT	1	RS6/G028:2122	C	??1CScriptBase@@UAE@XZ
+00e96e30	INKIT	1	RS6/G028:2123	C	??1CScriptBase@@UAE@XZ
+00e98430	INKIT	2	RS1/G04_INSERT_14:1432	C	
+00e98610	INKIT	1	RS6/G028:2124	C	??1CScriptBase@@UAE@XZ
+00e98680	INKIT	2	RS1/G04_INSERT_14:1434	C	
+00e986a0	INKIT	1	RS6/G028:2125	C	??1CScriptBase@@UAE@XZ
+00e997c0	INKIT	2	RS1/G04_INSERT_14:1439	C	
+00e998d0	INKIT	2	RS1/G04_INSERT_14:1443	C	
+00e9c300	INKIT	1	RS6/G028:2126	C	??1CScriptBase@@UAE@XZ
+00e9c340	INKIT	2	RS1/G04_INSERT_14:1444	C	
+00e9cfa0	INKIT	2	RS1/G04_INSERT_14:1447	C	
+00e9d7e0	INKIT	2	RS1/G04_INSERT_14:1451	C	
+00e9da90	INKIT	2	RS1/G04_INSERT_14:1455	C	
+00ea0070	INKIT	2	RS1/G04_INSERT_14:1461	C	
+00ea0090	INKIT	3	CURE/used copies	C	
+00ea2cc0	INKIT	2	RS1/G04_INSERT_14:1463	C	
+00ea2cf0	INKIT	1	RS6/G028:2129	C	??1CScriptBase@@UAE@XZ
+00ea3690	INKIT	2	RS1/G04_INSERT_14:1466	C	
+00ea5210	INKIT	2	RS1/G04_INSERT_14:1468	C	
+00ea76c0	INKIT	2	RS1/G04_INSERT_15:1471	C	
+00ea7a40	INKIT	2	RS1/G04_INSERT_15:1474	C	
+00ea86f0	INKIT	1	RS6/G028:2132	C	??1CScriptBase@@UAE@XZ
+00ea8f20	INKIT	2	RS1/G04_INSERT_15:1477	C	
+00eaaef0	INKIT	2	RS1/G04_INSERT_15:1479	C	
+00eaafc0	INKIT	2	RS1/G04_INSERT_15:1481	C	
+00eabb10	INKIT	2	RS1/G04_INSERT_15:1483	C	
+00eac590	INKIT	2	RS1/G04_INSERT_15:1485	C	
+00eacee0	INKIT	2	RS1/G04_INSERT_15:1487	C	
+00ead7e0	INKIT	2	RS1/G04_INSERT_15:1489	C	
+00eae890	INKIT	1	RS6/G028:2133	C	??1CScriptBase@@UAE@XZ
+00eb0830	INKIT	3	CURE/used copies	C	
+00eb6340	INKIT	2	RS1/G04_INSERT_15:1492	C	
+00eb7ae0	INKIT	2	RS1/G04_INSERT_15:1498	C	
+00eb7b00	INKIT	3	CURE/used copies	C	
+00eb88e0	INKIT	2	RS1/G04_INSERT_15:1502	C	
+00ebcc70	INKIT	2	RS1/G04_INSERT_15:1505	C	
+00ebcca0	INKIT	1	RS6/G028:2136	C	??1CScriptBase@@UAE@XZ
+00ebcf50	INKIT	2	RS1/G04_INSERT_15:1508	C	
+00ebe600	INKIT	2	RS1/G04_INSERT_15:1511	C	
+00ebee90	INKIT	1	RS6/G028:2137	C	??1CScriptBase@@UAE@XZ
+00ec0a30	INKIT	2	RS1/G04_INSERT_15:1514	C	
+00ec0b80	INKIT	2	RS1/G04_INSERT_15:1516	C	
+00ec11f0	INKIT	2	RS1/G04_INSERT_15:1517	C	
+00ec1210	INKIT	1	RS6/G028:2138	C	??1CScriptBase@@UAE@XZ
+00ec14c0	INKIT	2	RS1/G04_INSERT_15:1520	C	
+00ec15b0	INKIT	2	RS1/G04_INSERT_15:1523	C	
+00ec17e0	INKIT	1	RS6/G028:2139	C	??1CScriptBase@@UAE@XZ
+00ec1840	INKIT	1	RS6/G028:2140	C	??1CScriptBase@@UAE@XZ
+00ec2830	INKIT	2	RS1/G04_INSERT_15:1528	C	
+00ec3c00	INKIT	2	RS1/G04_INSERT_15:1530	C	
+00ec3c20	INKIT	1	RS6/G028:2143	C	??1CScriptBase@@UAE@XZ
+00ec42d0	INKIT	2	RS1/G04_INSERT_15:1536	C	
+00ec45a0	INKIT	2	RS1/G04_INSERT_15:1540	C	
+00ec4690	INKIT	2	RS1/G04_INSERT_15:1544	C	
+00ec53a0	INKIT	2	RS1/G04_INSERT_15:1545	C	
+00ec5c70	INKIT	2	RS1/G04_INSERT_15:1548	C	
+00ec5d80	INKIT	2	RS1/G04_INSERT_16:1550	C	
+00ec6880	INKIT	2	RS1/G04_INSERT_16:1552	C	
+00ec68a0	INKIT	3	CURE/used copies	C	
+00ec82e0	INKIT	2	RS1/G04_INSERT_16:1554	C	
+00ec9d10	INKIT	2	RS1/G04_INSERT_16:1556	C	
+00ec9d30	INKIT	3	CURE/used copies	C	
+00ecb0c0	INKIT	2	RS1/G04_INSERT_16:1558	C	
+00ecb0e0	INKIT	3	CURE/used copies	C	
+00ecbd30	INKIT	2	RS1/G04_INSERT_16:1560	C	
+00ecd510	INKIT	2	RS1/G04_INSERT_16:1563	C	
+00ecd5d0	INKIT	2	RS1/G04_INSERT_16:1564	C	
+00ece460	INKIT	2	C1/V_NOCASE:1214	C	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+00ed0e30	INKIT	2	RS1/G04_INSERT_16:1565	C	
+00ed0e60	INKIT	2	RS1/G04_INSERT_16:1566	C	
+00ed2890	INKIT	2	RS1/G04_INSERT_16:1570	C	
+00ed39d0	INKIT	2	RS1/G04_INSERT_16:1571	C	
+00ed39f0	INKIT	2	RS1/G04_INSERT_16:1572	C	
+00ed3a50	INKIT	1	RS6/G028:2144	C	??1CScriptBase@@UAE@XZ
+00ed41b0	INKIT	2	RS1/G04_INSERT_16:1576	C	
+00ed4580	INKIT	2	RS1/G04_INSERT_16:1579	C	
+00ed4870	INKIT	2	RS1/G04_INSERT_16:1582	C	
+00ed4a80	INKIT	2	RS1/G04_INSERT_16:1583	C	
+00ed5240	INKIT	2	RS1/G04_INSERT_16:1588	C	
+00ed5320	INKIT	2	RS1/G04_INSERT_16:1591	C	
+00ed7640	INKIT	2	RS1/G04_INSERT_16:1592	C	
+00edadf0	INKIT	1	RS6/G028:2145	C	??1CScriptBase@@UAE@XZ
+00edc2a0	INKIT	2	RS1/G04_INSERT_16:1599	C	
+00edc430	INKIT	2	RS1/G04_INSERT_16:1602	C	
+00edeb80	INKIT	2	RS1/G04_INSERT_16:1603	C	
+00edf380	INKIT	2	RS1/G04_INSERT_16:1607	C	
+00edf9e0	INKIT	2	RS1/G04_INSERT_16:1610	C	
+00ee0040	INKIT	2	RS1/G04_INSERT_16:1612	C	
+00ee0130	INKIT	2	RS1/G04_INSERT_16:1615	C	
+00ee0220	INKIT	2	RS1/G04_INSERT_16:1618	C	
+00ee04b0	INKIT	2	RS1/G04_INSERT_16:1621	C	
+00ee05a0	INKIT	2	RS1/G04_INSERT_16:1624	C	
+00ee0690	INKIT	2	RS1/G04_INSERT_16:1627	C	
+00ee0a00	INKIT	2	RS1/G04_INSERT_17:1630	C	
+00ee0c30	INKIT	2	RS1/G04_INSERT_17:1633	C	
+00ee14e0	INKIT	2	RS1/G04_INSERT_17:1635	C	
+00ee1bc0	INKIT	2	RS1/G04_INSERT_17:1638	C	
+00ee4cd0	INKIT	2	RS1/G04_INSERT_17:1643	C	
+00ee4db0	INKIT	2	RS1/G04_INSERT_17:1646	C	
+00ee6c50	INKIT	2	RS1/G04_INSERT_17:1647	C	
+00ee7410	INKIT	2	RS1/G04_INSERT_17:1650	C	
+00ee7520	INKIT	2	RS1/G04_INSERT_17:1653	C	
+00ee76a0	INKIT	3	CSPAWNED/one #define	C	
+00eed280	INKIT	1	RS6/G025:1916	C	??1CScriptBase@@UAE@XZ
+00eed5b0	INKIT	2	RS1/G04_INSERT_17:1658	C	
+00eed690	INKIT	2	RS1/G04_INSERT_17:1660	C	
+00eed890	INKIT	2	RS1/G04_INSERT_17:1662	C	
+00eee710	INKIT	2	RS1/G04_INSERT_17:1663	C	
+00ef1110	INKIT	2	RS1/G04_INSERT_17:1666	C	
+00ef11f0	INKIT	2	RS1/G04_INSERT_17:1669	C	
+00ef12d0	INKIT	2	RS1/G04_INSERT_17:1672	C	
+00ef1670	INKIT	2	RS1/G04_INSERT_17:1675	C	
+00ef1c30	INKIT	2	RS1/G04_INSERT_17:1677	C	
+00ef1d10	INKIT	2	RS1/G04_INSERT_17:1680	C	
+00ef1df0	INKIT	2	RS1/G04_INSERT_17:1683	C	
+00ef2050	INKIT	2	RS1/G04_INSERT_17:1685	C	
+00ef2130	INKIT	2	RS1/G04_INSERT_17:1688	C	
+00ef2270	INKIT	2	RS1/G04_INSERT_17:1691	C	
+00ef24e0	INKIT	2	RS1/G04_INSERT_17:1693	C	
+00ef25c0	INKIT	2	RS1/G04_INSERT_17:1696	C	
+00ef28e0	INKIT	2	RS1/G04_INSERT_17:1699	C	
+00ef29c0	INKIT	2	RS1/G04_INSERT_17:1702	C	
+00ef2b80	INKIT	2	RS1/G04_INSERT_17:1705	C	
+00ef2fe0	INKIT	2	RS1/G04_INSERT_17:1708	C	
+00ef31e0	INKIT	2	RS1/G04_INSERT_18:1711	C	
+00ef3480	INKIT	2	RS1/G04_INSERT_18:1714	C	
+00ef3720	INKIT	2	RS1/G04_INSERT_18:1717	C	
+00ef3820	INKIT	2	RS1/G04_INSERT_18:1720	C	
+00ef3a80	INKIT	2	RS1/G04_INSERT_18:1723	C	
+00ef3d20	INKIT	2	RS1/G04_INSERT_18:1725	C	
+00ef3e00	INKIT	2	RS1/G04_INSERT_18:1727	C	
+00ef41f0	INKIT	2	RS1/G04_INSERT_18:1730	C	
+00ef4300	INKIT	2	RS1/G04_INSERT_18:1733	C	
+00ef4590	INKIT	2	RS1/G04_INSERT_18:1736	C	
+00ef4880	INKIT	2	RS1/G04_INSERT_18:1739	C	
+00ef4b20	INKIT	2	RS1/G04_INSERT_18:1744	C	
+00ef5040	INKIT	2	RS1/G04_INSERT_18:1745	C	
+00ef5200	INKIT	2	CURE/used copies	C	
+00efa1f0	INKIT	2	RS1/G04_INSERT_18:1748	C	
+00efab20	INKIT	2	RS1/G04_INSERT_18:1751	C	
+00efb340	INKIT	2	RS1/G04_INSERT_18:1754	C	
+00efb8a0	INKIT	2	RS1/G04_INSERT_18:1757	C	
+00efbe00	INKIT	2	RS1/G04_INSERT_18:1760	C	
+00efc4c0	INKIT	1	RS6/G027:2030	C	??1CScriptBase@@UAE@XZ
+00efc8a0	INKIT	1	RS6/G027:2031	C	??1CScriptBase@@UAE@XZ
+00efc910	INKIT	2	RS1/G04_INSERT_18:1764	C	
+00efc930	INKIT	1	RS6/G028:2148	C	??1CScriptBase@@UAE@XZ
+00efcc30	INKIT	2	RS1/G04_INSERT_18:1766	C	
+00efd9a0	INKIT	2	RS1/G04_INSERT_18:1769	C	
+00efe3e0	INKIT	1	RS6/G028:2149	C	??1CScriptBase@@UAE@XZ
+00efe6e0	INKIT	2	RS1/G04_INSERT_18:1772	C	
+00efe8b0	INKIT	2	RS1/G04_INSERT_18:1775	C	
+00efeb40	INKIT	2	RS1/G04_INSERT_18:1778	C	
+00eff060	INKIT	1	RS6/G028:2150	C	??1CScriptBase@@UAE@XZ
+00eff4b0	INKIT	2	RS1/G04_INSERT_18:1781	C	
+00eff7d0	INKIT	1	RS6/G028:2151	C	??1CScriptBase@@UAE@XZ
+00effd30	INKIT	1	RS6/G028:2152	C	??1CScriptBase@@UAE@XZ
+00f000c0	INKIT	2	RS1/G04_INSERT_18:1784	C	
+00f00c70	INKIT	2	RS1/G04_INSERT_18:1786	C	
+00f01370	INKIT	2	RS1/G04_INSERT_18:1787	C	
+00f01390	INKIT	1	RS6/G028:2153	C	??1CScriptBase@@UAE@XZ
+00f017c0	INKIT	1	RS6/G028:2154	C	??1CScriptBase@@UAE@XZ
+00f01c30	INKIT	2	RS1/G04_INSERT_19:1791	C	
+00f03870	INKIT	2	RS1/G04_INSERT_19:1794	C	
+00f03960	INKIT	2	RS1/G04_INSERT_19:1798	C	
+00f03fe0	INKIT	2	RS1/G04_INSERT_19:1802	C	
+00f04340	INKIT	2	RS1/G04_INSERT_19:1806	C	
+00f044f0	INKIT	2	RS1/G04_INSERT_19:1810	C	
+00f045c0	INKIT	2	RS1/G04_INSERT_19:1813	C	
+00f04ca0	INKIT	2	RS1/G04_INSERT_19:1818	C	
+00f051b0	INKIT	2	RS1/G04_INSERT_19:1823	C	
+00f057c0	INKIT	2	RS1/G04_INSERT_19:1828	C	
+00f058b0	INKIT	2	RS1/G04_INSERT_19:1833	C	
+00f14650	INKIT	2	RS1/G04_INSERT_19:1837	C	
+00f14750	INKIT	2	RS1/G04_INSERT_19:1839	C	
+00f14a70	INKIT	2	RS1/G04_INSERT_19:1841	C	
+00f14a90	INKIT	3	CURE/used copies	C	
+00f15640	INKIT	2	RS1/G04_INSERT_19:1843	C	
+00f15660	INKIT	3	CURE/used copies	C	
+00f16290	INKIT	2	RS1/G04_INSERT_19:1845	C	
+00f162b0	INKIT	3	CURE/used copies	C	
+00f170a0	INKIT	2	RS1/G04_INSERT_19:1847	C	
+00f17c50	INKIT	2	RS1/G04_INSERT_19:1849	C	
+00f19b90	INKIT	2	RS1/G04_INSERT_19:1851	C	
+00f19bb0	INKIT	3	CURE/used copies	C	
+00f1a8d0	INKIT	2	RS1/G04_INSERT_19:1853	C	
+00f1b200	INKIT	2	RS1/G04_INSERT_19:1855	C	
+00f1b670	INKIT	2	RS1/G04_INSERT_19:1857	C	
+00f1b8c0	INKIT	2	RS1/G04_INSERT_19:1859	C	
+00f1b9a0	INKIT	2	RS1/G04_INSERT_19:1861	C	
+00f1b9c0	INKIT	3	CURE/used copies	C	
+00f1cb30	INKIT	2	RS1/G04_INSERT_19:1863	C	
+00f25f00	INKIT	1	B:B_IPTR_1/B	C	?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z
+0121a8c1	INKIT	1	-/user without an edit	C	?GlobalMethodTailThunk_01228eec@@YIXXZ
+0121a9a9	INKIT	1	-/user without an edit	C	?GlobalMethodTailThunk_01228f4d@@YIXXZ
+0121a9c6	INKIT	1	-/user without an edit	C	?GlobalMethodTailThunk_01228f57@@YIXXZ
+0121a9e3	INKIT	1	-/user without an edit	C	?GlobalMethodTailThunk_01228f61@@YIXXZ
+0121dfe0	INKIT	1	-/user without an edit	C	?GlobalMethodTailThunk_01229250@@YIXXZ
+01228eec	INKIT	1	-/user without an edit	C	
+01228f4d	INKIT	1	-/user without an edit	C	
+01228f57	INKIT	1	-/user without an edit	C	
+01228f61	INKIT	1	-/user without an edit	C	
+01229250	INKIT	1	-/user without an edit	C	

@@ -1,0 +1,476 @@
+part	header	form	state	switches_missing_in_tree	header_in_tree
+agents/B/state/HANDOVER_2026-12-23/B_BANKTREES_1/edits.patch	rebuild/include/engine/C3DGroup2.h	patch	YES	FABLE_RETAIL_C3DGROUP2_DEFAULT_CTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_BANKTREES_1/edits.patch	rebuild/include/engine/CAFile.h	patch	YES	FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES	in tree
+agents/B/state/HANDOVER_2026-12-23/B_BANKTREES_1/edits.patch	rebuild/include/engine/CAnimateThing.h	patch	YES	FABLE_RETAIL_CANIMATETHING_CLEARCOMBINATIONANIMS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_BANKTREES_1/edits.patch	rebuild/include/engine/CParticleEmitter.h	patch	YES	FABLE_RETAIL_CPARTICLEEMITTER_ADDPARTICLESYSTEM	in tree
+agents/B/state/HANDOVER_2026-12-23/B_BANKTREES_1/edits.patch	rebuild/include/engine/NProfileTimer_CProfilingInfo.h	patch	YES	FABLE_ENGINE_NPROFILETIMER_CPROFILINGINFO_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_BANKTREES_1/edits.patch	rebuild/include/fable_retail_banks.h	patch	YES	FABLE_RETAIL_CBANKFILEMANAGER_DTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CBankFile.h	patch	YES	FABLE_RETAIL_CBANKFILE_READDATA_DECL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CCodeSectionManager.h	patch	YES	FABLE_RETAIL_CCODESECTIONMANAGER_CSECTIONDESC_PUBLIC	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h	patch	YES	FABLE_RETAIL_CCREATUREACTION_WHISPERJUMPINTOSKY_CTOR_BODY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CDefinitionManager.h	patch	YES	FABLE_RETAIL_CDEFINITIONMANAGER_CTOR_DECL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CGameDefinitionManager.h	patch	YES	FABLE_RETAIL_CGAMEDEFINITIONMANAGER_DELETING_DTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CInputEvent.h	patch	YES	FABLE_RETAIL_CINPUTEVENT_KEYBOARD_SETTERS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/CMessageEventDef.h	patch	YES	FABLE_RETAIL_CMESSAGEEVENTDEF_GETDEF_NAME_SPEED_BODY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h	patch	YES	FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_RADIALBLUR_ACCESSORS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_10/edits.patch	rebuild/include/fable_threaded_file.h	patch	YES	FABLE_RETAIL_CTHREADEDFILE_SETOBJECTPRIORITY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/CEnginePrimitiveRenderer.h	patch	YES	FABLE_RETAIL_CENGINEPRIMITIVERENDERER_VIRTUAL_MODEL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/CEngineSubPrimitiveRenderer.h	patch	YES		in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/CEngineTextureDecal_STLHelpers.h	patch	YES	FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_NOINLINE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/CTCCameraPointScriptedSpline.h	patch	YES	FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_EDITUPDATEINSERT FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_KEYCAMERA_CTORS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	patch	YES	FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ENTRY_ACCESS FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_HANDLEMESSAGE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/CTCTextureDecal.h	patch	YES	FABLE_RETAIL_CTCTEXTUREDECAL_PEEKENGINEDECALS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_5/edits.patch	rebuild/include/engine/NGraphicAppearance_CMeshInfo.h	patch	YES	FABLE_RETAIL_CMESHINFO_CTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_6/edits.patch	rebuild/include/engine/CMapInfo.h	patch	YES	FABLE_RETAIL_CMAPINFO_ASSIGN_BODY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_7/edits.patch	rebuild/include/engine/CConsoleCommandBase.h	patch	YES	FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_7/edits.patch	rebuild/include/engine/NCameraModes_CPhysicsForceModelBase.h	patch	YES	FABLE_RETAIL_CPHYSICSFORCEMODELBASE_POTENTIAL_OUT_OF_CLASS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_9/edits.patch	rebuild/include/engine/CTCInventoryAbilities.h	patch	YES	FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABLEDEFS_DECL FABLE_RETAIL_CTCINVENTORYABILITIES_DEFVECTOR_COPIES FABLE_RETAIL_CTCINVENTORYABILITIES_SETALLAVAILABLE_DECL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLERNAMES_9/edits.patch	rebuild/include/engine/CTCInventoryTrade_ComponentMapFinds.h	patch	YES	FABLE_ENGINE_CTCINVENTORYTRADE_COMPONENTMAPFINDS_H FABLE_RETAIL_COMPONENTMAPFINDS_SUBTITLES	new header
+agents/B/state/HANDOVER_2026-12-23/B_CALLTARGETS_2/edits.patch	rebuild/include/engine/CCombatManager.h	patch	YES	FABLE_RETAIL_CCOMBATMANAGER_ISATTACKED	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLTARGETS_2/edits.patch	rebuild/include/engine/CTCRegionFollower.h	patch	YES	FABLE_RETAIL_CTCREGIONFOLLOWER_FOLLOWERLIST	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CALLTARGETS_2/edits.patch	rebuild/include/libpk/IAudioStream.h	patch	YES	FABLE_RETAIL_LIBPK_AUDIOSTREAM_DTOR_DECLS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CHUNKEDFILE_1/edits.patch	rebuild/include/engine/C3DMeshFilePartitionChunk.h	patch	YES	FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CHUNKEDFILE_1/edits.patch	rebuild/include/engine/CChunkedFileSuperChunk.h	patch	YES	FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_REMOVEALLSUBCHUNKS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_CUTSCENECOPY_1/edits.patch	rebuild/include/stlport/fable_map.h	patch	YES	FABLE_RETAIL_CUTSCENE_STRING_INSERT_UNIQUE_DECL_ONLY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_FILLN_1/edits.patch	rebuild/include/engine/CFireHeartPatternDef.h	patch	YES	FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_COPY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_FILLN_1/edits.patch	rebuild/include/engine/CQ_AmbushTradersScript.h	patch	YES	FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_FILLN_1/edits.patch	rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h	patch	YES	FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_COPY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/CAFile.h	patch	YES	FABLE_RETAIL_CAFILE_DEFAULT_CTOR_FORCEINLINE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/CDefPointer.h	patch	YES	FABLE_RETAIL_CDEFPOINTER_CEXPLOSIONDEF_RELEASE_SIZE_BODY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/CTCExplodingObject.h	patch	YES	FABLE_RETAIL_CTCEXPLODINGOBJECT_ONDIE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/CVertexShaderInput.h	patch	YES	FABLE_RETAIL_CVERTEXSHADERINPUT_PEEKSTREAM	in tree
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/CVertexStreamConverter.h	patch	YES	FABLE_ENGINE_CVERTEXSTREAMCONVERTER_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/N3DPrimitive_CVertexShaderInputAnimated.h	patch	YES	FABLE_ENGINE_N3DPRIMITIVE_CVERTEXSHADERINPUTANIMATED_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/N3DPrimitive_CVertexShaderInputStatic.h	patch	YES	FABLE_ENGINE_N3DPRIMITIVE_CVERTEXSHADERINPUTSTATIC_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_1/edits.patch	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	patch	YES	FABLE_ENGINE_NPARTICLEENGINE_CPARTICLEEMITTERINFO_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES_2/edits.patch	rebuild/include/engine/C3DAnimationInfo.h	patch	YES	FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT	in tree
+agents/B/state/HANDOVER_2026-12-23/B_IPTR_1/edits.patch	rebuild/include/engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOPLAYERWITHWEAPON_UPDATE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_IPTR_1/edits.patch	rebuild/include/engine/CArenaCreatureDef.h	patch	YES	FABLE_RETAIL_CARENACREATUREDEF_ASSIGN_DECL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_IPTR_1/edits.patch	rebuild/include/engine/CFrameRateSmoother.h	patch	YES	FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_IPTR_1/edits.patch	rebuild/include/engine/CNetworkClient.h	patch	YES	FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER	in tree
+agents/B/state/HANDOVER_2026-12-23/B_IPTR_1/edits.patch	rebuild/include/engine/CNetworkServer.h	patch	YES	FABLE_ENGINE_CNETWORKSERVER_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_IPTR_1/edits.patch	rebuild/include/engine/COpinionDeedReactionDef.h	patch	YES	FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_LAST_1/edits.patch	rebuild/include/engine/CCharString_TextEqualsExpanded.h	patch	YES	FABLE_ENGINE_CCHARSTRING_TEXTEQUALSEXPANDED_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_LEFTOVER_1/edits.patch	rebuild/include/engine/CIDrawEnvironment.h	patch	YES	FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_ASSIGN	in tree
+agents/B/state/HANDOVER_2026-12-23/B_LEFTOVER_1/edits.patch	rebuild/include/engine/CMeshBankManager.h	patch	YES	FABLE_RETAIL_CMESHBANKMANAGER_BANKINFO_SIZEOF	in tree
+agents/B/state/HANDOVER_2026-12-23/B_LEFTOVER_1/edits.patch	rebuild/include/engine/CTCInventoryQuests.h	patch	YES		in tree
+agents/B/state/HANDOVER_2026-12-23/B_LEFTOVER_1/edits.patch	rebuild/include/engine/CWorld.h	patch	YES		in tree
+agents/B/state/HANDOVER_2026-12-23/B_LEFTOVER_2/edits.patch	rebuild/include/engine/CRegion.h	patch	YES	FABLE_RETAIL_CREGION_TRANSFERGAMESTATE_DECL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_LEFTOVER_2/edits.patch	rebuild/include/engine/CTCHeroOnlineScoreboard.h	patch	YES	FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLAN_EQ_NAMED_REFERENCES	in tree
+agents/B/state/HANDOVER_2026-12-23/B_LHNET_2/edits.patch	rebuild/include/engine/LSocket.h	patch	YES	FABLE_RETAIL_LSOCKET_OPEN	in tree
+agents/B/state/HANDOVER_2026-12-23/B_LIBPK_1/edits.patch	rebuild/include/libpk/CAllocateVisitor.h	patch	YES		in tree
+agents/B/state/HANDOVER_2026-12-23/B_LIBPK_1/edits.patch	rebuild/include/libpk/CSoundEmitter.h	patch	YES	FABLE_LIBPK_CSOUNDEMITTER_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_LIBPK_1/edits.patch	rebuild/include/libpk/PKCWideString.h	patch	YES	FABLE_LIBPK_PKCWIDESTRING_H	new header
+agents/B/state/HANDOVER_2026-12-23/B_MORPHSORT_1/edits.patch	rebuild/include/engine/CTCHeroMorph.h	patch	YES	FABLE_RETAIL_CTEXTUREMORPHS_ADD FABLE_RETAIL_CTEXTUREMORPHS_TRANSFERBINARYIN	in tree
+agents/B/state/HANDOVER_2026-12-23/B_OWN_4/edits.patch	rebuild/include/engine/CGraphicFrame.h	patch	YES	FABLE_RETAIL_CGRAPHICFRAME_DTOR_NULL_STORE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_PRIMHOMES_1/edits.patch	rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	patch	YES	FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_PRIMHOMES_1/edits.patch	rebuild/include/engine/CEnginePrimitiveRenderer.h	patch	YES	FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATEDSTATICMESH	in tree
+agents/B/state/HANDOVER_2026-12-23/B_PRIMHOMES_1/edits.patch	rebuild/include/engine/CLocalDetailPrimitiveMeshZSpriteBatch.h	patch	YES	FABLE_RETAIL_CLOCALDETAILOBJECTCOLLECTIONTYPE_NORMAL_AND_WIND	in tree
+agents/B/state/HANDOVER_2026-12-23/B_PRIMHOMES_1/edits.patch	rebuild/include/engine/CLocalDetailPrimitiveRepeatedMesh.h	patch	YES	FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC	in tree
+agents/B/state/HANDOVER_2026-12-23/B_PROFILES_1/edits.patch	rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	patch	YES	FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME_DECL	in tree
+agents/B/state/HANDOVER_2026-12-23/B_QUADRICS_2/edits.patch	rebuild/include/engine/COptimisedPrimitive.h	patch	YES	FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_REMAININGVERTICES FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS	in tree
+agents/B/state/HANDOVER_2026-12-23/B_RESIZE_1/edits.patch	rebuild/include/engine/C3DGroup2.h	patch	YES	FABLE_RETAIL_C3DGROUP2_RESIZE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_RESIZE_1/edits.patch	rebuild/include/engine/CAppearanceModifierGraphics.h	patch	YES	FABLE_RETAIL_APPEARANCE_MODIFIER_TRANSFERBINARYIN	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SCRIPTMAP_1/edits.patch	rebuild/include/engine/CEntityScriptBindingBase.h	patch	YES	FABLE_RETAIL_CENTITYSCRIPTBINDINGBASE_PUBLIC_CREATE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SCRIPT_SLOTS_1/edits.patch	rebuild/include/engine/CPersonalScript_GlobalThingsScript.h	patch	YES	FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SCRIPT_SLOTS_1/edits.patch	rebuild/include/engine/CQ_MinionCampScript.h	patch	YES		in tree
+agents/B/state/HANDOVER_2026-12-23/B_SCRIPT_SLOTS_1/edits.patch	rebuild/include/engine/CTCInventoryExperience.h	patch	YES	FABLE_RETAIL_CTCINVENTORYEXPERIENCE_ONITEMSELECTED	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SCRIPT_SLOTS_1/edits.patch	rebuild/include/engine/CTCInventoryMap.h	patch	YES	FABLE_RETAIL_CTCINVENTORYMAP_ONITEMSELECTED	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SCRIPT_SLOTS_1/edits.patch	rebuild/include/engine/CV_ArcheryCompetitionScript.h	patch	YES	FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_REGISTERMAIN	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SHAPES_1/edits.patch	rebuild/include/engine/CTCShapeManager.h	patch	YES	FABLE_RETAIL_CTCSHAPEMANAGER_CTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_SHAPES_1/edits.patch	rebuild/include/engine/NShape_STLHelpers.h	patch	YES	FABLE_RETAIL_NSHAPE_COPY_PICKANY	in tree
+agents/B/state/HANDOVER_2026-12-23/B_STLHOMES_1/edits.patch	rebuild/include/engine/CIntelligentPointer.h	patch	YES	FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_DTOR_FORCEINLINE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_STLHOMES_1/edits.patch	rebuild/include/engine/CTCTargetingPlayer.h	patch	YES	FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET	in tree
+agents/B/state/HANDOVER_2026-12-23/B_STRONG_35/edits.patch	rebuild/include/engine/CMessageEventFilters.h	patch	YES	FABLE_RETAIL_CMESSAGEEVENTFILTERS_TARGETTED_UID_CTOR	in tree
+agents/B/state/HANDOVER_2026-12-23/B_TARGETING_1/edits.patch	rebuild/include/engine/CTCTargetingPlayer.h	patch	YES	FABLE_RETAIL_CTCTARGETINGPLAYER_ONINITIALACTIVATE	in tree
+agents/B/state/HANDOVER_2026-12-23/B_TARGETING_1/edits.patch	rebuild/include/engine/NPlayerTargeting.h	patch	YES		in tree
+agents/B/state/HANDOVER_2026-12-23/B_TARGETING_1/edits.patch	rebuild/include/engine/THitLocationIntersectionElement.h	patch	YES	FABLE_ENGINE_THITLOCATIONINTERSECTIONELEMENT_H	new header
+agents/B/state/HANDOVER_2026-12-23/plans/B4_HEADER_PATCHES/hdr_O2_WIDE.patch	rebuild/include/engine/CSoundManagerLH.h	patch	YES	FABLE_RETAIL_CSOUNDMANAGERLH_WIDE_NAMES	in tree
+agents/B/state/HANDOVER_2026-12-23/plans/B4_HEADER_PATCHES/hdr_O2_WIDE.patch	rebuild/include/engine/LHA_CMusicSystem.h	patch	YES	FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS	in tree
+agents/B/state/HANDOVER_2026-12-23/plans/B4_HEADER_PATCHES/k74_CMapInfo.patch	rebuild/include/engine/CMapInfo.h	patch	YES	FABLE_RETAIL_CMAPINFO_ASSIGN_BODY	in tree
+agents/B/state/HANDOVER_2026-12-23/plans/B4_HEADER_PATCHES/kx_CCodeSectionManager_after_SHARED_1.patch	rebuild/include/engine/CCodeSectionManager.h	patch	YES	FABLE_RETAIL_CCODESECTIONMANAGER_CSECTIONDESC_PUBLIC	in tree
+agents/B/state/HANDOVER_2026-12-23/plans/DRAFT_00471f60/edits.patch	rebuild/include/engine/CQ_AmbushTradersScript.h	patch	YES	FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR	in tree
+agents/C/plans/C1/patches/HEADERS.patch	rebuild/include/engine/CQ_OakValeBanditRaidScript.h	patch	YES	FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_CTORS	in tree
+agents/C/plans/C1/patches/HEADERS.patch	rebuild/include/engine/CQ_TraderConflictEvilScript.h	patch	YES	FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_CTORS	in tree
+agents/C/plans/C1/patches/HEADERS.patch	rebuild/include/engine/CV_MazeResearchScript.h	patch	YES	FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CTORS	in tree
+agents/C/plans/C2/patches/P10.patch	rebuild/include/engine/CQ_BanditCampBossBattleScript.h	patch	YES		in tree
+agents/C/plans/C3/blocks/CEnginePrimitiveManager2DParticleGroup.patch	rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h	patch	NO		in tree
+agents/C/plans/C3/blocks/CEngineSubPrimitiveBoundingBox.patch	rebuild/include/engine/CEngineSubPrimitiveBoundingBox.h	patch	YES		in tree
+agents/C/plans/C3/blocks/CJoystickDX.patch	rebuild/include/engine/CJoystickDX.h	patch	YES		in tree
+agents/C/plans/C3/blocks/CPixelShader.patch	rebuild/include/engine/CPixelShader.h	patch	NO		in tree
+agents/C/plans/C3/blocks/CSystemManager.patch	rebuild/include/engine/CSystemManager.h	patch	YES		in tree
+agents/C/plans/C3/blocks/CTCScriptedControl.patch	rebuild/include/engine/CTCScriptedControl.h	patch	YES		in tree
+agents/C/plans/C3/blocks/CVertexShader.patch	rebuild/include/engine/CVertexShader.h	patch	NO		in tree
+agents/C/plans/C3/blocks/NTCScriptedControl_CActionDropGenericBox.patch	rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h	patch	YES		in tree
+agents/C/plans/C3/blocks/NTCScriptedControl_CActionTurnToFacePosition.patch	rebuild/include/engine/NTCScriptedControl_CActionTurnToFacePosition.h	patch	YES		in tree
+agents/C/plans/C4/blocks/CEngineCamera.h	rebuild/include/engine/CEngineCamera.h	block	block	FABLE_RETAIL_CENGINECAMERA_DESC	in tree
+agents/C/plans/C4/blocks/CEngineInternalPrimitiveBase.h	rebuild/include/engine/CEngineInternalPrimitiveBase.h	block	block	FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS	in tree
+agents/C/plans/C4/blocks/CEngineLandscapeMemoryManager.h	rebuild/include/engine/CEngineLandscapeMemoryManager.h	block	block	FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCVIRTUAL FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_FREE FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE	in tree
+agents/C/plans/C4/blocks/CEnginePrimitiveOcclusionManager.h	rebuild/include/engine/CEnginePrimitiveOcclusionManager.h	block	block	FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE	in tree
+agents/C/plans/C4/blocks/CEnginePrimitiveTypeInfo.h	rebuild/include/engine/CEnginePrimitiveTypeInfo.h	block	block	FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER	in tree
+agents/C/plans/C4/blocks/CEngineResourceManager.h	rebuild/include/engine/CEngineResourceManager.h	block	block		in tree
+agents/C/plans/C4/blocks/CEngineScreenEffectColourFilter.h	rebuild/include/engine/CEngineScreenEffectColourFilter.h	block	block	FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS	in tree
+agents/C/plans/C4/blocks/CEngineScreenEffectDisplacementRenderer.h	rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h	block	block	FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_BEGINDISPLACEMENTRENDERING FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_ISACTIVE	in tree
+agents/C/plans/C4/blocks/CEngineScreenEffectGlowRenderer.h	rebuild/include/engine/CEngineScreenEffectGlowRenderer.h	block	block	FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE	in tree
+agents/C/plans/C4/blocks/CEngineWeatherRenderer.h	rebuild/include/engine/CEngineWeatherRenderer.h	block	block	FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAINBOX FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOWBOX	in tree
+agents/C/plans/C4/blocks/CLocalDetailCacheMap.h	rebuild/include/engine/CLocalDetailCacheMap.h	block	block	FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER	in tree
+agents/C/plans/C4/patches/HEADER_CEngineCamera.patch	rebuild/include/engine/CEngineCamera.h	patch	YES	FABLE_RETAIL_CENGINECAMERA_DESC	in tree
+agents/C/plans/C4/patches/HEADER_CEngineInternalPrimitiveBase.patch	rebuild/include/engine/CEngineInternalPrimitiveBase.h	patch	YES	FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS	in tree
+agents/C/plans/C4/patches/HEADER_CEngineLandscapeMemoryManager.patch	rebuild/include/engine/CEngineLandscapeMemoryManager.h	patch	YES	FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_ALLOCVIRTUAL FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_FREE FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE	in tree
+agents/C/plans/C4/patches/HEADER_CEnginePrimitiveOcclusionManager.patch	rebuild/include/engine/CEnginePrimitiveOcclusionManager.h	patch	NO	FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE	in tree
+agents/C/plans/C4/patches/HEADER_CEnginePrimitiveTypeInfo.patch	rebuild/include/engine/CEnginePrimitiveTypeInfo.h	patch	YES	FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_REGISTERPRIMITIVEMANAGER	in tree
+agents/C/plans/C4/patches/HEADER_CEngineResourceManager.patch	rebuild/include/engine/CEngineResourceManager.h	patch	YES		in tree
+agents/C/plans/C4/patches/HEADER_CEngineScreenEffectColourFilter.patch	rebuild/include/engine/CEngineScreenEffectColourFilter.h	patch	YES	FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_UPDATEUVS	in tree
+agents/C/plans/C4/patches/HEADER_CEngineScreenEffectDisplacementRenderer.patch	rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h	patch	NO	FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_BEGINDISPLACEMENTRENDERING FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_ISACTIVE	in tree
+agents/C/plans/C4/patches/HEADER_CEngineScreenEffectGlowRenderer.patch	rebuild/include/engine/CEngineScreenEffectGlowRenderer.h	patch	NO	FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_FINISHWITHDYNAMICTEXTURES FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SETVALUESFROMENVIRONMENTTHEME FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_SHOWGLOWTEXTURE	in tree
+agents/C/plans/C4/patches/HEADER_CEngineWeatherRenderer.patch	rebuild/include/engine/CEngineWeatherRenderer.h	patch	YES	FABLE_RETAIL_CENGINEWEATHERRENDERER_GETSETTINGS FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERRAINBOX FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERSNOWBOX	in tree
+agents/C/plans/C4/patches/HEADER_CLocalDetailCacheMap.patch	rebuild/include/engine/CLocalDetailCacheMap.h	patch	YES	FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDER	in tree
+agents/C/plans/C5/blocks/C3DMeshStats.diff	rebuild/include/engine/C3DMeshStats.h	patch	YES	FABLE_RETAIL_VT_C3DMESHSTATS	in tree
+agents/C/plans/C5/blocks/CANavQuadTreeNode.diff	rebuild/include/engine/CANavQuadTreeNode.h	patch	YES	FABLE_RETAIL_VT_CANAVQUADTREENODE	in tree
+agents/C/plans/C5/blocks/CContainmentVolume.diff	rebuild/include/engine/CContainmentVolume.h	patch	YES	FABLE_RETAIL_VT_CCONTAINMENTVOLUME	in tree
+agents/C/plans/C5/blocks/CDefinitionManager.diff	rebuild/include/engine/CDefinitionManager.h	patch	YES	FABLE_RETAIL_VT_CDEFINITIONMANAGER	in tree
+agents/C/plans/C5/blocks/CEngineEnvironment.diff	rebuild/include/engine/CEngineEnvironment.h	patch	YES	FABLE_RETAIL_VT_CENGINEENVIRONMENT	in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitive2DAnimatedMesh.diff	rebuild/include/engine/CEngineInternalPrimitive2DAnimatedMesh.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitive2DMorphedAnimatedMesh.diff	rebuild/include/engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitive2DParticleGroup.diff	rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitive2DStaticMesh.diff	rebuild/include/engine/CEngineInternalPrimitive2DStaticMesh.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitive2DText.diff	rebuild/include/engine/_quarantine/CEngineInternalPrimitive2DText.h	patch	YES	FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DTEXT FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT	in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitive2DViewport.diff	rebuild/include/engine/CEngineInternalPrimitive2DViewport.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveAnimatedMesh.diff	rebuild/include/engine/CEngineInternalPrimitiveAnimatedMesh.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveAnimatedMeshFromFile.diff	rebuild/include/engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveGroup.diff	rebuild/include/engine/CEngineInternalPrimitiveGroup.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveMeshBase.diff	rebuild/include/engine/CEngineInternalPrimitiveMeshBase.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveMorphedAnimatedMesh.diff	rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveMorphedStaticMesh.diff	rebuild/include/engine/CEngineInternalPrimitiveMorphedStaticMesh.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveOcclusionBase.diff	rebuild/include/engine/CEngineInternalPrimitiveOcclusionBase.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveOcclusionGroup.diff	rebuild/include/engine/CEngineInternalPrimitiveOcclusionGroup.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleDecal.diff	rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleGroup.diff	rebuild/include/engine/CEngineInternalPrimitiveParticleGroup.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleLineGroup.diff	rebuild/include/engine/_quarantine/CEngineInternalPrimitiveParticleLineGroup.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleMeshGroup.diff	rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleSprite.diff	rebuild/include/engine/CEngineInternalPrimitiveParticleSprite.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleSpriteGroup.diff	rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteGroup.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveParticleSpriteTrailGroup.diff	rebuild/include/engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveRepeatedZSprite.diff	rebuild/include/engine/CEngineInternalPrimitiveRepeatedZSprite.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveStaticMesh.diff	rebuild/include/engine/CEngineInternalPrimitiveStaticMesh.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveStaticMeshFromFile.diff	rebuild/include/engine/CEngineInternalPrimitiveStaticMeshFromFile.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineInternalPrimitiveText.diff	rebuild/include/engine/CEngineInternalPrimitiveText.h	patch	YES	FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVETEXT	in tree
+agents/C/plans/C5/blocks/CEngineLandscapePatch.diff	rebuild/include/engine/_quarantine/CEngineLandscapePatch.h	patch	YES	FABLE_RETAIL_VT_CENGINELANDSCAPEPATCH	in tree
+agents/C/plans/C5/blocks/CEngineLightingManager.diff	rebuild/include/engine/CEngineLightingManager.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineLocalDetailGenerator.diff	rebuild/include/engine/CEngineLocalDetailGenerator.h	patch	YES	FABLE_RETAIL_VT_CENGINELOCALDETAILGENERATOR	in tree
+agents/C/plans/C5/blocks/CEngineOcclusionManager.diff	rebuild/include/engine/CEngineOcclusionManager.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveAttachmentManager.diff	rebuild/include/engine/CEnginePrimitiveAttachmentManager.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManager2DSprites.diff	rebuild/include/engine/CEnginePrimitiveManager2DSprites.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES	in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerFlareSprites.diff	rebuild/include/engine/CEnginePrimitiveManagerFlareSprites.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerParticleDecalGroup.diff	rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP	in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerParticleGroup.diff	rebuild/include/engine/CEnginePrimitiveManagerParticleGroup.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerParticleLineGroup.diff	rebuild/include/engine/CEnginePrimitiveManagerParticleLineGroup.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLELINEGROUP	in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerParticleMeshGroup.diff	rebuild/include/engine/CEnginePrimitiveManagerParticleMeshGroup.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP	in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerParticleSpriteTrailGroup.diff	rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerRepeatedZSprites.diff	rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerSprites.diff	rebuild/include/engine/CEnginePrimitiveManagerSprites.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveManagerText.diff	rebuild/include/engine/CEnginePrimitiveManagerText.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERTEXT	in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveOcclusionGroupManager.diff	rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER	in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveOcclusionManager.diff	rebuild/include/engine/CEnginePrimitiveOcclusionManager.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEnginePrimitiveRenderer2D.diff	rebuild/include/engine/CEnginePrimitiveRenderer2D.h	patch	YES	FABLE_RETAIL_VT_CENGINEPRIMITIVERENDERER2D	in tree
+agents/C/plans/C5/blocks/CEngineResourceManager.diff	rebuild/include/engine/CEngineResourceManager.h	patch	NO		in tree
+agents/C/plans/C5/blocks/CEngineSceneEnumeratorResetVisibilityRatio.diff	rebuild/include/engine/CEngineSceneEnumeratorResetVisibilityRatio.h	patch	YES	FABLE_RETAIL_VT_CENGINESCENEENUMERATOR FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO	in tree
+agents/C/plans/C5/blocks/CEngineScreenEffectColourFilter.diff	rebuild/include/engine/CEngineScreenEffectColourFilter.h	patch	YES	FABLE_RETAIL_VT_CENGINESCREENEFFECTCOLOURFILTER	in tree
+agents/C/plans/C5/blocks/CEngineScreenEffectDisplacementRenderer.diff	rebuild/include/engine/CEngineScreenEffectDisplacementRenderer.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineScreenEffectGlowRenderer.diff	rebuild/include/engine/CEngineScreenEffectGlowRenderer.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineScreenEffectRadialBlurRenderer.diff	rebuild/include/engine/CEngineScreenEffectRadialBlurRenderer.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineSimulationManager.diff	rebuild/include/engine/CEngineSimulationManager.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineSkyRenderer.diff	rebuild/include/engine/CEngineSkyRenderer.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineSurfaceCompositionManager.diff	rebuild/include/engine/CEngineSurfaceCompositionManager.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CEngineWeatherRenderer.diff	rebuild/include/engine/CEngineWeatherRenderer.h	patch	YES	FABLE_RETAIL_VT_CENGINEWEATHERRENDERER	in tree
+agents/C/plans/C5/blocks/CEngineWorldMap.diff	rebuild/include/engine/CEngineWorldMap.h	patch	YES	FABLE_RETAIL_VT_CENGINEWORLDMAP	in tree
+agents/C/plans/C5/blocks/CFontDataBank.diff	rebuild/include/engine/CFontDataBank.h	patch	YES	FABLE_RETAIL_VT_CFONTDATABANK	in tree
+agents/C/plans/C5/blocks/CGenericVar.diff	rebuild/include/engine/CGenericVar.h	patch	YES	FABLE_RETAIL_VT_CGENERICVAR	in tree
+agents/C/plans/C5/blocks/CInitBaseClass.diff	rebuild/include/engine/CInitBaseClass.h	patch	YES	FABLE_RETAIL_VT_CINITBASECLASS	in tree
+agents/C/plans/C5/blocks/CJoystick.diff	rebuild/include/engine/CJoystick.h	patch	YES	FABLE_RETAIL_VT_CJOYSTICK	in tree
+agents/C/plans/C5/blocks/CJoystickDX.diff	rebuild/include/engine/CJoystickDX.h	patch	YES	FABLE_RETAIL_VT_CJOYSTICK FABLE_RETAIL_VT_CJOYSTICKDX	in tree
+agents/C/plans/C5/blocks/CKeyboard.diff	rebuild/include/engine/CKeyboard.h	patch	YES	FABLE_RETAIL_VT_CKEYBOARD	in tree
+agents/C/plans/C5/blocks/CKeyboardDX.diff	rebuild/include/engine/_quarantine/CKeyboardDX.h	patch	YES	FABLE_RETAIL_VT_CKEYBOARD FABLE_RETAIL_VT_CKEYBOARDDX	in tree
+agents/C/plans/C5/blocks/CLandscapeBackgroundSubNodeBase.diff	rebuild/include/engine/CLandscapeBackgroundSubNodeBase.h	patch	YES	FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE	in tree
+agents/C/plans/C5/blocks/CLandscapeBackgroundSubNodeSplitBranch.diff	rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h	patch	YES	FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH	in tree
+agents/C/plans/C5/blocks/CManagedTextureOwner.diff	rebuild/include/engine/CManagedTextureOwner.h	patch	YES	FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER	in tree
+agents/C/plans/C5/blocks/CMemoryAllocatorVariableSize.diff	rebuild/include/engine/CMemoryAllocatorVariableSize.h	patch	YES	FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE	in tree
+agents/C/plans/C5/blocks/CMeshBankStateBlock.diff	rebuild/include/engine/CMeshBankStateBlock.h	patch	YES	FABLE_RETAIL_VT_CMESHBANKSTATEBLOCK	in tree
+agents/C/plans/C5/blocks/CMeshDataBank.diff	rebuild/include/engine/CMeshDataBank.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CNavBlockedQuadTreeNode.diff	rebuild/include/engine/CNavBlockedQuadTreeNode.h	patch	YES	FABLE_RETAIL_VT_CANAVQUADTREENODE FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE	in tree
+agents/C/plans/C5/blocks/CNavNavigableLeafNode.diff	rebuild/include/engine/CNavNavigableLeafNode.h	patch	YES	FABLE_RETAIL_VT_CANAVQUADTREENODE FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE	in tree
+agents/C/plans/C5/blocks/CNavSwitchableLeafNode.diff	rebuild/include/engine/CNavSwitchableLeafNode.h	patch	YES	FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE	in tree
+agents/C/plans/C5/blocks/CNavigatorAStar.diff	rebuild/include/engine/CNavigatorAStar.h	patch	YES	FABLE_RETAIL_VT_CNAVIGATORASTAR	in tree
+agents/C/plans/C5/blocks/CNavigatorManager.diff	rebuild/include/engine/CNavigatorManager.h	patch	YES	FABLE_RETAIL_VT_CNAVIGATORMANAGER	in tree
+agents/C/plans/C5/blocks/CPixelShader.diff	rebuild/include/engine/CPixelShader.h	patch	IN		in tree
+agents/C/plans/C5/blocks/CShaderDataBank.diff	rebuild/include/engine/CShaderDataBank.h	patch	YES	FABLE_RETAIL_VT_CSHADERDATABANK	in tree
+agents/C/plans/C5/blocks/CSoundEmitterLH.diff	rebuild/include/engine/CSoundEmitterLH.h	patch	YES	FABLE_RETAIL_VT_CSOUNDEMITTERLH	in tree
+agents/C/plans/C5/blocks/CSoundManagerLH.diff	rebuild/include/engine/CSoundManagerLH.h	patch	NO	FABLE_RETAIL_VT_CSOUNDMANAGERLH	in tree
+agents/C/plans/C5/blocks/CStreamingFontDataBank.diff	rebuild/include/engine/CStreamingFontDataBank.h	patch	YES	FABLE_RETAIL_VT_CSTREAMINGFONTDATABANK	in tree
+agents/C/plans/C5/blocks/CSystemFont.diff	rebuild/include/engine/CSystemFont.h	patch	YES	FABLE_RETAIL_VT_CINITBASECLASS FABLE_RETAIL_VT_CSYSTEMFONT	in tree
+agents/C/plans/C5/blocks/CSystemManager.diff	rebuild/include/engine/CSystemManager.h	patch	YES	FABLE_RETAIL_VT_CINITBASECLASS FABLE_RETAIL_VT_CSYSTEMMANAGER	in tree
+agents/C/plans/C5/blocks/CVertexShader.diff	rebuild/include/engine/CVertexShader.h	patch	IN		in tree
+agents/C/plans/C5/blocks/NParticleEngine_CPSCEmitterGeneric.diff	rebuild/include/engine/CPSCEmitterGeneric.h	patch	NO	FABLE_RETAIL_VT_CPSCEMITTERGENERIC	in tree
+agents/C/plans/C5/blocks/NParticleEngine_CPSCLight.diff	rebuild/include/engine/CPSCLight.h	patch	YES	FABLE_RETAIL_VT_CPSCLIGHT	in tree
+agents/C/plans/C5/blocks/NParticleEngine_CPSCSingleSprite.diff	rebuild/include/engine/CPSCSingleSprite.h	patch	YES	FABLE_RETAIL_VT_CPSCSINGLESPRITE	in tree
+agents/C/plans/C5/blocks/NParticleEngine_CPSCUpdateNormal.diff	rebuild/include/engine/CPSCUpdateNormal.h	patch	NO	FABLE_RETAIL_VT_CPSCUPDATENORMAL	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/C3DAnimationInfo.h	patch	YES	FABLE_RETAIL_C3DANIMATIONINFO_HPORT_00A23F00	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/C3DAnimationSequenceData.h	patch	YES	FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_HPORT_00A4CD70	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/C3DMeshInfo.h	patch	YES	FABLE_RETAIL_C3DMESHINFO_HPORT_00A24A70	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CASuspendableProcess.h	patch	YES	FABLE_RETAIL_CASUSPENDABLEPROCESS_HPORT_00A4B200	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CClass.h	patch	YES	FABLE_RETAIL_CCLASS_HPORT_00A37160	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CCompressorZlib.h	patch	YES	FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3A7F0 FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3A8C0	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CCriticalSectionLock.h	patch	YES	FABLE_RETAIL_CCRITICALSECTIONLOCK_HPORT_00A62980	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CGameEventPackageSet.h	patch	YES	FABLE_RETAIL_CGAMEEVENTPACKAGESET_HPORT_009F1730	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CHandleBasedMemoryPool.h	patch	YES	FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_HPORT_00A026D0	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CJoystick.h	patch	YES	FABLE_RETAIL_CJOYSTICK_HPORT_009E4470	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CKeyboard.h	patch	YES	FABLE_RETAIL_CKEYBOARD_HPORT_00A66760	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CMatrix4x4.h	patch	YES	FABLE_RETAIL_CMATRIX4X4_HPORT_00A5CB00	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CMemoryAllocator.h	patch	YES	FABLE_RETAIL_CMEMORYALLOCATOR_HPORT_009F1F10	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CMemoryAllocatorBase.h	patch	YES	FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A65C60 FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66600 FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66750	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CMouse.h	patch	YES	FABLE_RETAIL_CMOUSE_HPORT_00A66B10	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CNavQuadTree.h	patch	YES	FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CNavigatorManager.h	patch	YES	FABLE_RETAIL_CNAVIGATORMANAGER_HPORT_00A14E80 FABLE_RETAIL_CNAVIGATORMANAGER_HPORT_00A14EB0	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CPixelFormat.h	patch	YES	FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3940 FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3970	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CRenderManagerCore.h	patch	YES	FABLE_RETAIL_CRENDERMANAGERCORE_HPORT_00A0A940 FABLE_RETAIL_CRENDERMANAGERCORE_HPORT_00A0B0A0	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CRenderStateManager.h	patch	YES	FABLE_RETAIL_CRENDERSTATEMANAGER_HPORT_00A05840	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CResource.h	patch	YES	FABLE_RETAIL_CRESOURCE_HPORT_009FBF20 FABLE_RETAIL_CRESOURCE_HPORT_009FBF70 FABLE_RETAIL_CRESOURCE_HPORT_009FC450 FABLE_RETAIL_CRESOURCE_HPORT_009FC4A0	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CResourceList.h	patch	YES	FABLE_RETAIL_CRESOURCELIST_HPORT_009FC160 FABLE_RETAIL_CRESOURCELIST_HPORT_009FC250 FABLE_RETAIL_CRESOURCELIST_HPORT_009FD0C0	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CSimpleMemoryPool.h	patch	YES	FABLE_RETAIL_CSIMPLEMEMORYPOOL_HPORT_00A5C790 FABLE_RETAIL_CSIMPLEMEMORYPOOL_HPORT_00A5C850	in tree
+agents/C/plans/C7/blocks/headers.patch	rebuild/include/engine/CTexture.h	patch	YES	FABLE_RETAIL_CTEXTURE_HPORT_009F9E60	in tree
+name_risk/research/RS1/patches/G00_headers.diff	rebuild/include/engine/CScriptGameResourceObjectScriptedThingBaseSlots.h	patch	YES		in tree
+name_risk/research/RS1/patches/G00_headers.diff	rebuild/include/engine/CScriptThingSlots.h	patch	YES		in tree
+name_risk/research/RS1/patches/G00_headers.diff	rebuild/include/engine/fable_slot_types.h	patch	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroupBase.h	rebuild/include/engine/CAIStateGroupBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_BanditSitRoundCampfire.h	rebuild/include/engine/CAIStateGroup_BanditSitRoundCampfire.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_CreatureIdleUnderground.h	rebuild/include/engine/CAIStateGroup_CreatureIdleUnderground.h	text	YES	FABLE_ENGINE_CAISTATEGROUP_CREATUREIDLEUNDERGROUND_H	new header
+name_risk/research/RS2/headers/CAIStateGroup_CreatureSeekEnemyUnderground.h	rebuild/include/engine/CAIStateGroup_CreatureSeekEnemyUnderground.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_GazeAtWork.h	rebuild/include/engine/CAIStateGroup_GazeAtWork.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_GoToPub.h	rebuild/include/engine/CAIStateGroup_GoToPub.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_HoverMovementBase.h	rebuild/include/engine/CAIStateGroup_HoverMovementBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_MinionFindPersonalSpace.h	rebuild/include/engine/CAIStateGroup_MinionFindPersonalSpace.h	text	YES		in tree
+name_risk/research/RS2/headers/CAIStateGroup_MinionPutOutFires.h	rebuild/include/engine/CAIStateGroup_MinionPutOutFires.h	text	YES		in tree
+name_risk/research/RS2/headers/CCombatActionBase.h	rebuild/include/engine/CCombatActionBase.h	text	YES	FABLE_RETAIL_CCOMBATACTIONBASE_COPYCTOR	in tree
+name_risk/research/RS2/headers/CCombatAction_GenericStrikeResponseBase.h	rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h	rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CCombatAction_Guildmaster_FollowersRelease.h	rebuild/include/engine/CCombatAction_Guildmaster_FollowersRelease.h	text	YES		in tree
+name_risk/research/RS2/headers/CCombatAction_StrikeResponseScorpionKing.h	rebuild/include/engine/CCombatAction_StrikeResponseScorpionKing.h	text	YES		in tree
+name_risk/research/RS2/headers/CCombatAction_WillForcePushInto.h	rebuild/include/engine/CCombatAction_WillForcePushInto.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_BanditKingGetHit.h	rebuild/include/engine/CCreatureAction_BanditKingGetHit.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_BanditKingLunge.h	rebuild/include/engine/CCreatureAction_BanditKingLunge.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_BriarRoseShotFarInto.h	rebuild/include/engine/CCreatureAction_BriarRoseShotFarInto.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_CastWillDrainLifeSpell.h	rebuild/include/engine/CCreatureAction_CastWillDrainLifeSpell.h	text	YES	FABLE_ENGINE_CCREATUREACTION_CASTWILLDRAINLIFESPELL_H	new header
+name_risk/research/RS2/headers/CCreatureAction_CombatBoast.h	rebuild/include/engine/CCreatureAction_CombatBoast.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_CombatIdle.h	rebuild/include/engine/CCreatureAction_CombatIdle.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_DragonBurninateInto.h	rebuild/include/engine/CCreatureAction_DragonBurninateInto.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_GenericAimProjectileWeapon.h	rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_GenericFireProjectileWeapon.h	rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_GenericStrafeLeft.h	rebuild/include/engine/CCreatureAction_GenericStrafeLeft.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_GenericStrafeRight.h	rebuild/include/engine/CCreatureAction_GenericStrafeRight.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_GetUpFromSitting.h	rebuild/include/engine/CCreatureAction_GetUpFromSitting.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_IceTrollIcicleAssaultInto.h	rebuild/include/engine/CCreatureAction_IceTrollIcicleAssaultInto.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_InterruptableFarAttack.h	rebuild/include/engine/CCreatureAction_InterruptableFarAttack.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_InterruptableMidAttack.h	rebuild/include/engine/CCreatureAction_InterruptableMidAttack.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_LeapBack.h	rebuild/include/engine/CCreatureAction_LeapBack.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_NymphGetHit.h	rebuild/include/engine/CCreatureAction_NymphGetHit.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_NymphGetHitDie.h	rebuild/include/engine/CCreatureAction_NymphGetHitDie.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_NymphTeleportLimboBase.h	rebuild/include/engine/CCreatureAction_NymphTeleportLimboBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_OnGenerate.h	rebuild/include/engine/CCreatureAction_OnGenerate.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ReleaseStrengthBerserk.h	rebuild/include/engine/CCreatureAction_ReleaseStrengthBerserk.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ReloadMissileWeapon.h	rebuild/include/engine/CCreatureAction_ReloadMissileWeapon.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_RiseUp.h	rebuild/include/engine/CCreatureAction_RiseUp.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScorpionChargeInto.h	rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScorpionKingDeath.h	rebuild/include/engine/CCreatureAction_ScorpionKingDeath.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScreamerAdvance.h	rebuild/include/engine/CCreatureAction_ScreamerAdvance.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScreamerBackOff.h	rebuild/include/engine/CCreatureAction_ScreamerBackOff.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScreamerDrainAttack.h	rebuild/include/engine/CCreatureAction_ScreamerDrainAttack.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScreamerDrainOutOf.h	rebuild/include/engine/CCreatureAction_ScreamerDrainOutOf.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ScreamerIdle.h	rebuild/include/engine/CCreatureAction_ScreamerIdle.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_StrafeBackward.h	rebuild/include/engine/CCreatureAction_StrafeBackward.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_StrafeForward.h	rebuild/include/engine/CCreatureAction_StrafeForward.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_SummonerDie.h	rebuild/include/engine/CCreatureAction_SummonerDie.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_SummonerFlameSlice.h	rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_SummonerStrike.h	rebuild/include/engine/CCreatureAction_SummonerStrike.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_Tankard.h	rebuild/include/engine/CCreatureAction_Tankard.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_ThrowShotObject.h	rebuild/include/engine/CCreatureAction_ThrowShotObject.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_UndeadRiseUp.h	rebuild/include/engine/CCreatureAction_UndeadRiseUp.h	text	YES		in tree
+name_risk/research/RS2/headers/CCreatureAction_UnsheatheWeapons.h	rebuild/include/engine/CCreatureAction_UnsheatheWeapons.h	text	YES		in tree
+name_risk/research/RS2/headers/CEngineLightingManager.h	rebuild/include/engine/CEngineLightingManager.h	text	IN		in tree
+name_risk/research/RS2/headers/CEnginePrimitiveRenderer.h	rebuild/include/engine/CEnginePrimitiveRenderer.h	text	YES		in tree
+name_risk/research/RS2/headers/CModeStandBase.h	rebuild/include/engine/CModeStandBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCActionUseBase.h	rebuild/include/engine/CTCActionUseBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCAnimationBase.h	rebuild/include/engine/CTCAnimationBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCAppearanceMorphBase.h	rebuild/include/engine/CTCAppearanceMorphBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCBerserk.h	rebuild/include/engine/CTCBerserk.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCBetting.h	rebuild/include/engine/CTCBetting.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCBulletTime.h	rebuild/include/engine/CTCBulletTime.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCCameraPointGeneralCase.h	rebuild/include/engine/CTCCameraPointGeneralCase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCCarriedActionUseBase.h	rebuild/include/engine/CTCCarriedActionUseBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCCarriedActionUseFishingRod.h	rebuild/include/engine/CTCCarriedActionUseFishingRod.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCCarriedActionUseGive.h	rebuild/include/engine/CTCCarriedActionUseGive.h	text	YES	FABLE_ENGINE_CTCCARRIEDACTIONUSEGIVE_H	new header
+name_risk/research/RS2/headers/CTCContainer.h	rebuild/include/engine/CTCContainer.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCContainerRewardHero.h	rebuild/include/engine/CTCContainerRewardHero.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCCreatureItemLevitationBase.h	rebuild/include/engine/CTCCreatureItemLevitationBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCDegradableBase.h	rebuild/include/engine/CTCDegradableBase.h	text	IN		in tree
+name_risk/research/RS2/headers/CTCDiceGame.h	rebuild/include/engine/CTCDiceGame.h	text	YES	FABLE_ENGINE_CTCDICEGAME_H	new header
+name_risk/research/RS2/headers/CTCDoor.h	rebuild/include/engine/CTCDoor.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCDriverBase.h	rebuild/include/engine/CTCDriverBase.h	text	YES	FABLE_RETAIL_CTCDRIVERBASE_VIRTUALS	in tree
+name_risk/research/RS2/headers/CTCGatherPointBase.h	rebuild/include/engine/CTCGatherPointBase.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCHitOnCollision.h	rebuild/include/engine/CTCHitOnCollision.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCMultiStrike.h	rebuild/include/engine/CTCMultiStrike.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCOpinionSource.h	rebuild/include/engine/CTCOpinionSource.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCPhysicsStandard.h	rebuild/include/engine/CTCPhysicsStandard.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCTrophy.h	rebuild/include/engine/CTCTrophy.h	text	YES		in tree
+name_risk/research/RS2/headers/CTCTurncoatSpell.h	rebuild/include/engine/CTCTurncoatSpell.h	text	YES		in tree
+name_risk/research/RS2/headers/CText.h	rebuild/include/engine/CText.h	text	YES		in tree
+name_risk/research/RS2/headers/NThingShot_CTCShotDefinitionBase.h	rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h	text	YES		in tree
+name_risk/research/RS2/headers/NThingShot_CTCShotDefinitionProjectilePredictive.h	rebuild/include/engine/NThingShot_CTCShotDefinitionProjectilePredictive.h	text	YES		in tree
+name_risk/research/RS2/headers/NThingShot_CTCShotDefinitionSpreadShotProjectile.h	rebuild/include/engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h	text	YES		in tree
+name_risk/research/RS2/headers/NThingShot_CTCShotDefinitionThrowPredictive.h	rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CComponentContainer.h	rebuild/include/engine/NUISystem_CComponentContainer.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CDraggableInto.h	rebuild/include/engine/NUISystem_CDraggableInto.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CDynamicList.h	rebuild/include/engine/NUISystem_CDynamicList.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CFrontEndButton.h	rebuild/include/engine/NUISystem_CFrontEndButton.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CFrontEndScreen.h	rebuild/include/engine/NUISystem_CFrontEndScreen.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CIconText.h	rebuild/include/engine/NUISystem_CIconText.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CKeyRedefiner.h	rebuild/include/engine/NUISystem_CKeyRedefiner.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CListArrow.h	rebuild/include/engine/NUISystem_CListArrow.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CMenuEntry.h	rebuild/include/engine/NUISystem_CMenuEntry.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CMouseCursor.h	rebuild/include/engine/NUISystem_CMouseCursor.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CParticleEffect.h	rebuild/include/engine/NUISystem_CParticleEffect.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CRedefinerList.h	rebuild/include/engine/NUISystem_CRedefinerList.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CScrollBar.h	rebuild/include/engine/NUISystem_CScrollBar.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CScrollBarOutside.h	rebuild/include/engine/NUISystem_CScrollBarOutside.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CScrollableList.h	rebuild/include/engine/NUISystem_CScrollableList.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CScrollingComponent.h	rebuild/include/engine/NUISystem_CScrollingComponent.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CSpellContainer.h	rebuild/include/engine/NUISystem_CSpellContainer.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CSprite.h	rebuild/include/engine/NUISystem_CSprite.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CSwappingStateComponent.h	rebuild/include/engine/NUISystem_CSwappingStateComponent.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CTable.h	rebuild/include/engine/NUISystem_CTable.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CTextContainer.h	rebuild/include/engine/NUISystem_CTextContainer.h	text	YES		in tree
+name_risk/research/RS2/headers/NUISystem_CZoomingComponent.h	rebuild/include/engine/NUISystem_CZoomingComponent.h	text	YES		in tree
+name_risk/research/RS3/diffs/1_HEADER.diff	rebuild/include/engine/CTCCreatureModeManager.h	patch	IN		in tree
+name_risk/research/RS3/diffs/F_CEventBase.diff	rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	patch	YES		in tree
+name_risk/research/RS3_chunkedfile/chunkedfile.diff	rebuild/include/engine/CChunkedFileSuperChunk.h	patch	YES	FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_REMOVEALLSUBCHUNKS	in tree
+name_risk/research/RS3_early/early.diff	rebuild/include/engine/CEnginePrimitiveRenderer.h	patch	YES	FABLE_RETAIL_CENGINEPRIMITIVERENDERER_VIRTUAL_MODEL	in tree
+name_risk/research/RS3_early/early.diff	rebuild/include/engine/CEngineSubPrimitiveRenderer.h	patch	YES		in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/C2DVector.h	patch	YES	FABLE_RETAIL_C2DVECTOR_GETLENGTH_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/C3DVector.h	patch	YES	FABLE_RETAIL_C3DVECTOR_NORMALISERETURNLENGTH_00C258D0_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroupBase.h	patch	YES	FABLE_RETAIL_CAISTATEGROUPBASE_DESTROYITEM_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_ApprenticeHero.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_GETDUMMY_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_BalverineCornered.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_BALVERINECORNERED_GETLANDPOS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_CreatureUseCoverBase.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_ISLOWCOVER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_Guildmaster.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_GETBETTERTELEPORTPOS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_GETNEXTCIRCLEPOINT_A_DECL FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_KILLBOSSHELPERS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_MeleeCombatNearby2.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY2_ISENEMYCREATUREINCOMBATPOSITION_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAIStateGroup_TavernServer.h	patch	YES	FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_ISSERVINGPOINTVALID_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAbilityTrackLevelDef.h	patch	YES	FABLE_RETAIL_CABILITYTRACKLEVELDEF_CABILITYTRACKLEVELDEF_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAnimFilterOf2Groups.h	patch	YES	FABLE_RETAIL_CANIMFILTEROF2GROUPS_CANIMFILTEROF2GROUPS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CAnimationSet.h	patch	YES	FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL FABLE_RETAIL_CANIMATIONSET_CANIMATIONSET_DECL FABLE_RETAIL_CANIMATIONSET_CTOR_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CBankFile.h	patch	YES	FABLE_RETAIL_CBANKFILE_SETBANKUPDATESTATUS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CBlendedEnvironmentTheme.h	patch	YES	FABLE_RETAIL_NENVIRONMENTINTERNAL_CBLENDEDENVIRONMENTTHEME_ASSIGN_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CBossDef.h	patch	YES	FABLE_RETAIL_CBOSSDEF_CBOSSDEF_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CCodaContext.h	patch	YES	FABLE_RETAIL_CCODAOBJECTLIST_ADD_DECL FABLE_RETAIL_CCODAOBJECTLIST_GETFREE_DECL FABLE_RETAIL_CCODAOBJECTLIST_REMOVEFREE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CCodaSource.h	patch	YES	FABLE_RETAIL_CCODASOURCE_SETBUFFER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CCombatAbilityBlockingData.h	patch	YES	FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_CTOR_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CCombatAbilityData.h	patch	YES	FABLE_RETAIL_CCOMBATABILITYDATA_ASSIGN_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CCreatureActionBase.h	patch	YES	FABLE_RETAIL_CCREATUREACTIONBASE_GETPERCENTAGECOMPLETE_DECL FABLE_RETAIL_CCREATUREACTIONBASE_INITIALISEACTIONPAUSE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CCreatureAction_DropWeapon.h	patch	YES	FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_DROPWEAPON_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CDefClassBase.h	patch	YES	FABLE_RETAIL_CDEFCLASSBASE_ASSIGN_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CDefinitionManager.h	patch	YES	FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_0044BA90_DECL FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_008AEE60_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CDisplayViewManager.h	patch	YES	FABLE_RETAIL_CDISPLAYVIEWMANAGER_CDISPLAYVIEWMANAGER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CEngine.h	patch	YES	FABLE_RETAIL_CENGINE_CHANGECAMERAANGLE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CEnvironment.h	patch	YES	FABLE_RETAIL_CENVIRONMENT_BUILDTHEMES_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h	patch	YES	FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_RADIALBLURSETCENTERWORLDPOS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CFadeInFadeOutBase.h	patch	YES	FABLE_RETAIL_CFADEINFADEOUTBASE_CTOR_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CFileFormatBrush.h	patch	YES	FABLE_RETAIL_CFILEFORMATBRUSH_CONVERTFROMOLD_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CFrameRateSmoother.h	patch	YES	FABLE_RETAIL_CFRAMERATESMOOTHER_GETSMOOTHEDTIME_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CGameCameraManager.h	patch	YES	FABLE_RETAIL_CGAMECAMERAMANAGER_GETNOCONTROLMOVEMENTTIME_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CGameJoystickManager.h	patch	YES	FABLE_RETAIL_CGAMEJOYSTICKMANAGER_SETMAINPLAYERJOYSTICKDEVICENUMBER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CGamePlayerInterface.h	patch	IN		in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CGameScriptThing.h	patch	YES	FABLE_RETAIL_CGAMESCRIPTTHING_DECREMENTSCRIPTCOUNTER_DECL FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CHeroAbilityStatPackage.h	patch	YES	FABLE_RETAIL_CHEROABILITYSTATPACKAGE_CHEROABILITYSTATPACKAGE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CHeroAbilityStatWeight.h	patch	YES	FABLE_RETAIL_CHEROABILITYSTATWEIGHT_CHEROABILITYSTATWEIGHT_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CInputProcessGameBase.h	patch	YES	FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISGAMEACTIONEVENTINQUEUE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CMainGameComponent.h	patch	YES	FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTSECONDSTOWF_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CNetworkClient.h	patch	YES	FABLE_RETAIL_CNETWORKCLIENT_UPDATE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/COpinionReactionManager.h	patch	YES	FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTACHOPINIONSOURCE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CParentDefClassBase.h	patch	YES	FABLE_RETAIL_CPARENTDEFCLASSBASE_ASSIGN_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CPlayer.h	patch	YES	FABLE_RETAIL_CPLAYER_GETFREECAMERA_DECL FABLE_RETAIL_CPLAYER_HASMODE_DECL FABLE_RETAIL_CPLAYER_INITCHARACTERAS_DECL FABLE_RETAIL_CPLAYER_INITPLAYERGUI_DECL FABLE_RETAIL_CPLAYER_SETCONTROLLEDCREATURE_DECL FABLE_RETAIL_CPLAYER_SETPLAYERCHARACTER_DECL FABLE_RETAIL_CPLAYER_UNINITCHARACTER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CPlayerGui.h	patch	IN		in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CPlayerManager.h	patch	YES	FABLE_RETAIL_CPLAYERMANAGER_DRAWGETENVIRONMENTINFO_DECL FABLE_RETAIL_CPLAYERMANAGER_GETMULTIPLAYERCOLOUR_DECL FABLE_RETAIL_CPLAYERMANAGER_REMOVEPLAYERCHARACTER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CQuestManager.h	patch	YES	FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_DECL FABLE_RETAIL_CQUESTMANAGER_GETACTIVEEXCLUSIVEQUESTNAME_DECL FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE_DECL FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CRandomAppearanceMorph.h	patch	YES	FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_CTOR_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CRegionMinimap.h	patch	YES	FABLE_RETAIL_CREGIONMINIMAP_INITIALISEREGIONMINIMAPSIZE_DECL FABLE_RETAIL_CREGIONMINIMAP_INITIALISETEXTURE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CSalOpenAL.h	patch	YES	FABLE_RETAIL_CSALOPENAL_LOADDLL_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CSalPlatform.h	patch	YES	FABLE_RETAIL_CSALCONTEXT_ALLOCATEHW2DVOICE_DECL FABLE_RETAIL_CSALCONTEXT_ALLOCATEHW3DVOICE_DECL FABLE_RETAIL_CSALCONTEXT_ALLOCATESW2DVOICE_DECL FABLE_RETAIL_CSALCONTEXT_RELEASEVOICE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CSalSw3DVoice.h	patch	YES	FABLE_RETAIL_CSALSW3DVOICE_CSALSW3DVOICE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CScriptConversation.h	patch	YES	FABLE_RETAIL_CSCRIPTCONVERSATION_CSCRIPTCONVERSATION_DECL FABLE_RETAIL_CSCRIPTCONVERSATION_ONCLEANUP_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CScriptConversationManager.h	patch	YES	FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ADDPERSONTOCONVERSATION_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h	patch	YES	FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_ASSIGN_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CScriptedMapBrush.h	patch	YES	FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETGAMEAREA_DECL FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CSimVoice.h	patch	YES	FABLE_RETAIL_CSIMVOICE_CSIMVOICE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h	patch	YES	FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ASSIGN_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CString.h	patch	YES	FABLE_RETAIL_CSTRING_CSTRING_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCAnimationComplex.h	patch	YES	FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCBerserk.h	patch	YES	FABLE_RETAIL_CTCBERSERK_GETSUPERRUMBLE_DECL FABLE_RETAIL_CTCBERSERK_INCREASEBERSERKDAMAGETOMEMULTIPLIER_DECL FABLE_RETAIL_CTCBERSERK_SETANIMATIONTIME_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCBulletTime.h	patch	YES	FABLE_RETAIL_CTCBULLETTIME_CANCELFORCUTSCENE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCBuyableHouse.h	patch	YES	FABLE_RETAIL_CTCBUYABLEHOUSE_HASMULTIPLEDRESSLEVELS_DECL FABLE_RETAIL_CTCBUYABLEHOUSE_ISHOUSEBEINGUSED_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCCarryable.h	patch	YES	FABLE_RETAIL_CTCCARRYABLE_GETPCARRIEDBYTHING_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCCarrying.h	patch	YES	FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGMELEEWEAPON_DECL FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGRANGEDWEAPON_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCCombat.h	patch	YES	FABLE_RETAIL_CTCCOMBAT_ADDTHINGTOALWAYSBLOCK_DECL FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL FABLE_RETAIL_CTCCOMBAT_REMOVETHINGTOALWAYSBLOCK_DECL FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCCoopSpirit.h	patch	YES	FABLE_RETAIL_CTCCOOPSPIRIT_ADDEXPERIENCE_DECL FABLE_RETAIL_CTCCOOPSPIRIT_APPLYMOVEMENTVECTOR_DECL FABLE_RETAIL_CTCCOOPSPIRIT_GETSCORE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCDParticleEmitter.h	patch	YES	FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCDPhysicalObstruction.h	patch	YES	FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCDoor.h	patch	YES	FABLE_RETAIL_CTCDOOR_CLOSE_DECL FABLE_RETAIL_CTCDOOR_ISCLOSED_DECL FABLE_RETAIL_CTCDOOR_OPEN_DECL FABLE_RETAIL_CTCDOOR_POSTVANDALISMCRIMEIFDESTROYED_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCHero.h	patch	YES	FABLE_RETAIL_CTCHERO_SETTELEPORTPARTICLE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCHeroExperience.h	patch	YES	FABLE_RETAIL_CTCHEROEXPERIENCE_GETEXPERIENCEPICKUPMULTIPLIER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCHeroOpinionDeedLog.h	patch	YES	FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_PLAYERPUTWEAPONAWAY_DECL FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_REMOVEDEEDSTILLSEARCHINGFORWITNESSES_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCHeroStats.h	patch	YES	FABLE_RETAIL_CTCHEROSTATS_ADDHOUSEPOSITION_DECL FABLE_RETAIL_CTCHEROSTATS_GETNUMBEROFAVAILABLEABILITIES_DECL FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCInventory.h	patch	YES	FABLE_RETAIL_CTCINVENTORY_ADDCONTEXTSENSITIVEPREFERREDITEM_DECL FABLE_RETAIL_CTCINVENTORY_REMOVECONTEXTSENSITIVEPREFERREDITEM_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCInventoryExperience.h	patch	IN		in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCInventoryItem.h	patch	IN		in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCMultiStrike.h	patch	YES	FABLE_RETAIL_CTCMULTISTRIKE_GETPERHITDAMAGEMULTIPLIER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCPerceiveThing.h	patch	YES	FABLE_RETAIL_CTCPERCEIVETHING_GETSOUNDRADIUS_DECL FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL FABLE_RETAIL_CTCPERCEIVETHING_SETASINDIRECTLYAWAREOFPERCEIVEDTHING_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCPhysicsBase.h	patch	YES	FABLE_RETAIL_CTCPHYSICSBASE_HASSPHERESPHERECOLLIDEDAT_DECL FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPECYLINDER_DECL FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPEMESH_DECL FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCQuestCard.h	patch	YES	FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE_DECL FABLE_RETAIL_CTCQUESTCARD_SETREGIONNAME_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCSpotLight.h	patch	YES	FABLE_RETAIL_CTCSPOTLIGHT_SETANGLE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCStockItem.h	patch	YES	FABLE_RETAIL_CTCSTOCKITEM_SETPRICE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCTargeted.h	patch	YES	FABLE_RETAIL_CTCTARGETED_RETURNTODEFAULTTARGETINGFLAGS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCTargetingPlayer.h	patch	YES	FABLE_RETAIL_CTCTARGETINGPLAYER_STATREGISTERCLASS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCTavernGameCardBase.h	patch	YES	FABLE_RETAIL_CTCTAVERNGAMECARDBASE_CTCTAVERNGAMECARDBASE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCTurncoat.h	patch	YES	FABLE_RETAIL_CTCTURNCOAT_SETTURNCOATORIGINATOR_DECL FABLE_RETAIL_CTCTURNCOAT_SETTURNCOATTIMELAST_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCVillage.h	patch	YES	FABLE_RETAIL_CTCVILLAGE_ISTHEREACRATEPUTDOWNTASK_DECL FABLE_RETAIL_CTCVILLAGE_SETCROPTASKASACCEPTEDBYTHING_DECL FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCWeapon.h	patch	YES	FABLE_RETAIL_CTCWEAPON_GETANIMATIONSPEEDVALUE_DECL FABLE_RETAIL_CTCWEAPON_GETSHEATHEANIM_DECL FABLE_RETAIL_CTCWEAPON_GETUNSHEATHEANIM_DECL FABLE_RETAIL_CTCWEAPON_GETWEAPONCLASS_DECL FABLE_RETAIL_CTCWEAPON_ISCAPABLEOFSTEALTHATTACKBY_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCWillLightning.h	patch	YES	FABLE_RETAIL_CTCWILLLIGHTNING_SETTARGETOVERRIDE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CTCWillResponse.h	patch	YES	FABLE_RETAIL_CTCWILLRESPONSE_SETTHINGISEPICSPELLABLE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CThingAICreature.h	patch	YES	FABLE_RETAIL_CTHINGAICREATURE_FORCEAIRESET_DECL FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL FABLE_RETAIL_CTHINGAICREATURE_GETHASINFORMATION_DECL FABLE_RETAIL_CTHINGAICREATURE_GETWANDERWITHINFORMATION_DECL FABLE_RETAIL_CTHINGAICREATURE_GETWAVEWITHINFORMATION_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CThingBaseDef.h	patch	IN		in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CThingBuilding.h	patch	YES	FABLE_RETAIL_CTHINGBUILDING_SETISAVAILABLEFORRESIDENCY_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CThingCreatureBase.h	patch	YES	FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR_DECL FABLE_RETAIL_CTHINGCREATUREBASE_GETCOMBATTYPEDEF_DECL FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMANIMFROMNAMEWITHFILTER_DECL FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX_DECL FABLE_RETAIL_CTHINGCREATUREBASE_ISTHINGINFOV_DECL FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CThingDeadCreature.h	patch	YES	FABLE_RETAIL_CTHINGDEADCREATURE_SETKILLER_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CThingPlayerCreature.h	patch	YES	FABLE_RETAIL_CTHINGPLAYERCREATURE_GETCURRENTRELATIVEMOVEMENTANGLEXY_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CUserProfileManager.h	patch	YES	FABLE_RETAIL_CUSERPROFILEMANAGER_CAPTUREBACKBUFFERFORUIBACKGROUNDIFNONEXISTANT_DECL FABLE_RETAIL_CUSERPROFILEMANAGER_GETDISPLAYMODES_DECL FABLE_RETAIL_CUSERPROFILEMANAGER_GETEFFECTSDETAIL_DECL FABLE_RETAIL_CUSERPROFILEMANAGER_GETREFRESHRATE_DECL FABLE_RETAIL_CUSERPROFILEMANAGER_GETRESOLUTION_DECL FABLE_RETAIL_CUSERPROFILEMANAGER_GETSAVESLOTFILENAME_DECL FABLE_RETAIL_CUSERPROFILEMANAGER_SETDEFAULTVALUESGAMEPLAY_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CVirtualKeyboard.h	patch	YES	FABLE_RETAIL_CVIRTUALKEYBOARD_CONFIRM_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/CWorld.h	patch	YES	FABLE_RETAIL_CWORLD_CLEARREGISTEREDQUESTS_DECL FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL FABLE_RETAIL_CWORLD_ISDISKSPACEFORSAVEGAME_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NAnimationEvents_CManager.h	patch	YES	FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_DECL FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_GETEVENTTIMEINSECONDS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NCameraModes_CTools.h	patch	YES	FABLE_RETAIL_NCAMERAMODES_CTOOLS_ISLINEOFSIGHT_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearance.h	patch	YES	FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCE_GETDUMMYOBJECT_DECL FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCE_GETNODUMMYOBJECTS_DECL FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCE_GETNOHELPERPOINTS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h	patch	YES	FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCEANIMATEDMESH_ALLOC_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h	patch	YES	FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCESTATICMESH_ALLOC_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h	patch	YES	FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONBASE_CTCSHOTDEFINITIONBASE_DECL2	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h	patch	YES	FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONTHROWPREDICTIVE_ALLOC_DECL FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONTHROW_ALLOC_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CAmbientSource.h	patch	YES	FABLE_RETAIL_CAMBIENTSOURCE_CREATECHANNELS_DECL FABLE_RETAIL_CAMBIENTSOURCE_CREATETRIGGERS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CAudioFormat.h	patch	YES	FABLE_RETAIL_CAUDIOFORMAT_BYTESTOSAMPLES_DECL FABLE_RETAIL_CAUDIOFORMAT_GETBYTESPERSECOND_DECL FABLE_RETAIL_CAUDIOFORMAT_GETLOOPEND_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CAudioParamBlock.h	patch	YES	FABLE_RETAIL_CAUDIOPARAMBLOCK_CAUDIOPARAMBLOCK_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CFader.h	patch	YES	FABLE_RETAIL_CRAMPEDPARAM_APPLYGAINTOFRAME_DECL FABLE_RETAIL_CRAMPEDPARAM_SETIMMEDIATE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CFloatPair.h	patch	YES	FABLE_RETAIL_CFLOATPAIR_CTOR_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CGridCursorOwners.h	patch	YES	FABLE_RETAIL_CREGIONMAP_GETCOUNT_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CItem.h	patch	NO	FABLE_RETAIL_CNAMEDITEM_CNAMEDITEM_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CItemList.h	patch	NO	FABLE_RETAIL_CITEMLIST_CITEMLIST_DECL2 FABLE_RETAIL_CVTABLE_012B1C40_CVTABLE_012B1C40_DECL2	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CPooledResource.h	patch	YES	FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CSoundEventManager.h	patch	YES	FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGNPENDINGITEMS_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CSoundPosition.h	patch	YES	FABLE_RETAIL_CSOUNDPOSITION_GETDISTANCE_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/CSoundSystemOwner.h	patch	YES	FABLE_RETAIL_CVTABLE_012B1B40_CVTABLE_012B1B40_DECL	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/PKCDefaultFileManager.h	patch	YES	FABLE_RETAIL_PKCDEFAULTFILEMANAGER_OPENFILE_DECL FABLE_RETAIL_PKCDEFAULTFILEMANAGER_PKCDEFAULTFILEMANAGER_DECL2	in tree
+name_risk/research/RS6/groups/H000/headers.patch	rebuild/include/libpk/PKCThread.h	patch	YES	FABLE_RETAIL_PKCSTREAMWORKERTHREAD_PKCSTREAMWORKERTHREAD_DECL FABLE_RETAIL_PKCTHREAD_JOIN_DECL FABLE_RETAIL_PKCWORKERTHREAD_PKCWORKERTHREAD_DECL	in tree

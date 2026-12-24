@@ -1,0 +1,337 @@
+row	heap	kind	entry	holder	new_name
+00f34c50	HAND	1	RS5/typed names:984	C	?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEXIABVCArenaRoundDef@@@Z
+00f35170	HAND	1	RS6/HU:4848	C	??0CDefClassBase@@AAE@XZ
+00f35450	HAND	1	RS5/typed names:985	C	?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXIABVCHeroSoulsRoundDef@@@Z
+00f35970	HAND	1	RS6/HU:4850	C	??0CDefClassBase@@AAE@XZ
+00f35b40	HAND	1	C2/for others	C	
+00f36c90	HAND	1	SCRIPT/name settled	C	??_7CDynamicObjectHeapBase@@6B@
+00f36f40	HAND	3	C1/for others	C	
+00f37030	HAND	3	C1/for others	C	
+00f372b0	HAND	3	C1/for others	C	
+00f37390	HAND	1	C7/USE_NAMES:94	C	?InitialiseAsDepthBuffer@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@_N@Z
+00f37520	HAND	1	RS5/calls by hand:1061	C	??1CGPUScratchBufferTextureManager@@UAE@XZ
+00f37570	HAND	1	-	C	??1CGPUScratchBufferTextureManager@@UAE@XZ
+00f38410	HAND	1	RS6/HT:4017	C	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+00f38930	HAND	1	SCRIPT/name settled	C	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A
+00f3afc0	HAND	1	RS6/HT:3798	C	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+00f3b640	HAND	4	RS6/RS6_NOT_IN_PLANS	C	??4?$CArray@G@@QAEAAV0@ABV0@@Z
+012126e0	HAND	4	B:B_ITEMTABLES_1/B	C	??1CItem@@UAE@XZ
+01212700	HAND	4	B:B_ITEMTABLES_1/B	C	??1CItem@@UAE@XZ
+012129d0	HAND	4	B:B_ITEMTABLES_1/B	C	??1CItem@@UAE@XZ
+012129d8	HAND	4	B:B_ITEMTABLES_1/B	C	??1CHashedItem@@UAE@XZ
+0121a6d0	HAND	1	RS5/calls by hand:1024	A	??1?$_List_base@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@XZ
+0121e070	HAND	1	SCRIPT/name settled	A	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A
+0121f1a0	HAND	1	SCRIPT/name settled	A	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+0121f1e0	HAND	1	SCRIPT/name settled	A	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+0121f430	HAND	1	SCRIPT/name settled	A	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A
+0121f780	HAND	1	SCRIPT/name settled	A	?JACK_FLASH_DURATION@?A0x5a95d369@@3JA
+0121f7a0	HAND	1	SCRIPT/name settled	A	?JACK_POWERUP_DURATION@?A0x63665487@@3JA
+0121f7c0	HAND	1	SCRIPT/name settled	A	?JACK_POWERUP_DURATION@?A0x63665487@@3JA
+01223d40	HAND	1	Bplan/O2_11B	C	?DebugReadOnlyDrives@CAFile@@0V?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@A
+01223ec0	HAND	1	SCRIPT/name settled	A	?NoStrings@CCharString@@1JA
+012240c0	HAND	1	RS5/variables by hand:1101	C	
+01224900	HAND	1	SCRIPT/name settled	A	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+012289b0	HAND	4	RS5/static pairs:1067	A	_$E2
+01228a50	HAND	1	RS5/static pairs:1068	A	?PClass@CUserProfileManager@@0V?$CCountedPointer@VCUserProfileManager@@@@A
+01228ca0	HAND	4	RS5/static pairs:1070	A	_$E2
+01228dd0	HAND	1	RS6/HU:5827	A	??1CCRCSymbolMap@@UAE@XZ
+01229030	HAND	1	RS5/static pairs:1071	A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+01229060	HAND	4	RS5/static pairs:1072	A	?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A
+01229120	HAND	4	RS5/static pairs:1074	A	?RegisteredComponentsByType@CAnimationEntry@@0V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A
+01229210	HAND	4	RS5/static pairs:1075	A	?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@A
+012292e0	HAND	1	RS5/static pairs:1076	A	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A
+01229340	HAND	4	RS5/static pairs:1077	A	?DEFAULT_CAMERA_MODE_DEF@?A0x...@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A
+01229370	HAND	3	RS4/COPY_HAND:1391	A	
+01229400	HAND	4	RS5/static pairs:1078	A	_$E2
+01229560	HAND	1	RS5/static pairs:1079	A	?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+012295a0	HAND	1	RS5/static pairs:1080	A	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+01229a10	HAND	4	RS5/static pairs:1081	A	?BaseFilter@CModeBase@CTCCreatureModeManager@@1VCAnimFilterNoGroup@@A
+01229d00	HAND	1	RS5/static pairs:1082	A	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+01229d60	HAND	1	RS5/static pairs:1083	A	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+01229e80	HAND	1	RS5/static pairs:1084	A	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A
+0122a4d0	HAND	1	C3/HAND:433	A	??1CThreadedFileManager@@UAE@XZ
+0122a550	HAND	4	RS5/static pairs:1086	A	?NullString@CWideString@@2V1@A
+0122a5e0	HAND	1	SCRIPT/name settled	A	?NoStrings@CCharString@@1JA
+0122a600	HAND	4	RS5/done at HEAD:7	A	?GFontTextureCache@?A0x...@@3VCTexture@@A
+0122a6a0	HAND	1	SCRIPT/name settled	A	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A
+0122a6c0	HAND	4	RS5/static pairs:1087	A	?PlayerFont@CXMVPlayer@@0V?$CCountedPointer@VCFontBank@@@@A
+0122a780	HAND	1	SCRIPT/name settled	A	?GDefStringTable@@3VCDefStringTable@@A
+0122a870	HAND	1	SCRIPT/name settled	C	_GNullName
+0122aa00	HAND	1	RS5/static pairs:1090	A	?BlankTexture@CTexture@@0V?$CCountedPointer@VCTexture@@@@A
+0122aa60	HAND	1	SCRIPT/name settled	C	_GNullName
+0122ac30	HAND	1	RS5/static pairs:1091	A	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A
+0122e638	HAND	1	-	A	??_7CConsoleCommandBase@@6B@
+0122f598	HAND	1	-	C	??_7CEnginePrimitiveHandle@@6B@
+0122f5a4	HAND	1	-	C	??_7CSprite@NUISystem@@6BCActionParam@1@@
+0122f5ac	HAND	1	-	C	??_7CSprite@NUISystem@@6BCObserver@1@@
+0122f5d4	HAND	1	-	C	??_7CSprite@NUISystem@@6BCUIInterface@1@@
+0122f84c	HAND	1	-	C	??_7CSurface@@6B@
+0122ffcc	HAND	1	-	A	??_7CAnimFilterBase@@6B@
+01230ba0	HAND	1	-	C	??_7CDefPointeeBase@@6B@
+01231710	HAND	1	-	C	??_7CBaseClass@@6B@
+01231c4c	HAND	1	-	A	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@
+01233f8c	HAND	1	-	A	??_7COpinionPersonalityDef@@6B@
+0123543c	HAND	1	-	A	??_7CDialogueLayerDef@NSpeechGainManager@@6B@
+012354d0	HAND	1	-	A	??_7CIVCountedPointeeBase@@6B@
+01237f1c	HAND	1	-	C	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+01238c6c	HAND	1	-	C	??_7?$CIntelligentPointer@VCThing@@@@6B@
+01238c8c	HAND	1	-	C	??_7CScriptThing@@6B@
+01239a8c	HAND	1	-	A	??_7CMessageClearPrimitives@NTCMessages@@6B@
+0123aedc	HAND	1	-	A	??_7CTCCameraPointShapeActivationBase@@6B@
+0123e7d8	HAND	1	-	C	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+0123e7e0	HAND	1	-	C	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+01241064	HAND	1	-	A	??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@
+0124356c	HAND	1	-	C	??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@
+012439dc	HAND	1	-	A	??_7CCardPositionsDef@@6B@
+01244344	HAND	1	-	A	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@
+01245974	HAND	1	-	C	??_7CCompressorZlib@@6B@
+01245db4	HAND	1	-	C	??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@
+01245dbc	HAND	1	-	C	??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@
+01245de4	HAND	1	-	C	??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@
+01246044	HAND	1	-	A	??_7CUIInterface@NUISystem@@6B@
+012468a4	HAND	1	-	C	??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@
+012468ac	HAND	1	-	C	??_7CScrollingViewport@NUISystem@@6BCObserver@1@@
+012468d4	HAND	1	-	C	??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@
+01246e18	HAND	1	-	C	??_7CDynamicList@NUISystem@@6BCActionParam@1@@
+01246e20	HAND	1	-	C	??_7CDynamicList@NUISystem@@6BCObserver@1@@
+01246e44	HAND	1	-	C	??_7CDynamicList@NUISystem@@6BCUIInterface@1@@
+01247330	HAND	1	-	C	??_7CParticleEffect@NUISystem@@6BCActionParam@1@@
+01247338	HAND	1	-	C	??_7CParticleEffect@NUISystem@@6BCObserver@1@@
+0124735c	HAND	1	-	C	??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@
+01247598	HAND	1	-	A	??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@
+012475c4	HAND	1	-	A	??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@
+01247840	HAND	1	-	C	??_7CSpellContainer@NUISystem@@6BCActionParam@1@@
+01247848	HAND	1	-	C	??_7CSpellContainer@NUISystem@@6BCObserver@1@@
+0124786c	HAND	1	-	C	??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@
+01247d98	HAND	1	-	C	??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@
+01247da0	HAND	1	-	C	??_7CZoomingComponent@NUISystem@@6BCObserver@1@@
+01247dc4	HAND	1	-	C	??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@
+01248034	HAND	1	-	C	??_7CTextContainer@NUISystem@@6BCActionParam@1@@
+0124803c	HAND	1	-	C	??_7CTextContainer@NUISystem@@6BCObserver@1@@
+01248064	HAND	1	-	C	??_7CTextContainer@NUISystem@@6BCUIInterface@1@@
+0124857c	HAND	1	-	C	??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@
+01248584	HAND	1	-	C	??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@
+012485ac	HAND	1	-	C	??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@
+012487ec	HAND	1	-	C	??_7CMovie@NUISystem@@6BCActionParam@1@@
+012487f4	HAND	1	-	C	??_7CMovie@NUISystem@@6BCObserver@1@@
+0124881c	HAND	1	-	C	??_7CMovie@NUISystem@@6BCUIInterface@1@@
+01249528	HAND	1	-	C	??_7CFrontEndButton@NUISystem@@6BCActionParam@1@@
+01249530	HAND	1	-	C	??_7CFrontEndButton@NUISystem@@6BCObserver@1@@
+01249554	HAND	1	-	C	??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@
+01249a30	HAND	1	-	A	??_7CViewport@NUISystem@@6BCActionParam@1@@
+01249a38	HAND	1	-	A	??_7CViewport@NUISystem@@6BCObserver@1@@
+01249a5c	HAND	1	-	A	??_7CViewport@NUISystem@@6BCUIInterface@1@@
+01249c9c	HAND	1	-	C	??_7CText@NUISystem@@6BCActionParam@1@@
+01249ca4	HAND	1	-	C	??_7CText@NUISystem@@6BCObserver@1@@
+01249ccc	HAND	1	-	C	??_7CText@NUISystem@@6BCUIInterface@1@@
+01249f6c	HAND	1	-	C	??_7CMesh@NUISystem@@6BCActionParam@1@@
+01249f74	HAND	1	-	C	??_7CMesh@NUISystem@@6BCObserver@1@@
+01249f9c	HAND	1	-	C	??_7CMesh@NUISystem@@6BCUIInterface@1@@
+0124a1f4	HAND	1	-	C	??_7CTable@NUISystem@@6BCActionParam@1@@
+0124a1fc	HAND	1	-	C	??_7CTable@NUISystem@@6BCObserver@1@@
+0124a224	HAND	1	-	C	??_7CTable@NUISystem@@6BCUIInterface@1@@
+0124a46c	HAND	1	-	C	??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@
+0124a474	HAND	1	-	C	??_7CMorphingSprite@NUISystem@@6BCObserver@1@@
+0124a49c	HAND	1	-	C	??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@
+0124a700	HAND	1	-	C	??_7CScrollableList@NUISystem@@6BCActionParam@1@@
+0124a708	HAND	1	-	C	??_7CScrollableList@NUISystem@@6BCObserver@1@@
+0124a72c	HAND	1	-	C	??_7CScrollableList@NUISystem@@6BCUIInterface@1@@
+0124ad90	HAND	1	-	C	??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@
+0124ad98	HAND	1	-	C	??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@
+0124adbc	HAND	1	-	C	??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@
+0124b2a8	HAND	1	-	C	??_7CDraggableInto@NUISystem@@6BCActionParam@1@@
+0124b2b0	HAND	1	-	C	??_7CDraggableInto@NUISystem@@6BCObserver@1@@
+0124b2d4	HAND	1	-	C	??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@
+0124b520	HAND	1	-	C	??_7CScrollBarOutside@NUISystem@@6BCActionParam@1@@
+0124b528	HAND	1	-	C	??_7CScrollBarOutside@NUISystem@@6BCObserver@1@@
+0124b54c	HAND	1	-	C	??_7CScrollBarOutside@NUISystem@@6BCUIInterface@1@@
+0124b7b4	HAND	1	-	C	??_7CScrollBar@NUISystem@@6BCActionParam@1@@
+0124b7bc	HAND	1	-	C	??_7CScrollBar@NUISystem@@6BCObserver@1@@
+0124b7e4	HAND	1	-	C	??_7CScrollBar@NUISystem@@6BCUIInterface@1@@
+0124ba68	HAND	1	-	C	??_7CDraggable@NUISystem@@6BCActionParam@1@@
+0124ba70	HAND	1	-	C	??_7CDraggable@NUISystem@@6BCObserver@1@@
+0124ba94	HAND	1	-	C	??_7CDraggable@NUISystem@@6BCUIInterface@1@@
+0124bd00	HAND	1	-	C	??_7CClickable@NUISystem@@6BCActionParam@1@@
+0124bd08	HAND	1	-	C	??_7CClickable@NUISystem@@6BCObserver@1@@
+0124bd2c	HAND	1	-	C	??_7CClickable@NUISystem@@6BCUIInterface@1@@
+0124bf88	HAND	1	-	C	??_7CHoverable@NUISystem@@6BCActionParam@1@@
+0124bf90	HAND	1	-	C	??_7CHoverable@NUISystem@@6BCObserver@1@@
+0124bfb4	HAND	1	-	C	??_7CHoverable@NUISystem@@6BCUIInterface@1@@
+0124f11c	HAND	1	-	C	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@
+012554e0	HAND	1	-	A	??_7CMessageOnPickup@NTCMessages@@6B@
+01257a9c	HAND	1	-	C	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@
+0125871c	HAND	1	-	A	??_7CUIStateDef@NUISystem@@6B@
+0125a26c	HAND	1	-	A	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@
+0125a46c	HAND	1	-	A	??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@
+0125a518	HAND	1	-	A	??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@
+0125a830	HAND	1	-	C	??_7CVillageTaskBase@@6B@
+0125a858	HAND	1	-	A	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+0125a8a4	HAND	1	-	A	??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@
+0125aaec	HAND	1	-	C	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+0125b97c	HAND	1	-	A	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@
+0125c29c	HAND	1	-	A	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+0125c37c	HAND	1	-	A	??_7CStringAndCageBase@NCameraModes@@6B@
+0125c818	HAND	1	-	A	??_7CTCParamsPhysicsBase@@6B@
+0125fee4	HAND	1	-	C	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@
+0125ffdc	HAND	1	-	C	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@
+0126008c	HAND	1	-	C	??_7CScriptGameResourceObjectBase@@6B@
+01265520	HAND	1	-	A	??_7CScriptConversation@NTCScriptedControl@@6B@
+0126653c	HAND	1	-	A	??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@
+012673cc	HAND	1	-	A	??_7CModeBase@CTCCreatureModeManager@@6B@
+01267bbc	HAND	1	-	A	??_7CModeSitFloor@NCreatureMode@@6B@
+01268c24	HAND	1	-	A	??_7CTCCreatureGenerator@@6B@
+0126cb54	HAND	1	-	A	??_7CMessageOnMeshReplaced@NTCMessages@@6B@
+0126deac	HAND	1	-	A	?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB
+012723d8	HAND	1	-	A	??_7CEventShownItem@NEntityEvents@@6B@
+01272494	HAND	1	-	C	??_7CIDrawMap@@6B@
+01272524	HAND	1	-	C	??_7CMap@@6BCBaseClassNonCopyable@@@
+0127252c	HAND	1	-	C	??_7CMap@@6BCIDrawMap@@@
+0127261c	HAND	1	-	A	??_7CAnimFilterAnyGroup@@6B@
+01275974	HAND	1	-	A	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@6B@
+01276aec	HAND	1	-	A	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@6B@
+01276c2c	HAND	1	-	C	??_7CCreatureAction_GetUpFromSitting@@6B@
+0128a1dc	HAND	1	-	A	??_7CAIStateGroup_HoverMovementBase@@6B@
+0128b0a0	HAND	1	-	A	??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@
+0128b0b0	HAND	1	-	A	??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@
+0128b0b8	HAND	1	-	A	??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@
+0128d7bc	HAND	1	-	A	??_7CActionDropGenericBox@NTCScriptedControl@@6B@
+01290c64	HAND	1	-	A	??_7CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@6B@
+01291494	HAND	1	-	A	??_7CCreatureAction_KrakenRoarLoop@?A0x29922355@@6B@
+01296c9c	HAND	1	-	A	??_7CCreatureAction_StartEatingAtTable@@6B@
+012971ec	HAND	1	-	C	??_7CCreatureAction_SummonerCharge@?A0xe09fd86b@@6B@
+0129733c	HAND	1	-	C	??_7CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@6B@
+0129a030	HAND	1	-	C	??_7CShaderBase@@6B@
+0129a054	HAND	1	-	C	??_7CPixelShader@@6B@
+0129a758	HAND	1	-	C	??_7CCompressedMemoryDataInputStream@@6B@
+0129aaf4	HAND	1	-	C	?NullChar@CCharString@@1DB
+0129ab38	HAND	1	-	C	??_7CFontBank@@6B@
+0129b3d0	HAND	1	-	C	??_7CVertexShader@@6B@
+0129b424	HAND	1	-	C	??_7CACompressor@@6B@
+0129b528	HAND	1	-	C	??_7CDataBank@NGameText@@6BCResourceBank@@@
+0129ba40	HAND	1	-	C	?GD3DFormats@@3QBVCD3DFormatInfo@@B
+0129c75c	HAND	1	-	C	??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@
+0129c82c	HAND	1	-	C	??_7CBankStateBlock@@6B@
+0129c880	HAND	1	-	C	??_7CManagedTexture@@6B@
+0129c89c	HAND	1	-	C	??_7CFrameData@CGraphicInfoFrame@@6B@
+0129cb44	HAND	1	-	A	?NAVIGATOR_TYPE_FLYER@@3KB
+0129d568	HAND	1	-	C	??_7CMemoryBlock@CSimpleMemoryPool@@6B@
+0129dea4	HAND	1	-	C	??_7CPhysicsFacesSegmentLeaf@@6B@
+0129dfb0	HAND	1	-	C	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@
+0129dfb8	HAND	1	-	C	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@
+0129e474	HAND	1	-	C	??_7CChunkedFileChunk@@6B@
+0129e4b8	HAND	1	-	C	??_7CChunkedFileRawDataChunk@@6B@
+0129e4f0	HAND	1	-	C	??_7CChunkedFileSuperChunk@@6B@
+0129f06c	HAND	1	-	C	??_7CFile@LHA@@6B@
+0129f380	HAND	1	-	C	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@
+012a2544	HAND	1	-	C	??_7CEngineComponent@@6B@
+012a524c	HAND	1	-	C	??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@
+012a69dc	HAND	1	-	C	??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@6B@
+012a69ec	HAND	1	-	C	??_7CEngineVertexBufferPool@@6B@
+012a7df0	HAND	1	-	C	??_7CQuadTreeElement@CLocalDetailCacheMap@@6B@
+012a835c	HAND	1	-	C	??_7CLandscapeLayerMesh@@6B@
+012b5ab0	HAND	1	-	A	??_7C3DAnimationUtil@@6B@
+012b5d40	HAND	1	-	A	??_7C3DAnimationUtil@@6B@
+012b5de0	HAND	1	-	A	??_7C3DAnimationUtil@@6B@
+012b8e20	HAND	1	-	A	??_7C3DAnimationUtil@@6B@
+012b8fcc	HAND	1	-	A	??_7CCreatureAction_SummonerFlameSlice@@6B@
+012c2fe8	HAND	1	-	C	??_7CIsThingConscious@NScript@@6B@
+012c3224	HAND	1	-	C	??_7CEntityScriptBase@@6B@
+012ca5e0	HAND	1	-	C	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@
+012ccba4	HAND	1	-	C	??_7?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@6B@
+012ccc50	HAND	1	-	C	??_7CFireHeartPatternDef@@6B@
+012e0088	HAND	1	-	C	??_7?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@6B@
+012e35c4	HAND	1	-	C	??_7?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@6B@
+012e96e0	HAND	1	-	C	??_7?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@6B@
+012ea48c	HAND	1	-	C	??_7?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@6B@
+012f59ac	HAND	1	-	C	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@
+012f6818	HAND	1	-	C	??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@
+012f7ebc	HAND	1	-	C	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@
+012fb778	HAND	1	-	C	??_7CFeatDef@@6B@
+01301cd4	HAND	1	-	C	??_7CDynamicObjectHeapBase@@6B@
+01375550	HAND	1	-	A	?ConstantFPS@CMainGameComponent@@1JA
+013828a0	HAND	1	-	A	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0x22d77832@@3JA
+0138306c	HAND	1	-	A	?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA
+01388a7c	HAND	1	-	A	?JACK_FLASH_DURATION@?A0x5a95d369@@3JA
+01388a80	HAND	1	-	A	?JACK_POWERUP_DURATION@?A0x63665487@@3JA
+01396dc8	HAND	1	-	C	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA
+01396f9c	HAND	1	-	C	?D3DPolyShadeModeTable@CRenderStateManager@@0PAKA
+013979e8	HAND	1	-	C	?BitMasks@CPackedUIntArray@@0PAKA
+0139a728	HAND	1	-	C	?StaticMapLoadingPriority@@3JA
+013b8384	HAND	1	-	A	?GPRenderManager@@3PAVCRenderManager@@A
+013b8388	HAND	1	-	A	?GPInputManager@@3PAVCInputManager@@A
+013b861b	HAND	1	-	C	?GLeftAlignText@@3_NA
+013b8648	HAND	1	-	C	?GOnlyBuildStaticMaps@@3_NA
+013b864f	HAND	1	-	A	?GDisableCapsLock@@3_NA
+013b86a0	HAND	1	-	A	?PMainGameComponent@CMainGameComponent@@1PAV1@A
+013b8774	HAND	1	-	A	?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA
+013b8790	HAND	1	-	A	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A
+013b89fc	HAND	1	-	C	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A
+013b8a04	HAND	1	-	A	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A
+013b8a1c	HAND	1	-	C	?PCurrentThingManager@CThing@@0PAVCThingManager@@A
+013b8a54	HAND	1	-	A	?AttitudeSymbols@?A0x61c6825b@@3VCCRCSymbolMap@@A
+013b8a80	HAND	1	-	A	?DrawPerceptionDebug@CThingManager@@0_NA
+013b8a98	HAND	1	-	C	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A
+013b8ad4	HAND	1	-	C	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+013b8b40	HAND	1	-	A	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A
+013b8c14	HAND	1	-	A	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A
+013ba888	HAND	1	-	A	?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@A
+013ba8b4	HAND	1	-	A	?StaticCurrentActionID@CCreatureActionBase@@0JA
+013ba8c8	HAND	1	-	A	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A
+013ba8d8	HAND	1	-	A	?DEFAULT_CAMERA_MODE_DEF@?A0x0798b957@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A
+013babb4	HAND	1	-	A	?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+013babbc	HAND	1	-	A	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+013bad18	HAND	1	-	A	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@0V?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@A
+013bad54	HAND	1	-	A	?RegionCreationCount@CTCCreatureGenerator@@1JA
+013bad80	HAND	1	-	C	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A
+013bae10	HAND	1	-	A	?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA
+013bae14	HAND	1	-	A	?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA
+013bae50	HAND	1	-	A	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+013bae5c	HAND	1	-	A	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+013bae68	HAND	1	-	C	_VALUE_DISPLAY_DURATION
+013baef8	HAND	1	-	A	?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A
+013baefc	HAND	1	-	A	?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A
+013baf00	HAND	1	-	A	?DistMap@CTCAvoidRegionExit@@0V?$map@PAVCThing@@MU?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@M@std@@@3@@std@@A
+013baf20	HAND	1	-	A	?PlayerTargetingLineOfSightTest@CTCTargetingPlayer@@0_NA
+013baf21	HAND	1	-	A	?PlayerTargetingBuildingVolumeTest@CTCTargetingPlayer@@0_NA
+013bb70c	HAND	1	-	C	_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS
+013bb710	HAND	1	-	C	_RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS
+013bb714	HAND	1	-	A	_TIME_TO_LEAVE_SHOUT_MESSAGE
+013bc3a4	HAND	1	-	A	_TIME_TO_LEAVE_SHOUT_MESSAGE
+013bc870	HAND	1	-	C	?Manager@CThreadedFile@@0VCThreadedFileManager@@A
+013bca04	HAND	1	-	C	
+013bca28	HAND	1	-	A	?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B
+013bd800	HAND	1	-	C	?NoStrings@CCharString@@1JA
+013bd804	HAND	1	-	A	?NullString@CCharString@@2V1@A
+013bda70	HAND	1	-	C	?glyphLookup@?A0x0e853322@@3PAY07UCStreamingGlyphLookup@@A
+013c5a70	HAND	1	-	C	?GFontTextureCacheUpdateFlag@?A0x94641dc1@@3_NA
+013c5a98	HAND	1	-	C	?g_StreamingFontCacheBufferData@?A0x0e853322@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
+013c7ac8	HAND	1	-	C	?g_StreamingFontCacheBufferData2@?A0x0e853322@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
+013ca79c	HAND	1	-	A	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A
+013ca828	HAND	1	-	C	?GDefStringTable@@3VCDefStringTable@@A
+013ca86c	HAND	1	-	C	
+013caa28	HAND	1	-	C	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+013caa30	HAND	1	-	C	_GNullName
+013caa40	HAND	1	-	A	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+013cb508	HAND	1	-	C	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A
+013cb530	HAND	1	-	C	?GFastArcCosTable@@3PAMA
+013d27e4	HAND	1	-	C	_GNullName
+013d2838	HAND	1	-	C	?PActiveProcess@CASuspendableProcess@@1PAV1@A
+013d2880	HAND	1	-	C	?GEnableSIMD@@3_NA
+013d28d4	HAND	1	-	C	?CurrentAlignment@CMemoryAllocatorBase@@1KA
+013d28d8	HAND	1	-	C	?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA
+013d2d48	HAND	1	-	C	?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A
+013d2e2c	HAND	1	-	A	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A
+01436e18	HAND	1	-	C	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A
+01436e20	HAND	1	-	C	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B
+01436e48	HAND	1	-	C	?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A
+01436e84	HAND	1	-	C	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A
+01436e98	HAND	1	-	C	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A
+01436ea8	HAND	1	-	C	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A
+01436eac	HAND	1	-	C	?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A
+0143782c	HAND	1	-	A	_CLOUD_MAX_XY_DIAMETER
+01437884	HAND	1	-	A	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56
+0143b8e0	HAND	1	-	C	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+0143bac4	HAND	1	-	C	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A
+0143e8e0	HAND	1	-	C	?NullCoord@CScriptThing@@1VC3DVector@@A
+0143e8f8	HAND	1	-	C	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+0143e920	HAND	1	-	C	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A
