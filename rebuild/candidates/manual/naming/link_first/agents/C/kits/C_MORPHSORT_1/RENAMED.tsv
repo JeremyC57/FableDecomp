@@ -1,0 +1,11 @@
+old_symbol	target
+??$__unguarded_linear_insert@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	00819940
+??$__unguarded_insertion_sort_aux@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@00USKeyLess@@@Z	0081a8b0
+?AddEntry@CVectorMap_Morph20@@QAEXABUSMorphEntry20@@@Z	0081b2a0
+?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z	0081bda0
+?InsertionSort_0081c490@@YIXPAUSPair@@0USCompare@@@Z	0081c490
+?PushBack_SPair24_0081d620@CRetailVector_SPair24@@QAEXABUSPair24@@@Z	0081d620
+?Add@CVectorMap_Morph20@@QAEXABJABUSMorphEntry20@@@Z	0081d7d0
+?Sort_SElement24_0081e030@@YIXPAUSElement24@@0USCompare@@@Z	0081e030
+?Sort@CVectorMap_T_0081e150@@QAEXXZ	0081e150
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	0081e1b0

@@ -1,0 +1,2 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ba2350	CB2	self	self	hand_port	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMeshMaterial@@AAVCEngineSubPrimitiveStaticMesh@@AAVC3DTextureStages@@JPAKPA_N@Z	00ba2350	

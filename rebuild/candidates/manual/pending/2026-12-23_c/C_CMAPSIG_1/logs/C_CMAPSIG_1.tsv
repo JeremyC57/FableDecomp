@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0063a420	CB2	self	self	hand_port	?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a420	
+0063a660	CB2	self	self	hand_port	?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	0063a660	
+0063a850	CB2	self	self	hand_port	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	0063a850	
+0081fb00	CB2	self	self	hand_port	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z	0081fb00	
+0081fcc0	CB2	self	self	hand_port	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0081fcc0	
+0081fec0	CB2	self	self	hand_port	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	0081fec0	
+00820080	CB2	self	self	hand_port	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	00820080	

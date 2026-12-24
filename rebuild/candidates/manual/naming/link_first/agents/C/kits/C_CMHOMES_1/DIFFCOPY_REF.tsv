@@ -1,0 +1,2 @@
+home	row	symbol	reason
+00a32960	00a71910	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z	the copy (33 bytes) calls CCountedPointer's assignment, the home (80 bytes) has it expanded; unused; unchanged from HEAD. Cures tried: README

@@ -1,0 +1,21 @@
+# C_SPAWNEDHDR_1: every changed line against 58e8013f33: 130 source files, 145 lines. X is the class the row declares.
+# lines	files	pattern
+130	130	+ #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+
+# lines that fit no pattern, in full: 16
+00d00af0	+ // Leaf: ?Main@CQ_BanditCampScript@NScript@@UAEXXZ
+00d255e0	- // Leaf: Main
+00d255e0	+ // Leaf: ?Main@CQ_DragonBossFightScript@NScript@@UAEXXZ
+00d3ad60	+ // Leaf: ?CheckCompletion@CQ_FireHeartScript@NScript@@QAEXXZ
+00d61d20	+ // Leaf: ?Main@CQ_GuildTrainingWoodsDepartureScript@NScript@@UAEXXZ
+00d63dc0	- // Leaf: DoMission
+00d63dc0	+ // Leaf: ?DoMission@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ
+00d66620	+ // Leaf: ?Main@CQ_GuildTrainingWoodsMeleeScript@NScript@@UAEXXZ
+00d66ca0	- // Leaf: DoMission
+00d66ca0	+ // Leaf: ?DoMission@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ
+00d6be20	+ // Leaf: ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+00d6c4a0	+ // Leaf: ?SpawnParty@CQ_HangingTreeEvilScript@NScript@@QAEXJAAVCScriptThing@@@Z
+00d835d0	+ // Leaf: ?Main@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ
+00d87cb0	- // Leaf: Main
+00d87cb0	+ // Leaf: ?Main@CQ_HeroSoulsNostroScript@NScript@@UAEXXZ
+CSpawnedFuncBase.h	(header) see README

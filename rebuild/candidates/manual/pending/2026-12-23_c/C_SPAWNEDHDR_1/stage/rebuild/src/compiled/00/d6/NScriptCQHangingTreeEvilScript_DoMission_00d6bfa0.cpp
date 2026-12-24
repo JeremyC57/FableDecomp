@@ -1,0 +1,164 @@
+// CQ_HangingTreeEvilScript::DoMission() -- start the mission-end and region watchers, wait for BowerstoneJail, then run the stage machine: stage 1 spawns the party at the spawn point and plays the introduction, then starts the mission timer and moves to stage 2, which waits for the HeroDualArea level (stage 6); finally play the conclusion and, unless failed, flag success
+// Leaf: ?DoMission@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
+//   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D6BFA0, length 1023 bytes.
+// Callees: operator new 0x00BFEA1A, CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0,
+//   CSpawnedFuncBase::CSpawnedFuncBase 0x00CDD450 (CSpawnedFunc vtable 0x012D1FE8), CScriptBase::AddSpawnedFunction
+//   0x00CB7E50, CScriptBase::IsActiveThreadTerminating 0x00CB7940, WatchForMissionEnd 0x00D6C3A0, MonitorRegionPresence
+//   0x00D6CDC0, SpawnParty 0x00D6C4A0, Introduction 0x00D6D080, Conclusion 0x00D6D670 (by retail order against the
+//   Ego_r.pdb method order), operator delete 0x00BFE9BC / ~CBaseClass 0x0099A2E0 (inline ~CScriptThing); the timer service
+//   pDSTGame 0x0143E8F8 SetTimer (89); through the interface (+0x40): NewScriptFrame (7), IsLevelLoaded (11),
+//   GetThingWithScriptName (72), DisplayQuestInfo (321), AddQuestInfoTimer (326).
+// Data: pGlobalScriptDef 0x0143E90C HangingTreeEvilMissionTimer (+0xF58).
+// Strings: "WatchForMissionEnd" 0x012D2328, "MonitorRegionPresence" 0x012D2310, "" 0x0122D70E, "BowerstoneJail" 0x012C7788,
+//   "HTE_PartySpawnPoint" 0x012D2274, "HUD_CLOCK_ICON" 0x012CA7C8, "HeroDualArea" 0x012D2300.
+// Layout (retail = Ego_r.pdb - 0x14): BanditsStarted +0x49, MissionSucceeded +0x4c, MissionFailed +0x4d, SpawnHere +0x4f,
+//   SwitchingRegions +0x51, HTE_State +0x60, CurrentBandits +0x64, TimerGUIIndex +0x6c, MissionTimer +0xa4.
+// Shape: spawn model of CQ_MinionCampScript::PhaseOne 0x00DA05D0; CScriptThing model of the landed
+//   CQ_HangingTreeGoodScript::ReassignLeader 0x00D74F80 (inline destructor).
+// NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+//   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+//   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
+#include "engine/C3DVector.h"
+void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+#include "engine/CCountedPointer.h"
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+// Retail expands these at this row's sites (the local model had them inline or implicit): defined inline after the header.
+inline CScriptThing::~CScriptThing() { }
+class CRGBColour { public:                                     // D3DCOLOR byte order
+    unsigned char B, G, R, A;
+    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+};
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
+void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
+// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
+
+class CTimer;
+// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CGameScriptInterface.h"
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+#include "engine/CTimer.h"
+inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
+namespace NScript {
+}   // namespace NScript (CScriptBase is global in retail)
+// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+#include "engine/CScriptBase.h"
+namespace NScript {
+class CQ_HangingTreeEvilScript : public CScriptBase {
+public:
+    CGameScriptInterface* Game;                         // +0x40
+    void*                 Data;                         // +0x44
+    bool IntroCutscenePlayed;                           // +0x48
+    bool BanditsStarted;                                // +0x49
+    bool BanditKilled;                                  // +0x4a
+    bool PartySuccessfullySetUp;                        // +0x4b
+    bool MissionSucceeded;                              // +0x4c
+    bool MissionFailed;                                 // +0x4d
+    bool BanditsLeftRegion;                             // +0x4e
+    bool SpawnHere;                                     // +0x4f
+    bool AtWayPoint;                                    // +0x50
+    bool SwitchingRegions;                              // +0x51
+    unsigned char _pad52[0x5c - 0x52];
+    CCharString ReasonForFailing;                       // +0x5c
+    long HTE_State;                                     // +0x60
+    long CurrentBandits;                                // +0x64
+    long BanditsAtNextRegion;                           // +0x68
+    long TimerGUIIndex;                                 // +0x6c
+    unsigned char _pad70[0xa4 - 0x70];
+    CTimer MissionTimer;                                // +0xa4
+    void DoMission();
+    void WatchForMissionEnd();                          // 0x00D6C3A0
+    void SpawnParty(long count, CScriptThing& spawnPoint);   // 0x00D6C4A0
+    void MonitorRegionPresence();                       // 0x00D6CDC0
+    void Introduction();                                // 0x00D6D080
+    void Conclusion();                                  // 0x00D6D670
+};
+void CQ_HangingTreeEvilScript::DoMission()
+{
+    AddSpawnedFunction(new CSpawnedFunc<CQ_HangingTreeEvilScript>("WatchForMissionEnd", 0, this, &CQ_HangingTreeEvilScript::WatchForMissionEnd), CCharString(""));
+    AddSpawnedFunction(new CSpawnedFunc<CQ_HangingTreeEvilScript>("MonitorRegionPresence", 0, this, &CQ_HangingTreeEvilScript::MonitorRegionPresence), CCharString(""));
+    while (!Game->IsLevelLoaded("BowerstoneJail")) {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+    }
+    if (IsActiveThreadTerminating())
+        return;
+    HTE_State = 1;
+    do {
+        Game->NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return;
+        while (HTE_State == 1) {
+            Game->NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return;
+            while (SwitchingRegions) {
+                Game->NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return;
+            }
+            if (IsActiveThreadTerminating())
+                return;
+            if (SpawnHere) {
+                CScriptThing spawnPoint = Game->GetThingWithScriptName("HTE_PartySpawnPoint");
+                SpawnParty(CurrentBandits, spawnPoint);
+                Introduction();
+            }
+            while (!BanditsStarted) {
+                Game->NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return;
+            }
+            if (IsActiveThreadTerminating())
+                return;
+            MissionTimer = pGlobalScriptDef->HangingTreeEvilMissionTimer;
+            TimerGUIIndex = Game->AddQuestInfoTimer(MissionTimer, "HUD_CLOCK_ICON", 1.0f);
+            Game->DisplayQuestInfo(true);
+            HTE_State = 2;
+        }
+        if (IsActiveThreadTerminating())
+            return;
+        while (HTE_State == 2) {
+            Game->NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return;
+            if (Game->IsLevelLoaded("HeroDualArea")) {
+                if (IsActiveThreadTerminating())
+                    return;
+                HTE_State = 6;
+            }
+        }
+        if (IsActiveThreadTerminating())
+            return;
+    } while (HTE_State != 6);
+    if (IsActiveThreadTerminating())
+        return;
+    Conclusion();
+    if (MissionFailed)
+        return;
+    if (IsActiveThreadTerminating())
+        return;
+    MissionSucceeded = true;
+}
+}

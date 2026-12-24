@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00ba6240	00ba5260	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z	-	same retail file, stays a row file of its own: one text of CRenderManagerCore::FlushRender does not give both functions (SelectVertexBuffer(0,0): 0x00BA5260 4056/4056, two registers swapped; SetStreamSource: 0x00BA6240 2937/2937, two sums of squares in another order)

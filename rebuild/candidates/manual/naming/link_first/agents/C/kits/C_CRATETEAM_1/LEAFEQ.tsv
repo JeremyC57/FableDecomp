@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cdb360	??0CCrateTeamManager@@QAE@XZ	??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ	??_7CScriptThing_Retail@@6B@	??_7CScriptThing@@6B@
+00cdb3c0	??1CCrateTeamManager@@QAE@XZ	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+00dcc040	??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

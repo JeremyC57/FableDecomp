@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?GetGroundSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	00820080	0063a660	respell_batch C_CMAPSIG_1: every binder of this spelling is respelt (0063a660,0063a850)
+delete	?GetWaterSizeZAt@CMap@@QBEMABVC2DCoordI@@@Z	0081fcc0	0063a850	respell_batch C_CMAPSIG_1: every binder of this spelling is respelt (0063a850)
+delete	?GetWaterSizeZOffsetAt@CMap@@QAEMABVC2DCoordI@@@Z	0081fcc0	0081fec0	respell_batch C_CMAPSIG_1: every binder of this spelling is respelt (0081fcc0,0081fec0)
+delete	?GetWaterSizeZOffsetAt@CMap@@QBEMABVC3DVector@@@Z	0081fec0	0063a420	respell_batch C_CMAPSIG_1: every binder of this spelling is respelt (0063a420)
+delete	?HasWaterAt@CMap@@QAE_NABVC2DCoordI@@@Z	0081fb00	0081fcc0	respell_batch C_CMAPSIG_1: every binder of this spelling is respelt (0081fb00,0081fcc0)
+add	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC3DVector@@@Z	0081fec0	0063a420	respell_batch C_CMAPSIG_1: the PDB spelling, bound by 0063a420
+add	?GetGroundSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	00820080	0063a660	respell_batch C_CMAPSIG_1: the PDB spelling, bound by 0063a660
+add	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	0063a850	0063a850	respell_batch C_CMAPSIG_1: the PDB spelling, bound by 0063a850
+add	?GetWaterSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0081fcc0	0063a850	respell_batch C_CMAPSIG_1: the PDB spelling, bound by 0063a850
+add	?HasWaterAt@CMap@@IBE_NABVC2DCoordI@@@Z	0081fb00	0081fb00	respell_batch C_CMAPSIG_1: the PDB spelling, bound by 0081fb00

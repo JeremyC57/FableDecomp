@@ -1,0 +1,2 @@
+One harmless copy, unused in its object and unchanged from HEAD (owner's decision of 2026-12-23); run with emu_valid.py on the HEAD object of 0x00A71910, output in logs/control/00a71910_00a32960.emu_valid.txt.
+- home 0x00A32960 ??4C3DMeshVolume@@QAEAAV0@ABV0@@Z (80 bytes, link_order.txt line 36361); copy in 0x00A71910 (33 bytes, line 37700). Same behaviour: 88 runs, blocks run in home and copy 7/7 1/1, mistakes found 5 / 5. Copy sha1 2c342830746487a39b6bdee24c1b7ce5bef512ea.

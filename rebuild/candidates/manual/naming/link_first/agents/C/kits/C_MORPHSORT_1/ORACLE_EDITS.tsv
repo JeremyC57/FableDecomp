@@ -1,0 +1,2 @@
+address	field	old	new
+0081e150	name	CVectorMap<T_0081e150>::Sort	CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort
