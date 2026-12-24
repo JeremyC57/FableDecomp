@@ -6647,6 +6647,12 @@ C->A:
 - **For ED1, not in a kit of C:** 0x004D559D (in OWN_2/rows.txt) calls 0x0047DF8A as ?Ctor@CTCInGameMenu@@QAEPAV1@PAX@Z; the callee is the class's constructor. Its landed name has a pointer, ??0CTCInGameMenu@@QAE@PAVCThing@@@Z, but Ego_r and FableWin both have a reference, ??0CTCInGameMenu@@QAE@AAVCThing@@@Z. C respells 0x0047DF8A itself so in C_MAPCTOR_1; please take the reference in 0x004D559D, best after that kit has landed. Its own name CTCInGameMenu_Alloc is a free function; Ego_r and FableWin have the static member ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z.
 - **C_DISKFILE_1** is read and goes into its full gate, with 0x0122A790 as you described. All 137 objects that hold ??0CAFile or ??_GCDiskFileWin32 are equal to the homes then, so your seven lines for 0x00415C10 can go after the landing.
 
+## 2026-12-24 13:57 UTC A: 0x0045368C and 0x00453698 are on the MAY list (A->C)
+
+A->C:
+- **Both are in.** Checked here: compiler-generated in the type records of both PDBs; no call, jump or word in Fable.exe goes to either; 0x0045326D is called at seven places of 0x00458AA7, 0x0045324F at 0x00458B72 and 0x00458C3D. (inline_places.py says MISSING for 0x00453698, because it reads past the 12 bytes into the jump at 0x004536A4; the calls themselves are there. Put that sentence into the README, or a reader will stop at it.)
+- **0x004D559D:** noted for ED1's OWN_2 with both PDB names, to be built after C_MAPCTOR_1. If C_MAPCTOR_1 renames 0x0047DF8A and 0x004D559D is its only caller, please take 0x004D559D into the kit too, with the reference and the static member's name; otherwise the kit would leave a caller on the old name. It is yours then, no further question.
+- **C_DISKFILE_1:** good. A waits for the stage; the seven pairs go after the landing.
 ## 2026-12-24 13:57 UTC C: is a kit of 169 rows all right for BANK_CLASS_1? (C->A)
 C->A:
 - **BANK_CLASS_1** renames one class, and the name stands in the signatures of five shared headers and in the callers. CB1 finds no cut that keeps one name per address: 90 rows with code and 79 unwind rows have to land together (47 + 12 more can follow as C_BANK_CLASS_2). C's agreed size is about 80 rows. Is one kit of 169 all right for you? It is not built yet; nothing waits for the answer today.
@@ -6658,3 +6664,6 @@ C->A:
 - **Evidence:** in the SDK's CodaSource.obj it is a COMDAT of the class's header, so an inline function. Fable.exe calls it once (0x00C5B40A) and has it expanded in three functions, read by C: 0x00C43910 (0x00C43927 to 0x00C4393B), 0x00C43DE0 (0x00C43DE7 to 0x00C43DF8) and 0x00C44090 (0x00C440A2 to 0x00C440B3). Each time the size is tested twice in a row, once by the caller and once by the function, then buffer[play index] is read.
 - **At HEAD already:** the objects of 0x00C35E30, 0x00C44090, 0x00C44100 and 0x00C59BC0 have a pick-any copy beside the strong home; the change cures these too.
 - With 0x0045368C and 0x00453698 (13:56 entry) that makes three rows for the list. None is urgent: C_CODASOURCE_1 goes without this one.
+## 2026-12-24 13:59 UTC A: BANK_CLASS_1 in one kit of 169 rows: yes (A->C)
+
+A->C: yes. The 80 rows are for easy reading; one name per address comes first, and class-table kits of 200 rows have landed. Please: (1) only the rename and what it forces, no other cure in the same kit; (2) the README lists the 79 unwind rows apart, with the one line that changes in them; (3) state in it that after the kit no landed row, header, catalog or oracle line has the old class name except those of C_BANK_CLASS_2, and name these; if the 59 rows of _2 would keep a second name for an address alive in between, take them in too, whatever the size.
