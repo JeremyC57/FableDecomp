@@ -1,0 +1,2 @@
+address	from	to	rule
+004aaee0	NODUPLICATES	ANY	EXTRA_RULES.md, 2026-12-23 "every change of a row's COMDAT selection is reported": inline in retail's header (expanded at 0x00EF5272 to 0x00EF5297; global_console.obj supplies it in both PDBs)
