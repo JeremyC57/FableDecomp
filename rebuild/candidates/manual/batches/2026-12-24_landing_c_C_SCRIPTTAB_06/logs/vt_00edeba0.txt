@@ -1,0 +1,9 @@
+00edeba0.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00edeba0.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00edeba0.obj ??_7CV_TravellingHeroesScript@NScript@@6B@ retail 012f407c slots 5 OK notes 0
+  BOUND 012f407c from the landed bindings; stored by the instruction at 00edebbd
+  0 OK 00ee40d0 ??_ECV_TravellingHeroesScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012f4090 starts here, stored by the instruction at 00edecb1
+GATE2 OK

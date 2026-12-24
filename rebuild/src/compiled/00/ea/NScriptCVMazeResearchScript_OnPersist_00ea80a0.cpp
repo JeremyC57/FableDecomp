@@ -83,17 +83,17 @@ public:   // vtable 0x012EE444
     bool BookRead;                                 // +0x49
     CScriptThing Sword;                            // +0x4c
     CRetailMap<0x18> cs_flags;                     // +0x58
-    virtual void v00();
+    
     CV_MazeResearchScript(void* data, CGameScriptInterface* game);
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CV_MazeResearchScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CV_MazeResearchScript;
-NScript::CV_MazeResearchScript::CV_MazeResearchScript(void* data, CGameScriptInterface* game)
-    : CQuestScriptObject(data, game)
-{
-}
 
 void NScript::CV_MazeResearchScript::OnPersist(CPersistContext& context)
 {

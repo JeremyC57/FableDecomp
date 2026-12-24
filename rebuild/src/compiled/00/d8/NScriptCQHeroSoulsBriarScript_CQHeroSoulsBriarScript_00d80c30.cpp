@@ -1,5 +1,5 @@
 // CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, own vtable, the empty Briar Rose entity handle, the empty cut-scene argument map and the two imposter timers
-// Leaf: ??0CQ_HeroSoulsBriarScript
+// Leaf: ??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D80C30, length 135 bytes (padded to 144), `ret 8`.
@@ -64,6 +64,7 @@ void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
 namespace NScript {
 class CQ_HeroSoulsBriarScript : public CQuestScriptObject {
 public:   // vtable 0x012D41BC
+    virtual ~CQ_HeroSoulsBriarScript();
     bool             PlayedBriarCS;                // +0x48
     CScriptGameResourceObjectScriptedThingBase seh_BriarRose;   // +0x4c
     CRetailMap<0x18> csargs;                       // +0x5c
@@ -71,6 +72,11 @@ public:   // vtable 0x012D41BC
     CTimer           BriarRoseImposterHereTimer;   // +0x6c
     bool             KickOffQuestStartScreen;      // +0x70
     CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CQ_HeroSoulsBriarScript;

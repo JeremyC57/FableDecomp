@@ -1,0 +1,9 @@
+# leaf ??_GCV_BeardyBaldyScript@NScript@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuestScriptObject@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	strong	153	-	n	n	??0CV_BeardyBaldyScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L5442
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L5443
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CV_BeardyBaldyScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z

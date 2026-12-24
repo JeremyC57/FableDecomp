@@ -1,0 +1,4 @@
+00d2a820.obj ??_7CQ_EndGameFocalSitesScript@NScript@@6B@ retail 012cbeb4 slots 5 OK notes 0
+  BOUND 012cbeb4 from the landed bindings; stored by the instruction at 00d2a838
+  0 OK 00d2f620 ??_ECQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

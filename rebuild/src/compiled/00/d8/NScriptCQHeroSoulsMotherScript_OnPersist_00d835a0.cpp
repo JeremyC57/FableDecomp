@@ -60,13 +60,13 @@ public:   // vtable 0x012D45F0
     CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game);
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_HeroSoulsMotherScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_HeroSoulsMotherScript;
-NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game)
-    : CQuestScriptObject(data, game)
-{
-}
 
 void NScript::CQ_HeroSoulsMotherScript::OnPersist(CPersistContext& context)
 {

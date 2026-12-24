@@ -16,44 +16,22 @@
 // Naming wave 35: identity level-script ctor: called by the Alloc 00d1cba0 on the new block, stores script vtable 012c9e68; PDB ??0CQ_BountyHuntScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQ_BountyHuntScript proven by its Main 00d13580 entity registrations; was CVtable_012C9E68::CVtable_012C9E68 (wave3/labels_alloc.tsv); PDB ??0CQ_BountyHuntScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
 //   Was `??0CVtable_012C9E68@@QAE@PAXPAVCGameScriptInterface@@@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
 //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
-class CScriptDataBase;
-class CGameScriptInterfaceBase;
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
-#include "engine/CTimer.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_IMPLICIT_DTOR_PASS33
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CQ_BountyHuntScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-
-struct __declspec(novtable) CScriptObject : CScriptBase {
-    CGameScriptInterface* m_pGame;                   // +0x40
-    void* m_pOwner;                                  // +0x44
-    CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
-};
-
-namespace NScript {
-class CQ_BountyHuntScript : public CScriptObject {
-public:            // vtable 0x012C9E68
-    unsigned char _pad48[0x80 - 0x48];
-    CTimer m_timer;                                  // +0x80
-    long _pad84;                                     // +0x84
-    long m_value88;                                  // +0x88
-    long m_value8c;                                  // +0x8c
-    long m_value90;                                  // +0x90
-    virtual void v00();
-    CQ_BountyHuntScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_BountyHuntScript();    // ??1CQ_BountyHuntScript@NScript@@UAE@XZ
-};
-}
-using NScript::CQ_BountyHuntScript;
-
 NScript::CQ_BountyHuntScript::CQ_BountyHuntScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CScriptObject((void*)data, (CGameScriptInterface*)&game), m_value88(0), m_value8c(0), m_value90(0)
+    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

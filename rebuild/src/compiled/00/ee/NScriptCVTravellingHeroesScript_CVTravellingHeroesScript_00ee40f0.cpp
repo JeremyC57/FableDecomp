@@ -132,13 +132,15 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Compare key_compare;
     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+    map();                                                               // called out of line, no copy
     _Rep_type _M_t;
 };
 }
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_TravellingHeroesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
-    CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
@@ -149,8 +151,13 @@ class CV_TravellingHeroesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData
     bool WhisperCutscenePlayed;                             // +0x7C
     bool SnowTrollSceneDone;                                // +0x7D
     std::map<CCharString, CCharString> csargs;              // +0x80
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EDEBA0
+CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EDEBA0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

@@ -65,6 +65,7 @@ class CScriptDataBase;
 namespace NScript {
 class CQ_DragonBossFightScript : public CQuestScriptObject {   // vtable 0x012CB70C (??_7CQ_DragonBossFightScript@NScript@@6B@)
 public:
+    virtual ~CQ_DragonBossFightScript();
     unsigned char    _pad48[4];                    // +0x48 (VictimShake)
     CZeroWords       m_counters;                   // +0x4c..+0x63
     unsigned char    _pad64[0x84 - 0x64];          // +0x64
@@ -72,6 +73,10 @@ public:
     CTimer           m_timer90;                    // +0x90
     CTimer           m_timer94;                    // +0x94
     CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 NScript::CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

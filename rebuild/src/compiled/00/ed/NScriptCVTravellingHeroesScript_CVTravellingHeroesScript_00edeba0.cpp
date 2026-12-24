@@ -86,6 +86,7 @@ struct __declspec(novtable) CQuestScriptBase : CScriptBase {   // the argument p
 namespace NScript {
 class CV_TravellingHeroesScript : public CQuestScriptBase {
 public:    // vtable 0x012F407C
+    virtual ~CV_TravellingHeroesScript();
     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
@@ -96,8 +97,13 @@ public:    // vtable 0x012F407C
     bool WhisperCutscenePlayed;                          // +0x7c
     bool SnowTrollSceneDone;                             // +0x7d
     map<0x18> csargs;                                    // +0x80 map<CCharString, CCharString>
-    virtual void v00();
+    
     CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& gsi);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_TravellingHeroesScript;

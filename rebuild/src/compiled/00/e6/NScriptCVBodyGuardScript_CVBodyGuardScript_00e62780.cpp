@@ -88,7 +88,8 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_BodyGuardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     long                      TotalWages;                               // +0x48
     bool                      HeroCannotAffordHelp;                     // +0x4c
     bool                      HeroWieldingWeapon;                       // +0x4d
@@ -101,8 +102,13 @@ public:
     long                      ConversationIndex;                        // +0x70
     CTimer                    HenchmanDeadRespawnTimer[4];              // +0x74
     long                      HenchmanGlobalStatus[4];                  // +0x84
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E5D140
+CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E5D140
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

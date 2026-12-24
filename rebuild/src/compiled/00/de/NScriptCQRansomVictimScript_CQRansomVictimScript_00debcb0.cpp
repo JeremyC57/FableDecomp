@@ -47,7 +47,8 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_RansomVictimScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool                                       QuestStartScreened;       // +0x48
     bool                                       MissionSucceeded;         // +0x49
     bool                                       MissionFailed;            // +0x4a
@@ -71,8 +72,12 @@ public:
     CScriptGameResourceObjectScriptedThingBase seh_Victim;               // +0x8c
     CScriptGameResourceObjectScriptedThingBase seh_Brother;              // +0x9c
     CScriptGameResourceObjectScriptedThingBase seh_Ransommer;            // +0xac
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
-CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DE0320
+CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DE0320
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

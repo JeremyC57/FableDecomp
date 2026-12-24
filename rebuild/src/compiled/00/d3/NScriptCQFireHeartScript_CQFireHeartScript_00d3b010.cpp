@@ -177,7 +177,8 @@ class CFireHeartPatternDef { public:                        // 0x34 bytes, polym
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_FireHeartScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
-    CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool  QuestStartScreenShown;                            // +0x48
     bool  MissionSucceeded;                                 // +0x49
     bool  MissionFailed;                                    // +0x4A
@@ -233,8 +234,13 @@ class CQ_FireHeartScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { pub
     bool  HasScytheCutscenePlayed;                          // +0x1A1
     bool  KilledAllPrisoners;                               // +0x1A2
     bool  FreedAllPrisoners;                                // +0x1A3
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D34470
+CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D34470
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

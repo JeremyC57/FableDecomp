@@ -76,13 +76,19 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_BanditCampPathScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool                      OverheardBanditConversation;              // +0x48
     std::vector<CScriptThing> Bandits;                                  // +0x4c
     CScriptThing              Bandit1;                                  // +0x58
     CScriptThing              Bandit2;                                  // +0x64
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E46BD0
+CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E46BD0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

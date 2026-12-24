@@ -1,0 +1,8 @@
+# leaf ?OnPersist@CV_MazeResearchScript@NScript@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuestScriptObject@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$CRetailMap@$0BI@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailMap@$0BI@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	94	-	n	n	??0CV_MazeResearchScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+NEQ	NEQ	00ea86c0	b,c	pickany	40	48	n	n	??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z

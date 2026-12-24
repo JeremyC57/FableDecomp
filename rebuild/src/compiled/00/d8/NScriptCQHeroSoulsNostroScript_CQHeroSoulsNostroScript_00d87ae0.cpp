@@ -12,6 +12,7 @@
 //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
 // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
 //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 
@@ -36,9 +37,13 @@ class CQ_SunnyvaleMasterData;
 class CQ_HeroSoulsNostroScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_HeroSoulsNostroScript();
     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
     CTimer        NostroVulnerableTimer;                            // +0x54
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 
 CQ_HeroSoulsNostroScript::CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

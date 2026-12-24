@@ -1,0 +1,10 @@
+# leaf ?Alloc@CQ_TraderConflictEvilScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cdd160	c	pickany	34	34	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00cdd250	c	pickany	30	30	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VCScriptThing@@@@QAE@ABU?$allocator@VCScriptThing@@@@PAVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCScriptThing@@@@QAE@ABU?$allocator@VCScriptThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCScriptThing@@@@QAE@XZ
+EQ	EQ	00df5c90	c	pickany	62	62	n	n	??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NEQ	NEQ	00dfa080	b,c	pickany	30	48	n	y	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z

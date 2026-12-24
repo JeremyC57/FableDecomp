@@ -7,6 +7,7 @@
 //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
 // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
 //   body does not touch are one pad block.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CLevelScriptBase.h"
 namespace NScript {
@@ -14,9 +15,13 @@ class CQ_SunnyvaleMasterData;
 class CV_LostTraderScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CV_LostTraderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    virtual ~CV_LostTraderScript();    // ??1CV_LostTraderScript@NScript@@UAE@XZ
     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members48[0x58 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x58)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CScriptBase* __fastcall CV_LostTraderScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {

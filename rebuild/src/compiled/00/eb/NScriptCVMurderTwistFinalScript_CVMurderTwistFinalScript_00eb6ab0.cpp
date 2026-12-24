@@ -80,7 +80,8 @@ class CV_MurderTwistFinalScript : public CLevelScriptBase<CQ_SunnyvaleMasterData
 public:
     enum ESheriffState { };
     enum EAssassinState { };
-    CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     ESheriffState                                           SheriffState;                 // +0x48
     EAssassinState                                          AssassinState;                // +0x4c
     bool                                                    TaskDeclined;                 // +0x50
@@ -89,8 +90,13 @@ public:
     std::vector<CScriptThing>                               Guards;                       // +0x60
     CScriptGameResourceObjectScriptedThingBase              seh_Sheriff;                  // +0x6c
     std::vector<CScriptGameResourceObjectScriptedThingBase> seh_Guards;                   // +0x7c
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EAE910
+CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EAE910
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

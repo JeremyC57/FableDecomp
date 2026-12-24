@@ -50,6 +50,7 @@ class CCharString { public:                               // 4 bytes (data block
 namespace NScript {
 class CV_FisticuffsClubScript : public CQuestScriptObject {
 public:
+    virtual ~CV_FisticuffsClubScript();
     long RelevantRegion;                           // +0x48
     bool FighterOneInRing, FighterTwoInRing, ChallengeAccepted, FightFinished, HeroInsideRing,
          HeroOfferedFisticuffsClubEntry, HeroPaidEntryFee, HeroInFisticuffsClub, TylerInFight, HeroBeatTyler,
@@ -72,6 +73,11 @@ public:
     float BooNumber;                               // +0xb0
     CCharString RegionNames[5];                    // +0xb4
     CV_FisticuffsClubScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_FisticuffsClubScript;

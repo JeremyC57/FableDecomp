@@ -43,6 +43,7 @@ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp =
 namespace NScript {
 class CV_SwordInTheStoneScript : public CQuestScriptObject {   // vtable 0x012F301C
 public:
+    virtual ~CV_SwordInTheStoneScript();
     long         SwordRemovalAttemptCount;         // +0x48
     bool         SwordCutscene;                    // +0x4c
     bool         CrowdAttemptingToPullSword;       // +0x4d
@@ -61,6 +62,11 @@ public:
     CScriptThing CrowdMemberPullingNull;           // +0x70
     CTimer       CrowdSwordTimer;                  // +0x7c
     CV_SwordInTheStoneScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

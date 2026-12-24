@@ -1,0 +1,2 @@
+  CURED ??_7CQ_PrisonWardenGameScript@NScript@@6B@ 012dcb40
+VTBETTER 00dddc90 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 1, gone 0, stopping 0

@@ -1,0 +1,13 @@
+00ea2c60.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 OK notes 0
+  BOUND 012c2eec from the landed bindings; stored by the instruction at 00cdd173
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f00 starts here, stored by the instruction at 00cdd1a3
+00ea2c60.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00ea2c60.obj ??_7CV_KnotholeGladeGatesScript@NScript@@6B@ retail 012ed9d4 slots 5 BAD notes 0
+  BOUND 012ed9d4 from the landed bindings; stored by the instruction at 00e9fbec, 00ea2c89
+  0 OK 00ea2cc0 ??_ECV_KnotholeGladeGatesScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00e9fc10 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CV_KnotholeGladeGatesScript@NScript@@UAEXXZ
+  2 BAD 00e9fcd0 ?Main@CScriptBase@@MAEXXZ want ?Main@CV_KnotholeGladeGatesScript@NScript@@UAEXXZ
+  END next table 012ed9e8 starts here, stored by the instruction at 00e9fc51
+GATE2 BAD

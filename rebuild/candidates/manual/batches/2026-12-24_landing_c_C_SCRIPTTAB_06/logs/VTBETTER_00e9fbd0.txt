@@ -1,0 +1,2 @@
+  CURED ??_7CV_KnotholeGladeGatesScript@NScript@@6B@ 012ed9d4
+VTBETTER 00e9fbd0 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 1, gone 0, stopping 0

@@ -55,6 +55,7 @@ void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
 namespace NScript {
 class CQ_HeroSoulsBriarScript : public CQuestScriptObject {
 public:   // vtable 0x012D41BC
+    virtual ~CQ_HeroSoulsBriarScript();
     bool             PlayedBriarCS;                // +0x48
     CScriptGameResourceObjectScriptedThingBase seh_BriarRose;   // +0x4c
     CRetailMap<0x18> csargs;                       // +0x5c
@@ -64,6 +65,10 @@ public:   // vtable 0x012D41BC
     CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game);
 public:
     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_HeroSoulsBriarScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 } // namespace NScript
 using NScript::CQ_HeroSoulsBriarScript;

@@ -1,0 +1,9 @@
+00df4070.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 OK notes 0
+  BOUND 012c2eec from the landed bindings; stored by the instruction at 00cdd173
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f00 starts here, stored by the instruction at 00cdd1a3
+00df4070.obj ??_7CQ_SummoningTheShipScript@NScript@@6B@ retail 012de10c slots 5 OK notes 0
+  BOUND 012de10c from the landed bindings; stored by the instruction at 00df1206, 00df4094
+  0 OK 00df40c0 ??_ECQ_SummoningTheShipScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012de120 starts here, stored by the instruction at 00df1321
+GATE2 OK

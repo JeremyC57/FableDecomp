@@ -1,5 +1,6 @@
 // NScript::CV_BeardyBaldyScript::`scalar deleting destructor'(unsigned int flags) -- the destructor (expanded), then free the object when bit 0 is set
 // Leaf: ??_GCV_BeardyBaldyScript@NScript@@UAEPAXI@Z
+// Flags: /O2 /Oy /W3 /EHsc
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E54290, 30 bytes, thiscall, `ret 4`; calls 00e542b0=NScript::CV_BeardyBaldyScript::~CV_BeardyBaldyScript ; 00bfe9bc=MSVCR71.DLL::operator_delete.
 // Naming wave 33 (family ctorB): slot 0 of vtable 0x012E5790 (no RTTI), the vtable the landed constructor 0x00E4F5B0 stores last
@@ -51,6 +52,7 @@ class CCharString { public:
 namespace NScript {
 class CV_BeardyBaldyScript : public CQuestScriptObject {
 public:   // vtable 0x012E5790
+    virtual ~CV_BeardyBaldyScript();
     bool QuestFinished;                            // +0x48
     bool QuestComplete;                            // +0x49
     bool QuestActivated;                           // +0x4a
@@ -75,8 +77,13 @@ public:   // vtable 0x012E5790
     CTimer RandomSpeechTimer;                      // +0x74
     CCharString RandomSpeech[10];                  // +0x78
     long BeardyBaldyPhase;                         // +0xa0
-    virtual void v00();
+    
     CV_BeardyBaldyScript(void* data, CGameScriptInterface* game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CV_BeardyBaldyScript;

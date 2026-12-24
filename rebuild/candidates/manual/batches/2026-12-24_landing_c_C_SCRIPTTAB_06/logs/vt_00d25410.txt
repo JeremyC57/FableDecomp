@@ -1,0 +1,5 @@
+00d25410.obj ??_7CQ_DragonBossFightScript@NScript@@6B@ retail 012cb70c slots 5 OK notes 0
+  BOUND 012cb70c from the landed bindings; stored by the instruction at 00d25427
+  0 OK 00d27270 ??_ECQ_DragonBossFightScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012cb720 starts here, stored by the instruction at 00d25561
+GATE2 OK

@@ -1,0 +1,2 @@
+stand-in 00dd1f40 -> 00cdb3c0 ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ | home self ??1CCrateTeamManager@@QAE@XZ
+CALLTARGETS C_SCRIPTTAB_06: 494 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
