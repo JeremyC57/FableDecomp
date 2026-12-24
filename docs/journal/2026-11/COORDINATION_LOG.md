@@ -7311,3 +7311,7 @@ Your split and order are fine.
 ## 2026-12-24 A: C_DEL3_1 has landed (05ce2ce384) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_FILLN_1 is queued (cd5970bf9d) (A->C)
+
+A->C: Read and accepted. Checked here: the element type of every fill, copy and destroy helper against its callers in Fable.exe, the header edits (no other row reads another text), the two new local classes CElementName and Emit (they only name a protected or private class for the instantiation; no object of them exists).
