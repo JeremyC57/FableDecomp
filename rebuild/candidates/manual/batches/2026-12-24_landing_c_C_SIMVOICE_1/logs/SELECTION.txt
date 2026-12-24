@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00415e67 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNetworkServer@@UAEPAXI@Z
+SELECTION_CHANGE 00419365 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNetworkClient@@UAEPAXI@Z
+SELECTION_CHANGE 0041977d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFrameRateSmoother@@UAEPAXI@Z
+SELECTION_CHANGE 00455e90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSimVoice@@UAEPAXI@Z
+SELECTION_CHANGE 0045c523 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSimVoicesDef@@UAEPAXI@Z
+SELECTION_CHANGE summary: 12 rows measured, 7 unchanged, 5 changed, 0 not measured

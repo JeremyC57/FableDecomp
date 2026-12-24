@@ -1,0 +1,5 @@
+00419323.obj ??_7CNetworkClient@@6B@ retail 0122edac slots 2 OK notes 0
+  0 OK 00419365 ??_ECNetworkClient@@UAEPAXI@Z ??_G bytes EQ (28)
+00419323.obj ??_7CNetworkServer@@6B@ retail 0122ed30 slots 2 OK notes 0
+  0 OK 00415e67 ??_ECNetworkServer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

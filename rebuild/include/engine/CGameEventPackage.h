@@ -6,6 +6,10 @@
 #ifdef FABLE_RETAIL_CGAMEEVENTPACKAGE
 class CGameEventPackage {
 public:
+#ifdef FABLE_RETAIL_CGAMEEVENTPACKAGE_CTOR
+    // Opt-in (row 0x00419323): Ego_r.pdb / FableWin.pdb ??0CGameEventPackage@@QAE@XZ, called out of line there. Declaration only.
+    CGameEventPackage();                                                // 0x00419220
+#endif
     long GetTimeStamp() const { return TimeStamp; }
 #ifdef FABLE_RETAIL_CGAMEEVENTPACKAGE_GETEVENTS
     // Nested opt-in (NF52, row 0x00434A60 CDisplayEngine::ConfirmFeedbackGameEventPackage): Ego_r.pdb / FableWin.pdb

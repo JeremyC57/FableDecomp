@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 18670 landed candidate objects
+orphan check: preprocessor cache 19089 hits, 72 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 18613 hits (491 of them thin rows read from their unit), 57 compiled ($S/orphan_cache)
+  ??0CSimVoicesDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFrameRateSmoother@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCNetworkClient@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCNetworkServer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSimVoice@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSimVoicesDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

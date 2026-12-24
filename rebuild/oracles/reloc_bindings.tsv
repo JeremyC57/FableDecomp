@@ -11244,7 +11244,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z	00663990	008c8960
 ??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z	006af2b0	0090ca60
 ?g_vtbl_01233f8c@@3HB	01233f8c	00456fd8
-?DestructMember_00455e59@@YIXPAX@Z	00455e59	0045c523
 ?DestructMember_0045645d@@YIXPAX@Z	0045645d	0045d2d1
 ??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	0048d520	0048d680
 ?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA	0123aedc	004d3a3e
@@ -11310,7 +11309,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?real_dtor@CHeroMarriageDef@@QAEXXZ	0044f81a	0044f7fe
 @CTattooDef_dtor@4	0044fa6d	0044fa51
 ?CGameDefinitionManager_dtor@@YIXPAX@Z	00450bff	00450be3
-@CSimVoice_dtor@4	00455e59	00455e90
 ?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z	00456010	00455ff4
 ?CAppearanceModifierDef_dtor@CAppearanceModifierDef@@QAEXXZ	0045641a	004563fe
 ?CFactionDef_dtor@CFactionDef@@QAEXXZ	00456531	00456515
@@ -39221,7 +39219,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220
 ?Dtor@CEngineWaterRenderer@@QAEXXZ	00b71880	00b7ee60
 ?Dtor@CEventHitBy@@QAEXXZ	00811be0	0083b0f0
-?Dtor@CFrameRateSmoother@@QAEXXZ	00419764	0041977d
 ?Dtor@CFrontEndManager@@QAEXXZ	005954ad	0059b641
 ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0
 ?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790
@@ -39237,7 +39234,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CModeSitBase@@QAEXXZ	008d71d0	008e3570
 ?Dtor@CMoveOnCylinder@@QAEXXZ	0056e0e0	00637830
 ?Dtor@CNavigatorFlyer@@QAEXXZ	00a47180	00a19b20
-?Dtor@CNetworkClient@@QAEXXZ	00419352	00419365
 ?Dtor@CObject@@QAEXXZ	005195b0	0051a3d0
 ?Dtor@COptimisedPrimitive@@QAEXXZ	00ad84d0	00ad8770
 ?Dtor@CPSCRenderMesh@@QAEXXZ	00b017f0	00b05ad0
@@ -47290,3 +47286,8 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46c60	00c46c60
 ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46c80	00c46c80
 ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	00c46ca0	00c46ca0
+??_GCNetworkServer@@UAEPAXI@Z	00415e67	00415e67
+??_GCNetworkClient@@UAEPAXI@Z	00419365	00419365
+??_GCFrameRateSmoother@@UAEPAXI@Z	0041977d	0041977d
+??_GCSimVoice@@UAEPAXI@Z	00455e90	00455e90
+??_GCSimVoicesDef@@UAEPAXI@Z	0045c523	0045c523

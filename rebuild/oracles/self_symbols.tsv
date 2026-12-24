@@ -193,7 +193,7 @@ address	symbol	status	leaf_given
 00415cf0	?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z	MATCH	?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z
 00415d90	?ToWideString@CDefString@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	ToWideString
 00415e50	??0CNetworkServer@@QAE@XZ	RELOCATION_MATCH	??0CNetworkServer@
-00415e67	?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00415e67	??_GCNetworkServer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCNetworkServer@@UAEPAXI@Z
 00415e84	?ValidateDefinitions@CMainGameComponent@@IAEXXZ	MATCH	?ValidateDefinitions@CMainGameComponent@@IAEXXZ
 00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	RELOCATION_MATCH	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z
 00416202	?UpdateAverageFrameDuration@CMainGameComponent@@IAEXN@Z	RELOCATION_MATCH	?UpdateAverageFrameDuration@CMainGameComponent@@IAEXN@Z
@@ -221,17 +221,17 @@ address	symbol	status	leaf_given
 00419270	??0CDisplayEngineInit@@QAE@XZ	MATCH	??0CDisplayEngineInit@@QAE@XZ
 004192b0	??_GCAFile@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00419300	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z	RELOCATION_MATCH	??_GCParticleEnvironmentInteraction@@UAEPAXI@Z
-00419323	??0CNetworkClient@@QAE@XZ	RELOCATION_MATCH	??0CNetworkClient@
-00419365	?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00419323	??0CNetworkClient@@QAE@XZ	RELOCATION_MATCH	??0CNetworkClient@@QAE@XZ
+00419365	??_GCNetworkClient@@UAEPAXI@Z	RELOCATION_MATCH	??_GCNetworkClient@@UAEPAXI@Z
 004193a0	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z	MATCH	?reset@?$scoped_ptr@VCPlayerManager@@@boost@@QAEXPAVCPlayerManager@@@Z
 0041940c	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z	MATCH	?reset@?$scoped_ptr@VCDisplayEngine@@@boost@@QAEXPAVCDisplayEngine@@@Z
 004195f8	?StoreMemberReturnThis_004195f8@T@@QAEPAU1@HH@Z	MATCH	?StoreMemberReturnThis_004195f8@T@@QAEPAU1@HH@Z
 00419650	?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	MATCH	?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ
 00419680	?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ	MATCH	IsBulletTimeActive@CBulletTimeManager
 0041971e	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
-00419747	??0CFrameRateSmoother@@QAE@XZ	RELOCATION_MATCH	??0CFrameRateSmoother@
+00419747	??0CFrameRateSmoother@@QAE@XZ	RELOCATION_MATCH	??0CFrameRateSmoother@@QAE@XZ
 00419764	??1CFrameRateSmoother@@UAE@XZ	RELOCATION_MATCH	??1CFrameRateSmoother@@UAE@XZ
-0041977d	?ScalarDeletingDestructor@CFrameRateSmoother@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0041977d	??_GCFrameRateSmoother@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFrameRateSmoother@@UAEPAXI@Z
 0041a430	?GetMyDocumentsDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	RELOCATION_MATCH	GetMyDocumentsDir
 0041a7c0	??0C2DBoxF@@QAE@ABV0@@Z	MATCH	??0C2DBoxF@@QAE@ABV0@@Z
 0041a850	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ	RELOCATION_MATCH	GetSize
@@ -1114,10 +1114,10 @@ address	symbol	status	leaf_given
 00455d28	??_GCMaterialDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMaterialDef@@UAEPAXI@Z
 00455ddd	?GetSizeofClass@CCombatTypeDef@@UAEKXZ	MATCH	?GetSizeofClass@CCombatTypeDef@@UAEKXZ
 00455de3	?scalar_deleting_destructor@CCombatTypeDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00455e39	??0CSimVoice@@QAE@XZ	RELOCATION_MATCH	??0CSimVoice
+00455e39	??0CSimVoice@@QAE@XZ	RELOCATION_MATCH	??0CSimVoice@@QAE@XZ
 00455e59	??1CSimVoice@@UAE@XZ	RELOCATION_MATCH	??1CSimVoice@@UAE@XZ
 00455e8c	?GetSizeofClass@CSimVoicesDef@@UAEKXZ	MATCH	?GetSizeofClass@CSimVoicesDef@@UAEKXZ
-00455e90	?CSimVoice_scalar_deleting_destructor@@YIPAXPAVCSimVoice@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00455e90	??_GCSimVoice@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSimVoice@@UAEPAXI@Z
 00455ec6	?GetSizeofClass@CSoundThemeDef@@UAEKXZ	MATCH	?GetSizeofClass@CSoundThemeDef@@UAEKXZ
 00455eca	??_GCSoundThemeDef@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00455ef0	??0CThingNoiseDef@@QAE@XZ	RELOCATION_MATCH	??0CThingNoiseDef@@QAE@XZ
@@ -1333,7 +1333,7 @@ address	symbol	status	leaf_given
 0045c112	??4CMaterialDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CMaterialDef@
 0045c2e3	?Copy@CCombatTypeDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCombatTypeDef@@UAEXPBVCDefClassBase@@@Z
 0045c2e8	??4CCombatTypeDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	Copy
-0045c523	?CSimVoicesDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0045c523	??_GCSimVoicesDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSimVoicesDef@@UAEPAXI@Z
 0045c549	?CSoundThemeDef_Copy@@YIXPAVCSoundThemeDef@@PAX@Z	MATCH	Copy
 0045c54e	??4CSoundThemeDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CSoundThemeDef@
 0045c5ab	?CSoundThemeDef_Alloc@@YAPAVCSoundThemeDef@@XZ	RELOCATION_MATCH	Alloc
@@ -34135,3 +34135,4 @@ address	symbol	status	leaf_given
 00c46c80	?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
 00c46ca0	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
 00c5c130	?sal_levelToGain@@YAMH@Z	RELOCATION_MATCH	?sal_levelToGain@@YAMH@Z
+00455e72	??0CSimVoicesDef@@QAE@XZ	RELOCATION_MATCH	??0CSimVoicesDef@@QAE@XZ

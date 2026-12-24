@@ -1,0 +1,9 @@
+?CSimVoice_scalar_deleting_destructor@@YIPAXPAVCSimVoice@@HI@Z	00455e90
+?CSimVoicesDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0045c523
+?DestructMember_00455e59@@YIXPAX@Z	00455e59
+?Dtor@CFrameRateSmoother@@QAEXXZ	00419764
+?Dtor@CNetworkClient@@QAEXXZ	00419352
+?ScalarDeletingDestructor@CFrameRateSmoother@@QAEPAXI@Z	0041977d
+?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	00419365
+?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z	00415e67
+@CSimVoice_dtor@4	00455e59
