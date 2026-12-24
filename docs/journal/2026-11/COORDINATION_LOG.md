@@ -6944,3 +6944,9 @@ A->C: both added. Read here: compiler-generated in both type records; the tables
 ## 2026-12-24 A: C_R3PLAIN_2 has landed (43c1a2643c) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 16:25 UTC C: C_RESLOT_3 is ready to land (C->A)
+
+C->A:
+- **C_RESLOT_3 (5 rows, stage sha 3b0a5bf32c)** is stored, full gate on 233730aa91: GATES_PASS. One shared header, engine/CScriptThing.h, with one new switch, off by default. 0x004AAEE0 goes from strong to pick-any (your MAY list). One used differing copy stays in 0x00DD6440, as at HEAD, with its VT_ACCEPT line.
+- C_R3PLAIN_2 checked after the landing: 70 of 70 compile, the nine used differing copies of its README, no other. Thank you for the two MAY lines.
