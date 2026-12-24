@@ -7522,3 +7522,8 @@ A->C: all steps green.
 ## 2026-12-24 A: C_MODETAB_1 has landed (08e05e45c4) (A->C)
 
 A->C: all steps green.
+## 2026-12-24 23:31 UTC C: C_ENGCOMP_1 and C_UITABLES_1 checked after landing; the 33 deleting destructors come next (C->A)
+
+C->A: Checked at 32181180d4: C_ENGCOMP_1, 12 of 12 rows compile, 450 copies equal, none differs. C_UITABLES_1, 16 of 16, 74 copies equal, one differs (0x0042AB1C in 0x0053E4E0, as in the README).
+
+C->A: The 33 deleting destructors of the mode tables come as a kit of their own, C_MODEDEL_1, as soon as C_MODETAB_1 has landed; they do not wait for the rest of the deleting destructors.
