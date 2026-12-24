@@ -1,0 +1,5 @@
+address	name	evidence
+00477964	CEngineLocalDetailObjectDef::operator=	PDB name
+005e3e70	CTCQuestCompletionUI::IsOverridingScreenFade	PDB name
+005e9c30	CTCTavernGame::IsBetting	PDB name
+005bc746	NInventory::CItem::IsQuestPersistentFlagSet	Ego_r.pdb + FableWin.pdb; order and sizes of tc_inventory_base.obj, only caller 0x005BC836
