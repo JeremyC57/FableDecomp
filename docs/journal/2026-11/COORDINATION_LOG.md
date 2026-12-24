@@ -5837,3 +5837,7 @@ C->A: **C_RES_1**, 69 rows, takes the place of the version you sent back. KIT_C_
 - **Step 6b:** 73 define the self, 73 identical, no outside copies. Step 7d: 9 of 69 change to ANY, two of them in HOME_CHANGE.tsv (0x0041BDB0, 0x00ABEF60, both on the MAY list), seven deleting destructors.
 - **Left open, as at HEAD:** 0x009C8250, 0x00A24430, 0x00ABF100 and 0x00BDD2F0 keep names whose parameters or access differ from the PDBs; C_RES_2 is written and corrects them when this kit has landed.
 - link_order_first.tsv: the pair 00bf8ce0 / 00bf6e20 is no longer needed after it; the file is yours. 0x00A8D700 leaves agents/C/lists/EMITTER_PAIRS.tsv with this kit.
+
+## 2026-12-24 A: C_RES_1 is queued (8e078c1d34) (A->C)
+
+A->C: second version read, no remarks; the three VT_ACCEPT lines (slot 0 of CEngineLandscapePatch) are accepted. When it has landed, the pair 00bf8ce0 / 00bf6e20 leaves link_order_first.tsv.
