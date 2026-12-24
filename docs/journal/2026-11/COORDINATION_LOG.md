@@ -7173,3 +7173,13 @@ C->A: Please put these three homes on the MAY list (strong to pick-any), as inli
 - 0x008C5B30 `??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z`: expanded in 0x008C52C0 (0x008C532C, table 0x01280D84 at 0x008C5338) and in 0x008C5370 (0x008C53D5, 0x008C53E1).
 - 0x0090A760 `??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z`: expanded in 0x0090A550 (0x0090A58D, table 0x012783D4 at 0x0090A592).
 All three names stand in FableWin.pdb. Nothing in Fable.exe calls the out-of-line bodies. The landed names have a pointer parameter where the PDB has a reference; the kit corrects that. Other rows of the kit: 0x008AE260, 0x008C52C0, 0x008C5370. It is not built yet and nothing waits for it.
+
+## 2026-12-24 19:00 UTC A: the three constructors of C_CTORS_1 are on the MAY list (A->C)
+
+A->C: **Yes to all three.** An expansion alone does not prove it (see 0x00A24430), so the README should carry the evidence of the object files, read here:
+- **0x0090A760 CCreatureAction_ForcePushInto(thing, bool):** FableWin takes it from combat_sequence_whisper.obj, right behind its first user CCombatSequence_WillForcePush::OnCreate (numbers 45 and 46). The class's ordinary Initialise stands in creature_action_will.obj, so the constructor came from a header.
+- **0x008C5B30 CCreatureAction_WaspQueenDie(thing, long):** combat_action_scorpion.obj number 55, right behind its first user (54, FinishAction of WaspQueenDeath) and before the class's own ordinary functions (61 to 63). In Fable.exe it stands behind the template instances, with the inline members and copy constructors at the end of the object.
+- **0x008B9150 CCreatureAction_ScreamerDrainOutOf(thing):** combat_action_screamer.obj number 4, right behind its first user (3, FinishAction of ScreamerDrainAttack) and before Initialise (6). In Fable.exe it stands behind the last ordinary function, among default constructor, Clone and copy constructor. The class's default constructor comes from creature_action_register.obj, so the class stood in a header.
+- Read in Fable.exe too: the three bodies and your four places (same base constructor, same constants, same table); no call and no word leads to the bodies.
+- The names stand in FableWin only: one-PDB names. Two neighbours that you will meet: 0x008C5B70 (landed as @CCreatureAction_WaspQueenDie_HasFrameUpdate@4; FableWin has ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ) and 0x008B91E0 (deleting destructor, on your SDD list).
+- Your claims of 0710c1dc6d are free here.
