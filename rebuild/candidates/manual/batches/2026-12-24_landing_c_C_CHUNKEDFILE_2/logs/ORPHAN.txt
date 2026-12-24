@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13871 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 30418 landed candidate objects
+orphan check: preprocessor cache 31886 hits, 44 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30387 hits (1512 of them thin rows read from their unit), 31 compiled ($S/orphan_cache)
+  ??_7C3DMeshFilePartitionChunkRetail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileDummyObjectChunkFactory@@QAEPAUC3DMeshFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChunkDescription@C3DMeshFileVerticesChunk_Methods@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?N@C3DMeshPartitionElement@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFilePartitionChunk_Methods@@QAEXAAVCDataInputStream@@JAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFileVerticesChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFileXUVTangentChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@?$CArray@VC3DVector@@@@QAEXKABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteToFile@C3DMeshFilePartitionChunk_Methods@@QAEXPAXH@Z: 0 landed objects define or reference it, 0 not cleared

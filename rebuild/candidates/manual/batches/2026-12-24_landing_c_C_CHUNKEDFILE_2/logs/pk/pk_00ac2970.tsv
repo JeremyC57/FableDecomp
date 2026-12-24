@@ -1,0 +1,6 @@
+# leaf ?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0C3DMeshPartitionElement@@QAE@XZ

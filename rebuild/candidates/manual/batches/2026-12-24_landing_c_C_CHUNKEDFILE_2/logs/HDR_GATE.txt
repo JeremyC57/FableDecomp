@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_CreateNewInstance_00aa5b30.cpp: 10 declarations added to the local model of CChunkedFileChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp: 4 declarations added to the local model of C3DMeshFileDummyObjectChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp: 4 declarations added to the local model of C3DMeshFileHelperPointChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_CreateNewInstance_00aaa0c0.cpp: 4 declarations added to the local model of C3DMeshFileDummyObjectChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_CreateNewInstance_00aaa0c0.cpp: 4 declarations added to the local model of C3DMeshFileHelperPointChunk, which has a shared header

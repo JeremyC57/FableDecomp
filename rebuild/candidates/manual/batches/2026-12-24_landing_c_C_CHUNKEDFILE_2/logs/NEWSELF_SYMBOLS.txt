@@ -1,0 +1,12 @@
+??0C3DMeshFileVerticesChunk@@QAE@XZ
+??1C3DMeshFileVerticesChunk@@UAE@XZ
+??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z
+?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ
+?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ
+?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ
+?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ
+?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ
+?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z

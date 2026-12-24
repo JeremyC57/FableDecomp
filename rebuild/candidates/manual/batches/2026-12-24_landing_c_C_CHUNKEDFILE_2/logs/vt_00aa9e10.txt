@@ -1,0 +1,5 @@
+00aa9e10.obj ??_7C3DMeshFileDummyObjectChunk@@6B@ retail 0129e5f4 slots 11 OK notes 0
+  0 OK 00aab1a0 ??_EC3DMeshFileDummyObjectChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa9e10.obj ??_7C3DMeshFileHelperPointChunk@@6B@ retail 0129e5b4 slots 11 OK notes 0
+  0 OK 00aab150 ??_EC3DMeshFileHelperPointChunk@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

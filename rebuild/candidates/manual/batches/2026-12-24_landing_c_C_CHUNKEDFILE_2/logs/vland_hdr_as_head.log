@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00aa5b30   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa5b30   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa5b30   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa5b30   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa5b30   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXUVTangentChunk (engine/C3DMeshFileXUVTangentChunk.h)
+00aa5b30   RELOCATION_MATCH PASS   CreateNewInstance
+00aaa0c0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aaa0c0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aaa0c0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelperPointChunk (engine/C3DMeshFileHelperPointChunk.h)
+00aaa0c0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileDummyObjectChunk (engine/C3DMeshFileDummyObjectChunk.h)
+00aaa0c0   RELOCATION_MATCH PASS   CreateNewInstance
+00abc800   RELOCATION_MATCH PASS   CreateNewInstance
+00ac2920   WARN SHARED_HEADER_AVAILABLE C3DMeshPartitionElement (engine/C3DMeshPartitionElement.h)
+00ac2920   RELOCATION_MATCH PASS   WriteToFile
+
+WINS: 4
+  00aa5b30 RELOCATION_MATCH C3DMeshFileXUVTangentChunk::?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aaa0c0 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00abc800 RELOCATION_MATCH C3DMeshFileVerticesChunk::?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ac2920 RELOCATION_MATCH C3DMeshFilePartitionChunk::?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+addr       parity           behav  name
+00aa6a60   RELOCATION_MATCH PASS   ReadFromFile
+00abc780   RELOCATION_MATCH PASS   C3DMeshFileVerticesChunk
+00abd150   RELOCATION_MATCH PASS   ReadFromFile
+00ac2970   WARN SHARED_HEADER_AVAILABLE C3DMeshPartitionElement (engine/C3DMeshPartitionElement.h)
+00ac2970   RELOCATION_MATCH PASS   ReadFromFile
+
+WINS: 4
+  00aa6a60 RELOCATION_MATCH C3DMeshFileXUVTangentChunk::?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00abc780 RELOCATION_MATCH C3DMeshFileVerticesChunk::??0C3DMeshFileVerticesChunk@@QAE@XZ
+  00abd150 RELOCATION_MATCH C3DMeshFileVerticesChunk::?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ac2970 RELOCATION_MATCH C3DMeshFilePartitionChunk::?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+addr       parity           behav  name
+00aa9e10   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa9e10   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00aa9e10   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa9e10   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelperPointChunk (engine/C3DMeshFileHelperPointChunk.h)
+00aa9e10   WARN SHARED_HEADER_AVAILABLE C3DMeshFileDummyObjectChunk (engine/C3DMeshFileDummyObjectChunk.h)
+00aa9e10   RELOCATION_MATCH PASS   C3DMeshFileDummyObjectChunk
+00abc7b0   RELOCATION_MATCH PASS   ~C3DMeshFileVerticesChunk
+00abee10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ac29c0   RELOCATION_MATCH PASS   CreateNewInstance
+
+WINS: 4
+  00aa9e10 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::??0C3DMeshFileDummyObjectChunk@@QAE@XZ
+  00abc7b0 RELOCATION_MATCH C3DMeshFileVerticesChunk::??1C3DMeshFileVerticesChunk@@UAE@XZ
+  00abee10 RELOCATION_MATCH C3DMeshFileVerticesChunk::??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z
+  00ac29c0 RELOCATION_MATCH C3DMeshFilePartitionChunk::?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ

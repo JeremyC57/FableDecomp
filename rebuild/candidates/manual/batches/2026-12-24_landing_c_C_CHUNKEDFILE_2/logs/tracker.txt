@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00a96a90	split_unknown	->	agree_std	1	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z
+MOVE	00a97040	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXPAVC3DVertex2@@IABV3@@Z
+MOVE	00aa5b30	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00aa6a60	rtti_identified	->	agree_pdb	1	?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+MOVE	00aaa0c0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	00abd150	rtti_identified	->	agree_pdb	1	?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+MOVE	00abec70	rtti_identified	->	agree_pdb	1	?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ
+MOVE	00ac27a0	split_fixable	->	agree_pdb	1	?WriteToFile@C3DMeshPartitionElement@@QBEXAAVCDataOutputStream@@@Z
+MOVE	00ac2920	rtti_identified	->	agree_pdb	1	?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+MOVE	00ac2970	rtti_identified	->	agree_pdb	1	?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+MOVE	00ac29c0	rtti_identified	->	agree_pdb	1	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ
+MOVE	0129ef4c	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

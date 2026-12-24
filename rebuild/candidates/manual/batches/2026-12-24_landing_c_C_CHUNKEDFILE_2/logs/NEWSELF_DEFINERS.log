@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 48 landed candidate objects
+orphan check: preprocessor cache 54 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 48 hits (6 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0C3DMeshFileVerticesChunk@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1C3DMeshFileVerticesChunk@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ: 7 landed objects define or reference it, 7 not cleared
+  ?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z: 0 landed objects define or reference it, 0 not cleared

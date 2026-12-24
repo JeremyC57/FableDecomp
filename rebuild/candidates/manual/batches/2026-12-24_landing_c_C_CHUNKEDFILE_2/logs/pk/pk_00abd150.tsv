@@ -1,0 +1,14 @@
+# leaf ?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVertex2@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@VC3DVertex2@@@@AAEPAVC3DVertex2@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEAAVC3DVertex2@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@VC3DVertex2@@@@QAEPAVC3DVertex2@@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?resize@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXIABVC3DVertex2@@@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	?resize@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXI@Z

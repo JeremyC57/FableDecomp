@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00abec70   RELOCATION_MATCH PASS   GetChunkDescription
+
+WINS: 1
+  00abec70 RELOCATION_MATCH C3DMeshFileVerticesChunk::?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ

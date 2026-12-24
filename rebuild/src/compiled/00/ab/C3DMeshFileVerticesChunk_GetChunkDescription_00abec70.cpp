@@ -1,23 +1,16 @@
-#include "engine/C3DMeshFileVerticesChunk.h"  // retyped onto the PDB layout; byte parity re-verified
+// C3DMeshFileVerticesChunk::GetChunkDescription() const: "Vertex List"
+// Leaf: ?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ
+// Name: Ego_r.pdb and FableWin.pdb; slot 1 of the class table 0x0129ECF8.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABEC70.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK
+#define FABLE_RETAIL_C3DMESHFILEVERTICESCHUNK_CTOR
+#include "fable_string.h"
+#include "engine/C3DMeshFileVerticesChunk.h"
 
-class CCharString { public:
-    char* Data;
-    CCharString(const char* text, long length);
-};
-
-__declspec(noinline) CCharString::CCharString(const char* text, long length)
-{
-    Data = (char*)text;
-    if (length) Data = (char*)text + 1;
-}
-
-struct C3DMeshFileVerticesChunk_Methods : C3DMeshFileVerticesChunk {
-    CCharString GetChunkDescription() const;
-};
-
-// Literal (NF413, 2026-11-25): HEAD cast the retail address (const char*)0x0129ED24; it is now the literal spelled from retail's bytes
-//   at 0x0129ED24 (narrow "Vertex List", NUL-terminated).
-CCharString C3DMeshFileVerticesChunk_Methods::GetChunkDescription() const
+const CCharString C3DMeshFileVerticesChunk::GetChunkDescription() const
 {
     return CCharString("Vertex List", -1);
 }

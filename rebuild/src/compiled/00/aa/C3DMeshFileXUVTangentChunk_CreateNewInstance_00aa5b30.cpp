@@ -1,15 +1,16 @@
-// C3DMeshFileXUVTangentChunkFactory::CreateNewInstance() -- registers `new C3DMeshFileXUVTangentChunk` (inline ctor: CChunkedFileChunk("XUVT") + two empty CArrays, 0x28 bytes) through factory slot 10
+// C3DMeshFileXUVTangentChunk::CreateNewInstance() const -- hands `new C3DMeshFileXUVTangentChunk` (inline ctor: CChunkedFileChunk("XUVT") + two empty CArrays, 0x28 bytes) to InitNewInstance (slot 10)
+// Leaf: ?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA5B30, length 85 bytes.
-// Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28 RegisterNewChunk
+// Callees: 0x00BFEA1A operator new, 0x00AA7590 CChunkedFileChunk ctor, vslot +0x28 InitNewInstance
 // operator new takes 0x28: the two CArray<C3DVector> are 0x0c each in retail (the PDB header says 0x10 each, sizeof 0x30).
 //
 // ---- shared retail model for the C3DMeshFile*Chunk family (TLC Fable.exe) -----------------------
 // The PDB header rebuild/include/engine/<Class>.h comes from Ego_r.pdb, a later build in which the
 // C3DMeshFileChunk base is 0x34 bytes and CArray<T> is 0x10 bytes; in retail TLC the base is 0x2c
 // (every derived member sits 8 bytes lower, the vtable slots are the same) and CArray<T> is three
-// pointers (0x0c: the XUVTangent factory allocates 0x28 bytes for two CArrays behind a 0x10 base).
+// pointers (0x0c: CreateNewInstance allocates 0x28 bytes for two CArrays behind a 0x10 base).
 // The bytes decide, so this file models the retail layout with the PDB member names and says so here
 // instead of including the disagreeing header.
 class CCharString { public:
@@ -46,8 +47,26 @@ class CDataInputStream { public:
 };
 
 // CChunkedFileChunk (0x10: vptr, ChunkType[5], Parent) is the base of the X* chunks.
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CChunkedFileSuperChunk;
+class CDataInputStream;
+class CDataOutputStream;
 class CChunkedFileChunk { public:
-    virtual void v0();
+    virtual ~CChunkedFileChunk();                                                                 // slot 0  0x00AA8D50
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA75D0
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA75F0
+    virtual int IsSuperChunk() const;                                                          // slot 3  0x00AA7620
+    virtual int IsUnknownType() const;                                                         // slot 4  0x00AA7610
+    virtual CChunkedFileSuperChunk *GetAsSuperChunk();                                         // slot 6  0x00AA7630
+    virtual const CChunkedFileSuperChunk *GetAsSuperChunk() const;                             // slot 5  0x00AA7640
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &) = 0;    // slot 7
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const = 0;              // slot 8
+    virtual CChunkedFileChunk *CreateNewInstance() const = 0;                                  // slot 9
+protected:
+    virtual CChunkedFileChunk *InitNewInstance(CChunkedFileChunk *) const;                     // slot 10  0x00AA7690
     protected:
     CChunkedFileChunk(const char* chunkType);           // 0x00AA7590 (Ego_r / FableWin: protected ??0...@@IAE@PBD@Z)
     public:
@@ -69,26 +88,25 @@ struct C3DMeshFileChunk {
     unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
 };
 
-// The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
-// (rtti-vtables.tsv lists CreateNewInstance at slot 9 of the chunk's own vtable: the prototype chunk
-// creates its sibling and registers it through slot 10; both models give the same bytes.)
-struct CChunkedFileChunkFactory {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-    virtual CChunkedFileChunk* RegisterNewChunk(CChunkedFileChunk* chunk);   // slot 10 (+0x28)
-};
-// ------------------------------------------------------------------------------------------------
 
 class C3DMeshFileXUVTangentChunk : public CChunkedFileChunk { public:
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    // slot 0: the implicit destructor, 0x00AA7370
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AA7350
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA6A60
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA57F0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA5B30
+public:
+          
     CArray<C3DVector> UTangents;   // +0x10
     CArray<C3DVector> VTangents;   // +0x1c   sizeof == 0x28
     C3DMeshFileXUVTangentChunk() : CChunkedFileChunk("XUVT") {}
 };
-struct C3DMeshFileXUVTangentChunkFactory : CChunkedFileChunkFactory {
-    CChunkedFileChunk* CreateNewInstance();
-};
-CChunkedFileChunk* C3DMeshFileXUVTangentChunkFactory::CreateNewInstance()
+namespace {
+// Fidelity: scaffolding, not retail. The compiler sees the destructor's body here before it writes the deleting destructor (slot 0) out, and
+// then expands it there, as retail does. Internal to this TU, never called.
+void DestroyOne(C3DMeshFileXUVTangentChunk* p) { p->C3DMeshFileXUVTangentChunk::~C3DMeshFileXUVTangentChunk(); }
+}
+CChunkedFileChunk* C3DMeshFileXUVTangentChunk::CreateNewInstance() const
 {
-    return RegisterNewChunk(new C3DMeshFileXUVTangentChunk);
+    return InitNewInstance(new C3DMeshFileXUVTangentChunk);
 }

@@ -1,0 +1,5 @@
+stand-in 00aa5b30 -> 00aa7590 ??0CChunkedFileChunk@@IAE@PBD@Z | home self ??0CChunkedFileChunk_Retail@@QAE@PBD@Z
+stand-in 00abc780 -> 00aa7590 ??0CChunkedFileChunk@@IAE@PBD@Z | home self ??0CChunkedFileChunk_Retail@@QAE@PBD@Z
+stand-in 00abc800 -> 00aa7590 ??0CChunkedFileChunk@@IAE@PBD@Z | home self ??0CChunkedFileChunk_Retail@@QAE@PBD@Z
+stand-in 00ac29c0 -> 00aa7590 ??0CChunkedFileChunk@@IAE@PBD@Z | home self ??0CChunkedFileChunk_Retail@@QAE@PBD@Z
+CALLTARGETS C_CHUNKEDFILE_2: 45 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

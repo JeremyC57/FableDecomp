@@ -3356,8 +3356,6 @@ __chkstk	00bfea30	00ab6060
 ??_7CIndexBuffer@@6B@	0129ef2c	00ac2010
 ?g_MprtDescriptor@@3USMprtDescriptor_Retail@@A	0129ef40	00ac20f0
 ??1C3DMeshPartitionElement@@QAE@XZ	00ac2100	00ac2100
-?N@C3DMeshPartitionElement@@QAEXPAX@Z	00ac27a0	00ac2920
-??_7C3DMeshFilePartitionChunkRetail@@6B@	0129ef4c	00ac29c0
 ??1CTreeNode_00ac2a30@@QAE@XZ	00ac2a30	00ac2a30
 ??_GC3DMeshPartitionElement@@QAEPAXI@Z	00ac37b0	00ac37b0
 ?DeleteData@?$CCountedPointer@V?$CArray@VC3DTriangle2@@@@@@SIXPAX@Z	00ac3a10	00ac3a40
@@ -11005,7 +11003,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z	00ace600	00aa4210
 ?WriteToFile@@YIXABVCVertexCompressionParams@@AAVCDataOutputStream@@@Z	00aa4d20	00aa58c0
 ?ReadFromFile@@YIXAAVCVertexCompressionParams@@AAVCDataInputStream@@@Z	00aa5460	00aa66b0
-?Resize@?$CArray@VC3DVector@@@@QAEXKABVC3DVector@@@Z	0075c040	00aa6a60
 ?WriteMatrix3x4@CDataOutputStream@@QAEXABVCMatrix3x4@@@Z	00994070	00aa9a70
 ?WriteToFile@C3DMeshFileHelperPointChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa98b0	00aa9a70
 ?ReadFromFile@C3DMeshFileHelperPointChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa9ba0	00aa9e60
@@ -11025,8 +11022,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ	00abb300	00abc1b0
 ?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z	00abb390	00abc1b0
 ?Insert@?$CArray@VC3DVertexBlend2@@@@QAEXPAVC3DVertexBlend2@@ABV2@ABUSInsertTag@@JJ@Z	00abeb40	00abcc20
-?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z	00a96a90	00abd150
-?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z	00a97040	00abd150
 ?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	009ccdf0	00abf840
 ?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ	009945e0	00ac0010
 ?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ	00ac0ce0	00ac1020
@@ -47281,3 +47276,14 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$__uninitialized_fill_n@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@IV12@@std@@YIPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@IABV10@ABU__false_type@0@@Z	00568f10	00568f10
 ?push_back@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	0056a2d0	0056a2d0
 ??0LSocketServer@LHNetworkLib@@QAE@XZ	0090aec0	0090aec0
+?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa5b30	00aa5b30
+?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa6a60	00aa6a60
+?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	00aaa0c0	00aaa0c0
+?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc800	00abc800
+?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00abd150	00abd150
+?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ	00abec70	00abec70
+??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z	00abee10	00abee10
+?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00ac2920	00ac2920
+?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac2970	00ac2970
+?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac29c0	00ac29c0
+??_7C3DMeshFilePartitionChunk@@6B@	0129ef4c	00ac29c0

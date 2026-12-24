@@ -1,0 +1,6 @@
+# leaf ??0C3DMeshFileDummyObjectChunk@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0C3DMeshFileHelperPointChunk@@IAE@PBD@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	y	??1C3DMeshFileHelperPointChunk@@UAE@XZ
+EQ	EQ	00aab150	c	pickany	40	40	n	y	??_GC3DMeshFileHelperPointChunk@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z

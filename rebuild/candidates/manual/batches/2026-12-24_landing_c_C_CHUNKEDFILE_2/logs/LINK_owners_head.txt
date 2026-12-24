@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00abc800.obj : error LNK2005: "public: __thiscall C3DMeshFileVerticesChunk::C3DMeshFileVerticesChunk(void)" (??0C3DMeshFileVerticesChunk@@QAE@XZ) already defined in 00abc780.obj
+00abee10.obj : error LNK2005: "public: virtual __thiscall C3DMeshFileVerticesChunk::~C3DMeshFileVerticesChunk(void)" (??1C3DMeshFileVerticesChunk@@UAE@XZ) already defined in 00abc7b0.obj
+00abee10.obj : error LNK2005: "public: __thiscall C3DMeshFileVerticesChunk::C3DMeshFileVerticesChunk(void)" (??0C3DMeshFileVerticesChunk@@QAE@XZ) already defined in 00abc780.obj
+Z:\tmp\claude-0\s\912842151751\scratchpad\land_c_C_CHUNKEDFILE_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

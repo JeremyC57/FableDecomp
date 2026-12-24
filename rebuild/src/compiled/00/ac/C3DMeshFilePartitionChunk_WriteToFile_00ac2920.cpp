@@ -1,6 +1,12 @@
-#include "engine/C3DMeshFilePartitionChunk.h"  // retyped onto the PDB layout; byte parity re-verified
-class C3DMeshPartitionElement { public: void N(void* stream); };
-struct C3DMeshFilePartitionChunk_Methods : C3DMeshFilePartitionChunk {
-    void WriteToFile(void* stream, int saver);
-};
-void C3DMeshFilePartitionChunk_Methods::WriteToFile(void* stream, int saver){ this->PartitionTree_Data->N(stream); }
+// C3DMeshFilePartitionChunk::WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const: the partition tree writes itself
+// Leaf: ?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+// Name: Ego_r.pdb and FableWin.pdb; slot 8 of the class table 0x0129EF4C.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC2920.
+#define FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK
+#include "engine/C3DMeshFilePartitionChunk.h"
+class C3DMeshPartitionElement { public: void WriteToFile(CDataOutputStream& out) const; };
+
+void C3DMeshFilePartitionChunk::WriteToFile(CDataOutputStream& out, CChunkedFileSaver&) const
+{
+    PartitionTree->WriteToFile(out);
+}

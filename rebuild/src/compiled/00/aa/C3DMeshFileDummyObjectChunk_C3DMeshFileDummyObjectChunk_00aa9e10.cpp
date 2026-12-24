@@ -1,4 +1,5 @@
 // C3DMeshFileDummyObjectChunk::C3DMeshFileDummyObjectChunk() -- inlined helper-point base ctor with chunk type "HDMY", then zero Direction and UseLocalOrigin
+// Leaf: ??0C3DMeshFileDummyObjectChunk@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA9E10, length 80 bytes.
 // Callees: 0x00AA8360 CChunkedFileSuperChunk ctor, 0x0099E4B0 CCharString::CCharString()
 // Two vtable stores: the inlined C3DMeshFileHelperPointChunk(const char*) base constructor installs its own
@@ -9,13 +10,17 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
-class CCharString { public:
-    CCharString();                                      // 0x0099E4B0 default
-    CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
-    CCharString(const CCharString& other);              // 0x0099EC30 copy
-    ~CCharString();                                     // 0x0099EAE0
-    void* m_pStringData;                                // CCharStringData*
-};
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#include "engine/CChunkedFileChunk.h"
+#include "engine/CChunkedFileSuperChunk.h"
+class CCharString;
+class CChunkedFileChunk;
+class CChunkedFileLoader;
+class CChunkedFileSaver;
+class CDataInputStream;
+class CDataOutputStream;
+
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
@@ -34,21 +39,6 @@ class CDataOutputStream { public:
 };
 
 // CChunkedFileChunk (0x10) -> CChunkedFileSuperChunk -> CChunkedFileSuperChunk (0x2c in retail).
-class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
-    virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
-    virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;  // slot 8, 0x00AA78C0
-    protected:
-    CChunkedFileSuperChunk(const char* chunkType);                     // 0x00AA8360 (Ego_r / FableWin protected IAE)
-    public:
-    unsigned char _base_body[0x28];                              // +0x04 .. +0x2b (chunk type, parent, child list)
-};
 
 // The chunk factory that owns CreateNewInstance(): a `new T` registered through virtual slot 10.
 struct CChunkedFileChunkFactory {
@@ -58,7 +48,15 @@ struct CChunkedFileChunkFactory {
 };
 // ------------------------------------------------------------------------------------------------
 
-class C3DMeshFileHelperPointChunk : public CChunkedFileSuperChunk { public:
+class C3DMeshFileHelperPointChunk : public CChunkedFileSuperChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AAB150
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAB130
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA96B0
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA9BA0
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA98B0
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA9DA0
+private: public:
     C3DVector   Position;      // +0x2c (PDB +0x34)
     long        SubMeshIndex;  // +0x38 (PDB +0x40)
     long        BoneIndex;     // +0x3c (PDB +0x44)
@@ -68,16 +66,22 @@ protected:
     // used by the derived dummy-object chunk, which passes its own chunk type
     C3DMeshFileHelperPointChunk(const char* chunkType)
         : CChunkedFileSuperChunk(chunkType), SubMeshIndex(-1), BoneIndex(-1) {}
-public:
-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
 };
 
-class C3DMeshFileDummyObjectChunk : public C3DMeshFileHelperPointChunk { public:
+class C3DMeshFileDummyObjectChunk : public C3DMeshFileHelperPointChunk {
+public:
+    // slot 0: the implicit destructor, 0x00AAB1A0
+    virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAB180
+    virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AA9910
+    virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AA9E60
+    virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const;                  // slot 8  0x00AA9A70
+    virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAA0C0
+private: public:
     C3DVector   Direction;       // +0x44 (PDB +0x4c)
     CMatrix3x4  Transform;       // +0x50 (PDB +0x58)  left uninitialised by the constructor
     bool        UseLocalOrigin;  // +0x80 (PDB +0x88)  sizeof == 0x84
     C3DMeshFileDummyObjectChunk();
-    void WriteToFile(CDataOutputStream& out, CChunkedFileSaver& saver) const;
+    
 };
 
 C3DMeshFileDummyObjectChunk::C3DMeshFileDummyObjectChunk()

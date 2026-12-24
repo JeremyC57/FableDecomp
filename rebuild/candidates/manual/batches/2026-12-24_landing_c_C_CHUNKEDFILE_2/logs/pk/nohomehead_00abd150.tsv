@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@XZ
+??0C3DVertex2@@QAE@XZ
+?GetData@?$CArray@VC3DVertex2@@@@QAEPAVC3DVertex2@@XZ
+?IsValidPosition@CInputStreamAccess@@SA_N_J@Z
+?Read@CInputStreamAccess@@QAEXPAXJ@Z
+?ReadULong@CInputStreamAccess@@QAEIXZ
+?Resize@?$CArray@VC3DVertex2@@@@QAEXKABVC3DVertex2@@@Z
+?Size@?$CArray@VC3DVertex2@@@@QBEKXZ
+?Vertices@C3DMeshFileVerticesChunkMethods@@QAEAAV?$CArray@VC3DVertex2@@@@XZ

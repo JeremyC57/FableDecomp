@@ -1,0 +1,11 @@
+??$ReadType@K@CDataInputStream@@QAEKXZ
+?GetAsCArray@?$CArray@VC3DVertex2@@@@QAEPAVC3DVertex2@@XZ
+?GetZeroSizeArray@?$CArray@VC3DVertex2@@@@AAEPAVC3DVertex2@@XZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?begin@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@XZ
+?end@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@XZ
+?front@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEAAVC3DVertex2@@XZ
+?resize@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXI@Z
+?resize@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXIABVC3DVertex2@@@Z
+?size@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QBEIXZ

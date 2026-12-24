@@ -11,6 +11,23 @@
 class C3DMeshPartitionElement;
 class CCPPointerInfo;
 
+#ifdef FABLE_RETAIL_C3DMESHFILEPARTITIONCHUNK
+// Add-only opt-in (row 0x00AC29C0): the class with its base and its virtual functions, as both PDBs give them, in the slot order of the class
+// table that 0x00AC29C0 stores. The layout is the one below: the counted pointer PartitionTree stands at +0x10.
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#include "fable_string.h"
+#include "engine/CChunkedFileChunk.h"
+#include "engine/CCountedPointer.h"
+class C3DMeshFilePartitionChunk : public CChunkedFileChunk {
+public:
+    CCountedPointer<C3DMeshPartitionElement> PartitionTree;                                 // +0x10
+    C3DMeshFilePartitionChunk() : CChunkedFileChunk("MPRT") { }                             // inline in 0x00AC29C0
+    virtual void ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&);       // slot 7
+    virtual void WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const;                 // slot 8
+    virtual CChunkedFileChunk* CreateNewInstance() const;                                   // slot 9 0x00AC29C0
+};
+FABLE_STATIC_ASSERT(sizeof(C3DMeshFilePartitionChunk) == 0x18);
+#else
 #pragma pack(push, 1)
 class C3DMeshFilePartitionChunk {
 public:
@@ -23,9 +40,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(C3DMeshFilePartitionChunk) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFilePartitionChunk, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFilePartitionChunk, PartitionTree_Data) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFilePartitionChunk, PartitionTree_Info) == 0x14);
+FABLE_STATIC_ASSERT_AT(26, sizeof(C3DMeshFilePartitionChunk) == 0x18);
+FABLE_STATIC_ASSERT_AT(27, offsetof(C3DMeshFilePartitionChunk, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(28, offsetof(C3DMeshFilePartitionChunk, PartitionTree_Data) == 0x10);
+FABLE_STATIC_ASSERT_AT(29, offsetof(C3DMeshFilePartitionChunk, PartitionTree_Info) == 0x14);
+#endif
 
 #endif // FABLE_ENGINE_C3DMESHFILEPARTITIONCHUNK_H

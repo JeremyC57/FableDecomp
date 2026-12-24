@@ -1,0 +1,13 @@
+??_7C3DMeshFilePartitionChunkRetail@@6B@	0129ef4c
+?CreateNewInstance@C3DMeshFileDummyObjectChunkFactory@@QAEPAUC3DMeshFileChunk@@XZ	00aaa0c0
+?CreateNewInstance@C3DMeshFilePartitionChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00ac29c0
+?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	00aa5b30
+?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z	00a96a90
+?GetChunkDescription@C3DMeshFileVerticesChunk_Methods@@QBE?AVCCharString@@XZ	00abec70
+?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z	00a97040
+?N@C3DMeshPartitionElement@@QAEXPAX@Z	00ac27a0
+?ReadFromFile@C3DMeshFilePartitionChunk_Methods@@QAEXAAVCDataInputStream@@JAAVCChunkedFileLoader@@@Z	00ac2970
+?ReadFromFile@C3DMeshFileVerticesChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00abd150
+?ReadFromFile@C3DMeshFileXUVTangentChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa6a60
+?Resize@?$CArray@VC3DVector@@@@QAEXKABVC3DVector@@@Z	0075c040
+?WriteToFile@C3DMeshFilePartitionChunk_Methods@@QAEXPAXH@Z	00ac2920

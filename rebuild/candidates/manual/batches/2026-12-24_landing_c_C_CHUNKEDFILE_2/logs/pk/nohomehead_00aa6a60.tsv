@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@XZ
+?GetData@?$CArray@VC3DVector@@@@QAEPAVC3DVector@@XZ
+?IsValidPosition@CInputStreamAccess@@SA_N_J@Z
+?Read@CInputStreamAccess@@QAEXPAXJ@Z
+?ReadULong@CInputStreamAccess@@QAEIXZ
+?Size@?$CArray@VC3DVector@@@@QBEKXZ
+?U@C3DMeshFileXUVTangentChunkMethods@@QAEAAV?$CArray@VC3DVector@@@@XZ
+?V@C3DMeshFileXUVTangentChunkMethods@@QAEAAV?$CArray@VC3DVector@@@@XZ

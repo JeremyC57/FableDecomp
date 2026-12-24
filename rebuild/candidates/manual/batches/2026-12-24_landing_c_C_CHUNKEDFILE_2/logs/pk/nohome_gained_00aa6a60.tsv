@@ -1,0 +1,7 @@
+??$ReadType@K@CDataInputStream@@QAEKXZ
+?GetAsCArray@?$CArray@VC3DVector@@@@QAEPAVC3DVector@@XZ
+?GetZeroSizeArray@?$CArray@VC3DVector@@@@AAEPAVC3DVector@@XZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?front@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@XZ
+?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ

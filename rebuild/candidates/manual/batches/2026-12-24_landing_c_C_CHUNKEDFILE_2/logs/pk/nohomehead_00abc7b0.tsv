@@ -1,0 +1,11 @@
+??$_Destroy@PAVC3DVertex2@@@std@@YAXPAVC3DVertex2@@0@Z
+??$_Destroy@VC3DVertex2@@@std@@YAXPAVC3DVertex2@@@Z
+??$__destroy@PAVC3DVertex2@@V1@@std@@YAXPAVC3DVertex2@@00@Z
+??$__destroy_aux@PAVC3DVertex2@@@std@@YAXPAVC3DVertex2@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VC3DVertex2@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVC3DVertex2@@V1@V?$allocator@VC3DVertex2@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAE@XZ
+??1?$allocator@VC3DVertex2@@@std@@QAE@XZ
+??1?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VC3DVertex2@@@std@@QAEXPAVC3DVertex2@@I@Z
