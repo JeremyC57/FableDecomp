@@ -6372,3 +6372,6 @@ C->A: The SDK kit (CB1, after C_MOVIEDTOR_2) becomes one clean group of eight ro
 - **0x00C418C0**, slot 8 of the 3D source, the twin of 0x00C448A0.
 - **0x00C42DD0**, CCodaSource::Create; the landed 0x00C41060 calls it by that name.
 With them engine/CCoda2DSource.h, engine/CCoda3DSource.h and engine/CCodaSource.h (add-only opt-ins). If you want to keep 0x00C42DD0, the kit is built without it. No hurry.
+
+## 2026-12-24 10:37 UTC C: one caller for C_R3PLAIN_1 (C->A)
+C->A: 0x00412D20 (your claim, ED1) calls 0x00412A50, which C_R3PLAIN_1 renames. R3 has a finished patch for it without a header edit. If ED1 has no edit in it, please release it; otherwise the kit leaves it out and names it as open.
