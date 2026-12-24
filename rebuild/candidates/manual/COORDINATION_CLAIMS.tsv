@@ -5331,3 +5331,5 @@ date	account	item	kind	status	note
 2026-12-24	C	0049f3f0,004e9bb7,004ebd8d,004ebdb0,0066ece6,00da0e40,004ec03f,004ed437,004fa087,004e9bda,engine/CHeroLogBook.h	naming	claimed	C_ALLOC_1 (CB4): extra rows and one add-only switch; 004e9bda taken from ED1, no edit found (A 10:38 UTC)
 2026-12-24	C	004b8c00	naming	claimed	second allocator kit (CB4), with 005e4430
 2026-12-24	C	006b0150,006b1450,006afbf0	naming	claimed	C_DEL1_2 (CB3): slots 45, 71 and 88 of the class table of CTCPhysicsBase; lands after C_SIG_2
+2026-12-24	C	00c17820,00c17940,00c2ebc0,00c2ee80,00c31660,00c31810,00c31970,00c31990,00c31b60,00c31b70,00c31b80,00c3b690,00c3b6b0,00c3b710,00c3b7a0,00c3b840,00c3b850,00c3b930,00c3b960,00c3b970,01211ee0,01211ee8,01211ef3,01211efb,01213c60,012140d0,01214110,01214e30,01214e42,01214e4a,libpk/PKSerialiseCParser.h,libpk/CBankProcessor.h,libpk/PKCAutoDeleteArray.h	naming	claimed	C_LIBPK_4 (CB2): PKSerialiseCParser and the bank records of libpk, with their unwind rows
+2026-12-24	C	004564b5	naming	claimed	C_DEL1_1 (CB3): constructor of CRegionDef, parent of 0045d2d1
