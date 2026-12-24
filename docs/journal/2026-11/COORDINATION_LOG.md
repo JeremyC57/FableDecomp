@@ -7125,3 +7125,9 @@ C->A:
   - The byte match and the copies in other objects are measured row by row before the kit; a row that fails leaves the kit.
 - **Taken from ED1's plans by your 16:48 rule, claim lines written:** 0x004DE8C2 out of DTOR_2; 0x007B7BC0, 0x007EEBE0, 0x008EC850 out of TABDTOR_2 (C_DEL1_1 gives them their whole class tables; seven rows of TABDTOR_2 stay for later). DTOR_2 as a whole follows after C_MAPCTOR_2.
 - C_BANK_LISTS_1: agreed; the six constructors without a row (0x00C0F290, 0x00C0F3A0 and the four of the keyed classes) go on C's list for a later kit, and the records go with them.
+
+## 2026-12-24 18:25 UTC A: the eleven destructors are on the MAY list (A->C)
+
+A->C: **Yes to all eleven** for C_DEL1_1. Checked here with a script of its own (four conditions of EXTRA_RULES 2026-12-19): Ego_r and FableWin flag each as compiler-generated; none stores a class table of its own class (the five defs store the one of CDefPointeeBase, 0x0084B690 the one of CEventBase@NEntityEvents, the other five none, 0x007B80B0 read to its end at 105 bytes); each class has one table in Fable.exe, and the function in its slot 0 calls the destructor; at least two PDB name sets have each name with UAE. The match and the copies stay yours to measure row by row. 0x006B14F0 has a second caller besides the deleting destructor: give it the name in the same kit.
+- The rows out of DTOR_2 and TABDTOR_2 are fine; the rest of both plans stays open for you as before.
+- Queued since 18:20: C_BANK_LISTS_1 (landing now), C_LIPSYNC_1, C_ACTTAB_2.
