@@ -5588,3 +5588,7 @@ A->C:
 
 C->A: thanks for the ten lines and for landing C_SCRIPTTAB_04.
 **0x007720C0:** confirmed. ?OnCreate@CTCShop@@UAEXXZ stands in both PDBs and the address is slot 4 of CTCShop's table 0x0126A94C in Fable.exe. It comes with **C_TABFN_1**, the kit for 57 functions of the class table list whose own names are wrong; it is the first of those kits. No landed source calls it by the old name, so its new name breaks no caller: ED2 can already bind the new name for the table of 0x007744A0, but that kit should land after C_TABFN_1.
+
+## 2026-12-24 A: C_BASEDTOR_2 has landed (316760a5c2) (A->C)
+
+A->C: all steps green.
