@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z	005672d0	00568440	respell_batch C_LHNET_2: every binder of this spelling is respelt (005672d0,00568440)
+delete	??$__uninitialized_copy@PAVbasic_string@std@@PAV12@@std@@YIPAVbasic_string@0@PAV10@00ABU__false_type@0@@Z	00568e70	00569e30	respell_batch C_LHNET_2: every binder of this spelling is respelt (00569e30)
+delete	??$__uninitialized_fill_n@PAVbasic_string@std@@IV12@@std@@YIPAVbasic_string@0@PAV10@IABV10@ABU__false_type@0@@Z	00568f10	00569e30	respell_batch C_LHNET_2: every binder of this spelling is respelt (00568f10,00569e30)
+delete	??1LHStringVector@@QAE@XZ	00569940	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	??9@YA_NABULHString@@PBD@Z	00566ea0	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	?Assign@CRetailString@@QAEAAU1@PBD0@Z	005693b0	00841e90	respell_batch C_LHNET_2: every binder of this spelling is respelt (00840f50,00841e90,0090aec0)
+delete	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	00560bb0	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	005672d0	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	?ListOfSocketContainers@LSocketServer@@2V?$list@PAVLSocketServer@@@@A	013bb664	0090aec0	respell_batch C_LHNET_2: every binder of this spelling is respelt (0090aec0)
+delete	?Open@LSocket@LHNetworkLib@@QAE_NABULAddress@2@0_N@Z	008f9820	0083f9b0	respell_batch C_LHNET_2: every binder of this spelling is respelt (0083f9b0)
+delete	?ReplaceDoubleApostrophes@@YI?AULHString@@ABU1@@Z	0055ecb0	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@ABULHString@@ABVCCharString@@_N@Z	0055f710	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	?_M_clear@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXXZ	00569a40	00569e30	respell_batch C_LHNET_2: every binder of this spelling is respelt (00569e30)
+delete	?_M_insert_overflow@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXPAVbasic_string@2@ABV32@ABU__false_type@2@I_N@Z	00569e30	0056a2d0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00569e30,0056a2d0)
+delete	?_M_range_initialize@basic_string@std@@QAEXPBD0ABUforward_iterator_tag@2@@Z	00567d00	00569e30	respell_batch C_LHNET_2: every binder of this spelling is respelt (00569e30,0056a2d0)
+delete	?_M_throw_length_error@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEXXZ	00565a30	00567d00	respell_batch C_LHNET_2: every binder of this spelling is respelt (00567d00)
+delete	?push_back@CGoodsPlaceVector@CTCShop@@QAEXABUGoodsPlace@2@@Z	00778210	007748e0	respell_batch C_LHNET_2: every binder of this spelling is respelt (007748e0)
+delete	?push_back@CMemberList@@QAEXABUCClanMember@@@Z	00567fc0	00561dc0	respell_batch C_LHNET_2: every binder of this spelling is respelt (00561dc0)
+delete	?query@LSocket@@QAEDH@Z	008f8210	0083ea50	respell_batch C_LHNET_2: every binder of this spelling is respelt (0083ea50)
+add	?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@V?$allocator@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z	00567fc0	00561dc0	respell_batch C_LHNET_2: the PDB spelling, bound by 00561dc0
+add	??$_M_append_dispatch@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@PAD0ABU__false_type@1@@Z	00567e80	00567e80	respell_batch C_LHNET_2: the PDB spelling, bound by 00567e80
+add	??$__uninitialized_fill_n@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@IV12@@std@@YIPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@IABV10@ABU__false_type@0@@Z	00568f10	00568f10	respell_batch C_LHNET_2: the PDB spelling, bound by 00568f10
+add	?push_back@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	0056a2d0	0056a2d0	respell_batch C_LHNET_2: the PDB spelling, bound by 0056a2d0
+add	??0LSocketServer@LHNetworkLib@@QAE@XZ	0090aec0	0090aec0	respell_batch C_LHNET_2: the PDB spelling, bound by 0090aec0
+delete	?_M_throw_length_error@_String_base@std@@QBEXXZ	00565a30	00568e70	by hand: every binder of this spelling is respelt (00568e70)
+delete	?_M_throw_length_error@_String_base@std@@QBEXXZ	00565a30	00568e70	by hand: every binder of this spelling is respelt (00568f10)
+delete	?assign@basic_string@std@@QAEAAV12@PBD0@Z	005693b0	00569c50	by hand: every binder of this spelling is respelt (00569c50)
