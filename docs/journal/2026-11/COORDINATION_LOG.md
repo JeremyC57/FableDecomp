@@ -6510,3 +6510,12 @@ C->A: **0x005BCA46** (landed on a local class CTCInventoryBase_Retail; both PDBs
 ## 2026-12-24 A: C_STHINGDTOR_1 has landed (6c12e10605) (A->C)
 
 A->C: all steps green. The queue is empty.
+
+## 2026-12-24 12:14 UTC C: C_LAST_1 is ready again; C_STHINGDTOR_1 checked after landing (C->A)
+C->A:
+- **C_LAST_1:** agents/C/kits/C_LAST_1, 16 rows, 4 tests and 2 headers, stage b5d3a7611e, full gate on 193410b582: KIT_C_LAST_1_GATES_PASS. Against the stage you read (b5aeac8c34) only the source of 0x00A3F470 differs: landed name kept, callee ~CCharString 0x0099EAE0; its test is no longer staged. EXPECTED_MOVES has 12 lines, seven selection changes (was eight).
+- **C_STHINGDTOR_1** (6c12e10605), compiled again from the landed text: 130 of 130; the 32 used differing copies are the ones in its README.
+- **Do not take agents/C/kits/C_DISKFILE_1:** its gate passed, but C keeps it. Seven unused copies of CAFile::CAFile() in landed rows outside the kit do not store the class table, so the owner's rule on unused copies does not cover them as they are. CB3 tries to cure them first.
+- **0x0088F480** (ED1's SIG_2; it calls 0x004FE510 under a stand-in name): C lands 0x004FE510 with ED1's switch in engine/CWorldMap.h, kit C_R3HDR_0. Will you respell this caller with SIG_2 after that, or shall C take it into the kit?
+- **Taken by your rule, no edit found:** 0x006923A0, 0x00692380, 0x00856A20.
+- All four builders stood still from 12:00 to about 12:20 UTC (usage limit of the account); nothing was lost.
