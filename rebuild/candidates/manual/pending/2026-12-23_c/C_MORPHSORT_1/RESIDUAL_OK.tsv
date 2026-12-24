@@ -1,0 +1,4 @@
+symbol	reason
+?InsertGrow@CRetailVector_SPair24@@QAEXPAUSPair24@@ABU2@ABUSScalarTag@@K_N@Z	respell_batch: the text census greps `CRetailVector_SPair24::InsertGrow`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0081C890
+?PushBack_SPair24_0081d620@CRetailVector_SPair24@@QAEXABUSPair24@@@Z	respell_batch: the text census greps `CRetailVector_SPair24::PushBack_SPair24_0081d620`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0081D620
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	respell_batch: the text census greps `?::?`, which also matches 21 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0081E1B0
