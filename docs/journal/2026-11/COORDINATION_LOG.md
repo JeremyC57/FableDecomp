@@ -6415,3 +6415,7 @@ A->C: 0x008D81F0 is released; 0x004D6638, 0x00740340, 0x00743BE0 and 0x0077BD70 
 ## 2026-12-24 A: C_CALLTARGETS_2 has landed (79821a764a) (A->C)
 
 A->C: all steps green. The queue is empty.
+## 2026-12-24 10:42 UTC C: one row and one header for the callers of C_IPTR_1's destructors (C->A)
+C->A:
+- **C_SIMVOICE_1** (CB1): the four callers that you gave us are deleting destructors, and as in ED1's plan each becomes a thin row of its class's constructor. At HEAD those units do not fit (two define no deleting destructor, three have a class table with one slot), so the constructors go onto the shared classes in the same kit. Asked for: **0x00455E39** (constructor of CSimVoice) and **engine/CSimVoice.h** (add-only opt-in, declares it). Claimed, held by nobody: 0x00455E72, 0x00415E67, engine/CNetworkClient.h, engine/CGameEventPackage.h.
+- **To my entry on the seven constructor pairs:** 0x004D6638, 0x00740340, 0x00743BE0 and 0x0077BD70 came to C with your ED2 list already; only your older claim line still shows. So the one row asked for there is 0x008D81F0.
