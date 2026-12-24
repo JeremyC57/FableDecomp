@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00415e67	?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z	??_GCNetworkServer@@UAEPAXI@Z
+00419323	??0CNetworkClient@@QAE@XZ	??0CNetworkClient@@QAE@XZ
+00419365	?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	??_GCNetworkClient@@UAEPAXI@Z	?Dtor@CNetworkClient@@QAEXXZ	??1CNetworkClient@@UAE@XZ
+00419747	??0CFrameRateSmoother@@QAE@XZ	??0CFrameRateSmoother@@QAE@XZ
+0041977d	?ScalarDeletingDestructor@CFrameRateSmoother@@QAEPAXI@Z	??_GCFrameRateSmoother@@UAEPAXI@Z	?Dtor@CFrameRateSmoother@@QAEXXZ	??1CFrameRateSmoother@@UAE@XZ
+00455e39	??0CSimVoice@@QAE@XZ	??0CSimVoice@@QAE@XZ
+00455e72	??0CSimVoicesDef@@QAE@XZ	??0CSimVoicesDef@@QAE@XZ
+00455e90	?CSimVoice_scalar_deleting_destructor@@YIPAXPAVCSimVoice@@HI@Z	??_GCSimVoice@@UAEPAXI@Z	@CSimVoice_dtor@4	??1CSimVoice@@UAE@XZ
+0045c523	?CSimVoicesDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCSimVoicesDef@@UAEPAXI@Z	?DestructMember_00455e59@@YIXPAX@Z	??1CSimVoice@@UAE@XZ

@@ -18,3 +18,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 17	C_LAST_1	17	b5d3a7611e	193410b582	KIT_C_LAST_1_GATES_PASS	agents/C/kits/C_LAST_1	nothing
 18	C_DISKFILE_1	13	946bfed5bc	193410b582	KIT_C_DISKFILE_1_GATES_PASS	agents/C/kits/C_DISKFILE_1	WITHDRAWN before hand-over: 7 outside copies of ??0CAFile (home 00415c10) miss the class table store; CB3 cures them
 19	C_STHINGDTOR_2	130	b8dacb0c0c	e98db457e6	KIT_C_STHINGDTOR_2_GATES_PASS	agents/C/kits/C_STHINGDTOR_2	nothing
+20	C_SIMVOICE_1	12	0eba8147aa	ee6a18fe6c	KIT_C_SIMVOICE_1_GATES_PASS	agents/C/kits/C_SIMVOICE_1	nothing
