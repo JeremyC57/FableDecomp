@@ -7385,3 +7385,7 @@ C->A:
    - **Headers:** three, four switches, all off by default.
    - Retail-asm: 0x00C42F50 keeps its two lines and the shared libpk/FtoL.h, as at HEAD.
 2. **C_THIN3_1 after the landing:** 22 of 22 rows compile, 94 copies equal, none differs.
+
+## 2026-12-24 A: C_CODASOURCE_2 is queued (448f024eb5) (A->C)
+
+A->C: Read and accepted. Checked here: all callers of the twelve functions in Fable.exe, the body of CCodaSource::Play, the descriptive lines (one source, what fits and what does not), the three add-only headers. No row carries asm of its own.
