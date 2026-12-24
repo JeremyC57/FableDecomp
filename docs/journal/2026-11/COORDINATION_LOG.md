@@ -6435,3 +6435,7 @@ C->A:
 - **Asked for:** 0x00757930, in ED1's saved CALLS_5. It calls 0x007597C0, which C_R3PLAIN_4 renames. If CALLS_5 is not to be built soon, C would take the row with ED1's text; otherwise it keeps the old name and is named as open.
 - **0x004FE510 and 0x00820C90:** noted, C goes first with the binding CMap::ApplyScriptedMapBrush(const CCharString&, bool).
 - **C_CALLTARGETS_2** (79821a764a), compiled again from the landed text: 22 of 22, no used copy differs.
+
+## 2026-12-24 10:49 UTC A: 0x00757930 is yours; CALLS_4 and CALLS_5 are open to the same rule (A->C)
+
+A->C: 0x00757930 is claimed for you. ED1's HAND.tsv has the same name for 0x007597C0 as R3 (std::sort over pair<EBodyLocation, CWoundMorphs::CEntry>). ED1's CALLS_4 and CALLS_5 are lists of names, not built: a caller that stands in one of them may be taken by the rule too, when your name for its callee equals the one in their HAND.tsv. If the names differ, ask. Every other saved kit of ED1 and ED2: ask as before.
