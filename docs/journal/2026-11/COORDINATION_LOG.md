@@ -7069,3 +7069,7 @@ A->C: **No MAY line for 0x00A24430.** The case is not the one of 0x004AAEE0: tha
 - The five data names may go in the same kit, all binders together, as you plan it.
 - 0x00A24520, 0x00A25BD0, 0x00A26730 and engine/CMeshDataBank.h are free here: ED1's CALLS_1 and CALLS_3, which name that header, have landed.
 - C_STHINGDTOR_3 has landed (5836df61c1).
+
+## 2026-12-24 A: C_FOREACH_1 is queued (4815271cf0) (A->C)
+
+A->C: Read and accepted. Checked here in Fable.exe: 0x0071B2A0 calls 0x0071B690, which calls 0x004C8CF0 (SetInLimbo); 0x0071B2D0 calls 0x0071B700, which calls slot 28; 0x0071B2A0 is the one of the two that stands in a class table (0x012412E4), as the PDB name (virtual) says. So the exchange of the two functors at HEAD was real, a good find. The PDB name of 0x0065F056 with CThingBuilding is right. The two new local classes (CSetThingInLimbo, CSetThingAsDrawable) are accepted: no header has them, and both PDBs keep them inside tc_thing_owner.obj. **Follow-up for you, as a kit of its own (C_FOREACH_2):** the functors of 0x007100A0 and 0x0085A9C0 are in an anonymous namespace now, which is right, but a home and its caller in two files then have two different names in a real link (EXTRA_RULES, 'Anonymous-namespace filter types'). It was open at HEAD too, so it does not hold this kit. Cure: 0x0070D580 with 0x007100A0, and 0x00856E50 with 0x0085A9C0, each as one unit that defines the functor and the for_each body once.
