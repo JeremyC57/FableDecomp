@@ -1,0 +1,3 @@
+address	field	old	new	evidence
+00819670	CompilerFlags	-	/O2 /Oy /W3 /Gr	README
+0081e150	Module	CVectorMap<T_0081e150>	CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >	the class of the kit name (README)

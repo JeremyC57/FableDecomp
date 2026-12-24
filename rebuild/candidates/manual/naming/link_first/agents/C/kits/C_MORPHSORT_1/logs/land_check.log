@@ -1,0 +1,133 @@
+[step 0] 03:52:16 +4s
+[step 0b] 03:53:17 +65s
+[step 0e] 03:53:44 +92s
+header snapshot: 12 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 03:53:46 +94s
+include_gate: 12 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 25 file(s)
+placeholder_gate: 13 staged files, 0 new placeholder identifiers
+[step 1e] 03:54:17 +125s
+header policy: 12 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 03:54:20 +128s
+catalog edits 2
+oracle edits 1
+rows: 0; owners: 12
+[step 2] 03:54:21 +129s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 03:54:28 +136s
+strict headers: 12 rows, 2 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 12 owners, 0 the regrade refuses
+[step 3] 03:54:38 +146s
+table lines 22 to apply; 0 adds already in the table
+{'delete': 13, 'add': 9} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 0 replaced (in-place rows) 12
+descriptive lines added/replaced 6 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 746, now 746; widened or new 0
+respelt selves 10; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 03:54:43 +151s
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13889 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: 31997 landed candidate objects
+orphan check: preprocessor cache 33509 hits, 43 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31992 hits (1555 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??$__unguarded_insertion_sort_aux@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@00USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_linear_insert@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CVectorMap_Morph20@@QAEXABJABUSMorphEntry20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddEntry@CVectorMap_Morph20@@QAEXABUSMorphEntry20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_helper@@YIXPAUGuiObjA@@PAUGuiObjB@@E@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callee@@YIXPAUTarget@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_0081d340@@YIXPAUSElement24@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_SPair24@@QAEXPAUSPair24@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_0081c490@@YIXPAUSPair@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_0081db70@@YIXPAUSElement24@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_0081bda0@@YIXPAUSPair@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack@CMorphPairVector20@@QAEXABUSMorphPair20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_SPair24_0081d620@CRetailVector_SPair24@@QAEXABUSPair24@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_0081e150@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SortExpressionPairs@@YIXPAUSExpressionPair@@0USExpressionCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortMorphPairs@@YIXPAUSMorphPair20@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement24_0081e030@@YIXPAUSElement24@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward_00819670@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert_00819940@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CExpressionPairVector@@QAEXKABUSExpressionPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 03:56:28 +256s
+# residual binders: 0
+[step 4] 03:57:26 +314s
+regrade 12 / 12 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 03:59:05 +413s
+CALLTARGETS C_MORPHSORT_1: 17 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 03:59:08 +416s
+ROWDATA C_MORPHSORT_1: 12 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 03:59:08 +416s
+header includers to check 71 via 1 headers
+header equivalence: 71 includers, 2 differ (kit rows only: yes)
+[step 4w] 03:59:36 +444s
+datum witnesses: none
+[step 4p] 03:59:36 +444s
+einit proc anchors: none; einit thunks: none
+[step 5] 03:59:36 +444s
+00819670 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00819940 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0081a8b0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0081b2a0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0081b300 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0081bda0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0081c490 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0081d620 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0081d7d0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0081e030 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0081e150 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0081e1b0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 12 NOADDR 39 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 35 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 04:01:32 +560s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 04:01:33 +561s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 10 new selves (orphan cache census)
+strong-definition pre-check: 12 row objects, 3 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 10 new selves (0 homes define no copy, 0 anonymous-namespace), 121 candidate objects read (11 landed compiled, 0 not compilable), 8 define the self: 8 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 04:03:30 +678s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 04:03:30 +678s
+rename equality 00819670: OBJEQ_RENAME PASS (0 map lines, 2 sections, 1 symbols)
+[step 7d] 04:03:35 +683s
+SELECTION_CHANGE 0081bda0 NODUPLICATES -> ANY NOT STATED (template) ??$__linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+SELECTION_CHANGE 0081c490 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+SELECTION_CHANGE 0081d620 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAEXABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@@Z
+SELECTION_CHANGE 0081d7d0 NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXABW4EHeroMorphType@@ABVCTextureMorphEntry@@@Z
+SELECTION_CHANGE 0081e030 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
+SELECTION_CHANGE 0081e150 NODUPLICATES -> ANY NOT STATED (template) ?Sort@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ
+SELECTION_CHANGE 0081e1b0 NODUPLICATES -> ANY NOT STATED (template) ?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ
+SELECTION_CHANGE summary: 12 rows measured, 5 unchanged, 7 changed, 0 not measured
+leaf equality 00819940: LEAFEQ PASS (106 bytes, 0 relocations, map 1 lines)
+leaf equality 0081a8b0: LEAFEQ PASS (80 bytes, 1 relocations, map 2 lines)
+leaf equality 0081b2a0: LEAFEQ PASS (93 bytes, 2 relocations, map 3 lines)
+leaf equality 0081b300: LEAFEQ PASS (388 bytes, 5 relocations, map 3 lines)
+leaf equality 0081bda0: LEAFEQ PASS (135 bytes, 2 relocations, map 3 lines)
+leaf equality 0081c490: LEAFEQ PASS (95 bytes, 1 relocations, map 2 lines)
+leaf equality 0081d620: LEAFEQ PASS (86 bytes, 1 relocations, map 2 lines)
+leaf equality 0081d7d0: LEAFEQ PASS (77 bytes, 1 relocations, map 2 lines)
+leaf equality 0081e030: LEAFEQ PASS (83 bytes, 2 relocations, map 3 lines)
+leaf equality 0081e150: LEAFEQ PASS (25 bytes, 1 relocations, map 2 lines)
+leaf equality 0081e1b0: LEAFEQ PASS (32 bytes, 1 relocations, map 2 lines)
+[step 7b] 04:04:18 +726s
+owner link: 12 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 04:04:22 +730s
+moves 14 expected 14
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 04:05:05 +773s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 04:05:05 +773s
+[step end] 04:05:05 +773s
+steps (s): 0=61 0b=27 0e=2 1=31 1e=3 1b=1 2=7 2b=10 3=5 3d=105 3b=58 4=99 4c=3 4d=0 4b=28 4w=0 4p=0 5=116 6=1 6b=117 7=0 7c=5 7d=43 7b=4 8=43 9=0 10=0 total=773
+KIT_C_MORPHSORT_1_GATES_PASS

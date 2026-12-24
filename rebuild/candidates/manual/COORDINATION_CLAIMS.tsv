@@ -5138,3 +5138,4 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/CDiskFileWin32.h	naming	claimed	C_DISKFILE_1: copy constructor as two add-only switches
 2026-12-24	C	0099a2d0,0099a330,0099a340,0099a350,0099a360,0099a3b0,0099a3c0,0099a400,0099a410,0099a470	naming	claimed	C_BASECLASS_1: CBaseClass, CBaseClassNonCopyable, CInitBaseClass and CBaseObject are one unit, as in both PDBs
 2026-12-24	C	0122aad0,00a0b060,engine/CRenderManagerCore.h	naming	claimed	C_TABLES_A: witness line of the exit destructor (0x0122AAD0); later table kit: row 0x00A0B060, header engine/CRenderManagerCore.h
+2026-12-24	C	00a17590,00b900a0	naming	claimed	later table kit: slot 1 of the class tables 0x0129CA84 and 0x012A12F4 take their PDB names
