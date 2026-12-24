@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00b38870 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+SELECTION_CHANGE 00b98b10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z
+SELECTION_CHANGE summary: 12 rows measured, 10 unchanged, 2 changed, 0 not measured

@@ -1,0 +1,9 @@
+??$_Construct@VCTextureManagerPoolInfo@@V1@@std@@YAXPAVCTextureManagerPoolInfo@@ABV1@@Z
+??$_Destroy@VCTextureManagerPoolInfo@@@std@@YAXPAVCTextureManagerPoolInfo@@0@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@@QAE@XZ
+?_M_clear@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@00@Z
+?allocate@?$allocator@VCTextureManagerPoolInfo@@@std@@QAEPAVCTextureManagerPoolInfo@@I@Z
+?deallocate@?$allocator@VCTextureManagerPoolInfo@@@std@@QAEXPAVCTextureManagerPoolInfo@@I@Z
+?size@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QBEIXZ

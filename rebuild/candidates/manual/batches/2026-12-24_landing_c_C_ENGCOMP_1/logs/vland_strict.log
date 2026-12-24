@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00b38cc0   WARN RELOC_NAME: ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z -> 00b38d10 labelled 'CEnginePrimitiveRenderer::`scalar deleting destructor''
+00b38cc0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 1
+  00b38cc0 RELOCATION_MATCH CEnginePrimitiveRenderer::??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+addr       parity           behav  name
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z

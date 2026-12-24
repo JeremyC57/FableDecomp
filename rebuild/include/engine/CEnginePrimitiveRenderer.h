@@ -87,6 +87,19 @@ class CEngineClothRenderer;
 #endif
 class CEnginePrimitiveRenderer : public CEnginePrimitiveRendererSharedData, public CEngineComponent {
 public:
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVERENDERER
+    // Opt-in: the functions that the class overrides in the table of CEngineComponent (0x012A1348), as Ego_r.pdb and FableWin.pdb declare them.
+    virtual void FrameStart(const CEngineComponentParams& params);        // slot 1, 0x00B32660
+    virtual void FrameEnd(const CEngineComponentParams& params);          // slot 2, 0x00B32820
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_LOADNEWSCENE
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);   // slot 3, 0x00B328C0
+#endif
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_RENDER
+    virtual void Render(const CEngineComponentRenderParams& params);      // slot 4, 0x00B33010
+#endif
+    virtual CCharString GetConsoleEnableFunctionName();                   // slot 9, 0x00B38C90
+    virtual ~CEnginePrimitiveRenderer();                                  // 0x00B33520, which the deleting destructor 0x00B38D10 calls
+#endif
 #ifdef FABLE_RETAIL_PRIMITIVE_STAT_NAMES
     void ProcessPrimitiveStats(const std::map<unsigned long, unsigned long>&, EEnginePrimitiveStatIndex, unsigned long&, CArray<CCharString>&) const;
 #endif

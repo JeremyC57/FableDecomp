@@ -41322,7 +41322,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b38bb0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00b38c90	GetConsoleEnableFunctionName	CEnginePrimitiveRenderer	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CEnginePrimitiveRenderer_GetConsoleEnableFunctionNameCEnginePrimitiveRend_00b38c90.cpp
 00b38cb0	PeekSceneFilterFlags	CEnginePrimitiveRenderer	__thiscall	ulong	1	CEnginePrimitiveRenderer *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CEnginePrimitiveRenderer_PeekSceneFilterFlags_00b38cb0.cpp
-00b38cc0	Override_00b38d10	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00b38cc0	`vector deleting destructor'	CEnginePrimitiveRenderer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00b38d10	`scalar deleting destructor'	CEnginePrimitiveRenderer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b38d10.cpp
 00b38db0	UndoMatrixConversion	CEngineInternalAttachedPrimitive	__thiscall	void	2	CEngineInternalAttachedPrimitive *,CMatrix3x4 *	1	yes	accepted									
 00b38e30	RedoMatrixConversion	CEngineInternalAttachedPrimitive	__thiscall	void	2	CEngineInternalAttachedPrimitive *,CMatrix3x4 *	1	yes	accepted									

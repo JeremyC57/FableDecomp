@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00b33ae0   RELOCATION_MATCH PASS   AddPrimitiveManager
+00b3cb30   WARN SHARED_HEADER_AVAILABLE CVertexStreamFormat (engine/CVertexStreamFormat.h)
+00b3cb30   WARN SHARED_HEADER_AVAILABLE CVertexShaderInput (engine/CVertexShaderInput.h)
+00b3cb30   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingMemoryPool (engine/CAsyncLoadingMemoryPool.h)
+00b3cb30   WARN SHARED_HEADER_AVAILABLE CEngineVideoOptions (engine/CEngineVideoOptions.h)
+00b3cb30   RELOCATION_MATCH PASS   CEngineResourceManager
+00b3e920   RELOCATION_MATCH PASS   vector
+00bacc50   RELOCATION_MATCH PASS   RenderPrimitive
+
+WINS: 4
+  00b33ae0 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z
+  00b3cb30 RELOCATION_MATCH CEngineResourceManager::??0CEngineResourceManager@@QAE@ABVCEngineInit@@ABVCEngineMemoryInit@@@Z
+  00b3e920 RELOCATION_MATCH std::vector::??0?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QAE@I@Z
+  00bacc50 RELOCATION_MATCH CEnginePrimitiveOcclusionGroupManager::?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+addr       parity           behav  name
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeaponTrails (engine/CEnginePrimitiveManagerWeaponTrails.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerLines (engine/CEnginePrimitiveManagerLines.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerText (engine/CEnginePrimitiveManagerText.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveGroupManager (engine/CEnginePrimitiveGroupManager.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveChangerManager (engine/CEnginePrimitiveChangerManager.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerDecal (engine/CEnginePrimitiveManagerDecal.h)
+00b33b50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeatherMask (engine/CEnginePrimitiveManagerWeatherMask.h)
+00b33b50   RELOCATION_MATCH PASS   CEnginePrimitiveRenderer
+00b3e340   MATCH            PASS   __uninitialized_copy<CTextureManagerPoolInfo *, CTextureManagerPoolInfo *>
+00b3ea70   RELOCATION_MATCH PASS   _M_insert_overflow
+00b38cc0   WARN RELOC_NAME: ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z -> 00b38d10 labelled 'CEnginePrimitiveRenderer::`scalar deleting destructor''
+00b38cc0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 4
+  00b33b50 RELOCATION_MATCH CEnginePrimitiveRenderer::??0CEnginePrimitiveRenderer@@QAE@XZ
+  00b3e340 MATCH std::??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z
+  00b3ea70 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z
+  00b38cc0 RELOCATION_MATCH CEnginePrimitiveRenderer::??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+addr       parity           behav  name
+00b38870   WARN STANDIN_LEAF ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z (catalog CEnginePrimitiveOcclusionGroupManager::`scalar_deleting_destructor'; names another function)
+00b38870   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b3e390   MATCH            PASS   __uninitialized_fill_n<CTextureManagerPoolInfo *, unsigned int, CTextureManagerPoolInfo>
+00b98b10   RELOCATION_MATCH PASS   CEngineSubPrimitiveBoundingBox
+00b38d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00b38870 RELOCATION_MATCH CEnginePrimitiveOcclusionGroupManager::??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+  00b3e390 MATCH std::??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+  00b98b10 RELOCATION_MATCH CEngineSubPrimitiveBoundingBox::??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z
+  00b38d10 RELOCATION_MATCH CEnginePrimitiveRenderer::??_GCEnginePrimitiveRenderer@@UAEPAXI@Z

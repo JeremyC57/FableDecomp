@@ -15,7 +15,9 @@ public:
  // Evidence: SUBPRIMITIVE_DTOR_LOCALS.json; donor02E831E0/02E83240; retail deleting dtor00B9C130.
  // Implicit virtual destructor: native00B9C130 forwards straight to the real base.
 #else
+#ifndef FABLE_RETAIL_CENGINESUBPRIMITIVEBOUNDINGBOX_IMPLICIT_DTOR // retail opt-in: compiler-generated, the deleting destructor calls ~CBaseClassNonCopyable 0x0099A300
  virtual ~CEngineSubPrimitiveBoundingBox();
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(15,sizeof(CEngineSubPrimitiveBoundingBox) == 0x18);

@@ -10,7 +10,9 @@ class CEngineScene;
 class CEnginePrimitiveOcclusionGroupManager : public CEnginePrimitiveManagerOcclusionBase {
 public:
     CEnginePrimitiveOcclusionGroupManager(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerOcclusionBase(scenes) { }   // inline in retail (0x00B33F5B: base ctor 0x00B90270, then vtable 0x012A1308)
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_IMPLICIT_DTOR // retail opt-in: compiler-generated, the deleting destructor calls the base destructor 0x00B38590
     virtual ~CEnginePrimitiveOcclusionGroupManager();
+#endif
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);

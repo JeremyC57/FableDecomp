@@ -1,0 +1,9 @@
+# leaf ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager_Methods@@QAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4ELayer@@AAVCEngineSubPrimitiveChain@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@COcclusionPointee@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?SetNew@COcclusionPointer@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z
+NOADDR	NOADDR	-	-	static	5	-	n	n	?GetInfo@@YAAAUCOcclusionPointer@@AAVCEngineInternalPrimitiveOcclusionGroup@@J@Z
+NOADDR	NOADDR	-	-	static	4	-	n	n	?PrimitiveFlags@@YAKAAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CEngineSubPrimitiveBase@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CEngineSubPrimitiveBoundingBox@@QAE@AAVCEngineInternalPrimitiveBase@@@Z
+NEQ	NEQ	00b9c130	c	pickany	30	28	n	y	??_GCEngineSubPrimitiveBoundingBox@@UAEPAXI@Z
