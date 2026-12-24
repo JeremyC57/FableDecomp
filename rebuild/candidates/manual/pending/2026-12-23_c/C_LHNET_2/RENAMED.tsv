@@ -1,0 +1,13 @@
+old_symbol	target
+??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPBD0ABUforward_iterator_tag@1@@Z	005672d0
+??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD0ABUforward_iterator_tag@1@@Z	00567d00
+?push_back@?$list@VCClanMember@CTCHeroOnlineScoreboard@@@std@@QAEXABVCClanMember@CTCHeroOnlineScoreboard@@@Z	00567fc0
+??$__uninitialized_copy@PBVbasic_string@std@@PAV12@@std@@YIPAVbasic_string@0@PBV10@0PAV10@ABU__false_type@0@@Z	00568e70
+??$__uninitialized_fill_n@PAVbasic_string@std@@IV12@@std@@YIPAVbasic_string@0@PAV10@IABV10@ABU__false_type@0@@Z	00568f10
+?_M_insert_overflow@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXPAVbasic_string@2@ABV32@ABU__false_type@2@I_N@Z	00569e30
+?push_back@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@QAEXABVbasic_string@2@@Z	0056a2d0
+?LHHttp2_IsDataAvailable@@YIHPAULHHttp2@@@Z	0083ea50
+?IsReadable@LSocket@@QAE_NJ@Z	008f8210
+?CreateSocket@LSocket@LHNetworkLib@@SIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z	008f87a0
+?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@SI_NABUsockaddr_in@@AAULAddress@2@@Z	008f8bb0
+??0LSocketServer@@QAE@XZ	0090aec0

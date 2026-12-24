@@ -1,0 +1,6 @@
+address	field	old	new
+00569e30	name	std::vector<basic_string>::_M_insert_overflow	std::vector<std::basic_string<char> >::_M_insert_overflow
+0056a2d0	name	std::vector<basic_string>::push_back	std::vector<std::basic_string<char> >::push_back
+008f8210	name	LSocket::IsReadable	LHNetworkLib::LSocket::IsReadable
+0090aec0	name	LSocketServer::LSocketServer	LHNetworkLib::LSocketServer::LSocketServer
+00567fc0	name	std::list<CClanMember>::push_back	std::list<CTCHeroOnlineScoreboard::CClanMember>::push_back
