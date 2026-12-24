@@ -1,0 +1,30 @@
+004a8fb0
+    leaf # leaf ??1CAtmosCopyInfo@@QAE@XZ  source_a=yes  
+004abc00
+    leaf # leaf ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z  source_a=yes  
+004af240
+    leaf # leaf ??1CQuestCard@CQuestManager@@QAE@XZ  source_a=yes  
+004b65c0
+    leaf # leaf ??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ  source_a=yes  
+004b83b0
+    leaf # leaf ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z  source_a=yes  
+004fad50
+    leaf # leaf ??1CThingAICreatureInit@@QAE@XZ  source_a=yes  
+00525df0
+    leaf # leaf ??1CThingTypeInit@@QAE@XZ  source_a=yes  
+00564890
+    leaf # leaf ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ  source_a=yes  
+00566530
+    leaf # leaf ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z  source_a=yes  
+00566550
+    leaf # leaf ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z  source_a=yes  
+006f8fc0
+    leaf # leaf ??1CSymbolInfo@CSymbolMap@@QAE@XZ  source_a=yes  
+00754b90
+    leaf # leaf ??1CEnginePrimitiveAttachmentInfo@@QAE@XZ  source_a=yes  
+007699e0
+    leaf # leaf ??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z  source_a=yes  
+00cb6000
+    leaf # leaf ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ  source_a=yes  
+00cb6400
+    leaf # leaf ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z  source_a=yes  

@@ -1,0 +1,156 @@
+00403510
+    leaf # leaf ?Dest_val@@YIXPAUHost@@@Z  source_a=yes  
+00414ef0
+    leaf # leaf ?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z  source_a=yes  
+0042feac
+    leaf # leaf ?ScalarDeletingDestructor_0042feac@T@@QAEPAXI@Z  source_a=yes  
+0043e3b0
+    leaf # leaf ?ScalarDeletingDestructor_0043e3b0@T@@QAEPAXI@Z  source_a=yes  
+00455c1d
+    leaf # leaf ?scalar_deleting_destructor@CEnvironmentDef@@QAEPAXI@Z  source_a=yes  
+0045ce22
+    leaf # leaf ?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z  source_a=yes  
+004af240
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+004b65c0
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+004b8110
+    leaf # leaf ??1SymPair_Dest_val@@QAE@XZ  source_a=yes  
+004b83b0
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+004fad50
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+00511d40
+    leaf # leaf ?ScalarDeletingDestructor_00511d40@T@@QAEPAXI@Z  source_a=yes  
+00525df0
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+00566530
+    leaf # leaf ?_Dest_val_CSymbolInfo___SymPair@@YIXPAUSymPair@@@Z  source_a=yes  
+0056c820
+    leaf # leaf ??1SymPair@@QAE@XZ  source_a=yes  
+00578cb2
+    leaf # leaf ?ScalarDeletingDestructor_00578cb2@T@@QAEPAXI@Z  source_a=yes  
+0057f1c7
+    leaf # leaf ?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z  source_a=yes  
+005e0de0
+    leaf # leaf ??_GCCountedDataOwner005e0de0@@QAEPAXI@Z  source_a=yes  
+006c3130
+    leaf # leaf ?ScalarDeletingDestructor_006c3130@T@@QAEPAXI@Z  source_a=yes  
+006e4a80
+    leaf # leaf ?ScalarDeletingDestructor_006e4a80@T@@QAEPAXI@Z  source_a=yes  
+006ef050
+    leaf # leaf ?ScalarDeletingDestructor_006ef050@T@@QAEPAXI@Z  source_a=yes  
+006f8fc0
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+0071ea90
+    leaf # leaf ?ScalarDeletingDestructor_0071ea90@T@@QAEPAXI@Z  source_a=yes  
+00727a10
+    leaf # leaf ?ScalarDeletingDestructor_00727a10@T@@QAEPAXI@Z  source_a=yes  
+00754b90
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+00755830
+    leaf # leaf ?ScalarDeletingDestructor_00755830@T@@QAEPAXI@Z  source_a=yes  
+007699e0
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+007ab8e0
+    leaf # leaf ?ScalarDeletingDestructor_007ab8e0@T@@QAEPAXI@Z  source_a=yes  
+008fe880
+    leaf # leaf @FableDestVal_008fe880@4  source_a=yes  
+00927be0
+    leaf # leaf ?_Dest_val@@YIXPAUSymPair@@PAX@Z  source_a=yes  
+0098cec0
+    leaf # leaf @FableDestVal_0098cec0@4  source_a=yes  
+009e63f0
+    leaf # leaf @FableDestVal_009e63f0@4  source_a=yes  
+00a294b0
+    leaf # leaf ?ScalarDeletingDestructor_00a294b0@T@@QAEPAXI@Z  source_a=yes  
+00a3fd40
+    leaf # leaf @FableDestVal_00a3fd40@4  source_a=yes  
+00a52170
+    leaf # leaf ?ScalarDeletingDestructor_00a52170@T@@QAEPAXI@Z  source_a=yes  
+00a6e590
+    leaf # leaf ?ScalarDeletingDestructor_00a6e590@T@@QAEPAXI@Z  source_a=yes  
+00a9c910
+    leaf # leaf @FableDestVal_00a9c910@4  source_a=yes  
+00a9c980
+    leaf # leaf @FableDestVal_00a9c980@4  source_a=yes  
+00a9c9a0
+    leaf # leaf @FableDestVal_00a9c9a0@4  source_a=yes  
+00ad0870
+    leaf # leaf ?ScalarDeletingDestructor_00ad0870@T@@QAEPAXI@Z  source_a=yes  
+00b59760
+    leaf # leaf ?GetControlAngleXY@CAIGameCameraBase@@QAEXXZ  source_a=yes  
+00cb6000
+    leaf # leaf ?Destroy@Pair@@QAEXXZ  source_a=yes  
+00cb6400
+    leaf # leaf @FableDestVal_00cb6400@4  source_a=yes  
+00cd27b4
+    leaf # leaf @FableDestVal_00cd27b4@4  source_a=yes  
+00cd44e0
+    leaf # leaf @FableDestVal_00cd44e0@4  source_a=yes  
+00cd45c0
+    leaf # leaf @FableDestVal_00cd45c0@4  source_a=yes  
+00cd4600
+    leaf # leaf ?_Dest_val@AllocDestVal_pair_CCharString_CSymbolInfo@@QAEXXZ  source_a=yes  
+00cd4fd0
+    leaf # leaf @FableDestVal_00cd4fd0@4  source_a=yes  
+01228ae7
+    leaf # leaf ?GlobalMethodTailThunk_01228ae7@@YIXXZ  source_a=yes  
+01228eba
+    leaf # leaf ?GlobalMethodTailThunk_01228eba@@YIXXZ  source_a=yes  
+01228ec4
+    leaf # leaf ?GlobalMethodTailThunk_01228ec4@@YIXXZ  source_a=yes  
+01228ece
+    leaf # leaf ?GlobalMethodTailThunk_01228ece@@YIXXZ  source_a=yes  
+01228eec
+    leaf # leaf ?GlobalMethodTailThunk_01228eec@@YIXXZ  source_a=yes  
+01228f25
+    leaf # leaf ?GlobalMethodTailThunk_01228f25@@YIXXZ  source_a=yes  
+01228f2f
+    leaf # leaf ?GlobalMethodTailThunk_01228f2f@@YIXXZ  source_a=yes  
+01228f39
+    leaf # leaf ?GlobalMethodTailThunk_01228f39@@YIXXZ  source_a=yes  
+01228f43
+    leaf # leaf ?GlobalMethodTailThunk_01228f43@@YIXXZ  source_a=yes  
+01228f4d
+    leaf # leaf ?GlobalMethodTailThunk_01228f4d@@YIXXZ  source_a=yes  
+01228f57
+    leaf # leaf ?GlobalMethodTailThunk_01228f57@@YIXXZ  source_a=yes  
+01228f61
+    leaf # leaf ?GlobalMethodTailThunk_01228f61@@YIXXZ  source_a=yes  
+01228f6b
+    leaf # leaf ?GlobalMethodTailThunk_01228f6b@@YIXXZ  source_a=yes  
+01228f75
+    leaf # leaf ?GlobalMethodTailThunk_01228f75@@YIXXZ  source_a=yes  
+01228fa7
+    leaf # leaf ?GlobalMethodTailThunk_01228fa7@@YIXXZ  source_a=yes  
+01228fcf
+    leaf # leaf ?GlobalMethodTailThunk_01228fcf@@YIXXZ  source_a=yes  
+0122917a
+    leaf # leaf ?GlobalMethodTailThunk_0122917a@@YIXXZ  source_a=yes  
+01229250
+    leaf # leaf ?GlobalMethodTailThunk_01229250@@YIXXZ  source_a=yes  
+01229550
+    leaf # leaf ?GlobalMethodTailThunk_01229550@@YIXXZ  source_a=yes  
+012295e0
+    leaf # leaf ?GlobalMethodTailThunk_012295e0@@YIXXZ  source_a=yes  
+012299b0
+    leaf # leaf ?GlobalMethodTailThunk_012299b0@@YIXXZ  source_a=yes  
+012299d0
+    leaf # leaf ?GlobalMethodTailThunk_012299d0@@YIXXZ  source_a=yes  
+01229a80
+    leaf # leaf ?GlobalMethodTailThunk_01229a80@@YIXXZ  source_a=yes  
+01229a90
+    leaf # leaf ?GlobalMethodTailThunk_01229a90@@YIXXZ  source_a=yes  
+01229aa0
+    leaf # leaf ?GlobalMethodTailThunk_01229aa0@@YIXXZ  source_a=yes  
+01229b60
+    leaf # leaf ?GlobalMethodTailThunk_01229b60@@YIXXZ  source_a=yes  
+01229b70
+    leaf # leaf ?GlobalMethodTailThunk_01229b70@@YIXXZ  source_a=yes  
+01229b94
+    leaf # leaf ?GlobalMethodTailThunk_01229b94@@YIXXZ  source_a=yes  
+01229b9e
+    leaf # leaf ?GlobalMethodTailThunk_01229b9e@@YIXXZ  source_a=yes  
+01229ba8
+    leaf # leaf ?GlobalMethodTailThunk_01229ba8@@YIXXZ  source_a=yes  

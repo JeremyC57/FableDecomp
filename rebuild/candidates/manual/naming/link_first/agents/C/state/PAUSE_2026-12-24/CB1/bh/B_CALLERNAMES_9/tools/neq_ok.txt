@@ -1,0 +1,1 @@
+00707b10	??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z	only the name of one callee changes, a rename of the kit; the README has it under its own heading

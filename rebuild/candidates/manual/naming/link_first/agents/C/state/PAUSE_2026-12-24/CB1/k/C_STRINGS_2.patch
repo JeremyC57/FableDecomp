@@ -1,0 +1,2047 @@
+diff --git a/rebuild/include/engine/CFontBank.h b/rebuild/include/engine/CFontBank.h
+index 6e95515d6c..0637d7e3d4 100644
+--- a/rebuild/include/engine/CFontBank.h
++++ b/rebuild/include/engine/CFontBank.h
+@@ -12,7 +12,7 @@
+ // Retail opt-in (chunk 718, row 0x00487570 CPlayer::DrawFreeCamDebug): the polymorphic retail class. Vtable 0x0129AB38
+ // (rtti-vtables.tsv): slot 0 the deleting dtor 0x009A0B30, slot 4 Preload 0x009A0B20, slots 1 / 2 / 3 / 5 pure (filled by
+ // CStreamingFontBank 0x0129AB54 / CStaticFontBank 0x0129EAD4 in the FableWin.pdb order GetStringExtents, GetFontMaxHeight,
+-// PrepareToRender, Preload, Render: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z, ?GetFontMaxHeight@..@@UBEMXZ,
++// PrepareToRender, Preload, Render: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z (PB_W in the PDB: native wchar_t), ?GetFontMaxHeight@..@@UBEMXZ,
+ // ?PrepareToRender@..@@UBEX_N@Z, ?Preload@CFontBank@@UBE_NABVCWideString@@_N@Z, ?Render@..@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z).
+ // The FableWin.pdb inline helpers GetVFontMaxHeight / GetVStringExtents (Ego_r.pdb keeps GetVStringExtents out of line at 0x0044FA80;
+ // DrawFreeCamDebug expands both): the actual-to-virtual conversions GFAXToVX 0x009E1DA0 / GFAYToVY 0x009E1DD0 (Ego_r / FableWin
+@@ -22,7 +22,7 @@
+ class C3DVector; class CRGBColour; class CTexture; class CFontManager;
+ #ifdef FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
+ #ifdef _MSC_VER
+-typedef __wchar_t FableFontWideChar; // Original PB_W public ABI, UTF16 storage.
++typedef unsigned short FableFontWideChar; // UTF16 storage; the PDBs mangle it as native wchar_t (_W), this lane builds it as unsigned short (G).
+ #else
+ #ifdef FABLE_RETAIL_STREAMING_FONT_HOST_WIDE_PASS31
+ // CWideString stores its font text in wchar_t elements on this host.
+@@ -48,7 +48,12 @@ public:
+     // Original 009A4140: real base then Name; no own fields initialized.
+     CFontBank():CBaseClassNonCopyable(),Name() {}
+ #endif
++#ifdef FABLE_RETAIL_CFONTBANK_DTOR_INLINE
++    // Opt-in (row 0x009A0B00): the empty body in the class; FableWin.pdb ??1CFontBank@@UAE@XZ. The compiler emits it (0x009A0B00) where a unit calls it.
++    virtual ~CFontBank() { }                                             // slot 0 (??_G 0x009A0B30)
++#else
+     virtual ~CFontBank();                                                // slot 0 (??_G 0x009A0B30)
++#endif
+ #ifdef FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
+     virtual C2DExtentsF GetStringExtents(const FableFontWideChar* text, bool) const = 0;
+ #else
+diff --git a/rebuild/include/engine/CGameCameraManager.h b/rebuild/include/engine/CGameCameraManager.h
+index 40d84873e1..46ac66aab6 100644
+--- a/rebuild/include/engine/CGameCameraManager.h
++++ b/rebuild/include/engine/CGameCameraManager.h
+@@ -44,6 +44,10 @@ class CWorld; class CThing; class CThingGameObject; class CThingCreatureBase; cl
+ class CCameraModeDef; class CCameraManagerSetDef; class CCameraManagerDef;
+ class CGameCameraManager : public CAIGameCameraBase {
+ public:
++#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL
++    // Opt-in (row 0x00699090): Ego_r.pdb / FableWin.pdb ?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ (public). Declaration only.
++    void SetAutomaticCameraControl();                                    // 0x00699090
++#endif
+ #ifdef FABLE_RETAIL_EARTHQUAKE_PASS33
+     void SetEarthquakeAt(const C3DVector&, float strength, float length, bool global);
+ #endif
+diff --git a/rebuild/include/fable_string.h b/rebuild/include/fable_string.h
+index 50015c3135..c71bf8cc2f 100644
+--- a/rebuild/include/fable_string.h
++++ b/rebuild/include/fable_string.h
+@@ -241,6 +241,16 @@ public:
+     {
+         SetString(text, length);
+     }
++#endif
++#ifdef FABLE_RETAIL_CBASICSTRING_FILL
++    // Opt-in (rows 0x009A0390, 0x009A0550, 0x009A07A0, 0x0099EB40): FableWin.pdb ?SetString@?$CBasicString@D@@IAEXKD@Z (0x02F652A0, protected)
++    // and ??0?$CBasicString@D@@QAE@KD@Z (0x02F64EF0): a string of `length` characters, each `fill`. Retail has both out of line (0x009A0390,
++    // 0x009A0550) and expands the constructor in CCharStringData(long, char) (0x009A07A0) and in MakeOwnCopyOfDataOrEmptyString (0x0099EB40).
++protected:
++    void SetString(unsigned long length, T fill);
++public:
++    CBasicString(unsigned long length, T fill)
++        : PData(0), StringLength(0), DataLength(0), UseFastExtend(true) { SetString(length, fill); }
+ #endif
+     const T* PeekData() const { return PData; }
+     unsigned long GetLength() const { return StringLength; }
+@@ -401,6 +411,9 @@ class CCharStringData
+ #ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
+     void Reserve(long length) { Data.Reserve(length); }
+ #endif
++#ifdef FABLE_RETAIL_CBASICSTRING_FILL
++    CCharStringData(long length, char fill) : Data(length, fill), NoRefs(1) { }
++#endif
+ #if defined(FABLE_RETAIL_SHOP_STRING_DATA_CTORS26) && !defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
+     CCharStringData(const char* text) : Data(text), NoRefs(1) {}
+     FABLE_FORCEINLINE CCharStringData(const char* text, long length) : Data(text, length), NoRefs(1) {}
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+index 44c121d7c6..0ef972077a 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+@@ -1,34 +1,37 @@
+-class CPlayerGuiDef;
+-// Literal (NF418, 2026-11-25): was extern int data (its address pushed) `g_funcInfo` (table ?g_funcInfo@@3HA -> 0x0123173C); now spelled at the use site:
+-//   "PLAYER_GUI_PC", retail's pooled literal at 0x0123173C (/GF-merged ??_C@, NF418 CLASSIFICATION.tsv).
+-//   The (int*) cast keeps the InitGuard stand-in's signature (it is CCharString::CCharString(const char*, long) 0x0099EBF0, table-bound);
+-//   it goes with the port (NF418 T3).
+-
+-struct InitGuard
+-{
+-    void *slot;
+-    InitGuard(int *p, int n);
+-    ~InitGuard();
+-};
+-
+-struct Builder
+-{
+-    Builder *Build();
+-};
+-
+-extern CPlayerGuiDef *g_playerGuiDef;
+-extern Builder *__stdcall AcquireBuilder(InitGuard *out, CPlayerGuiDef **slot);
+-
+-// Leaf: PeekGuiDef
+-class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
++// CPlayerGui::PeekGuiDef() -- the player GUI definition; loaded by name on first use
++// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
++// Name: Ego_r.pdb and FableWin.pdb, public static.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
++// Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
++//   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+ const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+ {
+-    if (g_playerGuiDef == 0)
+-    {
+-        InitGuard g((int*)"PLAYER_GUI_PC", -1);
+-        Builder *b = AcquireBuilder(&g, &g_playerGuiDef);
+-        b->Build();
+-    }
+-    return *g_playerGuiDef;
+-}
+\ No newline at end of file
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546140.cpp b/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546140.cpp
+index 70bed29c7f..dc646caa85 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546140.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCComponentContainer_AddTextLine_00546140.cpp
+@@ -1,38 +1,27 @@
+-// NUISystem::CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags) -- resolve the named font through the front end's font bank (none for an empty name) and add the text line through the virtual AddText
++// NUISystem::CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags) -- find the index of the named font in the front end's font data bank (0 for an empty name) and add the text line through the overload that takes the index
++// Leaf: ?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@VCCharString@@J@Z
++// Name: Ego_r.pdb and FableWin.pdb. The strings and the colour are the shared global classes.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00546140, 133 bytes (144 with padding). Vtable 0x01247AF4 slot 142.
+-// Callees: NUISystem::CFrontEndManager::GetInstance 0x0041E5F2, the font bank's GetFont(const CCharString&)
+-//          0x009CCDC0 (a map lookup returning the stored pointer or null; manifest label
+-//          CQuestManager::OnQuestStartScreenDisplayed is propagated), operator delete 0x00BFE9BC, this
+-//          component's slot 143 (+0x23c, AddText), CCharString::~CCharString 0x0099EAE0 (the by-value
++// Callees: NUISystem::CFrontEndManager::GetInstance 0x0041E5F2, the font data bank's CBankFile::FindIndexBySymbol
++//          0x009CCDC0 (a map lookup that returns the index of the entry, or 0), operator delete 0x00BFE9BC, this
++//          component's slot 143 (+0x23c, the AddTextLine overload that takes the font's index), CCharString::~CCharString 0x0099EAE0 (the by-value
+ //          parameter, destroyed by the callee).
+ //
+ // Shape: the manager is fetched first; a non-empty name (data block non-null with a non-zero length)
+-// copies the manager's counted font-bank pointer (+0x10 object, +0x14 count block) into a local that
++// copies the manager's counted font data bank pointer (+0x10 object, +0x14 count block) into a local that
+ // lives in registers (add-ref `inc [esi]`, release `dec [esi] ; jne`), passes the name by reference
+-// (its own argument slot) and keeps the result in edi. The colour is passed by value: CRGBColour's
++// (its own argument slot) and keeps the index in edi. The colour is passed by value: CRGBColour's
+ // copy constructor goes through its inline four-channel Set (D3DCOLOR byte order, as the landed
+ // CScriptScreenText copy 0x0043F490), so it is built in the reserved argument slot.
+-namespace NUISystem {
+-
+-struct SStringData {
+-    long m_refCount;                        // +0
+-    long m_length;                          // +4
+-};
+-
+-class CCharString {
+-public:
+-    SStringData* m_pData;
+-    ~CCharString();                         // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBANKFILE_FINDINDEX
++#include "fable_string.h"
++#include "engine/CRGBColour.h"
++#include "engine/CBankFile.h"
++class CWideString;
+ 
+-struct CWideString;
+-struct CFont;
++namespace NUISystem {
+ 
+-struct CRGBColour {                         // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
+-};
+ 
+ struct SCountBlock {
+     long m_references;                      // +0
+@@ -40,12 +29,8 @@ struct SCountBlock {
+     void* m_pObject;                        // +8
+ };
+ 
+-struct CFontBank {
+-    CFont* GetFont(const CCharString& name);   // 0x009CCDC0
+-};
+-
+ struct CCountedFontBank {
+-    CFontBank* m_pObject;                   // +0
++    CBankFile* m_pObject;                   // +0
+     SCountBlock* m_pCount;                  // +4
+     CCountedFontBank(const CCountedFontBank& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+     {
+@@ -59,7 +44,7 @@ struct CCountedFontBank {
+             operator delete(m_pCount);
+         }
+     }
+-    CFontBank* operator->() const { return m_pObject; }
++    CBankFile* operator->() const { return m_pObject; }
+ };
+ 
+ class CManager { public:
+@@ -211,19 +196,20 @@ class CComponentContainer { public:
+     virtual void v139();
+     virtual void v140();
+     virtual void v141();
++    // Both PDBs name the two overloads. The compiler gives overloads their slots in the reverse of the order of declaration.
++    virtual void AddTextLine(const CWideString& text, CRGBColour colour, unsigned long font, long flags);     // slot 143 (+0x23c)
+     virtual void AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags);   // slot 142
+-    virtual void AddText(const CWideString& text, CRGBColour colour, CFont* font, long flags);   // slot 143 (+0x23c)
+ };
+ 
+ void CComponentContainer::AddTextLine(const CWideString& text, CRGBColour colour, CCharString fontName, long flags)
+ {
+     CManager* frontEnd = CManager::GetInstance();
+-    CFont* font = 0;
+-    if (fontName.m_pData != 0 && fontName.m_pData->m_length != 0) {
++    unsigned long font = 0;
++    if (!fontName.IsEmpty()) {
+         CCountedFontBank bank = frontEnd->m_pFontBank;
+-        font = bank->GetFont(fontName);
++        font = bank->FindIndexBySymbol(fontName);
+     }
+-    AddText(text, colour, font, flags);
++    AddTextLine(text, colour, font, flags);
+ }
+ 
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp
+index c07c75b349..3101c3534f 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp
+@@ -1,53 +1,42 @@
+-// CGameCameraManager::SetAutomaticCameraControl @ 00699090  __fastcall void(this)
+-// Literals (NF418, 2026-11-25): were extern data kStrA / kStrB (table ?kStrA@@3QBDB -> 0x0125C304, ?kStrB@@3QBDB -> 0x0125C360); now
+-//   spelled at the use sites: "CAMERA_LIST_PUSH_ERROR" / "SET_AUTO_CONTROL", retail's pooled literals (/GF-merged ??_C@).
++// CGameCameraManager::SetAutomaticCameraControl() -- hand the camera back to the game: play the matching sound, push the current manual mode if the player had the camera, and clear both flags
++// Leaf: ?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ
++// Name: Ego_r.pdb and FableWin.pdb, public.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00699090.
++// Callees: CCharString(const char*, long) 0x0099EBF0, CBaseIntelligentPointer::GetPItem 0x00A01B50 (the observed thing),
++//   `anonymous namespace'::PlayCameraSoundThroughObservedThing 0x00698A30 (/Gr: thing in ecx, definition in edx), ~CCharString 0x0099EAE0,
++//   PushCurrentManualMode 0x006988B0.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CThingGameObject.h"
++#include "engine/CWorld.h"
++#include "engine/CCameraManagerDef.h"
++#include "engine/CGameCameraManager.h"
+ 
+-struct ScopedGuard {
+-    void* p;                 // 4-byte object
+-    ScopedGuard(const char* s, int n);
+-    ~ScopedGuard();
+-};
+-
+-struct Inner {
+-    char x;
+-};
+-
+-struct Sub100 {
+-    Inner* get(ScopedGuard* g);   // __fastcall, g on stack, returns Inner*
+-};
+-
+-
+-class CGameCameraManager { public:
+-    char pad[0x100];
+-    Sub100 sub100;           // 0x100
+-    char pad1[0x2c - sizeof(Sub100)];
+-    char flag12c;            // 0x12c
+-    char flag12d;            // 0x12d
+-    char pad2[6];
+-    int  h134;               // 0x134
+-    void PushCurrentManualMode();   // 0x006988B0 ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (Ego_r / FableWin; the donor SetAutomaticCameraControl calls it)
+-    void SetAutomaticCameraControl();
+-};
+-
+-extern "C" void __fastcall Inner_call_edx(Inner* self, int edx);
++namespace { void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound); }   // 0x00698A30
+ 
+ void CGameCameraManager::SetAutomaticCameraControl()
+ {
+-    if (this->flag12c == 0) {
+-        this->flag12c = 0;
+-        ScopedGuard g("CAMERA_LIST_PUSH_ERROR", -1);
+-        int h = this->h134;
+-        Inner* p = this->sub100.get(&g);
+-        Inner_call_edx(p, h);
+-        return;
+-    }
+-    {
+-        ScopedGuard g("SET_AUTO_CONTROL", -1);
+-        int h = this->h134;
+-        Inner* p = this->sub100.get(&g);
+-        Inner_call_edx(p, h);
++    if (!UsingCameraManually) {
++        UsingCameraManually = false;
++        PlayCameraSoundThroughObservedThing(PObservedThing.Get(), *PDef, "CAMERA_LIST_PUSH_ERROR");
++    } else {
++        PlayCameraSoundThroughObservedThing(PObservedThing.Get(), *PDef, "SET_AUTO_CONTROL");
++        PushCurrentManualMode();
++        BlockModeChange = false;
++        UsingCameraManually = false;
+     }
+-    this->PushCurrentManualMode();
+-    this->flag12d = 0;
+-    this->flag12c = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6a/global_Create_006ac910.cpp b/rebuild/src/compiled/00/6a/global_Create_006ac910.cpp
+index bdfd469b51..cada222845 100644
+--- a/rebuild/src/compiled/00/6a/global_Create_006ac910.cpp
++++ b/rebuild/src/compiled/00/6a/global_Create_006ac910.cpp
+@@ -14,7 +14,7 @@
+ namespace NFactory006ac910 {
+ struct Physics {virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void Set(const ::CTCParamsPhysicsBase&)=0;};
+ } // (hoisted to global scope: naming wave 22, the PDB CCharString)
+-class CCharString { public:void* data;CCharString(const char*,int=-1);~CCharString();};
++class CCharString { public:void* data;CCharString(const char*,long=-1);~CCharString();};
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004C9CA0 ?DoActivationSequence@CThing@@QAE_NXZ (was ?DoActivationSequence@CThingPlayerCreature@NFactory006ac910@@QAE_NXZ)
+diff --git a/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp b/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
+index 1b9b5f1f90..19abb29427 100644
+--- a/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
+@@ -4,35 +4,19 @@
+ // Callees: CCharString::MakeOwnCopyOfData @ 0x0099EAF0, memmove @ 0x00BFEAE6 (cdecl, 3 args popped together),
+ // CBasicString<char>::Truncate @ 0x009A0080 on the block. The block pointer replaces `this` in esi after the
+ // copy (this is dead from then on); StringLength is re-read for the Truncate argument.
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_ERASE
++#include "fable_string.h"
+ #include <string.h>
+-// CCharString model (Ego_r.pdb layout, byte-exact with retail): a 4-byte handle on a 17-byte shared
+-// block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
+-// (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
+-    bool          UseFastExtend : 1;            // +0x0c
+-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
+-    void Truncate(unsigned long length);        // 0x009A0080
+-    void Insert(long position, const char* text); // 0x009A06B0
+-    bool operator==(const char* text) const;    // 0x004115A0
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;               // +0x00
+-    protected:
+-    void MakeOwnCopyOfData();                   // 0x0099EAF0
+-    public:
+-    void Erase(long position, long count);
+-};
+ 
+ void CCharString::Erase(long position, long count)
+ {
+@@ -40,7 +24,7 @@ void CCharString::Erase(long position, long count)
+         MakeOwnCopyOfData();
+         CCharStringData* data = PStringData;
+         long end = position + count;
+-        memmove(data->Data.PData + position, data->Data.PData + end, data->Data.StringLength - end);
+-        data->Data.Truncate(data->Data.StringLength - count);
++        memmove((char*)data->Data.PeekData() + position, data->Data.PeekData() + end, data->Data.GetLength() - end);
++        data->Data.Truncate(data->Data.GetLength() - count);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+index f383ced952..96b14924f1 100644
+--- a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+@@ -24,13 +24,13 @@ void __cdecl operator delete[](void* block);           // 0x00BFEB1C
+ extern long g_CCharStringInstanceCount;                // 0x013BD800
+ 
+ #pragma pack(push, 1)
+-struct CBasicStringChar {                              // CBasicString<char>, 13 bytes
++template <class> class CBasicString; template <> class CBasicString<char> { public:                              // CBasicString<char>, 13 bytes
+     char*         PData;                               // +0x00
+     unsigned long StringLength;                        // +0x04
+     unsigned long DataLength : 31;                     // +0x08
+     bool          UseFastExtend : 1;                   // +0x0b..0x0c
+-    CBasicStringChar(const char* text);                // 0x009A0590
+-    ~CBasicStringChar()
++    CBasicString(const char* text);                // 0x009A0590
++    ~CBasicString()
+     {
+         if (PData) {
+             delete[] PData;
+@@ -39,7 +39,7 @@ struct CBasicStringChar {                              // CBasicString<char>, 13
+         StringLength = 0;
+         DataLength = 0;
+     }
+-};
++}; typedef CBasicString<char> CBasicStringChar;
+ class CCharStringData { public:                               // 17 bytes
+     CBasicStringChar Data;                             // +0x00
+     long             NoRefs;                           // +0x0d
+diff --git a/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp b/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
+index ba83bbc434..85e3de596d 100644
+--- a/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
+@@ -1,59 +1,45 @@
+-// CCharString::MakeOwnCopyOfDataOrEmptyString() -- copy-on-write for a shared block (clone the text, drop the old reference); an unassigned string gets a fresh empty block with a 0x20-byte growth reserve
++// CCharString::MakeOwnCopyOfDataOrEmptyString() -- copy-on-write for a shared block (clone the text, drop the old reference); an unassigned string gets a fresh empty block with a ' ' fill for its reserve
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099EB40, 176 bytes incl. padding (plain `ret`).
+ // Callees: operator new @ 0x00BFEA1A (17-byte block, null-checked), CBasicString<char>::CBasicString(const char*) @ 0x009A0590,
+-//          CBasicString<char>::Initialise(long length, unsigned long growth) @ 0x009A0390 (as in the CCharString::LoadFromFile
++//          CBasicString<char>::SetString(unsigned long length, char fill) @ 0x009A0390 (as in the CCharString::LoadFromFile
+ //          oracle 0x0099F2E0), CCharString::UnassignString @ 0x0099E9B0.
+ // Layout: the landed CCharString block model (Ego_r.pdb): CBasicString<char> {PData +0, StringLength +4, DataLength:31 +8
+ //          (bit 31 untouched), UseFastExtend:1 +0xc} then NoRefs +0xd.
+ // Shape: the shared-block arm is the landed MakeOwnCopyOfData 0x0099EAF0 body; the empty arm inlines the block's
+-//          (length, growth) constructor (`__forceinline`: zero words, bitfield read/modify/write, then Initialise(0, 0x20)),
++//          (length, fill) constructor (zero words, bitfield read/modify/write, then SetString(0, ' ')),
+ //          NoRefs = 1 after it; both arms publish the (possibly null) block last.
+ // Leaf: ?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ
+-// Naming (NF129, 2026-11-20, q3967): Ego_r.pdb 0x00AFA4D0 + FableWin.pdb 0x02F62460 spell it protected (IAE); the declaration moves into
+-//   the existing local model's protected section (in-place respell), as the landed callers 0x0099F3B0 Append / 0x0099F3D0 bind it.
+-#include "fable_compiler.h"
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                     // CBasicString<char>, 13 bytes
+-    char*         PData;                      // +0x00
+-    unsigned long StringLength;               // +0x04
+-    unsigned long DataLength    : 31;         // +0x08 bits 0..30
+-    unsigned long m_reserved    : 1;          // +0x08 bit 31 (not initialised here)
+-    unsigned char UseFastExtend : 1;          // +0x0c bit 0
+-    CBasicStringChar(const char* text);       // 0x009A0590
+-    FABLE_FORCEINLINE CBasicStringChar(long length, unsigned long growth)
+-        : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+-    {
+-        Initialise(length, growth);
+-    }
+-    void Initialise(long length, unsigned long growth);   // 0x009A0390
+-};
+-class CCharStringData { public:                      // 17 bytes
+-    CBasicStringChar Data;                    // +0x00
+-    long             NoRefs;                  // +0x0d
+-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
+-    FABLE_FORCEINLINE CCharStringData(long length, unsigned long growth) : Data(length, growth), NoRefs(1) { }
+-};
+-#pragma pack(pop)
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;             // +0x00
+-protected:
+-    void UnassignString();                    // 0x0099E9B0
+-    void MakeOwnCopyOfDataOrEmptyString();    // Ego_r / FableWin ?MakeOwnCopyOfDataOrEmptyString@CCharString@@IAEXXZ (protected)
+-};
++// Flags: /d2inlS49
++// Inline-budget: /d2inlS49 -- the empty arm: retail expands the (length, fill) constructor of CCharStringData and, inside it, the one of
++//   CBasicString<char>, down to the call of SetString. Without the flag the first stays a call (113 bytes against 169). Equal for S49 to S79,
++//   different for S40 to S48 and S80; /d2inlT is equal only in separate places (50 to 52, 76 to 120). Eleven other shapes in plain C++ give
++//   no split either. The number is no evidence for retail's own setting.
++// Naming (NF129, 2026-11-20, q3967): Ego_r.pdb 0x00AFA4D0 + FableWin.pdb 0x02F62460 spell it protected (IAE), as the landed callers
++//   0x0099F3B0 Append / 0x0099F3D0 bind it. Class and constructors: fable_string.h.
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include "fable_string.h"
+ 
+ void CCharString::MakeOwnCopyOfDataOrEmptyString()
+ {
+     CCharStringData* data = PStringData;
+     if (data != 0) {
+         if (data->NoRefs > 1) {
+-            const char* text = data->Data.PData;
++            const char* text = data->Data.PeekData();
+             CCharStringData* copy = new CCharStringData(text);
+             UnassignString();
+             PStringData = copy;
+         }
+     } else {
+-        PStringData = new CCharStringData(0, 0x20);
++        PStringData = new CCharStringData(0L, ' ');
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+index 77bb884080..d92dec759f 100644
+--- a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+@@ -1,20 +1,19 @@
+-// CCharString::SetChar @ 0x0099f390  __fastcall void(long index, char ch)
+-// Leaf: ?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z
++// CCharString::SetChar @ 0x0099f390  void(long index, char ch)
++// Leaf: ?SetChar@CCharString@@QAEXJD@Z
+ struct CharStringData { char* buffer; };  // *data == buffer base pointer
+ 
+ class CCharString { public:
+     CharStringData* data;  // [this+0] : 0 means empty
++    void SetChar(long index, char ch);
++protected:
++    void MakeOwnCopyOfData();  // 0x0099EAF0
+ };
+ 
+-// 0x99eaf0 : CopyOnWrite / detach helper (thiscall, no args)
+-extern "C" void __fastcall CCharString_Detach(CCharString* self);
+-
+-// self in ecx, dummy in edx (unused), index+ch on stack -> matches thiscall stack layout, ret 8
+-void __fastcall CCharString_SetChar(CCharString* self, int /*edx*/, long index, char ch)
++void CCharString::SetChar(long index, char ch)
+ {
+-    if (self->data != 0) {
+-        CCharString_Detach(self);
+-        char* base = *(char**)self->data;   // ecx = *(*this)
++    if (data != 0) {
++        MakeOwnCopyOfData();
++        char* base = data->buffer;           // ecx = *(*this)
+         base[index] = ch;                    // [eax+ecx] = dl
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+index e517cd0166..29fda4dfca 100644
+--- a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+@@ -1,5 +1,5 @@
+ // CCharString::Sizeof @ 0x0099e500
+-// Leaf: ?CCharString_Sizeof@@YIKPAVCCharString@@@Z
++// Leaf: ?Sizeof@CCharString@@QBEKXZ
+ // Reads [ecx] (data header pointer). If null -> 4. Else (header->len & 0x7fffffff) + 0x15.
+ 
+ struct StringHeader {
+@@ -10,10 +10,11 @@ struct StringHeader {
+ 
+ class CCharString { public:
+     StringHeader* header;     // +0
++    unsigned long Sizeof() const;
+ };
+ 
+-unsigned long __fastcall CCharString_Sizeof(CCharString* self) {
+-    StringHeader* h = self->header;
++unsigned long CCharString::Sizeof() const {
++    StringHeader* h = header;
+     unsigned long result = 4;
+     if (h != 0)
+         result = (h->length & 0x7fffffff) + 0x15;
+diff --git a/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp b/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
+index 1726d7b8c1..634be00c26 100644
+--- a/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
+@@ -3,32 +3,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099F040, length 89 bytes.
+ // Callees: CCharString::UnassignString @ 0x0099E9B0, operator new @ 0x00BFEA1A (null-checked),
+ // CBasicString<char>::CBasicString(const char*) @ 0x009A0590. A NUL character leaves the string unassigned.
+-// CCharString model (Ego_r.pdb layout, byte-exact with retail): a 4-byte handle on a 17-byte shared
+-// block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
+-// (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
+-    bool          UseFastExtend : 1;            // +0x0c
+-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
+-    void Truncate(unsigned long length);        // 0x009A0080
+-    void Insert(long position, const char* text); // 0x009A06B0
+-    bool operator==(const char* text) const;    // 0x004115A0
+-};
+-class CCharStringData { public:                        // 17 bytes
+-    CBasicStringChar Data;                      // +0x00
+-    long             NoRefs;                    // +0x0d
+-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;               // +0x00
+-    protected: void UnassignString(); public:                      // 0x0099E9B0
+-    const CCharString& operator=(char c);
+-};
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CCHARSTRING_ASSIGN_CHAR
++#include "fable_string.h"
+ 
+ const CCharString& CCharString::operator=(char c)
+ {
+diff --git a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+index 8677f6c6f1..70de04a733 100644
+--- a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+@@ -1,10 +1,11 @@
+-// CWideString::FindCharPos(long c) -- index of the first occurrence of c, or -1. The text pointer is an
++// CWideString::FindCharPos(wchar_t c) -- index of the first occurrence of c, or -1. The text pointer is an
+ // inline accessor (block ? block->Start : the empty wide literal) evaluated twice: once for wcschr and
+ // once to form the difference (pointer subtraction on wchar_t*, hence the `sar eax,1`).
++// Leaf: ?FindCharPos@CWideString@@QBEJG@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099B070, length 72 bytes.
+ // Callees: wcschr @ 0x00BFED8E (cdecl). Globals: empty wide string @ 0x0129A8E0.
+ // Manifest label (CCharString::FindCharPos) corrected: the halved difference and wcschr are the wide class.
+-// The character argument is read as a dword (no movzx): a `long`, truncated by wcschr's wchar_t parameter.
++// Name: Ego_r.pdb 0x00B02460 and FableWin.pdb 0x02F66050 (one wchar_t parameter). Retail pushes the parameter's whole dword (no movzx).
+ // CWideString model: a 4-byte handle on a shared 16-byte block whose first three dwords are the retail
+ // (STLport-era) basic_string<wchar_t> {Start, Finish, EndOfStorage} and the fourth is NoRefs.
+ // (The Ego_r PDB shows a 28-byte VC7 basic_string there; retail is the 12-byte form.)
+@@ -22,12 +23,12 @@ class CWideString {
+ public:
+     CWideStringData* PStringData;               // +0x00
+     const wchar_t* GetText() const { return PStringData == 0 ? g_emptyWideString : PStringData->Start; }
+-    long FindCharPos(long c) const;
++    long FindCharPos(wchar_t c) const;
+ };
+ 
+-long CWideString::FindCharPos(long c) const
++long CWideString::FindCharPos(wchar_t c) const
+ {
+-    const wchar_t* found = wcschr(GetText(), (wchar_t)c);
++    const wchar_t* found = wcschr(GetText(), c);
+     if (found != 0)
+         return found - GetText();
+     return -1;
+diff --git a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+index a94a8a9168..67613aa7da 100644
+--- a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+@@ -1,11 +1,11 @@
+ // CWideString::Sizeof @ 0099b2a0
+-// Leaf: ?CWideString_Sizeof@@YIKPAVCWideString@@@Z
++// Leaf: ?Sizeof@CWideString@@QBEKXZ
+ struct WVec { long begin; long end; };
+-class CWideString { public: WVec* vec; };
++class CWideString { public: WVec* vec; unsigned long Sizeof() const; };
+ 
+-unsigned long __fastcall CWideString_Sizeof(CWideString* self)
++unsigned long CWideString::Sizeof() const
+ {
+-    WVec* v = self->vec;
++    WVec* v = vec;
+     unsigned long r = 4;
+     if (v != 0)
+         r = (unsigned long)((((v->end - v->begin) >> 1)) * 2 + 4);
+diff --git a/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp b/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp
+index b253c534fa..89e795872b 100644
+--- a/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicString009a07a0_CBasicString009a07a0_009a07a0.cpp
+@@ -1,27 +1,14 @@
+-// CBasicString_009a07a0::CBasicString_009a07a0(unsigned long count, char fill) -- a packed string record: keep only the static-buffer bit of the capacity word, set the owned bit, null the data and length, fill `count` characters, reference count 1 at the odd offset +0xd
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A07A0, length 64 bytes.
+-// Callees: CBasicString<char>::SetString(unsigned long, char) @ 0x009A0390 (on `this`). Shape: the capacity word and the flag byte are read before the
+-// argument pushes and written back around the two null stores (`and eax,80000000h`, `or dl,1`), the reference count is an immediate dword store at +0xd
+-// (a `#pragma pack(1)` record); returns `this`, `ret 8`. The chunk label "CEngineInternalPrimitiveChanger::CEngineInternalPrimitiveChanger" is propagated
+-// (the body is the packed-string constructor); the class is named by address.
+-#pragma pack(push, 1)
+-struct CBasicString_009a07a0 {
+-    char*         m_pData;                         // +0x00
+-    unsigned long m_length;                        // +0x04
+-    unsigned long m_capacity;                      // +0x08: bit 31 = static buffer
+-    unsigned char m_flags;                         // +0x0c: bit 0 = owned
+-    long          m_references;                    // +0x0d
+-    void SetString(unsigned long count, char fill);   // 0x009A0390
+-    CBasicString_009a07a0(unsigned long count, char fill);
+-};
+-#pragma pack(pop)
++// CCharStringData::CCharStringData(long length, char fill) -- a string block of `length` copies of `fill` with one reference
++// Leaf: ??0CCharStringData@@QAE@JD@Z
++// Name: FableWin.pdb 0x02F64E30. Retail: Fable.exe @ 0x009A07A0, 66 bytes, `ret 8`. Callee: CBasicString<char>::SetString(unsigned long, char)
++//   @ 0x009A0390; the CBasicString<char> constructor (0x009A0550) is expanded, then NoRefs (+0xd) = 1.
++// Home: the header has the body inline, because retail expands it in 0x0099EB40 (CCharString::MakeOwnCopyOfDataOrEmptyString) and 0x0099F2E0 (CCharString::LoadFromFile); this is its COMDAT copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include <new>
++#include "fable_string.h"
+ 
+-CBasicString_009a07a0::CBasicString_009a07a0(unsigned long count, char fill)
+-{
+-    m_capacity &= 0x80000000;
+-    m_pData = 0;
+-    m_length = 0;
+-    m_flags |= 1;
+-    SetString(count, fill);
+-    m_references = 1;
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
++void EmitConstructor(void* where, long length, char fill) { new (where) CCharStringData(length, fill); }
++}
+diff --git a/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp b/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
+index 9367333ea3..4723668bf3 100644
+--- a/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
+@@ -1,34 +1,22 @@
+-// CBasicString_009a07f0::CBasicString_009a07f0(const char* text, unsigned long length) -- the CBasicString<char> constructor inlined, then the derived class's own flag set
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A07F0, length 66 bytes.
+-// Callees: CBasicString<char>::AssignFromData(const char*, unsigned long) @ 0x009A0300.
+-// Shape: byte-identical to the base constructor @ 0x009A05E0 up to the call, then
+-// `mov dword ptr [esi+0Dh],1`: a derived class (packed, the base is 13 bytes) whose single long
+-// member at +0x0d is set to 1 in its body. The derived class cannot be named from the body; it is
+-// named by its address. The PDB base layout: PData +0, StringLength +4, DataLength:31 +8 (bit 31
+-// is a second untouched bitfield), UseFastExtend:1 +0xc.
+-#pragma pack(push, 1)
+-struct CBasicString_char {
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength    : 31;           // +0x08 bits 0..30
+-    unsigned long m_reserved    : 1;            // +0x08 bit 31 (not initialised here)
+-    unsigned char UseFastExtend : 1;            // +0x0c bit 0
+-    void AssignFromData(const char* text, unsigned long length);   // 0x009A0300
+-    CBasicString_char(const char* text, unsigned long length)
+-        : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+-    {
+-        AssignFromData(text, length);
+-    }
+-};
++// CCharStringData::CCharStringData(const char* string, long length) -- a string block of the first `length` characters with one reference
++// Leaf: ??0CCharStringData@@QAE@PBDJ@Z
++// Name: FableWin.pdb 0x02F64E70. Retail: Fable.exe @ 0x009A07F0, 66 bytes. Callee: CBasicString<char>::SetString(const char*, unsigned long)
++//   @ 0x009A0300; the CBasicString<char> constructor (0x009A05E0) is expanded, then NoRefs (+0xd) = 1.
++// Home: the header has the body inline, because retail expands it in 0x0099EA60 (CCharString::AllocStringData); this is its COMDAT copy.
++#define FABLE_RETAIL_STLP_FILL_CHAR
++#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_SPRINTF
++#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
++#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
++#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#include <new>
++#include "fable_string.h"
+ 
+-struct CBasicString_009a07f0 : CBasicString_char {
+-    long m_mode;                                // +0x0d (unaligned: the base is 13 bytes)
+-    CBasicString_009a07f0(const char* text, unsigned long length);
+-};
+-#pragma pack(pop)
+-
+-CBasicString_009a07f0::CBasicString_009a07f0(const char* text, unsigned long length)
+-    : CBasicString_char(text, length)
+-{
+-    m_mode = 1;
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
++void EmitConstructor(void* where, const char* string, long length) { new (where) CCharStringData(string, length); }
++}
+diff --git a/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp b/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp
+index 57750b620d..2968d23195 100644
+--- a/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicStringchar_CBasicStringchar_009a0550.cpp
+@@ -1,22 +1,8 @@
+-// CBasicString<char>::CBasicString(unsigned long count, char fill) -- empty header, fast-extend on, then SetString(count, fill)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0550, length 59 bytes (+ int3 padding).
+-// Callees: CBasicString<char>::SetString(unsigned long, char) @ 0x009A0390.
+-// Layout (Ego_r.pdb CBasicString<char>, 13 bytes): PData +0, StringLength +4, DataLength:31 at +8
+-// (the top bit of that dword is a second, untouched bitfield: retail keeps it with
+-// `and eax,80000000h`), UseFastExtend:1 at +0xc (retail `or dl,1`). The two bitfield writes are
+-// read/modify/write of their storage units; PData and StringLength take immediate zero stores.
+-struct CBasicString_char {
+-    char*         PData;                        // +0x00
+-    unsigned long StringLength;                 // +0x04
+-    unsigned long DataLength    : 31;           // +0x08 bits 0..30
+-    unsigned long m_reserved    : 1;            // +0x08 bit 31 (not initialised here)
+-    unsigned char UseFastExtend : 1;            // +0x0c bit 0
+-    void SetString(unsigned long count, char fill);   // 0x009A0390
+-    CBasicString_char(unsigned long count, char fill);
+-};
+-
+-CBasicString_char::CBasicString_char(unsigned long count, char fill)
+-    : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+-{
+-    SetString(count, fill);
+-}
+\ No newline at end of file
++// CBasicString<char>::CBasicString(unsigned long length, char fill) -- empty header, fast-extend on, then SetString(length, fill)
++// Leaf: ??0?$CBasicString@D@@QAE@KD@Z
++// Name: FableWin.pdb 0x02F64EF0. Retail: Fable.exe @ 0x009A0550, 59 bytes. Callee: SetString(unsigned long, char) @ 0x009A0390.
++// The body is the inline constructor of the shared header; this row is its out-of-line copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include "fable_string.h"
++template CBasicString<char>::CBasicString(unsigned long, char);
+diff --git a/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp b/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp
+index 4938f64d9f..d24eb38a1b 100644
+--- a/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicStringchar_SetString_009a0390.cpp
+@@ -1,46 +1,28 @@
+-extern "C" void* memset(void*, int, unsigned int);
+-
+-void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
+-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C
+-
+-struct CBasicStringChar
++// CBasicString<char>::SetString(unsigned long length, char fill) -- replace the text by `length` copies of `fill`, terminated and padded with zeros to a multiple of 4
++// Leaf: ?SetString@?$CBasicString@D@@IAEXKD@Z
++// Name: FableWin.pdb 0x02F652A0 and Ego_r.pdb 0x00AFB900 (protected). Its twin over a text is 0x009A0300.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_FILL
++#include "fable_string.h"
++#include <string.h>
++void* __cdecl operator new[](unsigned int);
++void __cdecl operator delete[](void*);
++template<> void CBasicString<char>::SetString(unsigned long length, char fill)
+ {
+-    char* data;
+-    unsigned int len;
+-    unsigned int capField;
+-
+-    void __fastcall SetString(void* /*edx_unused*/, unsigned int count, int ch);
+-};
+-
+-void __fastcall CBasicStringChar::SetString(void* /*edx_unused*/, unsigned int count, int ch)
+-{
+-    if (data != 0)
+-    {
+-        operator delete[](data);
+-        data = 0;
+-    }
+-
+-    unsigned int allocSize = (count + 4) & ~3u;
+-    char* newData = (char*)operator new[](allocSize);
+-
+-    unsigned int mergedCap = capField ^ ((capField ^ allocSize) & 0x7fffffff);
+-
+-    data = newData;
+-    capField = mergedCap;
+-
+-    if (count > 0)
+-    {
+-        memset(newData, ch, count);
++    if (PData) {
++        delete[] PData;
++        PData = 0;
+     }
+-
+-    data[count] = 0;
+-    len = count;
+-    data[count] = 0;
+-
+-    unsigned int padStart = len + 1;
+-    unsigned int alignedPadEnd = (padStart + 3) & ~3u;
+-    unsigned int padCount = alignedPadEnd - padStart;
+-    char* padPtr = data + padStart;
+-
+-    memset(padPtr, 0, padCount);
+-}
+\ No newline at end of file
++    unsigned long size = (length + 4) & ~3UL;
++    char* allocated = static_cast<char*>(::operator new[](size));
++    PData = allocated;
++    DataLength = size;
++    for (unsigned long i = 0; i < length; ++i)
++        allocated[i] = fill;
++    PData[length] = 0;
++    StringLength = length;
++    PData[length] = 0;
++    unsigned long start = StringLength + 1;
++    unsigned long end = (start + 3) & ~3UL;
++    memset(PData + start, 0, end - start);
++}
+diff --git a/rebuild/src/compiled/00/9a/CInputProcessManager_CInputProcessManager_009a0b00.cpp b/rebuild/src/compiled/00/9a/CInputProcessManager_CInputProcessManager_009a0b00.cpp
+index d83191ea46..1a65da9d08 100644
+--- a/rebuild/src/compiled/00/9a/CInputProcessManager_CInputProcessManager_009a0b00.cpp
++++ b/rebuild/src/compiled/00/9a/CInputProcessManager_CInputProcessManager_009a0b00.cpp
+@@ -1,27 +1,8 @@
+-// Retail ~CInputProcessManager @ 009a0b00
+-// Leaf: ?dtor_CInputProcessManager@CInputProcessManager@@QAEXXZ
+-// Derived-class destructor: set vtable, destroy member at +8, tail-call base dtor.
+-
+-struct MemberAt8 {
+-    void destroy();   // external non-inline (stands for 0x99eae0)
+-};
+-
+-struct BaseInput {
+-    void baseDtor();  // external non-inline (stands for 0x99a300)
+-};
+-
+-class CInputProcessManager { public:
+-    void* vtbl;       // +0
+-    int   pad;        // +4
+-    MemberAt8 member; // +8
+-    void dtor_CInputProcessManager();
+-};
+-
+-extern const int g_CInputProcessManager_vtbl; // its address is 0x129ab38 at link time
+-
+-void CInputProcessManager::dtor_CInputProcessManager()
+-{
+-    this->vtbl = (void*)&g_CInputProcessManager_vtbl; // mov [esi], imm32
+-    this->member.destroy();                            // lea ecx,[esi+8]; call
+-    ((BaseInput*)this)->baseDtor();                    // mov ecx,esi; jmp (tail)
+-}
+\ No newline at end of file
++// CFontBank::~CFontBank() -- the empty destructor: Name's ~CCharString, then ~CBaseClassNonCopyable
++// Leaf: ??1CFontBank@@UAE@XZ
++// Name: FableWin.pdb (one PDB). The body stores the class table 0x0129AB38, whose type descriptor names CFontBank; the row stood under
++//   the name of another class, whose destructor is 0x00A0D810.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0B00, 25 bytes. Callees: ~CCharString 0x0099EAE0, ~CBaseClassNonCopyable 0x0099A300.
++// Option S thin row: the body is written in the class (engine/CFontBank.h); the unit below, ~CStreamingFontBank, defines the derived class
++//   and the compiler emits this function there.
++#include "../src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp"
+diff --git a/rebuild/src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp b/rebuild/src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp
+index e35ddedb07..f1300a72b3 100644
+--- a/rebuild/src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp
++++ b/rebuild/src/compiled/00/9a/CStreamingFontBank_CStreamingFontBank_009a1090.cpp
+@@ -19,35 +19,17 @@
+ //   a single 0x8000-byte loop and keeps fontIndex in a register (probe 1); the pointer form reloads fontIndex after the
+ //   ushort stores (they may alias) as retail does. `entry->Glyph = 0` precedes `entry->FontIndex = 0` (retail store order).
+ //   `delete PTexture; PTexture = 0;` (the zero store sits after the null-tested delete).
+-// Layout: engine/CStreamingFontBank.h, CFontBank.h and CTexture.h are flattened Ego_r layouts (no vtable chain, no member
+-//   functions), so the three classes are local models with the headers' member names and offsets (NOTES.md "Header debt").
++// Layout: the shared engine/CStreamingFontBank.h, CFontBank.h and CTexture.h. The empty ~CFontBank stands in the class
++//   (FABLE_RETAIL_CFONTBANK_DTOR_INLINE); this unit also emits it as 0x009A0B00, whose row includes this file.
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CFONTBANK_BASE
++#define FABLE_RETAIL_CFONTBANK_DTOR_INLINE
++#define FABLE_RETAIL_CSTREAMINGFONTBANK
++#include "engine/CStreamingFontBank.h"
++#include "engine/CTexture.h"
+ void __cdecl operator delete(void* block);       // 0x00BFE9BC
+ void __cdecl operator delete[](void* block);     // 0x00BFEB1C
+-#include "engine/CBaseClassNonCopyable.h"
+-class CCharStringData;
+-class CCharString { public:
+-    ~CCharString();                                                      // 0x0099EAE0
+-    CCharStringData* PStringData;
+-};
+-struct IDirect3DTexture9;
+-class CTexture { public:
+-    ~CTexture() { Uninitialise(); }
+-    void Uninitialise();                                                 // 0x009F9F70
+-    IDirect3DTexture9* PD3DTexture;                                      // +0x00
+-    unsigned long      ByteLength : 28;                                  // +0x04
+-    unsigned long      AllocationSource : 4;
+-};
+-class CFontManager;
+-class CFontBank : public CBaseClassNonCopyable {                         // vtable 0x0129AB38
+-public:
+-    virtual ~CFontBank() { }
+-    unsigned long FontHeight;                                            // +0x04
+-    CCharString   Name;                                                  // +0x08
+-    CFontManager* PManager;                                              // +0x0c
+-};
+-class CStreamingFontDataBank;
+-struct GlyphBank;
+-class CStreamingFontBank;
+ struct SStreamingGlyphCacheEntry_013bda70 {                                       // 16 bytes (descriptive)
+     unsigned short FontIndex : 4;
+     unsigned short Flags : 12;
+@@ -57,21 +39,6 @@ struct SStreamingGlyphCacheEntry_013bda70 {
+ namespace { extern CStreamingFontBank* streamingFontBankList[8]; }   // 0x013BDA50 (FAM13) Anniversary publics ?streamingFontBankList@?A0x..@@3PAPAVCStreamingFontBank@@A
+                                                                       // (the only CStreamingFontBank* array global, anonymous namespace of the font-bank TU)
+ extern SStreamingGlyphCacheEntry_013bda70 g_StreamingGlyphCache_013bda70[256][8];          // 0x013BDA70
+-class CStreamingFontBank : public CFontBank {                            // vtable 0x0129AB54
+-public:
+-    virtual ~CStreamingFontBank();
+-    CStreamingFontDataBank* data_bank;                                   // +0x10
+-    GlyphBank*              glyphBankCache;                              // +0x14
+-    unsigned long           glyphBankCacheIndex;                         // +0x18
+-    unsigned long           MaxHeight;                                   // +0x1c
+-    long                    Weight;                                      // +0x20
+-    bool                    Italics;                                     // +0x24
+-    void*                   GlyphBankMemory;                             // +0x28
+-    void*                   GlyphBanks[1024];                            // +0x2c
+-    unsigned long           GlyphFlags[2048];                            // +0x102c
+-    unsigned long           fontIndex;                                   // +0x302c
+-    CTexture*               PTexture;                                    // +0x3030
+-};
+ CStreamingFontBank::~CStreamingFontBank()
+ {
+     if (streamingFontBankList[fontIndex] == this)
+diff --git a/rebuild/src/compiled/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0.cpp b/rebuild/src/compiled/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0.cpp
+index e1a832200b..0f88f6289e 100644
+--- a/rebuild/src/compiled/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0.cpp
++++ b/rebuild/src/compiled/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0.cpp
+@@ -1,7 +1,13 @@
+-// Leaf: ?CStreamingFontBank_GetFontMaxHeight@@YIMPAUCStreamingFontBank@@@Z
++// CStreamingFontBank::GetFontMaxHeight() const -- the font height (CFontBank::FontHeight, +0x04) as a float
++// Leaf: ?GetFontMaxHeight@CStreamingFontBank@@UBEMXZ
++// Name: Ego_r.pdb and FableWin.pdb, public virtual.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009A0EA0; slot 2 of the class table 0x0129AB54.
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CFONTBANK_BASE
++#define FABLE_RETAIL_CSTREAMINGFONTBANK
+ #include "engine/CStreamingFontBank.h"
+ 
+-float __fastcall CStreamingFontBank_GetFontMaxHeight(CStreamingFontBank* bank)
++float CStreamingFontBank::GetFontMaxHeight() const
+ {
+-    return (float)(unsigned long)bank->m_maxHeight;
++    return (float)FontHeight;
+ }
+diff --git a/rebuild/src/compiled/00/9a/CStreamingFontBank_GetStringExtents_009a14e0.cpp b/rebuild/src/compiled/00/9a/CStreamingFontBank_GetStringExtents_009a14e0.cpp
+index 7c5b470b7a..7dfeac3fd0 100644
+--- a/rebuild/src/compiled/00/9a/CStreamingFontBank_GetStringExtents_009a14e0.cpp
++++ b/rebuild/src/compiled/00/9a/CStreamingFontBank_GetStringExtents_009a14e0.cpp
+@@ -1,5 +1,5 @@
+ // CStreamingFontBank::GetStringExtents(const wchar_t*, bool) -- measure a wide string's width/height in pixels (stop at the first newline when single-line)
+-// Leaf: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z
++// Leaf: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z
+ // Retail 0x009A14E0, 384 bytes (virtual, const, hidden C2DExtentsF result: `ret 0Ch`). Callees: CStreamingFontBank::GlyphLookup
+ // 0x009A1140 (__fastcall, ushort char), __ftol2 0x00BFEA70. Globals: the glyph adjustment table pointer 0x013BDA40.
+ // Pools: 2^32 0x0122DCB4 (unsigned-to-float fix-up), 0.01f 0x01230A5C, 0.0f 0x0122DEDC, 0.5f 0x0122F59C.
+@@ -12,10 +12,10 @@
+ // stores sit between the fild and the fix-up; the loop walks the parameter itself (`while (*str) { c = *str++; ...}`,
+ // giving retail's `xor eax,eax ; mov ax,[esi]`); `Advance * (Scale * 0.01f)` keeps the scale product first; both exits
+ // build the result through the two-float ctor so the early return keeps its own tail.
+-// The lane has no native wchar_t: the string is `const unsigned short*` (retail mangles `PB_W`).
+-// Port (NF40, round 4): the PDB member (Ego_r.pdb / FableWin.pdb ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z,
++// The lane has no native wchar_t: the string is `const unsigned short*` (the PDBs mangle native wchar_t there).
++// Port (NF40, round 4): the PDB member (Ego_r.pdb / FableWin.pdb, PB_W there: ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z here,
+ //   vtable 0x0129AB54 slot 1) defined on engine/CStreamingFontBank.h (FABLE_RETAIL_CSTREAMINGFONTBANK + _GLYPHLOOKUP over
+-//   engine/CFontBank.h: the +0x04 line height is CFontBank::FontHeight; PASS22_STREAMING_FONT_CTOR for the PB_W parameter) with engine/C2DExtentsF.h, CStreamingGlyph.h,
++//   engine/CFontBank.h: the +0x04 line height is CFontBank::FontHeight; PASS22_STREAMING_FONT_CTOR for the FableFontWideChar parameter) with engine/C2DExtentsF.h, CStreamingGlyph.h,
+ //   CStreamingGlyphData.h, CStreamingGlyphAdjustment.h. CStreamingGlyphLookup has no shared header (same local model as the
+ //   landed Render 0x009A25D0). The 0x013BDA40 adjustment table is the anonymous-namespace glyphTextureCacheGlyphAdjustment (Ego_d.pdb
+ //   PUB32), as the landed 0x009A3640 / 0x009A25D0 bind it (NF192 q4204).
+diff --git a/rebuild/src/compiled/00/9e/STL_insertionsort_009e7590.cpp b/rebuild/src/compiled/00/9e/STL_insertionsort_009e7590.cpp
+index 7e977f7c18..0f54fc34c1 100644
+--- a/rebuild/src/compiled/00/9e/STL_insertionsort_009e7590.cpp
++++ b/rebuild/src/compiled/00/9e/STL_insertionsort_009e7590.cpp
+@@ -1,44 +1,21 @@
+-// std::__insertion_sort(SSymbolRecord* first, SSymbolRecord* last, CCompareString comp) -- STLport insertion sort over 16-byte pair<CCharString, CSymbolMap::CSymbolInfo> records: every element after the first goes through the out-of-line __linear_insert(first, i, *i, comp)
+-// Leaf: __insertion_sort
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7590, 110 bytes, `ret 4` (__fastcall: first in ecx, last in edx, the
+-// 4-byte comparator on the stack -- the SGI/STLport algorithm TUs are /Gr).
+-// Callees: 0x009E6FA0 __linear_insert(first, last, value, comp) (landed as SymbolMapSort_AddGossip_009e6fa0; manifest
+-// "CGameScriptInterface::AddGossip" is propagated), 0x0099EC30 CCharString::CCharString(const CCharString&) (x3).
+-// Element: pair<CCharString name, CSymbolMap::CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; }>,
+-// the model of the landed callee.
+-// Label: catalogued as `_Insertion_sort1<pair<CCharString,CSymbolMap::CSymbolInfo>*, CCompareString<..> >` (Dinkumware
+-// name); the code is STLport's `__insertion_sort`.
+-// Shape: STLport's explicit pair copy constructor builds the by-value `*i` in the argument area (`sub esp,10h ; mov
+-// ebx,esp`): the key's copy constructor, then CSymbolInfo's IMPLICIT memberwise copy inlined with its `this` stepped
+-// into ebx (`add ebx,4`) -- two string copies and the long, the sources read through a second induction pointer
+-// (`lea edi,[esi+0Ch]`). The `push ecx` frame word keeps `first`.
+-class CCharString { public:
+-    void* m_pData;                                      // shared string block
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-};
++// std::__insertion_sort(first, last, comp) over the CSymbolMap entries -- every element after the first goes through __linear_insert
++// Leaf: ??$__insertion_sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7590, 110 bytes, `ret 4`.
++// Callees: __linear_insert 0x009E6FA0, CCharString(const CCharString&) 0x0099EC30 (the by-value element).
++// Element: std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes (Ego_r.pdb CSymbolInfo: GroupName, EntryName, Val); comparator
++//   CCompareString<CSymbolMap::CSymbolInfo>, empty, by value. The engine is built with STLport 4.6, the PDB builds with Dinkumware, so no PDB lists
++//   this function; the name is the STLport one on the types above, as in the landed sibling 0x009E66F0. /Gr algorithm unit: __fastcall.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
+ 
+-struct CSymbolInfo {                                    // CSymbolMap::CSymbolInfo, 12 bytes (implicit copy)
+-    CCharString GroupName;                              // +0x00
+-    CCharString EntryName;                              // +0x04
+-    long Val;                                           // +0x08
+-};
+-
+-struct SSymbolRecord {                                  // STLport std::pair<CCharString, CSymbolInfo>, 16 bytes
+-    CCharString first;                                  // +0x00 key
+-    CSymbolInfo second;                                 // +0x04
+-    SSymbolRecord(const SSymbolRecord& o) : first(o.first), second(o.second) { }
+-};
+-
+-struct CCompareString {                                 // 4-byte comparator slot passed by value
+-    void* m_context;
+-};
+-
+-void __fastcall __linear_insert(SSymbolRecord* first, SSymbolRecord* last, SSymbolRecord value, CCompareString comp);   // 0x009E6FA0
+-
+-void __fastcall __insertion_sort(SSymbolRecord* first, SSymbolRecord* last, CCompareString comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SSymbolRecord* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
++typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
++template void FABLE_FASTCALL std::__insertion_sort<Entry*,Compare>(Entry*,Entry*,Compare);
+diff --git a/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp b/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp
+index c517adb8fb..9e90a47c16 100644
+--- a/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp
++++ b/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp
+@@ -1,17 +1,21 @@
+-// SymbolMapSort::LinearInsert -- insert a by-value three-string symbol record into its sorted prefix
+-// Leaf: ?LinearInsert@@YIXPAUSymbolRecord@@0U1@UNonscalarTag@@@Z
+-// Retail009E6FA0 length185. Propagated AddGossip label is wrong: fastcall(first,last,value,tag), ret20.
+-// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator CCharString::FastCompare 009E6530; move_backward009E6410; unguarded_insert009E66F0.
++// std::__linear_insert(first, last, value, comp) over the CSymbolMap entries -- put a by-value entry into the sorted prefix [first, last)
++// Leaf: ??$__linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6FA0, 185 bytes.
++// Callees: CCharString::FastCompare 0x009E6530, __copy_backward 0x009E6410, CCharString::operator= 0x0099EFB0, CCharString(const CCharString&)
++//   0x0099EC30, __unguarded_linear_insert 0x009E66F0, ~CCharString 0x0099EAE0.
++// Element: std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes (Ego_r.pdb CSymbolInfo: GroupName, EntryName, Val); comparator
++//   CCompareString<CSymbolMap::CSymbolInfo>, empty, by value. The engine is built with STLport 4.6, the PDB builds with Dinkumware, so no PDB lists
++//   this function; the name is the STLport one on the types above, as in the landed sibling 0x009E66F0. /Gr algorithm unit: __fastcall.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+ #define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
+ #include "fable_string.h"
+-// Actual string header omits the native copy constructor. Field-free API view retains its genuine storage.
+-struct SymbolString:CCharString{SymbolString(const SymbolString&);};
+-struct SymbolInfo{SymbolString GroupName;SymbolString EntryName;long Val;};
+-struct SymbolRecord{SymbolString Name;SymbolInfo Info;};
+-struct NonscalarTag{NonscalarTag(){}};
+-SymbolRecord* __fastcall MoveBackward(SymbolRecord*,SymbolRecord*,SymbolRecord*,NonscalarTag&,int); //009E6410
+-void __fastcall UnguardedInsert(SymbolRecord*,SymbolRecord,NonscalarTag); //009E66F0
+-void __fastcall LinearInsert(SymbolRecord* first,SymbolRecord* last,SymbolRecord value,NonscalarTag tag){
+- if(value.Name.FastCompare(first->Name)){MoveBackward(first,last,last+1,tag,0);*first=value;}
+- else UnguardedInsert(last,value,tag);
+-}
+\ No newline at end of file
++#include "engine/CSymbolMap.h"
++
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
++typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
++template void FABLE_FASTCALL std::__linear_insert<Entry*,Entry,Compare>(Entry*,Entry*,Entry,Compare);
+diff --git a/rebuild/src/compiled/00/9e/global_SortSElement16009e7e40_009e7e40.cpp b/rebuild/src/compiled/00/9e/global_SortSElement16009e7e40_009e7e40.cpp
+index d8aa322190..d55e3e233a 100644
+--- a/rebuild/src/compiled/00/9e/global_SortSElement16009e7e40_009e7e40.cpp
++++ b/rebuild/src/compiled/00/9e/global_SortSElement16009e7e40_009e7e40.cpp
+@@ -1,48 +1,21 @@
+-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x009E7D30 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7E40, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
++// std::sort(first, last, comp) over the CSymbolMap entries -- the introsort loop to depth 2*lg(n), then the final insertion sort (inline, threshold 16)
++// Leaf: ??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7E40, 115 bytes.
++// Callees: __introsort_loop 0x009E7D30, __insertion_sort 0x009E7590, __unguarded_insertion_sort_aux 0x009E6D10.
++// Element: std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes (Ego_r.pdb CSymbolInfo: GroupName, EntryName, Val); comparator
++//   CCompareString<CSymbolMap::CSymbolInfo>, empty, by value. The engine is built with STLport 4.6, the PDB builds with Dinkumware, so no PDB lists
++//   this function; the name is the STLport one on the types above, as in the landed sibling 0x009E66F0. /Gr algorithm unit: __fastcall.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_009e7d30(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x009E7D30
+-void __fastcall InsertionSort_009e7590(SElement16* first, SElement16* last, SCompare comp);   // 0x009E7590
+-void __fastcall UnguardedInsertionSortAux_009e6d10(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x009E6D10
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_009e7590(first, first + 16, comp);
+-        UnguardedInsertionSortAux_009e6d10(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_009e7590(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_009e7e40(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_009e7d30(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
++typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
++template void __fastcall std::sort<Entry*,Compare>(Entry*,Entry*,Compare);
+diff --git a/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp b/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp
+index f9a3b64a77..b9bb3e64a8 100644
+--- a/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp
++++ b/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp
+@@ -1,5 +1,5 @@
+-// std::__introsort_loop(pair<CCharString,CSymbolMap::CSymbolInfo>* first, pair<CCharString,CSymbolMap::CSymbolInfo>* last, pair<CCharString,CSymbolMap::CSymbolInfo>*, long depth_limit, CCompareString<CSymbolMap::CSymbolInfo> comp) -- STLport introsort over the symbol-map entries: median-of-three pivot, partition, recurse on the right part, loop on the left, partial_sort when the depth runs out
+-// Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00JV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
++// std::__introsort_loop(pair<CCharString,CSymbolMap::CSymbolInfo>* first, pair<CCharString,CSymbolMap::CSymbolInfo>* last, pair<CCharString,CSymbolMap::CSymbolInfo>*, int depth_limit, CCompareString<CSymbolMap::CSymbolInfo> comp) -- STLport introsort over the symbol-map entries: median-of-three pivot, partition, recurse on the right part, loop on the left, partial_sort when the depth runs out
++// Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009E7D30, 270 bytes, /Gr `__fastcall` (first ecx, last edx), `ret 0Ch` (value-type
+ //   pointer, depth limit, comparator).
+ // Identity: the one caller is the landed sort 0x009E7E40 (`__lg(n) * 2` depth); the element and comparator are the ones
+@@ -98,6 +98,6 @@ void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __
+     }
+ }
+ 
+-template void __fastcall __introsort_loop(SSymbolEntry*, SSymbolEntry*, SSymbolEntry*, long,
++template void __fastcall __introsort_loop(SSymbolEntry*, SSymbolEntry*, SSymbolEntry*, int,
+                                           CCompareString<CSymbolMap::CSymbolInfo>);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/std_unguardedinsertionsortaux_009e6d10.cpp b/rebuild/src/compiled/00/9e/std_unguardedinsertionsortaux_009e6d10.cpp
+index daa053001c..451aac0176 100644
+--- a/rebuild/src/compiled/00/9e/std_unguardedinsertionsortaux_009e6d10.cpp
++++ b/rebuild/src/compiled/00/9e/std_unguardedinsertionsortaux_009e6d10.cpp
+@@ -1,43 +1,21 @@
+-// std::__unguarded_insertion_sort_aux(std::pair<CCharString, CSymbolMap::CSymbolInfo>* first, std::pair<CCharString, CSymbolMap::CSymbolInfo>* last, std::pair<CCharString, CSymbolMap::CSymbolInfo>*, SSymbolEntryLess comp) -- unguarded insertion sort of symbol-map entries
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6D10, length 83 bytes.
+-// Leaf: __unguarded_insertion_sort_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The body is SGI/STLport
+-// `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)` calling `__unguarded_linear_insert(i, _Tp(*i), comp)`
+-// @ 0x009E66F0 (`ret 14h` = 16-byte value + comparator). Element: pair<CCharString, CSymbolMap::CSymbolInfo> (its
+-// caller 0x009E6F77 is labelled _Adjust_heap<pair<CCharString, CSymbolMap::CSymbolInfo>*>; Ego_r.pdb CSymbolInfo =
+-// GroupName +0, EntryName +4, Val +8 -> a 16-byte pair).
+-// Convention: LTCG register form -- first in ecx, last in edx; the unused value-type pointer and the 4-byte empty
+-// comparator on the stack (`ret 8`).
+-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30, std::__unguarded_linear_insert @ 0x009E66F0.
+-// Shape: the value is built in the argument slot by the STLport memberwise pair copy constructor, CSymbolInfo's
+-// implicit copy constructor at `edi+4` (the Val dword copied last, after the source pointer reload); the comparator is
+-// loaded once into ebp before the loop.
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const CCharString& other);  // 0x0099EC30
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-class CSymbolMap { public:
+-    class CSymbolInfo { public:                    // Ego_r.pdb, 12 bytes
+-        CCharString GroupName;              // +0x00
+-        CCharString EntryName;              // +0x04
+-        long        Val;                    // +0x08
+-    };
+-};
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-}
+-typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> SSymbolEntry;
+-struct SSymbolEntryLess { };
+-namespace std {
+-void __fastcall __unguarded_linear_insert(SSymbolEntry* last, SSymbolEntry val, SSymbolEntryLess comp);   // 0x009E66F0
+-void __fastcall __unguarded_insertion_sort_aux(SSymbolEntry* first, SSymbolEntry* last, SSymbolEntry*, SSymbolEntryLess comp)
+-{
+-    for (SSymbolEntry* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, SSymbolEntry(*i), comp);
+-}
+-}
+\ No newline at end of file
++// std::__unguarded_insertion_sort_aux(first, last, (T*)0, comp) over the CSymbolMap entries -- every element goes through __unguarded_linear_insert
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E6D10, 83 bytes, `ret 8`.
++// Callees: __unguarded_linear_insert 0x009E66F0, CCharString(const CCharString&) 0x0099EC30.
++// Element: std::pair<CCharString, CSymbolMap::CSymbolInfo>, 16 bytes (Ego_r.pdb CSymbolInfo: GroupName, EntryName, Val); comparator
++//   CCompareString<CSymbolMap::CSymbolInfo>, empty, by value. The engine is built with STLport 4.6, the PDB builds with Dinkumware, so no PDB lists
++//   this function; the name is the STLport one on the types above, as in the landed sibling 0x009E66F0. /Gr algorithm unit: __fastcall.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
++typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
++template void __fastcall std::__unguarded_insertion_sort_aux<Entry*,Entry,Compare>(Entry*,Entry*,Entry*,Compare);
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp
+index 37757f268f..28a84a6cc0 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0.cpp
+@@ -1,29 +1,14 @@
+-// Leaf: @C3DAnimFileXSequenceChunk_GetChunkDescription@12
+-#include "rebuild_abi.h"
++// C3DAnimFileXSequenceChunk::GetChunkDescription() const -- the chunk's description text, by value
++// Leaf: ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AA49D0, `ret 4` (hidden return buffer). Slot 1 of the class table 0x0129E194 (rtti-vtables.tsv).
++// Name: Ego_r.pdb + FableWin.pdb. Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0.
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DAnimFileXSequenceChunk.h"
+ 
+-// C3DAnimFileXSequenceChunk::GetChunkDescription @ 0x00aa49d0
+-// Retail: __fastcall virtual member returning a CCharString BY VALUE.
+-// ecx = this (C3DAnimFileXSequenceChunk, unused); the hidden return-buffer
+-// pointer is the first stack arg. Modeled as a free __fastcall so ecx (this)
+-// and edx are consumed/ignored and the return buffer arrives as the first stack
+-// slot ([esp+4] -> after push esi -> [esp+8], loaded into esi). Body constructs
+-// the CCharString from a relocated string constant with length -1 and returns
+-// the buffer ptr in eax.
+-// Shape: push esi; mov esi,[esp+8]; push -1; push STR; mov ecx,esi;
+-//        call ctor(0x99ebf0); mov eax,esi; pop esi; ret 4.
+-
+-// CCharString ctor at 0x99ebf0: __fastcall (this in ecx), two callee-cleaned
+-// stack args (const char* lit, int len). Model as a real member so a genuine
+-// thiscall call site is emitted (ecx=this, edx untouched).
+-class CCharString { public:
+-    int dummy;
+-    CCharString* ctor_99ebf0(const char* lit, int len);
+-};
+-
+-extern "C" CCharString* FABLE_FASTCALL
+-C3DAnimFileXSequenceChunk_GetChunkDescription(void* thisptr, void* edx, CCharString* result)
++const CCharString C3DAnimFileXSequenceChunk::GetChunkDescription() const
+ {
+-    result->ctor_99ebf0("Compressed Animation Sequence", -1);
+-    return result;
++    return CCharString("Compressed Animation Sequence", -1);
+ }
+-// Stand-in (owner rule 2026-11-05): C3DAnimFileXSequenceChunk_GetChunkDescription for C3DAnimFileXSequenceChunk::GetChunkDescription; RTTI vtable slot ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/ab/CStaticFontBank_GetStringExtents_00ab7b00.cpp b/rebuild/src/compiled/00/ab/CStaticFontBank_GetStringExtents_00ab7b00.cpp
+index f1a37d30fb..7412c6ddb0 100644
+--- a/rebuild/src/compiled/00/ab/CStaticFontBank_GetStringExtents_00ab7b00.cpp
++++ b/rebuild/src/compiled/00/ab/CStaticFontBank_GetStringExtents_00ab7b00.cpp
+@@ -1,6 +1,6 @@
+ // CStaticFontBank::GetStringExtents(const FableFontWideChar* string, bool first_line_only) -- measure the widest pen position and the line height
+ // Fidelity: associate the glyph offset with the current pen position before adding its advance at 0x00AB7BB2.
+-// Leaf: ?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z
++// Leaf: ?GetStringExtents@CStaticFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AB7B00, 287 bytes, thiscall virtual (slot 1), `ret 0Ch`, C2DExtentsF by hidden pointer.
+ // The parameter and local names are from Ego_d. Glyph metrics are signed.
+ #define FABLE_RETAIL_CFONTBANK
+diff --git a/rebuild/src/compiled/00/ab/CStaticFontBank_Render_00ab7c20.cpp b/rebuild/src/compiled/00/ab/CStaticFontBank_Render_00ab7c20.cpp
+index 5623df3dcf..ab4d05a7e1 100644
+--- a/rebuild/src/compiled/00/ab/CStaticFontBank_Render_00ab7c20.cpp
++++ b/rebuild/src/compiled/00/ab/CStaticFontBank_Render_00ab7c20.cpp
+@@ -1,7 +1,6 @@
+ // 00ab7c20 CStaticFontBank::Render
+ // Inferred: parenthesized texture-coordinate products reproduce the vertex-copy schedule.
+ // Leaf: ?Render@CStaticFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z
+-// Flags: default
+ #define FABLE_RETAIL_CSTATICFONTBANK_RENDER_PASS28
+ #define FABLE_RETAIL_SCOPED_PTR
+ #define FABLE_RETAIL_CSYSTEMMANAGER
+diff --git a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+index 372f5e349d..72980aba45 100644
+--- a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+@@ -1,28 +1,33 @@
+-// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef: on first use builds the def from the name "PLAYER_GUI_PC" (retail 0x0123173C), length -1
+-// (InitGuard = the CCharString(const char*, long) stand-in), then returns the cached def without rebuilding.
+-// NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object and the
+-// callees below are defined under the row's spellings; it asserts the literal text the row passes (a mutated literal fails).
++// Behaviour test for 0x00438570 CPlayerGui::PeekGuiDef: on first use loads the definition "PLAYER_GUI_PC" (retail 0x0123173C, length -1)
++// through the game's definition manager into CPlayerGui::PGuiDef, then returns the cached definition without loading again.
++// The row function is declared here, not defined: the test links the row object, and defines its callees under their real names.
+ #include <cstdio>
+ #include <cstring>
+ class CPlayerGuiDef { public: int v; };
+-struct InitGuard { void *slot; InitGuard(int *p, int n); ~InitGuard(); };
+-struct Builder { Builder *Build(); };
+-class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+-CPlayerGuiDef *g_playerGuiDef = 0;
+-static CPlayerGuiDef g_def; static Builder g_builder;
+-static const char* g_s = 0; static int g_n = 0, g_ctor = 0, g_dtor = 0, g_acq = 0, g_build = 0; static InitGuard* g_guard = 0;
+-InitGuard::InitGuard(int *p, int n) { g_s = (const char*)p; g_n = n; ++g_ctor; g_guard = this; slot = 0; }
+-InitGuard::~InitGuard() { ++g_dtor; }
+-Builder *__stdcall AcquireBuilder(InitGuard *out, CPlayerGuiDef **slot) { ++g_acq; if (out != g_guard || slot != &g_playerGuiDef) g_acq += 100; *slot = &g_def; return &g_builder; }
+-Builder *Builder::Build() { ++g_build; return this; }
++class CCharString { public: const char* Text; CCharString(const char* text, long length); ~CCharString(); };
++template <class T> class CDefPointer { public: T* PDef; };
++class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
++class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
++class CPlayerGui { public: static CDefPointer<const CPlayerGuiDef> PGuiDef; static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
++CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
++static CPlayerGuiDef g_def; static CGameDefinitionManager g_manager;
++static const char* g_s = 0; static long g_n = 0; static int g_ctor = 0, g_dtor = 0, g_get = 0, g_load = 0; static const CCharString* g_name = 0;
++CCharString::CCharString(const char* text, long length) { Text = text; g_s = text; g_n = length; ++g_ctor; g_name = this; }
++CCharString::~CCharString() { ++g_dtor; }
++CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { ++g_get; return g_manager; }
++template <> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString& name, CDefPointer<const CPlayerGuiDef>* out) const
++{
++    ++g_load; if (&name != g_name || out != &CPlayerGui::PGuiDef || g_dtor != 0) g_load += 100;
++    out->PDef = &g_def; return true;
++}
+ int main()
+ {
+     const CPlayerGuiDef& d = CPlayerGui::PeekGuiDef();
+-    if (&d != &g_def || g_ctor != 1 || g_dtor != 1 || g_acq != 1 || g_build != 1 || g_n != -1 || g_s == 0 || std::strcmp(g_s, "PLAYER_GUI_PC") != 0) {
+-        std::printf("FAIL first ctor=%d acq=%d s=%s\n", g_ctor, g_acq, g_s ? g_s : "(null)"); return 1;
++    if (&d != &g_def || g_ctor != 1 || g_dtor != 1 || g_get != 1 || g_load != 1 || g_n != -1 || g_s == 0 || std::strcmp(g_s, "PLAYER_GUI_PC") != 0) {
++        std::printf("FAIL first ctor=%d get=%d load=%d s=%s\n", g_ctor, g_get, g_load, g_s ? g_s : "(null)"); return 1;
+     }
+     const CPlayerGuiDef& d2 = CPlayerGui::PeekGuiDef();
+-    if (&d2 != &g_def || g_ctor != 1 || g_acq != 1) { std::printf("FAIL cached\n"); return 1; }
++    if (&d2 != &g_def || g_ctor != 1 || g_load != 1) { std::printf("FAIL cached\n"); return 1; }
+     std::printf("_global_00438570_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090_test.cpp b/rebuild/tests/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090_test.cpp
+index d40e96c7b4..c0f2267487 100644
+--- a/rebuild/tests/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090_test.cpp
++++ b/rebuild/tests/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090_test.cpp
+@@ -1,40 +1,35 @@
+-// Behaviour test for 0x00699090 CGameCameraManager::SetAutomaticCameraControl: flag 0x12c clear -> name "CAMERA_LIST_PUSH_ERROR" (retail 0x0125C304)
+-// and return; set -> name "SET_AUTO_CONTROL" (0x0125C360), PushCurrentManualMode, clear both flags. ScopedGuard = the CCharString(const char*, long)
+-// stand-in (length -1); Sub100::get / Inner_call_edx get the guard and h134.
+-// NF418 (2026-11-25): linked behaviour test: the row function is declared here, not defined, so the test links the row object and the
+-// callees below are defined under the row's spellings; it asserts the literal text the row passes (a mutated literal fails).
++// Behaviour test for 0x00699090 CGameCameraManager::SetAutomaticCameraControl: UsingCameraManually (+0x12C) clear -> the sound
++// "CAMERA_LIST_PUSH_ERROR" and return; set -> the sound "SET_AUTO_CONTROL", PushCurrentManualMode, then both flags clear.
++// The callee PlayCameraSoundThroughObservedThing is in an unnamed namespace, so no other object can define it: the test includes the
++// row's source, with the method under a test name, and defines the callees here.
++#define SetAutomaticCameraControl SetAutomaticCameraControl_UnderTest
++#include "../src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp"
+ #include <cstdio>
+ #include <cstring>
+-struct ScopedGuard { void* p; ScopedGuard(const char* s, int n); ~ScopedGuard(); };
+-struct Inner { char x; };
+-struct Sub100 { Inner* get(ScopedGuard* g); };
+-class CGameCameraManager { public:
+-    char pad[0x100];
+-    Sub100 sub100;
+-    char pad1[0x2c - sizeof(Sub100)];
+-    char flag12c;
+-    char flag12d;
+-    char pad2[6];
+-    int  h134;
+-    void PushCurrentManualMode();
+-    void SetAutomaticCameraControl();
+-};
+-static int g_ctor = 0, g_dtor = 0, g_get = 0, g_inner = 0, g_push = 0, g_edx = 0, g_n = 0; static const char* g_s = 0; static ScopedGuard* g_guard = 0;
+-static Inner g_innerObj;
+-ScopedGuard::ScopedGuard(const char* s, int n) { p = (void*)s; g_s = s; g_n = n; ++g_ctor; g_guard = this; }
+-ScopedGuard::~ScopedGuard() { ++g_dtor; }
+-Inner* Sub100::get(ScopedGuard* g) { ++g_get; if (g != g_guard) g_get += 100; return &g_innerObj; }
+-extern "C" void __fastcall Inner_call_edx(Inner* self, int edx) { ++g_inner; g_edx = edx; if (self != &g_innerObj) g_inner += 100; }
+-void CGameCameraManager::PushCurrentManualMode() { ++g_push; }
++static int g_ctor = 0, g_dtor = 0, g_get = 0, g_sound = 0, g_push = 0; static long g_n = 0; static const char* g_s = 0; static const void* g_name = 0;
++static int g_order = 0, g_soundAt = 0, g_pushAt = 0;
++static long g_thing[4], g_def[4]; static const void* g_pointer = 0;
++CCharString::CCharString(const char* s, long n) { g_s = s; g_n = n; ++g_ctor; g_name = this; }
++CCharString::~CCharString() { ++g_dtor; }
++CBaseObject* CBaseIntelligentPointer::GetPItem() const { ++g_get; g_pointer = this; return (CBaseObject*)g_thing; }
++void CGameCameraManager::PushCurrentManualMode() { ++g_push; g_pushAt = ++g_order; }
++namespace { void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound)
++{
++    ++g_sound; g_soundAt = ++g_order;
++    if (thing == 0 || (const void*)&def != (const void*)g_def || (const void*)&sound != g_name || g_dtor != g_ctor - 1) g_sound += 100;
++} }
+ int main()
+ {
+-    static CGameCameraManager m; std::memset(&m, 0, sizeof(m)); m.h134 = 0x1234;
+-    m.flag12c = 0; m.SetAutomaticCameraControl();
+-    if (!(g_ctor == 1 && g_dtor == 1 && g_get == 1 && g_inner == 1 && g_push == 0 && g_edx == 0x1234 && m.flag12c == 0 && g_n == -1
+-          && g_s && std::strcmp(g_s, "CAMERA_LIST_PUSH_ERROR") == 0)) { std::printf("FAIL branch0\n"); return 1; }
+-    m.flag12c = 1; m.flag12d = 7; m.SetAutomaticCameraControl();
+-    if (!(g_ctor == 2 && g_dtor == 2 && g_get == 2 && g_inner == 2 && g_push == 1 && m.flag12c == 0 && m.flag12d == 0 && g_n == -1
+-          && g_s && std::strcmp(g_s, "SET_AUTO_CONTROL") == 0)) { std::printf("FAIL branch1\n"); return 1; }
++    static long raw[0x400]; char* m = (char*)raw; CGameCameraManager& manager = *(CGameCameraManager*)raw;
++    if (sizeof(CGameCameraManager) > sizeof(raw)) { std::printf("FAIL size\n"); return 1; }
++    std::memset(raw, 0, sizeof(raw)); *(const void**)(m + 0x134) = g_def;
++    manager.SetAutomaticCameraControl();
++    if (!(g_ctor == 1 && g_dtor == 1 && g_get == 1 && g_sound == 1 && g_push == 0 && m[0x12c] == 0 && g_n == -1 && g_pointer == m + 0x100
++          && g_s && std::strcmp(g_s, "CAMERA_LIST_PUSH_ERROR") == 0)) { std::printf("FAIL automatic\n"); return 1; }
++    m[0x12c] = 1; m[0x12d] = 7;
++    manager.SetAutomaticCameraControl();
++    if (!(g_ctor == 2 && g_dtor == 2 && g_get == 2 && g_sound == 2 && g_push == 1 && g_pushAt > g_soundAt && m[0x12c] == 0 && m[0x12d] == 0 && g_n == -1
++          && g_s && std::strcmp(g_s, "SET_AUTO_CONTROL") == 0)) { std::printf("FAIL manual\n"); return 1; }
+     std::printf("CGameCameraManager_00699090_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp b/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp
+index 1437075928..a47fc2b486 100644
+--- a/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp
++++ b/rebuild/tests/00/99/CCharString_Sizeof_0099e500_test.cpp
+@@ -8,23 +8,23 @@ struct StringHeader {
+ 
+ class CCharString { public:
+     StringHeader* header;
++    unsigned long Sizeof() const;
+ };
+ 
+-unsigned long __fastcall CCharString_Sizeof(CCharString* self);
+ 
+ int main() {
+     CCharString a;
+     a.header = 0;
+-    bool ok = (CCharString_Sizeof(&a) == 4);
++    bool ok = (a.Sizeof() == 4);
+ 
+     StringHeader h;
+     h.refcount = 1; h.field4 = 0; h.length = 10;
+     CCharString b;
+     b.header = &h;
+-    ok = ok && (CCharString_Sizeof(&b) == (unsigned long)(10 + 0x15));
++    ok = ok && (b.Sizeof() == (unsigned long)(10 + 0x15));
+ 
+     h.length = 0x80000005; // high bit set -> masked to 5
+-    ok = ok && (CCharString_Sizeof(&b) == (unsigned long)(5 + 0x15));
++    ok = ok && (b.Sizeof() == (unsigned long)(5 + 0x15));
+ 
+     if (ok) printf("0099e500_TEST PASS\n");
+     else printf("FAIL\n");
+diff --git a/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp b/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp
+index bd3321d227..14102ae11c 100644
+--- a/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp
++++ b/rebuild/tests/00/99/CWideString_Sizeof_0099b2a0_test.cpp
+@@ -1,23 +1,22 @@
+ #include <cstdio>
+ 
+ struct WVec { long begin; long end; };
+-class CWideString { public: WVec* vec; };
++class CWideString { public: WVec* vec; unsigned long Sizeof() const; };
+ 
+-unsigned long __fastcall CWideString_Sizeof(CWideString* self);
+ 
+ int main()
+ {
+     CWideString a; a.vec = 0;
+-    unsigned long r0 = CWideString_Sizeof(&a);
++    unsigned long r0 = a.Sizeof();
+ 
+     // end-begin = 10 => count=5 => 5*2+4 = 14
+     WVec v; v.begin = 100; v.end = 110;
+     CWideString b; b.vec = &v;
+-    unsigned long r1 = CWideString_Sizeof(&b);
++    unsigned long r1 = b.Sizeof();
+ 
+     WVec v2; v2.begin = 200; v2.end = 200;
+     CWideString c; c.vec = &v2;
+-    unsigned long r2 = CWideString_Sizeof(&c);
++    unsigned long r2 = c.Sizeof();
+ 
+     if (r0 == 4 && r1 == 14 && r2 == 4)
+         printf("0099b2a0_TEST PASS\n");
+diff --git a/rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp b/rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp
+index d840032cc0..1e6ec70695 100644
+--- a/rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp
++++ b/rebuild/tests/00/9a/CInputProcessManager_CInputProcessManager_009a0b00_test.cpp
+@@ -1,50 +1,16 @@
++// Behaviour model of 0x009A0B00 CFontBank::~CFontBank (the empty destructor): the class table is CFontBank's again, then the name string is
++// destroyed, then the base. Self-contained: the function is emitted by the unit of ~CStreamingFontBank (Option S thin row), and its bytes
++// and relocations are graded against retail.
+ #include <cstdio>
+-
+-// Independent behaviour test: reproduce the derived-dtor sequence and observe
+-// vtable set, member destroyed, base destroyed, all in order.
+-
+-static int g_order = 0;
+-static int g_vtbl_set = 0;
+-static int g_member_destroyed_order = 0;
+-static int g_base_destroyed_order = 0;
+-
+-const int g_CInputProcessManager_vtbl = 0x129ab38;
+-
+-struct MemberAt8 {
+-    void destroy() { g_member_destroyed_order = ++g_order; }
+-};
+-
+-struct BaseInput {
+-    void baseDtor() { g_base_destroyed_order = ++g_order; }
+-};
+-
+-class CInputProcessManager { public:
+-    void* vtbl;
+-    int   pad;
+-    MemberAt8 member;
+-    void dtor_CInputProcessManager();
+-};
+-
+-void CInputProcessManager::dtor_CInputProcessManager()
+-{
+-    this->vtbl = (void*)&g_CInputProcessManager_vtbl;
+-    g_vtbl_set = ++g_order;
+-    this->member.destroy();
+-    ((BaseInput*)this)->baseDtor();
+-}
+-
++static int g_order = 0, g_name = 0, g_base = 0, g_kindInBody = 0;
++class CName { public: ~CName() { g_name = ++g_order; } };
++class CBase { public: virtual int Kind() { return 0; } virtual ~CBase() { g_base = ++g_order; } };
++class CFontBankModel : public CBase { public: unsigned long FontHeight; CName Name; void* PManager; virtual int Kind() { return 1; } virtual ~CFontBankModel() { g_kindInBody = Kind(); } };
++class CDerivedModel : public CFontBankModel { public: virtual int Kind() { return 2; } };
+ int main()
+ {
+-    CInputProcessManager o;
+-    o.vtbl = 0;
+-    o.dtor_CInputProcessManager();
+-
+-    bool ok = (o.vtbl == (void*)&g_CInputProcessManager_vtbl)
+-           && (g_vtbl_set == 1)
+-           && (g_member_destroyed_order == 2)
+-           && (g_base_destroyed_order == 3);
+-
+-    if (ok) { printf("DTOR_SEQUENCE_OK\n"); return 0; }
+-    printf("DTOR_SEQUENCE_FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    CFontBankModel* bank = new CDerivedModel; bank->FontHeight = 7; bank->PManager = 0; delete bank;
++    bool ok = g_kindInBody == 1 && g_name == 1 && g_base == 2;
++    std::printf(ok ? "DTOR_SEQUENCE_OK\n" : "DTOR_SEQUENCE_FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0_test.cpp b/rebuild/tests/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0_test.cpp
+index 7b77babfad..218a65203e 100644
+--- a/rebuild/tests/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0_test.cpp
++++ b/rebuild/tests/00/9a/CStreamingFontBank_GetFontMaxHeight_009a0ea0_test.cpp
+@@ -1,2 +1,16 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_009a0ea0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x009A0EA0 CStreamingFontBank::GetFontMaxHeight: the font height (+0x04) as an unsigned number, converted to float.
++// The method is declared by the shared header, not defined: the test links the row object.
++#define FABLE_RETAIL_CFONTBANK
++#define FABLE_RETAIL_CFONTBANK_BASE
++#define FABLE_RETAIL_CSTREAMINGFONTBANK
++#include "engine/CStreamingFontBank.h"
++#include <cstdio>
++int main()
++{
++    static unsigned long raw[sizeof(CStreamingFontBank) / 4]; const CStreamingFontBank* bank = (const CStreamingFontBank*)raw;
++    raw[7] = 99;                                                                  // MaxHeight (+0x1C) is another member
++    raw[1] = 24; bool ok = bank->CStreamingFontBank::GetFontMaxHeight() == 24.0f;
++    raw[1] = 0; ok = ok && bank->CStreamingFontBank::GetFontMaxHeight() == 0.0f;
++    raw[1] = 0x80000000ul; ok = ok && bank->CStreamingFontBank::GetFontMaxHeight() == 2147483648.0f;   // unsigned, not negative
++    std::printf(ok ? "PASS_009a0ea0\n" : "FAIL_009a0ea0\n"); return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp b/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp
+index 3f718c0f7e..500a9d28f7 100644
+--- a/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp
++++ b/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp
+@@ -1,188 +1,55 @@
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <new>
++// Behaviour test for 0x009E6FA0 std::__linear_insert over the CSymbolMap entries: a by-value entry goes to the front when it is smaller than
++// the first one (the range moves up by one), else through __unguarded_linear_insert; every string reference taken is given back.
++// The function is declared by the shared header, not defined: the test links the row object, and defines its string callees and
++// __unguarded_linear_insert (0x009E66F0) here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
+ #include <cstdio>
+ #include <cstring>
+-#include <cstdlib>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-// SymbolMapSort::LinearInsert -- insert a by-value three-string symbol record into its sorted prefix
+-// Links the source object 0x009E6FA0: the functions below are its callees.
+-// Retail009E6FA0 length185. Propagated AddGossip label is wrong: fastcall(first,last,value,tag), ret20.
+-// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator CCharString::FastCompare 009E6530; move_backward009E6410; unguarded_insert009E66F0.
+-#pragma once
+-
+-#include <stddef.h>
+-
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CWideStringData
+-{ public:
+-    wchar_t* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_i32 owners;
+-};
+-
+-#pragma pack(push, 1)
+-class CCharStringData
+-{ public:
+-    char* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_u8 flags0C;
+-    fable_i32 owners;
+-};
+-#pragma pack(pop)
+-
+-class CCharString;
+-
+-class CWideString
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> Entry;
++typedef CCompareString<CSymbolMap::CSymbolInfo> Compare;
++struct Text { char text[8]; unsigned long length; long owners; };            // the test's own string block
++static Text g_text[64]; static int g_texts = 0, g_copies = 0, g_inserts = 0;
++static Text*& Block(const CCharString& s) { return *(Text**)&s; }
++static void Set(CCharString& s, const char* t) { Text* d = &g_text[g_texts++]; std::strcpy(d->text, t); d->length = (unsigned long)std::strlen(t); d->owners = 1; Block(s) = d; }
++CCharString::CCharString(const CCharString& other) { Block(*this) = Block(other); ++Block(other)->owners; ++g_copies; }
++CCharString::~CCharString() { --Block(*this)->owners; }
++const CCharString& CCharString::operator=(const CCharString& other) { ++Block(other)->owners; --Block(*this)->owners; Block(*this) = Block(other); return *this; }
++bool CCharString::FastCompare(const CCharString& other) const
++{   // shorter first, then by the bytes
++    Text* a = Block(*this); Text* b = Block(other); return a->length != b->length ? a->length < b->length : std::strcmp(a->text, b->text) < 0;
++}
++namespace std {
++template <> void __fastcall __unguarded_linear_insert<Entry*, Entry, Compare>(Entry* last, Entry value, Compare)
+ {
+-public:
+-    CWideString();
+-    CWideString(const CWideString& other);
+-    explicit CWideString(const wchar_t* text);
+-    ~CWideString();
+-    operator const wchar_t*() const;
+-    long GetLength() const;
+-    const CWideString& operator=(const CWideString& other);
+-    const CWideString& operator=(const wchar_t* text);
+-    const CWideString& operator+=(const CWideString& other);
+-    const CWideString& operator+=(const wchar_t* text);
+-    bool operator!=(const wchar_t* other) const;
+-
+-    static CWideString FABLE_FASTCALL CreateFromCharString(
+-        const CCharString& text);
+-
+-private:
+-    explicit CWideString(const CCharString& text);
+-    void UnassignString();
+-    CWideStringData* AllocStringData(
+-        const wchar_t* text,
+-        long length);
+-
+-    CWideStringData* storage_;
+-};
+-
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const CWideString& right);
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const wchar_t* right);
+-CWideString FABLE_FASTCALL operator+(
+-    const wchar_t* left,
+-    const CWideString& right);
+-
+-class CCharString
++    ++g_inserts;
++    for (Entry* next = last - 1; value.first.FastCompare(next->first); --next) { *last = *next; last = next; }
++    *last = value;
++}
++}
++static void Fill(Entry& e, const char* name, long value) { Set(e.first, name); Set(e.second.GroupName, "def"); Set(e.second.EntryName, "value"); e.second.Val = value; }
++int main()
+ {
+-public:
+-    CCharString();
+-    CCharString(const char* text, long length);
+-    ~CCharString();
+-    operator const char*() const;
+-    const CCharString& operator=(const CCharString& other);
+-    const CCharString& operator=(const char* text);
+-    CWideString ToWideString() const;
+-    bool FastCompare(const CCharString& other) const;
+-
+-private:
+-    void UnassignString();
+-    CCharStringData* AllocStringData(
+-        const char* text,
+-        long length);
+-
+-    CCharStringData* storage_;
+-};
+-
+-CCharString FABLE_FASTCALL operator+(
+-    const CCharString& left,
+-    const char* right);
+-
+-// Retail folds equivalent narrow/wide string lifetime helpers. These counters
+-// remain separate because their addresses and object families are distinct.
+-extern fable_i32 g_CWideStringInstanceCount_013BCA20;
+-extern fable_i32 g_CCharStringInstanceCount_013BD800;
+-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
+-
+-FABLE_STATIC_ASSERT(sizeof(CWideStringData) == 0x10);
+-FABLE_STATIC_ASSERT(sizeof(CCharStringData) == 0x11);
+-FABLE_STATIC_ASSERT(sizeof(CWideString) == 0x04);
+-FABLE_STATIC_ASSERT(sizeof(CCharString) == 0x04);
+-
+-// Actual string header omits the native copy constructor. Field-free API view retains its genuine storage.
+-struct SymbolString:CCharString{SymbolString(const SymbolString&);};
+-struct SymbolInfo{SymbolString GroupName;SymbolString EntryName;long Val;};
+-struct SymbolRecord{SymbolString Name;SymbolInfo Info;};
+-struct NonscalarTag{NonscalarTag(){}};
+-SymbolRecord* __fastcall MoveBackward(SymbolRecord*,SymbolRecord*,SymbolRecord*,NonscalarTag&,int); //009E6410
+-void __fastcall UnguardedInsert(SymbolRecord*,SymbolRecord,NonscalarTag); //009E66F0
+-void __fastcall LinearInsert(SymbolRecord* first,SymbolRecord* last,SymbolRecord value,NonscalarTag tag); //009E6FA0, the row under test
+-
+-static int live=0,copies=0,moves=0,inserts=0;
+-static CCharStringData* data(const CCharString& s){CCharStringData* d;std::memcpy(&d,&s,sizeof(d));return d;}
+-static void store(CCharString& s,CCharStringData* d){std::memcpy(&s,&d,sizeof(d));}
+-CCharString::CCharString(){store(*this,0);++live;}
+-CCharString::~CCharString(){CCharStringData*d=data(*this);if(d&&!--d->owners){std::free(d->text);std::free(d);}--live;}
+-SymbolString::SymbolString(const SymbolString& s):CCharString(){CCharStringData*d=data(s);store(*this,d);if(d)++d->owners;++copies;}
+-const CCharString& CCharString::operator=(const CCharString& s){if(this!=&s){CCharStringData*d=data(s);if(d)++d->owners;CCharStringData*old=data(*this);if(old&&!--old->owners){std::free(old->text);std::free(old);}store(*this,d);}return *this;}
+-bool CCharString::FastCompare(const CCharString& s)const{CCharStringData*a=data(*this),*b=data(s);if(a==b)return false;if(!a)return true;if(!b)return false;fable_u32 la=a->unknown04,lb=b->unknown04;if(la!=lb)return la<lb;for(fable_u32 offset=0;offset<la;offset+=4){fable_u32 av,bv;std::memcpy(&av,a->text+offset,4);std::memcpy(&bv,b->text+offset,4);if(av<bv)return true;if(av>bv)return false;}return false;}
+-SymbolRecord* __fastcall MoveBackward(SymbolRecord*f,SymbolRecord*l,SymbolRecord*r,NonscalarTag&,int n){if(n)std::abort();++moves;while(f!=l)*--r=*--l;return r;}
+-void __fastcall UnguardedInsert(SymbolRecord*l,SymbolRecord v,NonscalarTag){++inserts;SymbolRecord*prev=l-1;while(v.Name.FastCompare(prev->Name)){*l=*prev;l=prev;--prev;}*l=v;}
+-static SymbolString str(const char*t){CCharStringData*d=(CCharStringData*)std::malloc(sizeof(CCharStringData));fable_u32 len=(fable_u32)std::strlen(t);fable_u32 capacity=(len+4)&~3u;d->text=(char*)std::malloc(capacity);std::memset(d->text,0,capacity);std::memcpy(d->text,t,len);d->unknown04=len;d->unknown08=capacity;d->flags0C=1;d->owners=1; // construct by copy from actual base storage
+- CCharString base;store(base,d);return *reinterpret_cast<SymbolString*>(&base);}
+-static SymbolRecord rec(const char*n,long k){SymbolRecord r={str(n),{str("def"),str("value"),k}};return r;}
+-int main(){bool ok=true;{SymbolRecord a[5]={rec("b",2),rec("d",4),rec("z",26),rec("q",17),rec("q",17)};
+- LinearInsert(a,a+2,rec("a",1),NonscalarTag());ok=ok&&a[0].Info.Val==1&&a[1].Info.Val==2&&a[2].Info.Val==4&&moves==1&&inserts==0;
+- LinearInsert(a,a+3,rec("c",3),NonscalarTag());ok=ok&&a[0].Info.Val==1&&a[1].Info.Val==2&&a[2].Info.Val==3&&a[3].Info.Val==4&&inserts==1;
+- LinearInsert(a,a+4,rec("c",30),NonscalarTag());ok=ok&&a[2].Info.Val==3&&a[3].Info.Val==30&&a[4].Info.Val==4&&inserts==2;
+- ok=ok&&std::strcmp(data(a[3].Info.GroupName)->text,"def")==0&&std::strcmp(data(a[3].Info.EntryName)->text,"value")==0&&copies>0;}
+- {SymbolRecord a[3]={rec("ba",11),rec("zz",33),rec("qq",44)};SymbolString az=str("az"),ba=str("ba");ok=ok&&!az.FastCompare(ba)&&ba.FastCompare(az);LinearInsert(a,a+2,rec("az",22),NonscalarTag());ok=ok&&a[0].Info.Val==11&&a[1].Info.Val==22&&a[2].Info.Val==33;}
+- // A five-byte name forces a second padded dword comparison.
+- {SymbolString left=str("aaaaz"),right=str("aaaab"),shorter=str("zzzz");ok=ok&&right.FastCompare(left)&&!left.FastCompare(right)&&shorter.FastCompare(left);}
+- ok=ok&&live==0;std::printf("009e6fa0_TEST %s\n",ok?"PASS":"FAIL");return ok?0:1;}
+\ No newline at end of file
++    static long raw[5 * 4], rawValue[4]; Entry* a = (Entry*)raw; Entry& v = *(Entry*)rawValue; Compare compare; bool ok = sizeof(Entry) == 16;
++    Fill(a[0], "b", 2); Fill(a[1], "d", 4); Fill(a[2], "z", 26); Fill(a[3], "q", 17); Fill(a[4], "q", 17);
++    Fill(v, "a", 1); std::__linear_insert(a, a + 2, v, compare);
++    ok = ok && a[0].second.Val == 1 && a[1].second.Val == 2 && a[2].second.Val == 4 && g_inserts == 0;
++    Fill(v, "c", 3); std::__linear_insert(a, a + 3, v, compare);
++    ok = ok && a[0].second.Val == 1 && a[1].second.Val == 2 && a[2].second.Val == 3 && a[3].second.Val == 4 && g_inserts == 1;
++    Fill(v, "c", 30); std::__linear_insert(a, a + 4, v, compare);               // equal keys: the new one goes behind
++    ok = ok && a[2].second.Val == 3 && a[3].second.Val == 30 && a[4].second.Val == 4 && g_inserts == 2;
++    ok = ok && std::strcmp(Block(a[3].first)->text, "c") == 0 && std::strcmp(Block(a[3].second.GroupName)->text, "def") == 0 && std::strcmp(Block(a[3].second.EntryName)->text, "value") == 0 && g_copies > 0;
++    int held = 0, owners = 0;                                                    // each live string holds exactly one reference
++    for (int i = 0; i < g_texts; ++i) owners += (int)g_text[i].owners;
++    held = 5 * 3 + 3 * 3 - 0;                                                    // the array, and the three values the test still holds
++    ok = ok && owners == held;
++    std::printf("009e6fa0_TEST %s\n", ok ? "PASS" : "FAIL"); return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp b/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp
+index ca4fdc81b9..afdb536cf1 100644
+--- a/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp
++++ b/rebuild/tests/00/aa/C3DAnimFileXSequenceChunk_GetChunkDescription_00aa49d0_test.cpp
+@@ -1,44 +1,27 @@
+-#include "rebuild_abi.h"
+-#include <cstdio>
++// Behaviour test for 0x00AA49D0 C3DAnimFileXSequenceChunk::GetChunkDescription: links the row object and asserts the string the row hands to
++// CCharString::CCharString(const char*, long): "Compressed Animation Sequence", length -1, one call, into the hidden return slot.
++#include <stdio.h>
++#include <string.h>
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_C3DANIMFILEXSEQUENCECHUNK
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DAnimFileXSequenceChunk.h"
+ 
+-// NF410: the row spells retail's literal now, so compare the text it passes, not a retail address.
+-static bool RetailTextEquals(const void* p, const char* want)
++static const char* g_text = 0;
++static long g_len = 0;
++static int g_calls = 0;
++static const void* g_slot = 0;
++static char g_storage[256];
++CCharString::CCharString(const char* s, long n) { g_text = s; g_len = n; ++g_calls; g_slot = this; }
++CCharString::~CCharString() {}
++int main(void)
+ {
+-    const char* s = (const char*)p;
+-    if (s == 0) return false;
+-    while (*want != 0) { if (*s != *want) return false; ++s; ++want; }
+-    return *s == 0;
+-}
+-
+-class CCharString { public:
+-    int dummy;
+-    const char* seen_lit;
+-    int seen_len;
+-    CCharString* ctor_99ebf0(const char* lit, int len);
+-};
+-
+-CCharString* CCharString::ctor_99ebf0(const char* lit, int len)
+-{
+-    seen_lit = lit;
+-    seen_len = len;
+-    dummy = 0x1234;
+-    return this;
+-}
+-
+-extern "C" CCharString* FABLE_FASTCALL
+-C3DAnimFileXSequenceChunk_GetChunkDescription(void* thisptr, void* edx, CCharString* result);
+-
+-int main()
+-{
+-    CCharString r;
+-    r.dummy = 0;
+-    r.seen_lit = 0;
+-    r.seen_len = 0;
+-    CCharString* got = C3DAnimFileXSequenceChunk_GetChunkDescription((void*)0xDEAD, (void*)0, &r);
+-    if (got != &r) { std::printf("BAD_IDENTITY\n"); return 1; }
+-    if (r.seen_len != -1) { std::printf("BAD_LEN\n"); return 1; }
+-    if (!RetailTextEquals(r.seen_lit, "Compressed Animation Sequence")) { std::printf("BAD_TEXT\n"); return 1; }
+-    if (r.dummy != 0x1234) { std::printf("BAD_CTOR\n"); return 1; }
+-    std::printf("GETCHUNKDESC_00aa49d0_OK\n");
++    CCharString r = ((C3DAnimFileXSequenceChunk*)g_storage)->C3DAnimFileXSequenceChunk::GetChunkDescription();
++    if (g_calls != 1 || g_len != -1 || g_text == 0 || strcmp(g_text, "Compressed Animation Sequence") != 0 || g_slot != &r) {
++        printf("FAIL_00aa49d0 calls=%d len=%ld text=%s\n", g_calls, g_len, g_text ? g_text : "(null)");
++        return 1;
++    }
++    printf("GETCHUNKDESC_00aa49d0_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}

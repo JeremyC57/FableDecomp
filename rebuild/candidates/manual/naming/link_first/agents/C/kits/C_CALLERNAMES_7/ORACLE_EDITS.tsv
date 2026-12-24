@@ -1,0 +1,34 @@
+address	field	old	new
+00806c00	name	_global::UninitCopy_CTargetPoint_00806c00	std::__uninitialized_copy<NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>
+00806ea0	name	_global::Copy_CTargetPoint_00806ea0	std::__copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*, int>
+00806e10	name	_global::Copy_CTargetPoint_00806e10	std::__copy<NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*, int>
+00807980	name	_global::UninitCopy_CTargetPoint_00807980	std::__uninitialized_copy<const NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>
+0082cb70	name	std::__uninitialized_copy	std::__uninitialized_copy<CMinimapData*, CMinimapData*>
+0091ad70	name	list<CTCBase*::remove	std::list<CThingObject*>::remove
+0085d680	name	std::fill	std::fill<NThingMap::CMapwhoLevelInfo*, NThingMap::CMapwhoLevelInfo>
+0085d7a0	name	std::__uninitialized_fill_n	std::__uninitialized_fill_n<NThingMap::CMapwhoLevelInfo*, unsigned int, NThingMap::CMapwhoLevelInfo>
+0085d870	name	_global::CopyBackward_SElement20_0085d870	std::__copy_backward<NThingMap::CMapwhoLevelInfo*, NThingMap::CMapwhoLevelInfo*, int>
+0085db50	name	std::__uninitialized_copy<CTextureManagerPoolInfo*,CTextureManagerPoolInfo*>	std::__uninitialized_copy<NThingMap::CMapwhoLevelInfo*, NThingMap::CMapwhoLevelInfo*>
+0085e200	name	std::vector<CTextureManagerPoolInfo>::_M_insert_overflow	std::vector<NThingMap::CMapwhoLevelInfo>::_M_insert_overflow
+0085e570	name	std::vector::std::vector::Resize_with_value	std::vector<NThingMap::CMapwhoLevelInfo>::_M_fill_insert
+0085de40	name	std::vector<CUnprovenEnum4_0085de40, std::allocator<CUnprovenEnum4_0085de40>>::vector	std::vector<NThingMap::CThingMapCell>::vector
+0085dfd0	name	std::vector<CThingMapCell>::operator=	std::vector<NThingMap::CThingMapCell>::operator=
+0085e3e0	name	_global::UninitCopy_CElement12_0085de40_0085e3e0	std::__uninitialized_copy<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*>
+0085e440	name	_global::UninitFillN_CElement12_0085de40_0085e440	std::uninitialized_fill_n<std::vector<NThingMap::CThingMapCell>*, unsigned int, std::vector<NThingMap::CThingMapCell>>
+0085e4c0	name	_global::CopyBackward_CElement12_0085dfd0_0085e4c0	std::__copy_backward<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*, int>
+0085e410	name	_global::Fill_CElement12_0085dfd0_0085e410	std::fill<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>>
+0085e470	name	_global::Copy_CElement12_0085dfd0_0085e470	std::__copy<std::vector<NThingMap::CThingMapCell>*, std::vector<NThingMap::CThingMapCell>*, int>
+0085ebb0	name	std::vector::std::vector::Resize_with_fill	std::vector<std::vector<NThingMap::CThingMapCell>>::_M_fill_insert
+009ebd90	name	_global::PushBack_dword_009ebd90	CConsoleCommandParameters::AddParameterType
+0086d870	name	_global::UninitCopy_PairVectorMapRecord_0086d870	std::__uninitialized_copy<CRandomAppearanceMorph::CBodyPartMesh*, CRandomAppearanceMorph::CBodyPartMesh*>
+0086e3b0	name	STL::Vector24_vector24::InsertGrow_0086e3b0	std::vector<CRandomAppearanceMorph::CBodyPartMesh>::_M_insert_overflow
+008001f0	name	_global::Copy_SElement9_008001f0	std::__copy<pair<C2DVector, unsigned char>*, pair<C2DVector, unsigned char>*, int>
+00800c60	name	_global::FUN_00800c60	std::vector<pair<C2DVector, unsigned char>>::erase
+00722c90	name	_global::Copy_GenerationPos_00722c90	std::__copy<const CTCSmokeGenerator::CGenerationPos*, CTCSmokeGenerator::CGenerationPos*, int>
+00769c00	name	_global::Copy_StringStringThing_00769c00	std::__copy<const AttackParticleAndEndPoints*, AttackParticleAndEndPoints*, int>
+0084f130	name	_global::Move_CountedPointer_0084f130	std::__copy<const CCountedPointer<NCameraModes::CSubComponentBase>*, CCountedPointer<NCameraModes::CSubComponentBase>*, int>
+007b5400	name	std::__copy	std::__copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> >, int>
+007b5530	name	_global::__copy_aux<const SPair8*, back_insert_iterator<deque<SPair8> > >	std::__copy_aux<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >
+007b5560	name	_global::copy<const SPair8*, back_insert_iterator<deque<SPair8> > >	std::copy<const CCrimeWaitingForBribe*, back_insert_iterator<deque<CCrimeWaitingForBribe> > >
+00e2a900	name	CQS_ScytheInfoScript::PlayCutscene	NScript::CQS_ScytheInfoScript::PlayCutscene
+00e80d60	name	_global::CTCCarryable_Initialize	NScript::CV_FishingCompetitionScript::CFishCompOrganiser::PlayCutscene

@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b6ca10	C_ENGNAMES_2	respell	self	hand_port	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b6ca10	
+00b6d6a0	C_ENGNAMES_2	respell	self	hand_port	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b6d6a0	
+00b2b910	C_ENGNAMES_2	respell	callee	hand_port	??1CCompositeSurfaceCache@@UAE@XZ	00b2ee00	
+00b2ee00	C_ENGNAMES_2	respell	self	hand_port	??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00	

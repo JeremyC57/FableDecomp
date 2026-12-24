@@ -1,0 +1,123 @@
+C_SORTFAM_1 009e6480 callee 1 NONE ??$swap@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCSymbolInfo@CSy
+C_SORTFAM_1 009e67c0 SELF 1 NONE ??$__push_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CSym
+C_SORTFAM_1 009e6db0 callee 1 NONE ??$__adjust_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CS
+C_SORTFAM_1 009e7060 SELF 2 NONE ??$__pop_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbo
+C_SORTFAM_1 009e7950 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_SORTFAM_1 00a31380 SELF 2 NONE ??$__push_heap@PAU?$pair@KVC3DHelperPoint@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?
+C_SORTFAM_1 00a31410 SELF 2 NONE ??$__push_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?
+C_SORTFAM_1 00a323d0 SELF 1 NONE ??$__unguarded_insertion_sort_aux@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObjec
+C_SORTFAM_1 00a32440 SELF 4 NONE ??$__adjust_heap@PAU?$pair@KVC3DHelperPoint@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPA
+C_SORTFAM_1 00a32500 SELF 4 NONE ??$__adjust_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPA
+C_SORTFAM_1 00a329b0 SELF 1 NONE ??$__unguarded_partition@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std
+C_SORTFAM_1 00a32a70 SELF 1 NONE ??$__unguarded_partition@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std
+C_SORTFAM_1 00a32b50 SELF 2 NONE ??$__pop_heap@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@H@std@@YIXPAU?$
+C_SORTFAM_1 00a32c20 SELF 2 NONE ??$__make_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@U12@H@std@@YIXPAU?
+C_SORTFAM_1 00a32cc0 SELF 2 NONE ??$__make_heap@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@U12@H@std@@YIXPAU?
+C_SORTFAM_1 00a338c0 SELF 2 ['FableWin.pdb'] 
+C_SORTFAM_1 00a339a0 SELF 2 ['FableWin.pdb'] 
+C_SORTFAM_1 00a34150 SELF 1 NONE ??$__insertion_sort@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?
+C_SORTFAM_1 00a342f0 SELF 1 NONE ??$__partial_sort@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPA
+C_SORTFAM_1 00a34360 SELF 1 NONE ??$__partial_sort@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPA
+C_SORTFAM_1 00a34720 callee 1 NONE ??$__final_insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@Y
+C_SORTFAM_1 00a34b00 callee 1 NONE ??$__introsort_loop@PAU?$pair@KVC3DHelperPoint@@@std@@U12@HV?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YI
+C_SORTFAM_1 00a35150 SELF 2 ['FableWin.pdb'] 
+C_SORTFAM_1 00a351b0 callee 1 ['FableWin.pdb'] 
+C_SORTFAM_1 00a586d0 SELF 1 NONE ??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+C_SORTFAM_1 00a5a540 callee 1 NONE ??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@YIXPAM00U?$less@M@0@@Z
+C_SORTFAM_1 00a5a860 callee 1 NONE ??$__insertion_sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
+C_SORTFAM_1 00a5aaa0 callee 1 NONE ??$__introsort_loop@PAMMHU?$less@M@std@@@std@@YIXPAM00HU?$less@M@0@@Z
+C_SORTFAM_1 00a5aba0 SELF 1 NONE ??$sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
+C_SORTFAM_1 00a6b1a0 SELF 2 NONE ??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@U10@U?$l
+C_SORTFAM_1 00a6b1e0 SELF 2 NONE ??$__push_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair
+C_SORTFAM_1 00a6b420 SELF 1 NONE ??$__unguarded_partition@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIPAU?$pair@KK@0@PAU10@0U10@U?
+C_SORTFAM_1 00a6b480 SELF 1 NONE ??$__unguarded_insertion_sort_aux@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@00U
+C_SORTFAM_1 00a6b4f0 SELF 3 NONE ??$__adjust_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pa
+C_SORTFAM_1 00a6b780 callee 1 NONE ??$__make_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@U12@H@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@s
+C_SORTFAM_1 00a6b820 SELF 2 NONE ??$__linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U10@U?$less@U?$pa
+C_SORTFAM_1 00a6b950 SELF 1 NONE ??$__insertion_sort@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@s
+C_SORTFAM_1 00a6b990 SELF 2 NONE ??$sort_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@
+C_SORTFAM_1 00a6bbb0 SELF 1 NONE ??$__partial_sort@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@000U?$less@U?$pair@
+C_SORTFAM_1 00a6e5e0 SELF 2 NONE ??$swap@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@std@@YIXAAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0@Z
+C_SORTFAM_1 00a6e7c0 SELF 2 NONE ??$__copy_backward@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DH
+C_SORTFAM_1 00a6efd0 SELF 2 NONE ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPo
+C_SORTFAM_1 00a6f0f0 SELF 2 NONE ??$__push_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@HU12@V?$CCompareString@VC3DHelperPoint@@@@@std@@
+C_SORTFAM_1 00a6f610 SELF 1 NONE ??$__unguarded_partition@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@
+C_SORTFAM_1 00a6f6f0 SELF 1 NONE ??$__unguarded_partition@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@
+C_SORTFAM_1 00a6fa20 SELF 3 NONE ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@HU12@V?$CCompareString@VC3DHelperPoint@@@@@std
+C_SORTFAM_1 00a701d0 SELF 3 NONE ??$__pop_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@H@std@@Y
+C_SORTFAM_1 00a70630 SELF 2 NONE ??$__make_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@U12@H@std@@
+C_SORTFAM_1 00a70f40 SELF 2 NONE ??$__linear_insert@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@st
+C_SORTFAM_1 00a717a0 SELF 1 NONE ??$__insertion_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@
+C_SORTFAM_1 00a719a0 SELF 2 ['FableWin.pdb'] 
+C_SORTFAM_1 00a72240 callee 1 NONE ??$__final_insertion_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@
+C_SORTFAM_1 00a72300 SELF 1 NONE ??$__partial_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std
+C_SORTFAM_1 00a72fa0 callee 1 NONE ??$__introsort_loop@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@HV?$CCompareString@VC3DHelperPoint@@@@@
+C_SORTFAM_1 00a735a0 SELF 2 NONE ??$sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair
+C_SORTFAM_1 00a73600 callee 1 NONE ??$sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair
+C_SORTFAM_1 00a7d570 SELF 3 NONE ??$__unguarded_linear_insert@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@U1
+C_SORTFAM_1 00a7d610 SELF 3 NONE ??$__unguarded_linear_insert@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuad
+C_SORTFAM_1 00a7d850 callee 1 NONE ??$__copy_backward@PAU?$pair@_K_N@std@@PAU12@H@std@@YIPAU?$pair@_K_N@0@PAU10@00ABUrandom_access_iterator_tag@0
+C_SORTFAM_1 00a7d8a0 callee 1 NONE ??$__copy_backward@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@H@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0
+C_SORTFAM_1 00a7efe0 SELF 1 NONE ??$__unguarded_insertion_sort_aux@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N
+C_SORTFAM_1 00a7f060 SELF 2 NONE ??$__unguarded_insertion_sort_aux@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANa
+C_SORTFAM_1 00a7fe70 callee 1 NONE ??$swap@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@YIXAAU?$pair@JV?$CCountedPointer@VCNavCo
+C_SORTFAM_1 00a81c50 SELF 2 NONE ??$__linear_insert@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0U10@V?$CKey
+C_SORTFAM_1 00a81cc0 SELF 2 NONE ??$__linear_insert@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@
+C_SORTFAM_1 00a82820 SELF 1 NONE ??$__insertion_sort@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCom
+C_SORTFAM_1 00a82870 SELF 2 NONE ??$__insertion_sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@
+C_SORTFAM_1 00a83bc0 callee 1 NONE ??$__introsort_loop@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@HV?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode
+C_SORTFAM_1 00a841f0 SELF 1 NONE ??$sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?
+C_STRINGS_1 0099aed0 callee 6 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_1 0099af00 callee 1 NONE ??BCWideString@@QBEPBGXZ
+C_STRINGS_1 0099b510 callee 2 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_1 0099b720 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_1 0099bff0 callee 1 NONE ??H@YI?AVCWideString@@PBGABV0@@Z
+C_STRINGS_1 0099eae0 callee 38 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_1 0099ec30 callee 4 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099b070 SELF 1 NONE ?FindCharPos@CWideString@@QBEJG@Z
+C_STRINGS_2 0099b2a0 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099e500 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099eae0 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099eaf0 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099ebf0 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099ec30 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099ed10 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0099f390 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 009a0080 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 009a0300 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 009a0390 SELF 4 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 009a0550 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_2 009a0590 callee 3 ['FableWin.pdb'] 
+C_STRINGS_2 009a07a0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_2 009a07f0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_2 009eaf80 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 009eb260 SELF 2 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 009eb590 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 00aa49d0 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_2 0129aaf4 callee 1 ['Ego_d.pdb'] 
+C_STRINGS_3 004a8fb0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 004abc00 SELF 1 NONE ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+C_STRINGS_3 004af240 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 004b65c0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 004b83b0 SELF 1 NONE ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+C_STRINGS_3 004fad50 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 00525df0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 00564890 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 00566530 SELF 1 NONE ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+C_STRINGS_3 00566550 SELF 1 NONE ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+C_STRINGS_3 006f8fc0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 00754b90 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 007699e0 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_3 0099b510 callee 4 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_3 0099eae0 callee 11 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_3 00cb6000 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_3 00cb6400 SELF 1 ['FableWin.pdb'] 
+C_STRINGS_4 0047b630 SELF 1 NONE ??$__uninitialized_fill_n@PAVCQuestObjectiveDesc@CHeroLogBook@@IV12@@std@@YIPAVCQuestObjectiveDesc@CHeroLogBoo
+C_STRINGS_4 00514160 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_4 006951a0 SELF 1 NONE ??$?0JVCCharString@@@?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z
+C_STRINGS_4 006e68a0 SELF 1 NONE ??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptCo
+C_STRINGS_4 007ac8f0 SELF 1 NONE ??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
+C_STRINGS_4 008cfe00 SELF 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_4 0099e4b0 callee 1 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_4 0099ec30 callee 15 ['Ego_r.pdb', 'FableWin.pdb'] 
+C_STRINGS_4 009cb910 SELF 1 ['FableWin.pdb'] 

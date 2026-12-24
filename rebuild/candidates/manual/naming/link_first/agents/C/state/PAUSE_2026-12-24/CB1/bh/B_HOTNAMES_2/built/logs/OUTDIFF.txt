@@ -1,0 +1,3 @@
+25 pick-any selves; 13 copies in 9 landed objects
+DIFF kit 00a38080 home at HEAD any | 1 copies, 1 differ: 00a373b0(size 78 30 DIFF) | ??_GCClassFactory@@MAEPAXI@Z
+strong at HEAD: {'kit': 9}

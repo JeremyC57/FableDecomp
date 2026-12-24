@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
+index 60cf8c022d..137c5b5c0c 100644
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
+@@ -48,6 +48,7 @@ namespace N3DPrimitive {
+ class CTriangleList : public CIVCountedPointeeBase {                 // vtable 0x0129DF7C, 0x20 bytes
+ public:
+     CTriangleList() { }
++    virtual ~CTriangleList();              // 0x00A97850. Compiler-generated in both PDBs; declared only as an interim form, because retail's 0x00A97830 calls it out of line
+     void ResizeTriangleList(unsigned long count) { Triangles.resize(count); }
+     void SetTriangle(unsigned long index, const C3DTriangle2& triangle) { Triangles[index] = triangle; }
+     void ResizeStrip(unsigned long count) { StripIndices.resize(count); }
+diff --git a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
+index d26b01d0c3..175887b851 100644
+--- a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
+@@ -14,6 +14,7 @@
+ #define FABLE_RETAIL_CMOVABLERESOURCE
+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+ #define FABLE_RETAIL_CDISPLAYMANAGER_PIXELSHADERVERSION
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CENGINECLOTHRENDERER_MEMBERS
+ #include "engine/CEnginePrimitiveRenderUtil.h"
+ #include "engine/CArray.h"

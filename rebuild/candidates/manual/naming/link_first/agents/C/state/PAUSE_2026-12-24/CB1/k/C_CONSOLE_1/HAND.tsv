@@ -1,0 +1,9 @@
+owner	old	new	target
+009eb260	?SendMessageToUser@CConsole_Retail@@QAEXABVCCharString@@@Z	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260
+009eb260	?AddCommandLineToHistory@CConsole_Retail@@QAEXABVCConsoleCommandLine@@@Z	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eaf80
+009eb590	?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@s
+009eb590	??0CCharString@X_009eb590@@QAE@ABU01@@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30
+009eb590	??1CCharString@X_009eb590@@QAE@XZ	??1CCharString@@QAE@XZ	0099eae0
+009eb590	?EmptyString@X_009eb590@@3QBDB	?NullChar@CCharString@@1DB	0129aaf4
+009eb590	?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ	?GetAsLowerCase@CCharString@@QBE?AV1@XZ	0099ed10
+009eb590	?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260

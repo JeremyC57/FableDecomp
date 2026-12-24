@@ -1,0 +1,4 @@
+rebuild/include/engine/CAtmosCopyInfo.h
+rebuild/include/engine/CBankCreatorException.h
+rebuild/include/engine/CFontBank.h
+rebuild/include/engine/CGameCameraManager.h

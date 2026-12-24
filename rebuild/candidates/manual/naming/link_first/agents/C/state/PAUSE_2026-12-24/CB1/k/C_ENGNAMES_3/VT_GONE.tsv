@@ -1,0 +1,5 @@
+address	head_table	emitter	emitter_table
+00bdaec0	??_7CFirstBase@@6B@	00bd9ed0	??_7CFailedAllocationHandler@@6B@
+00bdaec0	??_7CSecondBase@@6B@	00bd9ed0	??_7CMovableResource@@6B@
+00bdaec0	??_7CMulti_00bdaf60@@6BCFirstBase@@@	00bd9ed0	??_7CEngineLandscapeMemoryManager@@6BCFailedAllocationHandler@@@
+00bdaec0	??_7CMulti_00bdaf60@@6BCSecondBase@@@	00bd9ed0	??_7CEngineLandscapeMemoryManager@@6BCMovableResource@@@

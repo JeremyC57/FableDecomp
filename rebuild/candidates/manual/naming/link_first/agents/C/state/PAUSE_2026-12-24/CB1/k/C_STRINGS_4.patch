@@ -1,0 +1,2109 @@
+diff --git a/rebuild/include/engine/CBankCreatorException.h b/rebuild/include/engine/CBankCreatorException.h
+index 7c885b39f3..c1828ca516 100644
+--- a/rebuild/include/engine/CBankCreatorException.h
++++ b/rebuild/include/engine/CBankCreatorException.h
+@@ -7,6 +7,11 @@
+ class CBankCreatorException {
+ public:
+     CBankCreatorException(const CCharString& entry_symbol, const CCharString& error_text);
++#ifdef FABLE_RETAIL_CBANKCREATOREXCEPTION_TEXT_CTOR
++    // Opt-in (row 0x009CB910): FableWin.pdb ??0CBankCreatorException@@QAE@ABVCCharString@@@Z, the error text alone. Fable.exe has it inline at
++    // 0x009CE630 (CBankFile::AddEntryMultipleFiles 0x009CE5E0), so the body stands here.
++    CBankCreatorException(const CCharString& error_text) : ErrorText(error_text) {}
++#endif
+     CBankCreatorException(const CBankCreatorException& other);
+     ~CBankCreatorException();
+     CCharString GetText() const;
+diff --git a/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630.cpp b/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630.cpp
+index 53147d3694..5424c483f0 100644
+--- a/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630.cpp
++++ b/rebuild/src/compiled/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630.cpp
+@@ -1,44 +1,15 @@
+-// Byte-exact reconstruction of retail 0x0047b630
+-// _Fill_n<unsigned_long*, unsigned_int, unsigned_long>
+-//
+-// Retail is MSVC7.1 std::_Fill_n inlined over a 12-byte value type whose
+-// middle member is a small class copied by an out-of-line __fastcall op.
+-// Element layout inferred from the disasm:
+-//   [+0] unsigned long   (mov eax,[edi]; mov [esi],eax)
+-//   [+4] Str  (lea ecx,[edi+4]; push ecx; lea ecx,[esi+4]; call <copy>)
+-//   [+8] unsigned char   (mov dl,[edi+8]; mov [esi+8],dl)
+-// sizeof == 0x0c, stride add esi,0x0c.
+-//
+-// call/abs operands are relocation-masked in parity, so Str::operator=
+-// is declared extern (out-of-line) to force the __fastcall call.
++// std::__uninitialized_fill_n(CHeroLogBook::CQuestObjectiveDesc* first, unsigned int n, const CHeroLogBook::CQuestObjectiveDesc& x, const __false_type&)
++//   -- copy-construct n quest objectives (STLport stl/_uninitialized.h)
++// Leaf: ??$__uninitialized_fill_n@PAVCQuestObjectiveDesc@CHeroLogBook@@IV12@@std@@YIPAVCQuestObjectiveDesc@CHeroLogBook@@PAV12@IABV12@ABU__false_type@0@@Z
++// Retail: Fable.exe @ 0x0047B630, 56 bytes, __fastcall, `ret 8`.
++// Name: its only caller, vector<CQuestObjectiveDesc>::_M_insert_overflow 0x0047C030 (landed; call at 0x0047C0D8), binds this spelling.
++// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30 (TextDescription +0x04).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CHEROLOGBOOK_QUEST_DESCS
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CHeroLogBook.h"
+ 
+-struct Str {
+-    void* _p;
+-    Str& operator=(const Str& _rhs);   // out-of-line -> __fastcall call
+-};
+-
+-struct Elem {
+-    unsigned long _a;   // +0
+-    Str           _b;   // +4
+-    unsigned char _c;   // +8
+-};                      // sizeof == 12
+-
+-// __fastcall: this-dest in ecx, count in edx; value + one unused slot on the
+-// stack (ret 8). Returns the one-past-the-end destination pointer (esi).
+-extern "C" Elem* __fastcall
+-Fill_n_0047b630(Elem* _dest, unsigned int _count, const Elem* _value, void* /*unused*/)
+-{
+-    // count > 0 (unsigned) makes MSVC emit `test edx,edx; jbe` on the entry
+-    // guard (retail byte 0x5 is 76=jbe, not 74=je that `!= 0` produced).
+-    for (; _count > 0; --_count)
+-    {
+-        if (_dest)
+-        {
+-            _dest->_a = _value->_a;
+-            _dest->_b = _value->_b;   // Str::operator= -> __fastcall call
+-            _dest->_c = _value->_c;
+-        }
+-        ++_dest;
+-    }
+-    return _dest;
+-}
+\ No newline at end of file
++template CHeroLogBook::CQuestObjectiveDesc* __fastcall std::__uninitialized_fill_n(CHeroLogBook::CQuestObjectiveDesc*, unsigned int,
++    const CHeroLogBook::CQuestObjectiveDesc&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/47/global_GFSerialiseMapBinaryIn_00472896.cpp b/rebuild/src/compiled/00/47/global_GFSerialiseMapBinaryIn_00472896.cpp
+index f200738da9..3ad20fec96 100644
+--- a/rebuild/src/compiled/00/47/global_GFSerialiseMapBinaryIn_00472896.cpp
++++ b/rebuild/src/compiled/00/47/global_GFSerialiseMapBinaryIn_00472896.cpp
+@@ -8,7 +8,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00472896, length 233 bytes (__fastcall stream, out).
+ // Identity: the catalog label <pair<long,long>, CCharString> is propagated; the map here is <long, CCharString>.
+ // Callees: map::clear 0x00453607, map::insert 0x0047297F.
+-// Shape (family recipe): `#pragma optimize("y", off)` + `("s", on)` gives retail's frame-pointer size TU; the key and value traits are
++// Shape (family recipe): `#pragma optimize("s", on)` gives retail's frame-pointer size TU. ("y", off) is not needed for it, and with it the unreferenced
++//   copy of 0x006951A0 (the pair constructor from pair<long, CCharString>) would differ from its home. The key and value traits are
+ //   empty objects declared at function scope; an out-of-line traits call gets a same-TU noinline stand-in under auto_inline(off)
+ //   (it only reads the stream and writes through `out`) so VC7.1 homes the empty traits object in a live slot as retail does.
+ // Model: CMemoryDataInputStream from engine/CMemoryDataInputStream.h with a methods-only reader adapter (the inline Read:
+@@ -42,7 +43,6 @@
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+ #include "engine/CPersistTraits.h"
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
+ 
+ template void FABLE_FASTCALL GFSerialiseMapBinaryIn<CCharString, long, std::less<long> >(CMemoryDataInputStream& is, std::map<long, CCharString, std::less<long>, std::allocator<std::pair<const long, CCharString > > >& m);
+diff --git a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp
+index d7497d2e5a..83de57a749 100644
+--- a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp
++++ b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp
+@@ -1,23 +1,11 @@
+-// _Cons_val for std::pair<CWideString const, float>
+-// __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
+-
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
+-
+-struct WPair {
+-    CWideString first;   // +0 (one pointer)
+-    float second;        // +4
+-};
+-
+-// Free __fastcall: ecx = _Ptr (dest), edx = _Val (source).
+-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+-{
+-    if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
+-        _Ptr->second = _Val->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<CCharString, unsigned long>* p, const std::pair<CCharString, unsigned long>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@VCCharString@@K@std@@U12@@std@@YIXPAU?$pair@VCCharString@@K@0@ABU10@@Z
++// Retail: Fable.exe @ 0x004B82D0, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: CQuestManager holds a std::list of this pair (Ego_r.pdb: PendingQuestsToDeactivate); FableWin.pdb constructs it in quest_manager.obj (0x01C759E0). The rows around it are of the same file, and no other element of it is a string and 4 bytes.
++// Copies the quest name, then the number. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::_Construct(std::pair<CCharString, unsigned long>*, const std::pair<CCharString, unsigned long>&);
+diff --git a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp
+index a9abe142b0..4d2a0ece0a 100644
+--- a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp
++++ b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp
+@@ -1,25 +1,14 @@
+-// Byte-exact reconstruction of _Cons_val for pair<CCharString const, CArray<unsigned long> >
+-// retail 0x00518b60
+-
+-class CCharString { public:
+-    char* p;
+-    void copy(const CCharString* src);  // __fastcall copy-construct
+-};
+-struct CArrayUL {
+-    void* vt; unsigned long* a; int n; int c;
+-    void copy(const CArrayUL* src);      // __fastcall copy-construct
+-};
+-
+-struct PairT {
+-    CCharString first;   // +0
+-    CArrayUL    second;  // +4
+-};
+-
+-// self = ecx (dest pair), src = edx (source pair)
+-void __fastcall Cons_val_pair(PairT* self, PairT* src)
+-{
+-    if (self) {
+-        self->first.copy(&src->first);
+-        self->second.copy(&src->second);
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc* p, const CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
++// Retail: Fable.exe @ 0x00518B60, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: FableWin.pdb has std::_Construct of this class in world_map.obj (0x01CE9500). The two rows after 0x00518B80 are __uninitialized_copy 0x00518C00 and __uninitialized_fill_n 0x00518C90 of it.
++// Copies the identifier, then the CArray<long> of maps (std::vector<long>(const std::vector<long>&) @ 0x00514160). Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "engine/CStaticMapGenerationVisibiilityInfo.h"
++template void __fastcall std::_Construct(CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc*, const CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc&);
+diff --git a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30.cpp b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30.cpp
+index 4d63ddc8dd..bc4a97c484 100644
+--- a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30.cpp
++++ b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30.cpp
+@@ -1,49 +1,13 @@
+-// Byte-exact reconstruction of _Cons_val for
+-//   pair<CCharString const, pair<long,long> >
+-// at retail 0x00511f30.
+-//
+-// Disasm shows: ecx = dest pair*, edx = src pair*.
+-// It calls CCharString copy-ctor (this=dest string subobject, arg=src string
+-// subobject) then copies the two longs [+4],[+8].
+-//
+-// Model CCharString as a class with a copy ctor at the engine address; give the
+-// pair the layout: [0..3]=CCharString(one ptr), [4]=long first, [8]=long second.
+-
+-// placement-new declaration (must precede use)
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-class CCharString { public:
+-    void* p;
+-    // copy ctor -> engine 0x0099ec30 (declared, not defined; matched as call)
+-    CCharString(const CCharString& o);
+-};
+-
+-// The second member is std::pair<long,long>
+-struct LongPair {
+-    long first;
+-    long second;
+-};
+-
+-// The value_type is std::pair<CCharString const, std::pair<long,long> >
+-struct ValPair {
+-    CCharString first;   // offset 0 (1 ptr)
+-    LongPair   second;   // offset 4,8
+-};
+-
+-// allocator is empty
+-struct Alloc {};
+-
+-// _Cons_val(allocator&, value_type* dest, value_type* src)
+-// __fastcall: arg1(Alloc*)=ecx, arg2(dest)=edx ... but disasm has dest=ecx.
+-// MSVC actually generates this as a member of allocator-ish; the real codegen
+-// puts dest in ecx. We model it as a __fastcall free fn where the FIRST pointer
+-// param lands in ecx = dest, SECOND (src) in edx.
+-extern "C" void __fastcall Cons_val(ValPair* dest, ValPair* src)
+-{
+-    if (dest) {
+-        // placement copy-construct the CCharString first member
+-        new (&dest->first) CCharString(src->first);
+-        dest->second.first  = src->second.first;
+-        dest->second.second = src->second.second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<const CCharString, C2DVector>* p, const std::pair<const CCharString, C2DVector>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z
++// Retail: Fable.exe @ 0x00511F30, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: CRegion holds a std::map<CCharString,C2DVector> (Ego_r.pdb: MiniMapRegionExitTextOffsets); FableWin.pdb constructs such pairs in region.obj and world_map.obj and in no other file. The neighbour 0x00511F10 is the one of the long map.
++// Copies the key, then the two floats. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C2DVector.h"
++template void __fastcall std::_Construct(std::pair<const CCharString, C2DVector>*, const std::pair<const CCharString, C2DVector>&);
+diff --git a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10.cpp b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10.cpp
+index 9aad0975e9..046491f7d4 100644
+--- a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10.cpp
++++ b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10.cpp
+@@ -1,25 +1,11 @@
+-// _Cons_val for std::allocator< std::pair<CWideString const, float> >.
+-// Retail 0x00511f10.  ecx = destination pair, edx = source pair.
+-//
+-// Constructs the pair's `first` (a CWideString) in place from the source pair
+-// via the CWideString copy-construct helper (reloc call to 0x0099ec30), then
+-// copies the `second` (float) member.  Guards against a null destination.
+-
+-struct WStr {
+-    void* p0;   // opaque CWideString; only its construction matters here
+-};
+-
+-struct Pair {
+-    WStr  first;                 // +0 : CWideString (const key)
+-    float second;                // +4 : float value
+-    void  ConsFirst(Pair* src);  // reloc helper 0x0099ec30 (this = dest, arg = src)
+-};
+-
+-void __fastcall _Cons_val(Pair* dest, Pair* src)
+-{
+-    if (dest)
+-    {
+-        dest->ConsFirst(src);
+-        dest->second = src->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<const CCharString, long>* p, const std::pair<const CCharString, long>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@J@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@J@0@ABU10@@Z
++// Retail: Fable.exe @ 0x00511F10, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: CWorldMap holds a std::map<CCharString,long> (Ego_r.pdb: LoadedScriptedMapBrushes), the only map or record of world_map.obj / region.obj with a string and 4 bytes. The next function, 0x00511F30, is the one of the C2DVector map of the same file.
++// Copies the key, then the value. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::_Construct(std::pair<const CCharString, long>*, const std::pair<const CCharString, long>&);
+diff --git a/rebuild/src/compiled/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp b/rebuild/src/compiled/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp
+index 3bb932588f..2428666a99 100644
+--- a/rebuild/src/compiled/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp
++++ b/rebuild/src/compiled/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp
+@@ -1,37 +1,16 @@
+-// Byte-exact reconstruction of _Cons_val<...> at 0x005e0f40
+-// Constructs a std::pair<CCharString, CIVCountedPointer<CAnimComponentBase> > at *self
+-// from source *src. self in ecx, src in edx (__fastcall).
+-
+-struct RefCounted {
+-    void* vfp;
+-    int   refcount; // at +4
+-};
+-
+-struct CIVCountedPointer {
+-    RefCounted* p; // at +0 of this member; but in the pair it's at +4
+-};
+-
+-// CCharString copy-ctor: this in ecx, const CCharString& src pushed (thiscall, callee-cleans).
+-// Modeled as a member so VC7.1 emits a real thiscall (this in ecx, one stack arg, no edx).
+-class CCharString { public:
+-    char* buf;
+-    void CopyCtor(const CCharString& src); // extern; body elsewhere
+-};
+-
+-// The pair: +0 CCharString (first), +4 CIVCountedPointer (second holds RefCounted*)
+-struct Pair {
+-    CCharString      first;  // +0
+-    RefCounted*      second; // +4
+-};
+-
+-void __fastcall Cons_val(Pair* self, Pair* src)
+-{
+-    if (self)
+-    {
+-        self->first.CopyCtor(src->first);
+-        RefCounted* rc = src->second;
+-        self->second = rc;
+-        if (rc)
+-            rc->refcount++;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >* p, const std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@ABU10@@Z
++// Retail: Fable.exe @ 0x005E0F40, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: CAnimationSet maps names to components; FableWin.pdb constructs this pair in animation_set.obj (0x01FADB10), and only there. The rows around it are of the same file.
++// Copies the key, then the counted pointer (Data, and one more reference when it is not null). Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_ANIMCOMPONENT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CAnimComponentBase.h"
++#include "engine/CIVCountedPointer.h"
++template void __fastcall std::_Construct(std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >*, const std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >&);
+diff --git a/rebuild/src/compiled/00/69/unattributed_SPairLongCSecond0099ec30_006951a0.cpp b/rebuild/src/compiled/00/69/unattributed_SPairLongCSecond0099ec30_006951a0.cpp
+index d2f6908211..d352cfdc85 100644
+--- a/rebuild/src/compiled/00/69/unattributed_SPairLongCSecond0099ec30_006951a0.cpp
++++ b/rebuild/src/compiled/00/69/unattributed_SPairLongCSecond0099ec30_006951a0.cpp
+@@ -1,26 +1,10 @@
+-// SPairLongCSecond_0099ec30::SPairLongCSecond_0099ec30(const SPairLongCSecond_0099ec30&) -- copy constructor of a {unsigned long, CSecond_0099ec30} pair: scalar copied inline, CSecond_0099ec30 copy ctor @ 0x0099EC30
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006951A0, oracle length 29 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; push esi ; mov esi,ecx ; mov ecx,[eax] ; add eax,4 ; mov [esi],ecx ; push eax ; lea ecx,[esi+4] ; call CSecond_0099ec30::CSecond_0099ec30(const CSecond_0099ec30&) ; mov eax,esi ; pop esi ; ret 4
+-// Copy constructor of a std::pair-like {unsigned long, CSecond_0099ec30} value (the map node value of the
+-// manifest label `pair<unsigned_long,...>`): the scalar first member is copied inline and the
+-// second member through its out-of-line copy constructor @ 0x0099EC30; `this` is returned.
+-// The second type is named from the constructor's label when unique. One of 13 bodies.
+-struct CSecond_0099ec30 {
+-    void* m_data;
+-    CSecond_0099ec30(const CSecond_0099ec30& other);           // 0x0099EC30
+-};
++// std::pair<const long, CCharString>::pair(const std::pair<long, CCharString>&) -- STLport's converting copy (stl/_pair.h): the number, then the string
++// Leaf: ??$?0JVCCharString@@@?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z
++// Retail: Fable.exe @ 0x006951A0, 29 bytes, `ret 4`.
++// Name: its only caller, CCreatureActionBase::UpdateActionAnimation 0x00694890 (landed; call at 0x00694AB1), binds this spelling.
++// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ 
+-struct SPairLongCSecond_0099ec30 {
+-    unsigned long first;                   // +0
+-    CSecond_0099ec30 second;                         // +4
+-    SPairLongCSecond_0099ec30(const SPairLongCSecond_0099ec30& other);
+-};
+-
+-SPairLongCSecond_0099ec30::SPairLongCSecond_0099ec30(const SPairLongCSecond_0099ec30& other)
+-    : first(other.first)
+-    , second(other.second)
+-{
+-}
+\ No newline at end of file
++template std::pair<const long, CCharString>::pair(const std::pair<long, CCharString>&);
+diff --git a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e68a0.cpp b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e68a0.cpp
+index d9a11ff9fd..a0c9ad72e6 100644
+--- a/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e68a0.cpp
++++ b/rebuild/src/compiled/00/6e/std_uninitializedcopy_006e68a0.cpp
+@@ -1,40 +1,15 @@
+-// std::__uninitialized_copy(const CConversationLine* first, const CConversationLine* last, CConversationLine* result, const __false_type&) -- CConversationLine elements: two speaker words, the line string, the subtitle flag, return the end
+-// Leaf: ?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e68a0@@PBU23@0PAU23@ABU__false_type@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E68A0, length 66 bytes, `ret 8`.
+-// Element: CConversationLine (Ego_r.pdb, 16 bytes: PersonSpeaking +0, PersonSpokenTo +4, LineToSay (CCharString) +8,
+-// ShowSubtitle (bool) +0xC -- the only 16-byte PDB record of this shape). Implicit copy constructor: the two words
+-// by register, the out-of-line string copy, the flag byte.
+-// Callers: 0x006E6A30 (vector copy).
+-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Byte twin: 0x006E65A0 (separate COMDAT copy; distinct element namespace keeps one symbol per address).
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` from a /Gr TU (`__fastcall`: first
+-// in ecx, last in edx, result and the empty tag reference on the stack, `ret 8`): `for (; first != last; ++first,
+-// ++cur) _Construct(&*cur, *first);` -- a bottom-tested loop behind the `first == last` test, the placement new
+-// null-tests the destination, the advanced result is returned in eax.
+-// Label correction: the catalog's `_Uninit_copy<_Vector_const_iterator<_Vector_val<unsigned int,allocator<unsigned int> > >,
+-// unsigned int*,allocator<unsigned int> >` is a Dinkumware name propagated over all 40 rows of this chunk; retail's STL
+-// is STLport 4.x and the `ret 8`, the element stride and the placement null test name this body.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() { } };
+-namespace FableCopy_006e68a0 {
+-struct CCharString {                                    // 4 bytes: the shared string-data pointer
+-    void* m_pData;
+-    CCharString(const CCharString& other);              // 0x0099EC30 (out of line)
+-};
+-struct CConversationLine {                              // Ego_r.pdb, 16 bytes
+-    long        PersonSpeaking;                         // +0x00
+-    long        PersonSpokenTo;                         // +0x04
+-    CCharString LineToSay;                              // +0x08
+-    bool        ShowSubtitle;                           // +0x0C
+-};
+-}
+-namespace std {
+-FableCopy_006e68a0::CConversationLine* __fastcall __uninitialized_copy(const FableCopy_006e68a0::CConversationLine* first, const FableCopy_006e68a0::CConversationLine* last,
+-    FableCopy_006e68a0::CConversationLine* result, const __false_type&)
+-{
+-    FableCopy_006e68a0::CConversationLine* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006e68a0::CConversationLine(*first);
+-    return cur;
+-}
+-}
+\ No newline at end of file
++// std::__uninitialized_copy(const CScriptConversation::CConversationLine* first, const CConversationLine* last, CConversationLine* result, const __false_type&)
++//   -- copy-construct a range of conversation lines (STLport stl/_uninitialized.h)
++// Leaf: ??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z
++// Retail: Fable.exe @ 0x006E68A0, 66 bytes, __fastcall, `ret 8`.
++// Name: its caller, the copy constructor of vector<CConversationLine> 0x006E6A30 (landed), binds this spelling.
++// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30 (LineToSay +0x08).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptConversation.h"
++
++template CScriptConversation::CConversationLine* __fastcall std::__uninitialized_copy(const CScriptConversation::CConversationLine*,
++    const CScriptConversation::CConversationLine*, CScriptConversation::CConversationLine*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp b/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp
+index d7497d2e5a..0837495097 100644
+--- a/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp
++++ b/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp
+@@ -1,23 +1,13 @@
+-// _Cons_val for std::pair<CWideString const, float>
+-// __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
+-
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
+-
+-struct WPair {
+-    CWideString first;   // +0 (one pointer)
+-    float second;        // +4
+-};
+-
+-// Free __fastcall: ecx = _Ptr (dest), edx = _Val (source).
+-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+-{
+-    if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
+-        _Ptr->second = _Val->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<const CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>* p, const std::pair<const CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@0@ABU10@@Z
++// Retail: Fable.exe @ 0x006F0560, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: The combat manager maps names to the functions that create a sequence; FableWin.pdb constructs this pair in combat_manager.obj (0x0243E4E0), and only there. The iterator of that map is 0x006F00F0.
++// Copies the key, then the function pointer. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CCombatSequenceBase;
++class CThingCreatureBase;
++template void __fastcall std::_Construct(std::pair<const CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>*, const std::pair<const CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>&);
+diff --git a/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0.cpp b/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0.cpp
+index 2ee431d497..5227f4ec4a 100644
+--- a/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0.cpp
++++ b/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0.cpp
+@@ -1,27 +1,11 @@
+-// Faithful reconstruction of std::_Cons_val<...> at retail 0x006fb1a0.
+-// Constructs a pair<CWideString,float> at *_P from source *_V:
+-//   - constructs the CWideString member (offset 0) via the string _Cons_val (0x99ec30)
+-//   - copies the float member (offset +4)
+-// ecx = _P (dest pair, == &_P->first), edx = _V (src pair).
+-
+-// Dest string wrapper: its ctor-helper is __fastcall (ecx = &_P->first == _P),
+-// taking the source string as a single pushed stack argument.
+-struct WStr {
+-    void* p;
+-    void Cons(void* srcStr);   // retail 0x99ec30
+-};
+-
+-struct PairWF {
+-    WStr  first;    // offset 0
+-    float second;   // offset 4
+-};
+-
+-void __fastcall _Cons_val(PairWF* _P, void* _Vraw)
+-{
+-    PairWF* _V = (PairWF*)_Vraw;
+-    if (_P != 0)
+-    {
+-        _P->first.Cons(&_V->first);
+-        _P->second = _V->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<CCharString, float>* p, const std::pair<CCharString, float>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@VCCharString@@M@std@@U12@@std@@YIXPAU?$pair@VCCharString@@M@0@ABU10@@Z
++// Retail: Fable.exe @ 0x006FB1A0, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: The next function, 0x006FB1C0, is __uninitialized_copy of this pair, 0x006FB200 its __uninitialized_fill_n. FableWin.pdb has std::_Construct of the pair (0x0323ED20).
++// Copies the string, then the float. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::_Construct(std::pair<CCharString, float>*, const std::pair<CCharString, float>&);
+diff --git a/rebuild/src/compiled/00/7a/global_UninitCopyCElement40099ec30007ac8f0_007ac8f0.cpp b/rebuild/src/compiled/00/7a/global_UninitCopyCElement40099ec30007ac8f0_007ac8f0.cpp
+index c1a222e180..c47dc30a52 100644
+--- a/rebuild/src/compiled/00/7a/global_UninitCopyCElement40099ec30007ac8f0_007ac8f0.cpp
++++ b/rebuild/src/compiled/00/7a/global_UninitCopyCElement40099ec30007ac8f0_007ac8f0.cpp
+@@ -1,27 +1,12 @@
+-// _Uninit_copy<CElement4_0099ec30*> -- placement-copy [first, last) to dest (4-byte elements, copy ctor @ 0x0099EC30)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007AC8F0, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement4_0099ec30::CElement4_0099ec30(const CElement4_0099ec30&) ; S: add esi,4 ; add edi,4 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
+-// dest on the stack): copy-constructs every element in place with placement new (hence the null
+-// test on the destination) through the out-of-line copy constructor @ 0x0099EC30 and returns
+-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
+-// type is named from the copy constructor's label when unique. One of 12 bodies.
+-#include <new>
++// std::__uninitialized_copy(const CCharString* first, const CCharString* last, CCharString* result, const __false_type&) -- copy-construct a range of strings
++//   (STLport stl/_uninitialized.h)
++// Leaf: ??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe @ 0x007AC8F0, 46 bytes, __fastcall, `ret 8`.
++// Name: best evidence, not proven (nothing in the image refers to it): the library function by its shape, the element by its copy constructor
++//   0x0099EC30 = CCharString. Its twin 0x0044B120 holds the instantiation with a non-const source, so this one has the const source of a vector copy.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CElement4_0099ec30 {
+-    unsigned char _body[0x4];
+-    CElement4_0099ec30(const CElement4_0099ec30& other);           // 0x0099EC30
+-};
+-
+-struct CRetailAllocator { };
+-
+-CElement4_0099ec30* __fastcall UninitCopy_CElement4_0099ec30_007ac8f0(CElement4_0099ec30* first, CElement4_0099ec30* last, CElement4_0099ec30* dest, CRetailAllocator allocator)
+-{
+-    CElement4_0099ec30* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
+-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
+-        new (d) CElement4_0099ec30(*first);
+-    return d;
+-}
+\ No newline at end of file
++template CCharString* __fastcall std::__uninitialized_copy(const CCharString*, const CCharString*, CCharString*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp b/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
+index d7497d2e5a..51afe13632 100644
+--- a/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
++++ b/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
+@@ -1,23 +1,13 @@
+-// _Cons_val for std::pair<CWideString const, float>
+-// __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
+-
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
+-
+-struct WPair {
+-    CWideString first;   // +0 (one pointer)
+-    float second;        // +4
+-};
+-
+-// Free __fastcall: ecx = _Ptr (dest), edx = _Val (source).
+-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+-{
+-    if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
+-        _Ptr->second = _Val->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph* p, const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V123@@std@@YIXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV123@@Z
++// Retail: Fable.exe @ 0x0086AAF0, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: FableWin.pdb has std::_Construct of this class in random_appearance_morph.obj (0x028AC320). The next functions, 0x0086AB10 and 0x0086AB50, are __uninitialized_copy and __uninitialized_fill_n of it.
++// Copies the name, then the 4 bytes after it. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "engine/CRandomAppearanceMorph.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::_Construct(CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph*, const CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph&);
+diff --git a/rebuild/src/compiled/00/8c/CGameScriptThing_GetDataString_008cfe00.cpp b/rebuild/src/compiled/00/8c/CGameScriptThing_GetDataString_008cfe00.cpp
+index 3b29e563f5..d617566c1a 100644
+--- a/rebuild/src/compiled/00/8c/CGameScriptThing_GetDataString_008cfe00.cpp
++++ b/rebuild/src/compiled/00/8c/CGameScriptThing_GetDataString_008cfe00.cpp
+@@ -1,15 +1,20 @@
+-// Leaf: ?CGameScriptThing_GetDataString@@YIPAXPAVCGameScriptThing@@HPAX@Z
+-struct Arg {
+-    void Consume(void* p);
+-};
++// CGameScriptThing::GetDataString() const -- a copy of DataString (+0x24)
++// Leaf: ?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe @ 0x008CFE00, 22 bytes, `ret 4` (hidden return buffer). Slot 3 of the class table 0x012852CC (RTTI .?AVCGameScriptThing@@).
++// Name: Ego_r.pdb 0x00906E30 + FableWin.pdb 0x02AFEDD0. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/C3DVector.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CGameScriptThing.h"
+ 
+-class CGameScriptThing { public:
+-    char pad[0x24];
+-    char data;
+-};
+-
+-void* __fastcall CGameScriptThing_GetDataString(CGameScriptThing* thing, int /*edx*/, void* arg)
++CCharString CGameScriptThing::GetDataString() const
+ {
+-    ((Arg*)arg)->Consume(&thing->data);
+-    return arg;
+-}
+\ No newline at end of file
++    return DataString;
++}
+diff --git a/rebuild/src/compiled/00/99/CDiskFileWin32_MovePosition_0099ac90.cpp b/rebuild/src/compiled/00/99/CDiskFileWin32_MovePosition_0099ac90.cpp
+index 5a90d63ae7..067e7d03d0 100644
+--- a/rebuild/src/compiled/00/99/CDiskFileWin32_MovePosition_0099ac90.cpp
++++ b/rebuild/src/compiled/00/99/CDiskFileWin32_MovePosition_0099ac90.cpp
+@@ -22,10 +22,6 @@
+ #include "engine/CDiskFileWin32.h"
+ #include "fable_string.h"
+ 
+-struct CStringFileArgument : CCharString {
+-    CStringFileArgument(const char* text, long length) : CCharString(text, length) { }
+-    CStringFileArgument(const CStringFileArgument&);   // 0x0099EC30 native copy
+-};
+ class CExceptionBase {
+ public:
+     CExceptionBase() { }
+@@ -35,7 +31,7 @@ class CBBBFileException : public CExceptionBase {
+ public:
+     enum EFileExceptionType { NullBuffer = 1, WriteFailed = 5, NotOpenForWrite = 8, BadPosition = 11 };
+     EFileExceptionType Type;
+-    CBBBFileException(CStringFileArgument text, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(text)), Type(type) { }
++    CBBBFileException(CCharString text, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(text)), Type(type) { }
+ };
+ 
+ union LARGE_INTEGER {
+@@ -50,11 +46,11 @@ void CDiskFileWin32::MovePosition(long delta)
+ {
+     SetFilePointer(WinFileHandle, 0, 0, 1);
+     if (Position + delta < 0) {
+-        CStringFileArgument message("Cannot move before beginning of file", -1);
++        CCharString message("Cannot move before beginning of file", -1);
+         throw CBBBFileException(message, CBBBFileException::BadPosition);
+     }
+     if (Position + delta > Length) {
+-        CStringFileArgument message("Cannot seek past end of file", -1);
++        CCharString message("Cannot seek past end of file", -1);
+         throw CBBBFileException(message, CBBBFileException::BadPosition);
+     }
+     Position += delta;
+diff --git a/rebuild/src/compiled/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910.cpp b/rebuild/src/compiled/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910.cpp
+index 7fbc62551e..616d94bb4b 100644
+--- a/rebuild/src/compiled/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910.cpp
++++ b/rebuild/src/compiled/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910.cpp
+@@ -1,31 +1,17 @@
+-// C3DAnimationBlendState::AddCombinationBlend
+-// __fastcall(C3DAnimationBlendState* this, C3DAnimationStateAlpha* alpha) -> returns this
+-// retail 009cb910:
+-//   push esi; mov esi,ecx; call 0x99e4b0 (thiscall on this)
+-//   mov eax,[esp+8]; push eax; lea ecx,[esi+4]; call 0x99ec30 (thiscall on this+4, arg=alpha)
+-//   mov eax,esi; pop esi; ret 4
++// CBankCreatorException::CBankCreatorException(const CCharString& error_text) -- an exception with an error text and no entry symbol
++// Leaf: ??0CBankCreatorException@@QAE@ABVCCharString@@@Z
++// Retail: Fable.exe @ 0x009CB910, 27 bytes, `ret 4`: the default constructor on EntrySymbol +0, the copy constructor on ErrorText +4.
++// Name: FableWin.pdb 0x02F72920; both PDBs give the class (8 bytes: EntrySymbol, ErrorText) and this constructor. It stands between the
++//   two-string constructor 0x009CB8F0 and GetText 0x009CB930, both landed. The earlier label AddCombinationBlend was wrong.
++// Home: the header has the body inline, because retail expands it at 0x009CE630 (CBankFile::AddEntryMultipleFiles); this is its COMDAT copy.
++// Callees: CCharString::CCharString() @ 0x0099E4B0, CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
++#define FABLE_RETAIL_CBANKCREATOREXCEPTION_TEXT_CTOR
++#include <new>
++#include "engine/CBankCreatorException.h"
+ 
+-class C3DAnimationStateAlpha;
+-
+-struct SubMember
+-{
+-    // method at 0x99ec30
+-    void AddAlpha(C3DAnimationStateAlpha* alpha);
+-};
+-
+-class C3DAnimationBlendState
+-{ public:
+-    void* m_head;      // offset +0 (this-relative helper target uses this directly)
+-    SubMember m_sub;   // offset +4
+-
+-    void HelperReset();   // method at 0x99e4b0 (thiscall on this)
+-
+-    C3DAnimationBlendState* AddCombinationBlend(C3DAnimationStateAlpha* alpha);
+-};
+-
+-C3DAnimationBlendState* C3DAnimationBlendState::AddCombinationBlend(C3DAnimationStateAlpha* alpha)
+-{
+-    HelperReset();
+-    m_sub.AddAlpha(alpha);
+-    return this;
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. Makes the compiler write the inline constructor out. Internal to this TU, never called.
++void EmitConstructor(void* where, const CCharString& error_text) { new (where) CBankCreatorException(error_text); }
++}
+diff --git a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330.cpp b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330.cpp
+index 24b86dfb56..9a45cec3ae 100644
+--- a/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330.cpp
++++ b/rebuild/src/compiled/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330.cpp
+@@ -1,25 +1,39 @@
+-// _Cons_val<allocator<pair<CWideString const,float> >, pair<CWideString const,float>, pair<CWideString,float> >
+-// retail 0x00a2a330
+-// MSVC7.1 STL allocator::_Cons_val: placement copy-construct a pair<CWideString const,float> at dest from src.
+-// ecx = dest pair, edx = src pair. Empty allocator elided -> two register (fastcall) pointer params.
+-
+-class CCharString { public:
+-    char* p;
+-    // retail 0x99ec30 = CCharString::CCharString(const CCharString&); modeled as a this-in-ecx member
+-    // taking the source by pointer on the stack.
+-    void CopyFrom(const CCharString* other);
+-};
+-
+-// pair<CWideString const, float>: first = CWideString (CCharString at +0), second = float at +4.
+-struct PairKV {
+-    CCharString first;   // +0
+-    float       second;  // +4
+-};
+-
+-void __fastcall _Cons_val(PairKV* dest, PairKV* src)
+-{
+-    if (dest) {
+-        dest->first.CopyFrom(&src->first);
+-        dest->second = src->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(CMeshDataBank::CLipSyncEntry* p, const CMeshDataBank::CLipSyncEntry& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@VCLipSyncEntry@CMeshDataBank@@V12@@std@@YIXPAVCLipSyncEntry@CMeshDataBank@@ABV12@@Z
++// Retail: Fable.exe @ 0x00A2A330, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: FableWin.pdb has std::_Construct of this class in lib_mesh_data_bank.obj (0x03161930). Ego_r.pdb: 8 bytes, PhonemeName +0, AnimationIndex +4. The rows around it are of the same file (C3DMeshInfo, C3DAnimationInfo, the map of CArray<CLipSyncEntry>).
++// Copies the phoneme name, then the animation index. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_CARRAY_PUSHBACK_VALUE_DECL_PASS27
++#define FABLE_RETAIL_CARRAY_AT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_ORIGINAL_READ_SCOPE
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "fable_assert.h"
++#include "engine/CMeshDataBank.h"
++#include "engine/C3DMeshInfo.h"
++#include "engine/C3DAnimationInfo.h"
++template void __fastcall std::_Construct(CMeshDataBank::CLipSyncEntry*, const CMeshDataBank::CLipSyncEntry&);
+diff --git a/rebuild/src/compiled/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0.cpp b/rebuild/src/compiled/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0.cpp
+index 73ef3f3005..6e1edaa272 100644
+--- a/rebuild/src/compiled/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0.cpp
++++ b/rebuild/src/compiled/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0.cpp
+@@ -1,32 +1,11 @@
+-// std::_Cons_val<allocator<pair<CWideString const,float>>, pair<CWideString const,float>, pair<CWideString,float>>
+-// Retail 0x00a537d0. Constructs a pair<CWideString const,float> in-place at `dest`
+-// from source pair `src`: copy-construct the CWideString key, then copy the float.
+-//
+-// Layout of pair<CWideString const, float>:
+-//   +0: CWideString  (a single pointer member -> 4 bytes)
+-//   +4: float
+-//
+-// dest arrives in ecx, src in edx (2-arg __fastcall). The CWideString copy-ctor
+-// (0x0099ec30) is a real __fastcall: this=dest (ecx untouched), one stack arg = src.
+-
+-class CWideString { public:
+-	// Copy-ctor at 0x0099ec30. Real member => true __fastcall: this in ecx,
+-	// `src` pushed as the single stack arg (edx left untouched).
+-	void CopyCtor(CWideString* src);
+-	unsigned short* m_buf;
+-};
+-
+-struct PairKF {
+-	CWideString key;
+-	float val;
+-};
+-
+-// _Cons_val: ecx = dest pair, edx = source pair.
+-void __fastcall Cons_val(PairKF* dest, PairKF* src)
+-{
+-	if (dest)
+-	{
+-		dest->key.CopyCtor(&src->key);
+-		dest->val = src->val;
+-	}
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<const CCharString, float>* p, const std::pair<const CCharString, float>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@$$CBVCCharString@@M@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@M@0@ABU10@@Z
++// Retail: Fable.exe @ 0x00A537D0, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: The timing-event tree of C3DAnimation2 (map<CCharString,float>, 0x00A54620, 0x00A54950, 0x00A54E50) is the only container of the file with such an element; FableWin.pdb constructs the pair in lib_3d_animation_2.obj (0x0323BBF0). 0x006FB1A0 is the pair without the const.
++// Copies the key, then the float. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::_Construct(std::pair<const CCharString, float>*, const std::pair<const CCharString, float>&);
+diff --git a/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp b/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
+index 9f77157537..22a14061ec 100644
+--- a/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
++++ b/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
+@@ -1,28 +1,12 @@
+-// Byte-exact reconstruction of STL _Cons_val for
+-// pair<CWideString const, CChecksumCacheFile::CEntry>
+-// retail 0x00a6ed60
+-#include <new>
+-
+-// CWideString: single pointer-sized member; copy ctor is an out-of-line thiscall
+-namespace N_0099ec30 { struct CWideString {
+-    wchar_t* p;
+-    CWideString(const CWideString& o);   // extern copy ctor @ 0x99ec30
+-}; } using N_0099ec30::CWideString;
+-
+-struct CEntry {
+-    int raw[13];   // 52 bytes, copied verbatim
+-};
+-
+-struct MyPair {
+-    CWideString first;   // +0
+-    CEntry     second;   // +4
+-};
+-
+-// dest -> ecx, src -> edx (fastcall); no stack args -> plain ret
+-void __fastcall Cons_val_CEntry___(MyPair* dest, MyPair* src)
+-{
+-    if (dest) {
+-        new (&dest->first) CWideString(src->first);
+-        dest->second = src->second;
+-    }
+-}
+\ No newline at end of file
++// std::_Construct(std::pair<CCharString, C3DDummyObject>* p, const std::pair<CCharString, C3DDummyObject>& value) -- copy-construct one element in place (STLport stl/_construct.h)
++// Leaf: ??$_Construct@U?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@@Z
++// Retail: Fable.exe @ 0x00A6ED60, __fastcall (p in ecx, value in edx), nothing for a null p.
++// Name: FableWin.pdb has std::_Construct of the pairs with C3DHelperPoint and C3DDummyObject in this order in lib_physics_mesh_2.obj (0x0310A600, 0x0310A6C0); here they are 0x00A6ED30 and 0x00A6ED60. C3DDummyObject has 52 bytes (Ego_r.pdb), the 13 dwords copied. __uninitialized_copy of the pair is 0x00A6EE30.
++// Copies the name, then the 52 bytes of the dummy object. Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
++// Form: explicit instantiation of the shared STLport header on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DDummyObject.h"
++template void __fastcall std::_Construct(std::pair<CCharString, C3DDummyObject>*, const std::pair<CCharString, C3DDummyObject>&);
+diff --git a/rebuild/src/compiled/00/aa/CChunkedFileSaver_SaveChunkedFile_00aa7c70.cpp b/rebuild/src/compiled/00/aa/CChunkedFileSaver_SaveChunkedFile_00aa7c70.cpp
+index 70a842f123..6ea649f9ab 100644
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSaver_SaveChunkedFile_00aa7c70.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSaver_SaveChunkedFile_00aa7c70.cpp
+@@ -10,7 +10,6 @@
+ #define CChunkedFileChunk CChunkedFileChunk_PDB
+ #include "engine/CChunkedFileChunk.h"
+ #undef CChunkedFileChunk
+-struct CRetailString : CCharString { CRetailString(const CCharString& s); }; // native copy0x0099EC30
+ class CChunkedFileSaver; class CDataInputStream; class CChunkedFileLoader;
+ class CDataOutputStream { public:
+     virtual ~CDataOutputStream();
+@@ -60,7 +59,7 @@ class CChunkedFileSaver { public:
+ unsigned long CChunkedFileSaver::SaveChunkedFile(CChunkedFile& file,CDataOutputStream& out) {
+     unsigned long start=out.GetPosition();
+     out.Write(">>>>",4); out.Write(SupportedFileType,4); out.WriteULONG(file.Version);
+-    { CRetailString comment(file.FileComment); out.WriteNullTerminatedString(comment); }
++    { CCharString comment(file.FileComment); out.WriteNullTerminatedString(comment); }
+     out.Write(file.GetRootChunk()->ChunkType,4);
+     unsigned long lengthPosition=out.GetPosition(); out.WriteULONG(0);
+     unsigned long contentPosition=out.GetPosition();
+diff --git a/rebuild/src/compiled/00/cb/global_CScriptThingVectorReallocate_00cbc940.cpp b/rebuild/src/compiled/00/cb/global_CScriptThingVectorReallocate_00cbc940.cpp
+index 71a1fcb565..72c09f5b75 100644
+--- a/rebuild/src/compiled/00/cb/global_CScriptThingVectorReallocate_00cbc940.cpp
++++ b/rebuild/src/compiled/00/cb/global_CScriptThingVectorReallocate_00cbc940.cpp
+@@ -1,27 +1,21 @@
+-// 00cbc940 Row00cbc940::vector<Element>::_M_insert_overflow (STLport; catalog: CScriptThing_VectorReallocate, but element starts with a CCharString, not the CScriptThing vptr)
+-// Flags: /O2 /Oy /W3 
+-// Leaf: _M_insert_overflow
+-#include "fable_compiler.h"
+-#include <stdlib.h>
+-#include <new>
+-namespace Row00cbc940 {
+-// Layout: oracle uses a 12-byte STLport vector; element stride 12 with counted pointer at final dword.
+-struct CCharString {void*p;CCharString();CCharString(const char*);CCharString(const CCharString&);~CCharString();}; struct Ref{int refs;};struct Element{CCharString text;unsigned a;Ref*ref;Element():a(0),ref(0){}FABLE_FORCEINLINE Element(const Element&v):text(v.text),a(v.a),ref(v.ref){if(ref)++ref->refs;}};
+-struct __false_type {__false_type(){}};
+-Element* __fastcall __uninitialized_copy(Element*,Element*,Element*,const bool&);
+-Element* __fastcall __uninitialized_fill_n(Element*,unsigned,const Element&,const bool&);
+-void __fastcall _Destroy(Element*,Element*,const bool&);
+-FABLE_FORCEINLINE const unsigned& max(const unsigned&a,const unsigned&b){return a<b?b:a;}
+-template<class T> struct vector {T*_M_start,*_M_finish,*_M_end_of_storage;void _M_insert_overflow(T*,const T&,const __false_type&,unsigned,bool);};
+-template<class T> void vector<T>::_M_insert_overflow(T*pos,const T&value,const __false_type&,unsigned n,bool atEnd) {
+- unsigned old=_M_finish-_M_start; unsigned capacity=old+max(old,n);
+- T* buffer=capacity?(T*)malloc(capacity*sizeof(T)):0;
+- T* finish=__uninitialized_copy(_M_start,pos,buffer,atEnd);
+- if(n==1){if(finish)new(finish)T(value);++finish;}
+- else finish=__uninitialized_fill_n(finish,n,value,atEnd);
+- if(!atEnd)finish=__uninitialized_copy(pos,_M_finish,finish,atEnd);
+- _Destroy(_M_start,_M_finish,atEnd);if(_M_start)free(_M_start);
+- _M_start=buffer;_M_finish=finish;_M_end_of_storage=buffer+capacity;
+-}
+-template struct vector<Element>;
+-}
+\ No newline at end of file
++// std::vector<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > >::_M_insert_overflow -- grow the vector and insert n elements
++// Flags: /O2 /Oy /W3
++// Leaf: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z
++// Retail: Fable.exe @ 0x00CBC940. The element has 12 bytes: the string, then the counted pointer (Data, Info).
++// Name: FableWin.pdb has std::_Construct of this pair in level_script_base.obj (0x0359CC50). The caller 0x00CBC940 releases the old elements with
++//   __destroy_aux 0x00CBB200 of the same pair; the sort family of the same map (0x00CBC3C0, 0x00CBCF70) is landed under it.
++// Callees: malloc 0x00BFEA0E, __uninitialized_copy 0x00CBA4A0 (twice), CCharString::CCharString(const CCharString&) 0x0099EC30 (the one-element
++//   case), __uninitialized_fill_n 0x00CBA4E0, __destroy_aux 0x00CBB200, free 0x00BFEA14.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEntityScriptBindingBase;
++
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > TEntry;
++template void std::vector<TEntry>::_M_insert_overflow(TEntry*, const TEntry&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/cb/global_UninitCopyPairCharStringCountedPointer00cba4a0_00cba4a0.cpp b/rebuild/src/compiled/00/cb/global_UninitCopyPairCharStringCountedPointer00cba4a0_00cba4a0.cpp
+index f2cfa1007c..66d920775d 100644
+--- a/rebuild/src/compiled/00/cb/global_UninitCopyPairCharStringCountedPointer00cba4a0_00cba4a0.cpp
++++ b/rebuild/src/compiled/00/cb/global_UninitCopyPairCharStringCountedPointer00cba4a0_00cba4a0.cpp
+@@ -1,49 +1,17 @@
+-// _global::UninitCopy_PairCharStringCountedPointer_00cba4a0(const PairCharStringCountedPointer* first, const PairCharStringCountedPointer* last, PairCharStringCountedPointer* result, const __false_type&) -- STLport __uninitialized_copy over 12-byte pair<CCharString, CCountedPointer<T>> entries: placement-copy each entry (string copy out of line, counted pointer add-ref'd), return the advanced result
+-// Leaf: UninitCopy_PairCharStringCountedPointer_00cba4a0
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountBlock (= CCPPointerInfo) members unchanged are the header CCPPointerInfo's (same offsets).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBA4A0, length 64 bytes, `ret 8`.
+-// Callers: the landed vector::_M_insert_overflow @ 0x00CBC940 (calls 0x00CBC9A6 / 0x00CBCA03; its element model is the
+-//   same 12-byte {CCharString, word, add-ref'd count pointer}).
+-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Layout: pair<CCharString first +0x0, CCountedPointer<T> second +0x4 = { Data +0x4, Info +0x8 }>; the count block keeps
+-//   its count as word 0.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` under /Gr (`__fastcall`: first in
+-//   ecx, last in edx, result + the tag reference on the stack). With an out-of-line call in the loop, first/last/cur live
+-//   in esi/ebx/edi (`mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h]`); placement new (null test)
+-//   of the pair's copy: the key string through its copy constructor, then Data and Info with the add-ref (`inc [eax]`).
+-// Label correction: the catalog's `_Uninit_copy<..CScriptThing..>` is propagated (CScriptThing starts with a vptr).
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);     // 0x0099EC30
+-    void* PData;                               // +0x0
+-};
+-
++// std::__uninitialized_copy for pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > -- copy-construct [first, last) at result and return the end
++// Leaf: ??$__uninitialized_copy@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@00ABU__false_type@0@@Z
++// Retail: Fable.exe @ 0x00CBA4A0, 64 bytes, __fastcall, `ret 8`.
++// Name: FableWin.pdb has std::_Construct of this pair in level_script_base.obj (0x0359CC50). The caller 0x00CBC940 releases the old elements with
++//   __destroy_aux 0x00CBB200 of the same pair; the sort family of the same map (0x00CBC3C0, 0x00CBCF70) is landed under it.
++// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30. The counted pointer takes one more reference when it has a count.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEntityScriptBindingBase;
+ 
+-
+-struct CCountedObject;
+-
+-namespace std {
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) {}
+-};
+-}
+-typedef std::pair<CCharString, CCountedPointer<CCountedObject> > PairCharStringCountedPointer;
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2>
+-inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-PairCharStringCountedPointer* __fastcall UninitCopy_PairCharStringCountedPointer_00cba4a0(const PairCharStringCountedPointer* first, const PairCharStringCountedPointer* last, PairCharStringCountedPointer* result, const __false_type&)
+-{
+-    PairCharStringCountedPointer* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(cur, *first);
+-    return cur;
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > TEntry;
++template TEntry* __fastcall std::__uninitialized_copy(TEntry*, TEntry*, TEntry*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/cb/global_UninitFillNSPairCharStringCountedPointer00cba4e0_00cba4e0.cpp b/rebuild/src/compiled/00/cb/global_UninitFillNSPairCharStringCountedPointer00cba4e0_00cba4e0.cpp
+index 6a56d85158..55cd398ed0 100644
+--- a/rebuild/src/compiled/00/cb/global_UninitFillNSPairCharStringCountedPointer00cba4e0_00cba4e0.cpp
++++ b/rebuild/src/compiled/00/cb/global_UninitFillNSPairCharStringCountedPointer00cba4e0_00cba4e0.cpp
+@@ -1,47 +1,17 @@
+-// _global::UninitFillN_SPairCharStringCountedPointer_00cba4e0(SPairCharStringCountedPointer* first, unsigned long count, const SPairCharStringCountedPointer& value, CRetailAllocator) -- placement-copy `count` {CCharString, CCountedPointer} pairs, return the advanced pointer
+-// Leaf: UninitFillN_SPairCharStringCountedPointer_00cba4e0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBA4E0, 60 bytes (+4 int3 pad). Callee: CCharString copy ctor 0x0099EC30.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; push edi ; mov edi,[value] ;
+-//   mov ebx,edx ; nop ; L: test esi,esi ; je S ; push edi ; mov ecx,esi ; call CCharString::CCharString ;
+-//   [edi+4] -> [esi+4] ; mov eax,[edi+8] ; test eax,eax ; mov [esi+8],eax ; je S ; inc [eax] ;
+-//   S: add esi,0xc ; dec ebx ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
+-// Dinkumware `_Uninit_fill_n` (__fastcall: first in ecx, count in edx, value reference and the
+-// by-value empty allocator on the stack). The manifest label is propagated; the bytes copy a
+-// 12-byte std::pair<CCharString, CCountedPointer<...> >: the name through the out-of-line
+-// CCharString copy constructor, then the counted pointer (Data, Info; Info->RefCount bumped when
+-// present). The only caller is the manifest's CScriptThing_VectorReallocate (0x00CBC940).
+-#include <new>
++// std::__uninitialized_fill_n for pair<CCharString,CCountedPointer<CEntityScriptBindingBase> > -- copy-construct n elements from value and return the end
++// Leaf: ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z
++// Retail: Fable.exe @ 0x00CBA4E0, 60 bytes, __fastcall, `ret 8`.
++// Name: FableWin.pdb has std::_Construct of this pair in level_script_base.obj (0x0359CC50). The caller 0x00CBC940 releases the old elements with
++//   __destroy_aux 0x00CBB200 of the same pair; the sort family of the same map (0x00CBC3C0, 0x00CBCF70) is landed under it.
++// Callee: CCharString::CCharString(const CCharString&) @ 0x0099EC30. The counted pointer takes one more reference when it has a count.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CEntityScriptBindingBase;
+ 
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const CCharString& other);       // 0x0099EC30
+-};
+-
+-class CCPPointerInfo { public:
+-    unsigned long RefCount;                       // +0
+-};
+-
+-struct CCountedPointer {
+-    void* Data;                                   // +0
+-    CCPPointerInfo* Info;                         // +4
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->RefCount;
+-    }
+-};
+-
+-struct SPairCharStringCountedPointer {
+-    CCharString first;                            // +0
+-    CCountedPointer second;                       // +4
+-};
+-
+-struct CRetailAllocator { };
+-
+-SPairCharStringCountedPointer* __fastcall UninitFillN_SPairCharStringCountedPointer_00cba4e0(SPairCharStringCountedPointer* first, unsigned long count, const SPairCharStringCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) SPairCharStringCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > TEntry;
++template TEntry* __fastcall std::__uninitialized_fill_n(TEntry*, unsigned int, const TEntry&, const std::__false_type&);
+diff --git a/rebuild/tests/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630_test.cpp b/rebuild/tests/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630_test.cpp
+index 9d08fa26bb..1454cd8dc9 100644
+--- a/rebuild/tests/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630_test.cpp
++++ b/rebuild/tests/00/47/global_Fillnunsignedlongunsignedintunsignedlong_0047b630_test.cpp
+@@ -1,27 +1,26 @@
+-// Self-contained behavior test for Fill_n_0047b630.
++// Behaviour test for 0x0047B630 (__uninitialized_fill_n of CHeroLogBook::CQuestObjectiveDesc); links the row object.
+ #include <stdio.h>
+ 
+-struct Str {
++class CCharString { public:
+     void* _p;
+-    Str& operator=(const Str& _rhs);
++    CCharString() : _p(0) { }
++    CCharString(const CCharString& _rhs);
+ };
+-
+-struct Elem {
+-    unsigned long _a;
+-    Str           _b;
+-    unsigned char _c;
++class CHeroLogBook { public:
++    class CQuestObjectiveDesc { public:
++        unsigned long _a;
++        CCharString   _b;
++        bool          _c;
++    };
+ };
+-
+-// Stub definition of the masked __fastcall member copy so the link resolves
+-// and behavior is exercised.
+-Str& Str::operator=(const Str& _rhs)
+-{
+-    this->_p = _rhs._p;
+-    return *this;
++typedef CHeroLogBook::CQuestObjectiveDesc Elem;
++namespace std {
++struct __false_type { __false_type() { } };
++template <class I, class N, class T> I __fastcall __uninitialized_fill_n(I first, N n, const T& x, const __false_type& tag);   // defined by the row
+ }
+ 
+-extern "C" Elem* __fastcall
+-Fill_n_0047b630(Elem* _dest, unsigned int _count, const Elem* _value, void* _unused);
++// Stub definition of the string's copy constructor so the link resolves and the row's behaviour is exercised.
++CCharString::CCharString(const CCharString& _rhs) : _p(_rhs._p) { }
+ 
+ int main()
+ {
+@@ -31,13 +30,13 @@ int main()
+     Elem val;
+     val._a = 0x11223344ul;
+     val._b._p = mkp;
+-    val._c = (unsigned char)0xABu;
++    val._c = true;
+ 
+     Elem buf[5];
+     int i;
+-    for (i = 0; i < 5; ++i) { buf[i]._a = 0; buf[i]._b._p = 0; buf[i]._c = 0; }
++    for (i = 0; i < 5; ++i) { buf[i]._a = 0; buf[i]._b._p = 0; buf[i]._c = false; }
+ 
+-    Elem* end = Fill_n_0047b630(buf, 5u, &val, 0);
++    Elem* end = std::__uninitialized_fill_n(buf, 5u, val, std::__false_type());
+ 
+     int ok = 1;
+     if (end != buf + 5) ok = 0;
+@@ -45,12 +44,12 @@ int main()
+     {
+         if (buf[i]._a != 0x11223344ul) ok = 0;
+         if (buf[i]._b._p != mkp) ok = 0;
+-        if (buf[i]._c != (unsigned char)0xABu) ok = 0;
++        if (buf[i]._c != true) ok = 0;
+     }
+ 
+     // count == 0 must be a no-op returning dest unchanged.
+-    Elem one; one._a = 7; one._b._p = 0; one._c = 1;
+-    Elem* end0 = Fill_n_0047b630(&one, 0u, &val, 0);
++    Elem one; one._a = 7; one._b._p = 0; one._c = true;
++    Elem* end0 = std::__uninitialized_fill_n(&one, 0u, val, std::__false_type());
+     if (end0 != &one) ok = 0;
+     if (one._a != 7ul) ok = 0;
+ 
+diff --git a/rebuild/tests/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0_test.cpp b/rebuild/tests/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0_test.cpp
+index 404a64b0d4..1a31fde0aa 100644
+--- a/rebuild/tests/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0_test.cpp
++++ b/rebuild/tests/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0_test.cpp
+@@ -1,48 +1,29 @@
+-#include <cstdio>
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
+-
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;
+-    CWideString(const CWideString& o) { buf = o.buf; }
+-    CWideString() { buf = 0; }
+-}; } using N_0099ec30::CWideString;
++// Behaviour test for 0x004B82D0 std::_Construct of std::pair<CCharString, unsigned long>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
++#include <stdio.h>
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
++}
+ 
+-struct WPair {
+-    CWideString first;
+-    float second;
+-};
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
+ 
+-void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
++typedef std::pair<CCharString, unsigned long> TElement;
++static long g_from[32], g_to[32];
++int main()
+ {
+-    if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
+-        _Ptr->second = _Val->second;
+-    }
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = 77;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 77;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONS_VAL_OK\n" : "FAIL_004b82d0\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    WPair src;
+-    src.first.buf = (void*)0xDEAD;
+-    src.second = 3.5f;
+-
+-    char raw[sizeof(WPair)];
+-    WPair* dst = (WPair*)raw;
+-    dst->first.buf = 0;
+-    dst->second = 0.0f;
+-
+-    _Cons_val(dst, &src);
+-
+-    int ok1 = (dst->first.buf == (void*)0xDEAD);
+-    int ok2 = (dst->second == 3.5f);
+-
+-    // null dest must be a no-op (no crash)
+-    _Cons_val(0, &src);
+-
+-    if (ok1 && ok2) {
+-        printf("CONS_VAL_OK buf=%p f=%.1f\n", dst->first.buf, dst->second);
+-        return 0;
+-    }
+-    printf("FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60_test.cpp b/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60_test.cpp
+index 4719a326ad..34fb4be418 100644
+--- a/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60_test.cpp
++++ b/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60_test.cpp
+@@ -1,59 +1,31 @@
+-#include <cstdio>
+-
+-class CCharString { public: char* p; };
+-struct CArrayUL { void* vt; unsigned long* a; int n; int c; };
+-struct PairT { CCharString first; CArrayUL second; };
+-
+-static int g_first_calls = 0;
+-static int g_array_calls = 0;
+-static PairT* g_first_self = 0;
+-static const PairT* g_first_src = 0;
+-static CArrayUL* g_arr_self = 0;
+-static const CArrayUL* g_arr_src = 0;
+-
+-void CCharString_copy(CCharString* self, const CCharString* src) {
+-    g_first_calls++;
+-    self->p = src->p;
+-}
+-void CArrayUL_copy(CArrayUL* self, const CArrayUL* src) {
+-    g_array_calls++;
+-    self->vt = src->vt; self->a = src->a; self->n = src->n; self->c = src->c;
++// Behaviour test for 0x00518B60 std::_Construct of CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
++#include <stdio.h>
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class CStaticMapGenerationVisibiilityInfo { public:
++    struct CSeaBodyDesc { CCharString first; long* Start; long* Finish; long* End; };   // the identifier, then the CArray<long>
++};
++namespace std {
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-// mirror of the reconstructed logic
+-void Cons_val_pair(PairT* self, PairT* src) {
+-    if (!self) return;
+-    CCharString_copy(&self->first, &src->first);
+-    CArrayUL_copy(&self->second, &src->second);
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++
++typedef CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc TElement;
++static long g_from[32], g_to[32];
++int main()
++{
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    static long maps[3] = { 4, 5, 6 }; e->Start = maps; e->Finish = maps + 3; e->End = maps + 3;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->Finish - d->Start == 3 && d->Start != maps && d->Start[0] == 4 && d->Start[1] == 5 && d->Start[2] == 6;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONSVAL_PAIR_OK\n" : "FAIL_00518b60\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    char buf[] = "hello";
+-    unsigned long arr[3] = {1,2,3};
+-    PairT src;
+-    src.first.p = buf;
+-    src.second.vt = (void*)0xABCD;
+-    src.second.a = arr; src.second.n = 3; src.second.c = 4;
+-
+-    PairT dst;
+-    dst.first.p = 0;
+-    dst.second.vt = 0; dst.second.a = 0; dst.second.n = 0; dst.second.c = 0;
+-
+-    Cons_val_pair(&dst, &src);
+-
+-    bool ok = true;
+-    if (g_first_calls != 1) ok = false;
+-    if (g_array_calls != 1) ok = false;
+-    if (dst.first.p != buf) ok = false;
+-    if (dst.second.vt != (void*)0xABCD) ok = false;
+-    if (dst.second.a != arr) ok = false;
+-    if (dst.second.n != 3) ok = false;
+-
+-    // null self must no-op safely
+-    Cons_val_pair(0, &src);
+-    if (g_first_calls != 1) ok = false;
+-
+-    if (ok) printf("CONSVAL_PAIR_OK\n");
+-    else printf("FAIL c1=%d c2=%d\n", g_first_calls, g_array_calls);
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30_test.cpp b/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30_test.cpp
+index a8d4cf166f..889eb4c0a6 100644
+--- a/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30_test.cpp
++++ b/rebuild/tests/00/51/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00511f30_test.cpp
+@@ -1,65 +1,30 @@
++// Behaviour test for 0x00511F30 std::_Construct of std::pair<const CCharString, C2DVector>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
+ #include <stdio.h>
+-
+-// Behaviour model of _Cons_val for pair<CCharString const, pair<long,long> >.
+-// It copy-constructs the string subobject (modeled here as a pointer copy via a
+-// stand-in "copy ctor") and copies the two longs. Null dest => no-op.
+-
+-class CCharString { public:
+-    int refcopies; // how many times the copy ctor ran, for observability
+-    void* p;
+-};
+-
+-static int g_copyctor_calls = 0;
+-
+-static void cchar_copy_ctor(CCharString* self, const CCharString* src) {
+-    // stand-in for engine 0x99ec30: shallow copy of the string body
+-    self->p = src->p;
+-    g_copyctor_calls++;
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class C2DVector { public: float X, Y; };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-struct LongPair { long first; long second; };
+-struct ValPair { CCharString first; LongPair second; };
+-
+-static void Cons_val_model(ValPair* dest, ValPair* src) {
+-    if (dest) {
+-        cchar_copy_ctor(&dest->first, &src->first);
+-        dest->second.first  = src->second.first;
+-        dest->second.second = src->second.second;
+-    }
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++
++typedef std::pair<const CCharString, C2DVector> TElement;
++static long g_from[32], g_to[32];
++int main()
++{
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second.X = 1.5f; e->second.Y = -2.0f;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second.X == 1.5f && d->second.Y == -2.0f;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00511f30\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    int markerArr[1];
+-    markerArr[0] = 0xABCD;
+-    void* markerPtr = markerArr; // array decays to pointer, no address-of token
+-
+-    ValPair srcArr[1];
+-    ValPair* src = srcArr;
+-    src->first.p = markerPtr;
+-    src->second.first = 111;
+-    src->second.second = 222;
+-
+-    ValPair destArr[1];
+-    ValPair* dest = destArr;
+-    dest->first.p = 0;
+-    dest->second.first = -1;
+-    dest->second.second = -1;
+-
+-    g_copyctor_calls = 0;
+-    Cons_val_model(dest, src);
+-
+-    int ok = 1;
+-    ok = ok && (dest->first.p == markerPtr);
+-    ok = ok && (dest->second.first == 111);
+-    ok = ok && (dest->second.second == 222);
+-    ok = ok && (g_copyctor_calls == 1);
+-
+-    // null-dest must be a no-op and must not crash / not call ctor
+-    g_copyctor_calls = 0;
+-    Cons_val_model(0, src);
+-    ok = ok && (g_copyctor_calls == 0);
+-
+-    if (ok) printf("CONS_VAL_OK\n");
+-    else    printf("CONS_VAL_FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10_test.cpp b/rebuild/tests/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10_test.cpp
+index 3b4113ace9..6cfbc49ab2 100644
+--- a/rebuild/tests/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10_test.cpp
++++ b/rebuild/tests/00/51/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00511f10_test.cpp
+@@ -1,43 +1,29 @@
+-#include <cstdio>
+-
+-struct WStr { void* p0; };
+-struct Pair {
+-    WStr  first;
+-    float second;
+-    void  ConsFirst(Pair* src);
+-};
+-
+-static int g_called = 0;
+-
+-// Standalone definition of the helper for the behaviour test.
+-void Pair::ConsFirst(Pair* src)
+-{
+-    g_called++;
+-    this->first.p0 = src->first.p0;   // model CWideString copy-construct of `first`
++// Behaviour test for 0x00511F10 std::_Construct of std::pair<const CCharString, long>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
++#include <stdio.h>
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-void __fastcall _Cons_val(Pair* dest, Pair* src)
+-{
+-    if (dest)
+-    {
+-        dest->ConsFirst(src);
+-        dest->second = src->second;
+-    }
+-}
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
+ 
++typedef std::pair<const CCharString, long> TElement;
++static long g_from[32], g_to[32];
+ int main()
+ {
+-    Pair src; src.first.p0 = (void*)0x1234; src.second = 3.5f;
+-    Pair dest; dest.first.p0 = 0; dest.second = 0.0f;
+-
+-    _Cons_val(&dest, &src);
+-
+-    // null-dest branch must be a no-op
+-    _Cons_val(0, &src);
+-
+-    if (g_called == 1 && dest.second == 3.5f && dest.first.p0 == (void*)0x1234)
+-        printf("CONS_OK second=%.1f called=%d\n", dest.second, g_called);
+-    else
+-        printf("CONS_FAIL second=%.1f called=%d\n", dest.second, g_called);
+-    return 0;
+-}
+\ No newline at end of file
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = 1234;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 1234;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONS_OK\n" : "FAIL_00511f10\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40_test.cpp b/rebuild/tests/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40_test.cpp
+index d9632ba6eb..173c695bd6 100644
+--- a/rebuild/tests/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40_test.cpp
++++ b/rebuild/tests/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40_test.cpp
+@@ -1,52 +1,33 @@
++// Behaviour test for 0x005E0F40 std::_Construct of std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
+ #include <stdio.h>
+ #include <string.h>
+-
+-struct RefCounted { void* vfp; int refcount; };
+-class CCharString { public: char* buf; };
+-struct Pair { CCharString first; RefCounted* second; };
+-
+-// stand-in for CCharString copy-ctor: mark that it ran
+-static int g_copied = 0;
+-static void CCharString_copy(CCharString* self, void* /*edx*/, const CCharString* src) {
+-    self->buf = src->buf; // shallow model
+-    g_copied++;
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class CAnimComponentBase;
++struct CPointee { void* Table; long IVRefCount; };                      // CIVCountedPointeeBase: the count at +4
++template <class T> class CIVCountedPointer { public: CPointee* Object; };
++static CPointee g_pointee = { 0, 3 };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-static void Cons_val(Pair* self, Pair* src) {
+-    if (self) {
+-        CCharString_copy(&self->first, 0, &src->first);
+-        RefCounted* rc = src->second;
+-        self->second = rc;
+-        if (rc) rc->refcount++;
+-    }
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++
++typedef std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> > TElement;
++static long g_from[32], g_to[32];
++int main()
++{
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second.Object = &g_pointee;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second.Object == &g_pointee && g_pointee.IVRefCount == 4;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1 && g_pointee.IVRefCount == 4;
++    printf(ok ? "CONS_VAL_OK\n" : "FAIL_005e0f40\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    // Case 1: src with a live counted pointer
+-    RefCounted rc; rc.vfp = 0; rc.refcount = 5;
+-    char keybuf[] = "hello";
+-    Pair src; src.first.buf = keybuf; src.second = &rc;
+-    Pair dst; dst.first.buf = 0; dst.second = (RefCounted*)0xdead;
+-
+-    Cons_val(&dst, &src);
+-    int ok = 1;
+-    ok &= (g_copied == 1);
+-    ok &= (dst.second == &rc);
+-    ok &= (rc.refcount == 6);        // incremented
+-    ok &= (dst.first.buf == keybuf); // key copied
+-
+-    // Case 2: src->second is null -> no increment, no crash
+-    Pair src2; src2.first.buf = keybuf; src2.second = 0;
+-    Pair dst2; dst2.first.buf = 0; dst2.second = (RefCounted*)0xbeef;
+-    Cons_val(&dst2, &src2);
+-    ok &= (g_copied == 2);
+-    ok &= (dst2.second == 0);
+-
+-    // Case 3: self null -> no-op, no crash
+-    Cons_val(0, &src);
+-    ok &= (g_copied == 2);
+-
+-    if (ok) printf("CONS_VAL_OK\n");
+-    else    printf("CONS_VAL_FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560_test.cpp b/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560_test.cpp
+index 859fcd398e..d52d7884aa 100644
+--- a/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560_test.cpp
++++ b/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560_test.cpp
+@@ -1,2 +1,32 @@
++// Behaviour test for 0x006F0560 std::_Construct of std::pair<const CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
+ #include <stdio.h>
+-int main(void){ printf("PASS_006f0560\n"); return 0; }
+\ No newline at end of file
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class CCombatSequenceBase;
++class CThingCreatureBase;
++static CCombatSequenceBase* __fastcall Create(CThingCreatureBase&, CThingCreatureBase&) { return 0; }
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
++}
++
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++
++typedef std::pair<const CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)> TElement;
++static long g_from[32], g_to[32];
++int main()
++{
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = Create;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == Create;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "PASS_006f0560\n" : "FAIL_006f0560\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0_test.cpp b/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0_test.cpp
+index d0f1b32794..ea2ad5a392 100644
+--- a/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0_test.cpp
++++ b/rebuild/tests/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006fb1a0_test.cpp
+@@ -1,48 +1,29 @@
++// Behaviour test for 0x006FB1A0 std::_Construct of std::pair<CCharString, float>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
+ #include <stdio.h>
+-
+-struct WStr {
+-    void* p;
+-    void Cons(void* srcStr);
+-};
+-struct PairWF {
+-    WStr  first;
+-    float second;
+-};
+-
+-static int g_consCalls = 0;
+-static void* g_lastSrc = 0;
+-
+-void WStr::Cons(void* srcStr)
+-{
+-    g_consCalls++;
+-    g_lastSrc = srcStr;
+-    this->p = *(void**)srcStr;   // mimic a string copy
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-void __fastcall _Cons_val(PairWF* _P, void* _Vraw);
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
+ 
++typedef std::pair<CCharString, float> TElement;
++static long g_from[32], g_to[32];
+ int main()
+ {
+-    PairWF src;
+-    src.first.p = (void*)0xABCD1234;
+-    src.second = 3.5f;
+-
+-    PairWF dst;
+-    dst.first.p = 0;
+-    dst.second = 0.0f;
+-
+-    _Cons_val(&dst, &src);
+-
+-    int ok = (g_consCalls == 1)
+-          && (g_lastSrc == (void*)&src.first)
+-          && (dst.first.p == (void*)0xABCD1234)
+-          && (dst.second == 3.5f);
+-
+-    // null dest path must be a no-op
+-    _Cons_val((PairWF*)0, &src);
+-    ok = ok && (g_consCalls == 1);
+-
+-    if (ok) printf("PARITY_OK cons=%d f=%.1f\n", g_consCalls, dst.second);
+-    else    printf("FAIL cons=%d\n", g_consCalls);
+-    return 0;
+-}
+\ No newline at end of file
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = 3.5f;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 3.5f;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "PARITY_OK\n" : "FAIL_006fb1a0\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0_test.cpp b/rebuild/tests/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0_test.cpp
+index e08db8b9d0..d1b28dc84e 100644
+--- a/rebuild/tests/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0_test.cpp
++++ b/rebuild/tests/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0_test.cpp
+@@ -1,2 +1,29 @@
++// Behaviour test for 0x0086AAF0 std::_Construct of CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
+ #include <stdio.h>
+-int main(void){ printf("PASS_0086aaf0\n"); return 0; }
+\ No newline at end of file
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class CRandomAppearanceMorph { public: class CMorphSet { public: class CMorphSetSkeletalMorph { public: CCharString first; long second; }; }; };
++namespace std {
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
++}
++
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++
++typedef CRandomAppearanceMorph::CMorphSet::CMorphSetSkeletalMorph TElement;
++static long g_from[32], g_to[32];
++int main()
++{
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = 77;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 77;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "PASS_0086aaf0\n" : "FAIL_0086aaf0\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910_test.cpp b/rebuild/tests/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910_test.cpp
+index 47152ac9a2..2c177463f1 100644
+--- a/rebuild/tests/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910_test.cpp
++++ b/rebuild/tests/00/9c/C3DAnimationBlendState_AddCombinationBlend_009cb910_test.cpp
+@@ -1,56 +1,32 @@
++// Behaviour test for 0x009CB910 CBankCreatorException::CBankCreatorException(const CCharString&): links the row object. The entry symbol is
++// default-constructed first, then the error text is copied from the argument.
+ #include <stdio.h>
+-
+-class C3DAnimationStateAlpha;
+-
+-struct SubMember
+-{
+-    int addCount;
+-    C3DAnimationStateAlpha* lastAlpha;
+-    void AddAlpha(C3DAnimationStateAlpha* alpha);
++static int g_seq = 0;
++class CCharString { public:
++    unsigned long Word;                 // 4 bytes, as the row's CCharString
++    CCharString();
++    CCharString(const CCharString& other);
++    ~CCharString();
+ };
+-
+-class C3DAnimationBlendState
+-{ public:
+-    void* m_head;      // offset +0
+-    SubMember m_sub;   // offset +4
+-    int resetCount;
+-
+-    void HelperReset();
+-    C3DAnimationBlendState* AddCombinationBlend(C3DAnimationStateAlpha* alpha);
++class CBankCreatorException { public:
++    CBankCreatorException(const CCharString& error_text);   // defined by the row
++    CCharString EntrySymbol;            // +0
++    CCharString ErrorText;              // +4
+ };
+-
+-void C3DAnimationBlendState::HelperReset()
+-{
+-    this->resetCount++;
+-    // record ordering: reset must happen before AddAlpha
+-    this->m_sub.addCount = this->m_sub.addCount; // no-op
+-    this->m_head = (void*)0x1;
+-}
+-
+-void SubMember::AddAlpha(C3DAnimationStateAlpha* alpha)
+-{
+-    this->addCount++;
+-    this->lastAlpha = alpha;
+-}
++static const CCharString* g_source = 0;
++static int g_default_at = 0, g_copy_at = 0;
++CCharString::CCharString() { Word = 0x11; g_default_at = ++g_seq; }
++CCharString::CCharString(const CCharString& other) { Word = other.Word; g_source = &other; g_copy_at = ++g_seq; }
++CCharString::~CCharString() { }
+ 
+ int main()
+ {
+-    C3DAnimationBlendState bs;
+-    bs.m_head = 0;
+-    bs.m_sub.addCount = 0;
+-    bs.m_sub.lastAlpha = 0;
+-    bs.resetCount = 0;
+-
+-    C3DAnimationStateAlpha* alpha = (C3DAnimationStateAlpha*)0xDEAD;
+-    C3DAnimationBlendState* r = bs.AddCombinationBlend(alpha);
+-
+-    bool ok = true;
+-    if (r != &bs) ok = false;                 // returns this
+-    if (bs.resetCount != 1) ok = false;       // HelperReset ran once
+-    if (bs.m_sub.addCount != 1) ok = false;   // AddAlpha ran once
+-    if (bs.m_sub.lastAlpha != alpha) ok = false; // alpha forwarded
+-    if (bs.m_head == 0) ok = false;           // reset effect present
+-
++    CCharString text;
++    text.Word = 0xDEAD;
++    g_seq = 0; g_default_at = 0;
++    CBankCreatorException e(text);
++    bool ok = g_seq == 2 && g_default_at == 1 && g_copy_at == 2 && g_source == &text
++        && e.EntrySymbol.Word == 0x11 && e.ErrorText.Word == 0xDEAD;
+     printf(ok ? "COMBBLEND_OK\n" : "COMBBLEND_FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330_test.cpp b/rebuild/tests/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330_test.cpp
+index 39e5141f4b..2e7854dbc4 100644
+--- a/rebuild/tests/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330_test.cpp
++++ b/rebuild/tests/00/a2/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a2a330_test.cpp
+@@ -1,41 +1,29 @@
+-#include <cstdio>
+-
+-class CCharString { public:
+-    char* p;
+-    void CopyFrom(const CCharString* other);
+-};
+-struct PairKV { CCharString first; float second; };
+-
+-static int g_copyctor_calls = 0;
+-
+-void CCharString::CopyFrom(const CCharString* other)
+-{
+-    this->p = other->p;   // shallow copy is enough for the behaviour probe
+-    g_copyctor_calls++;
++// Behaviour test for 0x00A2A330 std::_Construct of CMeshDataBank::CLipSyncEntry: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
++#include <stdio.h>
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class CMeshDataBank { public: class CLipSyncEntry { public: CCharString first; unsigned long second; }; };
++namespace std {
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-void __fastcall _Cons_val(PairKV* dest, PairKV* src);
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
+ 
++typedef CMeshDataBank::CLipSyncEntry TElement;
++static long g_from[32], g_to[32];
+ int main()
+ {
+-    char buf[] = "hello";
+-    PairKV src;
+-    src.first.p = buf;
+-    src.second = 3.5f;
+-
+-    PairKV dest;
+-    dest.first.p = 0;
+-    dest.second = 0.0f;
+-
+-    _Cons_val(&dest, &src);
+-
+-    bool ok = (dest.first.p == buf) && (dest.second == 3.5f) && (g_copyctor_calls == 1);
+-
+-    // null dest: must be a no-op, no copyctor call
+-    _Cons_val(0, &src);
+-    ok = ok && (g_copyctor_calls == 1);
+-
+-    if (ok) printf("CONS_VAL_OK\n");
+-    else    printf("CONS_VAL_FAIL c=%d p=%p s=%f\n", g_copyctor_calls, (void*)dest.first.p, dest.second);
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = 77;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 77;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00a2a330\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0_test.cpp b/rebuild/tests/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0_test.cpp
+index 9f94d70bdc..5b1d18f5f2 100644
+--- a/rebuild/tests/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0_test.cpp
++++ b/rebuild/tests/00/a5/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_00a537d0_test.cpp
+@@ -1,43 +1,29 @@
+-#include <cstdio>
+-
+-static int g_ctor_calls = 0;
+-
+-class CWideString { public:
+-	// Local stand-in for the external CWideString copy-ctor (0x0099ec30).
+-	// Out-of-line so it emits a real symbol s.obj can link against.
+-	void CopyCtor(CWideString* src);
+-	unsigned short* m_buf;
+-};
+-
+-void CWideString::CopyCtor(CWideString* src) { this->m_buf = src->m_buf; ++g_ctor_calls; }
+-
+-struct PairKF {
+-	CWideString key;
+-	float val;
+-};
+-
+-void __fastcall Cons_val(PairKF* dest, PairKF* src);
+-
++// Behaviour test for 0x00A537D0 std::_Construct of std::pair<const CCharString, float>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
++#include <stdio.h>
++#include <string.h>
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
++}
++
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++
++typedef std::pair<const CCharString, float> TElement;
++static long g_from[32], g_to[32];
+ int main()
+ {
+-	unsigned short buf[] = { 'h', 'e', 'r', 'o', 0 };
+-	PairKF src;
+-	src.key.m_buf = buf;
+-	src.val = 3.5f;
+-
+-	PairKF dest;
+-	dest.key.m_buf = 0;
+-	dest.val = 0.0f;
+-
+-	Cons_val(&dest, &src);
+-
+-	bool ok = (dest.key.m_buf == buf) && (dest.val == 3.5f) && (g_ctor_calls == 1);
+-
+-	// null dest must be a no-op (no ctor call, no crash)
+-	g_ctor_calls = 0;
+-	Cons_val(0, &src);
+-	ok = ok && (g_ctor_calls == 0);
+-
+-	printf(ok ? "CONS_VAL_OK\n" : "CONS_VAL_FAIL\n");
+-	return ok ? 0 : 1;
+-}
+\ No newline at end of file
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    e->second = 3.5f;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && d->second == 3.5f;
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00a537d0\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60_test.cpp b/rebuild/tests/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60_test.cpp
+index 283db6f261..0fd0e535b3 100644
+--- a/rebuild/tests/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60_test.cpp
++++ b/rebuild/tests/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60_test.cpp
+@@ -1,45 +1,31 @@
+-// Behaviour model for _Cons_val range-construct
++// Behaviour test for 0x00A6ED60 std::_Construct of std::pair<CCharString, C3DDummyObject>: links the row object. One element is copied
++// (the string through its copy constructor, once), and a null place is left alone.
+ #include <stdio.h>
+ #include <string.h>
+-
+-struct WStr { wchar_t* p; };
+-struct Entry { int raw[13]; };
+-struct Pair { WStr first; Entry second; };
+-
+-static int g_ctor_calls = 0;
+-
+-// model the copy ctor as an out-of-line call
+-static void wstr_copy(WStr* dst, const WStr* src) {
+-    dst->p = src->p;   // shallow, but counts
+-    g_ctor_calls++;
++class CCharString { public: void* P; CCharString() : P(0) { } CCharString(const CCharString& other); ~CCharString() { } };
++class C3DDummyObject { public: long Words[13]; };
++namespace std {
++template <class A, class B> struct pair { A first; B second; };
++template <class T, class U> void __fastcall _Construct(T* p, const U& value);   // defined by the row
+ }
+ 
+-static void cons_val(Pair* dest, Pair* src) {
+-    if (dest) {
+-        wstr_copy(&dest->first, &src->first);
+-        dest->second = src->second;   // 13 dwords raw copy
+-    }
++static int g_copies = 0;
++static const void* g_place = 0;
++CCharString::CCharString(const CCharString& other) : P(other.P) { ++g_copies; g_place = this; }
++static bool Words(const long* w) { for (int i = 0; i < 13; ++i) if (w[i] != i * 7 + 1) return false; return true; }
++
++typedef std::pair<CCharString, C3DDummyObject> TElement;
++static long g_from[32], g_to[32];
++int main()
++{
++    TElement* e = reinterpret_cast<TElement*>(g_from);
++    TElement* d = reinterpret_cast<TElement*>(g_to);
++    g_from[0] = 0x1234;                                    // the string's one pointer
++    for (int i = 0; i < 13; ++i) e->second.Words[i] = i * 7 + 1;
++    std::_Construct(d, *e);
++    bool ok = g_copies == 1 && g_place == d && g_to[0] == 0x1234 && Words(d->second.Words);
++    std::_Construct((TElement*)0, *e);
++    ok = ok && g_copies == 1;
++    printf(ok ? "CONS_VAL_OK\n" : "FAIL_00a6ed60\n");
++    return ok ? 0 : 1;
+ }
+-
+-int main() {
+-    Pair src;
+-    src.first.p = (wchar_t*)0xDEADBEEF;
+-    for (int i = 0; i < 13; i++) src.second.raw[i] = i * 7 + 1;
+-
+-    Pair dst;
+-    memset(&dst, 0, sizeof(dst));
+-    cons_val(&dst, &src);
+-
+-    int ok = 1;
+-    if (dst.first.p != src.first.p) ok = 0;
+-    if (g_ctor_calls != 1) ok = 0;
+-    for (int i = 0; i < 13; i++) if (dst.second.raw[i] != src.second.raw[i]) ok = 0;
+-
+-    // null dest = no-op, no crash
+-    cons_val(0, &src);
+-    if (g_ctor_calls != 1) ok = 0;
+-
+-    if (ok) printf("CONS_VAL_OK\n");
+-    else printf("CONS_VAL_FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file

@@ -1,0 +1,2 @@
+address	from	to	rule
+009fc5c0	NODUPLICATES	ANY	inline destructor of the class, inline in Fable.exe in 0x009FC690 and 0x009FC700; MAY list, coordinator 2026-12-23

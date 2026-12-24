@@ -1,0 +1,9 @@
+home	row	symbol	reason
+00429b02	0121dfe0	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	other registers; 34 bytes for 32. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+00429fe3	0121dfe0	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z	compiled for speed: the value address is computed before the test; 28 bytes for 26. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+0042ab33	0121dfe0	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z	the copy (53 bytes) has _M_create_node expanded, the home (37 bytes) calls it. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+0042b687	0121dfe0	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	the copy (45 bytes) has insert expanded, the home (26 bytes) calls it. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+00429b02	01229250	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z	other registers; 34 bytes for 32. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+00429fe3	01229250	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z	compiled for speed: the value address is computed before the test; 28 bytes for 26. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+0042ab33	01229250	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z	the copy (53 bytes) has _M_create_node expanded, the home (37 bytes) calls it. The unit 0x00682810 has the same copy at HEAD. Cures tried: README
+0042b687	01229250	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	the copy (45 bytes) has insert expanded, the home (26 bytes) calls it. The unit 0x00682810 has the same copy at HEAD. Cures tried: README

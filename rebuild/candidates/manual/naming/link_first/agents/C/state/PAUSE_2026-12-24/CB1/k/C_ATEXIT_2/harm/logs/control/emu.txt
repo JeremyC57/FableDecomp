@@ -1,0 +1,19 @@
+## object of 0x0121DFE0 (unit 0x00682810)
+00429b02  34/32  same  60 runs  blocks home 1/1 copy 1/1    ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@
+   mistakes found 6 of 6
+00429fe3  28/26  same  60 runs  blocks home 3/3 copy 3/3    ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+   mistakes found 5 of 5
+0042ab33  53/37  same  60 runs  blocks home 1/1 copy 3/3    ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@
+   mistakes found 10 of 10
+0042b687  45/26  same  60 runs  blocks home 1/1 copy 3/3    ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+   mistakes found 8 of 8
+
+## object of 0x01229250 (unit 0x00682810)
+00429b02  34/32  same  60 runs  blocks home 1/1 copy 1/1    ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@
+   mistakes found 6 of 6
+00429fe3  28/26  same  60 runs  blocks home 3/3 copy 3/3    ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+   mistakes found 5 of 5
+0042ab33  53/37  same  60 runs  blocks home 1/1 copy 3/3    ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@
+   mistakes found 10 of 10
+0042b687  45/26  same  60 runs  blocks home 1/1 copy 3/3    ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+   mistakes found 8 of 8

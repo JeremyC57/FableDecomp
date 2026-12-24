@@ -1,0 +1,16 @@
+00a787d0	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z
+00c46c40	?IsEqual@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z	?IsEqual@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z
+00c46c60	?IsLess@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z	?IsLess@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z
+00c46c80	?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBVCUnprovenKey_00c46c40@@PAVCUnprovenItem_00c46c40@@@Z	?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z
+00c46ca0	?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBVCUnprovenKey_00c46c40@@PAVCUnprovenItem_00c46c40@@@Z	?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z
+00c5c130	?MillibelsToAmplitude_00c5c130@@YAMJ@Z	?sal_levelToGain@@YAMH@Z
+00c449a0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00bd91c0	??0_Rb_tree_T_node0x20_00bd91c0@std@@QAE@XZ	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+00bd9200	??1CRetailTree_erase00bd8a10@@QAE@XZ	??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+00b88ed0	?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+0090f110	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ
+006d41f0	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
+00a3f470	?Destroy@Pair@@QAEXXZ	?Destroy@Pair@@QAEXXZ
+00b5a0d0	??1CEngineScreenEffectColourFilter@@UAE@XZ	??1CEngineScreenEffectColourFilter@@UAE@XZ
+00b6b700	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z
+00b6bab0	?UninitCopy_CVertexShader_00b6bab0@@YIPAVCVertexShader@@PBV1@0PAV1@ABU__false_type@@@Z	??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z

@@ -1,0 +1,6 @@
+C_STRINGS_2 rebuild/include/engine/CFontBank.h
+C_STRINGS_2 rebuild/include/engine/CGameCameraManager.h
+C_STRINGS_2 rebuild/include/fable_string.h
+C_STRINGS_3 rebuild/include/engine/CAtmosCopyInfo.h
+C_STRINGS_4 rebuild/include/engine/CBankCreatorException.h
+C_SHADERNAMES_1 rebuild/include/engine/CVertexShaderConstantLayoutEmpty.h

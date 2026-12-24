@@ -1,0 +1,172 @@
+00a7a760
+    leaf # leaf ??0CNavQuadTree@@QAE@XZ  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 30 leafref n reach y ??_GCNavQuadTree@@UAEPAXI@Z
+00a84ff0
+    leaf # leaf ?Sort@CVectorMap_T_00a84ff0@@QAEXXZ  source_a=yes  
+00a85e20
+    leaf # leaf ??_GCNavQuadTree@@UAEPAXI@Z  source_a=yes  
+00a97830
+    leaf # leaf ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z  source_a=yes  
+      GAINED NEQ 005149f0 size 289 leafref n reach n ?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z
+      GAINED NEQ 00a71550 size 225 leafref n reach n ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z
+      GAINED NEQ 00a96f00 size 292 leafref n reach n ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z
+      GAINED NEQ 00a97be0 size 255 leafref n reach n ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std
+00a97850
+    leaf # leaf ??1CTriangleList@N3DPrimitive@@UAE@XZ  source_a=yes  
+00aa4150
+    leaf # leaf ??_GC3DAnimationManager@@UAEPAXI@Z  source_a=yes  
+00aa7370
+    leaf # leaf ??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z  source_a=yes  
+00aa8460
+    leaf # leaf ?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z  source_a=yes  
+00aac7d0
+    leaf # leaf ??_GCActiveSoundInfo@@UAEPAXI@Z  source_a=yes  
+00aac7f0
+    leaf # leaf ??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z  source_a=yes  
+00ac61f0
+    leaf # leaf ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z  source_a=yes  
+00ad88c0
+    leaf # leaf ??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z  source_a=yes  
+00adf2a0
+    leaf # leaf ?AllocateArrays@CParticleSimulation@@AAE_NAAVCMovableResourceMemoryPool@@@Z  source_a=yes  
+00ae1030
+    leaf # leaf ?SetParticles@CParticleSimulation@@QAEXABV?$CArray@VC3DVector@@@@ABV?$CArray@M@@AAVCMovableResourceMemoryPool@@@Z  source_a=yes  
+      SAME_AT_HEAD NEQ 00987670 size 16 leafref n reach n ??0C4DVector@@QAE@XZ
+00af21e0
+    leaf # leaf ??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+00af2360
+    leaf # leaf ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+      GAINED NEQ 00af2620 size 18 leafref n reach n ??0CPSCBase@NParticleEngine@@QAE@XZ
+      GAINED NEQ 00b21530 size 41 leafref n reach n ??0CPSCSplineBase@NParticleEngine@@QAE@XZ
+00af5380
+    leaf # leaf ?AllocateDecal@CParticleSystem@NParticleEngine@@QAEPAVCDecal@2@XZ  source_a=yes  
+00af7a90
+    leaf # leaf ??0CParticle@NParticleEngine@@QAE@XZ  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCParticle@NParticleEngine@@UAEPAXI@Z
+00af7b40
+    leaf # leaf ??_GCParticle@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+00af86c0
+    leaf # leaf ??2CParticle@NParticleEngine@@SIPAXI@Z  source_a=yes  
+00af8b00
+    leaf # leaf ??2CDecal@NParticleEngine@@SIPAXI@Z  source_a=yes  
+00b0c910
+    leaf # leaf ?PreparePrimitives@CPSCUpdateNormal@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z  source_a=yes  
+00b29760
+    leaf # leaf ??_GCEngineLayerRenderer@@UAEPAXI@Z  source_a=yes  
+      GAINED NEQ 00430096 size 113 leafref n reach n ??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z
+      GAINED NEQ 00451354 size 113 leafref n reach n ??$GetDef@VCEnvironmentDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEnvironmentDef@@@@@Z
+00b2ee00
+    leaf # leaf ??_GCCompositeSurfaceCache@@UAEPAXI@Z  source_a=yes  
+00b37410
+    leaf # leaf ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z  source_a=yes  
+      GAINED NEQ 00b36ce0 size 458 leafref n reach n ??0CEnginePrimitiveRendererSharedData@@QAE@XZ
+00b3ab80
+    leaf # leaf ??_GCEngineInternalAttachedPrimitiveInfo@@UAEPAXI@Z  source_a=yes  
+00b48be0
+    leaf # leaf ??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z  source_a=yes  
+      SAME_AT_HEAD NOHOME_NEQ 00b496b0 size 30 leafref n reach y ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+00b49660
+    leaf # leaf ?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z  source_a=yes  
+00b4a480
+    leaf # leaf ??_ECEngineLightingManager@@WM@AEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 30 leafref n reach y ??_GCEngineLightingManager@@UAEPAXI@Z
+00b4a4a0
+    leaf # leaf ??_GCEngineLightingManager@@UAEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 8 leafref n reach y ??_ECEngineLightingManager@@WM@AEPAXI@Z
+00b6cab0
+    leaf # leaf ??_GCEngineLandscapeRenderer@@UAEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 42 leafref n reach y ??_GCIndexBuffer@@UAEPAXI@Z
+00b6e260
+    leaf # leaf ?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z  source_a=yes  
+00b7ee60
+    leaf # leaf ??_GCEngineWaterRenderer@@UAEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 42 leafref n reach y ??_GCIndexBuffer@@UAEPAXI@Z
+      GAINED NOADDR - size 43 leafref n reach y ??_GCVertexBufferWin32@@UAEPAXI@Z
+00b83fa0
+    leaf # leaf ??_GCEngineSimulationManager@@UAEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 8 leafref n reach y ??_ECEngineSimulationManager@@W3AEPAXI@Z
+00b8b600
+    leaf # leaf ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z  source_a=yes  
+00b8d0b0
+    leaf # leaf ?GetResult@CEngineOcclusionManager@@QAEKK_N@Z  source_a=yes  
+00b8d6c0
+    leaf # leaf ?AllocateOccluderHandleWithRetrivalID@CEngineOcclusionManager@@QAEKK@Z  source_a=yes  
+00b98bc0
+    leaf # leaf ??0CEngineSubPrimitiveRepeatedStaticMesh@@QAE@PAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+00b9c150
+    leaf # leaf ??_GCEngineSubPrimitiveMeshBase@@UAEPAXI@Z  source_a=yes  
+00b9c170
+    leaf # leaf ??_GCEngineSubPrimitiveRepeatedStaticMesh@@UAEPAXI@Z  source_a=yes  
+00b9cb10
+    leaf # leaf ??0CEngineSubPrimitiveStaticMesh@@QAE@PAVCEngineInternalPrimitiveStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+00ba6dc0
+    leaf # leaf ?DrawImmediately@CEnginePrimitiveManagerStaticMeshesBase@@AAEXAAVCEngineInternalPrimitiveStaticMesh@@W4ERenderMode@@W4ERenderPassType@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z
+00ba7be0
+    leaf # leaf ??_GCEngineSubPrimitiveStaticMesh@@UAEPAXI@Z  source_a=yes  
+00baa380
+    leaf # leaf ??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z  source_a=yes  
+00bacba0
+    leaf # leaf ?CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace@@YI_NPAVCEngineInternalPrimitiveOcclusionGroup@@HAAVC3DBoundingBox@@@Z  source_a=yes  
+00bace50
+    leaf # leaf ??0CEngineSubPrimitive2DSprite@@QAE@PAVCEngineInternalPrimitive2DSprite@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z
+00bb1760
+    leaf # leaf ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z  source_a=yes  
+00bb1780
+    leaf # leaf ??0CEngineSubPrimitive2DClockSprite@@QAE@PAVCEngineInternalPrimitive2DClockSprite@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z
+00bb17b0
+    leaf # leaf ??_GCEngineSubPrimitive2DClockSprite@@UAEPAXI@Z  source_a=yes  
+00bb6710
+    leaf # leaf ??_GCEngineClothRenderer@@UAEPAXI@Z  source_a=yes  
+00bb6950
+    leaf # leaf ??0CEngineSubPrimitiveWeatherMask@@QAE@PAVCEngineInternalPrimitiveWeatherMask@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z
+00bb6c20
+    leaf # leaf ??_GCEngineSubPrimitiveWeatherMask@@UAEPAXI@Z  source_a=yes  
+00bba260
+    leaf # leaf ??0CEngineSubPrimitiveDecal@@QAE@PAVCEngineInternalPrimitiveDecal@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z
+00bbbb60
+    leaf # leaf ??_GCEngineSubPrimitiveDecal@@UAEPAXI@Z  source_a=yes  
+00bcbe80
+    leaf # leaf ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z  source_a=yes  
+00bcbea0
+    leaf # leaf ??1CEnginePrimitiveManagerSpriteTrails@@UAE@XZ  source_a=yes  
+00bcc400
+    leaf # leaf ??0CEngineSubPrimitiveWeaponTrail@@QAE@PAVCEngineInternalPrimitiveWeaponTrail@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z
+00bcc4f0
+    leaf # leaf ??_GCEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z  source_a=yes  
+00bcd7a0
+    leaf # leaf ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z  source_a=yes  
+00bcd7c0
+    leaf # leaf ??1CEnginePrimitiveManagerWeaponTrails@@UAE@XZ  source_a=yes  
+00bce740
+    leaf # leaf ??0CEngineSubPrimitiveAnimatedMesh@@QAE@PAVCEngineInternalPrimitiveAnimatedMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z
+00bd7cb0
+    leaf # leaf ??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z  source_a=yes  
+00bdaec0
+    leaf # leaf ??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 30 leafref n reach y ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
+00bdaf60
+    leaf # leaf ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z  source_a=yes  
+      GAINED NOADDR - size 8 leafref n reach y ??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z
+00bdbf20
+    leaf # leaf ??_GCEngineVSConstantLayoutBasic@@UAEPAXI@Z  source_a=yes  
+00be1b50
+    leaf # leaf ??0CEngineSubPrimitive2DViewport@@QAE@PAVCEngineInternalPrimitive2DViewport@@@Z  source_a=yes  
+      SAME_AT_HEAD NOADDR - size 28 leafref n reach y ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z
+00be2520
+    leaf # leaf ??_GCEngineSubPrimitive2DViewport@@UAEPAXI@Z  source_a=yes  
+00be79d0
+    leaf # leaf ?RenderWithOcclusion@CLandscapeBackgroundPatch@@AAEXAAJAA_N@Z  source_a=yes  
+00bf3490
+    leaf # leaf ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z  source_a=yes  
+      GAINED NEQ 009e27e0 size 55 leafref n reach n ??0CVertexBufferBase@@QAE@XZ
+00bfc860
+    leaf # leaf ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z  source_a=yes  

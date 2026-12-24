@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCVertexBufferWin32@@UAEPAXI@Z	addr:009e2890	C_ENGNAMES_1	the landed row 0x009E2890 has this name as its Leaf, slot 0 of the class table of CVertexBufferWin32 (RTTI); no table line gives the name its address

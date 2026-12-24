@@ -1,0 +1,662 @@
+=== 00403510
+struct MemberA { char pad[4]; };   
+struct MemberB { char pad[4]; };   
+extern "C" void __fastcall dtorB(MemberB* p);   
+struct Host {
+    char     pad0[0x0c];   
+    MemberA  m_0c;         
+    char     pad1[0x2c - 0x10];
+    MemberB  m_2c;         
+    MemberB  m_30;         
+    char     pad2[0x94 - 0x34];
+    MemberA  m_94;         
+    char     pad3[0xb8 - 0x98];
+    MemberA  m_b8;         
+    MemberA  m_bc;         
+};
+class CWideString { public: ~CWideString(); };
+void __fastcall Dest_val(Host* self)
+{
+    reinterpret_cast<CWideString*>(&self->m_bc)->CWideString::~CWideString();
+    reinterpret_cast<CWideString*>(&self->m_b8)->CWideString::~CWideString();
+    reinterpret_cast<CWideString*>(&self->m_94)->CWideString::~CWideString();
+    dtorB(&self->m_30);
+    dtorB(&self->m_2c);
+    reinterpret_cast<CWideString*>(&self->m_0c)->CWideString::~CWideString();
+}
+=== 00414ef0
+struct Ring { int dummy; };
+extern void __fastcall Ring_dtor(Ring* r);
+extern "C" void __cdecl free(void* block);   
+struct RingVec { Ring* first; Ring* last; };
+void __fastcall CCombatWheel_ResetRings(RingVec* self)
+{
+    Ring* p = self->first;
+    Ring* e = self->last;
+    while (p != e) {
+        Ring_dtor(p);
+        p++;
+    }
+    if (self->first)
+        free(self->first);
+}
+=== 0042feac
+#pragma optimize("s",on)
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0042feac(unsigned flags); };
+void operator delete(void*);
+void* T::ScalarDeletingDestructor_0042feac(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) operator delete(this);
+    return this;
+}
+=== 00438570
+class CPlayerGuiDef;
+struct InitGuard
+{
+    void *slot;
+    InitGuard(int *p, int n);
+    ~InitGuard();
+};
+struct Builder
+{
+    Builder *Build();
+};
+extern CPlayerGuiDef *g_playerGuiDef;
+extern Builder *__stdcall AcquireBuilder(InitGuard *out, CPlayerGuiDef **slot);
+class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+{
+    if (g_playerGuiDef == 0)
+    {
+        InitGuard g((int*)"PLAYER_GUI_PC", -1);
+        Builder *b = AcquireBuilder(&g, &g_playerGuiDef);
+        b->Build();
+    }
+    return *g_playerGuiDef;
+}
+=== 0043e3b0
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0043e3b0(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_0043e3b0(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00455c1d
+#pragma optimize("s",on)
+struct CSubObj { ~CSubObj(); };
+class CEnvironmentDef { public:
+    char pad[0x3c];
+    CSubObj sub;
+    ~CEnvironmentDef();
+    void * scalar_deleting_destructor(unsigned int flags);
+};
+void * CEnvironmentDef::scalar_deleting_destructor(unsigned int flags)
+{
+    this->sub.~CSubObj();
+    this->~CEnvironmentDef();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}
+=== 0045ce22
+class CResource {
+public:
+    virtual ~CResource();   
+};
+struct MemberA48 {
+    void dtorA48();
+};
+struct MemberB28 {
+    void dtorB28();
+};
+struct Base9fc550 {
+    void* vtbl;
+    void dtorBase();
+};
+struct CAIStateGroup_HoverHornetQueen {
+    void* vtbl;      
+    char pad04[0x28 - 0x04];
+    MemberB28 mB;    
+    char pad2C[0x48 - 0x28 - sizeof(MemberB28)];
+    MemberA48 mA;    
+};
+extern "C" void __fastcall MemberA48_dtor(MemberA48* self);   
+extern "C" void __fastcall MemberB28_dtor(MemberB28* self);   
+extern int HHQ_vtbl;  
+void __fastcall CAIStateGroup_HoverHornetQueen_dtor(CAIStateGroup_HoverHornetQueen* self)
+{
+    MemberA48_dtor(&self->mA);
+    MemberB28_dtor(&self->mB);
+    self->vtbl = &HHQ_vtbl;
+    ((CResource*)(reinterpret_cast<Base9fc550*>(self)))->CResource::~CResource();
+}
+=== 004af240
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    Part first;
+    char pad[0x3];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 004b65c0
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    Part first;
+    char pad[0x3];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 004b8110
+class CWideString { public:   
+    void* p;
+    ~CWideString();
+};
+struct StrRefB {   
+    void* p;
+    ~StrRefB();
+};
+struct SymPair_Dest_val {
+    char     pad0[0x0c]; 
+    StrRefB  m0c;        
+    CWideString  m10;        
+    CWideString  m14;        
+    ~SymPair_Dest_val();
+};
+SymPair_Dest_val::~SymPair_Dest_val() {}
+=== 004b83b0
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    Part first;
+    char pad[0x3];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 004fad50
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    char lead[0x8];
+    Part first;
+    char pad[0x3];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 00511d40
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00511d40(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00511d40(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00525df0
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    char lead[0xc];
+    Part first;
+    char pad[0x7];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 00566530
+class CWideString { public:            
+    unsigned short* m_pData;
+    ~CWideString();
+};
+struct CSymOther {              
+    int a;
+    ~CSymOther();
+};
+struct SymPair {
+    CWideString first;          
+    int         _pad;           
+    CWideString sec_name;       
+    CSymOther   sec_x;          
+};
+void __fastcall _Dest_val_CSymbolInfo___SymPair(SymPair* p)
+{
+    p->sec_x.~CSymOther();      
+    p->sec_name.~CWideString(); 
+    p->first.~CWideString();    
+}
+=== 0056c820
+class CWideString { public:
+    void* p;
+    ~CWideString();            
+};
+struct StrA {
+    void* p;
+    ~StrA();            
+};
+struct SymPair {
+    char   _pad[0x10];  
+    StrA   first;       
+    CWideString   subA;        
+    CWideString   subB;        
+    ~SymPair();
+};
+SymPair::~SymPair()
+{
+}
+=== 00578cb2
+#pragma optimize("s",on)
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00578cb2(unsigned flags); };
+void operator delete(void*);
+void* T::ScalarDeletingDestructor_00578cb2(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) operator delete(this);
+    return this;
+}
+=== 0057f1c7
+#pragma optimize("s",on)
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0057f1c7(unsigned flags); };
+void operator delete(void*);
+void* T::ScalarDeletingDestructor_0057f1c7(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) operator delete(this);
+    return this;
+}
+=== 005e0de0
+#include "fable_compiler.h"
+struct CInstanceCountedBase {
+    virtual ~CInstanceCountedBase();                
+};
+struct CCountedData {
+    virtual void v00();
+    virtual void Destroy();                         
+    long m_refCount;                                
+};
+template <class T> class CIVCountedPointer { public:
+    T* m_p;
+    FABLE_FORCEINLINE ~CIVCountedPointer()
+    {
+        T* p = m_p;
+        if (p) {
+            if (--p->m_refCount == 0)
+                p->Destroy();
+            m_p = 0;
+        }
+    }
+};
+struct CCountedDataOwner005e0de0 {
+    CInstanceCountedBase            m_base;         
+    CIVCountedPointer<CCountedData> m_data;         
+    FABLE_FORCEINLINE ~CCountedDataOwner005e0de0() {}
+};
+void DeleteCCountedDataOwner005e0de0(CCountedDataOwner005e0de0* p)
+{
+    delete p;
+}
+=== 006c3130
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006c3130(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_006c3130(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 006e4a80
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006e4a80(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_006e4a80(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 006ef050
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006ef050(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_006ef050(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 006f8fc0
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    Part first;
+    char pad[0x3];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 0071ea90
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0071ea90(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_0071ea90(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00727a10
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00727a10(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00727a10(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00754b90
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    char lead[0x4];
+    Part first;
+    char pad[0x7];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 00755830
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00755830(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00755830(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 007699e0
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    Part first;
+    char pad[0x3];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 007ab8e0
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_007ab8e0(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_007ab8e0(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 008fe880
+#include "rebuild_abi.h"
+class CAIStateGroupBase {
+public:
+    virtual ~CAIStateGroupBase();   
+};
+struct FableDestMember_008fe880;
+struct FableDestHost_008fe880;
+extern "C" void FABLE_FASTCALL FableMemberDtor_008fe880(FableDestMember_008fe880* m);
+extern "C" void FABLE_FASTCALL FableDestVal_008fe880(FableDestHost_008fe880* self)
+{
+    FableMemberDtor_008fe880((FableDestMember_008fe880*)((char*)self + 0x24));
+    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+}
+=== 00927be0
+#include "engine/CBaseClass.h"                         
+class CBaseObject;
+class CBaseObjectPointer;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+struct SymPair;
+void __fastcall memb0c_dtor(void* self);
+void __fastcall _Dest_val(SymPair* p, void* al)
+{
+    char* base = (char*)p;
+    ((CBaseIntelligentPointer*)(base + 0x14))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+    memb0c_dtor(base + 0xc);
+    ((CBaseClass*)(p))->CBaseClass::~CBaseClass();
+}
+=== 0098cec0
+#include "rebuild_abi.h"
+struct FableDestMember_0098cec0;
+struct FableDestHost_0098cec0;
+extern "C" void FABLE_FASTCALL FableMemberDtor_0098cec0(FableDestMember_0098cec0* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_0098cec0(FableDestHost_0098cec0* self);
+extern "C" void FABLE_FASTCALL FableDestVal_0098cec0(FableDestHost_0098cec0* self)
+{
+    FableMemberDtor_0098cec0((FableDestMember_0098cec0*)((char*)self + 0x4));
+    FableBaseDtor_0098cec0(self);
+}
+=== 009e63f0
+#include "rebuild_abi.h"
+struct FableDestMember_009e63f0;
+struct FableDestHost_009e63f0;
+extern "C" void FABLE_FASTCALL FableMemberDtor_009e63f0(FableDestMember_009e63f0* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_009e63f0(FableDestHost_009e63f0* self);
+extern "C" void FABLE_FASTCALL FableDestVal_009e63f0(FableDestHost_009e63f0* self)
+{
+    FableMemberDtor_009e63f0((FableDestMember_009e63f0*)((char*)self + 0x4));
+    FableBaseDtor_009e63f0(self);
+}
+=== 00a294b0
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00a294b0(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00a294b0(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00a3fd40
+#include "rebuild_abi.h"
+struct FableDestMember_00a3fd40;
+struct FableDestHost_00a3fd40;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00a3fd40(FableDestMember_00a3fd40* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_00a3fd40(FableDestHost_00a3fd40* self);
+extern "C" void FABLE_FASTCALL FableDestVal_00a3fd40(FableDestHost_00a3fd40* self)
+{
+    FableMemberDtor_00a3fd40((FableDestMember_00a3fd40*)((char*)self + 0x4));
+    FableBaseDtor_00a3fd40(self);
+}
+=== 00a52170
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00a52170(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00a52170(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00a6e590
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00a6e590(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00a6e590(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00a9c910
+#include "rebuild_abi.h"
+class CChunkedFileSuperChunk {
+public:
+    virtual ~CChunkedFileSuperChunk();   
+};
+struct FableDestMember_00a9c910;
+struct FableDestHost_00a9c910;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c910(FableDestMember_00a9c910* m);
+extern "C" void FABLE_FASTCALL FableDestVal_00a9c910(FableDestHost_00a9c910* self)
+{
+    FableMemberDtor_00a9c910((FableDestMember_00a9c910*)((char*)self + 0x6c));
+    ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+}
+=== 00a9c980
+#include "rebuild_abi.h"
+class CChunkedFileSuperChunk {
+public:
+    virtual ~CChunkedFileSuperChunk();   
+};
+struct FableDestMember_00a9c980;
+struct FableDestHost_00a9c980;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c980(FableDestMember_00a9c980* m);
+extern "C" void FABLE_FASTCALL FableDestVal_00a9c980(FableDestHost_00a9c980* self)
+{
+    FableMemberDtor_00a9c980((FableDestMember_00a9c980*)((char*)self + 0x40));
+    ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+}
+=== 00a9c9a0
+#include "rebuild_abi.h"
+class CChunkedFileSuperChunk {
+public:
+    virtual ~CChunkedFileSuperChunk();   
+};
+struct FableDestMember_00a9c9a0;
+struct FableDestHost_00a9c9a0;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c9a0(FableDestMember_00a9c9a0* m);
+extern "C" void FABLE_FASTCALL FableDestVal_00a9c9a0(FableDestHost_00a9c9a0* self)
+{
+    FableMemberDtor_00a9c9a0((FableDestMember_00a9c9a0*)((char*)self + 0x40));
+    ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+}
+=== 00ad0870
+struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00ad0870(unsigned flags); };
+void __cdecl operator delete(void* p);
+void* T::ScalarDeletingDestructor_00ad0870(unsigned flags) {
+    this->Dtor_0099eae0();
+    if (flags & 1) ::operator delete(this);
+    return this;
+}
+=== 00b59760
+#include "rebuild_abi.h"
+struct Loc { int v; };
+class CAIGameCameraBase { public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void GetSub(Loc *out); 
+    void GetControlAngleXY();
+};
+extern "C" void FABLE_FASTCALL FableConsume_b59760(Loc *p);
+void CAIGameCameraBase::GetControlAngleXY()
+{
+    Loc local;
+    GetSub(&local);
+    FableConsume_b59760(&local);
+}
+=== 00cb6000
+#pragma pack(push,1)
+struct Part { void Release(); };
+struct Pair {
+    Part first;
+    char pad[0xb];
+    Part second;
+    void Destroy();
+};
+#pragma pack(pop)
+void Pair::Destroy() {
+    this->second.Release();
+    this->first.Release();
+}
+=== 00cb6400
+#include "rebuild_abi.h"
+struct FableDestMember_00cb6400;
+struct FableDestHost_00cb6400;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00cb6400(FableDestMember_00cb6400* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_00cb6400(FableDestHost_00cb6400* self);
+extern "C" void FABLE_FASTCALL FableDestVal_00cb6400(FableDestHost_00cb6400* self)
+{
+    FableMemberDtor_00cb6400((FableDestMember_00cb6400*)((char*)self + 0xc));
+    FableBaseDtor_00cb6400(self);
+}
+=== 00cd27b4
+#include "rebuild_abi.h"
+class CScriptGameResourceObjectScriptedThingBase {
+public:
+    virtual ~CScriptGameResourceObjectScriptedThingBase();   
+};
+struct FableDestMember_00cd27b4;
+struct FableDestHost_00cd27b4;
+extern "C" void FABLE_FASTCALL FableBaseDtor_00cd27b4(FableDestHost_00cd27b4* self);
+extern "C" void FABLE_FASTCALL FableDestVal_00cd27b4(FableDestHost_00cd27b4* self)
+{
+    ((CScriptGameResourceObjectScriptedThingBase*)((FableDestMember_00cd27b4*)((char*)self + 0x4)))->CScriptGameResourceObjectScriptedThingBase::~CScriptGameResourceObjec
+    FableBaseDtor_00cd27b4(self);
+}
+=== 00cd44e0
+#include "rebuild_abi.h"
+struct FableDestMember_00cd44e0;
+struct FableDestHost_00cd44e0;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00cd44e0(FableDestMember_00cd44e0* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_00cd44e0(FableDestHost_00cd44e0* self);
+extern "C" void FABLE_FASTCALL FableDestVal_00cd44e0(FableDestHost_00cd44e0* self)
+{
+    FableMemberDtor_00cd44e0((FableDestMember_00cd44e0*)((char*)self + 0x4));
+    FableBaseDtor_00cd44e0(self);
+}
+=== 00cd45c0
+#include "rebuild_abi.h"
+struct FableDestMember_00cd45c0;
+struct FableDestHost_00cd45c0;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00cd45c0(FableDestMember_00cd45c0* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_00cd45c0(FableDestHost_00cd45c0* self);
+extern "C" void FABLE_FASTCALL FableDestVal_00cd45c0(FableDestHost_00cd45c0* self)
+{
+    FableMemberDtor_00cd45c0((FableDestMember_00cd45c0*)((char*)self + 0x4));
+    FableBaseDtor_00cd45c0(self);
+}
+=== 00cd4600
+class CCharString { public:
+    char* p;
+};
+void __fastcall CCharStringDtor(CCharString* self);
+struct PairCharStringSymbolInfo {
+    CCharString m0;   
+    CCharString m1;   
+    CCharString m2;   
+};
+struct AllocDestVal_pair_CCharString_CSymbolInfo {
+    void _Dest_val();
+};
+void AllocDestVal_pair_CCharString_CSymbolInfo::_Dest_val()
+{
+    PairCharStringSymbolInfo* self = reinterpret_cast<PairCharStringSymbolInfo*>(this);
+    CCharStringDtor(&self->m2);
+    CCharStringDtor(&self->m1);
+    CCharStringDtor(&self->m0);
+}
+=== 00cd4fd0
+#include "rebuild_abi.h"
+struct FableDestMember_00cd4fd0;
+struct FableDestHost_00cd4fd0;
+extern "C" void FABLE_FASTCALL FableMemberDtor_00cd4fd0(FableDestMember_00cd4fd0* m);
+extern "C" void FABLE_FASTCALL FableBaseDtor_00cd4fd0(FableDestHost_00cd4fd0* self);
+extern "C" void FABLE_FASTCALL FableDestVal_00cd4fd0(FableDestHost_00cd4fd0* self)
+{
+    FableMemberDtor_00cd4fd0((FableDestMember_00cd4fd0*)((char*)self + 0x4));
+    FableBaseDtor_00cd4fd0(self);
+}

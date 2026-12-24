@@ -1,0 +1,193 @@
+diff --git a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+index 584d9e5179..98e2f14035 100644
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00.cpp
+@@ -1,8 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CCompositeSurfaceCache { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CCompositeSurfaceCache::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CCompositeSurfaceCache::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCCompositeSurfaceCache@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EE00.
++// Identity: slot 0 of the class table 0x012A116C in Fable.exe, whose type descriptor names CCompositeSurfaceCache; the name is in Ego_r.pdb,
++//   FableWin.pdb, Ego_d.pdb (`vector deleting destructor'). It calls 0x00B2B910 and 0x00BFE9BC.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the destructor
++//   0x00B2B910 emits it.
++#include "../src/compiled/00/b2/CCompositeSurfaceCache_CCompositeSurfaceCache_00b2b910.cpp"
+diff --git a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10.cpp b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10.cpp
+index e0fcf6e63e..4da4f9a8e2 100644
+--- a/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10.cpp
+@@ -1,4 +1,9 @@
+-#include "candidates/landscape_shader_accessors.h"
++// CEngineLandscapeRenderer::PeekSceneFilterFlags() const: the scene filter flags the landscape is drawn with, always 1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6CA10, slot 10 of the class table 0x012A2B54 (RTTI; engine/CEngineComponent.h has the slot list).
++// Leaf: ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ
++// Name: FableWin.pdb (one PDB name set), public virtual const.
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
++#include "engine/CEngineLandscapeRenderer.h"
+ 
+ unsigned long CEngineLandscapeRenderer::PeekSceneFilterFlags() const
+ {
+diff --git a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0.cpp b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0.cpp
+index 672a6674cf..9be7ce1d67 100644
+--- a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0.cpp
+@@ -1,26 +1,18 @@
+-// CEngineWaterRenderer::SetEffectQuality(const CEffectQualitySettings* quality) -- enable high-end water only when the quality settings ask for it and the hardware supports it; always reports true
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6D6A0, length 48 bytes.
++// CEngineWaterRenderer::SetEffectQuality(const CEngineVideoOptionsDef& def) -- enable high-end water only when the video options ask for water reflection and the hardware supports it; always reports true
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6D6A0, length 48 bytes, slot 13 of the class table 0x012A3364 (RTTI).
++// Leaf: ?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z
++// Name: Ego_r.pdb and FableWin.pdb, public virtual.
+ // Callees: none. Shape: both flags are tested through a byte register (`mov dl,[eax+70h] ; test dl,dl` / `mov al,[ecx+275h] ; test al,al`);
+ // the conjunction is materialised as a full-register 0/1 (`mov eax,1` / `xor eax,eax`: a bool-typed `&&` result stored to the member),
+-// the store of al is tail-duplicated into both paths, and `return true` only needs `mov al,1` on the zero path. The engine header carries the Ego PDB layout
+-// (HighendWaterEnabled +0x2a8 / HighendWaterSupported +0x2a9); retail keeps them at +0x274/+0x275, so the layout is modelled locally.
+-// Layout (supersedes any local-model note above): engine/CEngineWaterRenderer.h now has the retail STLport 4.6 offsets, so the data
+-//   members come from the shared header; the class below keeps only the declarations this body needs.
+-#define CEngineWaterRenderer CEngineWaterRendererDonor
++// the store of al is tail-duplicated into both paths, and `return true` only needs `mov al,1` on the zero path.
++// Fields: EnableWaterReflection +0x70 (engine/CEngineVideoOptionsDef.h), HighendWaterEnabled / HighendWaterSupported +0x274 / +0x275.
++#define FABLE_RETAIL_CENGINEWATERRENDERER
++#define FABLE_RETAIL_CENGINEVIDEOOPTIONSDEF_PASS22_FIELDS
+ #include "engine/CEngineWaterRenderer.h"
+-#undef CEngineWaterRenderer
+-struct CEffectQualitySettings_00b6d6a0 {
+-    unsigned char _pad[0x70];
+-    bool          HighendWater;                    // +0x70
+-};
++#include "engine/CEngineVideoOptionsDef.h"
+ 
+-class CEngineWaterRenderer : public CEngineWaterRendererDonor {
+- public:
+-    bool SetEffectQuality(const CEffectQualitySettings_00b6d6a0* quality);
+-};
+-
+-bool CEngineWaterRenderer::SetEffectQuality(const CEffectQualitySettings_00b6d6a0* quality)
++bool CEngineWaterRenderer::SetEffectQuality(const CEngineVideoOptionsDef& def)
+ {
+-    HighendWaterEnabled = quality->HighendWater && HighendWaterSupported;
++    HighendWaterEnabled = def.EnableWaterReflection && HighendWaterSupported;
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00_test.cpp b/rebuild/tests/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00_test.cpp
+index ba463929c4..a022fa1c94 100644
+--- a/rebuild/tests/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00_test.cpp
++++ b/rebuild/tests/00/b2/CCompositeSurfaceCache_scalardeletingdestructor_00b2ee00_test.cpp
+@@ -1,2 +1,27 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00b2ee00\n"); return 0; }
+\ No newline at end of file
++// Behaviour of CCompositeSurfaceCache's deleting destructor (0x00B2EE00): `delete` through a pointer to the base runs the destructor once and frees the object once;
++// an explicit destructor call (flags 0) runs it and frees nothing. Self-contained model: the row's object is the unit that emits the function.
++#include <cstdio>
++#include <cstdlib>
++static int g_destroyed = 0, g_freed = 0;
++static void* g_block = 0;
++struct Base { virtual ~Base() { } };
++struct Object : Base {
++    int state;
++    Object() : state(1) { }
++    virtual ~Object() { ++g_destroyed; }
++    static void* operator new(size_t size) { return std::malloc(size); }
++    static void operator delete(void* block) { ++g_freed; g_block = block; std::free(block); }
++};
++int main()
++{
++    Object* object = new Object;
++    Base* base = object;
++    delete base;
++    if (g_destroyed != 1 || g_freed != 1 || g_block != object) { std::printf("00b2ee00 FAIL delete\n"); return 1; }
++    Object* kept = new Object;
++    kept->~Object();
++    if (g_destroyed != 2 || g_freed != 1) { std::printf("00b2ee00 FAIL destructor call\n"); return 1; }
++    std::free(kept);
++    std::printf("PASS_00b2ee00\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10_test.cpp b/rebuild/tests/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10_test.cpp
+index 04c870fdc8..252949ba6e 100644
+--- a/rebuild/tests/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10_test.cpp
++++ b/rebuild/tests/00/b6/CEngineLandscapeRenderer_PeekSceneFilterFlags_00b6ca10_test.cpp
+@@ -1,12 +1,15 @@
+ #include <stdio.h>
+ #include <string.h>
+-#include "candidates/landscape_shader_accessors.h"
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
++#include "engine/CEngineLandscapeRenderer.h"
+ 
++// The class has a constructor and a destructor that this test does not link: raw storage, and a call by the qualified name (no class table needed).
+ int main()
+ {
+-    CEngineLandscapeRenderer renderer;
+-    memset(&renderer, 0, sizeof(renderer));
+-    if (renderer.PeekSceneFilterFlags() != 1) return 1;
++    static double storage[sizeof(CEngineLandscapeRenderer) / sizeof(double) + 1];
++    memset(storage, 0, sizeof(storage));
++    const CEngineLandscapeRenderer* renderer = (const CEngineLandscapeRenderer*)storage;
++    if (renderer->CEngineLandscapeRenderer::PeekSceneFilterFlags() != 1) return 1;
+     printf("LANDSCAPE_RENDERER_SCENE_FILTER_FLAGS_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0_test.cpp b/rebuild/tests/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0_test.cpp
+index 58335605a8..af662484c2 100644
+--- a/rebuild/tests/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0_test.cpp
++++ b/rebuild/tests/00/b6/CEngineWaterRenderer_SetEffectQuality_00b6d6a0_test.cpp
+@@ -1,22 +1,28 @@
+-#include <cstdio>
+-#include <cstring>
+-#include <cstdlib>
+-#include <new>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+-#define __stdcall
+-#endif
++#include <stdio.h>
++#include <string.h>
++#define FABLE_RETAIL_CENGINEWATERRENDERER
++#define FABLE_RETAIL_CENGINEVIDEOOPTIONSDEF_PASS22_FIELDS
++#include "engine/CEngineWaterRenderer.h"
++#include "engine/CEngineVideoOptionsDef.h"
++
++// Both classes have constructors that this test does not link: raw storage, and a call by the qualified name (no class table needed).
++static double r_storage[sizeof(CEngineWaterRenderer) / sizeof(double) + 1];
++static double q_storage[sizeof(CEngineVideoOptionsDef) / sizeof(double) + 1];
+ 
+-struct CEffectQualitySettings { unsigned char _pad[0x70]; bool HighendWater; };
+-class CEngineWaterRenderer { public: unsigned char _pad0[0x274]; bool HighendWaterEnabled; bool HighendWaterSupported;
+-    bool SetEffectQuality(const CEffectQualitySettings* quality) { HighendWaterEnabled = quality->HighendWater && HighendWaterSupported; return true; } };
+ int main()
+ {
+-    CEngineWaterRenderer r; CEffectQualitySettings q; bool ok = true;
+-    r.HighendWaterSupported = true; q.HighendWater = true; r.HighendWaterEnabled = false; ok = ok && r.SetEffectQuality(&q) && r.HighendWaterEnabled;
+-    q.HighendWater = false; ok = ok && r.SetEffectQuality(&q) && !r.HighendWaterEnabled;
+-    q.HighendWater = true; r.HighendWaterSupported = false; ok = ok && r.SetEffectQuality(&q) && !r.HighendWaterEnabled;
+-    if (!ok) { std::printf("00b6d6a0_TEST FAIL\n"); return 1; }
+-    std::printf("00b6d6a0_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    CEngineWaterRenderer* r = (CEngineWaterRenderer*)r_storage;
++    CEngineVideoOptionsDef* q = (CEngineVideoOptionsDef*)q_storage;
++    bool ok = true;
++    memset(r_storage, 0, sizeof(r_storage));
++    memset(q_storage, 0, sizeof(q_storage));
++    r->HighendWaterSupported = true; q->EnableWaterReflection = true; r->HighendWaterEnabled = false;
++    ok = ok && r->CEngineWaterRenderer::SetEffectQuality(*q) && r->HighendWaterEnabled;
++    q->EnableWaterReflection = false;
++    ok = ok && r->CEngineWaterRenderer::SetEffectQuality(*q) && !r->HighendWaterEnabled;
++    q->EnableWaterReflection = true; r->HighendWaterSupported = false; r->HighendWaterEnabled = true;
++    ok = ok && r->CEngineWaterRenderer::SetEffectQuality(*q) && !r->HighendWaterEnabled;
++    if (!ok) { printf("00b6d6a0_TEST FAIL\n"); return 1; }
++    printf("00b6d6a0_TEST PASS\n");
++    return 0;
++}

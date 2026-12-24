@@ -1,0 +1,694 @@
+diff --git a/rebuild/include/engine/CAtmosCopyInfo.h b/rebuild/include/engine/CAtmosCopyInfo.h
+new file mode 100644
+index 0000000000..b61f60a563
+--- /dev/null
++++ b/rebuild/include/engine/CAtmosCopyInfo.h
+@@ -0,0 +1,13 @@
++#ifndef FABLE_ENGINE_CATMOSCOPYINFO_H
++#define FABLE_ENGINE_CATMOSCOPYINFO_H
++// CAtmosCopyInfo (Ego_r.pdb, 12 bytes; element of list<CAtmosCopyInfo> CWorld::AtmosBanksWaitingToCopy). The destructor is the compiler's own
++// (type records of Ego_r.pdb and FableWin.pdb).
++#include "fable_string.h"
++class CAtmosCopyInfo {
++public:
++    CWideString DVDFileName;                                 // +0x00
++    CWideString HDFileName;                                  // +0x04
++    long        EntryID;                                     // +0x08
++};
++FABLE_STATIC_ASSERT(sizeof(CAtmosCopyInfo) == 0x0c);
++#endif // FABLE_ENGINE_CATMOSCOPYINFO_H
+diff --git a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp
+index d7ead88059..8f1720a8dd 100644
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp
+@@ -1,16 +1,17 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++// CAtmosCopyInfo::~CAtmosCopyInfo() -- the compiler-generated destructor: destroys the HD file name, then the DVD file name
++// Leaf: ??1CAtmosCopyInfo@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004A8FB0; no vftable store.
++// Name: first of the chain ~T 0x004A8FB0, ??_G 0x004AA690, std::_Destroy 0x004ABC00 of list<CAtmosCopyInfo> CWorld::AtmosBanksWaitingToCopy.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "engine/CAtmosCopyInfo.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CAtmosCopyInfo TDestroyed;
++void EmitDestructor_004a8fb0(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp
+index d7ead88059..aaa5c6ee60 100644
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp
+@@ -1,16 +1,12 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++// std::_Destroy<CAtmosCopyInfo>(CAtmosCopyInfo*) -- destroy a CAtmosCopyInfo in place (STLport stl/_construct.h)
++// Leaf: ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004ABC00; no vftable store.
++// Name: third of the chain ~T 0x004A8FB0, ??_G 0x004AA690, std::_Destroy 0x004ABC00.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CAtmosCopyInfo.h"
++
++template void __fastcall std::_Destroy<CAtmosCopyInfo >(CAtmosCopyInfo*);
+diff --git a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
+index 29dc6e6156..c5e2136b8b 100644
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
+@@ -1,16 +1,27 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// CQuestManager::CQuestCard::~CQuestCard() -- the compiler-generated destructor: destroys the script name, then the definition name
++// Leaf: ??1CQuestCard@CQuestManager@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004AF240; no vftable store.
++// Name: after ~CBoast 0x004AF220; chain ~T 0x004AF240, ??_G 0x004B7600, std::_Destroy 0x004B83B0. By emission order: CPersistInfo (0x004B65C0) has two strings at the same offsets and the same bytes.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_BOASTMADE
++#define FABLE_RETAIL_CQUESTMANAGER_POSTBOAST
++#define FABLE_RETAIL_CQUESTMANAGER_FAILUREBOOKKEEP
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CQuestManager.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CQuestManager::CQuestCard TDestroyed;
++void EmitDestructor_004af240(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp
+index 29dc6e6156..8757643c6f 100644
+--- a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp
++++ b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp
+@@ -1,16 +1,23 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// NQuestManager::CRuntimeQuestPersistence::CPersistInfo::~CPersistInfo() -- the compiler-generated destructor: destroys the persist script, then the quest name
++// Leaf: ??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B65C0; no vftable store.
++// Name: directly before 0x004B65E0, the assignment of a class of exactly two CCharString, and ~pair<CCharString,CPersistInfo> 0x004B6A80. By emission order: CQuestCard (0x004AF240) has two strings at the same offsets and the same bytes.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#include "stlport/fable_containers.h"
++#include "engine/CScriptInfo.h"
++#include "engine/CScriptInfoManager.h"
++#include "engine/CQuestManager.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef NQuestManager::CRuntimeQuestPersistence::CPersistInfo TDestroyed;
++void EmitDestructor_004b65c0(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp
+index 29dc6e6156..a462630b42 100644
+--- a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp
++++ b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp
+@@ -1,16 +1,21 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// std::_Destroy<CQuestManager::CQuestCard>(CQuestManager::CQuestCard*) -- destroy a quest card in place (STLport stl/_construct.h)
++// Leaf: ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B83B0; no vftable store.
++// Name: third of the chain ~T 0x004AF240, ??_G 0x004B7600; 0x004B82F0 beside it is _Construct of the same class.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
++#define FABLE_RETAIL_CQUESTMANAGER_BOASTMADE
++#define FABLE_RETAIL_CQUESTMANAGER_POSTBOAST
++#define FABLE_RETAIL_CQUESTMANAGER_FAILUREBOOKKEEP
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CQuestManager.h"
++
++template void __fastcall std::_Destroy<CQuestManager::CQuestCard >(CQuestManager::CQuestCard*);
+diff --git a/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp b/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
+index 517a70709f..d64aee042a 100644
+--- a/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
++++ b/rebuild/src/compiled/00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
+@@ -1,16 +1,16 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// (this+0x8 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    char lead[0x8];
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// CThingAICreatureInit::~CThingAICreatureInit() -- the compiler-generated destructor: destroys the overriding brain name, then the script name
++// Leaf: ??1CThingAICreatureInit@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004FAD50; no vftable store.
++// Name: directly after the constructor 0x004FACD0; CTCCreatureGenerator::CreateCreaturesUndead 0x0074AF50 calls it under this name.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/CThingAICreatureInit.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CThingAICreatureInit TDestroyed;
++void EmitDestructor_004fad50(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp b/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
+index 8f1005c112..eac37c5cdd 100644
+--- a/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
++++ b/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
+@@ -1,16 +1,16 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// (this+0xc and this+0x14). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    char lead[0xc];
+-    Part first;
+-    char pad[0x7];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// CThingTypeInit::~CThingTypeInit() -- the compiler-generated destructor: destroys the definition class type, then the name of the CClassTypeInit base
++// Leaf: ??1CThingTypeInit@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00525DF0; no vftable store.
++// Name: the only class of Ego_r.pdb whose strings stand at exactly +0x0C and +0x14; 0x00525E60 beside it is size() of a vector of 0x18-byte elements.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/CThingTypeInit.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CThingTypeInit TDestroyed;
++void EmitDestructor_00525df0(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
+index c00fd1ecc4..fd4ac394ea 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
+@@ -1,31 +1,15 @@
+-// _Dest_val for std::allocator<std::pair<CCharString, CSymbolMap::CSymbolInfo> >
+-// Leaf: ?_Dest_val_CSymbolInfo___SymPair@@YIXPAUSymPair@@@Z
+-// Plan phase 3 (2026-11-04): the Leaf was `CSymbolInfo>_>`, the tail of this row's old display name std::_Dest_val<..CSymbolMap::CSymbolInfo>_> (renamed 2026-10-24); it named no symbol, so recheck graded the largest function (a 30/48-byte ??_G) and reported DIFFER. It now names the 27-byte stand-in helper the bytes were landed on.
+-// Retail 0x00566530. Destroys a pair<CWideString, CSymbolInfo> in place.
+-//   [esi+0xc] dtor 0x99eae0 ; [esi+8] dtor 0x99b510 (CWideString) ; [esi+0] dtor 0x99b510 (tail)
+-
+-class CWideString { public:            // dtor 0x99b510 ; 4 bytes
+-    unsigned short* m_pData;
+-    ~CWideString();
+-};
+-
+-struct CSymOther {              // dtor 0x99eae0
+-    int a;
+-    ~CSymOther();
+-};
+-
+-// Flattened pair layout: first @+0, pad @+4, second.m_name @+8, second.m_x @+0xc.
+-struct SymPair {
+-    CWideString first;          // +0, dtor 0x99b510
+-    int         _pad;           // +4 (pair 'second' aligns to +8)
+-    CWideString sec_name;       // +8, dtor 0x99b510
+-    CSymOther   sec_x;          // +0xc, dtor 0x99eae0
+-};
+-
+-// ecx = pair pointer. Reverse-order member destruction, as std::pair would emit.
+-void __fastcall _Dest_val_CSymbolInfo___SymPair(SymPair* p)
+-{
+-    p->sec_x.~CSymOther();      // +0xc  -> 0x99eae0
+-    p->sec_name.~CWideString(); // +8    -> 0x99b510
+-    p->first.~CWideString();    // +0    -> 0x99b510 (tail)
+-}
+\ No newline at end of file
++// std::_Destroy<CTCHeroOnlineScoreboard::CClanInfo>(CTCHeroOnlineScoreboard::CClanInfo*) -- destroy a clan record in place (STLport stl/_construct.h)
++// Leaf: ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00566530; no vftable store.
++// Name: destroys a CCharString at +0x0C and CWideStrings at +0x08 and +0x00, the members of CClanInfo; beside _Destroy<CClanMember> 0x00566550.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++
++template void __fastcall std::_Destroy<CTCHeroOnlineScoreboard::CClanInfo >(CTCHeroOnlineScoreboard::CClanInfo*);
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
+index 8c160a0eff..43fa0c6dda 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
+@@ -1,16 +1,20 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x7];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++// CTCHeroOnlineScoreboard::CClanMember::~CClanMember() -- the compiler-generated destructor: destroys the description, then the name
++// Leaf: ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00564890; no vftable store.
++// Name: chain ~T 0x00564890, ??_G 0x005658A0, std::_Destroy 0x00566550 of list<CClanMember> ClanMembers.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#include "engine/CTCHeroOnlineScoreboard.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CTCHeroOnlineScoreboard::CClanMember TDestroyed;
++void EmitDestructor_00564890(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp
+index 8c160a0eff..9aca383c5e 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp
+@@ -1,16 +1,15 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x7];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
+-}
+\ No newline at end of file
++// std::_Destroy<CTCHeroOnlineScoreboard::CClanMember>(CTCHeroOnlineScoreboard::CClanMember*) -- destroy a clan member in place (STLport stl/_construct.h)
++// Leaf: ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00566550; no vftable store.
++// Name: third of the chain ~T 0x00564890, ??_G 0x005658A0; 0x00566530 beside it is _Destroy<CClanInfo>.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
++
++template void __fastcall std::_Destroy<CTCHeroOnlineScoreboard::CClanMember >(CTCHeroOnlineScoreboard::CClanMember*);
+diff --git a/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp b/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp
+index 29dc6e6156..ffacb98c02 100644
+--- a/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp
++++ b/rebuild/src/compiled/00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp
+@@ -1,16 +1,17 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// CSymbolMap::CSymbolInfo::~CSymbolInfo() -- the compiler-generated destructor: destroys the entry name, then the group name
++// Leaf: ??1CSymbolInfo@CSymbolMap@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F8FC0; no vftable store.
++// Name: same unit as ~pair<CCharString,CSymbolInfo> 0x006FB460 and its std::_Destroy 0x006FB8D0.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#include "engine/CSymbolMap.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CSymbolMap::CSymbolInfo TDestroyed;
++void EmitDestructor_006f8fc0(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp b/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
+index 2e4d3d17bf..7938df9fe0 100644
+--- a/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
++++ b/rebuild/src/compiled/00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp
+@@ -1,16 +1,16 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// (this+0x4 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    char lead[0x4];
+-    Part first;
+-    char pad[0x7];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// CEnginePrimitiveAttachmentInfo::~CEnginePrimitiveAttachmentInfo() -- the compiler-generated destructor: destroys the child dummy name, then the parent dummy name
++// Leaf: ??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00754B90; no vftable store.
++// Name: FableWin.pdb 0x025B4920, in tc_look.obj; the row ends the CTCLook unit, and no other destructor of that object file has two strings at +0x04 and +0x0C.
++//   The offsets are those of Ego_r.pdb. The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#include "engine/CEnginePrimitiveAttachmentInfo.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef CEnginePrimitiveAttachmentInfo TDestroyed;
++void EmitDestructor_00754b90(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp b/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp
+index 29dc6e6156..4ffb6b4ef6 100644
+--- a/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp
++++ b/rebuild/src/compiled/00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp
+@@ -1,16 +1,11 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// std::_Destroy<ParticleAndEndPoints>(ParticleAndEndPoints*) -- destroy an element in place (STLport stl/_construct.h)
++// Leaf: ??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007699E0; no vftable store.
++// Name: chain ??_G 0x007692D0, this, _Destroy of the range 0x0076AE90 of vector<ParticleAndEndPoints>.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/ParticleAndEndPoints.h"
++
++template void __fastcall std::_Destroy<ParticleAndEndPoints >(ParticleAndEndPoints*);
+diff --git a/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp b/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp
+index 29f5cff9f1..c7b38f0df0 100644
+--- a/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp
++++ b/rebuild/src/compiled/00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp
+@@ -1,16 +1,17 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0xc). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0xb];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// std::pair<CCharString, CScriptInfo>::~pair() -- the compiler-generated destructor: destroys the script name in the info, then the key
++// Leaf: ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB6000; no vftable store.
++// Name: between the copy constructor 0x00CB5F50 and the constructor 0x00CB6020 of the same pair.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
++// Form: the implicit destructor of the shared class with an emission harness, as the landed 0x00A44610.
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "engine/CScriptInfo.h"
++namespace {
++// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit destructor (the row's leaf) as its COMDAT. Never called.
++typedef std::pair<CCharString, CScriptInfo> TDestroyed;
++void EmitDestructor_00cb6000(TDestroyed* p)
++{
++    p->TDestroyed::~TDestroyed();
++}
++}
+diff --git a/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp b/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp
+index 8951e68359..04a4fa2f1e 100644
+--- a/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp
++++ b/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp
+@@ -1,22 +1,11 @@
+-#include "rebuild_abi.h"
++// std::_Destroy<std::pair<CCharString, CScriptInfo>>(std::pair<CCharString, CScriptInfo>*) -- destroy a pair in place (STLport stl/_construct.h)
++// Leaf: ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB6400; no vftable store.
++// Name: _Destroy of the pair whose destructor is 0x00CB6000 and deleting destructor 0x00CB6200.
++//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
+ #define FABLE_RETAIL_CCHARSTRING
+-#include "fable_string.h"
+-// Leaf: @FableDestVal_00cb6400@4
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/CScriptInfo.h"
+ 
+-// _Dest_val<std::allocator<...>,...> @ 0x00cb6400
+-// Destructor forwarder: destroys the embedded member at +0xc, then
+-// tail-jumps to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0xc]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestHost_00cb6400 {
+-    CCharString m_0;   // +0x0
+-    char pad_4[0x8];
+-    CCharString m_c;   // +0xc
+-};
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_00cb6400(FableDestHost_00cb6400* self)
+-{
+-    self->m_c.~CCharString();
+-    self->m_0.~CCharString();
+-}
++template void __fastcall std::_Destroy<std::pair<CCharString, CScriptInfo> >(std::pair<CCharString, CScriptInfo>*);
+diff --git a/rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp b/rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp
+index 234d52fb37..1c78822b84 100644
+--- a/rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp
++++ b/rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp
+@@ -1,48 +1,29 @@
++// Behaviour test for 0x00566530 std::_Destroy<CTCHeroOnlineScoreboard::CClanInfo>: links the row object and asserts which members the row
++// destroys and in which order: HomePageURL +0x0C (CCharString), Description +0x08, Name +0x00 (CWideString).
+ #include <cstdio>
+-
+-class CWideString { public:
+-    unsigned short* m_pData;
+-    ~CWideString();
+-};
+-struct CSymOther {
+-    int a;
+-    ~CSymOther();
+-};
+-struct SymPair {
+-    CWideString first;
+-    int         _pad;
+-    CWideString sec_name;
+-    CSymOther   sec_x;
++class CCharString { public: void* PStringData; ~CCharString(); };
++class CWideString { public: void* PStringData; ~CWideString(); };
++class CTCHeroOnlineScoreboard { public:
++    class CClanInfo { public: CWideString Name; long ClanID; CWideString Description; CCharString HomePageURL; int NumMembers; };
+ };
++namespace std { template <class T> void __fastcall _Destroy(T* p); }   // defined by the row
+ 
+-void __fastcall _Dest_val_CSymbolInfo___SymPair(SymPair* p);
+-
++static char* g_base = 0;
+ static int g_seq = 0;
+-static int g_order[3];
+-
+-CWideString::~CWideString() {
+-    g_order[g_seq] = 5;   // CWideString marker
+-    g_seq++;
+-}
+-CSymOther::~CSymOther() {
+-    g_order[g_seq] = 9;   // Other marker
+-    g_seq++;
+-}
+-
+-int main() {
+-    SymPair p;
+-    p.first.m_pData = 0;
+-    p.sec_name.m_pData = 0;
+-    p.sec_x.a = 0;
++static int g_order[8];
++CWideString::~CWideString() { if (g_seq < 8) g_order[g_seq++] = 0x500 + (int)((char*)this - g_base); }
++CCharString::~CCharString() { if (g_seq < 8) g_order[g_seq++] = 0x900 + (int)((char*)this - g_base); }
+ 
+-    _Dest_val_CSymbolInfo___SymPair(&p);
+-
+-    // Expected destruction order: sec_x (9), sec_name (5), first (5)
+-    bool ok = (g_seq == 3) && (g_order[0] == 9) && (g_order[1] == 5) && (g_order[2] == 5);
++int main()
++{
++    static char storage[sizeof(CTCHeroOnlineScoreboard::CClanInfo)];
++    g_base = storage;
++    std::_Destroy(reinterpret_cast<CTCHeroOnlineScoreboard::CClanInfo*>(storage));
++    bool ok = g_seq == 3 && g_order[0] == 0x90c && g_order[1] == 0x508 && g_order[2] == 0x500;
+     if (ok) {
+         printf("DESTVAL_PAIR_OK\n");
+         return 0;
+     }
+-    printf("DESTVAL_PAIR_FAIL seq=%d o=%d,%d,%d\n", g_seq, g_order[0], g_order[1], g_order[2]);
++    printf("DESTVAL_PAIR_FAIL seq=%d o=%x,%x,%x\n", g_seq, g_order[0], g_order[1], g_order[2]);
+     return 1;
+-}
+\ No newline at end of file
++}

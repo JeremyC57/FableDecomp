@@ -1,0 +1,18 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099aed0	C_STRINGS	respell	callee	hand_port	??0CWideString@@QAE@XZ	004060e0,0043c3f0,0049378c,0055de90,00592d37,00619f70	
+0099af00	C_STRINGS	respell	callee	hand_port	??BCWideString@@QBEPBGXZ	009a64b0	
+0099b070	C_STRINGS	respell	self	hand_port	?FindCharPos@CWideString@@QBEJG@Z	0099b070	
+0099b2a0	C_STRINGS	respell	self	hand_port	?CWideString_Sizeof@@YIKPAVCWideString@@@Z	0099b2a0	
+0099b510	C_STRINGS	respell	callee	hand_port	??1CWideString@@QAE@XZ	004404b0,004a8fb0,004abc00,004b7630,00564890,00566550,01229ad0,01229f90,01229fa0,0122a5a0,0122a690	
+0099b720	C_STRINGS	respell	callee	hand_port	??0CWideString@@QAE@ABV0@@Z	00714f60	
+0099bff0	C_STRINGS	respell	callee	hand_port	??H@YI?AVCWideString@@PBGABV0@@Z	00406f70	
+0099e500	C_STRINGS	respell	self	hand_port	?CCharString_Sizeof@@YIKPAVCCharString@@@Z	0099e500	
+0099eae0	C_STRINGS	respell	callee	hand_port	??1CCharString@@QAE@XZ	00403510,00414ef0,0042feac,0043e3b0,00455c1d,0045ce22,004af240,004b65c0,004b8110,004b83b0,004fad50,00511d40,00525df0,00566530,0056c820,00578cb2,0057f1c7,005e0de0,006c3130,006e4a80,006ef050,006f8fc0,0071ea90,00727a10,00754b90,00755830,007699e0,007ab8e0,008fe880,00927be0,0098cec0,009e63f0,009eb590,00a294b0,00a3fd40,00a52170,00a6e590,00a9c910,00a9c980,00a9c9a0,00ad0870,00b59760,00cb6000,00cb6400,00cd27b4,00cd44e0,00cd45c0,00cd4600,00cd4fd0,01228ae7,01228eba,01228ec4,01228ece,01228eec,01228f25,01228f2f,01228f39,01228f43,01228f4d,01228f57,01228f61,01228f6b,01228f75,01228fa7,01228fcf,0122917a,01229250,01229550,012295e0,012299b0,012299d0,01229a80,01229a90,01229aa0,01229b60,01229b70,01229b94,01229b9e,01229ba8	
+0099ec30	C_STRINGS	respell	callee	hand_port	??0CCharString@@QAE@ABV0@@Z	004b82d0,006f0560,0086aaf0,009eb590,00a6ed60	
+0099ed10	C_STRINGS	respell	callee	hand_port	?GetAsLowerCase@CCharString@@QBE?AV1@XZ	009eb590	
+0099f390	C_STRINGS	respell	self	hand_port	?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z	0099f390	
+009a0080	C_STRINGS	respell	callee	hand_port	?Truncate@?$CBasicString@D@@QAEXK@Z	0099f400	
+009a0300	C_STRINGS	respell	callee	hand_port	?SetString@?$CBasicString@D@@IAEXPBDK@Z	009a07f0	
+009a0390	C_STRINGS	respell	callee	hand_port	?SetString@?$CBasicString@D@@IAEXKD@Z	0099eb40	
+009a0590	C_STRINGS	respell	callee	hand_port	??0?$CBasicString@D@@QAE@PBD@Z	0099eb40,0099ed10,0099f040	
+009eb260	C_STRINGS	respell	callee	hand_port	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb590	

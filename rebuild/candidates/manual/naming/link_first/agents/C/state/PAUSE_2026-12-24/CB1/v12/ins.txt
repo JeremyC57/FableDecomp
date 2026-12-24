@@ -1,0 +1,12 @@
+FOUND ?insert@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCCharString@@@2@@Z 20 bytes, 1 relocations, 10 places
+   the copy calls: ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCCharString@@@2@@Z
+   0x0042d1a3 calls 0x0042cee3
+   0x00486073 calls 0x00485e5c
+   0x00579b28 calls 0x00579958
+   0x0057a263 calls 0x0057a124
+   0x0057a277 calls 0x0057a1aa
+   0x0058116a calls 0x00580d21
+   0x005947ef calls 0x004e539f
+   0x005b2e4e calls 0x005b2872
+   0x005cc4fe calls 0x004e9442
+   0x005d87a2 calls 0x0045ca09

@@ -1,0 +1,5 @@
+address	symbol	emitter
+00b29760	??$GetDef@VCEngineDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEngineDef@@@@@Z	00b26360
+00b29760	??$GetDef@VCEnvironmentDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEnvironmentDef@@@@@Z	00b26360
+00b37410	??0CEnginePrimitiveRendererSharedData@@QAE@XZ	00b36ec0
+00bf3490	??0CVertexBufferBase@@QAE@XZ	00bf3250

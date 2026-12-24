@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/59/CTCInventory_GetItemsListUIComponentPC_00590f0b.cpp b/rebuild/src/compiled/00/59/CTCInventory_GetItemsListUIComponentPC_00590f0b.cpp
+index 401af98b1f..86bd74e9d4 100644
+--- a/rebuild/src/compiled/00/59/CTCInventory_GetItemsListUIComponentPC_00590f0b.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventory_GetItemsListUIComponentPC_00590f0b.cpp
+@@ -13,6 +13,7 @@
+ #define FABLE_RETAIL_IS_THING_ALIVE
+ #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE   // map<long,long>::find is the member template here: 0x005937E1 calls _M_find 0x00592F92
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #define FABLE_RETAIL_CTCINVENTORY_ITEMENTRY
+ #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
+index 1be800a602..13cf60c23a 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
+@@ -15,6 +15,7 @@
+ #define FABLE_RETAIL_STLP_FILL_N_NUISYSTEM_CCOMPONENT_SIZE_BODY
+ #define FABLE_RETAIL_STLP_COMPONENT_OVERFLOW_ALLOCATE_INLINE_PASS26
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE   // map<long,long>::find is the member template here: 0x005937E1 calls _M_find 0x00592F92
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY

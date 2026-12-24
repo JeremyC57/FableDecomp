@@ -1,0 +1,6 @@
+address	field	old	new
+009a0550	name	CBasicString_char::CBasicString_char	CBasicString<char>::CBasicString<char>
+009a07a0	name	CBasicString_009a07a0::CBasicString_009a07a0	CCharStringData::CCharStringData
+009a07f0	name	CBasicString_009a07f0::CBasicString_009a07f0	CCharStringData::CCharStringData
+009e6fa0	name	CGameScriptInterface::AddGossip	std::__linear_insert<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, CCompareString<CSymbolMap::CSymbolInfo>>
+009e7d30	name	std::__introsort_loop<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, long, CCompareString<CSymbolMap::CSymbolInfo>>	std::__introsort_loop<std::pair<CCharString, CSymbolMap::CSymbolInfo> *, std::pair<CCharString, CSymbolMap::CSymbolInfo>, int, CCompareString<CSymbolMap::CSymbolInfo>>

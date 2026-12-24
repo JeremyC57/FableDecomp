@@ -1,0 +1,1957 @@
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
+index 40c7f8efd1..9c779f1c39 100644
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
+@@ -16,7 +16,7 @@ class CWideString { public:
+ 
+ // 0x595080 : CWideString __fastcall operator+(wchar_t const* pre, CWideString const& suf)
+ //   retptr in ecx, pre in edx, suf pushed
+-CWideString __fastcall WConcat(const wchar16* pre, const CWideString& suf);
++CWideString __fastcall operator+(const wchar16* pre, const CWideString& suf);
+ 
+ // 0x406e30
+ extern "C" long __fastcall CreateSaveGame(CCharString* a, CWideString* b, long c, long d, wchar16* e, long f);
+@@ -39,7 +39,7 @@ CWideString CUserProfileManager::GetAutoSavePathName()
+     }
+     if (ok) {
+         CWideString suf((const wchar16*)L"AutoSave");
+-        return WConcat(buf, suf);
++        return buf + suf;
+     }
+     return CWideString((const wchar16*)L"");
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp b/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
+index ed72ba9de3..30beb9a560 100644
+--- a/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
++++ b/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
+@@ -11,36 +11,36 @@
+ // Matching: a straight run of __fastcall member-destructor calls; the last one becomes a
+ // `pop esi; jmp dtorA` tail. Mirrors _Dest_val<allocator<CMacro>,CMacro> at 0x004047A0.
+ 
+-struct MemberA { char pad[4]; };   // sub-object type destroyed by dtorA (four of them)
+-struct MemberB { char pad[4]; };   // sub-object type destroyed by dtorB (two of them)
+ 
+-extern "C" void __fastcall dtorB(MemberB* p);   // destructor of the MemberB sub-objects (0x0059B5D0)
++
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ // CEditLevelMerger::CConflict, as far as the destructor touches it.
+ struct Host {
+     char     pad0[0x0c];   // leading plain data
+-    MemberA  m_0c;         // first owned sub-object (destroyed last, as the tail call)
++    CWideString  m_0c;         // first owned sub-object (destroyed last, as the tail call)
+     char     pad1[0x2c - 0x10];
+-    MemberB  m_2c;         // owned sub-object
+-    MemberB  m_30;         // owned sub-object
++    CCharString  m_2c;         // owned sub-object
++    CCharString  m_30;         // owned sub-object
+     char     pad2[0x94 - 0x34];
+-    MemberA  m_94;         // owned sub-object
++    CWideString  m_94;         // owned sub-object
+     char     pad3[0xb8 - 0x98];
+-    MemberA  m_b8;         // owned sub-object
+-    MemberA  m_bc;         // last declared, destroyed first
++    CWideString  m_b8;         // owned sub-object
++    CWideString  m_bc;         // last declared, destroyed first
+ };
+ 
+ // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
+ //   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
+ //   0x0099B510 ??1CWideString@@QAE@XZ (was @dtorA_0099b510@4)
+-class CWideString { public: ~CWideString(); };
+ void __fastcall Dest_val(Host* self)
+ {
+     // Reverse declaration order.
+-    reinterpret_cast<CWideString*>(&self->m_bc)->CWideString::~CWideString();
+-    reinterpret_cast<CWideString*>(&self->m_b8)->CWideString::~CWideString();
+-    reinterpret_cast<CWideString*>(&self->m_94)->CWideString::~CWideString();
+-    dtorB(&self->m_30);
+-    dtorB(&self->m_2c);
+-    reinterpret_cast<CWideString*>(&self->m_0c)->CWideString::~CWideString();
++    self->m_bc.~CWideString();
++    self->m_b8.~CWideString();
++    self->m_94.~CWideString();
++    self->m_30.~CCharString();
++    self->m_2c.~CCharString();
++    self->m_0c.~CWideString();
+ }
+diff --git a/rebuild/src/compiled/00/40/unattributed_CStringOwner004060e0_004060e0.cpp b/rebuild/src/compiled/00/40/unattributed_CStringOwner004060e0_004060e0.cpp
+index 209229a74b..afaa5c1ec6 100644
+--- a/rebuild/src/compiled/00/40/unattributed_CStringOwner004060e0_004060e0.cpp
++++ b/rebuild/src/compiled/00/40/unattributed_CStringOwner004060e0_004060e0.cpp
+@@ -1,24 +1,23 @@
+-// CStringOwner_004060e0::CStringOwner_004060e0() -- constructs one CCharString member at +0x0; the owning class is not identifiable
++// CStringOwner_004060e0::CStringOwner_004060e0() -- constructs one CWideString member at +0x0; the owning class is not identifiable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004060E0, oracle length 12 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; call CCharString::CCharString ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CCharString
++// Retail bytes:  push esi ; mov esi,ecx ; call CWideString::CWideString ; mov eax,esi ; pop esi ; ret
++// Default constructor of a non-polymorphic class whose only constructed member is a CWideString
+ // at +0x0 (default constructor @ 0x0099AED0: stores a null data pointer and bumps the
+ // string-instance counter). No vtable store and no other initialisation, so the owning class
+ // cannot be named from the body; it is landed under a descriptive placeholder. One of
+ // 20 bodies of this shape.
+-namespace N_0099aed0 { struct CCharStringMember {
+-    CCharStringMember();                        // 0x0099AED0
+-}; } using N_0099aed0::CCharStringMember;
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct CStringOwner_004060e0 {
+-    CCharStringMember m_string;                 // +0x0
++    CWideString m_string;                       // +0x0
+     CStringOwner_004060e0();
+ };
+ 
+ CStringOwner_004060e0::CStringOwner_004060e0()
+     : m_string()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp b/rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp
+index 7112be9f1a..522d6644d6 100644
+--- a/rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp
++++ b/rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp
+@@ -1,16 +1,16 @@
+-struct Ring { int dummy; };
+-extern void __fastcall Ring_dtor(Ring* r);
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-struct RingVec { Ring* first; Ring* last; };
++struct RingVec { CCharString* first; CCharString* last; };
+ 
+ void __fastcall CCombatWheel_ResetRings(RingVec* self)
+ {
+-    Ring* p = self->first;
+-    Ring* e = self->last;
++    CCharString* p = self->first;
++    CCharString* e = self->last;
+     while (p != e) {
+-        Ring_dtor(p);
++        p->~CCharString();
+         p++;
+     }
+     if (self->first)
+         free(self->first);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_0042feac.cpp b/rebuild/src/compiled/00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_0042feac.cpp
+index 74838d773b..6e85723bd6 100644
+--- a/rebuild/src/compiled/00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_0042feac.cpp
++++ b/rebuild/src/compiled/00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_0042feac.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma optimize("s",on)
+ // Leaf: ?ScalarDeletingDestructor_0042feac@T@@QAEPAXI@Z
+ // Name: ScalarDeletingDestructor_0042feac is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+@@ -7,10 +9,10 @@
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+ // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+ // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0042feac(unsigned flags); };
++struct T { CCharString m_string; void* ScalarDeletingDestructor_0042feac(unsigned flags); };
+ void operator delete(void*);
+ void* T::ScalarDeletingDestructor_0042feac(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e3b0.cpp b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e3b0.cpp
+index a7edcdda3e..920cf2a2b2 100644
+--- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e3b0.cpp
++++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e3b0.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0043e3b0(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_0043e3b0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_0043e3b0(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/43/unattributed_CStringOwner0043c3f0_0043c3f0.cpp b/rebuild/src/compiled/00/43/unattributed_CStringOwner0043c3f0_0043c3f0.cpp
+index e4138261e7..3a575529ca 100644
+--- a/rebuild/src/compiled/00/43/unattributed_CStringOwner0043c3f0_0043c3f0.cpp
++++ b/rebuild/src/compiled/00/43/unattributed_CStringOwner0043c3f0_0043c3f0.cpp
+@@ -1,25 +1,24 @@
+-// CStringOwner_0043c3f0::CStringOwner_0043c3f0() -- constructs one CCharString member at +0x8; the owning class is not identifiable
++// CStringOwner_0043c3f0::CStringOwner_0043c3f0() -- constructs one CWideString member at +0x8; the owning class is not identifiable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043C3F0, oracle length 15 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call CCharString::CCharString ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CCharString
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call CWideString::CWideString ; mov eax,esi ; pop esi ; ret
++// Default constructor of a non-polymorphic class whose only constructed member is a CWideString
+ // at +0x8 (default constructor @ 0x0099AED0: stores a null data pointer and bumps the
+ // string-instance counter). No vtable store and no other initialisation, so the owning class
+ // cannot be named from the body; it is landed under a descriptive placeholder. One of
+ // 18 bodies of this shape.
+-namespace N_0099aed0 { struct CCharStringMember {
+-    CCharStringMember();                        // 0x0099AED0
+-}; } using N_0099aed0::CCharStringMember;
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct CStringOwner_0043c3f0 {
+     unsigned char _pad[0x8];
+-    CCharStringMember m_string;                 // +0x8
++    CWideString m_string;                       // +0x8
+     CStringOwner_0043c3f0();
+ };
+ 
+ CStringOwner_0043c3f0::CStringOwner_0043c3f0()
+     : m_string()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp b/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
+index 2eb5800f64..bec9466309 100644
+--- a/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
++++ b/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
+@@ -9,43 +9,37 @@
+ //
+ // The leading function is the unrolled destroy of four adjacent, identically
+ // typed sub-objects of a host aggregate, each destroyed by the SAME single
+-// element destructor at 0x0055b060 (this in ecx => __fastcall). MSVC (VC7.1)
++// element destructor at 0x0099b510 (this in ecx => __fastcall). MSVC (VC7.1)
+ // destroys aggregate members in REVERSE declaration order, so the four calls
+ // come out on +0xc, +0x8, +0x4, +0x0. The host pointer is parked in a
+ // callee-saved register (esi) across the first three calls, and the final
+ // destroy on the first member (offset 0) is emitted as a tail-call
+-// (mov ecx,esi; pop esi; jmp 0x0055b060), because it is the last statement
++// (mov ecx,esi; pop esi; jmp 0x0099b510), because it is the last statement
+ // and its argument is exactly `self`.
+ //
+ // Spelling that reproduces the retail bytes:
+ //   push esi; mov esi,ecx
+-//   lea ecx,[esi+0xc]; call 0x55b060
+-//   lea ecx,[esi+0x8]; call 0x55b060
+-//   lea ecx,[esi+0x4]; call 0x55b060
+-//   mov ecx,esi; pop esi; jmp 0x55b060
+-// A struct with four CMacro members whose destructor is 0x0055b060, invoked
+-// via a compiler-generated aggregate destructor, yields exactly this. To keep
+-// all four calls resolving to the SAME rel32 target we route every element
+-// destroy through one extern __fastcall(this) shim (call/jmp rel32 are
+-// relocation-masked in parity).
++//   lea ecx,[esi+0xc]; call 0x99b510
++//   lea ecx,[esi+0x8]; call 0x99b510
++//   lea ecx,[esi+0x4]; call 0x99b510
++//   mov ecx,esi; pop esi; jmp 0x99b510
++// Four CWideString members: the element destructor retail calls is ~CWideString 0x0099B510.
+ 
+-class CMacro { public: char pad[4]; };   // 4-byte element (stride matches +0x4 spacing)
+-
+-// Single element destructor at 0x0055b060, __fastcall (this in ecx).
+-extern "C" void __fastcall CMacro_dtor(CMacro* self);
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct Host {
+-    CMacro m_0;   // +0x00  (destroyed last, as tail-call)
+-    CMacro m_4;   // +0x04
+-    CMacro m_8;   // +0x08
+-    CMacro m_c;   // +0x0c  (destroyed first)
++    CWideString m_0;   // +0x00  (destroyed last, as tail-call)
++    CWideString m_4;   // +0x04
++    CWideString m_8;   // +0x08
++    CWideString m_c;   // +0x0c  (destroyed first)
+ };
+ 
+ // _Dest_val destroys the four sub-objects in reverse: +0xc, +0x8, +0x4, +0x0.
+ void __fastcall Dest_val(Host* self)
+ {
+-    CMacro_dtor(&self->m_c);
+-    CMacro_dtor(&self->m_8);
+-    CMacro_dtor(&self->m_4);
+-    CMacro_dtor(&self->m_0);
+-}
+\ No newline at end of file
++    self->m_c.~CWideString();
++    self->m_8.~CWideString();
++    self->m_4.~CWideString();
++    self->m_0.~CWideString();
++}
+diff --git a/rebuild/src/compiled/00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22.cpp b/rebuild/src/compiled/00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22.cpp
+index 4364aebf35..6dc195622e 100644
+--- a/rebuild/src/compiled/00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22.cpp
++++ b/rebuild/src/compiled/00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22.cpp
+@@ -4,13 +4,12 @@
+ //   lea ecx,[esi+0x28]; call 0x45645d; mov dword[esi],0x1230ba0;
+ //   mov ecx,esi; pop esi; jmp 0x9fc550
+ 
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ class CResource {
+ public:
+     virtual ~CResource();   // 0x009FC550
+ };
+-struct MemberA48 {
+-    void dtorA48();
+-};
+ struct MemberB28 {
+     void dtorB28();
+ };
+@@ -24,18 +23,17 @@ struct CAIStateGroup_HoverHornetQueen {
+     char pad04[0x28 - 0x04];
+     MemberB28 mB;    // +0x28
+     char pad2C[0x48 - 0x28 - sizeof(MemberB28)];
+-    MemberA48 mA;    // +0x48
++    CCharString mA;  // +0x48
+ };
+ 
+-extern "C" void __fastcall MemberA48_dtor(MemberA48* self);   // 0x99eae0
+ extern "C" void __fastcall MemberB28_dtor(MemberB28* self);   // 0x45645d
+ 
+ extern int HHQ_vtbl;  // 0x1230ba0
+ 
+ void __fastcall CAIStateGroup_HoverHornetQueen_dtor(CAIStateGroup_HoverHornetQueen* self)
+ {
+-    MemberA48_dtor(&self->mA);
++    self->mA.~CCharString();
+     MemberB28_dtor(&self->mB);
+     self->vtbl = &HHQ_vtbl;
+     ((CResource*)(reinterpret_cast<Base9fc550*>(self)))->CResource::~CResource();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/45/CEnvironmentDef_scalardeletingdestructor_00455c1d.cpp b/rebuild/src/compiled/00/45/CEnvironmentDef_scalardeletingdestructor_00455c1d.cpp
+index 2868561f2f..dd22345ffa 100644
+--- a/rebuild/src/compiled/00/45/CEnvironmentDef_scalardeletingdestructor_00455c1d.cpp
++++ b/rebuild/src/compiled/00/45/CEnvironmentDef_scalardeletingdestructor_00455c1d.cpp
+@@ -1,17 +1,18 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma optimize("s",on)
+-struct CSubObj { ~CSubObj(); };
+ class CEnvironmentDef { public:
+     char pad[0x3c];
+-    CSubObj sub;
++    CCharString sub;
+     ~CEnvironmentDef();
+     void * scalar_deleting_destructor(unsigned int flags);
+ };
+ 
+ void * CEnvironmentDef::scalar_deleting_destructor(unsigned int flags)
+ {
+-    this->sub.~CSubObj();
++    this->sub.~CCharString();
+     this->~CEnvironmentDef();
+     if (flags & 1)
+         ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/49/unattributed_CStringOwner0049378c_0049378c.cpp b/rebuild/src/compiled/00/49/unattributed_CStringOwner0049378c_0049378c.cpp
+index 4d66fda472..d7c5d5c1a5 100644
+--- a/rebuild/src/compiled/00/49/unattributed_CStringOwner0049378c_0049378c.cpp
++++ b/rebuild/src/compiled/00/49/unattributed_CStringOwner0049378c_0049378c.cpp
+@@ -1,24 +1,23 @@
+-// CStringOwner_0049378c::CStringOwner_0049378c() -- constructs one CCharString member at +0x0; the owning class is not identifiable
++// CStringOwner_0049378c::CStringOwner_0049378c() -- constructs one CWideString member at +0x0; the owning class is not identifiable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0049378C, oracle length 12 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; call CCharString::CCharString ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CCharString
++// Retail bytes:  push esi ; mov esi,ecx ; call CWideString::CWideString ; mov eax,esi ; pop esi ; ret
++// Default constructor of a non-polymorphic class whose only constructed member is a CWideString
+ // at +0x0 (default constructor @ 0x0099AED0: stores a null data pointer and bumps the
+ // string-instance counter). No vtable store and no other initialisation, so the owning class
+ // cannot be named from the body; it is landed under a descriptive placeholder. One of
+ // 20 bodies of this shape.
+-namespace N_0099aed0 { struct CCharStringMember {
+-    CCharStringMember();                        // 0x0099AED0
+-}; } using N_0099aed0::CCharStringMember;
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct CStringOwner_0049378c {
+-    CCharStringMember m_string;                 // +0x0
++    CWideString m_string;                       // +0x0
+     CStringOwner_0049378c();
+ };
+ 
+ CStringOwner_0049378c::CStringOwner_0049378c()
+     : m_string()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp
+index 427bbfb156..61cf0351e7 100644
+--- a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp
++++ b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp
+@@ -1,15 +1,16 @@
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ class CLandscapeBackgroundPatch { public:
+ // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
++    CWideString m_string;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099b510(CLandscapeBackgroundPatch* self);
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_0099b510(self);
++    self->m_string.~CWideString();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp
+index d7497d2e5a..58448bf1f2 100644
+--- a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp
++++ b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_004b82d0.cpp
+@@ -1,15 +1,12 @@
+-// _Cons_val for std::pair<CWideString const, float>
++// _Cons_val for std::pair<CCharString const, float>
+ // __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
++#include <new>
+ 
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct WPair {
+-    CWideString first;   // +0 (one pointer)
++    CCharString first;   // +0 (one pointer)
+     float second;        // +4
+ };
+ 
+@@ -17,7 +14,7 @@ struct WPair {
+ void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+ {
+     if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
++        new (_Ptr) CCharString(_Val->first);
+         _Ptr->second = _Val->second;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004b8110.cpp b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004b8110.cpp
+index 958ff7bdcb..5d94aabe00 100644
+--- a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004b8110.cpp
++++ b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004b8110.cpp
+@@ -11,22 +11,16 @@
+ // so each is a 4-byte (single-pointer) object with a destructor. Members are
+ // destroyed in reverse declaration order -> declare ascending by offset.
+ 
+-class CWideString { public:   // 4 bytes; dtor -> 0x99b510
+-    void* p;
+-    ~CWideString();
+-};
+-
+-struct StrRefB {   // 4 bytes; dtor -> 0x99eae0
+-    void* p;
+-    ~StrRefB();
+-};
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct SymPair_Dest_val {
+     char     pad0[0x0c]; // +0x00..+0x0b : no destructor emitted
+-    StrRefB  m0c;        // +0x0c : destroyed last  (tail 0x99eae0)
++    CCharString  m0c;        // +0x0c : destroyed last  (tail 0x99eae0)
+     CWideString  m10;        // +0x10 : destroyed second (0x99b510)
+     CWideString  m14;        // +0x14 : destroyed first  (0x99b510)
+     ~SymPair_Dest_val();
+ };
+ 
+-SymPair_Dest_val::~SymPair_Dest_val() {}
+\ No newline at end of file
++SymPair_Dest_val::~SymPair_Dest_val() {}
+diff --git a/rebuild/src/compiled/00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00511d40.cpp b/rebuild/src/compiled/00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00511d40.cpp
+index 0799aef882..7a55403c6e 100644
+--- a/rebuild/src/compiled/00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00511d40.cpp
++++ b/rebuild/src/compiled/00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00511d40.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00511d40(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00511d40(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00511d40(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/55/SStringPairRecord0055de90_SStringPairRecord0055de90_0055de90.cpp b/rebuild/src/compiled/00/55/SStringPairRecord0055de90_SStringPairRecord0055de90_0055de90.cpp
+index 61ed5d31ea..2f4a6c790e 100644
+--- a/rebuild/src/compiled/00/55/SStringPairRecord0055de90_SStringPairRecord0055de90_0055de90.cpp
++++ b/rebuild/src/compiled/00/55/SStringPairRecord0055de90_SStringPairRecord0055de90_0055de90.cpp
+@@ -1,20 +1,17 @@
+-// SStringPairRecord_0055de90::SStringPairRecord_0055de90() -- constructor: an empty CCharString at +0, the index word at +4 set to -1, an empty CCharString at +8
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0055DE90, length 27 bytes. Callee: CCharString::CCharString() @ 0x0099AED0 (twice).
++// SStringPairRecord_0055de90::SStringPairRecord_0055de90() -- constructor: an empty CWideString at +0, the index word at +4 set to -1, an empty CWideString at +8
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0055DE90, length 27 bytes. Callee: CWideString::CWideString() @ 0x0099AED0 (twice).
+ // The manifest label (CObservable::CObservable) is propagated and wrong: the PDB CObservable is a polymorphic 32-byte
+ // class (vptr, two observer lists, an exclusive observer) and this body stores no vtable; it builds a 12-byte record
+-// {CCharString, long, CCharString}. Named by effect. Shape: the initialiser list in declaration order -- the first
++// {CWideString, long, CWideString}. Named by effect. Shape: the initialiser list in declaration order -- the first
+ // string constructed on `this` itself, the -1 word stored between the `lea ecx,[esi+8]` and the second constructor call.
+ // Leaf: ??0SStringPairRecord_0055de90
+-namespace N_0099aed0 { class CCharString {
+-public:
+-    CCharString();                                 // 0x0099AED0
+-    void* m_pStringData;
+-}; } using N_0099aed0::CCharString;
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct SStringPairRecord_0055de90 {
+-    CCharString m_first;                           // +0x00
++    CWideString m_first;                           // +0x00
+     long        m_index;                           // +0x04
+-    CCharString m_second;                          // +0x08
++    CWideString m_second;                          // +0x08
+ 
+     SStringPairRecord_0055de90();
+ };
+@@ -22,4 +19,4 @@ struct SStringPairRecord_0055de90 {
+ SStringPairRecord_0055de90::SStringPairRecord_0055de90()
+     : m_index(-1)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
+index c00fd1ecc4..9b56214000 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
+@@ -4,28 +4,22 @@
+ // Retail 0x00566530. Destroys a pair<CWideString, CSymbolInfo> in place.
+ //   [esi+0xc] dtor 0x99eae0 ; [esi+8] dtor 0x99b510 (CWideString) ; [esi+0] dtor 0x99b510 (tail)
+ 
+-class CWideString { public:            // dtor 0x99b510 ; 4 bytes
+-    unsigned short* m_pData;
+-    ~CWideString();
+-};
+-
+-struct CSymOther {              // dtor 0x99eae0
+-    int a;
+-    ~CSymOther();
+-};
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ // Flattened pair layout: first @+0, pad @+4, second.m_name @+8, second.m_x @+0xc.
+ struct SymPair {
+     CWideString first;          // +0, dtor 0x99b510
+     int         _pad;           // +4 (pair 'second' aligns to +8)
+     CWideString sec_name;       // +8, dtor 0x99b510
+-    CSymOther   sec_x;          // +0xc, dtor 0x99eae0
++    CCharString sec_x;          // +0xc, dtor 0x99eae0
+ };
+ 
+ // ecx = pair pointer. Reverse-order member destruction, as std::pair would emit.
+ void __fastcall _Dest_val_CSymbolInfo___SymPair(SymPair* p)
+ {
+-    p->sec_x.~CSymOther();      // +0xc  -> 0x99eae0
++    p->sec_x.~CCharString();      // +0xc  -> 0x99eae0
+     p->sec_name.~CWideString(); // +8    -> 0x99b510
+     p->first.~CWideString();    // +0    -> 0x99b510 (tail)
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
+index 496d382ec4..04613ad448 100644
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
+@@ -5,23 +5,17 @@
+ // Layout (from disasm [esi+0x10/+0x14/+0x18]):
+ //   +0x18 : CWideString leaf (dtor 0x99b510)  destroyed first
+ //   +0x14 : CWideString leaf (dtor 0x99b510)  destroyed second
+-//   +0x10 : StrA leaf (dtor 0x99eae0)  destroyed last (tail jmp)
++//   +0x10 : CCharString leaf (dtor 0x99eae0)  destroyed last (tail jmp)
+ 
+ // Leaves: dtors are DECLARED ONLY (defined in another TU) so the compiler must
+ // emit real out-of-line calls, matching the two distinct dtor targets.
+-class CWideString { public:
+-    void* p;
+-    ~CWideString();            // -> 0x99b510
+-};
+-
+-struct StrA {
+-    void* p;
+-    ~StrA();            // -> 0x99eae0
+-};
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct SymPair {
+     char   _pad[0x10];  // 0x00..0x0F
+-    StrA   first;       // +0x10
++    CCharString   first;       // +0x10
+     CWideString   subA;        // +0x14
+     CWideString   subB;        // +0x18
+     ~SymPair();
+@@ -30,5 +24,5 @@ struct SymPair {
+ SymPair::~SymPair()
+ {
+     // Compiler emits: ~subB (+0x18), ~subA (+0x14) [both CWideString, 0x99b510],
+-    // then ~first (+0x10) [StrA, 0x99eae0] as the tail call.
+-}
+\ No newline at end of file
++    // then ~first (+0x10) [CCharString, 0x99eae0] as the tail call.
++}
+diff --git a/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_00578cb2.cpp b/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_00578cb2.cpp
+index 019639bcfe..29e138f376 100644
+--- a/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_00578cb2.cpp
++++ b/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_00578cb2.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma optimize("s",on)
+ // Leaf: ?ScalarDeletingDestructor_00578cb2@T@@QAEPAXI@Z
+ // Name: ScalarDeletingDestructor_00578cb2 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+@@ -7,10 +9,10 @@
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+ // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+ // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00578cb2(unsigned flags); };
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00578cb2(unsigned flags); };
+ void operator delete(void*);
+ void* T::ScalarDeletingDestructor_00578cb2(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_0057f1c7.cpp b/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_0057f1c7.cpp
+index 2b2b2d62b7..dd17502aa9 100644
+--- a/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_0057f1c7.cpp
++++ b/rebuild/src/compiled/00/57/CLandscapeBackgroundPatch_vectordeletingdestructor_0057f1c7.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma optimize("s",on)
+ // Leaf: ?ScalarDeletingDestructor_0057f1c7@T@@QAEPAXI@Z
+ // Name: ScalarDeletingDestructor_0057f1c7 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+@@ -7,10 +9,10 @@
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+ // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+ // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0057f1c7(unsigned flags); };
++struct T { CCharString m_string; void* ScalarDeletingDestructor_0057f1c7(unsigned flags); };
+ void operator delete(void*);
+ void* T::ScalarDeletingDestructor_0057f1c7(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/59/unattributed_CStringOwner00592d37_00592d37.cpp b/rebuild/src/compiled/00/59/unattributed_CStringOwner00592d37_00592d37.cpp
+index 3eb3f6f289..e6ccd88848 100644
+--- a/rebuild/src/compiled/00/59/unattributed_CStringOwner00592d37_00592d37.cpp
++++ b/rebuild/src/compiled/00/59/unattributed_CStringOwner00592d37_00592d37.cpp
+@@ -1,24 +1,23 @@
+-// CStringOwner_00592d37::CStringOwner_00592d37() -- constructs one CCharString member at +0x0; the owning class is not identifiable
++// CStringOwner_00592d37::CStringOwner_00592d37() -- constructs one CWideString member at +0x0; the owning class is not identifiable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00592D37, oracle length 12 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; call CCharString::CCharString ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CCharString
++// Retail bytes:  push esi ; mov esi,ecx ; call CWideString::CWideString ; mov eax,esi ; pop esi ; ret
++// Default constructor of a non-polymorphic class whose only constructed member is a CWideString
+ // at +0x0 (default constructor @ 0x0099AED0: stores a null data pointer and bumps the
+ // string-instance counter). No vtable store and no other initialisation, so the owning class
+ // cannot be named from the body; it is landed under a descriptive placeholder. One of
+ // 20 bodies of this shape.
+-namespace N_0099aed0 { struct CCharStringMember {
+-    CCharStringMember();                        // 0x0099AED0
+-}; } using N_0099aed0::CCharStringMember;
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct CStringOwner_00592d37 {
+-    CCharStringMember m_string;                 // +0x0
++    CWideString m_string;                       // +0x0
+     CStringOwner_00592d37();
+ };
+ 
+ CStringOwner_00592d37::CStringOwner_00592d37()
+     : m_string()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5e/CCountedDataOwner005e0de0_scalardeletingdestructor_005e0de0.cpp b/rebuild/src/compiled/00/5e/CCountedDataOwner005e0de0_scalardeletingdestructor_005e0de0.cpp
+index 9fc2157612..e22b8c4a23 100644
+--- a/rebuild/src/compiled/00/5e/CCountedDataOwner005e0de0_scalardeletingdestructor_005e0de0.cpp
++++ b/rebuild/src/compiled/00/5e/CCountedDataOwner005e0de0_scalardeletingdestructor_005e0de0.cpp
+@@ -1,4 +1,4 @@
+-// CCountedDataOwner005e0de0::`scalar deleting destructor'(unsigned int) -- release the counted pointer at +4, run the instance-counted base destructor, free when bit 0 of the flags is set
++// CCountedDataOwner005e0de0::`scalar deleting destructor'(unsigned int) -- release the counted pointer at +4, run ~CCharString on the string at +0, free when bit 0 of the flags is set
+ // Leaf: ??_GCCountedDataOwner005e0de0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0DE0, length 56 bytes (+ int3 padding).
+ // Callees: the pointee's virtual slot 1 (`call [eax+4]`, destroy at count zero), the base destructor @ 0x0099EAE0
+@@ -6,14 +6,13 @@
+ // propagated), operator delete @ 0x00BFE9BC.
+ // Label correction: the manifest's "CThingHolySite::`vector_deleting_destructor'" is propagated over byte-identical
+ // bodies; no vtable or call references this copy (an ICF-surviving duplicate), so the class is named by address.
+-// Layout: local model -- a base object at +0 whose destructor is out of line, a CIVCountedPointer at +4.
++// Layout: local model -- a CCharString at +0, a CIVCountedPointer at +4.
+ // Shape: the same as 0x004C3CD0 (C3DAnimationBlendState): no vtable store, the base destructor on `this` after the
+-// member release = a non-polymorphic class with the base object as its FIRST MEMBER; the counted pointer's release
++// member release = a non-polymorphic class with the string as its FIRST MEMBER; the counted pointer's release
+ // (`dec dword ptr [ecx+4] ; jne`, clear inside the null test) and the class destructor are `__forceinline`.
+ #include "fable_compiler.h"
+-struct CInstanceCountedBase {
+-    virtual ~CInstanceCountedBase();                // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct CCountedData {
+     virtual void v00();
+@@ -35,7 +34,7 @@ template <class T> class CIVCountedPointer { public:
+ };
+ 
+ struct CCountedDataOwner005e0de0 {
+-    CInstanceCountedBase            m_base;         // +0x00
++    CCharString                     m_base;         // +0x00 (~CCharString 0x0099EAE0)
+     CIVCountedPointer<CCountedData> m_data;         // +0x04
+     FABLE_FORCEINLINE ~CCountedDataOwner005e0de0() {}
+ };
+@@ -43,4 +42,4 @@ struct CCountedDataOwner005e0de0 {
+ void DeleteCCountedDataOwner005e0de0(CCountedDataOwner005e0de0* p)
+ {
+     delete p;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/61/unattributed_CStringOwner00619f70_00619f70.cpp b/rebuild/src/compiled/00/61/unattributed_CStringOwner00619f70_00619f70.cpp
+index 02b21fe097..6f66bb40df 100644
+--- a/rebuild/src/compiled/00/61/unattributed_CStringOwner00619f70_00619f70.cpp
++++ b/rebuild/src/compiled/00/61/unattributed_CStringOwner00619f70_00619f70.cpp
+@@ -1,25 +1,24 @@
+-// CStringOwner_00619f70::CStringOwner_00619f70() -- constructs one CCharString member at +0x4; the owning class is not identifiable
++// CStringOwner_00619f70::CStringOwner_00619f70() -- constructs one CWideString member at +0x4; the owning class is not identifiable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00619F70, oracle length 15 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x4] ; call CCharString::CCharString ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a non-polymorphic class whose only constructed member is a CCharString
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x4] ; call CWideString::CWideString ; mov eax,esi ; pop esi ; ret
++// Default constructor of a non-polymorphic class whose only constructed member is a CWideString
+ // at +0x4 (default constructor @ 0x0099AED0: stores a null data pointer and bumps the
+ // string-instance counter). No vtable store and no other initialisation, so the owning class
+ // cannot be named from the body; it is landed under a descriptive placeholder. One of
+ // 18 bodies of this shape.
+-namespace N_0099aed0 { struct CCharStringMember {
+-    CCharStringMember();                        // 0x0099AED0
+-}; } using N_0099aed0::CCharStringMember;
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ 
+ struct CStringOwner_00619f70 {
+     unsigned char _pad[0x4];
+-    CCharStringMember m_string;                 // +0x4
++    CWideString m_string;                       // +0x4
+     CStringOwner_00619f70();
+ };
+ 
+ CStringOwner_00619f70::CStringOwner_00619f70()
+     : m_string()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6c/CLandscapeBackgroundPatch_vectordeletingdestructor_006c3130.cpp b/rebuild/src/compiled/00/6c/CLandscapeBackgroundPatch_vectordeletingdestructor_006c3130.cpp
+index f028f673c1..a6dc02cd20 100644
+--- a/rebuild/src/compiled/00/6c/CLandscapeBackgroundPatch_vectordeletingdestructor_006c3130.cpp
++++ b/rebuild/src/compiled/00/6c/CLandscapeBackgroundPatch_vectordeletingdestructor_006c3130.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006c3130(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_006c3130(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_006c3130(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e4a80.cpp b/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e4a80.cpp
+index 51605c1f84..5aad61b8fe 100644
+--- a/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e4a80.cpp
++++ b/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006e4a80.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006e4a80(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_006e4a80(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_006e4a80(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006ef050.cpp b/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006ef050.cpp
+index 64efa0a6a7..56d9506c94 100644
+--- a/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006ef050.cpp
++++ b/rebuild/src/compiled/00/6e/CLandscapeBackgroundPatch_vectordeletingdestructor_006ef050.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_006ef050(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_006ef050(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_006ef050(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp b/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp
+index d7497d2e5a..58448bf1f2 100644
+--- a/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp
++++ b/rebuild/src/compiled/00/6f/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006f0560.cpp
+@@ -1,15 +1,12 @@
+-// _Cons_val for std::pair<CWideString const, float>
++// _Cons_val for std::pair<CCharString const, float>
+ // __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
++#include <new>
+ 
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct WPair {
+-    CWideString first;   // +0 (one pointer)
++    CCharString first;   // +0 (one pointer)
+     float second;        // +4
+ };
+ 
+@@ -17,7 +14,7 @@ struct WPair {
+ void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+ {
+     if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
++        new (_Ptr) CCharString(_Val->first);
+         _Ptr->second = _Val->second;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_0071ea90.cpp b/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_0071ea90.cpp
+index 79d7beaf25..4de6e9b978 100644
+--- a/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_0071ea90.cpp
++++ b/rebuild/src/compiled/00/71/CLandscapeBackgroundPatch_vectordeletingdestructor_0071ea90.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0071ea90(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_0071ea90(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_0071ea90(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp
+index c7c6ce66bc..7291682c7c 100644
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp
+@@ -6,7 +6,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00714F60, 195 bytes (plain `ret`, +13 int3 padding); vtable 0x012659FC slot 6.
+ // FableWin.pdb: ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ (slot 6 = DisplayText, as the landed
+ //          CActionTalkToThing::DisplayText @ 0x007132C0).
+-// Callees: CWideString(const CWideStringText&) @ 0x0099B720, CWideString::GetLength @ 0x0099B220, ~CWideString @ 0x0099B510,
++// Callees: CWideString(const CWideString&) @ 0x0099B720, CWideString::GetLength @ 0x0099B220, ~CWideString @ 0x0099B510,
+ //          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, interface 0x45 = CTCEmoteIcon: bit 5 of the bitset
+ //          byte +0x28), CTCEmoteIcon::SetEmoteText @ 0x0071AC70 (style 7, fade 0.3f); data: the frame rate @ 0x01375550.
+ // Layout: retail CActionTalkBase Messages (CArray data) +0x30, CurrentMessageIndex +0x3C, GameTurnDuration +0x48 (as the
+@@ -17,14 +17,10 @@
+ //          duration is `(float)GameTurnDuration / CMainGameComponent::GetConstantFPS()` (`fild ; fidiv`).
+ #include "fable_compiler.h"
+ class CTCBase;
+-class CWideStringText {                            // the message text as stored (converted by 0x0099B720)
+-public:
+-    void* PStringData;
+-};
+ class CWideString {
+ public:
+     void* PStringData;
+-    CWideString(const CWideStringText& other);     // 0x0099B720
++    CWideString(const CWideString& other);         // 0x0099B720
+     ~CWideString();                                // 0x0099B510
+     long GetLength() const;                        // 0x0099B220
+ };
+@@ -65,7 +61,7 @@ public:
+ };
+ class CSubtitledMessage { public:                         // retail 0x44
+     unsigned char   _pad00[0x0c];
+-    CWideStringText Text;                          // +0x0C
++    CWideString     Text;                          // +0x0C
+     unsigned char   _pad10[0x44 - 0x10];
+ };
+ 
+@@ -108,4 +104,4 @@ void CActionOverheadTalkToThing::DisplayText()
+         return;
+     emote->SetEmoteText(7, GetCurrentText(), (float)GameTurnDuration / CMainGameComponent::GetConstantFPS(), 0.3f);
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/72/CLandscapeBackgroundPatch_vectordeletingdestructor_00727a10.cpp b/rebuild/src/compiled/00/72/CLandscapeBackgroundPatch_vectordeletingdestructor_00727a10.cpp
+index 9103e19bd9..8c62cffef5 100644
+--- a/rebuild/src/compiled/00/72/CLandscapeBackgroundPatch_vectordeletingdestructor_00727a10.cpp
++++ b/rebuild/src/compiled/00/72/CLandscapeBackgroundPatch_vectordeletingdestructor_00727a10.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00727a10(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00727a10(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00727a10(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/75/CLandscapeBackgroundPatch_vectordeletingdestructor_00755830.cpp b/rebuild/src/compiled/00/75/CLandscapeBackgroundPatch_vectordeletingdestructor_00755830.cpp
+index 2955f59baf..c065671cb6 100644
+--- a/rebuild/src/compiled/00/75/CLandscapeBackgroundPatch_vectordeletingdestructor_00755830.cpp
++++ b/rebuild/src/compiled/00/75/CLandscapeBackgroundPatch_vectordeletingdestructor_00755830.cpp
+@@ -6,10 +6,12 @@
+ //   Weak hint (unproven, not a witness; owner 2026-12-21 "Yes to both": it no longer blocks a created name): Ego_r.pdb object order (pos match, size equal: False) puts ??0CTCHeroRememberCrimes@@QAE@AAVCThing@@@Z at this position, tc_hero_remember_crimes.obj[007555e0..00755a30 gap4].
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00755830(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00755830(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00755830(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007ab8e0.cpp b/rebuild/src/compiled/00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007ab8e0.cpp
+index 1d53e0b9c7..6037820cee 100644
+--- a/rebuild/src/compiled/00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007ab8e0.cpp
++++ b/rebuild/src/compiled/00/7a/CLandscapeBackgroundPatch_vectordeletingdestructor_007ab8e0.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_007ab8e0(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_007ab8e0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_007ab8e0(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp b/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
+index d7497d2e5a..58448bf1f2 100644
+--- a/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
++++ b/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
+@@ -1,15 +1,12 @@
+-// _Cons_val for std::pair<CWideString const, float>
++// _Cons_val for std::pair<CCharString const, float>
+ // __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
++#include <new>
+ 
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct WPair {
+-    CWideString first;   // +0 (one pointer)
++    CCharString first;   // +0 (one pointer)
+     float second;        // +4
+ };
+ 
+@@ -17,7 +14,7 @@ struct WPair {
+ void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+ {
+     if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
++        new (_Ptr) CCharString(_Val->first);
+         _Ptr->second = _Val->second;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
+index 7523218fdc..e903d015be 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_008fe880@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x008fe880
+@@ -10,13 +12,14 @@ class CAIStateGroupBase {
+ public:
+     virtual ~CAIStateGroupBase();   // 0x008FD288
+ };
+-struct FableDestMember_008fe880;
+-struct FableDestHost_008fe880;
++struct FableDestHost_008fe880 {
++    char pad[0x24];
++    CCharString m_24;   // +0x24
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_008fe880(FableDestMember_008fe880* m);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_008fe880(FableDestHost_008fe880* self)
+ {
+-    FableMemberDtor_008fe880((FableDestMember_008fe880*)((char*)self + 0x24));
++    self->m_24.~CCharString();
+     ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0.cpp b/rebuild/src/compiled/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0.cpp
+index d396c786fa..7a84f29233 100644
+--- a/rebuild/src/compiled/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0.cpp
++++ b/rebuild/src/compiled/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0.cpp
+@@ -13,17 +13,21 @@ class CBaseObject;
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct SymPair;
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct SymPair {
++    char pad[0xc];
++    CCharString m_0c;   // +0xc
++};
+ 
+ // engine dtor called on the member at +0x14  (retail 0x00a01c10)
+-// engine dtor called on the member at +0xc   (retail 0x0099eae0)
+-void __fastcall memb0c_dtor(void* self);
++// ~CCharString on the member at +0xc         (retail 0x0099eae0)
+ // engine dtor called on the whole pair        (retail 0x0099a2e0)
+ 
+ void __fastcall _Dest_val(SymPair* p, void* al)
+ {
+     char* base = (char*)p;
+     ((CBaseIntelligentPointer*)(base + 0x14))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    memb0c_dtor(base + 0xc);
++    p->m_0c.~CCharString();
+     ((CBaseClass*)(p))->CBaseClass::~CBaseClass();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/98/global_Destval_0098cec0.cpp b/rebuild/src/compiled/00/98/global_Destval_0098cec0.cpp
+index 4caa87af70..b2e0b9bd44 100644
+--- a/rebuild/src/compiled/00/98/global_Destval_0098cec0.cpp
++++ b/rebuild/src/compiled/00/98/global_Destval_0098cec0.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_0098cec0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x0098cec0
+@@ -6,14 +8,14 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_0098cec0;
+-struct FableDestHost_0098cec0;
++struct FableDestHost_0098cec0 {
++    CCharString m_0;   // +0x0
++    CCharString m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_0098cec0(FableDestMember_0098cec0* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_0098cec0(FableDestHost_0098cec0* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_0098cec0(FableDestHost_0098cec0* self)
+ {
+-    FableMemberDtor_0098cec0((FableDestMember_0098cec0*)((char*)self + 0x4));
+-    FableBaseDtor_0098cec0(self);
+-}
+\ No newline at end of file
++    self->m_4.~CCharString();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp b/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
+index 1b9b5f1f90..0d93ac5fcf 100644
+--- a/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Erase_0099f400.cpp
+@@ -9,16 +9,16 @@
+ // block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
+ // (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
+ #pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
++template <class> class CBasicString; template <> class CBasicString<char> { public:                       // CBasicString<char>, 13 bytes
+     char*         PData;                        // +0x00
+     unsigned long StringLength;                 // +0x04
+     unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
+     bool          UseFastExtend : 1;            // +0x0c
+-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
++    CBasicString(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
+     void Truncate(unsigned long length);        // 0x009A0080
+     void Insert(long position, const char* text); // 0x009A06B0
+     bool operator==(const char* text) const;    // 0x004115A0
+-};
++}; typedef CBasicString<char> CBasicStringChar;
+ class CCharStringData { public:                        // 17 bytes
+     CBasicStringChar Data;                      // +0x00
+     long             NoRefs;                    // +0x0d
+diff --git a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+index f383ced952..96b14924f1 100644
+--- a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+@@ -24,13 +24,13 @@ void __cdecl operator delete[](void* block);           // 0x00BFEB1C
+ extern long g_CCharStringInstanceCount;                // 0x013BD800
+ 
+ #pragma pack(push, 1)
+-struct CBasicStringChar {                              // CBasicString<char>, 13 bytes
++template <class> class CBasicString; template <> class CBasicString<char> { public:                              // CBasicString<char>, 13 bytes
+     char*         PData;                               // +0x00
+     unsigned long StringLength;                        // +0x04
+     unsigned long DataLength : 31;                     // +0x08
+     bool          UseFastExtend : 1;                   // +0x0b..0x0c
+-    CBasicStringChar(const char* text);                // 0x009A0590
+-    ~CBasicStringChar()
++    CBasicString(const char* text);                // 0x009A0590
++    ~CBasicString()
+     {
+         if (PData) {
+             delete[] PData;
+@@ -39,7 +39,7 @@ struct CBasicStringChar {                              // CBasicString<char>, 13
+         StringLength = 0;
+         DataLength = 0;
+     }
+-};
++}; typedef CBasicString<char> CBasicStringChar;
+ class CCharStringData { public:                               // 17 bytes
+     CBasicStringChar Data;                             // +0x00
+     long             NoRefs;                           // +0x0d
+diff --git a/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp b/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
+index ba83bbc434..324c93a9f2 100644
+--- a/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_MakeOwnCopyOfDataOrEmptyString_0099eb40.cpp
+@@ -13,20 +13,20 @@
+ //   the existing local model's protected section (in-place respell), as the landed callers 0x0099F3B0 Append / 0x0099F3D0 bind it.
+ #include "fable_compiler.h"
+ #pragma pack(push, 1)
+-struct CBasicStringChar {                     // CBasicString<char>, 13 bytes
++template <class> class CBasicString; template <> class CBasicString<char> { public:                     // CBasicString<char>, 13 bytes
+     char*         PData;                      // +0x00
+     unsigned long StringLength;               // +0x04
+     unsigned long DataLength    : 31;         // +0x08 bits 0..30
+     unsigned long m_reserved    : 1;          // +0x08 bit 31 (not initialised here)
+     unsigned char UseFastExtend : 1;          // +0x0c bit 0
+-    CBasicStringChar(const char* text);       // 0x009A0590
+-    FABLE_FORCEINLINE CBasicStringChar(long length, unsigned long growth)
++    CBasicString(const char* text);       // 0x009A0590
++    FABLE_FORCEINLINE CBasicString(long length, unsigned long growth)
+         : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+     {
+-        Initialise(length, growth);
++        SetString((unsigned long)(length), (char)(growth));
+     }
+-    void Initialise(long length, unsigned long growth);   // 0x009A0390
+-};
++    protected: void SetString(unsigned long length, char growth); public:   // 0x009A0390
++}; typedef CBasicString<char> CBasicStringChar;
+ class CCharStringData { public:                      // 17 bytes
+     CBasicStringChar Data;                    // +0x00
+     long             NoRefs;                  // +0x0d
+diff --git a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+index 77bb884080..c093cb041a 100644
+--- a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z
+ struct CharStringData { char* buffer; };  // *data == buffer base pointer
+ 
+-class CCharString { public:
++class CCharString { public: void SetChar(long, char); private: public:
+     CharStringData* data;  // [this+0] : 0 means empty
+ };
+ 
+@@ -10,8 +10,8 @@ class CCharString { public:
+ extern "C" void __fastcall CCharString_Detach(CCharString* self);
+ 
+ // self in ecx, dummy in edx (unused), index+ch on stack -> matches thiscall stack layout, ret 8
+-void __fastcall CCharString_SetChar(CCharString* self, int /*edx*/, long index, char ch)
+-{
++void CCharString::SetChar(long index, char ch)
++{ CCharString* self = this;
+     if (self->data != 0) {
+         CCharString_Detach(self);
+         char* base = *(char**)self->data;   // ecx = *(*this)
+diff --git a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+index e517cd0166..6e7c20626b 100644
+--- a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+@@ -8,11 +8,12 @@ struct StringHeader {
+     unsigned long length;     // +8
+ };
+ 
+-class CCharString { public:
++class CCharString { public: unsigned long Sizeof() const; private: public:
+     StringHeader* header;     // +0
+ };
+ 
+-unsigned long __fastcall CCharString_Sizeof(CCharString* self) {
++unsigned long CCharString::Sizeof() const
++{ const CCharString* self = this;
+     StringHeader* h = self->header;
+     unsigned long result = 4;
+     if (h != 0)
+diff --git a/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp b/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
+index 1726d7b8c1..f5d4b31c59 100644
+--- a/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_operator_0099f040.cpp
+@@ -7,16 +7,16 @@
+ // block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
+ // (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
+ #pragma pack(push, 1)
+-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
++template <class> class CBasicString; template <> class CBasicString<char> { public:                       // CBasicString<char>, 13 bytes
+     char*         PData;                        // +0x00
+     unsigned long StringLength;                 // +0x04
+     unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
+     bool          UseFastExtend : 1;            // +0x0c
+-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
++    CBasicString(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
+     void Truncate(unsigned long length);        // 0x009A0080
+     void Insert(long position, const char* text); // 0x009A06B0
+     bool operator==(const char* text) const;    // 0x004115A0
+-};
++}; typedef CBasicString<char> CBasicStringChar;
+ class CCharStringData { public:                        // 17 bytes
+     CBasicStringChar Data;                      // +0x00
+     long             NoRefs;                    // +0x0d
+diff --git a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+index 8677f6c6f1..f6d7be5272 100644
+--- a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+@@ -22,10 +22,10 @@ class CWideString {
+ public:
+     CWideStringData* PStringData;               // +0x00
+     const wchar_t* GetText() const { return PStringData == 0 ? g_emptyWideString : PStringData->Start; }
+-    long FindCharPos(long c) const;
++    long FindCharPos(unsigned short c) const;
+ };
+ 
+-long CWideString::FindCharPos(long c) const
++long CWideString::FindCharPos(unsigned short c) const
+ {
+     const wchar_t* found = wcschr(GetText(), (wchar_t)c);
+     if (found != 0)
+diff --git a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+index a94a8a9168..c9833652b9 100644
+--- a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+@@ -1,10 +1,10 @@
+ // CWideString::Sizeof @ 0099b2a0
+ // Leaf: ?CWideString_Sizeof@@YIKPAVCWideString@@@Z
+ struct WVec { long begin; long end; };
+-class CWideString { public: WVec* vec; };
++class CWideString { public: unsigned long Sizeof() const; private: public: WVec* vec; };
+ 
+-unsigned long __fastcall CWideString_Sizeof(CWideString* self)
+-{
++unsigned long CWideString::Sizeof() const
++{ const CWideString* self = this;
+     WVec* v = self->vec;
+     unsigned long r = 4;
+     if (v != 0)
+diff --git a/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp b/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
+index 9367333ea3..cb9e200865 100644
+--- a/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
++++ b/rebuild/src/compiled/00/9a/CBasicString009a07f0_CBasicString009a07f0_009a07f0.cpp
+@@ -7,19 +7,19 @@
+ // named by its address. The PDB base layout: PData +0, StringLength +4, DataLength:31 +8 (bit 31
+ // is a second untouched bitfield), UseFastExtend:1 +0xc.
+ #pragma pack(push, 1)
+-struct CBasicString_char {
++template <class> class CBasicString; template <> class CBasicString<char> { public:
+     char*         PData;                        // +0x00
+     unsigned long StringLength;                 // +0x04
+     unsigned long DataLength    : 31;           // +0x08 bits 0..30
+     unsigned long m_reserved    : 1;            // +0x08 bit 31 (not initialised here)
+     unsigned char UseFastExtend : 1;            // +0x0c bit 0
+-    void AssignFromData(const char* text, unsigned long length);   // 0x009A0300
+-    CBasicString_char(const char* text, unsigned long length)
++    protected: void SetString(const char* text, unsigned long length); public:   // 0x009A0300
++    CBasicString(const char* text, unsigned long length)
+         : PData(0), StringLength(0), DataLength(0), UseFastExtend(1)
+     {
+-        AssignFromData(text, length);
++        SetString(text, length);
+     }
+-};
++}; typedef CBasicString<char> CBasicString_char;
+ 
+ struct CBasicString_009a07f0 : CBasicString_char {
+     long m_mode;                                // +0x0d (unaligned: the base is 13 bytes)
+diff --git a/rebuild/src/compiled/00/9a/CSystemManager_InitWindow_009a64b0.cpp b/rebuild/src/compiled/00/9a/CSystemManager_InitWindow_009a64b0.cpp
+index 5902fe2df5..17bdf60f6a 100644
+--- a/rebuild/src/compiled/00/9a/CSystemManager_InitWindow_009a64b0.cpp
++++ b/rebuild/src/compiled/00/9a/CSystemManager_InitWindow_009a64b0.cpp
+@@ -44,10 +44,10 @@ extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND wnd, int show);
+ extern "C" __declspec(dllimport) int __stdcall UpdateWindow(HWND wnd);
+ long __stdcall SystemManagerWndProc(HWND wnd, unsigned int msg, unsigned int wparam, long lparam);   // 0x009A5B60
+ 
+-namespace N_0099af00 { struct CWideString {
++struct CWideString {
+     void* PStringData;
+     operator const unsigned short*() const;                // 0x0099AF00
+-}; } using N_0099af00::CWideString;
++};
+ class CSystemManager { public:
+     unsigned char _pad00[0x90];
+     HINSTANCE     WinInstanceHandle;                       // +0x90
+@@ -89,4 +89,4 @@ bool CSystemManager::InitWindow(long width, long height)
+     UpdateWindow(ApplicationWinHandle);
+     WindowValid = true;
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+index 45f334a746..0c9e37f309 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+@@ -3,13 +3,13 @@
+ // Leaf: ConsoleConsoleListContainingString
+ #include "fable_compiler.h"
+ #include <string.h>
+-namespace X_009eb590{
++
+ #pragma pack(push,1)
+ // Layout: CCharStringData retail17 bytes: text0,length4,capacity8,owned12,refs13.
+ struct CCharStringData{char*Text;unsigned long Length,Capacity;bool Owned;long References;};
+ #pragma pack(pop)
+ extern const char EmptyString[];
+-struct CCharString{CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
++class CCharString{ public:CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
+ // Layout: PDB CGenericVar28, ValString+8; CConsoleInputBase8 Name+4.
+ struct CGenericVar{unsigned Prefix,Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;};
+ namespace std{template<class T>struct vector{T*Start,*Finish,*Storage;};}
+@@ -21,4 +21,3 @@ struct CConsole{unsigned char Prefix[0x40];Node*Header;void SendMessageToUser(co
+ void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
+  Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/global_Destval_009e63f0.cpp b/rebuild/src/compiled/00/9e/global_Destval_009e63f0.cpp
+index d1724d49e3..9cf3a0c91a 100644
+--- a/rebuild/src/compiled/00/9e/global_Destval_009e63f0.cpp
++++ b/rebuild/src/compiled/00/9e/global_Destval_009e63f0.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_009e63f0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x009e63f0
+@@ -6,14 +8,14 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_009e63f0;
+-struct FableDestHost_009e63f0;
++struct FableDestHost_009e63f0 {
++    CCharString m_0;   // +0x0
++    CCharString m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_009e63f0(FableDestMember_009e63f0* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_009e63f0(FableDestHost_009e63f0* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_009e63f0(FableDestHost_009e63f0* self)
+ {
+-    FableMemberDtor_009e63f0((FableDestMember_009e63f0*)((char*)self + 0x4));
+-    FableBaseDtor_009e63f0(self);
+-}
+\ No newline at end of file
++    self->m_4.~CCharString();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/a2/CLandscapeBackgroundPatch_vectordeletingdestructor_00a294b0.cpp b/rebuild/src/compiled/00/a2/CLandscapeBackgroundPatch_vectordeletingdestructor_00a294b0.cpp
+index b46b740f6f..f426430d09 100644
+--- a/rebuild/src/compiled/00/a2/CLandscapeBackgroundPatch_vectordeletingdestructor_00a294b0.cpp
++++ b/rebuild/src/compiled/00/a2/CLandscapeBackgroundPatch_vectordeletingdestructor_00a294b0.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00a294b0(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00a294b0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00a294b0(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a3/global_Destval_00a3fd40.cpp b/rebuild/src/compiled/00/a3/global_Destval_00a3fd40.cpp
+index 874a5f226f..1bffabf4ed 100644
+--- a/rebuild/src/compiled/00/a3/global_Destval_00a3fd40.cpp
++++ b/rebuild/src/compiled/00/a3/global_Destval_00a3fd40.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00a3fd40@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00a3fd40
+@@ -6,14 +8,14 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_00a3fd40;
+-struct FableDestHost_00a3fd40;
++struct FableDestHost_00a3fd40 {
++    CCharString m_0;   // +0x0
++    CCharString m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00a3fd40(FableDestMember_00a3fd40* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00a3fd40(FableDestHost_00a3fd40* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00a3fd40(FableDestHost_00a3fd40* self)
+ {
+-    FableMemberDtor_00a3fd40((FableDestMember_00a3fd40*)((char*)self + 0x4));
+-    FableBaseDtor_00a3fd40(self);
+-}
+\ No newline at end of file
++    self->m_4.~CCharString();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/a5/CLandscapeBackgroundPatch_vectordeletingdestructor_00a52170.cpp b/rebuild/src/compiled/00/a5/CLandscapeBackgroundPatch_vectordeletingdestructor_00a52170.cpp
+index e7f8fc9744..f80624bfea 100644
+--- a/rebuild/src/compiled/00/a5/CLandscapeBackgroundPatch_vectordeletingdestructor_00a52170.cpp
++++ b/rebuild/src/compiled/00/a5/CLandscapeBackgroundPatch_vectordeletingdestructor_00a52170.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00a52170(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00a52170(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00a52170(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e590.cpp b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e590.cpp
+index 02aa026ed9..27bbf2a21f 100644
+--- a/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e590.cpp
++++ b/rebuild/src/compiled/00/a6/CLandscapeBackgroundPatch_vectordeletingdestructor_00a6e590.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00a6e590(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00a6e590(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00a6e590(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp b/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
+index 9f77157537..c8b305a38e 100644
+--- a/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
++++ b/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
+@@ -1,20 +1,18 @@
+ // Byte-exact reconstruction of STL _Cons_val for
+-// pair<CWideString const, CChecksumCacheFile::CEntry>
++// pair<CCharString const, CChecksumCacheFile::CEntry>
+ // retail 0x00a6ed60
+ #include <new>
+ 
+-// CWideString: single pointer-sized member; copy ctor is an out-of-line thiscall
+-namespace N_0099ec30 { struct CWideString {
+-    wchar_t* p;
+-    CWideString(const CWideString& o);   // extern copy ctor @ 0x99ec30
+-}; } using N_0099ec30::CWideString;
++// CCharString: single pointer-sized member; copy ctor is an out-of-line thiscall
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct CEntry {
+     int raw[13];   // 52 bytes, copied verbatim
+ };
+ 
+ struct MyPair {
+-    CWideString first;   // +0
++    CCharString first;   // +0
+     CEntry     second;   // +4
+ };
+ 
+@@ -22,7 +20,7 @@ struct MyPair {
+ void __fastcall Cons_val_CEntry___(MyPair* dest, MyPair* src)
+ {
+     if (dest) {
+-        new (&dest->first) CWideString(src->first);
++        new (&dest->first) CCharString(src->first);
+         dest->second = src->second;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a9/global_Destval_00a9c910.cpp b/rebuild/src/compiled/00/a9/global_Destval_00a9c910.cpp
+index 4a5cfa6a7c..3959881af7 100644
+--- a/rebuild/src/compiled/00/a9/global_Destval_00a9c910.cpp
++++ b/rebuild/src/compiled/00/a9/global_Destval_00a9c910.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00a9c910@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00a9c910
+@@ -10,13 +12,14 @@ class CChunkedFileSuperChunk {
+ public:
+     virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+ };
+-struct FableDestMember_00a9c910;
+-struct FableDestHost_00a9c910;
++struct FableDestHost_00a9c910 {
++    char pad[0x6c];
++    CCharString m_6c;   // +0x6c
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c910(FableDestMember_00a9c910* m);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00a9c910(FableDestHost_00a9c910* self)
+ {
+-    FableMemberDtor_00a9c910((FableDestMember_00a9c910*)((char*)self + 0x6c));
++    self->m_6c.~CCharString();
+     ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp b/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp
+index dd8fdf04ab..fca5035f3d 100644
+--- a/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp
++++ b/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00a9c980@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00a9c980
+@@ -10,13 +12,14 @@ class CChunkedFileSuperChunk {
+ public:
+     virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+ };
+-struct FableDestMember_00a9c980;
+-struct FableDestHost_00a9c980;
++struct FableDestHost_00a9c980 {
++    char pad[0x40];
++    CCharString m_40;   // +0x40
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c980(FableDestMember_00a9c980* m);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00a9c980(FableDestHost_00a9c980* self)
+ {
+-    FableMemberDtor_00a9c980((FableDestMember_00a9c980*)((char*)self + 0x40));
++    self->m_40.~CCharString();
+     ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a9/global_Destval_00a9c9a0.cpp b/rebuild/src/compiled/00/a9/global_Destval_00a9c9a0.cpp
+index 80ca16b618..87900fbb42 100644
+--- a/rebuild/src/compiled/00/a9/global_Destval_00a9c9a0.cpp
++++ b/rebuild/src/compiled/00/a9/global_Destval_00a9c9a0.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00a9c9a0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00a9c9a0
+@@ -10,13 +12,14 @@ class CChunkedFileSuperChunk {
+ public:
+     virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+ };
+-struct FableDestMember_00a9c9a0;
+-struct FableDestHost_00a9c9a0;
++struct FableDestHost_00a9c9a0 {
++    char pad[0x40];
++    CCharString m_40;   // +0x40
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c9a0(FableDestMember_00a9c9a0* m);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00a9c9a0(FableDestHost_00a9c9a0* self)
+ {
+-    FableMemberDtor_00a9c9a0((FableDestMember_00a9c9a0*)((char*)self + 0x40));
++    self->m_40.~CCharString();
+     ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad0870.cpp b/rebuild/src/compiled/00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad0870.cpp
+index 3cd51dfe8b..2db30e0b5d 100644
+--- a/rebuild/src/compiled/00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad0870.cpp
++++ b/rebuild/src/compiled/00/ad/CLandscapeBackgroundPatch_vectordeletingdestructor_00ad0870.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_00ad0870(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T { CCharString m_string; void* ScalarDeletingDestructor_00ad0870(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00ad0870(unsigned flags) {
+-    this->Dtor_0099eae0();
++    m_string.~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b5/CAIGameCameraBase_GetControlAngleXY_00b59760.cpp b/rebuild/src/compiled/00/b5/CAIGameCameraBase_GetControlAngleXY_00b59760.cpp
+index e3dacd2bd6..886806c5f6 100644
+--- a/rebuild/src/compiled/00/b5/CAIGameCameraBase_GetControlAngleXY_00b59760.cpp
++++ b/rebuild/src/compiled/00/b5/CAIGameCameraBase_GetControlAngleXY_00b59760.cpp
+@@ -1,16 +1,14 @@
+ #include "rebuild_abi.h"
+ // CAIGameCameraBase::GetControlAngleXY @ 0x00b59760
+-struct Loc { int v; };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ class CAIGameCameraBase { public:
+     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+-    virtual void v8(); virtual void GetSub(Loc *out); // slot 9 = 0x24
++    virtual void v8(); virtual CCharString GetSub(); // slot 9 = 0x24
+     void GetControlAngleXY();
+ };
+-extern "C" void FABLE_FASTCALL FableConsume_b59760(Loc *p);
+ void CAIGameCameraBase::GetControlAngleXY()
+ {
+-    Loc local;
+-    GetSub(&local);
+-    FableConsume_b59760(&local);
+-}
+\ No newline at end of file
++    GetSub();   // the returned string is destroyed at once
++}
+diff --git a/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp b/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp
+index bc5d497412..8951e68359 100644
+--- a/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp
++++ b/rebuild/src/compiled/00/cb/global_Destval_00cb6400.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00cb6400@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00cb6400
+@@ -6,14 +8,15 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0xc]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_00cb6400;
+-struct FableDestHost_00cb6400;
++struct FableDestHost_00cb6400 {
++    CCharString m_0;   // +0x0
++    char pad_4[0x8];
++    CCharString m_c;   // +0xc
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00cb6400(FableDestMember_00cb6400* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00cb6400(FableDestHost_00cb6400* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00cb6400(FableDestHost_00cb6400* self)
+ {
+-    FableMemberDtor_00cb6400((FableDestMember_00cb6400*)((char*)self + 0xc));
+-    FableBaseDtor_00cb6400(self);
+-}
+\ No newline at end of file
++    self->m_c.~CCharString();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/cd/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00cd4600.cpp b/rebuild/src/compiled/00/cd/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00cd4600.cpp
+index 4d53fa13ed..41d9d6a340 100644
+--- a/rebuild/src/compiled/00/cd/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00cd4600.cpp
++++ b/rebuild/src/compiled/00/cd/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00cd4600.cpp
+@@ -6,14 +6,8 @@
+ // by CCharString::~CCharString (retail 0x0099eae0, a this-in-ecx call). The
+ // final dtor call is a tail-call (mov ecx,esi; pop esi; jmp).
+ 
+-class CCharString { public:
+-    char* p;
+-};
+-
+-// CCharString::~CCharString (retail 0x0099eae0). Modeled as a this-in-ecx call
+-// via __fastcall (ecx=self, edx unused) so no scalar-deleting-destructor helper
+-// is generated into this translation unit.
+-void __fastcall CCharStringDtor(CCharString* self);
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ // pair<CCharString, CSymbolMap::CSymbolInfo> layout, from the teardown order:
+ // destructible sub-objects at +0, +4, +8.
+@@ -33,7 +27,7 @@ struct AllocDestVal_pair_CCharString_CSymbolInfo {
+ void AllocDestVal_pair_CCharString_CSymbolInfo::_Dest_val()
+ {
+     PairCharStringSymbolInfo* self = reinterpret_cast<PairCharStringSymbolInfo*>(this);
+-    CCharStringDtor(&self->m2);
+-    CCharStringDtor(&self->m1);
+-    CCharStringDtor(&self->m0);
+-}
+\ No newline at end of file
++    self->m2.~CCharString();
++    self->m1.~CCharString();
++    self->m0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/cd/global_Destval_00cd27b4.cpp b/rebuild/src/compiled/00/cd/global_Destval_00cd27b4.cpp
+index 9bab4d6094..77305f1465 100644
+--- a/rebuild/src/compiled/00/cd/global_Destval_00cd27b4.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destval_00cd27b4.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00cd27b4@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00cd27b4
+@@ -10,13 +12,14 @@ class CScriptGameResourceObjectScriptedThingBase {
+ public:
+     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
+ };
+-struct FableDestMember_00cd27b4;
+-struct FableDestHost_00cd27b4;
++struct FableDestHost_00cd27b4 {
++    CCharString m_0;   // +0x0
++    CScriptGameResourceObjectScriptedThingBase m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00cd27b4(FableDestHost_00cd27b4* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00cd27b4(FableDestHost_00cd27b4* self)
+ {
+-    ((CScriptGameResourceObjectScriptedThingBase*)((FableDestMember_00cd27b4*)((char*)self + 0x4)))->CScriptGameResourceObjectScriptedThingBase::~CScriptGameResourceObjectScriptedThingBase();
+-    FableBaseDtor_00cd27b4(self);
+-}
+\ No newline at end of file
++    self->m_4.CScriptGameResourceObjectScriptedThingBase::~CScriptGameResourceObjectScriptedThingBase();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/cd/global_Destval_00cd44e0.cpp b/rebuild/src/compiled/00/cd/global_Destval_00cd44e0.cpp
+index 6af79fceb3..24bedafdcc 100644
+--- a/rebuild/src/compiled/00/cd/global_Destval_00cd44e0.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destval_00cd44e0.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00cd44e0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00cd44e0
+@@ -6,14 +8,14 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_00cd44e0;
+-struct FableDestHost_00cd44e0;
++struct FableDestHost_00cd44e0 {
++    CCharString m_0;   // +0x0
++    CCharString m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00cd44e0(FableDestMember_00cd44e0* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00cd44e0(FableDestHost_00cd44e0* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00cd44e0(FableDestHost_00cd44e0* self)
+ {
+-    FableMemberDtor_00cd44e0((FableDestMember_00cd44e0*)((char*)self + 0x4));
+-    FableBaseDtor_00cd44e0(self);
+-}
+\ No newline at end of file
++    self->m_4.~CCharString();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/cd/global_Destval_00cd45c0.cpp b/rebuild/src/compiled/00/cd/global_Destval_00cd45c0.cpp
+index 4b94168f37..d038fa0b7c 100644
+--- a/rebuild/src/compiled/00/cd/global_Destval_00cd45c0.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destval_00cd45c0.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00cd45c0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00cd45c0
+@@ -6,14 +8,14 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_00cd45c0;
+-struct FableDestHost_00cd45c0;
++struct FableDestHost_00cd45c0 {
++    CCharString m_0;   // +0x0
++    CCharString m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00cd45c0(FableDestMember_00cd45c0* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00cd45c0(FableDestHost_00cd45c0* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00cd45c0(FableDestHost_00cd45c0* self)
+ {
+-    FableMemberDtor_00cd45c0((FableDestMember_00cd45c0*)((char*)self + 0x4));
+-    FableBaseDtor_00cd45c0(self);
+-}
+\ No newline at end of file
++    self->m_4.~CCharString();
++    self->m_0.~CCharString();
++}
+diff --git a/rebuild/src/compiled/00/cd/global_Destval_00cd4fd0.cpp b/rebuild/src/compiled/00/cd/global_Destval_00cd4fd0.cpp
+index ff81b2be52..b96b6983ac 100644
+--- a/rebuild/src/compiled/00/cd/global_Destval_00cd4fd0.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destval_00cd4fd0.cpp
+@@ -1,4 +1,6 @@
+ #include "rebuild_abi.h"
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ // Leaf: @FableDestVal_00cd4fd0@4
+ 
+ // _Dest_val<std::allocator<...>,...> @ 0x00cd4fd0
+@@ -6,14 +8,14 @@
+ // tail-jumps to the base/next destructor with this in ecx. Shape:
+ //   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+ //   mov ecx,esi; pop esi; jmp base_dtor.
+-struct FableDestMember_00cd4fd0;
+-struct FableDestHost_00cd4fd0;
++struct FableDestHost_00cd4fd0 {
++    CCharString m_0;   // +0x0
++    CCharString m_4;   // +0x4
++};
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00cd4fd0(FableDestMember_00cd4fd0* m);
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00cd4fd0(FableDestHost_00cd4fd0* self);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00cd4fd0(FableDestHost_00cd4fd0* self)
+ {
+-    FableMemberDtor_00cd4fd0((FableDestMember_00cd4fd0*)((char*)self + 0x4));
+-    FableBaseDtor_00cd4fd0(self);
+-}
+\ No newline at end of file
++    self->m_4.~CCharString();
++    self->m_0.~CCharString();
++}

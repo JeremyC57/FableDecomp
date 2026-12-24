@@ -1,0 +1,5 @@
+owner	old	new	target
+00b6ca10	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	00b6ca10
+00b6d6a0	?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b6d6a0
+00b2ee00	?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z	??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00
+00b2ee00	?Dtor@CCompositeSurfaceCache@@QAEXXZ	??1CCompositeSurfaceCache@@UAE@XZ	00b2b910

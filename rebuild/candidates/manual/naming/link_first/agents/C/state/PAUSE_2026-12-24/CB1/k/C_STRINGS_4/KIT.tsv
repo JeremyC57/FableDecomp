@@ -1,0 +1,26 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0047b630	C_STRINGS_4	respell	self	hand_port	??$__uninitialized_fill_n@PAVCQuestObjectiveDesc@CHeroLogBook@@IV12@@std@@YIPAVCQuestObjectiveDesc@CHeroLogBook@@PAV12@IABV12@ABU__false_type@0@@Z	0047b630	
+004b82d0	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@VCCharString@@K@std@@U12@@std@@YIXPAU?$pair@VCCharString@@K@0@ABU10@@Z	004b82d0	
+00511f10	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@$$CBVCCharString@@J@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@J@0@ABU10@@Z	00511f10	
+00511f30	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z	00511f30	
+00514160	C_STRINGS_4	respell	callee	hand_port	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00518b60	
+00518b60	C_STRINGS_4	respell	self	hand_port	??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z	00518b60	
+005e0f40	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@ABU10@@Z	005e0f40	
+006951a0	C_STRINGS_4	respell	self	hand_port	??$?0JVCCharString@@@?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z	006951a0	
+006e68a0	C_STRINGS_4	respell	self	hand_port	??$__uninitialized_copy@PBVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PBV12@0PAV12@ABU__false_type@0@@Z	006e68a0	
+006f0560	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@0@ABU10@@Z	006f0560	
+006fb1a0	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@VCCharString@@M@std@@U12@@std@@YIXPAU?$pair@VCCharString@@M@0@ABU10@@Z	006fb1a0	
+007ac8f0	C_STRINGS_4	respell	self	hand_port	??$__uninitialized_copy@PBVCCharString@@PAV1@@std@@YIPAVCCharString@@PBV1@0PAV1@ABU__false_type@0@@Z	007ac8f0	
+0086aaf0	C_STRINGS_4	respell	self	hand_port	??$_Construct@VCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@V123@@std@@YIXPAVCMorphSetSkeletalMorph@CMorphSet@CRandomAppearanceMorph@@ABV123@@Z	0086aaf0	
+008cfe00	C_STRINGS_4	respell	self	hand_port	?GetDataString@CGameScriptThing@@UBE?AVCCharString@@XZ	008cfe00	
+0099e4b0	C_STRINGS_4	respell	callee	hand_port	??0CCharString@@QAE@XZ	009cb910	
+0099ec30	C_STRINGS_4	respell	callee	hand_port	??0CCharString@@QAE@ABV0@@Z	0047b630,004b82d0,00511f10,00518b60,005e0f40,006951a0,006e68a0,006f0560,006fb1a0,007ac8f0,0086aaf0,008cfe00,0099ac90,009cb910,00a2a330,00a537d0,00a6ed60,00aa7c70,00cbc940	
+009cb910	C_STRINGS_4	respell	self	hand_port	??0CBankCreatorException@@QAE@ABVCCharString@@@Z	009cb910	
+00a2a330	C_STRINGS_4	respell	self	hand_port	??$_Construct@VCLipSyncEntry@CMeshDataBank@@V12@@std@@YIXPAVCLipSyncEntry@CMeshDataBank@@ABV12@@Z	00a2a330	
+00a537d0	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@$$CBVCCharString@@M@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@M@0@ABU10@@Z	00a537d0	
+00a6ed60	C_STRINGS_4	respell	self	hand_port	??$_Construct@U?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@@Z	00a6ed60	
+00cba4a0	C_STRINGS_4	respell	self	hand_port	??$__uninitialized_copy@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@00ABU__false_type@0@@Z	00cba4a0,00cbc940	
+00cba4e0	C_STRINGS_4	respell	self	hand_port	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	00cba4e0,00cbc940	
+00cbb200	C_STRINGS_4	respell	callee	hand_port	??$__destroy_aux@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0ABU__false_type@0@@Z	00cbc940	
+00cbc940	C_STRINGS_4	respell	self	hand_port	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z	00cbc940	
+00472896	C_STRINGS_4	respell	self	hand_port	??$GFSerialiseMapBinaryIn@VCCharString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@@Z	00472896	

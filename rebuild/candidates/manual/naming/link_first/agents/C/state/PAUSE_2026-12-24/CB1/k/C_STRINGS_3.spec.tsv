@@ -1,0 +1,15 @@
+004a8fb0	CAtmosCopyInfo	~CAtmosCopyInfo	the compiled name of the row is ??1CAtmosCopyInfo@@QAE@XZ
+004abc00	std	_Destroy	the compiled name of the row is ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+004af240	CQuestManager::CQuestCard	~CQuestCard	the compiled name of the row is ??1CQuestCard@CQuestManager@@QAE@XZ
+004b65c0	NQuestManager::CRuntimeQuestPersistence::CPersistInfo	~CPersistInfo	the compiled name of the row is ??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+004b83b0	std	_Destroy	the compiled name of the row is ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+004fad50	CThingAICreatureInit	~CThingAICreatureInit	the compiled name of the row is ??1CThingAICreatureInit@@QAE@XZ
+00525df0	CThingTypeInit	~CThingTypeInit	the compiled name of the row is ??1CThingTypeInit@@QAE@XZ
+00564890	CTCHeroOnlineScoreboard::CClanMember	~CClanMember	the compiled name of the row is ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+00566530	std	_Destroy	the compiled name of the row is ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+00566550	std	_Destroy	the compiled name of the row is ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+006f8fc0	CSymbolMap::CSymbolInfo	~CSymbolInfo	the compiled name of the row is ??1CSymbolInfo@CSymbolMap@@QAE@XZ
+00754b90	CEnginePrimitiveAttachmentInfo	~CEnginePrimitiveAttachmentInfo	the compiled name of the row is ??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+007699e0	std	_Destroy	the compiled name of the row is ??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+00cb6000	std::pair<CCharString,CScriptInfo>	~pair	the compiled name of the row is ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+00cb6400	std	_Destroy	the compiled name of the row is ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z

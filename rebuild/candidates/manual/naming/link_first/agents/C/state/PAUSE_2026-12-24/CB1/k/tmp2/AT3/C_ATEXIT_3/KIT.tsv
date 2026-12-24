@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099b510	C_ATEXIT_3	respell	callee	hand_port	??1CWideString@@QAE@XZ	0122a690	
+0099eae0	C_ATEXIT_3	respell	callee	hand_port	??1CCharString@@QAE@XZ	012299b0,01229ba8,0122a1c0	
+012299b0	C_ATEXIT_3	respell	self	hand_port	_$E2	012299b0	
+01229ba8	C_ATEXIT_3	respell	self	hand_port	_$E2	01229ba8	
+0122a690	C_ATEXIT_3	respell	self	hand_port	_$E2	0122a690	
+013bad28	C_ATEXIT_3	respell	callee	hand_port	?g_CCharString_013bad28@@3VCCharString@@A	012299b0	
+013bae00	C_ATEXIT_3	respell	callee	hand_port	?STrapCycle@?A0xf91fa7da@@3VCCharString@@A	01229ba8	
+013ca7d4	C_ATEXIT_3	respell	callee	hand_port	?SymbolHeaderDir@NBankFileManager@@3VCWideString@@A	0122a690	
+0122a1c0	C_ATEXIT_3	respell	self	hand_port	_$E2	0122a1c0	
+013bafcc	C_ATEXIT_3	respell	callee	hand_port	?g_CCharString_013bafcc@@3VCCharString@@A	0122a1c0	

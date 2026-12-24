@@ -1,0 +1,2 @@
+address	from	to	rule
+00841e90	NODUPLICATES	ANY	pick-any by its inline definition in engine/LSocket.h; MAY list, account A 2026-12-23

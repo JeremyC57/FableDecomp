@@ -1,0 +1,151 @@
+thin_row	unit	compared with the unit at HEAD	line of the verdict on the thin row (vtgate2; OK slots left out)
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXAnimatedPrimitiveBlockChunk@@6B@ retail 0129e404 slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXAnimatedPrimitiveChunk@@6B@ retail 0129e278 slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXBoundingBoxChunk@@6B@ retail 0129e2fc slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXBoundingSphereChunk@@6B@ retail 0129e2bc slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXLoader@@6B@ retail 0129e450 slots 1 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXMappingInfoChunk@@6B@ retail 0129e238 slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXTextureIndexChunk@@6B@ retail 0129e1f8 slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXTriangleStripChunk@@6B@ retail 0129e380 slots 11 OK notes 0
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXUVTangentChunk@@6B@ retail 0129e3c0 slots 11 BAD notes 0
+00aa7370	00aa5c80	same line	  7 BAD 00aa6a60 ?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z want ?ReadFromFile@C3DMeshFileXUVTangentChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z;ReadFromFile@C3DMeshFileXUVTangentChunkMethods
+00aa7370	00aa5c80	same line	  9 BAD 00aa5b30 ?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXUVTangentChunkFactory@@QAEPAVCChunkedFileChunk@@XZ
+00aa7370	00aa5c80	same line	??_7C3DMeshFileXVertexDataChunk@@6B@ retail 0129e33c slots 11 BAD notes 0
+00aa7370	00aa5c80	same line	  9 BAD 00aa59c0 ?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ want ?CreateNewInstance@C3DMeshFileXVertexDataChunkFactory@@QAEPAVCChunkedFileChunk@@XZ;CreateNewInstance
+00aa7370	00aa5c80	same line	GATE2 BAD
+00aac7d0	00aab810	same line	??_7CActiveSoundInfo@@6B@ retail 0129e674 slots 2 BAD notes 0
+00aac7d0	00aab810	same line	  1 BAD retail slot 01359504 is not a code address in .text (our vftable longer than retail?)
+00aac7d0	00aab810	same line	  RETAIL_LONGER next dword 00aac7f0 is a manifest function start
+00aac7d0	00aab810	same line	GATE2 BAD
+00ac61f0	00ac53f0	same line	??_7C3DMeshFileEngineMaterialChunk@@6B@ retail 0129efc8 slots 11 BAD notes 1
+00ac61f0	00ac53f0	same line	  0 BAD 00ac6290 ??_EC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (48; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00ac61f0	00ac53f0	same line	??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+00ac61f0	00ac53f0	same line	??_7CMapFilenames@C3DMeshFileEngineMaterialChunk@@6B@ retail 0129efbc slots 2 OK notes 0
+00ac61f0	00ac53f0	same line	GATE2 BAD
+00af21e0	00af1600	same line	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@ retail 0129f38c slots 1 BAD notes 0
+00af21e0	00af1600	same line	  BOUND 0129f38c from the landed bindings; stored by the instruction at 00af1611, 00af168c
+00af21e0	00af1600	same line	  BAD no base CBankFile@N_009d6490@@ at offset 0, there: CParticleDataBank@NParticleEngine@@, CBankFileAsync@@, CBankFile@@, CBaseClassNonCopyable@@, CBaseClass@@
+00af21e0	00af1600	same line	  RETAIL_LONGER next dword 009d56c0 is a manifest function start
+00af21e0	00af1600	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+00af21e0	00af1600	same line	??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@ retail 0129f380 slots 1 BAD notes 0
+00af21e0	00af1600	same line	  BOUND 0129f380 from the landed bindings; stored by the instruction at 00af1617, 00af1686
+00af21e0	00af1600	same line	  BAD no base CBankSecondaryBase@@ at offset 356, there: CResourceBank@@, CBaseClassNonCopyable@@, CBaseClass@@
+00af21e0	00af1600	same line	GATE2 BAD
+00af7a90	00af7a90	other line	??_7CParticle@NParticleEngine@@6B@ retail 0129f4f0 slots 1 BAD notes 0
+00af7a90	00af7a90	same line	  RETAIL_LONGER next dword 00af7af0 is a manifest function start
+00af7a90	00af7a90	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+00af7a90	00af7a90	same line	GATE2 BAD
+00af7a90	00af7a90	only at HEAD	??_7CParticle@NParticleEngine@@6B@ retail 0129f4f0 slots 1 BAD notes 1
+00af7a90	00af7a90	only at HEAD	  0 BAD 00af7b40 ??_ECParticle@NParticleEngine@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00af7b40	00af7a90	other line	??_7CParticle@NParticleEngine@@6B@ retail 0129f4f0 slots 1 BAD notes 0
+00af7b40	00af7a90	same line	  RETAIL_LONGER next dword 00af7af0 is a manifest function start
+00af7b40	00af7a90	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+00af7b40	00af7a90	same line	GATE2 BAD
+00af7b40	00af7a90	only at HEAD	??_7CParticle@NParticleEngine@@6B@ retail 0129f4f0 slots 1 BAD notes 1
+00af7b40	00af7a90	only at HEAD	  0 BAD 00af7b40 ??_ECParticle@NParticleEngine@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00b2ee00	00b2b910	same line	??_7CCompositeSurfaceCache@@6B@ retail 012a116c slots 11 BAD notes 0
+00b2ee00	00b2b910	same line	  10 BAD 00b2b120 ?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ want ?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ
+00b2ee00	00b2b910	same line	  END next dword 006f0063 is in .text but no manifest function start (A4.1)
+00b2ee00	00b2b910	same line	GATE2 BAD
+00b4a480	00b47b50	same line	??_7CEngineLightingManager@@6BCEngineComponent@@@ retail 012a223c slots 1 BAD notes 0
+00b4a480	00b47b50	same line	  BOUND 012a223c from the landed bindings; stored by the instruction at 00b47b63, 00b482c5
+00b4a480	00b47b50	same line	  BASE CEngineComponent@@ at offset 12 by the type descriptor
+00b4a480	00b47b50	same line	  RETAIL_LONGER next dword 00b484b0 is a manifest function start
+00b4a480	00b47b50	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 10, 1 emitted (our table is short)
+00b4a480	00b47b50	same line	??_7CEngineLightingManager@@6BCEnginePrimitiveManager@@@ retail 012a2274 slots 1 BAD notes 0
+00b4a480	00b47b50	same line	  BOUND 012a2274 from the landed bindings; stored by the instruction at 00b47b5d, 00b482cb
+00b4a480	00b47b50	same line	  BASE CEnginePrimitiveManager@@ at offset 0 by the type descriptor
+00b4a480	00b47b50	same line	  RETAIL_LONGER next dword 00b44eb0 is a manifest function start
+00b4a480	00b47b50	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+00b4a480	00b47b50	same line	GATE2 BAD
+00b4a4a0	00b47b50	same line	??_7CEngineLightingManager@@6BCEngineComponent@@@ retail 012a223c slots 1 BAD notes 0
+00b4a4a0	00b47b50	same line	  BOUND 012a223c from the landed bindings; stored by the instruction at 00b47b63, 00b482c5
+00b4a4a0	00b47b50	same line	  BASE CEngineComponent@@ at offset 12 by the type descriptor
+00b4a4a0	00b47b50	same line	  RETAIL_LONGER next dword 00b484b0 is a manifest function start
+00b4a4a0	00b47b50	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 10, 1 emitted (our table is short)
+00b4a4a0	00b47b50	same line	??_7CEngineLightingManager@@6BCEnginePrimitiveManager@@@ retail 012a2274 slots 1 BAD notes 0
+00b4a4a0	00b47b50	same line	  BOUND 012a2274 from the landed bindings; stored by the instruction at 00b47b5d, 00b482cb
+00b4a4a0	00b47b50	same line	  BASE CEnginePrimitiveManager@@ at offset 0 by the type descriptor
+00b4a4a0	00b47b50	same line	  RETAIL_LONGER next dword 00b44eb0 is a manifest function start
+00b4a4a0	00b47b50	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+00b4a4a0	00b47b50	same line	GATE2 BAD
+00b6cab0	00b67920	same line	??_7CEngineLandscapeRenderer@@6B@ retail 012a2b54 slots 13 BAD notes 0
+00b6cab0	00b67920	same line	  10 BAD 00b6ca10 ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ want ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ
+00b6cab0	00b67920	same line	??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+00b6cab0	00b67920	same line	??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+00b6cab0	00b67920	same line	??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+00b6cab0	00b67920	same line	  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b6cab0	00b67920	same line	??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+00b6cab0	00b67920	same line	  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b6cab0	00b67920	same line	??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+00b6cab0	00b67920	same line	  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b6cab0	00b67920	same line	GATE2 BAD
+00b7ee60	00b71880	same line	??_7CEngineWaterRenderer@@6B@ retail 012a3364 slots 14 BAD notes 0
+00b7ee60	00b71880	same line	  13 BAD 00b6d6a0 ?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z want ?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z
+00b7ee60	00b71880	same line	??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+00b7ee60	00b71880	same line	??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+00b7ee60	00b71880	same line	??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+00b7ee60	00b71880	same line	  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b7ee60	00b71880	same line	??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+00b7ee60	00b71880	same line	  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b7ee60	00b71880	same line	??_7CVertexBufferWin32@@6B@ retail 0129ba20 slots 5 OK notes 0
+00b7ee60	00b71880	same line	??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+00b7ee60	00b71880	same line	  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b7ee60	00b71880	same line	GATE2 BAD
+00b83fa0	00b81cf0	same line	??_7CEngineSimulationManager@@6BCBaseClassNonCopyable@@@ retail 012a3984 slots 1 OK notes 0
+00b83fa0	00b81cf0	same line	  BOUND 012a3984 from the landed bindings; stored by the instruction at 00b81bd7, 00b81cfd
+00b83fa0	00b81cf0	same line	  BASE CBaseClassNonCopyable@@ at offset 0 by the type descriptor
+00b83fa0	00b81cf0	same line	??_7CEngineSimulationManager@@6BCEngineComponent@@@ retail 012a394c slots 2 BAD notes 0
+00b83fa0	00b81cf0	same line	  BOUND 012a394c from the landed bindings; stored by the instruction at 00b81bdd, 00b81d03
+00b83fa0	00b81cf0	same line	  BASE CEngineComponent@@ at offset 4 by the type descriptor
+00b83fa0	00b81cf0	same line	  0 BAD 00b83d20 ?v01@CEngineSimulationManager@@UAEXXZ want ??_ECEngineSimulationManager@@W3AEPAXI@Z
+00b83fa0	00b81cf0	same line	  1 BAD 00b81820 ??_ECEngineSimulationManager@@W3AEPAXI@Z want ?FrameStart@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z
+00b83fa0	00b81cf0	same line	  RETAIL_LONGER next dword 00b819e0 is a manifest function start
+00b83fa0	00b81cf0	same line	  RTTI_SLOTS the RTTI manifest lists a code slot 10, 2 emitted (our table is short)
+00b83fa0	00b81cf0	same line	GATE2 BAD
+00bb6710	00bb5040	same line	??_7CEngineClothRenderer@@6B@ retail 012a56ec slots 2 OK notes 0
+00bb6710	00bb5040	same line	??_7CEnginePrimitiveRenderUtil@@6B@ retail vftable ambiguous 00cc076c,012a3bd0
+00bb6710	00bb5040	same line	??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+00bb6710	00bb5040	same line	??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+00bb6710	00bb5040	same line	??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+00bb6710	00bb5040	same line	  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bb6710	00bb5040	same line	??_7CSimpleMemoryPool@@6B@ retail 0129a064 slots 1 OK notes 0
+00bb6710	00bb5040	same line	??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+00bb6710	00bb5040	same line	  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bb6710	00bb5040	same line	GATE2 BAD
+00bcbe80	00bca770	same line	??_7CEnginePrimitiveManagerSpriteTrails@@6B@ retail 012a6a10 slots 13 OK notes 0
+00bcbe80	00bca770	same line	??_7CShaderBase@@6B@ retail 0129a030 slots 2 BAD notes 0
+00bcbe80	00bca770	same line	  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bcbe80	00bca770	same line	  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00bcbe80	00bca770	same line	??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+00bcbe80	00bca770	same line	  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bcbe80	00bca770	same line	  2 BAD 009be210 ?CountReferences@CVertexShader@@UAEKXZ want ?CountReferences@CVertexShader@@EAEKXZ
+00bcbe80	00bca770	same line	GATE2 BAD
+00bcd7a0	00bcc5f0	same line	??_7CEnginePrimitiveManagerWeaponTrails@@6B@ retail 012a6aec slots 13 OK notes 0
+00bcd7a0	00bcc5f0	same line	??_7CShaderBase@@6B@ retail 0129a030 slots 2 BAD notes 0
+00bcd7a0	00bcc5f0	same line	  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bcd7a0	00bcc5f0	same line	  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00bcd7a0	00bcc5f0	same line	??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+00bcd7a0	00bcc5f0	same line	  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bcd7a0	00bcc5f0	same line	  2 BAD 009be210 ?CountReferences@CVertexShader@@UAEKXZ want ?CountReferences@CVertexShader@@EAEKXZ
+00bcd7a0	00bcc5f0	same line	GATE2 BAD
+00bdaec0	00bd9ed0	same line	??_7CEngineLandscapeMemoryManager@@6BCFailedAllocationHandler@@@ retail 012a7cbc slots 2 OK notes 0
+00bdaec0	00bd9ed0	same line	  BOUND 012a7cbc from the landed bindings; stored by the instruction at 00bd9ed6, 00bd9fdd
+00bdaec0	00bd9ed0	same line	  BASE CFailedAllocationHandler@@ at offset 0 by the type descriptor
+00bdaec0	00bd9ed0	same line	??_7CEngineLandscapeMemoryManager@@6BCMovableResource@@@ retail 012a7ca8 slots 4 OK notes 0
+00bdaec0	00bd9ed0	same line	  BOUND 012a7ca8 from the landed bindings; stored by the instruction at 00bd9edd, 00bd9fe3
+00bdaec0	00bd9ed0	same line	  BASE CMovableResource@@ at offset 4 by the type descriptor
+00bdaec0	00bd9ed0	same line	??_7CFailedAllocationHandler@@6B@ retail 0129b874 slots 2 OK notes 0
+00bdaec0	00bd9ed0	same line	??_7CMovableResource@@6B@ retail 0129b860 slots 4 BAD notes 0
+00bdaec0	00bd9ed0	same line	  2 BAD 009d50f0 __purecall want ?CanRelocateData@CMovableResource@@UBE_NJ@Z
+00bdaec0	00bd9ed0	same line	GATE2 BAD
+00bdaf60	00bd9ed0	same line	??_7CEngineLandscapeMemoryManager@@6BCFailedAllocationHandler@@@ retail 012a7cbc slots 2 OK notes 0
+00bdaf60	00bd9ed0	same line	  BOUND 012a7cbc from the landed bindings; stored by the instruction at 00bd9ed6, 00bd9fdd
+00bdaf60	00bd9ed0	same line	  BASE CFailedAllocationHandler@@ at offset 0 by the type descriptor
+00bdaf60	00bd9ed0	same line	??_7CEngineLandscapeMemoryManager@@6BCMovableResource@@@ retail 012a7ca8 slots 4 OK notes 0
+00bdaf60	00bd9ed0	same line	  BOUND 012a7ca8 from the landed bindings; stored by the instruction at 00bd9edd, 00bd9fe3
+00bdaf60	00bd9ed0	same line	  BASE CMovableResource@@ at offset 4 by the type descriptor
+00bdaf60	00bd9ed0	same line	??_7CFailedAllocationHandler@@6B@ retail 0129b874 slots 2 OK notes 0
+00bdaf60	00bd9ed0	same line	??_7CMovableResource@@6B@ retail 0129b860 slots 4 BAD notes 0
+00bdaf60	00bd9ed0	same line	  2 BAD 009d50f0 __purecall want ?CanRelocateData@CMovableResource@@UBE_NJ@Z
+00bdaf60	00bd9ed0	same line	GATE2 BAD

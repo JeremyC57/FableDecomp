@@ -1,0 +1,6 @@
+Step 6b (gate log, logs/OUTDIFF.txt): one landed object outside the kit holds an unused copy of a kit name that differs from its home. Home 0x00475E92, std::vector<C2DVector>::resize(unsigned int, const C2DVector&), 62 bytes, strong to pick-any; copy in 0x00AE7B10 (std::vector<C2DVector>::resize(unsigned int)), 66 bytes. Owner's rule "Unused copies" (EXTRA_RULES.md, 2026-12-23), point by point:
+(a) Nothing in the object of 0x00AE7B10 refers to the copy; the row expands it.
+(b) The copy stands in that object at HEAD under exactly the home's new name. The kit changes neither the row nor a header.
+(c) It runs the same body as the home: the same test of size against n, the same calls of erase 0x00440E00 and _M_fill_insert 0x00475ED0 with the same arguments. 0x00AE7B10 is speed code, the home size code: the copy has a second return at the end of the erase arm, where the home jumps to the common one, and loads the value's address into a register before it pushes it.
+(d) The home comes first in link order: catalog position 4495, the copy's row 44405.
+(e) Removing the copy was tried and breaks the row: with resize(n, x) as extern template or as a declaration the row has 23 bytes against 75. __forceinline, the other member order and the shared vector header leave the copy as it is.

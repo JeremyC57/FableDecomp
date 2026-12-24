@@ -1,0 +1,3 @@
+delete	?g_DefaultAnimComponents@@3VCAnimComponentMap@@A	013b8c30	005e0300	B_CALLERNAMES_6: all seven binders of this spelling are respelt (DATA_ADDEND rows); the member stands at 0x013B8C38
+delete	?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@ABW4EAnimComponent@@@Z	005dfa50	005e0300	B_CALLERNAMES_6: all its binders are respelt (DATA_ADDEND rows)
+delete	?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABW4EAnimComponent@@@Z	005dfa50	00867fe0	B_CALLERNAMES_6: all its binders are respelt (DATA_ADDEND rows)

@@ -1,0 +1,7 @@
+address	field	old	new
+009a0550	Module	CBasicString_char	CBasicString<char>
+009a07a0	Module	CBasicString_009a07a0	CCharStringData
+009a07f0	Module	CBasicString_009a07f0	CCharStringData
+009e6fa0	Module	SymbolMapSort	std
+009e7e40	Module	_global	std
+0099eb40	CompilerFlags	-	/O2 /Oy /W3 /d2inlS49
