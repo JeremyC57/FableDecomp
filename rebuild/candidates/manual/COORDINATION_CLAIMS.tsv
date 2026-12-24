@@ -5252,3 +5252,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0075cc60	naming	claimed	C_R3HDR_1 (CB4): constructor of CTCCameraPointScripted
 2026-12-24	C	01215369,01215374,0121537f,01215387,012153aa,012153b5,012153c0,012153d9,012153e1	naming	claimed	C_LIBPK_1 (CB4): thin unwind rows of 00c44eb0 and 00c44f80
 2026-12-24	C	00c46d30	naming	claimed	home of the SRegionNode keyed list destructor (table 0x012B7DF8), with 00c46ce0
+2026-12-24	C	00cdd190,00cdd1c0,00cdd1f0,00cdd220,00eed0b0,00eee730,00eee9a0,00eeeea0,00eef5a0,00eef730,00eef8c0,00eefa20,00eefb80,00eefce0,00eefe40,00eeffa0,00ef9190,00ef9f40,00efa420,00efaf90,00efb110,00efb670,00efbbd0,00efc190,rebuild/include/engine/CLevelScriptBase.h	naming	claimed	given by A (was ED1 CALLS_4, not built): ~CScriptBase 0x00CBD510 by one add-only switch

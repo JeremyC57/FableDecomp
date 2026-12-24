@@ -17,6 +17,11 @@ checkout), lane env sourced (S set), FABLE_ROOT / W pointing at the worktree.
                                                      headers, its new one against the kit's, and it must prove like any owner (a row with
                                                      no kit pair proves with the `$L` map alone). A header cannot be reverted per row, so a
                                                      failing includer stops the build; the headers go into FILES.tsv.
+  Rows that include a changed source (2026-12-24, first case 0x0122A790 under 0x01224100): a landed thin or fold row the kit does not
+                                                     change itself, but whose file compiles a source the kit changes (`#include "../src/compiled/..."`), joins the kit. Each is
+                                                     named on the screen, compiled with HEAD's text and with the kit's, and must prove its own function like any
+                                                     owner. It gets its lines in rows.txt, OWNERS.tsv, LEAFEQ.tsv and OPTION_S.tsv; FILES.tsv only when its comment
+                                                     lines change. EH funclet rows do not join this way.
 
 KIT.tsv: a PLAN3 row-range / family kit file (columns address, family, kind, side, route, target_spelling, owner_rows, flags).
 --decl DECL.tsv (owner 2026-12-18, EXTRA_RULES "strong local copies" rules 1 and 4): columns copy, symbol, home [, basis, home_not_self].
@@ -276,6 +281,22 @@ def kit_sources(texts, changed, read=None):
             seen.add(p); todo += [read(p), head_bytes(p) or b'']
     return sorted(seen & ch)
 
+def including_rows(changed, rows, ent, lent=None, text=None):
+    """{row: [changed sources]} (2026-12-24, A's order): the landed thin and fold rows that are not in the kit, but whose file compiles a source the kit changes
+    (naming_status.includers_of, transitive, the walk header_includers makes). An EH funclet row is not one: it is graded inside its parent's object."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    pre = 'rebuild/src/compiled/'; text = text or FR.row_text; srcs = [p for p in sorted(changed) if p.startswith(pre)]; out = {}
+    if srcs:
+        lent = lent or NS.landed_rows(); have = {str(x).lower() for x in rows}
+        for p in srcs:
+            for x in NS.includers_of(p[len(pre):], lent):
+                if x.lower() in ent and x.lower() not in have: out.setdefault(x.lower(), []).append(p)
+    return {x: ps for x, ps in sorted(out.items()) if not FR.is_funclet(text(x))}
+def parentless(inc, src2a, ok):
+    """the rows of including_rows() that have no changed source left: every row whose source they include went back, so their object is HEAD's again"""
+    return sorted(x for x, ps in inc.items() if not any(src2a.get(p) in ok for p in ps))
+
 AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol
 def funclet_kit(d, a, rows, leafeq):
     """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
@@ -451,8 +472,11 @@ def build(a):
     other = [p for p in git('status', '--porcelain', '--', 'rebuild').splitlines() if p[3:] not in changed and p[3:] not in hdrs and not p[3:].startswith('rebuild/candidates/')]
     if other: sys.exit('build handles in-place respells of landed rows (and, with --headers, shared headers) only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
     eqd = header_includers(W, hdrs) if hdrs else set()   # tools02d: the rows a changed header reaches (their preprocessed text differs)
+    inc_ = including_rows(changed, set(rows) | eqd, ent)
+    for x, ps in inc_.items(): print('%s joins the kit: its file includes %s, which the kit changes' % (x, ', '.join(os.path.basename(p) for p in ps)))
     fun_ = {x for x in set(rows) | (eqd & set(ent)) if x in ent and FR.is_funclet(FR.row_text(x))}
     rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_, x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies; EH funclet rows last, after their parents
+    n_ = sum(x not in fun_ for x in rows); rows[n_:n_] = sorted(inc_)   # after the rows whose source they include, before the EH funclet rows
     nol = leafless(rows, P_, self_lines(), ent)
     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))
     ssl_ = self_lines(); pl_ = planned(rows, L, hand, P_, ssl_, ent, fun_); stop_stale(rows, pl_[0], pl_[1], ent)
@@ -460,6 +484,7 @@ def build(a):
     num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
     model, merr = read_model(a.model) if a.model else (set(), '')
     if merr: sys.exit('--model: ' + merr)
+    model |= set(inc_)   # the kit respells nothing in them: the unchanged self needs no pair
     if err or set(num) - set(rows): sys.exit(err[0] if err else '%s names rows this build does not change: %s' % (NUM.FILE, ' '.join(sorted(set(num) - set(rows)))))
     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
     tgt_of = collections.defaultdict(set); wit = {}
@@ -491,9 +516,10 @@ def build(a):
         lns = [l for l in L if l['owner'] == o and l['X'] != '-']
         def revert(why):
             for p in (sp, tp):
-                if p in changed: subprocess.run(['git', 'checkout', '-q', '--', p])
+                if p in changed or o in inc_ and os.path.exists(p): subprocess.run(['git', 'checkout', '-q', '--', p])
             for ln in lns or [dict(owner=o, target='-', X='-', P='-')]: left.append((ln, why))
             if o in eqd: hard.append((o, why))   # tools02d: the header still reaches this row
+        if o in inc_ and parentless({o: inc_[o]}, src2a, ok): print('%s leaves the kit again: no source it includes changes any more' % o); continue
         # 0. comment lines the landing checks read (n06): a full mangled `// Leaf:` (the strict-leaf grade needs one) and a `// Flags:` line
         #    equal to the catalog's CompilerFlags (c32book flags). Comments only: the objects do not change.
         hself = [dict(self='y', X=old, P=new) for old, new, t in hand.get(o, []) if old == (P_.get(o + '#self') or '')]
@@ -913,6 +939,10 @@ def build(a):
             ok.remove(o_); leafeq[:] = [x for x in leafeq if x[0] != o_]; selfs.pop(o_, None); renames[:] = [x for x in renames if x[2] != o_]
             subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[o_]['Source']])
             left.append((dict(owner=o_, target='-', X='-', P='-'), 'hthin: a callee row of this kit that a HAND pair of the home rests on did not prove (%s)' % ','.join(sorted(t_ for t_ in a._hdep[o_] if t_ not in ok))))
+    for o_ in parentless(inc_, src2a, ok):   # a row of the kit went back after its proof, and with it the only changed source this row includes
+        if o_ not in ok: continue
+        ok.remove(o_); leafeq[:] = [x for x in leafeq if x[0] != o_]; selfs.pop(o_, None); renames[:] = [x for x in renames if x[2] != o_]
+        subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[o_]['Source']]); print('%s leaves the kit again: no source it includes changes any more' % o_)
     lost = handover_open(a._vac, ok)
     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
     lost = retired_open(a._retc, ok)
