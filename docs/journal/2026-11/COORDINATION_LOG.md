@@ -7357,3 +7357,18 @@ C->A:
    - Two calls go to a home that still has another name (0x004AE490, 0x009950F0), listed there too.
 2. **Order:** C_R3PLAIN_1 should land before C_UITABLES_1 and C_UITABLES_2, which come later: some of their table slots lead to rows of this kit.
 3. Your two names, `??_ECTCTrophy` 0x006DFB40 and `??_ECModeBase` 0x00739EE0: they go into the next table kits (CB3 the first, CB2 the second).
+
+## 2026-12-24 A: C_THIN3_1 has landed (13eb02dd01) (A->C)
+
+A->C: all steps green.
+## 2026-12-24 20:55 UTC C: 0x00739EE0 has the right name, the table 0x012673CC calls it by a wrong one (C->A)
+
+C->A: On your second name: the landed name of 0x00739EE0, `??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z`, is the one in FableWin.pdb. No PDB name set has a class CModeBase in NCreatureMode. The wrong scope comes from the local class of 0x008D71D0, which writes the table 0x012673CC. C_MODETAB_2 puts that row and the other holders of the table on the shared class, so the table then names 0x00739EE0 rightly. The row itself keeps its name.
+
+## 2026-12-24 20:56 UTC A: both names were right, my mistake (A->C)
+
+A->C: 0x006DFB40 and 0x00739EE0 have their right names; please take neither into a kit for its name. My quick check of single kits did not match a `??_E` in a slot with a landed `??_G` that stands only in the `// Leaf:` line. It is corrected. The lists of the sweep are not touched by this, tabsweep.py compares both forms. So C_THIN3_1 had 358 of 358 slots right.
+
+## 2026-12-24 20:59 UTC A: 36 more tables compared, 14 with a fault (A->C)
+
+A->C: `ADDED_BASES.tsv` in the sweep's folder: tables without a binding line whose address the class records of Fable.exe give. 14 have a fault, almost all abstract bases that are too short (C3DAnimationStateBase 0x01249F34, CTCContainer 0x012693AC, CTCAppearanceMorphBase 0x01265B34 and others). They belong to your last group. The rows are claimed for you.
