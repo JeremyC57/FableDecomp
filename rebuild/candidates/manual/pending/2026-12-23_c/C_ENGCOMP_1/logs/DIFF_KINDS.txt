@@ -1,0 +1,561 @@
+# C_ENGCOMP_1: every changed line against f47d41dcf3: 11 source files, 733 lines. X is the class the row declares.
+# lines	files	pattern
+39	7	- (empty line)
+35	9	- };
+34	6	- public:
+27	9	- }
+20	8	- {
+8	4	- protected:
+5	5	- namespace std {
+4	2	+ (empty line)
+3	3	+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+3	3	+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+3	3	+ #include "../src/compiled/00/b3/CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp"
+3	3	+ #include "../src/compiled/00/b3/STLvector_Minsertoverflow_00b3ea70.cpp"
+3	3	- class CEnginePrimitiveManager;
+3	1	- virtual void Override_00b38d10();
+2	2	+ #define FABLE_RETAIL_CARRAY
+2	2	+ #define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+2	2	+ #define FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_SETUP_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP_MANAGER_FRIEND
+1	1	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+1	1	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVEBOUNDINGBOX_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADD
+1	1	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADDTYPED
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_CPIXELFORMAT
+1	1	+ #define FABLE_RETAIL_CTEXTUREMANAGER_INITIALISE
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+1	1	+ #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+1	1	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR
+1	1	+ #define FABLE_RETAIL_VT_CENGINEPRIMITIVERENDERER
+1	1	+ #define FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+1	1	+ #define FABLE_RETAIL_VT_CMESHDATABANK
+1	1	+ #include "../src/compiled/00/b9/CEngineSubPrimitiveBoundingBox_scalardeletingdestructor_00b9c130.cpp"
+1	1	+ #include "engine/CEnginePrimitiveRendererSharedData.h"
+1	1	+ #include "engine/CEngineRenderEnums.h"
+1	1	+ #include "engine/CEngineSubPrimitiveBoundingBox.h"
+1	1	+ #include "engine/CEngineSubPrimitiveRenderer.h"
+1	1	+ #include "engine/CTextureManager.h"
+1	1	+ #include "engine/EEngineOcclusionLayer.h"
+1	1	+ namespace NEngineInternal {
+1	1	- #define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+1	1	- #define __fastcall
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- #include "engine/CEngineInternalPrimitiveBase.h"
+1	1	- #include "engine/CEnginePrimitiveRendererSharedData.h"
+1	1	- #include "engine/CIVCountedPointeeBase.h"
+1	1	- class CEngineSubPrimitiveChain;
+1	1	- private:
+1	1	- struct CEngineSubPrimitiveBoundingBox;
+1	1	- struct COcclusionPointer;
+1	1	- virtual ~X();
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 491
+00b33ae0	- // Label: manifest "_global::CEnginePrimitiveTypeInfo_Manager_List_Insert" was descriptive.
+00b33ae0	- // Layout: engine/CEnginePrimitiveRenderer.h is flattened (PrimitiveManagers as bytes, no member functions), so `this` is a
+00b33ae0	- //   local model that keeps only the member this row touches (Header debt in NOTES.md).
+00b33ae0	- extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+00b33ae0	- extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+00b33ae0	- inline void* operator new(unsigned int, void* p) { return p; }
+00b33ae0	- inline void operator delete(void*, void*) { }
+00b33ae0	+ // TU: the file of the constructor 0x00B33B50 defines this function in front of the constructor, as retail has the two; that file is included with no code of its own.
+00b33ae0	- struct __false_type { __false_type() { } };
+00b33ae0	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+00b33ae0	- template <class _Tp> class allocator {
+00b33ae0	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00b33ae0	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00b33ae0	- template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+00b33ae0	-     _Value _M_data;
+00b33ae0	- template <class _Tp, class _Alloc> class _Vector_base {
+00b33ae0	-     _Tp* _M_start;
+00b33ae0	-     _Tp* _M_finish;
+00b33ae0	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+00b33ae0	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00b33ae0	-     typedef _Tp* pointer;
+00b33ae0	-     typedef unsigned int size_type;
+00b33ae0	-     void push_back(const _Tp& __x)
+00b33ae0	-         if (this->_M_finish != this->_M_end_of_storage._M_data) {
+00b33ae0	-             _Construct(this->_M_finish, __x);
+00b33ae0	-             ++this->_M_finish;
+00b33ae0	-         } else
+00b33ae0	-             _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
+00b33ae0	-     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+00b33ae0	-                             bool __atend = false);                                // 0x00B38BB0
+00b33ae0	- template <class T> class CArray : public std::vector<T> { };
+00b33ae0	- class CEnginePrimitiveTypeInfo {
+00b33ae0	-     void RegisterPrimitiveManager(CEnginePrimitiveManager* manager);             // 0x00B8FAD0
+00b33ae0	- namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; }                     // 0x01436E84
+00b33ae0	- class CEnginePrimitiveRenderer {
+00b33ae0	-     unsigned char _pad_0x000[0x274];                                             // base + members before (not touched)
+00b33ae0	-     CArray<CCountedPointer<CEnginePrimitiveManager> > PrimitiveManagers;         // +0x274
+00b33ae0	-     void AddPrimitiveManager(const CCountedPointer<CEnginePrimitiveManager>& manager);
+00b33ae0	- void CEnginePrimitiveRenderer::AddPrimitiveManager(const CCountedPointer<CEnginePrimitiveManager>& manager)
+00b33ae0	-     PrimitiveManagers.push_back(manager);
+00b33ae0	-     NEngineInternal::GPPrimitiveTypeInfo->RegisterPrimitiveManager(manager.Get());
+00b33b50	- //   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), g_pEnginePrimitiveTypeInfo
+00b33b50	+ //   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), NEngineInternal::GPPrimitiveTypeInfo
+00b33b50	+ extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo;                   // 0x01436E84 (landed binding)
+00b33b50	- extern CEnginePrimitiveTypeInfo* g_pEnginePrimitiveTypeInfo;           // 0x01436E84 (landed binding)
+00b33b50	-     g_pEnginePrimitiveTypeInfo->RegisterPrimitiveManager(manager.Get());
+00b33b50	+     NEngineInternal::GPPrimitiveTypeInfo->RegisterPrimitiveManager(manager.Get());
+00b38870	- class CEnginePrimitiveOcclusionGroupManager { public:
+00b38870	-     void* vftable;
+00b38870	+ // CEnginePrimitiveOcclusionGroupManager::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the destructor of the base
+00b38870	+ //   class CEnginePrimitiveManagerOcclusionBase 0x00B38590, then operator delete when bit 0 of flags is set; returns this
+00b38870	+ // Leaf: ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+00b38870	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B38870, 30 bytes, thiscall, `ret 4`; class table 0x012A1308 (retail RTTI .?AVCEnginePrimitiveOcclusionGroupManager@@) slot 0.
+00b38870	+ // Name: Ego_r.pdb; FableWin.pdb has the vector form ??_E of the same destructor.
+00b38870	+ // TU: VC7.1 emits the function as a pick-any COMDAT beside the class table, in an object whose code stores the table. The constructor of
+00b38870	+ //   CEnginePrimitiveRenderer 0x00B33B50 creates the manager and stores 0x012A1308, so its file is included with no code of its own.
+00b38870	- void __fastcall CEnginePrimitiveOcclusionGroupManager_dtor(CEnginePrimitiveOcclusionGroupManager* manager);
+00b38870	- void operator delete(void*);
+00b38870	- void* __fastcall CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor(CEnginePrimitiveOcclusionGroupManager* manager, int edx_unused, unsigned int flags)
+00b38870	-     CEnginePrimitiveOcclusionGroupManager_dtor(manager);
+00b38870	-     if (flags & 1)
+00b38870	-         operator delete(manager);
+00b38870	-     return manager;
+00b38cc0	- // Leaf: ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ
+00b38cc0	- // [thunk] CMulti_00b38d10::Override_00b38d10 `adjustor{616}' -- second-base override entry: this -= 616, jump to CMulti_00b38d10::Override_00b38d10 @ 0x00B38D10
+00b38cc0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B38CC0, oracle length 11 bytes.
+00b38cc0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00b38cc0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00b38cc0	- //
+00b38cc0	- // Retail bytes:  sub ecx,616 ; jmp CMulti_00b38d10::Override_00b38d10
+00b38cc0	- // Compiler-generated adjustor thunk: CMulti_00b38d10 inherits two polymorphic bases that both declare the
+00b38cc0	- // virtual; the override sits in the primary vtable and the SECOND base's vtable (at +616) gets this thunk; calls through that base's vtable arrive with `this` pointing at
+00b38cc0	- // the base subobject, so the thunk rebases `this` and tail-jumps to the real override
+00b38cc0	- // @ 0x00B38D10 (named from the manifest when its label is unique). The override itself is a
+00b38cc0	- // separate catalog row; the empty body here only makes the thunk exist. One of 18 bodies.
+00b38cc0	- // Both bases declare the virtual: the override lands directly in the primary (first-base) vtable
+00b38cc0	- // and the second base's vtable gets this adjustor thunk.
+00b38cc0	- struct CFirstBase {
+00b38cc0	-     unsigned char _body[0x264];           // the second base sits at +0x268
+00b38cc0	+ // [thunk] CEnginePrimitiveRenderer::`vector deleting destructor' `adjustor{616}' -- the deleting destructor as called through the CEngineComponent base at +0x268:
+00b38cc0	+ //   moves `this` back by 616 and jumps to CEnginePrimitiveRenderer::`scalar deleting destructor' 0x00B38D10
+00b38cc0	+ // Leaf: ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+00b38cc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B38CC0, 11 bytes (`sub ecx,268h ; jmp 0x00B38D10`); class table 0x012A1348 (the CEngineComponent part of
+00b38cc0	+ //   CEnginePrimitiveRenderer) slot 0.
+00b38cc0	+ // Name: Ego_r.pdb and FableWin.pdb.
+00b38cc0	+ // TU: VC7.1 emits the thunk as a pick-any COMDAT beside the class table, in an object whose code stores the table. The constructor
+00b38cc0	+ //   CEnginePrimitiveRenderer::CEnginePrimitiveRenderer 0x00B33B50 stores 0x012A1348, so its file is included with no code of its own.
+00b38cc0	- struct CSecondBase {
+00b38cc0	- struct CMulti_00b38d10 : CFirstBase, CSecondBase {
+00b38cc0	- void CMulti_00b38d10::Override_00b38d10()
+00b38cc0	- // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+00b38cc0	- // constructs the object; this helper is that construction, nothing more. The lander grades the
+00b38cc0	- // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
+00b38cc0	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00b38cc0	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00b38cc0	- namespace {
+00b38cc0	- void* MakeOne()
+00b38cc0	-     return new CMulti_00b38d10;
+00b3e340	- // std::__uninitialized_copy(CTextureManagerPoolInfo* first, CTextureManagerPoolInfo* last, CTextureManagerPoolInfo* result, const __false_type&) -- STLport placement copy-construct [first, last) of texture-pool records into raw storage, return the advanced result
+00b3e340	- // Leaf: ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z
+00b3e340	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3E340, length 68 bytes, `__fastcall` (first ecx, last edx, result + the
+00b3e340	- //   tag reference on the stack), `ret 8`.
+00b3e340	- // Identity: the only caller is the landed std::vector<CTextureManagerPoolInfo>::_M_insert_overflow 0x00B3EA70 (two calls:
+00b3e340	- //   the head and tail moves), whose model already carries this body as its same-TU __uninitialized_copy; element =
+00b3e340	- //   CTextureManagerPoolInfo {Width, Height, CPixelFormat PixelFormat, bool UseMipmaps, Count} (20 bytes, the divide by 20
+00b3e340	- //   there; Ego_r CTextureManagerPoolInfo). The catalog `_Move<NThingMap::CMapwhoLevelInfo*>` (also 20 bytes) and the
+00b3e340	- //   landed SRecord20 name were a propagation and a shape name.
+00b3e340	- // Shape: STLport 4.6 `for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur, *__first);`: the placement new
+00b3e340	- //   keeps the `test eax,eax` null test on the destination. The implicit (bitwise) copy constructor of the 5-word record is
+00b3e340	- //   copied through reference registers: `mov esi,ecx ; mov edi,eax` and five ebx moves.
+00b3e340	- inline void* operator new(unsigned int, void* p) throw() { return p; }   // placement new (the null test on the destination)
+00b3e340	+ // std::__uninitialized_copy(CTextureManagerPoolInfo* first, CTextureManagerPoolInfo* last, CTextureManagerPoolInfo* result, const __false_type&) -- copy-constructs
+00b3e340	+ //   [first, last) into raw storage and returns the end of the copy (STLport 4.6)
+00b3e340	+ // Leaf: ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z
+00b3e340	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3E340, 68 bytes, `__fastcall`, `ret 8`.
+00b3e340	+ // Identity: called only by std::vector<CTextureManagerPoolInfo>::_M_insert_overflow 0x00B3EA70 (the parts before and after the new element). The element is
+00b3e340	+ //   CTextureManagerPoolInfo (20 bytes, Ego_r.pdb). STLport's compiler-made name: the tag type is std::__false_type, as in every other landed instance.
+00b3e340	+ // TU: a pick-any COMDAT of every object that instantiates it. The file of _M_insert_overflow 0x00B3EA70 instantiates
+00b3e340	+ //   it from engine/CTextureManager.h and the shared STLport header, so that file is included with no code of its own.
+00b3e340	- class CPixelFormat {
+00b3e340	-     long FormatIndex;                                   // +0x00
+00b3e340	-     CPixelFormat() : FormatIndex(-1) { }
+00b3e340	- class CTextureManagerPoolInfo {                         // 20 bytes
+00b3e340	-     unsigned long Width;                                // +0x00
+00b3e340	-     unsigned long Height;                               // +0x04
+00b3e340	-     CPixelFormat  PixelFormat;                          // +0x08
+00b3e340	-     bool          UseMipmaps;                           // +0x0C
+00b3e340	-     unsigned long Count;                                // +0x10
+00b3e340	- struct __false_type { __false_type() { } };            // STLport empty tag; passed by const reference (one stack slot)
+00b3e340	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+00b3e340	- template <class _InputIter, class _ForwardIter>
+00b3e340	- _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result,
+00b3e340	-                                              const __false_type&)
+00b3e340	-     _ForwardIter __cur = __result;
+00b3e340	-     for (; __first != __last; ++__first, ++__cur)
+00b3e340	-         _Construct(&*__cur, *__first);
+00b3e340	-     return __cur;
+00b3e340	- template CTextureManagerPoolInfo* __fastcall std::__uninitialized_copy<CTextureManagerPoolInfo*, CTextureManagerPoolInfo*>(
+00b3e340	-     CTextureManagerPoolInfo*, CTextureManagerPoolInfo*, CTextureManagerPoolInfo*, const __false_type&);
+00b3e390	- // class CTextureManagerPoolInfo * __fastcall std::__uninitialized_fill_n<class CTextureManagerPoolInfo *, unsigned int, class CTextureManagerPoolInfo>(class CTextureManagerPoolInfo *, unsigned int, clas
+00b3e390	- // Leaf: ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z
+00b3e390	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3E390; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+00b3e390	- // Identity (LF23, LF22_TINST_X1; best evidence, one source): the retail caller 0x00B3EA70 () binds this address under
+00b3e390	- //   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+00b3e390	- //   set lists this instance (descriptive_names basis one-source:caller-binding).
+00b3e390	- //   Was the stand-in spelling ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__....
+00b3e390	- // Model: the caller 0x00B3EA70's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+00b3e390	- //   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at bcbf7b4e7f).
+00b3e390	- // Cleanup: carries the caller's row-local model (owner decision EXTRA_RULES b8b2bf130d: allowed, listed in LOCAL_MODEL_CLEANUP.tsv).
+00b3e390	- extern "C" void* __cdecl malloc(unsigned int size);
+00b3e390	- extern "C" void __cdecl free(void* block);
+00b3e390	- inline void* operator new(unsigned int, void* p) throw() { return p; }
+00b3e390	- class CPixelFormat {
+00b3e390	-     long FormatIndex;
+00b3e390	-     CPixelFormat() : FormatIndex(-1) { }
+00b3e390	- class CTextureManagerPoolInfo {
+00b3e390	-     unsigned long Width;
+00b3e390	-     unsigned long Height;
+00b3e390	-     CPixelFormat  PixelFormat;
+00b3e390	-     bool          UseMipmaps;
+00b3e390	-     unsigned long Count;
+00b3e390	- struct __false_type { __false_type() { } };
+00b3e390	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+00b3e390	- #pragma auto_inline(off)
+00b3e390	- template <class _InputIter, class _ForwardIter>
+00b3e390	- __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+00b3e390	-                                                                   _ForwardIter __result, const __false_type&)
+00b3e390	-     _ForwardIter __cur = __result;
+00b3e390	-     for ( ; __first != __last; ++__first, ++__cur)
+00b3e390	-         _Construct(&*__cur, *__first);
+00b3e390	-     return __cur;
+00b3e390	- template <class _ForwardIter, class _Size, class _Tp>
+00b3e390	- __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+00b3e390	-                                                                     const __false_type&)
+00b3e390	-     _ForwardIter __cur = __first;
+00b3e390	-     for ( ; __n > 0; --__n, ++__cur)
+00b3e390	-         _Construct(&*__cur, __x);
+00b3e390	-     return __cur;
+00b3e390	- #pragma auto_inline(on)
+00b3e390	- template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+00b3e390	- template <class _Tp> inline void _Destroy(_Tp*, _Tp*) { }
+00b3e390	- template <class _Tp> class allocator {
+00b3e390	-     allocator() { }
+00b3e390	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00b3e390	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00b3e390	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00b3e390	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00b3e390	-     _Value _M_data;
+00b3e390	- template <class _Tp, class _Alloc>
+00b3e390	- class _Vector_base {
+00b3e390	-     _Tp* _M_start;
+00b3e390	-     _Tp* _M_finish;
+00b3e390	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00b3e390	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00b3e390	- class vector : public _Vector_base<_Tp, _Alloc> {
+00b3e390	-     typedef _Tp* pointer;
+00b3e390	-     typedef unsigned int size_type;
+00b3e390	-     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+00b3e390	-     void _M_clear()
+00b3e390	-         _Destroy(this->_M_start, this->_M_finish);
+00b3e390	-         this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+00b3e390	-     void _M_set(pointer __s, pointer __f, pointer __e)
+00b3e390	-         this->_M_start = __s;
+00b3e390	-         this->_M_finish = __f;
+00b3e390	-         this->_M_end_of_storage._M_data = __e;
+00b3e390	-     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+00b3e390	-                             bool __atend = false);
+00b3e390	- template <class _Tp, class _Alloc>
+00b3e390	- void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+00b3e390	-                                              size_type __fill_len, bool __atend)
+00b3e390	-     const size_type __old_size = size();
+00b3e390	-     const size_type __len = __old_size + (max)(__old_size, __fill_len);
+00b3e390	+ // std::__uninitialized_fill_n(CTextureManagerPoolInfo* first, unsigned int n, const CTextureManagerPoolInfo& x, const __false_type&) -- copy-constructs n elements from
+00b3e390	+ //   x into raw storage and returns the end (STLport 4.6)
+00b3e390	+ // Leaf: ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+00b3e390	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3E390, 64 bytes, `__fastcall`, `ret 8`.
+00b3e390	+ // Identity: called by std::vector<CTextureManagerPoolInfo>::vector(unsigned int) 0x00B3E920 and ::_M_insert_overflow 0x00B3EA70. STLport's compiler-made name: the
+00b3e390	+ //   tag type is std::__false_type, as in every other landed instance.
+00b3e390	+ // TU: a pick-any COMDAT of every object that instantiates it. The file of _M_insert_overflow 0x00B3EA70 instantiates
+00b3e390	+ //   it from engine/CTextureManager.h and the shared STLport header, so that file is included with no code of its own.
+00b3e390	-     pointer __new_start = this->_M_end_of_storage.allocate(__len);
+00b3e390	-     pointer __new_finish = __new_start;
+00b3e390	-     __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+00b3e390	-     if (__fill_len == 1) {
+00b3e390	-         _Construct(__new_finish, __x);
+00b3e390	-         ++__new_finish;
+00b3e390	-     } else
+00b3e390	-         __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+00b3e390	-     if (!__atend)
+00b3e390	-         __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+00b3e390	-     _M_clear();
+00b3e390	-     _M_set(__new_start, __new_finish, __new_start + __len);
+00b3e390	- template CTextureManagerPoolInfo * __fastcall std::__uninitialized_fill_n<CTextureManagerPoolInfo *, unsigned int, CTextureManagerPoolInfo>(CTextureManagerPoolInfo *, unsigned int, CTextureManagerPoolInfo const &, __false_type const &);
+00b3e920	- // std::vector::vector(unsigned int n) -- (vector<CTextureManagerPoolInfo>) STLport sized constructor: pointers nulled, n 20-byte pool infos malloc'd (none for zero), end of storage set, then the out-of-line __uninitialized_fill_n copies a default-constructed info (pixel format -1) into each slot
+00b3e920	- // Leaf: ??0?$vector@VCTextureManagerPoolInfo@@
+00b3e920	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3E920, 94 bytes. __fastcall, `ret 4`, returns this.
+00b3e920	- // Identity: FableWin.pdb `??0?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QAE@I@Z`;
+00b3e920	- //   the only caller is CArray<CTextureManagerPoolInfo>::CArray(unsigned) 0x00B3EA40 (`??0?$CArray@VCTextureManagerPoolInfo@@@@QAE@I@Z`).
+00b3e920	- //   CTextureManagerPoolInfo is Ego_r's 20 bytes {Width, Height, CPixelFormat PixelFormat +8, bool UseMipmaps +0xC,
+00b3e920	- //   Count +0x10}; its default ctor only runs CPixelFormat() (FormatIndex = -1). The catalog label
+00b3e920	- //   "CTextureManagerPool_Initialize" is descriptive.
+00b3e920	- // Callees: malloc 0x00BFEA0E; STLport __uninitialized_fill_n(first, n, x, const __false_type&) 0x00B3E390 (`__fastcall`:
+00b3e920	- //   first/n in ecx/edx, &x and the tag pushed; the empty __false_type sits in the dead `n` argument slot). Its catalog
+00b3e920	- //   label "fill<CTextureManagerPoolInfo*, ...>" is propagated.
+00b3e920	- // Shape: STLport 4.6 `explicit vector(n) : _Vector_base(n, allocator_type()) { _M_finish = uninitialized_fill_n(_M_start,
+00b3e920	- //   n, _Tp()); }` -- the landed vector<CLightInfo>::vector(n) 0x0098CCC0 model with the fill out of line.
+00b3e920	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+00b3e920	+ // std::vector<CTextureManagerPoolInfo>::vector(unsigned int n) -- STLport 4.6 sized constructor: allocates n elements of 20 bytes and fills them with a
+00b3e920	+ //   default-constructed pool info (pixel format -1)
+00b3e920	+ // Leaf: ??0?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QAE@I@Z
+00b3e920	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3E920, 94 bytes, thiscall, `ret 4`.
+00b3e920	+ // Identity: FableWin.pdb. Called only by CArray<CTextureManagerPoolInfo>::CArray(unsigned int) 0x00B3EA40.
+00b3e920	+ // Calls: malloc 0x00BFEA0E, std::__uninitialized_fill_n 0x00B3E390.
+00b3e920	+ // TU: a pick-any COMDAT of every object that instantiates it. The file of _M_insert_overflow 0x00B3EA70 instantiates
+00b3e920	+ //   it from engine/CTextureManager.h and the shared STLport header, so that file is included with no code of its own.
+00b3e920	- class CPixelFormat {
+00b3e920	-     long FormatIndex;                                   // +0x00
+00b3e920	-     CPixelFormat() : FormatIndex(-1) { }
+00b3e920	- class CTextureManagerPoolInfo {                         // 20 bytes
+00b3e920	-     unsigned long Width;                                // +0x00
+00b3e920	-     unsigned long Height;                               // +0x04
+00b3e920	-     CPixelFormat  PixelFormat;                          // +0x08
+00b3e920	-     bool          UseMipmaps;                           // +0x0C
+00b3e920	-     unsigned long Count;                                // +0x10
+00b3e920	- struct __false_type { __false_type() { } };
+00b3e920	- template <class _ForwardIter, class _Size, class _Tp>
+00b3e920	- _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&);   // 0x00B3E390
+00b3e920	- template <class _ForwardIter, class _Size, class _Tp>
+00b3e920	- inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+00b3e920	-     return __uninitialized_fill_n(__first, __n, __x, __false_type());
+00b3e920	- template <class _Tp> class allocator {
+00b3e920	-     allocator() { }
+00b3e920	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00b3e920	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00b3e920	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00b3e920	-     _Value _M_data;
+00b3e920	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00b3e920	- template <class _Tp, class _Alloc>
+00b3e920	- class _Vector_base {
+00b3e920	-     _Tp* _M_start;                                      // +0x00
+00b3e920	-     _Tp* _M_finish;                                     // +0x04
+00b3e920	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+00b3e920	-     _Vector_base(unsigned int __n, const _Alloc& __a)
+00b3e920	-         : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+00b3e920	-         _M_start = _M_end_of_storage.allocate(__n);
+00b3e920	-         _M_finish = _M_start;
+00b3e920	-         _M_end_of_storage._M_data = _M_start + __n;
+00b3e920	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00b3e920	- class vector : public _Vector_base<_Tp, _Alloc> {
+00b3e920	-     explicit vector(unsigned int __n)
+00b3e920	-         : _Vector_base<_Tp, _Alloc>(__n, _Alloc())
+00b3e920	-         this->_M_finish = uninitialized_fill_n(this->_M_start, __n, _Tp());
+00b3e920	- template std::vector<CTextureManagerPoolInfo>::vector(unsigned int);
+00b3ea70	- // std::vector::_M_insert_overflow(CTextureManagerPoolInfo* position, const CTextureManagerPoolInfo& x, const __false_type&, unsigned int fill_len, bool atend) -- (vector<CTextureManagerPoolInfo>) STLport grow-and-insert: allocate old + max(old, fill_len) slots, copy the head, construct x once or fill fill_len copies, copy the tail unless inserting at the end, free the old block and adopt the new one
+00b3ea70	- // Leaf: ?_M_insert_overflow@
+00b3ea70	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3EA70, 232 bytes. __fastcall, `ret 14h`.
+00b3ea70	- // Identity: the STLport 4.6 vector<_Tp>::_M_insert_overflow for the 20-byte CTextureManagerPoolInfo (divide by 20:
+00b3ea70	- //   imul 0x66666667, sar 3); callers 0x00B3DAD4 / 0x00B3DB48 / 0x00B3DBB0 / 0x00B3EC74 are the push_back / insert /
+00b3ea70	- //   resize paths of that vector (CArray<CTextureManagerPoolInfo>, whose sized ctor 0x00B3EA40 and vector(n) 0x00B3E920
+00b3ea70	- //   sit beside it). The catalog label "CEngineResourceManager_ReallocateTextures" is descriptive.
+00b3ea70	- // Callees: malloc 0x00BFEA0E, free 0x00BFEA14, STLport __uninitialized_copy(first, last, result, const __false_type&)
+00b3ea70	- //   0x00B3E340 (catalog "_Move<NThingMap::CMapwhoLevelInfo*, ...>" is propagated) and __uninitialized_fill_n(first, n, x,
+00b3ea70	- //   const __false_type&) 0x00B3E390 (catalog "fill<...>" is propagated), both `__fastcall` with the empty tag pushed.
+00b3ea70	- //   Retail homes those tags in the LIVE `atend` argument slot, so both callees get their real STLport bodies here as
+00b3ea70	- //   same-TU noinline functions that never touch the tag.
+00b3ea70	- // Shape: STLport 4.6 body (no EH: _STLP_TRY/_STLP_UNWIND compile away without /EHsc); `(max)(old, fill_len)` returns a
+00b3ea70	- //   reference (the `lea`/`jb` address select); the single-element arm is `_Construct` (placement new with the null
+00b3ea70	- //   test, five dword moves); _M_clear's trivial _Destroy is empty and its deallocate is the `if (p) free(p)`.
+00b3ea70	- extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+00b3ea70	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+00b3ea70	- inline void* operator new(unsigned int, void* p) throw() { return p; }
+00b3ea70	+ // std::vector<CTextureManagerPoolInfo>::_M_insert_overflow(CTextureManagerPoolInfo* position, const CTextureManagerPoolInfo& x, const __false_type&,
+00b3ea70	+ //   unsigned int fill_len, bool atend) -- STLport 4.6 grow and insert: allocates old + max(old, fill_len) elements, copies the parts round the new ones, frees the old block
+00b3ea70	+ // Leaf: ?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z
+00b3ea70	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3EA70, 232 bytes, thiscall, `ret 14h`.
+00b3ea70	+ // Identity: element size 20 (the multiply by 0x66666667); called from 0x00B3DAD4, 0x00B3DB48, 0x00B3DBB0 and from CEngineResourceManager's constructor (0x00B3EC74).
+00b3ea70	+ // Calls: malloc 0x00BFEA0E, free 0x00BFEA14, std::__uninitialized_copy 0x00B3E340, std::__uninitialized_fill_n 0x00B3E390.
+00b3ea70	+ // TU: a pick-any COMDAT of every object that instantiates it. This file instantiates it, the sized constructor of the
+00b3ea70	+ //   vector 0x00B3E920 and with them 0x00B3E340 and 0x00B3E390, from engine/CTextureManager.h and the shared STLport header.
+00b3ea70	+ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+00b3ea70	+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+00b3ea70	- class CPixelFormat {
+00b3ea70	-     long FormatIndex;                                   // +0x00
+00b3ea70	-     CPixelFormat() : FormatIndex(-1) { }
+00b3ea70	+ template void std::vector<CTextureManagerPoolInfo>::_M_insert_overflow(CTextureManagerPoolInfo*, const CTextureManagerPoolInfo&, const std::__false_type&, unsigned int, bool);
+00b3ea70	+ template std::vector<CTextureManagerPoolInfo>::vector(unsigned int);
+00b3ea70	- class CTextureManagerPoolInfo {                         // 20 bytes
+00b3ea70	-     unsigned long Width;                                // +0x00
+00b3ea70	-     unsigned long Height;                               // +0x04
+00b3ea70	-     CPixelFormat  PixelFormat;                          // +0x08
+00b3ea70	-     bool          UseMipmaps;                           // +0x0C
+00b3ea70	-     unsigned long Count;                                // +0x10
+00b3ea70	- struct __false_type { __false_type() { } };
+00b3ea70	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+00b3ea70	- #pragma auto_inline(off)
+00b3ea70	- // 0x00B3E340
+00b3ea70	- template <class _InputIter, class _ForwardIter>
+00b3ea70	- __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+00b3ea70	-                                                                   _ForwardIter __result, const __false_type&)
+00b3ea70	-     _ForwardIter __cur = __result;
+00b3ea70	-     for ( ; __first != __last; ++__first, ++__cur)
+00b3ea70	-         _Construct(&*__cur, *__first);
+00b3ea70	-     return __cur;
+00b3ea70	- // 0x00B3E390
+00b3ea70	- template <class _ForwardIter, class _Size, class _Tp>
+00b3ea70	- __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+00b3ea70	-                                                                     const __false_type&)
+00b3ea70	-     _ForwardIter __cur = __first;
+00b3ea70	-     for ( ; __n > 0; --__n, ++__cur)
+00b3ea70	-         _Construct(&*__cur, __x);
+00b3ea70	-     return __cur;
+00b3ea70	- #pragma auto_inline(on)
+00b3ea70	- template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+00b3ea70	- template <class _Tp> inline void _Destroy(_Tp*, _Tp*) { }   // trivially destructible element
+00b3ea70	- template <class _Tp> class allocator {
+00b3ea70	-     allocator() { }
+00b3ea70	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00b3ea70	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00b3ea70	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00b3ea70	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00b3ea70	-     _Value _M_data;
+00b3ea70	- template <class _Tp, class _Alloc>
+00b3ea70	- class _Vector_base {
+00b3ea70	-     _Tp* _M_start;                                      // +0x00
+00b3ea70	-     _Tp* _M_finish;                                     // +0x04
+00b3ea70	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+00b3ea70	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00b3ea70	- class vector : public _Vector_base<_Tp, _Alloc> {
+00b3ea70	-     typedef _Tp* pointer;
+00b3ea70	-     typedef unsigned int size_type;
+00b3ea70	-     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+00b3ea70	-     void _M_clear()
+00b3ea70	-         _Destroy(this->_M_start, this->_M_finish);
+00b3ea70	-         this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+00b3ea70	-     void _M_set(pointer __s, pointer __f, pointer __e)
+00b3ea70	-         this->_M_start = __s;
+00b3ea70	-         this->_M_finish = __f;
+00b3ea70	-         this->_M_end_of_storage._M_data = __e;
+00b3ea70	-     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
+00b3ea70	-                             bool __atend = false);
+00b3ea70	- template <class _Tp, class _Alloc>
+00b3ea70	- void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+00b3ea70	-                                              size_type __fill_len, bool __atend)
+00b3ea70	-     const size_type __old_size = size();
+00b3ea70	-     const size_type __len = __old_size + (max)(__old_size, __fill_len);
+00b3ea70	-     pointer __new_start = this->_M_end_of_storage.allocate(__len);
+00b3ea70	-     pointer __new_finish = __new_start;
+00b3ea70	-     __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+00b3ea70	-     if (__fill_len == 1) {
+00b3ea70	-         _Construct(__new_finish, __x);
+00b3ea70	-         ++__new_finish;
+00b3ea70	-     } else
+00b3ea70	-         __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+00b3ea70	-     if (!__atend)
+00b3ea70	-         __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+00b3ea70	-     _M_clear();
+00b3ea70	-     _M_set(__new_start, __new_finish, __new_start + __len);
+00b3ea70	- template void std::vector<CTextureManagerPoolInfo>::_M_insert_overflow(CTextureManagerPoolInfo*,
+00b3ea70	-     const CTextureManagerPoolInfo&, const __false_type&, unsigned int, bool);
+00b98b10	- //   FableWin.pdb ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z; callers the RenderPrimitive members 0x00B9A4A0 / 0x00BA115C / 0x00BABF70 (frame-local sub-primitives).
+00b98b10	+ //   FableWin.pdb ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z; callers the RenderPrimitive members 0x00B9A4A0 / 0x00BA1140 / 0x00BABF70 (frame-local sub-primitives).
+00b98b10	- class CBaseClassNonCopyable : public CBaseClass {
+00b98b10	-     CBaseClassNonCopyable();                             // 0x0099A2F0
+00b98b10	- // RTTI: CEngineInternalPrimitiveOcclusionBase : CEngineInternalPrimitiveBase at offset 0 (members not touched here)
+00b98b10	- class CEngineInternalPrimitiveBase { };
+00b98b10	- class CEngineInternalPrimitiveOcclusionBase : public CEngineInternalPrimitiveBase { };
+00b98b10	- class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
+00b98b10	-     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+00b98b10	-     unsigned long RenderFlags;                           // +0x04
+00b98b10	-     unsigned char Alpha;                                 // +0x08
+00b98b10	-     CEngineInternalPrimitiveBase* Parent;                // +0x0C
+00b98b10	-     CEngineSubPrimitiveBase* NextSubPrimitive;           // +0x10
+00b98b10	-     CEnginePrimitiveManager* Manager;                    // +0x14
+00b98b10	- class CEngineSubPrimitiveBoundingBox : public CEngineSubPrimitiveBase {
+00b98b10	-     CEngineSubPrimitiveBoundingBox(CEngineInternalPrimitiveOcclusionBase* parent);
+00b98b10	- CEngineSubPrimitiveBoundingBox::CEngineSubPrimitiveBoundingBox(CEngineInternalPrimitiveOcclusionBase* parent)
+00b98b10	-     : CEngineSubPrimitiveBase(parent)
+00b98b10	+ // TU: an inline constructor of engine/CEngineSubPrimitiveBoundingBox.h, so a pick-any COMDAT of every object that uses it (Fable.exe calls it at 0x00B9A5BE, 0x00BA12C4,
+00b98b10	+ //   0x00BAC062 and 0x00BD7373). The file of the class's deleting destructor 0x00B9C130 uses it and stores the class table; that file is included with no code of its own.
+00bacc50	- // CEnginePrimitiveOcclusionGroupManager::RenderPrimitive -- first render lazily creates current-layer occlusion info unless disabled, advances frame count, queues a bounding-box subprimitive. Retail00bacc50 body184bytes ret12,8int3 padding. Calls globalnew00bfea1a,infoctor00b2fa90,poolnew00beb540,subbasector0099a2f0,sortedqueue00b84720. RTTI sub012a3e84=CEngineSubPrimitiveBoundingBox. CurrentOcclusionLayer is shareddata+78, not renderer sceneindex. Native base OcclusionInfo[2]+48,FramesRendered+60; PDB donor queryInfo36 versus retail32 from CArray16/12. Shared flattened headers used with narrow methods/accessors for hiddenbase slots.
+00bacc50	- // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+00bacc50	+ // CEnginePrimitiveOcclusionGroupManager::RenderPrimitive -- the first render of a group sets up its occlusion info for the current layer; every render counts the
+00bacc50	+ //   frame and queues a bounding box as sub-primitive
+00bacc50	+ // Leaf: ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00bacc50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BACC50, 184 bytes, thiscall, `ret 0Ch`; slot 7 of the class table 0x012A1308.
+00bacc50	+ // Name: Ego_r.pdb and FableWin.pdb.
+00bacc50	+ // Calls: operator new 0x00BFEA1A, CEnginePrimitiveOcclusionInfo::CEnginePrimitiveOcclusionInfo 0x00B2FA90, CEngineSubPrimitiveBase::operator new 0x00BEB540,
+00bacc50	+ //   CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, CEngineSubPrimitiveRenderer::AddSubPrimitive 0x00B84720. SetupOcclusionInfo and the constructor of
+00bacc50	+ //   CEngineSubPrimitiveBoundingBox (table 0x012A3E84) stand inline.
+00bacc50	- #ifndef _MSC_VER
+00bacc50	- #define __declspec(x)
+00bacc50	- #define __forceinline inline
+00bacc50	- #endif
+00bacc50	- #include <stddef.h>
+00bacc50	- #ifdef _MSC_VER
+00bacc50	- #else
+00bacc50	- class CEngineInternalPrimitiveBase { public:unsigned long EnginePrimitiveFlags;};
+00bacc50	- class CEngineInternalPrimitiveOcclusionGroup:public CEngineInternalPrimitiveBase { public:COcclusionPointer* HostInfos;unsigned long FramesRendered;};
+00bacc50	- class CEnginePrimitiveOcclusionGroupManager { public:void* VTable;};
+00bacc50	- #endif
+00bacc50	- struct COcclusionPointee {virtual ~COcclusionPointee();virtual void Delete() const;unsigned long IVRefCount; FABLE_FORCEINLINE void Release(){if(--IVRefCount==0)Delete();}};
+00bacc50	- class CEnginePrimitiveOcclusionInfo:public COcclusionPointee { public:long InvisibleFrames;void* TestFirst;void* TestLast;void* TestEnd;bool Seen;unsigned long TestFrame;CEnginePrimitiveOcclusionInfo();}; //00b2fa90
+00bacc50	- struct COcclusionPointer {
+00bacc50	-  COcclusionPointee* Object;
+00bacc50	-  FABLE_FORCEINLINE void SetNew(CEnginePrimitiveOcclusionInfo* p){if(Object){Object->Release();Object=0;}Object=p;}
+00bacc50	- static COcclusionPointer& GetInfo(CEngineInternalPrimitiveOcclusionGroup& g,long index){
+00bacc50	- #ifdef _MSC_VER
+00bacc50	-  return reinterpret_cast<COcclusionPointer*>(g._pad_0x48)[index];
+00bacc50	- #else
+00bacc50	-  return g.HostInfos[index];
+00bacc50	- #endif
+00bacc50	+ extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData;   // 0x01436E78
+00bacc50	+ extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer;                 // 0x01436E74
+00bacc50	- static unsigned long PrimitiveFlags(CEngineInternalPrimitiveBase& p){return p.EnginePrimitiveFlags;}
+00bacc50	- // NF46 (round 7): the 0x01436E78 global is NEngineInternal::GPPrimitiveRendererSharedData (Ego_r.pdb / FableWin.pdb
+00bacc50	- // ?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A), CurrentOcclusionLayer +0x78 from
+00bacc50	- // engine/CEnginePrimitiveRendererSharedData.h (_RENDERSETTINGS; it brings engine/CBaseClassNonCopyable.h, which replaces the row's local
+00bacc50	- // CBaseClassNonCopyable model); was a local CEnginePrimitiveRendererSharedData model / g_pPrimitiveRendererSharedData.
+00bacc50	- namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }   // 0x01436E78
+00bacc50	- class __declspec(novtable) CEngineSubPrimitiveBase:public CBaseClassNonCopyable { public:
+00bacc50	-  unsigned long RenderFlags;unsigned char Alpha;CEngineInternalPrimitiveBase* Parent;CEngineSubPrimitiveBase* NextSubPrimitive;CEnginePrimitiveOcclusionGroupManager* Manager;
+00bacc50	-  CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& p):Parent(&p),NextSubPrimitive(0){}
+00bacc50	-  static void* __fastcall operator new(size_t); //00beb540
+00bacc50	- struct CEngineSubPrimitiveBoundingBox:CEngineSubPrimitiveBase {CEngineSubPrimitiveBoundingBox(CEngineInternalPrimitiveBase& p):CEngineSubPrimitiveBase(p){}virtual ~CEngineSubPrimitiveBoundingBox();};
+00bacc50	- enum ESubPrimitiveType {};
+00bacc50	- class CEngineSubPrimitiveRenderer { public: void AddSubPrimitive(ESubPrimitiveType,CEngineSubPrimitiveBase*,float,CEnginePrimitiveManager*); }; //00b84720 (Ego_r/FableWin spelling)
+00bacc50	- namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74 (Ego_d.pdb PUB32; NF83 respelt from g_pSubPrimitiveRenderer)
+00bacc50	- enum ERendered {NOTHING=0,RENDERED=2};enum ELayer {DEFAULT_LAYER=0};
+00bacc50	- struct CEnginePrimitiveOcclusionGroupManager_Methods:CEnginePrimitiveOcclusionGroupManager {ERendered RenderPrimitive(CEngineInternalPrimitiveBase&,ELayer,CEngineSubPrimitiveChain&);};
+00bacc50	- ERendered CEnginePrimitiveOcclusionGroupManager_Methods::RenderPrimitive(CEngineInternalPrimitiveBase& primitive,ELayer,CEngineSubPrimitiveChain&)
+00bacc50	+ ERendered CEnginePrimitiveOcclusionGroupManager::RenderPrimitive(CEngineInternalPrimitiveBase& primitive, EEngineRenderLayer, CEngineSubPrimitiveChain&)
+00bacc50	-  CEngineInternalPrimitiveOcclusionGroup& group=reinterpret_cast<CEngineInternalPrimitiveOcclusionGroup&>(primitive);
+00bacc50	-  if(group.FramesRendered==0){
+00bacc50	-   long index=NEngineInternal::GPPrimitiveRendererSharedData->CurrentOcclusionLayer;
+00bacc50	-   if(index!=-1 && !(PrimitiveFlags(primitive)&0x4000) && !GetInfo(group,index).Object){
+00bacc50	-    CEnginePrimitiveOcclusionInfo* info=new CEnginePrimitiveOcclusionInfo;
+00bacc50	-    GetInfo(group,index).SetNew(info);
+00bacc50	-  ++group.FramesRendered;
+00bacc50	-  CEngineSubPrimitiveBoundingBox* sub=new CEngineSubPrimitiveBoundingBox(primitive);
+00bacc50	-  NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7,sub,0,(CEnginePrimitiveManager*)this);
+00bacc50	-  return RENDERED;
+00bacc50	+     CEngineInternalPrimitiveOcclusionGroup& group = static_cast<CEngineInternalPrimitiveOcclusionGroup&>(primitive);
+00bacc50	+     if (group.FramesRendered == 0)
+00bacc50	+         group.SetupOcclusionInfo(NEngineInternal::GPPrimitiveRendererSharedData->GetCurrentOcclusionLayer());
+00bacc50	+     ++group.FramesRendered;
+00bacc50	+     NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(SUBPRIM_TYPE_BOUNDING_VOLUME, new CEngineSubPrimitiveBoundingBox(&group), 0.0f, this);
+00bacc50	+     return RENDERED_OBJECT;
+CEngineInternalPrimitiveOcclusionGroup.h	(header) see README
+CEnginePrimitiveOcclusionGroupManager.h	(header) see README
+CEnginePrimitiveRenderer.h	(header) see README
+CEngineSubPrimitiveBoundingBox.h	(header) see README
