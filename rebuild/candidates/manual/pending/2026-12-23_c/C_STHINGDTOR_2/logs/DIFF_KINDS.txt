@@ -1,0 +1,25 @@
+# C_STHINGDTOR_2: every changed line against a375e809ec: 130 source files, 149 lines. X is the class the row declares.
+# lines	files	pattern
+115	115	+ #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+15	15	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+
+# lines that fit no pattern, in full: 19
+00d6d670	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00d706e0	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00d732f0	+ // Leaf: ?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z
+00d732f0	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00d76030	- inline bool CScriptThing::IsAlive()const{if(PImp.IsNull())return false;return PImp->IsAlive();}
+00e2eac0	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00e6af20	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00e81d10	- // Leaf: ?Initialize@CFishCompOrganiser@@
+00e81d10	+ // Leaf: ?Initialize@CFishCompOrganiser@@QAEXXZ
+00e8a2b0	- inline bool CScriptThing::IsAlive()const{if(!PImp.IsNull()&&PImp->IsAlive())return true;return false;}
+00e9aeb0	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00e9e420	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00eb1ec0	+ // Leaf: ?AttackHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00ec5010	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00ed7320	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00ed9790	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00edcb80	- inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+00ee1500	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+00f0c140	- inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
