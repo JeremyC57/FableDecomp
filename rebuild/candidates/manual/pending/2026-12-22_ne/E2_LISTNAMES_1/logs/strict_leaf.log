@@ -1,0 +1,6 @@
+00513b60   RELOCATION_MATCH PASS   _M_insert_dispatch<_List_iterator<long,_Const_traits<long> > >
+00579786   WARN STANDIN_LEAF ??$insert@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1@Z (catalog CRetailList_00579786::Insert; names another function)
+00579786   RELOCATION_MATCH PASS   Insert
+005794c3   WARN STANDIN_LEAF ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z (catalog std::list<CClass*>::_Insert; names another function)
+005794c3   RELOCATION_MATCH PASS   _Insert
+strict leaf + headers: 3 / 3 MATCH or RELOCATION_MATCH with PASS

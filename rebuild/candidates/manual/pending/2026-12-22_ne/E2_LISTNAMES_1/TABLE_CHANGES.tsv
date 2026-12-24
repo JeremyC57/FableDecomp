@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?InsertRange@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1ABUSTag_00579786@@@Z	005794c3	00579786	respell_batch E2_LISTNAMES_1: every binder of this spelling is respelt (00579786)
+add	??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z	005794c3	005794c3	respell_batch E2_LISTNAMES_1: the PDB spelling, bound by 005794c3
