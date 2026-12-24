@@ -1,0 +1,4 @@
+# leaf ??4C3DMeshVolume@@QAEAAV0@ABV0@@Z  source_a=yes  
+NEQ	NEQ	00824390	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCContainmentVolume@@@@QAEXXZ
+EQ	EQ	00823930	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z

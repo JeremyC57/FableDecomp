@@ -34086,3 +34086,4 @@ address	symbol	status	leaf_given
 004d5476	?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z	RELOCATION_MATCH	?GetStatToModifyOnHit@CTCShotDefinitionBase@NThingShot@@UAE_NAAW4EHeroExperienceStatCategory@@@Z
 004dce6f	?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ	RELOCATION_MATCH	?GetInterfaceType@CTCSoundAtmosphere@@UBE?AW4ETCInterfaceType@@XZ
 004dda7f	?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ	RELOCATION_MATCH	?GetInterfaceType@CTCTargetingBase@@UBE?AW4ETCInterfaceType@@XZ
+00a32960	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z

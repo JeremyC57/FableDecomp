@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/a9/CCountedBufferPair00a97850_CCountedBufferPair00a97850_00a97850.cpp: new local class CTriangleList (no shared header)
