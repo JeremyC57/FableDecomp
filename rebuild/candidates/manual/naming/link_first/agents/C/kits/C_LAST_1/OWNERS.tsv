@@ -1,6 +1,6 @@
 address	leaf
 0090f110	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ
-00a3f470	??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ
+00a3f470	?Destroy@Pair@@QAEXXZ
 00a787d0	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z
 00b5a0d0	??1CEngineScreenEffectColourFilter@@UAE@XZ
 00b5a1d0	??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z

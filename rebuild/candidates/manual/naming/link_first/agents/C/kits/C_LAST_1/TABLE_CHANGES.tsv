@@ -4,7 +4,6 @@ delete	??M@YI_NABVCUnprovenKey_00c46c40@@0@Z	00c466c0	00c46c60	respell_batch C_L
 rewitness	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	009bf5e0	00406cc0	respell_batch C_LAST_1: the witness is respelt; 1 binders remain
 rewitness	?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	00bd8a10	00bd9250	respell_batch C_LAST_1: the witness is respelt; 1 binders remain
 delete	?insert_unique@_Rep_type@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@Uiterator@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_N@3@ABU?$pair@QBVCANavQuadTreeNode@@J@3@@Z	00a819b0	00a787d0	respell_batch C_LAST_1: every binder of this spelling is respelt (00a787d0)
-add	??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ	00a3f470	00a3f470	respell_batch C_LAST_1: the PDB spelling, bound by 00a3f470
 add	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	00a787d0	00a787d0	respell_batch C_LAST_1: the PDB spelling, bound by 00a787d0
 add	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	00bd91c0	00bd91c0	respell_batch C_LAST_1: the PDB spelling, bound by 00bd91c0
 add	??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	00bd9200	00bd9200	respell_batch C_LAST_1: the PDB spelling, bound by 00bd9200

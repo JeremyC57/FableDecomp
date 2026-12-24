@@ -12,7 +12,7 @@ Account C link-first kit, built from account B's hand-over (HANDOVER_2026-12-23,
 | 0x00B88ED0 | calls `CDisplayManager::CopyBackBufferToTexture` 0x009BF5E0 with its real return type, CTexture& | both PDBs |
 | 0x00BD91C0 0x00BD9200 | constructor and destructor of `CEngineInternalPrimitiveAnimatedMesh::CCache`, the class around one map | one PDB (FableWin) for the names, both PDBs for the flag, see below |
 | 0x0090F110 | calls `CBaseIntelligentPointer::GetPItem` 0x00A01B50 with its real return type, through `CIntelligentPointer<CThing>::Get()` of the shared header | both PDBs. The name closes only with 0x00699090 as well |
-| 0x00A3F470 | `~pair` of `std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*>` (was `Pair::Destroy`, a name that 0x00419352 and 0x0070D510 have too); calls `CCharString::~CCharString()` 0x0099EAE0 | the element type of the landed neighbours 0x00A3FBC0 and 0x00A3FDC0; no PDB has this instance; both PDBs for the callee |
+| 0x00A3F470 | calls `CCharString::~CCharString()` 0x0099EAE0 (was `Part::Release`). Its own name stays `Pair::Destroy`: by the rule in EXTRA_RULES.md ("~pair without a PDB record, 0x00A3F470") the row may not take the compiler's name, because no PDB has the class and nothing proves both element types | both PDBs for the callee |
 | 0x00B6B700 0x00B6BAB0 | `std::__uninitialized_fill_n` and `std::__uninitialized_copy` for CVertexShader, explicit instances of the shared STLport templates | the names that the landed callers 0x00B6C120 and 0x00B6C5D0 bind |
 | 0x00B5A0D0 | the class takes its missing virtual functions in slot order, so that the row stores the class tables with retail's three slots | the slot 1 name GetDebugName (0x00987CF0), landed with C_COMP_1 |
 | 0x00B5A1D0 | the constructor of the same class: its class declares the destructor and the three virtual functions it overrides; CSurface has its destructor body, CRenderTarget leaves its own to the compiler | at HEAD the object held a used copy of 0x00B5A0D0 that differed; both PDBs for the names |
@@ -50,13 +50,13 @@ R1's list classes for the sound lane (libpk/CRegionNodeList.h) give the four fun
 
 The rule names destructors and copy constructors. So the destructor is left to the compiler and the constructor's empty body is written out, by the rule for constructors, behind the opt-in FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CCACHE_CTOR of engine/CEngineInternalPrimitiveAnimatedMesh.h. The map has a pair of its own (0x00BD9080 and 0x00BD90C0), so the second pair belongs to the class around it. ~CEngineInternalPrimitiveAnimatedMesh 0x00BD9250 expands the same destructor on +0xD4. Both rows change from strong to pick-any and stand on the gate's list for that (HOME_CHANGE.tsv).
 
-**Other functions that change from strong to pick-any.** 0x00B6BAB0 is an instance of a function template, 0x00A3F470 the implicit destructor of a std::pair. 0x00C46C40, 0x00C46C60, 0x00C46C80 and 0x00C46CA0 are members of a class template now.
+**Other functions that change from strong to pick-any.** 0x00B6BAB0 is an instance of a function template. 0x00C46C40, 0x00C46C60, 0x00C46C80 and 0x00C46CA0 are members of a class template now.
 
 ## Copies
 
-**In the kit's rows.** The objects hold no copy that differs from its home, called addresses included. Copies with a home outside the kit, among them: `??_GCShaderBase` 0x00987D10 (in 0x00B5A0D0, 0x00B5A1D0, 0x00B6B700, 0x00B6BAB0), `??_GCVertexShader` 0x009C1AE0 (in 0x00B5A1D0, 0x00B6B700, 0x00B6BAB0), and in 0x00B5A1D0 `??_GCSurface` 0x0041C9C0, `??_GCRenderTarget` 0x009FBD00 and `??_GCEngineScreenEffectColourFilter` 0x00B5BB00. Each equals its home.
+**In the kit's rows.** The objects hold no copy that differs from its home, called addresses included. Copies with a home outside the kit, among them: `??_GCShaderBase` 0x00987D10 (in 0x00B5A0D0, 0x00B5A1D0, 0x00B6B700, 0x00B6BAB0), `??_GCVertexShader` 0x009C1AE0 (in 0x00B5A1D0, 0x00B6B700, 0x00B6BAB0), and in 0x00B5A1D0 `??_GCSurface` 0x0041C9C0, `??_GCRenderTarget` 0x009FBD00 and `??_GCEngineScreenEffectColourFilter` 0x00B5BB00. Each equals its home. usedcopies.py prints one line for 0x00A3F470: that is the row's own function, not a copy. The row keeps the name `Pair::Destroy`, which 0x0070D510 has as well, as at HEAD, so the tool compares the two functions.
 
-**Copies outside the kit (step 6b).** None that differs. 31 copies of the new names stand in landed objects outside the kit, among them all copies of the two CCache functions; each is identical to the kit's function (comdat_cmp).
+**Copies outside the kit (step 6b).** None that differs. 10 copies of the new names stand in landed objects outside the kit, among them all copies of the two CCache functions; each is identical to the kit's function (comdat_cmp).
 
 **Old name without an address (NOHOME_BOOK.tsv, 1 line).** 0x00BD9250 has a local model of the map and emits an unused inline destructor under the old stand-in name of 0x00BD9200. The copy equals retail at that address (66 bytes). The row itself stays as it is.
 
@@ -80,7 +80,7 @@ Results: all three expanded 307 bytes, none expanded 287 bytes, or other parts a
 
 **Signatures.** pdb_sig_check.py on all new names: one hit, `operator<(const SRegionLookupKey&, const SRegionLookupKey&)` 0x00C466C0. The PDBs have an operator< for another class, CStreamingGlyphAdjustment; that is another function.
 
-**Tests.** One test is new and runs the row's own source: 0x00A3F470 (the old one only printed its line). The other 15 test what they did; the four of the comparator group get the new name in their first comment line. All 16 pass (logs/kit_tests.log).
+**Tests.** All 16 tests test what they did; the four of the comparator group get the new name in their first comment line. All 16 pass (logs/kit_tests.log).
 
 **Class tables.** vtgate2.py compares every slot with Fable.exe: all tables in the objects of 0x00B5A0D0, 0x00B5A1D0, 0x00B6B700 and 0x00B6BAB0 are complete and right. At HEAD five of the six in 0x00B5A1D0 were not.
 
@@ -94,13 +94,13 @@ Results: all three expanded 307 bytes, none expanded 287 bytes, or other parts a
 
 **Names this kit helps to close.** 0x0099EAE0 `CCharString::~CCharString` (one caller, 0x00A3F470) and 0x00A01B50 `CBaseIntelligentPointer::GetPItem` (one caller, 0x0090F110).
 
-**Names closed.** EXPECTED_MOVES.tsv: 13 (0x00A3F470, 0x00A819B0, 0x00B6B700, 0x00B6BAB0, 0x00BD91C0, 0x00BD9200, 0x00C466B0, 0x00C466C0, 0x00C46C40, 0x00C46C60, 0x00C46C80, 0x00C46CA0, 0x00C5C130).
+**Names closed.** EXPECTED_MOVES.tsv: 12 (0x00A819B0, 0x00B6B700, 0x00B6BAB0, 0x00BD91C0, 0x00BD9200, 0x00C466B0, 0x00C466C0, 0x00C46C40, 0x00C46C60, 0x00C46C80, 0x00C46CA0, 0x00C5C130).
 
 **LEFT.tsv.** Empty. Three call targets keep two names, as at HEAD: the homes 0x00B59730 (`~CEngineComponent`, landed non-virtual), 0x00BD8A10 (`_M_erase` of the cache map) and 0x00C59960 (`PanToGains`) are landed under other names than the PDB, STLport or SDK names used here.
 
 **Not checked.** The game was not run.
 
-**Gate.** The pre-check and the full gate passed on c103770dbf (logs/precheck.log, logs/land_check.log). Stage sha: b5aeac8c3489e51c7c9952eeead37e0ce03a8f9b.
+**Gate.** The full gate passed on 193410b582 (logs/land_check.log). Stage sha: b5d3a7611ee4c5826382ab81d85034bc7cccd380.
 
 ## Landing
 

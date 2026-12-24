@@ -3,4 +3,3 @@ address	module	name	manifest_name_now	manifest_module_now
 00bd91c0	CEngineInternalPrimitiveAnimatedMesh::CCache	CCache	_Rb_tree	std::_Rb_tree<T_node0x20_00bd91c0>
 00bd9200	CEngineInternalPrimitiveAnimatedMesh::CCache	~CCache	~CRetailTree_erase00bd8a10	CRetailTree_erase00bd8a10
 00b6bab0	std	__uninitialized_copy<CVertexShader *, CVertexShader *>	UninitCopy_CVertexShader_00b6bab0	_global
-00a3f470	std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH *>	~pair	Dtor_CCharStringBase_00a3f470	_global

@@ -17,7 +17,6 @@ owner	old	new	target
 00b88ed0	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	009bf5e0
 0090f110	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	0090f110
 0090f110	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
-00a3f470	?Destroy@Pair@@QAEXXZ	??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ	00a3f470
 00a3f470	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0
 00b5a0d0	??1CEngineScreenEffectColourFilter@@UAE@XZ	??1CEngineScreenEffectColourFilter@@UAE@XZ	00b5a0d0
 00b6b700	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCVertexShader@@IV1@@std@@YIPAVCVertexShader@@PAV1@IABV1@ABU__false_type@0@@Z	00b6b700

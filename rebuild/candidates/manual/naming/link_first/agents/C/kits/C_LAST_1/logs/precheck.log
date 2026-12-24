@@ -1,43 +1,43 @@
-[step 0] 10:59:00 +4s
-[step 0b] 10:59:35 +39s
-[step 0e] 10:59:40 +44s
-header snapshot: 21 staged sources / tests (0 new); HDR_AS_HEAD 7 rows
-[step 1] 10:59:42 +46s
-include_gate: 21 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 36 file(s)
-placeholder_gate: 23 staged files, 0 new placeholder identifiers
-[step 1e] 11:00:11 +75s
-header policy: 21 staged sources / tests, 0 gained warnings, 6 notes (HDR_GATE.txt)
-[step 1b] 11:00:12 +76s
-catalog edits 4
-oracle edits 5
+[step 0] 11:49:17 +1s
+[step 0b] 11:49:45 +29s
+[step 0e] 11:49:49 +33s
+header snapshot: 20 staged sources / tests (0 new); HDR_AS_HEAD 7 rows
+[step 1] 11:49:51 +35s
+include_gate: 20 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 36 file(s)
+placeholder_gate: 22 staged files, 0 new placeholder identifiers
+[step 1e] 11:50:07 +51s
+header policy: 20 staged sources / tests, 0 gained warnings, 6 notes (HDR_GATE.txt)
+[step 1b] 11:50:09 +53s
+catalog edits 3
+oracle edits 4
 rows: 0; owners: 17
-[step 2] 11:00:14 +78s
+[step 2] 11:50:10 +54s
 catalog 0 manifest 0 oracle 0
 bounds added 0
-relabel 5 rows
+relabel 4 rows
 manifest gaps added 0 of 0
 flags pre-existing (Flags line as at HEAD, catalog not edited)
   1
   ('00c5ca60', "source '(none)' catalog ''")
 flags bad 0
 manifest bad []
-[step 2b] 11:00:19 +83s
+[step 2b] 11:50:14 +58s
 strict headers: 17 rows, 7 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
 strict leaf: 17 owners, 0 the regrade refuses
-[step 3] 11:00:25 +89s
-table lines 15 to apply; 0 adds already in the table
-{'delete': 4, 'rewitness': 2, 'add': 9} misses 0
+[step 3] 11:50:18 +62s
+table lines 14 to apply; 0 adds already in the table
+{'delete': 4, 'rewitness': 2, 'add': 8} misses 0
 multi-target before 25 after 25 new []
-self_symbols lines added 9 replaced (in-place rows) 5
+self_symbols lines added 8 replaced (in-place rows) 5
 descriptive lines added/replaced 5 (already present 0 )
 self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
-respelt selves 12; descriptive lines left on an old spelling 0
+respelt selves 11; descriptive lines left on an old spelling 0
 no-home bookings added 1 (already present 0 )
 names with several addresses: 25 (HEAD 25)
-[step 3b] 11:00:28 +92s
+[step 3b] 11:50:21 +65s
 # residual binders: 0
-[step 8] 11:00:58 +122s
-moves 13 expected 13
+[step 8] 11:50:40 +84s
+moves 12 expected 12
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step end] 11:01:35 +159s
+[step end] 11:51:04 +108s
 KIT_C_LAST_1_PRECHECK_PASS
