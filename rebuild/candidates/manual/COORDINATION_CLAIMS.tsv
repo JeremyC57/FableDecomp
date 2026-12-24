@@ -5193,3 +5193,7 @@ date	account	item	kind	status	note
 2026-12-24	C	rebuild/include/engine/NAnimationEvents_CManager.h	naming	claimed	later header kit: two private declarations for 006f9720
 2026-12-24	C	01215310	naming	claimed	C_CODASOURCE_1: unwind row of 00c42dd0, includes its source and carries its old name
 2026-12-24	C	00c43910	naming	claimed	C_CODASOURCE_1: only caller of 00c43390, takes its class with it
+2026-12-24	C	00c44eb0,00c467d0	naming	claimed	later kit: parents of thin unwind rows (CB4), callee names of R3
+2026-12-24	C	rebuild/include/engine/CPSCSplineBase.h,rebuild/include/engine/NPlayerGui_CStatBar.h,rebuild/include/engine/CTCCameraPointScripted.h	naming	claimed	later header kit of CB4 (HEADER_LATER.tsv)
+2026-12-24	C	00c43de0,00c43890,00c430e0,00c43000,00c43230,00c42f50,00c42fb0,00c43330,00c43350,00c431a0,00c43370,00c43980,00c43a10	naming	claimed	C_CODASOURCE_2: the other rows of the landed stand-in class CAudioObject, SDK class CCodaSource
+2026-12-24	C	00c43570,00c44f80,00c46860	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): SDK class CCodaSource; parents of thin unwind rows
