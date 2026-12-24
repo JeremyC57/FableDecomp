@@ -5215,3 +5215,4 @@ date	account	item	kind	status	note
 2026-12-24	C	009a3460,0055d070,009e97b0,00401630,00415c30,0122a790	naming	claimed	C_DISKFILE_1 (CB3): cure of seven copies of ??0CAFile (home 00415c10)
 2026-12-24	C	01224100	naming	claimed	taken from ED2, no edit found (A 10:38 UTC): C_DISKFILE_1 (CB3), cure of the copy of ??0CAFile
 2026-12-24	C	00c271f0,00c27620,00c279e0,00c27a20,00c49420,00c49650,00c49820,rebuild/include/engine/CodaPositionApi.h	naming	claimed	C_CODASOURCE_2 (CB1): callers of the four CODA_Source wrappers, one add-only switch
+2026-12-24	C	00c276b0,00c35cc0	naming	claimed	C_CODASOURCE_2 (CB1): old name of 00c35af0 in a declaration and a comment
