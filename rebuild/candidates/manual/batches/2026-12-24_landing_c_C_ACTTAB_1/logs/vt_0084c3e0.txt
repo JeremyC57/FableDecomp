@@ -1,0 +1,3 @@
+0084c3e0.obj ??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@ retail 01273b2c slots 70 OK notes 0
+  0 OK 0084aae0 ??_ECCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

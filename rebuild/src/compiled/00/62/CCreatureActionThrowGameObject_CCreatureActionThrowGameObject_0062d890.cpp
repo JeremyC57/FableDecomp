@@ -14,33 +14,29 @@
 // the string dies after the base call, then the vtable store and the target copied word by word through C3DVector's memberwise copy constructor.
 // No engine header layout used (the PDB flattens the base); modelled locally (retail CCreatureActionBase is 0xa8 bytes, Target at +0xa8).
 // CCharString is modelled locally because fable_string.h declares its (const char*, long) constructor without the default length.
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                         // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
 class CThingCreatureBase;
 class CAnimationEntry;
 #include "engine/C3DVector.h"
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
     long FirstSound;
     long LastSound;
     CSoundPair() : FirstSound(0), LastSound(0) { }
 };
 
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
-protected:
-    // Ego_r.pdb 0x00518E00 / FableWin.pdb 0x01DB7950 protected static __fastcall (engine/CCreatureActionBase.h ANIMCTOR).
-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
-public:
-};
 
-class CCreatureAction_ThrowGameObject : public CCreatureActionBase { public:   // vtable 0x01259044
+class CCreatureAction_ThrowGameObject : public CCreatureActionBase {   // vtable 0x01259044
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+public:
     C3DVector Target;                       // +0xa8
-    virtual void v00();
     CCreatureAction_ThrowGameObject(CThingCreatureBase& owner, const C3DVector& target);
 };
 

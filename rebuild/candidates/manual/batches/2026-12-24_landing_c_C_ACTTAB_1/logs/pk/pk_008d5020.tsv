@@ -1,0 +1,8 @@
+# leaf ??0CCreatureAction_FireMissileWeapon@@QAE@AAVCThingCreatureBase@@PBVCThing@@MMM_NV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	008d6140	c	pickany	30	30	n	y	??_GCCreatureAction_FireMissileWeapon@@UAEPAXI@Z

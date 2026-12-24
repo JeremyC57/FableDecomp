@@ -1,0 +1,2 @@
+HEAD	0087cdf0 (pickany) v 0x0062E900 (strong): ??1CCombatActionBase@@UAE@XZ
+HEAD	0087cec0 (pickany) v 0x0062E900 (strong): ??1CCombatActionBase@@UAE@XZ

@@ -15,14 +15,14 @@
 // Names (2026-11-10, chunk 897 queue land1011j): FableWin.pdb ??0CCreatureAction_JackFlash@@QAE@AAVCThingCreatureBase@@0@Z takes
 //   two CThingCreatureBase& (was modelled as (CThingCreatureBase*, CThing*)); the base ctor, GetSoundPair and SetCombatAnimation
 //   now carry their PDB spellings, as the landed sibling JackFall 0x00977320 binds them.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
 class CThing { };
 class CThingCreatureBase : public CThing { };
 
-class CCharString { public:                     // one pointer; the default length makes the literal convert implicitly
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                        // 0x0099EAE0
-};
 
 class CSoundPair { public:                       // a user constructor makes the 8-byte result return through the hidden pointer (a POD would ride in edx:eax)
     long FirstSound;
@@ -30,16 +30,72 @@ class CSoundPair { public:                       // a user constructor makes the
     CSoundPair() : FirstSound(0), LastSound(0) { }
 };
 
-class CCombatActionBase { public:
-    virtual void v00();
+class CCombatActionBase : public CCreatureActionBase {
+public:
+    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructors of the derived classes
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void FrameUpdate();
+    virtual void UpdateActionRunningTime();
+    virtual float GetFrameUpdateTime() const;
+    virtual void PerformAction();
+    virtual void Initialise();
+    virtual long GetAnimationIndex() const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimDelayTime() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
+    virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToAlignWithGroundNormal() const;
+    virtual bool IsToFaceTarget() const;
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual C3DVector GetActionMovementVector() const;
+    virtual bool IsToPerformActionOnStrike() const;
+    virtual bool IsToHitProneThings() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
+public:
     CCombatActionBase(CThingCreatureBase& creature, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
 protected:
     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
 };
 
-class CCreatureAction_JackFlash : public CCombatActionBase { public:
-    virtual void v00();
+class CCreatureAction_JackFlash : public CCombatActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual void FinishAction();
+    virtual bool IsToFaceTarget() const;
+public:
     CCreatureAction_JackFlash(CThingCreatureBase& owner, CThingCreatureBase& target);
 };
 

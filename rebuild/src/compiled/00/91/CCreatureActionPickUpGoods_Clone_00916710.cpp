@@ -10,6 +10,11 @@
 // Layout: retail CCreatureActionBase is 0xA8 bytes (12-byte STLport containers; Ego_r.pdb 0xB4), so PThingToPickUp (Ego_r.pdb's only own
 //   member, CIntelligentPointer<CThing>) sits at +0xA8 and the class is 0xB0 bytes. Local model: the generated engine headers for these
 //   classes carry the Ego_r (Dinkumware) layout and a data-member vptr, which cannot give the retail offsets or a vtable store.
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CThing;
 class CBaseObjectPointer;
 class CBaseIntelligentPointer {                 // 8 bytes (Ego_r.pdb)
@@ -21,17 +26,15 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
 public:
     CIntelligentPointer(const CIntelligentPointer<T>& other);   // out of line
 };
-class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
-public:
-    CCreatureActionBase(const CCreatureActionBase& other);   // 0x0062EBC0
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xA8 - 4];
-};
 
 class CCreatureAction_PickUpGoods : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    virtual ~CCreatureAction_PickUpGoods();
-    virtual CCreatureActionBase* Clone() const;     // slot 11
+    virtual void PerformAction();
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual CCreatureActionBase *Clone() const;
+
+public:
     CIntelligentPointer<CThing> PThingToPickUp;   // +0xA8
 };
 

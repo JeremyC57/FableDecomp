@@ -1,0 +1,4 @@
+# leaf ?Clone@CCreatureAction_SummonerLightningOrbInto@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_SummonerLightningOrbInto@@QAE@ABV0@@Z
+EQ	EQ	008cc450	t	pickany	43	43	n	y	??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z

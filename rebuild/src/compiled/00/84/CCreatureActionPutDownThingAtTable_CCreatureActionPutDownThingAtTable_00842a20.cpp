@@ -7,28 +7,28 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00842A20, length 82 bytes.
 // Callees: CCreatureActionBase::GetRandomAnimFromName @ 0x006924B0 (register arguments: ecx owner, edx name), CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&, long, long) @ 0x00693B30.
 // Shape: `ret 0Ch`; arguments evaluated right to left -- the two zeros, the sound-pair temporary (register-zeroed frame stores), the lookup, 0.5f, -1.0f, the owner.
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
 class CThingCreatureBase;
 class CCharString;
 #include "engine/NCreatureMode.h"
+#include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
     long FirstSound;
     long LastSound;
     CSoundPair() : FirstSound(0), LastSound(0) { }
 };
 class CAnimationEntry;
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
-protected:
-    // Ego_r.pdb 0x00518E00 / FableWin.pdb 0x01DB7950 protected static __fastcall (engine/CCreatureActionBase.h ANIMCTOR).
-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
-public:
-};
 
-class CCreatureAction_PutDownThingAtTable : public CCreatureActionBase { public:   // vtable 0x01273C4C
+class CCreatureAction_PutDownThingAtTable : public CCreatureActionBase {   // vtable 0x01273C4C
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+public:
     NCreatureMode::EMode Mode;              // +0xa8 (PDB +0xb4)
-    virtual void v00();
     CCreatureAction_PutDownThingAtTable(CThingCreatureBase& owner, const CCharString& name, NCreatureMode::EMode mode);
 };
 

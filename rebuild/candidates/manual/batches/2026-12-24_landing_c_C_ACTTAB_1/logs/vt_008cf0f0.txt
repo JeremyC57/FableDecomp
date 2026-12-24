@@ -1,0 +1,5 @@
+008cf0f0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008cf0f0.obj ??_7CCreatureAction_BattleChargeImpact@@6B@ retail 01284664 slots 81 OK notes 0
+  0 OK 008ced90 ??_ECCreatureAction_BattleChargeImpact@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

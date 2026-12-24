@@ -1,0 +1,2 @@
+008d5020	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached
+008d5110	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached

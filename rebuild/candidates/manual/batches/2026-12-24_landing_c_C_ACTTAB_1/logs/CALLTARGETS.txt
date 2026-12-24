@@ -1,0 +1,10 @@
+stand-in 0062d890 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008425e0 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00842a20 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00843a80 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 0087cdf0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008d5020 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008d5110 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00953bc0 -> 006f0810 ??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z | home self ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01
+stand-in 00976e80 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+CALLTARGETS C_ACTTAB_1: 249 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
