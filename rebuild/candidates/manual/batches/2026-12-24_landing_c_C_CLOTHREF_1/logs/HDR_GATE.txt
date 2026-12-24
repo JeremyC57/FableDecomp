@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp: 1 declarations added to the local model of C3DClothPrimitive, which has a shared header

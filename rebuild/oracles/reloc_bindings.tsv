@@ -24540,7 +24540,6 @@ _mip	0139a838	00b70230
 ??$GFExplicitNew@VCAnimatedBlock@N3DPrimitive@@@@YIXPAVCAnimatedBlock@N3DPrimitive@@K@Z	00a96270	00a91640
 ??$GFExplicitNew@VCStaticBlock@N3DPrimitive@@@@YIXPAVCStaticBlock@N3DPrimitive@@K@Z	00a94150	00a91640
 ??$__copy@PAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@H@std@@YIPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a964c0	00a91640
-??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	00ac3e00	00a91640
 ??0CDeviceIndependent@N3DPrimitive@@QAE@XZ	00a98100	00a91640
 ?AddMirroredTextureVertexIndex@C3DPrimitive2@@AAEXPBKK@Z	00a90510	00a91640
 ?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z	00a90900	00a91640
@@ -47328,3 +47327,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$__uninitialized_copy@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@00ABU__false_type@0@@Z	00cba4a0	00cba4a0
 ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	00cba4e0	00cba4e0
 ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z	00cbc940	00cbc940
+??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	00ac3e00	00a91640

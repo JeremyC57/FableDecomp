@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00ac3e00   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DMeshFileClothChunk (engine/C3DMeshFileClothChunk.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00ac3e00   RELOCATION_MATCH PASS   C3DClothPrimitive
+
+WINS: 1
+  00ac3e00 RELOCATION_MATCH C3DClothPrimitive::??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z

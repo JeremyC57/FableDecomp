@@ -20053,7 +20053,7 @@ address	symbol	status	leaf_given
 00ac3a40	?Reset@CCountedPointer_00ac3a10@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00ac3b00	?SaveBinary@C3DClothPrimitive@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveBinary
 00ac3bd0	?LoadBinary@C3DClothPrimitive@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	LoadBinary
-00ac3e00	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	RELOCATION_MATCH	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z
+00ac3e00	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	RELOCATION_MATCH	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z
 00ac4070	?SetBoneIndex@C3DGroup2@@QAEXJ@Z	MATCH	?SetBoneIndex@C3DGroup2@@QAEXJ@Z
 00ac4080	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ	MATCH	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
 00ac40a0	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ	MATCH	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ

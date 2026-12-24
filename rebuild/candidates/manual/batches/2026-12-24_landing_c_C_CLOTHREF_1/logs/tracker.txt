@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00ac3e00	agree_unverified	->	agree_pdb	1	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

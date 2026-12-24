@@ -1,0 +1,1 @@
+$S/land_c_C_CLOTHREF_1/own_head/00a91640.obj $S/land_c_C_CLOTHREF_1/own_head/00ac3e00.obj

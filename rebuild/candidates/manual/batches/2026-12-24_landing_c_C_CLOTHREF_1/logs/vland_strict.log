@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a91640   RELOCATION_MATCH PASS   InitialiseFromMeshFileData
+
+WINS: 1
+  00a91640 RELOCATION_MATCH C3DPrimitive2::?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z

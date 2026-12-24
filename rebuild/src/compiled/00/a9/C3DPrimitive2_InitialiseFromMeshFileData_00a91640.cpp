@@ -196,7 +196,7 @@ bool C3DPrimitive2::InitialiseFromMeshFileData(const C3DMeshFilePrimitiveChunk& 
     ClothPrimitives.reserve(chunk.CountSubChunksOfType(C3DMeshFileClothChunk::GetStaticChunkType()));
     CCountedPointer<const C3DMeshFileClothChunk> cloth = chunk.FindFirstCloth();
     while (cloth.Get()) {
-        CCountedPointer<C3DClothPrimitive> newCloth(new C3DClothPrimitive(cloth.Get()));
+        CCountedPointer<C3DClothPrimitive> newCloth(new C3DClothPrimitive(*cloth.Get()));
         ClothPrimitives.push_back(newCloth);
         cloth = chunk.FindNextCloth(cloth);
     }
