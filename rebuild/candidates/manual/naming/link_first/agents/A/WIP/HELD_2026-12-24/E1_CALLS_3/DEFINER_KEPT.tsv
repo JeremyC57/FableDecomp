@@ -1,0 +1,3 @@
+symbol	target	landed rows (row:use:verdict)
+?_M_upper_bound@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@ABQAX@Z	0057fed6	0078cd80:references:ORPHAN
+?erase@CComponentVector@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z	00485aa7	0047d78b:references:ORPHAN

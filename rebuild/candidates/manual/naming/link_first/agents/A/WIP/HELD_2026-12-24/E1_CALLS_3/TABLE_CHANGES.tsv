@@ -1,0 +1,63 @@
+action	symbol	target	witness	note
+rewitness	??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	005150e0	0051a350	respell_batch E1_CALLS_3: the witness is respelt; 1 binders remain
+delete	??0CEAXBuffer@@QAE@PAVCEAXListener@@KKJPAJ@Z	00c61610	00c42dd0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c42dd0)
+rewitness	??0CTCBase@@QAE@PAVCThing@@@Z	00686800	00747820	respell_batch E1_CALLS_3: the witness is respelt; 3 binders remain
+delete	?AddFloat128BlockSSE2@@YAXPBMPAJ@Z	00c5d2e0	00c5d490	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c5d490)
+delete	?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@JPAPAUCTCOpinionSource_Retail@@@Z	00700820	00890a50	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00890a50)
+delete	?Audio_RenderMultichannelData@@YAXPBUSUnprovenImpulse52@@KPAFK@Z	00c78970	00c705b0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c705b0)
+delete	?Audio_RenderMultichannelData_Alt@@YAXPBUSUnprovenImpulse52@@KPAFK@Z	00c7ba00	00c70f80	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c70f80)
+delete	?CST_HelperCheck@@YIDPAVCScriptThing@@@Z	00cbe1aa	00cbe2e0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00cbe2e0)
+delete	?ComputePitchScale@CAudioSource@@QAEXPBM_J@Z	00c71f80	00c72e00	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c72e00)
+delete	?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	00c4dc40	00c4e1b0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c4e1b0)
+delete	?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEXABVC3DVector@@@Z	009130d0	00911f80	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00911f80,00913eb0)
+rewitness	?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@J@Z	00662a00	008d6cb0	respell_batch E1_CALLS_3: the witness is respelt; 3 binders remain
+rewitness	?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ	0070b460	008e0d20	respell_batch E1_CALLS_3: the witness is respelt; 1 binders remain
+delete	?GetHandleTable@CHandleOwner_00c62500@@QAEPAUCHandleTable_00c62500@@PAUSContext_00c62500@@@Z	00c62440	00c62500	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c62500)
+delete	?GetOpenAnimationForCreature@CTCChest@@QBE?AVCCharString@@XZ	00750240	007ee8f0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00750240,007ee8f0)
+rewitness	?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z	00449910	006a9d10	respell_batch E1_CALLS_3: the witness is respelt; 2 binders remain
+delete	?GetTimes@CTCVillage@@QBE_NABUCLongVector@@JAAM1@Z	00658716	00658acb	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00658acb,00658c5b)
+delete	?GetValue@CFractalSource_00c457e0@@QAEMXZ	00c1bd50	00c457e0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c457e0)
+delete	?HasMode@CTCCreatureModeManager@@QAE_NK@Z	0073a8a0	0097ef60	respell_batch E1_CALLS_3: every binder of this spelling is respelt (0097ef60,0097f3a0)
+delete	?Height@SRegionKey_00c465f0@@QBEMXZ	00c46e90	00c465f0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c465f0,01215560)
+delete	?Initialize@CAudioContext@@QAE_N_N@Z	00c565f0	00c57460	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c57460)
+delete	?Invoke_006fd040@AutoTinyThunkTarget@@QAEXXZ	006fd040	01229b20	respell_batch E1_CALLS_3: every binder of this spelling is respelt (01229b20)
+delete	?Invoke_00c1c820@AutoTinyThunkTarget@@QAEXXZ	00c1c820	0122add0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (0122add0,0122ade0)
+delete	?IsInRange@CThing@@QAE_NABVC3DVector@@M@Z	006a4df0	008445a0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (008445a0)
+delete	?IsTimeBetween@CTCVillage@@QAE_NPAXJ@Z	00658620	0096d380	respell_batch E1_CALLS_3: every binder of this spelling is respelt (0096d380)
+rewitness	?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	0049c770	008e8ac0	respell_batch E1_CALLS_3: the witness is respelt; 2 binders remain
+delete	?Release@CDecompressorInterface@@QAEXXZ	00c73d90	00c62750	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c62750)
+delete	?ResampleMonoRampFIR@@YAXPBFKKKPAJJJ@Z	00c7e420	00c70c10	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c70c10,00c70cb0)
+delete	?ResampleMonoRampMMX@@YAXPBFKKKPAJJJ@Z	00c79440	00c70240	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c70240,00c702e0)
+delete	?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GJJ@Z	00c843f0	00c70c10	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c70c10,00c70cb0)
+delete	?ResampleStereoRampMMX@@YAXPBFKKKPAJ1GJJ@Z	00c7ab20	00c70240	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00c70240,00c702e0)
+delete	?RestartCurrentMode@CTCCreatureModeManager@@QAEXXZ	0073a840	0069f9e0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (0069f9e0)
+delete	?SetNavigatorToType@CTCCreatureNavigation@@QAEXJ@Z	006cba80	0095b020	respell_batch E1_CALLS_3: every binder of this spelling is respelt (006cba80,0095b020)
+delete	?ShowGuildMasterMessage@CGameUI_Retail@@QAEXABVCCharString@@J_N@Z	00437800	008918c0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (008918c0)
+delete	?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameUpdate@@@Z	0070e8b0	00750470	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00732950,00750470)
+delete	?UpdateFrontMode@CTCCreatureModeManager@@QAEXXZ	0073a840	006d83b0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (006d83b0)
+delete	?UpdateSplines@CTCCameraPointScriptedSpline@@QAEXXZ	0075ddf0	0075e3f0	respell_batch E1_CALLS_3: every binder of this spelling is respelt (0075e270,0075e3f0)
+rewitness	?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d250	0073a8e0	respell_batch E1_CALLS_3: the witness is respelt; 1 binders remain
+rewitness	?_M_upper_bound@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@ABQAX@Z	0057fed6	0078cd80	respell_batch: 0x0078CD80 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	?__adjust_heap@@YIXPAUSMorphWeight@@HHU1@VCIsSkeletalMorphLowerPriorityThan@@@Z	0071f650	00721400	respell_batch E1_CALLS_3: the witness is respelt; 1 binders remain
+delete	?clear@list_T_00cbb680@std@@QAEXXZ	00cbb090	00cbb680	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00cbb680)
+delete	?clear@list_T_00cbbd40@std@@QAEXXZ	00cbb090	00cbbd40	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00cbbd40)
+delete	?erase@?$CRetailVector@U?$SPair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEPAU?$SPair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@PAU2@0@Z	00cbbda0	00cbc660	respell_batch E1_CALLS_3: every binder of this spelling is respelt (00cbc660)
+rewitness	?erase@CComponentVector@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z	00485aa7	0047d78b	respell_batch: 0x0047D78B still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+add	?GetTimes@CTCVillage@@ABE_NABV?$vector@JV?$allocator@J@std@@@std@@JAAM1@Z	00658716	00658acb	respell_batch E1_CALLS_3: the PDB spelling, bound by 00658acb
+add	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	0070c0d0	0070c0d0	respell_batch E1_CALLS_3: the PDB spelling, bound by 0070c0d0
+add	?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z	0073d250	0073da50	respell_batch E1_CALLS_3: the PDB spelling, bound by 0073da50
+add	?UpdateSplines@CTCCameraPointScriptedSpline@@AAEXXZ	0075ddf0	0075e270	respell_batch E1_CALLS_3: the PDB spelling, bound by 0075e270
+add	?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z	00c43b30	00c418c0	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c418c0
+add	??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z	00c61610	00c42dd0	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c42dd0
+add	?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z	00c4dc40	00c4e1b0	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c4e1b0
+add	?AccumulateFloatBlockSSE2@@YAXPBMPAJ@Z	00c5d2e0	00c5d490	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c5d490
+add	?DestroyDecompressor@@YIXPAVCDecompressor@@@Z	00c73d90	00c62750	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c62750
+add	?ResampleStereoRampMMX@@YAXPBFKKKPAJ1GFF@Z	00c7ab20	00c70240	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c70240
+add	?ResampleMonoRampMMX@@YAXPBFKKKPAJFF@Z	00c79440	00c70240	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c70240
+add	?BuildKernelRows4@@YAXPBFJPAFJ@Z	00c78970	00c705b0	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c705b0
+add	?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GFF@Z	00c843f0	00c70c10	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c70c10
+add	?ResampleMonoRampFIR@@YAXPBFKKKPAJFF@Z	00c7e420	00c70c10	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c70c10
+add	?BuildKernelRows8@@YAXPBFJPAFJ@Z	00c7ba00	00c70f80	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c70f80
+add	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	00c71f10	00c72af0	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c72af0
+add	?ComputePitchScale@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	00c71f80	00c72e00	respell_batch E1_CALLS_3: the PDB spelling, bound by 00c72e00
+add	?IsThingActive@@YI_NABVCScriptThing@@@Z	00cbe1aa	00cbe2e0	respell_batch E1_CALLS_3: the PDB spelling, bound by 00cbe2e0

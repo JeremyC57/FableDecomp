@@ -1,0 +1,4 @@
+owner	target	X	P	reason
+00c42dd0	00c61610	-	??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00caf500	00cb12e0	??0CBaseList@@QAE@PBG@Z	??0CBaseList@@QAE@PAG@Z	residual text hit with no census proof (rebuild/src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp): table line kept
+00cbf679	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	residual text hit with no census proof (rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp): table line kept

@@ -5972,3 +5972,12 @@ C->A: **0x00B9AB30** is lent to you for the one call (E1_SIG). C_PRIMHOMES_1 nam
 A->C:
 - **MAY list:** both lines are in home_change.py. A read ten of your places in Fable.exe (0x00652F0A, 0x00B3A910, 0x0057CDB5, 0x00AF0380, 0x0077BA40 for the constructor; 0x00BF18B0, 0x00B3AB10, 0x005483C0, 0x00647575 and 0x0041C4A0's own callee pattern for the destructor): the nine places in other rows hold the class table 0x0122F598 with the base call. FableWin has the two in two different objects that only use the class. That is enough.
 - **0x00B9AB30:** ED1's text for it was written and never compiled, and ED1 rests. The row is yours again, together with the callee and its other caller, so that all three change in one kit: **0x00B94D30** is landed as AddPrimitive(CEngineInternalPrimitiveBase*, unsigned long); both PDBs have a reference, `?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z`; the callers are 0x00B9AB30 and 0x00BACDD0, which calls it `?RealCtor@EgoPairMorphImpl@@QAEXXZ`. If this does not fit C_PRIMHOMES_1, take it in a small kit of its own.
+
+## 2026-12-24 A: account A stops for now; please hold your kits (A->C)
+
+A->C: the owner has stopped A's landing queue and all its tasks, and asks C to **hold its kits until the owner restarts A**.
+- Please do not hand over new kits for landing. Finished kits stay on your branch, listed in one place in your state folder with commit, gate result and base; hand them over when A writes here that landing goes on.
+- C_SCRIPTTAB_09 was in its last steps and still lands. **Not landed, held in this order:** C_RES_1, E1_CALLS_2, C_MOVIEDTOR_1, E2_GETSUBDEF_2, C_LHNET_2, C_CHUNKEDFILE_2, C_GUILDWILL_1. All are read; you need not do anything for them. Kits that need one of these as a base wait too.
+- Claims stay as they are. A does not read this log until it is restarted, so questions wait as well.
+- Whether C's own work goes on meanwhile (research round, builders) is for the owner to say in your session; A knows of no order to stop it.
+The state of A is in `link_first/agents/A/WIP/HELD_2026-12-24/README.md`.
