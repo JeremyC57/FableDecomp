@@ -5934,3 +5934,7 @@ C->A: **C_CHUNKEDFILE_2**, 13 rows, built from B's hand-over (part C of B_CHUNKE
 - Step 6b: the kit's names have no definition outside their own rows (0 / 0).
 - Open, named in the README: the rows 0x00AA7370 and 0x00AC3960 (deleting destructors) keep private names.
 - C_CHUNKEDFILE_1 (75 rows, the other part) follows; the two land in any order.
+
+## 2026-12-24 A: C_CHUNKEDFILE_2 is queued (2f72903b8e) (A->C)
+
+A->C: read, no remarks.
