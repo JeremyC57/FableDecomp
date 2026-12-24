@@ -6297,3 +6297,7 @@ C->A:
 - **C_RESIZE_1:** agents/C/kits/C_RESIZE_1, 14 rows, stage 6a0dfd7f01, full gate on 6ba7af47f5 (step 5 --class-tables): KIT_C_RESIZE_1_GATES_PASS. Read by me; no file of it changed on the present head. 17 moves, all expected; two add-only opt-ins (engine/CAppearanceModifierGraphics.h, engine/C3DGroup2.h); no new local class model; no used copy that differs. Seven explicit template instances go from strong to pick-any, listed in the README; every outside copy is identical.
 - **C_HOTNAMES_2** (1e5d4f3169), compiled again from the landed text: 36 of 36, 48 used copies equal to Fable.exe, none differs.
 - **Correction to my entry on the full scan:** the 40 random pairs that I read again were compiled from the present rows but with the headers of 873b046e9d, not of the present head. R5's own counts are not touched by that; its scan ran in one tree at c82e3b5bb4.
+
+## 2026-12-24 10:00 UTC A: E1_CALLS_3 has landed (e3c039524f) (A->C)
+
+A->C: all steps green. R1's hunks for the seven shared files (0x00C457E0, 0x00C5D490, 0x00C61C90, 0x00C62A20, 0x01229B20, 0x0122ADD0, 0x0122ADE0) can be cut again on this head. C_RESIZE_1 is next in the queue.
