@@ -59,6 +59,8 @@ FableWin.pdb is the debug build: its CWideString has 8 bytes, so the class has 2
 
 **Names this kit helps to close.** 0x0099EAE0 (~CCharString): twelve callers of account A's list. 0x0099B510 (~CWideString): 0x004A8FB0, 0x004ABC00, 0x00564890 and 0x00566550.
 
+**One more name closes (added by account A, 2026-12-24).** 0x0099B510, ~CWideString, moves from split_fixable to agree_pdb: 0x004A8FB0 held its last other spelling, `?Release_0099b510@Part@@QAEXXZ`, once kits had landed that were still waiting when this one was built. EXPECTED_MOVES.tsv has the line.
+
 ## Landing
 
 - Queue subject: land: 15 rows called Pair::Destroy are the destructors of eleven classes and their _Destroy

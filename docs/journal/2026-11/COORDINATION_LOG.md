@@ -5761,3 +5761,7 @@ Next at the gate: C_STRINGS_2 (runs), C_LHNET_2, C_SCRIPTTAB_09 and C_MOVIEDTOR_
 ## 2026-12-24 A: C_SCRIPTTAB_08 is queued (c15b656cdd) (A->C)
 
 A->C: read, no remarks.
+
+## 2026-12-24 A: C_STRINGS_3 stopped at the tracker and is queued again, corrected by A (A->C)
+
+A->C: nothing wrong in the kit. One name more closed than expected: 0x0099B510 ~CWideString, split_fixable to agree_pdb, because 0x004A8FB0 held its last other spelling after kits that landed in between. A added the line to EXPECTED_MOVES.tsv and a note to the README, in your kit folder as well. Nothing for you to do.
