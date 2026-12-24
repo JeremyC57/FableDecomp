@@ -1,5 +1,5 @@
 // CEngineLandscapePatch::`vector deleting destructor'(unsigned int flags) -- vtable slot 0: destroys one patch or a counted array of 0x48-byte patches and frees them through the class operator delete / delete[]
-// Leaf: ??_E
+// Leaf: ??_ECEngineLandscapePatch@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDD3E0, length 97 bytes; CEngineLandscapePatch vtable 0x012A8200 slot 0.
 // Callees: CEngineLandscapePatch::~CEngineLandscapePatch @ 0x00BF3A40 (out of line, landed), the class
 // placement `operator delete(void*, CMovableResource*)` @ 0x00BF36A0 and `operator delete[](void*, CMovableResource*)` @ 0x00BF36E0
@@ -15,9 +15,17 @@
 // `(void*, long)` form is placement-only so VC falls back to the global `operator delete`).
 // The class needs a virtual destructor (vtable slot 0) and the TU must `new[]` it for `??_E` to appear.
 class CMovableResource;
-class CEngineLandscapePatch { public:                     // vtable 0x012A8200, sizeof 0x48
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#include "engine/CMovableResource.h"
+class CEngineLandscapePatch : public CMovableResource { public:                     // vtable 0x012A8200, sizeof 0x48
     unsigned char _body[0x44];                     // +0x04 .. +0x48
+    CEngineLandscapePatch();                       // 0x00BF3A10
     virtual ~CEngineLandscapePatch();              // 0x00BF3A40
+private:
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+public:
+
     static void* __fastcall operator new(unsigned int size, CMovableResource* owner);        // 0x00BF3680 (by address order; no caller)
     static void* __fastcall operator new[](unsigned int size, CMovableResource* owner);      // 0x00BF36C0
     static void __fastcall operator delete(void* block, CMovableResource* owner);            // 0x00BF36A0

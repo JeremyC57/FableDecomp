@@ -1,4 +1,5 @@
 // CContainmentVolume::~CContainmentVolume() -- release the plane array: through the movable-resource
+// Leaf: ??1CContainmentVolume@@UAE@XZ
 // pool when one owns it (handle looked up from the block, then freed), else `delete[]`
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A752F0, length 77 bytes (+ int3 padding).
 // Callees: CMovableResourceMemoryPool::GetHandle(void*) @ 0x00A01D40 (reads the handle stored
@@ -27,16 +28,20 @@ struct CMovableResourceMemoryPool_Calls {
 };
 
 class CMovableResource { public:                      // vtable 0x0129B860; engine/CMovableResource.h: vptr only
-    virtual void v00();
-    ~CMovableResource() { }
+    virtual ~CMovableResource() { }
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+    
 };
 
 class CContainmentVolume : public CMovableResource { public: // vtable 0x0129DC94
     CPlane*                           ContainmentPlanes;   // +0x04
     unsigned long                     Size;               // +0x08
     CMovableResourceMemoryPool_Calls* MemoryPool;         // +0x0c
-    virtual void v00();
-    ~CContainmentVolume();
+    virtual ~CContainmentVolume();
+    virtual void RelocateData(long, void*, void*, long);
+    
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

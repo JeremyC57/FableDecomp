@@ -1,0 +1,8 @@
+# leaf ?UnloadResource@CTextEntry@NGameText@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Unload@CDataBankTextEntry@NGameText@@QBEXXZ

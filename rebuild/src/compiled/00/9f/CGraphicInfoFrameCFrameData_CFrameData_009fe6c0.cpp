@@ -79,7 +79,8 @@ class CBankFileAsyncData;
 class CGraphicInfo;
 class CManagedTextureOwner : public CResource {          // vtable 0x0129C848; implicit dtor
 public:
-    virtual void ReleaseTexture() = 0;                   // slot 10
+    virtual void ReleaseTexture() = 0;
+
 };
 class CGraphicInfoFrame {                                // Ego_r.pdb (members not touched here)
 public:
@@ -94,7 +95,13 @@ class CGraphicInfoFrame::CFrameData : public CManagedTextureOwner {   // vtable 
 public:
     CFrameData(const CGraphicInfoFrame* frame);          // 0x009FE380
     virtual ~CFrameData();
-    virtual void ReleaseTexture();                       // slot 10 0x009FEA00
+    virtual unsigned long GetUnloadableMemory() const;
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+    virtual unsigned long GetDebugMemoryInUse() const;
+    virtual void ResetDebugMemoryInUse();
+    virtual void ReleaseTexture();
+    
     void ResetTexture();                                 // 0x009FE440
     CGraphicFrame                       Frame;                   // +0x1c
     CManagedTexture                     ManagedTexture;          // +0x20

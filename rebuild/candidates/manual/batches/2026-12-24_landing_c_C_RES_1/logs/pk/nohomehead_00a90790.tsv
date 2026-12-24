@@ -1,0 +1,12 @@
+??0__false_type@std@@QAE@XZ
+??1?$CArray@G@@QAE@XZ
+??1?$CArray@K@@QAE@XZ
+??1?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QAE@XZ
+??1?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ
+??1?$scoped_ptr@VCDeviceIndependent@N3DPrimitive@@@@QAE@XZ
+??1?$scoped_ptr@VCIndexBuffer@@@@QAE@XZ
+??1?$scoped_ptr@VCVertexBufferWin32@@@@QAE@XZ
+??1CMovableResource@@UAE@XZ
+?DestroyRange@@YAXPAG0@Z
+?DestroyRange@@YAXPAK0@Z
+?DestroyRange@@YAXPAV?$CCountedPointer@VC3DClothPrimitive@@@@0@Z

@@ -1,5 +1,5 @@
 // CEngineLandscapeMap::~CEngineLandscapeMap() -- destructor: release a still-pending patch-tree file block, delete the patch array and the patch tree, then the texture palette, the loading-patches and map-file counted pointers and the CMovableResource base
-// Leaf: ??1CEngineLandscapeMap
+// Leaf: ??1CEngineLandscapeMap@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members References->RefCount, Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BDD210, 218 bytes (+ int3 padding).
 // Callees: CEngineStaticMapFileBlockManager::ReleaseRequest(long) 0x00BE0400 (on FileBlockManager, the PatchTreeFileBlockPos
@@ -77,6 +77,10 @@ class CEngineMap;
 
 class CMovableResource { public:                              // vtable 0x0129B860
     virtual ~CMovableResource() { }
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+
 };
 
 class CEngineLandscapeMap : public CMovableResource { public:        // vtable 0x012A7D6C
@@ -94,7 +98,12 @@ class CEngineLandscapeMap : public CMovableResource { public:        // vtable 0
     bool                                  MemoryFreeingLocked;   // +0x5c
     bool                                  IsDynamic;      // +0x5d
     bool                                  PatchTreeBaseLoading;  // +0x5e
-    ~CEngineLandscapeMap();
+    virtual ~CEngineLandscapeMap();
+private:
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+public:
+
 };
 
 CEngineLandscapeMap::~CEngineLandscapeMap()

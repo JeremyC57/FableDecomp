@@ -1,0 +1,5 @@
+00a90700.obj ??_7C3DPrimitive2@@6B@ retail 0129df94 slots 4 OK notes 0
+  0 OK 00a98430 ??_EC3DPrimitive2@@UAEPAXI@Z ??_G bytes EQ (30)
+00a90700.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

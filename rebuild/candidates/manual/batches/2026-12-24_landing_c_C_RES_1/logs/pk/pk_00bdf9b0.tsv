@@ -1,0 +1,4 @@
+# leaf ??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CObjectTypeCollection@CLocalDetailCacheMap@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?Construct_00bdf9b0@@YAPAVCObjectTypeCollection@CLocalDetailCacheMap@@PAX@Z

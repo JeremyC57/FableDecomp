@@ -11,13 +11,11 @@
 // (`clear()`: when the count is non-zero, `_M_erase(root)` then leftmost = header, root = 0, rightmost = header, count = 0; then the
 // header node freed when non-null) and the base destructor as a tail jump. The deleting destructor is not emitted (non-virtual destructor
 // in the model, the vtable comes from a virtual filler).
-// Leaf: ??1CAnimationData
+// Leaf: ??1CAnimationData@C3DAnimationInfo@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14
 
 #include "engine/CCountedPointer.h"
-
-
 
 struct SRbTreeNode {                         // STLport _Rb_tree_node_base (+ value)
     unsigned char colour;
@@ -53,23 +51,37 @@ class C3DAnimation2;
 class CBankFileAsyncData;
 class C3DAnimationInfo;
 
-class CResource {                   // the base class: vptr + 0x18 bytes, out-of-line destructor
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CIVCountedPointeeBase.h"
+class CResource : public CIVCountedPointeeBase {                   // the base class: vptr + 0x18 bytes, out-of-line destructor
 public:
-    virtual void v00();
-    virtual ~CResource();                   // 0x009FC550
-    unsigned char _body[0x18];
+    virtual ~CResource();
+    virtual bool UnloadResource();
+    virtual unsigned long GetUnloadableMemory() const;
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+    virtual bool CanAbortResourceLoad(long) const;
+    virtual void OnResourceLoadAborted();
+    virtual unsigned long GetDebugMemoryInUse() const;
+    virtual void ResetDebugMemoryInUse();
+    
+    unsigned char _body[0x14];
 };
 
 class C3DAnimationInfo {
 public:
     class CAnimationData : public CResource {   // vtable 0x0129CE50
     public:
-        virtual void v00();
+    virtual ~CAnimationData();
+    virtual bool UnloadResource();
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+
         CAnimationMap                       Animations;        // +0x1c
         CCountedPointer<C3DAnimation2>      SharedAnimation;   // +0x28
         CCountedPointer<CBankFileAsyncData> FileData;          // +0x30
         C3DAnimationInfo*                   AnimInfo;          // +0x38
-        ~CAnimationData();
+        
     };
 };
 

@@ -1,0 +1,5 @@
+# leaf ?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEXPAVCEmitterData@CParticleEmitterInfo@NParticleEngine@@@Z

@@ -1,0 +1,11 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0CMovableResource@@QAE@XZ
+??0CObjectTypeCollection@CLocalDetailCacheMap@@QAE@PAV1@@Z
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??1CMovableResource@@UAE@XZ
+??2CObjectTypeCollection@CLocalDetailCacheMap@@SAPAXIPAVCMovableResource@@@Z
+?GetData@CTemporaryBuffer@@QBEPAEXZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadConstData@CMemoryDataInputStream@@QAEPBEJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ

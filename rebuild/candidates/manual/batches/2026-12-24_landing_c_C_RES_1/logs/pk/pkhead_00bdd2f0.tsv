@@ -1,0 +1,6 @@
+# leaf ??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CVector2i@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	static	10	-	n	n	?MapUnitsToPatches@@YAJJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Clear@CCountedPointer@@QAEXXZ
+EQ	EQ	00bdd640	c	pickany	30	30	n	y	??_GCEngineLandscapeMap@@UAEPAXI@Z

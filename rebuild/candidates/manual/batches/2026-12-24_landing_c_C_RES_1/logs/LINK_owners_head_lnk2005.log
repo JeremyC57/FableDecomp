@@ -1,0 +1,13 @@
+009fe6c0.obj : error LNK2005: "public: __thiscall CGraphicFrameData::~CGraphicFrameData(void)" (??1CGraphicFrameData@@QAE@XZ) already defined in 0041bdb0.obj
+009ffb80.obj : error LNK2005: "public: __thiscall CManagedTextureOwner::CManagedTextureOwner(void)" (??0CManagedTextureOwner@@QAE@XZ) already defined in 009ffb50.obj
+00a8d700.obj : error LNK2005: "public: __thiscall C3DMesh2::C3DMesh2(void)" (??0C3DMesh2@@QAE@XZ) already defined in 00a89190.obj
+00abf100.obj : error LNK2005: "public: __thiscall C3DMeshMaterial::CFilenames::CFilenames(void)" (??0CFilenames@C3DMeshMaterial@@QAE@XZ) already defined in 00abef60.obj
+00ae0630.obj : error LNK2005: "public: __thiscall CParticleSimulation::CParticleSimulation(void)" (??0CParticleSimulation@@QAE@XZ) already defined in 00ae0600.obj
+00ae3550.obj : error LNK2005: "public: __thiscall CParticleSimulation::CParticleSimulation(void)" (??0CParticleSimulation@@QAE@XZ) already defined in 00ae0600.obj
+00ae3670.obj : error LNK2005: "public: virtual __thiscall CParticleSimulation::~CParticleSimulation(void)" (??1CParticleSimulation@@UAE@XZ) already defined in 00ae0630.obj
+00ae6070.obj : error LNK2005: "public: virtual __thiscall CParticleSimulation::~CParticleSimulation(void)" (??1CParticleSimulation@@UAE@XZ) already defined in 00ae0630.obj
+00ae6070.obj : error LNK2005: "public: __thiscall CParticleSimulation::CParticleSimulation(void)" (??0CParticleSimulation@@QAE@XZ) already defined in 00ae0600.obj
+00b2b120.obj : error LNK2005: "public: void __thiscall CCompositeSurfaceCache_Retail::UpdateResourceSize(void)" (?UpdateResourceSize@CCompositeSurfaceCache_Retail@@QAEXXZ) already defined in 00b2afd0.obj
+00b2d9f0.obj : error LNK2005: "public: __thiscall CManagedTextureOwner::CManagedTextureOwner(void)" (??0CManagedTextureOwner@@QAE@XZ) already defined in 009ffb50.obj
+00b2d9f0.obj : error LNK2005: "public: void __thiscall CEngineSurfaceCompositionManager::UpdateDiskCache(class CArray<class CEngineTextureMorph> const &,bool,float,class std::set<long,struct std::less<long>,class std::allocator<long> > const *)" (?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z) already defined in 009ffb80.obj
+00bf3a10.obj : error LNK2005: "public: __thiscall CEngineLandscapePatch::CEngineLandscapePatch(void)" (??0CEngineLandscapePatch@@QAE@XZ) already defined in 00bdd3e0.obj

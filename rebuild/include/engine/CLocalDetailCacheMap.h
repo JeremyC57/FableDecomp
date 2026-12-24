@@ -291,6 +291,26 @@ public:
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(184, sizeof(CLocalDetailCacheMap::CObjectCacheGroupCollection) == 0x38);
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
+// Opt-in (row 0x00BDDDE0): CLocalDetailCacheMap::CObjectTypeCollection, members (all public) in the order of Ego_r.pdb and FableWin.pdb: Type +4,
+// Primitives +8, Next +0xC, Map +0x10, SourceObjects +0x14, RenderUpdateNeeded +0x18. Retail has no SourceObjects: the flag stands at +0x14
+// (landed 0x00BDE680) and the object is 0x18 bytes (AllocVirtual(0x18) in the landed 0x00BDE860). Base CMovableResource. Retail table 0x012A7D9C:
+// slot 0 scalar deleting destructor 0x00BDF9B0, 1 RelocateData 0x00BDDDE0, 2 CanRelocateData 0x00BDD910, 3 CMovableResource::Verify 0x009D5100.
+// Functions declared only.
+class CLocalDetailPrimitiveBase;
+class CLocalDetailCacheMap::CObjectTypeCollection : public CMovableResource {
+public:
+    virtual ~CObjectTypeCollection();                                      // 0x00BDDDA0
+    virtual void RelocateData(long, void*, void*, long);                   // 0x00BDDDE0
+    virtual bool CanRelocateData(long) const;                              // 0x00BDD910
+    CLocalDetailObjectCollectionType* Type;
+    CLocalDetailPrimitiveBase* Primitives;
+    CObjectTypeCollection* Next;
+    CLocalDetailCacheMap* Map;
+    bool RenderUpdateNeeded;
+};
+FABLE_STATIC_ASSERT_AT(185, sizeof(CLocalDetailCacheMap::CObjectTypeCollection) == 0x18);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
 FABLE_STATIC_ASSERT_AT(180, sizeof(CLocalDetailCacheMap::CFileHeader) == 0xc);

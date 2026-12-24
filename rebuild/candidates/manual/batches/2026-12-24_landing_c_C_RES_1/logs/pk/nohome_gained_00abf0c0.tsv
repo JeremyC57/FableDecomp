@@ -1,0 +1,6 @@
+??0CIVCountedPointeeBase@@QAE@XZ
+??1CIVCountedPointeeBase@@UAE@XZ
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+?ReadInline@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadULong@CMemoryDataInputStream@@QAEKXZ

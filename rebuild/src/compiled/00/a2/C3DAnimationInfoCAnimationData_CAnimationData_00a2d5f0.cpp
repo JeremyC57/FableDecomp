@@ -16,11 +16,8 @@
 // +0x38 in the body. The malloc argument is popped with `add esp,4` because the result is used.
 extern "C" void* __cdecl malloc(unsigned int size);
 
-class CResource { public:
-    virtual void v00();
-    unsigned char _body[0x18];              // +0x04..+0x1c
-    CResource();                            // 0x009FBEC0
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CResource.h"
 
 struct CRetailTree_node0x1c {               // VC6-era map/set: {head, size}
     struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x1c - 16]; };
@@ -51,7 +48,11 @@ class C3DAnimationInfo { public:
         unsigned char        _pad[4];       // +0x24 (map comparator/allocator slot, untouched)
         SAnimationBuffers    m_buffers;     // +0x28
         const C3DAnimationInfo* AnimInfo;   // +0x38
-        virtual void v00();
+    virtual ~CAnimationData();
+    virtual bool UnloadResource();
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+
         CAnimationData(const C3DAnimationInfo* anim_info);
     };
 };

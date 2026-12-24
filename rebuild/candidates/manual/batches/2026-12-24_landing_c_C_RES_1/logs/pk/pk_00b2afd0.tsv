@@ -1,0 +1,7 @@
+# leaf ?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetWidth@CGraphicFrameData@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetHeight@CGraphicFrameData@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?Sizeof@CGraphicFrame@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetWidth@CGraphicFrame@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHeight@CGraphicFrame@@QBEKXZ
+EQ	EQ	00b2b120	b,c	strong	94	94	n	n	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ

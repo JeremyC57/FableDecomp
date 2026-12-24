@@ -9,11 +9,19 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
 
 class C3DMeshInfo;
 
-class C3DMeshLODInfo {
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CResource.h"
+class C3DMeshLODInfo : public CResource {
 private:
     C3DMeshLODInfo(const C3DMeshInfo*, unsigned long);   // ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
 public:
-    virtual ~C3DMeshLODInfo();                          // 0x00A24470 (??1C3DMeshLODInfo@@UAE@XZ)
+    virtual ~C3DMeshLODInfo();
+    virtual bool UnloadResource();
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+    virtual bool CanAbortResourceLoad(long) const;
+    virtual void OnResourceLoadAborted();
+
 };
 
 // TU emitter: the PDB constructor (??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z) defined with an empty body emits the vtable and with it this

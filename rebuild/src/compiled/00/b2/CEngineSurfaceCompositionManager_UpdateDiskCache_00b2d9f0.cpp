@@ -20,6 +20,9 @@
 //   -- the copy is a device: FableWin lists no key local (graphic_index is the only one), but every direct-pass variant misses (NFB1 setfind VARIANTS.txt) with a named const iterator compared `== end()` before `continue`
 //   (key stored after the null test, find before end()); the CGraphicFrame ctor opt-in zeroes FrameData in member order inside the
 //   expanded CCompositeSurfaceCache ctor.
+#ifndef FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
+#define FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
+#endif
 #define FABLE_RETAIL_CENGINE
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETGRAPHICBANK

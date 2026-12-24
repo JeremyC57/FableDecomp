@@ -1,0 +1,7 @@
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z
+?Unload@CDataBankTextEntry@NGameText@@QBEXXZ

@@ -1,0 +1,9 @@
+# leaf ??1CEngineLandscapePatch@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	00bf3a10	b,c	strong	48	48	n	n	??0CEngineLandscapePatch@@QAE@XZ
+EQ	EQ	00bf5d30	b,c	pickany	100	100	n	y	??_GCEngineLandscapePatch@@UAEPAXI@Z

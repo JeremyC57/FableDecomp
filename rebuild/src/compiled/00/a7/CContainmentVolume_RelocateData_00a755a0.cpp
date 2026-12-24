@@ -1,14 +1,11 @@
-// Leaf: ?CContainmentVolume_RelocateData@@YIXPAVCContainmentVolume@@HJPAX1J@Z
-#include "engine/CContainmentVolume.h"  // retyped onto the PDB layout; byte parity re-verified
-
-void __fastcall CContainmentVolume_RelocateData(
-    CContainmentVolume* volume, int /*edx*/, long a1,
-    void* oldBase, void* newBase, long a4)
+// CContainmentVolume::RelocateData(long, void* old_base, void* new_base, long) -- moves the plane pointer along with its block
+// Leaf: ?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A755A0.
+// Identity: slot 1 of CContainmentVolume's vftable 0x0129DC94 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_VT_CCONTAINMENTVOLUME
+#include "engine/CContainmentVolume.h"
+void CContainmentVolume::RelocateData(long, void* oldBase, void* newBase, long)
 {
-    (void)a1;
-    (void)a4;
-    if (volume->ContainmentPlanes) {
-        volume->ContainmentPlanes = (CPlane*)((char*)volume->ContainmentPlanes
-            - (char*)oldBase + (char*)newBase);
-    }
+    if (ContainmentPlanes)
+        ContainmentPlanes = (CPlane*)((char*)ContainmentPlanes - (char*)oldBase + (char*)newBase);
 }

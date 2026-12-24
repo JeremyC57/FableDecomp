@@ -1,0 +1,12 @@
+00bf3a10.obj ??_7CEngineLandscapePatch@@6B@ retail 012a8200 slots 3 BAD notes 1
+  0 BAD 00bdd3e0 ??_ECEngineLandscapePatch@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00bf3980 ?RelocateData@CEngineLandscapePatch@@UAEXXZ want ?RelocateData@CEngineLandscapePatch@@EAEXJPAX0J@Z
+  2 BAD 00bf3840 ?CanRelocateData@CEngineLandscapePatch@@UAE_NXZ want ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+00bf3a10.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 3 BAD notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00bfea08 ?RelocateData@CMovableResource@@UAEXXZ want ;__purecall
+  2 BAD 009d50f0 ?CanRelocateData@CMovableResource@@UAE_NXZ want ?CanRelocateData@CMovableResource@@UBE_NJ@Z
+  RETAIL_LONGER next dword 009d5100 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 3 emitted (our table is short)
+GATE2 BAD

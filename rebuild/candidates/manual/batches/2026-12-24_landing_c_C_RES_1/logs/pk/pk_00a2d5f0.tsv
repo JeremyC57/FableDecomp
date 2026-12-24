@@ -1,0 +1,4 @@
+# leaf ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRetailTree_node0x1c@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SAnimationBuffers@@QAE@XZ
+EQ	EQ	00a2db10	b,c	pickany	30	30	n	y	??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z

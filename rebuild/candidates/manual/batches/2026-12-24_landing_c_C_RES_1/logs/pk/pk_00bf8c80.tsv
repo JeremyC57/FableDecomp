@@ -1,0 +1,8 @@
+# leaf ??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CLandscapeBackgroundSubNodeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CLandscapeBackgroundSubNodeBase@@UAE@XZ
+EQ	EQ	00be8d90	b,c	pickany	31	31	n	n	??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z
+EQ	EQ	00bf8d10	b,c	pickany	58	58	n	y	??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z

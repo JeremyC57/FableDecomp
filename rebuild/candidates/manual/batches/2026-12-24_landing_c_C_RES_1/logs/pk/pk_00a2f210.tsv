@@ -1,0 +1,12 @@
+# leaf ??0C3DMeshStats@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CPreAllocVectorMap@UC3DHelperPointPair@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CPreAllocVectorMap@UC3DDummyObjectPair@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@UC3DMeshVolumePair@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VC3DGeneratorObject@@@@QAE@XZ
+EQ	EQ	00a353f0	b,c	pickany	30	30	n	y	??_GC3DMeshStats@@UAEPAXI@Z

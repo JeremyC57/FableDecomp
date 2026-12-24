@@ -1,0 +1,40 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13890 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 30315 landed candidate objects
+orphan check: preprocessor cache 31595 hits, 210 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 30315 hits (1490 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1C3DMeshStats@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CContainmentVolume@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLandscapeBackgroundTreeNode@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEmitterData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundSubNodeSplitBranch_IsPatch@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundSubNodeSplitBranch_RelocateData@@YGXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundTreeNode_RelocateData@@YGXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleProgram_dtor@@YIXPAVCParticleProgram@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleProgram_scalar_deleting_destructor@@YIPAXPAVCParticleProgram@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTextEntry_dtor@@YIXPAUCTextEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTextEntry_scalar_deleting_destructor@@YIPAXPAUCTextEntry@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DMeshStats@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CAnimationData@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CContainmentVolume@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CFrameData@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsResourceLoaded@CFrameData@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch_Methods@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnResourceLoaded@C3DMeshLODInfo@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReduceMipmapLevel@CTextureManager_Calls@@QAE_NAAUCGraphicFrame_Retail@@AAUCManagedTexture_Retail@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RelocateData@CEngineLandscapeMap@@QAEXJPAX0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RelocateData@CObjectTypeCollection@@QAEXJPAX0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DMeshStats@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CAnimationData@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CContainmentVolume@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CFrameData@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadResource@CEmitterData@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadResource@CTextEntry@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateResourceSize@CCompositeSurfaceCache_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_4@CClass_00a23fc0@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared

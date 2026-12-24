@@ -16,12 +16,9 @@ class CEngineLandscapeMap;
 class CLandscapeLayerMesh;
 class CWaterPatchMesh;
 
-struct SCountBlock_00bf3a10 {
-    long  m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA      // with the next line: ~CCountedPointer is expanded in the deleting destructor, as in retail
+#define FABLE_RETAIL_SPEECH_EXIT_PASS33
 #include "engine/CCountedPointer.h"
 
 class C3DBoundingBox { public:
@@ -29,13 +26,11 @@ class C3DBoundingBox { public:
     float m_max[3];
 };
 
-class CMovableResource {
-public:
-    CMovableResource() { }
-    virtual ~CMovableResource() { }
-    virtual void RelocateData();
-    virtual bool CanRelocateData();
-};
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#include "engine/CEngineLandscapeMemoryManager.h"
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0
 
 class CEngineLandscapePatch : public CMovableResource {
 public:
@@ -56,9 +51,14 @@ public:
     bool                  ForegroundNeeded : 1;
     CCountedPointer<CBankFileAsyncData> LoadingPatch;   // +0x40
     CEngineLandscapePatch();
-    virtual ~CEngineLandscapePatch();
-    virtual void RelocateData();
-    virtual bool CanRelocateData();
+    void Clear();                                  // 0x00BF38F0
+    virtual ~CEngineLandscapePatch();              // 0x00BF3A40, defined below
+    static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+private:
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+public:
+    
 };
 
 CEngineLandscapePatch::CEngineLandscapePatch()
@@ -74,4 +74,9 @@ CEngineLandscapePatch::CEngineLandscapePatch()
     FileDataSize = 0;
     FastAccessTextureIDs = 0;
     FastAccessTextureIDCount = 0;
+}
+
+CEngineLandscapePatch::~CEngineLandscapePatch()            // 0x00BF3A40; expanded in the deleting destructor 0x00BF5D30, as in retail
+{
+    Clear();
 }

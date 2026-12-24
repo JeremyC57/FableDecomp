@@ -11,23 +11,20 @@
 // Shape: `while (Primitives) { next = Primitives->Next; delete Primitives; Primitives = next; }` -- the entry test reads
 // the member once, the body re-reads it for the `delete` null test with the successor loaded in between, the loop test
 // runs on the stored successor; the base destructor is inline (its vtable store closes the body).
-// Leaf: ??1CObjectTypeCollection
+// Leaf: ??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ
 class CEngineStaticMapFileBlockManager {
 public:
     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
 };
 
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#include "engine/CEngineLandscapeMemoryManager.h"
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0
 class CEngineMap;
 class CLocalDetailObjectCollectionType;
 class CSourceObject;
 
-class CMovableResource {                           // vtable 0x0129B860
-public:
-    virtual ~CMovableResource() {}
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-};
 
 class CLocalDetailPrimitiveBase {
 public:
@@ -49,7 +46,11 @@ public:
         CLocalDetailCacheMap*             Map;                      // +0x10
         CSourceObject*                    SourceObjects;            // +0x14
         bool                              RenderUpdateNeeded;       // +0x18
-        virtual ~CObjectTypeCollection();
+    virtual ~CObjectTypeCollection();
+        static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+
     };
 
     class CObjectCacheGroupCollection : public CMovableResource {   // vtable 0x012A7DDC

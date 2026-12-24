@@ -1,0 +1,243 @@
+addr       parity           behav  name
+009c7e00   RELOCATION_MATCH PASS   UnloadResource
+009fd830   RELOCATION_MATCH PASS   GetUnloadableMemory
+00a23fc0   RELOCATION_MATCH PASS   IsResourceLoaded
+00a25470   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00a25470   RELOCATION_MATCH PASS   OnResourceLoaded
+00a2d5f0   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00a2d5f0   RELOCATION_MATCH PASS   CAnimationData
+00a2f270   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00a2f270   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00a2f270   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2f270   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a2f270   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a2f270   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2f270   RELOCATION_MATCH PASS   C3DMeshStats
+00a752d0   WARN SHARED_HEADER_AVAILABLE CContainmentVolume (engine/CContainmentVolume.h)
+00a752d0   RELOCATION_MATCH PASS   CContainmentVolume
+00a89190   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a89190   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a89190   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a89190   RELOCATION_MATCH PASS   C3DMesh2
+00a90700   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00a90700   WARN SHARED_HEADER_AVAILABLE C3DTextureStages (engine/C3DTextureStages.h)
+00a90700   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a90700   RELOCATION_MATCH PASS   C3DPrimitive2
+00abf100   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00abf100   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00abf100   RELOCATION_MATCH PASS   LoadBinary
+00ae3550   RELOCATION_MATCH PASS   CParticleProgram
+00ae8520   WARN STANDIN_LEAF ??_GCParticleProgram@@UAEPAXI@Z (catalog CParticleProgram::`scalar_deleting_destructor'; names another function)
+00ae8520   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af1bd0   WARN STANDIN_LEAF ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleEmitterInfo::CEmitterData::`scalar_deleting_destructor'; names another function)
+00af1bd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdd210   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bdd210   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bdd210   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bdd210   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdd210   RELOCATION_MATCH PASS   ~CEngineLandscapeMap
+00bde860   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00bde860   RELOCATION_MATCH PASS   LoadContents
+00bf3a40   RELOCATION_MATCH PASS   ~CEngineLandscapePatch
+00bf73a0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bf73a0   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bf73a0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bf73a0   RELOCATION_MATCH PASS   ~CLandscapeBackgroundTreeNode
+00bf8d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a010a0   WARN STANDIN_LEAF ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z (catalog CGraphicInfoFrame::CFrameData::`scalar_deleting_destructor'; names another function)
+00a010a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00abef60   RELOCATION_MATCH PASS   CFilenames
+
+WINS: 20
+  009c7e00 RELOCATION_MATCH NGameText::CTextEntry::?UnloadResource@CTextEntry@NGameText@@UAE_NXZ
+  009fd830 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
+  00a23fc0 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ
+  00a25470 RELOCATION_MATCH C3DMeshLODInfo::?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ
+  00a2d5f0 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z
+  00a2f270 RELOCATION_MATCH C3DMeshStats::??0C3DMeshStats@@QAE@_N@Z
+  00a752d0 RELOCATION_MATCH CContainmentVolume::??0CContainmentVolume@@QAE@XZ
+  00a89190 RELOCATION_MATCH C3DMesh2::??0C3DMesh2@@QAE@XZ
+  00a90700 RELOCATION_MATCH C3DPrimitive2::??0C3DPrimitive2@@QAE@XZ
+  00abf100 RELOCATION_MATCH C3DMeshMaterial::?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z
+  00ae3550 RELOCATION_MATCH CParticleProgram::??0CParticleProgram@@QAE@XZ
+  00ae8520 RELOCATION_MATCH CParticleProgram::??_GCParticleProgram@@UAEPAXI@Z
+  00af1bd0 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::CEmitterData::??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+  00bdd210 RELOCATION_MATCH CEngineLandscapeMap::??1CEngineLandscapeMap@@UAE@XZ
+  00bde860 RELOCATION_MATCH CLocalDetailCacheMap::CObjectCacheGroupCollection::?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+  00bf3a40 RELOCATION_MATCH CEngineLandscapePatch::??1CEngineLandscapePatch@@UAE@XZ
+  00bf73a0 RELOCATION_MATCH CLandscapeBackgroundTreeNode::??1CLandscapeBackgroundTreeNode@@UAE@XZ
+  00bf8d10 RELOCATION_MATCH CLandscapeBackgroundSubNodeSplitBranch::??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z
+  00a010a0 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+  00abef60 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??0CFilenames@C3DMeshMaterial@@QAE@XZ
+addr       parity           behav  name
+009c8250   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+009c8250   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+009c8250   RELOCATION_MATCH PASS   CTextEntry
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CManagedTextureOwner (engine/CManagedTextureOwner.h)
+009fe6c0   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+009fe6c0   RELOCATION_MATCH PASS   ~CFrameData
+00a24430   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a24430   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a24430   WARN SHARED_HEADER_AVAILABLE C3DMeshLODInfo (engine/C3DMeshLODInfo.h)
+00a24430   RELOCATION_MATCH PASS   C3DMeshLODInfo
+00a26860   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a26860   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00a26860   RELOCATION_MATCH PASS   ~CAnimationData
+00a2f190   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00a2f190   WARN SHARED_HEADER_AVAILABLE C3DGeneratorObject (engine/C3DGeneratorObject.h)
+00a2f190   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2f190   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2f190   WARN RELOC_NAME: ?DestroyRange@@YIXPAUSMeshVolumePair@@0ABUSNonscalarPtrIteratorTag@@@Z -> 00a33720 labelled 'std::__destroy_aux<std::pair<unsigned long, C3DMeshVolume> *>'
+00a2f190   RELOCATION_MATCH PASS   ~C3DMeshStats
+00a353f0   WARN STANDIN_LEAF ??_GC3DMeshStats@@UAEPAXI@Z (catalog C3DMeshStats::`scalar_deleting_destructor'; names another function)
+00a353f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a752f0   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a752f0   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00a752f0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00a752f0   WARN SHARED_HEADER_AVAILABLE CContainmentVolume (engine/CContainmentVolume.h)
+00a752f0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a752f0   RELOCATION_MATCH PASS   ~CContainmentVolume
+00a895f0   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00a895f0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00a895f0   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a895f0   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00a895f0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a895f0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a895f0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a895f0   RELOCATION_MATCH PASS   ~C3DMesh2
+00a90790   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a90790   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00a90790   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00a90790   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00a90790   WARN SHARED_HEADER_AVAILABLE C3DTextureStages (engine/C3DTextureStages.h)
+00a90790   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00a90790   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a90790   RELOCATION_MATCH PASS   ~C3DPrimitive2
+00ae0600   RELOCATION_MATCH PASS   CParticleSimulation
+00ae3670   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C3DTriangle2 (engine/C3DTriangle2.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C3DQuad2 (engine/C3DQuad2.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C3DClothRenderVertex (engine/C3DClothRenderVertex.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00ae3670   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ae3670   RELOCATION_MATCH PASS   ~CParticleProgram
+00af1440   RELOCATION_MATCH PASS   UnloadResource
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CCompositeSurfaceCache (engine/CCompositeSurfaceCache.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2d9f0   RELOCATION_MATCH PASS   UpdateDiskCache
+00bdd2f0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00bdd2f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00bdd2f0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdd2f0   RELOCATION_MATCH PASS   CEngineLandscapeMap
+00bdf9b0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bdf9b0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bdf9b0   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00bdf9b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf5d30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bf8c80   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bf8c80   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeSplitBranch (engine/CLandscapeBackgroundSubNodeSplitBranch.h)
+00bf8c80   RELOCATION_MATCH PASS   CLandscapeBackgroundSubNodeSplitBranch
+009cb330   WARN STANDIN_LEAF ??_GCTextEntry@NGameText@@UAEPAXI@Z (catalog NGameText::CTextEntry::`scalar_deleting_destructor'; names another function)
+009cb330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2db10   WARN STANDIN_LEAF ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z (catalog C3DAnimationInfo::CAnimationData::`scalar_deleting_destructor'; names another function)
+00a2db10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdd640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 20
+  009c8250 RELOCATION_MATCH NGameText::CTextEntry::??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z
+  009fe6c0 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::??1CFrameData@CGraphicInfoFrame@@UAE@XZ
+  00a24430 RELOCATION_MATCH C3DMeshLODInfo::??0C3DMeshLODInfo@@QAE@PAVC3DMeshInfo@@E@Z
+  00a26860 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::??1CAnimationData@C3DAnimationInfo@@UAE@XZ
+  00a2f190 RELOCATION_MATCH C3DMeshStats::??1C3DMeshStats@@UAE@XZ
+  00a353f0 RELOCATION_MATCH C3DMeshStats::??_GC3DMeshStats@@UAEPAXI@Z
+  00a752f0 RELOCATION_MATCH CContainmentVolume::??1CContainmentVolume@@UAE@XZ
+  00a895f0 RELOCATION_MATCH C3DMesh2::??1C3DMesh2@@UAE@XZ
+  00a90790 RELOCATION_MATCH C3DPrimitive2::??1C3DPrimitive2@@UAE@XZ
+  00ae0600 RELOCATION_MATCH CParticleSimulation::??0CParticleSimulation@@QAE@XZ
+  00ae3670 RELOCATION_MATCH CParticleProgram::??1CParticleProgram@@UAE@XZ
+  00af1440 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::CEmitterData::?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
+  00b2d9f0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+  00bdd2f0 RELOCATION_MATCH CEngineLandscapeMap::??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z
+  00bdf9b0 RELOCATION_MATCH CLocalDetailCacheMap::CObjectTypeCollection::??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+  00bf5d30 RELOCATION_MATCH CEngineLandscapePatch::??_GCEngineLandscapePatch@@UAEPAXI@Z
+  00bf8c80 RELOCATION_MATCH CLandscapeBackgroundSubNodeSplitBranch::??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgroundTreeNode@@J@Z
+  009cb330 RELOCATION_MATCH NGameText::CTextEntry::??_GCTextEntry@NGameText@@UAEPAXI@Z
+  00a2db10 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+  00bdd640 RELOCATION_MATCH CEngineLandscapeMap::??_GCEngineLandscapeMap@@UAEPAXI@Z
+addr       parity           behav  name
+009fd7f0   RELOCATION_MATCH PASS   IsResourceLoaded
+009ffb50   WARN SHARED_HEADER_AVAILABLE CManagedTextureOwner (engine/CManagedTextureOwner.h)
+009ffb50   RELOCATION_MATCH PASS   CManagedTextureOwner
+00a24470   WARN SHARED_HEADER_AVAILABLE C3DMeshLODInfo (engine/C3DMeshLODInfo.h)
+00a24470   RELOCATION_MATCH PASS   ~C3DMeshLODInfo
+00a2b690   WARN SHARED_HEADER_AVAILABLE C3DMeshLODInfo (engine/C3DMeshLODInfo.h)
+00a2b690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a2f210   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00a2f210   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00a2f210   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2f210   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a2f210   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a2f210   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2f210   RELOCATION_MATCH PASS   C3DMeshStats
+00a5c6e0   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+00a5c6e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a5c6e0   RELOCATION_MATCH PASS   ~CMemoryBlock
+00a758e0   WARN STANDIN_LEAF ??_GCContainmentVolume@@UAEPAXI@Z (catalog CContainmentVolume::`scalar_deleting_destructor'; names another function)
+00a758e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a8d700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00abf0c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ae0630   RELOCATION_MATCH PASS   ~CParticleSimulation
+00ae6070   WARN STANDIN_LEAF ??_GCParticleSimulation@@UAEPAXI@Z (catalog CParticleSimulation::ScalarDeletingDestructor; names another function)
+00ae6070   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00af19a0   RELOCATION_MATCH PASS   CEmitterData
+00bdc140   MATCH            PASS   CanRelocateData
+00bddda0   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bddda0   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00bddda0   RELOCATION_MATCH PASS   ~CObjectTypeCollection
+00bf3a10   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bf3a10   RELOCATION_MATCH PASS   CEngineLandscapePatch
+00bf6e20   RELOCATION_MATCH PASS   CLandscapeBackgroundTreeNode
+00bf8ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009ffb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a98430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 19
+  009fd7f0 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ
+  009ffb50 RELOCATION_MATCH CManagedTextureOwner::??0CManagedTextureOwner@@QAE@XZ
+  00a24470 RELOCATION_MATCH C3DMeshLODInfo::??1C3DMeshLODInfo@@UAE@XZ
+  00a2b690 RELOCATION_MATCH C3DMeshLODInfo::??_GC3DMeshLODInfo@@UAEPAXI@Z
+  00a2f210 RELOCATION_MATCH C3DMeshStats::??0C3DMeshStats@@QAE@XZ
+  00a5c6e0 RELOCATION_MATCH CSimpleMemoryPool::CMemoryBlock::??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+  00a758e0 RELOCATION_MATCH CContainmentVolume::??_GCContainmentVolume@@UAEPAXI@Z
+  00a8d700 RELOCATION_MATCH C3DMesh2::??_GC3DMesh2@@UAEPAXI@Z
+  00abf0c0 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
+  00ae0630 RELOCATION_MATCH CParticleSimulation::??1CParticleSimulation@@UAE@XZ
+  00ae6070 RELOCATION_MATCH CParticleSimulation::??_GCParticleSimulation@@UAEPAXI@Z
+  00af19a0 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::CEmitterData::??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+  00bdc140 MATCH CEngineLandscapeMap::?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z
+  00bddda0 RELOCATION_MATCH CLocalDetailCacheMap::CObjectTypeCollection::??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ
+  00bf3a10 RELOCATION_MATCH CEngineLandscapePatch::??0CEngineLandscapePatch@@QAE@XZ
+  00bf6e20 RELOCATION_MATCH CLandscapeBackgroundTreeNode::??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z
+  00bf8ce0 RELOCATION_MATCH CLandscapeBackgroundTreeNode::??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z
+  009ffb80 RELOCATION_MATCH CManagedTextureOwner::??_GCManagedTextureOwner@@UAEPAXI@Z
+  00a98430 RELOCATION_MATCH C3DPrimitive2::??_GC3DPrimitive2@@UAEPAXI@Z

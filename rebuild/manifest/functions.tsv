@@ -39458,7 +39458,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00abef60	CFilenames	C3DMeshMaterial::CFilenames	__thiscall	undefined	1	CMapFilenames *	0	yes	accepted									
 00abefa0	~CFilenames	C3DMeshMaterial::CFilenames	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
 00abf010	CIVCountedPointer_Release_00abf010	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ab\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00abf010.cpp
-00abf0c0	`scalar deleting destructor'	CNamedPointee_00abf0c0	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+00abf0c0	`scalar deleting destructor'	C3DMeshMaterial::CFilenames	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00abf100	LoadBinary	C3DMeshMaterial	__thiscall	void	3	C3DMeshMaterial *,CMemoryDataInputStream *,CGraphicDataBank *	1	yes	accepted									
 00abf6b0	SaveBinary	C3DMeshMaterial	__thiscall	void	2	C3DMeshMaterial *,CDataOutputStream *	1	yes	accepted									
 00abf7b0	C3DMeshMaterial	C3DMeshMaterial	__thiscall	undefined	1	C3DMeshMaterial *	0	yes	accepted									

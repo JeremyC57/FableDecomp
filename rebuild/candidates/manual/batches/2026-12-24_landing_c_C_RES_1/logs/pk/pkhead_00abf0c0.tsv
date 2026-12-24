@@ -1,0 +1,4 @@
+# leaf ??_GCNamedPointee_00abf0c0@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??1CNamedPointee_00abf0c0@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	58	-	n	n	?Kill_00abf0c0@@YAXPAUCNamedPointee_00abf0c0@@@Z

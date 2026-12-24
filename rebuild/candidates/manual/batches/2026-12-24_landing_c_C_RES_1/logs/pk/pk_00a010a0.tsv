@@ -1,0 +1,9 @@
+# leaf ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	009fe440	b,c	pickany	29	29	n	n	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CManagedTextureOwner@@UAE@XZ
+EQ	EQ	0041bc90	b	pickany	53	53	n	n	??1?$CCountedPointer@VCTexture@@@@QAE@XZ
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	0041bdb0	b,c	pickany	60	60	n	n	??1CGraphicFrameData@@QAE@XZ
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	94	-	n	n	??1CGraphicFrame@@QAE@XZ
+EQ	EQ	009fe6c0	a,b,c	strong	182	182	y	y	??1CFrameData@CGraphicInfoFrame@@UAE@XZ

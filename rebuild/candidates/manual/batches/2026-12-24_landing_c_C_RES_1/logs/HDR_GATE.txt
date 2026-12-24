@@ -1,0 +1,35 @@
+NOTE	rebuild/src/compiled/00/9c/NGameTextCTextEntry_CTextEntry_009c8250.cpp: 8 declarations added to the local model of CResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp: 6 declarations added to the local model of C3DMeshLODInfo, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp: 8 declarations added to the local model of CResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470.cpp: 5 declarations added to the local model of C3DMeshLODInfo, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp: 7 declarations added to the local model of CResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshLODInfo_scalardeletingdestructor_00a2b690.cpp: 5 declarations added to the local model of C3DMeshLODInfo, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp: 6 declarations added to the local model of C3DMeshStats, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp: 2 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f210.cpp: 7 declarations added to the local model of C3DMeshStats, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f270.cpp: 7 declarations added to the local model of C3DMeshStats, which has a shared header
+NOTE	rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752d0.cpp: 1 declarations added to the local model of CContainmentVolume, which has a shared header
+NOTE	rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp: 2 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp: 8 declarations added to the local model of C3DMesh2, which has a shared header
+NOTE	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a89190.cpp: 7 declarations added to the local model of C3DMeshStats, which has a shared header
+NOTE	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp: 8 declarations added to the local model of C3DMesh2, which has a shared header
+NOTE	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp: 7 declarations added to the local model of C3DMeshStats, which has a shared header
+NOTE	rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp: 2 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp: 1 declarations added to the local model of C3DPrimitive2, which has a shared header
+NOTE	rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp: 1 declarations added to the local model of C3DPrimitive2, which has a shared header
+NOTE	rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp: 2 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp: 1 declarations added to the local model of CIVCountedPointeeBase, which has a shared header
+NOTE	rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp: 1 declarations added to the local model of CMemoryDataOutputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp: 3 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp: 2 declarations added to the local model of CParticleProgram, which has a shared header
+NOTE	rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp: 3 declarations added to the local model of CParticleSimulation, which has a shared header
+NOTE	rebuild/tests/00/bd/CEngineLandscapeMap_RelocateData_00bdc130_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+NOTE	rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp: 2 declarations added to the local model of CEngineLandscapeMap, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd210.cpp: 3 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp: 2 declarations added to the local model of CEngineLandscapeMap, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp: 3 declarations added to the local model of CMovableResource, which has a shared header
+NOTE	rebuild/tests/00/bf/CEngineLandscapePatch_CanRelocateData_00bf3840_test.cpp: new local class CEngineLandscapePatch (no shared header)
+NOTE	rebuild/tests/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf6e20_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeFreeableResource (engine/CEngineLandscapeFreeableResource.h)
+NOTE	rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_CLandscapeBackgroundTreeNode_00bf73a0.cpp: 2 declarations added to the local model of CLandscapeBackgroundTreeNode, which has a shared header
+NOTE	rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp: 5 declarations added to the local model of CLandscapeBackgroundSubNodeSplitBranch, which has a shared header
+NOTE	rebuild/src/compiled/00/bf/CLandscapeBackgroundSubNodeSplitBranch_CLandscapeBackgroundSubNodeSplitBranch_00bf8c80.cpp: 1 declarations added to the local model of CLandscapeBackgroundTreeNode, which has a shared header

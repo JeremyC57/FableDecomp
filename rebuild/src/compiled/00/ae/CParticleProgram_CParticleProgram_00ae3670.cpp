@@ -14,7 +14,7 @@
 //   counted render-data pointer's count block).
 // Layout: engine/CParticleProgram.h holds the right retail offsets but flattens every member to bytes and the vptr to a
 //   `void* __vftable`, so no member destructor can be expressed through it; the members are modelled locally with the PDB
-//   names at those offsets (as the landed ctor 0x00AE3550). Retail CVectorMap is 0x10 (12-byte STLport vector, empty
+//   names at those offsets. Retail CVectorMap is 0x10 (12-byte STLport vector, empty
 //   comparator, Dirty), CArray a 12-byte STLport vector, CMemoryDataOutputStream 0x18, CParticleSimulation 0x80.
 // Shape: CMovableResource's inline user dtor leaves its vtable store (twice: the simulation member, then the base);
 //   ~vector<C3DGroup2> stays a call, the other vectors inline (their trivially destroyed elements leave no loop).
@@ -33,7 +33,6 @@ void operator delete(void* p);                               // 0x00BFE9BC
 
 #include "engine/CArray.h"
 
-
 class C3DVertexBlend2 { public: unsigned long VertexIndex; float BlendValue; };
 class C3DGroup2 { public:                                     // 16 bytes in retail
     long BoneIndex;                                           // +0x00
@@ -46,9 +45,11 @@ class CCharString { public:                                   // 4 bytes
     CCharStringData* PStringData;
 };
 
+#define FABLE_RETAIL_CVECTORMAP_CTOR      // CVectorMap() clears Dirty, as retail does in 0x00AE3550
 #include "engine/CVectorMap.h"
 
 class CMemoryDataOutputStream { public:                       // retail 0x18 bytes, vtable
+    CMemoryDataOutputStream();                                // 0x00996AF0
     virtual ~CMemoryDataOutputStream();                       // 0x00996B30
     unsigned char _pad_0x04[0x4];
     CArray<char> Data;                                        // +0x08
@@ -57,6 +58,10 @@ class CMemoryDataOutputStream { public:                       // retail 0x18 byt
 
 class CMovableResource { public:                              // vtable 0x0129B860
     virtual ~CMovableResource() { }
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+
 };
 
 class C3DBoundingBox { public: float Min[3]; float Max[3]; };
@@ -85,7 +90,10 @@ class CParticleSimulation : public CMovableResource { public:  // 0x80 bytes, vt
     bool                        BoundingBoxValid;      // +0x70
     long                        MemoryHandle;          // +0x74
     CMovableResourceMemoryPool* MemoryPool;            // +0x78
-    virtual ~CParticleSimulation() { Clear(); }        // out of line at 0x00AE0630
+    CParticleSimulation();                             // 0x00AE0600, defined below
+    virtual ~CParticleSimulation();                    // 0x00AE0630, defined below
+    virtual void RelocateData(long, void*, void*, long);
+
     void Clear();                                      // 0x00ADF1E0
 };
 
@@ -110,9 +118,29 @@ class CParticleProgram : public CMovableResource { public:    // retail 0x140 by
     CArray<CLoopBegin>              LoopStack;             // +0x12c
     long                            MemoryHandle;          // +0x138
     CMovableResourceMemoryPool*     MemoryPool;            // +0x13c
+    CParticleProgram();                                    // 0x00AE3550, defined below
     virtual ~CParticleProgram();
+    virtual void RelocateData(long, void*, void*, long);
+
     void Clear();                                          // 0x00AE3360
 };
+
+CParticleSimulation::CParticleSimulation()                  // 0x00AE0600; expanded in 0x00AE3550 below, as in retail
+    : MemoryHandle(-1), MemoryPool(0)
+{
+    Clear();
+}
+
+CParticleSimulation::~CParticleSimulation()                 // 0x00AE0630; expanded in ~CParticleProgram below, in 0x00AE6070 and in 0x00AE8520, as in retail
+{
+    Clear();
+}
+
+CParticleProgram::CParticleProgram()                        // 0x00AE3550
+    : MemoryHandle(-1), MemoryPool(0)
+{
+    Clear();
+}
 
 CParticleProgram::~CParticleProgram()
 {

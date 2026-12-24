@@ -1,0 +1,4 @@
+# leaf ??1CContainmentVolume@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00a758e0	b,c	pickany	30	30	n	y	??_GCContainmentVolume@@UAEPAXI@Z

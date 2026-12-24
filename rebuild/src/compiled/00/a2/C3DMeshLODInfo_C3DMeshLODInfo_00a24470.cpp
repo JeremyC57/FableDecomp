@@ -20,6 +20,12 @@ class CBankFileAsyncData;
 class C3DMeshLODInfo : public CResource {
 public:
     virtual ~C3DMeshLODInfo();
+    virtual bool UnloadResource();
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+    virtual bool CanAbortResourceLoad(long) const;
+    virtual void OnResourceLoadAborted();
+
     CCountedPointer<C3DMesh2>           Mesh;               // +0x1c
     CCountedPointer<CBankFileAsyncData> FileData;           // +0x24
     C3DMeshInfo*                        MeshInfo;           // +0x2c

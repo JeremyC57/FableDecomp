@@ -1,41 +1,33 @@
-// CGraphicInfoFrame::CFrameData::GetUnloadableMemory() -- with an async bank read pending (+0x30): its byte count (+0x10) once it has finished, else 0; otherwise the byte length of mip level 0 of the frame's texture (+0x1c -> texture at +8), or 0 when there is none
+// CGraphicInfoFrame::CFrameData::GetUnloadableMemory() const -- with an async bank read pending (+0x30): its byte count (+0x10) once it has finished, else 0; otherwise the byte length of mip level 0 of the frame's texture
+// Leaf: ?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD830, length 64 bytes.
-// Leaf: ?GetUnloadableMemory@CFrameData@@QAEJXZ
-// Name fix (NF93, round 8, q11272): the stand-in CTexture_009fd830 replaced by the shared engine/CTexture.h (FABLE_RETAIL_CTEXTURE_GETLEVELBYTELENGTH,
-//   Ego_r.pdb ?GetLevelByteLength@CTexture@@QBEJJ@Z, const), so the call binds the PDB spelling (as the landed 0x00B2BD80 does).
-// Callees: CBankFileAsyncData::IsFinished @ 0x009D54E0 (a bool in al), CTexture::GetLevelByteLength @ 0x009F9E80 (on the texture, level 0). Shape: three
-// `xor eax,eax` returns folded into one tail, the frame pointer walked through esi.
-class CBankFileAsyncData { public:
-    unsigned char _pad[0x10];
-    long          m_byteCount;                     // +0x10
-public:
-    bool IsFinished() const;   // 0x009D54E0
-};
+// Identity: slot 3 of CFrameData's vftable 0x0129C89C and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+// Callees: CBankFileAsyncData::IsFinished @ 0x009D54E0 (a bool in al), CTexture::GetLevelByteLength @ 0x009F9E80 (on the texture, level 0).
+// Shape: three `xor eax,eax` returns folded into one tail, the frame pointer walked through esi.
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
 #define FABLE_RETAIL_CTEXTURE
 #define FABLE_RETAIL_CTEXTURE_GETLEVELBYTELENGTH
+#include "engine/CGraphicInfo.h"
+#include "engine/CBankFileAsyncData.h"
 #include "engine/CTexture.h"                       // CTexture::GetLevelByteLength(long) const 0x009F9E80 (Ego_r.pdb QBEJJ)
-struct CGraphicFrameData_009fd830 {
-    unsigned char       _pad[8];
-    CTexture*           m_pTexture;                // +0x08
-};
-
-struct CFrameData {
-    unsigned char               _pad[0x1c];
-    CGraphicFrameData_009fd830* m_pGraphic;        // +0x1c
-    unsigned char               _pad20[0x10];
-    CBankFileAsyncData*         m_pAsyncRead;      // +0x30
-    long GetUnloadableMemory();
-};
-
-long CFrameData::GetUnloadableMemory()
+unsigned long CGraphicInfoFrame::CFrameData::GetUnloadableMemory() const
 {
-    if (m_pAsyncRead) {
-        if (m_pAsyncRead->IsFinished())
-            return m_pAsyncRead->m_byteCount;
+    if (!FileData.IsNull()) {
+        if (FileData->IsFinished())
+            return FileData->GetLength();
         return 0;
     }
-    CGraphicFrameData_009fd830* graphic = m_pGraphic;
-    if (graphic && graphic->m_pTexture)
-        return graphic->m_pTexture->GetLevelByteLength(0);
+    if (Frame.FrameData && Frame.FrameData->GetTexture())
+        return Frame.FrameData->GetTexture()->GetLevelByteLength(0);
     return 0;
 }

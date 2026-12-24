@@ -1,0 +1,4 @@
+# leaf ??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00bdf9b0	b,c	pickany	38	38	n	y	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z

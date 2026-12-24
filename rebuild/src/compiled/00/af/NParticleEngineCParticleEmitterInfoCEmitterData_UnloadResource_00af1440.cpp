@@ -3,57 +3,19 @@
 // Callees: CBankFileAsyncData::IsFinished() @ 0x009D54E0 (on the async record at +0x1c), the counted object's virtual slot 1 (Destroy) when its count at +4
 // reaches zero. Shape: the pending test returns the IsFinished result's zero byte straight (`pop esi ; ret`); the release is the landed counted-pointer
 // Unload shape (test, `dec [ecx+4] ; jne`, `call [eax+4]`, null inside the branch, null again) applied through the holder pointer at +0x2c, then `mov al,1`.
-// No PDB layout for CEmitterData; member names are descriptive.
-class CBankFileAsyncData { public:
-    bool IsFinished() const;                       // 0x009D54E0
-};
+// Leaf: ?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
+// Identity: slot 2 of the vftable 0x0129F354 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb. Members: Ego_r.pdb CEmitterData.
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+#include "engine/CBankFileAsyncData.h"
+#include "engine/NParticleEngine_CParticleEmitterInfo.h"
 
-struct CResourceObject {                           // counted object: vptr, then the reference count
-    virtual void v00();
-    virtual void Destroy();                        // slot 1
-    long m_refCount;                               // +0x04
-    void Release()
-    {
-        if (--m_refCount == 0)
-            Destroy();
-    }
-};
-
-struct CIVCountedPointer_Resource {
-    CResourceObject* m_p;
-    CIVCountedPointer_Resource() : m_p(0) { }
-    ~CIVCountedPointer_Resource() { Release(); }
-    void Release()
-    {
-        if (m_p) {
-            m_p->Release();
-            m_p = 0;
-        }
-    }
-    CIVCountedPointer_Resource& operator=(const CIVCountedPointer_Resource& other)
-    {
-        Release();
-        m_p = other.m_p;
-        if (m_p)
-            ++m_p->m_refCount;
-        return *this;
-    }
-};
-
-struct CEmitterData {
-    unsigned char               _pad[0x1c];
-    CBankFileAsyncData*         m_pAsyncData;      // +0x1c
-    unsigned char               _pad20[0x0c];
-    CIVCountedPointer_Resource* m_pResourceHolder; // +0x2c
-    bool UnloadResource();
-};
-
-bool CEmitterData::UnloadResource()
+bool NParticleEngine::CParticleEmitterInfo::CEmitterData::UnloadResource()
 {
-    if (m_pAsyncData != 0) {
-        if (!m_pAsyncData->IsFinished())
+    if (FileData.Data != 0) {
+        if (!FileData.Data->IsFinished())
             return false;
     }
-    *m_pResourceHolder = CIVCountedPointer_Resource();
+    Owner->Data.Reset(0);
     return true;
 }

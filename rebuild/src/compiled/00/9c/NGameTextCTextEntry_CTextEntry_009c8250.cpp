@@ -1,5 +1,5 @@
 // NGameText::CTextEntry::CTextEntry(const CCountedPointer<CBankFileAsyncData>&, CDataBankTextEntry*) -- empty strings and tags, shared file data, owner; register its size
-// Leaf: ??0CTextEntry@NGameText@@
+// Leaf: ??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextEntry@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009C8250, 106 bytes (+6 int3). __fastcall, `ret 8`.
 // Callees: CResource::CResource() 0x009FBEC0; CCharString::CCharString() 0x0099E4B0 (x3); CWideString::CWideString() 0x0099AED0;
@@ -31,9 +31,21 @@ template <class T> struct CRetailVector {        // STLport vector (12 bytes; PD
     unsigned int capacity() const { return _M_end_of_storage - _M_start; }
 };
 class CResourceList;
-class CResource { public:                               // 0x1C bytes
-    virtual unsigned long Sizeof() const;
-    void* _pad04;
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CIVCountedPointeeBase.h"
+class CResource : public CIVCountedPointeeBase { public:                               // 0x1C bytes
+    
+    unsigned long Sizeof() const;
+    virtual ~CResource();
+    virtual bool UnloadResource();
+    virtual unsigned long GetUnloadableMemory() const;
+    virtual bool IsResourceLoaded() const;
+    virtual void OnResourceLoaded();
+    virtual bool CanAbortResourceLoad(long) const;
+    virtual void OnResourceLoadAborted();
+    virtual unsigned long GetDebugMemoryInUse() const;
+    virtual void ResetDebugMemoryInUse();
+    
     CResourceList* ResourceList;                 // +0x08
     CResource* PrevResource;                     // +0x0c
     CResource* NextResource;                     // +0x10
@@ -54,7 +66,10 @@ class CTextEntry : public CResource { public:                  // vtable 0x0129B
     CCountedPointer<CBankFileAsyncData> PFileData;   // +0x38
     CDataBankTextEntry* Owner;                   // +0x40
     CTextEntry(const CCountedPointer<CBankFileAsyncData>& data, CDataBankTextEntry* owner);
-    virtual unsigned long Sizeof() const;
+    
+    virtual ~CTextEntry();                       // 0x009CB350: called by the deleting destructor 0x009CB330, so its body is not visible here
+    unsigned long Sizeof() const;
+    virtual bool UnloadResource();
 };
 }
 namespace NGameText {

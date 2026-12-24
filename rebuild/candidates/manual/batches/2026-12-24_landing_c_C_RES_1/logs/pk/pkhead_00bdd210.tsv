@@ -1,0 +1,11 @@
+# leaf ??1CEngineLandscapeMap@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	009c9fc0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPaletteEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCPaletteEntry@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@UCPaletteEntry@@@@YAXPAUCPaletteEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CPaletteVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CEngineTexturePalette@@QAE@XZ
+EQ	EQ	00bdd640	c	pickany	30	30	n	y	??_GCEngineLandscapeMap@@UAEPAXI@Z

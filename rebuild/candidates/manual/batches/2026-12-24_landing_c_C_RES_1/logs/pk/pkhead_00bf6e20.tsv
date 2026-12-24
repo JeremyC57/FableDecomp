@@ -1,0 +1,11 @@
+# leaf ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Set@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CLODLoadInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CLandscapeBackgroundNodeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1CLandscapeBackgroundNodeBase@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NEQ	NEQ	00bf8ce0	b,c	pickany	30	38	n	y	??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z

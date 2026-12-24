@@ -1,0 +1,10 @@
+SELECTION_CHANGE 0041bdb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CGraphicFrameData@@QAE@XZ
+SELECTION_CHANGE 009cb330 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTextEntry@NGameText@@UAEPAXI@Z
+SELECTION_CHANGE 00a010a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+SELECTION_CHANGE 00a2db10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+SELECTION_CHANGE 00a353f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DMeshStats@@UAEPAXI@Z
+SELECTION_CHANGE 00a758e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCContainmentVolume@@UAEPAXI@Z
+SELECTION_CHANGE 00abef60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CFilenames@C3DMeshMaterial@@QAE@XZ
+SELECTION_CHANGE 00ae8520 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCParticleProgram@@UAEPAXI@Z
+SELECTION_CHANGE 00af1bd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+SELECTION_CHANGE summary: 69 rows measured, 60 unchanged, 9 changed, 0 not measured

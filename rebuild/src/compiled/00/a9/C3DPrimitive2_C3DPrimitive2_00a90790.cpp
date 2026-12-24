@@ -1,6 +1,6 @@
 // C3DPrimitive2::~C3DPrimitive2() -- free the primitive's data, then destroy its members in reverse order (mirrored-vertex list, partition tree, partition index buffer, the three owned buffers, the cloth primitives) and fall into the CMovableResource base
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A90790, length 191 bytes, plain `ret`.
-// Leaf: ??1C3DPrimitive2
+// Leaf: ??1C3DPrimitive2@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Label correction: the catalog calls this ~CQuadTreeElement; it stores vtable 0x0129DF94 (RTTI C3DPrimitive2) and
 // ends with the CMovableResource vtable 0x0129B860; its only caller is the deleting destructor 0x00A98430 in
@@ -56,7 +56,10 @@ class C3DTextureStages { public: long DiffuseTextureStage; long BumpTextureStage
 
 class CMovableResource { public:                                // vtable 0x0129B860
     virtual ~CMovableResource() {}
-    virtual void RelocateData();
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+    
 };
 
 class C3DPrimitive2 : public CMovableResource { public:
@@ -90,6 +93,8 @@ class C3DPrimitive2 : public CMovableResource { public:
     CArray<unsigned long>                    MirroredTextureVertexIndexList;     // +0x94   sizeof == 0xa0
     void FreeData();                                                      // 0x00A901E0
     virtual ~C3DPrimitive2();
+    virtual void RelocateData(long, void*, void*, long);
+
 };
 
 C3DPrimitive2::~C3DPrimitive2()

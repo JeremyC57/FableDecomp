@@ -1,3 +1,4 @@
+// Leaf: ?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z
 // C3DMeshMaterial::LoadBinary(CMemoryDataInputStream*, CBankFile*) -- read index, name, decal id, the four bank indices, map flags, self illumination and the four flags; when the file carries texture filenames, read them and (with a bank) resolve each to its bank index
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ABF100, 1456 bytes, ret 8.
@@ -55,19 +56,21 @@ class CMemoryDataInputStream { public:
     FABLE_FORCEINLINE unsigned short ReadUShort() { unsigned short value; ReadInline(&value, sizeof(value)); return value; }
 };
 
-
 class CBankFile { public:
     unsigned long FindIndexByFilename(const CCharString& name, long flags);   // 0x009CCDF0
 };
 
 class CIVCountedPointeeBase { public:
     virtual ~CIVCountedPointeeBase() {}
+    virtual void Delete() const;
+
     unsigned long IVRefCount;
     CIVCountedPointeeBase() : IVRefCount(1) {}
 };
 
 class C3DMeshMaterial { public:
-    class CFilenames : public CIVCountedPointeeBase { public:
+    class CFilenames : public CIVCountedPointeeBase {
+ public:
         CCharString DiffuseMapName;
         CCharString BumpMapName;
         CCharString ReflectionMapName;

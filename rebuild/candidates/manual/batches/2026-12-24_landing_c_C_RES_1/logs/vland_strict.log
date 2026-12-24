@@ -1,0 +1,47 @@
+addr       parity           behav  name
+0041bdb0   RELOCATION_MATCH PASS   ~CGraphicFrameData
+00a010a0   WARN STANDIN_LEAF ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z (catalog CGraphicInfoFrame::CFrameData::`scalar_deleting_destructor'; names another function)
+00a010a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00abef60   RELOCATION_MATCH PASS   CFilenames
+00bdc130   MATCH            PASS   RelocateData
+00bf3840   MATCH            PASS   CanRelocateData
+00bf8cc0   MATCH            PASS   IsPatch
+
+WINS: 6
+  0041bdb0 RELOCATION_MATCH CGraphicFrameData::??1CGraphicFrameData@@QAE@XZ
+  00a010a0 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+  00abef60 RELOCATION_MATCH C3DMeshMaterial::CFilenames::??0CFilenames@C3DMeshMaterial@@QAE@XZ
+  00bdc130 MATCH CEngineLandscapeMap::?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z
+  00bf3840 MATCH CEngineLandscapePatch::?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z
+  00bf8cc0 MATCH CLandscapeBackgroundSubNodeSplitBranch::?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ
+addr       parity           behav  name
+009cb330   WARN STANDIN_LEAF ??_GCTextEntry@NGameText@@UAEPAXI@Z (catalog NGameText::CTextEntry::`scalar_deleting_destructor'; names another function)
+009cb330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2db10   WARN STANDIN_LEAF ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z (catalog C3DAnimationInfo::CAnimationData::`scalar_deleting_destructor'; names another function)
+00a2db10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b2afd0   RELOCATION_MATCH PASS   UpdateResourceSize
+00bdd3e0   WARN STANDIN_LEAF ??_ECEngineLandscapePatch@@UAEPAXI@Z (catalog CEngineLandscapePatch::`vector_deleting_destructor'; names another function)
+00bdd3e0   RELOCATION_MATCH PASS   `vector_deleting_destructor'
+00bf6b40   MATCH            PASS   RelocateData
+00bf8cd0   MATCH            PASS   RelocateData
+
+WINS: 6
+  009cb330 RELOCATION_MATCH NGameText::CTextEntry::??_GCTextEntry@NGameText@@UAEPAXI@Z
+  00a2db10 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+  00b2afd0 RELOCATION_MATCH CCompositeSurfaceCache::?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ
+  00bdd3e0 RELOCATION_MATCH CEngineLandscapePatch::??_ECEngineLandscapePatch@@UAEPAXI@Z
+  00bf6b40 MATCH CLandscapeBackgroundTreeNode::?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z
+  00bf8cd0 MATCH CLandscapeBackgroundSubNodeSplitBranch::?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z
+addr       parity           behav  name
+009ffb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a755a0   MATCH            PASS   RelocateData
+00b2b120   RELOCATION_MATCH PASS   ReleaseTexture
+00bddde0   MATCH            PASS   RelocateData
+00bf6d10   RELOCATION_MATCH PASS   OnPostRelocation
+
+WINS: 5
+  009ffb80 RELOCATION_MATCH CManagedTextureOwner::??_GCManagedTextureOwner@@UAEPAXI@Z
+  00a755a0 MATCH CContainmentVolume::?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z
+  00b2b120 RELOCATION_MATCH CCompositeSurfaceCache::?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ
+  00bddde0 MATCH CLocalDetailCacheMap::CObjectTypeCollection::?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+  00bf6d10 RELOCATION_MATCH CLandscapeBackgroundSubNodeSplitBranch::?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ

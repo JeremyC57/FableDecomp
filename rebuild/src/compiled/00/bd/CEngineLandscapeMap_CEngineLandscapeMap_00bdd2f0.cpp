@@ -1,5 +1,5 @@
 // CEngineLandscapeMap::CEngineLandscapeMap(CEngineMap* map, long creationFlags) -- landscape map over an engine map: the texture palette over the engine's graphic bank, the patch grid size from the map's dimensions in 16-unit patches, everything else cleared (the map-file entry is explicitly released empty)
-// Leaf: ??0CEngineLandscapeMap
+// Leaf: ??0CEngineLandscapeMap@@QAE@PAVCEngineMap@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDD2F0, length 169 bytes (ret 8). Vtable 0x012A7D6C (RTTI CEngineLandscapeMap).
 // Callees: CEngineTexturePalette::CEngineTexturePalette(CGraphicDataBank*, bool, unsigned long) 0x00BF90A0 (landed), the
 // count block's destroy function (through its +4 pointer) and operator delete 0x00BFE9BC for the inline counted-pointer release.
@@ -76,9 +76,16 @@ public:
     CEngineTexturePalette(CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);   // 0x00BF90A0
 };
 
-class CEngineLandscapeMap {
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#include "engine/CMovableResource.h"
+class CEngineLandscapeMap : public CMovableResource {
 public:
     virtual ~CEngineLandscapeMap();
+private:
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+public:
+
     CLandscapeBackgroundTreeNode*     PatchTree;           // +0x04
     CEngineLandscapePatch*            Patches;             // +0x08
     long                              PatchGridWidth;      // +0x0c

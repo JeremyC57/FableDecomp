@@ -1,3 +1,19 @@
+// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
+#ifdef FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER
+#ifndef FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
+#define FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
+#include "rebuild_abi.h"
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#include "engine/CResource.h"
+class CManagedTextureOwner : public CResource {
+public:
+    virtual void ReleaseTexture() = 0;                                                                                       // slot 10 0x00BFEA08
+    // the destructor is implicit (compiler-made in the PDBs)
+};
+#endif
+#endif
 #ifndef FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
 #define FABLE_ENGINE_CMANAGEDTEXTUREOWNER_H
 // New header (chunk 767, row 0x009FD4D0). Retail RTTI .?AVCManagedTextureOwner@@ : CResource (+0) : CIVCountedPointeeBase

@@ -1,3 +1,4 @@
+// Leaf: ??0C3DMeshStats@@QAE@XZ
 // C3DMeshStats::C3DMeshStats() -- vtable, no memory pool, handle -1, empty name, zero bounding sphere, empty containers and packed-name fields
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2F210, oracle length 96 bytes.
@@ -21,6 +22,13 @@
 // Every container has an inline constructor that nulls its pointers and clears its flag, which is why
 // the stores trail the vtable store and the CCharString call in declaration order.
 #include "engine/C3DVector.h"
+// Types that the virtual functions below name (declarations only)
+class C3DAnimationBlendState;
+class C3DAnimationManager;
+class C3DDummyObject;
+class C3DHelperPoint;
+class C3DVector;
+class CMatrix3x4;
 class C3DBoundingSphere { public:
     C3DVector Center;
     float     Radius;
@@ -65,8 +73,18 @@ struct C3DDummyObjectPair;                 // pair<ulong, C3DDummyObject>
 struct C3DMeshVolumePair;                  // pair<ulong, C3DMeshVolume>
 class C3DGeneratorObject;
 
-class C3DMeshStats { public:
-    virtual void v00();                    // vtable 0x0129CF04
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#include "engine/CMovableResource.h"
+class C3DMeshStats : public CMovableResource { public:
+    virtual ~C3DMeshStats();
+    virtual void RelocateData(long, void*, void*, long);
+    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
+    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
+    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
+    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
+    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
+    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
+
     CMovableResourceMemoryPool*          MemoryPool;         // +0x04
     long                                 StatsMemoryHandle;  // +0x08
     CCharString                          Name;               // +0x0C

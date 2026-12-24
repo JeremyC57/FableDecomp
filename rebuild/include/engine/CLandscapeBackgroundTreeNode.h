@@ -19,6 +19,9 @@ struct CLandscapeBackgroundSubNodeBase;
 struct CLandscapeGPUUpdateTask;
 
 #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VIRTUALS
+#define FABLE_RETAIL_CENGINELANDSCAPEFREEABLERESOURCE_LRU                // the base with its two links +4 / +8
+#endif
 #include "engine/CEngineLandscapeFreeableResource.h"
 #include "engine/CLandscapeBackgroundPatch.h"
 #include "engine/C3DBoundingBox.h"
@@ -30,6 +33,14 @@ class CLandscapeBackgroundSubNodeSplitBranch;
 class CDataInputStream;
 class CEngineStaticMapFileBlockManager;
 enum LS_LOADING_STATUS;                                                  // MS forward enum
+#endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VIRTUALS
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#include "engine/CEngineLandscapeMemoryManager.h"
+#ifndef FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+#endif
+#include "engine/CEngineLandscapeRenderer.h"
 #endif
 class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {
 public:
@@ -45,6 +56,9 @@ public:
         long FileBlockSize;
         long OffsetIntoFileBlock;
         unsigned char OptimizedBandRemap;
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VIRTUALS
+        CLODLoadInfo() : FileBlockPos(0), FileBlockSize(0), OffsetIntoFileBlock(0), OptimizedBandRemap(0) { }
+#endif
     };
     CLandscapeBackgroundPatch* GetPatch() {
         return SubNode && SubNode->IsPatch() ? static_cast<CLandscapeBackgroundPatch*>(SubNode) : 0;
@@ -114,12 +128,23 @@ public:
     // Opt-in (row 0x00BF6D50). Declaration only: no layout change.
     bool IsBackgroundAtFullDetailInArea(long x, long y, long width, long height);
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VIRTUALS
+    // Opt-in (rows 0x00BF6E20 and 0x00BF8CE0): the virtual functions of the class table 0x012A8240 that the opt-ins above leave out, and
+    // the class's operator delete, which the deleting destructor 0x00BF8CE0 calls: FreeVirtual of the landscape's memory manager.
+    virtual ~CLandscapeBackgroundTreeNode();                                                                   // 0x00BF73A0
+    static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+private:
+    virtual bool CanRelocateData(long) const;                                                                  // 0x00BF6B50
+public:
+#endif
 private:
     void CalculateCameraUpdateThreshold(long current_lod);
     CLODLoadInfo& GetLodBandInfo(long band) { return LODLoadInfo[band]; }
 public:
+#ifndef FABLE_RETAIL_CENGINELANDSCAPEFREEABLERESOURCE_LRU               // retail has no such pair: +4 / +8 are the base's links
     const CLandscapeBackgroundDynamicBuildTemplate* DynamicBuildTemplate;
     CLandscapeGPUUpdateTask* GPUUpdateTask;
+#endif
     CLODLoadInfo LODLoadInfo[8];
     long FileBlockPos;
     long FileBlockSize;

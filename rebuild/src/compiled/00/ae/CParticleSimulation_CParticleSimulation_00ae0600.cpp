@@ -12,56 +12,6 @@
 // TimestepMultiplier 1, GlobalDamping 0.25, and the MemoryHandle release through MemoryPool).
 // Shape: the derived vtable store (the empty inline CMovableResource constructor's store is dead), the counted pointer's
 // two zero words, `MemoryHandle(-1), MemoryPool(0)` from one zero register, then `Clear();` in the body.
-#include "engine/CCountedPointer.h"
-
-class CMovableResourceMemoryPool;
-
-class CMovableResource {                                    // 4 bytes (the vtable)
-public:
-    CMovableResource() { }
-    virtual ~CMovableResource() { }
-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size) = 0;
-};
-
-class C4DVector { public: float X, Y, Z, W; };
-#include "engine/C3DVector.h"
-class C3DBoundingBox { public: C3DVector Min; C3DVector Max; };
-class CParticleSimulationRenderData;
-
-class CParticleSimulation : public CMovableResource {      // Ego_r.pdb, 128 bytes
-public:
-    CCountedPointer<CParticleSimulationRenderData> RenderData;   // +0x04
-    float                       Timestep;                   // +0x0C
-    bool                        TimestepChanged;            // +0x10
-    float                       TimestepMultiplier;         // +0x14
-    unsigned long               Size;                       // +0x18
-    C4DVector*                  Positions;                  // +0x1C
-    C4DVector*                  LastPositions;              // +0x20
-    C4DVector*                  SavedPositions;             // +0x24
-    C4DVector*                  Accelerations;              // +0x28
-    float*                      SimulationAlphas;           // +0x2C
-    float                       MaximumAdjustment;          // +0x30
-    float                       GravityStrength;            // +0x34
-    float                       WindStrength;               // +0x38
-    bool                        DraggingEnable;             // +0x3C
-    bool                        DraggingRotational;         // +0x3D
-    float                       DraggingStrength;           // +0x40
-    bool                        AccelerationEnable;         // +0x44
-    float                       GlobalDamping;              // +0x48
-    double                      CurrentTime;                // +0x50
-    C3DBoundingBox              BoundingBox;                // +0x58
-    bool                        BoundingBoxValid;           // +0x70
-    long                        MemoryHandle;               // +0x74
-    CMovableResourceMemoryPool* MemoryPool;                 // +0x78
-
-    CParticleSimulation();
-    virtual ~CParticleSimulation();
-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size);   // 0x00ADFC60
-    void Clear();                                           // 0x00ADF1E0
-};
-
-CParticleSimulation::CParticleSimulation()
-    : MemoryHandle(-1), MemoryPool(0)
-{
-    Clear();
-}
+// Option S thin row: the unit 0x00AE3670 (~CParticleProgram) defines this constructor as an ordinary function (the PDBs have both in lib_particle_simulation.obj);
+//   it is included below with no code of its own.
+#include "../src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp"

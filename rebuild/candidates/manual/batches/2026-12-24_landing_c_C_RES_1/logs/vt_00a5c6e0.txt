@@ -1,0 +1,5 @@
+00a5c6e0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00a5c6e0.obj ??_7CMemoryBlock@CSimpleMemoryPool@@6B@ retail 0129d568 slots 2 OK notes 0
+  0 OK 00a5c9b0 ??_ECMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z ??_G bytes EQ (52)
+GATE2 OK

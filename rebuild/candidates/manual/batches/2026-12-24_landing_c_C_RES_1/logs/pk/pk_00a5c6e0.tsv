@@ -1,0 +1,4 @@
+# leaf ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ	EQ	00a5c9b0	c	pickany	52	52	n	y	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z

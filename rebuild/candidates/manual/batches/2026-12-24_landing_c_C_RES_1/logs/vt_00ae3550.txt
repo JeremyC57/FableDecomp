@@ -1,0 +1,7 @@
+00ae3550.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00ae3550.obj ??_7CParticleProgram@@6B@ retail 0129f0d8 slots 4 OK notes 0
+  0 OK 00ae8520 ??_ECParticleProgram@@UAEPAXI@Z ??_G bytes EQ (30)
+00ae3550.obj ??_7CParticleSimulation@@6B@ retail 0129f0c4 slots 4 OK notes 0
+  0 OK 00ae6070 ??_ECParticleSimulation@@UAEPAXI@Z ??_G bytes EQ (91)
+GATE2 OK

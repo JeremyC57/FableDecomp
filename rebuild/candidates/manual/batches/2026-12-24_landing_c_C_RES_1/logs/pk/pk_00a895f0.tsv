@@ -1,0 +1,4 @@
+# leaf ??1C3DMesh2@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$GFExplicitDelete@VC3DMeshMaterial@@@@YIXPAVC3DMeshMaterial@@K@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$GFExplicitDelete@VC3DPrimitive2@@@@YIXPAVC3DPrimitive2@@K@Z
+EQ	EQ	00a8d700	b,c	pickany	30	30	n	y	??_GC3DMesh2@@UAEPAXI@Z

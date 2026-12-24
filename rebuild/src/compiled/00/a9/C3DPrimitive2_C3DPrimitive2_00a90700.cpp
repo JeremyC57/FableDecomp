@@ -1,6 +1,6 @@
 // C3DPrimitive2::C3DPrimitive2() -- vtable, then every pointer, count and status cleared, the recorded texture stages set to "none" (-1, -1, no blank textures), no recorded constants, recorded frame -1
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A90700, length 137 bytes.
-// Leaf: ??0C3DPrimitive2
+// Leaf: ??0C3DPrimitive2@@QAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Shape: a root polymorphic class: the vtable store comes first, then the member initialisers in address
@@ -36,8 +36,12 @@ class C3DTextureStages { public:                            // 12 bytes (PDB)
     C3DTextureStages() : DiffuseTextureStage(-1), BumpTextureStage(-1), UseBlankTextures(false) { }
 };
 
-class C3DPrimitive2 { public:
-    virtual void v00();
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#include "engine/CMovableResource.h"
+class C3DPrimitive2 : public CMovableResource { public:
+    virtual ~C3DPrimitive2();
+    virtual void RelocateData(long, void*, void*, long);
+
     long                                     MaterialIndex;               // +0x04
     long                                     RepeatingMeshReps;           // +0x08
     C3DBoundingSphere                        BoundingSphere;              // +0x0c

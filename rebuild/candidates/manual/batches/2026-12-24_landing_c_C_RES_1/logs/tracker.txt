@@ -1,0 +1,39 @@
+moves 36 expected 36
+
+MOVE	009c7e00	agree_unverified	->	agree_pdb	1	?UnloadResource@CTextEntry@NGameText@@UAE_NXZ
+MOVE	009cb330	agree_unverified	->	agree_pdb	1	??_GCTextEntry@NGameText@@UAEPAXI@Z
+MOVE	009cb350	split_fixable	->	agree_pdb	1	??1CTextEntry@NGameText@@UAE@XZ
+MOVE	009fd7f0	agree_unverified	->	agree_pdb	1	?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ
+MOVE	009fd830	agree_unverified	->	agree_pdb	1	?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
+MOVE	009fe6c0	split_fixable	->	agree_pdb	1	??1CFrameData@CGraphicInfoFrame@@UAE@XZ
+MOVE	00a010a0	agree_unverified	->	agree_pdb	1	??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+MOVE	00a23fc0	standin	->	agree_pdb	1	?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ
+MOVE	00a25470	rtti_identified	->	agree_pdb	1	?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ
+MOVE	00a26860	split_fixable	->	agree_pdb	1	??1CAnimationData@C3DAnimationInfo@@UAE@XZ
+MOVE	00a2db10	agree_unverified	->	agree_pdb	1	??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+MOVE	00a2f190	split_fixable	->	agree_pdb	1	??1C3DMeshStats@@UAE@XZ
+MOVE	00a353f0	rtti_identified	->	agree_pdb	1	??_GC3DMeshStats@@UAEPAXI@Z
+MOVE	00a5c6e0	agree_unverified	->	agree_pdb	1	??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+MOVE	00a69f70	split_fixable	->	agree_pdb	1	?ReduceMipmapLevel@CTextureManager@@QAE_NAAVCGraphicFrame@@AAVCManagedTexture@@K@Z
+MOVE	00a752f0	split_unknown	->	agree_pdb	1	??1CContainmentVolume@@UAE@XZ
+MOVE	00a755a0	rtti_identified	->	agree_pdb	1	?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z
+MOVE	00a758e0	rtti_identified	->	agree_pdb	1	??_GCContainmentVolume@@UAEPAXI@Z
+MOVE	00abf0c0	standin	->	agree_pdb	1	??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
+MOVE	00ae3670	split_fixable	->	agree_pdb	1	??1CParticleProgram@@UAE@XZ
+MOVE	00ae8520	rtti_identified	->	agree_pdb	1	??_GCParticleProgram@@UAEPAXI@Z
+MOVE	00af1440	agree_unverified	->	agree_pdb	1	?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
+MOVE	00af19a0	agree_unverified	->	agree_pdb	1	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+MOVE	00af1bd0	agree_unverified	->	agree_pdb	1	??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+MOVE	00b2afd0	standin	->	agree_pdb	1	?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ
+MOVE	00b2b120	standin	->	agree_pdb	1	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ
+MOVE	00bdc130	rtti_identified	->	agree_pdb	1	?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z
+MOVE	00bdc140	rtti_identified	->	agree_pdb	1	?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z
+MOVE	00bddde0	agree_unverified	->	agree_pdb	1	?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+MOVE	00bf3840	rtti_identified	->	agree_pdb	1	?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z
+MOVE	00bf6b40	rtti_identified	->	agree_pdb	1	?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z
+MOVE	00bf6d10	rtti_identified	->	agree_pdb	1	?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ
+MOVE	00bf73a0	split_fixable	->	agree_pdb	1	??1CLandscapeBackgroundTreeNode@@UAE@XZ
+MOVE	00bf8cc0	rtti_identified	->	agree_pdb	1	?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ
+MOVE	00bf8cd0	rtti_identified	->	agree_pdb	1	?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z
+MOVE	00bf8d10	rtti_conflict	->	agree_pdb	1	??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

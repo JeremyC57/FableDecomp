@@ -52,20 +52,13 @@ struct CTemporaryBuffer {                                    // 0x18 bytes
     long                    AllocateType;                    // +0x14
     FABLE_FORCEINLINE unsigned char* GetData() const { return Data; }
 };
-class CMovableResource;
-class CMovableResourceMemoryPool { public:
-    unsigned char           _pad00[0x8];
-    CHandleBasedMemoryPool* HandlePool;                      // +0x08
-    void* Allocate(unsigned int size, CMovableResource* owner);   // 0x00BD9AF0
-};
-struct CEngineGlobals {
-    unsigned char               _pad000[0x6b0];
-    CMovableResourceMemoryPool* LocalDetailPool;             // +0x6b0
-};
-extern CEngineGlobals* g_pEngineGlobals_01436ea8;                     // 0x01436EA8
-class CMovableResource { public:
-    virtual void v00();
-};
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
+#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+#include "engine/CMovableResourceMemoryPool.h"
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#include "engine/CEngineLandscapeMemoryManager.h"
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+#include "engine/CEngineLandscapeRenderer.h"                 // MemoryManager +0x6b0
 class CEngineStaticMapFileBlockManager { public:
     bool IsBlockLoaded(long position) const;                 // 0x00BE0480
     const unsigned char* GetBlockData(long position) const;  // 0x00BE04C0
@@ -81,12 +74,22 @@ class CLocalDetailCacheMap { public:
         CLocalDetailCacheMap*  Map;                          // +0x10
         bool                   RenderUpdateNeeded;           // +0x14
         CObjectTypeCollection(CLocalDetailCacheMap* map) : Type(0), Primitives(0), Next(0), Map(map), RenderUpdateNeeded(false) {}
-        virtual void v00();
-        static void* operator new(unsigned int size, CMovableResource* owner) { return g_pEngineGlobals_01436ea8->LocalDetailPool->Allocate(size, owner); }
+    virtual ~CObjectTypeCollection();
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+
+        static void* operator new(unsigned int size, CMovableResource* owner) { return NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(size, owner); }
         static void operator delete(void* p, CMovableResource* owner);
+        static void operator delete(void* p) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }
         bool Load(CDataInputStream& in, const CObjectTypeCollectionPalette& palette);   // 0x00BDE680
     };
-    class CObjectCacheGroupCollection : public CMovableResource { public:
+    class CObjectCacheGroupCollection : public CMovableResource {
+public:
+    virtual ~CObjectCacheGroupCollection();
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool CanRelocateData(long) const;
+private:
+ public:
         CObjectCacheGroupCollection* Next;                   // +0x04
         float                  BoundingSphere[4];            // +0x08
         float                  MaxFadeDistance;              // +0x18
@@ -117,7 +120,7 @@ bool CLocalDetailCacheMap::CObjectCacheGroupCollection::LoadContents(CEngineStat
         CMemoryDataInputStream stream(blocks->GetBlockData(FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
         long uncompressedSize = stream.ReadSLONG();
         long compressedSize = stream.ReadSLONG();
-        CTemporaryBuffer buffer(uncompressedSize + 3, g_pEngineGlobals_01436ea8->LocalDetailPool->HandlePool, &GScratchBuffer);
+        CTemporaryBuffer buffer(uncompressedSize + 3, NEngineInternal::GPLandscapeRenderer->MemoryManager->VirtualMemPool, &GScratchBuffer);
         unsigned int written = uncompressedSize + 3;
         lzo1x_decompress_asm_fast(stream.ReadConstData(compressedSize), compressedSize, buffer.GetData(), &written, 0);
         CMemoryDataInputStream contents(buffer.GetData(), uncompressedSize);

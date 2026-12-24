@@ -1,0 +1,3 @@
+00a2d5f0.obj ??_7CAnimationData@C3DAnimationInfo@@6B@ retail 0129ce50 slots 10 OK notes 0
+  0 OK 00a2db10 ??_ECAnimationData@C3DAnimationInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

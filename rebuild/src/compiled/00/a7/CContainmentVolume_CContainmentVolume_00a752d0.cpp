@@ -5,10 +5,14 @@
 // Shape (family L109): `mov eax,ecx ; xor ecx,ecx`, the vtable 0x0129DC94, the three zero stores, `this` returned.
 class CPlane;
 class CMovableResourceMemoryPool;
-class CContainmentVolume {
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#include "engine/CMovableResource.h"
+class CContainmentVolume : public CMovableResource {
 public:
     CContainmentVolume();
     virtual ~CContainmentVolume();
+    virtual void RelocateData(long, void*, void*, long);
+
     CPlane*                     ContainmentPlanes;         // +0x04
     unsigned long               Size;                      // +0x08
     CMovableResourceMemoryPool* MemoryPool;                // +0x0C

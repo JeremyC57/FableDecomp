@@ -1,0 +1,5 @@
+00a2f270.obj ??_7C3DMeshStats@@6B@ retail 0129cf04 slots 10 OK notes 0
+  0 OK 00a353f0 ??_EC3DMeshStats@@UAEPAXI@Z ??_G bytes EQ (30)
+00a2f270.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

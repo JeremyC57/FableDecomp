@@ -1,0 +1,15 @@
+# leaf ??1C3DPrimitive2@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?DestroyRange@@YAXPAG0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?DestroyRange@@YAXPAK0@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?DestroyRange@@YAXPAV?$CCountedPointer@VC3DClothPrimitive@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	00bdf720	c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCDeviceIndependent@N3DPrimitive@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCVertexBufferWin32@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCIndexBuffer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@G@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@K@@QAE@XZ
+EQ	EQ	00a98430	c	pickany	30	30	n	y	??_GC3DPrimitive2@@UAEPAXI@Z

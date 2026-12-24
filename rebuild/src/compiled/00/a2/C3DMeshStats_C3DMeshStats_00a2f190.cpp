@@ -1,5 +1,5 @@
 // C3DMeshStats::~C3DMeshStats() -- return the stats block to its handle-based memory pool, destroy and free the generator objects and the mesh-volume map, destroy the name, then the inlined CMovableResource destructor's vtable store
-// Leaf: ??1C3DMeshStats
+// Leaf: ??1C3DMeshStats@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2F190, length 121 bytes (+ int3 padding).
 // Label correction: catalogued as CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip (propagated); called by the
 // scalar deleting destructor @ 0x00A353F0, slot 0 of C3DMeshStats's vtable 0x0129CF04 (the vtable stored first).
@@ -21,9 +21,19 @@
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
 // CCharString (fable_string.h, via the pool header): ~CCharString 0x0099EAE0.
+// Types that the virtual functions below name (declarations only)
+class C3DAnimationBlendState;
+class C3DAnimationManager;
+class C3DDummyObject;
+class C3DHelperPoint;
+class C3DVector;
+class CMatrix3x4;
 class CMovableResource { public:                          // vtable 0x0129B860
-    virtual void v00();
-    ~CMovableResource() { }
+    virtual ~CMovableResource() { }
+    virtual void RelocateData(long, void*, void*, long) = 0;
+    virtual bool CanRelocateData(long) const;
+    virtual unsigned long Verify() const;
+    
 };
 
 struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
@@ -82,8 +92,15 @@ class C3DMeshStats : public CMovableResource { public:           // vtable 0x012
     char*                   PackedNames;           // +0x74
     unsigned short          PackedNamesSize;       // +0x78
     bool                    AnimatedFlag;          // +0x7a
-    virtual void v00();
-    ~C3DMeshStats();
+    virtual ~C3DMeshStats();
+    virtual void RelocateData(long, void*, void*, long);
+    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
+    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
+    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
+    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
+    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
+    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
+    
 };
 
 C3DMeshStats::~C3DMeshStats()

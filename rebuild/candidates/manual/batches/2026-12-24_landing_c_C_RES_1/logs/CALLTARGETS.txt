@@ -1,0 +1,6 @@
+stand-in 009c8250 -> 009c7d90 ?Sizeof@CTextEntry@NGameText@@QBEKXZ | home self ?Sizeof@CTextEntry@NGameText@@UBEKXZ
+stand-in 00a26860 -> 00a2b9d0 ?Erase@CAnimationMap@@QAEXPAUSRbTreeNode@@@Z | home self ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@
+stand-in 00a2f190 -> 00a33720 ?DestroyRange@@YIXPAUSMeshVolumePair@@0ABUSNonscalarPtrIteratorTag@@@Z | home self ??$__destroy_aux@PAU?$pair@KVC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@K
+stand-in 00bde860 -> 00bd9af0 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResourc | home self ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJJ@Z
+stand-in 00bde860 -> 00bde680 ?Load@CObjectTypeCollection@CLocalDetailCacheMap@@QAE_NAAVCDataInputSt | home self ?Load@CObjectTypeCollection@@QAE_NAAVCMemoryDataInputStream@@ABUCLocal
+CALLTARGETS C_RES_1: 298 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,9 @@
+# leaf ??1C3DMeshStats@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SNonscalarPtrIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1C3DGeneratorObject@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CMeshVolumeVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CMeshVolumeMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GC3DGeneratorObject@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?DestroyGenerators@@YAXPAVC3DGeneratorObject@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CGeneratorArray@@QAE@XZ

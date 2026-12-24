@@ -1,0 +1,6 @@
+# leaf ?UnloadResource@CTextEntry@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CResourceObject_Retail@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer_Resource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CIVCountedPointer_Resource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??4CIVCountedPointer_Resource@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CIVCountedPointer_Resource@@QAE@XZ
