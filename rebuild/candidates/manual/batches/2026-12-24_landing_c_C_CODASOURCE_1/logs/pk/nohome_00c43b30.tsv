@@ -1,0 +1,5 @@
+?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ
+?GetSize@CCodaBufferQueue@@QBEIXZ
+?IsCreated@CCodaBufferQueue@@QBE_NXZ
+?IsRemote@CSalBufferBase@@QBE_NXZ
+?IsStreaming@CSalBufferBase@@QBE_NXZ

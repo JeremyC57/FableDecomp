@@ -1,0 +1,6 @@
+# leaf ?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CCodaBufferQueue@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsCreated@CCodaBufferQueue@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsRemote@CSalBufferBase@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsStreaming@CSalBufferBase@@QBE_NXZ

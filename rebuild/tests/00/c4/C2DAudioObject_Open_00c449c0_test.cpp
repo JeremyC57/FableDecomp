@@ -1,63 +1,39 @@
-// Behaviour test for 00c449c0: C2DAudioObject::Open -- base open, clear the mix record, maybe keep a software voice, build speaker tables
-#include <cstdio>
-#include <string.h>
-
-struct SVoiceCaps { unsigned int m_id, m_available, m_objectCaps, m_formatCaps, m_words[2]; };
-static SVoiceCaps g_voiceCaps[4];
-static int g_error = 0, g_allocResult = 0, g_allocs = 0, g_closes = 0, g_maps = 0;
-static bool g_baseOpen = true;
-struct CVoice { int id; };
-static CVoice g_voice;
-struct S2DMixParams { int m_value0, m_value1, m_level, m_reserved[4]; };
-
-struct C2DAudioObject {
-    unsigned int m_caps, m_flags;
-    CVoice* m_pVoice;
-    S2DMixParams m_mix;
-    bool BaseOpen(unsigned int caps) { m_caps = caps; m_flags = 0x100000; return g_baseOpen; }
-    void Close() { ++g_closes; }
-    bool InitSpeakerMaps() { ++g_maps; return true; }
-    int Allocate(CVoice** ppVoice) { ++g_allocs; if (g_allocResult) return g_allocResult; *ppVoice = &g_voice; return 0; }
-    bool Open(unsigned int caps)
-    {
-        if (!BaseOpen(caps))
-            return false;
-        memset(&m_mix, 0, sizeof(m_mix));
-        m_mix.m_value0 = 0;
-        m_mix.m_value1 = 0;
-        if (caps & 0x80)
-            m_mix.m_level = 0;
-        else
-            m_mix.m_level = -10000;
-        if ((!g_voiceCaps[0].m_available || (caps & ~g_voiceCaps[0].m_objectCaps)) && g_voiceCaps[2].m_available == 0xFFFFFFFFu) {
-            int result = Allocate(&m_pVoice);
-            if (result) {
-                g_error = result;
-                Close();
-                return false;
-            }
-            m_flags |= 0x20000;
-        }
-        return InitSpeakerMaps();
-    }
-};
-
+// CCoda2DSource::Create on the row's own source: base Create, the cleared 2D record with its reverb level, the software voice, then CreateParams.
+#include <stdio.h>
+#define private public
+#define protected public
+#include "../src/compiled/00/c4/C2DAudioObject_Open_00c449c0.cpp"
+#undef private
+#undef protected
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+_CCAPS g_SalCaps; CCodaContext CODA;
+static int g_error, g_allocations, g_allocateResult; static CSalVoice* g_voice = (CSalVoice*)0x4560;
+void CCodaContext::SetError(int error) { g_error = error; }
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
+static int g_released, g_params; static bool g_baseResult = true;
+int CSalContext::AllocateSw2DVoice(const CCodaSource*, CSalVoice** voice) { ++g_allocations; if (g_allocateResult) return g_allocateResult; *voice = g_voice; return 0; }
+bool CCodaSource::Create(unsigned int caps) { m_ffCaps = caps; m_ffStatus = 0x100000; m_pVoice = 0; return g_baseResult; }
+bool CCoda2DSource::CreateParams() { ++g_params; return true; }
+static void FABLE_STDCALL Released() { ++g_released; }
 int main()
 {
-    g_voiceCaps[0].m_available = 4; g_voiceCaps[0].m_objectCaps = 0x81;
-    g_voiceCaps[2].m_available = 0xFFFFFFFFu;
-    C2DAudioObject o; memset(&o, 0x5A, sizeof(o)); o.m_pVoice = 0;
-    int ok = o.Open(0x81);                                    // hardware can serve: no voice kept
-    ok &= o.m_mix.m_level == 0 && o.m_mix.m_reserved[3] == 0 && g_allocs == 0 && o.m_flags == 0x100000 && g_maps == 1;
-    ok &= o.Open(0x2);                                        // hardware lacks cap 2, software unlimited
-    ok &= o.m_mix.m_level == -10000 && g_allocs == 1 && o.m_pVoice == &g_voice && o.m_flags == 0x120000;
-    g_voiceCaps[2].m_available = 8;
-    ok &= o.Open(0x2) && g_allocs == 1;                       // software limited: no pre-allocation
-    g_voiceCaps[2].m_available = 0xFFFFFFFFu; g_allocResult = -9;
-    ok &= !o.Open(0x2) && g_error == -9 && g_closes == 1 && g_maps == 3;
-    g_baseOpen = false;
-    ok &= !o.Open(0x81) && g_maps == 3;
-    if (!ok) { std::printf("00c449c0_TEST FAIL\n"); return 1; }
-    std::printf("00c449c0_TEST PASS\n");
-    return 0;
+    static double memory[80]; static void* table[9]; CCoda2DSource* source = (CCoda2DSource*)memory;
+    static char context[0x200]; At<void*>(&CODA, 4) = context;
+    for (int i = 0; i < 9; ++i) table[i] = (void*)Released;                     // the row calls slot 4 only (Release)
+    At<void**>(memory, 0) = table;
+    g_SalCaps.HW2DVoice.nFreeVoices = 4; g_SalCaps.HW2DVoice.ffCaps = 0x81; g_SalCaps.SW2DVoice.nFreeVoices = -1;
+    source->m_2D.fPan = 3.0f; source->m_2D.pSpeakerGains = &source->m_SpeakerGains; source->m_2D.iReverbLevel = 9;
+    int ok = source->CCoda2DSource::Create(0x81);                               // hardware can serve it: no voice taken
+    ok &= source->m_2D.fPan == 0.0f && source->m_2D.pSpeakerGains == 0 && source->m_2D.iReverbLevel == 0 && g_allocations == 0 && g_params == 1;
+    ok &= source->CCoda2DSource::Create(2);                                     // a cap that the hardware lacks
+    ok &= source->m_2D.iReverbLevel == -10000 && g_allocations == 1 && source->m_pVoice == g_voice && source->m_ffStatus == 0x120000;
+    g_SalCaps.SW2DVoice.nFreeVoices = 8;
+    ok &= source->CCoda2DSource::Create(2) && g_allocations == 1;               // limited software voices: not at once
+    g_SalCaps.SW2DVoice.nFreeVoices = -1; g_allocateResult = -9; g_params = 0;
+    ok &= !source->CCoda2DSource::Create(2) && g_error == -9 && g_released == 1 && g_params == 0;
+    g_baseResult = false; g_allocations = 0;
+    ok &= !source->CCoda2DSource::Create(2) && g_allocations == 0;
+    if (!ok) { printf("00c449c0_TEST FAIL\n"); return 1; }
+    printf("00c449c0_TEST PASS\n"); return 0;
 }

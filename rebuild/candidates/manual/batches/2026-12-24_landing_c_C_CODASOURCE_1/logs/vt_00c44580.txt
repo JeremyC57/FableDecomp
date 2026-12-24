@@ -1,0 +1,6 @@
+00c44580.obj ??_7CCoda2DSource@@6B@ retail 012b7b88 slots 9 OK notes 0
+  BINDING_BY_KIT 012b7b88: HEAD binds no such name; HEAD's names of this address: ??_7CAIStateGroup_Derived_00c44580@@6B@
+  BOUND 012b7b88 from the landed bindings; stored by the instruction at 00c4459a
+  0 OK 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z ??_G by name
+  END next table 012b7bac starts here, stored by the instruction at 00c45052
+GATE2 OK

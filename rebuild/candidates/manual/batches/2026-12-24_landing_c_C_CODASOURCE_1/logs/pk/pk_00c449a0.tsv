@@ -1,0 +1,13 @@
+# leaf ??_GCCoda2DSource@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	00c3c830	b,c	pickany	7	7	n	n	??1CCodaObjectBase@@UAE@XZ
+EQ	EQ	00c3c840	c	pickany	31	31	n	n	??_GCCodaObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCodaObjectBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CCodaObject@@QAE@ABV0@@Z
+EQ	EQ	00c4cf80	c	pickany	30	30	n	n	??_GCCodaObject@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	368	-	n	n	??0CCodaSource@@QAE@ABV0@@Z
+EQ	EQ	00c3cfa0	b,c	pickany	3	3	n	n	?Is3D@CCodaSource@@UBE_NXZ
+EQ	EQ	00c3cfb0	b,c	pickany	8	8	n	n	?IsCreated@CCodaSource@@UBE_NXZ
+EQ	EQ	00c3cfc0	b,c	pickany	30	30	n	n	??_GCCodaSource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	189	-	n	n	??0CCoda2DSource@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	19	-	n	n	?CopySource@?A0x7ee8516b@@YAXABVCCoda2DSource@@PAX@Z

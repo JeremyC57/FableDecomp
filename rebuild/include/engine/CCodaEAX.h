@@ -55,6 +55,11 @@ public:
  // SDK public ?IsHardwareEAX@CCodaEAX@@QAE_NXZ; release 0x00C54CC9 `cmp dword ptr [eax+0E8h],1`.
  bool IsHardwareEAX(){return m_iMode==EAX_HW;}
 #endif
+#ifdef FABLE_RETAIL_CCODAEAX_GETEAXLISTENER
+ // Retail opt-in (row 0x00C42DD0): SDK public ?GetEAXListener@CCodaEAX@@QAEPAVCEAXListener@@XZ, which CCodaSource::Create calls in CODAApiDbg.lib;
+ // retail 0x00C42EC9 `mov edx,[ecx+0E4h]`.
+ CEAXListener* GetEAXListener(){return m_pEAXListener;}
+#endif
 private:
 #ifdef FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY
     // CODAApi and CODAApiDbg symbols, confirmed by the retail switch and helper calls.

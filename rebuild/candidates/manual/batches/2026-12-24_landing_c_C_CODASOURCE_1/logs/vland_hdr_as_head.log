@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c42dd0   WARN RELOC_NAME: ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ -> 00c3df10 labelled 'CTCHeroStats::CTCHeroStats::CreateSoundBankResizeAction'
+00c42dd0   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  00c42dd0 RELOCATION_MATCH CCodaSource::?Create@CCodaSource@@UAE_NI@Z
+addr       parity           behav  name
+00c449a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00c449a0 RELOCATION_MATCH CCoda2DSource::??_GCCoda2DSource@@UAEPAXI@Z
+addr       parity           behav  name
+01215310   RELOCATION_MATCH PASS   Unwind@01215310
+
+WINS: 1
+  01215310 RELOCATION_MATCH _global::?Create@CCodaSource@@UAE_NI@Z

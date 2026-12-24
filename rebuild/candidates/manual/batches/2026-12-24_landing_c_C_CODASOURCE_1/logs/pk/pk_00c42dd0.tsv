@@ -1,0 +1,7 @@
+# leaf ?Create@CCodaSource@@UAE_NI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetEAXListener@CCodaEAX@@QAEPAVCEAXListener@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2154
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create@CCodaSource@@UAE_NI@Z

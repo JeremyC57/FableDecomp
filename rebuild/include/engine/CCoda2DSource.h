@@ -32,7 +32,17 @@ public:
  void SetStereoLPFilter(const _CLPFILTER* pLeft, const _CLPFILTER* pRight);
  void SetStereoEQFilter(const _CEQFILTER* pLeft, const _CEQFILTER* pRight);
 #endif
+#ifdef FABLE_RETAIL_CCODA2DSOURCE_ALLOCATEVOICE
+// Retail opt-in (rows 0x00C44580, 0x00C448A0 and 0x00C449A0): the override of slot 8 of CCodaSource (0x00C448A0), protected as in the GameCODA SDK 2.10.
+// Declaration only; needs FABLE_RETAIL_CCODASOURCE_EAX and FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE.
+protected:
+ virtual int AllocateVoice(const CSalBuffer* pBuffer, CSalVoice** ppVoice);
+#endif
 private:
+#ifdef FABLE_RETAIL_CCODA2DSOURCE_CREATEPARAMS
+// Retail opt-in (rows 0x00C448D0 and 0x00C449C0): GameCODA SDK 2.10 Coda2DSource.obj ?CreateParams@CCoda2DSource@@AAE_NXZ.
+ bool CreateParams();
+#endif
  CODA2DSOURCE m_2D;
  _CSPEAKERGAINS m_SpeakerGains;
  _CSPEAKERLEVELS m_SpeakerLevels;

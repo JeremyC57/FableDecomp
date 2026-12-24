@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13807 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 6 landed candidate objects
+orphan check: preprocessor cache 5 hits, 1 preprocessed, 5 hits repeated in full, 0 differ
+orphan check: symbol cache 6 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CAIStateGroup_Derived_00c44580@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAIStateGroup_Derived_00c44580@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AcquireVoiceA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AcquireVoiceB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplySlotA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplySlotB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c3d0d0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?M@C_00c3c4a0@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Open@CAudioObject@@UAE_NK@Z: 0 landed objects define or reference it, 0 not cleared

@@ -110,7 +110,14 @@ public:
  virtual float GetEffectiveGain()const=0;
  virtual void SetLPFilter(const _CLPFILTER*);
  virtual void SetEQFilter(const _CEQFILTER*);
+#ifdef FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
+ // The same slot in the SDK's form: protected and with a const buffer (SDK Coda2DSource.obj / Coda3DSource.obj ?AllocateVoice@...@@MAE...PBVCSalBuffer@@...).
+protected:
+ virtual int AllocateVoice(const CSalBuffer* pBuffer,CSalVoice** ppVoice)=0;
+public:
+#else
  virtual int AllocateVoice(CSalBuffer*,CSalVoice**)=0;
+#endif
  void EAXSet(const _GUID*,int,void*,int);
  void EAXGet(const _GUID*,int,void*,int);
 #endif
@@ -156,6 +163,12 @@ public:
 protected:
  void UpdateLPFilter(_CLPFILTER** ppCurrent, _CLPFILTER* pStorage, const _CLPFILTER* pFilter);
  void UpdateEQFilter(_CEQFILTER** ppCurrent, _CEQFILTER* pStorage, const _CEQFILTER* pFilter);
+#endif
+#ifdef FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
+ // Retail opt-in (row 0x00C43B30): the helper that slot 8 of the 2D and of the 3D source calls. GameCODA SDK 2.10 CodaSource.obj has it as
+ // ?AllocateVoice@CCodaSource@@IAEPAVCSalVoice@@PBVCSalBuffer@@IABU_CVOICECAPS@@1@Z; the native fork returns the error and hands the voice over ppVoice.
+protected:
+ int AllocateVoice(const CSalBuffer* pBuffer, unsigned int ffSystem, const struct _CVOICECAPS& HWCaps, const struct _CVOICECAPS& SWCaps, CSalVoice** ppVoice);
 #endif
 protected:
  unsigned int m_ffCaps;

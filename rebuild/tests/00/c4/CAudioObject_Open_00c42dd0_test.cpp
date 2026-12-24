@@ -1,63 +1,37 @@
-// Behaviour test for CAudioObject::Open (0x00C42DD0): resets the object's members and parameter block (gain / pitch 1.0,
-// volume 0), copies the system's default state callback, sets the open flag; with EAX caps it also needs (or creates)
-// the EAX manager, allocates the property block and an EAX source and links them; any failure returns false.
-#include <cstdio>
-#include <cstring>
-
-struct Source { void* context; };
-struct Props { Source* source; void* owner; int junk; };
-struct Manager { void* context; };
-static Manager g_manager;
-static Manager* g_pManager;
-static int g_canCreateManager, g_allocFails, g_sourceFails;
-static Props g_props;
-static Source g_source;
-
-struct Obj {
-    unsigned long caps, flags; long p14; float gain; long volume; float pitch; void* records[6];
-    void* voice; void* currentBuffer; void* queueCb; void* queueData; void* stateCb; void* stateData;
-    long e4, ec, status; Props* props; Source* source;
-    bool Open(unsigned long c, void* defCb, void* defData)
-    {
-        caps = c; currentBuffer = 0; queueCb = 0; queueData = 0;
-        stateCb = defCb; stateData = defData;
-        e4 = 0; ec = 0; voice = 0;
-        p14 = 0; gain = 0; volume = 0; pitch = 0; std::memset(records, 0, sizeof(records));
-        unsigned long requested = caps;
-        volume = 0; gain = 1.0f; pitch = 1.0f; flags = 0x100000; status = 0;
-        if (requested & 0x2000) {
-            flags = 0x120000;
-            if (g_pManager == 0) { if (!g_canCreateManager) return false; g_pManager = &g_manager; }
-            props = g_allocFails ? 0 : &g_props;
-            if (props == 0) return false;
-            source = g_sourceFails ? 0 : &g_source;
-            if (source == 0) return false;
-            source->context = g_pManager->context;
-            std::memset(props, 0, sizeof(*props));
-            props->source = source; props->owner = this;
-        }
-        return true;
-    }
-};
-
+// CCodaSource::Create on the row's own source: the reset members, the play callback of the context, and the EAX record and buffer with their failures.
+#include <stdio.h>
+#include <string.h>
+#define private public
+#define protected public
+#include "../src/compiled/00/c4/CAudioObject_Open_00c42dd0.cpp"
+#undef private
+#undef protected
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaContext CODA;
+static void FABLE_STDCALL Callback(void*, unsigned int, unsigned int) { }
+static double g_eax[40], g_blocks[2][160]; static int g_block, g_fail, g_canCreate; static void* g_listener;
+void CCodaContext::GetPlayCallback(void (FABLE_STDCALL **callback)(void*, unsigned int, unsigned int), unsigned int* data) { *callback = Callback; *data = 6; }
+CCodaEAX* CCodaContext::CreateEAX() { if (g_canCreate) m_EAX = (CCodaEAX*)g_eax; return m_EAX; }
+extern "C" void* __cdecl CodaMalloc(unsigned int size) { if (g_block == g_fail) return 0; memset(g_blocks[g_block], 0x55, size); return g_blocks[g_block++]; }
+extern "C" void __cdecl CodaFree(void*) { }
+CEAXBuffer::CEAXBuffer(CEAXListener* listener, long, long, EAXVERSION, _CHANGES**) { g_listener = listener; }
+CEAXBuffer::~CEAXBuffer() { }
+CCodaObjectBase::~CCodaObjectBase() { }
 int main()
 {
-    int ok = 1;
-    int cb = 0, data = 0;
-    Obj o; std::memset(&o, 0x55, sizeof(o));
-    ok &= o.Open(0x80, &cb, &data);
-    ok &= o.flags == 0x100000 && o.gain == 1.0f && o.pitch == 1.0f && o.volume == 0 && o.voice == 0 && o.status == 0;
-    ok &= o.stateCb == &cb && o.stateData == &data && o.records[5] == 0 && o.caps == 0x80;
-    g_pManager = 0; g_canCreateManager = 0;
-    ok &= !o.Open(0x2000, 0, 0) && o.flags == 0x120000;
-    g_canCreateManager = 1; g_allocFails = 1;
-    ok &= !o.Open(0x2000, 0, 0) && g_pManager == &g_manager;
-    g_allocFails = 0; g_sourceFails = 1;
-    ok &= !o.Open(0x2000, 0, 0);
-    g_sourceFails = 0; g_manager.context = &data;
-    ok &= o.Open(0x2080, 0, 0) && o.props == &g_props && g_props.source == &g_source && g_props.owner == &o;
-    ok &= g_source.context == &data && g_props.junk == 0;
-    if (!ok) { std::printf("00c42dd0_TEST FAIL\n"); return 1; }
-    std::printf("00c42dd0_TEST PASS\n");
-    return 0;
+    static double memory[80]; memset(memory, 0x55, sizeof(memory)); CCodaSource* source = (CCodaSource*)memory;
+    static int listener; At<void*>(g_eax, 0xe4) = &listener; g_fail = -1;
+    int ok = source->CCodaSource::Create(0x80);
+    ok &= source->m_ffCaps == 0x80 && source->m_ffStatus == 0x100000 && source->m_pVoice == 0 && source->m_pBuffer == 0 && source->m_cbPlayCursor == 0;
+    ok &= source->m_Params.fGain == 1.0f && source->m_Params.fPitch == 1.0f && source->m_Params.iLevel == 0 && source->m_Params.pMultiLFO == 0;
+    ok &= source->m_pfnPlayCallback == Callback && source->m_PlayCallbackData == 6 && source->m_pfnQueueCallback == 0 && source->m_pfnPreMixCallback == 0;
+    ok &= source->m_cbMaxBufferSize == 0x55555555 && g_block == 0;
+    ok &= !source->CCodaSource::Create(0x2000) && source->m_ffStatus == 0x120000;                    // no EAX context
+    g_canCreate = 1; g_fail = 0; ok &= !source->CCodaSource::Create(0x2000) && source->m_pEAXSource == 0;
+    g_fail = 1; ok &= !source->CCodaSource::Create(0x2000) && source->m_pEAXBuffer == 0;
+    g_fail = -1; g_block = 0; ok &= source->CCodaSource::Create(0x2080);
+    ok &= (void*)source->m_pEAXSource == (void*)g_blocks[0] && (void*)source->m_pEAXBuffer == (void*)g_blocks[1] && g_listener == &listener;
+    ok &= source->m_pEAXSource->lpEAXBuffer == source->m_pEAXBuffer && source->m_pEAXSource->CODA_hSource == source && source->m_pEAXSource->pNext == 0;
+    if (!ok) { printf("00c42dd0_TEST FAIL\n"); return 1; }
+    printf("00c42dd0_TEST PASS\n"); return 0;
 }

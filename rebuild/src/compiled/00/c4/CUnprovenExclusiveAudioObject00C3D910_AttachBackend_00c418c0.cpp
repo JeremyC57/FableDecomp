@@ -1,25 +1,17 @@
-// CUnprovenExclusiveAudioObject_00C3D910::AttachBackend(source,output) -- attach the backend with this class's configuration pair.
-// Leaf: ?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
-// Identity: descriptive; Full node dtor00c4cf40 finalvptr store00c4cf69 proves common virtual-object base012b5868 beneath CPooledNode. Own base CAudioObject constructor00c42d60 calls CPooledNode00c4cf20 and source-set ctor00c44250 at54; base dtor00c3cf40 calls shutdown44170/source-setdtor44550/node4cf40. Actual vtable012b5a88 has dtor0/bool1/bool2/Init3/Shutdown4/pure5/SetPair6/SetTriple7/pureAttach8. Own derived tables012b5ab0 exclusive object (ctor inheritance and destructor3d0e0->3cf40, stride1dc) and012b7b88 curve object(ctor44580->42d60,dtor3d0d0->3cf40,stride1bc) override6/7/8. Base typed properties/state/pointer24/28/8-byte Pair3c/12-byte Triple44/Backend50/source-set54/callbackdc/contexte0 agree existing descriptive CAudioObject. Unknown inactive ranges remain explicit projections, no original field/type names claimed; no shared middleware header. Unused derived suffixes omitted without derived sizeof claim; own member helper00c43b30 receives source, globalcount0139c9fc, two exact24-byte configuration block addresses0139C9A0/0139C9D0, output pointer and propagates fullwidth return. Config record kind/names and argument source types are explicit descriptive ABI projections, no original named struct claimed.
-// Layout: original CAudioObject/node bases and exact global record addresses retained.
-#ifndef _MSC_VER
-#define __stdcall
-#endif
-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
-class CAudioObject;class CUnprovenAudioBackend;class CUnprovenAudioSource;
-typedef void(__stdcall* TStateCallback)(CAudioObject*,unsigned long,void*);
-struct CUnprovenAudioPair{int Word;float Scalar;};struct CUnprovenAudioTriple{int Word;float Scalar1,Scalar2;};
-class CUnprovenAudioSourceSet{public:CUnprovenAudioSource** Entries;CUnprovenAudioPair* Pairs;unsigned int Count,Capacity,Index;CUnprovenAudioSource* Current;unsigned int Unproven18,Unproven1C,Unproven20;unsigned int HasEntries(){return Count;}CUnprovenAudioSource* PeekCurrent(){if(Count)return Entries[Index];return 0;}};
-struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
-class CVoice;
-struct SVoiceCaps;
-struct CSoundBuffer;
-class CAudioObject:public CPooledNode{ public: long AttachConfiguredBackend(CSoundBuffer*, unsigned long, SVoiceCaps const*, SVoiceCaps const*, CVoice**); public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Scalar1C,Scalar20;CUnprovenAudioPair* Pair;CUnprovenAudioTriple* Triple;unsigned int UnprovenWords2C[4];CUnprovenAudioPair PairStorage;CUnprovenAudioTriple TripleStorage;CUnprovenAudioBackend* Backend;CUnprovenAudioSourceSet Sources;CUnprovenAudioSource* PreferredSource;unsigned char Unmodeled7C[88];void* UnprovenD4;void* UnprovenD8;TStateCallback StateCallback;void* StateContext;void* UnprovenE4;void* UnprovenE8;unsigned int UnprovenEC,ActiveF0;void* UnprovenF4;void* UnprovenF8;unsigned char UnmodeledFC[20];unsigned int Unproven110,Unproven114;CAudioObject();virtual ~CAudioObject();virtual bool IsDerived(){return false;}virtual bool IsInitialised(){return Identifier!=-1;}virtual bool Initialise(unsigned long)=0;virtual void Shutdown();virtual void UnknownSlot5()=0;virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**)=0;void Dispatch15(unsigned int,unsigned int,unsigned int,unsigned int);void Dispatch16(unsigned int,unsigned int,unsigned int,unsigned int);};
-class CUnprovenExclusiveAudioObject_00C3D910:public CAudioObject{public:virtual bool IsDerived(){return true;}virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
-class CUnprovenCurveAudioObject_00C3D8B0:public CAudioObject{public:virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
-#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988
-#ifdef _MSC_VER
-typedef char ExactSourceSet[sizeof(CUnprovenAudioSourceSet)==36?1:-1];typedef char ExactAudioObject[sizeof(CAudioObject)==0x118?1:-1];
-#endif
-int CUnprovenExclusiveAudioObject_00C3D910::AttachBackend(CUnprovenAudioSource* source,CUnprovenAudioBackend** output){return ((int)this->AttachConfiguredBackend((CSoundBuffer*)source, (unsigned long)g_SalCaps.ffSystem, (SVoiceCaps const*)((CUnprovenAudioConfiguration24*)&g_SalCaps.HW3DVoice), (SVoiceCaps const*)((CUnprovenAudioConfiguration24*)&g_SalCaps.SW3DVoice), (CVoice**)output));}
+// CCoda3DSource::AllocateVoice(pBuffer, ppVoice) -- CCodaSource::AllocateVoice with the 3D voice records of g_SalCaps
+// Leaf: ?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C418C0, 35 bytes, thiscall `ret 8`; slot 8 of the CCoda3DSource vftable 0x012B5AB0.
+// Name: GameCODA SDK 2.10, CODAApi.lib Coda3DSource.obj ?AllocateVoice@CCoda3DSource@@MAEPAVCSalVoice@@PBVCSalBuffer@@@Z (one source, descriptive_names
+//   line). The native fork returns the error and has the second parameter, as slot 8 of engine/CCodaSource.h.
+// Callee: CCodaSource::AllocateVoice 0x00C43B30. Data: g_SalCaps 0x0139C988: HW3DVoice +0x18, SW3DVoice +0x48, ffSystem +0x74.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODASOURCE_EAX
+#define FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
+#define FABLE_RETAIL_CCODA3DSOURCE_ALLOCATEVOICE
+#include "engine/CCoda3DSource.h"
+#include "engine/CodaCaps.h"
+
+int CCoda3DSource::AllocateVoice(const CSalBuffer* pBuffer, CSalVoice** ppVoice)
+{
+    return CCodaSource::AllocateVoice(pBuffer, g_SalCaps.ffSystem, g_SalCaps.HW3DVoice, g_SalCaps.SW3DVoice, ppVoice);
+}

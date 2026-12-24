@@ -1,11 +1,29 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static char g_seq[64] = "";
-struct CBaseGroup { virtual void v00() { } unsigned char _body[0xf4]; CBaseGroup() { std::strcat(g_seq, "B"); } }; struct SCoverRecord { unsigned char _body[0x40]; };
-struct CDerived : CBaseGroup { unsigned char _padf8[0x24]; SCoverRecord* m_pRecordA; long m_120; SCoverRecord* m_pRecordB; SCoverRecord m_recordA, m_recordB; virtual void v00() { } CDerived() : CBaseGroup(), m_pRecordA(&m_recordA), m_pRecordB(&m_recordB) { } };
-
-int main() {
-    CDerived d; if (std::strcmp(g_seq, "B") || d.m_pRecordA != &d.m_recordA || d.m_pRecordB != &d.m_recordB) { std::printf("00c44580_TEST FAIL\n"); return 1; }
-    std::printf("00c44580_TEST PASS\n"); return 0;
+// CCoda2DSource::CCoda2DSource on the row's own source: the base constructor runs once, then the speaker lists point into the object.
+#include <stdio.h>
+#define private public
+#include "../src/compiled/00/c4/CEnvironmentCombatAction_CEnvironmentCombatAction_00c44580.cpp"
+#undef private
+static int g_base;
+CCodaObject::~CCodaObject() { }
+CCodaSource::CCodaSource() { ++g_base; }
+CCodaSource::~CCodaSource() { }
+bool CCodaSource::Create(unsigned int) { return false; }
+void CCodaSource::Release() { }
+void CCodaSource::SetLPFilter(const _CLPFILTER*) { }
+void CCodaSource::SetEQFilter(const _CEQFILTER*) { }
+CCoda2DSource::~CCoda2DSource() { }
+bool CCoda2DSource::Create(unsigned int) { return false; }
+float CCoda2DSource::GetEffectiveGain() const { return 2.5f; }
+void CCoda2DSource::SetLPFilter(const _CLPFILTER*) { }
+void CCoda2DSource::SetEQFilter(const _CEQFILTER*) { }
+int CCoda2DSource::AllocateVoice(const CSalBuffer*, CSalVoice**) { return 0; }
+extern "C" void* __cdecl CodaMalloc(unsigned int) { return 0; }
+extern "C" void __cdecl CodaFree(void*) { }
+int main()
+{
+    CCoda2DSource source; CCodaSource* base = &source;
+    int ok = g_base == 1 && source.m_SpeakerGains.pParams == source.m_SpeakerGain && source.m_SpeakerLevels.pParams == source.m_SpeakerLevel;
+    ok &= base->GetEffectiveGain() == 2.5f;                                     // the class table of the derived class
+    if (!ok) { printf("00c44580_TEST FAIL\n"); return 1; }
+    printf("00c44580_TEST PASS\n"); return 0;
 }

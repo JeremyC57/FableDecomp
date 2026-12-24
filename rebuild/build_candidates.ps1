@@ -55959,7 +55959,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c449a0'
-        Module = 'CLandscapeBackgroundPatch'
+        Module = 'CCoda2DSource'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c449a0_TEST PASS'
@@ -66638,7 +66638,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c4a0'
-        Module = 'GetAnimFilter'
+        Module = 'CSalBufferBase'
         Source = '00/c3/GetAnimFilter_GetAnimFilter_00c3c4a0.cpp'
         TestSource = '00/c3/GetAnimFilter_GetAnimFilter_00c3c4a0_test.cpp'
         PassPattern = 'OK_00c3c4a0'
@@ -204303,7 +204303,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c44580'
-        Module = 'CEnvironmentCombatAction'
+        Module = 'CCoda2DSource'
         Source = '00/c4/CEnvironmentCombatAction_CEnvironmentCombatAction_00c44580.cpp'
         TestSource = '00/c4/CEnvironmentCombatAction_CEnvironmentCombatAction_00c44580_test.cpp'
         PassPattern = '00c44580_TEST PASS'
@@ -207704,7 +207704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d2d0'
-        Module = 'CVtable_012B5870'
+        Module = 'CCodaContext'
         Source = '00/c3/CVtable012B5870_GetPair80_00c3d2d0.cpp'
         TestSource = '00/c3/CVtable012B5870_GetPair80_00c3d2d0_test.cpp'
         PassPattern = '00c3d2d0_TEST PASS'
@@ -307344,14 +307344,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c448d0'
-        Module = 'C2DAudioObject'
+        Module = 'CCoda2DSource'
         Source = '00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0.cpp'
         TestSource = '00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0_test.cpp'
         PassPattern = '00c448d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c449c0'
-        Module = 'C2DAudioObject'
+        Module = 'CCoda2DSource'
         Source = '00/c4/C2DAudioObject_Open_00c449c0.cpp'
         TestSource = '00/c4/C2DAudioObject_Open_00c449c0_test.cpp'
         PassPattern = '00c449c0_TEST PASS'
@@ -358795,7 +358795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d2f0'
-        Module = 'CVtable_012B5870'
+        Module = 'CCodaContext'
         Source = '00/c3/CVtable012B5870_SetWord88_00c3d2f0.cpp'
         TestSource = '00/c3/CVtable012B5870_SetWord88_00c3d2f0_test.cpp'
         PassPattern = '00c3d2f0_TEST PASS'
@@ -360614,14 +360614,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c418c0'
-        Module = 'CUnprovenExclusiveAudioObject_00C3D910'
+        Module = 'CCoda3DSource'
         Source = '00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0.cpp'
         TestSource = '00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0_test.cpp'
         PassPattern = '00c418c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c448a0'
-        Module = 'CUnprovenCurveAudioObject_00C3D8B0'
+        Module = 'CCoda2DSource'
         Source = '00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0.cpp'
         TestSource = '00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0_test.cpp'
         PassPattern = '00c448a0_TEST PASS'
@@ -368608,7 +368608,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c42dd0'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_Open_00c42dd0.cpp'
         TestSource = '00/c4/CAudioObject_Open_00c42dd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -393654,7 +393654,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c43b30'
-        Module = 'CAudioObject'
+        Module = 'CCodaSource'
         Source = '00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp'
         TestSource = '00/c4/CAudioObject_AttachConfiguredBackend_00c43b30_test.cpp'
         PassPattern = '00c43b30_TEST PASS'

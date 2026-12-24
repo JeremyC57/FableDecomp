@@ -1,25 +1,25 @@
-// CEnvironmentCombatAction::CEnvironmentCombatAction() -- the CAIStateGroup_CreatureUseCoverBase constructor (0x00C42D60), this class's vtable (0x012B7B88, no RTTI), then the two self-pointers at +0x11c / +0x124 aimed at the embedded records at +0x128 / +0x168
-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C42D60 ??0CIcicleData@@QAE@XZ (was ??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44580, length 48 bytes.
-// The chunk label "CIcicleData::Initialize" is propagated; named by the base. Shape: both `lea`s before the vtable store, `mov eax,esi`.
-struct CIcicleData {   // 0xf8 bytes (landed 0x00C42D60)
-    virtual void v00();
-    unsigned char _body[0xf4];
-    CIcicleData();   // 0x00C42D60
-};
-struct SCoverRecord_00c44580 { unsigned char _body[0x40]; };
-struct CAIStateGroup_Derived_00c44580 : CIcicleData {   // vtable 0x012B7B88
-    unsigned char           _padf8[0x24];
-    SCoverRecord_00c44580*  m_pRecordA;            // +0x11c
-    long                    m_120;
-    SCoverRecord_00c44580*  m_pRecordB;            // +0x124
-    SCoverRecord_00c44580   m_recordA;             // +0x128
-    SCoverRecord_00c44580   m_recordB;             // +0x168
-    virtual void v00();
-    CAIStateGroup_Derived_00c44580();
-};
+// CCoda2DSource::CCoda2DSource() -- construct the CCodaSource (0x00C42D60), then point the two speaker lists (+0x118, +0x120) to the arrays in the object
+// Leaf: ??0CCoda2DSource@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44580, 42 bytes.
+// Name: GameCODA class; CCodaContext::Create 0x00C3DFD0 constructs each new CCoda2DSource with this function. No PDB and no RTTI cover GameCODA
+//   (descriptive_names.tsv line). Until C_CODASOURCE_1 the row stood on a local class of its own under the table name CAIStateGroup_Derived.
+// Callee: CCodaSource::CCodaSource 0x00C42D60. Table: slots 0 to 8 as the nine virtual functions of engine/CCoda2DSource.h.
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR  // slot 0 of the base tables as in 0x00C3C840
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE   // CCodaObjectBase::operator delete
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE        // CCodaSource::Release, slot 4
+#define FABLE_RETAIL_CCODACONTEXT_CREATE2D        // Create, slot 3
+#define FABLE_RETAIL_CCODACONTEXT_CREATE3D        // CCodaSource(), declared only
+#define FABLE_RETAIL_CCODASOURCE_EAX              // slots 5 to 8
+#define FABLE_RETAIL_CCODASOURCE_FILTERS
+#define FABLE_RETAIL_CCODASOURCE_INLINE_QUERIES
+#define FABLE_RETAIL_CCODA2DSOURCE_FILTERS
+#define FABLE_RETAIL_CCODA2DSOURCE_EFFECTIVEGAIN
+#define FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
+#define FABLE_RETAIL_CCODA2DSOURCE_ALLOCATEVOICE
+#include "engine/CCoda2DSource.h"
 
-CAIStateGroup_Derived_00c44580::CAIStateGroup_Derived_00c44580()
-    : CIcicleData(), m_pRecordA(&m_recordA), m_pRecordB(&m_recordB)
+CCoda2DSource::CCoda2DSource()
 {
+    m_SpeakerGains.pParams = m_SpeakerGain;
+    m_SpeakerLevels.pParams = m_SpeakerLevel;
 }

@@ -1,59 +1,25 @@
-// Behaviour test for 00c448d0: C2DAudioObject::InitSpeakerMaps -- one {speaker bit, level} entry per output speaker for each requested table
-#include <cstdio>
-
-static int g_speakerCount = 3;
-static unsigned int g_speakerMask = 0x2C;      // speakers at bits 2, 3, 5
-struct SSpeakerLevel { unsigned int m_speaker; float m_level; };
-struct SSpeakerTable { int m_count; unsigned int m_reserved; };
-struct C2DAudioObject {
-    unsigned int m_caps;
-    SSpeakerTable* m_pGains; SSpeakerTable* m_pLevels;
-    SSpeakerTable m_gains, m_levels;
-    SSpeakerLevel m_gainEntries[8], m_levelEntries[8];
-    bool InitSpeakerMaps()
-    {
-        if (m_caps & 0x40000) {
-            m_pGains = &m_gains;
-            unsigned int bit = 1;
-            for (int i = 0; i < g_speakerCount; ++i) {
-                while (!(bit & g_speakerMask))
-                    bit <<= 1;
-                m_gainEntries[i].m_speaker = bit;
-                m_gainEntries[i].m_level = 1.0f;
-                bit <<= 1;
-            }
-            m_gains.m_count = g_speakerCount;
-        }
-        if (m_caps & 0x20000) {
-            m_pLevels = &m_levels;
-            unsigned int bit = 1;
-            for (int i = 0; i < g_speakerCount; ++i) {
-                while (!(bit & g_speakerMask))
-                    bit <<= 1;
-                m_levelEntries[i].m_speaker = bit;
-                m_levelEntries[i].m_level = 0.0f;
-                bit <<= 1;
-            }
-            m_levels.m_count = g_speakerCount;
-        }
-        return true;
-    }
-};
-
+// CCoda2DSource::CreateParams on the row's own source: one entry with the speaker's bit for each output speaker, only for the lists that the caps ask for.
+#include <stdio.h>
+#include <string.h>
+#define private public
+#include "../src/compiled/00/c4/C2DAudioObject_InitSpeakerMaps_00c448d0.cpp"
+#undef private
+_CCAPS g_SalCaps;
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
 int main()
 {
-    C2DAudioObject o = { 0 };
-    o.m_levels.m_count = 77;
-    o.m_caps = 0x40000;
-    int ok = o.InitSpeakerMaps();
-    ok &= o.m_pGains == &o.m_gains && o.m_gains.m_count == 3 && o.m_pLevels == 0 && o.m_levels.m_count == 77;
-    ok &= o.m_gainEntries[0].m_speaker == 4 && o.m_gainEntries[1].m_speaker == 8 && o.m_gainEntries[2].m_speaker == 0x20;
-    ok &= o.m_gainEntries[2].m_level > 0.999f && o.m_gainEntries[2].m_level < 1.001f;
-    o.m_caps = 0x20000; o.m_levelEntries[1].m_level = 5.0f;
-    ok &= o.InitSpeakerMaps();
-    ok &= o.m_pLevels == &o.m_levels && o.m_levels.m_count == 3 && o.m_levelEntries[1].m_speaker == 8;
-    ok &= o.m_levelEntries[1].m_level > -0.001f && o.m_levelEntries[1].m_level < 0.001f;
-    if (!ok) { std::printf("00c448d0_TEST FAIL\n"); return 1; }
-    std::printf("00c448d0_TEST PASS\n");
-    return 0;
+    static double memory[80]; CCoda2DSource* source = (CCoda2DSource*)memory;
+    g_SalCaps.nSpeakers = 3; g_SalCaps.ffSpeakers = 0x2c;                       // the bits 4, 8 and 0x20
+    source->m_SpeakerLevels.nSpeakers = 77; At<unsigned int>(memory, 0x0c) = 0x40000;
+    int ok = source->CreateParams();
+    ok &= source->m_2D.pSpeakerGains == &source->m_SpeakerGains && source->m_SpeakerGains.nSpeakers == 3;
+    ok &= source->m_2D.pSpeakerLevels == 0 && source->m_SpeakerLevels.nSpeakers == 77;
+    ok &= source->m_SpeakerGain[0].id == 4 && source->m_SpeakerGain[1].id == 8 && source->m_SpeakerGain[2].id == 0x20 && source->m_SpeakerGain[3].id == 0;
+    ok &= source->m_SpeakerGain[0].fGain == 1.0f && source->m_SpeakerGain[2].fGain == 1.0f;
+    At<unsigned int>(memory, 0x0c) = 0x20000; source->m_SpeakerLevel[1].iLevel = -5;
+    ok &= source->CreateParams();
+    ok &= source->m_2D.pSpeakerLevels == &source->m_SpeakerLevels && source->m_SpeakerLevels.nSpeakers == 3;
+    ok &= source->m_SpeakerLevel[1].id == 8 && source->m_SpeakerLevel[1].iLevel == 0 && source->m_SpeakerLevel[2].id == 0x20;
+    if (!ok) { printf("00c448d0_TEST FAIL\n"); return 1; }
+    printf("00c448d0_TEST PASS\n"); return 0;
 }

@@ -165,6 +165,12 @@ public:
     float GetRolloffFactor()const{return m_fRolloffFactor;}
 #endif
 #endif
+#ifdef FABLE_RETAIL_CCODACONTEXT_PLAYCALLBACK
+    // Retail opt-in (rows 0x00C3D2D0, 0x00C3D2F0 and 0x00C42DD0; needs the member tail): GameCODA SDK 2.10 CodaContext.obj
+    // ?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z (27 bytes) and ?SetHFReference@CCodaContext@@QAEXI@Z (31 bytes). Declarations only.
+    void GetPlayCallback(void (FABLE_STDCALL **ppfnCallback)(void*, unsigned int, unsigned int), unsigned int* pCallbackData);
+    void SetHFReference(unsigned int uiFrequency);
+#endif
     CRESOURCEDESC* GetResourceCounts(CRESOURCEDESC* pResourceDesc) const;   // descriptive name: absent from SDK 2.10
 #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS
     // Retail opt-in (hand4c w24, row 0x00C54C10; needs the member tail: define FABLE_RETAIL_PASS22_CCODA3D_CREATE too): SDK 2.10

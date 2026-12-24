@@ -40,6 +40,13 @@ public:
  virtual void SetLPFilter(const _CLPFILTER* pFilter);
  virtual void SetEQFilter(const _CEQFILTER* pFilter);
 #endif
+#ifdef FABLE_RETAIL_CCODA3DSOURCE_ALLOCATEVOICE
+ // Retail opt-in (row 0x00C418C0): the override of slot 8 of CCodaSource (vftable 0x012B5AB0), protected as in the GameCODA SDK 2.10. Declaration only;
+ // needs FABLE_RETAIL_CCODASOURCE_EAX and FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE.
+protected:
+ virtual int AllocateVoice(const CSalBuffer* pBuffer, CSalVoice** ppVoice);
+public:
+#endif
 #if defined(FABLE_RETAIL_CCODA3DSOURCE_SETTERS) && !defined(FABLE_RETAIL_SOUND_POSITION_WRAPPERS)
  // Retail opt-in (rows 0x00C41440..0x00C415E0): the GameCODA SDK 2.10 change-tested setters, out of line in CODAApi.lib Coda3DSource.obj and
  // byte-identical there. Declarations only, for the callers that call them; SetParams 0x00C41C40 and the setters' own rows see the bodies below.

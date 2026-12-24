@@ -1,33 +1,17 @@
-// Behaviour test for CVtable_012b5c60::GetDataSize (0x00C3F510): rows * row size, plus the owner descriptor's extra
-// size when the keys differ; 0 without an owner. The descriptor accessor is called twice only when the keys differ.
-#include <cstdio>
-struct CDescriptor { long m_extraSize; long m_key; };
-static int g_calls = 0;
-struct COwner { CDescriptor m_descriptor; CDescriptor* GetDescriptor() { ++g_calls; return &m_descriptor; } };
-struct CObj {
-    COwner* m_pOwner; long m_key; long m_rowSize; long m_rowCount;
-    long GetDataSize()
-    {
-        if (m_pOwner) {
-            long key = m_key;
-            long size = m_rowCount * m_rowSize;
-            if (key != m_pOwner->GetDescriptor()->m_key)
-                size += m_pOwner->GetDescriptor()->m_extraSize;
-            return size;
-        }
-        return 0;
-    }
-};
+// CSalSwBaseVoice::GetPlayCursor on the row's own source: rows times row size, plus the loop start when the play buffer is not the buffer's own data.
+#include <stdio.h>
+#include "../src/compiled/00/c3/CVtable012b5c60_GetDataSize_00c3f510.cpp"
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+static int g_calls;
+const _CBUFFERDESC& CSalBufferBase::GetDesc() const { ++g_calls; return m_Desc; }
 int main()
 {
-    COwner owner; owner.m_descriptor.m_extraSize = 100; owner.m_descriptor.m_key = 5;
-    CObj o; o.m_pOwner = &owner; o.m_key = 5; o.m_rowSize = 16; o.m_rowCount = 3;
-    bool ok = o.GetDataSize() == 48 && g_calls == 1;
-    o.m_key = 6; g_calls = 0;
-    ok = ok && o.GetDataSize() == 148 && g_calls == 2;
-    o.m_pOwner = 0; g_calls = 0;
-    ok = ok && o.GetDataSize() == 0 && g_calls == 0;
-    if (!ok) { std::printf("00c3f510_TEST FAIL\n"); return 1; }
-    std::printf("00c3f510_TEST PASS\n");
-    return 0;
+    static double memory[80], sound[20]; const CSalSwBaseVoice* voice = (const CSalSwBaseVoice*)memory; static char data[4], other[4];
+    At<unsigned int>(sound, 0x20) = 100; At<void*>(sound, 0x28) = data;         // cbLoopStart, pvData
+    At<void*>(memory, 0xb8) = data; At<unsigned int>(memory, 0xc0) = 16; At<unsigned int>(memory, 0xc8) = 3;
+    int ok = voice->CSalSwBaseVoice::GetPlayCursor() == 0 && g_calls == 0;
+    At<void*>(memory, 0x0c) = sound; ok &= voice->CSalSwBaseVoice::GetPlayCursor() == 48 && g_calls == 1;
+    At<void*>(memory, 0xb8) = other; ok &= voice->CSalSwBaseVoice::GetPlayCursor() == 148 && g_calls == 3;
+    if (!ok) { printf("00c3f510_TEST FAIL\n"); return 1; }
+    printf("00c3f510_TEST PASS\n"); return 0;
 }

@@ -1,55 +1,32 @@
+// Behaviour test of 0x00C449A0 on the row's own source: `delete` goes through slot 0 with flag 1, an explicit destructor call with flag 0.
 #include <cstdio>
-
-class CLandscapeBackgroundPatch { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CLandscapeBackgroundPatch* g_last_dtor = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c3d0d0(CLandscapeBackgroundPatch* self)
-{
-    g_last_dtor = self;
-    self->destroyed = 1;
-}
-
-void free_engine(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c3d0d0(self);
-    if (flags & 1)
-        free_engine(self);
-    return self;
-}
-
+#include <cstring>
+#include "../src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp"
+static int g_destroyed = 0, g_freed = 0; static void* g_last = 0; static void* g_block = 0;
+CCodaObject::~CCodaObject() { }
+CCodaSource::~CCodaSource() { }
+CCoda2DSource::~CCoda2DSource() { ++g_destroyed; g_last = this; }
+bool CCodaSource::Create(unsigned int) { return false; }
+void CCodaSource::Release() { }
+void CCodaSource::SetLPFilter(const _CLPFILTER*) { }
+void CCodaSource::SetEQFilter(const _CEQFILTER*) { }
+bool CCoda2DSource::Create(unsigned int) { return false; }
+float CCoda2DSource::GetEffectiveGain() const { return 0.0f; }
+void CCoda2DSource::SetLPFilter(const _CLPFILTER*) { }
+void CCoda2DSource::SetEQFilter(const _CEQFILTER*) { }
+int CCoda2DSource::AllocateVoice(const CSalBuffer*, CSalVoice**) { return 0; }
+extern "C" void __cdecl CodaFree(void* block) { ++g_freed; g_block = block; }
 int main()
 {
-    CLandscapeBackgroundPatch a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CLandscapeBackgroundPatch b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    static double from[80], first[80], second[80];
+    CCoda2DSource* other = (CCoda2DSource*)from;
+    CopySource(*other, first); CopySource(*other, second);
+    CCoda2DSource* source = (CCoda2DSource*)first;
+    source->~CCoda2DSource();
+    if (g_destroyed != 1 || g_last != first || g_freed != 0) { std::printf("FAIL no-free path\n"); return 1; }
+    source = (CCoda2DSource*)second;
+    delete source;
+    if (g_destroyed != 2 || g_last != second || g_freed != 1 || g_block != second) { std::printf("FAIL free path\n"); return 1; }
     std::printf("CLandscapeBackgroundPatch_00c449a0_TEST PASS\n");
     return 0;
 }

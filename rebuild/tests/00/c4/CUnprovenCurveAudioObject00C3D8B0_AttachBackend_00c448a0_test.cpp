@@ -1,26 +1,19 @@
+// CCoda2DSource::AllocateVoice on the row's own source: buffer and result pointer pass through, with the 2D records and the system flags of g_SalCaps.
 #include <stdio.h>
-#ifndef _MSC_VER
-#define __stdcall
-#endif
-class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
-class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
-class CAudioObject;class CUnprovenAudioBackend;class CUnprovenAudioSource;
-typedef void(__stdcall* TStateCallback)(CAudioObject*,unsigned long,void*);
-struct CUnprovenAudioPair{int Word;float Scalar;};struct CUnprovenAudioTriple{int Word;float Scalar1,Scalar2;};
-class CUnprovenAudioSourceSet{public:CUnprovenAudioSource** Entries;CUnprovenAudioPair* Pairs;unsigned int Count,Capacity,Index;CUnprovenAudioSource* Current;unsigned int Unproven18,Unproven1C,Unproven20;unsigned int HasEntries(){return Count;}CUnprovenAudioSource* PeekCurrent(){if(Count)return Entries[Index];return 0;}};
-struct CUnprovenAudioConfiguration24{unsigned int UnprovenWords[6];};
-class CAudioObject:public CPooledNode{public:int Identifier;unsigned long StateFlags,DirtyFlags;float Scalar18,Scalar1C,Scalar20;CUnprovenAudioPair* Pair;CUnprovenAudioTriple* Triple;unsigned int UnprovenWords2C[4];CUnprovenAudioPair PairStorage;CUnprovenAudioTriple TripleStorage;CUnprovenAudioBackend* Backend;CUnprovenAudioSourceSet Sources;CUnprovenAudioSource* PreferredSource;unsigned char Unmodeled7C[88];void* UnprovenD4;void* UnprovenD8;TStateCallback StateCallback;void* StateContext;void* UnprovenE4;void* UnprovenE8;unsigned int UnprovenEC,ActiveF0;void* UnprovenF4;void* UnprovenF8;unsigned char UnmodeledFC[20];unsigned int Unproven110,Unproven114;CAudioObject();virtual ~CAudioObject();virtual bool IsDerived(){return false;}virtual bool IsInitialised(){return Identifier!=-1;}virtual bool Initialise(unsigned long)=0;virtual void Shutdown();virtual void UnknownSlot5()=0;virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**)=0;int AttachConfiguredBackend(CUnprovenAudioSource*,unsigned int,const CUnprovenAudioConfiguration24*,const CUnprovenAudioConfiguration24*,CUnprovenAudioBackend**);void Dispatch15(unsigned int,unsigned int,unsigned int,unsigned int);void Dispatch16(unsigned int,unsigned int,unsigned int,unsigned int);};
-class CUnprovenExclusiveAudioObject_00C3D910:public CAudioObject{public:virtual bool IsDerived(){return true;}virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
-class CUnprovenCurveAudioObject_00C3D8B0:public CAudioObject{public:virtual bool Initialise(unsigned long);virtual void UnknownSlot5();virtual void SetPair(const CUnprovenAudioPair*);virtual void SetTriple(const CUnprovenAudioTriple*);virtual int AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**);};
-extern unsigned int g_UnprovenAudioCount_0139C9FC;extern CUnprovenAudioConfiguration24 g_UnprovenAudioConfig_0139C988,g_UnprovenAudioConfig_0139C9A0,g_UnprovenAudioConfig_0139C9B8,g_UnprovenAudioConfig_0139C9D0;
-#ifdef _MSC_VER
-typedef char ExactSourceSet[sizeof(CUnprovenAudioSourceSet)==36?1:-1];typedef char ExactAudioObject[sizeof(CAudioObject)==0x118?1:-1];
-#endif
-int CUnprovenCurveAudioObject_00C3D8B0::AttachBackend(CUnprovenAudioSource* source,CUnprovenAudioBackend** output){return AttachConfiguredBackend(source,g_UnprovenAudioCount_0139C9FC,&g_UnprovenAudioConfig_0139C988,&g_UnprovenAudioConfig_0139C9B8,output);}
-CPooledNode::CPooledNode():Prev(0),Next(0){}CPooledNode::~CPooledNode(){}CUnprovenLibraryObject_012B5868::~CUnprovenLibraryObject_012B5868(){}CAudioObject::CAudioObject(){}CAudioObject::~CAudioObject(){}void CAudioObject::Shutdown(){}bool CUnprovenExclusiveAudioObject_00C3D910::Initialise(unsigned long){return true;}void CUnprovenExclusiveAudioObject_00C3D910::UnknownSlot5(){}bool CUnprovenCurveAudioObject_00C3D8B0::Initialise(unsigned long){return true;}void CUnprovenCurveAudioObject_00C3D8B0::UnknownSlot5(){}
-void CUnprovenExclusiveAudioObject_00C3D910::SetPair(const CUnprovenAudioPair*){}
-void CUnprovenExclusiveAudioObject_00C3D910::SetTriple(const CUnprovenAudioTriple*){}
-void CUnprovenCurveAudioObject_00C3D8B0::SetPair(const CUnprovenAudioPair*){}
-void CUnprovenCurveAudioObject_00C3D8B0::SetTriple(const CUnprovenAudioTriple*){}
-int CUnprovenExclusiveAudioObject_00C3D910::AttachBackend(CUnprovenAudioSource*,CUnprovenAudioBackend**){return 0;}
-void CAudioObject::SetPair(const CUnprovenAudioPair*){}void CAudioObject::SetTriple(const CUnprovenAudioTriple*){}unsigned int g_UnprovenAudioCount_0139C9FC;CUnprovenAudioConfiguration24 g_UnprovenAudioConfig_0139C988,g_UnprovenAudioConfig_0139C9A0,g_UnprovenAudioConfig_0139C9B8,g_UnprovenAudioConfig_0139C9D0;static CAudioObject* expected;static CUnprovenAudioSource* expectedSource;static CUnprovenAudioBackend** expectedOutput;static int calls,bad;int CAudioObject::AttachConfiguredBackend(CUnprovenAudioSource* s,unsigned int n,const CUnprovenAudioConfiguration24* a,const CUnprovenAudioConfiguration24* b,CUnprovenAudioBackend** o){if(this!=expected||s!=expectedSource||o!=expectedOutput||n!=g_UnprovenAudioCount_0139C9FC||a!=&g_UnprovenAudioConfig_0139C988||b!=&g_UnprovenAudioConfig_0139C9B8)bad=1;++calls;*o=(CUnprovenAudioBackend*)123;return -37;}int main(){CUnprovenCurveAudioObject_00C3D8B0 owner;expected=&owner;CUnprovenAudioBackend* output=0;expectedOutput=&output;CAudioObject* base=&owner;for(int i=0;i<2;++i){g_UnprovenAudioCount_0139C9FC=i?17:0;expectedSource=i?(CUnprovenAudioSource*)19:0;if(base->AttachBackend(expectedSource,&output)!=-37||output!=(CUnprovenAudioBackend*)123)goto fail;}if(calls!=2||bad)goto fail;puts("00c448a0_TEST PASS");return 0;fail:puts("00c448a0_TEST FAIL");return 1;}
+#include "../src/compiled/00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0.cpp"
+_CCAPS g_SalCaps;
+static const void *g_this, *g_buffer, *g_hardware, *g_software; static unsigned int g_system; static CSalVoice* g_voice = (CSalVoice*)0x1230;
+int CCodaSource::AllocateVoice(const CSalBuffer* buffer, unsigned int system, const _CVOICECAPS& hardware, const _CVOICECAPS& software, CSalVoice** voice)
+{ g_this = this; g_buffer = buffer; g_system = system; g_hardware = &hardware; g_software = &software; *voice = g_voice; return -9; }
+struct Source : CCoda2DSource { int Call(const CSalBuffer* buffer, CSalVoice** voice) { return CCoda2DSource::AllocateVoice(buffer, voice); } };
+int main()
+{
+    static double memory[80]; Source* source = (Source*)memory;                 // no constructor: the row reads no member
+    g_SalCaps.ffSystem = 0x18;
+    CSalVoice* voice = 0; const CSalBuffer* buffer = (const CSalBuffer*)&memory[70];
+    int ok = source->Call(buffer, &voice) == -9;
+    ok &= voice == g_voice && g_this == source && g_buffer == buffer && g_system == 0x18;
+    ok &= g_hardware == &g_SalCaps.HW2DVoice && g_software == &g_SalCaps.SW2DVoice;
+    if (!ok) { printf("00c448a0_TEST FAIL\n"); return 1; }
+    printf("00c448a0_TEST PASS\n"); return 0;
+}

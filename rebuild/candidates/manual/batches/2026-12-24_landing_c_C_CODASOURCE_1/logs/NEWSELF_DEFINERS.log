@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 24390 landed candidate objects
+orphan check: preprocessor cache 24936 hits, 342 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24379 hits (888 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??0CCoda2DSource@@QAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??_GCCoda2DSource@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CCoda2DSource@@UAE_NI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CCodaSource@@UAE_NI@Z: 9 landed objects define or reference it, 9 not cleared
+  ?CreateParams@CCoda2DSource@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ: 6 landed objects define or reference it, 6 not cleared
+  ?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHFReference@CCodaContext@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

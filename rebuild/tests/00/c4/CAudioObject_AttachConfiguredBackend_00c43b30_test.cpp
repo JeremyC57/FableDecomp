@@ -1,141 +1,58 @@
-// Behaviour test for 0x00C43B30 CAudioObject::AttachConfiguredBackend (libpk voice selection)
+// CCodaSource::AllocateVoice on the row's own source: which allocator runs for which caps, flags and buffer, and what an error leaves behind.
 #include <stdio.h>
-
-struct SBufferDesc { unsigned long m_mode; unsigned long m_channels; };
-struct CSoundBuffer {
-    unsigned long m_state;
-    SBufferDesc m_desc;
-    bool IsStreamed() const { return (m_state >> 2) & 1; }
-    bool IsSeekable() const { return (m_state >> 3) & 1; }
-    const SBufferDesc* GetDesc() const { return &m_desc; }
-};
-struct SVoiceCaps { unsigned long m_id, m_available, m_objectCaps, m_formatCaps; };
-class CAudioObject;
-class CVoice {
-public:
-    long m_rebindResult;
-    int m_released;
-    long Rebind(CAudioObject*) { return m_rebindResult; }
-};
-static CVoice g_voice;
-static int g_lastPath;                       // 1 hw3D, 2 stream, 3 hw2D, 4 sw3D, 5 sw2D
-static long g_acquireResult;
-class CVoiceManager {
-public:
-    long Get(int path, CVoice** v) { g_lastPath = path; *v = &g_voice; return g_acquireResult; }
-    long AcquireStreamVoice(CAudioObject*, CVoice** v) { return Get(2, v); }
-    long ApplySlotA(CAudioObject*, CVoice** v) { return Get(3, v); }
-    long ApplySlotB(CAudioObject*, CVoice** v) { return Get(1, v); }
-    long AcquireVoiceA(CAudioObject*, CVoice** v) { return Get(5, v); }
-    long AcquireVoiceB(CAudioObject*, CVoice** v) { return Get(4, v); }
-    void Release(CVoice* v) { v->m_released = 1; }
-};
-static CVoiceManager g_manager;
-static CVoiceManager* g_pVoiceManager = &g_manager;
-class CAudioObject {
-public:
-    bool m_is3D;
-    unsigned long m_caps;
-    CSoundBuffer* m_pCurrentBuffer;
-    unsigned long m_queueCapacity;
-    bool Is3D() const { return m_is3D; }
-    long AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long flags, const SVoiceCaps* hardware,
-                                 const SVoiceCaps* software, CVoice** ppVoice)   // the row's body
-    {
-        *ppVoice = 0;
-        unsigned long unsupported = m_caps & ~hardware->m_objectCaps;
-        bool streamed = buffer && buffer->IsStreamed();
-        if (streamed && unsupported)
-            return -14;
-        bool useSoftware = unsupported != 0
-            || (buffer && (((flags & 8) && !buffer->IsStreamed() && !(flags & 0x10))
-                           || (buffer->GetDesc()->m_mode & ~hardware->m_formatCaps)));
-        CVoiceManager* manager = g_pVoiceManager;
-        CVoice* voice;
-        if (!useSoftware) {
-            if (hardware->m_available) {
-                long result;
-                if (Is3D())
-                    result = manager->ApplySlotB(this, &voice);
-                else if (buffer->IsStreamed() && buffer->IsSeekable()
-                         && (buffer->GetDesc()->m_mode == 1 || buffer->GetDesc()->m_mode == 0x40))
-                    result = manager->AcquireStreamVoice(this, &voice);
-                else
-                    result = manager->ApplySlotA(this, &voice);
-                if (result)
-                    return result;
-                if (m_pCurrentBuffer || m_queueCapacity) {
-                    result = voice->Rebind(this);
-                    if (result) {
-                        manager->Release(voice);
-                        return result;
-                    }
-                }
-                *ppVoice = voice;
-                return 0;
-            }
-            if (streamed)
-                return hardware->m_id ? -9 : -11;
-        }
-        if (software->m_available) {
-            long result;
-            if (Is3D())
-                result = manager->AcquireVoiceB(this, &voice);
-            else
-                result = manager->AcquireVoiceA(this, &voice);
-            if (result)
-                return result;
-            if (m_pCurrentBuffer || m_queueCapacity) {
-                result = voice->Rebind(this);
-                if (result) {
-                    manager->Release(voice);
-                    return result;
-                }
-            }
-            *ppVoice = voice;
-            return 0;
-        }
-        return software->m_id ? -9 : -11;
-    }
-};
-
+#define private public
+#define protected public
+#include "../src/compiled/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30.cpp"
+#undef private
+#undef protected
+template <class V> static V& At(void* object, int offset) { return *(V*)((char*)object + offset); }
+CCodaContext CODA;
+static int g_path, g_result, g_bind; static CSalVoice *g_voice, *g_released; static bool g_3D;
+CCodaObjectBase::~CCodaObjectBase() { }
+extern "C" void __cdecl CodaFree(void*) { }
+static int Allocate(int path, CSalVoice** voice) { g_path = path; *voice = g_voice; return g_result; }
+CSalContext::CSalContext() { }
+void CSalContext::Release() { }
+int CSalContext::AllocateHw3DVoice(const CCodaSource*, CSalVoice** voice) { return Allocate(1, voice); }
+int CSalContext::AllocateHw2DVoice(const CCodaSource*, CSalVoice** voice) { return Allocate(3, voice); }
+int CSalContext::AllocateSw3DVoice(const CCodaSource*, CSalVoice** voice) { return Allocate(4, voice); }
+int CSalContext::AllocateSw2DVoice(const CCodaSource*, CSalVoice** voice) { return Allocate(5, voice); }
+void CSalContext::ReleaseVoice(CSalVoice* voice) { g_released = voice; }
+struct Context : CSalContext { virtual int AllocateHw2DStreamVoice(const CCodaSource*, CSalVoice** voice) { return Allocate(2, voice); } };
+const _CBUFFERDESC& CSalBufferBase::GetDesc() const { return m_Desc; }
+struct Slots { virtual int Slot0() { return 0; } virtual int Slot1() { return g_3D; } virtual int Slot2() { return 0; } };           // slot 1: Is3D
+struct VoiceSlots { virtual int Slot0() { return 0; } virtual int Slot1() { return 0; } virtual int Slot2() { return 0; }
+                    virtual int SetBuffer(const CCodaSource*) { return g_bind; } };                                                  // slot 3
 int main()
 {
-    int ok = 1;
-    SVoiceCaps hw = { 1, 4, 0x3, 0x41 };
-    SVoiceCaps sw = { 0, 8, 0xff, 0xff };
-    CSoundBuffer buffer = { 0, { 1, 2 } };
-    CAudioObject object = { false, 0x1, 0, 0 };
-    CVoice* v = 0;
-    g_acquireResult = 0; g_voice.m_rebindResult = 0; g_voice.m_released = 0;
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == 0 && g_lastPath == 3 && v == &g_voice;
-    object.m_is3D = true;
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == 0 && g_lastPath == 1;
-    object.m_is3D = false;
-    buffer.m_state = 0xc;                                                // streamed + seekable, mode 1: stream voice
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == 0 && g_lastPath == 2;
-    object.m_caps = 0x4;                                                 // unsupported on hardware + streamed
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == -14 && v == 0;
-    buffer.m_state = 0;                                                  // not streamed: software
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == 0 && g_lastPath == 5;
-    object.m_caps = 0x1;
-    ok &= object.AttachConfiguredBackend(&buffer, 8, &hw, &sw, &v) == 0 && g_lastPath == 5;   // flag 8, not 0x10
-    ok &= object.AttachConfiguredBackend(&buffer, 0x18, &hw, &sw, &v) == 0 && g_lastPath == 3;
-    buffer.m_desc.m_mode = 2;                                            // format not on hardware
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == 0 && g_lastPath == 5;
-    buffer.m_desc.m_mode = 1;
-    hw.m_available = 0;                                                  // no hardware voices, not streamed
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == 0 && g_lastPath == 5;
-    buffer.m_state = 0x4;                                                // ... streamed: hardware error (id 1)
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == -9;
-    hw.m_id = 0;
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == -11;
-    buffer.m_state = 0; sw.m_available = 0;
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == -11;
-    sw.m_available = 8; g_acquireResult = -5;
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == -5 && v == 0;
-    g_acquireResult = 0; g_voice.m_rebindResult = -3; object.m_queueCapacity = 4;
-    ok &= object.AttachConfiguredBackend(&buffer, 0, &hw, &sw, &v) == -3 && v == 0 && g_voice.m_released;
-    printf(ok ? "00c43b30_TEST PASS\n" : "00c43b30_TEST FAIL\n");
-    return ok ? 0 : 1;
+    static double memory[80], sound[20]; static Slots slots; static VoiceSlots voiceSlots; Context context; double voiceMemory[4];
+    CCodaSource* source = (CCodaSource*)memory; const CSalBuffer* buffer = (const CSalBuffer*)sound;
+    At<void*>(memory, 0) = At<void*>(&slots, 0); At<void*>(voiceMemory, 0) = At<void*>(&voiceSlots, 0); g_voice = (CSalVoice*)voiceMemory;
+    At<CSalContext*>(&CODA, 4) = &context;
+    unsigned int& format = At<unsigned int>(sound, 0x10); unsigned int& status = At<unsigned int>(sound, 0x2c); unsigned int& caps = At<unsigned int>(memory, 0x0c);
+    _CVOICECAPS hw = { 1, 4, 3, 0x41, 0, 0 }, sw = { 0, 8, 0xff, 0xff, 0, 0 };
+    CSalVoice* voice = 0; caps = 1; format = 1;
+    int ok = source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 3 && voice == g_voice;
+    g_3D = true; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 1;
+    g_3D = false; status = 0xc;                                                 // remote and streaming, format 1: the stream voice
+    ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 2;
+    status = 4; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 3;
+    caps = 4; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -14 && voice == 0;                                           // remote needs hardware
+    status = 0; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 5;
+    g_3D = true; ok &= source->AllocateVoice(0, 0, hw, sw, &voice) == 0 && g_path == 4;
+    g_3D = false; caps = 1;
+    ok &= source->AllocateVoice(buffer, 8, hw, sw, &voice) == 0 && g_path == 5;
+    ok &= source->AllocateVoice(buffer, 0x18, hw, sw, &voice) == 0 && g_path == 3;
+    format = 2; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 5;                                          // format not in hardware
+    format = 1; hw.nFreeVoices = 0; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_path == 5;
+    status = 4; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -9;
+    hw.nVoices = 0; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -11;
+    status = 0; sw.nFreeVoices = 0; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -11;
+    sw.nVoices = 2; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -9;
+    sw.nFreeVoices = 8; g_result = -5; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -5 && voice == 0;
+    g_result = 0; g_bind = -3; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == 0 && g_released == 0;                       // no buffer set: not bound
+    At<const CSalBuffer*>(memory, 0x78) = buffer; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -3 && voice == 0 && g_released == g_voice;
+    g_released = 0; hw.nFreeVoices = 4; ok &= source->AllocateVoice(buffer, 0, hw, sw, &voice) == -3 && g_path == 3 && g_released == g_voice;
+    if (!ok) { printf("00c43b30_TEST FAIL\n"); return 1; }
+    printf("00c43b30_TEST PASS\n"); return 0;
 }

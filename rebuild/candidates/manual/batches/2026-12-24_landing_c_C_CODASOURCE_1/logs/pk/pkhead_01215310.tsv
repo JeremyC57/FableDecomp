@@ -1,0 +1,7 @@
+# leaf ?Open@CAudioObject@@UAE_NK@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	a,b,c	pickany	5	5	y	y	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetContext@CEAXManager@@QBEPAVCEAXListener@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L591
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Open@CAudioObject@@UAE_NK@Z

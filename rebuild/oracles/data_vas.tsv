@@ -3096,7 +3096,7 @@ va	section	kind	evidence
 0x012B5DE0	.rdata	bound	??_7CSalMixerLimiterSSE2@@6B@ (witness 00c3f9d0)
 0x012B5E10	.rdata	bound	_filterIndexTable (witness 00c3ff90)
 0x012B7B60	.rdata	bound	_kMinLevel (witness 00c6bdc0)
-0x012B7B88	.rdata	bound	??_7CAIStateGroup_Derived_00c44580@@6B@ (witness 00c44580)
+0x012B7B88	.rdata	bound	??_7CCoda2DSource@@6B@ (witness 00c44580)
 0x012B7BAC	.rdata	bound	??_7CVtable_012b7bac@@6B@ (witness 00c450d0)
 0x012B7BB4	.rdata	bound	??_7CAmbientVolumeVisitor@@6B@ (witness 00c44d80)
 0x012B7BBC	.rdata	bound	??_7CAmbientVoiceGainVisitor@@6B@ (witness 00c44da0)

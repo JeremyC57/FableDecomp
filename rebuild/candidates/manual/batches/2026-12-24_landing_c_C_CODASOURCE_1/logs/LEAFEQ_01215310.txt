@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L591 in HEAD, $L2155 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z -> ?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z
+LEAFEQ_EH map line used: ?Open@CAudioObject@@UAE_NK@Z -> ?Create@CCodaSource@@UAE_NI@Z
+LEAFEQ_EH map line used: __ehhandler$?Open@CAudioObject@@UAE_NK@Z -> __ehhandler$?Create@CCodaSource@@UAE_NI@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 373 bytes, 2 tied and 0 named sections, 57 bytes, 19 relocations, 3 map lines used)

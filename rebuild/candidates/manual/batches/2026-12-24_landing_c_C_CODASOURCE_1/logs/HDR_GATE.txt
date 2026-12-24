@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/c4/CUnprovenExclusiveAudioObject00C3D910_AttachBackend_00c418c0_test.cpp: new local class Source (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30_test.cpp: new local class Context (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30_test.cpp: new local class Slots (no shared header)
+NOTE	rebuild/tests/00/c4/CAudioObject_AttachConfiguredBackend_00c43b30_test.cpp: new local class VoiceSlots (no shared header)
+NOTE	rebuild/tests/00/c4/CUnprovenCurveAudioObject00C3D8B0_AttachBackend_00c448a0_test.cpp: new local class Source (no shared header)

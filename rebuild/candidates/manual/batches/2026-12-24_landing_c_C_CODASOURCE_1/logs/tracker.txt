@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	00c3d0d0	split_unknown	->	agree_descriptive	1	??1CCoda2DSource@@UAE@XZ
+MOVE	00c3d2d0	standin	->	agree_descriptive	1	?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z
+MOVE	00c3d2f0	standin	->	agree_descriptive	1	?SetHFReference@CCodaContext@@QAEXI@Z
+MOVE	00c418c0	standin	->	agree_descriptive	1	?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+MOVE	00c42dd0	split_unknown	->	agree_descriptive	1	?Create@CCodaSource@@UAE_NI@Z
+MOVE	00c44580	split_unknown	->	agree_descriptive	1	??0CCoda2DSource@@QAE@XZ
+MOVE	00c448a0	standin	->	agree_descriptive	1	?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+MOVE	00c449a0	standin	->	agree_descriptive	1	??_GCCoda2DSource@@UAEPAXI@Z
+MOVE	00c4d440	split_unknown	->	agree_descriptive	1	?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+MOVE	00c4d4b0	split_unknown	->	agree_descriptive	1	?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+MOVE	00c4d520	split_unknown	->	agree_descriptive	1	?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+MOVE	00c4d5f0	split_unknown	->	agree_descriptive	1	?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+MOVE	01215310	agree_unverified	->	agree_std	1	?Create@CCodaSource@@UAE_NI@Z
+MOVE	012b7b88	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

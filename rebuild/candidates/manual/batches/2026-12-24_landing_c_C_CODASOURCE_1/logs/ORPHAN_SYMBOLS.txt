@@ -1,0 +1,14 @@
+??0CAIStateGroup_Derived_00c44580@@QAE@XZ	00c44580
+??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88
+?AcquireVoiceA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520
+?AcquireVoiceB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d5f0
+?Allocate@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d520
+?ApplySlotA@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d440
+?ApplySlotB@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z	00c4d4b0
+?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z	00c43b30
+?CLandscapeBackgroundPatch_dtor_00c3d0d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c3d0d0
+?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0
+?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	00c3d2d0
+?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ	00c448d0
+?M@C_00c3c4a0@@QAEPAXXZ	00c3c4a0
+?Open@CAudioObject@@UAE_NK@Z	00c42dd0,01215310

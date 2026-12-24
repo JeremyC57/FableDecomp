@@ -1,143 +1,87 @@
-// CAudioObject::AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long flags, const SVoiceCaps* hardware, const SVoiceCaps* software, CVoice** ppVoice) -- libpk audio: get a voice for the object's buffer from the hardware capability record when the object and buffer formats are supported there (3D, streamed or 2D hardware voice), else from the software record; a voice that cannot rebind to the object is released; returns 0 with the voice, the voice manager's error, -14 (streamed buffer the hardware cannot take) or -9 / -11 (record with / without an id has no voices)
-// Leaf: ?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43B30, 503 bytes (+ int3 padding), thiscall, `ret 14h`, long status.
-// Identity (descriptive; libpk has no PDB/RTTI): the two callers are the derived objects' slot-8 voice creators (landed
-//   0x00C418C0 / 0x00C448A0, which name this helper AttachConfiguredBackend and pass the global audio flags 0x0139C9FC and
-//   the 2D or 3D hardware / software records of g_SalCaps 0x0139C988: {0x0139C9A0, 0x0139C9D0} and {0x0139C988, 0x0139C9B8}).
-//   The catalog "CShaderConstantRange_ValidateAndLoad" is propagated.
-// Callees: CSoundBuffer::GetDesc 0x00C3C4A0; the object's Is3D (slot 1); on the platform of CODA, 0x0143BB58 + 4: ApplySlotB 0x00C4D4B0
-//   (3D hardware), slot 2 (0x00C3E330 -> ApplySlotA 0x00C4D440, the streamed-format arm), ApplySlotA 0x00C4D440 (2D hardware),
-//   AcquireVoiceB 0x00C4D5F0 (3D software), AcquireVoiceA 0x00C4D520 (2D software), Release 0x00C4D070; the voice's Rebind
-//   (slot 3). Callee names are the landed descriptive spellings.
-// Layout: CAudioObject m_caps +0x0C, m_queue.m_capacity +0x5C, m_pCurrentBuffer +0x78 (the landed CAudioObject rows);
-//   CSoundBuffer m_state +0x2C (bit 2 streamed, bit 3 descriptive "seekable"); SVoiceCaps id / available / object caps /
-//   format caps.
+// CCodaSource::AllocateVoice(pBuffer, ffSystem, HWCaps, SWCaps, ppVoice) -- get a voice for the source from the SAL context: a hardware voice when the
+//   hardware record covers the source's caps and the buffer's format, else a software voice; a voice for a source with a buffer is bound at once
+// Leaf: ?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C43B30, 505 bytes, thiscall `ret 14h`. Returns 0 or the error (-14 buffer type, -9 no free voice, -11 no voice).
+// Name: GameCODA SDK 2.10, CODAApi.lib CodaSource.obj ?AllocateVoice@CCodaSource@@IAEPAVCSalVoice@@PBVCSalBuffer@@IABU_CVOICECAPS@@1@Z (one source,
+//   descriptive_names line). The SDK's function returns the voice and sets the error itself; the native fork returns the error and has one parameter
+//   more, as its callers show (slot 8 of both sources, 0x00C448A0 and 0x00C418C0), so the end of the mangled name is ours.
+// Callees: CSalBufferBase::GetDesc 0x00C3C4A0, CCodaSource::Is3D (slot 1), CSalContext::AllocateHw3DVoice 0x00C4D4B0, AllocateHw2DStreamVoice (slot 2,
+//   0x00C3E330), AllocateHw2DVoice 0x00C4D440, AllocateSw3DVoice 0x00C4D5F0, AllocateSw2DVoice 0x00C4D520, ReleaseVoice 0x00C4D070; CSalVoice::SetBuffer
+//   (slot 3).
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-#include "engine/CCodaContext.h"   // CODA 0x0143BB58
-struct SBufferDesc {
-    unsigned long m_mode;                   // +0x00
-    unsigned long m_channels;               // +0x04
-};
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALCONTEXT_VTABLE
+#define FABLE_RETAIL_CSALCONTEXT_ALLOCATE
+#define FABLE_RETAIL_CSALCONTEXT_VOICES
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#define FABLE_RETAIL_CSALBUFFERBASE_ISREMOTE
+#define FABLE_RETAIL_CSALBUFFERBASE_ISUSED
+#define FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
+#include "engine/CCodaSource.h"
+#include "engine/CCodaContext.h"
+#include "engine/CSalBuffer.h"
+#include "engine/CSalPlatform.h"
+#include "engine/CSalVoice.h"
+#include "engine/CodaCaps.h"
 
-struct CSoundBuffer {
-    virtual void v00();
-    unsigned char m_pad04[0x2c - 4];
-    unsigned long m_state;                  // +0x2c (bit 2: streamed)
-    bool IsStreamed() const { return (m_state >> 2) & 1; }
-    bool IsSeekable() const { return (m_state >> 3) & 1; }
-    const SBufferDesc* GetDesc() const;     // 0x00C3C4A0
-};
-
-struct SVoiceCaps {
-    unsigned long m_id;                     // +0x00
-    unsigned long m_available;              // +0x04
-    unsigned long m_objectCaps;             // +0x08
-    unsigned long m_formatCaps;             // +0x0c
-    unsigned long m_words[2];               // +0x10
-};
-
-class CAudioObject;
-
-class CVoice {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual long Rebind(CAudioObject* owner);   // slot 3
-};
-
-class CVoiceManager {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual long AcquireStreamVoice(CAudioObject* object, CVoice** ppVoice);   // slot 2 (0x00C3E330)
-    long ApplySlotA(CAudioObject* object, CVoice** ppVoice);      // 0x00C4D440 (2D hardware)
-    long ApplySlotB(CAudioObject* object, CVoice** ppVoice);      // 0x00C4D4B0 (3D hardware)
-    long AcquireVoiceA(CAudioObject* object, CVoice** ppVoice);   // 0x00C4D520 (2D software)
-    long AcquireVoiceB(CAudioObject* object, CVoice** ppVoice);   // 0x00C4D5F0 (3D software)
-    void Release(CVoice* voice);                                  // 0x00C4D070
-};
-
-class CircularQueue {
-public:
-    CSoundBuffer**    m_items;              // +0x00
-    unsigned __int64* m_times;              // +0x04
-    unsigned long     m_capacity;           // +0x08
-    unsigned long     m_head;               // +0x0c
-    unsigned long     m_tail;               // +0x10
-    CSoundBuffer*     m_lastItem;           // +0x14
-    unsigned long     m_stats[3];           // +0x18
-};
-
-class CAudioObject {
-public:
-    virtual ~CAudioObject();                // slot 0 (0x00C3CFC0)
-    virtual bool Is3D() const;              // slot 1
-    unsigned long m_node[2];                // +0x04
-    unsigned long m_caps;                   // +0x0c
-    unsigned char m_pad10[0x50 - 0x10];
-    CVoice*       m_pVoice;                 // +0x50
-    CircularQueue m_queue;                  // +0x54
-    CSoundBuffer* m_pCurrentBuffer;         // +0x78
-    long AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long flags, const SVoiceCaps* hardware,
-                                 const SVoiceCaps* software, CVoice** ppVoice);
-};
-
-long CAudioObject::AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long flags, const SVoiceCaps* hardware,
-                                           const SVoiceCaps* software, CVoice** ppVoice)
+int CCodaSource::AllocateVoice(const CSalBuffer* pBuffer, unsigned int ffSystem, const _CVOICECAPS& HWCaps, const _CVOICECAPS& SWCaps, CSalVoice** ppVoice)
 {
     *ppVoice = 0;
-    unsigned long unsupported = m_caps & ~hardware->m_objectCaps;
-    bool streamed = buffer && buffer->IsStreamed();
-    if (streamed && unsupported)
+    unsigned int ffMissing = m_ffCaps & ~HWCaps.ffCaps;
+    bool remote = pBuffer && pBuffer->IsRemote();
+    if (remote && ffMissing)
         return -14;
-    bool useSoftware = unsupported != 0
-        || (buffer && (((flags & 8) && !buffer->IsStreamed() && !(flags & 0x10))
-                       || (buffer->GetDesc()->m_mode & ~hardware->m_formatCaps)));
-    CVoiceManager* manager = (CVoiceManager*)&CODA.GetSal();
-    CVoice* voice;
-    if (!useSoftware) {
-        if (hardware->m_available) {
-            long result;
+    bool software = ffMissing != 0
+        || (pBuffer && (((ffSystem & 8) && !pBuffer->IsRemote() && !(ffSystem & 0x10))
+                        || (pBuffer->GetDesc().ffFormat & ~HWCaps.ffFormats)));
+    CSalPlatform& sal = CODA.GetSal();
+    CSalVoice* pVoice;
+    if (!software) {
+        if (HWCaps.nFreeVoices) {
+            int error;
             if (Is3D())
-                result = manager->ApplySlotB(this, &voice);
-            else if (buffer->IsStreamed() && buffer->IsSeekable()
-                     && (buffer->GetDesc()->m_mode == 1 || buffer->GetDesc()->m_mode == 0x40))
-                result = manager->AcquireStreamVoice(this, &voice);
+                error = sal.AllocateHw3DVoice(this, &pVoice);
+            else if (pBuffer->IsRemote() && pBuffer->IsStreaming()
+                     && (pBuffer->GetDesc().ffFormat == 1 || pBuffer->GetDesc().ffFormat == 0x40))
+                error = sal.AllocateHw2DStreamVoice(this, &pVoice);
             else
-                result = manager->ApplySlotA(this, &voice);
-            if (result)
-                return result;
-            if (m_pCurrentBuffer || m_queue.m_capacity) {
-                result = voice->Rebind(this);
-                if (result) {
-                    manager->Release(voice);
-                    return result;
+                error = sal.AllocateHw2DVoice(this, &pVoice);
+            if (error)
+                return error;
+            if (m_pBuffer || m_Queue.IsCreated()) {
+                error = pVoice->SetBuffer(this);
+                if (error) {
+                    sal.ReleaseVoice(pVoice);
+                    return error;
                 }
             }
-            *ppVoice = voice;
+            *ppVoice = pVoice;
             return 0;
         }
-        if (streamed)
-            return hardware->m_id ? -9 : -11;
+        if (remote)
+            return HWCaps.nVoices ? -9 : -11;
     }
-    if (software->m_available) {
-        long result;
+    if (SWCaps.nFreeVoices) {
+        int error;
         if (Is3D())
-            result = manager->AcquireVoiceB(this, &voice);
+            error = sal.AllocateSw3DVoice(this, &pVoice);
         else
-            result = manager->AcquireVoiceA(this, &voice);
-        if (result)
-            return result;
-        if (m_pCurrentBuffer || m_queue.m_capacity) {
-            result = voice->Rebind(this);
-            if (result) {
-                manager->Release(voice);
-                return result;
+            error = sal.AllocateSw2DVoice(this, &pVoice);
+        if (error)
+            return error;
+        if (m_pBuffer || m_Queue.IsCreated()) {
+            error = pVoice->SetBuffer(this);
+            if (error) {
+                sal.ReleaseVoice(pVoice);
+                return error;
             }
         }
-        *ppVoice = voice;
+        *ppVoice = pVoice;
         return 0;
     }
-    return software->m_id ? -9 : -11;
+    return SWCaps.nVoices ? -9 : -11;
 }

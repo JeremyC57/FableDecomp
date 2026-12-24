@@ -1,0 +1,11 @@
+??0CCoda2DSource@@QAE@XZ
+??_GCCoda2DSource@@UAEPAXI@Z
+?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z
+?Create@CCoda2DSource@@UAE_NI@Z
+?Create@CCodaSource@@UAE_NI@Z
+?CreateParams@CCoda2DSource@@AAE_NXZ
+?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z
+?SetHFReference@CCodaContext@@QAEXI@Z

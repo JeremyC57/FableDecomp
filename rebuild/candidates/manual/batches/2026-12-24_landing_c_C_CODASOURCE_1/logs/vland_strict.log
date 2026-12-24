@@ -1,0 +1,36 @@
+addr       parity           behav  name
+00c3c4a0   MATCH            PASS   GetDesc
+00c3f510   RELOCATION_MATCH PASS   GetPlayCursor
+00c44580   RELOCATION_MATCH PASS   CCoda2DSource
+00c449c0   WARN RELOC_NAME: ?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z -> 00c4d520 labelled 'CAudioPlatform::AcquireVoiceA'
+00c449c0   RELOCATION_MATCH PASS   Create
+
+WINS: 4
+  00c3c4a0 MATCH CSalBufferBase::?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+  00c3f510 RELOCATION_MATCH CSalSwBaseVoice::?GetPlayCursor@CSalSwBaseVoice@@UBEIXZ
+  00c44580 RELOCATION_MATCH CCoda2DSource::??0CCoda2DSource@@QAE@XZ
+  00c449c0 RELOCATION_MATCH CCoda2DSource::?Create@CCoda2DSource@@UAE_NI@Z
+addr       parity           behav  name
+00c3d2d0   MATCH            PASS   GetPlayCallback
+00c418c0   RELOCATION_MATCH PASS   AllocateVoice
+00c448a0   RELOCATION_MATCH PASS   AllocateVoice
+01215310   RELOCATION_MATCH PASS   Unwind@01215310
+
+WINS: 4
+  00c3d2d0 MATCH CCodaContext::?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z
+  00c418c0 RELOCATION_MATCH CCoda3DSource::?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+  00c448a0 RELOCATION_MATCH CCoda2DSource::?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+  01215310 RELOCATION_MATCH _global::?Create@CCodaSource@@UAE_NI@Z
+addr       parity           behav  name
+00c3d2f0   MATCH            PASS   SetHFReference
+00c43b30   WARN RELOC_NAME: ?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z -> 00c4d4b0 labelled 'CRenderLayerWin32::ApplySlotB'
+00c43b30   WARN RELOC_NAME: ?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z -> 00c4d440 labelled 'CRenderLayerWin32::ApplySlotA'
+00c43b30   WARN RELOC_NAME: ?AllocateSw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z -> 00c4d5f0 labelled 'CAudioPlatform::AcquireVoiceB'
+00c43b30   WARN RELOC_NAME: ?AllocateSw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z -> 00c4d520 labelled 'CAudioPlatform::AcquireVoiceA'
+00c43b30   RELOCATION_MATCH PASS   AllocateVoice
+00c448d0   RELOCATION_MATCH PASS   CreateParams
+
+WINS: 3
+  00c3d2f0 MATCH CCodaContext::?SetHFReference@CCodaContext@@QAEXI@Z
+  00c43b30 RELOCATION_MATCH CCodaSource::?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z
+  00c448d0 RELOCATION_MATCH CCoda2DSource::?CreateParams@CCoda2DSource@@AAE_NXZ

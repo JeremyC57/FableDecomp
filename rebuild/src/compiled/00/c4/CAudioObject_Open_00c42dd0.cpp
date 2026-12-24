@@ -1,134 +1,61 @@
-// CAudioObject::Open(unsigned long caps) -- slot 3 of the libpk audio object: keep the requested caps, clear the buffer / callback / voice members and the parameter block (gain and pitch 1.0, volume 0), copy the audio system's default state callback, mark the object open (0x100000); with EAX caps (0x2000) also flag it (0x120000), make sure the EAX manager exists, allocate the 0x228-byte EAX property block and a software CEAXBuffer on the manager's context, clear the block and link it to the source and this object; false when any step fails
-// Leaf: ?Open@CAudioObject@@UAE_NK@Z
+// CCodaSource::Create(unsigned int ffCaps) -- reset the source: keep the caps, clear buffer, callbacks, voice and parameters (gain and pitch 1.0)
+//   and take the context's play callback; a source with EAX caps (0x2000) also gets its EAX record and its EAX buffer. False when one of these fails
+// Leaf: ?Create@CCodaSource@@UAE_NI@Z
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C42DD0, 373 bytes, __fastcall `ret 4`, EH frame (handler 0x0121531B: state 0 = the
-//   `new CEAXBuffer` block while its constructor runs; the unwind deletes it through 0x00C33100, a `jmp` to the
-//   CCodaObjectBase operator delete 0x00C3C370).
-// Identity (descriptive; libpk audio, no PDB / RTTI): the landed binding `?Open@CAudioObject@@UAE_NK@Z` (direct caller
-//   C2DAudioObject::Open 0x00C449C0, "the base Open is 0x00C42DD0 (it stores the caps at +0x0C)"); slot 3 of the
-//   CAudioObject vtable 0x012B5A88 (reference 0x012B5A94); members as the landed CAudioObject rows (m_caps +0xC, m_flags
-//   +0x10, m_gain +0x18, m_volume +0x1C, m_pVoice +0x50, m_pCurrentBuffer +0x78, m_pfnQueueCallback +0xD4,
-//   m_stateCallback +0xDC / data +0xE0, m_status +0xF0). The catalog label CTCHeroStats_InitializeShadowRenderer is
-//   propagated and wrong.
-// Callees (landed spellings): the static context CODA 0x0143BB58 (`class CCodaContext`)
-//   running GetPair80 0x00C3D2D0 (`CVtable_012B5870::GetPair80`, the default state callback pair) and 0x00C3DF10
-//   (`CCodaContext::CreateEAX`, which builds the 0xF0-byte EAX manager into the context's m_EAX,
-//   0x0143BB58 + 0x18, and returns it) -- both landed under placeholder class names, hence the casts;
-//   CCodaObjectBase::operator new 0x00C3C360 (the 0x228-byte property block and the 0x3C0-byte CEAXBuffer); the CEAXBuffer
-//   constructor 0x00C61610 (vtable 0x012B9344: context +0x14, a +0x370, b +0x378, c +0x10, result out-pointer).
-// Shape: the parameter block (+0x14, ten dwords) is cleared with the memset intrinsic (pointer in eax, stores through
-//   edx) followed by its first-word store through the same register, as in C2DAudioObject::Open; the CEAXBuffer result
-//   out-parameter is the `push ecx` frame word; the `new` result is homed in the dead caps argument slot. The caps are
-//   re-read into a local right after the clear (retail loads m_caps before the gain / volume / flag stores, with 1.0f in
-//   ecx; testing m_caps in the `if` puts 1.0f in eax and the load after the stores); the manager's context goes through
-//   an inline accessor (retail loads the global and the member before pushing the result pointer). Grades: 3.
-extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C42DD0, 373 bytes, thiscall `ret 4`, EH frame (handler 0x0121531B; state 0 is the `new CEAXBuffer` block, whose
+//   unwind frees the memory through 0x00C33100). Slot 3 of the CCodaSource vftable 0x012B5A88.
+// Name: GameCODA SDK 2.10, CODAApi.lib CodaSource.obj (one source, descriptive_names line). The SDK body is 311 bytes and makes the same calls in the same
+//   order; the native fork checks the EAX context first, allocates the buffer from the CODA heap and has the EH frame.
+// Callees: CCodaContext::GetPlayCallback 0x00C3D2D0, CCodaContext::CreateEAX 0x00C3DF10, CodaMalloc 0x00C3C360, CEAXBuffer::CEAXBuffer 0x00C61610.
+// Shape: the clear is the memset intrinsic, then the store of the first word through the same register; the caps are read back into a local after it
+//   (testing m_ffCaps in the `if` puts 1.0f into eax and the load after the stores).
+#include <string.h>
 #pragma intrinsic(memset)
-
-#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
-#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_CCODACONTEXT_ENVIRONMENTS
-#include "engine/CCodaContext.h"
-class CEAXListener;
-enum EAXVERSION { EAXVERSION_Force32 = 0x7fffffff };
-struct _CHANGES;
-class CEAXBuffer : public CCodaObjectBase {               // vtable 0x012B9344, 0x3C0 bytes
-public:
-    CEAXBuffer(CEAXListener*, long, long, EAXVERSION, _CHANGES**);   // 0x00C61610
-    virtual ~CEAXBuffer();                          // 0x00C60B90
-    unsigned char _body[0x3bc];
-};
-class CEAXManager {                                 // 0xF0 bytes, built by 0x00C3DF10 into CODA.m_EAX
-public:
-    unsigned char _pad[0xe4];
-    CEAXListener* m_pContext;                        // +0xe4
-    CEAXListener* GetContext() const { return m_pContext; }
-};
-extern CCodaContext CODA;                           // 0x0143BB58, the static context (constructor 0x00C3D7D0, vtable 0x012B5870)
-struct CVtable_012B5870 {
-    void GetPair80(long* first, long* second) const;   // 0x00C3D2D0
-};
+#define FABLE_RETAIL_CCODACONTEXT_PLAYCALLBACK
+#define FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY
+#define FABLE_RETAIL_CCODAEAX_GETEAXLISTENER
+#define FABLE_RETAIL_CEAXBUFFER_CTOR_PASS23
+#include "engine/CCodaSource.h"
+#include "engine/CSalPlatform.h"
+#include "engine/CCodaEAX.h"
+#include "engine/CEAXBuffer.h"
+#include "engine/CodaMemory.h"
 
-struct SEaxSourceProps {                            // 0x228 bytes, zeroed after allocation
-    unsigned char _pad[0x1f0];
-    CEAXBuffer*   m_pSource;                        // +0x1f0
-    unsigned char _pad1f4[0x21c - 0x1f4];
-    void*         m_pOwner;                         // +0x21c the audio object
-    unsigned char _pad220[8];
-};
-struct SAudioParams {                               // +0x14 of the audio object, ten dwords
-    long  m_14;                                     // +0x00
-    float m_gain;                                   // +0x04 (+0x18) linear gain
-    long  m_volume;                                 // +0x08 (+0x1c) hundredths of a decibel
-    float m_pitch;                                  // +0x0c (+0x20)
-    void* m_records[6];                             // +0x10 (+0x24..+0x38) current parameter records (0 = none)
-};
-
-class CVoice;
-class CSoundBuffer;
-class CAudioObject;
-typedef void (__stdcall *TStateCallback)(CAudioObject* object, unsigned long flags, void* data);
-class CAudioObject {
-public:
-    virtual ~CAudioObject();                        // slot 0
-    virtual bool Is3D() const;                      // slot 1
-    virtual bool IsOpen() const;                    // slot 2
-    virtual bool Open(unsigned long caps);          // slot 3
-    unsigned long  m_node[2];                       // +0x04
-    unsigned long  m_caps;                          // +0x0c
-    unsigned long  m_flags;                         // +0x10 state bits, 0x100000 open, 0x20000 EAX
-    SAudioParams   m_params;                        // +0x14
-    unsigned char  m_pad3c[0x50 - 0x3c];
-    CVoice*        m_pVoice;                        // +0x50
-    unsigned char  m_pad54[0x78 - 0x54];
-    CSoundBuffer*  m_pCurrentBuffer;                // +0x78
-    unsigned char  m_pad7c[0xd4 - 0x7c];
-    void*          m_pfnQueueCallback;              // +0xd4
-    void*          m_queueCallbackData;             // +0xd8
-    TStateCallback m_stateCallback;                 // +0xdc
-    void*          m_stateCallbackData;             // +0xe0
-    long           m_e4;                            // +0xe4
-    long           m_e8;                            // +0xe8
-    long           m_ec;                            // +0xec
-    long           m_status;                        // +0xf0
-    SEaxSourceProps* m_pEaxProps;                   // +0xf4
-    CEAXBuffer*    m_pEaxSource;                    // +0xf8
-};
-
-bool CAudioObject::Open(unsigned long caps)
+bool CCodaSource::Create(unsigned int ffCaps)
 {
-    m_caps = caps;
-    m_pCurrentBuffer = 0;
+    m_ffCaps = ffCaps;
+    m_pBuffer = 0;
     m_pfnQueueCallback = 0;
-    m_queueCallbackData = 0;
-    ((const CVtable_012B5870*)&CODA)->GetPair80((long*)&m_stateCallback, (long*)&m_stateCallbackData);
-    m_e4 = 0;
-    m_ec = 0;
+    m_QueueData = 0;
+    CODA.GetPlayCallback(&m_pfnPlayCallback, &m_PlayCallbackData);
+    m_pfnBufferCallback = 0;
+    m_pfnPreMixCallback = 0;
     m_pVoice = 0;
-    memset(&m_params, 0, sizeof(m_params));
-    m_params.m_14 = 0;
-    unsigned long requested = m_caps;
-    m_params.m_volume = 0;
-    m_params.m_gain = 1.0f;
-    m_params.m_pitch = 1.0f;
-    m_flags = 0x100000;
-    m_status = 0;
-    if (requested & 0x2000) {
-        m_flags = 0x120000;
+    memset(&m_Params, 0, sizeof(m_Params));
+    m_Params.ffUpdate = 0;
+    unsigned int ffSourceCaps = m_ffCaps;
+    m_Params.iLevel = 0;
+    m_Params.fGain = 1.0f;
+    m_Params.fPitch = 1.0f;
+    m_ffStatus = 0x100000;
+    m_cbPlayCursor = 0;
+    if (ffSourceCaps & 0x2000) {
+        m_ffStatus = 0x120000;
         if (CODA.GetEAX() == 0 && CODA.CreateEAX() == 0)
             return false;
-        m_pEaxProps = (SEaxSourceProps*)CodaMalloc(sizeof(SEaxSourceProps));
-        if (m_pEaxProps == 0)
+        m_pEAXSource = (EAXSOURCE_tag*)CodaMalloc(sizeof(EAXSOURCE_tag));
+        if (m_pEAXSource == 0)
             return false;
-        long result;
-        m_pEaxSource = new CEAXBuffer(((CEAXManager*)CODA.GetEAX())->GetContext(), (long)0, (long)0, (EAXVERSION)1, (_CHANGES**)(&result));
-        if (m_pEaxSource == 0)
+        _CHANGES* pChanges;
+        m_pEAXBuffer = new CEAXBuffer(CODA.GetEAX()->GetEAXListener(), 0, 0, (EAXVERSION)1, &pChanges);
+        if (m_pEAXBuffer == 0)
             return false;
-        memset(m_pEaxProps, 0, sizeof(SEaxSourceProps));
-        m_pEaxProps->m_pSource = m_pEaxSource;
-        m_pEaxProps->m_pOwner = this;
+        memset(m_pEAXSource, 0, sizeof(EAXSOURCE_tag));
+        m_pEAXSource->lpEAXBuffer = m_pEAXBuffer;
+        m_pEAXSource->CODA_hSource = this;
     }
     return true;
 }

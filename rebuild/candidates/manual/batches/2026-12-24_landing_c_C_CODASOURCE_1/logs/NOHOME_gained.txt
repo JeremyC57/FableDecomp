@@ -1,0 +1,10 @@
+00c42dd0	?GetEAXListener@CCodaEAX@@QAEPAVCEAXListener@@XZ	listed: unbooked, unreached
+00c43b30	?GetSize@CCodaBufferQueue@@QBEIXZ	listed: unbooked, unreached
+00c43b30	?IsCreated@CCodaBufferQueue@@QBE_NXZ	listed: unbooked, unreached
+00c43b30	?IsRemote@CSalBufferBase@@QBE_NXZ	listed: unbooked, unreached
+00c43b30	?IsStreaming@CSalBufferBase@@QBE_NXZ	listed: unbooked, unreached
+00c449a0	??0CCoda2DSource@@QAE@ABV0@@Z	listed: unbooked, unreached
+00c449a0	??0CCodaObject@@QAE@ABV0@@Z	listed: unbooked, unreached
+00c449a0	??0CCodaObjectBase@@QAE@ABV0@@Z	listed: unbooked, unreached
+00c449a0	??0CCodaSource@@QAE@ABV0@@Z	listed: unbooked, unreached
+01215310	?GetEAXListener@CCodaEAX@@QAEPAVCEAXListener@@XZ	listed: unbooked, unreached

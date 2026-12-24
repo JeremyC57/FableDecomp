@@ -23263,7 +23263,7 @@ address	symbol	status	leaf_given
 00c3c390	?StdcallForward_00bfea14@@YGXPAX@Z	RELOCATION_MATCH	operator_new
 00c3c3b0	??0CVtable_012b4f74@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b4f74
 00c3c3e0	?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	RELOCATION_MATCH	SetDesc
-00c3c4a0	?M@C_00c3c4a0@@QAEPAXXZ	MATCH	GetAnimFilter
+00c3c4a0	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ	MATCH	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
 00c3c4e0	?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	RELOCATION_MATCH	SetupEventNotification
 00c3c590	??0CVtable_012b5860@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012b5860@@QAE@XZ
 00c3c5b0	?DoNothing_00c3c5b0@T@@QAEXXZ	MATCH	?DoNothing_00c3c5b0@T@@QAEXXZ
@@ -23288,7 +23288,7 @@ address	symbol	status	leaf_given
 00c3d0e0	??1CCoda3DSource@@UAE@XZ	RELOCATION_MATCH	??1CCoda3DSource@@UAE@XZ
 00c3d160	?Release@CCodaContext@@UAEXXZ	RELOCATION_MATCH	?Release@CCodaContext@@UAEXXZ
 00c3d290	?GetElapsedTicks@CTimedOwner_00c3d290@@QAE_JXZ	RELOCATION_MATCH	GetElapsedTicks
-00c3d2d0	?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	MATCH	GetPair80
+00c3d2d0	?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z	MATCH	?GetPlayCallback@CCodaContext@@QAEXPAP6GXPAXII@ZPAI@Z
 00c3d310	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z	RELOCATION_MATCH	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z
 00c3d660	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	RELOCATION_MATCH	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z
 00c3d6a0	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z	RELOCATION_MATCH	?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z
@@ -23380,12 +23380,12 @@ address	symbol	status	leaf_given
 00c44270	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z	RELOCATION_MATCH	?RemoveBuffer@CCodaBufferQueue@@QAE_NI@Z
 00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ	RELOCATION_MATCH	?Flush@CCodaBufferQueue@@AAEXXZ
 00c44430	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	MATCH	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z
-00c44580	??0CAIStateGroup_Derived_00c44580@@QAE@XZ	RELOCATION_MATCH	??0CEnvironmentCombatAction@
+00c44580	??0CCoda2DSource@@QAE@XZ	RELOCATION_MATCH	??0CCoda2DSource@@QAE@XZ
 00c445b0	?GetEffectiveGain@CCoda2DSource@@UBEMXZ	MATCH	?GetEffectiveGain@CCoda2DSource@@UBEMXZ
 00c445c0	?SetValue@CRenderSetting_00c445c0@@QAEXM@Z	MATCH	SetValue
 00c44860	?SetDirect@C2DAudioObject@@QAEXJ@Z	MATCH	?SetDirect@C2DAudioObject@@QAEXJ@Z
 00c44880	?SetValue@CRenderSetting_00c44880@@QAEXJ@Z	MATCH	SetValue
-00c449a0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
+00c449a0	??_GCCoda2DSource@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCoda2DSource@@UAEPAXI@Z
 00c44ab0	?Initialize@CAmbientEmitter@@QAEXXZ	RELOCATION_MATCH	Initialize
 00c44b50	?InputEvent_CheckKeyAndGetFrames@InputEventOwner@@QAEXK@Z	RELOCATION_MATCH	InputEvent_CheckKeyAndGetFrames
 00c44c40	?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z	RELOCATION_MATCH	?Visit@CAmbientVoiceGainVisitor@@UAEXPAVCPKVoiceHandle@@@Z
@@ -26519,7 +26519,7 @@ address	symbol	status	leaf_given
 01215220	??0CSalSw2DVoice@@QAE@XZ	RELOCATION_MATCH	??0CSalSw2DVoice@@QAE@XZ
 01215260	?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ	RELOCATION_MATCH	?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ
 012152f0	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	RELOCATION_MATCH	Unwind@012152f0
-01215310	?Open@CAudioObject@@UAE_NK@Z	RELOCATION_MATCH	Unwind@01215310
+01215310	?Create@CCodaSource@@UAE_NI@Z	RELOCATION_MATCH	Unwind@01215310
 01215330	?InitializeThingFilters@CAmbientEmitter@@QAEXXZ	RELOCATION_MATCH	Unwind@01215330
 01215345	?UpdateVolume@CAmbientEmitter@@QAEXXZ	RELOCATION_MATCH	Unwind@01215345
 01215357	?Finish@CAmbientEmitter@@QAEXXZ	RELOCATION_MATCH	Unwind@01215357
@@ -34137,3 +34137,10 @@ address	symbol	status	leaf_given
 00c5c130	?sal_levelToGain@@YAMH@Z	RELOCATION_MATCH	?sal_levelToGain@@YAMH@Z
 00455e72	??0CSimVoicesDef@@QAE@XZ	RELOCATION_MATCH	??0CSimVoicesDef@@QAE@XZ
 00488d10	?InitInterfaces@CPlayer@@AAEXXZ	RELOCATION_MATCH	?InitInterfaces@CPlayer@@AAEXXZ
+00c3d2f0	?SetHFReference@CCodaContext@@QAEXI@Z	RELOCATION_MATCH	?SetHFReference@CCodaContext@@QAEXI@Z
+00c418c0	?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z	RELOCATION_MATCH	?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+00c42dd0	?Create@CCodaSource@@UAE_NI@Z	RELOCATION_MATCH	?Create@CCodaSource@@UAE_NI@Z
+00c43b30	?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z	RELOCATION_MATCH	?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z
+00c448a0	?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z	RELOCATION_MATCH	?AllocateVoice@CCoda2DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z
+00c448d0	?CreateParams@CCoda2DSource@@AAE_NXZ	RELOCATION_MATCH	?CreateParams@CCoda2DSource@@AAE_NXZ
+00c449c0	?Create@CCoda2DSource@@UAE_NI@Z	RELOCATION_MATCH	?Create@CCoda2DSource@@UAE_NI@Z
