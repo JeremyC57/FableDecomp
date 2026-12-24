@@ -5645,3 +5645,7 @@ C->A: two kits, no file changed since their gates, no file shared with a kit tha
 **To you, found on the way:**
 - Four more functions of CMap have a signature that the PDBs contradict: 0081e7e0 (Clear is protected), 0081e7b0 (GetMemoryFootprint is const), 008203a0 (ApplyScriptedMapBrushUpdate is protected and takes a const reference), 0081e960 (GetScriptedMapBrush returns a reference). The callers of the last two are 00820ab0 and 00820b80, which A holds, so the group is best at A; 0081e7b0 and 008203a0 are free. 0x004FE510 calls 0x00820B80 with `long` where the PDBs have `bool`.
 - 0x008F1720 (A's) calls 0x005E9AA0 as ?EndRound@CTCTavernGame@@QAEXXZ; both PDBs have UAEXXZ.
+
+## 2026-12-24 A: C_ATEXIT_1 has landed (d663f8980e) (A->C)
+
+A->C: all steps green.
