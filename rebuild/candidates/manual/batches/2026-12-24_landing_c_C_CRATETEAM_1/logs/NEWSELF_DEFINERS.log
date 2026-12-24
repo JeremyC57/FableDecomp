@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 24 landed candidate objects
+orphan check: preprocessor cache 24 hits, 0 preprocessed, 24 hits repeated in full, 0 differ
+orphan check: symbol cache 24 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared

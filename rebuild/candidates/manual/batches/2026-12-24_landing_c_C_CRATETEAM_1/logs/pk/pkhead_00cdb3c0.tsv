@@ -1,0 +1,5 @@
+# leaf ??1CCrateTeamManager@@QAE@XZ  source_a=yes  
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z

@@ -51,7 +51,9 @@ public:
     class CCrateTeamManager {
     public:
         CCrateTeamManager();
+#ifndef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CRATETEAMMANAGER_INLINE   // compiler-made in Ego_r and FableWin, so the opt-in declares none
         ~CCrateTeamManager();
+#endif
         long StateCounter[6];                                            // +0x00
         long MemberCount;                                                // +0x18
         CTimer TeamReinforcementsTimer;                                  // +0x1c
@@ -66,6 +68,10 @@ public:
     // ??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public, user-declared).
     // Declaration only, no layout change.
     CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00DCC040
+#endif
+#ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_DTOR_DECL
+    // Opt-in (C_CRATETEAM_1, row 0x00DCC040; off by default): the destructor 0x00DD1F40, declared only: retail's deleting destructor 0x00DD1F20 calls it out of line.
+    virtual ~CQ_OrchardFarmRaidScript();
 #endif
     virtual void RegisterMain();
     virtual void Main();                                                 // 0x00DCC770
@@ -173,6 +179,20 @@ private:
 };
 }
 FABLE_STATIC_ASSERT_AT(153, sizeof(NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember) == 0x3c);
+#endif
+
+#ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CRATETEAMMANAGER_INLINE
+// Opt-in (C_CRATETEAM_1; off by default): the crate team manager's constructor (0x00CDB360, 94 bytes) inline, as in retail: 0x00DCC0C0 to 0x00DCC115 in 0x00DCC040 is the
+// whole constructor, expanded in a loop over the two managers, and nothing in Fable.exe calls 0x00CDB360. The class then has no destructor line: the compiler makes 0x00CDB3C0
+// (141 bytes), as in Ego_r and FableWin. The unit defines the inline members of CTimer and CScriptThing that these two expand.
+namespace NScript {
+inline CQ_OrchardFarmRaidScript::CCrateTeamManager::CCrateTeamManager() : TeamReinforcementsTimer(), CrateDropPos(), TeamCrateCarrier()
+{
+    for (long i = 0; i < 6; ++i)
+        StateCounter[i] = 0;
+    MemberCount = 0;
+}
+}
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

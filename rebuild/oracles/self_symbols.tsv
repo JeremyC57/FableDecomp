@@ -24624,8 +24624,8 @@ address	symbol	status	leaf_given
 00cd4700	?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z	MATCH	?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z
 00cd4710	?Init@CDanyalTestScriptsData@NScript@@UAEXXZ	MATCH	?Init@CDanyalTestScriptsData@NScript@@UAEXXZ
 00cd4ea0	??$__uninitialized_fill_n@PAVCElement@CDataMarkerOutput@@IV12@@std@@YIPAVCElement@CDataMarkerOutput@@PAV12@IABV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCElement@CDataMarkerOutput@@IV12@@std@@YIPAVCElement@CDataMarkerOutput@@PAV12@IABV12@ABU__false_type@0@@Z
-00cdb360	??0CCrateTeamManager@@QAE@XZ	RELOCATION_MATCH	??0CCrateTeamManager@
-00cdb3c0	??1CCrateTeamManager@@QAE@XZ	RELOCATION_MATCH	??1CCrateTeamManager
+00cdb360	??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ	RELOCATION_MATCH	??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+00cdb3c0	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ	RELOCATION_MATCH	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
 00cdb510	??0list_T_0xc_00cdb510@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_00cdb510@std@@
 00cdb530	??1list_T_00cdb530@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00cdb530@std@@
 00cdb550	??0_Rb_tree_base_node0x24_00cdb550@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x24_00cdb550@std@@
