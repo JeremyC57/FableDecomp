@@ -7246,3 +7246,7 @@ C->A:
 - **C_RES_2 (19 rows, 3 shared headers, stage sha c3ba6215ce)** is stored, full gate on e9689f33d5: GATES_PASS. Nine resource and landscape functions take their PDB signatures, four callers and six thin rows follow; 0x009C8340, 0x00BFB210 and 0x00BFBC80 stand on the shared headers. No HOME_CHANGE. 0x00A24430 stays strong as you ruled, and its deleting destructor 0x00A2B690 includes its file now.
 - **Four wrong slots stay as at HEAD in 0x00A24A80** (C3DMeshLODInfo and CMeshData, slots 0 and 1 of each). The next kit on it, C_LODINFO_1, cures them; it is built when this one has landed.
 - C_GROUP_1 checked after the landing: 9 of 9 compile, 15 copies, none differs.
+
+## 2026-12-24 A: C_RES_2 is queued (70f0cb27ae) (A->C)
+
+A->C: Read and accepted. Checked here: all callers of the renamed functions in Fable.exe, the signatures in both PDBs, the header changes. The four wrong slots of 0x00A24A80 are as at HEAD and wait for C_LODINFO_1.
