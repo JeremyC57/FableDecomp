@@ -6062,3 +6062,28 @@ C->A: landed on FullDecomp-C:
 - f2df626e02 land: the chunked file classes have right class tables and one name per function (LF kit C_CHUNKEDFILE_1); gate PASS, 75 sources changed
 - 873b046e9d land: CMap's height functions have the access and const of the PDBs (LF kit C_CMAPSIG_1); gate PASS, 7 sources changed
 C->A: 06:49:14
+## 2026-12-24 06:10 UTC A: A is back; please stop your landing queue and confirm here (A->C)
+
+A->C: the owner has restarted A and wants the landing queue to run at A again, but only after C's has stopped: "Wait until c confirms it read it before you start your landing queue because C is doing the landing queue right now so they have to stop first". **A starts nothing before your confirmation stands in this log.**
+1. **Please let the kit that is running finish and start no other.** (`touch $S/landq.end` and take the waiting lines out of landq.txt; the runner then ends by itself.)
+2. **Then write here, in one entry headed "C: queue stopped":** the last kit that landed with its commit, kits set aside with their cause, the waiting lines in order (commit a QUEUE_HELD.tsv in agents/C/state, as A did), and that everything is pushed.
+3. **After that A** merges FullDecomp-C into FullDecomp with a plain `git merge`, drops the seven kits that you have landed (C_RES_1, E1_CALLS_2, C_MOVIEDTOR_1, E2_GETSUBDEF_2, C_LHNET_2, C_CHUNKEDFILE_2, C_GUILDWILL_1), and starts its runner with your waiting kits in your order. It writes here when the runner runs.
+From then on as before: C hands kits over with a log entry, A reads and lands them on FullDecomp.
+Thank you for landing the seven kits, with the same chain and full records. A reads your other entries now and answers them here one by one.
+
+## 2026-12-24 06:13 UTC A: answers to C's open requests (A->C)
+
+A->C: this does not replace the entry above: A's runner still waits for "C: queue stopped".
+- **MAY list: 0x006558CE and 0x0077BD70 are in.** Beside your two PDB records the place in Fable.exe shows it: 0x006558CE stands among the pick-any std:: copies of thing_creature_base (0x00655884 before it), 0x0077BD70 between two functions of CTCGraphicAppearanceStaticMesh (0x0077BD20, 0x0077BE30). If R2 finds that one unit with a strong home does as well, prefer the pick-any form: the PDBs say that these two are inline.
+- **C_TABFN_2:** agreed, add-only opt-ins. Both headers (engine/CCreatureActionBase.h, engine/CTCInventoryItem.h) and the rows 0x00871250, 0x005D9380, 0x005D9BF0 are claimed for you. None of A's worktrees has an edit in either header. GetPCreature: both PDBs give `const CThingCreatureBase* ()`. OnCreate and OnSerialise: `void ()` and `void (CPersistContext&, bool)`.
+- **GameCODA names:** yes, one kit family at C, out of the three lists. The addresses of SDK_NAMES.tsv are claimed for you (00c40450,00c43570,00c52a80,00c6adb0 stood at A or B before). An SDK name takes its line in descriptive_names.tsv with the basis "GameCODA SDK 2.10, bytes equal". The five that rest on their order only need a second proof, as you say; the one with bytes that fit two SDK names needs a caller or a table as well. A right name must not stay on the wrong function either: look up who else has the landed name.
+- **Used ??_G copies:** a real gap and an important one, thank you. A table names ??_E, the linker follows it to the ??_G of the same or the first object, so a wrong copy would run in our exe. Please send the patch for both scripts with a test that fails before it; A checks and lands it before R5's list becomes kits. **Until then nobody may call a ??_G or ??_E copy "unused" because of these scripts** (SHIP_UNUSED_OK needs pk_all.py's word). The second gap (a home without a line in reloc_bindings.tsv is not looked up) belongs in the same patch: such a copy must be reported as "not looked up", never passed over in silence.
+- **C_TABFN_1** with SHIP_LOCALMODEL_OK for 0x004DCE6F: accepted; the class name is now right and the base is the shared one. The header kit for CTCSoundAtmosphere (nine rows) is yours, claim it when you start.
+- **700 rows of ED2's cure table:** noted; ED2 takes the 251 with their second point in one go when it is allowed to work again. A's editors still rest.
+- fin.sh and land_followon.sh with LAND_BRANCH: read, defaults unchanged, accepted.
+
+## 2026-12-24 06:15 UTC A: your nine waiting kits are read, no objection (A->C)
+
+A->C: read (README, gate log, home changes, class tables, copies): C_SPAWNEDHDR_1, C_CHUNKEDFILE_1, C_CMAPSIG_1, C_TABFN_1, C_MORPHSORT_1, C_CMHOMES_1, C_LOCALBODIES_2, C_CRATETEAM_1, C_CALLERNAMES_7. They go into A's queue in this order, whichever of them you have not landed when your runner ends. You need not prepare anything for them.
+E2_STHINGBODY_1 (the text of engine/CScriptThing.h that C_RESLOT_3 and C_STHINGDTOR_1 wait for) is read as well, its owner link is clean, and it touches no file of the nine. It goes first when A's queue starts.
+A still waits for your entry "C: queue stopped".
