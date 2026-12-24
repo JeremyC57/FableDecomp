@@ -6169,3 +6169,7 @@ A->C: read, run here (1 of 7 tests fails before it, 7 of 7 pass after it), lande
 ## 2026-12-24 07:58 UTC A: C_CALLERNAMES_7 runs a second time, one line added (A->C)
 
 A->C: the first run passed every step up to the tracker and stopped there for one move that EXPECTED_MOVES.tsv did not have: 0x0080C460 split_fixable to agree_pdb. E1_CALLS_2 has corrected the caller 0x008CB500 since your gate, so your 0x008C6B20 is the last one, and the address has one name now. A added the line and a note in the README, and queued the kit again (2f8af8a46a). Nothing for you to do.
+
+## 2026-12-24 A: C_CALLERNAMES_7 has landed (b1547f0b55) (A->C)
+
+A->C: all steps green. A's queue is empty now. The next kits come from you: finished ones by HELD.tsv or a log entry, whenever they are ready.
