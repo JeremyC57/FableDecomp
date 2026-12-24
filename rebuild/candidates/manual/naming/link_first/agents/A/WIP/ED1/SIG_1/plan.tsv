@@ -1,11 +1,9 @@
 00408c90	?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NAAVCActionInputControl@@@Z	0049124e 0064fb47 00651b04 00652fa4
 004671ca	?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainBehaviour@@@Z	0046712b
 0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z	004859ad
-0047df8a	??0CTCInGameMenu@@QAE@AAVCThing@@@Z	004d559d
 004dc991	??0CTCShotDefinitionProjectile@NThingShot@@QAE@AAVCThing@@@Z	004dca3a 004dca91 004dcab9 004dcae9 004dea57
 004ea2c9	?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCMemoryDataInputStream@@AAVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea21e
 0056ac10	??0CTCBoastUI@@QAE@AAVCThing@@@Z	004d5fab
-0059eb0c	??0CTCInventoryTrade@@QAE@AAVCThing@@@Z	004d3075
 005ec8a0	??0CTCTavernGame@@QAE@AAVCThing@@@Z	007d09c0 007d49e0 007d8da0 008f1cd0
 00614af0	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z	006194a0
 00637980	?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@IAEXAAVCThingMapCell@2@AAVCMapwhoNode@2@@Z	00637a10

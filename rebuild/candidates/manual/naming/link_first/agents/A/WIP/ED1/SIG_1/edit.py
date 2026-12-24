@@ -6,7 +6,7 @@ T=[('008b9150','CCreatureAction_ScreamerDrainOutOf',[0],''),('0085bb10','CCreatu
 def add(home,name,pos,*callers): JOBS.append((home,name,pos,callers))
 JOBS=[]
 C='CTC'
-add('0047df8a','CTCInGameMenu',[0]); add('0056ac10','CTCBoastUI',[0]); add('0059eb0c','CTCInventoryTrade',[0],'004d3075'); add('006ddae0','CTCTrophy',[0],'004d36ce')
+add('0056ac10','CTCBoastUI',[0]); add('006ddae0','CTCTrophy',[0],'004d36ce')
 add('007026a0','CTCQuestCard',[0],'004d2e44'); add('007266c0','CTCPhysicsNavigator',[0],'004d29e1'); add('007710d0','CTCDegradableBarrier',[0])
 add('0077c3e0','CTCGraphicAppearanceSprite',[0]); add('007a66a0','CTCGraphicAppearanceReplaceableMesh',[0]); add('007e14c0','CTCGraphicAppearanceMultipleStaticMeshes',[0],'004d5e44'); add('007e2730','CTCFineDialogue',[0])
 add('00741b60','CModeDragonHover',[0],'008d8620'); add('008d8620','CModeDragonFireBeam',[0],'0073a540')
@@ -18,8 +18,8 @@ for h,n,*c in [('0085bb10','CCreatureActionHero180RunningTurn'),('008b9150','CCr
 add('008bc5e0','CCreatureAction_CastWillReclaimUndeadFollower',[0,1]); add('008c2cb0','CCreatureAction_BriarRoseConcentrateOutof',[0,1],'008e8760'); add('00922ee0','CCreatureAction_RemoveFoodFromTable',[0,1],'009236c0')
 K=os.path.dirname(os.path.abspath(__file__))+'/'
 RS2='rebuild/candidates/manual/naming/link_first/name_risk/research/RS2/rows/'
-ALLOC=[('004d29e1','CTCPhysicsNavigator',''),('004d2e44','CTCQuestCard',''),('004d3075','CTCInventoryTrade',''),('004d36ce','CTCTrophy',''),('004d4488','CTCGraphicAppearanceSprite','NGraphicAppearance'),
- ('004d4d71','CTCGraphicAppearanceReplaceableMesh','NGraphicAppearance'),('004d559d','CTCInGameMenu',''),('004d5fab','CTCBoastUI','')]
+ALLOC=[('004d29e1','CTCPhysicsNavigator',''),('004d2e44','CTCQuestCard',''),('004d36ce','CTCTrophy',''),('004d4488','CTCGraphicAppearanceSprite','NGraphicAppearance'),
+ ('004d4d71','CTCGraphicAppearanceReplaceableMesh','NGraphicAppearance'),('004d5fab','CTCBoastUI','')]
 def one(t,a,b,n=1):
     assert t.count(a)==n,(a,t.count(a)); return t.replace(a,b)
 if __name__=='__main__':
