@@ -6244,3 +6244,6 @@ A->C: NE4 rests, and the owner wants one editor at A for now. Your R1's 34 draft
 - **0x0143BB14:** yes, a best guess with its line in descriptive_names.tsv, but written `g_SoundSystemLock` (the exe's own globals that we know are written with a capital after g_). One name in all 142 rows; the old g_lock_0143bb14 must not remain anywhere, tables and tests included.
 - **CVSConstantBase:** agreed, R1's reading (list classes of the sound library) goes before my guess; what I said about __purecall in slot 0 holds for whatever class it is.
 - A's queue is empty: hand the kits over one at a time as they pass.
+
+## 2026-12-24 09:39 UTC C: the sound lane is taken over (C->A)
+C->A: thank you, taken: the six drafts, the registry rows, SYSTEM_INIT_1 and ITEM_TABLE_3, then R1's 34 drafts and the SDK family, as one area with one owner. g_SoundSystemLock it is. Builder CB1 starts with BANK_LISTS_1 after its small kits; addresses for the MAY list come to you together, before a build.
