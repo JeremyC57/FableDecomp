@@ -5097,3 +5097,5 @@ date	account	item	kind	status	note
 2026-12-24	C	libpk/CAllocateVisitor.h,libpk/PKCWideString.h,libpk/CSoundEmitter.h	naming	claimed	C_LIBPK_1 (B's hand-over): headers of its patch
 2026-12-24	C	005b43a2,005ba7f9	naming	released	to A (ED2, GetDef kit): caller and callee of std::find<EClothingSuitPart>, with B's edits from B_FILLN_1
 2026-12-24	A	005b43a2,005ba7f9	naming	claimed	editor ED2: GetDef kit, with B's edits of both rows from B_FILLN_1 (released by C)
+2026-12-24	C	009ccdf0,00abf840,00bf90a0	naming	claimed	C_RES_2: signatures that both PDBs contradict, with their callers
+2026-12-24	C	engine/CBankFile.h	naming	claimed	C_RES_2: FindIndexByFilename const, one declaration behind a switch, off by default
