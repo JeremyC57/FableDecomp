@@ -1,0 +1,23 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d524a0	?Main@CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ	?Main@CPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+00d52e90	?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ	?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+00d7e0c0	?Main@CHOHGuard@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	?Main@CHOHGuard@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+00daf080	?Main@CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00db09e0	?Main@CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00db2b10	?Main@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00e2ff00	?Main@CAS_Buddy@CV_AmbushScamScript@NScript@@EAEXXZ	?Main@CAS_Buddy@CV_AmbushScamScript@NScript@@EAEXXZ
+00e6bc50	?Main@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ	?Main@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ
+00e740c0	?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ	?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ
+00e84b80	?Main@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ	?Main@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ
+00e8bef0	?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ	?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+00ea0090	?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+00eb0830	?DoRemindingHeroToKillAssassin@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ	?DoRemindingHeroToKillAssassin@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb7b00	?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ	?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ
+00ec68a0	?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ	?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ
+00ec9d30	?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ	?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ
+00ecb0e0	?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ	?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+00f14a90	?Main@CFlick@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CFlick@CQ_ArenaScript@NScript@@EAEXXZ
+00f15660	?Main@CNeedle@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CNeedle@CQ_ArenaScript@NScript@@EAEXXZ
+00f162b0	?Main@CShadow@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CShadow@CQ_ArenaScript@NScript@@EAEXXZ
+00f19bb0	?Main@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXXZ
+00f1b9c0	?Main@CArenaCellExitGuard@CQ_ArenaScript@NScript@@EAEXXZ	?Main@CArenaCellExitGuard@CQ_ArenaScript@NScript@@EAEXXZ

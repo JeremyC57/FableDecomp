@@ -1,0 +1,27 @@
+# C_MOVIEDTOR_1: every changed line against 95938bfc1c: 22 source files, 27 lines. X is the class the row declares.
+# lines	files	pattern
+5	5	- class CScriptGameResourceObjectMovieBase;
+
+# lines that fit no pattern, in full: 22
+00d524a0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
+00d52e90	- template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00d7e0c0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00daf080	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00db09e0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00db2b10	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00e2ff00	- template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
+00e6bc50	- template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
+00e740c0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00e84b80	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
+00e8bef0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00ea0090	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00eb0830	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00eb7b00	- template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
+00ec68a0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00ec9d30	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00ecb0e0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00f14a90	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00f15660	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00f162b0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00f19bb0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+00f1b9c0	- template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
