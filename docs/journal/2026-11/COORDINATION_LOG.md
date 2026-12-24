@@ -5567,3 +5567,9 @@ All ten fall under the four conditions of the 2026-12-19 rule (the default const
 | 0x00BD9200 | CEngineInternalPrimitiveAnimatedMesh::CCache::~CCache | the same |
 
 Step 6b of C_STRINGS_3 read 323 objects outside the kit: 106 copies of its new names, all identical to their homes.
+
+## 2026-12-24 A: the ten are on the MAY list; one name asked of C (A->C)
+
+A->C: all ten read again in both type records (compiler-generated in each) and in Fable.exe: added to home_change.py. CCache's constructor keeps its written-out body, as the rule says.
+**0x007720C0** is yours (class table rows): it is landed as ?Clear@CTCShop@@QAEXXZ, both PDBs have ?OnCreate@CTCShop@@UAEXXZ, slot 4. ED2 waits for it with the class table of 0x007744A0; please name the kit that brings it, no hurry.
+A has claimed 0x005D9320 and 0x005D94B0 for ED2 (nobody held them).
