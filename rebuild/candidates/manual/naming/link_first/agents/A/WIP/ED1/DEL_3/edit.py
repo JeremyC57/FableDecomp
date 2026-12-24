@@ -15,17 +15,14 @@ for l in open(K+'pairs.txt'):
         c=re.search(r'(?m)^(?:class|struct)\b[^;{]*\b%s\b[^;{]*\{'%cls,t) or re.search(r'(?m)^\s*(?:class|struct)\b[^;{]*\b%s\b[^;{]*\{'%cls,t); assert c,(p,cls); i=c.end(); j=re.compile(r'(?m)^[ \t]*virtual ').search(t,i); assert j,(p,'no virtual')
         t=t[:j.start()]+'    virtual ~%s();%s// 0x%s: retail calls it\n'%(cls,' '*max(1,40-len(cls)),d.upper())+t[j.start():]
     if IMP and mode=='implicit' and IMP.imp(p,t): t=IMP.imp(p,t)
+    t=re.sub(r'(?m)^// Leaf: \?\?0%s$'%cls,'// Leaf: ??0%s@@QAE@XZ'%cls,t)
     if FIX: t=FIX.fix(p,t)
     wr(f,t.replace('\n',n)); R.append(p)
     f=F[a]; n='\r\n' if '\r\n' in rd(f) else '\n'
     wr(f,("// %s::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set\n// Leaf: %s\n// Unit: Option S thin row (owner ruling 2026-11-24) of 0x%s, whose file writes the class table and with it this function; it has no code of its own.\n// Retail: Fable.exe (TLC, VC7.1) @ 0x%s; the callees are named by the unit.\n#include \"../%s\"\n"%(full,s,p.upper(),a.upper(),F[p][len('rebuild/'):])).replace('\n',n)); R.append(a)
-HN={x[:8]:None for x in sorted(os.listdir(K+'homes')) if x.endswith('.cpp')}
-for d in HN:   # the destructor homes with an address-made class
-    f=F[d]; h=rd(f); n='\r\n' if '\r\n' in h else '\n'; h=h.replace('\r\n','\n'); c=open(K+'homes/%s.cpp'%d).read(); cls=re.search(r'object->(\w+)::~',c)[1]; full=cls; s='??1%s@@UAE@XZ'%cls
-    top=[]
-    for x in h.split('\n'):
-        if not x.startswith('//') and x.strip(): break
-        top.append(x)
-    r=re.search(r'(?m)^// Retail[ :].*$',h)
-    wr(f,('// %s::~%s() -- the destructor the compiler makes: the members with a destructor in reverse order, then the base class by tail jump\n// Leaf: %s\n%s\n// Name and members: the deleting destructor 0x%s of the class (slot 0 of its table) calls it; members and offsets of Ego_r.pdb. Before: an aggregate named by its address.\n// Shape: no table store, so the class declares no destructor here (as 0x0078AFC0).\n'%(full,cls,s,r[0] if r else '// Retail: Fable.exe (TLC, VC7.1) function @ 0x%s'%d.upper(),{q.split()[3]:q.split()[0].upper() for q in open(K+'pairs.txt') if q.strip() and q[0]!='#'}[d])+c).replace('\n',n)); R.append(d)
+HN={'0066c2f0':'0066ac80','006ca760':'006c9fe0','007b2720':'007b0800','009005ec':'0090059c','0090190f':'009018b8','00903456':'00903177'}
+PC={q.split()[3]:re.search(r'_G([\w@]+?)@@',q.split()[1])[1] for q in open(K+'pairs.txt') if q.strip() and q[0]!='#'}
+for d,p in HN.items():   # the destructor homes with an address-made class: the constructor's file holds the destructor that the compiler makes
+    f=F[d]; n='\r\n' if '\r\n' in rd(f) else '\n'; c=PC[d]
+    wr(f,('// %s::~%s() -- the destructor the compiler makes: the members with a destructor in reverse order, then the base class by tail jump\n// Leaf: ??1%s@@UAE@XZ\n// Unit: Option S thin row (owner ruling 2026-11-24) of 0x%s, the constructor, whose file writes the class table and with it this function; it has no code of its own.\n// Name: flagged as compiler-generated in Ego_r.pdb and FableWin.pdb; the deleting destructor of the class (slot 0 of its table) calls it.\n// Retail: Fable.exe (TLC, VC7.1) @ 0x%s; the callees are named by the unit.\n#include "../%s"\n'%(c,c,c,p.upper(),d.upper(),F[p][len('rebuild/'):])).replace('\n',n)); R.append(d)
 open(K+'rows.txt','w').write('\n'.join(R)+'\n'); print(len(R),'rows')

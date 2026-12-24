@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+0073a840	CTCCreatureModeManager	RefreshCurrentMode	RestartCurrentMode	CTCCreatureModeManager
+00750240	CTCChest	GetOpenAnimNameForCreature	GetOpenAnimationForCreature	CTCChest
+00c4bf90	CRACBuffer	~CRACBuffer	Nop_ret0_00c4bf90	_global
+00c61c90	CPKVoiceHandle	~CPKVoiceHandle	Nop_ret0_00c61c90	_global
+00c62a20	C16BitSamplePtr	~C16BitSamplePtr	Nop_ret0_00c62a20	_global

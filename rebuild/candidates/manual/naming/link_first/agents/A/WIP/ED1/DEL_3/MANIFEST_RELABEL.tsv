@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+0066c2f0	CTCSoundPlayer	~CTCSoundPlayer	~CAggregate_0066c2f0	_unattributed
+006ca760	CTCHero	~CTCHero	~CTCTargetedCountedComponent_006ca760	CTCTargetedCountedComponent_006ca760
+007b2720	CTCFishing	~CTCFishing	~CTCNamedTargetBase_007b2720	CTCNamedTargetBase_007b2720
+009005ec	CAIStateGroup_NymphFloatAround	~CAIStateGroup_NymphFloatAround	~CAggregate_009005ec	_unattributed
+0090190f	CAIStateGroup_Thunder	~CAIStateGroup_Thunder	~CAggregate_0090190f	_unattributed
+00903456	CAIStateGroup_ScorpionKing	~CAIStateGroup_ScorpionKing	~CAggregate_00903456	_unattributed

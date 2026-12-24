@@ -650,28 +650,6 @@ index 17aadaab95..ddffb09f64 100644
          GetCreature()->GetPlayer().SetAggressiveMode(true);
  }
 \ No newline at end of file
-diff --git a/rebuild/src/compiled/00/6a/CThingPhysical_IsInRange_006a4df0.cpp b/rebuild/src/compiled/00/6a/CThingPhysical_IsInRange_006a4df0.cpp
-index 153882540e..a9e86a8ea4 100644
---- a/rebuild/src/compiled/00/6a/CThingPhysical_IsInRange_006a4df0.cpp
-+++ b/rebuild/src/compiled/00/6a/CThingPhysical_IsInRange_006a4df0.cpp
-@@ -1,3 +1,4 @@
-+// Leaf: ?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z
- // CThingPhysical::IsInRange(const C3DVector&, float) -- nonzero when the thing's physics position lies strictly inside `range` of `pos`
- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
- // Retail: Fable.exe 0x006A4DF0, 79 bytes, no callees.
-@@ -16,10 +17,10 @@ class CTCPhysicsBase { public:
- class CThingPhysical { public:
-     unsigned char   _pad00[0x60];
-     CTCPhysicsBase* PhysicsTC;                           // +0x60
--    long IsInRange(const C3DVector& pos, float range);
-+    bool IsInRange(C3DVector const&, float) const;
- };
- 
--long CThingPhysical::IsInRange(const C3DVector& pos, float range)
-+bool CThingPhysical::IsInRange(C3DVector const& pos, float range) const
- {
-     C3DVector d = PhysicsTC->Position - pos;
-     return d.GetSquaredMagnitude() < range * range;
 diff --git a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_SetNavigatorToType_006cba80.cpp b/rebuild/src/compiled/00/6c/CTCCreatureNavigation_SetNavigatorToType_006cba80.cpp
 index c667ce7176..e0eaaafe1b 100644
 --- a/rebuild/src/compiled/00/6c/CTCCreatureNavigation_SetNavigatorToType_006cba80.cpp
@@ -716,33 +694,6 @@ index 83fa7a246f..13788832b0 100644
      ParentThing->GetInterface(&modes, 0x31);
 -    modes->UpdateFrontMode();
 +    modes->RefreshCurrentMode();
- }
-\ No newline at end of file
-diff --git a/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThingGetMeshBank2_0070c0d0.cpp b/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThingGetMeshBank2_0070c0d0.cpp
-index eb77611267..b1c037d8bf 100644
---- a/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThingGetMeshBank2_0070c0d0.cpp
-+++ b/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThingGetMeshBank2_0070c0d0.cpp
-@@ -1,6 +1,6 @@
- class CMeshDataBank;
- 
--// Leaf: ?GetMeshBank_2@CAnimateThing@@QAEPAVCMeshDataBank@@XZ
-+// Leaf: ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
- // NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
- //   CMainGameComponent::Get(), engine/CMainGameComponent.h), its world (PWorld +0x24, FableWin.pdb ?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ) and the world's main mesh bank (PMainMeshBank +0x3C, FableWin.pdb ?GetMeshBank@CWorld@@QAEPAVCMeshDataBank@@XZ, engine/CWorld.h); was the stand-in CEngineSingleton* g_pEngineSingleton with its CInner stand-in.
- #define FABLE_RETAIL_CCHARSTRING
-@@ -16,10 +16,10 @@ class CMeshDataBank;
- class CAnimateThing
- {
- public:
--    CMeshDataBank* GetMeshBank_2();
-+    CMeshDataBank const& GetMeshBank() const;
- };
- 
--CMeshDataBank* CAnimateThing::GetMeshBank_2()
-+CMeshDataBank const& CAnimateThing::GetMeshBank() const
- {
--    return CMainGameComponent::Get()->GetWorld().GetMeshBank();
-+    return *(CMeshDataBank const*)((CMainGameComponent::Get()->GetWorld().GetMeshBank()));
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/70/COpinionReactionManager_AttachOpinionSource_00700820.cpp b/rebuild/src/compiled/00/70/COpinionReactionManager_AttachOpinionSource_00700820.cpp
@@ -929,26 +880,6 @@ index 9e59a4a85f..b27b2706b9 100644
 +    ((CAnimateThing*)&anim)->Update((CAnimateThingUpdate const&)time);
  }
 \ No newline at end of file
-diff --git a/rebuild/src/compiled/00/73/CVectorMapunsignedlongCRegisteredModeInfo_Count_0073da50.cpp b/rebuild/src/compiled/00/73/CVectorMapunsignedlongCRegisteredModeInfo_Count_0073da50.cpp
-index e0a3947534..525297cbee 100644
---- a/rebuild/src/compiled/00/73/CVectorMapunsignedlongCRegisteredModeInfo_Count_0073da50.cpp
-+++ b/rebuild/src/compiled/00/73/CVectorMapunsignedlongCRegisteredModeInfo_Count_0073da50.cpp
-@@ -1,5 +1,5 @@
- // CVectorMap<unsigned long,CRegisteredModeInfo>::Count(const unsigned long& key) const -- (the CTCCreatureModeManager::CRegisteredModeInfo map, CKeyPairCompareLess) number of registered entries with the key: UpperBound(key) - LowerBound(key)
--// Leaf: ?Count@
-+// Leaf: ?Count@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEJABK@Z
- // Retail: Fable.exe (TLC, VC7.1) @ 0x0073DA50, 38 bytes (+10 int3), __fastcall `ret 4`.
- // Callees: UpperBound(key) @ 0x0073D250 (landed), LowerBound(key) @ 0x0073D210 (both const members returning the entry
- //   pointer in eax).
-@@ -38,7 +38,7 @@ public:
-     C Compare;                                           // +0x0c
-     bool Dirty;                                          // +0x0d
-     const_iterator LowerBound(const K& key) const;       // 0x0073D210
--    const_iterator UpperBound(const K& key) const;       // 0x0073D250
-+    std::pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* UpperBound(unsigned long const&) const;       // 0x0073D250
-     long Count(const K& key) const;
- };
- template <class K, class V, class C>
 diff --git a/rebuild/src/compiled/00/74/CTCCupboard_UpdateAnimation_00749b40.cpp b/rebuild/src/compiled/00/74/CTCCupboard_UpdateAnimation_00749b40.cpp
 index fbab732d7b..0adb2e7024 100644
 --- a/rebuild/src/compiled/00/74/CTCCupboard_UpdateAnimation_00749b40.cpp
@@ -1128,39 +1059,6 @@ index b80c0384c5..ec98ffd2e3 100644
      if (state->State == 7 && state->EntriesStart != state->EntriesFinish && !(state->Flags & 2))
          return false;
      float bodyAngle = ParentThing->PPlacement->GetAngleXY();
-diff --git a/rebuild/src/compiled/00/78/CTCBoastingCrowdControl_Startup_00783850.cpp b/rebuild/src/compiled/00/78/CTCBoastingCrowdControl_Startup_00783850.cpp
-index 74a7a73331..e890f35c7b 100644
---- a/rebuild/src/compiled/00/78/CTCBoastingCrowdControl_Startup_00783850.cpp
-+++ b/rebuild/src/compiled/00/78/CTCBoastingCrowdControl_Startup_00783850.cpp
-@@ -104,8 +104,8 @@ class CWorldMap;
- class CThingManager;
- struct CThingMapManager;
- namespace NThingMap { class CThingMap; }
--class CThingSearchTools { public:                           // Ego_r.pdb (retail 0x18)
--    CThingList* PeekAllThings() const;                      // 0x0049C770
-+class CClass;
-+class CThingSearchTools { protected: std::list<CClass*,std::allocator<CClass*> > const& PeekClassList() const; public:                           // Ego_r.pdb (retail 0x18)
-     template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out) const;
-     template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out) const;
-     CWorldMap* WorldMap;
-@@ -137,7 +137,7 @@ class CThingCompare_Nearest { public:                       // Ego_r ??0CThingCo
- template <class TFilter, class TThing>
- bool CThingSearchTools::GetPFirstThing(const TFilter& filter, TThing** out) const
- {
--    CThingList* things = PeekAllThings();
-+    CThingList* things = ((CThingList*)&this->PeekClassList());
-     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-     {
-         CThing* thing = *it;
-@@ -153,7 +153,7 @@ template <class TFilter, class TCompare, class TThing>
- bool CThingSearchTools::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out) const
- {
-     TThing* best = 0;
--    CThingList* things = PeekAllThings();
-+    CThingList* things = ((CThingList*)&this->PeekClassList());
-     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-     {
-         if ((*it)->IsIncludedInThingScans() && IsThingOfType<TThing>(*it))
 diff --git a/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp b/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp
 index 29c42497ab..d3652b1b69 100644
 --- a/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp
@@ -1273,40 +1171,6 @@ index d57f36ee8f..25d5d72471 100644
      for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
      {
          CThing* thing = *it;
-diff --git a/rebuild/src/compiled/00/84/CCreatureActionKillCreature_PerformAction_008445a0.cpp b/rebuild/src/compiled/00/84/CCreatureActionKillCreature_PerformAction_008445a0.cpp
-index 71809039a6..628a85bc5b 100644
---- a/rebuild/src/compiled/00/84/CCreatureActionKillCreature_PerformAction_008445a0.cpp
-+++ b/rebuild/src/compiled/00/84/CCreatureActionKillCreature_PerformAction_008445a0.cpp
-@@ -1,3 +1,4 @@
-+// Leaf: ?PerformAction@CCreatureAction_KillCreature@@UAEXXZ
- // CCreatureAction_KillCreature::PerformAction() -- if the target creature is alive and within 2 metres of this creature, kill it
- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008445A0, length 96 bytes. Vtable slot 3 (PerformAction).
- // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PTargetCreature at +0xa8 three times -- the landed IS_THING_ALIVE
-@@ -8,13 +9,12 @@
- // PTargetCreature (engine-header name, PDB +0xb4) is at +0xa8 and `this` is modelled locally.
- class C3DVector;
- 
--class CThingPhysical { public:  // retail: CThingPhysical derives from CThing; modelled as its base here (empty insertion, layout unchanged) so CThing-typed callers resolve the call
-+class CThingPhysical { public: bool IsInRange(C3DVector const&, float) const; public:  // retail: CThingPhysical derives from CThing; modelled as its base here (empty insertion, layout unchanged) so CThing-typed callers resolve the call
-     const C3DVector& PeekPos() const;   // 0x006A4D00
- };
- class CThing : public CThingPhysical { public:                             // engine/CThing.h exists but is not used: only the dead bit and the calls are modelled
-     unsigned char _pad[0x91];
-     unsigned char m_flags91;                // +0x91 bit 0: dead
--    bool IsInRange(const C3DVector& position, float range);   // 0x006A4DF0
-     void Kill(bool silent);                 // 0x004C9B80
- };
- 
-@@ -59,7 +59,7 @@ void CCreatureAction_KillCreature::PerformAction()
-     if (IS_THING_ALIVE(PTargetCreature)) {
-         CThing* pTarget = PTargetCreature.GetPItem();
-         CThing* pCreature = PCreature.GetPItem();   // named: fetched before the 2.0f immediate is pushed
--        if (pTarget->IsInRange(pCreature->PeekPos(), 2.0f))
-+        if (((CThingPhysical*)pTarget)->IsInRange(pCreature->PeekPos(), 2.0f))
-             pTarget->Kill(true);
-     }
- }
-\ No newline at end of file
 diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_EntitySetAsOpinionSource_00890a50.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_EntitySetAsOpinionSource_00890a50.cpp
 index 9927b64a51..a1e3083816 100644
 --- a/rebuild/src/compiled/00/89/CGameScriptInterface_EntitySetAsOpinionSource_00890a50.cpp

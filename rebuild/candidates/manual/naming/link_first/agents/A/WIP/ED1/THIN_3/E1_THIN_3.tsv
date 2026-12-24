@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004302cd	ED1	self	self	hand_port	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	004302cd	
+004405d0	ED1	self	self	hand_port	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	004405d0	
+00440cb0	ED1	self	self	hand_port	??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	00440cb0	
+0045071a	ED1	self	self	hand_port	?_M_erase@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@Z	0045071a	
+004519c2	ED1	self	self	hand_port	??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ	004519c2	
+00457de7	ED1	self	self	hand_port	??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z	00457de7	
+004ad960	ED1	self	self	hand_port	??1CBulletTimeManager@@QAE@XZ	004ad960	
+00512890	ED1	self	self	hand_port	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	00512890	
+005142e0	ED1	self	self	hand_port	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	005142e0	
+00550800	ED1	self	self	hand_port	??1CIVCountedPointeeBase@@UAE@XZ	00550800	
+0056a320	ED1	self	self	hand_port	??1?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ	0056a320	
+0057988c	ED1	self	self	hand_port	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	0057988c	
+005938d5	ED1	self	self	hand_port	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z	005938d5	
+00743960	ED1	self	self	hand_port	??_GCModeDragonStrafe@NCreatureMode@@UAEPAXI@Z	00743960	
+00743a40	ED1	self	self	hand_port	??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z	00743a40	
+00746ce0	ED1	self	self	hand_port	??_GCTCBed@@UAEPAXI@Z	00746ce0	
+0078afa0	ED1	self	self	hand_port	??_GCTCHeroRangedAttacks@@UAEPAXI@Z	0078afa0	
+007b9d10	ED1	self	self	hand_port	??_GCTCTavernTable@@UAEPAXI@Z	007b9d10	
+007e48c0	ED1	self	self	hand_port	??_GCTCWillResponse@@UAEPAXI@Z	007e48c0	
+007e4c50	ED1	self	self	hand_port	??_GCTCCreditsUI@@UAEPAXI@Z	007e4c50	
+008e36b0	ED1	self	self	hand_port	??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z	008e36b0	
+008e39d0	ED1	self	self	hand_port	??_GCModeConversation@NCreatureMode@@UAEPAXI@Z	008e39d0	

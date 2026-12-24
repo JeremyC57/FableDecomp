@@ -1,0 +1,9 @@
+owner	target	X	P	reason
+00c42dd0	00c61610	-	??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00caf500	00cb12e0	??0CBaseList@@QAE@PBG@Z	??0CBaseList@@QAE@PAG@Z	residual text hit with no census proof (rebuild/src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp): table line kept
+00cbf679	007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	residual text hit with no census proof (rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_scalardeletingdestructor_00eb6340.cpp): table line kept
+00783850	00783850	-	-	left out: the row's object uses own copies of GetPFirstThing / GetPBestThing instances that differ from the homes 00783020 00783090 00783110 (landed as members of CThingSearchToolsMethods); cure the homes' names first (pick-any gate, used copies)
+0070c0d0	0070c0d0	?GetMeshBank_2@CAnimateThing@@QAEPAVCMeshDataBank@@XZ	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	left out: strong home, and 0070d940 0070e2a0 0070e520 0070fe30 hold pick-any copies under the right name (strong-definition clash)
+00753930	0070c0d0	?GetMeshBank@CAnimateThing@@QAEPAVCMeshDataBank@@XZ	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	left out with its home 0070c0d0
+006a4df0	006a4df0	-	?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z	left out: strong home, and 00854dd0 holds a pick-any copy under the right name (strong-definition clash)
+008445a0	006a4df0	?IsInRange@CThing@@QAE_NABVC3DVector@@M@Z	?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z	left out with its home 006a4df0

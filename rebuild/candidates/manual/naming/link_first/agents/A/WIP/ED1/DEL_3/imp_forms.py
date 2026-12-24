@@ -12,10 +12,10 @@ def cut(t,start,new='',n=1):
     return t[:m.start()]+new+t[end:]
 def rep(t,a,b,n=1):
     assert t.count(a)==n,(a,t.count(a)); return t.replace(a,b)
-def nodtor(t): return re.sub(r'(?m)^[ \t]*virtual ~CAIStateGroup_\w+\(\);.*\n','',t)
+def nodtor(t): return rep(re.sub(r'(?m)^[ \t]*virtual ~CAIStateGroup_\w+\(\);.*\n','',t),'#define FABLE_RETAIL_CAISTATEGROUPBASE\n','#define FABLE_RETAIL_CAISTATEGROUPBASE\n#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS          // all virtual functions of the base\n')
 def imp(p,t):
     if p=='0066ac80':
-        t=cut(t,r'class CBaseIntelligentPointer \{',IP); t=cut(t,r'template <class T> class CIntelligentPointer'); t=cut(t,r'class CCharString \{ public:',STR); return t
+        t=cut(t,r'class CBaseIntelligentPointer \{',STR+IP+'#define FABLE_RETAIL_CTHING\n#define FABLE_RETAIL_CTHINGPHYSICAL\n#define FABLE_RETAIL_CTHINGGAMEOBJECT\n#include "engine/CThingSoundEmitter.h"\n'); t=cut(t,r'template <class T> class CIntelligentPointer'); t=cut(t,r'class CCharString \{ public:'); return t
     if p=='006c9fe0':
         t=cut(t,r'struct CDefPointer \{',DP+'class CHeroTitleDef;\n'); t=t.replace('class CDefPointeeBase;\n','',1); return re.sub(r'\bCDefPointer PHeroTitleSubDef;','CDefPointer<const CHeroTitleDef> PHeroTitleSubDef;',t)
     if p=='00785110':
@@ -32,10 +32,24 @@ def imp(p,t):
         i=t.index('\n',t.index(inc))+1; return t[:i]+'#include "engine/CSpecialAbilitiesTurncoatSpellDef.h"\n'+t[i:]
     if p=='00798e70':
         t=cut(t,r'class CBaseIntelligentPointer \{','#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY\n'+IP); t=cut(t,r'template <class T> class CIntelligentPointer')
-        return rep(t,'    FABLE_FORCEINLINE explicit CCustomerVector(','    ~CCustomerVector() { for (CIntelligentPointer<CThingCreatureBase>* p = _M_start; p != _M_finish; ++p) p->~CIntelligentPointer<CThingCreatureBase>(); if (_M_start) free(_M_start); }\n    FABLE_FORCEINLINE explicit CCustomerVector(').replace('extern "C" void* __cdecl malloc(unsigned int size);','extern "C" void __cdecl free(void* block);             // 0x00BFEA14\nextern "C" void* __cdecl malloc(unsigned int size);',1)
+        return rep(t,'    FABLE_FORCEINLINE explicit CCustomerVector(','    static void Destroy(CIntelligentPointer<CThingCreatureBase>* pointer) { pointer->~CIntelligentPointer<CThingCreatureBase>(); }\n    static void Destroy(CIntelligentPointer<CThingCreatureBase>* first, CIntelligentPointer<CThingCreatureBase>* last) { for (; first != last; ++first) Destroy(&*first); }\n    ~CCustomerVector() { Destroy(_M_start, _M_finish); if (_M_start != 0) free(_M_start); }\n    FABLE_FORCEINLINE explicit CCustomerVector(').replace('extern "C" void* __cdecl malloc(unsigned int size);','extern "C" void __cdecl free(void* block);             // 0x00BFEA14\nextern "C" void* __cdecl malloc(unsigned int size);',1)
     if p=='007ddf90':
+        t=cut(t,r'struct CIntelligentPointerThing : '); t=cut(t,r'struct CIntelligentPointerConstCreature : ')
+        t=re.sub(r'\bCIntelligentPointerThing( +)PBurn',r'CIntelligentPointer<CThing>\1PBurn',t); t=re.sub(r'\bCIntelligentPointerConstCreature( +)PSwoop',r'CIntelligentPointer<const CThingCreatureBase>\1PSwoop',t)
         t=rep(t,'    CVector3D() :','    ~CVector3D() { if (_M_start) free(_M_start); }\n    CVector3D() :')
         return t.replace('template <class T> struct SRetailAllocProxy','extern "C" void __cdecl free(void* block);      // 0x00BFEA14\ntemplate <class T> struct SRetailAllocProxy',1)
+    if p=='00684420':
+        t=t.replace('extern "C" void* __cdecl malloc(unsigned int size);','extern "C" void __cdecl free(void* block);             // 0x00BFEA14\nextern "C" void* __cdecl malloc(unsigned int size);',1)
+        # KnownDeeds: the list destructor expanded; PendingDeeds and TransientOffsets: STLport's list, whose base destructor stays a call (0x0042AB73, 0x00450DAB)
+        t=rep(t,'        head = sentinel;\n    }\n};\n','        head = sentinel;\n    }\n    void clear() { node* cur = head->next; while (cur != head) { node* tmp = cur; cur = cur->next; free(tmp); } head->next = head; head->prev = head; }\n    ~CRetailList() { clear(); if (head) free(head); }\n};\n')
+        t=rep(t,'    SAllocProxy<unsigned char> _M_end_of_storage;\n','    SAllocProxy<unsigned char> _M_end_of_storage;\n    ~CRetailMaskVector() { if (_M_start) free(_M_start); }\n')
+        t=rep(t,'    SAllocProxy<float> _M_end_of_storage;\n','    SAllocProxy<float> _M_end_of_storage;\n    ~COpinionSet() { if (_M_start) free(_M_start); }\n')
+        t=t.replace('#include "engine/CTCBase.h"','#include "fable_compiler.h"\n#define FABLE_RETAIL_STLP_LIST\n#define FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE\n#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY     // ~_List_base<long> 0x0042AB73, <COpinionTransientOffset> 0x00450DAB are calls in retail\n#include "stlport/fable_containers.h"\n#include "engine/CTCBase.h"',1); t=cut(t,r'class CBaseIntelligentPointer \{',STR+DP+IP+'#define FABLE_RETAIL_CTHING\n#include "engine/CThing.h"\n#include "engine/CThingBaseDef.h"                         // GetSubDef<T> 0x00685C00\n#include "engine/COpinionOfHeroDef.h"\n#include "engine/COpinionPersonalityDef.h"\n'); t=cut(t,r'template <class T> class CIntelligentPointer')
+        t=re.sub(r'CRetailList<long>( +)PendingDeeds;',r'std::list<long>  \1PendingDeeds;',t); t=re.sub(r'CRetailList<COpinionTransientOffset>( +)TransientOffsets;',r'std::list<COpinionTransientOffset>\1TransientOffsets;',t)
+        for c in (r'class COpinionOfHeroDef \{ public:',r'template <class T> class CDefPointer \{ public:',r'class CDefClassBase \{ public:',r'struct CThingDefView \{'): t=cut(t,c)
+        t=re.sub(r'CDefPointer<COpinion(\w+)>',r'CDefPointer<const COpinion\1>',t); t=rep(t,'((CThingDefView*)ParentThing)->PDef->GetSubDef(reinterpret_cast<CDefPointer<const COpinionOfHeroDef const>*>(&(PDef)));'if 'CDefPointer<const COpinionOfHeroDef const>*>' in t else '((CThingDefView*)ParentThing)->PDef->GetSubDef(reinterpret_cast<CDefPointer<COpinionOfHeroDef const>*>(&(PDef)));','ParentThing->PeekBaseDef().GetSubDef(&PDef);')
+        t=t.replace('PDef->PersonalityIndex','PDef->Personality').replace('PDef->ReactionMaskIndex','PDef->ReactionMask').replace('PDef->DeedMaskIndex','PDef->DeedMask')
+        return t
     return None
 if __name__=='__main__':
     import os

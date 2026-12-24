@@ -1,0 +1,13 @@
+address	name	evidence
+004302cd	std::_Rb_tree::~_Rb_tree	the compiler's name for the function
+004405d0	std::_List_base::~_List_base	the compiler's name for the function
+00440cb0	std::list::~list	PDB name, one set
+0045071a	std::_Rb_tree::_M_erase	the compiler's name for the function
+004519c2	std::_Rb_tree::~_Rb_tree	the compiler's name for the function
+004ad960	CBulletTimeManager::~CBulletTimeManager	PDB name, one set
+00512890	std::_List_base::~_List_base	the compiler's name for the function
+005142e0	std::list::~list	PDB name, one set
+00550800	CIVCountedPointeeBase::~CIVCountedPointeeBase	PDB name, one set
+0056a320	std::_Rb_tree::~_Rb_tree	the compiler's name for the function
+0057988c	std::_Rb_tree::~_Rb_tree	the compiler's name for the function
+005938d5	std::pair::`scalar_deleting_destructor'	PDB name, one set

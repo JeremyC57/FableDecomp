@@ -7,8 +7,8 @@
 004519c2 ??1?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QAE@XZ 00453465
 00457de7 ??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z 00457da9
 004ad960 ??1CBulletTimeManager@@QAE@XZ 004a6e30
-00512890 ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ 004fb310
-005142e0 ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ 004fb310
+00512890 ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ 006ddb80
+005142e0 ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ 006ddb80
 00550800 ??1CIVCountedPointeeBase@@UAE@XZ 004664ff
 0056a320 ??1?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ 0056a580
 0057988c ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ 00579b0a
@@ -24,5 +24,5 @@
 007e4c50 ??_GCTCCreditsUI@@UAEPAXI@Z 007e4a50
 008e36b0 ??_GCModeRockTrollVulnerable@NCreatureMode@@UAEPAXI@Z 008d7de0
 008e39d0 ??_GCModeConversation@NCreatureMode@@UAEPAXI@Z 008d9220
-00c45070 ??1CAmbientVolumeVisitor@@UAE@XZ 00c44d80
 00c55660 ??_GCSalSw3DVoice@@UAEPAXI@Z 00c3f620
+00c45030 ??_GCPKVoiceHandle@@QAEPAXI@Z 00c44d30
