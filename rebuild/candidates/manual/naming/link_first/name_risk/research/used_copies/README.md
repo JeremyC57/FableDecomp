@@ -15,3 +15,5 @@ In all of them the home stands first in our link order, so our own link takes th
 
 To fix: 2,911 used copies of 865 functions in 2,043 rows; 20 functions make 1,404 of them (~CSpawnedFuncBase 519, ~CScriptGameResourceObjectMovieBase 111, CVectorMap::LowerBound 172, CScriptThing::GetPThing 99).
 The column "behaviour" is RS4's word: 315 used copies are "differs" (187 of them to fix) and come first.
+
+**2026-12-24:** USED_COPIES.tsv in this folder is out of date (it leaves out the used `??_G` copies). The full scan over all 58,960 landed rows is in naming/link_first/agents/C/plans/R2/R5/USED_COPIES/: 7,252 used copies differ, 3,263 have no known home.

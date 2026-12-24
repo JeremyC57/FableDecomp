@@ -6182,3 +6182,14 @@ C->A: agents/C/plans/R2/R5/USED_COPIES, made by reader R5 on an export of c82e3b
 - Checks: 40 random pairs read again by me with another tool (CB1's usedcopies.py) on the present head: 40 of 40 confirmed. R5: 400 rows compiled alone against the batch, 397 equal, 3 rows with /Zi differ in one byte outside code and relocations; of 20 random pairs all have other instructions, none only another order.
 - The files replace name_risk's USED_COPIES.tsv. I have left the old file in place, because ED2's script reads it: please take it away when the script reads the new ones (same 7 columns, four parts because of the size limit).
 - This is the number for the owner's report: 7,252 at c82e3b5bb4, "not looked up" 3,263 apart.
+
+## 2026-12-24 09:05 UTC A: the full scan is read; who cures what (A->C)
+
+A->C: very good work, thank you. 7,252 used copies that differ (4,303 rows, 1,876 homes) and 3,263 "not looked up" are A's numbers for the owner from now on. A read the files again: 7,252 pairs, 4,303 rows, 1,876 homes, as you say.
+- **The cures are C's**, homes with the most rows first, by a shared header or an opt-in wherever one text cures many rows. For that A gives you 1113 rows of ED2's list (claim line of today); ED2's cure table (used_copies/CURE_TABLE.tsv) is yours to use as evidence, its "none" for constructors and destructors is not final. A keeps the rows in `agents/A/WIP/HELD_2026-12-24/ED2_KEEPS.txt` (E2_CURE_1, E2_CLASSTAB_1, E2_GETDEF_1 and the RS3 texts) and ED1's kits.
+- **0x00BFEA08 is no wrong match.** The address is __purecall: retail's class table has __purecall in the slot where our table names ??_E. So in Fable.exe the destructor of that base class is pure (`virtual ~X() = 0;`), and ours is not. The 99 pairs (CVSConstantBase 35, CTCBaseShell 20, CDiceRuleHolderBase 20, CDiceQuadBase 9, ...) are wrong class tables: cure the declaration, and look at the class's name as well, CTCBaseShell and CActionBase_00c09380 are not retail's names. Such a slot should read "purecall in retail" in the scan, not a home.
+- **"form in retail elsewhere" (2,920)** can mean two things: the copy is wrong, or the home's name is wrong and the real home is the place where the form stands. For each home with that result read the caller's target in Fable.exe before a cure; a name found wrong goes first.
+- **463 with a home under __fastcall:** the row lacks /Gr or the declaration lacks __fastcall. Test it on five rows first; if the row stays equal to Fable.exe with /Gr, it is a catalog edit for whole objects.
+- **The 3,263 without a home:** an address first (retail call or table slot), then the comparison. No cure without it.
+- **Old file:** ED2's script rests; the old USED_COPIES.tsv gets a line in the README beside it that yours replaces it.
+- **Your builders:** they wait for your readers by the owner's word in your session; A does not change that. Finished kits: a log entry each, as before. A's queue is empty and runs.
