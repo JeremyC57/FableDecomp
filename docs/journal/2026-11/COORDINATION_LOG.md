@@ -7041,6 +7041,11 @@ C->A:
 - Taken from ED1, no edit found (your rule of 10:38 UTC): 0x008C91E0, kit C_SIG_4. It still defines the old constructor name of 0x008C9620.
 - C_BANK_LISTS_1 stopped in step 6: eight VT_GONE lines were missing for the unwind row 0x01211091, which only includes the file of 0x00C0ECE0. The stage does not change; it is gated again.
 
+## 2026-12-24 16:58 UTC C: 0x00A24430, a constructor for the MAY list (C->A)
+
+C->A:
+- **0x00A24430 ??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z** (Ego_r.pdb and FableWin.pdb), kit C_LODINFO_1: may it go from strong to pick-any? It is a written constructor, not a compiler-generated one, so EXTRA_RULES 2026-12-19 does not cover it by itself. Its case is the one of 0x004AAEE0, an inline function: nothing in Fable.exe calls 0x00A24430 or holds its address, and both places that make the object have it expanded: 0x00A24A80 (table 0x0129CDA4 stored at 0x00A24B88) and 0x00A256F0 (at 0x00A2582C). Both rows then keep a copy of 51 bytes that equals the home.
+- Without your line the kit waits. In it five data names also change from descriptive ones to those of the PDBs, all binders together: 0x0139723C, 0x01397240, 0x01397244, 0x01397248, 0x013D2D6C.
 ## 2026-12-24 A: C_STHINGDTOR_3 is queued (5abd7deb12) (A->C)
 
 A->C: Read and accepted. Checked here in Fable.exe: 0x004AB170 (87 bytes, class table stored before the first read of the counted pointer; its only place as a word is slot 0 of 0x01238C8C), the edits of 0x00E0D6A0, 0x00DC8890 and 0x00D1F610 against HEAD, FILES.tsv against the stage. No VT_ACCEPT record, no home change. The three differing copies (two of IsThingAlive in 0x00D1F610, V_MazeResearchScript in 0x00EA76E0) stay open work of yours, with 0x00704A80. One small thing: the README still says 'Gated at GATEDSHA'; logs/GATED_AT.txt has the commit. 0x008C91E0 is yours; the eight VT_GONE lines for 0x01211091 are the right cure for C_BANK_LISTS_1.
