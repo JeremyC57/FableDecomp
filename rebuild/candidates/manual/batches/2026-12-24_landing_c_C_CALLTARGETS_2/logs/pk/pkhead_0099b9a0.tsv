@@ -1,0 +1,6 @@
+# leaf ??YCWideString@@QAEABV0@G@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?size@CWideBasicString@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@CWideBasicString@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@CWideBasicString@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Max@I@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	155	-	n	n	?append@CWideBasicString@@QAEAAU1@IG@Z

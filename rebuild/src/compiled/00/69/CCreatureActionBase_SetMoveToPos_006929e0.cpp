@@ -1,4 +1,5 @@
 // Leaf: ?SetMoveToPos@CCreatureActionBase@@IAEXABVC3DVector@@@Z
+// Pick-any: ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ (home 0x00A01B50) is emitted here but not referenced; the copy is the one the landed 0x00692B30 emits (PK_DEBT).
 // CCreatureActionBase::SetMoveToPos(const C3DVector& pos) -- record the next movement position and
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // the world frame it belongs to
@@ -13,9 +14,8 @@
 // NextMovementPos +0x68; a local model is used because the method takes a stack argument.
 #include "engine/C3DVector.h"
 
-class CThingCreatureBase_Calls { public:
-    void* Call_004c7ab0();                     // 0x004C7AB0 (result unused)
-};
+#define FABLE_RETAIL_CTHING_PEEKWORLD_FRIEND_CREATUREACTIONBASE   // CThing::PeekWorld is protected
+#include "engine/CThing.h"
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -39,7 +39,7 @@ class CWorld { public: static long __fastcall GetFrame(); };                 // 
 class CCreatureActionBase { public:
     virtual void v00();
     unsigned char _pad04[4];                   // +0x04
-    CIntelligentPointer<CThingCreatureBase_Calls> PCreature;   // +0x08
+    CIntelligentPointer<CThing> PCreature;     // +0x08
     unsigned char _pad10[0x54];                // +0x10..+0x64
     long      NextMovementPosWorldFrame;       // +0x64
     C3DVector NextMovementPos;                 // +0x68
@@ -50,7 +50,6 @@ class CCreatureActionBase { public:
 
 void CCreatureActionBase::SetMoveToPos(const C3DVector& pos)
 {
-    PCreature.GetPItem()->Call_004c7ab0();
-    NextMovementPosWorldFrame = CWorld::GetFrame();
+    NextMovementPosWorldFrame = PCreature.GetPItem()->PeekWorld().GetFrame();
     NextMovementPos = pos;
 }

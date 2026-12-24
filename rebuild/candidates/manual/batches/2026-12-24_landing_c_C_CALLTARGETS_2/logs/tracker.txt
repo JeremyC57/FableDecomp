@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	00436ac0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	004b73a0	split_fixable	->	agree_pdb	1	??0CBoast@CQuestManager@@QAE@ABV01@@Z
+MOVE	004c7ab0	split_fixable	->	agree_pdb	1	?PeekWorld@CThing@@IBEABVCWorld@@XZ
+MOVE	005123a0	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAGIG@std@@YIPAGPAGIABG@Z
+MOVE	0056cb60	split_unknown	->	agree_std	1	??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z
+MOVE	00614750	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+MOVE	006148a0	split_unknown	->	agree_unverified	1	?TransferBinaryIn@?$CPersistTraits@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
+MOVE	00618170	split_fixable	->	agree_pdb	1	?clear@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXXZ
+MOVE	00619000	split_unknown	->	agree_std	1	?resize@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXIABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
+MOVE	00619470	agree_unverified	->	agree_pdb	1	?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z
+MOVE	00619620	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+MOVE	00619890	split_fixable	->	agree_pdb	1	??$TransferVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@CPersistContext@@QAEXPBDAAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
+MOVE	006aee40	split_fixable	->	agree_pdb	1	?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+MOVE	00778b30	split_fixable	->	agree_pdb	1	?AddRelative@CTCFamilyMember@@QAEXABVCThing@@@Z
+MOVE	00799fb0	split_unknown	->	split_fixable	2	??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+MOVE	0099c670	split_unknown	->	agree_descriptive	1	??$_M_range_initialize@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXPBG0ABUforward_iterator_tag@1@@Z
+MOVE	0099c7e0	split_unknown	->	agree_std	1	??$append@PBG@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG0ABUforward_iterator_tag@1@@Z
+MOVE	0099c990	split_unknown	->	agree_std	1	?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z
+MOVE	00a0c380	split_fixable	->	agree_pdb	1	?GetAngleXY@CCamera@@QBEMXZ
+MOVE	00a23f00	split_unknown	->	agree_pdb	1	?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ
+MOVE	012571a0	rtti_conflict	->	agree_pdb	1	
+MOVE	012beffc	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

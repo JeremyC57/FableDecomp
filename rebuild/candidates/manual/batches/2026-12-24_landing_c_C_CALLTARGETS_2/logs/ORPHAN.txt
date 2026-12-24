@@ -1,0 +1,41 @@
+orphan check: 34 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13811 live self addresses added)
+orphan check: 34 symbols lose their last address
+orphan check: 34518 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @FableWideStringAppendRange_0099C7E0@20
+orphan check: preprocessor cache 35137 hits, 603 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34503 hits (1222 of them thin rows read from their unit), 15 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@J@@YIXAAUCMemoryDataInputStreamReader@@AAV?$CRetailVector@J@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingMarker@@U?$CResultVector@PAVCThingMarker@@@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAU?$CResultVector@PAVCThingMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferVector@W4ECategory@@@CPersistContext@@QAEXPBDAAU?$vector@W4ECategory@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBoast@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSecond_004b73a0@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SPairLongCSecond_004b73a0@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableVector@W4ECategory@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CPointerListOwner_00778b30@@QAEXPBUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingCreatureBase_GetCombatManagerHelper@@YIPAUCThingCreatureHelperResult@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CThingCreatureBase__GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Call_004c7ab0@CThingCreatureBase_Calls@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@W4ECategory@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@W4ECategory@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAngleXY@CTransform@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentRelativeMovementAngleXY@CThing@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDisplayEngine@CThingPlayerCreature@@QAEPAVCDisplayEngine@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFollowers@CTCRegionFollower@@QAEXPAU?$CRetailVector@PAVCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWorld@CThingCreatureBase@@QAEPAVCWorld@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@?$CRetailVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCombinationAnimation@C3DAnimationInfoCalls@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsCombinationAnimation@C3DAnimationInfo_Methods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Move_00619000@Elem@@QAEPAHPAH0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXPAPAVCThingMarker@@ABQAV2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_range_initialize@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXPBG0ABUforward_iterator_tag@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_throw_length_error@CWideBasicString@@QBEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$vector@W4ECategory@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@CWideBasicString@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CRetailVector@J@@QAEXIABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  @FableWideStringAppendRange_0099C7E0@20: 0 landed objects define or reference it, 0 not cleared

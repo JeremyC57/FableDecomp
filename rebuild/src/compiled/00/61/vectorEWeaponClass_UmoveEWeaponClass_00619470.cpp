@@ -1,22 +1,17 @@
-// _Umove for vector<EWeaponClass> â€” STL uninitialized-move helper.
-// Leaf: ?Inner@Vec@@QAEPAHPAH@Z
-// Retail 0x00569af0. Forwards to inner copy/move at 0x5697c0.
-typedef int EWeaponClass;
+// CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::Resize(long size) -- resize the transferred vector, filling with the enum's zero
+// Leaf: ?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00619470, thiscall, `ret 4`; slot 1 of the class's vtable 0x012571A0 (RTTI).
+// Name: FableWin.pdb (one PDB). The template's int instance is the landed 0x00569AF0, with the same body.
+// Callees: std::vector<ECategory>::resize(n, const T&) 0x00619000, out of line.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "engine/CHeroLogBook.h"
+#include "engine/CPersistContext_TransferableVector.h"
 
-// Element/proxy object; the engine helper at 0x5697c0 is a __fastcall member
-// (ecx = _Myfirst) taking two stack args (arg, &tmp). Reloc-masked call.
-struct Elem {
-    EWeaponClass* Move_00619000(EWeaponClass* arg, EWeaponClass* dest);
-};
-
-struct Vec {
-    void* _Myproxy;   // +0
-    Elem* _Myfirst;   // +4
-    EWeaponClass* Inner(EWeaponClass* arg);
-};
-
-EWeaponClass* Vec::Inner(EWeaponClass* arg)
+template <class T>
+void CPersistContext_TransferableVector<T>::Resize(long size)
 {
-    EWeaponClass tmp = 0;
-    return this->_Myfirst->Move_00619000(arg, &tmp);
+    TransVector->resize(size, T());
 }
+template void CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::Resize(long);

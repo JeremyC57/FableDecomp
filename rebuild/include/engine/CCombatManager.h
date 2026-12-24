@@ -43,6 +43,10 @@ public:
  // FABLE_RETAIL_CCOMBATMANAGER_ISATTACKING spelling (in neither PDB). Declaration only.
  bool IsAttacker(const CThingCreatureBase& creature) const;             // 0x006E92C0
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_ISATTACKED
+ // Opt-in (unit of 0x00661EC0): Ego_r.pdb and FableWin.pdb ?IsAttacked@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z, out of line at 0x006E9270. Declaration only.
+ bool IsAttacked(const CThingCreatureBase& creature) const;             // 0x006E9270
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_ISATTACKERON
  // Opt-in (NF207, 2026-11-20, row 0x006E9310): Ego_r.pdb (0x00712570) + FableWin.pdb (0x02412B50)
  // ?IsAttackerOn@CCombatManager@@QBE_NABVCThingCreatureBase@@0@Z, out of line at 0x006E9310 (the IsAttacker twin: the Combatants

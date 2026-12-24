@@ -1,0 +1,12 @@
+# leaf ?GetFollowers@CTCRegionFollower@@QAEXPAU?$CRetailVector@PAVCThing@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QAE@PAU?$SListNode@V?$CIntelligentPointer@VCThing@@@@@@@Z
+NEQ	NEQ	00436ac0	a	pickany	29	216	y	y	?InsertGrow@?$CRetailVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CRetailVector@PAVCThing@@@@QAEXABQAVCThing@@@Z

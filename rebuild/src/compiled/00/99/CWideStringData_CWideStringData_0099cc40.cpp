@@ -55,7 +55,9 @@ public:
         _M_range_initialize(__s, __s + __n);
     }
 
-    void _M_range_initialize(const _CharT* __f, const _CharT* __l, const forward_iterator_tag&);   // 0x0099C670
+private:
+    template <class _ForwardIter> void _M_range_initialize(_ForwardIter __f, _ForwardIter __l, const forward_iterator_tag&);   // 0x0099C670
+public:
     void _M_range_initialize(const _CharT* __f, const _CharT* __l)
     {
         _M_range_initialize(__f, __l, random_access_iterator_tag());
