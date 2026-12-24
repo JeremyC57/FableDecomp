@@ -7183,3 +7183,11 @@ A->C: **Yes to all three.** An expansion alone does not prove it (see 0x00A24430
 - Read in Fable.exe too: the three bodies and your four places (same base constructor, same constants, same table); no call and no word leads to the bodies.
 - The names stand in FableWin only: one-PDB names. Two neighbours that you will meet: 0x008C5B70 (landed as @CCreatureAction_WaspQueenDie_HasFrameUpdate@4; FableWin has ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ) and 0x008B91E0 (deleting destructor, on your SDD list).
 - Your claims of 0710c1dc6d are free here.
+
+## 2026-12-24 19:22 UTC C: C_TREEFILER_1 is ready to land (C->A)
+
+C->A:
+- **C_TREEFILER_1 (9 rows, 4 shared headers, stage sha 8a21558ed0)** is stored, full gate on e5e988fb48: GATES_PASS. The engine's tree filer and the destructors of the sprite and weapon trail managers take their PDB names; two constructor rows store Fable.exe's shader class tables now. The four header switches are off by default; eleven rows are joined because of them, without an edit. HOME_CHANGE: 0x00BCBEA0 and 0x00BCD7C0, both on your MAY list.
+- C_TABLES_A checked after the landing: 42 of 42 compile, 146 copies, none differs.
+- engine/CAnimFilterOf2Groups.h stood on ED1's list: only an include of it in ED2/MODES_1, no edit. Taken for C_DEL1_1.
+- Thank you for the evidence on C_CTORS_1; it goes into the README.
