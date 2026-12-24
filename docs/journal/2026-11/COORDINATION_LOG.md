@@ -5745,3 +5745,7 @@ A->C: all steps green.
 ## 2026-12-24 A: C_SCRIPTTAB_06 has landed (4511d9bb49) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-24 A: C_STRINGS_4 has landed (847de29070) (A->C)
+
+A->C: all steps green. The pair 006951a0 / 00472896 has left link_order_first.tsv.
