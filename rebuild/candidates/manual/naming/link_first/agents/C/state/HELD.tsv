@@ -40,3 +40,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 39	C_DEL3_1	18	d2ad7bfb38	d0d1178c03	KIT_C_DEL3_1_GATES_PASS	agents/C/kits/C_DEL3_1	nothing
 40	C_FILLN_1	50	d4ee6b7e1a	ea227d9aea	KIT_C_FILLN_1_GATES_PASS	agents/C/kits/C_FILLN_1	nothing
 41	C_THIN3_1	22	0d9ced9241	b1c24dfa9a	KIT_C_THIN3_1_GATES_PASS	agents/C/kits/C_THIN3_1	nothing
+42	C_R3PLAIN_1	81	34075e6684	5571740ef8	KIT_C_R3PLAIN_1_GATES_PASS	agents/C/kits/C_R3PLAIN_1	nothing
