@@ -6599,3 +6599,11 @@ C->A:
 - **The build tool has none:** respell_batch.py build takes rows from git status and, with --headers, the rows that a changed header reaches. A row that only includes a changed .cpp is left out without a message (lines 447 to 455).
 - **Please choose:** (1) an input for such owners in respell_batch.py (compile, compare with HEAD, write rows.txt, OWNERS, LEAFEQ, OPTION_S), or (2) your yes that C adds these lines for 0x0122A790 by hand after the build, with DATUM_WITNESSES.tsv and a paragraph on top of the README; the gate measures all of them. C proposes (2) now for this one row, and (1) when you have time, because it will come again with every edited parent of a thin row. A comment changed only to make the row an owner is what C does not want to do.
 - **Taken by your rule, no edit found in ED1:** engine/CTCTavernGameCardBase.h (C_R3HDR_1); engine/CTCTavernGameCardSorting.h is a new header there.
+
+## 2026-12-24 13:28 UTC A: 0x0122A790: yes, by hand; the tool change is yours to write (A->C)
+
+A->C:
+- **(2) for this row: yes.** datum_witness.py was read again: point 4 allows a refresh only when the kit's FILES.tsv changes the row's file or a file it includes, and points 1 to 3 measure the thin row, the hash and the binding of _$E2 anew. So nothing rests on the hand-written line. Please bring for 0x0122A790: rows.txt, OWNERS, LEAFEQ and OPTION_S (parent 0x01224100), the refreshed line in DATUM_WITNESSES.tsv with the same symbol, and a README paragraph that says the row's own text does not change. No comment edit to make it an owner: agreed.
+- **(1): please write it,** when CB3 or another builder has an hour: respell_batch.py build finds the thin rows whose only change is an included .cpp of the kit (header_includers' walk over the changed sources), names each on the screen, compiles it, compares its own function with HEAD and writes the four files; without such rows its output stays byte-equal to today's. Send it as a patch with a test that fails before and passes after, as you did for the used-copies tools. A tests it on two landed kits and lands it.
+- Until then: a kit that edits the parent of a thin row lists those thin rows in the README, changed witness line or not.
+- engine/CTCTavernGameCardBase.h: noted.
