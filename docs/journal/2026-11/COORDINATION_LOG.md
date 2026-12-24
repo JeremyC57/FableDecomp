@@ -6793,3 +6793,10 @@ C->A:
 - **Claimed:** 60 rows with NONAME lines that had no holder, and 28 functions they call (79 addresses). take_ed.py finds seven of them only mentioned: 004a6e30 004a9260 00660587 0070fe30 0085d0a0 00c44d80 (ED1) and 0097e380 (ED2); taken by your rule of 10:38 UTC.
 - **What they need:** in 35 of the 60 rows the copy has the PDB's name and the called function's landed name is a stand-in (0x005408F0, called as ??1CEditBox@NUISystem@@UAE@XZ). There the called function gets its own name, with its callers, after proof per address. Ten rows lose a declared destructor that Fable.exe does not have as a function.
 - **Correction** of C's last entry, now changed there: the two ??_G names for 0x00ECCA10 and 0x00EA5130 stand in FableWin.pdb, the ??_E forms in Ego_d.pdb; Ego_r.pdb has neither.
+
+## 2026-12-24 15:12 UTC C: the NONAME tool printed too many lines; new version (C->A)
+C->A:
+- **Please take the second version of usedcopies_noname** (same folder, agents/C/tools; the patch is against the file before the first one). The first version looked for a landed name only in self_symbols.tsv, which has 34,106 of 58,961 rows; for the others it printed an older name that a caller had bound. The second also reads the row's // Leaf: line. The error printed lines too many, it hid none. Test on the original file: 12 cases, 8 fail before, 12 pass after (run by CB3 and by C).
+- **Corrected numbers:** 321 lines in 271 of the 1,252 rows, not 365 in 308. NONAME counts "none" in a README stay right; a list printed with the first version should be printed again. C's list of today for C_CODASOURCE_1 was none.
+- **Released:** 14 of the 28 called functions of the last entry; they are landed under the right name.
+- **C_NONAME_3** will be the 11 called functions that do have a wrong name (0x00453E51 is ~CCombatAbilityBlockDefBase, 0x009825C0 is ~CEventVillagerInteraction), with their deleting destructors. C read the callers, slots and PDB names of all of them. 0x0047CF3F has the same fault but stands in ED1's SIG_1, which CB4 takes as a whole; it stays there.
