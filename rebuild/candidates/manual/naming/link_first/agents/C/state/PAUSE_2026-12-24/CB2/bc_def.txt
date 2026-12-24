@@ -1,0 +1,14 @@
+??0CBaseClass@@QAE@XZ D 12 0099a2f0 0099a4d0 00d50c60 00d7f460 00e04bd0 00e83a20 00edf3a0 00edfa00 00f00c90 00f045e0 00f051d0 00f08e90
+?Validate@CInitBaseClass@@UBEXXZ D 1 0099a340
+??_GCInitBaseClass@@UAEPAXI@Z D 2 0099a410 00a0a920
+?Initialise@CInitBaseClass@@IAE_NXZ D 1 0099a350
+??_GCBaseClassNonCopyable@@MAEPAXI@Z D 1 0099a2f0
+?Validate@CBaseObject@@UBEXXZ D 1 0099a400
+??0CBaseClassNonCopyable@@IAE@XZ D 1 0099a2f0
+?Uninitialise@CInitBaseClass@@IAEXXZ D 2 0099a360 0099a410
+??1CInitBaseClass@@UAE@XZ D 1 0099a410
+??0CBaseObject@@IAE@ABV0@@Z D 1 0099a390
+??4CBaseObject@@IAEAAV0@ABV0@@Z D 1 0099a3b0
+??_GCBaseObject@@MAEPAXI@Z D 2 0099a390 0099a4d0
+??0CBaseObject@@IAE@XZ D 1 0099a4d0
+?ClearIntelligentPointers@CBaseObject@@QAEXXZ D 1 0099a3c0

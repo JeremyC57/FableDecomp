@@ -1,0 +1,13 @@
+stand-in 00ce7670 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d16dc0 -> 004abe90 ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+stand-in 00d16dc0 -> 004aa840 ??1CScriptThingRuntime@@UAE@XZ | home self ??1CScriptThing@@UAE@XZ
+stand-in 00d16dc0 -> 00cb7e50 ?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharS | home self ?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharStri
+stand-in 00d16dc0 -> 004abe90 ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+stand-in 00d16dc0 -> 004aa840 ??1CScriptThingRuntime@@UAE@XZ | home self ??1CScriptThing@@UAE@XZ
+stand-in 00d16dc0 -> 00cb7e50 ?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharS | home self ?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharStri
+stand-in 00d1b200 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d3a4a0 -> 00d3ace0 ?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ | home self ?SpeakConversationLine@CFishCompOrganiser@@QAEXXZ
+stand-in 00d3a4a0 -> 00d3a9b0 ?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ | home self ?MakeRoundStartComment@CFH_Prisoner@@QAEXXZ
+stand-in 00d3a4a0 -> 00d3ace0 ?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ | home self ?SpeakConversationLine@CFishCompOrganiser@@QAEXXZ
+stand-in 00d87cb0 -> 00d890a0 ?Alloc@CSummonedCreature@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCou | home self ?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCo
+CALLTARGETS C_SPAWNEDHDR_1: 6258 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

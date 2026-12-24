@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScriptCBSTeacher_Alloc_00e96fb0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScriptCBSTeacher_Alloc_00e96fb0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CBS_Teacher();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_HeroDollsScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

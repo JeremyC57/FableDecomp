@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingCentre_Alloc_00e0d760.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingCentre_Alloc_00e0d760.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CUndeadRisingCentre();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_UndeadRisingScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

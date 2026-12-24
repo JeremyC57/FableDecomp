@@ -1,0 +1,10 @@
+00b16210=?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+00b17910=?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ
+00b17930=??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z
+00b0fbe0=?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+00b15b20=??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z
+00af2a30=?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+00af2ac0=?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z
+00af2af0=??_GCPSCBase@NParticleEngine@@UAEPAXI@Z
+00b17990=?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+00b18060=?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z

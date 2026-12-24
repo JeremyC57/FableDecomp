@@ -1,0 +1,21 @@
+00a39b40 head: GATE2 BAD | new: GATE2 OK
+00a39b70 head: GATE2 BAD | new: GATE2 OK
+00a39ba0 head: GATE2 OK | new: GATE2 OK
+00a39bb0 head: GATE2 OK | new: GATE2 OK
+00a39be0 head: GATE2 OK | new: GATE2 OK
+00a39bf0 head: GATE2 OK | new: GATE2 OK
+00a39c00 head: GATE2 OK | new: GATE2 OK
+00a39c10 head: GATE2 OK | new: GATE2 OK
+00a39c20 head: GATE2 OK | new: GATE2 OK
+00a39c30 head: GATE2 OK | new: GATE2 OK
+00a39c40 head: GATE2 OK | new: GATE2 OK
+00a39c70 head: GATE2 OK | new: GATE2 OK
+00a39c80 head: GATE2 BAD | new: GATE2 OK
+00a39cc0 head: GATE2 OK | new: GATE2 OK
+00a39d20 head: GATE2 OK | new: GATE2 OK
+00a39d80 head: GATE2 BAD | new: GATE2 OK
+00a39dc0 head: GATE2 OK | new: GATE2 OK
+00a39dd0 head: GATE2 OK | new: GATE2 OK
+00a39de0 head: GATE2 OK | new: GATE2 OK
+00a39df0 head: GATE2 BAD | new: GATE2 OK
+done

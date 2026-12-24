@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e755f0.cpp
+@@ -58,6 +58,7 @@
+ namespace NScript {
+ class CV_ExposeMayorScript : public CQuestScriptObject {
+ public:   // vtable 0x012E96CC
++    virtual ~CV_ExposeMayorScript();
+     long Path;                                     // +0x48 (PATH_ID)
+     long StageNumber;                              // +0x4c (STAGE_IN_PATH)
+     bool HeroFlashedLightsCorrectly;               // +0x50

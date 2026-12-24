@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_GetParentScript_00e0f4a0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_GetParentScript_00e0f4a0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CFleeingWoman();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_WaspBossScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

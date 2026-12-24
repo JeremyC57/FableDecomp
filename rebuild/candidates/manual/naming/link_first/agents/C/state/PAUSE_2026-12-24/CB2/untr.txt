@@ -1,0 +1,10 @@
+rebuild/include/engine/CCreatureAction_MagicBlast.h
+rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h
+rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h
+rebuild/include/engine/CEngineClothSimulationStaticMesh.h
+rebuild/include/engine/CEngineSceneEnumerator.h
+rebuild/include/engine/CParticleDataBank.h
+rebuild/include/engine/CParticleUpdateParamCallback.h
+rebuild/include/engine/CShaderPointLight.h
+rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h
+rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp.orig

@@ -1,0 +1,4 @@
+headers ['CPSCEmitterGeneric.h', 'CPSCLight.h', 'CPSCUpdateNormal.h', 'NParticleEngine_CPSCOrbit.h'] rows 36
+00b0ca90 DIFF ??_7CPSCUpdateNormal@NParticleEngine@@6B@
+00b0f990 DIFF ??_7CPSCUpdateNormal@NParticleEngine@@6B@
+same 34 not same 2

@@ -1,0 +1,2 @@
+address	name	evidence
+00b1ae40	NParticleEngine::CPSCLight::GetGUIName	Ego_r / FableWin ?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ; slot 6 of the class table 0x012A0624 (RTTI NParticleEngine::CPSCLight) and of no other table

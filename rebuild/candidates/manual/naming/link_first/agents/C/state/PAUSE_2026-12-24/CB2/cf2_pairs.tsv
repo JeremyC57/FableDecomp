@@ -1,0 +1,5 @@
+00aa6a60	?Resize@?$CArray@VC3DVector@@@@QAEXKABVC3DVector@@@Z	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	0075c040
+00abd150	?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z	00a96a90
+00abd150	?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z	?_M_fill_insert@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXPAVC3DVertex2@@IABV3@@Z	00a97040
+00ac2920	?N@C3DMeshPartitionElement@@QAEXPAX@Z	?WriteToFile@C3DMeshPartitionElement@@QBEXAAVCDataOutputStream@@@Z	00ac27a0
+00ac29c0	??_7C3DMeshFilePartitionChunkRetail@@6B@	??_7C3DMeshFilePartitionChunk@@6B@	0129ef4c

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScriptCACDummyStatic_Alloc_00e33bc0.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScriptCACDummyStatic_Alloc_00e33bc0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CAC_DummyStatic();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_ArcheryCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

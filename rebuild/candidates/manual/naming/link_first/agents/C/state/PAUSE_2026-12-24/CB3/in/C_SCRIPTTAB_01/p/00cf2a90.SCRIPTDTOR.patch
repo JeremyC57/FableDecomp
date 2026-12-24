@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScriptCBowerstoneFan_Alloc_00cf2a90.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScriptCBowerstoneFan_Alloc_00cf2a90.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CBowerstoneFan();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_ArenaHoldingScriptScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

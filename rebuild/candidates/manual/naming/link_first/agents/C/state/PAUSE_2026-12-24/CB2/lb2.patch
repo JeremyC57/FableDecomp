@@ -1,0 +1,1794 @@
+diff --git a/rebuild/include/engine/COptimisedPrimitive.h b/rebuild/include/engine/COptimisedPrimitive.h
+index 0ab00475ac..2526d4137c 100644
+--- a/rebuild/include/engine/COptimisedPrimitive.h
++++ b/rebuild/include/engine/COptimisedPrimitive.h
+@@ -66,6 +66,11 @@ private:
+ #endif
+  void PopFrontContraction();
+  void UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction);
++#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS
++ // Opt-in (row 0x00ACD960's unit): Ego_r.pdb ?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z
++ // (private), out of line at 0x00AC96E0. Declaration only.
++ void UpdateContractions(const CSubContraction& sub);                                               // 0x00AC96E0
++#endif
+ public:
+  void Optimise(float max_cost);                                                                     // 0x00ACD960
+ private:
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp
+index ec797063ab..133065a4a4 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp
+@@ -1,23 +1,35 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::Optimise(float max_error) -- contract vertex pairs cheapest first until the cheapest costs more than max_error: pop stale (non-existing) contractions, re-cost illegal fold-overs with the high penalty, perform the rest
+ // Fidelity: test legality, then handle fold-over in the nested branch at 0x00ACDA3C.
+ // Leaf: ?Optimise@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+-// Flags: /Gr
+ // Retail: Fable.exe, 0x00ACD960, 383 bytes, thiscall, ret 4.
++// Translation unit: Optimise, UpdateCost 0x00AC8A60 and UpdateContractions 0x00AC96E0 come from the same own object in all three PDBs
++//   (lib_3d_quadric_optimiser_internals.obj); the thin rows of the last two include this file. The bodies of insert_equal 0x00AD54B0 and _M_insert
++//   0x00AD4540 have to be visible: UpdateCost then keeps the count block of its copy in esi (121 bytes; 132 with the declarations alone).
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+ #define FABLE_RETAIL_STLP_SET
+ #define FABLE_RETAIL_STLP_MULTIMAP_BEGIN_END
+ #define FABLE_RETAIL_STLP_MULTIMAP_EMPTY
+ #define FABLE_RETAIL_STLP_SET_EMPTY
+ #define FABLE_RETAIL_STLP_TREE_ERASE
+ #define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#define FABLE_RETAIL_STLP_TREE_INSERT_EQUAL_BODY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+ #define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_ISILLEGAL
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_DETECTFOLDOVER_SUB
++#define FABLE_RETAIL_STLP_MAP_BEGIN_END
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+ #include <new>
+ #include "stlport/fable_map.h"
+ #include "engine/CArray.h"
+@@ -67,5 +79,15 @@ void COptimisedPrimitive::PopFrontContraction()
+     VertexPairContractions.erase(front);
+ }
+ 
+-
++// After a sub-pair contraction: every pair contraction of the first vertex is computed again and moved to its new cost.
++void COptimisedPrimitive::UpdateContractions(const CSubContraction& sub)
++{
++    COptimisedVertex& vertex = Vertices[sub.Index1];
++    for (std::map<unsigned long, CContractionReference>::iterator i = vertex.PairContractions.begin(); i != vertex.PairContractions.end(); ++i) {
++        CContractionReference reference = i->second;
++        CCountedPointer<CVertexPairContraction> contraction = reference.Contraction;
++        ComputeContraction(*contraction);
++        UpdateCost(contraction);
++    }
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+index 0cda6b70aa..0ad62596e3 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+@@ -1,312 +1,13 @@
+ // QuadricOptimiserInternals::COptimisedPrimitive::UpdateContractions(const CSubContraction& sub) -- after a sub-pair contraction, recompute every pair contraction that references the sub-pair's first vertex and re-key its cost
+ // Leaf: ?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC96E0, 236 bytes (+4 int3), thiscall `ret 4`.
+ // Identity: Ego_r.pdb `?UpdateContractions@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@@Z`
+-//   (private); its only caller is the landed COptimisedPrimitive::PerformContraction 0x00ACD840 (third loop, declared
+-//   there as UpdateSubPair_00ac96e0). Callees by PDB signature: ComputeContraction(CVertexPairContraction&) 0x00AC92C0
++//   (private); its only caller is the landed COptimisedPrimitive::PerformContraction 0x00ACD840 (third
++//   loop). Callees by PDB signature: ComputeContraction(CVertexPairContraction&) 0x00AC92C0
+ //   (one pointer argument; tests Unsplit +1 and defers to ComputeSelfContraction 0x00AC7EB0) and
+ //   UpdateCost(const CCountedPointer<CVertexPairContraction>&) 0x00AC8A60; the count block's DeleteFunc, operator
+ //   delete 0x00BFE9BC. Catalog label "QuadricOptimiser_ProcessVertexContraction" is descriptive.
+-// Layout (retail, STLport 12-byte containers): COptimisedPrimitive Vertices +0x10 (0xB8-byte COptimisedVertex);
+-//   COptimisedVertex::PairContractions (map<unsigned long, CContractionReference>) +0xA8; node value +0x10 = key,
+-//   Contraction {Data +0x14, Info +0x18}, SubIndex +0x1C.
+-// Shape: the map walk re-reads end() (the header) every pass and inlines `_Rb_global<bool>::_M_increment`; per entry
+-//   two add-refs: the CContractionReference copy (kept in registers, released last with its dead zeroing removed) and
+-//   the counted-pointer local handed to UpdateCost (in the frame, released first, Data/Info zeroed). The two callees
+-//   carry same-TU `__declspec(noinline)` bodies (UpdateCost following its retail code, a ComputeContraction stand-in): with them
+-//   declaration-only, VC7.1 treats the frame local as escaped -- it re-reads Data for ComputeContraction and Info
+-//   after UpdateCost and in the release (252 bytes); with the bodies visible it keeps both in eax/esi as retail.
+-extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* p) { return p; }
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-namespace QuadricOptimiserInternals {
+-class CVertexPairContraction;
+-class CContractionReference {
+-public:
+-    CCountedPointer<CVertexPairContraction> Contraction;   // +0
+-    unsigned long                           SubIndex;      // +8
+-};
+-}
+-
+-namespace std {
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Tp _M_data;
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline bool __fastcall operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+-{
+-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+-}
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Base_ptr __x, _Base_ptr& __root);                         // 0x0042971D
+-    static _Base_ptr __cdecl _Rebalance_for_erase(_Base_ptr __z, _Base_ptr& __root,
+-                                                  _Base_ptr& __leftmost, _Base_ptr& __rightmost);   // 0x0042A34E
+-    static _Base_ptr __cdecl _M_increment(_Base_ptr _M_node)
+-    {
+-        if (_M_node->_M_right != 0) {
+-            _M_node = _M_node->_M_right;
+-            while (_M_node->_M_left != 0)
+-                _M_node = _M_node->_M_left;
+-        }
+-        else {
+-            _Base_ptr __y = _M_node->_M_parent;
+-            while (_M_node == __y->_M_right) {
+-                _M_node = __y;
+-                __y = __y->_M_parent;
+-            }
+-            if (_M_node->_M_right != __y)
+-                _M_node = __y;
+-        }
+-        return _M_node;
+-    }
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-    bool operator==(const _Rb_tree_base_iterator& __y) const { return _M_node == __y._M_node; }
+-    bool operator!=(const _Rb_tree_base_iterator& __y) const { return _M_node != __y._M_node; }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp& reference; typedef _Tp* pointer; };
+-template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp& reference; typedef const _Tp* pointer; };
+-
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+-    typename _Traits::reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    typename _Traits::pointer operator->() const { return &(operator*()); }
+-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-
+-    _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
+-    unsigned int _M_node_count;                                    // +0x04
+-    _Compare     _M_key_compare;                                   // +0x08
+-
+-    _Link_type _M_allocate_node() { return (_Link_type)malloc(sizeof(_Node)); }
+-    void _M_deallocate_node(_Link_type __p) { if (__p != 0) free(__p); }
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = _M_allocate_node();
+-        new (&__tmp->_M_value_field) value_type(__x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-    _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)_M_header._M_data->_M_right; }
+-    static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+-
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    iterator end() { return iterator(_M_header._M_data); }
+-
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);       // 0x00AD54B0 for the cost multimap
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-            _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+-        __y->_M_value_field.~value_type();
+-        _M_deallocate_node(__y);
+-        --_M_node_count;
+-    }
+-};
+-
+-
+-template <class _Key, class _Tp, class _Compare, class _Alloc> class multimap {
+-public:
+-    typedef _Key key_type;
+-    typedef _Tp mapped_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;                                     // +0x00
+-    iterator insert(const value_type& __x) { return _M_t.insert_equal(__x); }
+-    void erase(iterator __position) { _M_t.erase(__position); }
+-};
+-
+-template <class _Key, class _Tp, class _Compare, class _Alloc> class map {
+-public:
+-    typedef _Key key_type;
+-    typedef _Tp mapped_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    typedef typename _Rep_type::const_iterator const_iterator;
+-    _Rep_type _M_t;                                     // +0x00
+-    iterator begin() { return _M_t.begin(); }
+-    iterator end() { return _M_t.end(); }
+-};
+-
+-}   // namespace std
+-
+-#include "engine/C3DVector.h"
+-
+-namespace QuadricOptimiserInternals {
+-
+-class CSubContraction {
+-public:
+-    unsigned long Vertex1;                              // +0x00
+-    unsigned long Vertex2;                              // +0x04
+-};
+-
+-template <class T> class CArray {                       // retail STLport vector, 12 bytes
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T& operator[](unsigned long n) { return _M_start[n]; }
+-};
+-
+-typedef std::multimap<float, CCountedPointer<CVertexPairContraction>, std::less<float>,
+-                       std::allocator<std::pair<const float, CCountedPointer<CVertexPairContraction> > > > TContractionQueue;
+-
+-class CVertexPairContraction {                          // retail layout (landed PerformContraction 0x00ACD840)
+-public:
+-    bool                      Exists;                   // +0x00
+-    bool                      Unsplit;                  // +0x01
+-    CArray<CSubContraction>   SubContractions;          // +0x04
+-    float                     Weight2;                  // +0x10
+-    float                     Cost;                     // +0x14
+-    C3DVector                 ResultingPosition;        // +0x18
+-    TContractionQueue::iterator ListIterator;           // +0x24
+-};
+-
+-class COptimisedVertex {                                // retail 0xB8 bytes
+-public:
+-    C3DVector     Position;                             // +0x00
+-    C3DVector     Normal;                               // +0x0C
+-    C3DVector     TextureCoord;                         // +0x18
+-    unsigned char _pad24[0xA8 - 0x24];                  // PositionError +0x28, Cost +0x80, FaceList +0x84, Exists +0x90,
+-                                                        // UniqueIndex +0x94, OutputIndex +0x98, Groups +0x9C
+-    std::map<unsigned long, CContractionReference, std::less<unsigned long>,
+-              std::allocator<std::pair<const unsigned long, CContractionReference> > > PairContractions;   // +0xA8
+-    unsigned char _padB4[4];
+-};
+-
+-class COptimisedPrimitive {
+-public:
+-    long                       MaterialIndex;           // +0x00
+-    unsigned char              UniqueVertices[0xC];     // +0x04
+-    CArray<COptimisedVertex>   Vertices;                // +0x10
+-    unsigned char              Faces[0xC];              // +0x1C
+-    unsigned char              Edges[0xC];              // +0x28
+-    TContractionQueue          VertexPairContractions;  // +0x34
+-private:
+-    void ComputeSelfContraction(CVertexPairContraction& contraction);                          // 0x00AC7EB0
+-    void ComputeContraction(CVertexPairContraction& contraction);                              // 0x00AC92C0
+-    void UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction);               // 0x00AC8A60
+-    void UpdateContractions(const CSubContraction& sub);
+-};
+-
+-// Same-TU callees (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
+-// contraction's queue entry, re-insert it under its new cost); ComputeContraction is a stand-in that keeps only the
+-// opening Unsplit dispatch of the 0xD4-frame retail body 0x00AC92C0. Both stay out of line as in retail.
+-__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+-{
+-    if (contraction.Unsplit)
+-        ComputeSelfContraction(contraction);
+-}
+-
+-__declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+-{
+-    if (contraction->Exists) {
+-        VertexPairContractions.erase(contraction->ListIterator);
+-        contraction->ListIterator = VertexPairContractions.insert(TContractionQueue::value_type(contraction->Cost, contraction));
+-    }
+-}
+-
+-void COptimisedPrimitive::UpdateContractions(const CSubContraction& sub)
+-{
+-    COptimisedVertex& vertex = Vertices[sub.Vertex1];
+-    for (std::map<unsigned long, CContractionReference, std::less<unsigned long>,
+-                   std::allocator<std::pair<const unsigned long, CContractionReference> > >::iterator i =
+-             vertex.PairContractions.begin();
+-         i != vertex.PairContractions.end(); ++i) {
+-        CContractionReference reference = i->second;
+-        CCountedPointer<CVertexPairContraction> contraction = reference.Contraction;
+-        ComputeContraction(*contraction);
+-        UpdateCost(contraction);
+-    }
+-}
+-
+-}
+\ No newline at end of file
++// Shape: two add-refs per entry, the CContractionReference copy (kept in registers, released last) and the counted pointer handed to UpdateCost
++//   (in the frame, released first). VC7.1 keeps both in eax / esi only because the body of UpdateCost stands in the same unit.
++// Option S thin row: the function is defined in the unit of Optimise 0x00ACD960, included below; no code of its own.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+index 513aec38af..775b6b8449 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+@@ -1,59 +1,5 @@
+-// 00ac8a60 QuadricOptimiserInternals::COptimisedPrimitive::UpdateCost
++// QuadricOptimiserInternals::COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction) -- if the pair contraction still exists, take it out of the cost queue and put it back under its new cost
+ // Leaf: ?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Flags:
+-#include <stddef.h>
+-#include <new>
+-extern "C" void*__cdecl malloc(size_t);
+-#include "engine/CCountedPointer.h"
+-#define COptimisedPrimitive COptimisedPrimitiveFields
+-#include "engine/COptimisedPrimitive.h"
+-#undef COptimisedPrimitive
+-namespace std{
+-template<class T>class allocator{public:T*allocate(size_t n){return static_cast<T*>(malloc(n*sizeof(T)));}};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A>class _Vector_base{protected:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};
+-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{};
+-template<class A,class B>struct pair{typedef A first_type;typedef B second_type;A first;B second;pair(const A&a,const B&b):first(a),second(b){}};
+-template<class A,class R>struct unary_function{typedef A argument_type;typedef R result_type;};
+-template<class A,class B,class R>struct binary_function{typedef A first_argument_type;typedef B second_argument_type;typedef R result_type;};
+-template<class T>struct less:public binary_function<T,T,bool>{bool operator()(const T&a,const T&b)const{return a<b;}};
+-template<class P>struct _Select1st:public unary_function<P,typename P::first_type>{const typename P::first_type&operator()(const P&p)const{return p.first;}};
+-template<class T>struct _Nonconst_traits{typedef T*pointer;typedef T&reference;};
+-struct _Rb_tree_node_base{bool _M_color;_Rb_tree_node_base*_M_parent,*_M_left,*_M_right;};
+-template<class Dummy>class _Rb_global{public:static void __cdecl _Rebalance(_Rb_tree_node_base*,_Rb_tree_node_base*&);};
+-template<class T>struct _Rb_tree_node:public _Rb_tree_node_base{T _M_value_field;};
+-struct _Rb_tree_base_iterator{_Rb_tree_node_base*_M_node;};
+-template<class T,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iterator{_Rb_tree_iterator(){} _Rb_tree_iterator(_Rb_tree_node<T>*node){_M_node=node;} _Rb_tree_iterator(const _Rb_tree_iterator&x){_M_node=x._M_node;}};
+-template<class T,class A>struct _Rb_tree_base{protected:_STLP_alloc_proxy<_Rb_tree_node<T>*,_Rb_tree_node<T>,allocator<_Rb_tree_node<T> > >_M_header;};
+-template<class K,class V,class Select,class Compare,class A=allocator<V> >class _Rb_tree:public _Rb_tree_base<V,A>{protected:unsigned int _M_node_count;Compare _M_key_compare;public:typedef _Rb_tree_iterator<V,_Nonconst_traits<V> >iterator;void erase(iterator);__declspec(noinline) iterator insert_equal(const V&v){_Rb_tree_node<V>*y=this->_M_header._M_data;_Rb_tree_node<V>*x=static_cast<_Rb_tree_node<V>*>(y->_M_parent);while(x){y=x;x=static_cast<_Rb_tree_node<V>*>(_M_key_compare(Select()(v),Select()(x->_M_value_field))?x->_M_left:x->_M_right);}return _M_insert(x,y,v,0);}
+-private:
+- __declspec(noinline) iterator _M_insert(_Rb_tree_node_base*x,_Rb_tree_node_base*y,const V&v,_Rb_tree_node_base*w){
+-  _Rb_tree_node<V>*z;
+-  if(y==this->_M_header._M_data||(w==0&&(x!=0||_M_key_compare(Select()(v),Select()(static_cast<_Rb_tree_node<V>*>(y)->_M_value_field))))){
+-   z=_M_create_node(v);y->_M_left=z;
+-   if(y==this->_M_header._M_data){this->_M_header._M_data->_M_parent=z;this->_M_header._M_data->_M_right=z;}else if(y==this->_M_header._M_data->_M_left)this->_M_header._M_data->_M_left=z;
+-  }else{z=_M_create_node(v);y->_M_right=z;if(y==this->_M_header._M_data->_M_right)this->_M_header._M_data->_M_right=z;}
+-  z->_M_parent=y;z->_M_left=z->_M_right=0;_Rb_global<bool>::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);
+- }
+-protected:
+- _Rb_tree_node<V>*_M_create_node(const V&v){_Rb_tree_node<V>*n=this->_M_header.allocate(1);new(&n->_M_value_field)V(v);return n;}
+-};
+-template<class K,class V,class C=less<K>,class A=allocator<pair<const K,V> > >class multimap{typedef pair<const K,V>value_type;typedef _Rb_tree<K,value_type,_Select1st<value_type>,C,A>_Rep_type;_Rep_type _M_t;public:typedef typename _Rep_type::iterator iterator;void erase(iterator p){_M_t.erase(p);}iterator insert(const value_type&v){return _M_t.insert_equal(v);}};
+-}
+-template<class T>class CArray:public std::vector<T>{};
+-#include "engine/C3DVector.h"
+-namespace QuadricOptimiserInternals{
+-class CSubContraction;class CVertexPairContraction;
+-typedef std::multimap<float,CCountedPointer<CVertexPairContraction> > ContractionMap;
+-// Layout: original fields; retail CArray is12 bytes, reducing donor offsets by4.
+-class CVertexPairContraction{public:bool Exists,Unsplit;CArray<CSubContraction>SubContractions;float Weight2,Cost;C3DVector ResultingPosition;ContractionMap::iterator ListIterator;};
+-// Layout: shared flattened fields; original class namespace and private method restored.
+-class COptimisedPrimitive:public COptimisedPrimitiveFields{void UpdateCost(const CCountedPointer<CVertexPairContraction>&);};
+-void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>&contraction){
+- if(contraction->Exists){
+-  reinterpret_cast<ContractionMap&>(VertexPairContractions).erase(contraction->ListIterator);
+-  contraction->ListIterator=reinterpret_cast<ContractionMap&>(VertexPairContractions).insert(std::pair<const float,CCountedPointer<CVertexPairContraction> >(contraction->Cost,contraction));
+- }
+-}
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC8A60, 121 bytes, thiscall, ret 4.
++// Option S thin row: the function is defined in the unit of Optimise 0x00ACD960, included below; no code of its own.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Optimise_00acd960.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+index e417600620..da322bacf8 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp
+@@ -1,5 +1,5 @@
+ // CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitive(CEngineSubPrimitiveStaticMesh& sub_primitive, ERenderPassType pass) -- draw one static mesh primitive inside a render-state capture block: fog / specular on, pick the diffuse mipmap from the camera distance, set the pass's z-write / alpha-test / alpha-blend states, the stencil mask, the shaders and the static blocks' textures, then draw its blocks with an occlusion test around them and reset the device and lighting state
+-// Grade: RELOCATION_MATCH (wfB3d) in this TU, next to the matching body of SetupRenderModeShadersAndConstants 0x00BA2350 (src/00ba2350.cpp, same code):
++// Grade: RELOCATION_MATCH (wfB3d) in this TU, next to the matching body of SetupRenderModeShadersAndConstants 0x00BA2350 (a thin row of this file):
+ //   retail compiled this row with that callee's body visible, so c2 knew &shader_flags / &render_degenerate_triangles are not captured, read them
+ //   lazily and cached shader_flags across later calls (0x00BA5FEB `mov ebx,[ebp-1Ch]`, 0x00BA60F2 `mov al,[ebp-4]`). The 18 + 1 dead asserts of row
+ //   0x00BA2350 leave this row unchanged (measured: RELOCATION_MATCH with and without them).
+@@ -26,7 +26,7 @@
+ //   alpha states) and the occlusion handle at function scope: c2's frame packer treats an address-taken local as live over its whole
+ //   scope, and only this nesting reproduces retail's slot sharing (stages with the subtraction temporary, render-degenerate flag with the
+ //   alpha-ref byte parameter, shader flags with the mipmap temporaries, the occlusion handle alone). FITTED (packer traces, pk.sh).
+-// Translation unit: this file is the retail TU of 0x00BA2350..0x00BA5260 plus the four CEnginePrimitiveManagerMeshBase texture getters (GetDiffuseTexture 0x00BA9360, GetBumpTexture 0x00BA95D0, GetReflectionTexture 0x00BA9830, Get2DAlphaMaskTexture 0x00BA9A70; the last two RELOCATION_MATCH their retail rows in this file). src/00ba2350.cpp and src/00ba5260.cpp carry the same code; only the header comment differs.
++// Translation unit: this file is the retail TU of 0x00BA2350..0x00BA5260 plus the four CEnginePrimitiveManagerMeshBase texture getters (GetDiffuseTexture 0x00BA9360, GetBumpTexture 0x00BA95D0, GetReflectionTexture 0x00BA9830, Get2DAlphaMaskTexture 0x00BA9A70; the last two RELOCATION_MATCH their retail rows in this file). The thin rows 0x00BA2350 and 0x00BA50A0 include it.
+ // Leaf: ?RenderMeshPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_C3DMESHMATERIAL_MAPBANKINDICES
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+index d90e60a39f..de9947218c 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp
+@@ -21,954 +21,5 @@
+ //   mov eax,[ebp-2Ch] ; cmp eax,[ebp-30h] ; jne ; inc dword ptr [ebp-20h]` = the shared engine/GFFloatToLongFloor.h helper (the mipmap size
+ //   floor inside the expanded GetAppropriateMipmap). Per-site attempts table (ASM_RULES 30 + 10): NOT built yet (row parked, see NOTES.md).
+ // Leaf: ?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMeshMaterial@@AAVCEngineSubPrimitiveStaticMesh@@AAVC3DTextureStages@@JPAKPA_N@Z
+-// Translation unit: this file is the retail TU of 0x00BA2350..0x00BA5260 plus the four CEnginePrimitiveManagerMeshBase texture getters (GetDiffuseTexture 0x00BA9360, GetBumpTexture 0x00BA95D0, GetReflectionTexture 0x00BA9830, Get2DAlphaMaskTexture 0x00BA9A70; the last two RELOCATION_MATCH their retail rows in this file). src/00ba2350.cpp and src/00ba5260.cpp carry the same code; only the header comment differs.
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_C3DMESHMATERIAL_MAPBANKINDICES
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER_SATRGBATEXTURE
+-#define FABLE_RETAIL_ASSERT_DEAD_ARM
+-#include "fable_assert.h"
+-#define FABLE_RETAIL_GFDEBUGPDYNAMICCAST_ASSERT
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_C4DVECTOR_INITIALISEFROMCOLOUR
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR_CTOR4_INITIALISE
+-#define FABLE_RETAIL_C2DBOXF
+-#define FABLE_RETAIL_C2DBOXF_COPY
+-#define FABLE_RETAIL_STATICBLOCKS_ORIGINAL_ACCESSORS_BLOCKDRAW
+-#define FABLE_RETAIL_CSHADERRENDERMANAGER_INLINE_BLOCKDRAW
+-#define FABLE_RETAIL_CRENDERMANAGERCORE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_BLANKTEXTURES
+-#define FABLE_RETAIL_C3DPRIMITIVE2_RECORDEDSTATE
+-#define FABLE_RETAIL_C3DTEXTURESTAGES_EQUALS
+-#define FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_STATICBLOCKS
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_STATICBLOCKS
+-#define FABLE_RETAIL_C3DPRIMITIVE2_ANIMATEDBLOCKS
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+-#define FABLE_RETAIL_CTEXTURE
+-#define FABLE_RETAIL_CMOVABLERESOURCE
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETBANK_DIRECT
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
+-#define FABLE_RETAIL_CMANAGEDTEXTURE_TOUCHTEXTURE_GET
+-#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+-#define FABLE_RETAIL_CGRAPHICFRAME
+-#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+-#define FABLE_RETAIL_STATICBLOCKS_ORIGINAL_ACCESSORS
+-#define FABLE_RETAIL_C3DPRIMITIVE2_RENDER
+-#define FABLE_RETAIL_C3DPRIMITIVE2_INDEXBUFFER
+-#define FABLE_RETAIL_C3DPRIMITIVE2_VERTEXBUFFER
+-#define FABLE_RETAIL_C3DPRIMITIVE2_GETVERTEXBUFFER
+-#define FABLE_RETAIL_CINDEXBUFFER
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CENGINEMESHEFFECT
+-#define FABLE_RETAIL_CRENDERSTATEMANAGER_OUTLINE_INLINE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_RENDERMESHPRIMITIVE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_GETAPPROPRIATEMIPMAP
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_PREPAREOCCLUSIONTEST
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_MESHPRIMITIVE
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_ACCESSORS
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVEMESHBASE_ACCESSORS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CMATRIX3X4
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C3DTEXTURESTAGES_CTOR
+-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_NAMED_SQUARED
+-#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKMESH
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKMESH_RENDERINFO
+-#define FABLE_RETAIL_CMESHDATABANKENTRY
+-#define FABLE_RETAIL_CMESHDATABANK_BASES
+-#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+-#define FABLE_RETAIL_CMESHDATABANK_TEXTUREBANK
+-#define FABLE_RETAIL_C3DMESHINFO_GETMESH
+-#define FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT
+-#define FABLE_RETAIL_CGRAPHICINFO_GETWIDTH
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+-#define FABLE_RETAIL_CENGINECAMERA_POSITION
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_MEMBERS
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_CLOTH
+-#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+-#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_OCCLUSIONTEST
+-#define FABLE_RETAIL_C3DPRIMITIVE2_ISDP3BUMP
+-#define FABLE_RETAIL_C3DPRIMITIVE2_ISDP3BUMP_MASK
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKRENDERINFO
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_SETUPRENDERMODE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_REFLECTIONTEXTURE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_2DALPHAMASK
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_SETTEXTUREFACTOR
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTHRENDER
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTHSHADERS
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_STATICMESHSHADERS
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTH2D
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_SETUPBLANKTEXTURES
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVESTATICMESH_PARENTBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKLIGHTS
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SPOTLIGHT
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETFADED_SHADOWGUARD
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETFADED_SHADOWGUARD_DIRECT
+-#define FABLE_RETAIL_CENGINECAMERA_PEEKWINDOW
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_CLOTH2D
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SETUPRENDERMODE
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR
+-#define FABLE_RETAIL_CRGBCOLOUR
+-#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+-#define FABLE_RETAIL_CSHADERRENDERMANAGER_PSCONST_INDEX
+-#define FABLE_RETAIL_C3DMESHINFO_PEEKTEXTUREBANK_MEMBER
+-#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
+-#define FABLE_RETAIL_CENGINESHADOWRENDERER_SHADOWFUNC
+-#define FABLE_RETAIL_CENGINESHADOWRENDERER_SHADOWFUNC_CTOR
+-#define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW
+-#define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS
+-#define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_DEPTHBUFFERTRANSFORM
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETSTIPLEFADETEXTURE
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER_ZERORGBATEXTURE
+-#define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER_ALPHAMASK
+-#include "engine/CRenderManager.h"
+-#include "engine/CShaderRenderManager.h"
+-#include "engine/CRenderStateCaptureBlock.h"
+-#include "engine/CEngineLightingManager.h"
+-#include "engine/CEngineCamera.h"
+-#include "engine/CEnginePrimitiveRenderer.h"
+-#include "engine/CEngineOcclusionManager.h"
+-#include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
+-#include "engine/CEngineSubPrimitiveStaticMesh.h"
+-#include "engine/CEngineInternalPrimitiveMorphedStaticMesh.h"
+-#include "engine/CGraphicInfo.h"
+-#include "engine/CMeshDataBank.h"
+-#include "engine/C3DMeshInfo.h"
+-#include "engine/C3DMesh2.h"
+-#include "engine/C3DPrimitive2.h"
+-#include "engine/C3DTextureStages.h"
+-#include "engine/CVertexBufferWin32.h"
+-#include "engine/GFFloatToLongFloor.h"
+-#include "engine/GFLimit.h"
+-#include "engine/CEngineMeshEffect.h"
+-#include "engine/CEngineInternalPrimitiveStaticMesh.h"
+-#include "engine/C3DMeshMaterial.h"
+-#include "engine/CTexture.h"
+-#include "engine/CRGBColour.h"
+-#include "engine/CRGBFloatColour.h"
+-#include "engine/C4DVector.h"
+-#include "engine/C3DVector.h"
+-#include "engine/C2DBoxF.h"
+-#include "engine/CEngineShadowRenderer.h"
+-#include "engine/CEngineScreenEffectOutlineGlow.h"
+-#include "engine/CEngineResourceManager.h"
+-#include "engine/CEnginePrimitiveTypeInfo.h"
+-#include "engine/CEnginePrimitive2DViewportManager.h"
+-#include "engine/C2DAlphaMaskInfo.h"
+-#include "engine/CEngineRenderEnums.h"
+-#include "engine/GFDebugPDynamicCast.h"
+-
+-namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
+-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
+-namespace NEngineInternal { extern CEngineCamera* GPCamera; }                                                // 0x01436EA0
+-namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }   // 0x01436E78
+-namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }                       // 0x01436E80
+-namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; }                              // 0x01436E9C
+-namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }                                  // 0x01436E5C
+-extern unsigned char GTopBitInByteTable[256];                                       // 0x0143B990
+-extern const float DELTA_NOTIONAL_ZERO;                                               // 0x0129BA3C
+-
+-inline unsigned long FABLE_FASTCALL GFGetTopBitInByte(unsigned char value)
+-{
+-    return GTopBitInByteTable[value];
+-}
+-FABLE_FORCEINLINE const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
+-{
+-    return index < GraphicList.size() ? &GraphicList[index] : 0;
+-}
+-inline bool CShaderRenderManager::IsFixedFunctionVertexMode() const { return FixedFunctionVertexMode; }
+-FABLE_FORCEINLINE void CShaderRenderManager::SelectVertexBuffer(CVertexBufferWin32& vertexBuffer)
+-{
+-    D3DDevice->SetStreamSource(0, vertexBuffer.PVertexBuffer, 0, vertexBuffer.Stride);
+-}
+-FABLE_FORCEINLINE void CRenderManagerCore::FlushRender()
+-{
+-    PD3DDevice->SetStreamSource(0, 0, 0, 0);
+-    PD3DDevice->SetIndices(0);
+-    for (long stage = 0; stage < TextureStagesInUse; ++stage) {
+-        if (CurrentlySelectedTextures[stage]) {
+-            CurrentlySelectedTextures[stage] = 0;
+-            PD3DDevice->SetTexture(stage, 0);
+-        }
+-    }
+-    TextureStagesInUse = 0;
+-}
+-inline float __fastcall CEnginePrimitiveRenderUtil::GetMipmapSizeMultiplier()
+-{
+-    return NEngineInternal::GPPrimitiveRendererSharedData->MipmapSizeMultiplier;
+-}
+-inline void __fastcall CEnginePrimitiveRenderUtil::SetWorldTransform(const CMatrix3x4& transform)
+-{
+-    if (NEngineInternal::GPShaderRenderManager->IsFixedFunctionVertexMode())
+-        NEngineInternal::GPRenderManager->SetWorldTransform(transform);
+-    else
+-        NEngineInternal::GPShaderRenderManager->SetWorldTransform(transform);
+-}
+-inline CEngineCamera& __fastcall CEnginePrimitiveRenderUtil::GetCurrentCamera()
+-{
+-    return *NEngineInternal::GPCamera;
+-}
+-FABLE_FORCEINLINE unsigned long FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetAppropriateMipmap(const C3DVector& camera_position,
+-    const CMatrix3x4& transform, const C3DPrimitive2& mesh_primitive, float scale, const C3DMeshMaterial* material,
+-    const CGraphicDataBank* graphic_bank)
+-{
+-    C3DBoundingSphere sphere = mesh_primitive.GetBoundingSphere();
+-    transform.TransformPoint(sphere.Center);
+-    unsigned long mipmap = 0;
+-    float radius = sphere.GetRadius() * scale;
+-    float distance = (camera_position - sphere.GetCenter()).GetMagnitude();
+-    distance = (distance - radius) * mesh_primitive.GetAverageTextureStretch();
+-    if (distance > DELTA_NOTIONAL_ZERO) {
+-        long graphic_index = material->GetDiffuseMapBankIndex();
+-        if (graphic_index > 0) {
+-            const CGraphicInfo* graphic = graphic_bank->PeekGraphic(graphic_index);
+-            float ratio = (float)graphic->GetWidth() / (CEnginePrimitiveRenderUtil::GetMipmapSizeMultiplier() / distance * scale);
+-            long size = GFFloatToLongFloor(ratio);
+-            GFLimit(size, 1L, 255L);
+-            mipmap = GFGetTopBitInByte((unsigned char)size);
+-        }
+-    }
+-    return mipmap;
+-}
+-inline void FABLE_FASTCALL CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocks(C3DPrimitive2& mesh_primitive,
+-    const C3DTextureStages& texture_stages, bool use_push_buffer, bool render_degenerate_triangles)
+-{
+-    RenderMeshPrimitiveBlocksIndexBuffer(mesh_primitive, texture_stages);
+-    if (render_degenerate_triangles)
+-        RenderMeshPrimitiveBlocksDegenerateTriangles(mesh_primitive, texture_stages);
+-}
+-
+-FABLE_FORCEINLINE void CEnginePrimitiveRenderUtil::SetupAlphaBlendingStatesFromRenderFlags(unsigned long render_flags, ERenderPassType pass, unsigned char alpha,
+-    unsigned char alpha_ref)
+-{
+-    if (pass == 1) {
+-        NEngineInternal::GPRenderManager->SetZBufferWriteEnable(true);
+-        NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
+-        NEngineInternal::GPRenderManager->SetAlphaTestEnable(true);
+-        NEngineInternal::GPRenderManager->SetAlphaRef(alpha_ref);
+-        NEngineInternal::GPRenderManager->SetColourWriteEnable(false);
+-    } else {
+-        if (render_flags & 2) {
+-            NEngineInternal::GPRenderManager->SetAlphaTestEnable(true);
+-            NEngineInternal::GPRenderManager->SetAlphaRef((alpha * alpha_ref) >> 8);
+-        } else {
+-            NEngineInternal::GPRenderManager->SetAlphaTestEnable(false);
+-            NEngineInternal::GPRenderManager->SetAlphaRef(0);
+-        }
+-        if (render_flags & 1) {
+-            NEngineInternal::GPRenderManager->SetZBufferWriteEnable(false);
+-            NEngineInternal::GPRenderManager->SetAlphaBlendEnable(true);
+-            NEngineInternal::GPRenderManager->SetSourceAlphaBlendMode(ALPHA_BLEND_SRC_ALPHA);
+-            NEngineInternal::GPRenderManager->SetDestAlphaBlendMode(ALPHA_BLEND_INV_SRC_ALPHA);
+-            NEngineInternal::GPRenderManager->SetAlphaTestEnable(true);
+-        } else {
+-            NEngineInternal::GPRenderManager->SetZBufferWriteEnable(true);
+-            NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
+-        }
+-}
+-}
+-namespace NEngineInternal { extern CEngineScreenEffectOutlineGlow* GPScreenEffectOutlineGlow; } // 0x01436E3C
+-namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }                                        // 0x01436E60
+-namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }                                            // 0x01436E98
+-namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; }                                  // 0x01436E84
+-
+-FABLE_FORCEINLINE bool CShaderRenderManager::GetPixelShadersEnabled() const { return PixelShadersEnabled; }
+-FABLE_FORCEINLINE void CRenderStateManager::SetTextureFactor(unsigned long factor) { SetRenderState(factor, DeviceState.TextureFactor); }
+-FABLE_FORCEINLINE void __fastcall CEnginePrimitiveRenderUtil::SetTextureFactor(const CRGBFloatColour& colour)
+-{
+-    if (NEngineInternal::GPShaderRenderManager->GetPixelShadersEnabled())
+-        NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(2, C4DVector(colour));
+-    else
+-        NEngineInternal::GPRenderManager->SetTextureFactor(colour.GetRGBColour().IntValue);
+-}
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuse(EEnginePrimitiveBlendMode blend_mode)
+-{
+-    if (blend_mode == ENGINE_PRIMITIVE_BLEND_ADDITIVE || blend_mode == ENGINE_PRIMITIVE_BLEND_ADDSMOOTH)
+-        return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseAdditiveAlpha;
+-    return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuse;
+-}
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuseDP3Bump(EEnginePrimitiveBlendMode blend_mode)
+-{
+-    if (blend_mode == ENGINE_PRIMITIVE_BLEND_ADDITIVE || blend_mode == ENGINE_PRIMITIVE_BLEND_ADDSMOOTH)
+-        return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseDP3BumpAdditiveAlpha;
+-    return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseDP3Bump;
+-}
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuseEnv(EEnginePrimitiveBlendMode blend_mode)
+-{
+-    if (blend_mode == ENGINE_PRIMITIVE_BLEND_ADDITIVE || blend_mode == ENGINE_PRIMITIVE_BLEND_ADDSMOOTH)
+-        return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseEnvAdditiveAlpha;
+-    return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseEnv;
+-}
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuseOnly(EEnginePrimitiveBlendMode blend_mode)
+-{
+-    if (blend_mode == ENGINE_PRIMITIVE_BLEND_ADDITIVE || blend_mode == ENGINE_PRIMITIVE_BLEND_ADDSMOOTH)
+-        return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseOnlyAdditiveAlpha;
+-    return NEngineInternal::GPPrimitiveRendererSharedData->PixelShader2DDiffuseOnly;
+-}
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuse() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuse; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseColourTextureDiffuseAlpha() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseColourTextureDiffuseAlpha; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseDP3BumpFogShadow() { return *NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseDP3BumpFogShadow; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseDP3BumpFogShadowOutputFactor() { return *NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseDP3BumpFogShadowOutputFactor; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseEnvFog() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseEnvFog; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseEnvFogShadow() { return *NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseEnvFogShadow; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFog() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseFog; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFogShadow() { return *NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseFogShadow; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFogShadowOutputFactor() { return *NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseFogShadowOutputFactor; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseOnly() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderDiffuseOnly; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFill() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderOutlineSmoothFill; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFillAlpha() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderOutlineSmoothFillAlpha; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFillDP3() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderOutlineSmoothFillDP3; }
+-inline const CPixelShader& __fastcall CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFillDP3Alpha() { return NEngineInternal::GPPrimitiveRendererSharedData->PixelShaderOutlineSmoothFillDP3Alpha; }
+-FABLE_FORCEINLINE void __fastcall CEnginePrimitiveRenderUtil::ApplyPixelShader(const CPixelShader& shader)
+-{
+-    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(shader);
+-}
+-FABLE_FORCEINLINE void CEnginePrimitiveRenderUtil::SetupBlankTextures(C3DTextureStages& texture_stages, bool dp3_bump)
+-{
+-    NEngineInternal::GPRenderManager->AttachTextureToStage(0, 0);
+-    texture_stages.UseBlankTextures = true;
+-    texture_stages.DiffuseTextureStage = 0;
+-    if (dp3_bump)
+-        texture_stages.BumpTextureStage = 1;
+-}
+-FABLE_FORCEINLINE void CEnginePrimitiveRenderUtil::DisableTextureFiltering(unsigned long stage)
+-{
+-    NEngineInternal::GPRenderManager->SetTextureFilterModeMag(stage, TEXTURE_FILTER_POINT);
+-    NEngineInternal::GPRenderManager->SetTextureFilterModeMin(stage, TEXTURE_FILTER_POINT);
+-    NEngineInternal::GPRenderManager->SetTextureMipMapMode(stage, TEXTURE_MIPMAP_DISABLE);
+-}
+-FABLE_FORCEINLINE void CEnginePrimitiveRenderUtil::Set2DAlphaMaskTextureMode(unsigned long stage, bool filter, bool clamp)
+-{
+-    if (!filter)
+-        DisableTextureFiltering(stage);
+-    NEngineInternal::GPRenderManager->SetTextureUVModeU(stage, TEXTURE_UV_CLAMP);
+-    NEngineInternal::GPRenderManager->SetTextureUVModeV(stage, TEXTURE_UV_CLAMP);
+-}
+-FABLE_FORCEINLINE const C2DAlphaMaskInfo* CEnginePrimitiveRenderUtil::GetCurrent2DAlphaMaskInfo()
+-{
+-    CEnginePrimitive2DViewportManager* manager = GFDebugPDynamicCast(NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(ENGINE_PRIMITIVE_2D_VIEWPORT),
+-                                                                      (CEnginePrimitive2DViewportManager*)0);
+-    return manager->GetCurrentAlphaMask();
+-}
+-FABLE_FORCEINLINE void CEnginePrimitiveManagerStaticMeshesBase::ApplyVertexShader(const CVertexShader& shader)
+-{
+-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(shader, true);
+-}
+-#define FABLE_STATIC_VS_HELPER(name, expr) \
+-FABLE_FORCEINLINE void CEnginePrimitiveManagerStaticMeshesBase::name(unsigned long light_count) \
+-{ unsigned long index = light_count; if (index > 5) index = 5; ApplyVertexShader(expr[PointLightShaderIndex[index]]); }
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShader, VertexShadersStatic)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderStippleAlpha, VertexShadersStaticStippleAlpha)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderEnv, VertexShadersStaticEnv)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderShadow, VertexShadersStaticShadow)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderEnvShadow, VertexShadersStaticEnvShadow)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderDP3BumpShadow, VertexShadersStaticDP3BumpShadow)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderSpotLight, VertexShadersStaticSpotlight)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderSpotShadow, VertexShadersStaticSpotShadow)
+-FABLE_STATIC_VS_HELPER(ApplyStaticVertexShaderEnvSpotShadow, VertexShadersStaticEnvSpotShadow)
+-FABLE_FORCEINLINE void CEnginePrimitiveManagerStaticMeshesBase::Apply2DStaticVertexShader() { ApplyVertexShader(VertexShaders2DStatic); }
+-FABLE_FORCEINLINE void CEnginePrimitiveManagerStaticMeshesBase::Apply2DStaticVertexShaderEnv() { ApplyVertexShader(VertexShaders2DStaticEnv); }
+-FABLE_FORCEINLINE void CEnginePrimitiveManagerStaticMeshesBase::Apply2DStaticVertexShaderDP3Bump() { ApplyVertexShader(VertexShaders2DStaticDP3Bump); }
+-
+-void FABLE_FASTCALL CEnginePrimitiveManagerStaticMeshesBase::SetupFirstTextures(C3DPrimitive2& primitive, C3DTextureStages& textureStages)
+-{
+-    N3DPrimitive::CStaticBlock* block = primitive.StaticBlocks;
+-    if (textureStages.DiffuseTextureStage != -1)
+-        NEngineInternal::GPRenderManager->AttachTextureToStage(textureStages.DiffuseTextureStage, block->DiffuseTexture);
+-    if (textureStages.BumpTextureStage != -1)
+-        NEngineInternal::GPRenderManager->AttachTextureToStage(textureStages.BumpTextureStage, block->BumpTexture);
+-}
+-void FABLE_FASTCALL CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocksIndexBuffer(C3DPrimitive2& mesh_primitive, const C3DTextureStages& texture_stages)
+-{
+-    unsigned long no_blocks = mesh_primitive.GetStaticBlockCount();
+-    for (unsigned long c_block = 0; c_block < no_blocks; ++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info = *mesh_primitive.GetStaticBlock(c_block);
+-        if (!block_info.GetDegenerateTriangles()) {
+-            if (block_info.GetChangeFlags() & 1)
+-                NEngineInternal::GPRenderManager->AttachTextureToStage(texture_stages.DiffuseTextureStage, block_info.DiffuseTexture);
+-            if ((block_info.GetChangeFlags() & 2) && texture_stages.BumpTextureStage != -1)
+-                NEngineInternal::GPRenderManager->AttachTextureToStage(texture_stages.BumpTextureStage, block_info.BumpTexture);
+-            NEngineInternal::GPShaderRenderManager->DrawBuffersIndexed(0, mesh_primitive.GetVertexCount(), *mesh_primitive.IndexBuffer,
+-                block_info.GetStartIndex(), block_info.GetPrimitiveCount(), block_info.GetPrimitiveType());
+-        }
+-    }
+-}
+-
+-void FABLE_FASTCALL CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitiveBlocksDegenerateTriangles(C3DPrimitive2& primitive,
+-                                                                                                      const C3DTextureStages& textureStages)
+-{
+-    if (textureStages.DiffuseTextureStage != -1)
+-        NEngineInternal::GPRenderManager->AttachTextureToStage(textureStages.DiffuseTextureStage, 0);
+-    if (textureStages.BumpTextureStage != -1)
+-        NEngineInternal::GPRenderManager->AttachTextureToStage(textureStages.BumpTextureStage, 0);
+-    const unsigned long blockCount = primitive.StaticBlockCount;
+-    for (unsigned long i = 0; i < blockCount; ++i) {
+-        N3DPrimitive::CStaticBlock& block = primitive.StaticBlocks[i];
+-        if (block.GetDegenerateTriangles()) {
+-            const unsigned long primitiveCount = block.GetPrimitiveCount();
+-            const unsigned long startIndex = block.GetStartIndex();
+-            const unsigned long vertexCount = primitive.VertexCount;
+-            CIndexBuffer& indexBuffer = *primitive.IndexBuffer;
+-            NEngineInternal::GPShaderRenderManager->DrawBuffersIndexed(0, vertexCount, indexBuffer, startIndex, primitiveCount,
+-                                                                       block.GetPrimitiveType());
+-        }
+-    }
+-}
+-
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupRenderModeShadersAndConstants(ERenderPassType pass, const C3DMeshMaterial* material,
+-                                                                                 CEngineSubPrimitiveStaticMesh& sub_primitive,
+-                                                                                 C3DTextureStages& texture_stages, long mipmap_level,
+-                                                                                 unsigned long* shader_flags, bool* render_degenerate_triangles)
+-{
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    FABLE_RETAIL_ASSERT(material);
+-    CEngineInternalPrimitiveStaticMesh* primitive = sub_primitive.GetParent();
+-    const CGraphicDataBank* graphic_bank = primitive->MeshInfo->PeekTextureBank();
+-    bool block_on_load = (primitive->EnginePrimitiveFlags >> 7) & 1;
+-    CRGBColour tint_colour = primitive->TintColour;
+-    bool tinted = (tint_colour.IntValue & 0xffffff) != 0xffffff;
+-    C3DPrimitive2* mesh_primitive = sub_primitive.MeshPrimitive;
+-    unsigned long flags = 0x109;
+-    if (pass == RENDER_PASS_COMBINED) {
+-        long render_mode = sub_primitive.GetRenderMode();
+-        unsigned char alpha;
+-        if (sub_primitive.PeekRenderFlags() & 8) {
+-            render_mode = 5;
+-            alpha = sub_primitive.PeekAlpha();
+-            if (!material->Transparent) {
+-                long alpha_value = alpha;
+-                long solid_alpha = StippleAlphaSolidFactor * alpha_value;
+-                if (solid_alpha >= 255)
+-                    alpha = 255;
+-                else
+-                    alpha = (unsigned char)solid_alpha;
+-            }
+-        } else
+-            alpha = sub_primitive.PeekAlpha();
+-        tint_colour.A = alpha;
+-        CEnginePrimitiveRenderUtil::SetTextureFactor(CRGBFloatColour(tint_colour));
+-        NEngineInternal::GPLightingManager->SetCurrentEnvironmentThemeChannel(primitive->ThemeChannelDesc);
+-        const CEngineLocalLightArray& lights = sub_primitive.GetParent()->PeekLights();
+-        switch (render_mode) {
+-        case 2:
+-            texture_stages.DiffuseTextureStage = 0;
+-            ApplyStaticVertexShader(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuse());
+-            NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
+-            break;
+-        case 3:
+-            texture_stages.DiffuseTextureStage = 0;
+-            ApplyStaticVertexShaderSpotLight(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuse());
+-            NEngineInternal::GPLightingManager->SetupShaderSpotLight(primitive->ObjectTransform);
+-            break;
+-        case 4:
+-            texture_stages.DiffuseTextureStage = 0;
+-            ApplyStaticVertexShader(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFog());
+-            NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
+-            break;
+-        case 5: {
+-            texture_stages.DiffuseTextureStage = 0;
+-            ApplyStaticVertexShaderStippleAlpha(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(PixelShaderDiffuseFogStippleAlpha);
+-            C2DBoxF window = NEngineInternal::GPCamera->PeekWindow();
+-            float left = window.TLX;
+-            float top = window.TLY;
+-            float right = window.BRX;
+-            float bottom = window.BRY;
+-            NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, (right - left) * 0.015625f, (bottom - top) * -0.015625f,
+-                                                                                (right + left) * 0.015625f + 0.015625,
+-                                                                                (bottom + top) * 0.015625f + 0.015625);
+-            TEXTURE_FILTER_MODE filter_mode = TEXTURE_FILTER_POINT;
+-            NEngineInternal::GPRenderManager->SetTextureFilterModeMin(1, filter_mode);
+-            NEngineInternal::GPRenderManager->SetTextureFilterModeMag(1, filter_mode);
+-            NEngineInternal::GPRenderManager->SetTextureUVModeU(1, TEXTURE_UV_WRAP);
+-            NEngineInternal::GPRenderManager->SetTextureUVModeV(1, TEXTURE_UV_WRAP);
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, &NEngineInternal::GPResourceManager->GetStipleFadeTexture());
+-            NEngineInternal::GPRenderManager->SetTextureTransformMode(1, TEXTURE_TRANSFORM_PROJECTED);
+-            NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
+-            break;
+-        }
+-        case 6: {
+-            texture_stages.DiffuseTextureStage = 0;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, NEngineInternal::GPResourceManager->GetZeroRGBATexture());
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(2, GetReflectionTexture(material, mipmap_level, tinted, graphic_bank, block_on_load));
+-            flags = 0x129;
+-            ApplyStaticVertexShaderEnv(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseEnvFog());
+-            NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
+-            break;
+-        }
+-        case 7: {
+-            texture_stages.DiffuseTextureStage = 0;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, GetReflectionTexture(material, mipmap_level, tinted, graphic_bank, block_on_load));
+-            const CRGBFloatColour& reflection = NEngineInternal::GPLightingManager->ThemeChannels[NEngineInternal::GPLightingManager->CurrentThemeChannel.ChannelIndex0].ReflectionColour;
+-            NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(0, C4DVector(reflection));
+-            flags = 0x129;
+-            ApplyStaticVertexShaderEnv(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseEnvFog());
+-            NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
+-            break;
+-        }
+-        case 8:
+-            texture_stages.DiffuseTextureStage = 0;
+-            texture_stages.BumpTextureStage = 1;
+-            ApplyStaticVertexShader(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFog());
+-            NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
+-            break;
+-        case 9:
+-            texture_stages.DiffuseTextureStage = 0;
+-            ApplyStaticVertexShaderShadow(lights.GetCount());
+-            if (tinted)
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFogShadowOutputFactor());
+-            else
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFogShadow());
+-            NEngineInternal::GPShadowRenderer->SetupShadowFuncRenderStates(1, primitive->ObjectTransform, CEngineShadowRenderer::CColorBufferDepthPackParameters(4, 5, 0));
+-            flags = 0x10b;
+-            break;
+-        case 10: {
+-            texture_stages.DiffuseTextureStage = 0;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, GetReflectionTexture(material, mipmap_level, tinted, graphic_bank, block_on_load));
+-            const CRGBFloatColour& reflection = NEngineInternal::GPLightingManager->ThemeChannels[NEngineInternal::GPLightingManager->CurrentThemeChannel.ChannelIndex0].ReflectionColour;
+-            NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(0, C4DVector(reflection));
+-            flags = 0x12b;
+-            ApplyStaticVertexShaderEnvShadow(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseEnvFogShadow());
+-            NEngineInternal::GPShadowRenderer->SetupShadowFuncRenderStates(2, primitive->ObjectTransform, CEngineShadowRenderer::CColorBufferDepthPackParameters(4, 5, 0));
+-            break;
+-        }
+-        case 11:
+-            texture_stages.DiffuseTextureStage = 0;
+-            texture_stages.BumpTextureStage = 1;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(2, NEngineInternal::GPResourceManager->GetZeroRGBATexture());
+-            ApplyStaticVertexShaderDP3BumpShadow(lights.GetCount());
+-            if (tinted)
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseDP3BumpFogShadowOutputFactor());
+-            else
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseDP3BumpFogShadow());
+-            flags = 0x10b;
+-            NEngineInternal::GPShadowRenderer->SetupShadowFuncRenderStates(3, primitive->ObjectTransform, CEngineShadowRenderer::CColorBufferDepthPackParameters(4, 5, 0));
+-            break;
+-        case 12:
+-            texture_stages.DiffuseTextureStage = 0;
+-            ApplyStaticVertexShaderSpotShadow(lights.GetCount());
+-            if (tinted)
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFogShadowOutputFactor());
+-            else
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFogShadow());
+-            NEngineInternal::GPShadowRenderer->SetupShadowFuncRenderStates(1, primitive->ObjectTransform, CEngineShadowRenderer::CColorBufferDepthPackParameters(4, 5, 0));
+-            NEngineInternal::GPLightingManager->SetupShaderSpotLight(primitive->ObjectTransform);
+-            flags = 0x10b;
+-            break;
+-        case 13: {
+-            texture_stages.DiffuseTextureStage = 0;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, GetReflectionTexture(material, mipmap_level, tinted, graphic_bank, block_on_load));
+-            const CRGBFloatColour& reflection = NEngineInternal::GPLightingManager->ThemeChannels[NEngineInternal::GPLightingManager->CurrentThemeChannel.ChannelIndex0].ReflectionColour;
+-            NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(0, C4DVector(reflection));
+-            flags = 0x12b;
+-            ApplyStaticVertexShaderEnvSpotShadow(lights.GetCount());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseEnvFogShadow());
+-            NEngineInternal::GPShadowRenderer->SetupShadowFuncRenderStates(2, primitive->ObjectTransform, CEngineShadowRenderer::CColorBufferDepthPackParameters(4, 5, 0));
+-            NEngineInternal::GPLightingManager->SetupShaderSpotLight(primitive->ObjectTransform);
+-            break;
+-        }
+-        case 1:
+-            ApplyStaticVertexShader(0);
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseOnly());
+-            break;
+-        case 16: {
+-            const C2DAlphaMaskInfo* mask = GetCurrent2DAlphaMaskInfo();
+-            texture_stages.DiffuseTextureStage = 0;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, Get2DAlphaMaskTexture(mask->AlphaMaskBankIndex, 0, tinted, mask->AlphaMaskBank, block_on_load));
+-            Set2DAlphaMaskTextureMode(1, mask->FilterMask, true);
+-            Apply2DStaticVertexShader();
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuse(ENGINE_PRIMITIVE_BLEND_ALPHA));
+-            NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, C3DVector(mask->AlphaMaskPositionFactors.X, mask->AlphaMaskPositionFactors.Y,
+-                                                                                             mask->AlphaMaskPositionFactors.Z), mask->AlphaMaskPositionFactors.W);
+-            NEngineInternal::GPRenderManager->SetFogEnable(false);
+-            break;
+-        }
+-        case 17: {
+-            const C2DAlphaMaskInfo* mask = GetCurrent2DAlphaMaskInfo();
+-            texture_stages.DiffuseTextureStage = 0;
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(1, Get2DAlphaMaskTexture(mask->AlphaMaskBankIndex, 0, tinted, mask->AlphaMaskBank, block_on_load));
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(2, GetReflectionTexture(material, mipmap_level, tinted, graphic_bank, block_on_load));
+-            Set2DAlphaMaskTextureMode(1, mask->FilterMask, true);
+-            const CRGBFloatColour& reflection = NEngineInternal::GPLightingManager->ThemeChannels[NEngineInternal::GPLightingManager->CurrentThemeChannel.ChannelIndex0].ReflectionColour;
+-            NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(0, C4DVector(reflection));
+-            flags = 0x129;
+-            Apply2DStaticVertexShaderEnv();
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuseEnv(ENGINE_PRIMITIVE_BLEND_ALPHA));
+-            NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, C3DVector(mask->AlphaMaskPositionFactors.X, mask->AlphaMaskPositionFactors.Y,
+-                                                                                             mask->AlphaMaskPositionFactors.Z), mask->AlphaMaskPositionFactors.W);
+-            NEngineInternal::GPRenderManager->SetFogEnable(false);
+-            break;
+-        }
+-        case 18: {
+-            const C2DAlphaMaskInfo* mask = GetCurrent2DAlphaMaskInfo();
+-            texture_stages.DiffuseTextureStage = 0;
+-            texture_stages.BumpTextureStage = 1;
+-            const CTexture* mask_texture = Get2DAlphaMaskTexture(mask->AlphaMaskBankIndex, 0, tinted, mask->AlphaMaskBank, block_on_load);
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(2, mask_texture);
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(3, mask_texture);
+-            Set2DAlphaMaskTextureMode(2, mask->FilterMask, true);
+-            Apply2DStaticVertexShaderDP3Bump();
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuseDP3Bump(ENGINE_PRIMITIVE_BLEND_ALPHA));
+-            NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, C3DVector(mask->AlphaMaskPositionFactors.X, mask->AlphaMaskPositionFactors.Y,
+-                                                                                             mask->AlphaMaskPositionFactors.Z), mask->AlphaMaskPositionFactors.W);
+-            NEngineInternal::GPRenderManager->SetFogEnable(false);
+-            break;
+-        }
+-        case 15: {
+-            const C2DAlphaMaskInfo* mask = GetCurrent2DAlphaMaskInfo();
+-            NEngineInternal::GPRenderManager->AttachTextureToStage(0, Get2DAlphaMaskTexture(mask->AlphaMaskBankIndex, 0, tinted, mask->AlphaMaskBank, block_on_load));
+-            Set2DAlphaMaskTextureMode(0, mask->FilterMask, true);
+-            Apply2DStaticVertexShader();
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShader2DDiffuseOnly(ENGINE_PRIMITIVE_BLEND_ALPHA));
+-            NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, C3DVector(mask->AlphaMaskPositionFactors.X, mask->AlphaMaskPositionFactors.Y,
+-                                                                                             mask->AlphaMaskPositionFactors.Z), mask->AlphaMaskPositionFactors.W);
+-            NEngineInternal::GPRenderManager->SetFogEnable(false);
+-            break;
+-        }
+-        default:
+-            __assume(0);
+-        }
+-        NEngineInternal::GPLightingManager->SetupShaderPointLights(lights);
+-        NEngineInternal::GPLightingManager->SetSelfIlluminationAmbient(material->SelfIllumination);
+-        NEngineInternal::GPLightingManager->UpdateGlobalLightingStates();
+-    } else if (pass == RENDER_PASS_Z_WRITE) {
+-        CEnginePrimitiveRenderUtil::SetTextureFactor(CRGBFloatColour(1.0f, 1.0f, 1.0f, 1.0f));
+-        if (material->Transparent) {
+-            texture_stages.DiffuseTextureStage = 0;
+-            if (mesh_primitive->IsDP3Bump())
+-                texture_stages.BumpTextureStage = 1;
+-        } else {
+-            SetupBlankTextures(texture_stages, mesh_primitive->IsDP3Bump());
+-        }
+-        ApplyStaticVertexShader(0);
+-        CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseFog());
+-    } else if (pass == RENDER_PASS_OUTLINE_SMOOTH_STENCIL) {
+-        SetupOutlineSmoothStencilStates(*static_cast<const CEngineMeshEffectOutline*>(primitive->MeshEffect.Get()), primitive->Scale);
+-        SetupBlankTextures(texture_stages, mesh_primitive->IsDP3Bump());
+-        ApplyVertexShader(mesh_primitive->IsDP3Bump() ? VertexShaderDP3BumpOutline : VertexShaderOutline);
+-        CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseOnly());
+-        *render_degenerate_triangles = true;
+-    } else if (pass == RENDER_PASS_OUTLINE_SMOOTH_FILL) {
+-        const CEngineMeshEffectOutline* effect = static_cast<const CEngineMeshEffectOutline*>(primitive->MeshEffect.Get());
+-        ApplyVertexShader(mesh_primitive->IsDP3Bump() ? VertexShaderDP3BumpOutlineSmoothFill : VertexShaderOutlineSmoothFill);
+-        *render_degenerate_triangles = true;
+-        NEngineInternal::GPScreenEffectOutlineGlow->SetupDepthBufferTransform(primitive->ObjectTransform);
+-        bool dp3_bump = mesh_primitive->IsDP3Bump();
+-        long stage_count = dp3_bump ? 2 : 1;
+-        if (material->DiffuseMapBankIndex != 0 && material->Transparent) {
+-            texture_stages.DiffuseTextureStage = 0;
+-            if (mesh_primitive->IsDP3Bump()) {
+-                texture_stages.BumpTextureStage = 1;
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFillDP3Alpha());
+-            } else
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFillAlpha());
+-            SetupOutlineSmoothFillStates(*effect, primitive->Scale, true, stage_count);
+-        } else {
+-            SetupBlankTextures(texture_stages, dp3_bump);
+-            if (mesh_primitive->IsDP3Bump())
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFillDP3());
+-            else
+-                CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderOutlineSmoothFill());
+-            SetupOutlineSmoothFillStates(*effect, primitive->Scale, false, stage_count);
+-        }
+-    } else if (pass == RENDER_PASS_OUTLINE_SMOOTH_ALPHA_STENCIL_MASK) {
+-        const CEngineMeshEffectOutline* effect = static_cast<const CEngineMeshEffectOutline*>(primitive->MeshEffect.Get());
+-        ApplyVertexShader(mesh_primitive->IsDP3Bump() ? VertexShaderDP3BumpOutline : VertexShaderOutline);
+-        *render_degenerate_triangles = true;
+-        if (material->DiffuseMapBankIndex != 0 && material->Transparent) {
+-            texture_stages.DiffuseTextureStage = 0;
+-            if (mesh_primitive->IsDP3Bump())
+-                texture_stages.BumpTextureStage = 1;
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseColourTextureDiffuseAlpha());
+-            SetupOutlineSmoothAlphaStencilMaskStates(*effect);
+-        } else {
+-            SetupBlankTextures(texture_stages, mesh_primitive->IsDP3Bump());
+-            CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseOnly());
+-            SetupOutlineSmoothAlphaStencilMaskStates(*effect);
+-        }
+-    } else if (pass == RENDER_PASS_OUTLINE_STENCIL) {
+-        SetupOutlineStencilStates(*static_cast<const CEngineMeshEffectOutline*>(primitive->MeshEffect.Get()), primitive->Scale);
+-        SetupBlankTextures(texture_stages, mesh_primitive->IsDP3Bump());
+-        ApplyVertexShader(mesh_primitive->IsDP3Bump() ? VertexShaderDP3BumpOutline : VertexShaderOutline);
+-        CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseOnly());
+-        *render_degenerate_triangles = true;
+-    } else {
+-        SetupOutlineFillStates(*static_cast<const CEngineMeshEffectOutline*>(primitive->MeshEffect.Get()), primitive->Scale);
+-        SetupBlankTextures(texture_stages, mesh_primitive->IsDP3Bump());
+-        ApplyVertexShader(mesh_primitive->IsDP3Bump() ? VertexShaderDP3BumpOutline : VertexShaderOutline);
+-        CEnginePrimitiveRenderUtil::ApplyPixelShader(CEnginePrimitiveRenderUtil::GetPixelShaderDiffuseOnly());
+-        *render_degenerate_triangles = true;
+-    }
+-    if (texture_stages.DiffuseTextureStage >= 0) {
+-        NEngineInternal::GPRenderManager->SetTextureUVModeU(texture_stages.DiffuseTextureStage, TEXTURE_UV_WRAP);
+-        NEngineInternal::GPRenderManager->SetTextureUVModeV(texture_stages.DiffuseTextureStage, TEXTURE_UV_WRAP);
+-    }
+-    if (texture_stages.BumpTextureStage >= 0) {
+-        NEngineInternal::GPRenderManager->SetTextureUVModeU(texture_stages.BumpTextureStage, TEXTURE_UV_WRAP);
+-        NEngineInternal::GPRenderManager->SetTextureUVModeV(texture_stages.BumpTextureStage, TEXTURE_UV_WRAP);
+-    }
+-    *shader_flags = flags;
+-    return true;
+-}
+-
+-
+-
+-FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFrame(unsigned long graphic,unsigned long frame) const
+-{
+-    return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
+-}
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material, bool* already_set_up)
+-{
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    long frame=graphic_bank->GetCurrentFrame();
+-    if(frame==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_OPAQUE;
+-        unsigned long graphic_index=material->GetDiffuseMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.DiffuseTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    if(stages.BumpTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_BUMP;
+-        unsigned long graphic_index=material->GetBumpMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.BumpTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        block_info.DiffuseTexture=first_block.DiffuseTexture;
+-        block_info.BumpTexture=first_block.BumpTexture;
+-    }
+-    mesh_prim.SetRecordedFrame(frame);
+-    mesh_prim.SetRecordedTextureStages(stages);
+-    return true;
+-}
+-FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture,unsigned long mipmap_level,unsigned long flags) const
+-{
+-    if(!Data.IsNull()) {
+-        if(Data->Frame.FrameData) {
+-            if(!(flags&8)) TouchFrame(mipmap_level);
+-            if(mipmap_level<Data->CurrentMipmapLevel) {
+-                Data->BeginLoading(mipmap_level,flags);
+-                if(!(flags&16) || !Data->FileData.Data) {
+-                    *texture=Data->Frame.FrameData->GetTexture();
+-                    return true;
+-                }
+-            } else {
+-                *texture=Data->Frame.FrameData->GetTexture();
+-                return true;
+-            }
+-        }
+-        Data->BeginLoading(mipmap_level,flags);
+-    } else {
+-        if(flags&4) return false;
+-        Data.Reset(new CFrameData(this));
+-        Data->BeginLoading(mipmap_level,flags);
+-    }
+-    if(!(flags&1) || !InternalGetFrameForcedLoading(flags)) return false;
+-    *texture=Data->Frame.FrameData->GetTexture();
+-    return true;
+-}
+-
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(const C3DMeshMaterial* material,
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
+-    unsigned long mipmap_level,bool& failed,const CGraphicDataBank* graphic_bank,const bool block_on_load)
+-{
+-    long graphic_index=material->GetDiffuseMapBankIndex();
+-    if(graphic_index==0) return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    if(composite_surfaces) {
+-        const CTexture* texture=GetComposedTexture(graphic_index,*composite_surfaces,mipmap_level,false,graphic_bank);
+-        if(texture) return texture;
+-    }
+-    const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
+-    if(frame_info) {
+-        const CTexture* texture;
+-        if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    }
+-    failed=true;
+-    return 0;
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTexture(const C3DMeshMaterial* material,
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
+-    unsigned long mipmap_level,bool& failed,const CGraphicDataBank* graphic_bank,const bool block_on_load)
+-{
+-    long graphic_index=material->GetBumpMapBankIndex();
+-    if(graphic_index==0) return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_BUMP);
+-    if(composite_surfaces) {
+-        const CTexture* texture=GetComposedTexture(graphic_index,*composite_surfaces,mipmap_level,true,graphic_bank);
+-        if(texture) return texture;
+-    }
+-    const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetReflectionTexture(const C3DMeshMaterial* material, unsigned long mipmap_level, bool& used_blank,
+-    const CGraphicDataBank* bank, bool block_on_load)
+-{
+-    long graphic_index=material->GetReflectionMapBankIndex();
+-    if(graphic_index==0) return bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture(unsigned long bank_index, unsigned long mipmap, bool& preloading,
+-    const CGraphicDataBank* bank, bool force)
+-{
+-    if(bank_index==0) return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(bank_index,0);
+-    unsigned long get_flags=(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap,get_flags)) return texture;
+-    return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-}
+-
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocks(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material,
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
+-    long mipmap_level, bool* already_set_up)
+-{
+-    if(stages.UseBlankTextures) {
+-        SetupStaticBlocksBlankTextures(mesh_prim,prim,stages,material,already_set_up);
+-        return true;
+-    }
+-    bool failed=false;
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    const C3DMesh2& mesh=prim.PeekMesh();
+-    const bool block_on_load=(prim.EnginePrimitiveFlags>>7)&1;
+-    if(composite_surfaces==0 && graphic_bank->GetCurrentFrame()==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1)
+-        first_block.DiffuseTexture=CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-    if(stages.BumpTextureStage!=-1)
+-        first_block.BumpTexture=CEnginePrimitiveManagerMeshBase::GetBumpTexture(material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        const C3DMeshMaterial* current_material=mesh.GetMaterial(block_info.GetMaterialIndex());
+-        if(block_info.GetChangeFlags()&1) {
+-            if(stages.DiffuseTextureStage!=-1)
+-                block_info.DiffuseTexture=CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(current_material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-            else failed=true;
+-        }
+-        if((block_info.GetChangeFlags()&2)&&stages.BumpTextureStage!=-1)
+-            block_info.BumpTexture=CEnginePrimitiveManagerMeshBase::GetBumpTexture(current_material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-    }
+-    return !failed;
+-}
+-
+-void CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitive(CEngineSubPrimitiveStaticMesh& sub_primitive, ERenderPassType pass)
+-{
+-    CRenderStateScopedCaptureBlock capture_block;
+-    unsigned long occlusion_handle;
+-    NEngineInternal::GPRenderManager->SetSpecularEnable(true);
+-    NEngineInternal::GPRenderManager->SetFogEnable(true);
+-    CEngineInternalPrimitiveStaticMesh* primitive = sub_primitive.GetParent();
+-    C3DPrimitive2* mesh_primitive = sub_primitive.MeshPrimitive;
+-    const C3DMesh2& mesh = primitive->PeekMesh();
+-    const C3DMeshMaterial* material = mesh.GetMaterial(mesh_primitive->GetMaterialIndex());
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces = 0;
+-    if (primitive->GetType() == 10)
+-        composite_surfaces = &static_cast<CEngineInternalPrimitiveMorphedStaticMesh*>(primitive)->Morph.CompositeSurfaces;
+-    const CGraphicDataBank* graphic_bank = primitive->MeshInfo->PeekTextureBank();
+-    if (material->GetDiffuseMapBankIndex() == 0)
+-        return;
+-    unsigned long mipmap_level = CEnginePrimitiveManagerMeshBase::GetAppropriateMipmap(GetCurrentCamera().PeekCameraPos(), sub_primitive.PeekObjectTransform(),
+-                                                                              *mesh_primitive, sub_primitive.GetScale(), material, graphic_bank);
+-    {
+-        C3DTextureStages texture_stages;
+-        unsigned long shader_flags = 0;
+-        unsigned long render_flags = sub_primitive.PeekRenderFlags();
+-        SetupAlphaBlendingStatesFromRenderFlags(render_flags, pass, sub_primitive.PeekAlpha(), sub_primitive.GetParent()->AlphaRef);
+-        if (render_flags & 0x80)
+-            SetupStencilMask(primitive->MeshEffect.Get(), render_flags, pass);
+-        bool render_degenerate_triangles = false;
+-        if (!SetupRenderModeShadersAndConstants(pass, material, sub_primitive, texture_stages, mipmap_level, &shader_flags,
+-                                                &render_degenerate_triangles)) {
+-            NEngineInternal::GPLightingManager->RestoreDefaultPrimitiveParameters();
+-            NEngineInternal::GPRenderManager->FlushRender();
+-            return;
+-        }
+-        bool used_blank_textures;
+-        if (!SetupStaticBlocks(*mesh_primitive, *primitive, texture_stages, material, composite_surfaces, mipmap_level, &used_blank_textures)) {
+-            NEngineInternal::GPLightingManager->RestoreDefaultPrimitiveParameters();
+-            NEngineInternal::GPRenderManager->FlushRender();
+-            return;
+-        }
+-        SetupFirstTextures(*mesh_primitive, texture_stages);
+-        NEngineInternal::GPRenderManager->SetPolyCullMode(POLY_CULL_CCW);
+-        PrepareOcclusionTest(*primitive, pass, occlusion_handle);
+-        if (occlusion_handle != (unsigned long)-1)
+-            NEngineInternal::GPOcclusionManager->StartOcclusionTest();
+-        NEngineInternal::GPShaderRenderManager->SelectVertexBuffer(*mesh_primitive->GetVertexBuffer());
+-        CEnginePrimitiveRenderUtil::SetWorldTransform(sub_primitive.PeekObjectTransform());
+-        NEngineInternal::GPRenderManager->RealiseRenderState();
+-        NEngineInternal::GPShaderRenderManager->PrepareForRender(shader_flags);
+-        RenderMeshPrimitiveBlocks(*mesh_primitive, texture_stages, false, render_degenerate_triangles);
+-        if (occlusion_handle != (unsigned long)-1)
+-            NEngineInternal::GPOcclusionManager->EndOcclusionTest(occlusion_handle);
+-        NEngineInternal::GPRenderManager->FlushRender();
+-        NEngineInternal::GPLightingManager->RestoreDefaultPrimitiveParameters();
+-    }
+-}
+\ No newline at end of file
++// Option S thin row: the function is defined in the unit of RenderMeshPrimitive 0x00BA5260, included below; no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp"
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+index ccc0ff5afb..f80dc47446 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+@@ -10,337 +10,5 @@
+ //   as its own row; landed 2026-11-16 from that TU's text.
+ // Callees: SetupStaticBlocksBlankTextures 0x00BA4A40, CEnginePrimitiveManagerMeshBase::GetDiffuseTexture 0x00BA9360 (twice) / GetBumpTexture
+ //   0x00BA95D0 (twice) (fastcall statics, out of line; their bodies are kept visible here as in the retail TU); the rest is inline.
+-// Translation unit: the retail TU of 0x00BA2350..0x00BA5260 (see the landed 0x00BA5260 row): this source is that row's preamble (lines
+-//   31-195 and its NEngineInternal globals) plus the stretch from CGraphicDataBank::PeekGraphicInfoFrame to this function, verbatim;
+-//   the whole TU text grades the same (RELOCATION_MATCH).
+-#include "fable_compiler.h"
+-#define FABLE_RETAIL_C3DMESHMATERIAL_MAPBANKINDICES
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER_SATRGBATEXTURE
+-#define FABLE_RETAIL_ASSERT_DEAD_ARM
+-#include "fable_assert.h"
+-#define FABLE_RETAIL_GFDEBUGPDYNAMICCAST_ASSERT
+-#define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_C4DVECTOR_INITIALISEFROMCOLOUR
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR_CTOR4_INITIALISE
+-#define FABLE_RETAIL_C2DBOXF
+-#define FABLE_RETAIL_C2DBOXF_COPY
+-#define FABLE_RETAIL_STATICBLOCKS_ORIGINAL_ACCESSORS_BLOCKDRAW
+-#define FABLE_RETAIL_CSHADERRENDERMANAGER_INLINE_BLOCKDRAW
+-#define FABLE_RETAIL_CRENDERMANAGERCORE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_BLANKTEXTURES
+-#define FABLE_RETAIL_C3DPRIMITIVE2_RECORDEDSTATE
+-#define FABLE_RETAIL_C3DTEXTURESTAGES_EQUALS
+-#define FABLE_RETAIL_CGRAPHICINFO_TEXTURETYPE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_STATICBLOCKS
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_STATICBLOCKS
+-#define FABLE_RETAIL_C3DPRIMITIVE2_ANIMATEDBLOCKS
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+-#define FABLE_RETAIL_CTEXTURE
+-#define FABLE_RETAIL_CMOVABLERESOURCE
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETBANK_DIRECT
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+-#define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
+-#define FABLE_RETAIL_CMANAGEDTEXTURE_TOUCHTEXTURE_GET
+-#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+-#define FABLE_RETAIL_CGRAPHICFRAME
+-#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+-#define FABLE_RETAIL_STATICBLOCKS_ORIGINAL_ACCESSORS
+-#define FABLE_RETAIL_C3DPRIMITIVE2_RENDER
+-#define FABLE_RETAIL_C3DPRIMITIVE2_INDEXBUFFER
+-#define FABLE_RETAIL_C3DPRIMITIVE2_VERTEXBUFFER
+-#define FABLE_RETAIL_C3DPRIMITIVE2_GETVERTEXBUFFER
+-#define FABLE_RETAIL_CINDEXBUFFER
+-#define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CENGINEMESHEFFECT
+-#define FABLE_RETAIL_CRENDERSTATEMANAGER_OUTLINE_INLINE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_RENDERMESHPRIMITIVE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_GETAPPROPRIATEMIPMAP
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_PREPAREOCCLUSIONTEST
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_MESHPRIMITIVE
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_ACCESSORS
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVEMESHBASE_ACCESSORS
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+-#define FABLE_RETAIL_CMATRIX3X4
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C3DTEXTURESTAGES_CTOR
+-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_NAMED_SQUARED
+-#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKMESH
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKMESH_RENDERINFO
+-#define FABLE_RETAIL_CMESHDATABANKENTRY
+-#define FABLE_RETAIL_CMESHDATABANK_BASES
+-#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+-#define FABLE_RETAIL_CMESHDATABANK_TEXTUREBANK
+-#define FABLE_RETAIL_C3DMESHINFO_GETMESH
+-#define FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT
+-#define FABLE_RETAIL_CGRAPHICINFO_GETWIDTH
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+-#define FABLE_RETAIL_CENGINECAMERA_POSITION
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_MEMBERS
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_CLOTH
+-#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+-#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_OCCLUSIONTEST
+-#define FABLE_RETAIL_C3DPRIMITIVE2_ISDP3BUMP
+-#define FABLE_RETAIL_C3DPRIMITIVE2_ISDP3BUMP_MASK
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKRENDERINFO
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_SETUPRENDERMODE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_REFLECTIONTEXTURE
+-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_2DALPHAMASK
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_SETTEXTUREFACTOR
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTHRENDER
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTHSHADERS
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_STATICMESHSHADERS
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTH2D
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_SETUPBLANKTEXTURES
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVESTATICMESH_PARENTBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKLIGHTS
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SPOTLIGHT
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETFADED_SHADOWGUARD
+-#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETFADED_SHADOWGUARD_DIRECT
+-#define FABLE_RETAIL_CENGINECAMERA_PEEKWINDOW
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_CLOTH2D
+-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SETUPRENDERMODE
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR
+-#define FABLE_RETAIL_CRGBCOLOUR
+-#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
+-#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+-#define FABLE_RETAIL_CSHADERRENDERMANAGER_PSCONST_INDEX
+-#define FABLE_RETAIL_C3DMESHINFO_PEEKTEXTUREBANK_MEMBER
+-#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
+-#define FABLE_RETAIL_CENGINESHADOWRENDERER_SHADOWFUNC
+-#define FABLE_RETAIL_CENGINESHADOWRENDERER_SHADOWFUNC_CTOR
+-#define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW
+-#define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS
+-#define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_DEPTHBUFFERTRANSFORM
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETSTIPLEFADETEXTURE
+-#define FABLE_RETAIL_CENGINERESOURCEMANAGER_ZERORGBATEXTURE
+-#define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER
+-#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER_ALPHAMASK
+-#include "engine/CRenderManager.h"
+-#include "engine/CShaderRenderManager.h"
+-#include "engine/CRenderStateCaptureBlock.h"
+-#include "engine/CEngineLightingManager.h"
+-#include "engine/CEngineCamera.h"
+-#include "engine/CEnginePrimitiveRenderer.h"
+-#include "engine/CEngineOcclusionManager.h"
+-#include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
+-#include "engine/CEngineSubPrimitiveStaticMesh.h"
+-#include "engine/CEngineInternalPrimitiveMorphedStaticMesh.h"
+-#include "engine/CGraphicInfo.h"
+-#include "engine/CMeshDataBank.h"
+-#include "engine/C3DMeshInfo.h"
+-#include "engine/C3DMesh2.h"
+-#include "engine/C3DPrimitive2.h"
+-#include "engine/C3DTextureStages.h"
+-#include "engine/CVertexBufferWin32.h"
+-#include "engine/GFFloatToLongFloor.h"
+-#include "engine/GFLimit.h"
+-#include "engine/CEngineMeshEffect.h"
+-#include "engine/CEngineInternalPrimitiveStaticMesh.h"
+-#include "engine/C3DMeshMaterial.h"
+-#include "engine/CTexture.h"
+-#include "engine/CRGBColour.h"
+-#include "engine/CRGBFloatColour.h"
+-#include "engine/C4DVector.h"
+-#include "engine/C3DVector.h"
+-#include "engine/C2DBoxF.h"
+-#include "engine/CEngineShadowRenderer.h"
+-#include "engine/CEngineScreenEffectOutlineGlow.h"
+-#include "engine/CEngineResourceManager.h"
+-#include "engine/CEnginePrimitiveTypeInfo.h"
+-#include "engine/CEnginePrimitive2DViewportManager.h"
+-#include "engine/C2DAlphaMaskInfo.h"
+-#include "engine/CEngineRenderEnums.h"
+-#include "engine/GFDebugPDynamicCast.h"
+-
+-namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
+-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
+-namespace NEngineInternal { extern CEngineCamera* GPCamera; }                                                // 0x01436EA0
+-namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; }   // 0x01436E78
+-namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }                       // 0x01436E80
+-namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; }                              // 0x01436E9C
+-namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }                                  // 0x01436E5C
+-extern unsigned char GTopBitInByteTable[256];                                       // 0x0143B990
+-extern const float DELTA_NOTIONAL_ZERO;                                               // 0x0129BA3C
+-
+-namespace NEngineInternal { extern CEngineScreenEffectOutlineGlow* GPScreenEffectOutlineGlow; } // 0x01436E3C
+-namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }                                        // 0x01436E60
+-namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }                                            // 0x01436E98
+-namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; }                                  // 0x01436E84
+-FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFrame(unsigned long graphic,unsigned long frame) const
+-{
+-    return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
+-}
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material, bool* already_set_up)
+-{
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    long frame=graphic_bank->GetCurrentFrame();
+-    if(frame==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_OPAQUE;
+-        unsigned long graphic_index=material->GetDiffuseMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.DiffuseTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    if(stages.BumpTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_BUMP;
+-        unsigned long graphic_index=material->GetBumpMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.BumpTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        block_info.DiffuseTexture=first_block.DiffuseTexture;
+-        block_info.BumpTexture=first_block.BumpTexture;
+-    }
+-    mesh_prim.SetRecordedFrame(frame);
+-    mesh_prim.SetRecordedTextureStages(stages);
+-    return true;
+-}
+-FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture,unsigned long mipmap_level,unsigned long flags) const
+-{
+-    if(!Data.IsNull()) {
+-        if(Data->Frame.FrameData) {
+-            if(!(flags&8)) TouchFrame(mipmap_level);
+-            if(mipmap_level<Data->CurrentMipmapLevel) {
+-                Data->BeginLoading(mipmap_level,flags);
+-                if(!(flags&16) || !Data->FileData.Data) {
+-                    *texture=Data->Frame.FrameData->GetTexture();
+-                    return true;
+-                }
+-            } else {
+-                *texture=Data->Frame.FrameData->GetTexture();
+-                return true;
+-            }
+-        }
+-        Data->BeginLoading(mipmap_level,flags);
+-    } else {
+-        if(flags&4) return false;
+-        Data.Reset(new CFrameData(this));
+-        Data->BeginLoading(mipmap_level,flags);
+-    }
+-    if(!(flags&1) || !InternalGetFrameForcedLoading(flags)) return false;
+-    *texture=Data->Frame.FrameData->GetTexture();
+-    return true;
+-}
+-
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(const C3DMeshMaterial* material,
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
+-    unsigned long mipmap_level,bool& failed,const CGraphicDataBank* graphic_bank,const bool block_on_load)
+-{
+-    long graphic_index=material->GetDiffuseMapBankIndex();
+-    if(graphic_index==0) return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    if(composite_surfaces) {
+-        const CTexture* texture=GetComposedTexture(graphic_index,*composite_surfaces,mipmap_level,false,graphic_bank);
+-        if(texture) return texture;
+-    }
+-    const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
+-    if(frame_info) {
+-        const CTexture* texture;
+-        if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    }
+-    failed=true;
+-    return 0;
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTexture(const C3DMeshMaterial* material,
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
+-    unsigned long mipmap_level,bool& failed,const CGraphicDataBank* graphic_bank,const bool block_on_load)
+-{
+-    long graphic_index=material->GetBumpMapBankIndex();
+-    if(graphic_index==0) return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_BUMP);
+-    if(composite_surfaces) {
+-        const CTexture* texture=GetComposedTexture(graphic_index,*composite_surfaces,mipmap_level,true,graphic_bank);
+-        if(texture) return texture;
+-    }
+-    const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetReflectionTexture(const C3DMeshMaterial* material, unsigned long mipmap_level, bool& used_blank,
+-    const CGraphicDataBank* bank, bool block_on_load)
+-{
+-    long graphic_index=material->GetReflectionMapBankIndex();
+-    if(graphic_index==0) return bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture(unsigned long bank_index, unsigned long mipmap, bool& preloading,
+-    const CGraphicDataBank* bank, bool force)
+-{
+-    if(bank_index==0) return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(bank_index,0);
+-    unsigned long get_flags=(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap,get_flags)) return texture;
+-    return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-}
+-
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocks(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material,
+-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
+-    long mipmap_level, bool* already_set_up)
+-{
+-    if(stages.UseBlankTextures) {
+-        SetupStaticBlocksBlankTextures(mesh_prim,prim,stages,material,already_set_up);
+-        return true;
+-    }
+-    bool failed=false;
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    const C3DMesh2& mesh=prim.PeekMesh();
+-    const bool block_on_load=(prim.EnginePrimitiveFlags>>7)&1;
+-    if(composite_surfaces==0 && graphic_bank->GetCurrentFrame()==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1)
+-        first_block.DiffuseTexture=CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-    if(stages.BumpTextureStage!=-1)
+-        first_block.BumpTexture=CEnginePrimitiveManagerMeshBase::GetBumpTexture(material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        const C3DMeshMaterial* current_material=mesh.GetMaterial(block_info.GetMaterialIndex());
+-        if(block_info.GetChangeFlags()&1) {
+-            if(stages.DiffuseTextureStage!=-1)
+-                block_info.DiffuseTexture=CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(current_material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-            else failed=true;
+-        }
+-        if((block_info.GetChangeFlags()&2)&&stages.BumpTextureStage!=-1)
+-            block_info.BumpTexture=CEnginePrimitiveManagerMeshBase::GetBumpTexture(current_material,composite_surfaces,mipmap_level,failed,graphic_bank,block_on_load);
+-    }
+-    return !failed;
+-}
++// Option S thin row: the function is defined in the unit of RenderMeshPrimitive 0x00BA5260, included below; no code of its own.
++#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp"

@@ -1,0 +1,1 @@
+ROWDATA C_OWNNAMES_1: 19 rows read, 30 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

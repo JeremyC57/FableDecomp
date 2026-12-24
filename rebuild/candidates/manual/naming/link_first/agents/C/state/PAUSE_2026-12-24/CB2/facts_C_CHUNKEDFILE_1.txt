@@ -1,0 +1,53 @@
+base: == C_CHUNKEDFILE_1 at 7a6fd3d1a1 02:08:29
+build: 75 rows proven, 88 renames, 80 leafeq, 75 self respells, 41 table lines, 12 predicted moves (tracker check: matches (12 moves)), 0 lines left
+KIT_TESTS C_CHUNKEDFILE_1 75 rows, 0 not PASS
+== now NEQ
+pkrow done 75
+== head NEQ
+00a98ab0 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00a9a7c0 home 00ab0700 bytes 37 home bytes 34 used nn strong ??0C3DAnimFileBoneMaskChunk@@QAE@XZ
+00a9a8c0 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00aa5a60 home 00aa72a0 bytes 30 home bytes 48 used nn pickany ??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z
+00aa8360 home 00aa8d50 bytes 30 home bytes 36 used nn pickany ??_GCChunkedFileChunk@@UAEPAXI@Z
+00aa84f0 home 00aa94e0 bytes 254 home bytes 218 used yy pickany ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV3@ABU__false_type@2@I_N@Z
+00aa9670 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00aae0b0 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00aae400 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00ab0b50 home 00ab0700 bytes 9 home bytes 34 used nn strong ??0C3DAnimFileBoneMaskChunk@@QAE@XZ
+00abc470 home 00abecb0 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z
+00abc470 home 00abc4a0 bytes 27 home bytes 33 used nn pickany ??1C3DMeshFileSmoothingGroupsChunk@@UAE@XZ
+00abc500 home 00abecb0 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileSmoothingGroupsChunk@@UAEPAXI@Z
+00abc500 home 00abc4a0 bytes 27 home bytes 33 used nn pickany ??1C3DMeshFileSmoothingGroupsChunk@@UAE@XZ
+00abc560 home 00abecf0 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z
+00abc560 home 00abc590 bytes 27 home bytes 33 used nn pickany ??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ
+00abc5f0 home 00abecf0 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileUniqueVerticesChunk@@UAEPAXI@Z
+00abc5f0 home 00abc590 bytes 27 home bytes 33 used nn pickany ??1C3DMeshFileUniqueVerticesChunk@@UAE@XZ
+00abc650 home 00abedd0 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileGroupChunk@@UAEPAXI@Z
+00abc650 home 00abc680 bytes 27 home bytes 33 used nn pickany ??1C3DMeshFileGroupChunk@@UAE@XZ
+00abc6e0 home 00abedd0 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileGroupChunk@@UAEPAXI@Z
+00abc6e0 home 00abc680 bytes 27 home bytes 33 used nn pickany ??1C3DMeshFileGroupChunk@@UAE@XZ
+00abc860 home 00abee50 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z
+00abc8e0 home 00aa75c0 bytes 5 home bytes 11 used nn pickany ??1CChunkedFileChunk@@UAE@XZ
+00abc8e0 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00abc8e0 home 00abee50 bytes 30 home bytes 54 used nn pickany ??_GC3DMeshFileTrianglesChunk@@UAEPAXI@Z
+00abecb0 home 00abc470 bytes 29 home bytes 34 used nn pickany ??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ
+00abecf0 home 00aa8d50 bytes 30 home bytes 36 used nn pickany ??_GCChunkedFileChunk@@UAEPAXI@Z
+00abecf0 home 00abc560 bytes 9 home bytes 34 used nn pickany ??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ
+00abedd0 home 00abc650 bytes 29 home bytes 41 used nn pickany ??0C3DMeshFileGroupChunk@@QAE@XZ
+00abee50 home 00abc860 bytes 29 home bytes 34 used nn pickany ??0C3DMeshFileTrianglesChunk@@QAE@XZ
+00abfbb0 home 00aa8490 bytes 5 home bytes 95 used nn pickany ??1CChunkedFileSuperChunk@@UAE@XZ
+00ac4fe0 home 00aa75c0 bytes 5 home bytes 11 used nn pickany ??1CChunkedFileChunk@@UAE@XZ
+00ac4fe0 home 00a9d360 bytes 30 home bytes 54 used nn pickany ??_GCMirroredTextureHighlightsChunk@@UAEPAXI@Z
+00ac4fe0 home 00a9d330 bytes 27 home bytes 33 used nn pickany ??1CMirroredTextureHighlightsChunk@@UAE@XZ
+== tables
+checked 73
+00ac66a0 before 8 BAD now 0  ??_7C3DMeshFileClothChunk@@6B@=0129f008
+00ac66e0 before 9 BAD now 0  ??_7C3DMeshFileClothChunk@@6B@=0129f008
+wrong before 310 now 0 | objects with tables 71 -> 73 ok now 73
+== outside
+== sigs
+== C_CHUNKEDFILE_1 79 names
+names with another PDB signature: 0
+== models
+LOCAL_MODELS C_CHUNKEDFILE_1 75 row sources, 0 new models, OK
+files 77 shared 0

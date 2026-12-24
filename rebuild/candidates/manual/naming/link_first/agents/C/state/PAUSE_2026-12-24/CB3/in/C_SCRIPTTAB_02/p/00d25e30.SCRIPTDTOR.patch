@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScriptCDBSummoner_Alloc_00d25e30.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScriptCDBSummoner_Alloc_00d25e30.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CDBSummoner();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_DragonBossFightScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

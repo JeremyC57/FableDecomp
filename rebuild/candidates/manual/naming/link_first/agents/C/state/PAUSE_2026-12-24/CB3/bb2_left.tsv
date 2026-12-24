@@ -1,0 +1,43 @@
+004016b0	004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	-	not in the kit. The file classes: C_CAFILE_1
+00402510	00402510	?GFMain@@YIJPAUHINSTANCE__@@PADH@Z	-	not in the kit. The file classes: C_CAFILE_1
+00409730	00409730	?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+00446be0	00446be0	??1CGamePlayerInterface@@UAE@XZ	-	not in the kit. Its class table has 12 slots in the row and 16 in Fable.exe
+004473a0	004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+0049dd50	0049dd50	?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z	-	not in the kit. The file classes: C_CAFILE_1
+004fbde0	004fbde0	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+00506d40	00506d40	?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+00560d00	00560d00	-	-	not in the kit. The file classes: C_CAFILE_1
+006f92a0	006f92a0	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+006f9f90	006f9f90	?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+007185b0	007185b0	?CActionBase_scalar_deleting_destructor@@YIPAXPAUCActionBase@@HI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00718630	00718630	?CActionTurnToFacePosition_scalar_deleting_destructor@@YIPAXPAUCActionTurnToFacePosition@@HI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+007190c0	007190c0	?CActionTalkedTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+007190f0	007190f0	?CActionDoCreatureAction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00719120	00719120	??_GCActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEPAXI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00719150	00719150	?CActionPickUpGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00719cb0	00719cb0	?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+0071a430	0071a430	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ	-	not in the kit. The scripted actions: C_BASEDTOR_3
+007e7e40	007e7e40	?CActionMoveTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00905070	00905070	?CActionPlayAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+009050a0	009050a0	?CActionPlayCombatAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+009050d0	009050d0	?CActionWait_scalar_deleting_destructor@@YIPAXPAUCActionWait@@HI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+009050f0	009050f0	?CActionStopScripting_scalar_deleting_destructor@@YIPAXPAUCActionStopScripting@@HI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00905110	00905110	?CActionDropGenericBox_scalar_deleting_destructor@@YIPAXPAUCActionDropGenericBox@@HI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00905440	00905440	??_GCActionPerformExpression@NTCScriptedControl@@UAEPAXI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+00905470	00905470	?CActionWaitForThingToFinishPerformingTasks_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+009054a0	009054a0	?CActionFollowCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The scripted actions: C_BASEDTOR_3
+009a0b00	009a0b00	-	??1CFontBank@@UAE@XZ	not in the kit. It goes with its unit 0x009A1090 in C_STRINGS_2
+009b08c0	009b08c0	?Compile@CDefinitionManager@@QAEXXZ	-	not in the kit. The file classes: C_CAFILE_1
+009e7bd0	009e7bd0	?CSymbolMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The shared CSymbolMap header declares the destructor, and the second member's destructor 0x006FCF10 has no proven name
+00a3a410	00a3a410	?AddFile@CWADBank@@QAEXABVCWideString@@@Z	-	not in the kit. The file classes: C_CAFILE_1
+00ab3550	00ab3550	?C3DAnimationBuilder_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. It calls 0x0099A300 through the vector destructor name, which is bound to 0x00414EA0, while Fable.exe calls 0x00414EF0 there
+00af2360	00af2360	?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z	-	own name. The called name is right now; the row keeps its made-up own name. The class is a template in FableWin.pdb and Ego_d.pdb (CParticleUpdateParamDesc, CParticleUpdateParamCallback) and the template arguments of this table are not proven
+00b0f3a0	00b0f3a0	?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z	own name. The called name is right now; the row keeps its made-up own name. The one landed copy of the real name (0x00B0A210) has 30 bytes for 28: it calls the global operator delete where Fable.exe calls the class's (0x00AF8620)
+00b4b6c0	00b4b6c0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z	??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z	own name. The called name is right now; the row keeps its made-up own name. The one landed copy of the real name (0x00B4AC10) calls a destructor ??1CEnginePrimitiveManager2DParticleGroup that Fable.exe has not
+00b8b600	00b8b600	?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	own name. The called name is right now; the row keeps its made-up own name. Six landed objects hold the real name: four are equal to 0x00B8B600, 0x00B8B630 and 0x00BB5040 call a destructor ??1CEnginePrimitiveRenderUtil that Fable.exe has not
+00b98560	00b98560	?CEngineSceneMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	-	not in the kit. The shared engine/CEngineSceneMap.h declares ~CEngineSceneMap, which Fable.exe has expanded; the header has to be settled first
+00bace50	00bace50	??0CEngineSubPrimitive2DSprite@@QAE@PAVCEngineInternalPrimitive2DSprite@@@Z	-	not in the kit. It would only change for 0x00BB1760 (the class's operator delete declared in its local base class)
+00bb1760	00bb1760	?scalar_deleting_destructor@CEngineSubPrimitiveGameMesh@@QAEPAXI@Z	??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z	not in the kit. Two forms tried as a thin row over the constructor 0x00BACE50, whose local base class gets the class's operator delete 0x00BEB550. (1) Plain: the 28 bytes and both calls are equal, but the section is aligned to 16 where HEAD's object has 1 (HEAD compiles this row for size), and the build tool does not count that as an improvement (0x00BB1760 divides by both). (2) With `#pragma optimize("s", on)` before the include: the alignment stays, but the strong copy of the constructor 0x00BACE50 in the object has 24 bytes for 34
+00bb1df0	00bb1df0	?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z	??_GCParticleSimulationRenderData@@UAEPAXI@Z	own name. The called name is right now; the row keeps its made-up own name. The one landed copy of the real name (0x00BB6520) is equal, so the row can become a thin row over the constructor in a kit for own names
+00bb6cc0	00bb6cc0	?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z	??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z	own name. The called name is right now; the row keeps its made-up own name. No landed object holds the real name (FableWin.pdb), so there is no unit yet that emits it
+00bbd480	00bbd480	?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z	??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z	own name. The called name is right now; the row keeps its made-up own name. The three landed copies of the real name (0x00BBBDB0 0x00BBBF70 0x00BE0CD0) have 30 bytes for 28: they call the global operator delete where Fable.exe calls the class's (0x00BEB550)

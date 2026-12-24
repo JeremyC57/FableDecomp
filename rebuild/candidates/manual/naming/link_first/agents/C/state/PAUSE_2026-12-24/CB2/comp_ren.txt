@@ -1,0 +1,12 @@
+00987cf0=?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ
+00b2aee0=?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+00b3ec90=?FrameEnd@CEngineResourceManager@@UAEXABVCEngineComponentParams@@@Z
+00b2f7c0=?FrameStart@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+00b662f0=?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+00b80790=?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z
+00b819e0=?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z
+00b88ed0=?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+00b88bc0=?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+00b8dbe0=?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+00b66e70=??_GCEngineSkyRenderer@@UAEPAXI@Z
+00b83fa0=??_GCEngineSimulationManager@@UAEPAXI@Z

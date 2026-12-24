@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_BodyGuardScript {
+ public:
+-    CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_BodyGuardScript();                      // 0x00E62780 (??1CV_BodyGuardScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

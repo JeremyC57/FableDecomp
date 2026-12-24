@@ -1,0 +1,4 @@
+00bc2460=?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleMeshGroup@@UAE_NJ@Z
+00be1b80=?GetRenderLayerMask@CEngineInternalPrimitive2DViewport@@UBEKXZ
+00b9c650=?GetAsOcclusionPrimitive@CEngineInternalPrimitiveOcclusionBase@@UAEPAV1@XZ
+00bec8b0=?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z

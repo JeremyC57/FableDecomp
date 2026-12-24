@@ -1,0 +1,3 @@
+step4 regrade 132 / 132
+CALLTARGETS C_SPAWNEDHDR_1: 6258 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_SPAWNEDHDR_1: 131 rows read, 1298 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

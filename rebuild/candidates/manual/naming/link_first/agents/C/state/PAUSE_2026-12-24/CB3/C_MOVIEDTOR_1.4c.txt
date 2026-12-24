@@ -1,0 +1,8 @@
+stand-in 00d52e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d52e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d52e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d52e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d52e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e6bc50 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e6bc50 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+CALLTARGETS C_MOVIEDTOR_1: 4886 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

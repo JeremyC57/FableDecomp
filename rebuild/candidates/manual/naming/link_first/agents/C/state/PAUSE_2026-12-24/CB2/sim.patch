@@ -1,0 +1,938 @@
+diff --git a/rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h b/rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h
+new file mode 100644
+index 0000000000..6c9cb0adb8
+--- /dev/null
++++ b/rebuild/include/engine/CEngineClothSimulation2DAnimatedMesh.h
+@@ -0,0 +1,28 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATION2DANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINECLOTHSIMULATION2DANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINECLOTHSIMULATION2DANIMATEDMESH_H
++#include "rebuild_abi.h"
++class C3DAnimationBlendState;
++class C3DMesh2;
++class C3DPrimitive2;
++class CEngineSubPrimitiveAnimatedMesh;
++class CMatrix3x4;
++enum ERenderPassType;
++#ifndef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#endif
++#include "engine/CEngineClothSimulationAnimatedMesh.h"
++class C3DMeshInfo;
++class CEngineInternalPrimitiveAnimatedMesh;
++class CEngineClothSimulation2DAnimatedMesh : public CEngineClothSimulationAnimatedMesh {
++public:
++    CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveAnimatedMesh* owner);
++protected:
++    virtual bool CalcAndSetRunState();                                                                                       // slot 8 0x00B80780
++public:
++    virtual void Render(const C3DPrimitive2&, const CEngineSubPrimitiveAnimatedMesh&, const C3DMesh2&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, const CMatrix3x4&, ERenderPassType); // slot 9 0x00B81640
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git a/rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h b/rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h
+new file mode 100644
+index 0000000000..f9ded48a49
+--- /dev/null
++++ b/rebuild/include/engine/CEngineClothSimulationAnimatedMesh.h
+@@ -0,0 +1,29 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINECLOTHSIMULATIONANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINECLOTHSIMULATIONANIMATEDMESH_H
++#include "rebuild_abi.h"
++class C3DAnimationBlendState;
++class C3DMesh2;
++class C3DPrimitive2;
++class CEngineSubPrimitiveAnimatedMesh;
++class CMatrix3x4;
++enum ERenderPassType;
++#ifndef FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#endif
++#include "engine/CEngineClothSimulationMeshBase.h"
++class C3DMeshInfo;
++class CEngineInternalPrimitiveAnimatedMesh;
++class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase {
++public:
++    CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveAnimatedMesh* owner);
++    virtual void RunSimulation();                                                                                            // slot 6 0x00B82100
++protected:
++    virtual bool CalcAndSetRunState();                                                                                       // slot 8 0x00B81230
++public:
++    virtual void Render(const C3DPrimitive2&, const CEngineSubPrimitiveAnimatedMesh&, const C3DMesh2&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, const CMatrix3x4&, ERenderPassType); // slot 9 0x00B814B0
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git a/rebuild/include/engine/CEngineClothSimulationStaticMesh.h b/rebuild/include/engine/CEngineClothSimulationStaticMesh.h
+new file mode 100644
+index 0000000000..27067d5de0
+--- /dev/null
++++ b/rebuild/include/engine/CEngineClothSimulationStaticMesh.h
+@@ -0,0 +1,21 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONSTATICMESH
++#ifndef FABLE_ENGINE_CENGINECLOTHSIMULATIONSTATICMESH_H
++#define FABLE_ENGINE_CENGINECLOTHSIMULATIONSTATICMESH_H
++#include "rebuild_abi.h"
++#ifndef FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#endif
++#include "engine/CEngineClothSimulationMeshBase.h"
++class C3DMeshInfo;
++class CEngineInternalPrimitiveStaticMesh;
++class CEngineClothSimulationStaticMesh : public CEngineClothSimulationMeshBase {
++public:
++    CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveStaticMesh* owner);
++    virtual void RunSimulation();                                                                                            // slot 6 0x00B81F30
++protected:
++    virtual bool CalcAndSetRunState();                                                                                       // slot 8 0x00B81180
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git a/rebuild/include/engine/CEngineSimulationBase.h b/rebuild/include/engine/CEngineSimulationBase.h
+index f3d62b8a11..13b6350234 100644
+--- a/rebuild/include/engine/CEngineSimulationBase.h
++++ b/rebuild/include/engine/CEngineSimulationBase.h
+@@ -9,6 +9,9 @@
+ #include "engine/CParticleContext.h"
+ class CEngineSimulationBase : public CParticleContext {
+ public:
++#ifdef FABLE_RETAIL_CENGINESIMULATIONBASE_CTOR
++    CEngineSimulationBase();                                             // 0x00B80900 (Ego_r.pdb / FableWin.pdb ??0CEngineSimulationBase@@QAE@XZ)
++#endif
+     enum ERunState { RUNSTATE_RUNNING = 0, RUNSTATE_STOPPED = 1, RUNSTATE_MAX = 2 };   // Ego_d LF_ENUM 0x65CE7 (field list 0x65CE6)
+     virtual long GetMaximumIterations() const;                           // slot 4  0x00B806C0
+     virtual float GetMaximumDistanceError() const;                       // slot 5  0x00B806D0
+diff --git a/rebuild/include/engine/CEngineSimulationManager.h b/rebuild/include/engine/CEngineSimulationManager.h
+index f8970da647..558b60e759 100644
+--- a/rebuild/include/engine/CEngineSimulationManager.h
++++ b/rebuild/include/engine/CEngineSimulationManager.h
+@@ -44,6 +44,10 @@ private:
+ public:
+     CEngineSimulationManager();                // 0x00B81BC0 ??0CEngineSimulationManager@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
++#ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETNEXTSIMSTEPOFFSET
++    // Opt-in (row 0x00B81AD0): a public member in Ego_r.pdb and FableWin.pdb, expanded in retail (0x00B80915..0x00B80922, 0x00B81AE5..0x00B81AF2).
++    unsigned char GetNextSimStepOffset() { return NextSimStepOffset++; }
++#endif
+ #ifdef FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
+     // Nested opt-in (egod e03, row 0x00B81820 FrameStart): the own members in Ego_r.pdb order, names and types (struct_layouts_egor.tsv;
+     // the three lists are retail STLport lists, one head-node pointer each; CPerlinNoise kept opaque) and the FrameStart override
+diff --git a/rebuild/include/engine/CParticleContext.h b/rebuild/include/engine/CParticleContext.h
+index b59a2f8b7d..2011c77b46 100644
+--- a/rebuild/include/engine/CParticleContext.h
++++ b/rebuild/include/engine/CParticleContext.h
+@@ -12,11 +12,14 @@
+ class CMatrix3x4;
+ class CParticleContext : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CPARTICLECONTEXT_CTOR_BODY
++    CParticleContext() { }                                               // 0x00B80660: the constructor that the compiler makes, written out (rule for default constructors, EXTRA_RULES.md)
++#endif
+     virtual C3DVector GetGravityVector() const = 0;                      // slot 1
+     virtual C3DVector GetWindVector() const = 0;                         // slot 2
+     virtual void GetDeltaTransform(CMatrix3x4& transform) const = 0;     // slot 3
+     virtual long GetMaximumIterations() const = 0;                       // slot 4
+     virtual float GetMaximumDistanceError() const = 0;                   // slot 5
+ };
+-FABLE_STATIC_ASSERT(sizeof(CParticleContext) == 4);
++FABLE_STATIC_ASSERT_AT(21, sizeof(CParticleContext) == 4);
+ #endif
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b81f00.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b81f00.cpp
+index 65555c3fe9..f920fb7a1a 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b81f00.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b81f00.cpp
+@@ -1,29 +1,6 @@
+-// CEngineClothSimulation2DAnimatedMesh::CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive) -- forward the three arguments to the CEngineClothSimulationAnimatedMesh constructor, then store this class's vtable
++// CEngineClothSimulation2DAnimatedMesh::CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveAnimatedMesh*) -- pass the three arguments to the constructor of AnimatedMesh
+ // Leaf: ??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b81f00, 37 bytes, thiscall, `ret 0Ch`.
+-// Identity (proven): it stores vtable 0x012A39EC (RTTI .?AVCEngineClothSimulation2DAnimatedMesh@@, bases CEngineClothSimulationAnimatedMesh <- CEngineClothSimulationMeshBase) after the MeshBase constructor 0x00B81AD0; Ego_r.pdb ??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z; caller CEngineInternalPrimitive2DAnimatedMesh::InitialiseSimulation 0x00BCFDE0.
+-// Callees: the base constructor 0x00B81AD0 (the CEngineClothSimulationAnimatedMesh constructor inlined; its vtable store is dead); vtable 0x012A39EC.
+-class C3DMeshInfo;
+-class CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* primitive);   // 0x00B81AD0
+-    virtual ~CEngineClothSimulationMeshBase();
+-};
+-class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive)
+-        : CEngineClothSimulationMeshBase(meshInfo, index, primitive) { }   // inline here; its own out-of-line copy is 0x00B81ED0
+-    virtual ~CEngineClothSimulationAnimatedMesh();
+-};
+-class CEngineClothSimulation2DAnimatedMesh : public CEngineClothSimulationAnimatedMesh {
+-public:
+-    CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive);
+-    virtual ~CEngineClothSimulation2DAnimatedMesh();
+-};
+-CEngineClothSimulation2DAnimatedMesh::CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive)
+-    : CEngineClothSimulationAnimatedMesh(meshInfo, index, primitive)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B81F00, 37 bytes, thiscall, `ret 0Ch`.
++// Identity (proven): it stores the table 0x012A39EC (RTTI .?AVCEngineClothSimulation2DAnimatedMesh@@) after the constructor 0x00B81AD0 of CEngineClothSimulationMeshBase (the one of AnimatedMesh is expanded); the name is in Ego_r.pdb and FableWin.pdb.
++// Source: the unit 0x00B81AD0 defines this constructor as an ordinary function (both PDBs: Engine_Simulation_Manager.obj); it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030.cpp
+index 14f45e7b76..b4768bed82 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b84030.cpp
+@@ -1,56 +1,8 @@
+-// CEngineClothSimulation2DAnimatedMesh::~CEngineClothSimulation2DAnimatedMesh() -- the inlined CEngineClothSimulationMeshBase destructor: clear the particle sims, destroy ParticleSims, then ~CBaseClassNonCopyable
+-// Retail 0x00B84030, 57 bytes (+7 int3). Called only from the CEngineClothSimulation2DAnimatedMesh deleting destructor 0x00B841E0;
+-// the manifest label "CTCInventoryItem::OnDie" is propagated. The byte-identical twin 0x00B81E60 belongs
+-// to the other cloth-simulation mesh class: each derived TU emits its own copy.
+-// Shape: the derived class stores no vtable (`__declspec(novtable)`, no members of its own); the inline
+-// base destructor stores CEngineClothSimulationMeshBase's vtable 0x012A3924, calls ClearParticleSims
+-// 0x00B81D60, then ParticleSims (+0x0C, {first, last, end} of CCountedPointer<CParticleSimulation>)
+-// dies inline: the `__fastcall` _Destroy_range 0x00B833F0 (first in ecx, last in edx, the empty
+-// allocator temporary by const reference in the high byte of the `push ecx` frame slot) and `free`
+-// 0x00BFEA14 of the block; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (a call: the frame slot is popped after).
+-// Ego_r.pdb: ParticleSims +0x0C (CArray<CCountedPointer<CParticleSimulation>>), CurrentTransform +0x1C.
+-// Leaf: ??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ
+-
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux 0x00B833F0 is a call
+-#include "stlport/fable_containers.h"
+-#include "engine/CCountedPointer.h"
+-class CParticleSimulation;
+-typedef CCountedPointer<CParticleSimulation> CParticleSimulationPointer;
+-
+-struct SParticleSimArray {
+-    CParticleSimulationPointer* _M_start;
+-    CParticleSimulationPointer* _M_finish;
+-    CParticleSimulationPointer* _M_end_of_storage;
+-    ~SParticleSimArray()
+-    {
+-        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-struct CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-    void* m_04;                                    // +0x04
+-    void* m_08;                                    // +0x08
+-};
+-
+-struct CEngineClothSimulationMeshBase : CBaseClassNonCopyable {    // vtable 0x012A3924
+-    SParticleSimArray ParticleSims;                // +0x0C
+-    virtual void v00();
+-    void ClearParticleSims();                      // 0x00B81D60
+-    ~CEngineClothSimulationMeshBase() { ClearParticleSims(); }
+-};
+-
+-struct __declspec(novtable) CEngineClothSimulation2DAnimatedMesh : CEngineClothSimulationMeshBase {
+-    virtual void v00();
+-    ~CEngineClothSimulation2DAnimatedMesh();
+-};
+-
+-CEngineClothSimulation2DAnimatedMesh::~CEngineClothSimulation2DAnimatedMesh()
+-{
+-}
+\ No newline at end of file
++// CEngineClothSimulationAnimatedMesh::~CEngineClothSimulationAnimatedMesh() -- the implicit destructor, with ~CEngineClothSimulationMeshBase expanded
++// Leaf: ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84030, 57 bytes, thiscall, plain `ret`. Called only from 0x00B841E0, the deleting destructor of 2DAnimatedMesh.
++// Identity: 2DAnimatedMesh derives from AnimatedMesh in both PDBs, and its implicit destructor does nothing of its own, so the compiler calls the one of the direct base. The unit's object has
++//   ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ at that place and has no destructor of 2DAnimatedMesh. Was ??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ.
++// Callees: as 0x00B81E60.
++// Source: the compiler writes this function in the unit 0x00B81AD0, included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_scalardeletingdestructor_00b841e0.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_scalardeletingdestructor_00b841e0.cpp
+index d018b91d10..75cc9a7751 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_scalardeletingdestructor_00b841e0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_scalardeletingdestructor_00b841e0.cpp
+@@ -1,10 +1,6 @@
+-// CEngineClothSimulation2DAnimatedMesh::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineClothSimulation2DAnimatedMesh, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CEngineClothSimulation2DAnimatedMesh::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B841E0, 30 bytes, thiscall, `ret 4`; vftable 0x012A39EC slot 0.
+-// Identity (NF424, S1 local model): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?CEngineClothSimulation2DAnimatedMesh_scalar_deleting_destructor@@YIPAXPAUCEngineClothSimulation2DAnimatedMesh@@HI@Z.
+-// TU: VC7.1 emits ??_GCEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B81F00
+-//   ??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z stores vftable 0x012A39EC, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b8/CEngineClothSimulation2DAnimatedMesh_CEngineClothSimulation2DAnimatedMesh_00b81f00.cpp"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B841E0, 30 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A39EC (RTTI .?AVCEngineClothSimulation2DAnimatedMesh@@).
++// Shape: the implicit destructor does nothing of its own; the one of AnimatedMesh, 0x00B84030, is called.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp
+index f6e0bca2a0..ef81ff1cd9 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp
+@@ -1,23 +1,6 @@
+-// CEngineClothSimulationAnimatedMesh::CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive) -- forward the three arguments to the CEngineClothSimulationMeshBase constructor, then store this class's vtable
++// CEngineClothSimulationAnimatedMesh::CEngineClothSimulationAnimatedMesh(const C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveAnimatedMesh*) -- pass the three arguments to the constructor of MeshBase
+ // Leaf: ??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b81ed0, 37 bytes, thiscall, `ret 0Ch`.
+-// Identity (proven): it stores vtable 0x012A39C0 (RTTI .?AVCEngineClothSimulationAnimatedMesh@@, base CEngineClothSimulationMeshBase) after the base constructor 0x00B81AD0; Ego_r.pdb ??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z (reloc_bindings spells the index `I`, the PDB `K`); caller CEngineInternalPrimitiveAnimatedMesh::InitialiseSimulation 0x00BCFCB0.
+-// Callees: the base constructor 0x00B81AD0; vtable 0x012A39C0.
+-class C3DMeshInfo;
+-class CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* primitive);   // 0x00B81AD0
+-    virtual ~CEngineClothSimulationMeshBase();
+-};
+-class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive);
+-    virtual ~CEngineClothSimulationAnimatedMesh();
+-};
+-CEngineClothSimulationAnimatedMesh::CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive)
+-    : CEngineClothSimulationMeshBase(meshInfo, index, primitive)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B81ED0, 37 bytes, thiscall, `ret 0Ch`.
++// Identity (proven): it stores the table 0x012A39C0 (RTTI .?AVCEngineClothSimulationAnimatedMesh@@) after the constructor 0x00B81AD0 of CEngineClothSimulationMeshBase; the name is in Ego_r.pdb and FableWin.pdb.
++// Source: the unit 0x00B81AD0 defines this constructor as an ordinary function (both PDBs: Engine_Simulation_Manager.obj); it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_scalardeletingdestructor_00b84190.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_scalardeletingdestructor_00b84190.cpp
+index d74d32337b..f40d86568a 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_scalardeletingdestructor_00b84190.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_scalardeletingdestructor_00b84190.cpp
+@@ -1,115 +1,6 @@
+-// CEngineClothSimulationAnimatedMesh::`scalar deleting destructor'(unsigned int) -- the empty destructor with the base CEngineClothSimulationMeshBase destructor inlined (drop the particle simulations, destroy and free ParticleSims, chain to ~CBaseClassNonCopyable), then free the object on flag bit 0
++// CEngineClothSimulationAnimatedMesh::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84190, 75 bytes, thiscall, `ret 4`.
+-// Identity (proven): slot 0 of vtable 0x012A39C0 (rtti-vtables.tsv; RTTI .?AVCEngineClothSimulationAnimatedMesh@@ : CEngineClothSimulationMeshBase);
+-//   both PDB name sets hold CEngineClothSimulationAnimatedMesh (ctor, Render, RunSimulation, CalcAndSetRunState). Byte twin of the landed
+-//   0x00B84120 (the base's ??_G): the derived destructor is empty, so after the base destructor body is inlined the derived vptr store is
+-//   dead and only the base's 0x012A3924 store remains. Catalog label "~CEngineClothSimulationMeshBase_Alt" is a propagated twin name.
+-// Shape: the twin's TU (base destructor `{ ClearParticleSims(); }` defined here) plus the derived class with its empty destructor and
+-//   its constructor defined in the same TU, so VC7.1 emits the derived vtable and expands both destructors into ??_G. Callees as the twin: ClearParticleSims 0x00B81D60, __destroy_aux 0x00B833F0, free,
+-//   ~CBaseClassNonCopyable 0x0099A300, operator delete.
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                                 // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                                 // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+-};
+-class CParticleContext : public CBaseClassNonCopyable { };
+-
+-#include "engine/CCountedPointer.h"
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-struct __false_type { __false_type() { } };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-#pragma auto_inline(off)
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-#pragma auto_inline(on)
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last)
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> { };
+-
+-class CParticleSimulation;
+-class C3DMeshInfo;
+-class CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-
+-class CEngineSimulationBase : public CParticleContext {
+-public:
+-    enum ERunState { };
+-    ERunState RunState;                                      // +0x04
+-    unsigned char SimStepOffset;                             // +0x08
+-};
+-
+-class CEngineClothSimulationMeshBase : public CEngineSimulationBase {
+-public:
+-    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* owner);   // 0x00B81AD0
+-    virtual ~CEngineClothSimulationMeshBase();
+-    void ClearParticleSims();                                // 0x00B81D60
+-    CArray<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0C
+-};
+-
+-CEngineClothSimulationMeshBase::~CEngineClothSimulationMeshBase()
+-{
+-    ClearParticleSims();
+-}
+-
+-// The derived class adds no data. Its destructor is a user one defined out of class in this TU (empty): only that form lets VC7.1 expand
+-// it, and the base destructor inside it, into ??_G (measured: an implicit destructor gives the 30-byte `call ??1` shape of the StaticMesh /
+-// 2DAnimatedMesh ??_G 0x00B84170 / 0x00B841E0; an empty in-class one gives `call ??1CEngineClothSimulationMeshBase`, 36 bytes). The
+-// constructor (0x00B81ED0, ??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@IPAVCEngineInternalPrimitiveAnimatedMesh@@@Z) is
+-// defined in this TU too: the TU that defines it emits the vtable 0x012A39C0 and with it this ??_G.
+-class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned int index, CEngineInternalPrimitiveAnimatedMesh* owner);
+-    virtual ~CEngineClothSimulationAnimatedMesh();
+-};
+-
+-CEngineClothSimulationAnimatedMesh::~CEngineClothSimulationAnimatedMesh()
+-{
+-}
+-
+-CEngineClothSimulationAnimatedMesh::CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned int index,
+-                                                                       CEngineInternalPrimitiveAnimatedMesh* owner)
+-    : CEngineClothSimulationMeshBase(meshInfo, index, owner)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84190, 75 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A39C0 (RTTI .?AVCEngineClothSimulationAnimatedMesh@@).
++// Shape: the implicit destructor (0x00B84030 out of line) and the one of MeshBase are expanded.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
+index 3774caa826..7ae1947584 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
+@@ -1,87 +1,69 @@
+-// CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase(C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveMeshBase*) -- constructor: CEngineSimulationBase (reference count 1, the next simulation id), an empty ParticleSims vector, the mesh/index/owner arguments, and the three transforms set to identity
++// CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase(const C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveMeshBase*) -- constructor: CEngineSimulationBase (stopped, the next step offset), an empty ParticleSims array, the three arguments, and three identity matrices
+ // Leaf: ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z
+-// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z
+-//   (a const C3DMeshInfo*), the spelling the landed 0x00B81EA0 binds here; engine/CEngineClothSimulationMeshBase.h declares
+-//   `CEngineClothSimulationMeshBase(const C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveMeshBase*);` (mangles to the new self).
+-//   The MeshInfo member becomes const C3DMeshInfo*, as engine/CEngineClothSimulationMeshBase.h declares it (+0xA8; offset unchanged). Was ...QAE@PAVC3DMeshInfo@@KPAV...@Z.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B81AD0, 236 bytes (+ int3 padding), `ret 0Ch`.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Vtables: 0x012A38FC CEngineSimulationBase (stored by its
+-//   inline ctor, as landed 0x00B80900), 0x012A3924 CEngineClothSimulationMeshBase (RTTI). Global: the physics settings
+-//   0x01436E68 (simulation id counter byte +0x1c).
+-// Layout (retail; Ego_r.pdb CEngineClothSimulationMeshBase sits 4 bytes higher from +0x0c on because its CArray is 16 bytes
+-//   where the retail STLport vector is 12): CEngineSimulationBase {vptr, refs +4, id +8}, ParticleSims +0x0c {start, finish,
+-//   end_of_storage}, CurrentTransform +0x18, LastTransform +0x48, InverseTransform +0x78 (CMatrix3x4: 12 floats), MeshInfo
+-//   +0xa8, PrimitiveIndex +0xac, Owner +0xb0 (0xb4 bytes).
+-// Shape: the vector is a member object with an inline zeroing ctor; the three arguments are init-list members; the
+-//   matrices are identity-filled in the body (Current, Inverse, Last: retail's store order) by an inline SetIdentity (a chained off-diagonal zero assignment stored high to
+-//   low, then the diagonal m[8], m[4], m[0]) with 0.0f/1.0f held in eax/ecx.
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+-class C3DMeshInfo;
+-class CEngineInternalPrimitiveMeshBase;
++// Unit: this file holds the constructors and the destructor of the cloth simulation classes. Both PDBs have all of them in Engine_Simulation_Manager.obj.
++//   Written here: 0x00B80900, 0x00B81AD0, 0x00B81E60, 0x00B81EA0, 0x00B81ED0, 0x00B81F00. Made by the compiler from the class texts: the deleting destructors
++//   0x00B829D0, 0x00B84120, 0x00B84170, 0x00B84190, 0x00B841E0, ~CEngineClothSimulationAnimatedMesh 0x00B84030 and CParticleContext::CParticleContext 0x00B80660. Their rows include this file.
++// Names: the PDB spellings (Ego_r.pdb, FableWin.pdb). The global 0x01436E68 has its name from Ego_d.pdb alone: ?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A.
++//   GetNextSimStepOffset() is a public member in both PDBs and has no body of its own in Fable.exe.
++// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Tables: CEngineSimulationBase 0x012A38FC (its constructor is expanded), CEngineClothSimulationMeshBase 0x012A3924.
++// Layout: engine/CEngineClothSimulationMeshBase.h. Retail's array has 12 bytes for the 16 of Ego_r, so the members after it stand 4 bytes lower.
++// Shape: the matrices are set in the body in the order Current, Inverse, Last, as retail stores them.
++#define FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONSTATICMESH
++#define FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINECLOTHSIMULATION2DANIMATEDMESH
++#define FABLE_RETAIL_CPARTICLECONTEXT_CTOR_BODY
++#define FABLE_RETAIL_CENGINESIMULATIONBASE_CTOR
++#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_MEMBERS
++#define FABLE_RETAIL_CENGINESIMULATIONMANAGER
++#define FABLE_RETAIL_CENGINESIMULATIONMANAGER_GETNEXTSIMSTEPOFFSET
++#define FABLE_RETAIL_CMATRIX3X4_SETIDENTITY           // CMatrix3x4::SetIdentity, expanded three times in 0x00B81AD0
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL        // std::__destroy_aux 0x00B833F0 is __fastcall
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_SIZE128
++#include "engine/CEngineInternalPrimitiveStaticMesh.h"       // the owner of each class, a CEngineInternalPrimitiveMeshBase
++#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
++#include "engine/CEngineClothSimulationStaticMesh.h"
++#include "engine/CEngineClothSimulation2DAnimatedMesh.h"
++#include "engine/CEngineSimulationManager.h"
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
+ 
+-struct SPhysicsSettings {
+-    unsigned char _pad[0x1c];
+-    unsigned char m_simulationCounter;                 // +0x1c
+-    unsigned char NextSimulationId()
+-    {
+-        unsigned char id = m_simulationCounter;
+-        m_simulationCounter = id + 1;
+-        return id;
+-    }
+-};
+-extern SPhysicsSettings* g_pPhysicsSettings;           // 0x01436E68
+-
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-    protected: CBaseClassNonCopyable(); public:                           // 0x0099A2F0
+-};
+-
+-class CEngineSimulationBase : public CBaseClassNonCopyable { public: // vtable 0x012A38FC
+-    long          m_references;                        // +0x04
+-    unsigned char m_id;                                // +0x08
+-    virtual void v00();
+-    CEngineSimulationBase() : m_references(1), m_id(g_pPhysicsSettings->NextSimulationId()) { }
+-};
+-
+-struct CParticleSimulationPointer {                    // CCountedPointer<CParticleSimulation>
+-    void* m_pObject;
+-    void* m_pCount;
+-};
+-struct SParticleSimArray {                             // STLport vector<CCountedPointer<CParticleSimulation>> (12 bytes)
+-    CParticleSimulationPointer* _M_start;
+-    CParticleSimulationPointer* _M_finish;
+-    CParticleSimulationPointer* _M_end_of_storage;
+-    SParticleSimArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-class CMatrix3x4 { public:
+-    float m[12];                                       // rows X, Y, Z, Pos
+-    void SetIdentity()
+-    {
+-        m[1] = m[2] = m[3] = m[5] = m[6] = m[7] = m[9] = m[10] = m[11] = 0.0f;
+-        m[0] = m[4] = m[8] = 1.0f;
+-    }
+-};
+-
+-struct CEngineClothSimulationMeshBase : CEngineSimulationBase {   // vtable 0x012A3924
+-    SParticleSimArray                 ParticleSims;    // +0x0c
+-    CMatrix3x4                        CurrentTransform;   // +0x18
+-    CMatrix3x4                        LastTransform;      // +0x48
+-    CMatrix3x4                        InverseTransform;   // +0x78
+-    const C3DMeshInfo*                MeshInfo;        // +0xa8
+-    unsigned long                     PrimitiveIndex;  // +0xac
+-    CEngineInternalPrimitiveMeshBase* Owner;           // +0xb0
+-    virtual void v00();
+-    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner);
+-};
++// 0x00B80900
++CEngineSimulationBase::CEngineSimulationBase()
++    : RunState(RUNSTATE_STOPPED), SimStepOffset(NEngineInternal::GPSimulationManager->GetNextSimStepOffset())
++{
++}
+ 
++// 0x00B81AD0
+ CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner)
+-    : MeshInfo(meshInfo)
+-    , PrimitiveIndex(primitiveIndex)
+-    , Owner(owner)
++    : MeshInfo(meshInfo), PrimitiveIndex(primitiveIndex), Owner(owner)
+ {
+     CurrentTransform.SetIdentity();
+     InverseTransform.SetIdentity();
+     LastTransform.SetIdentity();
+-}
+\ No newline at end of file
++}
++
++// 0x00B81E60; expanded in the deleting destructors 0x00B84120 and 0x00B84190 and in 0x00B84030
++CEngineClothSimulationMeshBase::~CEngineClothSimulationMeshBase()
++{
++    ClearParticleSims();
++}
++
++// 0x00B81EA0
++CEngineClothSimulationStaticMesh::CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveStaticMesh* owner)
++    : CEngineClothSimulationMeshBase(meshInfo, primitiveIndex, owner)
++{
++}
++
++// 0x00B81ED0
++CEngineClothSimulationAnimatedMesh::CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveAnimatedMesh* owner)
++    : CEngineClothSimulationMeshBase(meshInfo, primitiveIndex, owner)
++{
++}
++
++// 0x00B81F00
++CEngineClothSimulation2DAnimatedMesh::CEngineClothSimulation2DAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveAnimatedMesh* owner)
++    : CEngineClothSimulationAnimatedMesh(meshInfo, primitiveIndex, owner)
++{
++}
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_scalardeletingdestructor_00b84120.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_scalardeletingdestructor_00b84120.cpp
+index f58b7c48bf..509b410edb 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_scalardeletingdestructor_00b84120.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_scalardeletingdestructor_00b84120.cpp
+@@ -1,97 +1,6 @@
+-// CEngineClothSimulationMeshBase::`scalar deleting destructor'(unsigned int) -- drop the particle simulations, destroy and free the ParticleSims array, chain to ~CBaseClassNonCopyable, free the object on flag bit 0
++// CEngineClothSimulationMeshBase::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84120, 75 bytes, thiscall, `ret 4`.
+-// Identity (proven): slot 0 of vtable 0x012A3924 (RTTI .?AVCEngineClothSimulationMeshBase@@ : CEngineSimulationBase :
+-//   CParticleContext : CBaseClassNonCopyable : CBaseClass), and it stores that vtable first. Ego_r.pdb has the user
+-//   destructor ??1CEngineClothSimulationMeshBase@@UAE@XZ (inlined here) and ClearParticleSims.
+-// Callees: CEngineClothSimulationMeshBase::ClearParticleSims 0x00B81D60; std::__destroy_aux<CCountedPointer<CParticleSimulation>*>
+-//   0x00B833F0 (`__fastcall`, the __false_type tag homed in the dead flags slot); free 0x00BFEA14; CBaseClassNonCopyable::~CBaseClassNonCopyable
+-//   0x0099A300 (protected virtual, Ego_r.pdb MAE; the CParticleContext base between has an implicit destructor); operator delete 0x00BFE9BC.
+-// Layout: CEngineSimulationBase {vptr, RunState +4, SimStepOffset +8}, ParticleSims +0x0C (12-byte STLport vector).
+-// Shape: the user destructor `{ ClearParticleSims(); }`, then the inline ~vector (_Destroy -> out-of-line __destroy_aux,
+-//   a same-TU noinline body as in landed 0x00B83DF0) and ~_Vector_base (deallocate behind its null test).
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                                 // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                                 // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+-};
+-class CParticleContext : public CBaseClassNonCopyable { };
+-
+-#include "engine/CCountedPointer.h"
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-struct __false_type { __false_type() { } };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-#pragma auto_inline(off)
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-#pragma auto_inline(on)
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last)
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-};
+-}
+-template <class T> class CArray : public std::vector<T> { };
+-
+-class CParticleSimulation;
+-class C3DMeshInfo;
+-class CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-
+-class CEngineSimulationBase : public CParticleContext {
+-public:
+-    enum ERunState { };
+-    ERunState RunState;                                      // +0x04
+-    unsigned char SimStepOffset;                             // +0x08
+-};
+-
+-class CEngineClothSimulationMeshBase : public CEngineSimulationBase {
+-public:
+-    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* owner);   // 0x00B81AD0
+-    virtual ~CEngineClothSimulationMeshBase();
+-    void ClearParticleSims();                                // 0x00B81D60
+-    CArray<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0C
+-};
+-
+-CEngineClothSimulationMeshBase::~CEngineClothSimulationMeshBase()
+-{
+-    ClearParticleSims();
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84120, 75 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A3924 (RTTI .?AVCEngineClothSimulationMeshBase@@).
++// Shape: the destructor 0x00B81E60 is expanded.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60.cpp
+index bf47cfecd7..11c902cfff 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81e60.cpp
+@@ -1,56 +1,9 @@
+-// CEngineClothSimulationStaticMesh::~CEngineClothSimulationStaticMesh() -- the inlined CEngineClothSimulationMeshBase destructor: clear the particle sims, destroy ParticleSims, then ~CBaseClassNonCopyable
+-// Retail 0x00B81E60, 57 bytes (+7 int3). Called only from the CEngineClothSimulationStaticMesh deleting destructor 0x00B84170;
+-// the manifest label "CTCInventoryItem::OnDie" is propagated. The byte-identical twin 0x00B84030 belongs
+-// to the other cloth-simulation mesh class: each derived TU emits its own copy.
+-// Shape: the derived class stores no vtable (`__declspec(novtable)`, no members of its own); the inline
+-// base destructor stores CEngineClothSimulationMeshBase's vtable 0x012A3924, calls ClearParticleSims
+-// 0x00B81D60, then ParticleSims (+0x0C, {first, last, end} of CCountedPointer<CParticleSimulation>)
+-// dies inline: the `__fastcall` _Destroy_range 0x00B833F0 (first in ecx, last in edx, the empty
+-// allocator temporary by const reference in the high byte of the `push ecx` frame slot) and `free`
+-// 0x00BFEA14 of the block; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (a call: the frame slot is popped after).
+-// Ego_r.pdb: ParticleSims +0x0C (CArray<CCountedPointer<CParticleSimulation>>), CurrentTransform +0x1C.
+-// Leaf: ??1CEngineClothSimulationStaticMesh@@UAE@XZ
+-
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux 0x00B833F0 is a call
+-#include "stlport/fable_containers.h"
+-#include "engine/CCountedPointer.h"
+-class CParticleSimulation;
+-typedef CCountedPointer<CParticleSimulation> CParticleSimulationPointer;
+-
+-struct SParticleSimArray {
+-    CParticleSimulationPointer* _M_start;
+-    CParticleSimulationPointer* _M_finish;
+-    CParticleSimulationPointer* _M_end_of_storage;
+-    ~SParticleSimArray()
+-    {
+-        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-struct CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-    void* m_04;                                    // +0x04
+-    void* m_08;                                    // +0x08
+-};
+-
+-struct CEngineClothSimulationMeshBase : CBaseClassNonCopyable {    // vtable 0x012A3924
+-    SParticleSimArray ParticleSims;                // +0x0C
+-    virtual void v00();
+-    void ClearParticleSims();                      // 0x00B81D60
+-    ~CEngineClothSimulationMeshBase() { ClearParticleSims(); }
+-};
+-
+-struct __declspec(novtable) CEngineClothSimulationStaticMesh : CEngineClothSimulationMeshBase {
+-    virtual void v00();
+-    ~CEngineClothSimulationStaticMesh();
+-};
+-
+-CEngineClothSimulationStaticMesh::~CEngineClothSimulationStaticMesh()
+-{
+-}
+\ No newline at end of file
++// CEngineClothSimulationMeshBase::~CEngineClothSimulationMeshBase() -- drop the particle simulations, then destroy the array and the base
++// Leaf: ??1CEngineClothSimulationMeshBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B81E60, 57 bytes, thiscall, plain `ret`. Called only from 0x00B84170, the deleting destructor of StaticMesh.
++// Identity (proven): it stores the table 0x012A3924 (RTTI .?AVCEngineClothSimulationMeshBase@@). It is the only destructor of these classes that somebody wrote (compgen=0 in Ego_r.pdb and
++//   FableWin.pdb), and it stands between the constructors of MeshBase and StaticMesh, as in the source file. The implicit ~StaticMesh does nothing of its own, so 0x00B84170 calls this one.
++//   Was ??1CEngineClothSimulationStaticMesh@@UAE@XZ.
++// Callees: ClearParticleSims 0x00B81D60, std::__destroy_aux 0x00B833F0, free 0x00BFEA14, ~CBaseClassNonCopyable 0x0099A300.
++// Source: the unit 0x00B81AD0 defines this destructor as an ordinary function (both PDBs: Engine_Simulation_Manager.obj); it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp
+index 02785c80fe..d89fea09bf 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp
+@@ -1,23 +1,6 @@
+-// CEngineClothSimulationStaticMesh::CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveStaticMesh* primitive) -- forward the three arguments to the CEngineClothSimulationMeshBase constructor, then store this class's vtable
++// CEngineClothSimulationStaticMesh::CEngineClothSimulationStaticMesh(const C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveStaticMesh*) -- pass the three arguments to the constructor of MeshBase
+ // Leaf: ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00b81ea0, 37 bytes, thiscall, `ret 0Ch`.
+-// Identity (proven): it stores vtable 0x012A3998 (RTTI .?AVCEngineClothSimulationStaticMesh@@, base CEngineClothSimulationMeshBase) after the base constructor 0x00B81AD0; Ego_r.pdb ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z; caller CEngineInternalPrimitiveStaticMesh::InitialiseSimulation 0x00B9DE90.
+-// Callees: the base constructor 0x00B81AD0; vtable 0x012A3998.
+-class C3DMeshInfo;
+-class CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* primitive);   // 0x00B81AD0
+-    virtual ~CEngineClothSimulationMeshBase();
+-};
+-class CEngineClothSimulationStaticMesh : public CEngineClothSimulationMeshBase {
+-public:
+-    CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveStaticMesh* primitive);
+-    virtual ~CEngineClothSimulationStaticMesh();
+-};
+-CEngineClothSimulationStaticMesh::CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveStaticMesh* primitive)
+-    : CEngineClothSimulationMeshBase(meshInfo, index, primitive)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B81EA0, 37 bytes, thiscall, `ret 0Ch`.
++// Identity (proven): it stores the table 0x012A3998 (RTTI .?AVCEngineClothSimulationStaticMesh@@) after the constructor 0x00B81AD0 of CEngineClothSimulationMeshBase; the name is in Ego_r.pdb and FableWin.pdb.
++// Source: the unit 0x00B81AD0 defines this constructor as an ordinary function (both PDBs: Engine_Simulation_Manager.obj); it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_scalardeletingdestructor_00b84170.cpp b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_scalardeletingdestructor_00b84170.cpp
+index 0847279918..67b1fa0e1f 100644
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_scalardeletingdestructor_00b84170.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_scalardeletingdestructor_00b84170.cpp
+@@ -1,10 +1,6 @@
+-// CEngineClothSimulationStaticMesh::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineClothSimulationStaticMesh, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CEngineClothSimulationStaticMesh::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84170, 30 bytes, thiscall, `ret 4`; vftable 0x012A3998 slot 0.
+-// Identity (NF424, S1 local model): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?CEngineClothSimulationStaticMesh_scalar_deleting_destructor@@YIPAXPAUCEngineClothSimulationStaticMesh@@HI@Z.
+-// TU: VC7.1 emits ??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B81EA0
+-//   ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z stores vftable 0x012A3998, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84170, 30 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A3998 (RTTI .?AVCEngineClothSimulationStaticMesh@@).
++// Shape: the implicit destructor does nothing of its own; the one of the base, 0x00B81E60, is called.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
+index 41081ff707..ab37899e2f 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
+@@ -1,35 +1,6 @@
+-// CEngineSimulationBase::CEngineSimulationBase() -- CBase, this class's vtable, a reference count of 1 at +4, and the simulation id at +8 taken from the physics settings' byte counter (+0x1c, post-incremented)
+-// Leaf: ??0CEngineSimulationBase@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B80900, length 44 bytes.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x012A38FC = CEngineSimulationBase (rtti-vtables.tsv). Globals: the physics settings @ 0x01436E68. Shape: the byte
+-// post-increment through al/dl (`mov al ; mov dl,al ; inc dl ; mov [counter],dl ; mov [esi+8],al`); `this` is returned.
+-struct SPhysicsSettings_01436e68 {
+-    unsigned char _pad[0x1c];
+-    unsigned char m_simulationCounter;             // +0x1c
+-    unsigned char NextSimulationId()               // inline member: the settings land in ecx as `this`, the old byte returns in al, the increment goes through dl
+-    {
+-        unsigned char id = m_simulationCounter;
+-        m_simulationCounter = id + 1;
+-        return id;
+-    }
+-};
+-extern SPhysicsSettings_01436e68* g_pPhysicsSettings_01436e68;   // 0x01436E68
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-
+-class CEngineSimulationBase : public CBaseClassNonCopyable { public:             // vtable 0x012A38FC
+-    long          m_references;                    // +0x04
+-    unsigned char m_id;                            // +0x08
+-    CEngineSimulationBase();
+-};
+-
+-CEngineSimulationBase::CEngineSimulationBase()
+-    : CBaseClassNonCopyable()
+-    , m_references(1)
+-    , m_id(g_pPhysicsSettings_01436e68->NextSimulationId())
+-{
+-}
+\ No newline at end of file
++// CEngineSimulationBase::CEngineSimulationBase() -- the run state is RUNSTATE_STOPPED, the step offset is the next one of the simulation manager
++// Leaf: ??0CEngineSimulationBase@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B80900, 44 bytes. Table 0x012A38FC. The name is in Ego_r.pdb and FableWin.pdb.
++// Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Global: NEngineInternal::GPSimulationManager 0x01436E68 (NextSimStepOffset +0x1c).
++// Source: the unit 0x00B81AD0 defines this constructor as an ordinary function (both PDBs: Engine_Simulation_Manager.obj); it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineSimulationBase_scalardeletingdestructor_00b829d0.cpp b/rebuild/src/compiled/00/b8/CEngineSimulationBase_scalardeletingdestructor_00b829d0.cpp
+index 4ecc593b95..27bab6928b 100644
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_scalardeletingdestructor_00b829d0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_scalardeletingdestructor_00b829d0.cpp
+@@ -1,10 +1,6 @@
+-// CEngineSimulationBase::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineSimulationBase, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CEngineSimulationBase::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineSimulationBase@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B829D0, 30 bytes, thiscall, `ret 4`; vftable 0x012A38FC slot 0.
+-// Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?ScalarDeletingDestructor@CEngineSimulationBase@@QAEPAXI@Z.
+-// TU: VC7.1 emits ??_GCEngineSimulationBase@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B80900
+-//   ??0CEngineSimulationBase@@QAE@XZ stores vftable 0x012A38FC, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B829D0, 30 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A38FC (RTTI .?AVCEngineSimulationBase@@).
++// Shape: the implicit destructor does nothing of its own; ~CBaseClassNonCopyable 0x0099A300 is called.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp b/rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp
+index b7080e0c1c..dd1e4ac0e3 100644
+--- a/rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp
++++ b/rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp
+@@ -1,25 +1,7 @@
+-// CParticleContext::CParticleContext() -- base CBase() then this class's vtable
++// CParticleContext::CParticleContext() -- the base's constructor, then this class's table
+ // Leaf: ??0CParticleContext@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B80660, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CParticleContext::`vftable' ; mov eax,esi ; pop esi ; ret
+-// Default constructor of a polymorphic class with no members of its own to initialise: the base
+-// constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A38E0
+-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+-// bodies of this shape.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                           // 0x0099A2F0
+-};
+-
+-class CParticleContext : public CBaseClassNonCopyable { public:
+-    CParticleContext();
+-};
+-
+-CParticleContext::CParticleContext()
+-    : CBaseClassNonCopyable()
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B80660, 18 bytes. Table 0x012A38E0 (RTTI .?AVCParticleContext@@). Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
++// Identity: both PDBs flag the constructor as made by the compiler (compgen=1: Ego_r.pdb class 0x589CA, FableWin.pdb class 0x658DF) and have it in Engine_Simulation_Manager.obj. Nothing in
++//   Fable.exe calls it: CEngineSimulationBase's constructor 0x00B80900 has it expanded, and the store of the table 0x012A38E0 is dropped there because the derived class stores its own next.
++// Source: the empty body in engine/CParticleContext.h (FABLE_RETAIL_CPARTICLECONTEXT_CTOR_BODY). The compiler writes it into the unit 0x00B81AD0, included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CParticleContext_scalardeletingdestructor_00b806a0.cpp b/rebuild/src/compiled/00/b8/CParticleContext_scalardeletingdestructor_00b806a0.cpp
+index 7b0ec9fad4..f12c732315 100644
+--- a/rebuild/src/compiled/00/b8/CParticleContext_scalardeletingdestructor_00b806a0.cpp
++++ b/rebuild/src/compiled/00/b8/CParticleContext_scalardeletingdestructor_00b806a0.cpp
+@@ -5,6 +5,6 @@
+ // Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+ //   Was ?CParticleContext_scalar_deleting_destructor@@YIPAXPAVCParticleContext@@HI@Z.
+ // TU: VC7.1 emits ??_GCParticleContext@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B80660
+-//   ??0CParticleContext@@QAE@XZ stores vftable 0x012A38E0, so this function is produced by that translation unit, included below with no code of its own
++//   ??0CParticleContext@@QAE@XZ stores vftable 0x012A38E0, and the unit 0x00B81AD0 has that constructor; it is included below with no code of its own
+ //   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp"
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"

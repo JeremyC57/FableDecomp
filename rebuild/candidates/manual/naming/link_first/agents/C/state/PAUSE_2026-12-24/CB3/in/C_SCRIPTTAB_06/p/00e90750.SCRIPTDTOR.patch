@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_CV_GuildMasterScript_00e90750.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_CV_GuildMasterScript_00e90750.cpp
+@@ -36,7 +36,6 @@
+     CCharString   m_name;                   // +0x50
+     virtual void v00();
+     CV_GuildMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CV_GuildMasterScript();    // ??1CV_GuildMasterScript@NScript@@UAE@XZ
+ };
+ }
+ using NScript::CV_GuildMasterScript;

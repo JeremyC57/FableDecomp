@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_CV_ChapelOfEvilScript_00e68f70.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_CV_ChapelOfEvilScript_00e68f70.cpp
+@@ -36,7 +36,6 @@
+     CCharString   m_name;                   // +0x88
+     virtual void v00();
+     CV_ChapelOfEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CV_ChapelOfEvilScript();    // ??1CV_ChapelOfEvilScript@NScript@@UAE@XZ
+ };
+ }
+ using NScript::CV_ChapelOfEvilScript;

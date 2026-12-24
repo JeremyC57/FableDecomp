@@ -1,0 +1,55 @@
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
+@@ -12,7 +12,10 @@
+ //   store), the CGameScriptInterface model is the landed 88-slot one (RegisterTimer = slot 87, +0x15C).
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ // NF35: moved onto engine/CLevelScriptBase.h (+ engine/CScriptBase.h), as the landed sibling 0x00D68EA0 is; Alloc takes
+@@ -22,28 +25,16 @@
+ //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+ #include "engine/CTimer.h"
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+-template <class T> struct allocator {                  // STLport allocator<T>: empty
+-    allocator() { }
+-};
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-    _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+-};
+-template <class T> struct _Vector_base {
+-    T*                    _M_start;
+-    T*                    _M_finish;
+-    _STLP_alloc_proxy<T>  _M_end_of_storage;
+-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+-};
+-template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes in retail
+-    vector() : _Vector_base<T>(allocator<T>()) { }
+-};
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "stlport/fable_containers.h"
+ class CScriptThing;
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_TraderConflictEvilScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    vector<CScriptThing> AllCreatures;                  // +0x48
++    std::vector<CScriptThing> AllCreatures;                  // +0x48
+     long CounterID;                                     // +0x54
+     long NumberSpawned;                                 // +0x58
+     long InitialNumberInRegion;                         // +0x5c
+@@ -54,7 +45,6 @@
+     bool PlayerEngaged;                                 // +0x6a
+     CTimer ScreamOutTimer;                              // +0x6c
+     CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_TraderConflictEvilScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+ };
+ CScriptBase* __fastcall CQ_TraderConflictEvilScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)

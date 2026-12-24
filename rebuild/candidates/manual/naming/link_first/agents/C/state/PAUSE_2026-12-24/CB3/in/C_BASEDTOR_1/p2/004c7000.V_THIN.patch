@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
++++ b/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CMessageBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CMessageBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NTCMessages::CMessageBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCMessageBase@NTCMessages@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004C7000, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x012398F8 (RTTI). Callees: ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC.
++// Name: FableWin.pdb and Ego_d.pdb.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the row 0x004C6FB0, included below (Option S).
++#include "../src/compiled/00/4c/CMessageBase_CMessageBase_004c6fb0.cpp"

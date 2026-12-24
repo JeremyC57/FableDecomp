@@ -1,0 +1,90 @@
+== ?_M_insert@?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@0@Z 216
+  0 push ebx
+  1 mov ebx, dword ptr [esp + 0x14]
+  5 push ebp
+  6 mov ebp, dword ptr [esp + 0x14]
+  a push esi
+  b push edi
+  c mov edi, ecx
+  e cmp ebp, dword ptr [edi]
+  10 je 0x66
+  12 mov eax, dword ptr [esp + 0x24]
+  16 test eax, eax
+  18 jne 0x2e
+  1a mov eax, dword ptr [esp + 0x18]
+  1e test eax, eax
+  20 jne 0x66
+  22 fld dword ptr [ebx]
+  24 fcomp dword ptr [ebp + 0x10]
+  27 fnstsw ax
+  29 test ah, 5
+  2c jnp 0x66
+  2e push 0x1c
+  30 call 0x35
+  35 lea ecx, [eax + 0x10]
+  38 add esp, 4
+  3b test ecx, ecx
+  3d je 0x55
+  3f mov edx, dword ptr [ebx]
+  41 mov dword ptr [ecx], edx
+  43 mov edx, dword ptr [ebx + 4]
+  46 mov dword ptr [ecx + 4], edx
+  49 mov ebx, dword ptr [ebx + 8]
+  4c test ebx, ebx
+  4e mov dword ptr [ecx + 8], ebx
+  51 je 0x55
+  53 inc dword ptr [ebx]
+  55 mov dword ptr [ebp + 0xc], eax
+  58 mov ecx, dword ptr [edi]
+  5a cmp ebp, dword ptr [ecx + 0xc]
+  5d mov esi, eax
+  5f jne 0xaa
+  61 mov dword ptr [ecx + 0xc], eax
+  64 jmp 0xaa
+  66 push 0x1c
+  68 call 0x6d
+  6d lea ecx, [eax + 0x10]
+  70 add esp, 4
+  73 test ecx, ecx
+  75 je 0x8d
+  77 mov edx, dword ptr [ebx]
+  79 mov dword ptr [ecx], edx
+  7b mov edx, dword ptr [ebx + 4]
+  7e mov dword ptr [ecx + 4], edx
+  81 mov ebx, dword ptr [ebx + 8]
+  84 test ebx, ebx
+  86 mov dword ptr [ecx + 8], ebx
+  89 je 0x8d
+  8b inc dword ptr [ebx]
+  8d mov dword ptr [ebp + 8], eax
+  90 mov ecx, dword ptr [edi]
+  92 cmp ebp, ecx
+  94 mov esi, eax
+  96 jne 0xa2
+  98 mov dword ptr [ecx + 4], eax
+  9b mov ecx, dword ptr [edi]
+  9d mov dword ptr [ecx + 0xc], eax
+  a0 jmp 0xaa
+  a2 cmp ebp, dword ptr [ecx + 8]
+  a5 jne 0xaa
+  a7 mov dword ptr [ecx + 8], eax
+  aa xor eax, eax
+  ac mov dword ptr [esi + 4], ebp
+  af mov dword ptr [esi + 0xc], eax
+  b2 mov dword ptr [esi + 8], eax
+  b5 mov edx, dword ptr [edi]
+  b7 add edx, 4
+  ba push edx
+  bb push esi
+  bc call 0xc1
+  c1 mov eax, dword ptr [edi + 4]
+  c4 add esp, 8
+  c7 inc eax
+  c8 mov dword ptr [edi + 4], eax
+  cb mov eax, dword ptr [esp + 0x14]
+  cf pop edi
+  d0 mov dword ptr [eax], esi
+  d2 pop esi
+  d3 pop ebp
+  d4 pop ebx
+  d5 ret 0x14

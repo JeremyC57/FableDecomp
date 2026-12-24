@@ -1,0 +1,2 @@
+008b8900 NOADDR reached new 30 ??_GCCreatureAction_LeapLong@@UAEPAXI@Z slot0 -
+C_TCHOMES_1 8 rows, 1 findings, 0 with a slot-0 home

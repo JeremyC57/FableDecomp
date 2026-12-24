@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_GetParentScript_00ed4160.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_GetParentScript_00ed4160.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterStatue();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

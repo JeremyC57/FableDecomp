@@ -1,0 +1,15 @@
+row	edit	file
+00d02b80	RS1	/tmp/claude-0/s/912842151751/scratchpad/wt_cb3_n/rebuild/candidates/manual/naming/link_first/name_risk/research/RS1/patches/G01_RESLOT_01/00d02b80.diff
+00d02b80	NOSWITCH	-
+00d02b80	V_MOVIECLASS	/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/in/C_DTORDECL_1/p/00d02b80.V_MOVIECLASS.patch
+00d37530	RS1	/tmp/claude-0/s/912842151751/scratchpad/wt_cb3_n/rebuild/candidates/manual/naming/link_first/name_risk/research/RS1/patches/G01_RESLOT_01/00d37530.diff
+00d37530	V_MOVIECLASS	/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/in/C_DTORDECL_1/p/00d37530.V_MOVIECLASS.patch
+00dc3fc0	RS1	/tmp/claude-0/s/912842151751/scratchpad/wt_cb3_n/rebuild/candidates/manual/naming/link_first/name_risk/research/RS1/patches/G01_RESLOT_02/00dc3fc0.diff
+00dc3fc0	NOSWITCH	-
+00dc3fc0	V_MOVIECLASS	/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/in/C_DTORDECL_1/p/00dc3fc0.V_MOVIECLASS.patch
+00e1b1f0	RS1	/tmp/claude-0/s/912842151751/scratchpad/wt_cb3_n/rebuild/candidates/manual/naming/link_first/name_risk/research/RS1/patches/G01_RESLOT_02/00e1b1f0.diff
+00e1b1f0	NOSWITCH	-
+00e1b1f0	V_MOVIECLASS	/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/in/C_DTORDECL_1/p/00e1b1f0.V_MOVIECLASS.patch
+00e7e640	RS1	/tmp/claude-0/s/912842151751/scratchpad/wt_cb3_n/rebuild/candidates/manual/naming/link_first/name_risk/research/RS1/patches/G01_RESLOT_02/00e7e640.diff
+00e7e640	V_MOVIECLASS	/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/in/C_DTORDECL_1/p/00e7e640.V_MOVIECLASS.patch
+00def6a0	V_THINGCLASS	/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/in/C_DTORDECL_1/p/00def6a0.V_THINGCLASS.patch

@@ -1,0 +1,39 @@
+00cdfb00 own DIFF 563 v 554 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00ce0600 COMPILE n not called
+Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB3\nv\00ce0600.i.cpp(115) : error C2264: 'CScriptThing::~CScriptThing' : error in function definition or declaration; function not called
+
+00cfc990 own DIFF 198 v 192 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00cfd6c0 no shared header
+00d08790 own DIFF 730 v 743 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d25d80 own DIFF 176 v 173 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d25f50 own DIFF 176 v 173 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d69f50 own DIFF 121 v 107 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d6a0d0 own DIFF 121 v 107 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d73f40 no shared header
+00d81820 own DIFF 822 v 821 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d86150 own DIFF 563 v 547 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d86680 no shared header
+00d86c30 own DIFF 1296 v 1280 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00d874f0 no shared header
+00da47a0 own DIFF 371 v 371 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00da5490 COMPILE on not called
+Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB3\nv\00da5490.i.cpp(99) : error C2264: 'CScriptThing::~CScriptThing' : error in function definition or declaration; function not called
+
+00da68e0 no shared header
+00dcdc50 COMPILE on not called
+Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB3\nv\00dcdc50.i.cpp(90) : error C2264: 'CScriptThing::~CScriptThing' : error in function definition or declaration; function not called
+
+00dd44c0 own DIFF 1241 v 1225 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00de21d0 own DIFF 809 v 809 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00de3830 own DIFF 972 v 972 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00ded540 own DIFF 470 v 486 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00ded810 own DIFF 639 v 626 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00dedb80 no shared header
+00dedf30 own DIFF 623 v 610 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00df8970 own DIFF 1852 v 1852 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00df9180 own DIFF 1215 v 1215 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00e05360 own DIFF 585 v 584 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00e0ad40 own DIFF 531 v 529 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00e11450 own DIFF 291 v 304 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00e1af30 own DIFF 452 v 453 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4
+00e1b750 own DIFF 499 v 515 | ??_GCIsThingAlive@ DIFFERS: 30 bytes, ??1CIsThingAlive@NScript@@UAE@XZ, ??3@YAX | ??1CIsThingAlive@N EQUAL | ??_GCScriptThing@@ EQUAL | ??1CScriptThing@@U EQUAL | new 4

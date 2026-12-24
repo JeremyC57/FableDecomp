@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCOVIDeadFather_Alloc_00db81b0.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCOVIDeadFather_Alloc_00db81b0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~COVI_DeadFather();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

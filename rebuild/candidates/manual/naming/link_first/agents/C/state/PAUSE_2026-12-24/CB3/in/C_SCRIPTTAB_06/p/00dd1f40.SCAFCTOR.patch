@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
+@@ -104,7 +104,8 @@
+         CScriptThing       TeamCrateCarrier;                             // +0x30
+         CCrateTeamManager* EnemyTeam;                                    // +0x3c
+     };
+-    CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     long CrateCount;                                                     // +0x48
+     CTimer CommentTimer;                                                 // +0x4c
+     bool DoneIntroduction;                                               // +0x50
+@@ -124,7 +125,7 @@
+     bool WhisperInCutscene;                                              // +0x8b
+     CCrateTeamManager Teams[2];                                          // +0x8c
+ };
+-CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DCC040
++CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DCC040
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

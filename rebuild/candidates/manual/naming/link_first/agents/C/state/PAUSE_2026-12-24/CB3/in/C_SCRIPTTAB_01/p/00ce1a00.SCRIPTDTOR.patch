@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_CHeroBoastsScript_00ce1a00.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_CHeroBoastsScript_00ce1a00.cpp
+@@ -35,7 +35,6 @@
+     CCharString   m_name;                   // +0x48
+     virtual void v00();
+     CHeroBoastsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CHeroBoastsScript();    // ??1CHeroBoastsScript@NScript@@UAE@XZ
+ };
+ }
+ using NScript::CHeroBoastsScript;

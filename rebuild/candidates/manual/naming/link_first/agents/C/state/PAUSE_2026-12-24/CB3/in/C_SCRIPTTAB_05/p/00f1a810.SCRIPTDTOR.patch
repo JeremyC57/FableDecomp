@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaEnemy_Alloc_00f1a810.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaEnemy_Alloc_00f1a810.cpp
+@@ -51,7 +51,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CArenaEnemy();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_ArenaScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

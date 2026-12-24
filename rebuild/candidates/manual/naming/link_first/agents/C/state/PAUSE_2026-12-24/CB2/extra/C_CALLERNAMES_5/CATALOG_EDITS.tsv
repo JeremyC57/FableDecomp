@@ -1,0 +1,2 @@
+address	field	old	new	evidence
+006cade0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3	the row matches with the default flags on the shared headers (README)

@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
+@@ -88,7 +88,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CV_BodyGuardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     long                      TotalWages;                               // +0x48
+     bool                      HeroCannotAffordHelp;                     // +0x4c
+     bool                      HeroWieldingWeapon;                       // +0x4d
+@@ -102,7 +103,7 @@
+     CTimer                    HenchmanDeadRespawnTimer[4];              // +0x74
+     long                      HenchmanGlobalStatus[4];                  // +0x84
+ };
+-CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E5D140
++CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E5D140
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Alloc_00f00000.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Alloc_00f00000.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~COracleGamesmaster();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(COracleMinigameTestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

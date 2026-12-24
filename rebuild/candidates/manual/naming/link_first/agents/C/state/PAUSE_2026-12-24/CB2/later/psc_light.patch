@@ -1,0 +1,330 @@
+diff --git a/rebuild/include/engine/CPSCLight.h b/rebuild/include/engine/CPSCLight.h
+index 7b42992e6d..f578a82246 100644
+--- a/rebuild/include/engine/CPSCLight.h
++++ b/rebuild/include/engine/CPSCLight.h
+@@ -9,12 +9,29 @@ namespace NParticleEngine {
+ // Retail opt-in (Codex pass22): original Ego_r TPI0x60784 fields; native size108 (Alloc00AF8020), donor112.
+ // Final CArray is12 bytes in TLC versus16 in donor; all field offsets and bitfields agree.
+ class CPSCLight:public CPSCBase {public:
+-    virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
++ // Every virtual function of the class, in slot order of the retail vftable 0x012A0624; spellings and access from Ego_r.pdb and FableWin.pdb.
++ // The destructor is compiler-made.
++ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B1AE70
++ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B1AE00
++ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B1AE20
++ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B1AE30
++ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B1AE40
++ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B18820
++ virtual void PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&); // slot 13 0x00B19C60
++ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B18C60
++ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B193D0
++ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B18950
++ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B1A870
++ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B1A700
++ virtual bool AddToBoundingSphere(C3DBoundingSphere&,const float,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&);      // slot 19 0x00B18AF0
++ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B187D0
++ virtual void EnterTimelineEnd();                                                                                                                      // slot 25 0x00B1AE60
++ virtual void Kill();                                                                                                                                  // slot 32 0x00B19C20
+ #ifdef FABLE_RETAIL_CPSCLIGHT_PREPARE_PRIMITIVES_PASS28
+-    // Ego_r and FableWin virtual signature, retail slot 13 (0x00B19C60).
+-    virtual void PreparePrimitives(float, const CEnginePrimitivePrepareInfo&, CParticleSystem&,
+-        const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);
+     float SmoothFadeValue(float) const;
++#endif
++#ifdef FABLE_RETAIL_CPSCLIGHT_CTOR
++    CPSCLight();                                                       // 0x00B1A640 (Ego_r.pdb + FableWin.pdb ??0CPSCLight@NParticleEngine@@QAE@XZ)
+ #endif
+     long LightLifeTimer;
+     long LightRespawnDelayTimer;
+@@ -71,25 +88,30 @@ class CPSCLight:public CPSCBase {public:
+ #include "engine/CEnginePrimitiveHandle.h"
+ namespace NParticleEngine {
+ class CPSCLight:public CPSCBase {public:
+-    virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
++ // Every virtual function of the class, in slot order of the retail vftable 0x012A0624; spellings and access from Ego_r.pdb and FableWin.pdb.
++ // The destructor is compiler-made.
++ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B1AE70
++ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B1AE00
++ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B1AE20
++ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B1AE30
++ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B1AE40
++ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B18820
++ virtual void PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&); // slot 13 0x00B19C60
++ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B18C60
++ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B193D0
++ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B18950
++ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B1A870
++ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B1A700
++ virtual bool AddToBoundingSphere(C3DBoundingSphere&,const float,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&);      // slot 19 0x00B18AF0
++ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B187D0
++ virtual void EnterTimelineEnd();                                                                                                                      // slot 25 0x00B1AE60
++ virtual void Kill();                                                                                                                                  // slot 32 0x00B19C20
+ #ifdef FABLE_RETAIL_CPSCLIGHT_ALLOC
+-    // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the class factory and the members a TU needs to `new`
+-    // the class. Ego_r.pdb + FableWin.pdb: ??0CPSCLight@NParticleEngine@@QAE@XZ (0x00B1A640, out of line),
+-    // ?Alloc@CPSCLight@NParticleEngine@@SIPAVCPSCBase@2@XZ (0x00AF8020, public static __fastcall; RegisterPSCs 0x00AF8170 binds it) and the
+-    // ten overrides of CPSCBase's pure virtuals (DatabaseClone 0x00B1AE70 = vtable 0x012A0624 slot 2, its only retail reference).
+-    // Declarations only: the virtuals override CPSCBase slots, no new slot, no layout change.
++    // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the constructor and the class factory. Ego_r.pdb + FableWin.pdb: ??0CPSCLight@NParticleEngine@@QAE@XZ (0x00B1A640, out of line),
++    // ?Alloc@CPSCLight@NParticleEngine@@SIPAVCPSCBase@2@XZ (0x00AF8020, public static __fastcall; RegisterPSCs 0x00AF8170 binds it).
++    // Declarations only.
+     CPSCLight();
+     static CPSCBase* FABLE_FASTCALL Alloc();
+-    virtual CPSCBase* DatabaseClone() const;
+-    virtual CCharString GetClassTypeName() const;
+-    virtual EPSCType GetComponentType() const;
+-    virtual EPSCSubType GetComponentSubType() const;
+-    virtual CCharString GetGUIName() const;
+-    virtual void InterpolateTo(const CPSCBase&,const float);
+-    virtual void ReadBinary(CDataInputStream&);
+-    virtual void WriteBinary(CDataOutputStream&) const;
+-    virtual void DatabaseCopy(const CPSCBase&);
+-    virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
+ #endif
+     long LightLifeTimer;
+     long LightRespawnDelayTimer;
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp
+index 170e0335f5..59d8ad07ee 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp
+@@ -25,66 +25,14 @@
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #include "engine/CEnginePrimitiveHandle.h"
+ 
+-class CRGBColour { public:                               // B,G,R,A bytes over a packed 32-bit colour (4-aligned)
+-    union {
+-        struct { unsigned char B, G, R, A; };
+-        unsigned long Colour;
+-    };
+-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-#include "engine/CArray.h"
+-
+-template<class T> struct SAllocProxy { T* _M_data; SAllocProxy(T* p) : _M_data(p) { } };
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE               // the complete class of engine/CPSCLight.h
++#define FABLE_RETAIL_CPSCLIGHT_CTOR
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR                            // no destructor of its own between CPSCLight and ~CBaseClassNonCopyable
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#include "engine/CPSCLight.h"
+ 
+ namespace NParticleEngine {
+-class CParticleSystem;
+-
+-class CPSCBase { public:                                  // vtable 0x0129F3F4
+-    virtual void v000();
+-    CParticleSystem* ParticleSystem;               // +0x04
+-    bool             UpdateStarted : 1;            // +0x08 bit 0
+-    bool             Initialised : 1;              // +0x08 bit 1
+-    CPSCBase();                                    // 0x00AF2620
+-};
+-
+-class CPSCLight : public CPSCBase { public:                      // vtable 0x012A0624
+-    long          LightLifeTimer;                  // +0x0c
+-    long          LightRespawnDelayTimer;          // +0x10
+-    bool          LightIsAlive;                    // +0x14
+-    unsigned long LightPositionParam;              // +0x18
+-    float         LightLifeSecs;                   // +0x1c
+-    float         LightRespawnDelaySecs;           // +0x20
+-    float         LightStartTime;                  // +0x24
+-    float         LightTimelineSecs;               // +0x28
+-    float         LightStartRenderWorldRadius;     // +0x2c
+-    float         LightEndRenderWorldRadius;       // +0x30
+-    long          LightAttenuationFactor;          // +0x34
+-    long          LightFadeInEndInteger;           // +0x38
+-    long          LightFadeOutBeginInteger;        // +0x3c
+-    float         LightWorldRadiusFadeMinimum;     // +0x40
+-    CRGBColour    LightColourFadeMinimum;          // +0x44
+-    bool          LightWorldRadiusFadeEnable : 1;  // +0x48 bit 0
+-    bool          LightUseLifeSecs : 1;            // +0x48 bit 1
+-    bool          LightEnabled : 1;                // +0x48 bit 2
+-    bool          LightRespawns : 1;               // +0x48 bit 3
+-    bool          LightColourFadeEnable : 1;       // +0x48 bit 4
+-    bool          LightUseStartColour : 1;         // +0x48 bit 5
+-    bool          LightUseMidColour : 1;           // +0x48 bit 6
+-    bool          LightUseEndColour : 1;           // +0x48 bit 7
+-    bool          LightUseFadeColour : 1;          // +0x49 bit 0
+-    bool          LightUseTimelineSecs : 1;        // +0x49 bit 1
+-    bool          StartedTimer : 1;                // +0x49 bit 2
+-    CRGBColour    LightStartColour;                // +0x4c
+-    CRGBColour    LightMidColour;                  // +0x50
+-    CRGBColour    LightEndColour;                  // +0x54
+-    CEnginePrimitiveHandle PrimHandle;             // +0x58
+-    CArray<C3DVector>      LightUserPointsArray;   // +0x60
+-    CPSCLight();
+-};
+-
+ CPSCLight::CPSCLight()
+     : LightLifeTimer(0)
+     , LightRespawnDelayTimer(0)
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1aeb0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1aeb0.cpp
+index 4ca28125d8..53f4eb7581 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1aeb0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1aeb0.cpp
+@@ -1,8 +1,5 @@
+ // NParticleEngine::CPSCLight::~CPSCLight() -- destructor of the particle-system light component: free the user-point array, release the light primitive handle, then the component base
+ // Leaf: ??1CPSCLight@NParticleEngine@@UAE@XZ
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Grade: RELOCATION_MATCH -- the member handle is the CEnginePrimitiveHandle model of the landed ??_G 0x0041C500: an inline Clear testing a null-safe `GetRefCount() == 1` (handle address formed first, Data loaded into eax after the vtable store, `mov ecx,eax` for the slot-3 call), `Data = 0` through the counted pointer's inline operator=, then the counted pointer's own inline destructor re-reading Data
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AEB0, length 121 bytes.
+ // Callees: free @ 0x00BFEA14 (the CArray buffer), the primitive's virtual slots 3 (+0x0c, told that its last handle goes away, with the
+ // handle) and 1 (+0x04, destroy on the last reference), CBaseClass::~CBaseClass() @ 0x0099A2E0 (the handle's root), CBaseClassNonCopyable::~CBaseClassNonCopyable() @
+@@ -10,81 +7,9 @@
+ // Label correction: the manifest's "CEngineInternalAttachedPrimitiveInfo::~CEngineInternalAttachedPrimitiveInfo" is a propagated name;
+ // the only caller is the deleting destructor 0x00B1AE90 = slot 0 of vtable 0x012A0624 (RTTI NParticleEngine::CPSCLight). Layout = Ego_r.pdb
+ // CPSCLight: PrimHandle (CEnginePrimitiveHandle: vptr + primitive) +0x58, LightUserPointsArray (CArray<C3DVector>, retail 12 bytes) +0x60.
+-// Shape: no vtable store of the component itself (`__declspec(novtable)`: its own vptr store is dead before the base destructor), the
+-// members in reverse order: the array buffer freed when non-null, then the handle's inline destructor (its vtable, the last-handle
+-// notification when the primitive's count is 1, `operator=(0)` = release + a second unconditional zero store, then the counted pointer's release
+-// re-reading the pointer, then the out-of-line root destructor), and the root destructor as a tail jump.
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CEnginePrimitiveHandle;
+-
+-class CEngineInternalPrimitiveBase { public:        // the referenced primitive: count at +4
+-    virtual void v00();
+-    virtual void Destroy();                  // slot 1 (+0x04)
+-    virtual void v02();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle);   // slot 3 (+0x0c)
+-    long m_handleCount;                      // +0x04
+-};
+-
+-struct CIVCountedPointer {                   // the counted primitive pointer (as the landed handle ??_G 0x0041C500)
+-    CEngineInternalPrimitiveBase* Object;
+-    long GetRefCount() const { return Object ? Object->m_handleCount : 0; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        CEngineInternalPrimitiveBase* object = Object;
+-        if (object) {
+-            if (--object->m_handleCount == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(CEngineInternalPrimitiveBase* object)
+-    {
+-        Release();
+-        Object = object;
+-        if (object)
+-            ++object->m_handleCount;
+-        return *this;
+-    }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass {   // vtable 0x0122F598
+-public:
+-    CIVCountedPointer Data;                  // +0x04
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.GetRefCount() == 1)
+-            Data.Object->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle() { Clear(); }
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-#include "engine/CArray.h"
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                // 0x0099A300
+-};
+-
+-namespace NParticleEngine {
+-
+-class __declspec(novtable) CPSCLight : public CBaseClassNonCopyable {   // vtable 0x012A0624
+-public:
+-    unsigned char          _body[0x58 - 4];  // the component base's state and the light parameters
+-    CEnginePrimitiveHandle PrimHandle;           // +0x58
+-    CArray<C3DVector>      LightUserPointsArray; // +0x60
+-    ~CPSCLight();
+-};
+-
+-CPSCLight::~CPSCLight()
+-{
+-}
+-
+-}
+\ No newline at end of file
++// Compiler-generated destructor (EXTRA_RULES 2026-12-19), four conditions: (1) Ego_r.pdb and FableWin.pdb both flag it compgen=1; (2) the body stores only
++//   0x0122F598, the table of the member handle, and not the class's own 0x012A0624; (3) the class declares no destructor and the compiler's own equals retail;
++//   (4) the PDB spelling, called by the deleting destructor 0x00B1AE90 in slot 0 of 0x012A0624 and by nothing else.
++// Option S thin row: the unit 0x00B1A640 constructs the class and emits this destructor as a pick-any COMDAT with retail's bytes; it is included below with no
++//   code of its own. All three PDBs have the constructor and this destructor in the same object, psc_light.obj.
++#include "../src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+index 97cf69dd54..c1a972baf0 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+@@ -1,14 +1,8 @@
+-struct CPSCLight {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCLight_dtor(CPSCLight* light);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCLight_scalar_deleting_destructor(CPSCLight* light, int edx_unused, unsigned int flags)
+-{
+-    CPSCLight_dtor(light);
+-    if (flags & 1)
+-        operator delete(light);
+-    return light;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCLight::`scalar deleting destructor'(unsigned int) -- destroys the component, then deletes it when bit 0 of the flags is set
++// Leaf: ??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AE90.
++// Identity: 0x00B1AE90 is slot 0 of the vftable 0x012A0624, which RTTI gives to NParticleEngine::CPSCLight, and stands in no other table;
++//   the spelling is in one PDB name set, FableWin.pdb; the class is in Ego_r.pdb too.
++// Option S thin row: the landed unit 0x00B1A640 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp"
+diff --git a/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp b/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp
+index e02530849f..9523f0fc24 100644
+--- a/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp
++++ b/rebuild/src/compiled/00/b1/global_GetNameLight_00b1ae40.cpp
+@@ -1,20 +1,16 @@
+-// _global::GetName_Light() -- returns "Light" as a CCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AE40, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
+-//
+-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "Light" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
+-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
+-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+-// name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++// NParticleEngine::CPSCLight::GetGUIName() -- the component's editor name: "Light"
++// Leaf: ?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1AE40; returns CCharString by value from the literal, length -1. Slot 6 of CPSCLight's vftable
++//   0x012A0624 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCHARSTRING                     // fable_string.h: CCharString(const char*, long length = -1) 0x0099EBF0
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#define FABLE_RETAIL_CPSCLIGHT_NO_CONTAINERS
+ #include "fable_string.h"
++#include "engine/CPSCLight.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_Light();
+-};
+-
+-CCharString global_Methods::GetName_Light()
++CCharString NParticleEngine::CPSCLight::GetGUIName() const
+ {
+     return CCharString("Light", -1);
+-}
+\ No newline at end of file
++}

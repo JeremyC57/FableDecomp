@@ -1,0 +1,204 @@
+diff --git a/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp b/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
+index 5fe2ccdcd0..4fafc5332a 100644
+--- a/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
++++ b/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
+@@ -44,10 +44,7 @@ inline _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Siz
+     return __cur;
+ }
+ template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                                              // 0x00A4AA70
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
++_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);   // landed row 0x00A4AA70
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+ _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+                                               _BidirectionalIter __result, const random_access_iterator_tag&,
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+index 0cda6b70aa..a7f0bd4b57 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+@@ -14,10 +14,10 @@
+ //   Contraction {Data +0x14, Info +0x18}, SubIndex +0x1C.
+ // Shape: the map walk re-reads end() (the header) every pass and inlines `_Rb_global<bool>::_M_increment`; per entry
+ //   two add-refs: the CContractionReference copy (kept in registers, released last with its dead zeroing removed) and
+-//   the counted-pointer local handed to UpdateCost (in the frame, released first, Data/Info zeroed). The two callees
+-//   carry same-TU `__declspec(noinline)` bodies (UpdateCost following its retail code, a ComputeContraction stand-in): with them
++//   the counted-pointer local handed to UpdateCost (in the frame, released first, Data/Info zeroed). UpdateCost
++//   carries a same-TU `__declspec(noinline)` body that follows its retail code (ComputeContraction 0x00AC92C0 is only declared): with both
+ //   declaration-only, VC7.1 treats the frame local as escaped -- it re-reads Data for ComputeContraction and Info
+-//   after UpdateCost and in the release (252 bytes); with the bodies visible it keeps both in eax/esi as retail.
++//   after UpdateCost and in the release (252 bytes); with that body visible it keeps both in eax/esi as retail.
+ extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+@@ -176,19 +176,49 @@ public:
+     iterator end() { return iterator(_M_header._M_data); }
+ 
+     iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
++private:
++    __declspec(noinline) iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0)
++    {
++        _Link_type __z;
++        if (__y == _M_header._M_data || (__w == 0 && (__x != 0 || _M_key_compare(_KeyOfValue()(__v), _KeyOfValue()(((_Link_type)__y)->_M_value_field))))) {
++            __z = _M_create_node(__v);
++            __y->_M_left = __z;
++            if (__y == _M_header._M_data) {
++                _M_header._M_data->_M_parent = __z;
++                _M_header._M_data->_M_right = __z;
++            }
++            else if (__y == _M_header._M_data->_M_left)
++                _M_header._M_data->_M_left = __z;
++        }
++        else {
++            __z = _M_create_node(__v);
++            __y->_M_right = __z;
++            if (__y == _M_header._M_data->_M_right)
++                _M_header._M_data->_M_right = __z;
++        }
++        __z->_M_parent = __y;
++        __z->_M_left = 0;       // this order: 0x00AD45EF stores +8, then +0xC
++        __z->_M_right = 0;
++        _Rb_global_inst::_Rebalance(__z, _M_header._M_data->_M_parent);
++        ++_M_node_count;
++        return iterator(__z);
++    }
++public:
+     _Link_type _M_copy(_Link_type __x, _Link_type __p);
+     pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);       // 0x00AD54B0 for the cost multimap
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+-    void erase(iterator __position)
++    // Bodies visible as in the TU of 0x00AC8A60 (both stay out of line): UpdateCost's copy then gets retail's bytes.
++    __declspec(noinline) iterator insert_equal(const value_type& __v)       // 0x00AD54B0 for the cost multimap
+     {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-            _M_header._M_data->_M_parent, _M_header._M_data->_M_left, _M_header._M_data->_M_right);
+-        __y->_M_value_field.~value_type();
+-        _M_deallocate_node(__y);
+-        --_M_node_count;
++        _Link_type __y = _M_header._M_data;
++        _Link_type __x = (_Link_type)__y->_M_parent;
++        while (__x) {
++            __y = __x;
++            __x = (_Link_type)(_M_key_compare(_KeyOfValue()(__v), _KeyOfValue()(__x->_M_value_field)) ? __x->_M_left : __x->_M_right);
++        }
++        return _M_insert(__x, __y, __v, 0);
+     }
++    _Base_ptr _M_lower_bound(const key_type& __k) const;
++    void erase(iterator __position);
+ };
+ 
+ 
+@@ -278,16 +308,12 @@ private:
+     void UpdateContractions(const CSubContraction& sub);
+ };
+ 
+-// Same-TU callees (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
+-// contraction's queue entry, re-insert it under its new cost); ComputeContraction is a stand-in that keeps only the
+-// opening Unsplit dispatch of the 0xD4-frame retail body 0x00AC92C0. Both stay out of line as in retail.
+-__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+-{
+-    if (contraction.Unsplit)
+-        ComputeSelfContraction(contraction);
+-}
++// Same-TU callee (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
++// contraction's queue entry, re-insert it under its new cost). It stays out of line as in retail;
++// inline makes it a pick-any copy, equal to the landed row 0x00AC8A60 (with the bodies of insert_equal and _M_insert visible above).
++// COptimisedPrimitive::ComputeContraction: landed row 0x00AC92C0; not defined here.
+ 
+-__declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
++__declspec(noinline) inline void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+ {
+     if (contraction->Exists) {
+         VertexPairContractions.erase(contraction->ListIterator);
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+index 513aec38af..006da45227 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateCost_00ac8a60.cpp
+@@ -34,7 +34,8 @@ private:
+    z=_M_create_node(v);y->_M_left=z;
+    if(y==this->_M_header._M_data){this->_M_header._M_data->_M_parent=z;this->_M_header._M_data->_M_right=z;}else if(y==this->_M_header._M_data->_M_left)this->_M_header._M_data->_M_left=z;
+   }else{z=_M_create_node(v);y->_M_right=z;if(y==this->_M_header._M_data->_M_right)this->_M_header._M_data->_M_right=z;}
+-  z->_M_parent=y;z->_M_left=z->_M_right=0;_Rb_global<bool>::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);
++  z->_M_parent=y;z->_M_left=0;z->_M_right=0;   // left first: 0x00AD45EF stores +8, then +0xC
++  _Rb_global<bool>::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);
+  }
+ protected:
+  _Rb_tree_node<V>*_M_create_node(const V&v){_Rb_tree_node<V>*n=this->_M_header.allocate(1);new(&n->_M_value_field)V(v);return n;}
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+index ccc0ff5afb..4f551ed4bf 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+@@ -186,39 +186,7 @@ FABLE_FORCEINLINE const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFram
+ {
+     return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
+ }
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material, bool* already_set_up)
+-{
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    long frame=graphic_bank->GetCurrentFrame();
+-    if(frame==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_OPAQUE;
+-        unsigned long graphic_index=material->GetDiffuseMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.DiffuseTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    if(stages.BumpTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_BUMP;
+-        unsigned long graphic_index=material->GetBumpMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.BumpTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        block_info.DiffuseTexture=first_block.DiffuseTexture;
+-        block_info.BumpTexture=first_block.BumpTexture;
+-    }
+-    mesh_prim.SetRecordedFrame(frame);
+-    mesh_prim.SetRecordedTextureStages(stages);
+-    return true;
+-}
++// CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures: landed row 0x00BA4A40; not defined here.
+ FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture,unsigned long mipmap_level,unsigned long flags) const
+ {
+     if(!Data.IsNull()) {
+@@ -284,28 +252,7 @@ const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTexture(c
+     return frame_info->GetBlankTexture();
+ }
+ 
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetReflectionTexture(const C3DMeshMaterial* material, unsigned long mipmap_level, bool& used_blank,
+-    const CGraphicDataBank* bank, bool block_on_load)
+-{
+-    long graphic_index=material->GetReflectionMapBankIndex();
+-    if(graphic_index==0) return bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture(unsigned long bank_index, unsigned long mipmap, bool& preloading,
+-    const CGraphicDataBank* bank, bool force)
+-{
+-    if(bank_index==0) return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(bank_index,0);
+-    unsigned long get_flags=(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap,get_flags)) return texture;
+-    return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-}
++// CEnginePrimitiveManagerMeshBase::GetReflectionTexture: landed row 0x00BA9830; CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture: landed row 0x00BA9A70; not defined here.
+ 
+ bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocks(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+     C3DTextureStages& stages, const C3DMeshMaterial* material,

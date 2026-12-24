@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+add	005dcf70	?RemoveMatching@Manager@NErase005dcf70@@QAEXABVCCharString@@@Z	style	Erases every entry of a vector<pair<unsigned long, CAnimationEntry> > whose name string equals the argument (CDefString::operator!= 0x004B7980); its class is not known
+delete	0057f525	?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	retired	the instance of the shared std::list over const CThingAICreature* takes its place (element from CTCHeroStats::GetWivesInMarriageState, Ego_r.pdb / FableWin.pdb); was:?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z
+delete	0057f5e1	?clear_0057f5e1@CThingList@@QAEXXZ	retired	the instance of the shared std::list over const CThingAICreature* takes its place (element from CTCHeroStats::GetWivesInMarriageState, Ego_r.pdb / FableWin.pdb); was:?clear_0057f5e1@CThingList@@QAEXXZ

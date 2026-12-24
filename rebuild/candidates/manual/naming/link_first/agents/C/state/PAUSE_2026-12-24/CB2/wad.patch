@@ -1,0 +1,1047 @@
+diff --git a/rebuild/include/engine/CWADFile.h b/rebuild/include/engine/CWADFile.h
+index 1891b0120c..21e9ca0c3b 100644
+--- a/rebuild/include/engine/CWADFile.h
++++ b/rebuild/include/engine/CWADFile.h
+@@ -11,6 +11,12 @@ class CBankFileAsync; class CWADBank;
+ class CWADFile : public CAFile {
+ public:
+     CWADFile(CWADBank& bank, const CWideString& name, FileAccessType access, unsigned long flags);   // 0x00A39D80
++#ifdef FABLE_RETAIL_CWADFILE_COMPLETE
++    // Opt-in (unit 0x00A39B40): the other two constructors (Ego_r.pdb class record: three) and the private InternalOpen, ?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
++    // in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CWADFile(CBankFileAsync* bank);                                                                  // 0x00A39B40
++    CWADFile(const CWADFile& other);                                                                 // 0x00A39B70
++#endif
+     virtual void Open(const CWideString&, FileAccessType, unsigned long);
+     virtual void Close();
+     virtual void Read(void*, long, CASuspendableProcess*);
+@@ -27,6 +33,9 @@ public:
+     virtual CFileInformation GetFileInformation();
+     virtual void SetLength(long);                            // pure in engine/CAFile.h; not in the Ego_r.pdb CWADFile name set
+ private:
++#ifdef FABLE_RETAIL_CWADFILE_COMPLETE
++    void InternalOpen(const CWideString& name, FileAccessType access, unsigned long flags);          // 0x00A39CC0
++#endif
+     CBankFileAsync* Bank;                                    // +0x04
+     unsigned long   Index;                                   // +0x08
+     long            FilePos;                                 // +0x0c
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp
+index 04faa7fd93..3c76f5747a 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp
+@@ -1,27 +1,134 @@
+-// CWADFile::CWADFile(CBankFileAsync* bank) -- a WAD stream over a bank: keep the bank, entry index and position zero
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A39B40, length 35 bytes (+ int3 padding).
++// CWADFile -- one entry of a WAD bank, read through the interface of CAFile: all functions of its source file
+ // Leaf: ??0CWADFile@@QAE@PAVCBankFileAsync@@@Z
+-// Callee: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x0129CF8C = CWADFile.
+-// Shape: base constructor, then the three initialisers (argument, xor-zeroed pair) and the vtable store LAST: plain
+-// initialiser-list stores are scheduled before the derived vtable store. Local polymorphic model: the engine header
+-// CWADFile.h flattens the vptr into a void* member, so the constructor needs a real virtual base (same members, same offsets).
+-class CBankFileAsync;
+-
+-class CBaseClassNonCopyable {
+-protected:                               // the engine's root polymorphic base
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
+-
+-class CWADFile : public CBaseClassNonCopyable { public:                   // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
+-    CBankFileAsync* Bank;                   // +0x04
+-    unsigned long   Index;                  // +0x08
+-    long            FilePos;                // +0x0c
+-    CWADFile(CBankFileAsync* bank);
+-    CWADFile(const CWADFile& other);
+-    virtual CWADFile* Clone();              // slot 14
+-};
+-
+-CWADFile::CWADFile(CBankFileAsync* bank) : Bank(bank), Index(0), FilePos(0)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1). The functions stand in the order of retail's file:
++//   0x00A39B40 CWADFile(CBankFileAsync*)         0x00A39B70 CWADFile(const CWADFile&)
++//   0x00A39BA0 Close                             0x00A39BB0 Read
++//   0x00A39BE0 Write                             0x00A39BF0 SetPosition
++//   0x00A39C00 MovePosition                      0x00A39C10 GetPosition
++//   0x00A39C20 GetLength                         0x00A39C30 IsIOFinished
++//   0x00A39C40 GetPathname                       0x00A39C70 GetAlignment
++//   0x00A39C80 Clone                             0x00A39CC0 InternalOpen
++//   0x00A39D20 GetFileInformation                0x00A39D80 CWADFile(CWADBank&, ...)
++//   0x00A39DC0 Open                              0x00A39DD0 SetLength
++//   0x00A39DE0 IsOpen                            0x00A39DF0 the deleting destructor
++// Class table 0x0129CF8C, 16 slots. The destructor is implicit (compiler-made in Ego_r.pdb). Each address has a file that only includes this one.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PRIMITIVE_STAT_NAMES
++#define FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA
++#define FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
++#define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILE_READENTRYDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_READINFO
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CWADFILE
++#define FABLE_RETAIL_CWADFILE_COMPLETE
++#include "fable_string.h"
++#include "engine/CWADBank.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CFileInformation.h"
++#include "engine/CWADFile.h"
++
++CWADFile::CWADFile(CBankFileAsync* bank)                                                           // 0x00A39B40
++    : Bank(bank), Index(0), FilePos(0)
++{
++}
++
++CWADFile::CWADFile(const CWADFile& other)                                                          // 0x00A39B70
++    : Bank(other.Bank), Index(other.Index), FilePos(other.FilePos)
++{
++}
++
++void CWADFile::Close()                                                                             // 0x00A39BA0
++{
++    Index = 0;
++    FilePos = 0;
++}
++
++void CWADFile::Read(void* buffer, long size, CASuspendableProcess*)                                // 0x00A39BB0
++{
++    Bank->ReadEntryData(Index, FilePos, buffer, size);
++    FilePos += size;
++}
++
++void CWADFile::Write(const void*, long, CASuspendableProcess*)                                     // 0x00A39BE0
++{
++}
++
++void CWADFile::SetPosition(long position)                                                          // 0x00A39BF0
++{
++    FilePos = position;
++}
++
++void CWADFile::MovePosition(long offset)                                                           // 0x00A39C00
++{
++    FilePos += offset;
++}
++
++long CWADFile::GetPosition() const                                                                 // 0x00A39C10
++{
++    return FilePos;
++}
++
++long CWADFile::GetLength() const                                                                   // 0x00A39C20
++{
++    return Bank->GetEntryDataSize(Index);
++}
++
++bool CWADFile::IsIOFinished() const                                                                // 0x00A39C30
++{
++    return true;
++}
++
++CWideString CWADFile::GetPathname() const                                                          // 0x00A39C40
++{
++    return Bank->GetEntrySymbol(Index).ToWideString();
++}
++
++long CWADFile::GetAlignment() const                                                                // 0x00A39C70
++{
++    return Bank->GetAlignment();
++}
++
++CAFile* CWADFile::Clone() const                                                                    // 0x00A39C80
++{
++    return new CWADFile(*this);
++}
++
++void CWADFile::InternalOpen(const CWideString& name, FileAccessType, unsigned long)                // 0x00A39CC0
++{
++    Index = Bank->FindIndexBySymbolCRC(name.ToCharString().GetCRC());
++    FilePos = 0;
++}
++
++CFileInformation CWADFile::GetFileInformation()                                                    // 0x00A39D20
++{
++    CFileInformation information;
++    Bank->PeekEntryUpdateData(Index)->ReadInfo(0, &information, sizeof(information));
++    return information;
++}
++
++CWADFile::CWADFile(CWADBank& bank, const CWideString& name, FileAccessType access, unsigned long flags)   // 0x00A39D80
++    : Bank(&bank), Index(0), FilePos(0)
++{
++    InternalOpen(name, access, flags);
++}
++
++void CWADFile::Open(const CWideString& name, FileAccessType access, unsigned long flags)           // 0x00A39DC0
++{
++    InternalOpen(name, access, flags);
++}
++
++void CWADFile::SetLength(long)                                                                     // 0x00A39DD0
++{
++}
++
++bool CWADFile::IsOpen() const                                                                      // 0x00A39DE0
++{
++    return Index != 0;
++}
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b70.cpp b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b70.cpp
+index ad62835554..71da118846 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b70.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b70.cpp
+@@ -1,26 +1,4 @@
+-// CWADFile::CWADFile(const CWADFile& other) -- copy constructor: default base, then bank, index and position copied
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A39B70, length 42 bytes (+ int3 padding).
++// CWADFile::CWADFile(const CWADFile&) -- the same entry of the same bank
+ // Leaf: ??0CWADFile@@QAE@ABV0@@Z
+-// Callee: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0 (the DEFAULT base constructor -- an implicit copy constructor would copy the base inline).
+-// Shape: the vtable store comes right after the argument load and before the member copies (each copy through its own
+-// register); a user copy constructor with an initialiser list. Local polymorphic model (see 0x00A39B40).
+-class CBankFileAsync;
+-
+-class CBaseClassNonCopyable {
+-protected:                               // the engine's root polymorphic base
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
+-
+-class CWADFile : public CBaseClassNonCopyable { public:                   // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
+-    CBankFileAsync* Bank;                   // +0x04
+-    unsigned long   Index;                  // +0x08
+-    long            FilePos;                // +0x0c
+-    CWADFile(CBankFileAsync* bank);
+-    CWADFile(const CWADFile& other);
+-    virtual CWADFile* Clone();              // slot 14
+-};
+-
+-CWADFile::CWADFile(const CWADFile& other) : Bank(other.Bank), Index(other.Index), FilePos(other.FilePos)
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39B70. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
+index c269cc6384..12abcbebb7 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
+@@ -1,34 +1,4 @@
+-// CWADFile::CWADFile(CBankFileAsync* bank, const CWideString& name, FileAccessType access, unsigned long flags) -- a WAD stream over a bank, opened on the named entry at construction
+-// Leaf: ??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39D80, 57 bytes (+7 int3 padding), thiscall, `ret 10h`.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CWADFile::Open(const CWideString&, FileAccessType, unsigned long) @ 0x00A39CC0
+-//   (landed; the vtable 0x0129CF8C slot 1 reaches the same body through the `jmp` at 0x00A39DC0).
+-// Layout: engine/CWADFile.h (Bank +4, Index +8, FilePos +0xc) flattens the vptr into a void* member, so the constructor
+-//   needs a real polymorphic base: the same local model as the landed CWADFile::CWADFile(CBankFileAsync*) 0x00A39B40.
+-// Shape: the one-argument constructor's initialisers (Bank, the xor-zeroed Index/FilePos) are scheduled before the
+-//   derived vtable store, which lands right before the direct (constructor-time) Open call.
+-class CBankFileAsync;
+-class CWideString;
+-enum FileAccessType { FILE_ACCESS_READ };
+-
+-class CBaseClassNonCopyable {
+-protected:                                // the engine's root polymorphic base
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
+-
+-class CWADFile : public CBaseClassNonCopyable {             // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
+-public:
+-    CBankFileAsync* Bank;                   // +0x04
+-    unsigned long   Index;                  // +0x08
+-    long            FilePos;                // +0x0c
+-    CWADFile(CBankFileAsync* bank, const CWideString& name, FileAccessType access, unsigned long flags);
+-    void Open(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x00A39CC0
+-    virtual CWADFile* Clone();              // slot 14
+-};
+-
+-CWADFile::CWADFile(CBankFileAsync* bank, const CWideString& name, FileAccessType access, unsigned long flags)
+-    : Bank(bank), Index(0), FilePos(0)
+-{
+-    Open(name, access, flags);
+-}
+\ No newline at end of file
++// CWADFile::CWADFile(CWADBank&, const CWideString&, FileAccessType, unsigned long) -- opens the named entry
++// Leaf: ??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39D80. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Clone_00a39c80.cpp b/rebuild/src/compiled/00/a3/CWADFile_Clone_00a39c80.cpp
+index 3a63b37a6a..0faf657735 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_Clone_00a39c80.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Clone_00a39c80.cpp
+@@ -1,31 +1,4 @@
+-// CWADFile::Clone() -- allocate a copy of this WAD stream (0 when the allocation fails)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A39C80, length 61 bytes (+ int3 padding). CWADFile vtable 0x0129CF8C slot 14.
+-// Leaf: Clone
+-// Callees: operator new @ 0x00BFEA1A (0x10 bytes), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0.
+-// Shape: `new CWADFile(*this)` with the copy constructor (0x00A39B70) inlined: null test on the allocation, base
+-// constructor, vtable, three member copies, and the separate `xor eax,eax` failure exit. Local polymorphic model (see 0x00A39B40).
+-class CBankFileAsync;
+-
+-class CBaseClassNonCopyable {
+-protected:                               // the engine's root polymorphic base
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
+-
+-class CWADFile : public CBaseClassNonCopyable { public:                   // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
+-    CBankFileAsync* Bank;                   // +0x04
+-    unsigned long   Index;                  // +0x08
+-    long            FilePos;                // +0x0c
+-    CWADFile(CBankFileAsync* bank);
+-    CWADFile(const CWADFile& other);
+-    virtual CWADFile* Clone();              // slot 14
+-};
+-
+-inline CWADFile::CWADFile(const CWADFile& other) : Bank(other.Bank), Index(other.Index), FilePos(other.FilePos)
+-{
+-}
+-
+-CWADFile* CWADFile::Clone()
+-{
+-    return new CWADFile(*this);
+-}
+\ No newline at end of file
++// CWADFile::Clone() const -- a new CWADFile for the same entry
++// Leaf: ?Clone@CWADFile@@UBEPAVCAFile@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C80. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Close_00a39ba0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Close_00a39ba0.cpp
+index ec1a21cd9f..17585cf452 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_Close_00a39ba0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Close_00a39ba0.cpp
+@@ -1,8 +1,4 @@
++// CWADFile::Close() -- forgets the entry; the bank stays open
+ // Leaf: ?Close@CWADFile@@UAEXXZ
+-// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `C00a39ba0` replaced by the shared header
+-//   engine/CWADFile.h (declaration line 15, virtual, opt-in FABLE_RETAIL_CWADFILE); defined on the real class in
+-//   the Ego_r.pdb / FableWin.pdb spelling. Was ?M@C00a39ba0@@QAEXXZ. Fields by offset: f8 -> Index, fc -> FilePos.
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-void CWADFile::Close()
+-{ this->Index = 0u; this->FilePos = 0u; }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39BA0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_GetAlignment_00a39c70.cpp b/rebuild/src/compiled/00/a3/CWADFile_GetAlignment_00a39c70.cpp
+index ce6cdf2e3e..281bfc32fd 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_GetAlignment_00a39c70.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_GetAlignment_00a39c70.cpp
+@@ -1,18 +1,4 @@
+-// CWADFile::GetAlignment() const -- the alignment of the bank file this WAD entry lives in
++// CWADFile::GetAlignment() const -- the bank's
+ // Leaf: ?GetAlignment@CWADFile@@UBEJXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A39C70, 8 bytes: `mov ecx,[ecx+4] ; jmp 0x009CBB80` (Bank, then its GetAlignment).
+-// Body port (NF321, 2026-11-23): defined on the real class of engine/CWADFile.h (FABLE_RETAIL_CWADFILE; was the void stand-in
+-//   ?GetAlignment@CWADFile_Methods@@QAEXXZ calling a made-up CBankFileAsync::Run); the retail RTTI vftable placement names this PDB member
+-//   here. Callee: Ego_r.pdb / FableWin.pdb ?GetAlignment@CBankFile@@QBEKXZ 0x009CBB80, which the donor FableWin.exe CWADFile::GetAlignment
+-//   calls; declared by the add-only opt-in FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL and reached through engine/CBankFileAsync.h's
+-//   CBankFileAsync : CBankFile (Bank is the header's CBankFileAsync*).
+-#define FABLE_RETAIL_CWADFILE
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#define FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
+-#include "engine/CWADFile.h"
+-#include "engine/CBankFileAsync.h"
+-
+-long CWADFile::GetAlignment() const
+-{
+-    return Bank->GetAlignment();
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C70. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_GetFileInformation_00a39d20.cpp b/rebuild/src/compiled/00/a3/CWADFile_GetFileInformation_00a39d20.cpp
+index 5b3da58a49..9ea0137800 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_GetFileInformation_00a39d20.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_GetFileInformation_00a39d20.cpp
+@@ -1,70 +1,4 @@
+-// CWADFile::GetFileInformation() -- the WAD entry's file information (creation/access/write times, read-only flag) read from the bank entry's info buffer
++// CWADFile::GetFileInformation() -- the record that the bank keeps for the entry
+ // Leaf: ?GetFileInformation@CWADFile@@UAE?AVCFileInformation@@XZ
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39D20, 85 bytes (+11 int3 padding), thiscall, `ret 4` (hidden result pointer).
+-//   CWADFile vtable 0x0129CF8C slot 15; the PDB name set lists ?GetFileInformation@CWADFile@@UAE?AVCFileInformation@@XZ.
+-// Callees: CDateAndTime::CDateAndTime @ 0x009E9AB0 (zeroes the seven words), CBankFileEntryUpdateData::ReadInfo
+-//   (unsigned long offset, void* dest, unsigned long size) const @ 0x009CBE90 (landed; its header names this caller).
+-// Layout: Ego_r.pdb CFileInformation (0x58) = three CDateAndTime (0x1c each) + ReadOnly; the bank's UpdateData CArray
+-//   sits at +0x2c in retail (12-byte CArrays, as the landed CBankFile::FindEmptyBlockOffset 0x009D0EF0 model). The
+-//   CWADFile model is the landed local polymorphic one (engine/CWADFile.h flattens the vptr).
+-// Shape: VC7.1 has no NRVO: the local is built by the implicit constructor (three out-of-line CDateAndTime calls,
+-//   ReadOnly left uninitialised), filled by ReadInfo(0, &info, 0x58), then copied out by the trivial copy constructor
+-//   (`mov ecx,16h ; rep movsd`).
+-class CDateAndTime {
+-public:
+-    CDateAndTime();                         // 0x009E9AB0
+-    long          Year;                     // +0x00
+-    unsigned long Month;                    // +0x04
+-    unsigned long Day;                      // +0x08
+-    unsigned long Hour;                     // +0x0c
+-    unsigned long Minute;                   // +0x10
+-    unsigned long Second;                   // +0x14
+-    unsigned long Millisecond;              // +0x18
+-};
+-
+-class CFileInformation {
+-public:
+-    CDateAndTime CreationTime;              // +0x00
+-    CDateAndTime LastAccessTime;            // +0x1c
+-    CDateAndTime LastWriteTime;             // +0x38
+-    bool         ReadOnly;                  // +0x54
+-};
+-
+-class CBankFileEntryUpdateData {
+-public:
+-    void ReadInfo(unsigned long offset, void* dest, unsigned long size) const;   // 0x009CBE90
+-};
+-
+-#include "engine/CArray.h"
+-
+-class CBankFileAsync {                      // CBankFile base part as far as the update data (retail offsets)
+-public:
+-    void*         __vftable;                // +0x00
+-    unsigned long Size;                     // +0x04
+-    unsigned char Symbols[0x0c];            // +0x08 CArray<CCharString>
+-    unsigned char Checksums[0x0c];          // +0x14 CArray<unsigned long>
+-    unsigned char RuntimeData[0x0c];        // +0x20 CArray<CBankFile::CRuntimeData>
+-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c
+-};
+-
+-class CBase {                               // the engine's root polymorphic base
+-public:
+-    virtual ~CBase();
+-    CBase();                                // 0x0099A2F0
+-};
+-
+-class CWADFile : public CBase {             // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
+-public:
+-    CBankFileAsync* Bank;                   // +0x04
+-    unsigned long   Index;                  // +0x08
+-    long            FilePos;                // +0x0c
+-    virtual CFileInformation GetFileInformation();   // slot 15
+-};
+-
+-CFileInformation CWADFile::GetFileInformation()
+-{
+-    CFileInformation info;
+-    Bank->UpdateData[Index]->ReadInfo(0, &info, sizeof(info));
+-    return info;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39D20. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_GetLength_00a39c20.cpp b/rebuild/src/compiled/00/a3/CWADFile_GetLength_00a39c20.cpp
+index b0da3c7105..411158a16d 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_GetLength_00a39c20.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_GetLength_00a39c20.cpp
+@@ -1,11 +1,4 @@
++// CWADFile::GetLength() const -- the data size of the entry
+ // Leaf: ?GetLength@CWADFile@@UBEJXZ
+-// Switch route (NF318, 2026-11-23): defined on the real class of engine/CWADFile.h (class-model switch FABLE_RETAIL_CWADFILE; was ?GetLength@CWADFile_Methods@@QAEHXZ);
+-//   the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member at this address. Bytes unchanged.
+-// Preamble: the define / include block of the landed precedent CWADFile_MovePosition_00a39c00.cpp.
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-class CBankFile { public:
+-    unsigned long GetEntryDataSize(unsigned long a0) const;   // 0x009CC240 (Ego_r.pdb ?GetEntryDataSize@CBankFile@@QBEKK@Z)
+-};
+-class CBankFileAsync {  };
+-long CWADFile::GetLength() const{ return ((CBankFile*)(this->Bank))->GetEntryDataSize(this->Index); }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C20. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_GetPathname_00a39c40.cpp b/rebuild/src/compiled/00/a3/CWADFile_GetPathname_00a39c40.cpp
+index a7700c35ec..2da7e81e55 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_GetPathname_00a39c40.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_GetPathname_00a39c40.cpp
+@@ -1,27 +1,4 @@
+-// CWADFile::GetPathname() const -- the bank's symbol name of this WAD entry, converted to a wide string (returned by value)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A39C40, length 45 bytes (+ int3 padding). CWADFile vtable 0x0129CF8C slot 11.
++// CWADFile::GetPathname() const -- the symbol of the entry
+ // Leaf: ?GetPathname@CWADFile@@UBE?AVCWideString@@XZ
+-// Switch route (NF318, 2026-11-23): defined on the real class of engine/CWADFile.h (class-model switch FABLE_RETAIL_CWADFILE; was ?GetPathname@CWADFile_Methods@@QAE?AVCWideString@@XZ);
+-//   the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member at this address. Bytes unchanged.
+-// Callees: CBankFile::GetEntrySymbol(unsigned long) @ 0x009CC1D0 (CCharString by hidden pointer), CCharString::ToWideString
+-// @ 0x0099E480 (CWideString by hidden pointer), CCharString::~CCharString @ 0x0099EAE0 (the manifest's "_Cons_val<...>" label
+-// there is propagated).
+-// Shape: the caller's hidden result pointer is held in esi and pushed first for ToWideString; the CCharString temporary is
+-// homed in that pointer's dead argument slot (`lea edx,[esp+10h]`) and destroyed after the conversion.
+-// Preamble: the define / include block of the landed precedent CWADFile_MovePosition_00a39c00.cpp.
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-
+-class CBankFile
+-{
+-public:
+-    CCharString GetEntrySymbol(unsigned long) const;   // 0x009CC1D0
+-};
+-
+-class CBankFileAsync : public CBankFile { public:
+-};
+-
+-CWideString CWADFile::GetPathname() const
+-{
+-    return Bank->GetEntrySymbol(Index).ToWideString();
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C40. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp b/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp
+index 03b8411baf..3c4d1eb449 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp
+@@ -1,4 +1,4 @@
+-int __fastcall CWADFile_GetPosition(const unsigned char* file)
+-{
+-    return *reinterpret_cast<const int*>(file + 12);
+-}
+\ No newline at end of file
++// CWADFile::GetPosition() const
++// Leaf: ?GetPosition@CWADFile@@UBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C10. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_IsIOFinished_00a39c30.cpp b/rebuild/src/compiled/00/a3/CWADFile_IsIOFinished_00a39c30.cpp
+index fb0dff32f4..cb68669819 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_IsIOFinished_00a39c30.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_IsIOFinished_00a39c30.cpp
+@@ -1,8 +1,4 @@
++// CWADFile::IsIOFinished() const -- always true
+ // Leaf: ?IsIOFinished@CWADFile@@UBE_NXZ
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-bool CWADFile::IsIOFinished() const
+-{
+-    return true;
+-}
+-// Flatten route (flatten_pilot v4, NF324): CWADFile_IsIOFinished -> CWADFile::IsIOFinished, the RTTI-placed PDB member; class model: engine/CWADFile.h under FABLE_RETAIL_CWADFILE.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C30. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_IsOpen_00a39de0.cpp b/rebuild/src/compiled/00/a3/CWADFile_IsOpen_00a39de0.cpp
+index bebdfd5d6c..7756227758 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_IsOpen_00a39de0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_IsOpen_00a39de0.cpp
+@@ -1,8 +1,4 @@
+-// `return this->Index != 0;` (xor/test/setne). __fastcall this=ecx.
++// CWADFile::IsOpen() const
+ // Leaf: ?IsOpen@CWADFile@@UBE_NXZ
+-#define FABLE_RETAIL_CWADFILE   // alias route: engine/CWADFile.h declares IsOpen under this class-model switch
+-#include "engine/CWADFile.h"  // retyped onto the PDB layout; byte parity re-verified
+-#pragma pack(push,1)
+-#pragma pack(pop)
+-bool CWADFile::IsOpen() const { return this->Index != 0; }
+-// Was defined on a stand-in alias class (owner rule 2026-11-05); now the real member, through the class-model switch above (alias route, 2026-11-23).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DE0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_MovePosition_00a39c00.cpp b/rebuild/src/compiled/00/a3/CWADFile_MovePosition_00a39c00.cpp
+index fb647915c5..6b3d699fdb 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_MovePosition_00a39c00.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_MovePosition_00a39c00.cpp
+@@ -1,4 +1,4 @@
++// CWADFile::MovePosition(long)
+ // Leaf: ?MovePosition@CWADFile@@UAEXJ@Z
+-#define FABLE_RETAIL_CWADFILE   // alias route: engine/CWADFile.h declares MovePosition under this class-model switch
+-#include "engine/CWADFile.h"  // retyped onto the PDB layout; byte parity re-verified
+-void CWADFile::MovePosition(long a){ this->FilePos += a; }
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C00. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp
+index 5e04ab3806..2db4c0f39d 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp
+@@ -1,42 +1,4 @@
+-// CWADFile::Open(const CWideString&, FileAccessType, unsigned long) -- finds the named entry in the WAD bank (CRC of the narrowed name) and rewinds the file position
+-// Leaf: ?Open@CWADFile@@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39CC0, 85 bytes (`ret 0Ch`). CWADFile vtable 0x0129CF8C slot 1 reaches it
+-// through the `jmp` at 0x00A39DC0; CWADFile::CWADFile (0x00A39D80) calls it directly.
+-// Callees: CWideString::ToCharString() const @ 0x0099B2C0 (CCharString through the hidden pointer),
+-// Calc @ 0x004014A0 (`__fastcall(seed, data, length)`: the CRC), the bank's entry lookup @ 0x009CC410 (labelled
+-// "CVectorMap::LookupValue"), CCharString::~CCharString @ 0x0099EAE0.
+-// Label: "CParticleMorphs::InsertEntry" is propagated; the vtable and the PDB layout (Bank +4, Index +8, FilePos
+-// +0xc) name it.
+-// Shape: the narrowed name is a TEMPORARY homed in the name's dead argument slot (`lea eax,[esp+8]`), read through
+-// the call's returned pointer (`mov eax,[eax]`) and destroyed at the end of the full expression, before the
+-// FilePos store; it reaches the CRC through an inline helper taking `const CCharString&`, whose arguments go
+-// right to left through two null-case-first accessors (length, then text with the shared empty string
+-// 0x0129AAF4), each testing the block again. A named local is read back from the frame, the two tests merge
+-// into one, and its destructor runs after the FilePos store.
+-// NF47 (round 7): 0x009CC410 is Ego_r.pdb 0x00B1A5C0 / FableWin.pdb 0x02F978C0 ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z, called on
+-//   the WAD bank (Ego_r CWADFile::Bank +4, a CBankFileAsync* ; CBankFileAsync : CBankFile, engine/CBankFileAsync.h); was the made-up
+-//   CBankFileAsync::LookupValue (in neither PDB). The local CCharString / CWideString / CCRC / CBankFileAsync models are replaced by
+-//   fable_string.h (inline GetCRC) and engine/CBankFileAsync.h on the polymorphic engine/CBankFile.h.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+-#define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
+-#include "fable_string.h"
+-#include "engine/CBankFileAsync.h"
+-
+-enum FileAccessType { FILE_ACCESS_READ };
+-
+-class CWADFile { public:
+-    void*           m_vtable;                        // +0x00
+-    CBankFileAsync* Bank;                            // +0x04
+-    unsigned long   Index;                           // +0x08
+-    long            FilePos;                         // +0x0c
+-    void Open(const CWideString& name, FileAccessType access, unsigned long flags);
+-};
+-
+-void CWADFile::Open(const CWideString& name, FileAccessType access, unsigned long flags)
+-{
+-    Index = Bank->FindIndexBySymbolCRC(name.ToCharString().GetCRC());
+-    FilePos = 0;
+-}
+\ No newline at end of file
++// CWADFile::InternalOpen(const CWideString&, FileAccessType, unsigned long) -- finds the entry by the checksum of its name
++// Leaf: ?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39CC0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp
+index 1dd482a3be..94c25c6612 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp
+@@ -1,5 +1,4 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _CWADFile_Open
+-extern "C" void ForwardTarget_00a39cc0();
+-extern "C" void CWADFile_Open() { ForwardTarget_00a39cc0(); }
+-// Stand-in (owner rule 2026-11-05): CWADFile_Open for CWADFile::Open; RTTI vtable slot ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z + PDB name set (egor/fablewin).
++// CWADFile::Open(const CWideString&, FileAccessType, unsigned long) -- a jump to InternalOpen 0x00A39CC0
++// Leaf: ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DC0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Read_00a39bb0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Read_00a39bb0.cpp
+index d33c854ba3..49e34a8d34 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_Read_00a39bb0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Read_00a39bb0.cpp
+@@ -1,23 +1,4 @@
+-// CWADFile::Read(void* buffer, unsigned long size, unsigned long flags) -- read `size` bytes of this WAD entry from the bank at the current position, then advance the position
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A39BB0, length 43 bytes (+ int3 padding). CWADFile vtable 0x0129CF8C slot 3.
+-// Callee: CBankFile::ReadEntryData(unsigned long index, unsigned long offset, void* buffer, unsigned long size) @ 0x009CC2A0.
+-// Shape: `ret 0Ch` with the third stack argument never read; the size (second argument) is loaded into edi and reused for
+-// the `FilePos += size` after the call (FilePos re-read from memory). Members from the engine header (Bank +4, Index +8, FilePos +0xc).
+-
++// CWADFile::Read(void*, long, CASuspendableProcess*) -- reads from the entry and moves the position
+ // Leaf: ?Read@CWADFile@@UAEXPAXJPAVCASuspendableProcess@@@Z
+-// Signature port (NF320, 2026-11-23): defined on the real class of engine/CWADFile.h under FABLE_RETAIL_CWADFILE with the PDB parameter / return types (was ?Read@CWADFile_Methods@@QAEXPAXKK@Z);
+-//   the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member here.
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-class CBankFile
+-{
+-public:
+-    void ReadEntryData(unsigned long, unsigned long, void*, unsigned long);   // 0x009CC2A0
+-};
+-
+-class CBankFileAsync : public CBankFile { public:
+-};
+-void CWADFile::Read(void* buffer, long size, CASuspendableProcess*) {
+-    Bank->ReadEntryData(Index, FilePos, buffer, size);
+-    FilePos += size;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39BB0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_SetLength_00a39dd0.cpp b/rebuild/src/compiled/00/a3/CWADFile_SetLength_00a39dd0.cpp
+index ce4b5f5cae..89173bf286 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_SetLength_00a39dd0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_SetLength_00a39dd0.cpp
+@@ -1,6 +1,4 @@
++// CWADFile::SetLength(long) -- empty in retail
+ // Leaf: ?SetLength@CWADFile@@UAEXJ@Z
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-void CWADFile::SetLength(long arg0)
+-{}
+-// Flatten route (flatten_pilot v4, NF324): CWADFile_SetLength -> CWADFile::SetLength, the RTTI-placed PDB member; class model: engine/CWADFile.h under FABLE_RETAIL_CWADFILE.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DD0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_SetPosition_00a39bf0.cpp b/rebuild/src/compiled/00/a3/CWADFile_SetPosition_00a39bf0.cpp
+index 76265bd051..25a6d20ad0 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_SetPosition_00a39bf0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_SetPosition_00a39bf0.cpp
+@@ -1,6 +1,4 @@
++// CWADFile::SetPosition(long)
+ // Leaf: ?SetPosition@CWADFile@@UAEXJ@Z
+-// Signature port (NF320, 2026-11-23): defined on the real class of engine/CWADFile.h under FABLE_RETAIL_CWADFILE with the PDB parameter / return types (was ?SetPosition@CWADFile_Methods@@QAEXK@Z);
+-//   the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member here.
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-void CWADFile::SetPosition(long v) { this->FilePos = v; }
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39BF0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Write_00a39be0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Write_00a39be0.cpp
+index daa4d61d1f..c6df4a3e6d 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_Write_00a39be0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Write_00a39be0.cpp
+@@ -1,6 +1,4 @@
++// CWADFile::Write(const void*, long, CASuspendableProcess*) -- empty in retail
+ // Leaf: ?Write@CWADFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+-#define FABLE_RETAIL_CWADFILE
+-#include "engine/CWADFile.h"
+-void CWADFile::Write(void const* arg0, long arg1, class CASuspendableProcess* process)
+-{}
+-// Flatten route (flatten_pilot v4, NF324): CWADFile_Write -> CWADFile::Write, the RTTI-placed PDB member; class model: engine/CWADFile.h under FABLE_RETAIL_CWADFILE.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39BE0. The file of 0x00A39B40 holds the code: retail has all functions of the class in one source file.
++#include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_scalardeletingdestructor_00a39df0.cpp b/rebuild/src/compiled/00/a3/CWADFile_scalardeletingdestructor_00a39df0.cpp
+index 19b9968442..2db37ab12f 100644
+--- a/rebuild/src/compiled/00/a3/CWADFile_scalardeletingdestructor_00a39df0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_scalardeletingdestructor_00a39df0.cpp
+@@ -1,10 +1,4 @@
+-// CWADFile::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CWADFile, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CWADFile::`scalar deleting destructor'(unsigned int) -- made by the compiler
+ // Leaf: ??_GCWADFile@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DF0, 30 bytes, thiscall, `ret 4`; vftable 0x0129CF8C slot 0.
+-// Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?CWADFile_scalar_deleting_destructor@@YIPAXPAVCWADFile@@HI@Z.
+-// TU: VC7.1 emits ??_GCWADFile@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00A39B40
+-//   ??0CWADFile@@QAE@PAVCBankFileAsync@@@Z stores vftable 0x0129CF8C, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DF0. Slot 0 of the class table 0x0129CF8C and of no other table; the constructors in the file of 0x00A39B40 emit it.
+ #include "../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp"
+diff --git a/rebuild/tests/00/a3/CWADFile_Clone_00a39c80_test.cpp b/rebuild/tests/00/a3/CWADFile_Clone_00a39c80_test.cpp
+index 0ec0715347..954faabf1d 100644
+--- a/rebuild/tests/00/a3/CWADFile_Clone_00a39c80_test.cpp
++++ b/rebuild/tests/00/a3/CWADFile_Clone_00a39c80_test.cpp
+@@ -1,24 +1,59 @@
+-#include <cstdio>
+-#include <cstring>
+-class CBankFileAsync { public: int id; };
+-static int g_baseCtor;
+-class CBaseClassNonCopyable {
+-public:  virtual ~CBaseClassNonCopyable() {} CBaseClassNonCopyable() { ++g_baseCtor; } };
+-class CWADFile : public CBaseClassNonCopyable { public:
+-    CBankFileAsync* Bank; unsigned long Index; long FilePos;
+-    CWADFile(CBankFileAsync* bank) : Bank(bank), Index(0), FilePos(0) {}
+-    CWADFile(const CWADFile& o) : Bank(o.Bank), Index(o.Index), FilePos(o.FilePos) {}
+-    virtual CWADFile* Clone() { return new CWADFile(*this); }
+-};
++// 0x00A39C80 CWADFile::Clone, linked against the built function: makes a second object for the same entry
++#include <stdio.h>
++#include <string.h>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PRIMITIVE_STAT_NAMES
++#define FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA
++#define FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
++#define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILE_READENTRYDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_READINFO
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CWADFILE
++#define FABLE_RETAIL_CWADFILE_COMPLETE
++#include "fable_string.h"
++#include "engine/CWADBank.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CFileInformation.h"
++#include "engine/CWADFile.h"
++
++// The functions that the file of 0x00A39B40 calls.
++static unsigned long g_crc_asked, g_calls;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CDateAndTime::CDateAndTime() { }
++const char CCharString::NullChar = 0;
++CCharString::CCharString(const CCharString& other) { memcpy(this, &other, sizeof(*this)); }
++CCharString::~CCharString() { }
++CWideString::CWideString(const CWideString& other) { memcpy(this, &other, sizeof(*this)); }
++bool CAFile::IsIOFinished() const { return false; }
++long CAFile::GetAlignment() const { return 0; }
++CFileInformation CAFile::GetFileInformation() { return CFileInformation(); }
++CCharString CWideString::ToCharString() const { return *(const CCharString*)this; }
++CWideString CCharString::ToWideString() const { return *(const CWideString*)this; }
++unsigned long __fastcall CCRC::Calc(unsigned long, const void*, unsigned long) { return 0x1234; }
++unsigned long CBankFile::FindIndexBySymbolCRC(unsigned long crc) const { ++g_calls; g_crc_asked = crc; return 7; }
++unsigned long CBankFile::GetAlignment() const { return 4; }
++unsigned long CBankFile::GetEntryDataSize(unsigned long) const { return 0; }
++void CBankFile::ReadEntryData(unsigned long, unsigned long, void*, unsigned long) { }
++CCharString CBankFile::GetEntrySymbol(unsigned long) const { return *(const CCharString*)this; }
++void CBankFileEntryUpdateData::ReadInfo(unsigned long, void*, unsigned long) const { }
++
+ int main()
+ {
+-    int ok = 1;
+-    CBankFileAsync bank;
+-    CWADFile f(&bank); f.Index = 5; f.FilePos = 12;
+-    CWADFile* c = f.Clone();
+-    if (c == 0 || c == &f || c->Bank != &bank || c->Index != 5 || c->FilePos != 12 || g_baseCtor != 2) ok = 0;
+-    delete c;
+-    if (!ok) { std::printf("00a39c80_TEST FAIL\n"); return 1; }
+-    std::printf("00a39c80_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static unsigned long bank[128];
++    CWADFile file((CBankFileAsync*)bank);
++    ((unsigned long*)&file)[2] = 5; ((long*)&file)[3] = 12;
++    CAFile* copy = file.Clone();
++    bool ok = copy != 0 && copy != &file && memcmp(copy, &file, 16) == 0 && ((void**)copy)[1] == bank && copy->GetPosition() == 12;
++    printf("00a39c80_TEST %s\n", ok ? "PASS" : "FAIL");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a3/CWADFile_GetPosition_00a39c10_test.cpp b/rebuild/tests/00/a3/CWADFile_GetPosition_00a39c10_test.cpp
+index 686e6663a6..3ac61b04ab 100644
+--- a/rebuild/tests/00/a3/CWADFile_GetPosition_00a39c10_test.cpp
++++ b/rebuild/tests/00/a3/CWADFile_GetPosition_00a39c10_test.cpp
+@@ -1,13 +1,57 @@
+-#include <cstdio>
+-int __fastcall CWADFile_GetPosition(const unsigned char* file)
+-{
+-    return *reinterpret_cast<const int*>(file + 12);
+-}
++// 0x00A39C10 CWADFile::GetPosition, linked against the built function: returns the position of the entry
++#include <stdio.h>
++#include <string.h>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PRIMITIVE_STAT_NAMES
++#define FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA
++#define FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
++#define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILE_READENTRYDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_READINFO
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CWADFILE
++#define FABLE_RETAIL_CWADFILE_COMPLETE
++#include "fable_string.h"
++#include "engine/CWADBank.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CFileInformation.h"
++#include "engine/CWADFile.h"
++
++// The functions that the file of 0x00A39B40 calls.
++static unsigned long g_crc_asked, g_calls;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CDateAndTime::CDateAndTime() { }
++const char CCharString::NullChar = 0;
++CCharString::CCharString(const CCharString& other) { memcpy(this, &other, sizeof(*this)); }
++CCharString::~CCharString() { }
++CWideString::CWideString(const CWideString& other) { memcpy(this, &other, sizeof(*this)); }
++bool CAFile::IsIOFinished() const { return false; }
++long CAFile::GetAlignment() const { return 0; }
++CFileInformation CAFile::GetFileInformation() { return CFileInformation(); }
++CCharString CWideString::ToCharString() const { return *(const CCharString*)this; }
++CWideString CCharString::ToWideString() const { return *(const CWideString*)this; }
++unsigned long __fastcall CCRC::Calc(unsigned long, const void*, unsigned long) { return 0x1234; }
++unsigned long CBankFile::FindIndexBySymbolCRC(unsigned long crc) const { ++g_calls; g_crc_asked = crc; return 7; }
++unsigned long CBankFile::GetAlignment() const { return 4; }
++unsigned long CBankFile::GetEntryDataSize(unsigned long) const { return 0; }
++void CBankFile::ReadEntryData(unsigned long, unsigned long, void*, unsigned long) { }
++CCharString CBankFile::GetEntrySymbol(unsigned long) const { return *(const CCharString*)this; }
++void CBankFileEntryUpdateData::ReadInfo(unsigned long, void*, unsigned long) const { }
++
+ int main()
+ {
+-    unsigned char object[16] = {0};
+-    *reinterpret_cast<int*>(object + 12) = 0x12345678;
+-    if (CWADFile_GetPosition(object) == 0x12345678) { std::printf("AUTO_TINY_00a39c10_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_00a39c10_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    CWADFile file((CBankFileAsync*)0);
++    ((long*)&file)[3] = 0x12345678;
++    bool ok = file.GetPosition() == 0x12345678;
++    printf("AUTO_TINY_00a39c10_TEST %s\n", ok ? "PASS" : "FAIL");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a3/CWADFile_Open_00a39cc0_test.cpp b/rebuild/tests/00/a3/CWADFile_Open_00a39cc0_test.cpp
+index 9918189043..081e1daf28 100644
+--- a/rebuild/tests/00/a3/CWADFile_Open_00a39cc0_test.cpp
++++ b/rebuild/tests/00/a3/CWADFile_Open_00a39cc0_test.cpp
+@@ -1,53 +1,57 @@
+-#include <cstdio>
+-#include <cstring>
+-// Behaviour of CWADFile::Open (0x00A39CC0): the entry index is the bank's lookup of the CRC of the narrowed name
+-// (crc0 over its text, the empty text when the string has no data), and the file position is rewound.
+-class CCharStringData { public: const char* m_pText; unsigned long m_length; };
+-static const char g_EmptyString[] = "";
+-static int g_live = 0;
+-class CCharString { public:
+-    CCharStringData* m_pData;
+-    CCharString() : m_pData(0) { ++g_live; }
+-    CCharString(const CCharString& o) : m_pData(o.m_pData) { ++g_live; }
+-    ~CCharString() { --g_live; }
+-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
+-    const char* GetData() const { return m_pData == 0 ? g_EmptyString : m_pData->m_pText; }
+-};
+-static CCharStringData g_narrow;
+-class CWideString { public:
+-    bool m_empty;
+-    CCharString ConvertToCharString() const { CCharString s; s.m_pData = m_empty ? 0 : &g_narrow; return s; }
+-};
+-static unsigned long Calc_004014a0(unsigned long seed, const void* data, unsigned long length)
+-{
+-    unsigned long crc = seed; const unsigned char* p = (const unsigned char*)data;
+-    for (unsigned long i = 0; i < length; ++i) { crc ^= p[i]; for (int k = 0; k < 8; ++k) crc = (crc & 1) ? (crc >> 1) ^ 0xEDB88320UL : crc >> 1; }
+-    return crc;
+-}
+-inline unsigned long GetNameCRC(const CCharString& name) { return Calc_004014a0(0, name.GetData(), name.GetLength()); }
+-class CBankFileAsync { public:
+-    unsigned long m_lastCRC;
+-    unsigned long LookupValue(unsigned long nameCRC) { m_lastCRC = nameCRC; return nameCRC == 0 ? 99 : 7; }
+-};
+-enum FileAccessType { FILE_ACCESS_READ };
+-class CWADFile { public:
+-    void* m_vtable; CBankFileAsync* Bank; unsigned long Index; long FilePos;
+-    void Open(const CWideString& name, FileAccessType, unsigned long)
+-    {
+-        Index = Bank->LookupValue(GetNameCRC(name.ConvertToCharString()));
+-        FilePos = 0;
+-    }
+-};
++// 0x00A39CC0 CWADFile::InternalOpen, linked against the built function: sets the entry to the one with the checksum of the name and the position to 0; it is private, so the constructor 0x00A39D80 calls it
++#include <stdio.h>
++#include <string.h>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PRIMITIVE_STAT_NAMES
++#define FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA
++#define FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
++#define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILE_READENTRYDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_READINFO
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CWADFILE
++#define FABLE_RETAIL_CWADFILE_COMPLETE
++#include "fable_string.h"
++#include "engine/CWADBank.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CFileInformation.h"
++#include "engine/CWADFile.h"
++
++// The functions that the file of 0x00A39B40 calls.
++static unsigned long g_crc_asked, g_calls;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CDateAndTime::CDateAndTime() { }
++const char CCharString::NullChar = 0;
++CCharString::CCharString(const CCharString& other) { memcpy(this, &other, sizeof(*this)); }
++CCharString::~CCharString() { }
++CWideString::CWideString(const CWideString& other) { memcpy(this, &other, sizeof(*this)); }
++bool CAFile::IsIOFinished() const { return false; }
++long CAFile::GetAlignment() const { return 0; }
++CFileInformation CAFile::GetFileInformation() { return CFileInformation(); }
++CCharString CWideString::ToCharString() const { return *(const CCharString*)this; }
++CWideString CCharString::ToWideString() const { return *(const CWideString*)this; }
++unsigned long __fastcall CCRC::Calc(unsigned long, const void*, unsigned long) { return 0x1234; }
++unsigned long CBankFile::FindIndexBySymbolCRC(unsigned long crc) const { ++g_calls; g_crc_asked = crc; return 7; }
++unsigned long CBankFile::GetAlignment() const { return 4; }
++unsigned long CBankFile::GetEntryDataSize(unsigned long) const { return 0; }
++void CBankFile::ReadEntryData(unsigned long, unsigned long, void*, unsigned long) { }
++CCharString CBankFile::GetEntrySymbol(unsigned long) const { return *(const CCharString*)this; }
++void CBankFileEntryUpdateData::ReadInfo(unsigned long, void*, unsigned long) const { }
++
+ int main()
+ {
+-    g_narrow.m_pText = "abc"; g_narrow.m_length = 3;
+-    CBankFileAsync bank; CWADFile f; f.Bank = &bank; f.FilePos = 123; f.Index = 0;
+-    CWideString name; name.m_empty = false;
+-    f.Open(name, FILE_ACCESS_READ, 0);
+-    if (f.Index != 7 || f.FilePos != 0 || bank.m_lastCRC != Calc_004014a0(0, "abc", 3) || bank.m_lastCRC == 0 || g_live != 0) { std::printf("00a39cc0_TEST FAIL\n"); return 1; }
+-    name.m_empty = true; f.FilePos = 5;
+-    f.Open(name, FILE_ACCESS_READ, 0);
+-    if (f.Index != 99 || f.FilePos != 0 || bank.m_lastCRC != 0 || g_live != 0) { std::printf("00a39cc0_TEST FAIL\n"); return 1; }
+-    std::printf("00a39cc0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static unsigned long bank[128], empty[4];
++    CWADFile file(*(CWADBank*)bank, *(const CWideString*)empty, (FileAccessType)0, 0);
++    bool ok = g_calls == 1 && g_crc_asked == 0x1234 && ((unsigned long*)&file)[2] == 7 && file.GetPosition() == 0;
++    printf("00a39cc0_TEST %s\n", ok ? "PASS" : "FAIL");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a3/CWADFile_Open_00a39dc0_test.cpp b/rebuild/tests/00/a3/CWADFile_Open_00a39dc0_test.cpp
+index d1a1b67647..d0cd18f80d 100644
+--- a/rebuild/tests/00/a3/CWADFile_Open_00a39dc0_test.cpp
++++ b/rebuild/tests/00/a3/CWADFile_Open_00a39dc0_test.cpp
+@@ -1,2 +1,59 @@
++// 0x00A39DC0 CWADFile::Open, linked against the built function: goes to InternalOpen: the entry with the checksum of the name, position 0
+ #include <stdio.h>
+-int main(void){ printf("PASS_00a39dc0\n"); return 0; }
+\ No newline at end of file
++#include <string.h>
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PRIMITIVE_STAT_NAMES
++#define FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA
++#define FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
++#define FABLE_RETAIL_CBANKFILE_FINDINDEXBYSYMBOLCRC
++#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
++#define FABLE_RETAIL_CBANKFILE_READENTRYDATA
++#define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
++#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_READINFO
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24
++#define FABLE_RETAIL_CDATEANDTIME_CTOR
++#define FABLE_RETAIL_CWADFILE
++#define FABLE_RETAIL_CWADFILE_COMPLETE
++#include "fable_string.h"
++#include "engine/CWADBank.h"
++#include "engine/CBankFileEntryUpdateData.h"
++#include "engine/CFileInformation.h"
++#include "engine/CWADFile.h"
++
++// The functions that the file of 0x00A39B40 calls.
++static unsigned long g_crc_asked, g_calls;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CDateAndTime::CDateAndTime() { }
++const char CCharString::NullChar = 0;
++CCharString::CCharString(const CCharString& other) { memcpy(this, &other, sizeof(*this)); }
++CCharString::~CCharString() { }
++CWideString::CWideString(const CWideString& other) { memcpy(this, &other, sizeof(*this)); }
++bool CAFile::IsIOFinished() const { return false; }
++long CAFile::GetAlignment() const { return 0; }
++CFileInformation CAFile::GetFileInformation() { return CFileInformation(); }
++CCharString CWideString::ToCharString() const { return *(const CCharString*)this; }
++CWideString CCharString::ToWideString() const { return *(const CWideString*)this; }
++unsigned long __fastcall CCRC::Calc(unsigned long, const void*, unsigned long) { return 0x1234; }
++unsigned long CBankFile::FindIndexBySymbolCRC(unsigned long crc) const { ++g_calls; g_crc_asked = crc; return 7; }
++unsigned long CBankFile::GetAlignment() const { return 4; }
++unsigned long CBankFile::GetEntryDataSize(unsigned long) const { return 0; }
++void CBankFile::ReadEntryData(unsigned long, unsigned long, void*, unsigned long) { }
++CCharString CBankFile::GetEntrySymbol(unsigned long) const { return *(const CCharString*)this; }
++void CBankFileEntryUpdateData::ReadInfo(unsigned long, void*, unsigned long) const { }
++
++int main()
++{
++    static unsigned long bank[128], empty[4];
++    CWADFile file((CBankFileAsync*)bank);
++    ((unsigned long*)&file)[2] = 0; ((long*)&file)[3] = 123;
++    file.CWADFile::Open(*(const CWideString*)empty, (FileAccessType)0, 0);
++    bool ok = g_calls == 1 && g_crc_asked == 0x1234 && ((unsigned long*)&file)[2] == 7 && file.GetPosition() == 0;
++    printf("%s_00a39dc0\n", ok ? "PASS" : "FAIL");
++    return ok ? 0 : 1;
++}

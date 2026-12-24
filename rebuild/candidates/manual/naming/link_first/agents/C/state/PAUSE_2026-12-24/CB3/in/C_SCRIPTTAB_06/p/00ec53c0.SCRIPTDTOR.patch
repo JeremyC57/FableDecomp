@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScript_CV_SickChildScript_00ec53c0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScript_CV_SickChildScript_00ec53c0.cpp
+@@ -42,7 +42,6 @@
+     CScriptGameResourceObjectScriptedThingBase m_second;   // +0x58
+     virtual void v00();
+     CV_SickChildScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CV_SickChildScript();    // ??1CV_SickChildScript@NScript@@UAE@XZ
+ };
+ }
+ using NScript::CV_SickChildScript;

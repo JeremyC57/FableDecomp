@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_CSP_UndeadTrigger_00def6a0.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_CSP_UndeadTrigger_00def6a0.cpp
+@@ -31,6 +31,7 @@
+ };
+ 
+ class CScriptThing : public CBaseClass { public:              // vtable 0x01238C8C, 0x0C bytes
++    virtual ~CScriptThing();               // 0x004AA840
+     CScriptThingRef m_ref;                 // +0x04
+     CScriptThing() { }
+     CScriptThing(const CScriptThing& other);   // 0x004ABE90

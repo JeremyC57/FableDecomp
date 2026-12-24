@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_scalardeletingdestructor_00e54290.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_scalardeletingdestructor_00e54290.cpp
+@@ -51,6 +51,7 @@
+ namespace NScript {
+ class CV_BeardyBaldyScript : public CQuestScriptObject {
+ public:   // vtable 0x012E5790
++    virtual ~CV_BeardyBaldyScript();
+     bool QuestFinished;                            // +0x48
+     bool QuestComplete;                            // +0x49
+     bool QuestActivated;                           // +0x4a

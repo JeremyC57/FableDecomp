@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
++++ b/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
+@@ -1,8 +1,9 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CMessageBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#include "engine/CBaseClass.h"
++struct CMessageBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CMessageBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    CBaseClass::~CBaseClass();             // 0x0099A2E0
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

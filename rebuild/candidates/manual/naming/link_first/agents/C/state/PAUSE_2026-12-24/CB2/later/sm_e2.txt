@@ -1,0 +1,1 @@
+_$E2	0122aad0	compiler name of the exit destructor of one file-static object (CNavQuadTree::BlockedNode), one per translation unit (as 0x0122A4B0); the row had this name at HEAD, only without a line in self_symbols.tsv

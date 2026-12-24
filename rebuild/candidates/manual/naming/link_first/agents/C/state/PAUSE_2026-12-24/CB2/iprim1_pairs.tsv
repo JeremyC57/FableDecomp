@@ -1,0 +1,6 @@
+00bc5f30	?CEngineInternalPrimitiveChanger_dtor@@YIXPAUCEngineInternalPrimitiveChanger@@@Z	??1CEngineInternalPrimitiveChanger@@UAE@XZ	00bc5f50
+00bc7ae0	?CEngineInternalPrimitive2DText_dtor@@YIXPAUCEngineInternalPrimitive2DText@@@Z	??1CEngineInternalPrimitiveText@@UAE@XZ	00bc7a00
+00bcc320	?CEngineInternalPrimitiveSpriteTrail_dtor@@YIXPAVCEngineInternalPrimitiveSpriteTrail@@@Z	??1CEngineInternalPrimitiveSpriteTrail@@UAE@XZ	00bcc340
+00bec8b0	?Inner_CollectStats@@YIXPAVCEngineInternalPrimitiveMeshBase@@AAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	?CollectStats@CEngineInternalPrimitiveMeshBase@@SIXABVC3DMeshInfo@@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00bec680
+00bba140	?clear@CPrimitiveHandleList@@QAEXXZ	?clear@?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	00834f90
+00be2260	@InternalPrimitiveCtor@4	??0CEngineInternalPrimitive2DViewport@@QAE@XZ	00be21f0

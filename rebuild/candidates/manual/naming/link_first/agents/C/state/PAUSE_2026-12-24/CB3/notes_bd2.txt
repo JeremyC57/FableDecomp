@@ -1,0 +1,2 @@
+- **Seven rows keep their made-up own name** (0x00AF2360 0x00B0F3A0 0x00B4B6C0 0x00B8B600 0x00BB1DF0 0x00BB6CC0 0x00BBD480 are deleting destructors under names like `?ScalarDeletingDestructor@...`); LEFT.tsv has each with its reason. This kit corrects the name they call.
+- The behaviour tests stay as they are: each is a model of its own and calls nothing in the row.

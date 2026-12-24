@@ -1,0 +1,4 @@
+stand-in 009ce8d0 -> 009ccb20 ?WritePadding@CBankFile@@AAEXK@Z | home self ?WritePadding@CBankFile_Retail@@QAEXK@Z
+stand-in 009f5bd0 -> 009f67e0 ?erase@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@Q | home self ?erase@?$vector@VCInputEvent@@@std@@QAEPAVCInputEvent@@PAV3@0@Z
+stand-in 009f5bd0 -> 009f67e0 ?erase@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@Q | home self ?erase@?$vector@VCInputEvent@@@std@@QAEPAVCInputEvent@@PAV3@0@Z
+CALLTARGETS C_DISKFILE_1: 513 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

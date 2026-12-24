@@ -1,0 +1,18 @@
+00d15510 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00d15a40 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00d79d50 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00d7a360 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00d81c50 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00d81c50 NEQ-CHANGED 00cdf160 ??_GCIsThingAlive@NScript@@UAEPAXI@Z slot0 -
+00d81c50 NOHOME_BOOKED reached new 7 ??1CPredicateBase@NScript@@UAE@XZ slot0 -
+00d83fa0 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00d83fa0 NEQ-CHANGED 00cdf160 ??_GCIsThingAlive@NScript@@UAEPAXI@Z slot0 -
+00d83fa0 NOHOME_BOOKED reached new 7 ??1CPredicateBase@NScript@@UAE@XZ slot0 -
+00da5f40 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00daa260 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00daa260 NEQ-CHANGED 00cdf160 ??_GCIsThingAlive@NScript@@UAEPAXI@Z slot0 -
+00daa260 NOHOME_BOOKED reached new 7 ??1CPredicateBase@NScript@@UAE@XZ slot0 -
+00daa700 NEQ-CHANGED 00e241b0 ??1CIsThingAlive@NScript@@UAE@XZ slot0 -
+00daa700 NEQ-CHANGED 00cdf160 ??_GCIsThingAlive@NScript@@UAEPAXI@Z slot0 -
+00daa700 NOHOME_BOOKED reached new 7 ??1CPredicateBase@NScript@@UAE@XZ slot0 -
+C_PREDBASE_2 37 rows, 17 findings, 0 with a slot-0 home

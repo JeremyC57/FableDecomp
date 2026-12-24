@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScriptCBCPBandit_OnPersist_00e475d0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScriptCBCPBandit_OnPersist_00e475d0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CBCP_Bandit();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BanditCampPathScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

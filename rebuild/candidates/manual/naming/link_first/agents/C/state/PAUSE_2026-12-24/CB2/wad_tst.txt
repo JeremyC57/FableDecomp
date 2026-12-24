@@ -1,0 +1,33 @@
+00a39b40 PASS 00/a3/CWADFile_CWADFile_00a39b40_test.cpp
+00a39b70 PASS 00/a3/CWADFile_CWADFile_00a39b70_test.cpp
+00a39ba0 PASS 00/a3/CWADFile_Close_00a39ba0_test.cpp
+00a39bb0 PASS 00/a3/CWADFile_Read_00a39bb0_test.cpp
+00a39be0 PASS 00/a3/CWADFile_Write_00a39be0_test.cpp
+00a39bf0 PASS 00/a3/CWADFile_SetPosition_00a39bf0_test.cpp
+00a39c00 PASS 00/a3/CWADFile_MovePosition_00a39c00_test.cpp
+00a39c10 PASS 00/a3/CWADFile_GetPosition_00a39c10_test.cpp
+00a39c20 PASS 00/a3/CWADFile_GetLength_00a39c20_test.cpp
+00a39c30 PASS 00/a3/CWADFile_IsIOFinished_00a39c30_test.cpp
+00a39c40 PASS 00/a3/CWADFile_GetPathname_00a39c40_test.cpp
+00a39c70 PASS 00/a3/CWADFile_GetAlignment_00a39c70_test.cpp
+00a39c80 PASS 00/a3/CWADFile_Clone_00a39c80_test.cpp
+00a39cc0 PASS 00/a3/CWADFile_Open_00a39cc0_test.cpp
+00a39d20 PASS 00/a3/CWADFile_GetFileInformation_00a39d20_test.cpp
+00a39d80 PASS 00/a3/CWADFile_CWADFile_00a39d80_test.cpp
+00a39dc0 LINK_FAIL 00/a3/CWADFile_Open_00a39dc0_test.cpp
+   00a39dc0.row.obj : error LNK2001: unresolved external symbol "public: virtual bool __thiscall CAFile::IsIOFinished(void)const " (?IsIOFinished@CAFile@@UBE_NXZ)
+   00a39dc0.row.obj : error LNK2001: unresolved external symbol "public: virtual class CFileInformation __thiscall CAFile::GetFileInformation(void)" (?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ)
+   00a39dc0.row.obj : error LNK2001: unresolved external symbol "public: virtual long __thiscall CAFile::GetAlignment(void)const " (?GetAlignment@CAFile@@UBEJXZ)
+   00a39dc0.row.obj : error LNK2019: unresolved external symbol "protected: static char const CCharString::NullChar" (?NullChar@CCharString@@1DB) referenced in function "public: char const * __thiscall CCharString::GetAsCharArray(void)const " (?GetAsCharArray@CCharString@@QBEPBDXZ)
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: __thiscall CBaseClass::CBaseClass(void)" (??0CBaseClass@@QAE@XZ) referenced in function "protected: __thiscall CBaseClassNonCopyable::CBaseClassNonCopyable(void)" (??0CBaseClassNonCopyable@@IAE@XZ)
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: __thiscall CCharString::CCharString(class CCharString const &)" (??0CCharString@@QAE@ABV0@@Z) referenced in function "public: class CCharString __thiscall CWideString::ToCharString(void)const " (?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: __thiscall CWADFile::CWADFile(class CBankFileAsync *)" (??0CWADFile@@QAE@PAVCBankFileAsync@@@Z) referenced in function _main
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: __thiscall CWideString::CWideString(class CWideString const &)" (??0CWideString@@QAE@ABV0@@Z) referenced in function "public: class CWideString __thiscall CCharString::ToWideString(void)const " (?ToWideString@CCharString@@QBE?AVCWideString@@XZ)
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall CBaseClass::~CBaseClass(void)" (??1CBaseClass@@UAE@XZ) referenced in function "protected: virtual __thiscall CBaseClassNonCopyable::~CBaseClassNonCopyable(void)" (??1CBaseClassNonCopyable@@MAE@XZ)
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: virtual long __thiscall CWADFile::GetPosition(void)const " (?GetPosition@CWADFile@@UBEJXZ) referenced in function _main
+   00a39dc0.t.obj : error LNK2019: unresolved external symbol "public: virtual void __thiscall CWADFile::Open(class CWideString const &,enum FileAccessType,unsigned long)" (?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z) referenced in function _main
+   Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\tst\00a39dc0.exe : fatal error LNK1120: 7 unresolved externals
+   Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\tst\00a39dc0.exe : fatal error LNK1120: 8 unresolved externals
+00a39dd0 PASS 00/a3/CWADFile_SetLength_00a39dd0_test.cpp
+00a39de0 PASS 00/a3/CWADFile_IsOpen_00a39de0_test.cpp
+00a39df0 PASS 00/a3/CWADFile_scalardeletingdestructor_00a39df0_test.cpp

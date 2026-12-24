@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeToothContestScriptCSpawnNewHobbe_Alloc_00d9ce80.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeToothContestScriptCSpawnNewHobbe_Alloc_00d9ce80.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSpawnNewHobbe();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeToothContestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

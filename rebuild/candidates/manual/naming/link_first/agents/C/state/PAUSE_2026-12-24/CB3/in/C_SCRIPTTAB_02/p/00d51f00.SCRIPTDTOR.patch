@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCPreMeleeDummy_Alloc_00d51f00.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCPreMeleeDummy_Alloc_00d51f00.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CPreMeleeDummy();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_GuildTrainingPreMeleeScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

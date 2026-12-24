@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditContactEnd_OnPredicateFail_00f05770.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditContactEnd_OnPredicateFail_00f05770.cpp
+@@ -38,7 +38,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CAT_BanditContactEnd();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_AmbushTradersScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

@@ -1,0 +1,15 @@
+009c79d0=?GetDataFormatVersion@CDataBank@NGameText@@MAEKXZ
+009c8bf0=?Close@CDataBank@NGameText@@UAEXXZ
+009cb710=?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+009cb840=??_GCDataBank@NGameText@@UAEPAXI@Z
+009cc9f0=?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a24410=?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a5ee90=?GetDataFormatVersion@CStreamingFontDataBank@@MAEKXZ
+00a5eea0=?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ
+00a5f9c0=?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
+00a5f9d0=?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+00a62000=?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a63340=?GetDataFormatVersion@CFontDataBank@@MAEKXZ
+00a63420=?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a63ac0=?IsDiskFile@CFontDataBank@@MAE_NKK@Z
+00b43320=??_GCStaticMapBankFile@@UAEPAXI@Z

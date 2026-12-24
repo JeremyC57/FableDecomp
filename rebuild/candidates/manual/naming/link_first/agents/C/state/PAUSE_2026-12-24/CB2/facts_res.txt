@@ -1,0 +1,170 @@
+## names
+009cb330 ??_GCTextEntry@NGameText@@UAEPAXI@Z | fablewin
+00a010a0 ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z | egod
+00a2db10 ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z | egod
+00a353f0 ??_GC3DMeshStats@@UAEPAXI@Z | egor
+00a758e0 ??_GCContainmentVolume@@UAEPAXI@Z | egor fablewin
+00abf0c0 ??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z | fablewin
+00ae8520 ??_GCParticleProgram@@UAEPAXI@Z | fablewin
+00af1bd0 ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z | fablewin
+00bf8d10 ??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z | egor fablewin
+009c7e00 ?UnloadResource@CTextEntry@NGameText@@UAE_NXZ | egor fablewin
+009fd7f0 ?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ | egor fablewin
+009fd830 ?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ | egor fablewin
+00a23fc0 ?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ | egor fablewin
+00a25470 ?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ | egor fablewin
+00a755a0 ?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z | egor fablewin
+00bdc130 ?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z | egor fablewin
+00bdc140 ?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z | egor fablewin
+00bf3840 ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z | egor fablewin
+00bddde0 ?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z | egor fablewin
+00bf8cc0 ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ | fablewin
+00bf8cd0 ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z | egor fablewin
+00bf6d10 ?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ | egor fablewin
+00bf6b40 ?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z | egor fablewin
+00b2b120 ?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ | egor fablewin
+00af1440 ?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ | egor fablewin
+00af19a0 ??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z | fablewin
+00a2f190 ??1C3DMeshStats@@UAE@XZ | egor fablewin
+00a5c6e0 ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ | egor fablewin
+00a752f0 ??1CContainmentVolume@@UAE@XZ | egor fablewin
+00bf73a0 ??1CLandscapeBackgroundTreeNode@@UAE@XZ | egor fablewin
+## tables
+009c8250 before 1 now 0 0129b4a4 
+009cb330 before 0 now 0 0129b4a4 
+009fe6c0 before 5 now 0 0129c89c 
+009ffb50 before 1 now 0 0129c848 
+00a010a0 before 0 now 0 0129c89c 
+00a24430 before 1 now 0 0129cda4 
+00a24470 before 5 now 0 0129cda4 
+00a26860 before 2 now 0 0129ce50 
+00a2b690 before 0 now 0 0129cda4 
+00a2d5f0 before 1 now 0 0129ce50 
+00a2db10 before 0 now 0 0129ce50 
+00a2f190 before 2 now 0 0129b860 0129cf04 
+00a2f210 before 1 now 0 0129b860 0129cf04 
+00a2f270 before 1 now 0 0129b860 0129cf04 
+00a353f0 before 0 now 0 0129b860 0129cf04 
+00a5c6e0 before 4 now 0 012354d0 0129d568 
+00a752d0 before 0 now 0 0129b860 0129dc94 
+00a752f0 before 2 now 0 0129b860 0129dc94 
+00a758e0 before 0 now 0 0129b860 0129dc94 
+00a89190 before 0 now 0 0129def0 
+00a895f0 before 3 now 0 0129def0 
+00a8d700 before 0 now 0 0129def0 
+00a90700 before 1 now 0 0129b860 0129df94 
+00a90790 before 2 now 0 0129b860 0129df94 
+00abf0c0 before 2 now 0 012354d0 0129edb4 
+00abf100 before 0 now 0 012354d0 0129edb4 
+00ae0600 before 1 now 0 0129b860 0129f0c4 
+00ae0630 before 0 now 0 0129b860 0129f0c4 
+00ae3550 before 1 now 0 0129b860 0129f0c4 0129f0d8 
+00ae3670 before 0 now 0 0129b860 0129f0c4 0129f0d8 
+00ae6070 before 0 now 0 0129b860 0129f0c4 
+00ae8520 before 0 now 0 0129b860 0129f0c4 0129f0d8 
+00af19a0 before 1 now 0 0129f354 
+00af1bd0 before 0 now 0 0129f354 
+00b2d9f0 before 1 now 0 0129c848 0129c880 012a116c 
+00bdd210 before 0 now 0 0129b860 012a7d6c 
+00bdd2f0 before 0 now 0 0129b860 012a7d6c 
+00bdd3e0 before 0 now 0 0129b860 012a8200 
+00bddda0 before 7 now 0 0129b860 012a7d9c 
+00bde860 before 2 now 0 0129b860 012a7d9c 
+00bdf9b0 before 0 now 0 012a7d9c 
+00bf3a10 before 5 now 1 0129b860 012a8200 slot BAD
+00bf3a40 before 1 now 1 0129b860 012a8200 slot BAD
+00bf5d30 before 1 now 1 0129b860 012a8200 slot BAD
+00bf73a0 before 2 now 0 0129b860 012a8240 
+00bf8c80 before 2 now 0 0129b860 012a8014 012a8258 
+00bf8ce0 before 0 now 0 0129b860 012a8228 012a8240 
+00bf8d10 before 1 now 0 0129b860 012a8014 012a8258 
+wrong before 59 now 3 objects with tables 48
+## selection
+SELECTION_CHANGE 009cb330 NODUPLICATES -> ANY (own rule) ??_GCTextEntry@NGameText@@UAEPAXI@Z
+SELECTION_CHANGE 00a010a0 NODUPLICATES -> ANY (own rule) ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+SELECTION_CHANGE 00a2db10 NODUPLICATES -> ANY (own rule) ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+SELECTION_CHANGE 00a353f0 NODUPLICATES -> ANY (own rule) ??_GC3DMeshStats@@UAEPAXI@Z
+SELECTION_CHANGE 00a758e0 NODUPLICATES -> ANY (own rule) ??_GCContainmentVolume@@UAEPAXI@Z
+SELECTION_CHANGE 00ae8520 NODUPLICATES -> ANY (own rule) ??_GCParticleProgram@@UAEPAXI@Z
+SELECTION_CHANGE 00af1bd0 NODUPLICATES -> ANY (own rule) ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+unchanged 57 of 64
+
+## copies
+009c7e00 + ['?AddRef@CIVCountedPointeeBase@@QBEXXZ', '?Release@CIVCountedPointeeBase@@QBEJXZ', '??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ', '?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ', '?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ', '?Reset@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXPAVCTextEntry@NGameText@@@Z', '?Unload@CDataBankTextEntry@NGameText@@QBEXXZ'] - ['?Release@CResourceObject_Retail@@QAEXXZ', '??0CIVCountedPointer_Resource@@QAE@XZ', '?Release@CIVCountedPointer_Resource@@QAEXXZ', '??4CIVCountedPointer_Resource@@QAEAAU0@ABU0@@Z', '??1CIVCountedPointer_Resource@@QAE@XZ', '?UnloadResource@CTextEntry@@QAE_NXZ']
+009c8250 + ['??_GCTextEntry@NGameText@@UAEPAXI@Z'] - []
+009cb330 + ['??0?$CRetailVector@VCTextTag@NGameText@@@@QAE@XZ', '??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@ABV0@@Z', '??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ', '??0CTextEntry@NGameText@@QAE@ABV?$CCountedPointer@VCBankFileAsyncData@@@@PAUCDataBankTextE'] - ['?CTextEntry_scalar_deleting_destructor@@YIPAXPAUCTextEntry@@HI@Z']
+009fd7f0 + ['??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ', '?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ'] - ['?IsResourceLoaded@CFrameData@@QBE_NXZ']
+009fd830 + ['?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ', '?GetLength@CBankFileAsyncData@@QBEKXZ', '??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ', '?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ'] - ['?GetUnloadableMemory@CFrameData@@QAEJXZ']
+009ffb50 + ['??_GCManagedTextureOwner@@UAEPAXI@Z'] - []
+00a010a0 + ['?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ', '??1CManagedTextureOwner@@UAE@XZ', '??1?$CCountedPointer@VCTexture@@@@QAE@XZ', '??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ', '??1CGraphicFrameData@@QAE@XZ', '??_GCGraphicFrameData@@QAEPAXI@Z', '??1CGraphicFrame@@QAE@XZ', '??1CFrameData@CGraphicInfoFrame@@UAE@XZ'] - ['?ScalarDeletingDestructor@CFrameData@@QAEPAXI@Z']
+00a23fc0 + ['??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ', '?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ'] - ['?vfunc_4@CClass_00a23fc0@@QAE_NXZ']
+00a24430 + ['??_GC3DMeshLODInfo@@UAEPAXI@Z'] - []
+00a25470 + ['?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ'] - ['?OnResourceLoaded@C3DMeshLODInfo@@QAEXXZ']
+00a2d5f0 + ['??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z'] - []
+00a2db10 + ['?clear@CAnimationMap@@QAEXXZ', '??1CAnimationMap@@QAE@XZ', '??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ', '??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ', '??1CAnimationData@C3DAnimationInfo@@UAE@XZ'] - ['?ScalarDeletingDestructor@CAnimationData@@QAEPAXI@Z']
+00a2f190 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??_GC3DMeshStats@@UAEPAXI@Z'] - ['??1CMovableResource@@QAE@XZ', '??1C3DMeshStats@@QAE@XZ']
+00a2f210 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??_GC3DMeshStats@@UAEPAXI@Z'] - []
+00a2f270 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??_GC3DMeshStats@@UAEPAXI@Z'] - []
+00a353f0 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??0SNonscalarPtrIteratorTag@@QAE@XZ', '??1C3DGeneratorObject@@QAE@XZ', '??1CMeshVolumeVector@@QAE@XZ', '??1CMeshVolumeMap@@QAE@XZ', '??_GC3DGeneratorObject@@QAEPAXI@Z', '?DestroyGenerators@@YAXPAVC3DGeneratorObject@@0@Z', '??1CGeneratorArray@@QAE@XZ', '??1C3DMeshStats@@UAE@XZ'] - ['?ScalarDeletingDestructor@C3DMeshStats@@QAEPAXI@Z']
+00a5c6e0 + ['??1CIVCountedPointeeBase@@UAE@XZ', '??_GCIVCountedPointeeBase@@UAEPAXI@Z', '??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z'] - ['??1CIVCountedPointeeBase@@QAE@XZ', '??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ']
+00a752d0 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z'] - []
+00a752f0 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??_GCContainmentVolume@@UAEPAXI@Z'] - ['??1CMovableResource@@QAE@XZ', '??1CContainmentVolume@@QAE@XZ']
+00a755a0 + [] - ['?CContainmentVolume_RelocateData@@YIXPAVCContainmentVolume@@HJPAX1J@Z']
+00a758e0 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??1CContainmentVolume@@UAE@XZ'] - ['?ScalarDeletingDestructor@CContainmentVolume@@QAEPAXI@Z']
+00a90700 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??_GC3DPrimitive2@@UAEPAXI@Z'] - []
+00abf0c0 + ['?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z', '?ReadInline@CMemoryDataInputStream@@QAEXPAXJ@Z', '?ReadBool@CMemoryDataInputStream@@QAE_NXZ', '?ReadULong@CMemoryDataInputStream@@QAEKXZ', '??1CIVCountedPointeeBase@@UAE@XZ', '??0CIVCountedPointeeBase@@QAE@XZ', '??_GCIVCountedPointeeBase@@UAEPAXI@Z', '??0CFilenames@C3DMeshMaterial@@QAE@XZ', '??1CFilenames@C3DMeshMaterial@@UAE@XZ', '?LoadBinary@C3DMeshMaterial@@QAEXPAVCMemoryDataInputStream@@PAVCBankFile@@@Z'] - ['??1CIVCountedPointeeBase@@QAE@XZ', '??1CNamedPointee_00abf0c0@@QAE@XZ', '??_GCNamedPointee_00abf0c0@@QAEPAXI@Z', '?Kill_00abf0c0@@YAXPAUCNamedPointee_00abf0c0@@@Z']
+00ae0600 + ['?ReleaseData@?$CCountedPointer@VCParticleSimulationRenderData@@@@QAEXXZ'] - []
+00ae0630 + ['?MakeOne@?A0x77a6816b@@YAPAXXZ'] - ['?MakeOne@?A0x14e315d8@@YAPAXXZ']
+00ae3550 + ['??0?$CCountedPointer@VCParticleSimulationRenderData@@@@QAE@XZ', '??1?$CCountedPointer@VCParticleSimulationRenderData@@@@QAE@XZ', '??1CParticleSimulation@@UAE@XZ'] - ['??0CCountedPointer_RenderData@@QAE@XZ']
+00ae6070 + ['?MakeOne@?A0xfd368f02@@YAPAXXZ'] - ['?MakeOne@?A0xa0f2fc7a@@YAPAXXZ']
+00ae8520 + ['??0__true_type@std@@QAE@XZ', '??0__false_type@std@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??1?$CCountedPointer@VCParticleSimulationRenderData@@@@QAE@XZ', '??1?$allocator@U?$pair@VCCharString@@K@std@@@std@@QAE@XZ', '?deallocate@?$allocator@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2', '??1?$allocator@VC3DTriangle2@@@std@@QAE@XZ', '?deallocate@?$allocator@VC3DTriangle2@@@std@@QAEXPAVC3DTriangle2@@I@Z', '??1?$allocator@VC3DQuad2@@@std@@QAE@XZ', '?deallocate@?$allocator@VC3DQuad2@@@std@@QAEXPAVC3DQuad2@@I@Z', '??1?$allocator@VC3DClothRenderVertex@@@std@@QAE@XZ', '?deallocate@?$allocator@VC3DClothRenderVertex@@@std@@QAEXPAVC3DClothRenderVertex@@I@Z', '??1?$allocator@VC2DVector@@@std@@QAE@XZ'] - ['?CParticleProgram_scalar_deleting_destructor@@YIPAXPAVCParticleProgram@@HI@Z']
+00af1440 + [] - ['?UnloadResource@CEmitterData@@QAE_NXZ']
+00af19a0 + ['??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ', '??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ', '??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z'] - ['??0SEmitterBuffers@@QAE@XZ', '??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@K@Z']
+00af1bd0 + ['??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ', '??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ', '??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z'] - ['?CEmitterData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z']
+00b2b120 + ['?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ'] - ['?UpdateResourceSize@CCompositeSurfaceCache_Retail@@QAEXXZ', '?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ']
+00bdc130 + [] - ['?RelocateData@CEngineLandscapeMap@@QAEXJPAX0J@Z']
+00bdc140 + [] - ['?CEngineLandscapeMap_CanRelocateData@@YI_NPAUS@@PAX1@Z']
+00bdd2f0 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z'] - []
+00bdd3e0 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z'] - []
+00bddde0 + [] - ['?RelocateData@CObjectTypeCollection@@QAEXJPAX0J@Z']
+00bde860 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z'] - []
+00bf3840 + [] - ['?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z']
+00bf3a10 + ['?ReleaseData@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ'] - []
+00bf5d30 + ['?MakeOne@?A0x13bd9c82@@YAPAXXZ'] - ['?MakeOne@?A0x3d57123e@@YAPAXXZ']
+00bf6b40 + [] - ['?CLandscapeBackgroundTreeNode_RelocateData@@YGXHHHH@Z']
+00bf6d10 + [] - ['?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch_Methods@@UAEXXZ']
+00bf73a0 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??1CEngineLandscapeFreeableResource@@UAE@XZ', '??_GCLandscapeBackgroundTreeNode@@UAEPAXI@Z'] - ['??1CMovableResource@@QAE@XZ', '??1CLandscapeBackgroundTreeNode@@QAE@XZ']
+00bf8c80 + ['??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??0CLandscapeBackgroundSubNodeBase@@QAE@XZ', '??1CLandscapeBackgroundSubNodeBase@@UAE@XZ', '??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z', '??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z'] - []
+00bf8cc0 + [] - ['?CLandscapeBackgroundSubNodeSplitBranch_IsPatch@@YI_NXZ']
+00bf8cd0 + [] - ['?CLandscapeBackgroundSubNodeSplitBranch_RelocateData@@YGXHHHH@Z']
+00bf8d10 + ['??0CMovableResource@@QAE@XZ', '??1CMovableResource@@UAE@XZ', '??_GCMovableResource@@UAEPAXI@Z', '??0CLandscapeBackgroundSubNodeBase@@QAE@XZ', '??1CLandscapeBackgroundSubNodeBase@@UAE@XZ', '??_GCLandscapeBackgroundSubNodeBase@@UAEPAXI@Z', '??0CLandscapeBackgroundSubNodeSplitBranch@@QAE@PAVCEngineLandscapeMap@@PAVCLandscapeBackgr'] - ['??1CMovableResource@@QAE@XZ', '??3CLandscapeBackgroundSubNodeSplitBranch@@SAXPAX@Z', '??1CLandscapeBackgroundSubNodeSplitBranch@@QAE@XZ', '??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z', '?Kill_00bf8d10@@YAXPAUCLandscapeBackgroundSubNodeSplitBranch@@@Z']
+## Leaf / Flags
+009c7e00 Leaf new  -> ?UnloadResource@CTextEntry@NGameText@@UAE_NXZ
+009cb330 Leaf new  -> ??_GCTextEntry@NGameText@@UAEPAXI@Z
+009fd830 Leaf changed ?GetUnloadableMemory@CFrameData@@QAEJXZ -> ?GetUnloadableMemory@CFrameData@CGraphicInfoFrame@@UBEKXZ
+009fd7f0 Leaf changed IsResourceLoaded -> ?IsResourceLoaded@CFrameData@CGraphicInfoFrame@@UBE_NXZ
+00a010a0 Leaf new  -> ??_GCFrameData@CGraphicInfoFrame@@UAEPAXI@Z
+00a23fc0 Leaf new  -> ?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ
+00a2db10 Leaf new  -> ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+00a25470 Leaf new  -> ?OnResourceLoaded@C3DMeshLODInfo@@UAEXXZ
+00a2f190 Leaf changed ??1C3DMeshStats -> ??1C3DMeshStats@@UAE@XZ
+00a353f0 Leaf new  -> ??_GC3DMeshStats@@UAEPAXI@Z
+00a5c6e0 Leaf changed ??1CMemoryBlock@CSimpleMemoryPool@@QAE@XZ -> ??1CMemoryBlock@CSimpleMemoryPool@@UAE@XZ
+00a752f0 Leaf new  -> ??1CContainmentVolume@@UAE@XZ
+00a755a0 Leaf changed ?CContainmentVolume_RelocateData@@YIXPAVCContainmentVolume@@HJPAX1J@Z -> ?RelocateData@CContainmentVolume@@UAEXJPAX0J@Z
+00a758e0 Leaf new  -> ??_GCContainmentVolume@@UAEPAXI@Z
+00abf0c0 Leaf changed ??_GCNamedPointee_00abf0c0@@QAEPAXI@Z -> ??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z
+00ae8520 Leaf new  -> ??_GCParticleProgram@@UAEPAXI@Z
+00af19a0 Leaf new  -> ??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+00af1440 Leaf new  -> ?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
+00af1bd0 Leaf new  -> ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+00bdc140 Leaf changed ?CEngineLandscapeMap_CanRelocateData@@YI_NPAUS@@PAX1@Z -> ?CanRelocateData@CEngineLandscapeMap@@EBE_NJ@Z
+00bdc130 Leaf new  -> ?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z
+00bddde0 Leaf changed RelocateData -> ?RelocateData@CObjectTypeCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+00bf3840 Leaf new  -> ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z
+00bf8cc0 Leaf new  -> ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ
+00bf6d10 Leaf new  -> ?OnPostRelocation@CLandscapeBackgroundSubNodeSplitBranch@@UAEXXZ
+00bf8cd0 Leaf new  -> ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z
+00bf8d10 Leaf changed ??_GCLandscapeBackgroundSubNodeSplitBranch@@QAEPAXI@Z -> ??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z
+00bf73a0 Leaf changed ??1CLandscapeBackgroundTreeNode@@QAE@XZ -> ??1CLandscapeBackgroundTreeNode@@UAE@XZ
+00bf6b40 Leaf new  -> ?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z

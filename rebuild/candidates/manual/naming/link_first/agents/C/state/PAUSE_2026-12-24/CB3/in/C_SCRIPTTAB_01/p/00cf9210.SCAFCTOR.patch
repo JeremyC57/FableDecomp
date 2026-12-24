@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
+@@ -40,7 +40,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CLadyGreyWifeManagerScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     CScriptThing LadyGrey;                                               // +0x48
+     CScriptThing BowerstoneNorthVillage;                                 // +0x54
+     CScriptThing MayorsBedroomVillage;                                   // +0x60
+@@ -51,7 +52,7 @@
+     CCharString  InteriorRegion;                                         // +0x8c
+     CCharString  ExteriorRegion;                                         // +0x90
+ };
+-CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF88C0
++CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00CF88C0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

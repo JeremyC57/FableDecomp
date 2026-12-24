@@ -1,0 +1,11 @@
+C_RES_1	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_RES_1/FILES.tsv
+C_MOVIEDTOR_1	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_MOVIEDTOR_1/FILES.tsv
+C_LHNET_2	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_LHNET_2/FILES.tsv
+C_CHUNKEDFILE_2	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_CHUNKEDFILE_2/FILES.tsv
+C_GUILDWILL_1	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_GUILDWILL_1/FILES.tsv
+C_SPAWNEDHDR_1	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_SPAWNEDHDR_1/FILES.tsv
+C_CHUNKEDFILE_1	/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_CHUNKEDFILE_1/FILES.tsv
+E1_CALLS_2	/home/user/FableDecomp/rebuild/candidates/manual/pending/2026-12-22_ne/E1_CALLS_2/FILES.tsv
+E2_GETSUBDEF_2	/home/user/FableDecomp/rebuild/candidates/manual/pending/2026-12-22_ne/E2_GETSUBDEF_2/FILES.tsv
+E2_STHINGBODY_1	/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/A/WIP/HELD_2026-12-24/E2_STHINGBODY_1/FILES.tsv
+E1_CALLS_3	/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/A/WIP/HELD_2026-12-24/E1_CALLS_3/FILES.tsv

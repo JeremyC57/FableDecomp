@@ -1,0 +1,287 @@
+diff --git a/rebuild/include/engine/CGraphicFrame.h b/rebuild/include/engine/CGraphicFrame.h
+index 251b182af1..0f6d98dc17 100644
+--- a/rebuild/include/engine/CGraphicFrame.h
++++ b/rebuild/include/engine/CGraphicFrame.h
+@@ -47,6 +47,9 @@ public:
+ #else
+     CTexture* GetTexture() const { return PTexture.Data; }
+ #endif
++#ifdef FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
++    unsigned long Sizeof() const;                            // 0x009FCBF0 (see CGraphicFrame::Sizeof below)
++#endif
+ #ifdef FABLE_RETAIL_CGRAPHICFRAMEDATA_TEXTUREQUADUVS
+     CTextureQuadUVs GetTextureQuadUVs() const;               // 0x009FC810
+     unsigned long GetWidth() const { return Width; }
+@@ -115,6 +118,11 @@ FABLE_STATIC_ASSERT_AT(60, sizeof(CGraphicFrameData)==0x1b);   // (60: the name
+ 
+ class CGraphicFrame {
+ public:
++#if defined(FABLE_RETAIL_CGRAPHICFRAME_SIZEOF) && defined(FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE)
++    // Opt-in (row 0x00B2B820): FableWin.pdb ?Sizeof@CGraphicFrame@@QBEKXZ (one PDB, inline in retail: 0x00B2B862..0x00B2B871) over
++    // Ego_r.pdb / FableWin.pdb ?Sizeof@CGraphicFrameData@@QBEKXZ (out of line at 0x009FCBF0). No layout change.
++    unsigned long Sizeof() const { return FrameData ? FrameData->Sizeof() + sizeof(CGraphicFrame) : sizeof(CGraphicFrame); }
++#endif
+ #ifdef FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+ #ifdef FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
+     bool IsAlpha() const { return FrameData->Alpha != 0; }
+diff --git a/rebuild/include/engine/CTextureManager.h b/rebuild/include/engine/CTextureManager.h
+index 66cdfe1122..6bf56eab47 100644
+--- a/rebuild/include/engine/CTextureManager.h
++++ b/rebuild/include/engine/CTextureManager.h
+@@ -19,6 +19,10 @@ public:
+ #ifdef FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
+     bool ReduceMipmapLevel(class CGraphicFrame&, class CManagedTexture&, unsigned long);
+     bool AllocateTexture(class CManagedTexture&, unsigned long, unsigned long, long, const class CPixelFormat&, class CManagedTextureOwner*);
++#endif
++#ifdef FABLE_RETAIL_CTEXTUREMANAGER_FRAMEEND
++    // Opt-in (row 0x00B2B820): Ego_r.pdb / FableWin.pdb ?FrameEnd@CTextureManager@@QAEXXZ (landed 0x00A698B0). Declaration only.
++    void FrameEnd();                                         // 0x00A698B0
+ #endif
+     CTextureManager();                                       // 0x00A6A360
+     virtual ~CTextureManager();                              // 0x00A6A440
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+index 8ceaa3fba6..08c505ea16 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+@@ -25,8 +25,14 @@
+ //   0x00B59730, ~CResourceBank 0x009FC690.
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ void operator delete(void* p);                          // 0x00BFE9BC
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ namespace std {
+ // STLport 4.6 stl/_alloc.h, stl/_pair.h, stl/_function_base.h, stl/_list.h, stl/_tree.h (the members this row needs; the
+ // malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+@@ -182,10 +188,20 @@ struct CVertexShaderData {
+ };
+ class CShaderBase { public:                        // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                       // +0x04
+ };
+ // Resource bank models as the landed ~CResourceBank 0x009FC690 (CResourceList / CFailedAllocationHandler local models).
+@@ -219,7 +235,20 @@ public:
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes (as landed 0x00B47B50)
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -313,6 +342,11 @@ class CEngineSurfaceCompositionManager : public CResourceBank, public CEngineCom
+ public:
+     CEngineSurfaceCompositionManager();
+     virtual ~CEngineSurfaceCompositionManager();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void OnReleaseDefaultPoolResources();
++
+     std::list<CCountedPointer<CCompositeSurfaceCache> >          CachedSurfaces;           // +0x88
+     CGraphicDataBank                                             IntermediateBankFile;     // +0x8c
+     CGraphicDataBank                                             CompletedBankFile;        // +0x398
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp
+index b30ac4516d..08ebdbc4a0 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_FrameEnd_00b2b820.cpp
+@@ -1,69 +1,39 @@
+ // CEngineSurfaceCompositionManager::FrameEnd -- retain shared surface caches, release unused caches and end banks.
+ // Retail00B2B820,233 bytes. Native method this is CEngineComponent subobject +0x7c into complete manager.
+-// Shared donor header is a flattened record; this local nonpolymorphic view adds no virtual methods.
++// A member of the shared retail class since 2026-12-23 (slot 2 of vftable 0x012A1200; Ego_r.pdb and FableWin.pdb); was a local class CSurfaceCompositionFrameEnd.
+ // Native list head full88, banks398/6a4, CurrentFrame9d0, TextureManager9d4, CacheSize10d8.
+ // Donor list88 but16-byte vectors/larger banks shift later members (banks41c/7a4, frameb50).
+ // Calls frame Sizeof009FCBF0, texture FrameEnd00A698B0, resource bank009FC430,
+ // graphic banks009FD660, operator delete00BFE9BC and free00BFEA14. CCPPointerInfo callback is void __fastcall(void*) at4, Data8.
+ #include "fable_compiler.h"
+-#ifdef _MSC_VER
++#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTEXTUREMANAGER_FRAMEEND
+ #include "engine/CEngineSurfaceCompositionManager.h"
+-#include "engine/CGraphicFrame.h"
+-#else
+-#define __forceinline inline
+-#define __fastcall
+-class CGraphicFrameData;
+-class CGraphicFrame { public: CGraphicFrameData* FrameData; };
+-#endif
+-extern "C" void free(void*); // 0x00BFEA14
+-void operator delete(void*) throw(); // 0x00BFE9BC
+-class CGraphicFrameData { public: public:
+-    unsigned long Sizeof() const;   // 0x009FCBF0
+-}; // 0x009FCBF0
+-struct CGraphicFrameMethods : CGraphicFrame {
+- unsigned long Sizeof() {return FrameData ? FrameData->Sizeof()+sizeof(CGraphicFrame) : sizeof(CGraphicFrame);}
+-};
+-class CCompositeSurfaceCache { public: unsigned char ResourceAndMorphs[0x4c]; CGraphicFrameMethods GraphicFrame; };
+-class CCPPointerInfo { public: unsigned long RefCount; void (__fastcall *DeleteFunc)(void*); void* Data; };
+-struct CCachePointer {
+- CCompositeSurfaceCache* Data; CCPPointerInfo* Info;
+- FABLE_FORCEINLINE unsigned long GetRefCount() const { return Info ? Info->RefCount : 0; }
+- FABLE_FORCEINLINE ~CCachePointer() {
+-  if(Info) {--Info->RefCount; if(Info->RefCount==0) { Info->DeleteFunc(Info->Data); delete Info; }}
+-  Data=0;Info=0;
+- }
+-};
+-struct CacheNode {CacheNode* Next;CacheNode* Prev;CCachePointer Value;};
+-class CResourceBank { public:unsigned char State[0x7c];void FrameEnd();}; // 0x009FC430
+-class CGraphicDataBank { public:unsigned char State[0x30c];void FrameEnd();}; // 0x009FD660
+-class CTextureManager { public:unsigned char State[0x5d4];void FrameEnd();}; // 0x00A698B0
+-class CEngineComponentParams;
+-struct CSurfaceCompositionFrameEnd {
+- unsigned char ComponentData[0xc];
+- CacheNode* CachedSurfaces;
+- unsigned char IntermediateBankAndRecords[0x30c];
+- CGraphicDataBank CompletedBankFile;
+- CGraphicDataBank CustomTextureBankFile;
+- unsigned char GeneratedMorphsAndNames[0x20];
+- unsigned long CurrentFrame;
+- CTextureManager TextureManager;
+- unsigned char PixelFormatsHandlesAndOptions[0x130];
+- unsigned long CacheSizeBytes;
+- CResourceBank* GetResourceBank() {return reinterpret_cast<CResourceBank*>(reinterpret_cast<unsigned char*>(this)-0x7c);}
+- void FrameEnd(const CEngineComponentParams&);
+-};
+-void CSurfaceCompositionFrameEnd::FrameEnd(const CEngineComponentParams&)
++#include "engine/CCompositeSurfaceCache.h"
++void CEngineSurfaceCompositionManager::FrameEnd(const CEngineComponentParams&)
+ {
+- CacheSizeBytes=0;
+- CacheNode* node=CachedSurfaces->Next;
+- while(node!=CachedSurfaces) {
+-  CacheNode* next=node->Next;
+-  if(node->Value.GetRefCount()>1) CacheSizeBytes+=node->Value.Data->GraphicFrame.Sizeof();
+-  else {
+-   CacheNode* previous=node->Prev;previous->Next=next;next->Prev=previous;
+-   node->Value.~CCachePointer();free(node);
+-  }
+-  node=next;
+- }
+- TextureManager.FrameEnd();GetResourceBank()->FrameEnd();CompletedBankFile.FrameEnd();CustomTextureBankFile.FrameEnd();++CurrentFrame;
++    CacheSizeBytes = 0;
++    std::list<CCountedPointer<CCompositeSurfaceCache> >::iterator itr = CachedSurfaces.begin();
++    while (itr != CachedSurfaces.end()) {
++        std::list<CCountedPointer<CCompositeSurfaceCache> >::iterator next = itr;
++        ++next;
++        if ((*itr).GetReferenceCount() > 1)
++            CacheSizeBytes += (*itr)->GraphicFrame.Sizeof();
++        else
++            CachedSurfaces.erase(itr);
++        itr = next;
++    }
++    TextureManager.FrameEnd();
++    CResourceBank::FrameEnd();
++    CompletedBankFile.FrameEnd();
++    CustomTextureBankFile.FrameEnd();
++    ++CurrentFrame;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
+index 7856042166..8d64d112b8 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
+@@ -39,6 +39,11 @@ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ void operator delete(void* p);                          // 0x00BFE9BC
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ namespace std {
+ // STLport 4.6 stl/_alloc.h, stl/_pair.h, stl/_function_base.h, stl/_list.h, stl/_tree.h (the members this row needs; the
+ // malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+@@ -194,10 +199,17 @@ struct CVertexShaderData {
+ };
+ class CShaderBase { public:                        // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
+     CVertexShaderData* Data;                       // +0x04
+ };
+ // Resource bank models as the landed ~CResourceBank 0x009FC690 (CResourceList / CFailedAllocationHandler local models).
+@@ -231,7 +243,20 @@ public:
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes (as landed 0x00B47B50)
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -325,6 +350,11 @@ class CEngineSurfaceCompositionManager : public CResourceBank, public CEngineCom
+ public:
+     CEngineSurfaceCompositionManager();
+     virtual ~CEngineSurfaceCompositionManager();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void OnReleaseDefaultPoolResources();
++
+     std::list<CCountedPointer<CCompositeSurfaceCache> >          CachedSurfaces;           // +0x88
+     CGraphicDataBank                                             IntermediateBankFile;     // +0x8c
+     CGraphicDataBank                                             CompletedBankFile;        // +0x398

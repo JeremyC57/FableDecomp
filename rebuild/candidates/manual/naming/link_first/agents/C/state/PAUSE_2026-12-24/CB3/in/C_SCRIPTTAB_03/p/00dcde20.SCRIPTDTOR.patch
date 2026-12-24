@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCCrateTeamMember_Alloc_00dcde20.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCCrateTeamMember_Alloc_00dcde20.cpp
+@@ -53,7 +53,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CCrateTeamMember();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_OrchardFarmRaidScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

@@ -1,0 +1,20 @@
+== neqold
+00df0b70 [('??1CScriptGameResourceObjectMovieBase@@UAE@XZ', '006e7b80', ['NEQ', '006e7b80', 'b,c', 'pickany', '25', '66', 'n']), ('??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z', '007e7520', ['NEQ', '007e7520', 'c', 'pickany', '30', '87', 'n']), ('??_GCScriptGameResourceObjectMovieBase@@
+C_OWNNAMES_1 3 unchanged differing copies
+== usedcol
+C_OWNNAMES_1 3 copies 2 used
+== ovl
+OVERLAP_OK C_OWNNAMES_1 23 files, 2843 overlaps elsewhere
+== fresh
+C_OWNNAMES_1 fresh check done at 803927ed01
+== local
+LOCAL_MODELS C_OWNNAMES_1 18 row sources, 0 new models, OK
+== thinof
+C_OWNNAMES_1 extra: -
+== helpers
+{'MakeManager': [('00b4b6c0', False)]}
+== pdbsig
+names with another PDB signature: 0
+== sha
+e7e62d58eba8244caba853bcdde2fb3fa3e46765  -
+DONE

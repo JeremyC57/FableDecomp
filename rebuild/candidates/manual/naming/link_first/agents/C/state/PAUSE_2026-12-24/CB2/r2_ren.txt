@@ -1,0 +1,9 @@
+009ccdf0=?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
+00abf840=?InitialiseFromFileData@C3DMeshMaterial@@QAEXABVC3DMeshFileEngineMaterialChunk@@PBVCGraphicDataBank@@@Z
+00abf100=?LoadBinary@C3DMeshMaterial@@QAEXAAVCMemoryDataInputStream@@PBVCGraphicDataBank@@@Z
+00bf90a0=??0CEngineTexturePalette@@QAE@PBVCGraphicDataBank@@_NK@Z
+00bdd2f0=??0CEngineLandscapeMap@@QAE@PBVCEngineMap@@J@Z
+00bfbc80=??$AllocArrayOfObjects@VCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@@CEngineLandscapeMemoryManager@@QAEPAVCObject@CLocalDetailPrimitiveMeshZSpriteBatch@@JPAVCMovableResource@@@Z
+00bd9af0=?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
+00a24430=??0C3DMeshLODInfo@@AAE@PBVC3DMeshInfo@@K@Z
+009c8250=??0CTextEntry@NGameText@@QAE@AAV?$CCountedPointer@VCBankFileAsyncData@@@@PBVCDataBankTextEntry@1@@Z

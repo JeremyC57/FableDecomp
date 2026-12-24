@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCWiseVillager_Alloc_00eb79f0.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCWiseVillager_Alloc_00eb79f0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CWiseVillager();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_MayorsInvitationScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

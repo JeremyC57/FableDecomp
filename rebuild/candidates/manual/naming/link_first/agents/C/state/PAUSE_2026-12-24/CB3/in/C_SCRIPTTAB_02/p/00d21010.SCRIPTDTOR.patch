@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGSheriff_OnPersist_00d21010.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGSheriff_OnPersist_00d21010.cpp
+@@ -40,7 +40,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CKG_Sheriff();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

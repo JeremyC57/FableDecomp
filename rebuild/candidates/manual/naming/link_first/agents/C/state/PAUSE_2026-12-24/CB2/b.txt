@@ -1,0 +1,90 @@
+== 00ad4540 ?_M_insert@?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@0@Z
+4540 push ebx 
+4541 mov ebx, dword ptr [esp + 0x14] 
+4545 push ebp 
+4546 mov ebp, dword ptr [esp + 0x14] 
+454a push esi 
+454b push edi 
+454c mov edi, ecx 
+454e cmp ebp, dword ptr [edi] 
+4550 je 0xad45a6 
+4552 mov eax, dword ptr [esp + 0x24] 
+4556 test eax, eax 
+4558 jne 0xad456e 
+455a mov eax, dword ptr [esp + 0x18] 
+455e test eax, eax 
+4560 jne 0xad45a6 
+4562 fld dword ptr [ebx] 
+4564 fcomp dword ptr [ebp + 0x10] 
+4567 fnstsw ax 
+4569 test ah, 5 
+456c jnp 0xad45a6 
+456e push 0x1c 
+4570 call 0xbfea0e 
+4575 lea ecx, [eax + 0x10] 
+4578 add esp, 4 
+457b test ecx, ecx 
+457d je 0xad4595 
+457f mov edx, dword ptr [ebx] 
+4581 mov dword ptr [ecx], edx 
+4583 mov edx, dword ptr [ebx + 4] 
+4586 mov dword ptr [ecx + 4], edx 
+4589 mov ebx, dword ptr [ebx + 8] 
+458c test ebx, ebx 
+458e mov dword ptr [ecx + 8], ebx 
+4591 je 0xad4595 
+4593 inc dword ptr [ebx] 
+4595 mov dword ptr [ebp + 0xc], eax 
+4598 mov ecx, dword ptr [edi] 
+459a cmp ebp, dword ptr [ecx + 0xc] 
+459d mov esi, eax 
+459f jne 0xad45ea 
+45a1 mov dword ptr [ecx + 0xc], eax 
+45a4 jmp 0xad45ea 
+45a6 push 0x1c 
+45a8 call 0xbfea0e 
+45ad lea ecx, [eax + 0x10] 
+45b0 add esp, 4 
+45b3 test ecx, ecx 
+45b5 je 0xad45cd 
+45b7 mov edx, dword ptr [ebx] 
+45b9 mov dword ptr [ecx], edx 
+45bb mov edx, dword ptr [ebx + 4] 
+45be mov dword ptr [ecx + 4], edx 
+45c1 mov ebx, dword ptr [ebx + 8] 
+45c4 test ebx, ebx 
+45c6 mov dword ptr [ecx + 8], ebx 
+45c9 je 0xad45cd 
+45cb inc dword ptr [ebx] 
+45cd mov dword ptr [ebp + 8], eax 
+45d0 mov ecx, dword ptr [edi] 
+45d2 cmp ebp, ecx 
+45d4 mov esi, eax 
+45d6 jne 0xad45e2 
+45d8 mov dword ptr [ecx + 4], eax 
+45db mov ecx, dword ptr [edi] 
+45dd mov dword ptr [ecx + 0xc], eax 
+45e0 jmp 0xad45ea 
+45e2 cmp ebp, dword ptr [ecx + 8] 
+45e5 jne 0xad45ea 
+45e7 mov dword ptr [ecx + 8], eax 
+45ea xor eax, eax 
+45ec mov dword ptr [esi + 4], ebp 
+45ef mov dword ptr [esi + 8], eax 
+45f2 mov dword ptr [esi + 0xc], eax 
+45f5 mov edx, dword ptr [edi] 
+45f7 add edx, 4 
+45fa push edx 
+45fb push esi 
+45fc call 0x42971d ?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+4601 mov eax, dword ptr [edi + 4] 
+4604 add esp, 8 
+4607 inc eax 
+4608 mov dword ptr [edi + 4], eax 
+460b mov eax, dword ptr [esp + 0x14] 
+460f pop edi 
+4610 mov dword ptr [eax], esi 
+4612 pop esi 
+4613 pop ebp 
+4614 pop ebx 
+4615 ret 0x14 

@@ -1,0 +1,11 @@
+00bbf180=??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+00bc2240=??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z
+00bc3be0=??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z
+00bc53e0=??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z
+00bc5f30=??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z
+00bc7ab0=??_GCEngineInternalPrimitiveText@@UAEPAXI@Z
+00bc7ae0=??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z
+00bcc320=??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+00bcde20=??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z
+00be1b30=??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z
+00bc7a00=??1CEngineInternalPrimitiveText@@UAE@XZ

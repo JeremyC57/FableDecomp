@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCChasingScreamer_Alloc_00e1ae50.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCChasingScreamer_Alloc_00e1ae50.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CChasingScreamer();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_WizardBattleScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

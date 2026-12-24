@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
++++ b/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
+@@ -4,7 +4,7 @@
+ // Grade: RELOCATION_MATCH 3952v3952 (VC7.1 RTM, /Gr /GS as the same object's landed GFConfigDetection 0x004017B0; Codex pass-12
+ //        body ported onto the current shared headers + overlay opt-ins, see hdr/README.md). What closed it: inline
+ //        CCharString::GetCRC and CDiskFileWin32::IsOpen, and the one-level CIVCountedPointer destructor for the two CTextEntry
+-//        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile and ~list<CStringParserCommentBoundaries> declaration-only,
++//        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile too, 0x00401620; ~list<CStringParserCommentBoundaries> declaration-only,
+ //        CCountedPointer ReleaseData Data-first).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00402510, 3952 bytes. Name: Ego_r.pdb ?GFMain@@YIJPAUHINSTANCE__@@PADH@Z.
+ // The four helpers of this file (GFInitialise / GFUninitialise / GFHandleSystemInitError / GFGetBuildNumber2) are landed rows of
+@@ -20,7 +20,6 @@
+ #define FABLE_RETAIL_CAFILE_SETCALLBACKS
+ #define FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC
+ #define FABLE_RETAIL_CAFILE_CURRENTPATH
+-#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_CTHREADEDFILE
+ #define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
+ #define FABLE_RETAIL_CTHREADEDFILEMANAGER_SETCALLBACKS

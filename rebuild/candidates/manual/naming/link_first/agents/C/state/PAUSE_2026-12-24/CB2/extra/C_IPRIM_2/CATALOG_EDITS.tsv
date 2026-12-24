@@ -1,0 +1,3 @@
+address	field	old	new
+00bebe90	Module	CKeyedBuffer_00bebe90	CEngineInternalPrimitiveMorphInfo
+00bc5ff0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT119

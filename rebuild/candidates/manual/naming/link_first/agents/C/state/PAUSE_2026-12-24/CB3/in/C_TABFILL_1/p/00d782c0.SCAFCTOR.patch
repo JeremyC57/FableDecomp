@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_HangingTreeGoodScript {
+ public:
+-    CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_HangingTreeGoodScript();                // 0x00D782E0 (??1CQ_HangingTreeGoodScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4f/CWorldMap_SaveWorldToBinaryFile_004fbde0.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_SaveWorldToBinaryFile_004fbde0.cpp
+@@ -16,7 +16,6 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_CDISKFILEWIN32
+ #define FABLE_RETAIL_TGA_DISK_POSITION_PASS29     // the header's out-of-line GetPosition (vftable slot 7 = 0x0099ABD0, as retail)
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM

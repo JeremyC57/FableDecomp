@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_CQ_TraderEscortScript_00e00690.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_CQ_TraderEscortScript_00e00690.cpp
+@@ -49,7 +49,6 @@
+     CCharString m_text;                              // +0x78
+     virtual void v00();
+     CQ_TraderEscortScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_TraderEscortScript();    // ??1CQ_TraderEscortScript@NScript@@UAE@XZ
+ };
+ }
+ using NScript::CQ_TraderEscortScript;

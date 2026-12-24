@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncSampleData_ReadFromFile_00a495f0.cpp b/rebuild/src/compiled/00/a4/CLipSyncSampleData_ReadFromFile_00a495f0.cpp
+index 4caecf1529..dd6246bc10 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncSampleData_ReadFromFile_00a495f0.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncSampleData_ReadFromFile_00a495f0.cpp
+@@ -14,6 +14,7 @@
+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY   // vector<CLipSyncFrameData>::_M_fill_insert is the landed row 0x00A4B020
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #include "fable_string.h"
+ #include "engine/CDataInputStream.h"

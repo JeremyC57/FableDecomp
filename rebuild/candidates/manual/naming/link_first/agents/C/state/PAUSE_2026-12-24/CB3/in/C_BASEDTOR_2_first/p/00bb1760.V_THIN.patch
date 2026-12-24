@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/bb/CEngineSubPrimitive2DSprite_scalardeletingdestructor_00bb1760.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineSubPrimitive2DSprite_scalardeletingdestructor_00bb1760.cpp
+@@ -1,23 +1,7 @@
+-#pragma optimize("s",on)
+-// CEngineSubPrimitive2DSprite::`scalar deleting destructor' @ 0x00bb1760
+-// Standard MSVC vector deleting destructor.
+-
+-extern "C" void __fastcall SubPrim_dtor(void* sprite);   // 0x99a300 scalar dtor (this in ecx)
+-extern "C" void __fastcall SubPrim_opdelete(void* sprite); // 0xbeb550 operator delete path
+-
+-struct CEngineSubPrimitiveGameMesh
+-{
+-    // vector deleting destructor
+-    void* scalar_deleting_destructor(unsigned int flags)
+-    {
+-        SubPrim_dtor(this);
+-        if (flags & 1)
+-            SubPrim_opdelete(this);
+-        return this;
+-    }
+-};
+-
+-void* run_vdd(CEngineSubPrimitiveGameMesh* p, unsigned int flags)
+-{
+-    return p->scalar_deleting_destructor(flags);
+-}
+\ No newline at end of file
++// CEngineSubPrimitive2DSprite::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BB1760.
++// Identity: slot 0 of the class table 0x012A5438 in Fable.exe, whose type descriptor names CEngineSubPrimitive2DSprite; the name is in FableWin.pdb. It calls 0x0099A300 and 0x00BEB550.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
++//   0x00BACE50 emits it.
++#include "../src/compiled/00/ba/CEngineSubPrimitive2DSprite_CEngineSubPrimitive2DSprite_00bace50.cpp"

@@ -1,0 +1,4 @@
+owner	old	new	target
+00d2c810	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450
+00dd6440	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450
+00ece460	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4

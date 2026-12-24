@@ -1,0 +1,7 @@
+00d1fc30 booked EQ 00d1fd00 ??_GCDisplacedTrader@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z slot0 00d1fd00
+00d21b10 booked EQ 00d1fd00 ??_GCDisplacedTrader@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z slot0 00d1fd00
+00d6b180 booked EQ 00d6b560 ??_GCHTE_Audience@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z slot0 00d6b560
+00d6b220 booked EQ 00d6b560 ??_GCHTE_Audience@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z slot0 00d6b560
+00d724d0 booked EQ 00d729b0 ??_GCHTG_Boss@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z slot0 00d729b0
+00d72570 booked EQ 00d729b0 ??_GCHTG_Boss@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z slot0 00d729b0
+C_SCRIPTTAB_02 200 rows, 6 findings, 0 with a slot-0 home

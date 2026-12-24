@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_OnPersist_00d80e10.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_OnPersist_00d80e10.cpp
+@@ -55,6 +55,7 @@
+ namespace NScript {
+ class CQ_HeroSoulsBriarScript : public CQuestScriptObject {
+ public:   // vtable 0x012D41BC
++    virtual ~CQ_HeroSoulsBriarScript();
+     bool             PlayedBriarCS;                // +0x48
+     CScriptGameResourceObjectScriptedThingBase seh_BriarRose;   // +0x4c
+     CRetailMap<0x18> csargs;                       // +0x5c

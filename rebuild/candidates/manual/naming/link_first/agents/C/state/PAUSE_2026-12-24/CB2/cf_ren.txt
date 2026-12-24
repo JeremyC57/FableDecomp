@@ -1,0 +1,8 @@
+00a9a2e0=??_GC3DAnimFileRootChunk@@UAEPAXI@Z
+00a9ce20=??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+00aa7590=??0CChunkedFileChunk@@IAE@PBD@Z
+00aa76d0=??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+00aa7850=?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+00aa83b0=??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
+00aa8490=??1CChunkedFileSuperChunk@@UAE@XZ
+00aa59c0=?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ

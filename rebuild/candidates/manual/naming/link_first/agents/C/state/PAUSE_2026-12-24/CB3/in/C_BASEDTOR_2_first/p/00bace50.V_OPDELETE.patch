@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ba/CEngineSubPrimitive2DSprite_CEngineSubPrimitive2DSprite_00bace50.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineSubPrimitive2DSprite_CEngineSubPrimitive2DSprite_00bace50.cpp
+@@ -16,6 +16,7 @@
+ class CEnginePrimitiveManager;
+ class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
+ public:
++    static void __fastcall operator delete(void* object);   // 0x00BEB550
+     CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+     unsigned long RenderFlags;                           // +0x04
+     unsigned char Alpha;                                 // +0x08

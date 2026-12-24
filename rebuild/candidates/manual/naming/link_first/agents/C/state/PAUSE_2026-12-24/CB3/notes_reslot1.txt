@@ -1,0 +1,3 @@
+- **0x00891D50 is not in this kit.** The edit is right, but its behaviour test no longer links: the test's own program makes the class table of `CScriptThing`, and the table now names 78 slot functions that the test does not define. It needs a change of the test (`LEFT.tsv`).
+- 0x00EA76E0 and 0x00EF5200 did not pass the builder in this form and come in C_RESLOT_2 with another text (`LEFT.tsv`).
+- 89 rows wait for the owner's decision (RS1 `ON_HOLD.tsv`), 64 for the four slot names of C_SLOTNAMES_1, and four for other names.

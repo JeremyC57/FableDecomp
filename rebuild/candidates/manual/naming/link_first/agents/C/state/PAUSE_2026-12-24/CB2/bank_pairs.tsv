@@ -1,0 +1,10 @@
+009cc9f0	?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	0099a6a0
+#data 00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	0129f38c
+#data 00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380
+00af1600	?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z	??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z	00af1d90
+00af1600	??1CBankSecondaryBase@@UAE@XZ	??1CResourceBank@@UAE@XZ	009fc690
+00af1600	??1CBankFile@N_009d6490@@UAE@XZ	??1CBankFileAsync@@UAE@XZ	009d6490
+00af1670	??0CBankFile@N_009d5f80@@QAE@XZ	??0CBankFileAsync@@QAE@XZ	009d5f80
+#data 00af1670	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	0129f38c
+00af16e0	?Resize@CParticleEmitterInfoArray@@QAEXKABVCParticleEmitterInfo@NParticleEngine@@@Z	?resize@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXIABVCParticleEmitterInfo@NParticleEngine@@@Z	00af2170
+00af21e0	?CParticleDataBank_dtor@@YIXPAUCParticleDataBank@@@Z	??1CParticleDataBank@NParticleEngine@@UAE@XZ	00af1600

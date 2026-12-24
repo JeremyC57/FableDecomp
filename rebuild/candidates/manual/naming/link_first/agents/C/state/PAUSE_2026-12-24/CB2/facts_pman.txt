@@ -1,0 +1,76 @@
+## names
+009e27e0 ??0CVertexBufferBase@@IAE@XZ | fablewin
+00b4a4a0 ??_GCEngineLightingManager@@UAEPAXI@Z | egor fablewin
+00b4a480 ??_ECEngineLightingManager@@WM@AEPAXI@Z | egod
+00bb18b0 ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z | fablewin
+00bbf1a0 ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z | egor fablewin
+00bbf1c0 ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ | egor fablewin
+00bc5400 ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z | egor fablewin
+00beda90 ??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z | egod
+00baa4d0 ?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z | egor fablewin
+00bbddc0 ?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z | egor fablewin
+## tables
+009e27e0 before 1 now 1 0129ba08 BAD
+00b47b50 before 0 now 0 012a223c 012a2274 
+00b482a0 before 2 now 0 012a223c 012a2274 
+00b4a480 before 0 now 0 012a223c 012a2274 
+00b4a4a0 before 0 now 0 012a223c 012a2274 
+00b999f0 before 0 now 0 0129a030 0129a054 0129b3d0 012a3e9c 
+00ba1ac0 before 0 now 1 012a5160 BAD
+00babe60 before 0 now 1 0129a030 0129a054 0129b3d0 0129b860 0129ba20 0129ef2c 012a5314 BAD
+00bacdb0 before 0 now 0 012a53e8 
+00bacf70 before 1 now 1 012a55b4 BAD
+00bad040 before 2 now 0 0129a030 0129a054 0129b3d0 012a5664 
+00bb18b0 before 0 now 1 012a55b4 BAD
+00bb6e00 before 4 now 0 0129a030 0129a054 0129b3d0 0129ba08 0129ba20 012a5998 
+00bbbf40 before 2 now 1 012a5bb8 BAD
+00bbeaf0 before 2 now 1 0129a030 0129a054 0129b3d0 012a5d94 BAD
+00bbf1a0 before 0 now 1 0129a030 0129a054 0129b3d0 012a5d94 BAD
+00bbf1c0 before 3 now 1 0129a030 0129a054 0129b3d0 012a5d94 BAD
+00bc4d90 before 4 now 0 0129a030 0129a054 0129b3d0 0129ba08 0129ba20 012a6590 
+00bc5400 before 0 now 0 0129a030 0129a054 0129b3d0 0129ba08 0129ba20 012a6590 
+00bc6b50 before 2 now 0 0129a030 0129a054 0129b3d0 012a68b0 
+00bce160 before 2 now 1 0129a030 0129b3d0 012a6c18 BAD
+00bd1ef0 before 0 now 0 012a7914 
+00bd1f30 before 0 now 0 012a7964 
+00bebc30 before 1 now 0 012a815c 
+00beda90 before 0 now 0 012a815c 
+wrong before 26 now 10 objects with tables 25
+## selection
+SELECTION_CHANGE 00b4a4a0 NODUPLICATES -> ANY (own rule) ??_GCEngineLightingManager@@UAEPAXI@Z
+SELECTION_CHANGE 00bb18b0 NODUPLICATES -> ANY (own rule) ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
+SELECTION_CHANGE 00bbf1a0 NODUPLICATES -> ANY (own rule) ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bbf1c0 NODUPLICATES -> ANY NEEDS STATEMENT ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+SELECTION_CHANGE 00bc5400 NODUPLICATES -> ANY (own rule) ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00beda90 NODUPLICATES -> ANY (own rule) ??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z
+unchanged 21 of 27
+
+## copies
+009e27e0 + [] - ['??0CVertexBufferBase@@QAE@XZ']
+00b482a0 + [] - ['??1CEngineLightingManager@@UAE@XZ']
+00b4a480 + ['??0__true_type@std@@QAE@XZ', '??0__false_type@std@@QAE@XZ', '??0forward_iterator_tag@std@@QAE@XZ', '??0bidirectional_iterator_tag@std@@QAE@XZ', '??0C3DVector@@QAE@XZ', '??0C3DVector@@QAE@MMM@Z', '??0C4DVector@@QAE@XZ', '??0CRGBFloatColour@@QAE@XZ', '?Initialise@CRGBFloatColour@@QAEXMMMM@Z', '??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ', '??0CShaderLightAttenuation@@QAE@XZ', '??0CEngineLocalLightElement@@QAE@XZ', '??_H@YGXPAXIHP6EPAX0@Z@Z', '??0CEngineLightingManagerSpotlightParams@@QAE@XZ'] - ['?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ', '??0CFirstBase@@QAE@XZ', '??0CSecondBase@@QAE@XZ', '??0CMulti_00b4a4a0@@QAE@XZ', '?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ', '?MakeOne@?A0xa38616ab@@YAPAXXZ']
+00b4a4a0 + ['??0__true_type@std@@QAE@XZ', '??0__false_type@std@@QAE@XZ', '??0forward_iterator_tag@std@@QAE@XZ', '??0bidirectional_iterator_tag@std@@QAE@XZ', '??0C3DVector@@QAE@XZ', '??0C3DVector@@QAE@MMM@Z', '??0C4DVector@@QAE@XZ', '??0CRGBFloatColour@@QAE@XZ', '?Initialise@CRGBFloatColour@@QAEXMMMM@Z', '??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ', '??0CShaderLightAttenuation@@QAE@XZ', '??0CEngineLocalLightElement@@QAE@XZ', '??_H@YGXPAXIHP6EPAX0@Z@Z', '??0CEngineLightingManagerSpotlightParams@@QAE@XZ'] - ['?CEngineLightingManager_scalar_deleting_destructor@@YIPAXPAVCEngineLightingManager@@HI@Z']
+00baa4d0 + [] - ['?CEnginePrimitiveManagerRepeatedZSprites_RenderSubPrimitive@@YGXHH@Z']
+00bacf70 + ['??1CEnginePrimitiveRenderUtil@@UAE@XZ', '??1CEnginePrimitiveManager@@UAE@XZ', '??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z'] - []
+00bb18b0 + ['??1CEnginePrimitiveRenderUtil@@UAE@XZ', '??1CEnginePrimitiveManager@@UAE@XZ', '??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z'] - ['?CEnginePrimitiveManagerSprites_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManage']
+00bb6e00 + ['??0CVertexBufferBase@@IAE@XZ'] - ['??0CVertexBufferBase@@QAE@XZ']
+00bbddc0 + [] - ['?CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSubPrimitive@@YGXHH@Z']
+00bbeaf0 + ['??1CEnginePrimitiveRenderUtil@@UAE@XZ', '??1CEnginePrimitiveManager@@UAE@XZ', '??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ'] - []
+00bbf1a0 + ['??0__false_type@std@@QAE@XZ', '??1CShaderBase@@UAE@XZ', '??_GCShaderBase@@UAEPAXI@Z', '?AddReference@CVertexShaderData@@AAEXXZ', '?CountReferences@CVertexShaderData@@ABEKXZ', '?Release@CVertexShaderData@@AAEXXZ', '??4CVertexShader@@QAEABV0@ABV0@@Z', '??1CVertexShader@@UAE@XZ', '??_GCVertexShader@@UAEPAXI@Z', '?AddReference@CPixelShaderData@@AAEXXZ', '?CountReferences@CPixelShaderData@@ABEKXZ', '?Release@CPixelShaderData@@AAEXXZ', '??4CPixelShader@@QAEXABV0@@Z', '??1CPixelShader@@UAE@XZ'] - ['?CEnginePrimitiveManagerParticleSpriteTrailGroup_scalar_deleting_destructor@@YIPAXPAVCEngi']
+00bbf1c0 + ['??0__false_type@std@@QAE@XZ', '??1CShaderBase@@UAE@XZ', '??_GCShaderBase@@UAEPAXI@Z', '?AddReference@CVertexShaderData@@AAEXXZ', '?CountReferences@CVertexShaderData@@ABEKXZ', '?Release@CVertexShaderData@@AAEXXZ', '??4CVertexShader@@QAEABV0@ABV0@@Z', '??1CVertexShader@@UAE@XZ', '??_GCVertexShader@@UAEPAXI@Z', '?AddReference@CPixelShaderData@@AAEXXZ', '?CountReferences@CPixelShaderData@@ABEKXZ', '?Release@CPixelShaderData@@AAEXXZ', '??4CPixelShader@@QAEXABV0@@Z', '??1CPixelShader@@UAE@XZ'] - ['??1CShaderBaseNativeView@@UAE@XZ', '??_GCShaderBaseNativeView@@UAEPAXI@Z', '??1CPixelShaderNativeView@@UAE@XZ', '??_GCPixelShaderNativeView@@UAEPAXI@Z', '??1CVertexShaderNativeView@@UAE@XZ', '??_GCVertexShaderNativeView@@UAEPAXI@Z', '??1CShaderArrayNativeView@@QAE@XZ', '??1CTrailManagerPointer@@QAE@XZ', '??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView@@UAE@XZ']
+00bc4d90 + ['??0CVertexBufferBase@@IAE@XZ'] - ['??0CVertexBufferBase@@QAE@XZ']
+00bc5400 + ['??0__false_type@std@@QAE@XZ', '??1CShaderBase@@UAE@XZ', '??_GCShaderBase@@UAEPAXI@Z', '?AddReference@CVertexShaderData@@AAEXXZ', '?CountReferences@CVertexShaderData@@ABEKXZ', '?Release@CVertexShaderData@@AAEXXZ', '??4CVertexShader@@QAEABV0@ABV0@@Z', '??1CVertexShader@@UAE@XZ', '??_GCVertexShader@@UAEPAXI@Z', '??0CVertexCompressionParams@@QAE@XZ', '??0CVertexBufferBase@@IAE@XZ', '??1CVertexBufferBase@@UAE@XZ', '??0CVertexBufferWin32@@QAE@XZ', '??1CVertexBufferWin32@@UAE@XZ'] - ['?CEnginePrimitiveManagerParticleLineGroup_scalar_deleting_destructor@@YIPAXPAVCEnginePrimi']
+00bce160 + ['??1CShaderBase@@UAE@XZ', '??_GCShaderBase@@UAEPAXI@Z', '?CountReferences@CVertexShaderData@@ABEKXZ', '?Release@CVertexShaderData@@AAEXXZ', '??1CVertexShader@@UAE@XZ', '??_GCVertexShader@@UAEPAXI@Z', '??1CEnginePrimitiveRenderUtil@@UAE@XZ', '?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select', '??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@st', '?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin', '??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWi', '??1CEnginePrimitiveManagerSprites@@UAE@XZ', '??1?$_Rb_tree_base@U?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocat', '??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@U?$_Select1st@'] - ['??1CShaderBase@@QAE@XZ', '??1CVertexShader@@QAE@XZ', '?clear@CVertexBufferMap@@QAEXXZ', '??1CVertexBufferMap@@QAE@XZ']
+00bebc30 + ['??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z'] - []
+00beda90 + ['??0CEnginePrimitiveManagerMeshBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z'] - ['?ScalarDeletingDestructor@CEnginePrimitiveManagerMeshBase@@QAEPAXI@Z']
+## Leaf / Flags
+00b4a4a0 Leaf new  -> ??_GCEngineLightingManager@@UAEPAXI@Z
+00b4a480 Leaf changed ?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ -> ??_ECEngineLightingManager@@WM@AEPAXI@Z
+00baa4d0 Leaf new  -> ?RenderSubPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEXAAVCEngineSubPr
+00bbf1c0 Leaf changed ??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView -> ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+00bbddc0 Leaf new  -> ?RenderSubPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEXAAVCEng
+00bbf1a0 Leaf new  -> ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
+00bb18b0 Leaf new  -> ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
+00bce160 Leaf changed ??1CEnginePrimitiveManagerFlareSprites -> ??1CEnginePrimitiveManagerFlareSprites@@UAE@XZ
+00bc5400 Leaf new  -> ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
+00beda90 Leaf new  -> ??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z

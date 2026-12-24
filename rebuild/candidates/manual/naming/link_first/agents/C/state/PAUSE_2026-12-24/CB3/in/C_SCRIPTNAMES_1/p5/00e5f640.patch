@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_CHenchmanRegionEntranceComment_00e5f640.cpp
+@@ -38,6 +38,7 @@
+ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+ public:
+     vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
++    ~vector();                                              // <CScriptThing> 0x008AC970
+ };
+ }
+ namespace NScript {

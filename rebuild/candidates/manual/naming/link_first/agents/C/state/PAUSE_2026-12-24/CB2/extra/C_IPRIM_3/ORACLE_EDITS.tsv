@@ -1,0 +1,2 @@
+address	field	old	new
+00baa380	name	CMeshBaseWithStrip_00baa380::`scalar deleting destructor'	CEngineInternalPrimitiveMorphedStaticMesh::`scalar deleting destructor'

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCguyscriptScriptChenchmen_Alloc_00efa0b0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCguyscriptScriptChenchmen_Alloc_00efa0b0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (Cjoss_test_scriptsData*)data;
+         }
+-        virtual ~Chenchmen();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(Cguy_scriptScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCBenTestScriptsScriptCBalvMarker_GetParentScript_00efeb20.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCBenTestScriptsScriptCBalvMarker_GetParentScript_00efeb20.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CBalvMarker();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CBenTestScriptsScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

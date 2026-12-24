@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_scalardeletingdestructor_00df10b0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_scalardeletingdestructor_00df10b0.cpp
+@@ -60,6 +60,7 @@
+ namespace NScript {
+ class CQ_SecretPassageScript : public CQuestScriptObject {
+ public:   // vtable 0x012DDC30
++    virtual ~CQ_SecretPassageScript();
+     bool MissionSucceeded;                         // +0x48
+     bool MissionFailed;                            // +0x49
+     bool MissionOver;                              // +0x4a

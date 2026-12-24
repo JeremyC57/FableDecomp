@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00edeba0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00edeba0.cpp
+@@ -86,6 +86,7 @@
+ namespace NScript {
+ class CV_TravellingHeroesScript : public CQuestScriptBase {
+ public:    // vtable 0x012F407C
++    virtual ~CV_TravellingHeroesScript();
+     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
+     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
+     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68

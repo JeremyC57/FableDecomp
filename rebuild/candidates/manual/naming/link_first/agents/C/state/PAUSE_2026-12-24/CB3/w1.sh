@@ -1,0 +1,1 @@
+while [ -d /proc/2816 ]; do sleep 3; done; bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/tools/chain_caf.sh > /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/caf.log 2>&1; tail -8 /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/bb2.log; tail -12 /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/caf.log

@@ -1,0 +1,2 @@
+address	from	to	rule
+00b80660	NODUPLICATES	ANY	default constructor, compiler-generated (compgen=1) in Ego_r and FableWin (home_change.py MAY list)

@@ -1,0 +1,545 @@
+diff --git a/rebuild/include/engine/CEngineClothRenderer.h b/rebuild/include/engine/CEngineClothRenderer.h
+index 6d28868cf9..c1df202d88 100644
+--- a/rebuild/include/engine/CEngineClothRenderer.h
++++ b/rebuild/include/engine/CEngineClothRenderer.h
+@@ -33,7 +33,9 @@ public:
+  bool GetEnable()const{return EnableCloth;}
+ #endif
+     CEngineClothRenderer();
++#ifndef FABLE_RETAIL_CENGINECLOTHRENDERER_IMPLICIT_DTOR   // opt-in (unit 0x00BB5040): both PDBs flag the destructor 0x00BB6730 compiler-generated
+     virtual ~CEngineClothRenderer();
++#endif
+     virtual void FrameStart();
+     CArray<CVertexShader> TriVertexShaders;
+     CArray<CVertexShader> TriVertexShadersDepthBufferShadow;
+diff --git a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
+index 0bd08e0125..9890d48833 100644
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
+@@ -18,125 +18,24 @@
+ //   CountReferences. Shape: the pixel shader resource is fetched into a local BEFORE the name string is built (retail holds it
+ //   in edi across the CCharString ctor); the vertex resource is read after its string. operator= releases through a local copy
+ //   of Data (`mov ecx,[edi+4] ; test ; dec [ecx+N] ; jne`), the temporaries' dtors through Release() (`mov edi,[eax+N] ; dec edi`).
+-// Globals: 0x01436E98 the engine resource manager (spelling NEngineInternal::GPResourceManager is descriptive, see NOTES); retail
+-//   VShaderResources +0x29C0 (CCountedPointer<CShaderResource>[27]; bank 1 = +0x29C8), ShaderResourcePixel +0x2A98 -- the Ego_r
+-//   offsets less 0xF34 (engine/CEngineResourceManager.h is 0x230 off for these members: header debt, so the class is modelled
+-//   locally). The EShaderBankNo enumerator for bank 1 has no recovered name (cast literal).
+-// Layout: Ego_r.pdb CEngineBillboardGenerator VertexShader +0x10, PixelShader +0x18; CEngineComponent GlobalPointerAddress +0x04,
+-//   RenderEnabled +0x08, KeepAlive +0x09; CVertexShaderData ReferenceCount +0x10, CPixelShaderData ReferenceCount +0x08. The
+-//   flattened engine headers carry the vptr as a data member, so the polymorphic classes are modelled locally.
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-#include "engine/CCountedPointer.h"
+-class CVertexShader;
+-class CPixelShader;
+-class CVertexShaderData {
+-    friend class CVertexShader;
+-    virtual ~CVertexShaderData();
+-    void*         VertexDeclaration;                    // +0x04
+-    void*         VertexShader;                         // +0x08
+-    const void*   FormatDecl;                           // +0x0c
+-    unsigned long ReferenceCount;                       // +0x10
+-    void AddReference() { ++ReferenceCount; }
+-    unsigned long CountReferences() const { return ReferenceCount; }
+-    void Release() { --ReferenceCount; if (CountReferences() == 0) delete this; }
+-};
+-class CPixelShaderData {
+-    friend class CPixelShader;
+-    virtual ~CPixelShaderData();
+-    void*         PixelShader;                          // +0x04
+-    unsigned long ReferenceCount;                       // +0x08
+-    unsigned long ConstCount;                           // +0x0c
+-    long*         ConstIndices;                         // +0x10
+-    void AddReference() { ++ReferenceCount; }
+-    unsigned long CountReferences() const { return ReferenceCount; }
+-    void Release() { --ReferenceCount; if (CountReferences() == 0) delete this; }
+-};
+-class CShaderBase { public:                             // vtable 0x0129A030
+-protected:
+-    virtual ~CShaderBase() { }
+-    virtual CCharString GetDebugName() const;
+-};
+-class CVertexShader : public CShaderBase { public:      // vtable 0x0129B3D0
+-    CVertexShaderData* Data;                            // +0x04
+-    CVertexShader();                                    // 0x00A62FB0
+-    const CVertexShader& operator=(const CVertexShader& other)
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-        }
+-        Data = other.Data;
+-        Data->AddReference();
+-        return *this;
+-    }
+-    virtual ~CVertexShader()
+-    {
+-        if (Data)
+-            Data->Release();
+-    }
+-};
+-class CPixelShader : public CShaderBase { public:       // vtable 0x0129A054
+-    CPixelShaderData* Data;                             // +0x04
+-    CPixelShader();                                     // 0x00A5EC00
+-    void operator=(const CPixelShader& other)
+-    {
+-        CPixelShaderData* data = Data;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-            Data = 0;
+-        }
+-        Data = other.Data;
+-        Data->AddReference();
+-    }
+-    virtual ~CPixelShader()
+-    {
+-        if (Data)
+-            Data->Release();
+-    }
+-};
+-class CShaderResource { public:
+-    CVertexShader GetVertexShader(const CCharString& name) const;   // 0x00A5D5F0
+-    CPixelShader GetPixelShader(const CCharString& name) const;     // 0x00A5D720
+-};
+-enum EShaderBankNo { };
+-class CEngineResourceManager { public:
+-    unsigned char                    _pad0000[0x29c0];
+-    CCountedPointer<CShaderResource> VShaderResources[27];   // +0x29c0 (retail)
+-    CCountedPointer<CShaderResource> ShaderResourcePixel;    // +0x2a98 (retail)
+-    const CShaderResource* GetVShaderResource(EShaderBankNo bank) const { return VShaderResources[bank].Get(); }
+-    const CShaderResource* GetPShaderResource() const { return ShaderResourcePixel.Get(); }
+-};
++// Globals: 0x01436E98 the engine resource manager; VShaderResources +0x29C0 (bank 1 = +0x29C8), ShaderResourcePixel +0x2A98. The EShaderBankNo
++//   enumerator for bank 1 has no recovered name (cast literal).
++// Classes: all from the shared headers. ~CEngineBillboardGenerator (0x00B8C7C0) and ~CEnginePrimitiveRenderUtil are compiler-made in both PDBs, so no
++//   destructor is declared. This object holds the class's tables 0x012A3BF4 / 0x012A3BFC and with them 0x00B8C7A0, 0x00B8C790 and 0x00B8C7C0.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
++#define FABLE_RETAIL_CENGINEBILLBOARDGENERATOR
++#define FABLE_RETAIL_CENGINEBILLBOARDGENERATOR_RENDERBILLBOARD
++#include "fable_string.h"
++#include "engine/CVertexShader.h"
++#include "engine/CPixelShader.h"
++#include "engine/CEngineResourceManager.h"
++#include "engine/CShaderResource.h"
++#include "engine/CEngineBillboardGenerator.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                            // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { public:   // vtable 0x012A3BD0
+-    CEnginePrimitiveRenderUtil() { }
+-    virtual ~CEnginePrimitiveRenderUtil();
+-};
+-class CEngineComponent { public:
+-    void**        GlobalPointerAddress;                 // +0x04
+-    bool          RenderEnabled;                        // +0x08
+-    unsigned char KeepAlive;                            // +0x09
+-    CEngineComponent();                                 // 0x00B59710
+-    virtual ~CEngineComponent();
+-};
+-class CEngineBillboardGenerator : public CEnginePrimitiveRenderUtil, public CEngineComponent { public:   // vtables 0x012A3BF4 / 0x012A3BFC
+-    CVertexShader VertexShader;                         // +0x10
+-    CPixelShader  PixelShader;                          // +0x18
+-    CEngineBillboardGenerator();
+-    virtual ~CEngineBillboardGenerator();
+-    virtual unsigned long PeekSceneFilterFlags() const;
+-};
+ CEngineBillboardGenerator::CEngineBillboardGenerator()
+ {
+     VertexShader = NEngineInternal::GPResourceManager->GetVShaderResource((EShaderBankNo)1)->GetVertexShader("VSHADER_STATIC_DIRLIGHT_FOG");
+diff --git a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp
+index 2f4e83eb1a..d8ba857129 100644
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp
+@@ -18,66 +18,10 @@
+ //   PDB's private ?Release@CPixelShaderData@@AAEXXZ = `if (--ReferenceCount == 0) delete this;` (private virtual ??1..EAE: `push 1 ;
+ //   call [vtbl]`); ??1CShaderBase@@MAE@XZ protected virtual (its vtable store). VC7.1's generated destructor converts `this` to the
+ //   CEngineComponent base with the null-checked adjustment (`test esi,esi ; je -> xor ecx,ecx`), which duplicates the tail.
+-//   The implicit ??1 is emitted, as in retail, by defining the PDB constructor ??0CEngineBillboardGenerator@@QAE@XZ in the TU
+-//   (vtable -> ??_G -> ??1); its empty body here is not retail's (not graded).
+-#include "engine/CBaseClassNonCopyable.h"
+-struct IDirect3DPixelShader9;
+-struct IDirect3DVertexShader9;
+-struct IDirect3DVertexDeclaration9;
+-struct _D3DVERTEXELEMENT9;
+-class CShaderBase {
+-protected:
+-    CShaderBase() { }
+-    virtual ~CShaderBase() { }                               // ??1CShaderBase@@MAE@XZ
+-};
+-class CPixelShaderData {
+-    friend class CPixelShader;
+-    IDirect3DPixelShader9* PixelShader;                      // +0x04
+-    unsigned long          ReferenceCount;                   // +0x08
+-    unsigned long          ConstCount;                       // +0x0c
+-    long*                  ConstIndices;                     // +0x10
+-    virtual ~CPixelShaderData();                             // ??1CPixelShaderData@@EAE@XZ
+-    void Release() { if (--ReferenceCount == 0) delete this; }   // ?Release@CPixelShaderData@@AAEXXZ
+-};
+-class CVertexShaderData {
+-    friend class CVertexShader;
+-    IDirect3DVertexDeclaration9* VertexDeclaration;          // +0x04
+-    IDirect3DVertexShader9*      VertexShader;               // +0x08
+-    _D3DVERTEXELEMENT9*          FormatDecl;                 // +0x0c
+-    unsigned long                ReferenceCount;             // +0x10
+-    virtual ~CVertexShaderData();                            // ??1CVertexShaderData@@EAE@XZ
+-    void Release() { if (--ReferenceCount == 0) delete this; }   // ?Release@CVertexShaderData@@AAEXXZ
+-};
+-class CPixelShader : public CShaderBase {
+-public:
+-    CPixelShader() : Data(0) { }
+-    virtual ~CPixelShader() { if (Data) Data->Release(); }   // ??1CPixelShader@@UAE@XZ
+-    CPixelShaderData* Data;                                  // +0x04
+-};
+-class CVertexShader : public CShaderBase {
+-public:
+-    CVertexShader() : Data(0) { }
+-    virtual ~CVertexShader() { if (Data) Data->Release(); }  // ??1CVertexShader@@UAE@XZ
+-    CVertexShaderData* Data;                                 // +0x04
+-};
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {   // RTTI; vtable never stored here (implicit dtor)
+-public:
+-    CEnginePrimitiveRenderUtil() { }
+-};
+-class CEngineComponent {
+-public:
+-    CEngineComponent();
+-    virtual ~CEngineComponent();                             // 0x00B59730 ??1CEngineComponent@@UAE@XZ
+-    void**        GlobalPointerAddress;                      // +0x04
+-    bool          RenderEnabled;                             // +0x08
+-    unsigned char KeepAlive;                                 // +0x09
+-};
+-class CEngineBillboardGenerator : public CEnginePrimitiveRenderUtil, public CEngineComponent {
+-public:
+-    CEngineBillboardGenerator();
+-    CVertexShader VertexShader;                              // +0x10
+-    CPixelShader  PixelShader;                               // +0x18
+-};
+-CEngineBillboardGenerator::CEngineBillboardGenerator()       // ??0CEngineBillboardGenerator@@QAE@XZ (emits the vtable, ??_G and the implicit ??1)
+-{
+-}
+\ No newline at end of file
++// Compiler-generated destructor (EXTRA_RULES 2026-12-19), four conditions: (1) Ego_r.pdb and FableWin.pdb both flag ~CEngineBillboardGenerator compgen=1; (2) the body
++//   stores only the tables of its members CPixelShader and CVertexShader and of CShaderBase; (3) the class declares no destructor and the compiler's own equals
++//   retail; (4) the PDB spelling, called by slot 0 of the class's table 0x012A3BF4 (0x00B8C7A0).
++// Option S thin row: the row of the constructor 0x00B8B630, ??0CEngineBillboardGenerator@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_scalardeletingdestructor_00b8c7a0.cpp b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_scalardeletingdestructor_00b8c7a0.cpp
+index 131cca8c5d..b36f7d7188 100644
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_scalardeletingdestructor_00b8c7a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_scalardeletingdestructor_00b8c7a0.cpp
+@@ -5,14 +5,7 @@
+ // Callees: CEngineBillboardGenerator::~CEngineBillboardGenerator 0x00B8C7C0 (??1CEngineBillboardGenerator@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the free __fastcall CEngineBillboardGenerator_scalar_deleting_destructor
+ //   calling CEngineBillboardGenerator_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineBillboardGenerator {
+-public:
+-    CEngineBillboardGenerator();   // ??0CEngineBillboardGenerator@@QAE@XZ
+-    virtual ~CEngineBillboardGenerator();               // 0x00B8C7C0 (??1CEngineBillboardGenerator@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineBillboardGenerator@@QAE@XZ) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineBillboardGenerator::CEngineBillboardGenerator() { }
++// Option S thin row: the row of the constructor 0x00B8B630, ??0CEngineBillboardGenerator@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp
+index 2edbe4be9d..c8b0aebaa8 100644
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp
+@@ -3,93 +3,11 @@
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B8C790, 3+5 bytes: `sub ecx,0x4 ; jmp 0x00B8C7A0`. Compiler-generated adjustor thunk.
+ // Identity (two sources): (1) slot 0 of the CEngineComponent (+4) vtable 0x012A3BFC (RTTI complete-object locator offset 0x4, class
+-//   .?AVCEngineBillboardGenerator@@; the catalog's "vfunc_0"); (2) its jump target 0x00B8C7A0 is slot 0 of the primary vtable 0x012A3C04, the class's
++//   .?AVCEngineBillboardGenerator@@; the catalog's "vfunc_0"); (2) its jump target 0x00B8C7A0 is slot 0 of the primary vtable 0x012A3BF4, the class's
+ //   ??_G. VC7.1 names the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the adjustor in the
+ //   thunk name (??_ECEngineBillboardGenerator@@W3AEPAXI@Z); objdump -t of this object shows the leaf.
+-// TU: the thunk is emitted with the vtable in any TU that defines the class's constructor or destructor (chunk 765 shape). This
+-//   source reuses the landed definer CEngineBillboardGenerator::~CEngineBillboardGenerator 0x00B8C7C0 (landed destructor, verbatim) as that TU;
+-//   only the thunk is graded here. Landed definer: rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp
+ // Callees: ??_GCEngineBillboardGenerator@@UAEPAXI@Z 0x00B8C7A0 (bound as its ??_E alias).
+-// ---- definer TU (verbatim from the landed row, minus its Leaf/Flags lines) ----
+-// CEngineBillboardGenerator::~CEngineBillboardGenerator() -- billboard generator destructor (compiler-generated): the PixelShader and VertexShader members' destructors (each drops its shader data reference, then the CShaderBase vtable), then the CEngineComponent base at +4 and the CEnginePrimitiveRenderUtil / CBaseClassNonCopyable base
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8C7C0, 102 bytes, thiscall, tail `jmp ??1CBaseClassNonCopyable@@MAE@XZ` (0x0099A300), two copies.
+-// Identity (proven): sole caller is the slot-0 scalar deleting destructor 0x00B8C7A0 (call at 0x00B8C7A3) of vtable 0x012A3BF4
+-//   (RTTI .?AVCEngineBillboardGenerator@@ : CEnginePrimitiveRenderUtil : CBaseClassNonCopyable : CBaseClass, + CEngineComponent at
+-//   mdisp 4); Ego_r.pdb ??1CEngineBillboardGenerator@@UAE@XZ / ??_GCEngineBillboardGenerator@@UAEPAXI@Z; the body walks Ego_r's
+-//   CEngineBillboardGenerator members VertexShader +0x10 / PixelShader +0x18 and stores the CPixelShader (0x0129A054), CVertexShader
+-//   (0x0129B3D0) and CShaderBase (0x0129A030) vtables. No store of its own vtable: the destructor is compiler-generated (as is
+-//   CEnginePrimitiveRenderUtil's, whose vtable is never stored either). The catalog label is right.
+-// Callees: the shader data's slot-0 deleting destructor (push 1), ~CEngineComponent 0x00B59730 (this+4), ~CBaseClassNonCopyable 0x0099A300.
+-// Layout: CEngineComponent re-declared over its real vtable (engine/CEngineComponent.h is the flattened donor layout with a
+-//   `void* __vftable` word; same members GlobalPointerAddress +0x04, RenderEnabled +0x08, KeepAlive +0x09).
+-// Layout: Ego_r (engine/CEngineBillboardGenerator.h and engine/CVertexShader.h are the flattened donor layouts with `void* __vftable`
+-//   words and byte-array members, so the classes are re-declared with their real bases): CEngineComponent (12 bytes:
+-//   GlobalPointerAddress, RenderEnabled, KeepAlive) at +4; CPixelShader / CVertexShader = CShaderBase vptr + Data; the shader
+-//   data reference counts are Ego_r's CPixelShaderData::ReferenceCount +0x08 and CVertexShaderData::ReferenceCount +0x10.
+-// Shape: PDB ??1CPixelShader@@UAE@XZ / ??1CVertexShader@@UAE@XZ (user dtors: own vtable store) = `if (Data) Data->Release();` with the
+-//   PDB's private ?Release@CPixelShaderData@@AAEXXZ = `if (--ReferenceCount == 0) delete this;` (private virtual ??1..EAE: `push 1 ;
+-//   call [vtbl]`); ??1CShaderBase@@MAE@XZ protected virtual (its vtable store). VC7.1's generated destructor converts `this` to the
+-//   CEngineComponent base with the null-checked adjustment (`test esi,esi ; je -> xor ecx,ecx`), which duplicates the tail.
+-//   The implicit ??1 is emitted, as in retail, by defining the PDB constructor ??0CEngineBillboardGenerator@@QAE@XZ in the TU
+-//   (vtable -> ??_G -> ??1); its empty body here is not retail's (not graded).
+-#include "engine/CBaseClassNonCopyable.h"
+-struct IDirect3DPixelShader9;
+-struct IDirect3DVertexShader9;
+-struct IDirect3DVertexDeclaration9;
+-struct _D3DVERTEXELEMENT9;
+-class CShaderBase {
+-protected:
+-    CShaderBase() { }
+-    virtual ~CShaderBase() { }                               // ??1CShaderBase@@MAE@XZ
+-};
+-class CPixelShaderData {
+-    friend class CPixelShader;
+-    IDirect3DPixelShader9* PixelShader;                      // +0x04
+-    unsigned long          ReferenceCount;                   // +0x08
+-    unsigned long          ConstCount;                       // +0x0c
+-    long*                  ConstIndices;                     // +0x10
+-    virtual ~CPixelShaderData();                             // ??1CPixelShaderData@@EAE@XZ
+-    void Release() { if (--ReferenceCount == 0) delete this; }   // ?Release@CPixelShaderData@@AAEXXZ
+-};
+-class CVertexShaderData {
+-    friend class CVertexShader;
+-    IDirect3DVertexDeclaration9* VertexDeclaration;          // +0x04
+-    IDirect3DVertexShader9*      VertexShader;               // +0x08
+-    _D3DVERTEXELEMENT9*          FormatDecl;                 // +0x0c
+-    unsigned long                ReferenceCount;             // +0x10
+-    virtual ~CVertexShaderData();                            // ??1CVertexShaderData@@EAE@XZ
+-    void Release() { if (--ReferenceCount == 0) delete this; }   // ?Release@CVertexShaderData@@AAEXXZ
+-};
+-class CPixelShader : public CShaderBase {
+-public:
+-    CPixelShader() : Data(0) { }
+-    virtual ~CPixelShader() { if (Data) Data->Release(); }   // ??1CPixelShader@@UAE@XZ
+-    CPixelShaderData* Data;                                  // +0x04
+-};
+-class CVertexShader : public CShaderBase {
+-public:
+-    CVertexShader() : Data(0) { }
+-    virtual ~CVertexShader() { if (Data) Data->Release(); }  // ??1CVertexShader@@UAE@XZ
+-    CVertexShaderData* Data;                                 // +0x04
+-};
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {   // RTTI; vtable never stored here (implicit dtor)
+-public:
+-    CEnginePrimitiveRenderUtil() { }
+-};
+-class CEngineComponent {
+-public:
+-    CEngineComponent();
+-    virtual ~CEngineComponent();                             // 0x00B59730 ??1CEngineComponent@@UAE@XZ
+-    void**        GlobalPointerAddress;                      // +0x04
+-    bool          RenderEnabled;                             // +0x08
+-    unsigned char KeepAlive;                                 // +0x09
+-};
+-class CEngineBillboardGenerator : public CEnginePrimitiveRenderUtil, public CEngineComponent {
+-public:
+-    CEngineBillboardGenerator();
+-    CVertexShader VertexShader;                              // +0x10
+-    CPixelShader  PixelShader;                               // +0x18
+-};
+-CEngineBillboardGenerator::CEngineBillboardGenerator()       // ??0CEngineBillboardGenerator@@QAE@XZ (emits the vtable, ??_G and the implicit ??1)
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the row of the constructor 0x00B8B630, ??0CEngineBillboardGenerator@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_CEnginePrimitiveRenderUtil_00b8b5e0.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_CEnginePrimitiveRenderUtil_00b8b5e0.cpp
+index 651a3413c5..ab0411667a 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_CEnginePrimitiveRenderUtil_00b8b5e0.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_CEnginePrimitiveRenderUtil_00b8b5e0.cpp
+@@ -9,17 +9,7 @@
+ // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A3BD0
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+ // bodies of this shape.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                           // 0x0099A2F0
+-};
+-
+-struct CEnginePrimitiveRenderUtil : CBaseClassNonCopyable {
+-    CEnginePrimitiveRenderUtil();
+-};
+-
+-CEnginePrimitiveRenderUtil::CEnginePrimitiveRenderUtil()
+-    : CBaseClassNonCopyable()
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the unit is the row of the constructor of CEngineBillboardGenerator, 0x00B8B630. Ego_d.pdb and FableWin.pdb have both functions in
++//   engine_billboard_generator.obj. The shared header has this constructor in the class: both PDBs flag it compgen=1 (written by the compiler), and retail has it
++//   expanded in this unit (0x00B8B639, 0x00B8B643) and in engine_primitive_manager_cloth.obj (0x00BB504F). The unit is included below.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_scalardeletingdestructor_00b8b600.cpp b/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_scalardeletingdestructor_00b8b600.cpp
+index 9eadba8a6b..678bca0d87 100644
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_scalardeletingdestructor_00b8b600.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_scalardeletingdestructor_00b8b600.cpp
+@@ -1,10 +1,8 @@
+-// Leaf: ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClassNonCopyable.h"
+-struct CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEnginePrimitiveRenderUtil::ScalarDeletingDestructor(unsigned flags) {
+-    this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEnginePrimitiveRenderUtil::`scalar deleting destructor'(unsigned int) -- calls ~CBaseClassNonCopyable (0x0099A300), then frees `this` when bit 0 of flags is set
++// Leaf: ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8B600, 30 bytes.
++// Identity: slot 0 of the class's table 0x012A3BD0, which the constructor 0x00B8B5E0 stores, and of no other table.
++// Shape: the class has no destructor of its own (compiler-made in both PDBs), so the base's is called directly.
++// Option S thin row: the unit 0x00B8B630 stores the class's table, so VC7.1 makes this function there as a pick-any COMDAT, with retail's bytes; it is
++//   included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"
+diff --git a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
+index d26b01d0c3..54db661dd7 100644
+--- a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+ #define FABLE_RETAIL_CDISPLAYMANAGER_PIXELSHADERVERSION
+ #define FABLE_RETAIL_CENGINECLOTHRENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINECLOTHRENDERER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+ #include "engine/CEnginePrimitiveRenderUtil.h"
+ #include "engine/CArray.h"
+ #include "engine/CVertexShader.h"
+diff --git a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb6730.cpp b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb6730.cpp
+index a5fbc65001..a42d1f954b 100644
+--- a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb6730.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb6730.cpp
+@@ -1,104 +1,9 @@
+ // CEngineClothRenderer::~CEngineClothRenderer() -- compiler-generated destructor: memory pools, index buffer, six vertex shaders and six CArray<CVertexShader> members torn down, then ~CBaseClassNonCopyable
+ // Leaf: ??1CEngineClothRenderer@@UAE@XZ
+-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+-// Retail 0x00BB6730, 537 bytes. Compiler-generated: emitted by defining the real ctor in the TU (no vtable store of its own).
++// Retail 0x00BB6730, 537 bytes, compiler-generated in both PDBs (compgen=1); it stores no vtable of its own.
+ //   Members in reverse: two CSimpleMemoryPool (~ { ClearMemoryBlocks(); } 0x00A5C600), CIndexBuffer (Uninitialise 0x00AC1EE0),
+ //   six CVertexShader (shared-data release), six CArray<CVertexShader> (STLport-style storage, free 0x00BFEA14), then
+ //   ~CBaseClassNonCopyable 0x0099A300. Ego_r CArray is 16 bytes; retail's is 12 (offsets checked against the bytes).
+-#include "engine/CBaseClassNonCopyable.h"
+-
+-extern "C" void __cdecl free(void* block);                       // 0x00BFEA14 (MSVCR71)
+-
+-#include "engine/CArray.h"
+-
+-
+-class CVertexShaderData {
+-public:
+-    virtual ~CVertexShaderData();                                // slot 0
+-    void* VertexDeclaration;
+-    void* VertexShader;
+-    const void* FormatDecl;
+-    long ReferenceCount;                                         // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-
+-class CShaderBase {                                              // vtable 0x0129A030
+-public:
+-    virtual ~CShaderBase() { }
+-};
+-class CVertexShader : public CShaderBase {                       // vtable 0x0129B3D0, 8 bytes
+-public:
+-    CVertexShaderData* Data;
+-    CVertexShader();                                             // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-};
+-
+-class CMovableResource {                                         // vtable 0x0129B860
+-public:
+-    virtual ~CMovableResource() { }
+-};
+-class CIndexBuffer : public CMovableResource {                   // vtable 0x0129EF2C, 0x14 bytes
+-public:
+-    void* PD3DIndexBuffer;
+-    unsigned long ByteLength;
+-    long PrimitiveType;
+-    void* PAllocatedBuffer;
+-    CIndexBuffer();                                              // 0x00AC1EC0
+-    virtual ~CIndexBuffer() { Uninitialise(); }
+-    void Uninitialise();                                         // 0x00AC1EE0
+-};
+-
+-class CSimpleMemoryPool : public CBaseClassNonCopyable {         // vtable 0x0129A064, 0x1C bytes
+-public:
+-    CSimpleMemoryPool(unsigned long capacity, unsigned long growthGranularity);   // 0x00A5C570
+-    virtual ~CSimpleMemoryPool() { ClearMemoryBlocks(); }
+-private:
+-    void ClearMemoryBlocks();                                    // 0x00A5C600
+-    void* FirstMemoryBlock;
+-    unsigned long Capacity;
+-    unsigned long GrowthGranularity;
+-    void* Root[3];
+-};
+-
+-class C4DVector;
+-
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {
+-public:
+-    virtual void FrameStart();
+-};
+-
+-class CEngineClothRenderer : public CEnginePrimitiveRenderUtil {
+-public:
+-    CEngineClothRenderer();
+-    virtual void FrameStart();
+-    CArray<CVertexShader> TriVertexShaders;                         // +0x04
+-    CArray<CVertexShader> TriVertexShadersDepthBufferShadow;        // +0x10
+-    CArray<CVertexShader> TriVertexShadersSpotDepthBufferShadow;    // +0x1C
+-    CArray<CVertexShader> TriVertexShadersColourBufferShadow;       // +0x28
+-    CArray<CVertexShader> TriVertexShadersSpotColourBufferShadow;   // +0x34
+-    CVertexShader* TriVertexShadersShadow;                          // +0x40
+-    CVertexShader* TriVertexShadersSpotShadow;                      // +0x44
+-    CArray<CVertexShader> PatchVertexShaders;                       // +0x48
+-    CVertexShader TriVertexShaderOutline;                           // +0x54
+-    CVertexShader TriVertexShaderOutlineSmoothFill;                 // +0x5C
+-    CVertexShader TriVertexShaders2D;                               // +0x64
+-    CVertexShader TriBackfaceVertexShaders2D;                       // +0x6C
+-    CVertexShader PatchVertexShaders2D;                             // +0x74
+-    CVertexShader DebugVertexShader;                                // +0x7C
+-    C4DVector* VertexNormals;                                       // +0x84
+-    bool ClothDebug;                                                // +0x88
+-    CIndexBuffer IndexBuffer;                                       // +0x8C
+-    long IndexBufferSize;                                           // +0xA0
+-    bool EnableCloth;                                               // +0xA4
+-    CSimpleMemoryPool PositionBufferPool;                           // +0xA8
+-    C4DVector* PositionBuffer;                                      // +0xC4
+-    unsigned long PositionBufferSize;                               // +0xC8
+-    CSimpleMemoryPool NormalBufferPool;                             // +0xCC
+-    C4DVector* NormalBuffer;                                        // +0xE8
+-    unsigned long NormalBufferSize;                                 // +0xEC
+-};
+-
+-CEngineClothRenderer::CEngineClothRenderer()
+-    : PositionBufferPool(0, 0x1000), NormalBufferPool(0, 0x1000)
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the unit is the row of the constructor, 0x00BB5040. Both PDBs have the two functions in one object. The class declares no destructor
++//   there (FABLE_RETAIL_CENGINECLOTHRENDERER_IMPLICIT_DTOR), so the compiler writes this one. The unit is included below.
++#include "../src/compiled/00/bb/CEngineClothRenderer_CEngineClothRenderer_00bb5040.cpp"

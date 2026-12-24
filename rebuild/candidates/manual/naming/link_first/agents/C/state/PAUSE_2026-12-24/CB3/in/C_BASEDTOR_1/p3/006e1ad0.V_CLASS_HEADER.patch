@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParamDescunsignedlongunsignedlong_scalardeletingdestructor_006e1ad0.cpp
++++ b/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParamDescunsignedlongunsignedlong_scalardeletingdestructor_006e1ad0.cpp
+@@ -1,8 +1,13 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CParticleUpdateParamDesc { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CParticleUpdateParamDesc::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E1AD0, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x0125FEE4 (RTTI). Callees: ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC.
++// Name: FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30          // the descriptor has no destructor of its own
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMDESC_CTOR
++#include "engine/CPSCBase.h"
++
++// Fidelity: scaffolding, not retail: an object of the class is made, so that VC7.1 emits its class table and this function beside it.
++NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>* MakeOne()
++{
++    return new NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>;
++}

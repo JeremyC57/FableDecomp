@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_TentacleKrakenBossFightScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00df4210::PersistTransfer_KrakenAutoSaveCheckPoint_00df4210(CPersistContext* context) -- persists the "KrakenAutoSaveCheckPoint" flag at +0x4a Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF4210, oracle ... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00DF40F0 (rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp); the PDB OnPersist declaration added; its bool KrakenAutoSaveCheckPoint; members KrakenAutoSaveCheckPoint +0x4a added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+@@ -25,7 +26,6 @@
+ class CQ_TentacleKrakenBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_TentacleKrakenBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_TentacleKrakenBossFightScript();
+     unsigned char _pad048[0x4A - 0x48];   // members not touched here
+     bool KrakenAutoSaveCheckPoint;   // +0x4a (persisted under this name; offset from the landed byte-matching OnPersist)
+     unsigned char _pad04b[0x4C - 0x4B];

@@ -1,0 +1,15 @@
+rebuild/include/engine/C3DOrientationInterpolator.h
+rebuild/include/engine/C3DPositionInterpolator.h
+rebuild/include/engine/CEngineInternalPrimitive2DAnimatedMesh.h
+rebuild/include/engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h
+rebuild/include/engine/CEngineInternalPrimitive2DStaticMesh.h
+rebuild/include/engine/CEngineInternalPrimitiveAnimatedMesh.h
+rebuild/include/engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h
+rebuild/include/engine/CEngineInternalPrimitiveMorphInfo.h
+rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h
+rebuild/include/engine/CEngineInternalPrimitiveMorphedStaticMesh.h
+rebuild/include/engine/CEngineInternalPrimitiveOcclusionGroup.h
+rebuild/include/engine/CEngineInternalPrimitiveRepeatedZSprite.h
+rebuild/include/engine/CEngineInternalPrimitiveStaticMesh.h
+rebuild/include/engine/CEngineInternalPrimitiveStaticMeshFromFile.h
+rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h

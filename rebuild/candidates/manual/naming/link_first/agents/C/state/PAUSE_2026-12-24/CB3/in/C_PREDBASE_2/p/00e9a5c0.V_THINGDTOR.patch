@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_Main_00e9a5c0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCThunder_Main_00e9a5c0.cpp
+@@ -20,6 +20,7 @@
+ };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ class CScriptThing : public CBaseClass { public:                          // 12 bytes, vtable 0x01238C8C {vptr, PImp_Data, PImp_Info}
++    virtual ~CScriptThing();               // 0x004AA840
+     void* PImpData;
+     void* PImpInfo;
+     CScriptThing(const CScriptThing& other);                // 0x004ABE90

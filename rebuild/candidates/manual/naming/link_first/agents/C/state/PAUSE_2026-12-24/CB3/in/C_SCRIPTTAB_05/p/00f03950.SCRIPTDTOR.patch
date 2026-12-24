@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Guard_OnPersist_00f03950.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Guard_OnPersist_00f03950.cpp
+@@ -38,7 +38,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CAT_Phase1Guard();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_AmbushTradersScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

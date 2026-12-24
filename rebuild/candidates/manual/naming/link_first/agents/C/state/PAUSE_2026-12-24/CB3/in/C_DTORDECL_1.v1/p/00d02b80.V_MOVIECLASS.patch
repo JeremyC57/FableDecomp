@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Main_00d02b80.cpp
+@@ -97,9 +97,9 @@
+ };
+ struct CMovieStorage { void* Words[4]; };              // raw frame storage of one movie handle (0x10 bytes)
+ inline void* operator new(unsigned int, void* where) { return where; }   // placement form: the handle is destroyed by hand
+-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+-    CMovieImpWords PImp;                                // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
++class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
++    CCountedPointer<CScriptGameResourceObjectMovieBase> PImp;   // +0x08; the destructor is implicit, as in retail (0x006E7B80)
++    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { }
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();

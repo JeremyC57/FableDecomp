@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCDFFireheart_Alloc_00d362b0.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCDFFireheart_Alloc_00d362b0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CDF_Fireheart();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_FireHeartScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

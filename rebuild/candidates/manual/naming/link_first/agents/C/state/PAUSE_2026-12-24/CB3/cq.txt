@@ -1,0 +1,32 @@
+C_SCRIPTTAB_03|destructor line and class table edit, rows 201 to 401 of 802||
+C_SCRIPTNAMES_1|x||
+C_DTORDECL_1|the destructor line of six rows, with the class table edit in five of them||
+C_SCRIPTTAB_04|destructor line and class table edit, rows 402 to 601 of 802||
+C_SCRIPTNAMES_1|x||
+C_PREDBASE_1|G03_PREDICATE, 39 of its 51 rows that waited for the two-emitter list|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_predbase1.txt|
+C_DTORDECL_1|the destructor line of six rows, with the class table edit in five of them|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_dd.txt|
+C_SCRIPTNAMES_1|x||
+C_DTORDECL_1|the movie class of five rows and the script thing class of one, with the class table edit in five of them|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_dd.txt|
+C_PREDBASE_2|shared predicate base and slot tables, second part|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_predbase2.txt|
+C_DTORDECL_1|the destructor line of six rows, with the class table edit in five of them||
+C_SCRIPTTAB_05|destructor line and class table edit, rows 602 to 802 of 802||
+C_DTORDECL_1|x|
+C_BASEDTOR_1|base destructor and base constructor under their real names|
+C_DTORDECL_1|x|
+C_BASEDTOR_1|base destructor and base constructor under their real names|
+C_DTORDECL_1|the movie class of five rows and the script thing class of one, with the class table edit in five of them||
+C_TABSWITCH_1|script level switch, alone or with the class table edit||/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/sw_line2.txt
+C_DTORDECL_1|the movie class of five rows and the script thing class of one, with the class table edit in five of them|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_dd.txt|
+C_SCRIPTTAB_06|the rows that need an edit of their own next to the class table edit||
+C_SCRIPTTAB_07|class table edit alone, part 1 of 3||
+C_SCRIPTTAB_06|the rows that need an edit of their own next to the class table edit||
+C_TABSWITCH_1|script level switch, alone or with the class table edit||/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/sw_line3.txt
+C_SCRIPTTAB_08|class table edit alone, part 2 of 3||
+C_SCRIPTTAB_09|class table edit alone, part 3 of 3||
+C_SPAWNEDHDR_1|the declared destructor of the predicate pointer in CSpawnedFuncBase.h|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_sp.txt|
+C_MOVIEDTOR_1|the movie pointer destructor that was only declared|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_mov.txt|
+C_SPAWNEDHDR_1|the declared destructor of the predicate pointer in CSpawnedFuncBase.h|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_sp.txt|
+C_TABFN_1|functions of the class tables of ED3's list|
+C_RESLOT_3|the slot tables of four rows and one inline home|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_reslot3.txt|
+C_TABFN_1|functions of the class tables of ED3's list|
+C_RESLOT_3|the slot tables of four rows and one inline home|/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/notes_reslot3.txt|

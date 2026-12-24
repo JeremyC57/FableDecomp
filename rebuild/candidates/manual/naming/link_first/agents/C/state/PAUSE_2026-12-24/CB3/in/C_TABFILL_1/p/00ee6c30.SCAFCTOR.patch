@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScript_scalardeletingdestructor_00ee6c30.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScript_scalardeletingdestructor_00ee6c30.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_TourGuideScript {
+ public:
+-    CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_TourGuideScript();                      // 0x00EE6C50 (??1CV_TourGuideScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }

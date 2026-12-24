@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
+@@ -90,10 +90,6 @@
+ };
+ } // namespace NScript
+ using NScript::CV_MazeResearchScript;
+-NScript::CV_MazeResearchScript::CV_MazeResearchScript(void* data, CGameScriptInterface* game)
+-    : CQuestScriptObject(data, game)
+-{
+-}
+ 
+ void NScript::CV_MazeResearchScript::OnPersist(CPersistContext& context)
+ {

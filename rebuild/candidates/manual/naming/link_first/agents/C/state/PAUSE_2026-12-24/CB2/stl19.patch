@@ -1,0 +1,275 @@
+diff --git a/rebuild/src/compiled/00/9a/CBankFileManager_SetBankAlias_009a8150.cpp b/rebuild/src/compiled/00/9a/CBankFileManager_SetBankAlias_009a8150.cpp
+index a1db98fc40..db1dab6150 100644
+--- a/rebuild/src/compiled/00/9a/CBankFileManager_SetBankAlias_009a8150.cpp
++++ b/rebuild/src/compiled/00/9a/CBankFileManager_SetBankAlias_009a8150.cpp
+@@ -9,6 +9,7 @@
+ // Shape: both arguments loaded, the VALUE pushed first (it is the argument of the outer operator= call,
+ // evaluated before its object expression) and left on the stack across the operator[] call, which takes the
+ // KEY; then `mov ecx,eax ; call operator=` and `ret 8` (no tail jump: the pending argument is in the way).
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY   // only declared here: map::operator[] 0x009AC700
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CWIDESTRING
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_AllocateBuffers_009ceae0.cpp b/rebuild/src/compiled/00/9c/CBankFile_AllocateBuffers_009ceae0.cpp
+index 2cada65d63..ea327af2e6 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_AllocateBuffers_009ceae0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_AllocateBuffers_009ceae0.cpp
+@@ -14,6 +14,7 @@
+ //   (SymbolIndices and the FilenameIndices multimap share the tree type), memmove 0x00BFEAE6, free 0x00BFEA14.
+ // Shape: the unsigned long / pointer arrays' DeallocateMemory expands inline (`if (capacity() > 0) { clear(); CArray<T> empty;
+ //   swap(empty); }`: memmove-erase then the empty array's free); the CRuntimeData temporary is zeroed member-wise by its ctor.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931, vector::resize 0x009D4010
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+ #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+diff --git a/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f5690.cpp b/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f5690.cpp
+index 14e8224350..0ac4edfaf4 100644
+--- a/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f5690.cpp
++++ b/rebuild/src/compiled/00/9f/CInputEventPackage_CInputEventPackage_009f5690.cpp
+@@ -8,6 +8,7 @@
+ //   (?GFGetTime@@YINXZ), vector<CInputEvent>::_M_insert_overflow 0x009F6AC0.
+ // Layout (Ego_r.pdb CInputEventPackage with STLport's 12-byte vector): Events +0x00, TimeStamp +0x0c, CChecksum Checksum +0x10
+ //   (four longs, zeroed by its inline ctor), C2DVector MousePos +0x20, JoystickPos +0x28.
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x009F6AC0
+ #include "engine/CAFile.h"
+ #define FABLE_RETAIL_CINPUTEVENT_COPY
+ #include "engine/CInputEvent.h"
+diff --git a/rebuild/src/compiled/00/a5/CCardinalSpline_CCardinalSpline_00a56aa0.cpp b/rebuild/src/compiled/00/a5/CCardinalSpline_CCardinalSpline_00a56aa0.cpp
+index 7444f750df..36dd6aad20 100644
+--- a/rebuild/src/compiled/00/a5/CCardinalSpline_CCardinalSpline_00a56aa0.cpp
++++ b/rebuild/src/compiled/00/a5/CCardinalSpline_CCardinalSpline_00a56aa0.cpp
+@@ -1,6 +1,6 @@
+ // CCardinalSpline::CCardinalSpline(const C3DVector& start, const C3DVector& end, float tension, bool endPointsConnected) -- two-point cardinal spline: empty control-point array, the tension and the end-points-connected flag, then both points appended
+ // Grade: RELOCATION_MATCH -- C3DVector (retail pack(1)) with a memberwise user copy constructor: the first placement copy then reads x through ecx and the overflow call pushes the tag from edx, as retail (the implicit copy gave the edx/ecx swap in the first push_back only)
+-// Leaf: ??0CCardinalSpline@@
++// Leaf: ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A56AA0, 167 bytes, `ret 10h` (PDB ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z).
+@@ -14,6 +14,7 @@
+ //   `add [esi+4],0Ch`, else _M_insert_overflow with the tag homed in the dead bool argument slot).
+ 
+ #pragma pack(push, 1)
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x0066E370
+ #include "engine/C3DVector.h"
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/a6/CShaderBankEntry_CShaderBankEntry_00a62120.cpp b/rebuild/src/compiled/00/a6/CShaderBankEntry_CShaderBankEntry_00a62120.cpp
+index 544d3ef2d4..d40bcbdfd3 100644
+--- a/rebuild/src/compiled/00/a6/CShaderBankEntry_CShaderBankEntry_00a62120.cpp
++++ b/rebuild/src/compiled/00/a6/CShaderBankEntry_CShaderBankEntry_00a62120.cpp
+@@ -25,6 +25,9 @@
+ //   bound a CMemoryDataInputStream dtor spelling at 0x00993B10) are replaced by the shared engine/CDataInputStream.h /
+ //   engine/CMemoryDataInputStream.h classes, whose compiler-generated destructor calls ~CDataStream 0x00993B10 directly
+ //   (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 + FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
++#define FABLE_RETAIL_CCHARSTRING   // same body as the landed vector::_M_insert_overflow 0x00433530
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // same body as the landed vector::_M_insert_overflow 0x00433530
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
+ #include "fable_compiler.h"
+ // Naming (NF129, 2026-11-20, q4249): ReadNullTerminatedString is virtual in both PDBs (?ReadNullTerminatedString@CMemoryDataInputStream@@UAE?AVCCharString@@XZ,
+ //   Ego_r 0x00AFDBE0 / FableWin 0x03084F50), overriding CDataInputStream's virtual; the local model's vtable data member becomes the
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp b/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp
+index 0a31be54df..12f890758f 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110.cpp
+@@ -28,6 +28,7 @@
+ //   and 0x00AA30C8 `movaps xmm0,[edx]` .. `movaps [edi+30h],xmm4` (pointers re-read from the slots just stored) -- the shared
+ //   engine/CMatrix4x4AlignedSSE.h GF_SSE_MATRIX_MULTIPLY kernel inside the inline CMatrix4x4::AlignedSetMultiply, the same site kind as
+ //   the landed 0x00A9E1E0 (its per-site table: 35 plain C++ + 13 intrinsic spellings, none re-reads the homed pointers).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_C3DANIMATIONMANAGER_BONETRANSFORM
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp b/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp
+index 7a688e2d87..2cba90547d 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0.cpp
+@@ -28,6 +28,7 @@
+ //   and 0x00AA1EF8 `movaps xmm0,[edx]` .. 0x00AA1FD9 `movaps [edi+30h],xmm4` (pointers re-read from the slots just stored 0x00AA1EEC..F4)
+ //   -- the shared engine/CMatrix4x4AlignedSSE.h GF_SSE_MATRIX_MULTIPLY kernel inside the inline CMatrix4x4::AlignedSetMultiply, the same
+ //   site kind as the landed 0x00A9E1E0 (its per-site table: 35 plain C++ + 13 intrinsic spellings, none re-reads the homed pointers).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_C3DANIMATIONMANAGER_BONETRANSFORM
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_AddTangent_00aa64e0.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_AddTangent_00aa64e0.cpp
+index a6270a2464..40001fc8c4 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_AddTangent_00aa64e0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXUVTangentChunk_AddTangent_00aa64e0.cpp
+@@ -14,6 +14,7 @@
+ // Shape: two inline STLport push_backs: `lea ecx,[esi+member]`, the placement copy (three dword moves) under its null
+ //   test and `add [ecx+4],0Ch`, or the overflow call with the empty tag homed in the first argument's slot.
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x0066E370
+ #include "engine/C3DVector.h"
+ 
+ #include "engine/CArray.h"
+diff --git a/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_RegisterSubChunkType_00aa87e0.cpp b/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_RegisterSubChunkType_00aa87e0.cpp
+index c62895dfed..f3caf66695 100644
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_RegisterSubChunkType_00aa87e0.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_RegisterSubChunkType_00aa87e0.cpp
+@@ -15,6 +15,7 @@
+ // Shape: STLport `RegisteredSubChunkTypes.push_back(chunk)` inline: `this` advanced to the member, the placement copy
+ //   under its null test and `add [ecx+4],8`, or the overflow call with the empty tag homed in the dead `chunk` slot.
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00AA94E0
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp b/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
+index 06996127cf..558b8dd320 100644
+--- a/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
++++ b/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
+@@ -1,5 +1,5 @@
+ // C3DAnimationBuilder::C3DAnimationBuilder() -- CBaseClassNonCopyable base, this class's vtable, an empty AddedBonePrefixes string vector (+4), then the two default bone prefixes "x" and "sub" pushed into it
+-// Leaf: ??0C3DAnimationBuilder
++// Leaf: ??0C3DAnimationBuilder@@QAE@XZ
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB1660, length 219 bytes (+5 int3), plain `ret`.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString(const char*, long) @ 0x0099EBF0,
+@@ -27,6 +27,7 @@ protected:                                         // ctor and virtual dtor are
+     virtual ~CBaseClassNonCopyable();
+ };
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00433530
+ #include "engine/CArray.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_AddTriangle_00abcec0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_AddTriangle_00abcec0.cpp
+index 475ea25437..c321a9a3c2 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_AddTriangle_00abcec0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_AddTriangle_00abcec0.cpp
+@@ -17,6 +17,7 @@ public:
+     unsigned short VertexIndex[3];
+ };
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00A71550
+ #include "engine/CArray.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/ac/CMirroredTextureHighlightsChunk_ReadFromFile_00ac5080.cpp b/rebuild/src/compiled/00/ac/CMirroredTextureHighlightsChunk_ReadFromFile_00ac5080.cpp
+index 852cf630ac..97a6f8a864 100644
+--- a/rebuild/src/compiled/00/ac/CMirroredTextureHighlightsChunk_ReadFromFile_00ac5080.cpp
++++ b/rebuild/src/compiled/00/ac/CMirroredTextureHighlightsChunk_ReadFromFile_00ac5080.cpp
+@@ -1,5 +1,5 @@
+ // CMirroredTextureHighlightsChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- read the index count, size TriangleVertexIndexList, then one unsigned long per index
+-// Leaf: ReadFromFile@CMirroredTextureHighlightsChunk
++// Leaf: ?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC5080, 233 bytes (`ret 0Ch`, virtual).
+ // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0; CArray<unsigned long>::resize(n, const unsigned long&)
+ // 0x00464931 (manifest label "push_back" is wrong; landed family shape).
+@@ -12,6 +12,7 @@
+ // NF48 (round 7): CArray<unsigned long> is the shared engine/CArray.h (a public STLport 4.6.2 std::vector<unsigned long>,
+ // a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
+ // (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "engine/CArray.h"
+diff --git a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp
+index b42b347151..38948895d8 100644
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp
+@@ -12,6 +12,7 @@
+ //   InsertBlock's real body (landed 0x00AD92E0) sits in the TU out of line: with it visible VC7.1 knows `added` does not escape,
+ //   so RemoveBlock's count load is scheduled above the RemainingBlocks byte store with retail's registers.
+ //   find / reserve / push_back bodies are visible but out of line (VC7.1 then hoists &CurrentBlock->GroupToIndexMap and walks the group pointer).
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // only declared here: list::push_back 0x00ADCE10
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
+ #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+diff --git a/rebuild/src/compiled/00/ae/CParticleProgram_ReadGroups_00ae3a60.cpp b/rebuild/src/compiled/00/ae/CParticleProgram_ReadGroups_00ae3a60.cpp
+index 785a7bd184..79e83b4d44 100644
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_ReadGroups_00ae3a60.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_ReadGroups_00ae3a60.cpp
+@@ -13,6 +13,7 @@
+ // Layout: retail CArray<T> is an STLport vector (12 bytes); C3DGroup2 {long BoneIndex; CArray<C3DVertexBlend2>} 16 bytes.
+ // Shape: the inline stream Read of the landed ReadVectorArray 0x00AE1730 (64-bit range check, memcpy fast path, private
+ //   overflow call); the count loop is a down-counter like WriteGroups.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // only declared here: vector::resize 0x00AE8540
+ #include "fable_compiler.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+diff --git a/rebuild/src/compiled/00/ae/stdvector_Mclear_00ae7fa0.cpp b/rebuild/src/compiled/00/ae/stdvector_Mclear_00ae7fa0.cpp
+index 75fdc25fb9..780d31d796 100644
+--- a/rebuild/src/compiled/00/ae/stdvector_Mclear_00ae7fa0.cpp
++++ b/rebuild/src/compiled/00/ae/stdvector_Mclear_00ae7fa0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_clear() -- (vector<C3DGroup2 >) _M_clear (the old block release of _M_insert_overflow / reserve / operator=): destroy every 0x10-byte element (its implicit destructor frees the inner VertexBlends array at +0x4 when it has a block), then free the vector's own block
+-// Leaf: ?_M_clear@?$vector@VC3DGroup2@@V?$allocator@
++// Leaf: ?_M_clear@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXXZ
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE7FA0, 58 bytes (+ int3 padding), thiscall, plain `ret`.
+ // Identity: vector<C3DGroup2 >::_M_clear -- proven; evidence: its callers are the vector<C3DGroup2> range insert 0x00AE7FE0, reserve 0x00AE80F0, _M_insert_overflow 0x00AE81F0 and push_back 0x00AE83D0 (the landed reserve binds it as ?_M_clear@?$vector@UC3DGroup2@@...; FableWin.pdb spells the class V).
+@@ -10,6 +10,8 @@
+ //   __destroy_aux).
+ //   _M_clear is protected in STLport 4.6; it is public here as every landed binding spells it (the bytes are the same).
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // only declared here: vector::resize 0x00AE8540
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00AE81F0
+ #include "engine/CArray.h"
+ class C3DVertexBlend2 {                                       // 8 bytes (Ego_r.pdb)
+ public:
+diff --git a/rebuild/src/compiled/00/ae/stdvector_vector_00ae7ef0.cpp b/rebuild/src/compiled/00/ae/stdvector_vector_00ae7ef0.cpp
+index 540cd25ae4..03cb7c5c72 100644
+--- a/rebuild/src/compiled/00/ae/stdvector_vector_00ae7ef0.cpp
++++ b/rebuild/src/compiled/00/ae/stdvector_vector_00ae7ef0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::~vector() -- (vector<C3DGroup2 >) out-of-line destructor: destroy every 0x10-byte element (its implicit destructor frees the inner VertexBlends array at +0x4 when it has a block), then free the vector's own block
+-// Leaf: ??1?$vector@VC3DGroup2@@V?$allocator@
++// Leaf: ??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE7EF0, 58 bytes (+ int3 padding), thiscall, plain `ret`.
+ // Identity: vector<C3DGroup2 >::~vector -- proven; evidence: the CParticleProgram destructor 0x00AE3670 (it stores the CParticleProgram vtable 0x0129F0D8) destroys NonSimGroups (+0x108) and SimGroups (+0xFC) with it: Ego_r.pdb CArray<C3DGroup2> members at Ego_r 0x12C / 0x11C less the 4-byte-smaller retail containers before them; the jmp thunk 0x00AE81D0 is the CArray-level destructor.
+@@ -9,6 +9,8 @@
+ //   trivially destructible elements need no loop: STLport's __type_traits<T>::has_trivial_destructor picks the empty
+ //   __destroy_aux).
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // only declared here: vector::resize 0x00AE8540
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00AE81F0
+ #include "engine/CArray.h"
+ class C3DVertexBlend2 {                                       // 8 bytes (Ego_r.pdb)
+ public:
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp
+index 924192259d..3743070544 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_ReadBinary_00b21c90.cpp
+@@ -1,5 +1,5 @@
+ // NParticleEngine::CPSCSplineBase::CSplinePosParamData::ReadBinary(CDataInputStream& in) -- read MaintainSplineShape, the parameter count, size SplinePosParam and read one unsigned long per entry
+-// Leaf: ReadBinary@CSplinePosParamData
++// Leaf: ?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B21C90, length 313 bytes (`ret 4`).
+ // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0; CArray<unsigned long>::resize(n, const unsigned long&)
+ // @ 0x00464931 (manifest label "push_back" is wrong; landed family shape, see the ctor 0x00B21A00).
+@@ -12,6 +12,7 @@
+ // NF48 (round 7): CArray<unsigned long> is the shared engine/CArray.h (a public STLport 4.6.2 std::vector<unsigned long>,
+ // a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
+ // (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "engine/CArray.h"
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_BuildHWStipplePatterns_00b3c4b0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_BuildHWStipplePatterns_00b3c4b0.cpp
+index ad3e8f33be..0848a22e07 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_BuildHWStipplePatterns_00b3c4b0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_BuildHWStipplePatterns_00b3c4b0.cpp
+@@ -12,6 +12,7 @@
+ // NF48 (round 7): CArray<unsigned long> is the shared engine/CArray.h (a public STLport 4.6.2 std::vector<unsigned long>,
+ // a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
+ // (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "engine/CArray.h"
+diff --git a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_InitialiseBoneScalings_00bd2a90.cpp b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_InitialiseBoneScalings_00bd2a90.cpp
+index 74e4d641fd..5106116671 100644
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_InitialiseBoneScalings_00bd2a90.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_InitialiseBoneScalings_00bd2a90.cpp
+@@ -21,6 +21,7 @@
+ // Header opt-ins (chunk Q32 overlay): FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_BONESCALINGS (declaration + mutable Cache),
+ //   FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH (HasSkeletalMorph / PeekSkeletalMorph), FABLE_RETAIL_C3DMESH2_BONES
+ //   (GetBoneCount / GetBone); GetMeshID from the existing FABLE_RETAIL_C3DANIMATIONINFO_BUILD.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x0075C040
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR

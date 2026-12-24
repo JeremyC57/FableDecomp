@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Alloc_00ecd2d0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Alloc_00ecd2d0.cpp
+@@ -59,7 +59,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CWomanToAttract();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

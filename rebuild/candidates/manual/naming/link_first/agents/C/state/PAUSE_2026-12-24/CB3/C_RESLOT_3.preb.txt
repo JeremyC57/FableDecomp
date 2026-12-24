@@ -1,0 +1,33 @@
+[step 0] 01:40:56 +2s
+[step 0b] 01:41:25 +31s
+[step 0e] 01:41:28 +34s
+header snapshot: 5 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 01:41:30 +36s
+include_gate: 5 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 11 file(s)
+placeholder_gate: 6 staged files, 0 new placeholder identifiers
+[step 1e] 01:41:39 +45s
+header policy: 5 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 01:41:40 +46s
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 01:41:41 +47s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 01:41:43 +49s
+strict headers: 5 rows, 4 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 5 owners, 0 the regrade refuses
+[step 3] 01:41:47 +53s
+table lines 1 to apply; 0 adds already in the table
+{'delete': 1} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 746, now 746; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 01:41:51 +57s
+# residual binders: 0
+[step 8] 01:41:52 +58s

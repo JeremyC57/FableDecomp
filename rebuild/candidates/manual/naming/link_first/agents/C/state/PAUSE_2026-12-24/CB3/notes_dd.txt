@@ -1,0 +1,4 @@
+- Closes the seven entries of these rows in plans/C1/OPEN.tsv (six `??_G` copies and `??1CScriptThing` in 0x00DEF6A0).
+- `??_GCScriptGameResourceObjectScriptedThingBase` in 0x00D02B80 0x00D37530 0x00E1B1F0 differed from its home 0x007E7520 at HEAD because the row declared the destructor; retail's is the implicit one (0x007E74D0), so the declaration line is gone and the copy equals its home.
+- `??_GCIsThingAlive` in 0x00D02B80 0x00DC3FC0 0x00E1B1F0 equals its home 0x00CDF160 after this kit. For that, the switch `FABLE_RETAIL_CPREDICATEBASE_NOVTABLE` of A's edit is left out in these three rows; their own functions have the same bytes without it.
+- In 0x00DEF6A0 the class tables of the row's own class (`CSP_UndeadTrigger`) and of its two stand-in bases still have a made-up slot name (`v00`), as at HEAD.

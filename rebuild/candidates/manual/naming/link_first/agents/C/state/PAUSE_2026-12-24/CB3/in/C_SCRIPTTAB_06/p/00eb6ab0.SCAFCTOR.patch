@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_CVMurderTwistFinalScript_00eb6ab0.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_CVMurderTwistFinalScript_00eb6ab0.cpp
+@@ -80,7 +80,8 @@
+ public:
+     enum ESheriffState { };
+     enum EAssassinState { };
+-    CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     ESheriffState                                           SheriffState;                 // +0x48
+     EAssassinState                                          AssassinState;                // +0x4c
+     bool                                                    TaskDeclined;                 // +0x50
+@@ -90,7 +91,7 @@
+     CScriptGameResourceObjectScriptedThingBase              seh_Sheriff;                  // +0x6c
+     std::vector<CScriptGameResourceObjectScriptedThingBase> seh_Guards;                   // +0x7c
+ };
+-CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EAE910
++CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EAE910
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

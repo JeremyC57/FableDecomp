@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/tools/sight.py", line 5, in <module>
+    own=[l.split('\t')[:2] for l in open(O+'/OWNERS.tsv').read().splitlines()[1:]]; IX=dict(l.rstrip('\n').split('\t') for l in open(os.environ['PK_LEAF_INDEX']))
+                                                                                                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/leafidx.bd46c7ddb7'

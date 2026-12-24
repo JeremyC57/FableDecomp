@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCGhostFisherman_GetParentScript_00d8a550.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHerosOldHouseScriptCGhostFisherman_GetParentScript_00d8a550.cpp
+@@ -40,7 +40,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CGhostFisherman();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HerosOldHouseScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

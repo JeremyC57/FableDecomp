@@ -1,0 +1,3 @@
+step4 regrade 32 / 32
+CALLTARGETS C_CAFILE_1: 750 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_CAFILE_1: 13 rows read, 70 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

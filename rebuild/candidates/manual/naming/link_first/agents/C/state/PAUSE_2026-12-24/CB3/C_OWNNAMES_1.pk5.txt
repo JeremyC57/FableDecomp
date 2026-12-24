@@ -1,0 +1,12 @@
+00af2330 NOADDR reached new 30 ??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z slot0 -
+00b0a210 NOADDR reached changed 28 ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z slot0 -
+00b0f3a0 NOADDR reached new 28 ??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z slot0 -
+00b4ac10 NOADDR reached changed 30 ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z slot0 -
+00b4b6c0 NOADDR reached new 30 ??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z slot0 -
+00bb6a30 NOADDR reached new 30 ??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z slot0 -
+00bbbdb0 NOADDR reached changed 28 ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z slot0 -
+00bbbf70 NOADDR reached changed 28 ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z slot0 -
+00be0cd0 NOADDR reached changed 28 ??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z slot0 -
+00dfa0b0 booked EQ 00e00660 ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z slot0 00e00660
+00e00610 booked EQ 00e00660 ??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z slot0 00e00660
+C_OWNNAMES_1 19 rows, 11 findings, 0 with a slot-0 home

@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00af2330	NAMES	self	self	hand_port	??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ	00af2330	
+00af2360	NAMES	self	self	hand_port	??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z	00af2360	
+00b0f3a0	NAMES	self	self	hand_port	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z	00b0f3a0	
+00b4b6c0	NAMES	self	self	hand_port	??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z	00b4b6c0	
+00bb1df0	NAMES	self	self	hand_port	??_GCParticleSimulationRenderData@@UAEPAXI@Z	00bb1df0	
+00bb6cc0	NAMES	self	self	hand_port	??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z	00bb6cc0	
+00bbd480	NAMES	self	self	hand_port	??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z	00bbd480	
+00df0b70	NAMES	self	self	hand_port	?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ	00df0b70	
+00e00660	NAMES	self	self	hand_port	??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z	00e00660	

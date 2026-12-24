@@ -1,0 +1,158 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp
+index e0169cf7da..8bceaf2ad1 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp
+@@ -1,37 +1,15 @@
+-// NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(unsigned long size) -- base CResource(), own vtable, four null members, the size
++// NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(CParticleEmitterInfo& owner) -- base CResource(), own vtable, two null counted pointers, the owner
++// Leaf: ??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF19A0, length 41 bytes.
+ // Callees: CResource::CResource @ 0x009FBEC0. This class's vtable is 0x0129F354
+ // (rtti-vtables.tsv: NParticleEngine::CParticleEmitterInfo::CEmitterData). CResource spans
+ // +0..+0x1c. The vtable store precedes the four register-zeroed stores at +0x1c..+0x28 (an
+ // embedded member object with an inline constructor); the argument is assigned to +0x2c in the body.
+-class CResource { public:
+-    virtual void v00();
+-    unsigned char _body[0x18];              // +0x04..+0x1c
+-    CResource();                            // 0x009FBEC0
+-};
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY   // 0x00AF1BD0 calls both pointer destructors
++#include "engine/NParticleEngine_CParticleEmitterInfo.h"
+ 
+-struct SEmitterBuffers {                    // four raw pointers, nulled by the inline constructor
+-    void* m_pEmitters;                      // +0x00
+-    void* m_pParticles;                     // +0x04
+-    void* m_pTextures;                      // +0x08
+-    void* m_pOwner;                         // +0x0c
+-    SEmitterBuffers() : m_pEmitters(0), m_pParticles(0), m_pTextures(0), m_pOwner(0) { }
+-};
+-
+-namespace NParticleEngine {
+-class CParticleEmitterInfo { public:
+-    class CEmitterData : public CResource { public:       // vtable 0x0129F354
+-        SEmitterBuffers m_buffers;          // +0x1c
+-        unsigned long   m_size;             // +0x2c
+-        virtual void v00();
+-        CEmitterData(unsigned long size);
+-    };
+-};
+-}
+-
+-NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(unsigned long size)
++NParticleEngine::CParticleEmitterInfo::CEmitterData::CEmitterData(CParticleEmitterInfo& owner)
+     : CResource()
+-    , m_buffers()
+ {
+-    m_size = size;
++    Owner = &owner;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp
+index 18c5fb86e5..e26298b940 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp
+@@ -3,57 +3,19 @@
+ // Callees: CBankFileAsyncData::IsFinished() @ 0x009D54E0 (on the async record at +0x1c), the counted object's virtual slot 1 (Destroy) when its count at +4
+ // reaches zero. Shape: the pending test returns the IsFinished result's zero byte straight (`pop esi ; ret`); the release is the landed counted-pointer
+ // Unload shape (test, `dec [ecx+4] ; jne`, `call [eax+4]`, null inside the branch, null again) applied through the holder pointer at +0x2c, then `mov al,1`.
+-// No PDB layout for CEmitterData; member names are descriptive.
+-class CBankFileAsyncData { public:
+-    bool IsFinished() const;                       // 0x009D54E0
+-};
++// Leaf: ?UnloadResource@CEmitterData@CParticleEmitterInfo@NParticleEngine@@UAE_NXZ
++// Identity: slot 2 of the vftable 0x0129F354 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb. Members: Ego_r.pdb CEmitterData.
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CBankFileAsyncData.h"
++#include "engine/NParticleEngine_CParticleEmitterInfo.h"
+ 
+-struct CResourceObject {                           // counted object: vptr, then the reference count
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    long m_refCount;                               // +0x04
+-    void Release()
+-    {
+-        if (--m_refCount == 0)
+-            Destroy();
+-    }
+-};
+-
+-struct CIVCountedPointer_Resource {
+-    CResourceObject* m_p;
+-    CIVCountedPointer_Resource() : m_p(0) { }
+-    ~CIVCountedPointer_Resource() { Release(); }
+-    void Release()
+-    {
+-        if (m_p) {
+-            m_p->Release();
+-            m_p = 0;
+-        }
+-    }
+-    CIVCountedPointer_Resource& operator=(const CIVCountedPointer_Resource& other)
+-    {
+-        Release();
+-        m_p = other.m_p;
+-        if (m_p)
+-            ++m_p->m_refCount;
+-        return *this;
+-    }
+-};
+-
+-struct CEmitterData {
+-    unsigned char               _pad[0x1c];
+-    CBankFileAsyncData*         m_pAsyncData;      // +0x1c
+-    unsigned char               _pad20[0x0c];
+-    CIVCountedPointer_Resource* m_pResourceHolder; // +0x2c
+-    bool UnloadResource();
+-};
+-
+-bool CEmitterData::UnloadResource()
++bool NParticleEngine::CParticleEmitterInfo::CEmitterData::UnloadResource()
+ {
+-    if (m_pAsyncData != 0) {
+-        if (!m_pAsyncData->IsFinished())
++    if (FileData.Data != 0) {
++        if (!FileData.Data->IsFinished())
+             return false;
+     }
+-    *m_pResourceHolder = CIVCountedPointer_Resource();
++    Owner->Data.Reset(0);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
+index 788933bc3f..9e9e63e89b 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_scalardeletingdestructor_00af1bd0.cpp
+@@ -1,22 +1,7 @@
+-#pragma optimize("t", on)
+-class CResource {
+-public:
+-    virtual ~CResource();   // 0x009FC550
+-};
+-// Naming (NF423, 2026-11-25): the member release 0x00AE94A0 now binds its PDB spelling ??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ (FableWin.pdb name set; the self row's
+-//   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructFirstMember_00ae94a0@@YIXPAX@Z. Object otherwise unchanged.
+-// Naming (NF423, 2026-11-25): the member release 0x009A4400 now binds its PDB spelling ??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ (FableWin.pdb name set; the self row's
+-//   Leaf), the same way; was the free stand-in ?DestructSecondMember_009a4400@@YIXPAX@Z. Object otherwise unchanged.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+-#include "engine/CCountedPointer.h"
+-namespace NParticleEngine { class CParticleEmitter; }
+-class CBankFileAsyncData;
+-void* __fastcall CEmitterData_CompositeScalarDeletingDestructor(void* emitter, int, unsigned int flags)
+-{
+-    reinterpret_cast<CCountedPointer<NParticleEngine::CParticleEmitter>*>(static_cast<unsigned char*>(emitter) + 36)->CCountedPointer<NParticleEngine::CParticleEmitter>::~CCountedPointer();
+-    reinterpret_cast<CCountedPointer<CBankFileAsyncData>*>(static_cast<unsigned char*>(emitter) + 28)->CCountedPointer<CBankFileAsyncData>::~CCountedPointer();
+-    ((CResource*)(emitter))->CResource::~CResource();
+-    if (flags & 1)
+-        operator delete(emitter);
+-    return emitter;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticleEmitterInfo::CEmitterData::`scalar deleting destructor'(unsigned int) -- the implicit destructor expanded (~CCountedPointer<CParticleEmitter> 0x00AE94A0, ~CCountedPointer<CBankFileAsyncData> 0x009A4400, ~CResource 0x009FC550), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1BD0.
++// Identity: 0x00AF1BD0 is slot 0 of the vftable 0x0129F354, which RTTI gives to NParticleEngine::CParticleEmitterInfo::CEmitterData, and stands in no other table.
++// Option S thin row: the landed unit 0x00AF19A0 stores this vftable and emits this function as a pick-any COMDAT with retail's bytes;
++//   it is included below with no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_CEmitterData_00af19a0.cpp"

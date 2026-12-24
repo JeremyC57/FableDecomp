@@ -1,0 +1,10 @@
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00cfd6c0 -> 00704580 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | home self ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+stand-in 00e05360 -> 008ac970 ??1?$vector@VCScriptThing@@@@QAE@XZ | home self ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE
+stand-in 00e0ad40 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e0ad40 -> 006e7b80 ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ | home self ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+stand-in 00e0ad40 -> 007e74d0 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ | home self ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+stand-in 00e82950 -> 004abe90 ??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z | home self ??0CScriptThing@@QAE@ABV0@@Z
+CALLTARGETS C_PREDBASE_1: 1320 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCGift_Alloc_00efd680.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCGift_Alloc_00efd680.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CGift();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CMarkTestScriptsScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

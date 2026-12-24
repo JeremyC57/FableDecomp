@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb3/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/calltargets.py", line 62, in <module>
+    for a in sorted(open(K+'rows.txt').read().split()):
+                    ~~~~^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/codex_review/kits/C_CAFILE_1/rows.txt'

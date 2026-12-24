@@ -1,0 +1,1 @@
+C_SCRIPTTAB_02 200 rows: copies of the newly seen homes: equal 1100 ; differing, unchanged by the kit 0 of 0 functions; differing and changed by the kit 0 []

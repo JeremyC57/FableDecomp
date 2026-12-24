@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScriptCFireHeartHolder_Alloc_00df2c20.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScriptCFireHeartHolder_Alloc_00df2c20.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CFireHeartHolder();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_SummoningTheShipScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

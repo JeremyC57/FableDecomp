@@ -1,0 +1,19 @@
+base: == C_CMAPSIG_1 at c680ad8b0e 02:57:18
+build: 7 rows proven, 13 renames, 3 leafeq, 7 self respells, 10 table lines, 3 predicted moves (tracker check: 1 mismatches, 0 agree->open (FINDINGS.tsv)), 0 lines left
+KIT_TESTS C_CMAPSIG_1 7 rows, 0 not PASS
+PRE6 OK C_CMAPSIG_1 03:04:44
+== now NEQ
+pkrow done 7
+== head NEQ
+== tables
+checked 0
+0081fec0 before 0  now 0  
+00820080 before 0  now 0  
+wrong before 0 now 0 | objects with tables 0 -> 0 ok now 0
+== outside
+== sigs
+== C_CMAPSIG_1 7 names
+names with another PDB signature: 0
+== models
+LOCAL_MODELS C_CMAPSIG_1 7 row sources, 0 new models, OK
+files 7 shared 0
