@@ -1,7 +1,7 @@
 # C_STHINGDTOR_3: 13 rows with their own model of `CScriptThing` get retail's deleting destructor
 
 Account C kit (builder CB3), from the list of reader R5 for home 0x004AB170 (24 December): the rows where the switch of C_STHINGDTOR_1 and _2 does not reach, because they describe `CScriptThing` in their own text. 13 landed rows. No shared header, no test, no compiler flag and no name changes.
-Built with `respell_batch.py prep / build` (`--model`) at e5d8e6e9fc; at 6a870dba9a none of the files that the build reads had changed, so its objects were taken. Gated at GATEDSHA.
+Built with `respell_batch.py prep / build` (`--model`) at e5d8e6e9fc; at 6a870dba9a none of the files that the build reads had changed, so its objects were taken. Gated at ecdbe3bc83.
 
 **No row is a plain one-line edit except two.** By what changes:
 
