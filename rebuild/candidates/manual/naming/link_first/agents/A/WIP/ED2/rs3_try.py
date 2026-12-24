@@ -22,7 +22,7 @@ for g,a,h in R:
     def w(*q): 
         l='\t'.join([a,g[:-5],hold.get(a,'?')]+[str(x) for x in q])
         print(l[:300]) if A_ else open(out,'a').write(l+'\n')
-    if hold.get(a)!='free' and not A_: w('not free'); continue
+    if hold.get(a) not in('free','A:ED2') and not A_: w('not free'); continue
     kv=C.ent.get(a)
     if not kv: w('no catalog line'); continue
     s=C.text(kv); t=s

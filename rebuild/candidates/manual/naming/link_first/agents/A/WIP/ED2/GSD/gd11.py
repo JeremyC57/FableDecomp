@@ -37,3 +37,6 @@ for a,k in {'00659164':'bv','0071da70':'b','00811470':'bc','008115a0':'bc','008e
     open(V+a+'.cpp','w').write(s[:e]+t+s[e:])
 s=open(V+'00659164.cpp').read(); k='end of the file: speed, as GetSubDef<CVillagePeopleDef> at its home 0x00512FE0.'; assert k in s
 open(V+'00659164.cpp','w').write(s.replace(k,'end of the file: speed, as at their homes.'))
+# 005b43a2: list<long>'s base constructor (home 0x0042AB58) becomes a pick-any copy; strong it clashes with the copies of the other rows in the owner link (step 7b)
+s=open(V+'005b43a2.cpp').read(); k='template<> std::_List_base<long, std::allocator<long> >::_List_base('; assert s.count(k)==1
+open(V+'005b43a2.cpp','w').write(s.replace(k,'template<> __declspec(noinline) inline std::_List_base<long, std::allocator<long> >::_List_base('))

@@ -4,6 +4,7 @@ S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scra
 echo "== strict"; bash $KEEP/strict.sh $K 2>&1 | tail -1
 bash $KEEP/restore.sh; cp $L/kit_$K/extra/*.tsv $L/kit_$K/extra/*.txt $KD/ 2>/dev/null; ls $L/kit_$K/extra
 echo "== tests"; nice -n 10 python3 $T/link_first/coordinator/kit_tests.py $K > $KD/logs/kit_tests.log 2>&1; tail -1 $KD/logs/kit_tests.log
+echo "== owner link (7b)"; bash $KEEP/ownlink.sh $K 2>&1 | tail -12
 echo "== handover"; bash $KEEP/handover.sh $K > $L/ho.txt 2>&1; grep -E "^rc|clashes|define the self|CALLTARGETS|SLOT_CHECK|class tables:|class tables with|BIG|ASM" $L/ho.txt | cut -c1-260
 echo "== pk"; bash $KEEP/pkgate.sh $K > $L/pk.txt 2>&1; grep STOP $L/pk.txt | cut -c1-150 | head -20; tail -1 $L/pk.txt
 bash $KEEP/vthead.sh $K 2>&1 | tail -1; python3 $KEEP/orph.py $K 2>&1 | tail -3 | cut -c1-200
