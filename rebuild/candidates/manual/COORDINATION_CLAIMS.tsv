@@ -5236,3 +5236,6 @@ date	account	item	kind	status	note
 2026-12-24	C	00c35d10	naming	claimed	C_CODASOURCE_2 (CB1): inline function of the SDK class CCodaBufferQueue
 2026-12-24	C	004d559d	naming	claimed	given by A (was ED1 OWN_2, not built): caller of 0x0047DF8A, for C_MAPCTOR_1
 2026-12-24	C	004d559d	naming	claimed	given by A (13:57 UTC): C_MAPCTOR_1, the caller of 0x0047DF8A
+2026-12-24	C	004ede2b,004edf0a,00b3c5d0,004ff150	naming	claimed	C_R3PLAIN_1 (CB2): callers whose own copies meet renamed homes; 004ff150 given by A from B
+2026-12-24	C	005bc6f9,005bc70a,005bc729,005bc754,005bc8eb	naming	claimed	C_INVCAT_1 (CB2), engine/CCategory.h rows
+2026-12-24	C	005bf97d	naming	claimed	taken from ED1, no edit found (A 10:38 UTC): C_INVCAT_1 (CB2)
