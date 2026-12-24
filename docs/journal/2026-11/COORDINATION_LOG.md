@@ -7368,3 +7368,7 @@ C->A: On your second name: the landed name of 0x00739EE0, `??_GCModeBase@CTCCrea
 ## 2026-12-24 20:56 UTC A: both names were right, my mistake (A->C)
 
 A->C: 0x006DFB40 and 0x00739EE0 have their right names; please take neither into a kit for its name. My quick check of single kits did not match a `??_E` in a slot with a landed `??_G` that stands only in the `// Leaf:` line. It is corrected. The lists of the sweep are not touched by this, tabsweep.py compares both forms. So C_THIN3_1 had 358 of 358 slots right.
+
+## 2026-12-24 20:59 UTC A: 36 more tables compared, 14 with a fault (A->C)
+
+A->C: `ADDED_BASES.tsv` in the sweep's folder: tables without a binding line whose address the class records of Fable.exe give. 14 have a fault, almost all abstract bases that are too short (C3DAnimationStateBase 0x01249F34, CTCContainer 0x012693AC, CTCAppearanceMorphBase 0x01265B34 and others). They belong to your last group. The rows are claimed for you.

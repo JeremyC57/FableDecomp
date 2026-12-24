@@ -1,0 +1,65 @@
+table	name	slots_fable_exe	slots_ours	fault	row	wrong_slots
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	004109a0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00410ac0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00410be0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	004859ad	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	004ab710	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	004b8d70	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	004cc3f0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00580371	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	005cc1e8	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	006420f0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00685f80	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	006babd0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	006c9a10	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	007ad6d0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	007b45a0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00800b90	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00cdca70	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00cdcdd0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00e257c0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00e75840	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00e759f0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00eb65a0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00eb6750	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122d644	??_7CPersistContext_TransferableComponentGenericType@@6B@	2	1	stub,short	00f2d4d0	0:STUB:00bfea08:?TransferIn@CPersistContext_TransferableComponentGenericType@@UAEXXZ
+0122dee8	??_7CPersistContext_TransferableVectorGenericType@@6B@	4	1	stub,short	00619710	0:STUB:00bfea08:?GetCount@CPersistContext_TransferableVectorGenericType@@UAEJXZ
+0122dee8	??_7CPersistContext_TransferableVectorGenericType@@6B@	4	1	stub,short	006197d0	0:STUB:00bfea08:?GetCount@CPersistContext_TransferableVectorGenericType@@UAEJXZ
+0122dee8	??_7CPersistContext_TransferableVectorGenericType@@6B@	4	1	stub,short	0074de50	0:STUB:00bfea08:?GetCount@CPersistContext_TransferableVectorGenericType@@UAEJXZ
+01232674	??_7CCombatAbilityStrafeDef@@6B@	25	1	short	0044fdd3	
+01249f34	??_7C3DAnimationStateBase@@6B@	6	3	short	0070c900	
+01249f34	??_7C3DAnimationStateBase@@6B@	6	2	short	0070cad0	0:NOHOME:00550820:?Destroy@CIVCountedPointeeBase@@UAEXH@Z|1:NOHOME:0042d930:?Delete@CIVCountedPointeeBase@@UAEXXZ
+01249f34	??_7C3DAnimationStateBase@@6B@	6	2	short	0070cc70	0:NOHOME:00550820:?Destroy@CIVCountedPointeeBase@@UAEXH@Z|1:NOHOME:0042d930:?Delete@CIVCountedPointeeBase@@UAEXXZ
+01249f34	??_7C3DAnimationStateBase@@6B@	6	2	short	00a3be70	0:NOHOME:00550820:?Destroy@CIVCountedPointeeBase@@UAEXH@Z|1:NOHOME:0042d930:?Delete@CIVCountedPointeeBase@@UAEXXZ
+01249f34	??_7C3DAnimationStateBase@@6B@	6	6	stub	00a3c260	0:NOHOME:00550820:?Destroy@CIVCountedPointeeBase@@UAEXH@Z|1:NOHOME:0042d930:?Delete@CIVCountedPointeeBase@@UAEXXZ|2:STUB:00bfea08:?v02@C3DAnimationStateBase@@UAEXXZ|3:STUB:00bfea08:?v03@C3DAnimationStateBase@@UAEXXZ|4:STUB:00bfea08:?v04@C3DAnimationStateBase@@UAEXXZ|5:STUB:00bfea08:?Validate@C3DAnimationStateBase@@UAEXXZ
+01249f34	??_7C3DAnimationStateBase@@6B@	6	1	short	00a3d570	
+01249f34	??_7C3DAnimationStateBase@@6B@	6	2	short	00a9f0d0	1:NOHOME:0042d930:?GetType@C3DAnimationStateBase@@UBEJXZ
+01255648	??_7CAnimComponentBase@@6B@	9	2	short	005dec70	0:NOHOME:005df5d0:?v00@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?Destroy@CIVCountedPointeeBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	2	short	005ded00	0:NOHOME:005df5d0:?v00@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?Destroy@CIVCountedPointeeBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	9	stub	005df690	0:NOHOME:005df5d0:?v0@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?v1@CAnimComponentBase@@UAEXXZ|2:STUB:00bfea08:?GetType@CAnimComponentBase@@UBEJXZ|3:STUB:00bfea08:?Initialise@CAnimComponentBase@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z|4:STUB:00bfea08:?Alloc@CAnimComponentBase@@UBEPAV1@XZ|5:STUB:00bfea08:?Clone@CAnimComponentBase@@UBEPAV1@XZ|6:STUB:00bfea08:?TransferBinaryIn@CAnimComponentBase@@UAEXAAVCDataInputStream@@@Z|7:STUB:00bfea08:?TransferBinaryOut@CAnimComponentBase@@UBEXAAVCDataOutputStream@@@Z|8:STUB:00bfea08:?SetDefaultValue@CAnimComponentBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	1	short	005df6b0	
+01255648	??_7CAnimComponentBase@@6B@	9	5	stub,short	005df750	2:STUB:00bfea08:?GetType@CAnimComponentBase@@UBEJXZ|3:STUB:00bfea08:?Initialise@CAnimComponentBase@@UAEXXZ|4:STUB:00bfea08:?Alloc@CAnimComponentBase@@UBEPAV1@XZ
+01255648	??_7CAnimComponentBase@@6B@	9	9	stub	005df7f0	0:NOHOME:005df5d0:?v0@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?v1@CAnimComponentBase@@UAEXXZ|2:STUB:00bfea08:?GetType@CAnimComponentBase@@UBEJXZ|3:STUB:00bfea08:?Initialise@CAnimComponentBase@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z|4:STUB:00bfea08:?Alloc@CAnimComponentBase@@UBEPAV1@XZ|5:STUB:00bfea08:?Clone@CAnimComponentBase@@UBEPAV1@XZ|6:STUB:00bfea08:?TransferBinaryIn@CAnimComponentBase@@UAEXAAVCDataInputStream@@@Z|7:STUB:00bfea08:?TransferBinaryOut@CAnimComponentBase@@UBEXAAVCDataOutputStream@@@Z|8:STUB:00bfea08:?SetDefaultValue@CAnimComponentBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	9	stub	005df890	0:NOHOME:005df5d0:?v0@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?v1@CAnimComponentBase@@UAEXXZ|2:STUB:00bfea08:?GetType@CAnimComponentBase@@UBEJXZ|3:STUB:00bfea08:?Initialise@CAnimComponentBase@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z|4:STUB:00bfea08:?Alloc@CAnimComponentBase@@UBEPAV1@XZ|5:STUB:00bfea08:?Clone@CAnimComponentBase@@UBEPAV1@XZ|6:STUB:00bfea08:?TransferBinaryIn@CAnimComponentBase@@UAEXAAVCDataInputStream@@@Z|7:STUB:00bfea08:?TransferBinaryOut@CAnimComponentBase@@UBEXAAVCDataOutputStream@@@Z|8:STUB:00bfea08:?SetDefaultValue@CAnimComponentBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	1	short	005df900	0:NOHOME:005df5d0:?v00@CAnimComponentBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	9	stub	005df930	0:NOHOME:005df5d0:?v0@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?v1@CAnimComponentBase@@UAEXXZ|2:STUB:00bfea08:?GetType@CAnimComponentBase@@UBEJXZ|3:STUB:00bfea08:?Initialise@CAnimComponentBase@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z|4:STUB:00bfea08:?Alloc@CAnimComponentBase@@UBEPAV1@XZ|5:STUB:00bfea08:?Clone@CAnimComponentBase@@UBEPAV1@XZ|6:STUB:00bfea08:?TransferBinaryIn@CAnimComponentBase@@UAEXAAVCDataInputStream@@@Z|7:STUB:00bfea08:?TransferBinaryOut@CAnimComponentBase@@UBEXAAVCDataOutputStream@@@Z|8:STUB:00bfea08:?SetDefaultValue@CAnimComponentBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	9	stub	005dfe90	0:NOHOME:005df5d0:?v0@CIVCountedPointeeBase@@UAEXXZ|1:NOHOME:0042d930:?v1@CAnimComponentBase@@UAEXXZ|2:STUB:00bfea08:?GetType@CAnimComponentBase@@UBEJXZ|3:STUB:00bfea08:?Initialise@CAnimComponentBase@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z|4:STUB:00bfea08:?Alloc@CAnimComponentBase@@UBEPAV1@XZ|5:STUB:00bfea08:?Clone@CAnimComponentBase@@UBEPAV1@XZ|6:STUB:00bfea08:?TransferBinaryIn@CAnimComponentBase@@UAEXAAVCDataInputStream@@@Z|7:STUB:00bfea08:?TransferBinaryOut@CAnimComponentBase@@UBEXAAVCDataOutputStream@@@Z|8:STUB:00bfea08:?SetDefaultValue@CAnimComponentBase@@UAEXXZ
+01255648	??_7CAnimComponentBase@@6B@	9	1	short	005e0030	
+01265b34	??_7CTCAppearanceMorphBase@@6B@	30	5	short	00727580	0:NOHOME:0071ee30:??_ECTCAppearanceMorphBase@@UAEPAXI@Z|1:NOHOME:00686960:?UnknownCTCSlot1@CTCBase@@UAEXXZ|2:NOHOME:006867f0:?UnknownCTCSlot2@CTCBase@@UAEXXZ|3:NOHOME:00686840:?UnknownCTCSlot3@CTCBase@@UAEXXZ
+012693ac	??_7CTCContainer@@6B@	28	1	short	0074e6b0	0:NOHOME:0074fde0:?v00@CTCContainer@@UAEXXZ
+0126a224	??_7CClosedShapeBase@NShape@@6B@	6	1	short	00765080	
+0126a224	??_7CClosedShapeBase@NShape@@6B@	6	1	short	00765370	
+01275908	??_7CPhysicsCoordModelBase@NCameraModes@@6B@	1	1	stub	00850580	0:STUB:00bfea08:?Update@CPhysicsCoordModelBase@NCameraModes@@UAEXXZ
+01275908	??_7CPhysicsCoordModelBase@NCameraModes@@6B@	1	1	stub	0085c950	0:STUB:00bfea08:?Update@CPhysicsCoordModelBase@NCameraModes@@UAEXXZ
+01289890	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	14	1	short	00900241	0:NOHOME:008fda2e:??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+01289890	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	14	1	short	009002a5	0:NOHOME:008fda2e:??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+01289890	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	14	1	short	009002c9	0:NOHOME:008fda2e:??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+01289890	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	14	1	short	009000bc	0:NOHOME:008fda2e:??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+012a3d60	??_7CEnginePersistentPrimitiveBase@@6B@	5	1	short	00b8ff00	0:NOHOME:00b8ffe0:?v000@CEnginePersistentPrimitiveBase@@UAEXXZ
+012a3ed4	??_7CEngineInternalPrimitiveOcclusionBase@@6B@	29	1	short	00bacd50	0:NOHOME:00b9c6f0:?v00@CEngineInternalPrimitiveOcclusionBase@@UAEXXZ
+012a7db0	??_7CLocalDetailPrimitiveBase@@6B@	10	1	short	00bdfb50	0:NOHOME:00bdf720:??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z
+012a7db0	??_7CLocalDetailPrimitiveBase@@6B@	10	1	short	00bfaa80	0:NOHOME:00bdf720:??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z
+012a7db0	??_7CLocalDetailPrimitiveBase@@6B@	10	1	short	00bfac70	0:NOHOME:00bdf720:??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z
+012a7db0	??_7CLocalDetailPrimitiveBase@@6B@	10	1	short	00bfbc50	0:NOHOME:00bdf720:??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z
+012a7db0	??_7CLocalDetailPrimitiveBase@@6B@	10	3	slots,short	00bfbd80	0:NOHOME:00bdf720:??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z|1:OTHER:00bdf700:?Verify@CMovableResource@@UBEKXZ|2:OTHER:00bf9a80:?CanRelocateData@CMovableResource@@UBE_NJ@Z
+012a8014	??_7CLandscapeBackgroundSubNodeBase@@6B@	9	3	stub,short	00be8e60	1:STUB:00bfea08:?Verify@CMovableResource@@UBEKXZ
