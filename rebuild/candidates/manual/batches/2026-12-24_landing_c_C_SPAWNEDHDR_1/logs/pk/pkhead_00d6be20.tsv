@@ -1,0 +1,9 @@
+# leaf ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+EQ	EQ	008ad5c0	b	pickany	13	13	n	n	?clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_HangingTreeEvilScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00d69420	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@UAEXXZ
+EQ	EQ	00d69430	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@UAEPAXI@Z

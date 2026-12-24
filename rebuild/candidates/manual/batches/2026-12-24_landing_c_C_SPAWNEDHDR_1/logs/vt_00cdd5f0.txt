@@ -1,0 +1,5 @@
+00cdd5f0.obj ??_7?$CSpawnedFunc@VCGlobal_TeleportToHeroGuildScript@NScript@@@@6B@ retail 012c2fcc slots 7 OK notes 0
+  BOUND 012c2fcc from the landed bindings; stored by the instruction at 00cdd631
+  0 OK 00cdd690 ??_E?$CSpawnedFunc@VCGlobal_TeleportToHeroGuildScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2fe8 starts here, stored by the instruction at 00cddafb
+GATE2 OK

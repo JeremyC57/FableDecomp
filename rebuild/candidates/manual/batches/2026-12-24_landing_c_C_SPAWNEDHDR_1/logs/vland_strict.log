@@ -1,0 +1,54 @@
+addr       parity           behav  name
+00cdd440   WARN STANDIN_LEAF ??_9@$B7AE (catalog NScript::CQ_SunnyvaleMasterScript::vcall{8}; names another function)
+00cdd440   MATCH            PASS   vcall{8}
+00ce1ad0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cf9100   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00cf9100   RELOCATION_MATCH PASS   RegisterMain
+00d18df0   RELOCATION_MATCH PASS   Main
+00d26190   RELOCATION_MATCH PASS   DoMission
+00d39960   RELOCATION_MATCH PASS   StartRound
+00d76030   RELOCATION_MATCH PASS   SpawnParty
+
+WINS: 7
+  00cdd440 MATCH NScript::CQ_SunnyvaleMasterScript::??_9@$B7AE
+  00ce1ad0 RELOCATION_MATCH CSpawnedFunc<NScript::CHeroBoastsScript>::??_G?$CSpawnedFunc@VCHeroBoastsScript@NScript@@@@UAEPAXI@Z
+  00cf9100 RELOCATION_MATCH NScript::CLadyGreyWifeManagerScript::?RegisterMain@CLadyGreyWifeManagerScript@NScript@@UAEXXZ
+  00d18df0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?Main@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d26190 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::?DoMission@CQ_DragonBossFightScript@NScript@@QAEXXZ
+  00d39960 RELOCATION_MATCH NScript::CQ_FireHeartScript::?StartRound@CQ_FireHeartScript@NScript@@QAEXXZ
+  00d76030 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?SpawnParty@CQ_HangingTreeGoodScript@NScript@@QAEXJAAVCScriptThing@@@Z
+addr       parity           behav  name
+00cdd4a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ce6c10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cf91a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1b200   RELOCATION_MATCH PASS   Main
+00d27460   WARN RELOC_NAME: ?CheckGuildEntering@CQ_EndGameScript@NScript@@QAEXXZ -> 00d27c00 labelled 'CV_ChapelOfEvilScript::EndMission'
+00d27460   RELOCATION_MATCH PASS   Main
+00d3a4a0   WARN RELOC_NAME: ?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ -> 00d3ace0 labelled 'CFishCompOrganiser::SpeakConversationLine'
+00d3a4a0   RELOCATION_MATCH PASS   Main
+00d7c890   RELOCATION_MATCH PASS   Main
+
+WINS: 7
+  00cdd4a0 RELOCATION_MATCH CSpawnedFuncBase::??_GCSpawnedFuncBase@@UAEPAXI@Z
+  00ce6c10 RELOCATION_MATCH CSpawnedFunc1<NScript::CHeroBoastsScript,CCharString>::??_G?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@UAEPAXI@Z
+  00cf91a0 RELOCATION_MATCH CSpawnedFunc<NScript::CLadyGreyWifeManagerScript>::??_G?$CSpawnedFunc@VCLadyGreyWifeManagerScript@NScript@@@@UAEPAXI@Z
+  00d1b200 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::?Main@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d27460 RELOCATION_MATCH NScript::CQ_EndGameScript::?Main@CQ_EndGameScript@NScript@@UAEXXZ
+  00d3a4a0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Prisoner::?Main@CFH_Prisoner@CQ_FireHeartScript@NScript@@EAEXXZ
+  00d7c890 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::?Main@CQ_HeroSoulsArenaScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00ce1a30   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ce1a30   RELOCATION_MATCH PASS   RegisterMain
+00ce7670   RELOCATION_MATCH PASS   Main
+00d17f20   RELOCATION_MATCH PASS   Main
+00d1d100   RELOCATION_MATCH PASS   Main
+00d30030   RELOCATION_MATCH PASS   JackOfBladesBossBattle
+00d74430   RELOCATION_MATCH PASS   DoMission
+
+WINS: 6
+  00ce1a30 RELOCATION_MATCH NScript::CHeroBoastsScript::?RegisterMain@CHeroBoastsScript@NScript@@UAEXXZ
+  00ce7670 RELOCATION_MATCH NScript::CGameflowScript::?Main@CGameflowScript@NScript@@UAEXXZ
+  00d17f20 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?Main@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d1d100 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::?Main@CQ_BreakSiegeScript@NScript@@UAEXXZ
+  00d30030 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::?JackOfBladesBossBattle@CQ_EndGameBossBattleScript@NScript@@QAEXXZ
+  00d74430 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?DoMission@CQ_HangingTreeGoodScript@NScript@@QAEXXZ

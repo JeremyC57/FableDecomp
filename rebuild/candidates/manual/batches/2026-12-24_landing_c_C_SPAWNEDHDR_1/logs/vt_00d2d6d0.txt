@@ -1,0 +1,4 @@
+00d2d6d0.obj ??_7?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@6B@ retail 012cc444 slots 7 OK notes 0
+  BOUND 012cc444 from the landed bindings; stored by the instruction at 00d2d2d1
+  0 OK 00d2d6d0 ??_E?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,4 @@
+00d51460.obj ??_7?$CSpawnedFunc@VCQ_GuildTrainingPreMeleeScript@NScript@@@@6B@ retail 012cf79c slots 7 OK notes 0
+  BOUND 012cf79c from the landed bindings; stored by the instruction at 00d514a1
+  0 OK 00d51500 ??_E?$CSpawnedFunc@VCQ_GuildTrainingPreMeleeScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

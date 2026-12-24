@@ -1,0 +1,4 @@
+00d13070.obj ??_7?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@6B@ retail 012c9edc slots 7 OK notes 0
+  BOUND 012c9edc from the landed bindings; stored by the instruction at 00d130b1, 00d138d2, 00d13a2c
+  0 OK 00d13110 ??_E?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

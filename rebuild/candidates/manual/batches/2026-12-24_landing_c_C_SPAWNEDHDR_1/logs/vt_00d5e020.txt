@@ -1,0 +1,5 @@
+00d5e020.obj ??_7?$CSpawnedFunc@VCQ_GuildTrainingWillScript@NScript@@@@6B@ retail 012d104c slots 7 OK notes 0
+  BOUND 012d104c from the landed bindings; stored by the instruction at 00d5dce1
+  0 OK 00d5e020 ??_E?$CSpawnedFunc@VCQ_GuildTrainingWillScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012d1068 starts here, stored by the instruction at 00d5dd79
+GATE2 OK

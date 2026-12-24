@@ -1,0 +1,7 @@
+00d89e60.obj ??_7?$CEntityScriptBinding@VCQ_HerosOldHouseScript@NScript@@@@6B@ retail 012d5074 slots 1 BAD notes 0
+  BOUND 012d5074 from the landed bindings; stored by the instruction at 00d89f2a, 00d89f96, 00d89ffe
+  RETAIL_LONGER next dword 00d8a960 is a manifest function start
+00d89e60.obj ??_7?$CSpawnedFunc@VCQ_HerosOldHouseScript@NScript@@@@6B@ retail 012d502c slots 7 OK notes 0
+  BOUND 012d502c from the landed bindings; stored by the instruction at 00d89e01, 00d8a07e
+  0 OK 00d8aac0 ??_E?$CSpawnedFunc@VCQ_HerosOldHouseScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 BAD

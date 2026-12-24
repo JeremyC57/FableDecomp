@@ -1,0 +1,4 @@
+00d6be20.obj ??_7?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@6B@ retail 012d1fe8 slots 7 OK notes 0
+  BOUND 012d1fe8 from the landed bindings; stored by the instruction at 00d693d1, 00d699b5, 00d69a33
+  0 OK 00d69430 ??_E?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

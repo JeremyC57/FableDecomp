@@ -1,0 +1,4 @@
+00d7ad70.obj ??_7?$CSpawnedFunc@VCQ_HeroSoulsThunderScript@NScript@@@@6B@ retail 012d349c slots 7 OK notes 0
+  BOUND 012d349c from the landed bindings; stored by the instruction at 00d7adb1
+  0 OK 00d7ae10 ??_E?$CSpawnedFunc@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

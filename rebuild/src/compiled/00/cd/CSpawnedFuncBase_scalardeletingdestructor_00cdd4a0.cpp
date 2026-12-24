@@ -9,6 +9,7 @@
 // Shape: `new` of the class with the constructor defined inline (retail body 0x00CDD450) is this TU's emitter of the vtable and so
 //   of ??_G (descriptive emitter name, not graded).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CSpawnedFuncBase.h"

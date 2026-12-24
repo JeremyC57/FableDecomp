@@ -1,0 +1,9 @@
+??0?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_FireHeartScript@NScript@@P823@AEXXZ@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?GetTime@CTimer@@QBEJXZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ

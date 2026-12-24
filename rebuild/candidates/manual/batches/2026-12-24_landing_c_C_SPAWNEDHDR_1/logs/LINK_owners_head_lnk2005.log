@@ -1,0 +1,1 @@
+00cdd440.obj : error LNK2005: "public: virtual void __thiscall NScript::CQ_SunnyvaleMasterScript::RegisterMain(void)" (?RegisterMain@CQ_SunnyvaleMasterScript@NScript@@UAEXXZ) already defined in 00cdd380.obj

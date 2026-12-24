@@ -1,0 +1,17 @@
+00d16dc0.obj ??_7CScriptThingRuntime@@6B@ retail 01238c8c slots 7 BAD notes 0
+  BOUND 01238c8c from the landed bindings; stored by the instruction at 004aa843, 004ab173, 004abe96
+  BAD the type descriptor in front of 01238c8c names CScriptThing@@
+  0 BAD 004ab170 ??_ECScriptThingRuntime@@UAEPAXI@Z want ??_ECScriptThing@@UAEPAXI@Z;??_GCScriptThing@@UAEPAXI@Z
+  1 BAD 004aa8b0 ?GetName@CScriptThingRuntime@@UBEABVCCharString@@XZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?GetDefName@CScriptThingRuntime@@UBE?AVCCharString@@XZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?GetDataString@CScriptThingRuntime@@UBE?AVCCharString@@XZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?SetDataString@CScriptThingRuntime@@UAEXABVCCharString@@@Z want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?GetFocalPos@CScriptThingRuntime@@UBE?AVC3DVector@@XZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  6 BAD 004aa980 ?GetPos@CScriptThingRuntime@@UBEABVC3DVector@@XZ want ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+  RETAIL_LONGER next dword 004aa9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 7 emitted (our table is short)
+00d16dc0.obj ??_7CSpawnedFuncBounty@@6B@ retail 012ca5e0 slots 7 BAD notes 0
+  BOUND 012ca5e0 from the landed bindings; stored by the instruction at 00d164e5, 00d1685f, 00d16a65
+  0 BAD 00d172e0 ??_ECSpawnedFuncBounty@@UAEPAXI@Z want ??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  4 BAD 00d16780 ?SuspendableProcess@CSpawnedFuncBounty@@UAEXXZ want ?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ
+GATE2 BAD

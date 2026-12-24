@@ -1,0 +1,6 @@
+# leaf ??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NEQ	NEQ	00cdd4c0	a,b	pickany	76	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??0?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+NEQ	NEQ	00d16780	c	pickany	29	50	n	n	?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	107	-	n	n	?MakeOne@@YAPAVCSpawnedFuncBase@@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P834@AEXVCScriptThing@@@ZABV5@@Z

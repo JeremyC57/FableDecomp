@@ -1,0 +1,6 @@
+00d8dd10.obj ??_7?$CEntityScriptBinding@VCQ_HobbeCaveScript@NScript@@@@6B@ retail 012d5828 slots 2 OK notes 0
+  BOUND 012d5828 from the landed bindings; stored by the instruction at 00d8de6d, 00d8ded1, 00d8df35
+00d8dd10.obj ??_7?$CSpawnedFunc@VCQ_HobbeCaveScript@NScript@@@@6B@ retail 012d567c slots 7 OK notes 0
+  BOUND 012d567c from the landed bindings; stored by the instruction at 00d8dc41, 00d8e497, 00d8e514
+  0 OK 00d8dca0 ??_E?$CSpawnedFunc@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

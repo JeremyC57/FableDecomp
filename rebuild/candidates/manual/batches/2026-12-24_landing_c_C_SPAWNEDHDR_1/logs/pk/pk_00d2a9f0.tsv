@@ -1,0 +1,5 @@
+# leaf ??_G?$CSpawnedFunc@VCQ_EndGameFocalSitesScript@NScript@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cdd4c0	a,b	pickany	35	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_EndGameFocalSitesScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_EndGameFocalSitesScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00d2a9e0	c	pickany	15	15	n	n	?SuspendableProcess@?$CSpawnedFunc@VCQ_EndGameFocalSitesScript@NScript@@@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	62	-	n	n	?MakeOne@@YAPAVCSpawnedFuncBase@@ABVCCharString@@KPAVCQ_EndGameFocalSitesScript@NScript@@P834@AEXXZ@Z

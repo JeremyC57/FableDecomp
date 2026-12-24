@@ -1,0 +1,4 @@
+00d255c0.obj ??_7?$CSpawnedFunc@VCQ_DragonBossFightScript@NScript@@@@6B@ retail 012cb720 slots 7 OK notes 0
+  BOUND 012cb720 from the landed bindings; stored by the instruction at 00d25561, 00d2576a, 00d26516
+  0 OK 00d255c0 ??_E?$CSpawnedFunc@VCQ_DragonBossFightScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

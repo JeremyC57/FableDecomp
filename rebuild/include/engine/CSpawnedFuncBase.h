@@ -23,6 +23,12 @@
 #include "rebuild_abi.h"
 #include "engine/CSuspendableProcessMicrothread.h"
 namespace NScript { class CPredicateBase; }
+#ifdef FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+// Per-TU add-only opt-in: the destructor of PPredicate declared only. Retail's ~CSpawnedFuncBase 0x00CDD4C0 calls it out of line (0x00CDD4F0);
+// with the inline body VC7.1 expands it into the implicit ~CSpawnedFuncBase copy of a script object (76 bytes, retail's has 35). The name stands in
+// FableWin.pdb and is landed at that address. For rows whose own function does not expand that destructor.
+template <> CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer();   // 0x00CDD4F0
+#endif
 class CSpawnedFuncBase : public CSuspendableProcessMicrothread {
 public:
     CSpawnedFuncBase(const CCharString&, unsigned long);                 // 0x00CDD450

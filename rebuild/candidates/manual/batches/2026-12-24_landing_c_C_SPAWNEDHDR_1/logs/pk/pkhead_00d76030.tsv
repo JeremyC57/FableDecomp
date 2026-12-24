@@ -1,0 +1,17 @@
+# leaf ?SpawnParty@CQ_HangingTreeGoodScript@NScript@@QAEXJAAVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+NEQ	NEQ	004ab130	b,c	pickany	18	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+NEQ	NEQ	00cdd4c0	a2,b	pickany	76	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+EQ	EQ	007044d0	b,c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	00704580	b	pickany	72	72	n	n	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_HangingTreeGoodScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00d6f450	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@UAEXXZ
+EQ	EQ	00d6f460	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z
+EQ	EQ	008ab980	b,c	pickany	74	74	n	n	??4CScriptThing@@QAEAAV0@ABV0@@Z

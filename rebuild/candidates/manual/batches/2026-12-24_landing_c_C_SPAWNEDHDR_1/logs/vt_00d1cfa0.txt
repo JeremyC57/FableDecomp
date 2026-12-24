@@ -1,0 +1,4 @@
+00d1cfa0.obj ??_7?$CSpawnedFunc@VCQ_BreakSiegeScript@NScript@@@@6B@ retail 012cab98 slots 7 OK notes 0
+  BOUND 012cab98 from the landed bindings; stored by the instruction at 00d1cf41, 00d1d614, 00d1d696
+  0 OK 00d1cfa0 ??_E?$CSpawnedFunc@VCQ_BreakSiegeScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

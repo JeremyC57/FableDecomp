@@ -1,0 +1,19 @@
+# leaf ?StartRound@CQ_FireHeartScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	00e95380	c	pickany	1	1	n	n	?Return@TRetVoid@@QAEXXZ
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	00cdd4c0	a2,b	pickany	35	35	n	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+EQ	EQ	0040f220	b,c	pickany	12	12	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_FireHeartScript@NScript@@P823@AEXXZ@Z
+EQ	EQ	00d346f0	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEXXZ
+EQ	EQ	00d34700	c	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEPAXI@Z

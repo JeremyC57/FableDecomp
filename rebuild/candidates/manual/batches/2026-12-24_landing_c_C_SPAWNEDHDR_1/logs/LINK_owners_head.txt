@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00cdd440.obj : error LNK2005: "public: virtual void __thiscall NScript::CQ_SunnyvaleMasterScript::RegisterMain(void)" (?RegisterMain@CQ_SunnyvaleMasterScript@NScript@@UAEXXZ) already defined in 00cdd380.obj
+Z:\tmp\claude-0\s\912842151751\scratchpad\land_c_C_SPAWNEDHDR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

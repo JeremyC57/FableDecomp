@@ -1,0 +1,5 @@
+00d66ca0.obj ??_7?$CSpawnedFunc@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@6B@ retail 012d1d30 slots 7 OK notes 0
+  BOUND 012d1d30 from the landed bindings; stored by the instruction at 00d665a1, 00d6677a, 00d667f2
+  0 OK 00d66600 ??_E?$CSpawnedFunc@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012d1d4c starts here, stored by the instruction at 00d666fb
+GATE2 OK

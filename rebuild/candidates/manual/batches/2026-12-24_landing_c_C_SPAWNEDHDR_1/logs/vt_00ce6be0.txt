@@ -1,0 +1,4 @@
+00ce6be0.obj ??_7?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@6B@ retail 012c36b8 slots 7 OK notes 0
+  BOUND 012c36b8 from the landed bindings; stored by the instruction at 00ce1bae
+  0 OK 00ce6be0 ??_E?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,13 @@
+??0?$CSpawnedFunc@VCQ_DragonBossFightScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_DragonBossFightScript@NScript@@P823@AEXXZ@Z
+??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z
+??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCScriptThing@@@std@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??1?$allocator@VCScriptThing@@@std@@QAE@XZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

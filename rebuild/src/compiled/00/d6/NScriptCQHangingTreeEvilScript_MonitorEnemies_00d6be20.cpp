@@ -1,3 +1,4 @@
+// Leaf: ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
 // CQ_HangingTreeEvilScript::MonitorEnemies() -- script thread: wait until every current enemy is dead (then flag AllEnemiesDead); if the hero switches regions first, wait for the switch to finish, re-collect the HTE_AssaultGuard enemies and, if any still live, restart this monitor as a fresh thread
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D6BE20, length 369 bytes, plain `ret`.
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, AreAllThingsInVectorDead (__fastcall, 0x00CBED00),
@@ -46,6 +47,7 @@ void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
 //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
 //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CSpawnedFuncBase.h"
 #include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
 

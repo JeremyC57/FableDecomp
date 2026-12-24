@@ -1,0 +1,13 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXXZ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ

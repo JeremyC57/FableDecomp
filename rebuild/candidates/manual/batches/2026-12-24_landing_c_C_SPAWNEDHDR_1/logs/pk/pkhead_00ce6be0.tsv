@@ -1,0 +1,6 @@
+# leaf ??_G?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NEQ	NEQ	00cdd4c0	a,b	pickany	76	35	y	y	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??0?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@QAE@ABVCCharString@@KPAVCHeroBoastsScript@NScript@@P823@AEXJV1@@ZJ2@Z
+NEQ	NEQ	00ce1c70	c	pickany	27	31	n	n	?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	108	-	n	n	?MakeOne@@YAPAVCSpawnedFuncBase@@ABVCCharString@@KPAVCHeroBoastsScript@NScript@@P834@AEXJV2@@ZJ0@Z

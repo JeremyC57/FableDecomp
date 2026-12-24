@@ -1,0 +1,4 @@
+00d24610.obj ??_7?$CSpawnedFunc@VCQ_BowerstoneTownLifeIntroScript@NScript@@@@6B@ retail 012cb540 slots 7 OK notes 0
+  BOUND 012cb540 from the landed bindings; stored by the instruction at 00d23d61
+  0 OK 00d24610 ??_E?$CSpawnedFunc@VCQ_BowerstoneTownLifeIntroScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

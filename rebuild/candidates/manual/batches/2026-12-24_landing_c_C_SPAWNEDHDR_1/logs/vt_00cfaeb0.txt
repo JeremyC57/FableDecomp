@@ -1,0 +1,4 @@
+00cfaeb0.obj ??_7?$CSpawnedFunc@VCQ_AwakeningTheOracleScript@NScript@@@@6B@ retail 012c78ec slots 7 OK notes 0
+  BOUND 012c78ec from the landed bindings; stored by the instruction at 00cfaef1, 00cfb91d
+  0 OK 00cfaf50 ??_E?$CSpawnedFunc@VCQ_AwakeningTheOracleScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,4 @@
+00cf06f0.obj ??_7?$CSpawnedFunc@VCQ_ArenaHoldingScriptScript@NScript@@@@6B@ retail 012c60b4 slots 7 OK notes 0
+  BOUND 012c60b4 from the landed bindings; stored by the instruction at 00cf0731
+  0 OK 00cf6840 ??_E?$CSpawnedFunc@VCQ_ArenaHoldingScriptScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

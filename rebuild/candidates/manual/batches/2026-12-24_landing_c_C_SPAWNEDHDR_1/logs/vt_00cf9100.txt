@@ -1,0 +1,5 @@
+00cf9100.obj ??_7?$CSpawnedFunc@VCLadyGreyWifeManagerScript@NScript@@@@6B@ retail 012c6c90 slots 7 OK notes 0
+  BOUND 012c6c90 from the landed bindings; stored by the instruction at 00cf9141
+  0 OK 00cf91a0 ??_E?$CSpawnedFunc@VCLadyGreyWifeManagerScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c6cac starts here, stored by the instruction at 00cf9369
+GATE2 OK

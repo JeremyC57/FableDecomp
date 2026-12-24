@@ -1,0 +1,5 @@
+00d3ad60.obj ??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@ retail 012ccba4 slots 7 BAD notes 0
+  BOUND 012ccba4 from the landed bindings; stored by the instruction at 00d346a1, 00d356a2, 00d357e6
+  0 BAD 00d34700 ??_E?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@UAEPAXI@Z want ??_G?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEPAXI@Z
+  4 BAD 00d346f0 ?SuspendableProcess@?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@UAEXXZ want ?SuspendableProcess@?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEXXZ
+GATE2 BAD

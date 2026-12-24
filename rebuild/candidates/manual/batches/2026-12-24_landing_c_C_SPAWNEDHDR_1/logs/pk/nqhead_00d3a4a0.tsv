@@ -1,0 +1,5 @@
+0042aab3	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+009ac700	??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEAAVCCharString@@ABV2@@Z
+00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ
+00e241b0	??1CIsThingAlive@NScript@@UAE@XZ

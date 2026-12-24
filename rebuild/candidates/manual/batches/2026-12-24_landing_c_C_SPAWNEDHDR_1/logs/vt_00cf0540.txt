@@ -1,0 +1,4 @@
+00cf0540.obj ??_7?$CSpawnedFunc@VCGameflowAssistanceScript@NScript@@@@6B@ retail 012c5df4 slots 7 OK notes 0
+  BOUND 012c5df4 from the landed bindings; stored by the instruction at 00cefa61, 00cefb01, 00cefb79
+  0 OK 00cf0540 ??_E?$CSpawnedFunc@VCGameflowAssistanceScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK
