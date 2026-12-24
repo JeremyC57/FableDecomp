@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h b/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h
+--- a/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h
++++ b/rebuild/include/engine/CEngineWaterBackgroundSubPatch.h
+@@ -100,6 +100,10 @@
+     unsigned short       Height;                             // +0x56
+     float                MinZ;                               // +0x58
+     float                MaxZ;                               // +0x5c
++#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_ONPOSTRELOCATION
++public:
++    void OnPostRelocation();   // 0x00BFD3B0
++#endif
+ };
+ #pragma pack(pop)
+ 

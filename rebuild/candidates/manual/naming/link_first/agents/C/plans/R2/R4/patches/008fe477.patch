@@ -1,0 +1,118 @@
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
+@@ -1,26 +1,19 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_008fe477@4
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fe477
+-// Destructor forwarder: destroys the embedded member at +0x14, then
+-// tail-jumps to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x14]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// public: virtual __thiscall CAIStateGroup_VersusEnemyBase::~CAIStateGroup_VersusEnemyBase(void)
++// Leaf: ??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE477.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CAIStateGroupBase {
+ public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
++    virtual ~CAIStateGroupBase();                        // 0x008FD288
++    unsigned char _pad04[0x10];
+ };
+-struct FableDestMember_008fe477;
+-struct FableDestHost_008fe477;
++class CAIStateGroup_VersusEnemyBase : public CAIStateGroupBase {
++public:
++    CBaseIntelligentPointer Target;                      // +0x14 (name descriptive)
++};
+ 
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fe477(FableDestHost_008fe477* self)
+-{
+-    ((CBaseIntelligentPointer*)((FableDestMember_008fe477*)((char*)self + 0x14)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++#pragma inline_depth(0)
++void EmitDestructor_008fe477(CAIStateGroup_VersusEnemyBase* object) { object->CAIStateGroup_VersusEnemyBase::~CAIStateGroup_VersusEnemyBase(); }   // forces the implicit destructor into the object; not part of the retail body
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
+@@ -20,8 +20,10 @@
+ #pragma pack(pop)
+ class CThingCreatureBase;
+ 
++#pragma optimize("s", on)
+ class CAIStateGroup_VersusEnemyBase : public CAIStateGroupBase {      // vtable 0x0128CBA4
+ public:
++    virtual ~CAIStateGroup_VersusEnemyBase();
+     CIntelligentPointer<CThingCreatureBase> PTargetThing;                     // +0x14
+     CAIStateGroup_VersusEnemyBase();
+ };
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp
+@@ -1,9 +1,5 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_VersusEnemyBase_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_VersusEnemyBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_VersusEnemyBase_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CAIStateGroup_VersusEnemyBase::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901422.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp
+@@ -4,12 +4,13 @@
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-extern void __fastcall CAIStateGroup_VersusScorpionKing_Destruct(void* stateGroup);
++
++class CAIStateGroup_VersusEnemyBase { public: virtual  ~CAIStateGroup_VersusEnemyBase(); };  // PDB declaration (bodiless)
+ void* __fastcall CAIStateGroup_VersusScorpionKing_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+     ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 29))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    CAIStateGroup_VersusScorpionKing_Destruct(stateGroup);
++    ((CAIStateGroup_VersusEnemyBase*)(stateGroup))->CAIStateGroup_VersusEnemyBase::~CAIStateGroup_VersusEnemyBase();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp
+@@ -1,9 +1,6 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_VersusRockTroll_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_VersusRockTroll_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_VersusRockTroll_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall CAIStateGroup_VersusRockTroll::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00902B86.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CAISTATEGROUP_VERSUSROCKTROLL_VIRTUAL_DTOR
++#include "../src/compiled/00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp"

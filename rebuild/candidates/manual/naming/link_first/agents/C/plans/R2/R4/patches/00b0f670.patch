@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp b/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp
+--- a/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp
++++ b/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp
+@@ -36,4 +36,4 @@
+     for (; first != last; ++first, ++result)
+         new (result) CParamDescPair(*first);
+     return result;
+-}
+\ No newline at end of file
++}

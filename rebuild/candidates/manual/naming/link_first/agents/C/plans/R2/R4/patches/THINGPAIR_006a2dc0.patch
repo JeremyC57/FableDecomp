@@ -1,0 +1,454 @@
+diff --git a/rebuild/src/compiled/00/6a/std_unguardedlinearinsert_006a2dc0.cpp b/rebuild/src/compiled/00/6a/std_unguardedlinearinsert_006a2dc0.cpp
+--- a/rebuild/src/compiled/00/6a/std_unguardedlinearinsert_006a2dc0.cpp
++++ b/rebuild/src/compiled/00/6a/std_unguardedlinearinsert_006a2dc0.cpp
+@@ -1,5 +1,5 @@
+-// std::__unguarded_linear_insert(SThingEntry* last, SThingEntry val, CKeyPairCompareLess comp) -- STLport insertion step: shift greater-keyed (long, CIntelligentPointer<CThing>) pairs up one slot, drop val into the hole
+-// Leaf: __unguarded_linear_insert
++// void std::__unguarded_linear_insert<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2DC0, length 87 bytes (+ int3 padding), `ret 10h`.
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, ::SetPItem @ 0x00A01B90, ::~CBaseIntelligentPointer
+ //   @ 0x00A01C10.
+@@ -11,55 +11,17 @@
+ //   destructor at the end. The key compare is the signed `jl`/`jge`.
+ // Shape: /Gr TU (__fastcall); `next = last - 1` is kept in esi, the shifted-from key stays in eax between the
+ //   compare and the key store (`mov [edi],eax`).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
+ class CThing;
+-class CBaseObject;
+-
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
+-    {
+-        CThing* item = other.GetPItem();
+-        SetPItem((CBaseObject*)item);
+-        return *this;
+-    }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-template <class K, class V> struct pair {
+-    K first;
+-    V second;
+-};
+-
+-typedef pair<long, CIntelligentPointer<CThing> > SThingEntry;   // 12 bytes: key +0, pointer +4 (vptr) / +8 (item)
+-
+-struct CKeyPairCompareLess {                            // empty comparator, passed by value
+-    bool operator()(const SThingEntry& a, const SThingEntry& b) const { return a.first < b.first; }
+-};
+-
+-namespace std {
+-
+-void __fastcall __unguarded_linear_insert(SThingEntry* __last, SThingEntry __val, CKeyPairCompareLess __comp)
+-{
+-    SThingEntry* __next = __last;
+-    --__next;
+-    while (__comp(__val, *__next)) {
+-        *__last = *__next;
+-        __last = __next;
+-        --__next;
+-    }
+-    *__last = __val;
+-}
+-
+-}
+\ No newline at end of file
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__unguarded_linear_insert(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/rebuild/src/compiled/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp b/rebuild/src/compiled/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp
+--- a/rebuild/src/compiled/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp
++++ b/rebuild/src/compiled/00/6a/global_CopyBackwardPairLongThing006a2eb0_006a2eb0.cpp
+@@ -1,39 +1,16 @@
+-// _global::CopyBackward_PairLongThing_006a2eb0(pair<long,CIntelligentPointer<CThing> >*, pair<..>*, pair<..>*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over 12-byte (long, intelligent pointer) pairs
+-// Leaf: CopyBackward_PairLongThing_006a2eb0
++// std::pair<long, CIntelligentPointer<CThing>> * std::__copy_backward<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, int>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer
++// Leaf: ??$__copy_backward@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2EB0, length 80 bytes.
+-// SGI-STL random-access `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first
+-// in ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); the count is
+-// (last - first) / sizeof(T) by reciprocal multiply, the loop counts it down and the moved-back result is returned.
+-// Element: std::pair<long, CIntelligentPointer<CThing> > (the manifest label; 12 bytes = the key + the 8-byte
+-// vtable/item pointer). The implicit operator= copies the key, then PThing = other as SetPItem(other.GetPItem())
+-// (CBaseIntelligentPointer @ 0x00A01B50 / 0x00A01B90, modelled as the landed 0x0080AA60).
+-#include "fable_compiler.h"
+-class CBaseObject;
+-
+-struct CBaseIntelligentPointer {             // 8 bytes: vtable + item
+-    virtual void v00();
+-    void* PData;                             // +0x04
+-    CBaseObject* GetPItem() const;           // 0x00A01B50
+-    void SetPItem(CBaseObject* item);        // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
+ 
+ class CThing;
+-
+-struct PairLongThing {                       // std::pair<long, CIntelligentPointer<CThing> >
+-    long                        first;       // +0x00
+-    CIntelligentPointer<CThing> second;      // +0x04
+-};
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-PairLongThing* __fastcall CopyBackward_PairLongThing_006a2eb0(PairLongThing* first, PairLongThing* last, PairLongThing* result, const random_access_iterator_tag& tag, int* distance)
+-{
+-    for (int n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template std::pair<long, CIntelligentPointer<CThing> >* __fastcall std::__copy_backward(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::random_access_iterator_tag const&, int*);
+diff --git a/rebuild/src/compiled/00/6a/std_linearinsert_006a3830.cpp b/rebuild/src/compiled/00/6a/std_linearinsert_006a3830.cpp
+--- a/rebuild/src/compiled/00/6a/std_linearinsert_006a3830.cpp
++++ b/rebuild/src/compiled/00/6a/std_linearinsert_006a3830.cpp
+@@ -1,5 +1,5 @@
+-// std::__linear_insert(SThingEntry* first, SThingEntry* last, SThingEntry val, CKeyPairCompareLess comp) -- STLport insertion of val at last: a new minimum shifts the whole prefix up one slot, otherwise the unguarded insert
+-// Leaf: __linear_insert
++// void std::__linear_insert<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligent
++// Leaf: ??$__linear_insert@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3830, length 136 bytes (+ int3 padding), `ret 10h`.
+ // Callees: std::__copy_backward @ 0x006A2EB0 (landed as CopyBackward_PairLongThing), std::__unguarded_linear_insert
+ //   @ 0x006A2DC0 (this chunk), CBaseIntelligentPointer ctor @ 0x00A01B10, ::GetPItem @ 0x00A01B50, ::SetPItem
+@@ -12,64 +12,16 @@
+ // Shape: /Gr TU (__fastcall: first ecx, last edx). copy_backward is inline down to the random-access
+ //   `__copy_backward(first, last, result, random_access_iterator_tag(), (int*)0)`; the empty tag temporary is
+ //   homed in the dead comparator slot (`lea eax,[esp+1Ch]`). The else arm copies val into the argument area.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
+ class CThing;
+-class CBaseObject;
+-
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
+-    {
+-        CThing* item = other.GetPItem();
+-        SetPItem((CBaseObject*)item);
+-        return *this;
+-    }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-template <class K, class V> struct pair {
+-    K first;
+-    V second;
+-};
+-
+-typedef pair<long, CIntelligentPointer<CThing> > SThingEntry;   // 12 bytes: key +0, pointer +4 (vptr) / +8 (item)
+-
+-struct CKeyPairCompareLess {                            // empty comparator, passed by value
+-    bool operator()(const SThingEntry& a, const SThingEntry& b) const { return a.first < b.first; }
+-};
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-namespace std {
+-
+-SThingEntry* __fastcall __copy_backward(SThingEntry* __first, SThingEntry* __last, SThingEntry* __result,
+-                                        const random_access_iterator_tag&, int*);   // 0x006A2EB0
+-void __fastcall __unguarded_linear_insert(SThingEntry* __last, SThingEntry __val, CKeyPairCompareLess __comp);   // 0x006A2DC0
+-
+-inline SThingEntry* copy_backward(SThingEntry* __first, SThingEntry* __last, SThingEntry* __result)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-
+-void __fastcall __linear_insert(SThingEntry* __first, SThingEntry* __last, SThingEntry __val, CKeyPairCompareLess __comp)
+-{
+-    if (__comp(__val, *__first)) {
+-        copy_backward(__first, __last, __last + 1);
+-        *__first = __val;
+-    }
+-    else
+-        __unguarded_linear_insert(__last, __val, __comp);
+-}
+-
+-}
+\ No newline at end of file
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__linear_insert(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/rebuild/src/compiled/00/6a/std_insertionsort_006a3b90.cpp b/rebuild/src/compiled/00/6a/std_insertionsort_006a3b90.cpp
+--- a/rebuild/src/compiled/00/6a/std_insertionsort_006a3b90.cpp
++++ b/rebuild/src/compiled/00/6a/std_insertionsort_006a3b90.cpp
+@@ -1,5 +1,5 @@
+-// std::__insertion_sort(SThingEntry* first, SThingEntry* last, CKeyPairCompareLess comp) -- STLport insertion sort of (long, CIntelligentPointer<CThing>) pairs: linear-insert every element after the first
+-// Leaf: __insertion_sort
++// void std::__insertion_sort<std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>)
++// Leaf: ??$__insertion_sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3B90, length 88 bytes (+ int3 padding), `ret 4`.
+ // Callees: std::__linear_insert @ 0x006A3830 (this chunk), CBaseIntelligentPointer ctor @ 0x00A01B10, ::GetPItem
+ //   @ 0x00A01B50, ::SetPItem @ 0x00A01B90; CIntelligentPointer<CThing> vtable 0x01238C6C.
+@@ -8,52 +8,16 @@
+ //   `if (__first == __last) return; for (__i = __first + 1; __i != __last; ++__i) __linear_insert(__first, __i, *__i, __comp);`
+ //   (the value supplied by the caller, copied into the argument area by the pair's implicit copy constructor).
+ // Shape: /Gr TU (__fastcall: first ecx, last edx, the empty comparator on the stack and re-pushed per call).
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++
+ class CThing;
+-class CBaseObject;
+-
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
+-    {
+-        CThing* item = other.GetPItem();
+-        SetPItem((CBaseObject*)item);
+-        return *this;
+-    }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
+-template <class K, class V> struct pair {
+-    K first;
+-    V second;
+-};
+-
+-typedef pair<long, CIntelligentPointer<CThing> > SThingEntry;   // 12 bytes: key +0, pointer +4 (vptr) / +8 (item)
+-
+-struct CKeyPairCompareLess {                            // empty comparator, passed by value
+-    bool operator()(const SThingEntry& a, const SThingEntry& b) const { return a.first < b.first; }
+-};
+-
+-namespace std {
+-
+-void __fastcall __linear_insert(SThingEntry* __first, SThingEntry* __last, SThingEntry __val, CKeyPairCompareLess __comp);   // 0x006A3830
+-
+-void __fastcall __insertion_sort(SThingEntry* __first, SThingEntry* __last, CKeyPairCompareLess __comp)
+-{
+-    if (__first == __last) return;
+-    for (SThingEntry* __i = __first + 1; __i != __last; ++__i)
+-        __linear_insert(__first, __i, *__i, __comp);
+-}
+-
+-}
+\ No newline at end of file
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__insertion_sort(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/rebuild/src/compiled/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp b/rebuild/src/compiled/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp
+--- a/rebuild/src/compiled/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp
++++ b/rebuild/src/compiled/00/6a/global_FinalInsertionSortSElement12006a3d30_006a3d30.cpp
+@@ -1,32 +1,16 @@
+-// SGI __final_insertion_sort<SElement12*, Compare>(12-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
++// void std::__final_insertion_sort<std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>)
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3D30, oracle length 80 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; cmp eax,10h ; jle S ; push ebx ; mov ebx,[comp] ; push edi ; lea edi,[ecx+0xc0] ; push ebx ; mov edx,edi ; call __insertion_sort ; push ebx ; push 0 ; mov edx,esi ; mov ecx,edi ; call __unguarded_insertion_sort_aux ; pop edi ; pop ebx ; pop esi ; ret 4 ; S: mov edx,[comp] ; push edx ; mov edx,esi ; call __insertion_sort ; pop esi ; ret 4
+-// SGI-STL `__final_insertion_sort(first, last, comp)`: ranges longer than __stl_threshold (16)
+-// get `__insertion_sort(first, first + 16, comp)` @ 0x006A3B90 followed by
+-// `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)` @ 0x006A32B0; shorter
+-// ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+-// (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+-// is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-void __fastcall InsertionSort_006a3b90(SElement12* first, SElement12* last, SCompare comp);   // 0x006A3B90
+-void __fastcall UnguardedInsertionSortAux_006a32b0(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x006A32B0
+-
+-void __fastcall FinalInsertionSort_SElement12_006a3d30(SElement12* first, SElement12* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_006a3b90(first, first + 16, comp);
+-        UnguardedInsertionSortAux_006a32b0(first + 16, last, (SElement12*)0, comp);
+-    }
+-    else
+-        InsertionSort_006a3b90(first, last, comp);
+-}
+\ No newline at end of file
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::__final_insertion_sort(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/rebuild/src/compiled/00/6a/global_SortSElement12006a3f20_006a3f20.cpp b/rebuild/src/compiled/00/6a/global_SortSElement12006a3f20_006a3f20.cpp
+--- a/rebuild/src/compiled/00/6a/global_SortSElement12006a3f20_006a3f20.cpp
++++ b/rebuild/src/compiled/00/6a/global_SortSElement12006a3f20_006a3f20.cpp
+@@ -1,40 +1,18 @@
+-// SGI sort<SElement12*, Compare>(12-byte elements) -- introsort loop @ 0x006A3E00 to depth 2*lg(n), then the final insertion sort @ 0x006A3D30
++// void std::sort<std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>> *, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>)
++// Leaf: ??$sort@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@0V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A3F20, oracle length 82 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 12) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort` out of line @ 0x006A3D30.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 15 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_006a3e00(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x006A3E00
+-
+-
+-void __fastcall FinalInsertionSort_006a3d30(SElement12* first, SElement12* last, SCompare comp);   // 0x006A3D30
+-
+-void __fastcall Sort_SElement12_006a3f20(SElement12* first, SElement12* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_006a3e00(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_006a3d30(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++class CThing;
++typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
++template void __fastcall std::sort(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >*, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);
+diff --git a/rebuild/src/compiled/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80.cpp b/rebuild/src/compiled/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80.cpp
+--- a/rebuild/src/compiled/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80.cpp
++++ b/rebuild/src/compiled/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80.cpp
+@@ -1,21 +1,12 @@
+-// CGuiVarTransferBool::TransferToGui @ 006a3f80
+-// Leaf: TransferToGui
+-class CGuiVarTransferBool { public:
+-    void* f0;    // +0x00 -> ecx
+-    void* f4;    // +0x04 -> edx
+-    unsigned char f8;
+-    unsigned char f9;
+-    unsigned char fa;
+-    unsigned char fb;
+-    bool f0c;            // +0x0c  value transferred
+-    bool f0d;            // +0x0d  cleared to 0
+-};
+-
+-// helper @ 0x6a3f20: __fastcall(ecx, edx, bool pushed as int)
+-extern void __fastcall CGuiVarTransferBool_helper(void* ecx, void* edx, bool val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* self)
+-{
+-    CGuiVarTransferBool_helper(self->f0, self->f4, self->f0c);
+-    self->f0d = false;
+-}
+\ No newline at end of file
++// public: void __thiscall CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>::Sort(void)
++// Leaf: ?Sort@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006A3F80.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++class CThing;
++#include "engine/CIntelligentPointer.h"
++#include "engine/CVectorMap.h"
++namespace std { template <class I, class C> void __fastcall sort(I first, I last, C comp); }   // 0x006A3F20
++template void CVectorMap<long, CIntelligentPointer<CThing> >::Sort();

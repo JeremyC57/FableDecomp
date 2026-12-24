@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupClean_IsRunnable_00917a10.cpp b/rebuild/src/compiled/00/91/CAIStateGroupClean_IsRunnable_00917a10.cpp
+--- a/rebuild/src/compiled/00/91/CAIStateGroupClean_IsRunnable_00917a10.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupClean_IsRunnable_00917a10.cpp
+@@ -35,7 +35,7 @@
+     CRefCounted Ref;                                // +0x04
+     unsigned char _pad08[0x3c - 0x08];
+     unsigned long Flags;                            // +0x3c (bit 5: not cleanable)
+-    void ReleaseTemporary() { if (--Ref.Count == 0) Destroy(); }
++    void ReleaseTemporary() const { if (--((CSimBuildingDef*)this)->Ref.Count == 0) ((CSimBuildingDef*)this)->Destroy(); }
+ };
+ 
+ template <class T>
+@@ -51,7 +51,7 @@
+     unsigned char _pad00[0x60];
+     CTCPhysicsBase* Physics;                        // +0x60
+     bool IsPointInside(const C3DVector& point) const;     // 0x0082D000
+-    CDefPointer<CSimBuildingDef> PeekPSimDefinition();      // 0x0082D2D0 (by value, hidden pointer)
++    CDefPointer<const CSimBuildingDef> PeekPSimDefinition() const;      // 0x0082D2D0 (by value, hidden pointer)
+ };
+ 
+ struct CAIStateGroup_Clean
+@@ -74,7 +74,7 @@
+ {
+     if (!GetBuilding())
+         return false;
+-    CDefPointer<CSimBuildingDef> def = GetBuilding()->PeekPSimDefinition();
++    CDefPointer<const CSimBuildingDef> def = GetBuilding()->PeekPSimDefinition();
+     if (def.Object && (def->Flags & 0x20))
+         return false;
+     if (!GetBuilding()->Physics)
+@@ -84,4 +84,4 @@
+     CThingBuilding* building = GetBuilding();
+     building->Physics->GetBoundingInfo(pos, radius);
+     return GetBuilding()->IsPointInside(pos);
+-}
+\ No newline at end of file
++}

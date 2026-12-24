@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp b/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_InitialiseMeshGenerators_00a2ec40.cpp
+@@ -1,5 +1,4 @@
+ // C3DMeshStats::InitialiseMeshGenerators(CMeshDataBank* bank, const CCharString&) -- resolve each generator's object in the bank, dropping generators the bank does not have
+-// Leaf: ?InitialiseMeshGenerators@C3DMeshStats@@QAEXABVCMeshDataBank@@ABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2EC40, oracle length 95 bytes.
+ // Callees: CMeshDataBank lookup by name @ 0x009CCDC0 (thiscall(const CCharString&) returning the bank index, 0 = none;
+ //          the manifest's "CQuestManager::OnQuestStartScreenDisplayed" label is propagated), the SGI-style counted
+@@ -45,12 +44,12 @@
+ };
+ 
+ namespace std {
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // SGI iterator category (user constructor: no zero-init of the temporary, which is built in a dead argument slot)
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class RandomAccessIter, class OutputIter, class Distance>
++OutputIter __fastcall __copy(RandomAccessIter first, RandomAccessIter last, OutputIter result, const random_access_iterator_tag&, Distance*);
++}
+ 
+-// STLport `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)`, declared only: the home is 0x00A32170.
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter first, _RandomAccessIter last, _OutputIter result, const random_access_iterator_tag&, _Distance*);
+-}
++// SGI `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)` instantiated for C3DGeneratorObject*
+ 
+ struct CGeneratorArray {                   // retail CArray<C3DGeneratorObject>: {first, last, end}
+     C3DGeneratorObject* m_pFirst;
+@@ -85,4 +84,4 @@
+             next = MeshGenerators.Erase(it);
+         it = next;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp b/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp
+--- a/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp
++++ b/rebuild/src/compiled/00/a3/STL_copy_00a32170.cpp
+@@ -1,11 +1,16 @@
+-// std::__copy for C3DGeneratorObject -- STLport 4.6
++// C3DGeneratorObject * std::__copy<C3DGeneratorObject *, C3DGeneratorObject *, int>(C3DGeneratorObject *, C3DGeneratorObject *, C3DGeneratorObject *, std::random_access_iterator_tag const &, int *)
+ // Leaf: ??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A32170, 103 bytes (+ int3 padding), `ret 0Ch` (__fastcall: first in ecx,
++//   last in edx, result, the tag reference and the distance pointer on the stack).
++// Identity: called by the landed C3DMeshStats::InitialiseMeshGenerators 0x00A2EC40 (the inlined vector erase) which names it
++//   the SGI counted copy over C3DGeneratorObject; the catalog's "_Copy_impl<CActionInputControl*,...>" is propagated.
+ //   Callee: CCharString::operator=(const CCharString&) @ 0x0099EFB0.
+-// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+-#define FABLE_RETAIL_STLP_COPY_NOINLINE
+-#define FABLE_RETAIL_CCHARSTRING
++// Element: C3DGeneratorObject (64 bytes, see 0x00A31EC0; implicit assignment = 13-dword `rep movsd` + string assignment +
++//   dword + byte).
++// Shape: SGI `for (Distance n = last - first; n > 0; --n) { *result = *first; ++first; ++result; } return result;` -- a
++//   signed count (`sar edx,6 ; jle`) spilled to the dead tag-argument slot, the early exit returning result unchanged.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#include "rebuild_abi.h"
+ #include "stlport/fable_containers.h"
+-#include "fable_string.h"
+ #include "engine/C3DGeneratorObject.h"
+-template C3DGeneratorObject* __fastcall std::__copy(C3DGeneratorObject*, C3DGeneratorObject*, C3DGeneratorObject*, const std::random_access_iterator_tag&, int*);
++template C3DGeneratorObject * __fastcall std::__copy<C3DGeneratorObject *, C3DGeneratorObject *, int>(C3DGeneratorObject *, C3DGeneratorObject *, C3DGeneratorObject *, std::random_access_iterator_tag const &, int *);

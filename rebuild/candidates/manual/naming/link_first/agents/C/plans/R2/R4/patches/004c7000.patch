@@ -1,11 +1,20 @@
-diff --git a/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp b/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
-@@ -0,0 +1,6 @@
+diff --git a/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp b/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
+--- a/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
++++ b/rebuild/src/compiled/00/4c/NTCMessagesCMessageBase_scalardeletingdestructor_004c7000.cpp
+@@ -1,10 +1,6 @@
+-// Leaf: ?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z
 +// public: virtual void * __thiscall NTCMessages::CMessageBase::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCMessageBase@NTCMessages@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004C7000.
-+// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClass.h"
+-struct CMessageBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CMessageBase::ScalarDeletingDestructor(unsigned flags) {
+-    CBaseClass::~CBaseClass();             // 0x0099A2E0
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#include "../src/compiled/00/4c/CMessageBase_CMessageBase_004c6fb0.cpp"

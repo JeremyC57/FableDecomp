@@ -1,0 +1,81 @@
+diff --git a/rebuild/src/compiled/00/4a/CCountedComponentHolder004ae3e0_CCountedComponentHolder004ae3e0_004ae3e0.cpp b/rebuild/src/compiled/00/4a/CCountedComponentHolder004ae3e0_CCountedComponentHolder004ae3e0_004ae3e0.cpp
+--- a/rebuild/src/compiled/00/4a/CCountedComponentHolder004ae3e0_CCountedComponentHolder004ae3e0_004ae3e0.cpp
++++ b/rebuild/src/compiled/00/4a/CCountedComponentHolder004ae3e0_CCountedComponentHolder004ae3e0_004ae3e0.cpp
+@@ -1,47 +1,37 @@
+-// CCountedComponentHolder_004ae3e0::~CCountedComponentHolder_004ae3e0() -- destructor: destroy the vector of wide-string records at +0x1c, then release and clear the intrusive counted pointer at +0x18
+-// Leaf: ??1CCountedComponentHolder_004ae3e0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AE3E0, length 37 bytes, plain `ret`; no call or address references (an
+-// unreferenced COMDAT). The owning class is not recoverable (descriptive name); the manifest label
+-// `_Dest_val<allocator<pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>>>>` is propagated over the shape.
+-// Callees: 0x004AE040 = the out-of-line destructor of a vector of 0x18-byte records holding CWideStrings at +4/+8
+-// (its body: walk [start,finish) destroying both strings, then free(start)); the pointee's virtual slot 1 on zero count.
+-// Shape: members in reverse order -- the +0x1c vector first, then ~CIVCountedPointer inlined with the zero store inside
+-// the non-null arm. Bytes +0x00..+0x17 are trivially destructible.
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase();
+-    virtual void DeleteThis();                               // slot 1 (+4)
+-    unsigned long IVRefCount;                                // +0x04
+-};
+-class CAnimComponentBase : public CIVCountedPointeeBase { public: };
+-
+-template<class T> class CIVCountedPointer {
+-public:
++// public: __thiscall CMusicManager::~CMusicManager(void)
++// Leaf: ??1CMusicManager@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AE3E0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "fable_compiler.h"
++class CSoundDef { public: virtual void v00(); virtual void Destroy(); long RefCount; };   // layout only
++template <class T> class CDefPointer { public:
+     T* Object;
+-    ~CIVCountedPointer()
++    FABLE_FORCEINLINE ~CDefPointer()
+     {
+-        T* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->DeleteThis();
++        T* p = Object;
++        if (p) {
++            if (--p->RefCount == 0)
++                p->Destroy();
+             Object = 0;
+         }
+     }
+ };
+-
+-struct CWideStringRecordVector {                             // vector<{?, CWideString, CWideString, ...}> (0x18-byte records)
+-    void* m_pStart;
+-    void* m_pFinish;
+-    void* m_pEndOfStorage;
+-    ~CWideStringRecordVector();                              // 0x004AE040
++template <class K, class V> class CKeyPairCompareLess { };
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    ~vector();                                    // 0x004AE040
++private:
++    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+ };
+-
+-struct CCountedComponentHolder_004ae3e0 {
+-    unsigned char _pad00[0x18];                              // +0x00 trivially destructible members
+-    CIVCountedPointer<CAnimComponentBase> m_pComponent;      // +0x18
+-    CWideStringRecordVector m_records;                       // +0x1c
+-    ~CCountedComponentHolder_004ae3e0();
++}
++template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap : public std::vector<std::pair<K, V> > { C Compare; bool Dirty; };
++class CMusicManager { public:
++    class CRegisteredMusicEntry;
++    long CurrentState[6];                         // +0x00
++    CDefPointer<CSoundDef> PSoundDef;             // +0x18
++    CVectorMap<long, CRegisteredMusicEntry> RegisteredMusic;   // +0x1C
+ };
+-
+-CCountedComponentHolder_004ae3e0::~CCountedComponentHolder_004ae3e0()
+-{
+-}
+\ No newline at end of file
++// forces the implicit destructor into the object; not part of the retail body
++void DestroyOne_004ae3e0(CMusicManager* p) { p->CMusicManager::~CMusicManager(); }

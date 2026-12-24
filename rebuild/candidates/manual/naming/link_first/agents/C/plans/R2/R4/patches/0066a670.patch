@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+--- a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
++++ b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+@@ -1,21 +1,19 @@
+-class CBaseObject;
+-class CBaseObjectPointer;
++// public: virtual __thiscall CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion(void)
++// Leaf: ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A670.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CCombatActionBase {
+ public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
++    unsigned char _pad04[0x110];
++    virtual ~CCombatActionBase();                        // 0x0062E900
+ };
+-struct Sub { char b; };
+-// Leaf: ?DestVal_Music_C@@YIXPAUOwner@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++class CCombatAction_GenericResponseToExplosion : public CCombatActionBase {
++public:
++    CBaseIntelligentPointer Target;                      // +0x114 (name descriptive)
++};
+ 
+-// call target at 0xa01c10: __fastcall method (ecx = this+0x114)
+-// tail-call target at 0x62e900: __fastcall method (ecx = this)
+-struct Owner;
+-
+-void __fastcall DestVal_Music_C(Owner* self)
+-{
+-    ((CBaseIntelligentPointer*)((Sub*)((char*)self + 0x114)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();
+-}
+\ No newline at end of file
++#pragma inline_depth(0)
++void EmitDestructor_0066a670(CCombatAction_GenericResponseToExplosion* object) { object->CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion(); }   // forces the implicit destructor into the object; not part of the retail body
++#pragma inline_depth()

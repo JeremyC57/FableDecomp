@@ -1,0 +1,116 @@
+diff --git a/rebuild/src/compiled/00/71/STL_swap_0071fdf0.cpp b/rebuild/src/compiled/00/71/STL_swap_0071fdf0.cpp
+--- a/rebuild/src/compiled/00/71/STL_swap_0071fdf0.cpp
++++ b/rebuild/src/compiled/00/71/STL_swap_0071fdf0.cpp
+@@ -1,5 +1,5 @@
+-// std::swap(pair<EHeroMorphType,CTextureMorphEntry>& a, pair<EHeroMorphType,CTextureMorphEntry>& b) -- exchange two hero texture-morph table entries (morph type key + texture layer + blend description) through a by-value temporary
+-// Leaf: ??$swap@
++// void std::swap<std::pair<long, CTCHeroMorph::CTextureLayer>>(std::pair<long, CTCHeroMorph::CTextureLayer> &, std::pair<long, CTCHeroMorph::CTextureLayer> &)
++// Leaf: ??$swap@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@std@@YIXAAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071FDF0, 118 bytes (+ int3 padding), /Gr `__fastcall` (a in ecx -> esi, b in edx
+ //   -> edi), plain `ret`; 0x18-byte frame temporary.
+ // Identity: the hero texture-morph table sort TU (landed __adjust_heap 0x0071FF00 and __pop_heap 0x00720610 over the
+@@ -11,7 +11,7 @@
+ // Shape: STLport `swap(T& a, T& b) { T tmp = a; a = b; b = tmp; }` over STLport's pair (user copy constructor): the
+ //   temporary takes the key and the layer as words and the blend through its copy constructor; both assignments are
+ //   the implicit six-dword copies (no destructor: every member is trivially destructible).
+-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+ 
+ class CRGBColour { public:                                     // D3DCOLOR byte order
+@@ -26,9 +26,12 @@
+     CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+ };
+ 
+-class CTextureMorphEntry { public:                             // retail, 20 bytes
++class CTCHeroMorph {
++public:
++class CTextureLayer { public:                             // retail, 20 bytes
+     long                TextureLayer;                   // +0x00
+     CCompositeBlendDesc Blend;                          // +0x04
++};
+ };
+ 
+ namespace std {
+@@ -48,5 +51,5 @@
+     __b = __tmp;
+ }
+ 
+-template void __fastcall swap<pair<EHeroMorphType, CTextureMorphEntry> >(pair<EHeroMorphType, CTextureMorphEntry>&, pair<EHeroMorphType, CTextureMorphEntry>&);
+-}
+\ No newline at end of file
++template void __fastcall swap<pair<long, CTCHeroMorph::CTextureLayer> >(pair<long, CTCHeroMorph::CTextureLayer>&, pair<long, CTCHeroMorph::CTextureLayer>&);
++}
+diff --git a/rebuild/src/compiled/00/72/global_unguardedpartition_00720c00.cpp b/rebuild/src/compiled/00/72/global_unguardedpartition_00720c00.cpp
+--- a/rebuild/src/compiled/00/72/global_unguardedpartition_00720c00.cpp
++++ b/rebuild/src/compiled/00/72/global_unguardedpartition_00720c00.cpp
+@@ -1,16 +1,8 @@
+-// _global::__unguarded_partition(pair<EHeroMorphType,CTextureMorphEntry>* first, pair<EHeroMorphType,CTextureMorphEntry>* last, pair<EHeroMorphType,CTextureMorphEntry> pivot, CKeyPairCompareLess<EHeroMorphType,CTextureMorphEntry> comp) -- STLport quicksort partition of the hero texture-morph table around a by-value pivot key; returns the cut
+-// Leaf: __unguarded_partition
++// std::pair<long, CTCHeroMorph::CTextureLayer> * std::__unguarded_partition<std::pair<long, CTCHeroMorph::CTextureLayer> *, std::pair<long, CTCHeroMorph::CTextureLayer>, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>(std::pair<long, CTCHeroMorph::CTextureLayer> *, std::pair<long, CTCHeroMorph
++// Leaf: ??$__unguarded_partition@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00720C00, 76 bytes, `ret 1Ch`.
+-// Label correction: the catalog "Partition_CTextureLayer_24byte" is a descriptive auto label; the body is STLport
+-//   `__unguarded_partition(first, last, pivot, comp)` (caller 0x00721F12, the __introsort_loop of the same
+-//   instantiation).
+-// Callee: iter_swap / swap of two entries @ 0x0071FDF0 (__fastcall a in ecx, b in edx; its catalog label is
+-//   swap<CTCHeroMorph::CTextureLayer>).
+-// Convention: /Gr (link-time __fastcall): first in ecx (edi), last in edx (esi), the 24-byte pivot and the empty
+-//   comparator on the stack (0x18 + 4 = 0x1C).  The pivot key is loaded once into ebx.
+-// Element: the landed __adjust_heap 0x0071FF00 model (pair<EHeroMorphType, CTextureMorphEntry>, signed key).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include "fable_compiler.h"
+-enum EHeroMorphType { HERO_MORPH_NONE = 0 };
+ enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0 };
+ class CRGBColour { public:                                // D3DCOLOR byte order
+     unsigned char B, G, R, A;
+@@ -24,24 +16,29 @@
+     CRGBColour          SpecularColour;            // +0x0c
+     CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+ };
+-class CTextureMorphEntry { public:
++class CTCHeroMorph {
++public:
++class CTextureLayer { public:
+     long                TextureLayer;              // +0x00
+     CCompositeBlendDesc Blend;                     // +0x04
+ };
++};
++namespace std {
+ template <class T1, class T2> struct pair {
+     T1 first;
+     T2 second;
+ };
++}
+ template <class K, class V> class CKeyPairCompareLess { public:
+     char m_tag;
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+-typedef pair<EHeroMorphType, CTextureMorphEntry> CMorphPair;
+-typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> CMorphLess;
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> CMorphPair;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> CMorphLess;
+ 
+-void __fastcall iter_swap(CMorphPair* a, CMorphPair* b);   // 0x0071FDF0
+-
+-CMorphPair* __fastcall __unguarded_partition(CMorphPair* first, CMorphPair* last, CMorphPair pivot, CMorphLess comp)
++namespace std {
++template <class T> void __fastcall swap(T& a, T& b);   // 0x0071FDF0
++template <class I, class T, class C> I __fastcall __unguarded_partition(I first, I last, T pivot, C comp)
+ {
+     for (;;) {
+         while (comp(*first, pivot))
+@@ -51,7 +48,9 @@
+             --last;
+         if (!(first < last))
+             return first;
+-        iter_swap(first, last);
++        swap(*first, *last);
+         ++first;
+     }
+-}
+\ No newline at end of file
++}
++template CMorphPair* __fastcall __unguarded_partition(CMorphPair*, CMorphPair*, CMorphPair, CMorphLess);
++}

@@ -1,8 +1,7 @@
-diff --git a/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp b/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp
-@@ -0,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp b/rebuild/src/compiled/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp
+--- a/rebuild/src/compiled/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp
++++ b/rebuild/src/compiled/00/4d/CStockItemDef_GetSizeofClass_004d4110.cpp
+@@ -1,5 +1,14 @@
 +// public: virtual unsigned long __thiscall CStockItemDef::GetSizeofClass(void)
 +// Leaf: ?GetSizeofClass@CStockItemDef@@UAEKXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004D4110.
@@ -12,8 +11,12 @@ new file mode 100644
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#include "engine/CStockItemDef.h"
 +
-+#pragma optimize("s",on)
+ #pragma optimize("s",on)
+-int __fastcall CStockItemDef_GetSizeofClass()
 +unsigned long CStockItemDef::GetSizeofClass()
-+{
+ {
+-    return 64;
+-}
+\ No newline at end of file
 +    return sizeof(CStockItemDef);
 +}

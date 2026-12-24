@@ -1,0 +1,58 @@
+diff --git a/rebuild/include/engine/CTCInventoryItem.h b/rebuild/include/engine/CTCInventoryItem.h
+--- a/rebuild/include/engine/CTCInventoryItem.h
++++ b/rebuild/include/engine/CTCInventoryItem.h
+@@ -124,8 +124,7 @@
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
+     // NF56 opt-in (rows 0x005D96F0 GetUIInventoryCategory / 0x005D99D0 GetInventoryType): the static def cache the static accessors
+     // read. FableWin.pdb ?CacheDef@CTCInventoryItem@@CI_NJ@Z (private static __fastcall, out of line at 0x005D94B0: loads the thing def and
+-    // its CInventoryItemDef for defIndex); the cached CInventoryItemDef pointer at 0x013B8C18 has no PDB data symbol: descriptive name,
+-    // the public spelling the landed rows bind (?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A).
++    // its CInventoryItemDef for defIndex); the cached pointer at 0x013B8C18 is the private static MostRecentInventoryItemDef (Ego_d.pdb).
+     // Needs engine/CDefPointer.h and engine/CInventoryItemDef.h. Declarations only; no layout change (statics).
+ private:
+ #ifdef FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+@@ -134,11 +133,10 @@
+ #ifndef FABLE_RETAIL_INVENTORY_CONTEXT_CACHE_PASS30
+     static CDefPointer<const CThingBaseDef> MostRecentThingDef;
+ #endif
+-    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;
+-#endif
++#endif
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;         // 0x013B8C18
+     static bool __fastcall CacheDef(long defIndex);                                 // 0x005D94B0
+ public:
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                    // 0x013B8C18
+ #endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISCONFISCATABLE
+     // NF59 opt-in (2026-11-17, row 0x005D9790): Ego_r.pdb 0x0055A6F0 / FableWin.pdb 0x01E02690 ?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z,
+@@ -333,10 +331,20 @@
+ class CDefPointeeBase;
+ struct CTCInventoryBase;
+ 
++class CPersistContext;
+ #pragma pack(push, 1)
+ class CTCInventoryItem {
+ public:
++#ifndef FABLE_RETAIL_CTCINVENTORYITEM_ONSERIALISE
++#ifdef FABLE_RETAIL_CTCINVENTORYITEM_FLAT_VIRTUALS
++    // Opt-in (rows 0x005D9380 0x005D9BF0): declarations only, in the place of the flattened vptr; no layout change.
++    virtual void OnCreate();                                      // 0x005D9380
++    virtual void OnSerialise(class CPersistContext& context, bool);   // 0x005D9BF0
++public:
++#else
+     void*             __vftable;                             // +0x00 vptr, or first dword of a flattened base subobject
++#endif
++#endif
+     long              slot;                                  // +0x04 retail-only long (previous header)
+     long              field8;                                // +0x08 retail-only long (previous header)
+     CDefPointeeBase*  PDef_Object;                           // +0x0c CDefPointer<CInventoryItemDef_const_>::Object
+@@ -375,7 +383,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(208, sizeof(CTCInventoryItem) == 0x28);
++#ifndef FABLE_RETAIL_CTCINVENTORYITEM_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(209, offsetof(CTCInventoryItem, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(210, offsetof(CTCInventoryItem, slot) == 0x4);
+ FABLE_STATIC_ASSERT_AT(211, offsetof(CTCInventoryItem, field8) == 0x8);
+ FABLE_STATIC_ASSERT_AT(212, offsetof(CTCInventoryItem, PDef_Object) == 0xc);

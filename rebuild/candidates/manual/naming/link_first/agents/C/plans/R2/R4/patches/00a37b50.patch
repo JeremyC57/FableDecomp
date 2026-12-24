@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/a3/CClassTypeInfo_CClassTypeInfo_00a37b50.cpp b/rebuild/src/compiled/00/a3/CClassTypeInfo_CClassTypeInfo_00a37b50.cpp
+--- a/rebuild/src/compiled/00/a3/CClassTypeInfo_CClassTypeInfo_00a37b50.cpp
++++ b/rebuild/src/compiled/00/a3/CClassTypeInfo_CClassTypeInfo_00a37b50.cpp
+@@ -89,4 +89,4 @@
+     , AllocFunc(other.AllocFunc)
+     , Name(other.Name)
+ {
+-}
+\ No newline at end of file
++}

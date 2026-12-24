@@ -1,0 +1,77 @@
+diff --git a/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp b/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp
+--- a/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp
++++ b/rebuild/src/compiled/00/6a/CTCCarrying_HasCarrySlot_006a11b0.cpp
+@@ -1,4 +1,5 @@
+-// CTCCarrying::HasCarrySlot(long slot) -- is there an entry for the slot in the CarrySlots map?
++// public: bool __thiscall CTCCarrying::HasCarrySlot(long) const
++// Leaf: ?HasCarrySlot@CTCCarrying@@QBE_NJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A11B0, oracle length 51 bytes.
+ // Callees: CVectorMap<long,CIntelligentPointer<CThing>>::LowerBound(const long&) @ 0x006A2A10 (manifest).
+ // Identity: the manifest label "C3DMeshStats::HasDummyObject" is propagated and rejected. The neighbours
+@@ -12,38 +13,38 @@
+ // Shape: the map's Find() is inlined -- lower bound, then "not found" when the bound is end() or the key
+ // sorts before the element's key -- and the result is compared with end() (re-read from the map, the
+ // retail vector's `last` pointer at +4) to give the bool.
+-struct CIntelligentPointer { void* m_vtable; void* m_pThing; };
+-
+-struct SCarrySlotEntry {                   // pair<long, CIntelligentPointer<CThing>>
+-    long                first;
+-    CIntelligentPointer second;
+-};
+-
+-struct CCarrySlotMap {                     // retail CVectorMap<long,CIntelligentPointer<CThing>>: sorted vector + compare + dirty
+-    SCarrySlotEntry* m_pFirst;
+-    SCarrySlotEntry* m_pLast;
+-    SCarrySlotEntry* m_pEnd;
+-    bool             m_compare;
+-    bool             m_dirty;
+-    SCarrySlotEntry* LowerBound(const long& key);   // 0x006A2A10
+-    SCarrySlotEntry* End() { return m_pLast; }
+-    SCarrySlotEntry* Find(const long& key)
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CThing;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
++template <class K, class V> class CKeyPairCompareLess { public: bool Unused; };
++template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap {
++public:
++    typedef const std::pair<K, V>* const_iterator;
++    const_iterator LowerBound(const K& key) const;   // 0x006A2A10
++    const_iterator end() const { return _M_finish; }
++    const_iterator Find(const K& key) const
+     {
+-        SCarrySlotEntry* it = LowerBound(key);
+-        if (it == End() || key < it->first)
+-            it = End();
++        const_iterator it = LowerBound(key);
++        if (it == end() || key < it->first)
++            it = end();
+         return it;
+     }
++private:
++    std::pair<K, V>* _M_start;
++    std::pair<K, V>* _M_finish;
++    std::pair<K, V>* _M_end_of_storage;
++    C Compare;
++    bool Dirty;
+ };
+-
+ class CTCCarrying { public:
+     virtual void v00();
+-    unsigned char _pad_0x04[0x0c - 0x04];  // +0x4 .. +0xC: CTCBase state
+-    CCarrySlotMap CarrySlots;              // +0xC
+-    bool HasCarrySlot(long slot);
++    unsigned char _pad_0x04[0x0c - 0x04];
++    CVectorMap<long, CIntelligentPointer<CThing> > CarrySlots;   // +0x0C
++    bool HasCarrySlot(long slot) const;
+ };
+-
+-bool CTCCarrying::HasCarrySlot(long slot)
++bool CTCCarrying::HasCarrySlot(long slot) const
+ {
+-    return CarrySlots.Find(slot) != CarrySlots.End();
+-}
+\ No newline at end of file
++    return CarrySlots.Find(slot) != CarrySlots.end();
++}

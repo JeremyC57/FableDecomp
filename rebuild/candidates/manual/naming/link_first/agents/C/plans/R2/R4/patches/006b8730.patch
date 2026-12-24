@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8730.cpp b/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8730.cpp
+--- a/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8730.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironmentSpellEffectInterpolator_RadialBlurFadeTo_006b8730.cpp
+@@ -1,19 +1,23 @@
+-// CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(long a, long b, float strength, long c, float radius, long d, long e, long f) -- forward to the vector overload with the two floats splat into 12-byte temporaries
++// public: void * __thiscall CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float, NScreenEffect::ScreenEffectPriority, float, float, float, float, float, float)
++// Leaf: ?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@MMMMMM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B8730, length 89 bytes.
+ // Callees: the vector overload @ 0x006B8550 (on `this`, ecx passed straight through; the manifest label is a propagated _Ucopy symbol). Shape: a 0x18-byte frame
+ // holding the two temporaries (the radius splat at the bottom, the strength splat above it) built as dword copies of the argument slots, eight pushes
+ // last-first; `add esp,18h ; ret 20h`.
+-struct C3DVector_006b8730 {
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class C3DVector {
++public:
+     float X, Y, Z;
+-    C3DVector_006b8730(float x, float y, float z) : X(x), Y(y), Z(z) { }
++    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+ };
+ 
++namespace NScreenEffect { enum ScreenEffectPriority { SCREENEFFECTPRIORITY_FORCE_DWORD = 0x7fffffff }; }
+ class CEnvironmentSpellEffectInterpolator { public:
+-    void RadialBlurFadeTo(long a, long b, const C3DVector_006b8730& strength, long c, const C3DVector_006b8730& radius, long d, long e, long f);   // 0x006B8550
+-    void RadialBlurFadeTo(long a, long b, float strength, long c, float radius, long d, long e, long f);
++    void* RadialBlurFadeTo(float a, NScreenEffect::ScreenEffectPriority b, const C3DVector& strength, float c, const C3DVector& radius, float d, float e, float f);   // 0x006B8550
++    void* RadialBlurFadeTo(float a, NScreenEffect::ScreenEffectPriority b, float strength, float c, float radius, float d, float e, float f);
+ };
+ 
+-void CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(long a, long b, float strength, long c, float radius, long d, long e, long f)
++void* CEnvironmentSpellEffectInterpolator::RadialBlurFadeTo(float a, NScreenEffect::ScreenEffectPriority b, float strength, float c, float radius, float d, float e, float f)
+ {
+-    RadialBlurFadeTo(a, b, C3DVector_006b8730(strength, strength, strength), c, C3DVector_006b8730(radius, radius, radius), d, e, f);
+-}
+\ No newline at end of file
++    return RadialBlurFadeTo(a, b, C3DVector(strength, strength, strength), c, C3DVector(radius, radius, radius), d, e, f);
++}

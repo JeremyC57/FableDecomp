@@ -1,38 +1,27 @@
-diff --git a/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp b/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
-new file mode 100644
---- /dev/null
-+++ b/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
-@@ -0,0 +1,13 @@
-+// dynamic initializer for CStatic_01229030 g_CStatic_01229030_01229030 @ 0x01229030 -- has nothing to run for the constructor, then registers its destructor with atexit
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE20, oracle length 12 bytes.
-+// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-+//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-+//
-+// Retail bytes:  push 0x1229030 ; call 0x4012bc ; pop ecx ; ret 
-+// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229030
-+// living at 0x01229030: it has nothing to run for the constructor and registers the
-+// destructor thunk @ 0x01229030 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-+// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-+// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-+// real identifier is not recoverable. One of 43 bodies of this shape.
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
+@@ -10,9 +10,4 @@
+ // with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+ // exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+ // real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229030 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229030();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01229030 g_CStatic_01229030_01229030;
+\ No newline at end of file
 +#include "../src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp"
-diff --git a/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp b/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
-new file mode 100644
---- /dev/null
-+++ b/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
-@@ -0,0 +1,15 @@
-+// StaticDestruction::Destroy_s_CachedThingDef() -- Release the cached definition at shutdown.
-+// Leaf: _$E2
-+// Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c14. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
-+// Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
-+#include "fable_compiler.h"
-+#ifndef _MSC_VER
-+#define __forceinline inline
-+#endif
-+class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
-+class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
-+template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
-+class CThingBaseDef;
-+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+diff --git a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
+--- a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
++++ b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
+@@ -11,5 +11,5 @@
+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+ class CThingBaseDef;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CThingBaseDef> s_CachedThingDef;};
+-CDefPointer<const CThingBaseDef> CTCInventoryItem::s_CachedThingDef;
+\ No newline at end of file
 +class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:private: static CDefPointer<const CThingBaseDef> MostRecentThingDef; public:};
 +CDefPointer<const CThingBaseDef> CTCInventoryItem::MostRecentThingDef;

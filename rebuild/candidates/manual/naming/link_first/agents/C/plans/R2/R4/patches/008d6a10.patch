@@ -1,33 +1,24 @@
-diff --git a/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp b/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp
-@@ -0,0 +1,28 @@
-+// CModeDragonRearUp::OnDeactivate  @ 008d6a10
-+struct CModeDragonRearUp;
-+
-+class CThingAICreature { public:
-+    void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
-+};
-+struct SomeState {
-+    char pad[0x10];
-+    unsigned char flag;   // +0x10
-+};
-+
-+struct CModeDragonRearUp {
-+    void* vfptr;          // +0
-+    SomeState* state;     // +4
-+    void OnDeactivate();
-+};
-+
-+// base-class deactivate, tail-called (thiscall) -- 0x861d00
-+void __fastcall DragonRearUpBase_861d00(CModeDragonRearUp* self);
-+
+diff --git a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp
+--- a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp
++++ b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnDeactivate_008d6a10.cpp
+@@ -1,5 +1,4 @@
+ // CModeDragonRearUp::OnDeactivate  @ 008d6a10
+-
+ struct CModeDragonRearUp;
+ 
+ class CThingAICreature { public:
+@@ -19,10 +18,11 @@
+ // base-class deactivate, tail-called (thiscall) -- 0x861d00
+ void __fastcall DragonRearUpBase_861d00(CModeDragonRearUp* self);
+ 
 +class CModeStandBase { public: virtual void OnDeactivate(); };  // PDB declaration (bodiless)
-+void CModeDragonRearUp::OnDeactivate()
-+{
-+    SomeState* s = this->state;
-+    if (s->flag == 1)
-+        ((CThingAICreature*)s)->SuspendAI(0, this);
+ void CModeDragonRearUp::OnDeactivate()
+ {
+     SomeState* s = this->state;
+     if (s->flag == 1)
+         ((CThingAICreature*)s)->SuspendAI(0, this);
+-    DragonRearUpBase_861d00(this);
+-}
+\ No newline at end of file
 +    ((CModeStandBase*)(this))->CModeStandBase::OnDeactivate();
 +}

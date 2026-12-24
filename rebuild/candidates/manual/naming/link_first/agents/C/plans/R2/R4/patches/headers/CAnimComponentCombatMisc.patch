@@ -1,0 +1,27 @@
+diff --git a/rebuild/include/engine/CAnimComponentCombatMisc.h b/rebuild/include/engine/CAnimComponentCombatMisc.h
+--- a/rebuild/include/engine/CAnimComponentCombatMisc.h
++++ b/rebuild/include/engine/CAnimComponentCombatMisc.h
+@@ -43,7 +43,13 @@
+ #pragma pack(push, 1)
+ class CAnimComponentCombatMisc {
+ public:
++#ifdef FABLE_RETAIL_CANIMCOMPONENTCOMBATMISC_FLAT_CLONE
++    // Opt-in (row 0x005DB350): declarations only, in the place of the flattened vptr; no layout change.
++    virtual class CAnimComponentBase* Clone() const;               // 0x005DB350
++public:
++#else
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char _base_0x04[0x4];                           // +0x04 flattened base-class subobject(s)
+     bool          MeleeFlourish;                             // +0x08
+     bool          MeleeKnockdown;                            // +0x09
+@@ -51,7 +57,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CAnimComponentCombatMisc) == 0xa);
++#ifndef FABLE_RETAIL_CANIMCOMPONENTCOMBATMISC_FLAT_CLONE
+ FABLE_STATIC_ASSERT_AT(51, offsetof(CAnimComponentCombatMisc, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(52, offsetof(CAnimComponentCombatMisc, MeleeFlourish) == 0x8);
+ FABLE_STATIC_ASSERT_AT(53, offsetof(CAnimComponentCombatMisc, MeleeKnockdown) == 0x9);
+ 

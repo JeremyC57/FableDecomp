@@ -1,0 +1,73 @@
+diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp
+@@ -1,3 +1,7 @@
++// public: __thiscall NThingShot::CTCShotDefinitionProjectilePredictive::CTCShotDefinitionProjectilePredictive(CThing &)
++// Leaf: ??0CTCShotDefinitionProjectilePredictive@NThingShot@@QAE@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DCA91.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionProjectilePredictive::CTCShotDefinitionProjectilePredictive(CThing*) -- base CTCShotDefinitionProjectile(argument) then this class's vtable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DCA91, oracle length 24 bytes.
+@@ -10,17 +14,19 @@
+ // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
+ class CThing;
+ 
+-struct CTCShotDefinitionProjectile {
++namespace NThingShot {
++class CTCShotDefinitionProjectile { public:
+     virtual void v00();
+     CTCShotDefinitionProjectile(CThing* argument);            // 0x004DC991
+ };
+ 
+-struct CTCShotDefinitionProjectilePredictive : CTCShotDefinitionProjectile {
++class CTCShotDefinitionProjectilePredictive : public CTCShotDefinitionProjectile { public:
+     virtual void v00();
+-    CTCShotDefinitionProjectilePredictive(CThing* argument);
++    CTCShotDefinitionProjectilePredictive(CThing& argument);
+ };
+ 
+-CTCShotDefinitionProjectilePredictive::CTCShotDefinitionProjectilePredictive(CThing* argument)
+-    : CTCShotDefinitionProjectile(argument)
++CTCShotDefinitionProjectilePredictive::CTCShotDefinitionProjectilePredictive(CThing& argument)
++    : CTCShotDefinitionProjectile(&argument)
+ {
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_Alloc_004deb0b.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_Alloc_004deb0b.cpp
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_Alloc_004deb0b.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_Alloc_004deb0b.cpp
+@@ -1,4 +1,7 @@
+-// Leaf: ?CTCShotDefinitionProjectilePredictive_Alloc@@YIPAUCTCShotDefinitionProjectilePredictive@@PAX@Z
++// public: static CTCBase * NThingShot::CTCShotDefinitionProjectilePredictive::Alloc(CThing &)
++// Leaf: ?Alloc@CTCShotDefinitionProjectilePredictive@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DEB0B.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionProjectilePredictive::Alloc(CThing&) -- factory: new CTCShotDefinitionProjectilePredictive(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DEB0B, oracle length 32 bytes.
+@@ -13,12 +16,16 @@
+ 
+ class CThing;
+ // Naming (N3 S1_SIG2): the constructor at 0x004DCA91 takes CThing* (registered descriptive name ??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z, its landed self and callers).
+-struct CTCShotDefinitionProjectilePredictive {
++class CTCBase;
++namespace NThingShot {
++class CTCShotDefinitionProjectilePredictive { public:
++    static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0xa4];       // sizeof(CTCShotDefinitionProjectilePredictive) = 0xa4
+-    CTCShotDefinitionProjectilePredictive(CThing* owner);                   // 0x004DCA91
++    CTCShotDefinitionProjectilePredictive(CThing& owner);                   // 0x004DCA91
+ };
+ 
+-CTCShotDefinitionProjectilePredictive* __fastcall CTCShotDefinitionProjectilePredictive_Alloc(void* owner)
++CTCBase* __fastcall CTCShotDefinitionProjectilePredictive::Alloc(CThing& thing)
+ {
+-    return new CTCShotDefinitionProjectilePredictive(static_cast<CThing*>(owner));
+-}
+\ No newline at end of file
++    return (CTCBase*)new CTCShotDefinitionProjectilePredictive(thing);
++}
++}

@@ -1,32 +1,26 @@
-diff --git a/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp b/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp
-@@ -0,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp b/rebuild/src/compiled/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp
+--- a/rebuild/src/compiled/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp
++++ b/rebuild/src/compiled/00/4e/CThunderBattleDef_Transfer_004e38e4.cpp
+@@ -1,4 +1,7 @@
+-// Leaf: ?CThunderBattleDef_Transfer@@YIXPAVCCameraManagerSetDef@@PAXPAVCPersistContext@@@Z
 +// public: virtual void __thiscall CThunderBattleDef::Transfer(CPersistContext &)
 +// Leaf: ?Transfer@CThunderBattleDef@@UAEXAAVCPersistContext@@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004E38E4.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+#pragma optimize("s",on)
-+class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
-+    template <class T> void Transfer(T& value);                  // 0x00431102 Transfer(long&)
-+};
-+class CCameraManagerSetDef { public:
-+  char pad0[0x3c];
-+  int f3c;
-+  int CameraManagerMain;
-+  int CameraManagerCombat;
-+  int CameraManagerPCMain;
-+};
+ #pragma optimize("s",on)
+ class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+     template <class T> void Transfer(T& value);                  // 0x00431102 Transfer(long&)
+@@ -10,7 +13,12 @@
+   int CameraManagerCombat;
+   int CameraManagerPCMain;
+ };
+-void __fastcall CThunderBattleDef_Transfer(CCameraManagerSetDef* def, void* unused, CPersistContext* ctx) {
 +class CPersistContext;
 +class CThunderBattleDef { public: virtual void Transfer(CPersistContext &); };  // PDB declaration (bodiless)
 +void CThunderBattleDef::Transfer(CPersistContext & ctx_)
 +{
 +    CCameraManagerSetDef* def = (CCameraManagerSetDef*)this;
 +    CPersistContext* ctx = (CPersistContext*)&(ctx_);
-+  ctx->Transfer(*(long*)(&def->f3c));
-+  ctx->Transfer(*(long*)(&def->CameraManagerMain));
-+  ctx->Transfer(*(float*)(&def->CameraManagerCombat));
-+  ctx->Transfer(*(long*)(&def->CameraManagerPCMain));
-+}
-+// Stand-in (owner rule 2026-11-05): CThunderBattleDef_Transfer for CThunderBattleDef::Transfer; RTTI vtable slot ?Transfer@CThunderBattleDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).
+   ctx->Transfer(*(long*)(&def->f3c));
+   ctx->Transfer(*(long*)(&def->CameraManagerMain));
+   ctx->Transfer(*(float*)(&def->CameraManagerCombat));

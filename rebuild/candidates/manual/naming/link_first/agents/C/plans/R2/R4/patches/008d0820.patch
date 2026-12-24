@@ -1,48 +1,32 @@
-diff --git a/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp b/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
-@@ -0,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_IsOpenDoor_008d0820.cpp
+@@ -1,5 +1,7 @@
+-// Leaf: ?CGameScriptThing_IsOpenDoor@@YI_NPAX@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 +// public: virtual bool __thiscall CGameScriptThing::IsOpenDoor(void) const
 +// Leaf: ?IsOpenDoor@CGameScriptThing@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x008D0820.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+class CBaseObject;
-+class CBaseObjectPointer;
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#include "engine/CIntelligentPointer.h"
-+struct CScriptThingEntity;
-+#include "engine/ETCInterfaceType.h"
-+class CTCBase;
-+#include "engine/CVectorMap.h"
-+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
+ class CBaseObject;
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -9,8 +11,10 @@
+ class CTCBase;
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
+-bool __fastcall CGameScriptThing_IsOpenDoor(void* thisptr)
 +class CGameScriptThing { public: virtual bool IsOpenDoor() const; };  // PDB declaration (bodiless)
 +bool CGameScriptThing::IsOpenDoor() const
-+{
+ {
 +    void* thisptr = (void*)this;
-+    char* subobj = (char*)thisptr + 0xc;
-+    char* ent;
-+
-+    if (((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem()))
-+        && !(*(unsigned char*)((char*)((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem())) + 0x91) & 0x1)
-+        && (ent = (char*)((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem())), (*(unsigned char*)(ent + 0x24) & 0x40)))
-+    {
-+        const CThingComponentMap* mapObj = (const CThingComponentMap*)(ent + 0x44);
-+
-+        ETCInterfaceType key = TCI_DOOR;
-+        CThingComponentMap::const_iterator node = mapObj->LowerBound(key);
-+        CThingComponentMap::const_iterator endNode = mapObj->end();
-+
-+        if (node != endNode && node->first <= TCI_DOOR)
-+            ;
-+        else
-+            node = endNode;
-+
-+        char* value = reinterpret_cast<char*>(node->second);
-+
-+        return *(unsigned char*)(value + 0x12) == 0
-+            && *(unsigned char*)(value + 0x13) == 0
-+            && *(unsigned char*)(value + 0x10) != 0;
-+    }
-+    return false;
+     char* subobj = (char*)thisptr + 0xc;
+     char* ent;
+ 
+@@ -36,4 +40,4 @@
+             && *(unsigned char*)(value + 0x10) != 0;
+     }
+     return false;
+-}
+\ No newline at end of file
 +}

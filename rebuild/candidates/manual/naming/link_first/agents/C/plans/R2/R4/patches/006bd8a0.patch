@@ -1,0 +1,56 @@
+diff --git a/rebuild/src/compiled/00/6b/CMusicManager_UpdateCurrentMusicOffset_006bd8a0.cpp b/rebuild/src/compiled/00/6b/CMusicManager_UpdateCurrentMusicOffset_006bd8a0.cpp
+--- a/rebuild/src/compiled/00/6b/CMusicManager_UpdateCurrentMusicOffset_006bd8a0.cpp
++++ b/rebuild/src/compiled/00/6b/CMusicManager_UpdateCurrentMusicOffset_006bd8a0.cpp
+@@ -30,6 +30,22 @@
+ };
+ }
+ 
++template <class K, class V> class CKeyPairCompareLess;
++template <class K, class V, class C> class CVectorMap { public:
++    typedef std::pair<K, V> value_type;
++    value_type* First;                                     // +0x00
++    value_type* Last;                                      // +0x04
++    value_type* EndOfStorage;                              // +0x08
++    unsigned char Compare;                                 // +0x0c
++    bool Dirty;                                            // +0x0d
++    value_type* LowerBound(const K& key);                  // 0x006BE5E0
++    value_type* Find(const K& key)
++    {
++        value_type* it = LowerBound(key);
++        return (it == Last || key < it->first) ? Last : it;
++    }
++    value_type* End() { return Last; }
++};
+ class CMusicManager {
+ public:
+     class CRegisteredMusicEntry {                       // 20 bytes
+@@ -40,21 +56,7 @@
+         float       Offset;                             // +0x0C
+         bool        CacheToHD;                          // +0x10
+     };
+-    struct CRegisteredMusicMap {                        // CVectorMap<long, CRegisteredMusicEntry, CKeyPairCompareLess<..> >
+-        typedef std::pair<long, CRegisteredMusicEntry> value_type;
+-        value_type*   First;                            // +0x00
+-        value_type*   Last;                             // +0x04
+-        value_type*   EndOfStorage;                     // +0x08
+-        unsigned char Compare;                          // +0x0C
+-        bool          Dirty;                            // +0x0D
+-        value_type* LowerBound(const long& key);        // 0x006BE5E0
+-        value_type* Find(const long& key)
+-        {
+-            value_type* it = LowerBound(key);
+-            return (it == Last || key < it->first) ? Last : it;
+-        }
+-        value_type* End() { return Last; }
+-    };
++    typedef CVectorMap<long, CRegisteredMusicEntry, CKeyPairCompareLess<long, CRegisteredMusicEntry> > CRegisteredMusicMap;
+     class CState { public:                                     // 0x18 bytes
+         long RegionSet, OverrideSet, UIOverrideSet, CinematicOverrideSet, MapCellSet;
+         bool Paused, Danger;
+@@ -82,4 +84,4 @@
+                 it->second.Offset = offset;
+         }
+     }
+-}
+\ No newline at end of file
++}

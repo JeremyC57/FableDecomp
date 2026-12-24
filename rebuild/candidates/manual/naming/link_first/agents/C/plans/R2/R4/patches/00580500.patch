@@ -1,0 +1,278 @@
+diff --git a/rebuild/src/compiled/00/58/global_PushBackCHeroMarriageInfo00580500_00580500.cpp b/rebuild/src/compiled/00/58/global_PushBackCHeroMarriageInfo00580500_00580500.cpp
+--- a/rebuild/src/compiled/00/58/global_PushBackCHeroMarriageInfo00580500_00580500.cpp
++++ b/rebuild/src/compiled/00/58/global_PushBackCHeroMarriageInfo00580500_00580500.cpp
+@@ -1,10 +1,14 @@
++// public: void __thiscall std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>::push_back(CHeroMarriageInfo const &)
++// Leaf: ?push_back@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXABVCHeroMarriageInfo@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00580500.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s",on)
+-// CRetailVector_CHeroMarriageInfo::push_back(const CHeroMarriageInfo*) -- placement-copy at `last` when there is room (24-byte elements, copy ctor @ 0x0057A3A2), else InsertGrow @ 0x0058044A
++// CRetailVector_CHeroMarriageInfo::push_back(const CHeroMarriageInfo*) -- placement-copy at `last` when there is room (24-byte elements, copy ctor @ 0x0057A3A2), else _M_insert_overflow @ 0x0058044A
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00580500, oracle length 56 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CHeroMarriageInfo::CHeroMarriageInfo(const CHeroMarriageInfo&) ; S: add dword ptr [esi+4],0x18 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
++// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CHeroMarriageInfo::CHeroMarriageInfo(const CHeroMarriageInfo&) ; S: add dword ptr [esi+4],0x18 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call _M_insert_overflow ; pop esi ; ret 4
+ // Retail vector push_back for 24-byte elements {first, last, end}: with spare capacity the element
+ // is copy-constructed in place at `last` (placement new, hence the null test) through the
+ // out-of-line copy constructor @ 0x0057A3A2 and `last` advances; when full, the reallocating
+@@ -19,22 +23,29 @@
+     CHeroMarriageInfo(const CHeroMarriageInfo& other);           // 0x0057A3A2
+ };
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
++namespace std { struct __false_type { __false_type() { } }; }   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+ 
+-struct CRetailVector_CHeroMarriageInfo {
+-    CHeroMarriageInfo* first;
+-    CHeroMarriageInfo* last;
+-    CHeroMarriageInfo* end;
+-    void InsertGrow(CHeroMarriageInfo* where, const CHeroMarriageInfo& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0058044A
+-    void PushBack_CHeroMarriageInfo_00580500(const CHeroMarriageInfo& value);
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* first;
++    T* last;
++    T* end;
++protected:
++    void _M_insert_overflow(T* where, const T& value, const __false_type& tag, unsigned int count, bool noTail);   // 0x0058044A
++public:
++    void push_back(const T& value);
+ };
+ 
+-void CRetailVector_CHeroMarriageInfo::PushBack_CHeroMarriageInfo_00580500(const CHeroMarriageInfo& value)
++template <class T, class A> void vector<T, A>::push_back(const T& value)
+ {
+     if (last != end) {
+-        new (last) CHeroMarriageInfo(value);
++        new (last) T(value);
+         ++last;
+     }
+     else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++        _M_insert_overflow(last, value, __false_type(), 1, true);
++}
++template void vector<CHeroMarriageInfo>::push_back(const CHeroMarriageInfo&);
++}
+diff --git a/rebuild/src/compiled/00/58/global_CopyListToBackInserterCHeroMarriageInfo005810ae_005810ae.cpp b/rebuild/src/compiled/00/58/global_CopyListToBackInserterCHeroMarriageInfo005810ae_005810ae.cpp
+--- a/rebuild/src/compiled/00/58/global_CopyListToBackInserterCHeroMarriageInfo005810ae_005810ae.cpp
++++ b/rebuild/src/compiled/00/58/global_CopyListToBackInserterCHeroMarriageInfo005810ae_005810ae.cpp
+@@ -1,57 +1,48 @@
+-// _global::Copy_ListToBackInserter_CHeroMarriageInfo_005810ae(_List_iterator first, _List_iterator last, back_insert_iterator<vector<CHeroMarriageInfo>> result, const input_iterator_tag&, int*) -- STLport __copy (input iterators): push_back every CHeroMarriageInfo of a list range into a vector, return the back inserter
+-// Leaf: Copy_ListToBackInserter_CHeroMarriageInfo_005810ae
++// std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>> std::__copy<std::_List_iterator<CHeroMarriageInfo, std::_Nonconst_traits<CHeroMarriageInfo>>, std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>>, int>(std::_List_ite
++// Leaf: ??$__copy@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@0@0V10@ABUinput_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005810AE, length 44 bytes, `ret 10h`; size-optimised TU.
+-// Callees: vector<CHeroMarriageInfo>::push_back(const CHeroMarriageInfo&) @ 0x00580500 (landed, 24-byte elements).
+-// Caller: copy(first, last, back_inserter(v)) @ 0x0058123A -- hidden result pointer in ecx, the tag reference in edx
+-// (`lea edx,[ebp+13h]`, the first register-eligible argument after the hidden pointer), then on the stack the two list
+-// iterators (each built in its slot by its user copy constructor: `mov eax,esp ; mov [eax],ecx`), the back inserter
+-// (pushed as a plain word) and the null distance pointer.
+-// Shape: STLport 4.x `__copy(first, last, result, const input_iterator_tag&, _Distance*)`:
+-// `for (; first != last; ++first, ++result) *result = *first; return result;` -- the inserter's assignment is
+-// container->push_back(node->_M_data) (`lea eax,[esi+8] ; push eax ; mov ecx,ebx ; call`), the list step node = node->_M_next,
+-// `last` compared from its stack slot; the by-value back_insert_iterator (non-POD: user constructor) is returned through
+-// the hidden pointer (`mov [edi],ebx ; mov eax,edi`). Under "s" the iterator members are __forceinline.
+-// Label: the catalog's `_Copy_impl<_List_unchecked_iterator<..CHeroMarriageInfo..>, back_insert_iterator<vector<
+-// CHeroMarriageInfo>>>` names the instantiation (Dinkumware spelling of the STLport __copy).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ 
+ #include "engine/CHeroMarriageInfo.h"            // PDB layout, 0x18 bytes (only passed by reference here)
+ 
+-struct CHeroMarriageInfoVector {                 // STLport vector<CHeroMarriageInfo>
+-    CHeroMarriageInfo* _M_start;
+-    CHeroMarriageInfo* _M_finish;
+-    CHeroMarriageInfo* _M_end_of_storage;
+-    void push_back(const CHeroMarriageInfo& x);  // 0x00580500
+-};
+-
+-struct _List_node {
+-    _List_node*       _M_next;                   // +0x00
+-    _List_node*       _M_prev;                   // +0x04
+-    CHeroMarriageInfo _M_data;                   // +0x08
+-};
+-
+-struct _List_iterator {
+-    _List_node* _M_node;
++namespace std {
++struct input_iterator_tag { input_iterator_tag() { } };
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _List_node : public _List_node_base { T _M_data; };                  // +0x08
++template <class T> struct _Nonconst_traits;
++template <class T, class Traits> struct _List_iterator {
++    _List_node_base* _M_node;
+     FABLE_FORCEINLINE _List_iterator(const _List_iterator& o) : _M_node(o._M_node) { }
+-    FABLE_FORCEINLINE CHeroMarriageInfo& operator*() const { return _M_node->_M_data; }
++    FABLE_FORCEINLINE T& operator*() const { return ((_List_node<T>*)_M_node)->_M_data; }
+     FABLE_FORCEINLINE _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+     FABLE_FORCEINLINE bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
+ };
+-
+-struct back_insert_iterator {
+-    CHeroMarriageInfoVector* container;
+-    explicit back_insert_iterator(CHeroMarriageInfoVector& x) : container(&x) { }
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    void push_back(const T& x);                  // 0x00580500
++};
++template <class C> class back_insert_iterator {
++protected:
++    C* container;
++public:
++    explicit back_insert_iterator(C& x) : container(&x) { }
+     FABLE_FORCEINLINE back_insert_iterator& operator=(const CHeroMarriageInfo& value) { container->push_back(value); return *this; }
+     FABLE_FORCEINLINE back_insert_iterator& operator*() { return *this; }
+     FABLE_FORCEINLINE back_insert_iterator& operator++() { return *this; }
+ };
+-
+-struct input_iterator_tag { input_iterator_tag() { } };
+-
+-back_insert_iterator __fastcall Copy_ListToBackInserter_CHeroMarriageInfo_005810ae(_List_iterator first, _List_iterator last, back_insert_iterator result, const input_iterator_tag&, int*)
++template <class I, class O, class D> O __fastcall __copy(I first, I last, O result, const input_iterator_tag&, D*)
+ {
+     for (; first != last; ++first, ++result)
+         *result = *first;
+     return result;
+-}
+\ No newline at end of file
++}
++typedef _List_iterator<CHeroMarriageInfo, _Nonconst_traits<CHeroMarriageInfo> > TIterator;
++typedef back_insert_iterator<vector<CHeroMarriageInfo> > TOut;
++template TOut __fastcall __copy(TIterator, TIterator, TOut, const input_iterator_tag&, int*);
++}
+diff --git a/rebuild/src/compiled/00/58/std_copyauxListiteratorCHeroMarriageInfobackinsertit_0058123a.cpp b/rebuild/src/compiled/00/58/std_copyauxListiteratorCHeroMarriageInfobackinsertit_0058123a.cpp
+--- a/rebuild/src/compiled/00/58/std_copyauxListiteratorCHeroMarriageInfobackinsertit_0058123a.cpp
++++ b/rebuild/src/compiled/00/58/std_copyauxListiteratorCHeroMarriageInfobackinsertit_0058123a.cpp
+@@ -1,5 +1,5 @@
+-// std::__copy_aux<_List_iterator<CHeroMarriageInfo>, back_insert_iterator>(first, last, result, const __false_type&) -- copy a marriage list into a vector through a back_insert_iterator
+-// Leaf: __copy_aux
++// std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>> std::__copy_aux<std::_List_iterator<CHeroMarriageInfo, std::_Nonconst_traits<CHeroMarriageInfo>>, std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>>>(std::_List_iter
++// Leaf: ??$__copy_aux@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@0@0V10@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0058123A, 44 bytes, `ret 0Ch`.
+ // Callee: std::__copy(first, last, result, const input_iterator_tag&, ptrdiff_t*) @ 0x005810AE (the list walk that
+ // calls vector<CHeroMarriageInfo>::push_back 0x00580500 per node). Only caller 0x00581394, in the CTCHeroStats TU.
+@@ -13,6 +13,7 @@
+ // `__copy_aux` for `const CHeroMarriageInfo*` (first passed through in edx).
+ // Model: CHeroMarriageInfo modelled locally (24 bytes, PDB members; its copy ctor is out of line).
+ // Shape: frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ #include <stddef.h>
+@@ -32,13 +33,14 @@
+ 
+ struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
+ 
+-template <class _Tp> struct _List_iterator {
++template <class _Tp> struct _Nonconst_traits;
++template <class _Tp, class _Traits> struct _List_iterator {
+     _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* __x) : _M_node(__x) {}
+     _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) {}
+ };
+ 
+-template <class _Tp> class vector {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+     _Tp* _M_start;
+     _Tp* _M_finish;
+@@ -53,12 +55,11 @@
+     explicit back_insert_iterator(_Container& __x) : container(&__x) {}
+ };
+ 
+-typedef _List_iterator<CHeroMarriageInfo>                 CMarriageListIter;
++typedef _List_iterator<CHeroMarriageInfo, _Nonconst_traits<CHeroMarriageInfo> >                 CMarriageListIter;
+ typedef back_insert_iterator<vector<CHeroMarriageInfo> >  CMarriageVectorInserter;
+ 
+-CMarriageVectorInserter __fastcall __copy(CMarriageListIter __first, CMarriageListIter __last,
+-                                          CMarriageVectorInserter __result, const input_iterator_tag&,
+-                                          ptrdiff_t*);                                              // 0x005810AE
++template <class _InputIter, class _OutputIter, class _Distance>
++_OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter __result, const input_iterator_tag&, _Distance*);                                              // 0x005810AE
+ 
+ template <class _InputIter, class _OutputIter>
+ _OutputIter __fastcall __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+@@ -69,4 +70,4 @@
+ template CMarriageVectorInserter __fastcall __copy_aux(CMarriageListIter, CMarriageListIter, CMarriageVectorInserter,
+                                                        const __false_type&);
+ 
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/58/unattributed_ConstructCRangeString00581376_00581376.cpp b/rebuild/src/compiled/00/58/unattributed_ConstructCRangeString00581376_00581376.cpp
+--- a/rebuild/src/compiled/00/58/unattributed_ConstructCRangeString00581376_00581376.cpp
++++ b/rebuild/src/compiled/00/58/unattributed_ConstructCRangeString00581376_00581376.cpp
+@@ -1,34 +1,26 @@
+-#pragma optimize("s",on)
+-// CRangeString_00581376::Construct(SIterator, SIterator, void*) -- forwards to the __fastcall range initialiser @ 0x0058123A with an empty tag in edx, the two 4-byte iterator classes copied by value into reserved slots; returns this
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00581376, oracle length 42 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; push esi ; push [ebp+10h] ; mov esi,ecx ; push ecx ; mov ecx,[ebp+0Ch] ; mov eax,esp ; mov [eax],ecx ; push ecx ; mov ecx,[ebp+8] ; mov eax,esp ; mov [eax],ecx ; lea edx,[ebp+13h] ; mov ecx,esi ; call RangeInitialize ; mov eax,esi ; pop esi ; pop ebp ; ret 0Ch
+-// STLport-style string range constructor forwarder: the two iterators are 4-byte classes with a
+-// user copy constructor, so each by-value argument is passed by reserving its slot (`push ecx`)
+-// and constructing the copy in place (`mov eax,esp ; mov [eax],ecx`); the helper @ 0x0058123A
+-// is a __fastcall member taking the empty dispatch tag by reference in edx (homed in the high
+-// byte of a dead argument slot) and returning nothing used -- `this` is returned. The frame
+-// pointer comes from this translation unit's `optimize("y", off)`. The manifest label
+-// (`CPersistTraits<C2DVector>::TransferIn`) is propagated across the family. One of 9 bodies.
+-#pragma optimize("y", off)              // frame pointer kept in this TU
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct SIterator {                          // 4-byte iterator class with a user copy constructor
+-    const unsigned short* m_pCurrent;    // wide character (wchar_t is a typedef under VC7.1 defaults)
+-    SIterator(const SIterator& other) : m_pCurrent(other.m_pCurrent) { }
++// std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>> std::copy<std::_List_iterator<CHeroMarriageInfo, std::_Nonconst_traits<CHeroMarriageInfo>>, std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>>>(std::_List_iterator<C
++// Leaf: ??$copy@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@0@0V10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00581376.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++class CHeroMarriageInfo;
++namespace std {
++struct __false_type { __false_type() { } };
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _Nonconst_traits;
++struct _List_iterator_base { _List_node_base* _M_node; };
++template <class T, class Traits> struct _List_iterator : public _List_iterator_base {
++    typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
++    _List_iterator() { }
++    _List_iterator(const iterator& x) { _M_node = x._M_node; }
+ };
+-
+-struct CRangeString_00581376 {
+-    void* m_pData;
+-    void __fastcall RangeInitialize(const SScalarTag& tag, SIterator first, SIterator last, void* allocator);   // 0x0058123A
+-    CRangeString_00581376* Construct_CRangeString_00581376(SIterator first, SIterator last, void* allocator);
+-};
+-
+-CRangeString_00581376* CRangeString_00581376::Construct_CRangeString_00581376(SIterator first, SIterator last, void* allocator)
+-{
+-    RangeInitialize(SScalarTag(), first, last, allocator);
+-    return this;
+-}
+\ No newline at end of file
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector;
++template <class C> class back_insert_iterator { protected: C* container; public: back_insert_iterator& operator=(const back_insert_iterator& o) { container = o.container; return *this; } };
++template <class I, class O> O __fastcall __copy_aux(I first, I last, O result, const __false_type&);   // 0x0058123A
++template <class I, class O> O __fastcall copy(I first, I last, O result) { return __copy_aux(first, last, result, __false_type()); }
++typedef _List_iterator<CHeroMarriageInfo, _Nonconst_traits<CHeroMarriageInfo> > TIterator;
++typedef back_insert_iterator<vector<CHeroMarriageInfo> > TOut;
++template TOut __fastcall copy(TIterator, TIterator, TOut);
++}

@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp b/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
+--- a/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
++++ b/rebuild/src/compiled/00/6b/stdvectorNEnvironmentInternalCEnvironmentThemePriorityStack_Minsertoverflow_006b7130.cpp
+@@ -98,10 +98,10 @@
+ } // namespace std
+ 
+ namespace NEnvironmentInternal {
+-class CEnvironmentThemePriorityStack {                     // Ego_r.pdb; retail 12 bytes (one STLport vector of stack entries)
++class CEnvironmentThemePriorityStackEntry;
++class CEnvironmentThemePriorityStack {
+ public:
+-    void* Entries[3];
+-    CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack& other);   // 0x006B6840
++    std::vector<CEnvironmentThemePriorityStackEntry> Ents;   // Ego_r.pdb: one member
+ };
+ }
+-template void std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack >::_M_insert_overflow(NEnvironmentInternal::CEnvironmentThemePriorityStack*, const NEnvironmentInternal::CEnvironmentThemePriorityStack&, const std::__false_type&, unsigned int, bool);
+\ No newline at end of file
++template void std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack >::_M_insert_overflow(NEnvironmentInternal::CEnvironmentThemePriorityStack*, const NEnvironmentInternal::CEnvironmentThemePriorityStack&, const std::__false_type&, unsigned int, bool);

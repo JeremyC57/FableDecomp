@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/6d/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp b/rebuild/src/compiled/00/6d/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp
+--- a/rebuild/src/compiled/00/6d/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp
++++ b/rebuild/src/compiled/00/6d/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_006dba30.cpp
+@@ -1,31 +1,22 @@
+-// _Cons_val for std::allocator<std::pair<CWideString const,float> >
++// void std::_Construct<std::pair<std::vector<std::pair<EAttackHistoryType, EDamageAttribute>, std::allocator<std::pair<EAttackHistoryType, EDamageAttribute>>>, float>, std::pair<std::vector<std::pair<EAttackHistoryType, EDamageAttribute>, std::allocator<std::pair<EAttackHistoryType, EDamageAttribute>>
++// Leaf: ??$_Construct@U?$pair@V?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@M@std@@U12@@std@@YIXPAU?$pair@V?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@M@0@ABU10@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006DBA30.
+ // __fastcall(dest, src): ecx=dest pair (esi), edx=src pair (edi).
+ // If dest!=0: construct dest->first (thiscall this=&dest->first=dest, arg=src),
+ // then copy float second [esi+0xc] = [edi+0xc]. Allocator arg is stateless -> elided.
+-
+-struct PairSrc;
+-
+-class CWideString { public:
+-    void* buf;   // +0x0
+-    int   a;     // +0x4
+-    int   b;     // +0x8
+-    void CopyCtor(PairSrc* src);   // thiscall -> retail sub 0x4f9408
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#include <new>
++enum EAttackHistoryType { };
++enum EDamageAttribute { };
++namespace std {
++template <class T> class allocator;
++template <class T1, class T2> struct pair { T1 first; T2 second; pair(const T1& a, const T2& b) : first(a), second(b) { } pair(const pair& o) : first(o.first), second(o.second) { } };
++template <class T, class A = allocator<T> > class vector { public:
++    vector(const vector& other);                            // 0x004F9408
++private:
++    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+ };
+-
+-struct PairSrc {          // std::pair<CWideString,float>
+-    CWideString first;    // +0x0
+-    float       second;   // +0xc
+-};
+-
+-struct PairDst {          // std::pair<CWideString const,float>
+-    CWideString first;    // +0x0
+-    float       second;   // +0xc
+-};
+-
+-void __fastcall _Cons_val(PairDst* dest, PairSrc* src)
+-{
+-    if (dest) {
+-        dest->first.CopyCtor(src);
+-        dest->second = src->second;
+-    }
+-}
+\ No newline at end of file
++template <class T1, class T2> void __fastcall _Construct(T1* p, const T2& value) { if (p) new (p) T1(value); }
++}
++typedef std::pair<std::vector<std::pair<EAttackHistoryType, EDamageAttribute> >, float> TElement;
++template void __fastcall std::_Construct(TElement*, const TElement&);

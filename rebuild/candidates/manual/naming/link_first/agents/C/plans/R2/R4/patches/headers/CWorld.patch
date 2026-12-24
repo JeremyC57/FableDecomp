@@ -1,0 +1,58 @@
+diff --git a/rebuild/include/engine/CWorld.h b/rebuild/include/engine/CWorld.h
+--- a/rebuild/include/engine/CWorld.h
++++ b/rebuild/include/engine/CWorld.h
+@@ -892,6 +892,10 @@
+ public:
+     void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
+ #endif
++#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM
++public:
++    unsigned long GetChecksum() const;   // 0x0049E200
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(536, sizeof(CWorld) == 0x198);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+@@ -902,7 +906,13 @@
+     // FableWin 0236B884 and its inventory caller: read the flag at +0x103.
+     bool IsSerialisingNonPersistentQuestItems() const { return SerialisingNonPersistentQuestItems; }
+ #endif
++#ifdef FABLE_RETAIL_CWORLD_FLAT_VIRTUALS
++    // Opt-in (row 0x0049E220): declarations only, in the place of the flattened vptr; no layout change.
++    virtual void LoadWorldFromFile(class CAFile& file, long version);   // 0x0049E220
++public:
++#else
+     void*                       __vftable;                   // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char               _base_0x04[0x4];             // +0x04 flattened base-class subobject(s)
+     CMainGameComponent*         Component;                   // +0x08
+     CPlayerManager*             PlayerManager;               // +0x0c
+@@ -1072,11 +1082,29 @@
+ public:
+     void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
+ #endif
++#ifdef FABLE_RETAIL_CWORLD_GETSAMPLEBANK
++public:
++    CASoundBank& GetSampleBank() const;   // 0x0049D9B0
++#endif
++#ifdef FABLE_RETAIL_CWORLD_GETFRAMEASSTRING
++public:
++    static CCharString __fastcall GetFrameAsString();   // 0x0049D880
++#endif
++#ifdef FABLE_RETAIL_CWORLD_FLAT_PATHS
++    // Opt-in (rows 0x0049DDD0 0x0049DEC0): declarations only; no layout change.
++public:
++    class CWideString ConvertWorldToStaticMapPath(const class CWideString& worldPath) const;                      // 0x0049DDD0
++    class CWideString ConvertWorldToStaticMapPath(const class CWideString& worldPath, bool xbox, bool runtime) const;   // 0x0049D550
++    class CWideString ConvertWorldToISMThingyPath(const class CWideString& worldPath) const;                      // 0x0049DEC0
++    class CWideString ConvertWorldToISMThingyPath(const class CWideString& worldPath, bool xbox, bool runtime) const;   // 0x0049D6B0
++#endif
+ };
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(677, sizeof(CWorld) == 0x198);
++#ifndef FABLE_RETAIL_CWORLD_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(678, offsetof(CWorld, __vftable) == 0x0);
++#endif
+ #endif // FABLE_RETAIL_CWORLD
+ #ifndef FABLE_RETAIL_CWORLD_TYPED_MEMBERS
+ FABLE_STATIC_ASSERT_AT(681, offsetof(CWorld, Component) == 0x8);

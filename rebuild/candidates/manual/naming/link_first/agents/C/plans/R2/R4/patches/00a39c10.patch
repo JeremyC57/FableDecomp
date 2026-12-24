@@ -1,8 +1,8 @@
-diff --git a/00/a3/CWADFile_GetPosition_00a39c10.cpp b/00/a3/CWADFile_GetPosition_00a39c10.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a3/CWADFile_GetPosition_00a39c10.cpp
-@@ -0,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp b/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp
+--- a/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp
+@@ -1,4 +1,11 @@
+-int __fastcall CWADFile_GetPosition(const unsigned char* file)
 +// public: virtual long __thiscall CWADFile::GetPosition(void) const
 +// Leaf: ?GetPosition@CWADFile@@UBEJXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39C10.
@@ -11,6 +11,9 @@ new file mode 100644
 +#include "engine/CWADFile.h"
 +
 +long CWADFile::GetPosition() const
-+{
+ {
+-    return *reinterpret_cast<const int*>(file + 12);
+-}
+\ No newline at end of file
 +    return FilePos;
 +}

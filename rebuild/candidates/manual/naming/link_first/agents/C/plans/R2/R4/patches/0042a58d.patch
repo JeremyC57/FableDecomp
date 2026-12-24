@@ -1,8 +1,11 @@
-diff --git a/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp b/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp
-@@ -0,0 +1,5 @@
+diff --git a/rebuild/src/compiled/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp b/rebuild/src/compiled/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp
+--- a/rebuild/src/compiled/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp
++++ b/rebuild/src/compiled/00/42/global_RBTreeIteratorMoveToMaxA_0042a58d.cpp
+@@ -1,3 +1,5 @@
+-#pragma optimize("s",on)
+-extern void* __cdecl RBTree__GetMaxNode(void* node);
+-void** __fastcall RBTreeIterator_MoveToMax_A(void** iterator){*iterator=RBTree__GetMaxNode(*iterator);return iterator;}
+\ No newline at end of file
 +#define FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
 +#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
 +#include "stlport/fable_map.h"

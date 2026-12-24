@@ -1,51 +1,34 @@
-diff --git a/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp b/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
-@@ -0,0 +1,38 @@
-+// NTCScriptedControl::CActionDoCreatureAction::CActionDoCreatureAction(const CCreatureActionBase& action) -- an action that hands a clone of the creature action to its creature
-+// Leaf: ??0CActionDoCreatureAction@NTCScriptedControl@@QAE@ABVCCreatureActionBase@@@Z
-+// Flags: none
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00713140, 64 bytes (`ret 4`).
-+// Identity: Ego_r.pdb + FableWin.pdb ??0CActionDoCreatureAction@NTCScriptedControl@@QAE@ABVCCreatureActionBase@@@Z; the vtable it stores,
-+//   0x01265838, is .?AVCActionDoCreatureAction@NTCScriptedControl@@ (rtti-vtables.tsv).
-+// Callees: ??0CBaseClassNonCopyable@@IAE@XZ 0x0099A2F0 (the protected root ctor; engine/CBaseClassNonCopyable.h), the action's virtual
-+//   Clone (slot 11, +0x2C), ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z 0x00668D90 (out of line).
-+// Shape: CTCScriptedControl::CActionBase's constructor expanded (PTCScript / Activated / Terminated zeroed from one register, no
-+//   intermediate vtable store), the derived vtable, the counted pointer's two zero stores (its default ctor), then ActionID /
-+//   ActionSet assigned in the body (an initialiser list stores them before Action: DIFFER 64v64), then Action.Reset(action.Clone()).
-+// NF79 (round 7, q10957): re-authored on the shared headers (engine/CTCScriptedControl.h CActionBase + my overlay opt-in
-+//   CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR, the new engine/NTCScriptedControl_CActionDoCreatureAction.h, CCountedPointer.h,
-+//   CCreatureActionBase.h); was a free __fastcall stand-in ?CActionDoCreatureAction_CActionDoCreatureAction@@YIPAU..@Z over the flat generated
-+//   struct, calling the root ctor as ?Base_ctor@@YIXPAX@Z, the vtable as the cast global g_vtbl_1265838 and Reset as a stand-in Init.
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
+@@ -13,6 +13,7 @@
+ //   CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR, the new engine/NTCScriptedControl_CActionDoCreatureAction.h, CCountedPointer.h,
+ //   CCreatureActionBase.h); was a free __fastcall stand-in ?CActionDoCreatureAction_CActionDoCreatureAction@@YIPAU..@Z over the flat generated
+ //   struct, calling the root ctor as ?Base_ctor@@YIXPAX@Z, the vtable as the cast global g_vtbl_1265838 and Reset as a stand-in Init.
 +#define FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#include "fable_string.h"
-+#include "engine/ETCInterfaceType.h"
-+#include "engine/CCountedPointer.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
-+
-+namespace NTCScriptedControl {
-+CActionDoCreatureAction::CActionDoCreatureAction(const CCreatureActionBase& action)
-+{
-+    ActionID = 0;
-+    ActionSet = false;
-+    Action.Reset(action.Clone());
-+}
-+}
-diff --git a/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp b/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp
-@@ -0,0 +1,5 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionDoCreatureAction_scalardeletingdestructor_007190f0.cpp
+@@ -1,15 +1,5 @@
+-#pragma optimize("t", on)
+-// Naming (NF423, 2026-11-25): the member release 0x0048C5C0 now binds its PDB spelling ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ (FableWin.pdb name set; the self row's
+-//   Leaf), called on the member through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?DestructMember_0048c5c0@@YIXPAX@Z. Object otherwise unchanged.
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+-#include "engine/CCountedPointer.h"
+-class CCreatureActionBase;
+-extern void __fastcall CActionDoCreatureAction_Destruct(void* action);
+-void* __fastcall CActionDoCreatureAction_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    reinterpret_cast<CCountedPointer<CCreatureActionBase>*>(static_cast<unsigned char*>(action) + 20)->CCountedPointer<CCreatureActionBase>::~CCountedPointer();
+-    CActionDoCreatureAction_Destruct(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall NTCScriptedControl::CActionDoCreatureAction::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x007190F0.

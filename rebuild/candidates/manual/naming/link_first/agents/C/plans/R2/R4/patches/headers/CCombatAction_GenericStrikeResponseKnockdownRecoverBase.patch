@@ -1,0 +1,27 @@
+diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+--- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+@@ -35,7 +35,13 @@
+ #pragma pack(push, 1)
+ class CCombatAction_GenericStrikeResponseKnockdownRecoverBase {
+ public:
++#ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERBASE_FLAT_VIRTUALS
++    // Opt-in (row 0x00865B40): declarations only, in the place of the flattened vptr; no layout change.
++    virtual bool IsOverrideableByActionOfSamePriority() const;    // 0x00865B40
++public:
++#else
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char _pad_0x04[0x4];                            // +0x04
+     unsigned char _pad_0x08[0x4];                            // +0x08
+     unsigned char _pad_0x0c[0x4];                            // +0x0c
+@@ -103,7 +109,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(94, sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverBase) == 0x118);
++#ifndef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERBASE_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(95, offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverBase, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(96, offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverBase, CanBeHit) == 0x114);
+ FABLE_STATIC_ASSERT_AT(97, offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverBase, Flip) == 0x115);
+ 

@@ -1,44 +1,42 @@
-diff --git a/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp b/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
-@@ -0,0 +1,28 @@
-+// Leaf: ??0CActionFireProjectileWeapon@NTCScriptedControl@@QAE@ABVCThing@@@Z
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ??0CActionFireProjectileWeapon@NTCScriptedControl@@QAE@ABVCThing@@@Z
 +#define FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
-+#define FABLE_RETAIL_STLP_LIST
-+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHING_STATEACCESS
-+#define FABLE_RETAIL_NSCRIPT
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
-+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
-+#include "fable_string.h"
-+#include "engine/CThing.h"
-+#include "engine/CCountedPointer.h"
-+#include "engine/CScriptThing.h"
-+#include "engine/NTCScriptedControl_CActionMoveTo.h"
-+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
-+inline CScriptThing::CScriptThing() : CBaseClass() { }
-+inline CScriptThing::~CScriptThing() { }
-+
-+
-+NTCScriptedControl::CActionFireProjectileWeapon::CActionFireProjectileWeapon(const CThing& target)
-+    : PTarget(target.GetScriptThing()), CurrentActionIndex(-1)
-+{
-+}
-diff --git a/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp b/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
-@@ -0,0 +1,6 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+ #define FABLE_RETAIL_CCHARSTRING
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_scalardeletingdestructor_00719cb0.cpp
+@@ -1,23 +1,6 @@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Leaf: ?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 +// public: virtual void * __thiscall NTCScriptedControl::CActionFireProjectileWeapon::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00719CB0.
-+// B_SH_SORT_SKELMORPH (2026-12-22): the member is std::_List_base<CCountedPointer<CCreatureActionBase> >, so the call binds 0x0066A1C0 by its name. Bytes unchanged.
+ // B_SH_SORT_SKELMORPH (2026-12-22): the member is std::_List_base<CCountedPointer<CCreatureActionBase> >, so the call binds 0x0066A1C0 by its name. Bytes unchanged.
+-#pragma optimize("t", on)
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-class CCreatureActionBase;
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-typedef std::_List_base<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase> > > CActionListBase;   // ~_List_base 0x0066A1C0
+-extern void __fastcall CActionFireProjectileWeapon_Destruct(void* action);
+-void* __fastcall CActionFireProjectileWeapon_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CActionListBase*)(static_cast<unsigned char*>(action) + 24))->~CActionListBase();
+-    ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+-    CActionFireProjectileWeapon_Destruct(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#include "../src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_CActionFireProjectileWeapon_00716790.cpp"

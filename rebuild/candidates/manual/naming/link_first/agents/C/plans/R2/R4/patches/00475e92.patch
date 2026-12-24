@@ -1,71 +1,33 @@
-diff --git a/00/47/CArraystdpairlong_pushback_00475e92.cpp b/00/47/CArraystdpairlong_pushback_00475e92.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/47/CArraystdpairlong_pushback_00475e92.cpp
-@@ -0,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/47/CArraystdpairlong_pushback_00475e92.cpp b/rebuild/src/compiled/00/47/CArraystdpairlong_pushback_00475e92.cpp
+--- a/rebuild/src/compiled/00/47/CArraystdpairlong_pushback_00475e92.cpp
++++ b/rebuild/src/compiled/00/47/CArraystdpairlong_pushback_00475e92.cpp
+@@ -1,3 +1,6 @@
 +#include "stlport/fable_map.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/C2DVector.h"
-+#pragma optimize("s",on)
-+// Byte-exact reconstruction of retail 0x00475e92
-+// CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
-+// the body is the classic resize(_Newsize, const T&) dispatch).
-+//
-+// Retail disasm:
-+//   mov edx,[ecx]          ; _First   (this+0x00)
-+//   mov eax,[esp+4]        ; _Newsize (stack arg 1)
-+//   push esi; push edi
-+//   mov esi,[ecx+4]        ; _Last    (this+0x04)
-+//   mov edi,esi; sub edi,edx; sar edi,3   ; size() = (_Last-_First)/8
-+//   cmp eax,edi; jae INSERT ; _Newsize < size() -> ERASE, else INSERT
-+// ERASE:
-+//   push esi               ; end()
-+//   lea eax,[edx+eax*8]    ; begin()+_Newsize
-+//   push eax
-+//   call erase(begin()+_Newsize, end())      ; this in ecx (kept)
-+//   jmp END
-+// INSERT:
-+//   mov esi,[ecx+4]        ; _Last reloaded (end())
-+//   push [esp+0x10]        ; &_Val (const T& reference, one dword)
-+//   mov edi,esi; sub edi,edx; sar edi,3      ; size() recomputed
-+//   sub eax,edi            ; _Newsize - size()
-+//   push eax
-+//   push esi               ; end()
-+//   call _Insert_n(end(), _Newsize-size(), _Val)   ; this in ecx (kept)
-+// END:
-+//   pop edi; pop esi; ret 8
-+//
-+// Element stride is 8 bytes (std::pair<long,long>).  _Val is passed by const
-+// reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
-+// same container (this in ecx), declared but not defined here so cl emits the
-+// direct relocation-masked calls with ecx preserved as `this`.
+ #pragma optimize("s",on)
+ // Byte-exact reconstruction of retail 0x00475e92
+ // CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+@@ -47,15 +50,17 @@
+ 
+     // Out-of-line members -> direct __fastcall calls, ecx = this.
+     void erase(Pair* _F, Pair* _L);
+-    void _Insert_n_00475ed0(Pair* _Where, unsigned int _Count, const Pair& _Val);
 +
-+struct Pair {
-+    long first;   // +0
-+    long second;  // +4
-+};                // sizeof == 8
-+
-+struct CArrayPair {
-+    Pair* _First;  // +0x00
-+    Pair* _Last;   // +0x04
-+
-+    Pair* begin() const { return _First; }
-+    Pair* end() const   { return _Last; }
-+    unsigned int size() const { return (unsigned int)(_Last - _First); }
-+
-+    // Out-of-line members -> direct __fastcall calls, ecx = this.
-+    void erase(Pair* _F, Pair* _L);
-+
-+
-+    void resize(unsigned int _Newsize, const Pair& _Val);
-+};
-+
+ 
+     void resize(unsigned int _Newsize, const Pair& _Val);
+ };
+ 
 +template <> C2DVector * std::vector<C2DVector, std::allocator<C2DVector> >::erase(C2DVector *, C2DVector *);  // 0x00440E00
 +template <> void std::vector<C2DVector, std::allocator<C2DVector> >::_M_fill_insert(C2DVector *, unsigned int, C2DVector const &);  // 0x00475ED0
-+void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
-+{
-+    if (_Newsize < size())
+ void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+ {
+     if (_Newsize < size())
+-        erase(begin() + _Newsize, end());
 +        ((std::vector<C2DVector, std::allocator<C2DVector> >*)this)->erase((C2DVector *)(begin() + _Newsize), (C2DVector *)(end()));
-+    else
+     else
+-        _Insert_n_00475ed0(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
 +        ((std::vector<C2DVector, std::allocator<C2DVector> >*)this)->_M_fill_insert((C2DVector *)(end()), _Newsize - size(), (C2DVector const &)(_Val));
 +}

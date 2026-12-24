@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CSoundMap.h b/rebuild/include/engine/CSoundMap.h
+--- a/rebuild/include/engine/CSoundMap.h
++++ b/rebuild/include/engine/CSoundMap.h
+@@ -38,6 +38,10 @@
+     void TransferBinaryOut(CDataOutputStream& stream) const; // 0x0047034B
+     CVectorMap<unsigned long,CSoundPair> SoundMap;           // +0x00
+     CVectorMap<unsigned long,CDefString> CriteriaMap;        // +0x10
++#ifdef FABLE_RETAIL_CSOUNDMAP_DTOR
++public:
++    ~CSoundMap();   // 0x0045645D
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(37, sizeof(CSoundMap)==0x20);
+ #endif

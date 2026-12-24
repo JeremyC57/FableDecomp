@@ -1,8 +1,8 @@
-diff --git a/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp b/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
-@@ -0,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp b/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
+--- a/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
++++ b/rebuild/src/compiled/00/b6/CLandscapePatchTesselator_GetSizeOfVertex_00b6c980.cpp
+@@ -1,4 +1,11 @@
+-int __fastcall CLandscapePatchTesselator_GetSizeOfVertex()
 +// private: virtual long __thiscall CLandscapePatchTesselator::GetSizeOfVertex(void)
 +// Leaf: ?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00B6C980.
@@ -11,6 +11,8 @@ new file mode 100644
 +#include "engine/CLandscapePatchTesselator.h"
 +
 +long CLandscapePatchTesselator::GetSizeOfVertex()
-+{
-+    return 24;
+ {
+     return 24;
+-}
+\ No newline at end of file
 +}

@@ -1,35 +1,52 @@
-diff --git a/00/81/global_CopySElement1200819440_00819440.cpp b/00/81/global_CopySElement1200819440_00819440.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/81/global_CopySElement1200819440_00819440.cpp
-@@ -0,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp b/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp
+--- a/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp
++++ b/rebuild/src/compiled/00/81/global_CopySElement1200819440_00819440.cpp
+@@ -1,24 +1,24 @@
+-// SGI __copy<SElement12*> (random-access, 12-byte POD elements) -- counted forward copy, returns the advanced result
 +// std::pair<unsigned long, CSkeletalMorphs::CEntry> * std::__copy<std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> *, int>(std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned long, CSkeletalMorphs::CEntry> *, std::pair<unsigned 
 +// Leaf: ??$__copy@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@PAU12@H@std@@YIPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819440, oracle length 74 bytes.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00819440, oracle length 74 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  sub edx,ecx ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push esi ; mov edx,eax ; mov eax,[result] ; push edi ; L: (copy 12 bytes from [ecx] to [eax]) ; add ecx,0xc ; add eax,0xc ; dec edx ; jne L ; pop edi ; pop esi ; pop ebx ; ret 0Ch ; Z: mov eax,[result] ; ret 0Ch
+-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
+-// trivially-copyable elements: the signed element count is computed once (the compiler's
+-// reciprocal multiply for the division by 12), the loop copies one element per iteration
+-// (`*result = *first; ++first; ++result;`) and the advanced result is returned (the untouched
+-// result for an empty range). The TU is compiled with /Gr (all free functions __fastcall):
+-// first in ecx, last in edx, result + the two tag arguments on the stack (`ret 0Ch`). The
+-// manifest label (`_Copy_impl<...>`) is propagated from Dinkumware; the body is SGI's.
+-// One of 14 bodies of this shape.
+-struct SElement12 {
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +namespace std { template <class T0, class T1> struct pair; }
 +class CSkeletalMorphs { public: class CEntry; };
 +// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
 +namespace std {
 +template <> struct pair<unsigned long, CSkeletalMorphs::CEntry > {
-+    unsigned char _body[0xc];
-+};
+     unsigned char _body[0xc];
+ };
 +}
 +typedef std::pair<unsigned long, CSkeletalMorphs::CEntry > SElement12;
-+
+ 
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
 +namespace std {
 +struct random_access_iterator_tag { random_access_iterator_tag() { } };
 +}
-+
+ 
+-SElement12* __fastcall Copy_SElement12_00819440(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
 +namespace std {
 +template <class T0, class T1, class T2> T0 __fastcall __copy(T0, T0, T0, std::random_access_iterator_tag const&, T2*);
 +template <> std::pair<unsigned long, CSkeletalMorphs::CEntry>* __fastcall __copy<std::pair<unsigned long, CSkeletalMorphs::CEntry>*, std::pair<unsigned long, CSkeletalMorphs::CEntry>*, int >(std::pair<unsigned long, CSkeletalMorphs::CEntry>* first, std::pair<unsigned long, CSkeletalMorphs::CEntry>* last, std::pair<unsigned long, CSkeletalMorphs::CEntry>* result, std::random_access_iterator_tag const& category, int* distance)
-+{
-+    for (long n = last - first; n > 0; --n) {
-+        *result = *first;
-+        ++first;
-+        ++result;
-+    }
-+    return result;
+ {
+     for (long n = last - first; n > 0; --n) {
+         *result = *first;
+@@ -26,4 +26,5 @@
+         ++result;
+     }
+     return result;
+-}
+\ No newline at end of file
 +}
 +}

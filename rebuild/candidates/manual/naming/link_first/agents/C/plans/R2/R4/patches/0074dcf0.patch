@@ -1,14 +1,16 @@
-diff --git a/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp b/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp
-@@ -0,0 +1,9 @@
+diff --git a/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp b/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp
+--- a/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp
++++ b/rebuild/src/compiled/00/74/CCreatureActionUndeadRiseUp_WaitForMeshToLoad_0074dcf0.cpp
+@@ -1,4 +1,9 @@
+-bool __fastcall CCreatureAction_UndeadRiseUp_WaitForMeshToLoad()
 +// protected: virtual bool __thiscall CCreatureAction_UndeadRiseUp::WaitForMeshToLoad(void) const
 +// Leaf: ?WaitForMeshToLoad@CCreatureAction_UndeadRiseUp@@MBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0074DCF0.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +class CCreatureAction_UndeadRiseUp { protected: virtual bool WaitForMeshToLoad() const; };  // PDB declaration (bodiless)
 +bool CCreatureAction_UndeadRiseUp::WaitForMeshToLoad() const
-+{
-+    return true;
+ {
+     return true;
+-}
+\ No newline at end of file
 +}

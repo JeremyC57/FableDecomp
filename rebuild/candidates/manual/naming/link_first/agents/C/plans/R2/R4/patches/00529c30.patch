@@ -1,8 +1,7 @@
-diff --git a/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp b/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
-@@ -0,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp b/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
+--- a/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
++++ b/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
+@@ -1,3 +1,17 @@
 +// CThingMarker::`vector deleting destructor'
 +// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
 +//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
@@ -17,27 +16,26 @@ new file mode 100644
 +#include "engine/ECollideType.h"
 +class CThing;
 +#include "engine/CThingGameObject.h"
-+// CThingMarker::`vector deleting destructor'
-+// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
-+//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
-+//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
-+//
-+// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
-+// Deallocator @0x4c73b0 is called thiscall (self in ecx).
-+// Both callees are declared but NOT defined in this TU so /O2 cannot
-+// inline them away -- the compiler must emit a real `call`.
+ // CThingMarker::`vector deleting destructor'
+ // Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+ //   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+@@ -10,15 +24,15 @@
+ 
+ class CThingMarker
+ { public:
+-    void Destroy();                 // @0x838a00
 +
-+class CThingMarker
-+{ public:
-+
-+    void FreeSelf();                // @0x4c73b0
-+    void *ScalarDeletingDestructor(unsigned int flags);
-+};
-+
-+void *CThingMarker::ScalarDeletingDestructor(unsigned int flags)
-+{
+     void FreeSelf();                // @0x4c73b0
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+ 
+ void *CThingMarker::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
 +    ((CThingGameObject*)this)->CThingGameObject::~CThingGameObject();
-+    if (flags & 1)
-+        FreeSelf();
-+    return this;
+     if (flags & 1)
+         FreeSelf();
+     return this;
+-}
+\ No newline at end of file
 +}

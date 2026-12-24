@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp b/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp
+--- a/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp
++++ b/rebuild/src/compiled/00/6b/global_PushBackCElement12006b6840006b7290_006b7290.cpp
+@@ -9,7 +9,9 @@
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+-#define FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
+ #include "engine/CEnvironmentThemePriorityStack.h"
+ 
++namespace std {
++template <> vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>::vector(const vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>&);   // 0x006B6840
++}
+ template void CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>::push_back(const NEnvironmentInternal::CEnvironmentThemePriorityStack&);

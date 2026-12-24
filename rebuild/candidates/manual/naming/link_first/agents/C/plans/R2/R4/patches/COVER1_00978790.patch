@@ -1,0 +1,1292 @@
+diff --git a/rebuild/src/compiled/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp b/rebuild/src/compiled/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp
+--- a/rebuild/src/compiled/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp
++++ b/rebuild/src/compiled/00/97/anonymousnamespaceCThingCompareInDirectionOfAndNearestToHeuristicBitch_operator_00978790.cpp
+@@ -9,33 +9,5 @@
+ // Shape: per thing the 2D offset from Pos, its length (sqrt intrinsic, homed in the dead argument slot), the offset divided by
+ //   that length (`1.0 / len` then two multiplies), the dot with Dir, and GetWeightFromParams(dot, length) = pow((double)dot,
+ //   float((long)len / 4 * 2 + 1)) through the math.h float overload; the first weight is spilled.
+-#include "rebuild_abi.h"
+-extern "C" double FABLE_CDECL pow(double, double);
+-extern "C" double FABLE_CDECL sqrt(double);
+-#ifdef _MSC_VER
+-#pragma intrinsic(pow, sqrt)
+-#endif
+-
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DVECTOR_FROM3D
+-#define FABLE_RETAIL_C2DVECTOR_NORMALISE
+-#include "engine/C2DVector.h"
+-#include "engine/CThing.h"
+-
+-#include "engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h"
+-
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-        C2DVector offsetA = C2DVector(a->GetPos()) - Pos;
+-        float distanceA = offsetA.GetMagnitude();
+-        offsetA *= 1.0f / distanceA;
+-        float dotA = offsetA.Dot(Dir);
+-        float weightA = GetWeightFromParams(dotA, distanceA);
+-        C2DVector offsetB = C2DVector(b->GetPos()) - Pos;
+-        float distanceB = offsetB.GetMagnitude();
+-        offsetB *= 1.0f / distanceB;
+-        float dotB = offsetB.Dot(Dir);
+-        if (GetWeightFromParams(dotB, distanceB) < weightA)
+-            return true;
+-        return false;
+-    }
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/std_median_00978920.cpp b/rebuild/src/compiled/00/97/std_median_00978920.cpp
+--- a/rebuild/src/compiled/00/97/std_median_00978920.cpp
++++ b/rebuild/src/compiled/00/97/std_median_00978920.cpp
+@@ -9,38 +9,5 @@
+ //   one instantiation. The manifest label "std_sort_Median3_HeuristicBitch" is descriptive.
+ // Shape: STLport 4.6 _algo.c __median verbatim (nested if/else returning a, b or c); each compare pushes the two element
+ //   values and calls the comparator out of line on `lea ecx,[esp+..]`, its own argument slot.
+-class CThing;
+-class C2DVector {                                   // Ego_r.pdb: X +0, Y +4
+-public:
+-    float X, Y;
+-};
+-namespace {
+-// Ego_r.pdb: 16 bytes, in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a)
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                  // +0x00
+-    C2DVector Dir;                                  // +0x08
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-}
+-
+-namespace std {
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
+-{
+-    if (__comp(__a, __b))
+-        if (__comp(__b, __c))
+-            return __b;
+-        else if (__comp(__a, __c))
+-            return __c;
+-        else
+-            return __a;
+-    else if (__comp(__a, __c))
+-        return __a;
+-    else if (__comp(__b, __c))
+-        return __c;
+-    else
+-        return __b;
+-}
+-template CThing* const& __fastcall __median<CThing*, CThingCompare_InDirectionOfAndNearestToHeuristicBitch >(CThing* const&, CThing* const&, CThing* const&, CThingCompare_InDirectionOfAndNearestToHeuristicBitch);
+-}
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/std_unguardedlinearinsert_009789b0.cpp b/rebuild/src/compiled/00/97/std_unguardedlinearinsert_009789b0.cpp
+--- a/rebuild/src/compiled/00/97/std_unguardedlinearinsert_009789b0.cpp
++++ b/rebuild/src/compiled/00/97/std_unguardedlinearinsert_009789b0.cpp
+@@ -6,27 +6,5 @@
+ // Callee: CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator() 0x00978790 (thiscall on the comparator's argument slot).
+ // Shape (family K128, representative 0x00514050): STLport 4.6 `__next = __last; --__next; while (__comp(__val, *__next)) {
+ //   *__last = *__next; __last = __next; --__next; } *__last = __val;` with the comparator out of line.
+-class CThing;
+-namespace {
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {   // Ego_r.pdb 16 bytes (anonymous namespace of its TU)
+-public:
+-    float PosX, PosY;                                    // +0x00 Pos (C2DVector)
+-    float DirX, DirY;                                    // +0x08 Dir (C2DVector)
+-    bool operator()(const CThing* a, const CThing* b) const;         // 0x00978790
+-};
+-}
+-namespace std {
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
+-{
+-    _RandomAccessIter __next = __last;
+-    --__next;
+-    while (__comp(__val, *__next)) {
+-        *__last = *__next;
+-        __last = __next;
+-        --__next;
+-    }
+-    *__last = __val;
+-}
+-template void __fastcall __unguarded_linear_insert<CThing**, CThing*, CThingCompare_InDirectionOfAndNearestToHeuristicBitch>(CThing**, CThing*, CThingCompare_InDirectionOfAndNearestToHeuristicBitch);
+-}
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/std_pushheap_00978a00.cpp b/rebuild/src/compiled/00/97/std_pushheap_00978a00.cpp
+--- a/rebuild/src/compiled/00/97/std_pushheap_00978a00.cpp
++++ b/rebuild/src/compiled/00/97/std_pushheap_00978a00.cpp
+@@ -7,65 +7,5 @@
+ // Shape (family K019, representative 0x00748880): STLport 4.6 _heap.c `parent = (hole - 1) / 2; while (hole > top &&
+ //   comp(*(first + parent), val)) { *(first + hole) = *(first + parent); hole = parent; parent = (hole - 1) / 2; }
+ //   *(first + hole) = val;` (SGI `hole > top`, signed divides by 2 through cdq/sub/sar).
+-class CThing;
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-#include "engine/C3DVector.h"
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor.
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp:
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08 (the landed 0x00978A80 model).
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00
+-    C2DVector Dir;                                        // +0x08
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-// Same-TU stand-in for operator() (its retail body is 0x00978790), as the landed sibling rows of this sort compile it.
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}   // namespace
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __push_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val,
+-                            _Compare __comp)
+-{
+-    _Distance __parent = (__holeIndex - 1) / 2;
+-    while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {
+-        *(__first + __holeIndex) = *(__first + __parent);
+-        __holeIndex = __parent;
+-        __parent = (__holeIndex - 1) / 2;
+-    }
+-    *(__first + __holeIndex) = __val;
+-}
+-template void __fastcall __push_heap<CThing**, int, CThing*, TComp>(CThing**, int, int, CThing*, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_unguardedpartition_00978a80.cpp b/rebuild/src/compiled/00/97/STL_unguardedpartition_00978a80.cpp
+--- a/rebuild/src/compiled/00/97/STL_unguardedpartition_00978a80.cpp
++++ b/rebuild/src/compiled/00/97/STL_unguardedpartition_00978a80.cpp
+@@ -15,88 +15,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _ForwardIter1, class _ForwardIter2>
+-inline void iter_swap(_ForwardIter1 __i1, _ForwardIter2 __i2)
+-{
+-    CThing* __tmp = *__i1;
+-    *__i1 = *__i2;
+-    *__i2 = __tmp;
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                   _Tp __pivot, _Compare __comp)
+-{
+-    for (;;) {
+-        while (__comp(*__first, __pivot))
+-            ++__first;
+-        --__last;
+-        while (__comp(__pivot, *__last))
+-            --__last;
+-        if (!(__first < __last))
+-            return __first;
+-        iter_swap(__first, __last);
+-        ++__first;
+-    }
+-}
+-template CThing** __fastcall __unguarded_partition<CThing**, CThing*, TComp>(CThing**, CThing**, CThing*, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_unguardedinsertionsortaux_00978b00.cpp b/rebuild/src/compiled/00/97/STL_unguardedinsertionsortaux_00978b00.cpp
+--- a/rebuild/src/compiled/00/97/STL_unguardedinsertionsortaux_00978b00.cpp
++++ b/rebuild/src/compiled/00/97/STL_unguardedinsertionsortaux_00978b00.cpp
+@@ -15,59 +15,5 @@
+ //   instantiation for CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware
+ //   names in Ego_r.pdb are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    bool operator()(const CThing* a, const CThing* b) const;          // 0x00978790 (declared only, see Shape)
+-};
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-// __unguarded_linear_insert is defined here (as in STLport's _algo.c) and inlined into the loop below; its own
+-// out-of-line copy is the separate COMDAT at 0x009789B0.
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
+-{
+-    _RandomAccessIter __next = __last;
+-    --__next;
+-    while (__comp(__val, *__next)) {
+-        *__last = *__next;
+-        __last = __next;
+-        --__next;
+-    }
+-    *__last = __val;
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                               _Tp*, _Compare __comp)
+-{
+-    for (_RandomAccessIter __i = __first; __i != __last; ++__i)
+-        __unguarded_linear_insert(__i, _Tp(*__i), __comp);
+-}
+-template void __fastcall __unguarded_insertion_sort_aux<CThing**, CThing*, TComp>(CThing**, CThing**, CThing**, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/std_adjustheap_00978b90.cpp b/rebuild/src/compiled/00/97/std_adjustheap_00978b90.cpp
+--- a/rebuild/src/compiled/00/97/std_adjustheap_00978b90.cpp
++++ b/rebuild/src/compiled/00/97/std_adjustheap_00978b90.cpp
+@@ -14,87 +14,5 @@
+ //   The stand-in and the comparator model are copied from the landed sibling 0x0097B0E0 (__make_heap).
+ // Label: catalog "_Adjust_heap<...>" is the Dinkumware spelling; retail links STLport 4.6 (std::__adjust_heap).
+ // Build: lane defaults (/O2 /Oy /W3); the stand-in uses `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureTakeCover.cpp (?A0xeaff0e08):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __push_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val,
+-                            _Compare __comp);   // 0x00978A00
+-
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp)
+-{
+-    _Distance __topIndex = __holeIndex;
+-    _Distance __secondChild = 2 * __holeIndex + 2;
+-    while (__secondChild < __len) {
+-        if (__comp(*(__first + __secondChild), *(__first + (__secondChild - 1))))
+-            __secondChild--;
+-        *(__first + __holeIndex) = *(__first + __secondChild);
+-        __holeIndex = __secondChild;
+-        __secondChild = 2 * (__secondChild + 1);
+-    }
+-    if (__secondChild == __len) {
+-        *(__first + __holeIndex) = *(__first + (__secondChild - 1));
+-        __holeIndex = __secondChild - 1;
+-    }
+-    __push_heap(__first, __holeIndex, __topIndex, __val, __comp);
+-}
+-template void __fastcall __adjust_heap<CThing**, int, CThing*, TComp>(CThing**, int, int, CThing*, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_linearinsert_00978c50.cpp b/rebuild/src/compiled/00/97/STL_linearinsert_00978c50.cpp
+--- a/rebuild/src/compiled/00/97/STL_linearinsert_00978c50.cpp
++++ b/rebuild/src/compiled/00/97/STL_linearinsert_00978c50.cpp
+@@ -17,97 +17,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-struct __true_type { __true_type() { } };
+-
+-// copy_backward over a trivially assignable pointer range is one memmove (`(_Num > 0) ? memmove : result`).
+-inline void* __copy_trivial_backward(const void* __first, const void* __last, void* __result)
+-{
+-    const int _Num = (const char*)__last - (const char*)__first;
+-    return (_Num > 0) ? memmove((char*)__result - _Num, __first, _Num) : __result;
+-}
+-template <class _Tp>
+-inline _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __true_type&)
+-{
+-    return (_Tp*)__copy_trivial_backward(__first, __last, __result);
+-}
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 copy_backward(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                         _BidirectionalIter2 __result)
+-{
+-    return __copy_backward_ptrs(__first, __last, __result, __true_type());
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x009789B0
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp)
+-{
+-    if (__comp(__val, *__first)) {
+-        copy_backward(__first, __last, __last + 1);
+-        *__first = __val;
+-    }
+-    else
+-        __unguarded_linear_insert(__last, __val, __comp);
+-}
+-template void __fastcall __linear_insert<CThing**, CThing*, TComp>(CThing**, CThing**, CThing*, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_makeheap_00978d00.cpp b/rebuild/src/compiled/00/97/STL_makeheap_00978d00.cpp
+--- a/rebuild/src/compiled/00/97/STL_makeheap_00978d00.cpp
++++ b/rebuild/src/compiled/00/97/STL_makeheap_00978d00.cpp
+@@ -15,80 +15,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x00978B90
+-
+-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
+-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*, _Distance*)
+-{
+-    if (__last - __first < 2) return;
+-    _Distance __len = __last - __first;
+-    _Distance __parent = (__len - 2) / 2;
+-    for (;;) {
+-        __adjust_heap(__first, __parent, __len, _Tp(*(__first + __parent)), __comp);
+-        if (__parent == 0) return;
+-        __parent--;
+-    }
+-}
+-template void __fastcall __make_heap<CThing**, TComp, CThing*, int>(CThing**, CThing**, TComp, CThing**, int*);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_insertionsort_00978da0.cpp b/rebuild/src/compiled/00/97/STL_insertionsort_00978da0.cpp
+--- a/rebuild/src/compiled/00/97/STL_insertionsort_00978da0.cpp
++++ b/rebuild/src/compiled/00/97/STL_insertionsort_00978da0.cpp
+@@ -16,74 +16,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00978C50
+-
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__first == __last) return;
+-    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
+-        __linear_insert(__first, __i, *__i, __comp);
+-}
+-template void __fastcall __insertion_sort<CThing**, TComp>(CThing**, CThing**, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp b/rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp
+--- a/rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp
+@@ -1,3 +1,49 @@
++// CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings) -- sorts the candidate cover things by how well they lie in the direction from the creature to its threat
++// Leaf: ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
++// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00979260, length 130 bytes, `ret 4`.
++// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the target pointer at +0x14), CThing::GetPos @ 0x004C73D0 (three times:
++// creature, target, creature again), C2DVector::Normalise @ 0x00A14540 (thiscall on the comparator's direction member), the STLport
++// std::sort instantiation @ 0x00979870 (__fastcall under the algorithm TUs' /Gr: first in ecx, last in edx, the 16-byte comparator
++// by value on the stack).
++// Shape: the creature is read into a named local before the target's GetPItem (edi), both positions are fetched
++// before the direction `target - creature` is computed as a full C3DVector local through the inline operator-
++// (its dead Z subtraction is dropped but the 12-byte frame slot stays: `sub esp,0Ch`, a C2DVector local gives 8);
++// the comparator {origin (the creature position's x/y, re-fetched), direction} is constructed in place in the argument area
++// (`sub esp,10h ; mov ecx,esp`, four dword moves) and its constructor normalises the direction (`add ecx,8`);
++// the sort arguments are `end()` then `begin()` (right to left). The comparator needs a user copy constructor
++// to be built in place in the argument area (else it is built in the frame and copied).
++// NF567 (2026-12-01, NF563-1 / RN563-1): moved onto engine/CAIStateGroup_CreatureAdvanceInCover.h (VIRTUAL_MODEL branch: the PDB public
++//   slot-22 override ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@...@Z, Ego_r + FableWin; was
++//   the row-local CThingVector stand-in) and the shared C2DVector / CAIBrain / CThing chain headers. The sort callee is the
++//   anonymous-namespace std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> instance, declaration only (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_FASTCALL; was the
++//   ?SortCoverThings@@ stand-in): its ?A0x token is this TU's own, which the tracker and pk_all --merge-anon merge with the sort row's
++//   self (naming_status.py 481-491). Comparator: the shared engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h (FableWin.pdb ctor opt-in, F567-1); name: Ego_r.pdb / FableWin.pdb (anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp).
++//   HP36 (F567-1, RN567-1): PTargetThing (+0x14) is read through its Ego_r.pdb type CIntelligentPointer<CThingCreatureBase>, declared by
++//   engine/CAIStateGroup_EnemyCreatureBase.h's new FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING (no cast of the opaque member).
++// TU: one unit with 0x00978790, 0x00978920, 0x009789B0, 0x00978A00, 0x00978A80, 0x00978B00, 0x00978B90, 0x00978C50, 0x00978D00,
++//   0x00978DA0, 0x009792F0, 0x00979370, 0x00979650, 0x00979760, 0x00979870 (Option S thin rows): caller and function carry the
++//   same names, as in one retail object file.
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+ // CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings) -- sorts the candidate cover things by how well they lie in the direction from the creature to its threat
+ // Leaf: ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+@@ -45,6 +91,8 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_CREATUREADVANCEINCOVER_VIRTUAL_MODEL
+ #define FABLE_RETAIL_STLP_SORT_FASTCALL
+ #define FABLE_RETAIL_CTHINGCOMPARE_INDIRECTIONOFANDNEARESTTOHEURISTICBITCH_CTOR
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
+ #include <math.h>
+ #include "rebuild_abi.h"
+ #include "fable_compiler.h"
+@@ -61,6 +109,22 @@
+ 
+ #include "engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h"
+ 
++bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
++{
++        C2DVector offsetA = C2DVector(a->GetPos()) - Pos;
++        float distanceA = offsetA.GetMagnitude();
++        offsetA *= 1.0f / distanceA;
++        float dotA = offsetA.Dot(Dir);
++        float weightA = GetWeightFromParams(dotA, distanceA);
++        C2DVector offsetB = C2DVector(b->GetPos()) - Pos;
++        float distanceB = offsetB.GetMagnitude();
++        offsetB *= 1.0f / distanceB;
++        float dotB = offsetB.Dot(Dir);
++        if (GetWeightFromParams(dotB, distanceB) < weightA)
++            return true;
++        return false;
++    }
++
+ void CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings)
+ {
+     CThing* creature = &GetCreature();
+diff --git a/rebuild/src/compiled/00/97/STL_finalinsertionsort_009792f0.cpp b/rebuild/src/compiled/00/97/STL_finalinsertionsort_009792f0.cpp
+--- a/rebuild/src/compiled/00/97/STL_finalinsertionsort_009792f0.cpp
++++ b/rebuild/src/compiled/00/97/STL_finalinsertionsort_009792f0.cpp
+@@ -16,86 +16,5 @@
+ //   std::__final_insertion_sort instantiation for CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail
+ //   links STLport; the Dinkumware names in Ego_r.pdb are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);   // 0x00978DA0
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*,
+-                                               _Compare __comp);   // 0x00978B00
+-
+-template <class _RandomAccessIter, class _Compare>
+-inline void __unguarded_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    __unguarded_insertion_sort_aux(__first, __last, (CThing**)0, __comp);
+-}
+-
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__last - __first > 16) {                          // __stl_threshold
+-        __insertion_sort(__first, __first + 16, __comp);
+-        __unguarded_insertion_sort(__first + 16, __last, __comp);
+-    }
+-    else
+-        __insertion_sort(__first, __last, __comp);
+-}
+-template void __fastcall __final_insertion_sort<CThing**, TComp>(CThing**, CThing**, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_sortheap_00979370.cpp b/rebuild/src/compiled/00/97/STL_sortheap_00979370.cpp
+--- a/rebuild/src/compiled/00/97/STL_sortheap_00979370.cpp
++++ b/rebuild/src/compiled/00/97/STL_sortheap_00979370.cpp
+@@ -15,91 +15,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x00978B90
+-
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+-                       _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-template <class _RandomAccessIterator, class _Tp, class _Compare>
+-inline void __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
+-{
+-    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
+-}
+-template <class _RandomAccessIterator, class _Compare>
+-inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __pop_heap_aux(__first, __last, (CThing**)0, __comp);
+-}
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    while (__last - __first > 1)
+-        pop_heap(__first, __last--, __comp);
+-}
+-template void __fastcall sort_heap<CThing**, TComp>(CThing**, CThing**, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_partialsort_00979650.cpp b/rebuild/src/compiled/00/97/STL_partialsort_00979650.cpp
+--- a/rebuild/src/compiled/00/97/STL_partialsort_00979650.cpp
++++ b/rebuild/src/compiled/00/97/STL_partialsort_00979650.cpp
+@@ -17,95 +17,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x00978B90
+-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
+-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*,
+-                            _Distance*);   // 0x00978D00
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp);   // 0x00979370
+-
+-template <class _RandomAccessIterator, class _Compare>
+-inline void make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __make_heap(__first, __last, __comp, (CThing**)0, (int*)0);
+-}
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+-                       _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
+-                               _Compare __comp)
+-{
+-    make_heap(__first, __middle, __comp);
+-    for (_RandomAccessIter __i = __middle; __i < __last; ++__i)
+-        if (__comp(*__i, *__first))
+-            __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, (int*)0);
+-    sort_heap(__first, __middle, __comp);
+-}
+-template void __fastcall __partial_sort<CThing**, CThing*, TComp>(CThing**, CThing**, CThing**, CThing**, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/std_introsortloop_00979760.cpp b/rebuild/src/compiled/00/97/std_introsortloop_00979760.cpp
+--- a/rebuild/src/compiled/00/97/std_introsortloop_00979760.cpp
++++ b/rebuild/src/compiled/00/97/std_introsortloop_00979760.cpp
+@@ -14,97 +14,5 @@
+ //   built dword by dword in the argument area) is copied for each callee; the `sub esp,10h` both arms begin with is
+ //   hoisted above the `depth_limit == 0` test; the partition's comparator is built before the median's (right-to-left
+ //   argument evaluation). The model (operator() as a same-TU noinline stand-in) is the landed sort 0x00979870's.
+-class CThing;
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor.
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a).
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-
+-const int __stl_threshold = 16;
+-
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp);   // 0x00978920
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                   _Tp __pivot, _Compare __comp);                 // 0x00978A80
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last,
+-                               _Tp*, _Compare __comp);                                            // 0x00979650
+-
+-template <class _RandomAccessIter, class _Compare>
+-inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last,
+-                         _Compare __comp)
+-{
+-    __partial_sort(__first, __middle, __last, (CThing**)0, __comp);
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit,
+-                                 _Compare __comp)
+-{
+-    while (__last - __first > __stl_threshold) {
+-        if (__depth_limit == 0) {
+-            partial_sort(__first, __last, __last, __comp);
+-            return;
+-        }
+-        --__depth_limit;
+-        _RandomAccessIter __cut =
+-            __unguarded_partition(__first, __last,
+-                                  _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
+-                                  __comp);
+-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
+-        __last = __cut;
+-    }
+-}
+-
+-template void __fastcall __introsort_loop<CThing**, CThing*, int, TComp>(CThing**, CThing**, CThing**, int, TComp);
+-
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"
+diff --git a/rebuild/src/compiled/00/97/STL_sort_00979870.cpp b/rebuild/src/compiled/00/97/STL_sort_00979870.cpp
+--- a/rebuild/src/compiled/00/97/STL_sort_00979870.cpp
++++ b/rebuild/src/compiled/00/97/STL_sort_00979870.cpp
+@@ -16,85 +16,5 @@
+ //   CThingCompare_InDirectionOfAndNearestToHeuristicBitch (retail links STLport; the Dinkumware names in Ego_r.pdb
+ //   are a different build).
+ // Build: the lane defaults (/O2 /Oy /W3), no pragma; the stand-ins use `#pragma auto_inline(off)` + `__declspec(noinline)`.
+-class CThing;
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6 (import thunk)
+-extern "C" double __cdecl pow(double x, double y);                                    // _CIpow 0x00BFEB40
+-extern "C" double __cdecl sqrt(double x);
+-
+-#include "engine/C3DVector.h"
+-
+-class CThing {
+-public:
+-    const C3DVector& GetPos() const;                 // 0x004C73D0
+-};
+-
+-// C2DVector (Ego_r.pdb: X +0, Y +4) with the engine's memberwise user copy constructor: the by-value comparator
+-// is then built dword by dword in each callee's argument area (`sub esp,10h ; mov eax,esp ; mov [eax],..`).
+-class C2DVector { public:
+-    float X, Y;
+-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
+-};
+-
+-namespace {
+-// Ego_r.pdb: 16 bytes in the anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp (?A0xffab493a):
+-// Pos (C2DVector) +0x00, Dir (C2DVector) +0x08.
+-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
+-public:
+-    C2DVector Pos;                                        // +0x00 the searcher's XY position
+-    C2DVector Dir;                                        // +0x08 the unit XY direction it wants to move in
+-    // The heuristic of the retail operator(): the direction cosine to the thing raised to an odd power that grows
+-    // with the distance (pow / sqrt imports), so far things must lie much closer to Dir to rank first.
+-    float GetScore(const CThing* thing) const
+-    {
+-        const C3DVector& p = thing->GetPos();
+-        float dx = p.X - Pos.X;
+-        float dy = p.Y - Pos.Y;
+-        float dist = (float)sqrt(dx * dx + dy * dy);
+-        float inv = 1.0f / dist;
+-        dx *= inv;
+-        dy *= inv;
+-        float along = dy * Dir.Y + dx * Dir.X;
+-        return (float)pow(along, (float)((int)dist / 4 * 2 + 1));
+-    }
+-    __declspec(noinline) bool operator()(const CThing* a, const CThing* b) const;   // 0x00978790
+-};
+-
+-// Same-TU stand-in for operator() (its own retail body is 0x00978790, outside these bytes): compiled in this TU
+-// under auto_inline(off) VC7.1 can see that the call neither writes nor leaks the comparator, which is what
+-// gives retail's pipelined comparator copies (declaration-only, each copy is reloaded one call later).
+-#pragma auto_inline(off)
+-bool CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing* a, const CThing* b) const
+-{
+-    float scoreA = GetScore(a);
+-    if (GetScore(b) < scoreA)
+-        return true;
+-    return false;
+-}
+-#pragma auto_inline(on)
+-}
+-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
+-
+-namespace std {
+-template <class _Size>
+-inline _Size __lg(_Size __n)
+-{
+-    _Size __k;
+-    for (__k = 0; __n != 1; __n >>= 1) ++__k;
+-    return __k;
+-}
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit,
+-                                 _Compare __comp);   // 0x00979760
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);   // 0x009792F0
+-
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__first != __last) {
+-        __introsort_loop(__first, __last, (CThing**)0, __lg(__last - __first) * 2, __comp);
+-        __final_insertion_sort(__first, __last, __comp);
+-    }
+-}
+-template void __fastcall sort<CThing**, TComp>(CThing**, CThing**, TComp);
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00979260, its retail object file.
++#include "../src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp"

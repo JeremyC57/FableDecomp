@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_Copy_004e249b.cpp b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_Copy_004e249b.cpp
+--- a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_Copy_004e249b.cpp
++++ b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_Copy_004e249b.cpp
+@@ -1,25 +1,23 @@
+ // Leaf: ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z
+ // CContainerRewardHeroDef::Copy  0x004e249b
+-
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ 
+ // member object at +0x28 with a Copy(const T&) method -> 0x4e24ba
+-struct Member28 {
+-    int pad[4];
+-    void Copy(const Member28& src);
++class CDefIndex;
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    vector& operator=(const vector& other);       // 0x004E24BA
++private:
++    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+ };
+-
+-// Naming (N3 S1_LV1): the RTTI slot self ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z (Ego_r + FableWin); the vptr takes +0.
+-class CContainerRewardHeroDef { public:
++}
++class CContainerRewardHeroDef : public CDefClassBase { public:
+     virtual void Copy(const CDefClassBase* src);
+-    char pad[0x24];
+-    Member28 m28;   // at +0x28
++    std::vector<CDefIndex> Items;                 // +0x28 (descriptive)
+ };
+-
+ void CContainerRewardHeroDef::Copy(const CDefClassBase* src)
+ {
+-    ((CDefClassBase*)(this))->operator=(*src);
+-    const Member28* srcm = (const Member28*)((const char*)src + 0x28);
+-    this->m28.Copy(*srcm);
+-}
+\ No newline at end of file
++    *this = *(const CContainerRewardHeroDef*)src;
++}

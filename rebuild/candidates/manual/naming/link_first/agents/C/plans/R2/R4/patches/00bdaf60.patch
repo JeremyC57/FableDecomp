@@ -1,8 +1,22 @@
-diff --git a/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp b/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
-@@ -0,0 +1,5 @@
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_scalardeletingdestructor_00bdaf60.cpp
+@@ -1,14 +1,5 @@
+-class CEngineLandscapeMemoryManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineLandscapeMemoryManager_dtor(CEngineLandscapeMemoryManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineLandscapeMemoryManager_scalar_deleting_destructor(CEngineLandscapeMemoryManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CEngineLandscapeMemoryManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall CEngineLandscapeMemoryManager::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDAF60.

@@ -1,0 +1,105 @@
+diff --git a/rebuild/src/compiled/00/4c/global_Pushheap_004c2000.cpp b/rebuild/src/compiled/00/4c/global_Pushheap_004c2000.cpp
+--- a/rebuild/src/compiled/00/4c/global_Pushheap_004c2000.cpp
++++ b/rebuild/src/compiled/00/4c/global_Pushheap_004c2000.cpp
+@@ -1,5 +1,5 @@
+-// _global::_Push_heap(NGraphicAppearance::CMeshInfo*, long, long, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast) -- heap sift-up of 12-byte mesh infos with primary meshes ordered last
+-// Leaf: _Push_heap
++// void std::__push_heap<NGraphicAppearance::CMeshInfo *, int, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast>(NGraphicAppearance::CMeshInfo *, int, int, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast)
++// Leaf: ??$__push_heap@PAVCMeshInfo@NGraphicAppearance@@HV12@VCSortPrimaryMeshesLast@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@HHV12@VCSortPrimaryMeshesLast@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2000, 105 bytes, `ret 0x14`.  No callees.
+ // Called by the landed _Adjust_heap @ 0x004C2D10 (same instantiation; its model is reused here).
+ // Element: Ego_r.pdb NGraphicAppearance::CMeshInfo (0x0C) = long Index +0, float SizeX +4,
+@@ -9,24 +9,11 @@
+ // by value and the empty comparator (4 + 12 + 4 = 0x14).  Element moves are three dword copies
+ // (implicit operator=: the bitfield word moves whole); the drop stores the three value words.
+ // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+-namespace N004c2000 {
+-struct CMeshInfo {
+-    long Index;                                 // +0x0
+-    float SizeX;                                // +0x4
+-    unsigned char PrimaryMesh : 1;              // +0x8
+-};
+-struct CSortPrimaryMeshesLast {
+-    bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return !a.PrimaryMesh; }
+-};
+-
+-void __fastcall _Push_heap(CMeshInfo* first, long hole, long top, CMeshInfo value, CSortPrimaryMeshesLast comp)
+-{
+-    long parent = (hole - 1) / 2;
+-    while (hole > top && comp(first[parent], value)) {
+-        first[hole] = first[parent];
+-        hole = parent;
+-        parent = (hole - 1) / 2;
+-    }
+-    first[hole] = value;
+-}
+-}
+\ No newline at end of file
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#include "stlport/fable_containers.h"
++#include "engine/NGraphicAppearance_CMeshInfo.h"
++template void __fastcall std::__push_heap(NGraphicAppearance::CMeshInfo*, int, int, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast);
+diff --git a/rebuild/src/compiled/00/4c/global_Adjustheap_004c2d10.cpp b/rebuild/src/compiled/00/4c/global_Adjustheap_004c2d10.cpp
+--- a/rebuild/src/compiled/00/4c/global_Adjustheap_004c2d10.cpp
++++ b/rebuild/src/compiled/00/4c/global_Adjustheap_004c2d10.cpp
+@@ -1,46 +1,10 @@
+-// _global::_Adjust_heap(NGraphicAppearance::CMeshInfo*, long, long, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast) -- Dinkumware heap sift-down of 12-byte mesh infos with primary meshes ordered last, then _Push_heap @ 0x004C2000
+-// Flags: /Gr
+-// Leaf: _Adjust_heap
++// void std::__adjust_heap<NGraphicAppearance::CMeshInfo *, int, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast>(NGraphicAppearance::CMeshInfo *, int, int, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast)
++// Leaf: ??$__adjust_heap@PAVCMeshInfo@NGraphicAppearance@@HV12@VCSortPrimaryMeshesLast@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@HHV12@VCSortPrimaryMeshesLast@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004c2d10, 152 bytes.
+-// Callee: 0x004C2000, whose manifest label is
+-//   _Push_heap<NGraphicAppearance::CMeshInfo*,int,NGraphicAppearance::CMeshInfo,CSortPrimaryMeshesLast>
+-// and whose loop tests the same ``not ; test 1` on the bit`.  first in ecx, hole in edx (link-time
+-// __fastcall); bottom, the 12-byte element by value (built in its argument slot: `sub esp,0Ch ;
+-// mov eax,esp` + three whole-dword stores -- the IMPLICIT copy constructor; a user memberwise one
+-// re-merges the PrimaryMesh bit with xor/and) and the empty comparator follow (`ret 14h`).  Twin of 0x004C2C70 (CSortPrimaryMeshesFirst).
+-// Element: Ego_r.pdb NGraphicAppearance::CMeshInfo (0x0C) = long Index +0, float SizeX +4,
+-// uchar PrimaryMesh:1 +8; CSortPrimaryMeshesLast is an empty functor.  The comparator reads only
+-// its FIRST argument (`mov cl,[ecx+eax*4+8] ; not cl ; test cl,1`): pred(a, b) = !a.PrimaryMesh.
+-// Label correction: the propagated pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> heap
+-// has the same 12-byte size but no bitfield; the callee's label and the bit test identify CMeshInfo.
+-namespace FableHeap_004c2d10 {
+-
+-struct CMeshInfo {
+-    long Index;
+-    float SizeX;
+-    unsigned char PrimaryMesh : 1;
+-};
+-
+-struct CSortPrimaryMeshesLast {
+-    bool operator()(const CMeshInfo& a, const CMeshInfo& b) const { return !a.PrimaryMesh; }
+-};
+-
+-void __fastcall _Push_heap(CMeshInfo* first, long hole, long top, CMeshInfo value, CSortPrimaryMeshesLast pred);   // 0x004C2000
+-
+-void __fastcall _Adjust_heap(CMeshInfo* first, long hole, long bottom, CMeshInfo value, CSortPrimaryMeshesLast pred)
+-{
+-    long top = hole;
+-    long idx = 2 * hole + 2;
+-    for (; idx < bottom; idx = 2 * idx + 2) {
+-        if (pred(first[idx], first[idx - 1]))
+-            --idx;
+-        first[hole] = first[idx], hole = idx;
+-    }
+-    if (idx == bottom) {
+-        first[hole] = first[idx - 1];
+-        hole = idx - 1;
+-    }
+-    _Push_heap(first, hole, top, value, pred);
+-}
+-
+-}
+\ No newline at end of file
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#include "stlport/fable_containers.h"
++#include "engine/NGraphicAppearance_CMeshInfo.h"
++template void __fastcall std::__adjust_heap(NGraphicAppearance::CMeshInfo*, int, int, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast);

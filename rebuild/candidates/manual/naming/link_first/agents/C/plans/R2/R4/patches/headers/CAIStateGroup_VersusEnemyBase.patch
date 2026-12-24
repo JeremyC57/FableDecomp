@@ -1,0 +1,13 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h b/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h
+--- a/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h
++++ b/rebuild/include/engine/CAIStateGroup_VersusEnemyBase.h
+@@ -50,7 +50,9 @@
+ #else
+ #pragma pack(push, 1)
+ struct CAIStateGroup_VersusEnemyBase {
++#ifndef FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_DTOR
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char _pad_0x04[0x4];                            // +0x04
+     unsigned char _pad_0x08[0x4];                            // +0x08
+     unsigned char _pad_0x0c[0x4];                            // +0x0c

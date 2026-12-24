@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/bc/global_FillCElement120075b8d000bcd8f0_00bcd8f0.cpp b/rebuild/src/compiled/00/bc/global_FillCElement120075b8d000bcd8f0_00bcd8f0.cpp
+--- a/rebuild/src/compiled/00/bc/global_FillCElement120075b8d000bcd8f0_00bcd8f0.cpp
++++ b/rebuild/src/compiled/00/bc/global_FillCElement120075b8d000bcd8f0_00bcd8f0.cpp
+@@ -1,19 +1,22 @@
+-// fill<CElement12_0075b8d0*> -- assign value to every element of [first, last) through CElement12_0075b8d0::operator= @ 0x0075B8D0
++// void std::fill<std::vector<C3DVector, std::allocator<C3DVector>> *, std::vector<C3DVector, std::allocator<C3DVector>>>(std::vector<C3DVector, std::allocator<C3DVector>> *, std::vector<C3DVector, std::allocator<C3DVector>> *, std::vector<C3DVector, std::allocator<C3DVector>> const &)
++// Leaf: ??$fill@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V12@@std@@YIXPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@0ABV10@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCD8F0, oracle length 37 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; push ebx ; mov ebx,[value] ; L: push ebx ; mov ecx,esi ; call CElement12_0075b8d0::operator= ; add esi,0xc ; cmp esi,edi ; jne L ; pop ebx ; E: pop edi ; pop esi ; ret 4
+-// `fill(first, last, value)` (`__fastcall`: first in ecx, last in edx, the value reference on
+-// the stack) for 12-byte elements with an out-of-line copy-assignment @ 0x0075B8D0.
+-// One of 12 bodies of this shape.
+-struct CElement12_0075b8d0 {
+-    unsigned char _body[0xc];
+-    CElement12_0075b8d0& operator=(const CElement12_0075b8d0& other);   // 0x0075B8D0
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++class C3DVector;
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    vector& operator=(const vector& other);   // 0x0075B8D0
++private:
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
+ };
+-
+-void __fastcall Fill_CElement12_0075b8d0_00bcd8f0(CElement12_0075b8d0* first, CElement12_0075b8d0* last, const CElement12_0075b8d0& value)
++template <class I, class T> void __fastcall fill(I first, I last, const T& value)
+ {
+     for (; first != last; ++first)
+         *first = value;
+-}
+\ No newline at end of file
++}
++template void __fastcall fill(vector<C3DVector>*, vector<C3DVector>*, const vector<C3DVector>&);
++}

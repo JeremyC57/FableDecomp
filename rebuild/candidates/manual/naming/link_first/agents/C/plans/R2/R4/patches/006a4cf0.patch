@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp b/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp
+--- a/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp
++++ b/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp
+@@ -9,7 +9,6 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "fable_string.h"
+ #include "engine/CThingPhysical.h"
+-extern "C" void ForwardTarget_004c7d50();
+ 
+ void CThingPhysical::OnDie()
+-{ ForwardTarget_004c7d50(); }
++{ CThing::OnDie(); }

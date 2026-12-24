@@ -1,0 +1,105 @@
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantM_0045121c.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantM_0045121c.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantM_0045121c.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantM_0045121c.cpp
+@@ -1,11 +1,23 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-void** __fastcall ListNode_AllocateNode_Variant_M(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree_base<std::pair<EOpinion const, float>, std::allocator<std::pair<EOpinion const, float>>>::_Rb_tree_base<std::pair<EOpinion const, float>, std::allocator<std::pair<EOpinion const, float>>>(std::allocator<std::pair<EOpinion const, float>> const &)
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinion@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045121C.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
++enum EOpinion { };
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class V> struct _Rb_tree_node { bool _M_color; _Rb_tree_node* _M_parent; _Rb_tree_node* _M_left; _Rb_tree_node* _M_right; V _M_value_field; };
++template <class T> class allocator { public: allocator() { } T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; } };
++template <class V, class T, class A> class _STLP_alloc_proxy : public A {
++public:
++    V _M_data;
++    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
++};
++template <class V, class A> struct _Rb_tree_base {
++    _STLP_alloc_proxy<_Rb_tree_node<V>*, _Rb_tree_node<V>, allocator<_Rb_tree_node<V> > > _M_header;
++    _Rb_tree_base(const A& a) : _M_header(allocator<_Rb_tree_node<V> >(), 0) { _M_header._M_data = _M_header.allocate(1); }
++};
++typedef pair<const EOpinion, float> TValue;
++template _Rb_tree_base<TValue, allocator<TValue> >::_Rb_tree_base(const allocator<TValue>&);
++}
+diff --git a/rebuild/src/compiled/00/45/global_ListNodeInitM_00451a1a.cpp b/rebuild/src/compiled/00/45/global_ListNodeInitM_00451a1a.cpp
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitM_00451a1a.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitM_00451a1a.cpp
+@@ -1,5 +1,10 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_M(unsigned long variant);
+-struct ListNodeOwner_00451a1a { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451a1a* ListNode_Init_M(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451a1a* ListNodeOwner_00451a1a::ListNode_Init_M(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_M(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++// public: __thiscall std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float>>, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float>>>::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float
++// Leaf: ??0?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinion@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00451A1A.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++enum EOpinion { };
++typedef std::pair<const EOpinion, float> TValue;
++template std::_Rb_tree<EOpinion, TValue, std::_Select1st<TValue>, std::less<EOpinion>, std::allocator<TValue> >::_Rb_tree(const std::less<EOpinion>&, const std::allocator<TValue>&);
+diff --git a/rebuild/src/compiled/00/45/stdmapEOpinionfloatstdlessEOpinionstdallocatorstdpairEOpinionconstfloat_map_004534c4.cpp b/rebuild/src/compiled/00/45/stdmapEOpinionfloatstdlessEOpinionstdallocatorstdpairEOpinionconstfloat_map_004534c4.cpp
+--- a/rebuild/src/compiled/00/45/stdmapEOpinionfloatstdlessEOpinionstdallocatorstdpairEOpinionconstfloat_map_004534c4.cpp
++++ b/rebuild/src/compiled/00/45/stdmapEOpinionfloatstdlessEOpinionstdallocatorstdpairEOpinionconstfloat_map_004534c4.cpp
+@@ -1,31 +1,10 @@
+-// std::map<T_004534c4>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00451A1A); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_004534c4@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_004534c4.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00451A1A (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
+-
+-
+-namespace std {
+-struct map_T_004534c4 {
+-    void _Rb_tree_00451a1a(char* a, char* b);
+-    map_T_004534c4* map();
+-};
+-}
+-
+-std::map_T_004534c4* std::map_T_004534c4::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_00451a1a(p, q);
+-    return (map_T_004534c4*)this;
+-}
+\ No newline at end of file
++// public: __thiscall std::map<EOpinion, float, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float>>>::map<EOpinion, float, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float>>>(void)
++// Leaf: ??0?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004534C4.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#include "stlport/fable_map.h"
++enum EOpinion { };
++template std::map<EOpinion, float, std::less<EOpinion>, std::allocator<std::pair<EOpinion const, float> > >::map();

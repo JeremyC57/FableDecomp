@@ -1,0 +1,120 @@
+diff --git a/rebuild/src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp b/rebuild/src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp
+--- a/rebuild/src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp
++++ b/rebuild/src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp
+@@ -9,49 +9,14 @@
+ // Shape: the real STLport 4.6 _list.c clear() text (the landed 0x00510D40 row), explicitly instantiated for the proven element type.
+ // Naming wave 18: landed as the descriptive CRetailList_CountedPointer::clear() on a local CCountedPointer / SCountBlock model; re-authored on the
+ //   STLport instantiation over the shared CCountedPointer header (name-only: the bytes are unchanged).
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-// ---- list (stl/_list.h, stl/_list.c)
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+-    void clear();
+-};
+-template <class _Tp, class _Alloc>
+-void _List_base<_Tp, _Alloc>::clear()
+-{
+-    _List_node<_Tp>* __cur = (_List_node<_Tp>*)this->_M_node._M_data->_M_next;
+-    while (__cur != this->_M_node._M_data) {
+-        _List_node<_Tp>* __tmp = __cur;
+-        __cur = (_List_node<_Tp>*)__cur->_M_next;
+-        _Destroy(&__tmp->_M_data);
+-        this->_M_node.deallocate(__tmp, 1);
+-    }
+-    this->_M_node._M_data->_M_next = this->_M_node._M_data;
+-    this->_M_node._M_data->_M_prev = this->_M_node._M_data;
+-}
+-} // namespace std
+-
++// TU: one unit with 0x00B2EBB0, 0x00B2EC50 (Option S thin rows): caller and function carry the same names, as in one retail
++//   object file.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFCLASS
++#include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+ class CCompositeSurfaceCache;
+-
+-template void std::_List_base<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache> > >::clear();
++typedef CCountedPointer<CCompositeSurfaceCache> Element;
++template void std::_List_base<Element, std::allocator<Element> >::clear();
++template std::_List_base<Element, std::allocator<Element> >::~_List_base();
++template std::list<Element, std::allocator<Element> >::~list();
+diff --git a/rebuild/src/compiled/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp b/rebuild/src/compiled/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
+--- a/rebuild/src/compiled/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
++++ b/rebuild/src/compiled/00/b2/std_list_T_00b2ebb0_dtor_00b2ebb0.cpp
+@@ -1,19 +1,7 @@
+-// std::list<T_00b2ebb0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00B2EA90) then free the sentinel node
+-// Leaf: ??1list_T_00b2ebb0@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/b2/CActiveFile_OnReadFinished_00b2ebb0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00B2EA90) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
++// public: __thiscall std::_List_base<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>::~_List_base<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>(void)
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EBB0, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00b2ebb0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00B2EA90 (_List_base::clear, out of line)
+-    ~list_T_00b2ebb0();
+-};
+-}
+-std::list_T_00b2ebb0::~list_T_00b2ebb0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x00B2EA90, its retail object file.
++#include "../src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp"
+diff --git a/rebuild/src/compiled/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp b/rebuild/src/compiled/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp
+--- a/rebuild/src/compiled/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp
++++ b/rebuild/src/compiled/00/b2/std_list_T_00b2ec50_dtor_00b2ec50.cpp
+@@ -1,19 +1,7 @@
+-// std::list<T_00b2ec50>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00B2EA90) then free the sentinel node
+-// Leaf: ??1list_T_00b2ec50@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/b2/CActiveFile_OnReadFinished_00b2ec50.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00B2EA90) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
++// public: __thiscall std::list<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>::~list<CCountedPointer<CCompositeSurfaceCache>, std::allocator<CCountedPointer<CCompositeSurfaceCache>>>(void)
++// Leaf: ??1?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EC50, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00b2ec50 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00B2EA90 (_List_base::clear, out of line)
+-    ~list_T_00b2ec50();
+-};
+-}
+-std::list_T_00b2ec50::~list_T_00b2ec50()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x00B2EA90, its retail object file.
++#include "../src/compiled/00/b2/stdListbaseCCountedPointerCCompositeSurfaceCachestdallocatorCCountedPointerCComp_clear_00b2ea90.cpp"

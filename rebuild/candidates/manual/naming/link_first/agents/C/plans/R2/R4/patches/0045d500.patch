@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/45/CCameraManagerDef_Copy_0045d500.cpp b/rebuild/src/compiled/00/45/CCameraManagerDef_Copy_0045d500.cpp
+--- a/rebuild/src/compiled/00/45/CCameraManagerDef_Copy_0045d500.cpp
++++ b/rebuild/src/compiled/00/45/CCameraManagerDef_Copy_0045d500.cpp
+@@ -1,14 +1,14 @@
+-#include "rebuild_abi.h"
+-
+-// 0x0045d500 CCameraManagerDef::Copy -- 5-byte tail-call thunk (single jmp rel32, reloc-masked).
+-// Modeled as a free __fastcall(this, arg) that tail-calls the real implementation.
+-
+-class CCameraManagerDef;
+-
+-// The real copy implementation this thunk forwards to (address relocation-masked).
+-extern void __fastcall CCameraManagerDef_Copy_impl(CCameraManagerDef* thisptr, void* other);
+-
+-void __fastcall CCameraManagerDef_Copy(CCameraManagerDef* thisptr, void* other)
++// public: virtual void __thiscall CCameraManagerDef::Copy(CDefClassBase const *)
++// Leaf: ?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045D500.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CDefClassBase { public: virtual ~CDefClassBase(); };
++class CCameraManagerDef : public CDefClassBase {
++public:
++    CCameraManagerDef& operator=(const CCameraManagerDef& other);   // 0x0045D505
++    virtual void Copy(const CDefClassBase* other);
++};
++void CCameraManagerDef::Copy(const CDefClassBase* other)
+ {
+-    CCameraManagerDef_Copy_impl(thisptr, other);
+-}
+\ No newline at end of file
++    *this = *(const CCameraManagerDef*)other;
++}

@@ -1,31 +1,14 @@
-diff --git a/00/a9/global_Destval_00a9c980.cpp b/00/a9/global_Destval_00a9c980.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a9/global_Destval_00a9c980.cpp
-@@ -0,0 +1,26 @@
-+#include "rebuild_abi.h"
-+#define FABLE_RETAIL_CCHARSTRING
-+#include "fable_string.h"
-+// Leaf: @FableDestVal_00a9c980@4
-+
-+// _Dest_val<std::allocator<...>,...> @ 0x00a9c980
-+// Destructor forwarder: destroys the embedded member at +0x40, then
-+// tail-jumps to the base/next destructor with this in ecx. Shape:
-+//   push esi; mov esi,ecx; lea ecx,[esi+0x40]; call member_dtor;
-+//   mov ecx,esi; pop esi; jmp base_dtor.
-+class CChunkedFileSuperChunk {
-+public:
-+    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
-+};
-+struct FableDestHost_00a9c980 {
-+    char pad[0x40];
-+    CCharString m_40;   // +0x40
-+};
-+
-+
+diff --git a/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp b/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp
+--- a/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp
++++ b/rebuild/src/compiled/00/a9/global_Destval_00a9c980.cpp
+@@ -18,8 +18,9 @@
+ };
+ 
+ 
 +class CChunkedFileSuperChunk_Retail { public: virtual  ~CChunkedFileSuperChunk_Retail(); };  // PDB declaration (bodiless)
-+extern "C" void FABLE_FASTCALL FableDestVal_00a9c980(FableDestHost_00a9c980* self)
-+{
-+    self->m_40.~CCharString();
+ extern "C" void FABLE_FASTCALL FableDestVal_00a9c980(FableDestHost_00a9c980* self)
+ {
+     self->m_40.~CCharString();
+-    ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
 +    ((CChunkedFileSuperChunk_Retail*)(((CChunkedFileSuperChunk*)(self))))->CChunkedFileSuperChunk_Retail::~CChunkedFileSuperChunk_Retail();
-+}
+ }

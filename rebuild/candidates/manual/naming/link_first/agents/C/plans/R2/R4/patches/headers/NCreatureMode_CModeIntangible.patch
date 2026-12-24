@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/NCreatureMode_CModeIntangible.h b/rebuild/include/engine/NCreatureMode_CModeIntangible.h
+--- a/rebuild/include/engine/NCreatureMode_CModeIntangible.h
++++ b/rebuild/include/engine/NCreatureMode_CModeIntangible.h
+@@ -7,6 +7,10 @@
+ class CCreatureActionBase;
+ namespace NCreatureMode {
+ class CModeIntangible : public CModeDragonBase {
++#ifdef FABLE_RETAIL_CMODEINTANGIBLE_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x00741EB0
++public: virtual ~CModeIntangible();
++private:
++#endif
+ public:
+     CModeIntangible(CThing& thing, float seconds, CCreatureActionBase* action_on_deactivate);   // 0x008E72D0
+     virtual unsigned long GetType() const;

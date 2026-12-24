@@ -1,32 +1,33 @@
-diff --git a/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp b/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp
-@@ -0,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp b/rebuild/src/compiled/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp
+--- a/rebuild/src/compiled/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp
++++ b/rebuild/src/compiled/00/41/CBinaryFileDataWriter_Write_00418ef7.cpp
+@@ -1,9 +1,11 @@
+-// CBinaryFileDataWriter::Write(const void* data, unsigned long size) -- forward to the file's virtual Write(data, size, 0) and report success
 +// public: virtual bool __thiscall CBinaryFileDataWriter::Write( unsigned int)
 +// Leaf: ?Write@CBinaryFileDataWriter@@UAE_NPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00418EF7, length 23 bytes.
-+// Callees: CAFile virtual slot 4 (+0x10) on the File member (+0x04, PDB CBinaryFileDataWriter).
-+// Shape: the two arguments are passed straight through (`push dword ptr [esp+0Ch]` twice) with a
-+// zero third argument, then `mov al,1`: a size-optimised TU (0x0041xxxx) returning a constant
-+// true. The manifest calls it vfunc_0; it is the writer's Write override.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
-+#pragma optimize("s", on)
-+class CAFile { public:
-+    virtual void v00();
-+    virtual void v01();
-+    virtual void v02();
-+    virtual void v03();
-+    virtual void Write(const void* data, unsigned long size, long flags);   // slot 4 (+0x10)
-+};
-+
-+struct CBinaryFileDataWriter {
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00418EF7, length 23 bytes.
+ // Callees: CAFile virtual slot 4 (+0x10) on the File member (+0x04, PDB CBinaryFileDataWriter).
+ // Shape: the two arguments are passed straight through (`push dword ptr [esp+0Ch]` twice) with a
+ // zero third argument, then `mov al,1`: a size-optimised TU (0x0041xxxx) returning a constant
+ // true. The manifest calls it vfunc_0; it is the writer's Write override.
++// Name: descriptive; no PDB name set holds this function (see descriptive_names.tsv).
+ #pragma optimize("s", on)
+ class CAFile { public:
+     virtual void v00();
+@@ -14,12 +16,12 @@
+ };
+ 
+ struct CBinaryFileDataWriter {
+-    virtual bool Write(const void* data, unsigned long size);   // slot 0
 +    virtual bool Write(void*, unsigned int);   // slot 0
-+    CAFile* File;                               // +0x04
-+};
-+
+     CAFile* File;                               // +0x04
+ };
+ 
+-bool CBinaryFileDataWriter::Write(const void* data, unsigned long size)
 +bool CBinaryFileDataWriter::Write(void* data, unsigned int size)
-+{
-+    File->Write(data, size, 0);
-+    return true;
+ {
+     File->Write(data, size, 0);
+     return true;
+-}
+\ No newline at end of file
 +}

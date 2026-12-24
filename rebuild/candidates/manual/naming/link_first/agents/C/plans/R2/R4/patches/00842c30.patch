@@ -1,8 +1,11 @@
-diff --git a/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp b/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp
-@@ -0,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp
+--- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_IsToReplaceItemIfRemoved_00842c30.cpp
+@@ -1,7 +1,11 @@
+-// Leaf: ?CCreatureAction_PerformExpression_IsToReplaceItemIfRemoved@@YIEPAUS@@@Z
+-struct Inner { char pad[0x86]; unsigned char f; };
+-struct S { char pad[0xA8]; Inner* p; };
+-unsigned char __fastcall CCreatureAction_PerformExpression_IsToReplaceItemIfRemoved(S* action)
 +// public: virtual bool __thiscall CCreatureAction_PerformExpression::IsToReplaceItemIfRemoved(void) const
 +// Leaf: ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00842C30.
@@ -11,6 +14,9 @@ new file mode 100644
 +#include "engine/CCreatureAction_PerformExpression.h"
 +
 +bool CCreatureAction_PerformExpression::IsToReplaceItemIfRemoved() const
-+{
+ {
+-    return action->p->f;
+-}
+\ No newline at end of file
 +    return ((const bool*)PExpressionDef_Object)[0x86];   // CExpressionDef +0x86
 +}

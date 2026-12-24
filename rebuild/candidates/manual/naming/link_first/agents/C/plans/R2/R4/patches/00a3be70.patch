@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp b/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
+--- a/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
+@@ -1,10 +1,12 @@
+-// C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress)
++// public: __thiscall C3DAnimationTransitionState::C3DAnimationTransitionState(CIVCountedPointer<C3DAnimationStateBase> const &, CIVCountedPointer<C3DAnimationStateBase> const &, float)
++// Leaf: ??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3BE70, length 57 bytes. No callees.
+ // Layout from engine/C3DAnimationTransitionState.h (0x14 bytes): vptr, +4 IVRefCount (the
+ // CIVCountedPointeeBase root, see engine/CIVCountedPointeeBase.h), StartState_Object +8,
+ // EndState_Object +0xc, Progress +0x10. The root constructor sets the count to 1 before the
+ // derived vtable store (its own vtable store is dead and dropped); the two counted pointers are
+ // copy-constructed (store + addref) and the float is copied as a dword. ret 0xc.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ class CIVCountedPointeeBase { public:
+     virtual void Destroy(int flags);       // slot 0
+     virtual void Delete();                 // slot 1
+@@ -12,8 +14,9 @@
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+ };
+ 
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
++template <class T> class CIVCountedPointer {
++public:
++    T* Object;
+     CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+     {
+         if (Object)
+@@ -26,13 +29,13 @@
+ };
+ 
+ class C3DAnimationTransitionState : public C3DAnimationStateBase { public:   // vtable 0x01265144
+-    CIVCountedPointer StartState;          // +8
+-    CIVCountedPointer EndState;            // +0xc
++    CIVCountedPointer<C3DAnimationStateBase> StartState;          // +8
++    CIVCountedPointer<C3DAnimationStateBase> EndState;            // +0xc
+     float Progress;                        // +0x10
+-    C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress);
++    C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>& start, const CIVCountedPointer<C3DAnimationStateBase>& end, float progress);
+ };
+ 
+-C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer& start, const CIVCountedPointer& end, float progress)
++C3DAnimationTransitionState::C3DAnimationTransitionState(const CIVCountedPointer<C3DAnimationStateBase>& start, const CIVCountedPointer<C3DAnimationStateBase>& end, float progress)
+     : StartState(start), EndState(end), Progress(progress)
+ {
+-}
+\ No newline at end of file
++}

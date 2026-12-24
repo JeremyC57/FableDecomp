@@ -1,0 +1,27 @@
+diff --git a/rebuild/include/engine/CEngineWaterRenderer.h b/rebuild/include/engine/CEngineWaterRenderer.h
+--- a/rebuild/include/engine/CEngineWaterRenderer.h
++++ b/rebuild/include/engine/CEngineWaterRenderer.h
+@@ -700,7 +700,13 @@
+     // Declaration only, no layout change.
+     void LoadNonPatchData(class CMemoryDataInputStream& data, class CMemoryDataInputStream& header);   // 0x00B6DAF0
+ #endif
++#ifdef FABLE_RETAIL_CENGINEWATERRENDERER_FLAT_VIRTUALS
++    // Opt-in (row 0x00B6D6A0): declarations only, in the place of the flattened vptr; no layout change.
++    virtual bool SetEffectQuality(const class CEngineVideoOptionsDef&);   // 0x00B6D6A0
++public:
++#else
+     void*                __vftable;                          // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char        _pad_0x04[0x4];                     // +0x04
+     unsigned char        _pad_0x08[0x4];                     // +0x08
+     unsigned char        ForegroundIndexBuffers[0x14];       // +0x0c CIndexBuffer
+@@ -785,7 +791,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(345, sizeof(CEngineWaterRenderer) == 0x5c4);
++#ifndef FABLE_RETAIL_CENGINEWATERRENDERER_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(346, offsetof(CEngineWaterRenderer, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(347, offsetof(CEngineWaterRenderer, ForegroundIndexBuffers) == 0xc);
+ FABLE_STATIC_ASSERT_AT(348, offsetof(CEngineWaterRenderer, ForegroundTextureIndexBuffers) == 0x20);
+ FABLE_STATIC_ASSERT_AT(349, offsetof(CEngineWaterRenderer, ForegroundTextureVertexBuffers) == 0x34);

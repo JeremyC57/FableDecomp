@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkedTo_scalardeletingdestructor_007190c0.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkedTo_scalardeletingdestructor_007190c0.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkedTo_scalardeletingdestructor_007190c0.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkedTo_scalardeletingdestructor_007190c0.cpp
+@@ -1,5 +1,7 @@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// public: virtual void * __thiscall NTCScriptedControl::CActionTalkedTo::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007190C0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("t", on)
+ class CBaseObject;
+ class CBaseObjectPointer;
+@@ -9,13 +11,22 @@
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+-extern void __fastcall CActionTalkedTo_Destruct(void* action);
+-void* __fastcall CActionTalkedTo_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CScriptThing*)(static_cast<unsigned char*>(action) + 20))->CScriptThing::~CScriptThing();
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 12))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    CActionTalkedTo_Destruct(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++class CBaseClassNonCopyable {
++protected:
++    CBaseClassNonCopyable();
++    virtual ~CBaseClassNonCopyable();             // 0x0099A300
++};
++class CThing;
++namespace NTCScriptedControl {
++class CActionBase : public CBaseClassNonCopyable {   // 12 bytes (layout only)
++public:
++    unsigned char _pad04[0x0c - 4];
++};
++class CActionTalkedTo : public CActionBase {
++public:
++    CBaseIntelligentPointer PThing;               // +0x0C (descriptive)
++    CScriptThing Target;                          // +0x14 (descriptive)
++};
++}
++// forces the deleting destructor into the object; not part of the retail body
++void* MakeOne_007190c0() { return new NTCScriptedControl::CActionTalkedTo; }

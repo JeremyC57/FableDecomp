@@ -1,0 +1,175 @@
+diff --git a/rebuild/src/compiled/00/68/CInputProcessGameBase_IsGameActionEventInQueue_00687d50.cpp b/rebuild/src/compiled/00/68/CInputProcessGameBase_IsGameActionEventInQueue_00687d50.cpp
+--- a/rebuild/src/compiled/00/68/CInputProcessGameBase_IsGameActionEventInQueue_00687d50.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessGameBase_IsGameActionEventInQueue_00687d50.cpp
+@@ -1,3 +1,9 @@
++// protected: bool __thiscall CInputProcessGameBase::IsGameActionEventInQueue(EGameAction, EInputButtonEventType) const
++// Leaf: ?IsGameActionEventInQueue@CInputProcessGameBase@@IBE_NW4EGameAction@@W4EInputButtonEventType@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00687D50, length 34 bytes (+ int3 padding).
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_INPUTPROCESS
++#define FABLE_RETAIL_COMBAT_INPUT_PASS26
+ // CInputProcessGameBase::IsGameActionEventInQueue(long action, long buttonEventType) -- forward to the player interface (+0x24) with this player's number (MyPlayer +0x18) as the third argument
+ // Leaf: IsGameActionEventInQueue
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00687D50, length 34 bytes (+ int3 padding).
+@@ -23,12 +29,7 @@
+     long GetJoystickDeviceNumber() const;   // 0x00487510
+ };
+ 
+-struct CInputProcessGameBase_Methods : CInputProcessGameBase {
+-    bool IsGameActionEventInQueue(long action, long buttonEventType);
+-};
+-
+-bool CInputProcessGameBase_Methods::IsGameActionEventInQueue(long action, long buttonEventType)
++bool CInputProcessGameBase::IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const
+ {
+-    return PGamePlayerInterface->IsGameActionEventInQueue(
+-        (EGameAction)action, (EInputButtonEventType)buttonEventType, reinterpret_cast<CPlayer*>(MyPlayer)->GetJoystickDeviceNumber());
+-}
+\ No newline at end of file
++    return PGamePlayerInterface->IsGameActionEventInQueue(action, type, reinterpret_cast<const CPlayer*>(MyPlayer)->GetJoystickDeviceNumber());
++}
+diff --git a/rebuild/src/compiled/00/68/CInputProcessTargetLockCycleTargets_Update_00688a20.cpp b/rebuild/src/compiled/00/68/CInputProcessTargetLockCycleTargets_Update_00688a20.cpp
+--- a/rebuild/src/compiled/00/68/CInputProcessTargetLockCycleTargets_Update_00688a20.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessTargetLockCycleTargets_Update_00688a20.cpp
+@@ -8,21 +8,27 @@
+     ~CInputEvent();                                // 0x00A03B30 (an empty `ret`, labelled "$E2")
+ };
+ class CProcessedInput;
++enum EGameAction { };
++enum EInputButtonEventType { };
++class CInputProcessGameBase { protected:
++    friend class CInputProcessTargetLockCycleTargets;
++    bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const;            // 0x00687D50
++};
+ class CInputProcessTargetLockCycleTargets { public:
+     virtual void v00();
+     unsigned char _pad04[0x24];
+     long          m_cycleIndex;                    // +0x28
+     long          m_2c;
+     long          m_target;                        // +0x30
+-    bool IsButtonHeld(long a, long b);             // 0x00687D50
++
+     virtual void Update(CProcessedInput& processed);
+ };
+ 
+ void CInputProcessTargetLockCycleTargets::Update(CProcessedInput& processed)
+ {
+     CInputEvent event;
+-    if (!IsButtonHeld(1, 2)) {
++    if (!((const CInputProcessGameBase*)this)->IsGameActionEventInQueue((EGameAction)1, (EInputButtonEventType)2)) {
+         m_cycleIndex = 0;
+         m_target = -1;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/68/CInputProcessZTarget_Update_00688c40.cpp b/rebuild/src/compiled/00/68/CInputProcessZTarget_Update_00688c40.cpp
+--- a/rebuild/src/compiled/00/68/CInputProcessZTarget_Update_00688c40.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessZTarget_Update_00688c40.cpp
+@@ -12,6 +12,12 @@
+ #define FABLE_RETAIL_CGAMEPLAYERINTERFACE_TOGGLE_ZTARGET
+ #include "engine/CGamePlayerInterface.h"
+ class CProcessedInput;
++enum EGameAction { };
++enum EInputButtonEventType { };
++class CInputProcessGameBase { protected:
++    friend class CInputProcessZTarget;
++    bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const;            // 0x00687D50
++};
+ class CInputProcessZTarget { public:
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
+     virtual void Update(CProcessedInput& processed);
+@@ -21,7 +27,7 @@
+     CGamePlayerInterface* PGamePlayerInterface;    // +0x24
+     unsigned char      _pad28[0xc];
+     long               m_lockTimer;                // +0x34
+-    bool IsButtonHeld(long a, long b);             // 0x00687D50
++
+     private:
+     void DeactivateZTarget(CProcessedInput& processed);
+     public:
+@@ -33,6 +39,6 @@
+     m_pPlayer->GetPControlledCreature();
+     if (m_lockTimer >= 0)
+         m_lockTimer = m_lockTimer - 1;
+-    if (!PGamePlayerInterface->IsToggleZTarget() && !IsButtonHeld(1, 2))
++    if (!PGamePlayerInterface->IsToggleZTarget() && !((const CInputProcessGameBase*)this)->IsGameActionEventInQueue((EGameAction)1, (EInputButtonEventType)2))
+         DeactivateZTarget(processed);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/68/CInputProcessBlock_Update_0068e330.cpp b/rebuild/src/compiled/00/68/CInputProcessBlock_Update_0068e330.cpp
+--- a/rebuild/src/compiled/00/68/CInputProcessBlock_Update_0068e330.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessBlock_Update_0068e330.cpp
+@@ -36,6 +36,8 @@
+     long GetCurrentMode() const;                   // 0x00633BE0
+ };
+ class CWorld; class CGameDefinitionManager; class CMainGameComponent; class CGamePlayerInterface;
++enum EGameAction { };
++enum EInputButtonEventType { };
+ class CInputProcessGameBase {                      // engine/CInputProcessGameBase.h layout
+ public:
+     virtual void v00();
+@@ -48,7 +50,8 @@
+     bool IsEventButtonPressed(const CInputEvent& event);              // 0x00687A90 (kind 0x13; manifest "IsEventButtonHeld")
+     bool IsEventButtonReleased(const CInputEvent& event);                 // 0x00687BD0 (kind 0x15)
+     bool IsEventGameAction(long action, const CInputEvent& event);    // 0x00687CF0
+-    bool IsGameActionEventInQueue(long action, long buttonEventType); // 0x00687D50
++protected:
++    bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const; // 0x00687D50
+ };
+ class CInputProcessBlock : public CInputProcessGameBase {
+ public:
+@@ -58,11 +61,11 @@
+ 
+ void CInputProcessBlock::Update(CProcessedInput& processed)
+ {
+-    if (IsGameActionEventInQueue(7, 2)) {
++    if (IsGameActionEventInQueue((EGameAction)7, (EInputButtonEventType)2)) {
+         CGameEvent gameEvent(0xd);
+         processed.AddGameEvent(gameEvent);
+     } else {
+         CGameEvent gameEvent(0x3d);
+         processed.AddGameEvent(gameEvent);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/68/CInputProcessSpecialAbilities_Update_0068ff50.cpp b/rebuild/src/compiled/00/68/CInputProcessSpecialAbilities_Update_0068ff50.cpp
+--- a/rebuild/src/compiled/00/68/CInputProcessSpecialAbilities_Update_0068ff50.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessSpecialAbilities_Update_0068ff50.cpp
+@@ -62,6 +62,8 @@
+     CThingPlayerCreature* GetPControlledCreature() const;                        // 0x00487DC0
+ };
+ class CWorld; class CGameDefinitionManager; class CMainGameComponent; class CGamePlayerInterface;
++enum EGameAction { };
++enum EInputButtonEventType { };
+ class CInputProcessGameBase {                      // engine/CInputProcessGameBase.h layout
+ public:
+     virtual void v00();
+@@ -71,7 +73,8 @@
+     CGameDefinitionManager* DefinitionManager;     // +0x1c
+     CMainGameComponent*     Component;             // +0x20
+     CGamePlayerInterface*   PGamePlayerInterface;  // +0x24
+-    bool IsGameActionEventInQueue(long action, long buttonEventType);   // 0x00687D50
++protected:
++    bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const;   // 0x00687D50
+ };
+ class CInputProcessSpecialAbilities : public CInputProcessGameBase {
+ public:
+@@ -85,7 +88,7 @@
+         MyPlayer->RightTriggerTargetLocked = true;
+         return;
+     }
+-    if (IsGameActionEventInQueue(0x49, 2)) {
++    if (IsGameActionEventInQueue((EGameAction)0x49, (EInputButtonEventType)2)) {
+         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetSpecialAbilityButtonsAsDisplaying(true, false);
+         MyPlayer->RightTriggerTargetLocked = true;
+         return;
+@@ -99,4 +102,4 @@
+             CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetSpecialAbilityButtonsAsDisplaying(false, true);
+     }
+     MyPlayer->RightTriggerTargetLocked = false;
+-}
+\ No newline at end of file
++}

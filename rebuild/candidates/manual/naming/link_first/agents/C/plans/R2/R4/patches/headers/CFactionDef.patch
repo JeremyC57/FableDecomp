@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CFactionDef.h b/rebuild/include/engine/CFactionDef.h
+--- a/rebuild/include/engine/CFactionDef.h
++++ b/rebuild/include/engine/CFactionDef.h
+@@ -4,6 +4,10 @@
+ #include "stlport/fable_containers.h"
+ // Retail RTTI at 01233B14 derives from CParentDefClassBase. Both original PDBs identify the two vectors.
+ class CFactionDef : public CParentDefClassBase {
++#ifdef FABLE_RETAIL_CFACTIONDEF_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x00456515
++public: virtual ~CFactionDef();
++private:
++#endif
+ public:
+     std::vector<CCharString> EnemyFactions;
+     std::vector<CCharString> AlliedFactions;

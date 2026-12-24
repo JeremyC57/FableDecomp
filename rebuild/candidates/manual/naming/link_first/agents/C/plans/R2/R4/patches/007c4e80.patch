@@ -1,101 +1,111 @@
-diff --git a/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp b/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp
-@@ -0,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp b/rebuild/src/compiled/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp
+--- a/rebuild/src/compiled/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp
++++ b/rebuild/src/compiled/00/7c/unattributed_clearCRetailList007c4e80_007c4e80.cpp
+@@ -1,32 +1,32 @@
+-// CRetailList_007c4e80::clear() -- destroy every node's polymorphic value at +0x8 through its virtual destructor (slot 0, flag 0), free the node, re-link the head to itself
 +// public: void __thiscall std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase>>>::clear(void)
 +// Leaf: ?clear@?$_List_base@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXXZ
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007C4E80, oracle length 58 bytes.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C4E80, oracle length 58 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx] ; push esi ; mov esi,[eax] ; cmp esi,eax ; je E ; push edi ; L: mov edi,esi ; mov eax,[edi+0x8] ; mov esi,[esi] ; lea ecx,[edi+0x8] ; push 0 ; call [eax] ; push edi ; call free ; mov eax,[ebx] ; add esp,4 ; cmp esi,eax ; jne L ; pop edi ; E: mov eax,[ebx] ; mov [eax],eax ; mov ebx,[ebx] ; mov [ebx+4],ebx ; pop ebx ; ret
+-// STLport-style list::clear for values with a virtual destructor: walks from head->next to the
+-// head (re-read from `this` each iteration), advancing the cursor before the old node's value
+-// is destroyed through vtable slot 0 (the scalar deleting destructor called with flag 0: an
+-// explicit destructor call) and the node freed (free @ 0x00BFEA14, no null test), then links
+-// the head to itself. The manifest label (`CGuiControlTreePane::SortTreeRecursively`) is
+-// propagated across 9 identical bodies; the list is named descriptively.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +namespace std { template <class T0, class T1> class _List_base; }
 +namespace std { template <class T0> class allocator; }
 +template <class T0> class CIntelligentPointer;
 +class CThingCreatureBase;
-+extern "C" void __cdecl free(void* block);
-+
-+struct CNodeValue_007c4e80 {
-+    virtual ~CNodeValue_007c4e80();                     // slot 0: scalar deleting destructor
-+};
-+
+ extern "C" void __cdecl free(void* block);
+ 
+ struct CNodeValue_007c4e80 {
+     virtual ~CNodeValue_007c4e80();                     // slot 0: scalar deleting destructor
+ };
+ 
+-struct CRetailList_007c4e80 {
 +// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
 +namespace std {
 +template <> class _List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase> > > { public:
-+    struct SNode {
-+        SNode* m_next;                     // +0
-+        SNode* m_prev;                     // +4
-+        CNodeValue_007c4e80 m_value;                    // +0x8
-+    };
-+    SNode* m_head;                         // +0 sentinel
+     struct SNode {
+         SNode* m_next;                     // +0
+         SNode* m_prev;                     // +4
+         CNodeValue_007c4e80 m_value;                    // +0x8
+     };
+     SNode* m_head;                         // +0 sentinel
+-    void clear_CRetailList_007c4e80();
 +    void clear();
-+};
+ };
 +}
 +typedef std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase> > > CRetailList_007c4e80;
-+
+ 
+-void CRetailList_007c4e80::clear_CRetailList_007c4e80()
 +void CRetailList_007c4e80::clear()
-+{
-+    SNode* cur = m_head->m_next;
-+    while (cur != m_head) {
-+        SNode* tmp = cur;
-+        cur = cur->m_next;
-+        tmp->m_value.~CNodeValue_007c4e80();
-+        free(tmp);
-+    }
-+    m_head->m_next = m_head;
-+    m_head->m_prev = m_head;
+ {
+     SNode* cur = m_head->m_next;
+     while (cur != m_head) {
+@@ -37,4 +37,4 @@
+     }
+     m_head->m_next = m_head;
+     m_head->m_prev = m_head;
+-}
+\ No newline at end of file
 +}
-diff --git a/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp b/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp
-@@ -0,0 +1,23 @@
-+// std::list<T_007c4f20>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x007C4E80) then free the sentinel node
-+// Leaf: ??1list_T_007c4f20@std@@
-+// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/7c/CActiveFile_OnReadFinished_007c4f20.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x007C4E80) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x007C4F20, 25 bytes.
+diff --git a/rebuild/src/compiled/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp b/rebuild/src/compiled/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp
+--- a/rebuild/src/compiled/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp
++++ b/rebuild/src/compiled/00/7c/std_list_T_007c4f20_dtor_007c4f20.cpp
+@@ -2,7 +2,10 @@
+ // Leaf: ??1list_T_007c4f20@std@@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/7c/CActiveFile_OnReadFinished_007c4f20.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x007C4E80) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007C4F20, 25 bytes.
+-
 +#include "stlport/fable_map.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CIntelligentPointer.h"
 +#include "engine/CThingCreatureBase.h"
-+extern "C" void __cdecl free(void*);
-+namespace std {
-+struct list_T_007c4f20 {
-+    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-+    void clear();                                    // 0x007C4E80 (_List_base::clear, out of line)
-+    ~list_T_007c4f20();
-+};
-+}
+ extern "C" void __cdecl free(void*);
+ namespace std {
+ struct list_T_007c4f20 {
+@@ -11,9 +14,10 @@
+     ~list_T_007c4f20();
+ };
+ }
 +template <> void std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase> > >::clear();  // 0x007C4E80
-+std::list_T_007c4f20::~list_T_007c4f20()
-+{
+ std::list_T_007c4f20::~list_T_007c4f20()
+ {
+-    clear();
 +    ((std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase> > >*)this)->clear();
-+    if (_M_node)
-+        free(_M_node);
-+}
-diff --git a/00/7c/std_list_T_007c5010_dtor_007c5010.cpp b/00/7c/std_list_T_007c5010_dtor_007c5010.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7c/std_list_T_007c5010_dtor_007c5010.cpp
-@@ -0,0 +1,23 @@
-+// std::list<T_007c5010>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x007C4E80) then free the sentinel node
-+// Leaf: ??1list_T_007c5010@std@@
-+// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/7c/CActiveFile_OnReadFinished_007c5010.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x007C4E80) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x007C5010, 25 bytes.
+     if (_M_node)
+         free(_M_node);
+ }
+diff --git a/rebuild/src/compiled/00/7c/std_list_T_007c5010_dtor_007c5010.cpp b/rebuild/src/compiled/00/7c/std_list_T_007c5010_dtor_007c5010.cpp
+--- a/rebuild/src/compiled/00/7c/std_list_T_007c5010_dtor_007c5010.cpp
++++ b/rebuild/src/compiled/00/7c/std_list_T_007c5010_dtor_007c5010.cpp
+@@ -2,7 +2,10 @@
+ // Leaf: ??1list_T_007c5010@std@@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/7c/CActiveFile_OnReadFinished_007c5010.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x007C4E80) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007C5010, 25 bytes.
+-
 +#include "stlport/fable_map.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CIntelligentPointer.h"
 +#include "engine/CThingCreatureBase.h"
-+extern "C" void __cdecl free(void*);
-+namespace std {
-+struct list_T_007c5010 {
-+    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-+    void clear();                                    // 0x007C4E80 (_List_base::clear, out of line)
-+    ~list_T_007c5010();
-+};
-+}
+ extern "C" void __cdecl free(void*);
+ namespace std {
+ struct list_T_007c5010 {
+@@ -11,9 +14,10 @@
+     ~list_T_007c5010();
+ };
+ }
 +template <> void std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase> > >::clear();  // 0x007C4E80
-+std::list_T_007c5010::~list_T_007c5010()
-+{
+ std::list_T_007c5010::~list_T_007c5010()
+ {
+-    clear();
 +    ((std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase> > >*)this)->clear();
-+    if (_M_node)
-+        free(_M_node);
-+}
+     if (_M_node)
+         free(_M_node);
+ }

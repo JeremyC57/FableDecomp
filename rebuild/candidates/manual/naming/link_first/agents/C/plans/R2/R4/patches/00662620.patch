@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_IsPerformingASneakingIncompatibleAction_00662620.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_IsPerformingASneakingIncompatibleAction_00662620.cpp
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_IsPerformingASneakingIncompatibleAction_00662620.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_IsPerformingASneakingIncompatibleAction_00662620.cpp
+@@ -1,4 +1,5 @@
+-// CThingCreatureBase::IsPerformingASneakingIncompatibleAction() -- 1 when the creature runs a current action that has not finished and that action says it is incompatible with sneaking; 0 otherwise
++// public: bool __thiscall CThingCreatureBase::IsPerformingASneakingIncompatibleAction(void) const
++// Leaf: ?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00662620, length 38 bytes (+ int3 padding).
+ // Callees: the current action's virtual slot 55 (+0xdc), a bool "incompatible with sneaking" query.
+ // Layout (retail, local model): CThingCreatureBase holds its current action CCountedPointer at +0x100 (object) / +0x104
+@@ -8,6 +9,7 @@
+ // Shape: Ego_r.pdb declares `?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ` (bool), but retail
+ // materialises the result in full eax (`mov eax,1` / `xor eax,eax`), which only a `long` return reproduces. The action pointer is a named local (loaded straight into ecx, reused as `this` of the virtual call); the result
+ // is a `long` (`mov eax,1` / `xor eax,eax`), the three tests one && chain with a single shared false tail.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ class CCreatureActionBase { public:
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+@@ -25,13 +27,11 @@
+     unsigned char        _pad00[0x100];
+     CCreatureActionBase* m_pCurrentAction;              // +0x100 CCountedPointer<CCreatureActionBase>::Data
+     void*                m_pCurrentActionCount;         // +0x104 CCountedPointer<CCreatureActionBase>::Info
+-    long IsPerformingASneakingIncompatibleAction();
++    bool IsPerformingASneakingIncompatibleAction() const;
+ };
+ 
+-long CThingCreatureBase::IsPerformingASneakingIncompatibleAction()
++bool CThingCreatureBase::IsPerformingASneakingIncompatibleAction() const
+ {
+     CCreatureActionBase* action = m_pCurrentAction;
+-    if (action != 0 && !action->m_finished && action->IsIncompatibleWithSneaking())
+-        return 1;
+-    return 0;
+-}
+\ No newline at end of file
++    return action != 0 && !action->m_finished && action->IsIncompatibleWithSneaking();
++}

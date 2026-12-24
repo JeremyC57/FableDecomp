@@ -1,0 +1,16 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_ShopkeeperWatchPlayer.h b/rebuild/include/engine/CAIStateGroup_ShopkeeperWatchPlayer.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_ShopkeeperWatchPlayer.h
+@@ -0,0 +1,11 @@
++// CAIStateGroup_ShopkeeperWatchPlayer: class table 0x01291784 in Fable.exe (RTTI .?AVCAIStateGroup_ShopkeeperWatchPlayer@@, base CAIStateGroup_GazeAtWork); the name is in both PDB sets. Declared only: its own members are not modelled.
++#ifndef FABLE_ENGINE_CAISTATEGROUP_SHOPKEEPERWATCHPLAYER_H
++#define FABLE_ENGINE_CAISTATEGROUP_SHOPKEEPERWATCHPLAYER_H
++#include "engine/CAIStateGroup_GazeAtWork.h"
++class CAIStateGroup_ShopkeeperWatchPlayer : public CAIStateGroup_GazeAtWork {
++public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SHOPKEEPERWATCHPLAYER_DECLARED_DTOR
++    virtual ~CAIStateGroup_ShopkeeperWatchPlayer();
++#endif
++};
++#endif

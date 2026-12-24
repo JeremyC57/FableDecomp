@@ -1,0 +1,84 @@
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetWorldTransform_00b32100.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetWorldTransform_00b32100.cpp
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetWorldTransform_00b32100.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetWorldTransform_00b32100.cpp
+@@ -1,18 +1,8 @@
+-// CEnginePrimitiveRenderer::ResetWorldTransform() -- hands an identity matrix to the shader render manager's and the render core's world transform
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// private: void __thiscall CEnginePrimitiveRenderer::ResetWorldTransform(void)
++// Leaf: ?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B32100, length 133 bytes.
+-// Signature from Ego_r.pdb: ?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ (private, `this` unused, plain `ret`).
+-// Callees: 0x009881F0 CShaderRenderManager::SetWorldTransform(const CMatrix3x4&) on the global manager @ 0x01436E14,
+-// 0x00A0B140 CRenderManagerCore::SetWorldTransform(const CMatrix3x4&) on the global render core @ 0x01436E18
+-// (catalogued as SetViewTransform; the PDB has both setters with this signature on CRenderManagerCore, and the
+-// method reset here is the world transform).
+-// Shape: one 0x30-byte identity matrix local built by the inline default constructor -- the landed SetIdentity
+-// chained assignment (0x00B09F90): nine zero stores in descending address order, then the 1.0f diagonal from
+-// ZAxis.Z down to XAxis.X. The first manager pointer is loaded before the argument is formed (the global is read
+-// into ecx first, then `lea eax ; push eax`), the second after (`lea ecx ; push ecx ; mov ecx,[global]`):
+-// VC schedules the first global load early because the matrix stores are independent of it.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "engine/CRenderManager.h"
+-#include "engine/CEnginePrimitiveRenderer.h"
+ 
+ #include "engine/C3DVector.h"
+ class CMatrix3x4 { public:
+@@ -34,13 +24,13 @@
+ //   shared ?SetWorldTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z 0x00A0B140 (was a local struct CRenderManagerCore / g_pRenderManagerCore).
+ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
+ 
+-struct CEnginePrimitiveRenderer_Methods : CEnginePrimitiveRenderer {
++class CEnginePrimitiveRenderer {   // layout: engine/CEnginePrimitiveRenderer.h
+     void ResetWorldTransform();
+ };
+ 
+-void CEnginePrimitiveRenderer_Methods::ResetWorldTransform()
++void CEnginePrimitiveRenderer::ResetWorldTransform()
+ {
+     CMatrix3x4 identity;
+     NEngineInternal::GPShaderRenderManager->SetWorldTransform(identity);
+     NEngineInternal::GPRenderManager->SetWorldTransform(identity);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PostRenderLayer_00b32230.cpp b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PostRenderLayer_00b32230.cpp
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PostRenderLayer_00b32230.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PostRenderLayer_00b32230.cpp
+@@ -1,4 +1,7 @@
+-// CEnginePrimitiveRenderer::PostRenderLayer -- reset current layer, normalize-normals tracked state, lights/world transform, then saved shader enable flags. Retail00b32230 complete207bytes+1int3. Shared renderer/state/lighting headers; donor leaves renderer saved layer+78 and shaderflags+260/+261 opaque. DeviceState NormalizeNormals at+230 (manager2a48), nativeCStateInfo20bytes and statecapture8bytes. CalleesB44D50/B32100/988110/988190/987FE0/9880E0.
++// public: void __thiscall CEnginePrimitiveRenderer::PostRenderLayer(void)
++// Leaf: ?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B32230.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render-state manager is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderStateManager at offset 0), and the inline
+@@ -7,7 +10,6 @@
+ //   a ClearNormalizeNormals helper and a non-MSVC fallback branch.
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER_SETNORMALIZENORMALS_INLINE
+ #include "engine/CRenderManager.h"
+-#include "engine/CEnginePrimitiveRenderer.h"
+ #define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+ #include "engine/CEngineLightingManager.h"
+ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
+@@ -19,13 +21,15 @@
+ };
+ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; } //01436e14
+ namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; } //01436e9c (CEngineLightingManager::DisablePointLights 00b44d50)
+-struct CEnginePrimitiveRenderer_Methods:CEnginePrimitiveRenderer {void ResetWorldTransform();void PostRenderLayer();};
+-void CEnginePrimitiveRenderer_Methods::PostRenderLayer()
++class CEnginePrimitiveRenderer { public:
++ unsigned char _pad00[0x78]; long _pad_0x78; unsigned char _pad7c[0x260-0x7c]; bool _pad_0x260[2];
++void ResetWorldTransform();void PostRenderLayer();};
++void CEnginePrimitiveRenderer::PostRenderLayer()
+ {
+- reinterpret_cast<long&>(_pad_0x78)=-1;
++ _pad_0x78=-1;
+  NEngineInternal::GPRenderManager->SetNormalizeNormals(false);
+  NEngineInternal::GPLightingManager->DisablePointLights();
+  ResetWorldTransform();
+  if(_pad_0x260[0]!=NEngineInternal::GPShaderRenderManager->PixelShadersEnabled){if(_pad_0x260[0])NEngineInternal::GPShaderRenderManager->EnablePixelShaders();else NEngineInternal::GPShaderRenderManager->DisablePixelShaders();}
+  if(_pad_0x260[1]!=NEngineInternal::GPShaderRenderManager->VertexShadersEnabled){if(_pad_0x260[1])NEngineInternal::GPShaderRenderManager->EnableVertexShaders();else NEngineInternal::GPShaderRenderManager->DisableVertexShaders();}
+-}
+\ No newline at end of file
++}

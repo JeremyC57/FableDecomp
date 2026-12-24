@@ -1,34 +1,50 @@
-diff --git a/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp b/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
-@@ -0,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp b/rebuild/src/compiled/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
+--- a/rebuild/src/compiled/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
++++ b/rebuild/src/compiled/00/61/CRegionExitMarkerVector_pushback_00618ca0.cpp
+@@ -1,20 +1,16 @@
+-// CRegionExitMarkerVector::push_back(const SRegionExitMarker& x) -- STLport vector push_back of a 28-byte record {long, CCharString, five longs}: copy-construct at the finish when there is room, else the overflow path
+-// Leaf: push_back
 +// public: void __thiscall std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker>>::push_back(CTCInventoryMap::CUIMiniMapMarker const &)
 +// Leaf: ?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXABVCUIMiniMapMarker@CTCInventoryMap@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00618CA0, length 111 bytes.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00618CA0, length 111 bytes.
+-// Label correction: the catalog "CScriptModuleFullTransition::OnInitLeaf" is a propagated name; the body is
+-// an STLport vector<T>::push_back (`this` is the vector: start +0, finish +4, end_of_storage +8) called
+-// twice from CTCInventoryMap::ConstructRegionExitMarkers (0x005FECB0, 0x005FF025). The element type is not
+-// identified; it is named after that caller.
+-// Callees: CCharString copy ctor @ 0x0099EC30, _M_insert_overflow(pos, x, __false_type, 1, true) @ 0x006182F0.
+-// Shape: the landed 0x00CB7210 push_back: placement new under VC's null test with a `__forceinline`
+-// memberwise copy ctor, finish re-read and advanced by 0x1c; the empty __false_type temporary is homed in
+-// the dead `x` argument slot.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+#include "fable_compiler.h"
+ #include "fable_compiler.h"
 +namespace std { template <class T0, class T1> class vector; }
 +namespace std { template <class T0> class allocator; }
-+class CCharString { public:
-+    void* m_pData;
-+    CCharString(const CCharString& other);  // 0x0099EC30
-+};
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);  // 0x0099EC30
+ };
+-struct SRegionExitMarker {                  // 28 bytes
 +class CTCInventoryMap { public:
 +class CUIMiniMapMarker { public:                  // 28 bytes
-+    long          m_00;                     // +0x00
-+    CCharString   m_name;                   // +0x04
-+    long          m_08;                     // +0x08
-+    long          m_0c;                     // +0x0c
-+    long          m_10;                     // +0x10
-+    long          m_14;                     // +0x14
-+    long          m_18;                     // +0x18
+     long          m_00;                     // +0x00
+     CCharString   m_name;                   // +0x04
+     long          m_08;                     // +0x08
+@@ -22,25 +18,30 @@
+     long          m_10;                     // +0x10
+     long          m_14;                     // +0x14
+     long          m_18;                     // +0x18
+-    FABLE_FORCEINLINE SRegionExitMarker(const SRegionExitMarker& o)
 +    FABLE_FORCEINLINE CUIMiniMapMarker(const CUIMiniMapMarker& o)
-+        : m_00(o.m_00), m_name(o.m_name), m_08(o.m_08), m_0c(o.m_0c), m_10(o.m_10), m_14(o.m_14), m_18(o.m_18) {}
+         : m_00(o.m_00), m_name(o.m_name), m_08(o.m_08), m_0c(o.m_0c), m_10(o.m_10), m_14(o.m_14), m_18(o.m_18) {}
 +};
-+};
-+struct __false_type { __false_type() {} };  // empty tag with a user constructor (no byte store)
-+inline void* operator new(unsigned int, void* where) { return where; }
+ };
+ struct __false_type { __false_type() {} };  // empty tag with a user constructor (no byte store)
+ inline void* operator new(unsigned int, void* where) { return where; }
+-struct CRegionExitMarkerVector {
+-    SRegionExitMarker* m_start;             // +0x00
+-    SRegionExitMarker* m_finish;            // +0x04
+-    SRegionExitMarker* m_end_of_storage;    // +0x08
+-    void _M_insert_overflow(SRegionExitMarker* position, const SRegionExitMarker& x, const __false_type&,
 +// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
 +namespace std {
 +template <> class vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker> > { public:
@@ -36,17 +52,22 @@ new file mode 100644
 +    CTCInventoryMap::CUIMiniMapMarker* m_finish;            // +0x04
 +    CTCInventoryMap::CUIMiniMapMarker* m_end_of_storage;    // +0x08
 +    void _M_insert_overflow(CTCInventoryMap::CUIMiniMapMarker* position, const CTCInventoryMap::CUIMiniMapMarker& x, const __false_type&,
-+                            unsigned long fill_len, bool atend);   // 0x006182F0
+                             unsigned long fill_len, bool atend);   // 0x006182F0
+-    void push_back(const SRegionExitMarker& x);
 +    void push_back(CTCInventoryMap::CUIMiniMapMarker const&);
-+};
+ };
+-void CRegionExitMarkerVector::push_back(const SRegionExitMarker& x)
 +}
 +typedef std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker> > CRegionExitMarkerVector;
 +void CRegionExitMarkerVector::push_back(const CTCInventoryMap::CUIMiniMapMarker& x)
-+{
-+    if (m_finish != m_end_of_storage) {
+ {
+     if (m_finish != m_end_of_storage) {
+-        new (m_finish) SRegionExitMarker(x);
 +        new (m_finish) CTCInventoryMap::CUIMiniMapMarker(x);
-+        ++m_finish;
-+    }
-+    else
-+        _M_insert_overflow(m_finish, x, __false_type(), 1, true);
+         ++m_finish;
+     }
+     else
+         _M_insert_overflow(m_finish, x, __false_type(), 1, true);
+-}
+\ No newline at end of file
 +}

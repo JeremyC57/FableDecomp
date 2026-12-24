@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/7e/CTCCarriedActionUseFish_vfunc32_007edcd0.cpp b/rebuild/src/compiled/00/7e/CTCCarriedActionUseFish_vfunc32_007edcd0.cpp
+--- a/rebuild/src/compiled/00/7e/CTCCarriedActionUseFish_vfunc32_007edcd0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCarriedActionUseFish_vfunc32_007edcd0.cpp
+@@ -40,9 +40,9 @@
+     unsigned char _pad04[0xa8 - 0x04];
+     virtual ~CCreatureActionBase();                         // 0x00693EF0
+ };
+-class CCreatureAction_DeclarePlayerACriminal : public CCreatureActionBase { public:
+-    CIntelligentPointer<CThingPlayerCreature> PCriminal;   // +0xa8
+-    CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase* owner, CThingPlayerCreature* criminal);   // 0x00843610
++class CCreatureAction_UseWallMount : public CCreatureActionBase { public:
++    CIntelligentPointer<CThing> PObjectToUse;   // +0xa8
++    CCreatureAction_UseWallMount(CThingCreatureBase& owner, CThing& objectToUse);   // 0x00843610
+ };
+ class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
+     unsigned char PNextAction[8];                   // +0xa8 CCountedPointer<CCreatureActionBase>
+@@ -66,7 +66,7 @@
+         if (IsThingAlive(user))
+         {
+             CThingCreatureBase* holder = ParentThing;
+-            user->SetCurrentAction(CCreatureAction_DeclarePlayerACriminal(user, (CThingPlayerCreature*)holder));
++            user->SetCurrentAction(CCreatureAction_UseWallMount(*user, *(CThing*)holder));
+         }
+     }
+     else
+@@ -74,4 +74,4 @@
+         CThingCreatureBase* holder = ParentThing;
+         holder->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*holder, 0, 100));
+     }
+-}
+\ No newline at end of file
++}

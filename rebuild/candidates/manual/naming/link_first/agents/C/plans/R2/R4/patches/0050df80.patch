@@ -1,0 +1,56 @@
+diff --git a/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp b/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp
+--- a/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp
++++ b/rebuild/src/compiled/00/50/stdRbtreeiterator_operator_0050df80.cpp
+@@ -1,10 +1,7 @@
+-// std::_Rb_tree_iterator::operator--() -- STLport 4.6 tree iterator pre-decrement (_Rb_global::_M_decrement inlined), value type char
+-// Leaf: ??F?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@QAEAAU01@XZ
+-// Identity: the respelled caller 0x00514B50 (set<char>) (agentFAM12) calls this address as this operator-- of the proven value type
+-//   (agentFAM12 CALLEE_FIXES.tsv; the caller row's Leaf/types come from its own landed binding + the Ego_r/FableWin name sets);
+-//   the body is STLport 4.6 _Rb_tree_iterator::operator-- (the head-node test, rightmost of the left subtree, climb while a left child).
+-//   Was the invented stand-in CRetailTreeIterator::Decrement.
+-// Model: stlport/fable_map.h + the explicit instantiation of the member (its own COMDAT, as retail).
++// public: std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char>> & __thiscall std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char>>::operator--(void)
++// Leaf: ??F?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0050DF80.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #define FABLE_RETAIL_STLP_MAP
+ #include "stlport/fable_map.h"
+-template std::_Rb_tree_iterator<char, std::_Nonconst_traits<char > >& std::_Rb_tree_iterator<char, std::_Nonconst_traits<char > >::operator--();
++template std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char > >& std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char > >::operator--();
+diff --git a/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp b/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp
+--- a/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp
++++ b/rebuild/src/compiled/00/51/stdRbtree_Minsert_00513880.cpp
+@@ -1,10 +1,8 @@
+-// std::_Rb_tree<char, char, _Identity, less, allocator>::_M_insert(_Rb_tree_node_base* x, _Rb_tree_node_base* y, const value_type& v, _Rb_tree_node_base* w) -- STLport 4.6 node insert (set<char>): create a node for v, link it left or right of y, fix root / leftmost / rightmost, rebalance, count, return the iterator
+-// Leaf: ?_M_insert@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAE?AU?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@2@PAU_Rb_tree_node_base@2@0ABD0@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00513880 (`ret 14h`). Was the invented stand-in CMemoryAllocatorVariableSize::InsertNode*.
+-// Identity: the respelled caller 0x00514B50 (set<char>) (agentFAM12) calls this address as this private _M_insert (agentFAM12 CALLEE_FIXES.tsv;
+-//   the caller's types come from its landed binding + the Ego_r/FableWin name sets); the body is STLport 4.6 _tree.c _M_insert.
+-// Model: stlport/fable_map.h (FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY, the STLport 4.6.2 body) + the explicit instantiation.
++// private: std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char>> __thiscall std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::_M_insert(std::_Rb_tree_node_base *, std::_Rb_tree_node_base *, signed char const &, 
++// Leaf: ?_M_insert@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@AAE?AU?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@2@PAU_Rb_tree_node_base@2@0ABC0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00513880.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+ #include "stlport/fable_map.h"
+-template std::_Rb_tree<char, char, std::_Identity<char >, std::less<char >, std::allocator<char > >::iterator std::_Rb_tree<char, char, std::_Identity<char >, std::less<char >, std::allocator<char > >::_M_insert(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, const char&, std::_Rb_tree_node_base*);
++template std::_Rb_tree<signed char, signed char, std::_Identity<signed char >, std::less<signed char >, std::allocator<signed char > >::iterator std::_Rb_tree<signed char, signed char, std::_Identity<signed char >, std::less<signed char >, std::allocator<signed char > >::_M_insert(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, const signed char&, std::_Rb_tree_node_base*);
+diff --git a/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp b/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp
+--- a/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp
++++ b/rebuild/src/compiled/00/51/stdRbtree_insertunique_00514b50.cpp
+@@ -1,10 +1,8 @@
+-// std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::insert_unique(char const&) -- STLport 4.6 insert_unique (stlport/fable_map.h)
+-// Leaf: ?insert_unique@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@DU?$_Nonconst_traits@D@std@@@std@@_N@2@ABD@Z
++// public: std::pair<std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char>>, bool> __thiscall std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char>>::insert_unique(signed char const &)
++// Leaf: ?insert_unique@?$_Rb_tree@CCU?$_Identity@C@std@@U?$less@C@2@V?$allocator@C@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@CU?$_Nonconst_traits@C@std@@@std@@_N@2@ABC@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00514B50, oracle length 180 bytes.
+-// Identity: (1) the landed caller 0x004FE7F0 (CWorldMap::GetSoundThemesUsedInCurrentRegion) binds this exact spelling (rebuild/oracles/reloc_bindings.tsv); (2) Ego_r.pdb / FableWin.pdb carry the set<D> instantiation (_Tset_traits@DU?$less@).
+-// Model: the shared stlport/fable_map.h (STLport 4.6 _tree.h / _tree.c; FABLE_RETAIL_STLP_MAP); the explicit instantiation emits the member as
+-//   its own COMDAT. Replaces the generated stand-in (was _unattributed, a descriptive placeholder class).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #define FABLE_RETAIL_STLP_MAP
+ #include "stlport/fable_map.h"
+ 
+-template std::pair<std::_Rb_tree_iterator<char, std::_Nonconst_traits<char> >, bool> std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::insert_unique(char const&);
++template std::pair<std::_Rb_tree_iterator<signed char, std::_Nonconst_traits<signed char> >, bool> std::_Rb_tree<signed char, signed char, std::_Identity<signed char>, std::less<signed char>, std::allocator<signed char> >::insert_unique(signed char const&);

@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/46/CHeroCombatDef_operator_00461f7c.cpp b/rebuild/src/compiled/00/46/CHeroCombatDef_operator_00461f7c.cpp
+--- a/rebuild/src/compiled/00/46/CHeroCombatDef_operator_00461f7c.cpp
++++ b/rebuild/src/compiled/00/46/CHeroCombatDef_operator_00461f7c.cpp
+@@ -135,4 +135,4 @@
+     ProjectileWeaponAnalogueZoomControlWeight = other.ProjectileWeaponAnalogueZoomControlWeight;
+     HeavyWeapons = other.HeavyWeapons;
+     return *this;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902f71.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902f71.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902f71.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902f71.cpp
+@@ -13,19 +13,19 @@
+ // +0x28); the header's opaque byte arrays cannot be destroyed, so the members are typed here
+ // (packed to keep the odd +0x1f). The base destructor is modelled non-virtual so the plain
+ // `??1` body is the TU's largest symbol.
+-struct CBaseIntelligentPointer {         // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                          // +4
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
++class CThing;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* _M_start;                                    // +0x00
++    T* _M_finish;                                   // +0x04
++    T* _M_end_of_storage;                           // +0x08
++    ~vector();                                      // 0x004406D0
+ };
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-};
+-
+-struct CThingPointerVector {                // 12-byte retail vector
+-    void* m_first; void* m_last; void* m_end;
+-    ~CThingPointerVector();                 // 0x004406D0
+-};
++}
+ 
+ struct CAIStateGroup_EnemyCreatureBase {
+     virtual void v00();
+@@ -38,9 +38,9 @@
+     bool HasDiveAnim;                       // +0x1c
+     bool HasJumpOutAnims;                   // +0x1d
+     bool TimingCritical;                    // +0x1e
+-    CIntelligentPointer PCoverThing;        // +0x1f
++    CIntelligentPointer<CThing> PCoverThing;        // +0x1f
+     unsigned char _pad_0x27;                // +0x27
+-    CThingPointerVector CoverList;          // +0x28
++    std::vector<CIntelligentPointer<CThing> > CoverList;          // +0x28
+ protected:
+     ~CAIStateGroup_CreatureUseCoverBase();
+ };
+@@ -48,4 +48,4 @@
+ 
+ CAIStateGroup_CreatureUseCoverBase::~CAIStateGroup_CreatureUseCoverBase()
+ {
+-}
+\ No newline at end of file
++}

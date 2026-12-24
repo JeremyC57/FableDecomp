@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/a3/STLlistCClass_operator_00a37940.cpp b/rebuild/src/compiled/00/a3/STLlistCClass_operator_00a37940.cpp
+--- a/rebuild/src/compiled/00/a3/STLlistCClass_operator_00a37940.cpp
++++ b/rebuild/src/compiled/00/a3/STLlistCClass_operator_00a37940.cpp
+@@ -76,4 +76,4 @@
+     return *this;
+ }
+ }
+-template class std::list<CClass*>;
+\ No newline at end of file
++template class std::list<CClass*>;

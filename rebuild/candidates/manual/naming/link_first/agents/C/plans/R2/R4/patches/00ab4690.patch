@@ -1,8 +1,16 @@
-diff --git a/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp b/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
-@@ -0,0 +1,6 @@
+diff --git a/rebuild/src/compiled/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp b/rebuild/src/compiled/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
+--- a/rebuild/src/compiled/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
++++ b/rebuild/src/compiled/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CVertexShaderInput { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CVertexShaderInput::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall CVertexShaderInput::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCVertexShaderInput@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00AB4690.

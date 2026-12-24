@@ -1,22 +1,32 @@
-diff --git a/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp b/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
-@@ -0,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae.cpp
+@@ -1,13 +1,17 @@
+-struct CSubField { int v; };
+-class CSpecialAbilitiesDrainLifeDataDef { public:
+-    unsigned char _pad_0x0[0x28]; // to 0x28
+-    CSubField sub; // +0x28
+-};
 +// public: virtual void __thiscall CSpecialAbilitiesDrainLifeDataDef::Copy(CDefClassBase const *)
 +// Leaf: ?Copy@CSpecialAbilitiesDrainLifeDataDef@@UAEXPBVCDefClassBase@@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00453AAE.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
 +#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDATADEF_DEF_VIRTUALS
 +#define FABLE_RETAIL_DRAIN_PULSE_PASS29
 +#include "fable_string.h"
 +#include "engine/CSpecialAbilitiesDrainLifeDataDef.h"
-+
+ 
+-void __fastcall CSpecialAbilitiesDrainLifeDataDef_Copy(CSpecialAbilitiesDrainLifeDataDef* self, int _edx, const CSpecialAbilitiesDrainLifeDataDef* other)
 +void CSpecialAbilitiesDrainLifeDataDef::Copy(const CDefClassBase* src)
-+{
+ {
+-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)other);
+-    self->sub = other->sub;
+-}
+\ No newline at end of file
 +    CDefClassBase::operator=(*src);
 +    *(unsigned long*)&Damage = *(const unsigned long*)&((const CSpecialAbilitiesDrainLifeDataDef*)src)->Damage;
 +}

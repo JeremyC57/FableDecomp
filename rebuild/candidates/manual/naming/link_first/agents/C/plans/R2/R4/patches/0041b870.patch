@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b870.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b870.cpp
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b870.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_CSprite_0041b870.cpp
+@@ -20,23 +20,12 @@
+ // polymorphic partial view like the landed CListArrow constructor 0x0054C1D0 (NOTES.md "Header debt").
+ class CTexture;
+ #include "engine/CCountedPointer.h"
+-class CEnginePersistentPrimitiveBase;
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Data;
+-    CIVCountedPointer() : Data(0) { }
+-};
+-
+-
+-class CEnginePrimitiveHandle : public CBaseClass {          // vtable 0x0122F598
+-public:
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data; // +0x04
+-    CEnginePrimitiveHandle() { }
+-    virtual ~CEnginePrimitiveHandle();
+-};
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEnginePrimitiveHandle.h"
+ 
+ namespace NUISystem {
+ class CUIInterface {                                        // RTTI base @0 (primary vtable)
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_scalardeletingdestructor_0041c760.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_scalardeletingdestructor_0041c760.cpp
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_scalardeletingdestructor_0041c760.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_scalardeletingdestructor_0041c760.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CSprite { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CSprite::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall NUISystem::CSprite::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCSprite@NUISystem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C760.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/41/NUISystemCSprite_CSprite_0041b870.cpp"
