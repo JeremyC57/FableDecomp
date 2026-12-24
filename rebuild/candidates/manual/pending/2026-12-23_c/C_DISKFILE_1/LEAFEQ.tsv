@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z	??_GCDiskFileWin32@@UAEPAXI@Z
+00415c10	??0CAFile@@QAE@XZ	??0CAFile@@QAE@XZ
+00416953	?PostInit@CMainGameComponent@@MAEXXZ	?PostInit@CMainGameComponent@@MAEXXZ
+0047f58b	?AddRegionAndTimeInfo@CTCInGameMenu@@AAEXABVCWideString@@@Z	?AddRegionAndTimeInfo@CTCInGameMenu@@AAEXABVCWideString@@@Z
+00597228	?AddRegionAndTimeInfo@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z	?AddRegionAndTimeInfo@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z
+00598463	?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ	?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ
+0099ad80	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+0099adc0	??0CDiskFileWin32@@QAE@ABV0@@Z	??0CDiskFileWin32@@QAE@ABV0@@Z
+0099ae00	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ	?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ
+009ce8d0	?BeginUpdateEntries@CBankFile@@QAEXXZ	?BeginUpdateEntries@CBankFile@@QAEXXZ
+009d1090	?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z	?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z
+009d1160	?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z	?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z
+009f5bd0	??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z	??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z
