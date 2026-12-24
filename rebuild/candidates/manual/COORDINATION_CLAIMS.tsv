@@ -5338,3 +5338,4 @@ date	account	item	kind	status	note
 2026-12-24	C	008ae260,008c52c0,008c5370	naming	claimed	kit C_CTORS_1: rows with an inline copy of its three constructors (builder CB4)
 2026-12-24	C	008c5b70	naming	claimed	kit C_CTORS_1 (builder CB4)
 2026-12-24	C	008ae260,008c52c0,008c5370	naming	released	kit C_CTORS_1 needs no edit there
+2026-12-24	C	008c5b70	naming	claimed	kit C_R4NAMES_08 (builder CB2), not C_CTORS_1
