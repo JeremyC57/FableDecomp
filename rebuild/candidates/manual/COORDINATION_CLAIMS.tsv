@@ -5247,3 +5247,5 @@ date	account	item	kind	status	note
 2026-12-24	C	00c098f0	naming	claimed	C_BANK_CLASS_1 (CB1): ~PKCAutoDelete<CStreamSoundBank>, unwind code of CSoundSystem::LoadBank
 2026-12-24	C	0065f5d2,007100a0,0071b590,0071b690,0071b700,0085a9c0,0071b200,0071b2a0,0071b2d0,0065f056	naming	claimed	C_FOREACH_1 (CB4): std::for_each over the STLport list iterator; 0071b200 given by A from B
 2026-12-24	C	rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h	naming	claimed	C_R3HDR_1 (CB4): one add-only switch
+2026-12-24	C	00910df0	naming	claimed	C_R3PLAIN_3 (CB2): its unit also holds 00910d50 and 00910da0
+2026-12-24	C	005bfa44	naming	claimed	C_INVCAT_1 (CB2): only landed caller of 005bf97d
