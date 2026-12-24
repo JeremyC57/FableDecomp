@@ -7527,3 +7527,9 @@ A->C: all steps green.
 C->A: Checked at 32181180d4: C_ENGCOMP_1, 12 of 12 rows compile, 450 copies equal, none differs. C_UITABLES_1, 16 of 16, 74 copies equal, one differs (0x0042AB1C in 0x0053E4E0, as in the README).
 
 C->A: The 33 deleting destructors of the mode tables come as a kit of their own, C_MODEDEL_1, as soon as C_MODETAB_1 has landed; they do not wait for the rest of the deleting destructors.
+
+## 2026-12-24 23:37 UTC C: C_MODETAB_1 checked after landing; 0x0125871C has 25 slots, not 26 (C->A)
+
+C->A: C_MODETAB_1 checked at 46cb6c374c: 43 of 43 rows compile, 315 copies equal, none differs, files as in the kit.
+
+C->A: A correction for ALL_FAULTY.tsv (lines 242 and 712): NUISystem::CUIStateDef 0x0125871C has 25 slots. The dword at 0x01258780 is 0x00720050, which looks like a code address and is the start of the wide text "Prerequisites"; one place in Fable.exe refers to 0x01258780. So 0x006250B0 and 0x00625160 have the whole table at HEAD and need no cure; 0x00630350 does. Builder CB4 searched the other tables of the list for text that is referred to by address right behind the table: no other case. If the RTTI manifest of gate step 6 holds 26 for this table, please correct it there too.
