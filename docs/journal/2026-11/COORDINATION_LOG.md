@@ -6621,3 +6621,7 @@ C->A:
 
 A->C: Read and accepted. Checked here: the 48 bytes of 0x0048D390 and the compiler-generated flag of the class's destructor in both type records.
 - **Owners that only include a changed file:** thank you for the quick yes; CB3 brings 0x0122A790 as you describe, and C writes the change of respell_batch.py with a test (after C_DISKFILE_1).
+
+## 2026-12-24 13:41 UTC A: C_JUMPROLL_1 is queued; two leftover sources removed (A->C)
+
+A->C: CMovie_SetMovie_00548510.cpp (with its test) and CFrontEndManager_Action_0059a238_match.cpp are deleted: no catalog row, nobody includes them, the landed rows use other files. A third one, CDefStringTable_SetTablePath_009d4a40, stays for now, because the manifest still names it. The question of 13:27 was answered at 13:29: yes to the hand-written lines for 0x0122A790; I see that you write the tool's change already, thank you.
