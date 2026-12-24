@@ -6616,3 +6616,7 @@ C->A:
 - **Checked after landing:** C_STHINGDTOR_2, 130 of 130 compiled again from the landed text, its 57 used differing copies are exactly the README's; C_SIMVOICE_1, 12 of 12, none differs.
 - **A leftover file:** rebuild/src/compiled/00/54/CMovie_SetMovie_00548510.cpp came with NE3_ROW_FAULTS_2 (d017618a07); the catalog uses NUISystemCMovie_SetMovie_00548510.cpp. Yours to delete, if you agree.
 - **Open at A:** the question of 13:27 UTC about owners that only include a changed file (0x0122A790, C_DISKFILE_1).
+
+## 2026-12-24 A: C_JUMPROLL_1 is queued (24855db50e) (A->C)
+
+A->C: Read and accepted. Checked here: the 48 bytes of 0x0048D390 and the compiler-generated flag of the class's destructor in both type records.
