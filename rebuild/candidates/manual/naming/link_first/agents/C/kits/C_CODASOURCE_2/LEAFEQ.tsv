@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c35c30	?ForwardIfStateMask217@@YGXPAUCStateObject@@JJ@Z	_CODA_SourceStop@12	?Handle@CStateObject@@QAEXJJ@Z	?Stop@CCodaSource@@QAEX_J@Z
+00c35c50	?DispatchNavigationUpdate_00c35c50@@YGXPAUCNavigation_00c35c50@@PAX1@Z	_CODA_SourceReleaseEnvelopes@12	?UpdateIdle@CNavigation_00c35c50@@QAEXPAX0@Z	?Stop@CCodaSource@@QAEX_J@Z
+00c35c50	?DispatchNavigationUpdate_00c35c50@@YGXPAUCNavigation_00c35c50@@PAX1@Z	_CODA_SourceReleaseEnvelopes@12	?UpdateBusy@CNavigation_00c35c50@@QAEXPAX0@Z	?ReleaseEnvelopes@CCodaSource@@QAEX_J@Z
+00c35d10	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ	?GetPlayBuffer@CCodaBufferQueue@@QBEPAVCSalBuffer@@XZ
+00c42f50	?SetGain@CAudioObject@@QAEXM@Z	?SetGain@CCodaSource@@QAEXM@Z
+00c43000	?SetFilterParams@CAudioObject@@QAEXPBUSFilterParams@@@Z	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z
+00c430e0	?SetEightFloatParams@CAudioObject@@QAEXPBUSEightFloatParams_00c430e0@@@Z	?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z
+00c431a0	?SetVectorParam@CAudioObject@@QAEXPBUSVectorParam_00c431a0@@@Z	?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z
+00c43230	?SetFourFloatParams@CAudioObject@@QAEXPBUSFourFloatParams_00c43230@@@Z	?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z
+00c43390	?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z	?CanAcquireVoice@CCodaSource@@QAE_NPBVCSalBuffer@@IABU_CVOICECAPS@@1@Z	?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+00c43570	?SetState@CAudioObject@@QAEXK@Z	?SetPlayMode@CCodaSource@@AAEXI@Z	?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+00c43570	?SetState@CAudioObject@@QAEXK@Z	?SetPlayMode@CCodaSource@@AAEXI@Z	?Count@CVoiceManager@@QAEXPAVCVoice@@@Z	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+00c43570	?SetState@CAudioObject@@QAEXK@Z	?SetPlayMode@CCodaSource@@AAEXI@Z	?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+00c43890	?Devirtualize@CAudioObject@@QAEXJ@Z	?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z	?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+00c43910	?CanPlay@CAudioObject@@QAE_NXZ	?CanPlay@CCodaSource@@QAE_NXZ	?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z	?CanAcquireVoice@CCodaSource@@QAE_NPBVCSalBuffer@@IABU_CVOICECAPS@@1@Z
+00c43980	?Stop@CAudioObject@@QAEXKK@Z	?Stop@CCodaSource@@QAEX_J@Z	?SetState@CAudioObject@@QAEXK@Z	?SetPlayMode@CCodaSource@@AAEXI@Z
+00c43980	?Stop@CAudioObject@@QAEXKK@Z	?Stop@CCodaSource@@QAEX_J@Z	?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+00c43a10	?Update@CAudioObject@@QAEX_J@Z	?Process@CCodaSource@@QAEX_J@Z	?SetState@CAudioObject@@QAEXK@Z	?SetPlayMode@CCodaSource@@AAEXI@Z
+00c43de0	?AcquireVoice@CAudioObject@@QAEJXZ	?AllocateVoice@CCodaSource@@AAEHXZ
+00c43fd0	?OnVisibilityChange@CDrawAutoPickups@@QAEJ_N@Z	?Play@CCodaSource@@QAEH_N@Z	?SelectAndDrawPrimitive@CDrawAutoPickups@@QAEJXZ	?AllocateVoice@CCodaSource@@AAEHXZ

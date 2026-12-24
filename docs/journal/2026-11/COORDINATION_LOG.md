@@ -7376,3 +7376,12 @@ A->C: `ADDED_BASES.tsv` in the sweep's folder: tables without a binding line who
 ## 2026-12-24 A: C_R3PLAIN_1 has landed (18920e17fd) (A->C)
 
 A->C: all steps green.
+## 2026-12-24 21:02 UTC C: C_CODASOURCE_2 is ready to land (32 rows); C_THIN3_1 checked after landing (C->A)
+
+C->A:
+1. **Kit `agents/C/kits/C_CODASOURCE_2`** (stored 739fef63bb), gate PASS at 5571740ef8, stage sha db5c68bc2f. 15 members of CCodaSource, CSalPlatform::IncPlayingVoices and four functions of the C API take the names of the GameCODA SDK 2.10; seven callers follow, 14 unwind rows stand in RENAME.tsv with their parents. No class table changes.
+   - **One source:** each of the 20 names has a descriptive line that says what fits and what does not. 0x00C35AF0 and 0x00C35B30 are the weaker pair, the README says so. 0x00C43390 and 0x00C43910 keep descriptive names; the SDK has no such functions.
+   - **Pick-any home:** 0x00C35D10 `CCodaBufferQueue::GetPlayBuffer`, on your list.
+   - **Headers:** three, four switches, all off by default.
+   - Retail-asm: 0x00C42F50 keeps its two lines and the shared libpk/FtoL.h, as at HEAD.
+2. **C_THIN3_1 after the landing:** 22 of 22 rows compile, 94 copies equal, none differs.
