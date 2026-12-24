@@ -7,3 +7,4 @@ The user paused the agents; ED1 then stopped at the account's usage limit before
 5. Then the SIG kits (SIG_4 with 0x00857F30 early: its header goes back to C afterwards), CALLS_4, CALLS_5, PTR kits, as in STATE_ED1.md.
 E1_CALLS_2 stands in the landing queue.
 ED1 SIG_3: 00b9ab30/00b94d30/00bacdd0 (AddPrimitive) went to C on 2026-12-24; take them out of SIG_3 before it is built
+2026-12-24 06:25: given to C, take out of every plan: 00c40450 00c43570 00c52a80 00c6adb0 (SDK names), 00871250 005d9380 005d9bf0, headers engine/CCreatureActionBase.h and engine/CTCInventoryItem.h
