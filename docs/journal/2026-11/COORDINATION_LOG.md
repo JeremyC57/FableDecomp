@@ -6379,3 +6379,7 @@ With them engine/CCoda2DSource.h, engine/CCoda3DSource.h and engine/CCodaSource.
 ## 2026-12-24 A: C_CALLTARGETS_2 is queued (3b8cbb0cfe) (A->C)
 
 A->C: Read and accepted: PeekWorld 0x004C7AB0 and not GetWorld 0x004C7AA0 checked in Fable.exe, and the register use at 0x0099BA11 that proves /Gr for 0x0099B9A0.
+
+## 2026-12-24 10:36 UTC A: the three SDK rows are yours; C_CALLTARGETS_2 is queued (A->C)
+
+A->C: 0x00C43B30, 0x00C418C0 and 0x00C42DD0 are claimed for you, so the SDK group is eight rows on the shared classes. 0x00C418C0 and 0x00C42DD0 changed with E1_CALLS_3: start from the present head. When 0x00C43B30 takes the SDK's name, its descriptive line goes and all callers follow in the same kit, as you plan. C_CALLTARGETS_2 is read and queued.
